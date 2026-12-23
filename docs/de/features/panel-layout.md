@@ -377,7 +377,9 @@ bereits füllen; das ausgewählte Betriebsmittel zeigt seine Anschlusspunkte.
 ## Klima
 
 IEC/TR 60890, in den Gehäuseeigenschaften: Verlustleistung der platzierten
-Betriebsmittel aus den technischen Daten ihrer Artikel (`Power loss: 7.5 W`) plus eine
+Betriebsmittel aus den Montage- oder technischen Daten ihrer Artikel (`Power loss: 7.5 W`), oder die
+*Verlustleistung* in den Eigenschaften des einzelnen Betriebsmittels (z. B. ein Netzteil mit
+halber Last), jede Klemme einer Leiste einmal, in dem Gehäuse, in dem sie platziert ist, plus eine
 zusätzliche Verlustleistung, wirksame Oberfläche nach Aufstellungsart (einzeln, in
 einer Reihe, frei stehend, an der Wand, mit abgedecktem Dach), Werkstoff
 (Wärmedurchgangskoeffizient), Umgebungs- und zulässige Innentemperatur
@@ -1413,6 +1415,16 @@ werden.
 Ein in seiner Liste ausgewählter Verlegeweg oder eine Reservierung zeigt in der Frontansicht
 der Montageplatte Griffe: die Ecken eines Weges, die Ecken und Kantenmitten einer
 Reservierung.
+
+Ein Verlegeweg verbindet die Kabelkanäle der Montageplatte, in denen er liegt oder denen er
+auf 5 mm nahe kommt (auch in der Höhe), und andere Wege, auf die er trifft. Kanäle und Wege
+bilden dann ein Netz: Die Drähte und Schläuche, die in Kanälen laufen, nehmen einen Weg von
+einem Kanal zum nächsten, wo seine Art und seine Klassen sie zulassen, und Drahtlängen und
+Kanalfüllung folgen jeder Änderung. Ihre Betriebsmittel verlassen sie weiterhin in einen
+Kanal, nicht in einen Weg. Ein Weg kann *gesperrt* werden: Nichts wird darin verlegt, auch
+keine Kabel in 3D. Eine *vorgegebene Länge* zählt für die Drähte und Schläuche anstelle der
+gezeichneten; in 3D verlegte Kabel behalten die gezeichnete Länge. Der Befehl
+`edit_routing_path` ändert einen Weg.
 
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie

@@ -70,7 +70,7 @@ impl Kind {
         match self {
             Kind::Str => Some(Value::String(raw.into())),
             Kind::Int => raw.trim().parse::<i64>().ok().map(Value::from),
-            Kind::Num => raw.trim().parse::<f64>().ok().map(Value::from),
+            Kind::Num => finite(raw).map(Value::from),
             Kind::Bool => match raw.trim().to_ascii_lowercase().as_str() {
                 "true" | "yes" | "1" => Some(Value::Bool(true)),
                 "false" | "no" | "0" => Some(Value::Bool(false)),
@@ -85,13 +85,18 @@ impl Kind {
                 .split_whitespace()
                 .map(|pt| {
                     let (x, y) = pt.split_once(',')?;
-                    Some(json!([x.trim().parse::<f64>().ok()?, y.trim().parse::<f64>().ok()?]))
+                    Some(json!([finite(x)?, finite(y)?]))
                 })
                 .collect::<Option<Vec<_>>>()
                 .map(Value::Array),
             _ => serde_json::from_str(raw).ok().filter(|v| self.fits(v)),
         }
     }
+}
+
+/// A typed number; `nan` and `inf` are none: JSON has no value for them, so they would count as left out.
+fn finite(raw: &str) -> Option<f64> {
+    raw.trim().parse::<f64>().ok().filter(|v| v.is_finite())
 }
 
 /// An integer, also written as a number without fraction (`90.0`).

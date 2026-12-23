@@ -163,7 +163,7 @@ fn pins_on_one_point_are_written_as_one_designation() {
     kit.prj.symbols.push(UserSymbol {
         key: "user:poles".into(),
         prims: vec![Prim::Line { a: top, b: bottom, dashed: false }],
-        pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false }).collect(),
+        pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     });
     let q = kit.sym("user:poles", 100.0, 100.0, "-Q1", "");
@@ -205,10 +205,10 @@ fn four_pole(kit: &mut Kit) -> u64 {
     for (k, x) in x.iter().enumerate() {
         prims.push(Prim::Line { a: p(*x, 0.0), b: p(*x, 5.0), dashed: false });
         prims.push(Prim::Line { a: p(*x, 10.0), b: p(*x, 15.0), dashed: false });
-        pins.push(UserPin { pos: p(*x, 0.0), label: (2 * k + 1).to_string(), internal: false });
+        pins.push(UserPin { pos: p(*x, 0.0), label: (2 * k + 1).to_string(), internal: false, ..Default::default() });
     }
     for (k, x) in x.iter().enumerate() {
-        pins.push(UserPin { pos: p(*x, 15.0), label: (2 * k + 2).to_string(), internal: false });
+        pins.push(UserPin { pos: p(*x, 15.0), label: (2 * k + 2).to_string(), internal: false, ..Default::default() });
     }
     kit.prj.symbols.push(UserSymbol { key: "user:four_pole".into(), prims, pins, ..Default::default() });
     kit.sym("user:four_pole", 100.0, 100.0, "-Q1", "")
@@ -294,4 +294,45 @@ fn hidden_designations_keep_their_connection_points() {
     let mut names: Vec<_> = net.pins.iter().map(|x| crate::netlist::pin_designation(&kit.prj, *x)).collect();
     names.sort();
     assert_eq!(names, ["-K1:13", "-Q1:3"]);
+}
+
+#[test]
+fn the_project_and_the_page_shift_and_turn_the_automatic_designations() {
+    use crate::properties::{set as set_property, Object};
+    use crate::settings::{set, PIN_LABEL_OFFSET_X, PIN_LABEL_OFFSET_Y, PIN_LABEL_SIDE};
+    let mut kit = Kit::new();
+    let k = kit.sym("coil", 100.0, 100.0, "-K1", "");
+    let by_hand = kit.sym("no", 200.0, 100.0, "-K2", "");
+    sym(&mut kit, by_hand).set_pin_placement(0, PinPlacement { side: Some(LabelSide::Left), offset: P::default() });
+    let (before, kept) = (places(&kit, k), places(&kit, by_hand));
+
+    set(&mut kit.prj, PIN_LABEL_OFFSET_X, "3").unwrap();
+    set(&mut kit.prj, PIN_LABEL_OFFSET_Y, "-1").unwrap();
+    for (a, b) in before.iter().zip(places(&kit, k)) {
+        assert!(b.pos.dist(a.pos + p(3.0, -1.0)) < 1e-4);
+        assert_eq!((b.side, b.anchor), (a.side, a.anchor), "the shift does not change the side");
+        assert!(b.bounds.min.dist(a.bounds.min + p(3.0, -1.0)) < 1e-4, "picked where it is drawn");
+    }
+    let hand = places(&kit, by_hand);
+    assert_eq!(hand[0], kept[0], "placed by hand it stays");
+    assert!(hand[1].pos.dist(kept[1].pos + p(3.0, -1.0)) < 1e-4);
+
+    // A symbol arranged with a shift of its own keeps that one.
+    sym(&mut kit, k).pin_text = Some(crate::model::ArrangedText { offset: p(0.5, 0.0), ..Default::default() });
+    assert!(places(&kit, k)[0].pos.dist(before[0].pos + p(0.5, 0.0)) < 1e-4);
+    sym(&mut kit, k).pin_text = None;
+
+    // The page wins, also with no shift.
+    let page = Object::Page(kit.prj.pages[0].id);
+    set_property(&mut kit.prj, &page, "page.pin_label_offset_x", "0").unwrap();
+    set_property(&mut kit.prj, &page, "page.pin_label_offset_y", "0").unwrap();
+    assert_eq!(places(&kit, k), before);
+
+    // To the right of the leads; below them where they run horizontally.
+    set(&mut kit.prj, PIN_LABEL_SIDE, "Right").unwrap();
+    for l in places(&kit, k) {
+        assert_eq!((l.side, l.anchor), (LabelSide::Right, Anchor::Left));
+    }
+    sym(&mut kit, k).rot = 1;
+    assert!(places(&kit, k).iter().all(|l| l.v == VAnchor::Top));
 }

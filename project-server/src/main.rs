@@ -21,6 +21,7 @@
 //! see, read only (pages, devices), and the administration of the users, the access
 //! rights and the directories (`web`).
 
+mod backup;
 mod cloudflare;
 mod folders;
 mod history;
@@ -89,7 +90,7 @@ async fn main() {
         log::info!("sign-in with directory {} ({})", d.id, d.url);
     }
     for p in &args.trusted_proxies {
-        log::info!("client addresses of requests from {p} are taken from CF-Connecting-IP / X-Forwarded-For");
+        log::info!("client addresses of requests from {p} are taken from {}", args.client_ip_header);
     }
     let token = args.token;
     if openecraft_auth::server_config::secret_on_command_line(std::env::args(), "--token") {
@@ -107,7 +108,7 @@ async fn main() {
         }
     };
     let server = routes::Server { store, sessions: sessions::Sessions::with_history(history), users, access, throttle: Default::default(), views: Default::default() };
-    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies(args.trusted_proxies) };
+    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies { addresses: args.trusted_proxies, client_header: args.client_ip_header } };
     if let Some(verifier) = state.cloudflare.clone() {
         tokio::spawn(async move { verifier.prefetch().await });
     }
@@ -118,14 +119,32 @@ async fn main() {
             std::process::exit(1);
         }
     };
+    let tls = args.tls.as_ref().map(|source| match openecraft_auth::tls::load(source) {
+        Ok(c) => c,
+        Err(e) => {
+            log::error!("{e}");
+            std::process::exit(1);
+        }
+    });
     let under = args.base_path.as_ref().map(|base| format!(" (also under {base})")).unwrap_or_default();
-    log::info!("listening on http://{}{under}{}", args.bind, if args.web { " (web page on)" } else { "" });
+    let scheme = if tls.is_some() { "https" } else { "http" };
+    log::info!("listening on {scheme}://{}{under}{}", args.bind, if args.web { " (web page on)" } else { "" });
+    if let Some(c) = &tls {
+        log::info!("certificate {} (SHA-256 {})", openecraft_auth::tls::short_code(&c.fingerprint), c.fingerprint);
+    }
     let shutdown = async {
-        tokio::signal::ctrl_c().await.ok();
+        openecraft_auth::stop_requested().await;
         log::info!("shutting down");
     };
     let app = openecraft_web::base_path::under(args.base_path.as_deref(), routes::router(state)).into_make_service_with_connect_info::<std::net::SocketAddr>();
-    if let Err(e) = axum::serve(listener, app).with_graceful_shutdown(shutdown).await {
+    let served = match tls {
+        Some(c) => match openecraft_auth::tls::Listener::serve(listener, c.server) {
+            Ok(l) => axum::serve(l, app).with_graceful_shutdown(shutdown).await,
+            Err(e) => Err(e),
+        },
+        None => axum::serve(listener, app).with_graceful_shutdown(shutdown).await,
+    };
+    if let Err(e) = served {
         log::error!("server error: {e}");
         std::process::exit(1);
     }

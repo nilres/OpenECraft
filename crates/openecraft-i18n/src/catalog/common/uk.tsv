@@ -110,6 +110,7 @@ Clearance top	Відстань згори
 Clearances	Відстані
 Client	Замовник
 Close	Закрити
+Closed: nothing is routed along it	Закрита: по ній нічого не прокладається
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access вимагає входу: використайте Увійти через Cloudflare Access
 Code	Код
 Coding: {}	Кодування: {}
@@ -295,6 +296,7 @@ Harnesses	Джгути
 Heating	Обігрів
 Height	Висота
 Height above floor	Висота над підлогою
+Height above the mounting plate	Висота над монтажною панеллю
 Highest short-circuit current	Найбільший струм короткого замикання
 History	Журнал
 Hose no.	№ шланга
@@ -357,6 +359,7 @@ Legal and privacy	Правова інформація та конфіденці�
 Legal notice	Вихідні дані
 Legal notice of the operator, disclaimer and privacy notice	Вихідні дані оператора, відмова від відповідальності та повідомлення про конфіденційність
 Length	Довжина
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Довжина в мм, що враховується для проводів і шлангів між кабельними каналами (0: як накреслено)
 Letter-code class	Клас літерного коду
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Літери від A до Z, інші допустимі коди після | (QA|FC); порожньо: літери символів
 Level	Рівень
@@ -530,6 +533,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Об’єкт
 Off	Вимк.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
@@ -806,6 +810,7 @@ State	Стан
 Status	Стан
 Step {} of the batch ({}) failed, the batch was taken back: {}	Крок {} пакета ({}) не виконано, пакет скасовано: {}
 Stop	Стоп
+Stored scripts	Збережені скрипти
 String	Ланцюжок
 Strip	Клемник
 Structure	Структура
@@ -907,6 +912,7 @@ Unknown kind of library item: {}	Невідомий вид елемента бі
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
 Unknown macro box	Невідома рамка макросу
+Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown node: {}	Невідомий вузол: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
@@ -962,6 +968,7 @@ Working plane	Робоча площина
 X position in mm (window macros)	Положення X у мм (макроси вікон)
 Y position in mm, downwards (window macros)	Положення Y у мм, донизу (макроси вікон)
 Yes	Так
+Yes / no	Так / ні
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ заборонено
 approved	погоджено
@@ -992,6 +999,7 @@ yes	так
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну
+{} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
@@ -1004,6 +1012,7 @@ yes	так
 {} lx, uniformity {}	{} lx, рівномірність {}
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
+{} on page {}	{} на сторінці {}
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} symbols	Символів: {}

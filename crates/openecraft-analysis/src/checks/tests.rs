@@ -338,6 +338,28 @@ fn with_a_missing_required_accessory(prj: &mut Project) {
     prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "ZZ.K".into(), id, ..Default::default() });
 }
 
+/// A circuit breaker in the device list alone (roadmap 2.16).
+fn with_a_breaker_without_a_symbol(prj: &mut Project) {
+    let part = openecraft_core::model::PartRef { number: "GEN.MPS-2.5-4A".into(), count: 1, ..Default::default() };
+    prj.devices.entry("-ZZ-Q1".into()).or_default().parts.push(part);
+}
+
+fn with_its_symbol_placed(prj: &mut Project) {
+    let mut symbol = SymbolInst { id: prj.new_id(), sym: "cb3".into(), ..Default::default() };
+    symbol.set_tag("-ZZ-Q1");
+    let page = prj.pages.iter().position(|p| prj.analysed(p)).unwrap();
+    prj.pages[page].symbols.push(symbol);
+}
+
+/// Switched-off content counts for no check (roadmap 2.23): the device is listed again.
+fn with_its_symbol_switched_off(prj: &mut Project) {
+    use openecraft_core::options;
+    let id = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-ZZ-Q1").unwrap().id;
+    options::define(prj, "ZZ", "", "").unwrap();
+    options::assign(prj, "ZZ", &[id]).unwrap();
+    options::set_active(prj, "ZZ", false).unwrap();
+}
+
 /// The template defines the placeholder of [`with_a_loose_accessory`]: the accessory is not reported.
 fn with_the_placeholder_defined(prj: &mut Project) {
     prj.template.parameters.push(openecraft_core::model::project_template::TemplateParameter { name: "size".into(), ..Default::default() });
@@ -402,6 +424,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
     let cases: Vec<Case> = vec![
         ("accessories", demo_project, vec![with_a_loose_accessory, with_the_placeholder_defined]),
         ("required_accessories", demo_project, vec![with_a_missing_required_accessory]),
+        ("main_functions", demo_project, vec![with_a_breaker_without_a_symbol, with_its_symbol_placed, with_its_symbol_switched_off]),
         ("busbars", || example("building_services").unwrap(), vec![with_busbars_apart]),
         ("potentials", demo_project, vec![with_a_potential_defined_twice]),
         ("plugs", || example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
@@ -444,6 +467,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "jumpered_open_points" => open_points(prj, &an.netlist, true),
         "accessories" => check_accessories(prj, &an.index),
         "required_accessories" => check_required_accessories(prj, &an.index),
+        "main_functions" => check_main_functions(prj, &an.index),
         "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
         "potentials" => check_potentials(prj, &an.netlist, &an.open),
         "plugs" => openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect(),
@@ -470,6 +494,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "knx" => openecraft_core::knx::problems(prj),
         "page_numbers" => check_page_numbers(prj),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
+        "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
         _ => unreachable!("{name}"),
     }
@@ -533,6 +558,11 @@ fn odd_demo() -> Project {
         let id = odd.new_id();
         odd.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::P { x: 150.0 + dx, y: 240.0 }, text: "Overlapping note".into(), ..Default::default() });
     }
+    // A placed symbol without the value one of its inputs needs.
+    let input = openecraft_core::symlib::SymbolInput { name: "usb".into(), ..Default::default() };
+    odd.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:odd".into(), name: "Odd".into(), inputs: vec![input], ..Default::default() });
+    let id = odd.new_id();
+    odd.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "user:odd".into(), pos: openecraft_core::geom::P { x: 180.0, y: 200.0 }, ..Default::default() });
     with_a_missing_required_accessory(&mut odd);
     odd
 }
@@ -569,11 +599,25 @@ fn the_core_rows_of_the_samples_equal_the_cores_of_their_wires() {
     }
 }
 
+/// Plan 2.29, PR 3: on every sample the connections read from the core rows are those read from the wires.
+#[test]
+fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
+    let mut carried = 0;
+    for (key, mut prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
+        openecraft_core::line::sync(&mut prj);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let wires = openecraft_core::netlist::connections_of(&prj, &nl, &open, |_| true);
+        assert_eq!(openecraft_core::netlist::connections(&prj, &nl, &open), wires, "{key}");
+        carried += openecraft_core::model::line::carried(&prj.cables, |_, _, _| true).len();
+    }
+    assert!(carried > 0);
+}
+
 #[test]
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "symbol_inputs"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -1279,5 +1323,36 @@ fn every_built_in_check_has_its_trade_and_fluid_power_is_no_electrical_check() {
     let trade = |name: &str| checks.iter().find(|c| c.name == name).expect("registered").trade.as_str();
     assert_eq!((trade("devices"), trade("fluid_and_process"), trade("installation"), trade("duct_fill"), trade("page_numbers")), ("electrical", "fluid", "installation", "mechanical", ""));
     assert_eq!(trade("plot_frame_areas"), "", "plot frames are shared by all trades");
+    assert_eq!(trade("symbol_inputs"), "", "symbols of every trade can have inputs");
     assert!(checks.iter().all(|c| c.trade == trade_of(&c.name)));
+}
+
+/// Roadmap 2.16: the devices of the examples without a placed main function are those of the panel layout alone, and
+/// the strips, plugs, PLC cards and meter bars among them are not listed.
+#[test]
+fn the_examples_list_only_devices_that_are_in_the_panel_layout_alone() {
+    let mut found: BTreeMap<&str, Vec<String>> = BTreeMap::new();
+    let demo = ("demo", demo_project as fn() -> Project);
+    for (key, build) in openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key, e.build)).chain([demo]) {
+        let prj = build();
+        let issues = check_main_functions(&prj, &Index::build(&prj));
+        assert!(issues.iter().all(|i| i.severity == Severity::Info), "{key}");
+        if !issues.is_empty() {
+            found.insert(key, issues.iter().map(|i| i.message()).collect());
+        }
+    }
+    assert_eq!(found["office_building"], ["=PV-T1: main function not placed"]);
+    assert_eq!(found["office_installation_plans"], ["=PV-T1: main function not placed"]);
+    assert_eq!(found["office_lighting"].len(), 20, "the luminaires of the lighting calculation");
+    assert_eq!(found.len(), 3, "{found:?}");
+}
+
+#[test]
+fn the_standards_name_a_symbol_once_for_all_values_it_is_placed_with() {
+    let mut prj = Project::default();
+    for (id, sym) in [(1, "inst_socket_outlet"), (2, "inst_socket_outlet?outlets=2"), (3, "inst_socket_outlet?outlets=3@2")] {
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: sym.into(), ..Default::default() });
+    }
+    let symbols: Vec<String> = used_library_keys(&prj).into_iter().filter(|(kind, _)| *kind == "symbol").map(|(_, key)| key).collect();
+    assert_eq!(symbols, ["inst_socket_outlet"]);
 }

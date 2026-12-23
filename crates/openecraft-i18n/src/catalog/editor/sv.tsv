@@ -246,6 +246,7 @@ Another variant of an existing macro with this name (e.g. B), chosen when insert
 Answer the open question first, then drop the project again	Besvara den öppna frågan först och släpp sedan projektet igen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Valfri projektfil: dess inställningar, formulär, struktur, potentialer och sidor blir början på det nya projektet
 Appearance	Utseende
+Append to the open symbol	Lägg till i den öppna symbolen
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Gäller alla ledningar i den här förbindelsen; automatisk numrering behåller manuella nummer
 Applies to report pages, the PDF and the print export.	Gäller rapportsidor, PDF:en och utskriftsexporten.
 Apply conditions	Tillämpa villkor
@@ -279,6 +280,7 @@ Ask again before this change	Fråga igen före den här ändringen
 Ask or tell the assistant… # names a page or device, / a prompt	Fråga assistenten eller ge den en uppgift… # anger en sida eller apparat, / en prompt
 Ask the AI assistant	Fråga AI-assistenten
 Ask the AI assistant about the selection	Fråga AI-assistenten om markeringen
+Asks before the two devices are joined	Frågar innan de två apparaterna slås ihop
 Aspects of the pages	Sidornas aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, beteckningar och arbetsområden som en fil för andra projekt
 Assembly {}	Byggrupp {}
@@ -617,7 +619,7 @@ Consecutive addresses from the start byte, in schematic order	Löpande adresser 
 Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
 Contact image placed by hand	Kontaktavbildning placerad manuellt
 Contacts with connection points	Kontakter med anslutningspunkter
-Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
+Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Innehåll i ett inaktivt alternativ utvärderas, rapporteras och exporteras inte. På sin sida är det svagt ritat eller dolt (Visa › Avstängda alternativ).
 Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
 Control point {} of {} moved: routing again…	Stödpunkt {} för {} flyttad: dras om…
@@ -672,6 +674,7 @@ Create and open	Skapa och öppna
 Create bus cables	Skapa busskablar
 Create draft	Skapa utkast
 Create revision	Skapa revision
+Created	Skapad
 Created on the server	Skapat på servern
 Created {}	Skapad {}
 Created {} as a copy of {} and opened it	{} skapades som kopia av {} och öppnades
@@ -768,6 +771,7 @@ Delete the property and all its values	Ta bort egenskapen och alla dess värden
 Delete this workspace	Ta bort den här arbetsytan
 Delete variant	Ta bort variant
 Delete zone	Ta bort zon
+Deleted	Borttagen
 Deleted completely: {} items of the layout, {} functions on the pages	Helt borttaget: {} element i layouten, {} funktioner på sidorna
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Helt borttaget: {} element i layouten, {} funktioner på sidorna; {} funktioner stannar på sidor som inte kan redigeras
 Deletes the report blocks at and below this level with the pages they generated	Tar bort rapportblocken på och under den här nivån med sidorna de genererade
@@ -798,6 +802,7 @@ Device numbering…	Apparatnumrering…
 Device properties	Apparategenskaper
 Device selection	Apparatval
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
+Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
 Devices ({})	Apparater ({})
 Devices are not copied: a device is placed once.	Apparater kopieras inte: en apparat placeras en gång.
@@ -920,6 +925,7 @@ Draws the selected symbols, texts, pictures and shapes over the others of their 
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Ritar de markerade symbolerna, texterna, bilderna och formerna under de andra av samma slag
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Ritar plintraden med dess plintar och byglar, kablarna med deras ledare, eller kopparskenorna för verkstaden, i stället för en tabell; formulärets kolumner används inte
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Ritar symbolen större eller mindre; dess texter behåller sin storlek och anslutna ledningar följer med
+Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed	Ritar svagt det som avstängda alternativ behåller på sidorna, annars är det dolt; det skrivs aldrig ut
 Drilling list (CSV)	Borrlista (CSV)
 Drilling list of this face (CSV)	Borrlista för den här ytan (CSV)
 Drilling pattern of the face shown as DXF, DWG or CSV	Borrmönster för den visade sidan som DXF, DWG eller CSV
@@ -941,7 +947,6 @@ Each example builds on the one before and shows more of the features.	Varje exem
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
-Earlier versions of OpenECraft cannot open the upgraded project.	Tidigare versioner av OpenECraft kan inte öppna det konverterade projektet.
 Earth electrodes	Jordtag
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En byggnads jordtag (grund- och ringjordtag, jordspett klickade i situationsplanen) och dess åskskydd med spetsledarna klickade på taken
 Earth fault	Jordfel
@@ -1104,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	För artiklar utan Stock length; längre profiler måste skarvas
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
 For the daylight at a moment; the daylight factor is calculated without them	För dagsljuset vid en tidpunkt; dagsljusfaktorn beräknas utan dem
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	För de automatiskt placerade beteckningarna: Vänster är ovanför och Höger under en vågrät ledning. En sida kan ha egna värden bland sina egenskaper; en beteckning som placerats för hand eller förskjutits vid sin symbol stannar där den är.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	För import i EPLAN-artikelhanteringen (P_ARTICLE_*-attribut, texter på en_US)
 For the pages of all sections: . gives C.1, nothing C1	För sidorna i alla avsnitt: . ger C.1, inget ger C1
 Form	Form
@@ -1222,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Värmeelement, gol
 Height (mm)	Höjd (mm)
 Height above sea level	Höjd över havet
 Height above the floor	Höjd över golvet
-Height above the mounting plate	Höjd över monteringsplåten
 Height above the plate	Höjd över plåten
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höjd på dess underkant över golvet: en hylla på en vägg, ett hängskåp
 Height of the eyes	Ögonhöjd
@@ -1295,6 +1300,7 @@ Import GSDML / ESI…	Importera GSDML / ESI…
 Import KiCad board as device…	Importera KiCad-kretskort som apparat…
 Import PDF comments…	Importera PDF-kommentarer…
 Import a file of another system to see what it changes in the project.	Importera en fil från ett annat system för att se vad den ändrar i projektet.
+Import as new symbol	Importera som ny symbol
 Import changes	Importändringar
 Import check scheme…	Importera kontrollschema…
 Import failed: {}	Importen misslyckades: {}
@@ -1314,6 +1320,7 @@ Import workspaces…	Importera arbetsytor…
 Imported	Importerat
 Imported {}	{} importerad
 Imported {} entries of the property library	{} poster i egenskapsbiblioteket importerade
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} poster i egenskapsbiblioteket importerade; projektets nyare revisioner behölls: {}
 Imported {} into the parts database	{} importerad till artikeldatabasen
 Imported {} macros	{} makron importerade
 Imported {} page templates	{} sidmallar importerade
@@ -1593,6 +1600,7 @@ Measured	Uppmätt
 Measures against common cause failure (at least 65 points)	Åtgärder mot fel med gemensam orsak (minst 65 poäng)
 Median illuminance outside	Median av belysningsstyrkan utomhus
 Merge a symbol library file	Sammanfoga en symbolbiblioteksfil
+Merge devices	Slå ihop apparater
 Merged with the parts already known: {}	Sammanfogade med redan kända artiklar: {}
 Messages ({})	Meddelanden ({})
 Messages of this session	Meddelanden från denna session
@@ -1844,6 +1852,8 @@ Not declared	Ej angiven
 Not every setting of the settings files of this computer could be read	Alla inställningar i den här datorns inställningsfiler kunde inte läsas
 Not found: {}	Hittades inte: {}
 Not imported, as a standard of the project has them: {}	Inte importerade, eftersom en standard i projektet har dem: {}
+Not imported, as the project has newer revisions of them: {}	Inte importerade, eftersom projektet har nyare revisioner av dem: {}
+Not imported: {} objects	Inte importerat: {} objekt
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
 Not known until the project is checked again	Okänt tills projektet kontrolleras igen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena
@@ -2041,6 +2051,7 @@ Page templates (JSON) from another project	Sidmallar (JSON) från ett annat proj
 Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
+Page {} belongs to option {}, which is switched off.	Sidan {} hör till alternativet {}, som är avstängt.
 Page {} cannot be told apart by its name, rename it first	Sida {} går inte att skilja åt på namnet, byt namn först
 Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}: inget kan kopieras till den.
 Page {} is now page {}	Sida {} är nu sida {}
@@ -2055,6 +2066,7 @@ Pages, panel layout and plans	Sidor, skåplayout och planer
 Pairs in schematic order (1-2, 3-4 …)	Par i schemaordning (1-2, 3-4 …)
 Pan the 3D view	Panorera 3D-vyn
 Pan the page, the panel layout and the plans	Panorera sidan, skåplayouten och planerna
+Pane in new window	Panel i nytt fönster
 Pane menu	Panelmeny
 Panel wiring report	Rapport skåpinkoppling
 Panes	Paneler
@@ -2640,6 +2652,7 @@ Servers	Servrar
 Service space in front	Serviceutrymme framför
 Set base point	Ange baspunkt
 Set by hand	Sätt manuellt
+Set length	Angiven längd
 Set the cable lengths to the planned cut lengths	Ställ in kabellängderna på de planerade kaplängderna
 Set value	Ange värde
 Sets the aspects of the pages and adds the template's identifiers	Anger sidornas aspekter och lägger till mallens beteckningar
@@ -2722,6 +2735,7 @@ Shows the observer in the lighting view	Visar observatören i belysningsvyn
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
 Shows the page as a second page in a window of its own, to move to another monitor	Visar sidan som andra sida i ett eget fönster som kan flyttas till en annan skärm
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Visar sidan i ett eget fönster med menyfliksområdet, som kan flyttas till en annan skärm; ändringar hålls i takt med huvudfönstret
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Visar den panel som senast klickades (egenskaper, en navigator, ett verktyg, …) i ett eget fönster som kan flyttas till en annan skärm; att dra dess flik ut ur fönstret gör samma sak
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the room in the lighting view	Visar rummet i belysningsvyn
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Visar rummen på dagen vid tomtens tidpunkt, armaturerna släckta: belysningsstyrkan på deras arbetsplan under solen där den då står och himlen den timmen, med solfläckarna på golv och väggar
@@ -2864,14 +2878,17 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sväng skåpsdörren öppen eller stängd (dörrapparater och deras ledare följer med); vinkeln finns i högerklicksmenyn
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sväng ut svängramarna ur det öppna skåpet eller in igen: det som är monterat på en ram vrids med den, dess ledare fram till gångjärnet
 Switch off the check \"{}\"	Stäng av kontrollen \"{}\"
+Switch the option on	Slå på alternativet
 Switched off for this installation ({})	Avstängt för den här installationen ({})
 Switched off on this computer ({})	Avstängt på den här datorn ({})
+Switched-off option	Avstängt alternativ
+Switched-off options	Avstängda alternativ
 Switches	Strömbrytare
 Switches the options with a condition by the configurator options	Kopplar alternativen med villkor enligt konfiguratoralternativen
 Switches to this workspace with its panes at their default places	Växlar till den här arbetsytan med panelerna på sina standardplatser
 Switches, push buttons and room thermostats	Brytare, tryckknappar och rumstermostater
 Symbol editor	Symbolredigerare
-Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolbibliotek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)	Symbolbibliotek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)
 Symbol table import failed: {}	Symboltabellimporten misslyckades: {}
 Symbol to replace	Symbol som ersätts
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symboler och ledningar på den här sidan ritas men utvärderas inte (inga apparater, förbindelser eller rapporter).
@@ -2970,6 +2987,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Rummens dagsljus över tomtens väderår: den andel av användningstimmarna där det ensamt når den krävda belysningsstyrkan, de för mörka och för ljusa timmarna, soltimmarna och varje timme under året för det valda rummet
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagarna från vänster till höger, varje dags timmar nerifrån och upp, i färgerna för medelbelysningsstyrkan över arbetsplanet; linjerna markerar användningstimmarna
 The definition was changed meanwhile: Save replaces that version	Definitionen har ändrats under tiden: Spara ersätter den versionen
+The description and the values of the existing device stay; only missing ones are filled in.	Beskrivningen och värdena för den befintliga apparaten behålls; bara de som saknas fylls i.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier
@@ -3041,12 +3059,15 @@ The names of the pages follow	Sidornas namn följer med
 The new features of every version of OpenECraft, one page per version	De nya funktionerna i varje version av OpenECraft, en sida per version
 The new symbol cuts {} wires	Den nya symbolen bryter {} ledare
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Nästa klick eller inskrivna punkt blir baspunkt för denna sida: statusfältet visar koordinaterna i förhållande till den och inskrivna x y utgår från den; !x y anger en punkt på sidan
+The object belongs to option {}, which is switched off.	Objektet hör till alternativet {}, som är avstängt.
 The object has changed in the meantime	Objektet har ändrats under tiden
 The open project already has your version	Det öppna projektet har redan din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det öppna projektet har ändringar som ännu inte är sparade på projektservern. Du får frågan om de ska sparas först; endast sparade ändringar ingår i kopian.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det öppna projektet är en lokal återställningskopia av det här projektet. Dess ändringar finns inte på projektservern och ingår inte i kopian.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det öppna projektet är en lokal återställningskopia. Dess ändringar är inte sparade på projektservern; innan det delade projektet öppnas bestämmer du om de ska sparas lokalt eller förkastas.
 The open project keeps its own number of undo steps: {}	Det öppna projektet har ett eget antal ångra-steg: {}
+The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Den öppna symbolen innehåller objekt: importera ritningen som en ny symbol eller lägg till den i den öppna symbolen?
+The page belongs to a switched-off option – read only	Sidan hör till ett avstängt alternativ – skrivskyddad
 The page has changed	Sidan har ändrats
 The page keeps this grid size; the other pages use yours	Sidan behåller den här rutnätsstorleken; de andra sidorna använder din
 The page name gets the section number	Sidnamnet får avsnittsnumret
@@ -3123,6 +3144,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände
+The selected symbol as DXF drawing	Den valda symbolen som DXF-ritning
 The service answered with an error ({}): {}	Tjänsten svarade med ett fel ({}): {}
 The service answered with an error: {}	Tjänsten svarade med ett fel: {}
 The service cannot be reached: {}	Tjänsten kan inte nås: {}
@@ -3614,6 +3636,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} at {}, {}	{} kl. {}, {}
 {} attached to {}	{} ihopbyggd med {}
 {} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} hör till en projektmapp. Välj den mappen: webbläsaren ber om att få läsa dess filer, sparar en kopia av projektet i sitt eget filsystem och öppnar den där. Mappen på datorn förblir som den är.
+{} belongs to option {}, which is switched off.	{} hör till alternativet {}, som är avstängt.
 {} bundles, {} branch points	{} knippen, {} förgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} knippen, {} förgreningspunkter, {} buntband
 {} bus cables created	{} busskablar skapade

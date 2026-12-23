@@ -39,7 +39,11 @@ pub mod fit;
 pub mod floorplan;
 pub mod lightning;
 pub mod modules;
+pub mod network;
 pub mod order;
+pub mod constraints;
+pub mod pairs;
+pub mod poses;
 pub mod planes;
 pub mod plot;
 pub mod points;
@@ -54,7 +58,7 @@ pub mod thermal;
 pub mod weight;
 pub use assembly::{assembly, mounted, Assembly, Piece};
 pub use clipboard::{copy_items, paste_items, PanelClip};
-pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items};
+pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items, support};
 pub use checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
 pub use fastening::{fastening_material, Fastening};
@@ -62,6 +66,7 @@ pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, changed_with_placements, group_members, insert_macro, macro_from_items, placements, remove_macro, save_macro, update_placements, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
+pub use network::{Carried, Network, Networks};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
 pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
@@ -71,7 +76,7 @@ pub use rooms::{
     penetration_link, wall_links, WallLink, Via, MAX_WALL_THICKNESS, PENETRATION_SIZE, PENETRATION_TOP, is_outside, outside_building, through_wall,
 };
 pub use rooms::inner_footprint;
-pub use weight::{enclosure_weight, Weight};
+pub use weight::{enclosure_weight, pieces, Weight};
 pub use system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
 pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 
@@ -1211,6 +1216,11 @@ pub fn place_accessory(prj: &mut Project, enc: usize, part: &str, face: Face, at
 /// Devices whose centre lies on a horizontal rail are centred on it and mounted on
 /// top of it; otherwise they sit directly on the plate (or a wall of a room).
 pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
+    seat_or_free(e, item);
+    pairs::drop_broken(e, item);
+}
+
+fn seat_or_free(e: &Enclosure, item: &mut PanelItem) {
     item.seated_on_rail = false;
     if let Some(rail)=e.item(item.mounted_on).filter(|i|i.kind==ItemKind::Rail) {item.mounted_on=rail.mounted_on;}
     if rack::snap_into_rack(e, item) {
@@ -1230,9 +1240,9 @@ pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
             r.kind == ItemKind::Rail
                 && r.face == item.face
                 && if r.horizontal() {
-                    let c=item.rail_anchor_for(false);(r.x..=r.x+r.w).contains(&c.x) && distance(r)<=item.h/2.
+                    let c=item.rail_anchor_for(false);r.spans(c.x) && distance(r)<=item.h/2.
                 } else {
-                    let c=item.rail_anchor_for(true);(r.y..=r.y+r.h).contains(&c.y) && distance(r)<=item.w/2.
+                    let c=item.rail_anchor_for(true);r.spans(c.y) && distance(r)<=item.w/2.
                 }
         })
         .min_by(|a,b|distance(a).total_cmp(&distance(b)));
@@ -1433,6 +1443,17 @@ pub struct Route {
     pub via_ducts: bool,
     /// Stretches of the ducts the wire runs through.
     pub runs: Vec<DuctRun>,
+    /// The path in space, with the height above the plate, of a wire that leaves the ducts
+    /// along a routing path; otherwise empty: it keeps one height.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub space: Vec<V3>,
+}
+
+impl Route {
+    /// The path with its heights above the plate, `height` where it keeps one.
+    pub fn in_space(&self, height: f32) -> Vec<V3> {
+        if self.space.is_empty() { self.points.iter().map(|q| [q.x, q.y, height]).collect() } else { self.space.clone() }
+    }
 }
 
 /// Stretch of a duct a wire runs through: from / to along the duct's axis (x of
@@ -1560,7 +1581,7 @@ fn direct_route(e: &Enclosure, from: WireEnd, to: WireEnd) -> Route {
     points.extend([b1, b]);
     points.dedup_by(|q, r| q.same(*r));
     let plate_length = points.windows(2).map(|s| manhattan(s[0], s[1])).sum();
-    Route { points, plate_length, via_ducts: false, runs: Vec::new() }
+    Route { points, plate_length, via_ducts: false, runs: Vec::new(), space: Vec::new() }
 }
 
 /// Routes a wire from `a` to `b` through the cable duct network (shortest path).
@@ -1584,165 +1605,10 @@ pub fn route_door(e: &Enclosure, from: P, to: P) -> Route {
 
 /// Like [`route_ends`], but the way along a duct counts `cost(duct id, from, to)`
 /// times its length (`from <= to` along the duct's axis), so that the shortest path
-/// avoids expensive stretches. The route's length stays the real length.
+/// avoids expensive stretches. The route's length stays the real length. Routing paths
+/// are left out: they are taken with [`Network::route`] for what is [`Carried`].
 pub fn route_weighted(e: &Enclosure, from: WireEnd, to: WireEnd, cost: &dyn Fn(u64, f32, f32) -> f32) -> Route {
-    let (a, b) = (from.pos, to.pos);
-    let direct = || direct_route(e, from, to);
-    let ducts: Vec<&PanelItem> = e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).collect();
-    if ducts.is_empty() {
-        return direct();
-    }
-    // Nodes: per duct, the points on its centre line that matter.
-    let mut nodes: Vec<P> = vec![a, b];
-    let mut on_duct: Vec<Vec<usize>> = vec![Vec::new(); ducts.len()];
-    let mut edges: Vec<(usize, usize, f32)> = Vec::new();
-    let add_node = |nodes: &mut Vec<P>, q: P| {
-        nodes.push(q);
-        nodes.len() - 1
-    };
-    for (di, d) in ducts.iter().enumerate() {
-        let (s, t) = d.center_line();
-        let ns = add_node(&mut nodes, s);
-        let nt = add_node(&mut nodes, t);
-        on_duct[di].extend([ns, nt]);
-    }
-    // Junctions between ducts (crossing, T or touching at the ends).
-    for i in 0..ducts.len() {
-        for j in i + 1..ducts.len() {
-            let (ra, rb) = (ducts[i].rect().expand(1.0), ducts[j].rect().expand(1.0));
-            let overlap = ra.min.x <= rb.max.x && rb.min.x <= ra.max.x && ra.min.y <= rb.max.y && rb.min.y <= ra.max.y;
-            if !overlap {
-                continue;
-            }
-            let (ai, aj) = (ducts[i].center_line(), ducts[j].center_line());
-            // Closest pair of points between the two centre lines (good enough for
-            // axis parallel ducts).
-            let candidates = [aj.0, aj.1, closest_on_segment(ai.0, aj.0, aj.1), closest_on_segment(ai.1, aj.0, aj.1)];
-            let mut best: Option<(P, P, f32)> = None;
-            for c in candidates {
-                let on_i = closest_on_segment(c, ai.0, ai.1);
-                let on_j = closest_on_segment(on_i, aj.0, aj.1);
-                let dist = manhattan(on_i, on_j);
-                if best.map(|bst| dist < bst.2).unwrap_or(true) {
-                    best = Some((on_i, on_j, dist));
-                }
-            }
-            if let Some((pi, pj, dist)) = best {
-                let ni = add_node(&mut nodes, pi);
-                let nj = add_node(&mut nodes, pj);
-                on_duct[i].push(ni);
-                on_duct[j].push(nj);
-                edges.push((ni, nj, dist));
-            }
-        }
-    }
-    // Entries: a wire leaves its device into the nearest duct in its direction (not
-    // across the plate to some farther duct).
-    for (end, w) in [(0usize, from), (1usize, to)] {
-        let q = w.pos;
-        let all: Vec<(usize, P, f32)> = ducts
-            .iter()
-            .enumerate()
-            .map(|(di, d)| {
-                let (s, t) = d.center_line();
-                let c = closest_on_segment(q, s, t);
-                (di, c, manhattan(q, c))
-            })
-            .collect();
-        let ahead: Vec<(usize, P, f32)> = all.iter().copied().filter(|e| w.ahead(e.1)).collect();
-        let entries = if ahead.is_empty() { all } else { ahead };
-        let nearest = entries.iter().map(|e| e.2).fold(f32::INFINITY, f32::min);
-        for (di, c, dist) in entries.into_iter().filter(|e| e.2 <= nearest + 1.0) {
-            let n = add_node(&mut nodes, c);
-            on_duct[di].push(n);
-            edges.push((end, n, dist));
-        }
-    }
-    // Along each duct: connect consecutive nodes.
-    let mut along: HashMap<(usize, usize), usize> = HashMap::new();
-    for (di, d) in ducts.iter().enumerate() {
-        let horizontal = d.horizontal();
-        let list = &mut on_duct[di];
-        list.sort_by(|&x, &y| {
-            let (px, py) = (nodes[x], nodes[y]);
-            if horizontal { px.x.total_cmp(&py.x) } else { px.y.total_cmp(&py.y) }
-        });
-        for w in list.windows(2) {
-            edges.push((w[0], w[1], nodes[w[0]].dist(nodes[w[1]])));
-            along.insert((w[0].min(w[1]), w[0].max(w[1])), di);
-        }
-    }
-    // Dijkstra (small graphs, simple O(n²)) on the weighted lengths; `real` keeps the
-    // real length of the path.
-    let axis = |di: usize, q: P| if ducts[di].horizontal() { q.x } else { q.y };
-    let n = nodes.len();
-    let mut adj: Vec<Vec<(usize, f32, f32)>> = vec![Vec::new(); n];
-    for &(x, y, len) in &edges {
-        let weight = match along.get(&(x.min(y), x.max(y))) {
-            Some(&di) => {
-                let (s, t) = (axis(di, nodes[x]), axis(di, nodes[y]));
-                len * cost(ducts[di].id, s.min(t), s.max(t)).max(1.0)
-            }
-            None => len,
-        };
-        adj[x].push((y, weight, len));
-        adj[y].push((x, weight, len));
-    }
-    let mut dist = vec![f32::INFINITY; n];
-    let mut real = vec![0.0f32; n];
-    let mut prev = vec![usize::MAX; n];
-    let mut done = vec![false; n];
-    dist[0] = 0.0;
-    for _ in 0..n {
-        let Some(u) = (0..n).filter(|&i| !done[i] && dist[i].is_finite()).min_by(|&x, &y| dist[x].total_cmp(&dist[y])) else {
-            break;
-        };
-        if u == 1 {
-            break;
-        }
-        done[u] = true;
-        for &(v, w, len) in &adj[u] {
-            if dist[u] + w < dist[v] {
-                dist[v] = dist[u] + w;
-                real[v] = real[u] + len;
-                prev[v] = u;
-            }
-        }
-    }
-    if !dist[1].is_finite() {
-        return direct();
-    }
-    let mut path = vec![1];
-    while *path.last().unwrap() != 0 {
-        path.push(prev[*path.last().unwrap()]);
-    }
-    path.reverse();
-    let mut runs: Vec<DuctRun> = Vec::new();
-    for w in path.windows(2) {
-        let Some(&di) = along.get(&(w[0].min(w[1]), w[0].max(w[1]))) else { continue };
-        let (s, t) = (axis(di, nodes[w[0]]), axis(di, nodes[w[1]]));
-        let run = DuctRun { duct: ducts[di].id, from: s.min(t), to: s.max(t) };
-        match runs.last_mut() {
-            Some(last) if last.duct == run.duct && (last.to - run.from).abs() < 0.01 => last.to = run.to,
-            Some(last) if last.duct == run.duct && (run.to - last.from).abs() < 0.01 => last.from = run.from,
-            _ => runs.push(run),
-        }
-    }
-    let mut points: Vec<P> = Vec::new();
-    for idx in path {
-        let q = nodes[idx];
-        if let Some(&last) = points.last() {
-            // Orthogonal legs for the way into / out of the duct.
-            let last: P = last;
-            if last.x != q.x && last.y != q.y {
-                points.push(p(q.x, last.y));
-            }
-        }
-        if points.last().map(|l: &P| !l.same(q)).unwrap_or(true) {
-            points.push(q);
-        }
-    }
-    Route { points, plate_length: real[1], via_ducts: true, runs }
+    Network::new(e).route(from, to, None, cost)
 }
 
 /// A routed wire of the virtual wiring.
@@ -1953,6 +1819,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
     let (mut routed_at, mut open_at) = (Vec::new(), Vec::new());
     let mut points: HashMap<u64, Vec<PlacedPoint>> = HashMap::new();
     let pos = positions(&prj.layout);
+    let networks = Networks::new(&prj.layout);
     // The links of one device made already (a schematic may run through one twice).
     let mut linked: HashSet<(String, String)> = HashSet::new();
     // Terminals joined by a jumper or the mounting rail take no wire.
@@ -2008,15 +1875,15 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
                 let on_door = route_door(e, p(a[0], a[1]), p(b[0], b[1]));
                 let bundle = door_bundle(e, on_door.via_ducts);
                 let length = (a[2] - bundle).abs() + on_door.plate_length + (b[2] - bundle).abs();
-                (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new() }, length, (Some(on_door), None), Vec::new())
+                (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new() }, length, (Some(on_door), None), Vec::new())
             }
             _ if ea == eb => {
-                let r = route_ends(e, pa, pb);
+                let r = networks.of(ea).route(pa, pb, Some(Carried::laid(prj, &c.cable, &c.net)), &|_, _, _| 1.0);
                 let length = r.plate_length + la + lb;
                 (r, length, (ra, rb), Vec::new())
             }
             // Into another enclosure of the line-up through the cable passages.
-            _ => match route_across(&prj.layout, &pos, (ea, pa), (eb, pb)) {
+            _ => match lineup::route_through(&networks, &pos, (ea, pa), (eb, pb), Some(Carried::laid(prj, &c.cable, &c.net))) {
                 Ok((r, legs)) => {
                     let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
                     (r, plate + la + lb, (ra, rb), legs)
@@ -2078,6 +1945,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
     let mut order: Vec<usize> = (0..routed.len()).collect();
     order.sort_by(|&a, &b| areas[b].total_cmp(&areas[a]));
     let mut loads = DuctLoads::new(prj);
+    let networks = Networks::new(&prj.layout);
     // Wires into other enclosures keep their routes and load the ducts first.
     for (w, area) in routed.iter().zip(&areas).filter(|(w, _)| !w.legs.is_empty()) {
         for (_, r) in w.stretches() {
@@ -2086,10 +1954,10 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
     }
     order.retain(|&i| !routed[i].on_door() && routed[i].legs.is_empty());
     for i in order {
-        let e = &prj.layout.enclosures[routed[i].enclosure];
         let (from, to) = ends[i];
         let area = areas[i];
-        let r = route_weighted(e, from, to, &|duct, s, t| loads.cost(duct, s, t, area));
+        let carried = Carried::laid(prj, &routed[i].cable, &routed[i].net);
+        let r = networks.of(routed[i].enclosure).route(from, to, Some(carried), &|duct, s, t| loads.cost(duct, s, t, area));
         loads.add(&r, area);
         let w = &mut routed[i];
         w.length += r.plate_length - w.route.plate_length;

@@ -163,6 +163,20 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
     }
 }
 
+/// Devices that are moved on their own snap onto rails.
+fn snap_moved(e: &mut Enclosure, moved: &[u64]) {
+    if e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id)) {
+        return;
+    }
+    for id in moved {
+        if let Some(idx) = e.items.iter().position(|i| i.id == *id) {
+            let mut it = e.items[idx].clone();
+            if moved.len() == 1 { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
+            e.items[idx] = it;
+        }
+    }
+}
+
 fn selected_profile<'a>(e: &'a Enclosure, selection: &BTreeSet<u64>, face: Face) -> Option<&'a PanelItem> {
     let mut profiles = selection.iter().filter_map(|id| {
         e.item(*id).filter(|i| i.face == face && matches!(i.kind, ItemKind::Rail | ItemKind::Duct))
@@ -2329,6 +2343,10 @@ impl PanelUi {
                 a.apply(&mut it, (face_w, face_h));
             } else if !it.anchor.is_free() && (it.x, it.y, it.w, it.h) != (before_item.x, before_item.y, before_item.w, before_item.h) {
                 it.anchor = it.anchor.capture(&it, e.face_size(it.face));
+            }
+            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h);
+            if place(&it) != place(&before_item) {
+                panel::pairs::drop_broken(e, &mut it);
             }
             let group = it.group;
             if self.selection.is_empty() {
@@ -4508,7 +4526,9 @@ impl PanelUi {
         if gesture.touch {
             if let Some(drag) = self.drag.take() {
                 let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &moved);
+                let e = &mut prj.write().layout.enclosures[ei];
+                panel::capture_anchors(e, &moved);
+                panel::pairs::release_moved(e, &moved);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -4758,6 +4778,13 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         painter.rect_filled(rect, 0.0, pal.canvas);
         let origin = rect.min + self.offset;
+        // The face with what stands over its edges; mirrored it takes the same room.
+        let sheet = e.items.iter().filter(|i| i.face == self.face).fold(Rect::from_min_size(Pos2::ZERO, vec2(ew, eh)), |r, i| {
+            let (a, b) = (egui::pos2(i.x + fm.x, i.y + fm.y), egui::pos2(i.x + i.w + fm.x, i.y + i.h + fm.y));
+            r.union(Rect::from_two_pos(a, b))
+        });
+        let sheet = mirror.map_or(sheet, |m| Rect::from_min_max(egui::pos2(m - sheet.max.x, sheet.min.y), egui::pos2(m - sheet.min.x, sheet.max.y)));
+        pal.lay_sheet(&painter, Rect::from_min_max(origin + sheet.min.to_vec2() * self.zoom, origin + sheet.max.to_vec2() * self.zoom).expand(16.0));
         let problems = panel::problems_of(&self.findings(prj, an, ei));
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror, textures: None, links: Vec::new() };
         render::draw_enclosure(&mut d, e, self.face, self.door_inside, p(0.0, 0.0), 1.0, &self.selection, &problems, prj);
@@ -4782,7 +4809,7 @@ impl PanelUi {
             let label = tr_fmt!("{} °C (max.)", format!("{:.0}", map.max));
             painter.text(hot + vec2(9.0, 0.0), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(12.0), heat_color(1.0));
             let range = tr_fmt!("Air temperature {} … {} °C", format!("{:.0}", map.min), format!("{:.0}", map.max));
-            painter.text(rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, range, egui::FontId::proportional(12.0), pal.line);
+            crate::editor::canvas_note(&painter, rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, &range, Palette::on_ui(ui.visuals().dark_mode).text);
         }
         // Cable ducts coloured by their fill level.
         if self.show_fill {
@@ -4875,7 +4902,7 @@ impl PanelUi {
         // Connection points of the selected device.
         if let [id] = self.selection.iter().copied().collect::<Vec<_>>()[..] {
             if let Some(it) = e.item(id).filter(|it| it.kind == ItemKind::Device && it.face == self.face) {
-                let ink = ui.visuals().text_color();
+                let ink = pal.text;
                 for pt in panel::device_points(prj, it) {
                     let c = to_screen(p(pt.pos[0], pt.pos[1]));
                     let dir = match pt.exit {
@@ -5138,19 +5165,7 @@ impl PanelUi {
                             it.y = y0 + dy;
                         }
                     }
-                    // Devices that are moved on their own snap onto rails.
-                    let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                    let moving_rails = e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id));
-                    if !moving_rails {
-                        let single = moved.len() == 1;
-                        for id in moved {
-                            if let Some(idx) = e.items.iter().position(|i| i.id == id) {
-                                let mut it = e.items[idx].clone();
-                                if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
-                                e.items[idx] = it;
-                            }
-                        }
-                    }
+                    snap_moved(e, &drag.originals.iter().map(|o| o.0).collect::<Vec<u64>>());
                     self.status = format!("ΔX {dx:.0}  ΔY {dy:.0} mm");
                 }
             }
@@ -5174,7 +5189,9 @@ impl PanelUi {
                     .as_ref()
                     .map(|r| vec![r.id])
                     .unwrap_or_else(|| drag.originals.iter().map(|o| o.0).collect());
-                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &changed);
+                let e = &mut prj.write().layout.enclosures[ei];
+                panel::capture_anchors(e, &changed);
+                panel::pairs::release_moved(e, &changed);
             }
         }
 

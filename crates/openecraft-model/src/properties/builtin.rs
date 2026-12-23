@@ -62,6 +62,8 @@ const AC_DC: &[&str] = &["AC", "DC", "AC/DC"];
 const IP: &[&str] = &["IP00", "IP20", "IP40", "IP44", "IP54", "IP55", "IP65", "IP66", "IP67", "IP68", "IP69K"];
 const POLLUTION: &[&str] = &["1", "2", "3", "4"];
 const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
+/// Sides of the lead; beside a horizontal one left is above it and right below it.
+const PIN_LABEL_SIDES: &[&str] = &["Left", "Right"];
 const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
 
 pub(super) const ROWS: &[Row] = &[
@@ -199,7 +201,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.breaking_capacity", tr_const!("Rated short-circuit breaking capacity"), Device, Electrical, Real, "kA"),
     r("device.conditional_current", tr_const!("Rated conditional short-circuit current"), Device, Electrical, Real, "kA"),
     r("device.utilization", tr_const!("Utilization category"), Device, Electrical, Choice, "").of(&["AC-1", "AC-3", "AC-4", "AC-15", "DC-1", "DC-3", "DC-13"]),
-    r("device.power_loss", tr_const!("Power loss"), Device, Electrical, Real, "W"),
+    r("device.power_loss", tr_const!("Power loss"), Device, Electrical, Real, "W").or("device.parts_power_loss"),
     r("device.inrush_current", tr_const!("Inrush current"), Device, Electrical, Real, "A"),
     r("device.leakage_current", tr_const!("Leakage current"), Device, Electrical, Real, "mA"),
     r("device.overvoltage_category", tr_const!("Overvoltage category"), Device, Electrical, Choice, "").of(&["I", "II", "III", "IV"]),
@@ -614,4 +616,12 @@ pub(super) const ROWS: &[Row] = &[
     r("project.max_planning_level", tr_const!("Highest level of detail of a planning object"), Project, General, Integer, "").setting(),
     r("project.units", tr_const!("Units of measurement"), Project, Documentation, Choice, "").of(&["mm", "in"]),
     r("page.cover_layout", tr_const!("Cover sheet layout"), Page, General, Choice, "").of(&["built_in", "own"]),
+    r("device.parts_power_loss", tr_const!("Power loss of the parts"), Device, Electrical, Real, "W").ro(),
+    // Where the connection point designations placed automatically stand (#1544).
+    r("project.pin_label_side", tr_const!("Side of the connection point designations"), Project, General, Choice, "").of(PIN_LABEL_SIDES).setting(),
+    r("project.pin_label_offset_x", tr_const!("Rightward shift of the connection point designations"), Project, General, Real, "mm").setting(),
+    r("project.pin_label_offset_y", tr_const!("Downward shift of the connection point designations"), Project, General, Real, "mm").setting(),
+    r("page.pin_label_side", tr_const!("Side of the connection point designations"), Page, General, Choice, "").of(PIN_LABEL_SIDES),
+    r("page.pin_label_offset_x", tr_const!("Rightward shift of the connection point designations"), Page, General, Real, "mm"),
+    r("page.pin_label_offset_y", tr_const!("Downward shift of the connection point designations"), Page, General, Real, "mm"),
 ];

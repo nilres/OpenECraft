@@ -392,6 +392,25 @@ fn a_new_item_with_the_id_derived_from_its_key_keeps_it_through_the_fix_up_of_th
 }
 
 #[test]
+fn older_names_the_incoming_items_whose_hash_is_an_earlier_revision_of_the_projects() {
+    let (p, prj) = pair("by-name");
+    let dir = p.original.parent().unwrap().to_path_buf();
+    // No history yet: nothing is older.
+    assert!(older(&*p.fs, &dir, &prj, &named(&prj, "X 0")).unwrap().is_empty());
+    let mut w = writer(&p.rec, || 1_000);
+    let (x1, x2) = (named(&prj, "X 1"), named(&prj, "X 2"));
+    commit(&p.fs, &p.original, &prj, &x1, &mut w);
+    commit(&p.fs, &p.original, &x1, &x2, &mut w);
+    let symbol = ("symbol".to_string(), "user:x".to_string());
+    // An earlier revision, the first one included, is older; the current one and an unknown one are not.
+    assert_eq!(older(&*p.fs, &dir, &x2, &x1).unwrap(), BTreeSet::from([symbol.clone()]));
+    assert_eq!(older(&*p.fs, &dir, &x2, &prj).unwrap(), BTreeSet::from([symbol]));
+    assert!(older(&*p.fs, &dir, &x2, &x2).unwrap().is_empty());
+    assert!(older(&*p.fs, &dir, &x2, &named(&prj, "X 3")).unwrap().is_empty());
+    drop(p.memory);
+}
+
+#[test]
 fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_sync() {
     use crate::model::checks::CheckScheme;
     let memory = MemoryFs::shared();
@@ -555,4 +574,22 @@ fn following_a_master_takes_only_the_items_newer_in_it() {
     let p = plan(&ours, &theirs(&["n", "p", "o", "m"]));
     let followed: Vec<(&str, Case, bool)> = p.rows.iter().map(|r| (r.key.as_str(), r.case, r.followed())).collect();
     assert_eq!(followed, vec![("n", Case::SourceNewer, true), ("p", Case::Pinned, false), ("o", Case::OlderInSource, false), ("m", Case::New, false)]);
+}
+
+#[test]
+fn a_dictionary_that_names_a_placeholder_its_line_lacks_is_not_taken() {
+    let (p, prj) = pair("placeholders");
+    let with = |line: &str, t: &str| {
+        let mut next = prj.clone();
+        next.languages.dictionary.insert(line.into(), BTreeMap::from([("de".to_string(), t.to_string())]));
+        next
+    };
+    let c_dir = p.copy.parent().unwrap();
+    let mut w = writer(&p.rec, || 1_000);
+    commit(&p.fs, &p.copy, &prj, &with("Motor %0", "Motor %1"), &mut w);
+    let e = sync(&*p.fs, &prj, p.original.parent(), c_dir, false, &[]).unwrap_err();
+    assert!(e.contains("%1"), "{e}");
+    commit(&p.fs, &p.copy, &with("Motor %0", "Motor %1"), &with("Motor %0", "Antrieb %0"), &mut w);
+    let (_, taken) = sync_and_save(&p.fs, &p.original, &prj, c_dir, &[], &mut w);
+    assert_eq!(taken.languages.lookup("Motor 3", "de").as_deref(), Some("Antrieb 3"));
 }

@@ -326,7 +326,9 @@ cables before them already fill; the selected device shows its connection points
 ## Climate
 
 IEC/TR 60890, in the enclosure properties: power loss of the placed devices from the
-tech data of their parts (`Power loss: 7.5 W`) plus an additional loss, effective
+mounting or tech data of their parts (`Power loss: 7.5 W`), or the *Power loss* set in the
+properties of the single device (e.g. a power supply at half load), every terminal of a strip once, in the
+enclosure it is placed in, plus an additional loss, effective
 surface by installation type (single, in a suite, free-standing, wall mounted, roof
 covered), material (heat transfer coefficient), ambient and allowed inside temperatures
 → inside temperature, filter fan air flow (corrected for the altitude of the site),
@@ -1254,6 +1256,15 @@ pigtail) and their checks; routes can be frozen for production and stay as they 
 until they become invalid.
 A routing path or reservation selected in its list shows grips in the front view of the
 mounting plate: the corners of a path, the corners and edge middles of a reservation.
+
+A routing path joins the cable ducts of the mounting plate that it lies in or comes within
+5 mm of (in height too), and other paths it meets. Ducts and paths then form one network:
+the wires and hoses that run in ducts take a path from one duct to the next, where its kind
+and classes allow them, and wire lengths and duct fill follow every change. They still leave
+their devices into a duct, not into a path. A path can be *closed*: nothing is routed along
+it, cables in 3D included. A *set length* counts for the wires and hoses instead of the
+length drawn; cables routed in 3D keep the length drawn. The command `edit_routing_path`
+changes a path.
 
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet

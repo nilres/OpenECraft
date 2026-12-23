@@ -35,8 +35,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// version 13 would read without their projects and checkpoints; 15 those of the import schemes and
 /// export profiles (folder layout 20), which version 14 would read without them; 16 the numbering schemes of the
 /// revision index (folder layout 22), which version 15 would read without them; 17 the segment definitions
-/// (folder layout 24), which version 16 would read without them.
-pub const ARCHIVE_VERSION: u32 = 17;
+/// (folder layout 24), which version 16 would read without them; 18 the stored scripts
+/// (folder layout 25), which version 17 would read without them.
+pub const ARCHIVE_VERSION: u32 = 18;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -60,6 +61,8 @@ pub struct ArchiveOptions {
     pub pdf: Option<PdfWriter>,
     /// Leaves out the checkpoints, the projects the releases keep and the wiring marks.
     pub compact: bool,
+    /// Leaves out the `history/` of a project folder (who changed what and when).
+    pub no_history: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -273,6 +276,15 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
         let names = prj.names().len();
         if names > 0 {
             steps.push(tr_fmt!("{} device, cable and harness names saved as rows", names));
+        }
+    }
+    if from < FORMAT {
+        // 2026.12.22 writes the device or cable a holder names by its id (roadmap 2.2b PR 5c).
+        let mut bound = prj.complete().into_owned();
+        bound.bind_devices();
+        let held = bound.bound_ids().into_iter().filter(|id| *id != 0).count();
+        if held > 0 {
+            steps.push(tr_fmt!("{} device and cable references saved as ids", held));
         }
     }
     Ok((prj, Conversion { from, steps }))

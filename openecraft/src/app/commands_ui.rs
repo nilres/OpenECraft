@@ -112,6 +112,7 @@ impl App {
             Cmd::DeleteCompletely => has_sel && !self.view_only(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
+            Cmd::PaneInWindow => self.own_windows && !self.closed && self.pane_for_window().is_some(),
             Cmd::PageInWindow => {
                 self.own_windows
                     && match self.shell.windows.main_window() {
@@ -243,6 +244,7 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes,
+            Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
@@ -367,9 +369,10 @@ impl App {
         use openecraft_core::symbols::Func;
         let prj = &self.session.prj;
         let function = prj.function_id(req.function).ok()?;
-        let overview = |sym: &str| prj.symbol(sym).is_some_and(|d| d.func == Func::Overview);
         let (_, s) = openecraft_core::properties::find_symbol(prj, function)?;
-        if !overview(&s.sym) || overview(&req.symbol) || prj.pages[req.page].kind == PageKind::Overview {
+        let drawn = prj.symbol(&s.sym).is_some_and(|def| s.func(&def) == Func::Overview);
+        let placed = prj.symbol(&req.symbol).is_some_and(|symbol| symbol.func == Func::Overview);
+        if !drawn || placed || prj.pages[req.page].kind == PageKind::Overview {
             return None;
         }
         (0..prj.pages.len()).filter(|i| prj.pages[*i].symbols.iter().any(|s| s.id == function || s.function == function)).find_map(|i| self.page_holder(i))
@@ -875,6 +878,7 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes = !self.editor.show_macro_boxes,
+            Cmd::SwitchedOffOptions => self.shell.hide_switched_off = !self.shell.hide_switched_off,
             Cmd::WireColours => {
                 let args = json!({ "enabled": !self.session.prj.wire_colors });
                 if let Err(e) = command_step(&mut self.session, &self.plugins, "set_wire_colors", args) {
@@ -904,6 +908,11 @@ impl App {
                 }
                 self.panel_ui.view = crate::panel_ui::View::ThreeD;
                 self.open_in_window(Pane::LayoutView);
+            }
+            Cmd::PaneInWindow => {
+                if let Some(p) = self.pane_for_window() {
+                    self.open_in_window(p);
+                }
             }
             Cmd::PageInWindow => self.open_in_window(Pane::Page),
             Cmd::OpenInNewWindow => self.project_in_new_window(ctx, true),
@@ -1707,7 +1716,7 @@ impl App {
     /// The pane whose tabs the tab keys switch, and the window it is in (`MAIN_WINDOW`
     /// for the main one): the pane in use, else (none in use, or it closed) the document
     /// worked in. A floating pane or one hidden to an edge has no tabs.
-    fn tab_group_pane(&self) -> Option<(Pane, u32)> {
+    pub(super) fn tab_group_pane(&self) -> Option<(Pane, u32)> {
         let place = |p: Pane| match self.shell.windows.find(p) {
             Some(id) => Some((p, id)),
             None => crate::dock::find(&self.dock, p).map(|_| (p, crate::pane_windows::MAIN_WINDOW)),
@@ -1720,7 +1729,7 @@ impl App {
     }
 
     /// The tree of the main window or of a window of panes.
-    fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
+    pub(super) fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
         if window == crate::pane_windows::MAIN_WINDOW {
             Some(&self.dock)
         } else {

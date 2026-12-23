@@ -37,6 +37,10 @@ pub struct History {
     /// Recorded with the next steps in the log; the front end sets them.
     pub client: ClientId,
     pub origin: Origin,
+    /// Set while the commands an event handler answered, or those of a stored script, run.
+    pub cause: Option<crate::engine::Cause>,
+    /// Set while steps are made that no event handler here answers (`Txn::told_only`).
+    pub told_only: bool,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
@@ -49,6 +53,8 @@ pub struct History {
     /// The engine holds one step beyond the limit, the oldest, which undo does not reach:
     /// kept after a new step so that [`History::join_last`] still finds the step before it.
     spare: bool,
+    /// Steps kept beyond that while a stored script runs, maybe as a step of a batch ([`History::nest`]).
+    nested: usize,
 }
 
 impl History {
@@ -64,11 +70,14 @@ impl History {
             seen: 0,
             client: ClientId::default(),
             origin: Origin::default(),
+            cause: None,
+            told_only: false,
             time_ms: 0,
             known: false,
             limit: MAX_STEPS,
             limit_of: None,
             spare: false,
+            nested: 0,
         }
     }
 
@@ -110,10 +119,17 @@ impl History {
         self.cap_to(steps, 1);
     }
 
+    /// A batch in a batch starts or ends: the steps of the inner one must not push the step the outer one has made out of
+    /// a short history, or the two could not be joined or taken back.
+    pub fn nest(&mut self, on: bool) {
+        self.nested = usize::from(on);
+        self.cap();
+    }
+
     fn cap_to(&mut self, steps: usize, spare: usize) {
         self.limit = steps.max(1);
-        self.engine.set_limit(self.limit + 1);
-        self.engine.trim(self.client, self.limit + spare);
+        self.engine.set_limit(self.limit + 1 + self.nested);
+        self.engine.trim(self.client, self.limit + spare + self.nested);
         let kept = self.engine.undo_steps(self.client);
         self.spare = kept > self.limit;
         // The ids go with the steps, the spare one included: a join takes one of each.
@@ -141,7 +157,7 @@ impl History {
     pub fn try_track_ops(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> Result<bool, crate::engine::EngineError> {
         let known = std::mem::take(&mut self.known);
         let pages = known.then(|| ChangeSet::of_ops_in(&ops, prj).only_pages()).flatten();
-        let txn = Txn::new(self.client, self.origin, command, self.time_ms, ops);
+        let txn = Txn { cause: self.cause.clone(), told_only: self.told_only, ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
         Ok(self.stepped(done))
     }

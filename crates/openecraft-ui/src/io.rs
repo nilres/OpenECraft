@@ -24,8 +24,11 @@ pub fn threads() -> bool {
 /// Sends a request and waits for the answer (renewing a sign-in in the background).
 /// The browser cannot wait: there it fails.
 pub fn fetch_blocking(request: &openecraft_client::ehttp::Request) -> openecraft_client::ehttp::Result<openecraft_client::ehttp::Response> {
+    if let Some(why) = openecraft_client::encryption::refused(&request.url) {
+        return Err(why);
+    }
     #[cfg(not(target_arch = "wasm32"))]
-    return openecraft_client::ehttp::fetch_blocking(request);
+    return openecraft_client::encryption::checked(openecraft_client::ehttp::fetch_blocking(request));
     #[cfg(target_arch = "wasm32")]
     {
         let _ = request;
@@ -528,7 +531,7 @@ pub fn mime_type(ext: &str) -> &'static str {
         "igs" | "iges" => "model/iges",
         "x_t" => "model/vnd.parasolid.transmit.text",
         "x_b" => "model/vnd.parasolid.transmit.binary",
-        "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "odt" | "ods" | "png" | "jpg" | "jpeg" | "zip" | "jt" | "ifc" | "oecz" | "sc" => "application/octet-stream",
+        "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "odt" | "ods" | "png" | "jpg" | "jpeg" | "bmp" | "gif" | "tiff" | "zip" | "jt" | "ifc" | "oecz" | "sc" => "application/octet-stream",
         _ => "application/json",
     }
 }

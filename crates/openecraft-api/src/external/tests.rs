@@ -819,7 +819,7 @@ fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
 
 /// An event of the steps `seqs`.
 fn stepped(revision: u64, seqs: &[u64]) -> crate::ProjectEvent {
-    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into() }).collect();
+    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause: None, made_here: true }).collect();
     crate::ProjectEvent { revision, pages: vec![revision], steps, ..Default::default() }
 }
 
@@ -1160,9 +1160,10 @@ fn drawn_with_snapshots(source: Option<Arc<dyn openecraft_core::model::page_grap
     let mut page = prj.pages.last().unwrap().clone();
     page.id = prj.new_id();
     page.name = "Parked".into();
-    prj.model_options.options.push(ModelOption { name: "Off".into(), active: false, parked: vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    prj.model_options.options.push(ModelOption { name: "Off".into(), active: false, members: [page.id].into(), ..Default::default() });
+    prj.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }]);
     if let Some(source) = &source {
-        for pg in prj.pages.iter_mut().chain(parked_pages(&mut prj.model_options)) {
+        for pg in prj.whole_pages_mut() {
             let summary = pg.graphics().summary();
             pg.put_on_disk(source.clone(), "hash".into(), summary);
         }
@@ -1172,17 +1173,9 @@ fn drawn_with_snapshots(source: Option<Arc<dyn openecraft_core::model::page_grap
     prj
 }
 
-fn parked_pages(options: &mut openecraft_core::model::options::ModelOptions) -> impl Iterator<Item = &mut openecraft_core::model::Page> {
-    options.options.iter_mut().flat_map(|o| o.parked.iter_mut()).filter_map(|p| match &mut p.item {
-        openecraft_core::model::options::Item::Page(pg) => Some(&mut **pg),
-        _ => None,
-    })
-}
-
 /// The shapes of every page of the project: its pages, the parked ones, those of its revisions and their projects.
 fn all_shapes(prj: &Project) -> Vec<usize> {
-    let mut prj = prj.clone();
-    let mut n: Vec<usize> = prj.pages.iter_mut().chain(parked_pages(&mut prj.model_options)).map(|pg| pg.graphics().shapes().len()).collect();
+    let mut n: Vec<usize> = prj.whole_pages().map(|pg| pg.graphics().shapes().len()).collect();
     n.extend(prj.revisions.iter().flat_map(|r| r.pages.0.iter()).map(|pg| pg.graphics().shapes().len()));
     n.extend(prj.revisions.iter().flat_map(|r| r.project.0.pages.iter()).map(|pg| pg.graphics().shapes().len()));
     n
@@ -1202,6 +1195,7 @@ fn the_engineering_form_loads_no_drawing_of_revisions_or_parked_pages() {
     assert_eq!(edited.pages[1].description, "Second");
     let mut expected = prj.clone();
     expected.pages[1].description = "Second".into();
+    expected.format = expected.file_format();
     assert!(edited == expected, "the drawings on disk stay there");
     let sent = &log.lock().unwrap()[1]["project"];
     let revisions = sent["revisions"].as_array().unwrap();
@@ -1620,5 +1614,30 @@ fn translators_are_read_from_describe_and_answered_by_translate() {
     let c = p.command("machine_translate").unwrap().clone();
     let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
     assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
-    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(missing[0].to_uppercase().as_str()));
+    assert_eq!(prj.languages.lookup(&missing[0], "de").as_deref(), Some(missing[0].to_uppercase().as_str()));
+}
+
+#[test]
+fn the_commands_an_external_plugin_answers_run_only_when_it_says_that_it_edits() {
+    let plugin = |entry: Value, answer: Value| {
+        let info = Info { id: "editing".into(), name: Text::Owned("Editing".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "events": [entry] })),
+            _ => Ok(answer.clone()),
+        }))
+    };
+    let steps = json!([{ "command": "list_pages" }]);
+    let ask = |entry: Value, answer: Value| {
+        let mut p = Plugins::default();
+        p.add(&plugin(entry, answer), Origin::External("editing".into())).unwrap();
+        (p.list()[0].registry.events[0].run)(&demo_project(), &crate::ProjectEvent::default())
+    };
+    let edits = json!({ "event": "changed", "edits": true });
+    assert_eq!(ask(edits.clone(), json!({ "commands": steps })).unwrap(), *steps.as_array().unwrap());
+    assert!(ask(edits.clone(), json!({})).unwrap().is_empty());
+    assert!(ask(edits, json!({ "commands": "list_pages" })).unwrap_err().contains("commands"));
+    // Any answer was allowed before: it stays without effect.
+    assert!(ask(json!("changed"), json!({ "commands": steps })).unwrap().is_empty());
+    let both = plugin(json!({ "event": "changed", "edits": true, "interval": 2 }), json!({}));
+    assert!(Plugins::default().add(&both, Origin::External("editing".into())).unwrap_err().contains("interval"));
 }
