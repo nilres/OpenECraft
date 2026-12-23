@@ -131,3 +131,35 @@ fn the_plugins_list_the_areas_their_code_steps_declare() {
     assert_eq!(steps["report_step_reads"], json!({ "with_parts": ["parts"] }));
     assert_eq!(run(&mut s, "list_report_steps", json!({})).unwrap(), json!([{ "name": "with_parts", "title": "With parts", "reads": ["parts"] }, { "name": "as_is", "title": "As is" }]));
 }
+
+struct Describer;
+
+impl openecraft_api::Plugin for Describer {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "describer".into(), name: openecraft_api::Text::Borrowed("Describer"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.on_change_edit("describe", Default::default(), |prj, _| {
+            Ok(vec![serde_json::json!({ "command": "set_page", "args": { "page": prj.pages[0].name, "description": "Answered" } })])
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_edit_of_an_event_handler_follows_a_tool_as_a_step_of_its_own() {
+    let mut s = session();
+    s.plugins.add(&Describer, openecraft_api::Origin::BuiltIn).unwrap();
+    s.replace(openecraft_core::sample::demo_project(), None);
+    let args = |v: serde_json::Value| v.as_object().unwrap().clone();
+    let run = |s: &mut crate::session::Session, name: &str, a| {
+        let tool = crate::tools::lookup(s, name).unwrap();
+        crate::tools::call(s, tool, &args(a)).unwrap()
+    };
+    run(&mut s, "add_enclosure", serde_json::json!({ "name": "+E1" }));
+    assert_eq!(s.project().unwrap().pages[0].description, "Answered");
+    run(&mut s, "undo", serde_json::json!({}));
+    assert_ne!(s.project().unwrap().pages[0].description, "Answered");
+    assert!(s.project().unwrap().layout.enclosures.iter().any(|e| e.name == "+E1"), "the edit of the user stays");
+}

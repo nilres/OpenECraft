@@ -632,7 +632,7 @@ impl App {
         let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
         let folder = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok());
         // The files beside the project are read now: the window's saves go on while the job runs.
-        let folder = match folder.map(|f| f.beside_project().map(|beside| (f, beside))).transpose() {
+        let folder = match folder.map(|f| f.beside_project(&opts).map(|beside| (f, beside))).transpose() {
             Ok(folder) => folder,
             Err(e) => return self.notify(ctx, e),
         };

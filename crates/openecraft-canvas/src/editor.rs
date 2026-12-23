@@ -224,6 +224,21 @@ impl Palette {
         Palette::with_sheet(dark, dark && crate::env::dark_sheets())
     }
 
+    /// The colours of a drawing that stands on the user interface itself instead of a sheet
+    /// (the previews of the symbols, the notes at the edge of a view): those of its theme, whatever
+    /// the colour of the sheets. [`Palette::new`] is only for what stands on its `paper`.
+    pub fn on_ui(dark: bool) -> Palette {
+        Palette::with_sheet(dark, dark)
+    }
+
+    /// A white sheet under a drawing without a page (the panel layout, a floor plan) where white
+    /// sheets lie on a dark canvas: its black lines would vanish there. Nothing otherwise.
+    pub(crate) fn lay_sheet(&self, painter: &egui::Painter, sheet: Rect) {
+        if !self.dark && self.canvas == Palette::theme(true).canvas {
+            painter.rect_filled(sheet, 0.0, self.paper);
+        }
+    }
+
     /// The colours of a dark or white sheet (`dark_sheet`) on the canvas of the theme (`dark`).
     pub fn with_sheet(dark: bool, dark_sheet: bool) -> Palette {
         let mut theme = Palette::theme(dark_sheet);
@@ -2280,12 +2295,12 @@ impl Editor {
             } else {
                 tr("Generated page – edit via page properties")
             };
-            painter.text(rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.frame);
+            canvas_note(&painter, rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, Palette::on_ui(dark).frame);
         }
         // A graphics file that cannot be read: the page shows nothing drawn and keeps the file.
         if let Some(failed) = prj.pages[page_i].graphics_failed() {
             let msg = tr_fmt!("The drawing of this page cannot be read and is not saved until the file is repaired: {}", failed);
-            painter.text(rect.left_top() + vec2(10.0, 30.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.error);
+            canvas_note(&painter, rect.left_top() + vec2(10.0, 32.0), Align2::LEFT_TOP, &msg, Palette::on_ui(dark).error);
         }
 
         // Status line
@@ -3637,6 +3652,15 @@ impl Editor {
     }
 }
 
+/// A note on the canvas, on a ground of its colour: a sheet may lie under it.
+pub(crate) fn canvas_note(painter: &egui::Painter, at: Pos2, align: Align2, text: &str, color: Color32) {
+    let canvas = Palette::theme(painter.ctx().global_style().visuals.dark_mode).canvas;
+    let text = painter.layout_no_wrap(text.to_string(), FontId::proportional(13.0), color);
+    let place = align.anchor_size(at, text.size());
+    painter.rect_filled(place.expand(3.0), 3.0, canvas.gamma_multiply(0.85));
+    painter.galley(place.min, text, color);
+}
+
 /// Draws a symbol preview into a small rectangle (symbol library).
 pub fn symbol_icon(ui: &mut egui::Ui, prj: &Project, key: &str, size: Vec2) -> egui::Response {
     let (resp, painter) = ui.allocate_painter(size, Sense::click());
@@ -3644,7 +3668,7 @@ pub fn symbol_icon(ui: &mut egui::Ui, prj: &Project, key: &str, size: Vec2) -> e
         return resp;
     }
     let Some(def) = prj.symbol(key) else { return resp };
-    let pal = Palette::new(ui.visuals().dark_mode);
+    let pal = Palette::on_ui(ui.visuals().dark_mode);
     let b = def.bounds;
     let zoom = ((size.x - 6.0) / b.width()).min((size.y - 6.0) / b.height()).min(3.2);
     let center = resp.rect.center();

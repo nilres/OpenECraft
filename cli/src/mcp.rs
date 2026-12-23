@@ -268,8 +268,7 @@ fn step_guard(session: &Session) -> Option<openecraft_api::StepGuard> {
 /// The help of a tool for the client. That of a stored script is text of the project, not of this server.
 fn described(entry: &tools::Entry) -> String {
     match entry {
-        tools::Entry::Plugin(c) if c.script.is_some() && c.help.trim().is_empty() => "Stored script of the open project, without a description".into(),
-        tools::Entry::Plugin(c) if c.script.is_some() => format!("Stored script of the open project; its author describes it as: {}", c.help),
+        tools::Entry::Plugin(c) if c.script.is_some() => openecraft_assistant::host::script_help(c),
         e => e.help().into(),
     }
 }

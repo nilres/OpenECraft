@@ -51,6 +51,7 @@ A device tag must not be empty	Ein Betriebsmittelkennzeichen darf nicht leer sei
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ein Stoff lässt 0 bis 1 des Lichts durch, und seine Öffnungen sind höchstens so viel	Une toile laisse passer 0 à 1 de la lumière, et ses ouvertures font au plus autant	Un tejido deja pasar de 0 a 1 de la luz, y sus aberturas son como mucho eso
 A fax image of the PDF file cannot be read	Ein Faxbild der PDF-Datei kann nicht gelesen werden	Une image fax du fichier PDF ne peut pas être lue	No se puede leer una imagen de fax del archivo PDF
 A filler needs a minimum width	Ein Füllzeichen braucht eine Mindestbreite	Un caractère de remplissage a besoin d'une largeur minimale	Un carácter de relleno necesita un ancho mínimo
+A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it	Ein Ordner je Strukturkennzeichen des Seitenbaums, z. B. =A1 mit +CAB1 darin	Un dossier par identifiant de structure de l'arborescence des pages, p. ex. =A1 contenant +CAB1	Una carpeta por identificador de estructura del árbol de páginas, p. ej. =A1 con +CAB1 dentro
 A function of {} is protected: remove its protection to change or delete it	Eine Funktion von {} ist geschützt: Heben Sie den Schutz auf, um sie zu ändern oder zu löschen	Une fonction de {} est protégée : retirez sa protection pour la modifier ou la supprimer	Una función de {} está protegida: quite su protección para cambiarla o borrarla
 A global replacement table has no next level to fall back to	Eine globale Ersetzungstabelle hat keine nächste Ebene, auf die sie zurückfallen könnte	Une table de remplacement globale n'a pas de niveau suivant vers lequel se replier	Una tabla de sustitución global no tiene un nivel siguiente al que recurrir
 A harness or a cable accessory shows a tag other than the name of its device	Ein Kabelbaum oder ein Kabelzubehör zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Un faisceau ou un accessoire de câble affiche un repère autre que le nom de son appareil	Un mazo o un accesorio de cable muestra una designación distinta del nombre de su aparato
@@ -132,6 +133,9 @@ A whole building in two rooms: the supply cable and the water main come in throu
 A whole number expected instead of {}	Statt {} wird eine ganze Zahl erwartet	Un nombre entier est attendu à la place de {}	Se espera un número entero en lugar de {}
 A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.	Eine Verbindung endet im Zeichenbereich, ohne einen Anschluss, eine andere Verbindung oder einen Unterbrechungspunkt zu erreichen, dieses Ende verbindet also nichts. Enden nahe dem linken und rechten Rand werden nicht gemeldet. Behebung: Die Verbindung bis zum vorgesehenen Anschluss verlängern oder das lose Ende löschen.	Une connexion se termine dans la zone de dessin sans atteindre un point de connexion, une autre connexion ou un point d'interruption : cette extrémité ne relie rien. Les extrémités proches des bords gauche et droit ne sont pas signalées. Correction : prolonger la connexion jusqu'au point de connexion prévu, ou supprimer l'extrémité libre.	Una conexión termina dentro del área de dibujo sin llegar a un punto de conexión, a otra conexión o a un punto de interrupción, así que ese extremo no conecta nada. Los extremos cerca de los bordes izquierdo y derecho no se notifican. Corrección: prolongar la conexión hasta el punto de conexión previsto o borrar el extremo suelto.
 A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Ein Draht, ein Kabelsymbol, eine Verbindungsdefinition, eine Kabeldefinition, eine Busverbindung oder ein Feldkabel zeigt ein anderes Kennzeichen als den Namen seines Kabels	Un fil, un symbole de câble, une définition de connexion, une définition de câble, une liaison de bus ou un câble de terrain affiche un repère autre que le nom de son câble	Un hilo, un símbolo de cable, una definición de conexión, una definición de cable, una conexión de bus o un cable de campo muestra una designación distinta del nombre de su cable
+A {} picture has at most {} pixels a side, not {}: choose a smaller width or another file type	Ein {}-Bild hat höchstens {} Pixel je Seite, nicht {}: eine kleinere Breite oder einen anderen Dateityp wählen	Une image {} a au plus {} pixels par côté, pas {} : choisir une largeur plus petite ou un autre type de fichier	Una imagen {} tiene como máximo {} píxeles por lado, no {}: elegir un ancho menor u otro tipo de archivo
+A {} picture has no colour depth of {} bit	Ein {}-Bild hat keine Farbtiefe von {} Bit	Une image {} n'a pas de profondeur de couleur de {} bits	Una imagen {} no tiene una profundidad de color de {} bits
+A {} picture has no quality: only JPG has one	Ein {}-Bild hat keine Qualität: nur JPG hat eine	Une image {} n'a pas de qualité : seul JPG en a une	Una imagen {} no tiene calidad: solo JPG la tiene
 A0 landscape	A0 quer	A0 paysage	A0 horizontal
 A1 landscape	A1 quer	A1 paysage	A1 horizontal
 A2 landscape	A2 quer	A2 paysage	A2 horizontal
@@ -234,6 +238,7 @@ Auxiliary relay coil R (JIS)	Spule Hilfsrelais R (JIS)	Bobine de relais auxiliai
 Average (lx)	Mittel (lx)	Moyenne (lx)	Media (lx)
 Axis of imported 3D models that points up	Nach oben zeigende Achse importierter 3D-Modelle	Axe des modèles 3D importés orienté vers le haut	Eje de los modelos 3D importados que apunta hacia arriba
 B10d	B10d	B10d	B10d
+BMP picture (one page)	BMP-Bild (eine Seite)	Image BMP (une page)	Imagen BMP (una página)
 Ball valve	Kugelhahn	Vanne à boisseau sphérique	Válvula de bola
 Bar	Bar	Bar	Bar
 Bare conductor	Blanker Leiter	Conducteur dénudé	Conductor desnudo
@@ -460,6 +465,7 @@ Coils and contacts	Spulen und Kontakte	Bobines et contacts	Bobinas y contactos
 Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
+Colour depth in bits: 24 (default; a GIF has up to 256 colours instead), 8 (grey) or 1 (black and white, not for JPG)	Farbtiefe in Bit: 24 (Standard; ein GIF hat stattdessen bis zu 256 Farben), 8 (grau) oder 1 (schwarz-weiß, nicht für JPG)	Profondeur de couleur en bits : 24 (par défaut ; un GIF a jusqu'à 256 couleurs à la place), 8 (gris) ou 1 (noir et blanc, pas pour JPG)	Profundidad de color en bits: 24 (por defecto; un GIF tiene en su lugar hasta 256 colores), 8 (gris) o 1 (blanco y negro, no para JPG)
 Colour of highlighted objects	Farbe hervorgehobener Objekte	Couleur des objets mis en évidence	Color de los objetos resaltados
 Colour of new objects being placed	Farbe neuer Objekte beim Platzieren	Couleur des nouveaux objets en cours de placement	Color de los objetos nuevos al colocarlos
 Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélectionnés	Color de los objetos seleccionados
@@ -749,6 +755,7 @@ Door leaf {} (front view)	Türflügel {} (Frontansicht)	Vantail {} (vue de face)
 Doors and windows go into walls	Türen und Fenster kommen in Wände	Les portes et fenêtres se placent dans les murs	Las puertas y ventanas van en las paredes
 Double socket outlet with PE	Doppelsteckdose mit Schutzkontakt	Prise double avec terre	Toma doble con tierra
 Downstream	Nachgeschaltet	Aval	Aguas abajo
+Downward shift of the connection point designations	Abwärtsverschiebung der Anschlussbezeichnungen	Décalage vers le bas des désignations de connexion	Desplazamiento hacia abajo de las designaciones de conexión
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
 Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
 Drill	Bohrer	Foret	Broca
@@ -898,6 +905,7 @@ Field segment {} is filled to {} % (allowed {} %)	Trassenabschnitt {} ist zu {} 
 Field segment {} refers to the missing node {}	Trassenabschnitt {} verweist auf den fehlenden Knoten {}	Le tronçon {} fait référence au nœud manquant {}	El tramo {} hace referencia al nodo inexistente {}
 Fieldbus	Feldbus	Bus de terrain	Bus de campo
 File name written into the file header	Dateiname, der in den Dateikopf geschrieben wird	Nom de fichier écrit dans l'en-tête du fichier	Nombre de archivo escrito en la cabecera del archivo
+File type of the pictures: png (default), jpg, bmp, gif or tiff	Dateityp der Bilder: png (Standard), jpg, bmp, gif oder tiff	Type de fichier des images : png (par défaut), jpg, bmp, gif ou tiff	Tipo de archivo de las imágenes: png (por defecto), jpg, bmp, gif o tiff
 Fill level (%)	Füllgrad (%)	Taux de remplissage (%)	Grado de llenado (%)
 Filling the cable ducts	Kabelkanäle werden befüllt	Remplissage des goulottes	Llenando las canaletas
 Fills	Flächen	Remplissages	Rellenos
@@ -1018,6 +1026,7 @@ Fuse, LV HBC, 2-pole	NH-Sicherung 2-polig	Fusible BT HPC, 2 pôles	Fusible BT AP
 Fuse, LV HBC, 3-pole	NH-Sicherung 3-polig	Fusible BT HPC, 3 pôles	Fusible BT APR, 3 polos
 GB (GB/T 4728)	GB (GB/T 4728)	GB (GB/T 4728)	GB (GB/T 4728)
 GB/T 7159 (China)	GB/T 7159 (China)	GB/T 7159 (Chine)	GB/T 7159 (China)
+GIF picture (one page)	GIF-Bild (eine Seite)	Image GIF (une page)	Imagen GIF (una página)
 GOST (ESKD)	GOST (ESKD)	GOST (ESKD)	GOST (ESKD)
 GOST 2.710 (Russia and the CIS)	GOST 2.710 (Russland und GUS)	GOST 2.710 (Russie et CEI)	GOST 2.710 (Rusia y la CEI)
 GTIN	GTIN	GTIN	GTIN
@@ -1271,6 +1280,7 @@ Items	Elemente	Éléments	Elementos
 Items from standards further down the list	Elemente aus Normen weiter unten in der Liste	Éléments de normes plus bas dans la liste	Elementos de normas más abajo en la lista
 JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japan)	JIS C 0401 (Japon)	JIS C 0401 (Japón)
+JPG picture (one page)	JPG-Bild (eine Seite)	Image JPG (une page)	Imagen JPG (una página)
 Joule	Joule	Joule	Julio
 Jumper kind	Brückenart	Type de pont	Tipo de puente
 Jumpers	Brücken	Ponts	Puentes
@@ -1413,6 +1423,7 @@ Main contacts 4-pole	Hauptkontakte 4-polig	Contacts principaux 4 pôles	Contacto
 Main distribution board	Hauptverteilung	Tableau de distribution principal	Cuadro de distribución principal
 Main function	Hauptfunktion	Fonction principale	Función principal
 Main function with contact image	Hauptfunktion mit Kontaktbild	Fonction principale avec image des contacts	Función principal con imagen de contactos
+Main functions	Hauptfunktionen	Fonctions principales	Funciones principales
 Main supply	Hauptstromversorgung	Alimentation principale	Alimentación principal
 Main supply and metering	Hauptstromversorgung und Messung	Alimentation principale et comptage	Alimentación principal y medida
 Main supply and meters	Hauptstromversorgung und Zähler	Alimentation principale et compteurs	Alimentación principal y contadores
@@ -1916,7 +1927,9 @@ Page {}: its enclosure no longer exists	Seite {}: ihr Gehäuse existiert nicht m
 Page {}: mounting layout pages stay in the main project	Seite {}: Aufbauplan-Seiten bleiben im Hauptprojekt	Page {} : les pages d'implantation restent dans le projet principal	Página {}: las páginas de montaje permanecen en el proyecto principal
 Page {}: pages of the panel layout and of buildings stay in their project	Seite {}: Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Page {} : les pages d'implantation et des bâtiments restent dans leur projet	Página {}: las páginas de montaje y de edificios permanecen en su proyecto
 Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inconnu {}	Página {}: símbolo desconocido {}
-Pages as PNG pictures (ZIP)	Seiten als PNG-Bilder (ZIP)	Pages en images PNG (ZIP)	Páginas como imágenes PNG (ZIP)
+Pages as DWG drawings (ZIP)	Seiten als DWG-Zeichnungen (ZIP)	Pages en dessins DWG (ZIP)	Páginas como dibujos DWG (ZIP)
+Pages as DXF drawings (ZIP)	Seiten als DXF-Zeichnungen (ZIP)	Pages en dessins DXF (ZIP)	Páginas como dibujos DXF (ZIP)
+Pages as pictures (ZIP)	Seiten als Bilder (ZIP)	Pages en images (ZIP)	Páginas como imágenes (ZIP)
 Pages by section	Seiten nach Abschnitt	Pages par section	Páginas por sección
 Pages by structure	Seiten nach Struktur	Pages par structure	Páginas por estructura
 Pages in section	Seiten im Abschnitt	Pages de la section	Páginas de la sección
@@ -2175,6 +2188,7 @@ Pushbutton NO	Taster Schließer	Bouton-poussoir NO	Pulsador NA
 Pyramid roof	Zeltdach	Toit en pavillon	Cubierta piramidal
 QR code	QR-Code	Code QR	Código QR
 Qty	Menge	Qté	Cant.
+Quality of a JPG, 1 to 100 (default: 90)	Qualität eines JPG, 1 bis 100 (Standard: 90)	Qualité d'un JPG, de 1 à 100 (par défaut : 90)	Calidad de un JPG, de 1 a 100 (por defecto: 90)
 Quantity with unit	Größe mit Einheit	Grandeur avec unité	Magnitud con unidad
 Quick coupling (outlet)	Schnellkupplung (Entnahmestelle)	Raccord rapide (prise)	Acoplamiento rápido (toma)
 RCBO	FI/LS-Schalter	Disjoncteur différentiel	Interruptor diferencial combinado
@@ -2281,6 +2295,7 @@ Revision {} is in review: withdraw it before changing released pages	Revision {}
 Right door leaf	Rechter Türflügel	Vantail droit de la porte	Hoja derecha de la puerta
 Right door leaf (front view)	Rechter Türflügel (Frontansicht)	Vantail droit de la porte (vue de face)	Hoja derecha de la puerta (vista frontal)
 Right side panel	Rechte Seitenwand	Paroi latérale droite	Panel lateral derecho
+Rightward shift of the connection point designations	Rechtsverschiebung der Anschlussbezeichnungen	Décalage à droite des désignations de connexion	Desplazamiento a la derecha de las designaciones de conexión
 Ring earth electrode	Ringerder	Boucle de terre	Anillo de tierra
 Ring terminal	Ringkabelschuh	Cosse à œillet	Terminal de ojal
 Rivet nut	Einnietmutter	Écrou à sertir	Tuerca remachable
@@ -2450,6 +2465,7 @@ Short circuit between {} and {} through {}	Kurzschluss zwischen {} und {} über 
 Shortest trip time of selective RCDs at 5 × IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à 5 × IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Shortest trip time of selective RCDs at IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a IΔn (ms)
 Shut-off valve	Absperrventil	Vanne d'arrêt	Válvula de cierre
+Side of the connection point designations	Seite der Anschlussbezeichnungen	Côté des désignations de connexion	Lado de las designaciones de conexión
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal	Signal	Señal
 Signal and operating devices	Melde- und Bediengeräte	Appareils de signalisation et de commande	Aparatos de señalización y mando
@@ -2647,6 +2663,7 @@ Symbols {} and {} have the same item number {}	Die Symbole {} und {} haben diese
 Syntax error in the formula at {}	Syntaxfehler in der Formel bei {}	Erreur de syntaxe dans la formule à {}	Error de sintaxis en la fórmula en {}
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	System, dessen IDs die Datei erhält, z. B. erp (Standard: openecraft, die IDs dieses Projekts, um die Datei nach dem Bearbeiten an anderer Stelle wieder zu importieren)	Système dont le fichier reçoit les ID, p. ex. erp (par défaut : openecraft, les ID de ce projet, pour réimporter le fichier après l'avoir modifié ailleurs)	Sistema cuyos ID recibe el archivo, p. ej. erp (predeterminado: openecraft, los ID de este proyecto, para volver a importar el archivo tras editarlo en otro lugar)
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-Stück auf Seite {} passt nicht zu seinen Verbindungslinien: es braucht eine Linie in seiner Richtung, zwei quer dazu und keinen Anschlusspunkt dort	La pièce en T en page {} ne correspond pas à ses fils : il lui faut un fil dans sa direction, deux en travers et aucun point de connexion à cet endroit	La pieza en T en la página {} no se ajusta a sus cables: necesita un cable en su dirección, dos transversales y ningún punto de conexión allí
+TIFF picture (one page)	TIFF-Bild (eine Seite)	Image TIFF (une page)	Imagen TIFF (una página)
 TN system	TN-System	schéma TN	esquema TN
 TT system	TT-System	schéma TT	esquema TT
 Tabloid ladder (NFPA)	Tabloid Leiter (NFPA)	Tabloid échelle (NFPA)	Tabloid escalera (NFPA)
@@ -2764,6 +2781,7 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The definition of a property was narrowed to fewer levels, but values set before stay at a level it no longer allows. They no longer apply and cannot be changed; they apply again when the level is allowed again. Fix: remove them, or allow the level in the property definition again.	Die Definition einer Eigenschaft wurde auf weniger Ebenen eingeschränkt, aber zuvor gesetzte Werte bleiben auf einer Ebene, die sie nicht mehr erlaubt. Sie gelten nicht mehr und lassen sich nicht ändern; sie gelten wieder, sobald die Ebene wieder erlaubt ist. Behebung: Entfernen Sie sie, oder erlauben Sie die Ebene in der Eigenschaftsdefinition wieder.	La définition d'une propriété a été restreinte à moins de niveaux, mais les valeurs définies auparavant restent à un niveau qu'elle n'autorise plus. Elles ne s'appliquent plus et ne peuvent pas être modifiées ; elles s'appliquent de nouveau lorsque le niveau est de nouveau autorisé. Correction : supprimez-les, ou autorisez de nouveau le niveau dans la définition de la propriété.	La definición de una propiedad se limitó a menos niveles, pero los valores definidos antes quedan en un nivel que ya no permite. Ya no se aplican y no se pueden cambiar; vuelven a aplicarse cuando el nivel se vuelve a permitir. Corrección: elimínelos o vuelva a permitir el nivel en la definición de la propiedad.
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Das Demoprojekt: SPS-Ein- und -Ausgänge, Aufbauplan des Gehäuses mit Tragschienen, Kabelkanälen und Türgeräten, Türkabelbaum und Motorkabel.	Le projet de démonstration : entrées et sorties d'automate, implantation de l'armoire avec rails, goulottes et appareils de porte, faisceau de porte et câble moteur.	El proyecto de demostración: entradas y salidas del PLC, disposición del armario con carriles, canaletas y equipos de puerta, mazo de puerta y cable del motor.
 The device box has no device tag	Die Gerätebox hat kein Betriebsmittelkennzeichen	La boîte d'appareil n'a pas de repère d'appareil	La caja de dispositivo no tiene identificador del equipo
+The device is in the device list or the panel layout with a part that has a main function (a coil, a circuit breaker, a lamp), or it is drawn on an overview page, but its main function is drawn nowhere. An item of the panel layout and an overview only show a main function. Fix: place the main function on a schematic page or in the single-line diagram, or delete the device if it is not needed.	Das Betriebsmittel steht mit einem Artikel mit Hauptfunktion (Spule, Leitungsschutzschalter, Leuchte) in der Betriebsmittelliste oder im Schaltschrankaufbau, oder es ist auf einer Übersichtsseite gezeichnet, aber seine Hauptfunktion ist nirgends gezeichnet. Ein Element des Schaltschrankaufbaus und eine Übersicht zeigen eine Hauptfunktion nur. Behebung: Die Hauptfunktion auf einer Schaltplanseite oder im Übersichtsschaltplan platzieren oder das Betriebsmittel löschen, wenn es nicht gebraucht wird.	L'appareil figure dans la liste des appareils ou dans l'implantation d'armoire avec un article qui a une fonction principale (une bobine, un disjoncteur, un luminaire), ou il est dessiné sur une page de vue d'ensemble, mais sa fonction principale n'est dessinée nulle part. Un élément de l'implantation d'armoire et une vue d'ensemble ne font que montrer une fonction principale. Correction : placer la fonction principale sur une page de schéma ou dans le schéma unifilaire, ou supprimer l'appareil s'il n'est pas nécessaire.	El dispositivo está en la lista de dispositivos o en el diseño del armario con un artículo que tiene una función principal (una bobina, un interruptor automático, una luminaria), o está dibujado en una página de vista general, pero su función principal no está dibujada en ninguna parte. Un elemento del diseño del armario y una vista general solo muestran una función principal. Corrección: colocar la función principal en una página de esquema o en el esquema unifilar, o eliminar el dispositivo si no se necesita.
 The device it was refined into is gone	Das Gerät, zu dem es detailliert wurde, fehlt	L'appareil vers lequel il a été détaillé a disparu	El equipo en el que se detalló ya no existe
 The device tag {} cannot be built from its structure and name; it is kept as written	Das Betriebsmittelkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère d'appareil {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de aparato {} no se puede construir con su estructura y nombre; se conserva tal como está escrita
 The device with the ID {} was deleted in the project	Das Betriebsmittel mit der ID {} wurde im Projekt gelöscht	L'appareil avec l'ID {} a été supprimé dans le projet	El dispositivo con el ID {} se eliminó en el proyecto
@@ -2928,6 +2946,7 @@ The property {} that the format reads was removed	Die Eigenschaft {}, die das Fo
 The protective measure is SELV, PELV, electrical separation or none, not {}	Die Schutzmaßnahme ist SELV, PELV, Schutztrennung oder keine, nicht {}	La mesure de protection est TBTS, TBTP, séparation électrique ou aucune, pas {}	La medida de protección es MBTS, MBTP, separación eléctrica o ninguna, no {}
 The pump room in a plant of two buildings: the main building with the electrical room on its ground level and the control room above, joined by a shaft; the pump house with pump motor 2, linked by a cable trench between the building entries through which its motor cable is routed; façade lights on the outside walls and a weather station on the roof.	Der Pumpenraum in einer Anlage aus zwei Gebäuden: das Hauptgebäude mit dem Elektroraum im Erdgeschoss und der Leitwarte darüber, durch einen Schacht verbunden; das Pumpenhaus mit Pumpenmotor 2, über einen Kabelgraben zwischen den Gebäudeeinführungen angebunden, durch den sein Motorkabel verlegt wird; Fassadenleuchten an den Außenwänden und eine Wetterstation auf dem Dach.	La salle des pompes dans une installation de deux bâtiments : le bâtiment principal avec le local électrique au rez-de-chaussée et la salle de commande au-dessus, reliés par une gaine ; la station de pompage avec le moteur de pompe 2, reliée par une tranchée de câbles entre les entrées de bâtiment par laquelle passe son câble moteur ; des appliques sur les murs extérieurs et une station météo sur la toiture.	La sala de bombas en una instalación de dos edificios: el edificio principal con la sala eléctrica en planta baja y la sala de control encima, unidas por un patinillo; la caseta de bombas con el motor de la bomba 2, unida por una zanja de cables entre las entradas de edificio por la que se tiende su cable de motor; apliques en los muros exteriores y una estación meteorológica en la cubierta.
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Die Pumpstation in zwei angereihten Standschränken: Sammelschienensystem, Tragschienen und Kabelkanäle, Türgeräte und Griffe, Filterlüfter, Leuchte, PE-Schiene, Kabelverschraubungen, ein Kabeldurchgang, Klimatisierungsberechnung, Kanalfüllgrad und 3D-Routing.	La station de pompage montée dans deux armoires au sol juxtaposées : jeu de barres, rails et goulottes, appareils de porte et poignées, ventilateur à filtre, éclairage, barre de terre, presse-étoupes, un passage de câbles, calcul de climatisation, taux de remplissage des goulottes et routage 3D.	La estación de bombeo montada en dos armarios de pie en batería: sistema de embarrado, carriles y canaletas, equipos de puerta y manetas, ventilador con filtro, luminaria, barra de tierra, prensaestopas, un paso de cables, cálculo de climatización, ocupación de canaletas y enrutado 3D.
+The quality of a JPG picture is {} to {}, not {}	Die Qualität eines JPG-Bilds ist {} bis {}, nicht {}	La qualité d'une image JPG va de {} à {}, pas {}	La calidad de una imagen JPG va de {} a {}, no {}
 The quote in the pattern {} is not closed	Das Anführungszeichen im Muster {} ist nicht geschlossen	Le guillemet dans le motif {} n'est pas fermé	Las comillas del patrón {} no están cerradas
 The record names no device tag	Der Datensatz nennt kein Betriebsmittelkennzeichen	L'enregistrement ne nomme aucun repère d'appareil	El registro no indica ninguna designación de dispositivo
 The record of the key {} has the ID {}	Der Datensatz des Schlüssels {} hat die ID {}	L'enregistrement de la clé {} a l'ID {}	El registro de la clave {} tiene el ID {}
@@ -3148,6 +3167,7 @@ Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido:
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
 Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
+Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
 Unknown representation type: {}	Unbekannte Darstellungsart: {}	Type de représentation inconnu : {}	Tipo de representación desconocido: {}
@@ -3797,6 +3817,7 @@ yellow	gelb	jaune	amarillo
 {}: linked to several fluid devices ({})	{}: mit mehreren Fluidgeräten verknüpft ({})	{} : lié à plusieurs appareils fluidiques ({})	{}: vinculado a varios dispositivos de fluidos ({})
 {}: load {} A above the usable {} A	{}: Last {} A über den nutzbaren {} A	{} : charge {} A supérieure aux {} A utilisables	{}: carga {} A superior a los {} A utilizables
 {}: load {} A above the usable {} A of the power supply	{}: Last {} A über den nutzbaren {} A des Netzgeräts	{} : charge {} A supérieure aux {} A utilisables de l'alimentation	{}: carga {} A superior a los {} A utilizables de la fuente de alimentación
+{}: main function not placed	{}: Hauptfunktion nicht platziert	{} : fonction principale non placée	{}: función principal no colocada
 {}: main function placed {} times	{}: Hauptfunktion {}-mal platziert	{} : fonction principale placée {} fois	{}: función principal colocada {} veces
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: Einschaltvermögen {} kA unter dem Stoßkurzschlussstrom {} kA	{} : pouvoir de fermeture {} kA inférieur au courant de court-circuit de crête {} kA	{}: poder de cierre {} kA inferior a la corriente de cortocircuito de cresta {} kA
 {}: member of several device groups ({})	{}: Mitglied mehrerer Gerätegruppen ({})	{} : membre de plusieurs groupes d'appareils ({})	{}: miembro de varios grupos de dispositivos ({})

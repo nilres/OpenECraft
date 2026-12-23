@@ -1077,6 +1077,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
 For the daylight at a moment; the daylight factor is calculated without them	특정 시점의 주광용이며, 주광률은 이것 없이 계산됩니다
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	자동으로 배치된 명칭에 적용됩니다. 수평 선에서 왼쪽은 위, 오른쪽은 아래입니다. 페이지는 속성에 자체 값을 가질 수 있습니다. 수동으로 배치하거나 심볼에서 이동한 명칭은 그대로 유지됩니다.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 부품 관리로 가져오기용(P_ARTICLE_* 특성, en_US 텍스트)
 For the pages of all sections: . gives C.1, nothing C1	모든 구역의 페이지에 적용: .은 C.1, 없음은 C1
 Form	형식
@@ -1194,7 +1195,6 @@ Heating elements, heating circuit manifolds and control boxes	발열체, 난방 
 Height (mm)	높이(mm)
 Height above sea level	해발 고도
 Height above the floor	바닥으로부터의 높이
-Height above the mounting plate	장착 플레이트 위 높이
 Height above the plate	플레이트 위 높이
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	아래쪽 가장자리의 바닥에서의 높이: 벽의 선반, 매달린 캐비닛
 Height of the eyes	눈의 높이
@@ -2006,6 +2006,7 @@ Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
 Pairs in schematic order (1-2, 3-4 …)	회로도 순서대로 쌍으로(1-2, 3-4 …)
 Pan the 3D view	3D 보기 이동
 Pan the page, the panel layout and the plans	페이지, 패널 레이아웃, 도면 이동
+Pane in new window	새 창에서 패널
 Pane menu	창 메뉴
 Panel wiring report	패널 배선 보고서
 Panes	창
@@ -2568,6 +2569,7 @@ Servers	서버
 Service space in front	전면 서비스 공간
 Set base point	기준점 설정
 Set by hand	수동으로 설정
+Set length	지정 길이
 Set the cable lengths to the planned cut lengths	케이블 길이를 계획된 절단 길이로 설정
 Set value	값 설정
 Sets the aspects of the pages and adds the template's identifiers	페이지의 측면을 설정하고 템플릿의 식별자를 추가합니다
@@ -2649,6 +2651,7 @@ Shows the observer in the lighting view	조명 보기에서 관찰자를 표시�
 Shows the page and the 3D view side by side in this workspace	이 작업 공간에서 페이지와 3D 보기를 나란히 표시합니다
 Shows the page as a second page in a window of its own, to move to another monitor	페이지를 두 번째 페이지로 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	페이지를 리본과 함께 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 편집은 기본 창과 동기화됩니다
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	마지막으로 클릭한 패널(속성, 탐색기, 도구 등)을 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 탭을 창 밖으로 끌어도 같습니다
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	프로젝트 서버에 저장된 속성을 표시합니다. 권한이 있고 아무도 프로젝트 데이터를 잠그지 않았으면 여기에서 변경합니다
 Shows the room in the lighting view	조명 보기에서 방을 표시합니다
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	조명기구를 끈 상태로 플롯의 시점에서 낮의 방을 표시합니다: 그때 태양이 있는 위치의 햇빛과 그 시간의 하늘 아래 작업면의 조도와, 바닥과 벽의 햇빛 얼룩

@@ -357,6 +357,7 @@ fn an_archive_without_history_holds_none_and_opens() {
     let files = |opts: &ArchiveOptions| archive::manifest(&folder.archive_with(&prj, opts, Vec::new()).unwrap()).unwrap().files;
     assert!(segments.iter().all(|s| files(&ArchiveOptions::default()).iter().any(|f| f == s)), "all of it by default");
     let opts = ArchiveOptions { no_history: true, ..Default::default() };
+    assert!(folder.beside_project(&opts).unwrap().0.iter().all(|(rel, _)| !rel.starts_with("history/")), "not even read");
     assert!(!files(&opts).iter().any(|f| f.starts_with("history/")) && files(&opts).iter().any(|f| f == "models/part.stl"));
     let copy = base.join("copy");
     let (unpacked, _) = ProjectFolder::unpack(&folder.archive_with(&prj, &opts, Vec::new()).unwrap(), &copy).unwrap();
@@ -3196,6 +3197,22 @@ impl FileSystem for Recording {
 }
 
 #[test]
+fn a_commit_that_renames_the_project_renames_it_in_the_manifest() {
+    let fs: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/renamed/Plant.oecproj");
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let loaded = store.load().unwrap().project;
+    let before = ProjectFolder::open_in(&fs, &manifest).unwrap().manifest;
+    let mut edited = loaded.clone();
+    edited.info.name = "Renamed".into();
+    store.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    let after = ProjectFolder::open_in(&fs, &manifest).unwrap().manifest;
+    assert_eq!(after, Manifest { name: "Renamed".into(), ..before });
+    // Saved whole, the folder is the same.
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().save(&store.load().unwrap().project).unwrap().changed, 0);
+}
+
+#[test]
 fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
     let recording = std::sync::Arc::new(Recording { fs: fsys::MemoryFs::shared(), written: std::sync::Mutex::new(Vec::new()) });
     let (fs, dir, mut store, _clock) = leased_folder_in(recording.clone(), "fenced-manifest");
@@ -3359,7 +3376,7 @@ fn an_archive_takes_the_files_beside_the_project_as_they_were_when_it_started() 
     let dir = base.join("plant");
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
-    let beside = folder.beside_project().unwrap();
+    let beside = folder.beside_project(&ArchiveOptions::default()).unwrap();
     std::fs::remove_file(dir.join("models/part.stl")).unwrap();
     std::fs::write(dir.join("models/new.stl"), b"solid").unwrap();
     let bytes = folder.archive_beside(&prj, &ArchiveOptions::default(), Vec::new(), beside).unwrap();

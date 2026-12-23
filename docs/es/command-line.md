@@ -231,7 +231,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.text_clearance` son los límites de la comprobación `readability` en mm (de 0 a
   20): la altura más pequeña de las mayúsculas (1 sin valor, por debajo un error), la mínima
   (1,8 sin valor, por debajo un aviso) y el espacio entre los textos de dos elementos (0);
-  `check_settings` los muestra.
+  `check_settings` los muestra. `project.pin_label_side` (`Left` o `Right`),
+  `project.pin_label_offset_x` y `project.pin_label_offset_y` (mm, de -50 a 50) mueven las
+  designaciones de conexión colocadas automáticamente; las propiedades de página del mismo nombre ganan.
   `upgrade_text_heights` adopta los tamaños de los textos de un proyecto creado antes de que
   fueran alturas de las mayúsculas (`open_project` lo dice). `project.active_representation_types` enumera los tipos de representación que
   usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):
@@ -641,6 +643,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpetas de plugins. Las rutas relativas están en `OPENECRAFT_MCP_ROOT`, también cuando
   el cliente inicia el servidor en una carpeta propia (Claude Desktop); las instrucciones
   del servidor indican la carpeta al agente.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nombra los scripts guardados de un proyecto que pueden
+  ejecutarse solos tras los cambios de su `on`, separados por comas, `*` para todos; sin ella
+  ninguno lo hace ([Scripts guardados](plugins.md#scripts-guardados)).
 - `OPENECRAFT_MCP_TOOLS` elige las herramientas que ofrece el servidor MCP. Por defecto
   ofrece las herramientas básicas para esquemas (`core`, unas 50: proyectos, páginas,
   símbolos, hilos, cables, artículos, comprobación, informes, exportaciones; unos 30 kB) y
@@ -723,7 +728,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Marcas de revisión por exportación**: `export --format pdf --options "since=A"`
   marca los cambios desde la revisión A solo en este archivo, `style=Red` los dibuja con
   ese estilo de revisión del proyecto; un valor vacío (`since=`, `style=`) toma la última
-  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, PNG, HTML, DXF y DWG
+  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, PNG, JPG, BMP,
+  GIF, TIFF, HTML, DXF y DWG
   admiten ambos; sin ellos, una exportación sigue la elección del proyecto
   (`set_revision_marking`), que queda como está
   ([revisiones](features/revisions-and-review.md)).
