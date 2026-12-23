@@ -15,7 +15,7 @@ use openecraft_core::store::{fold, layout, split_stopped_save};
 use openecraft_git::{commit_of, files_at, folder_files, half_merged, in_work_tree, merge_bases, merging};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::path::Path;
 
 pub const TOOL: Tool = Tool {
@@ -30,7 +30,24 @@ pub const TOOL: Tool = Tool {
     run,
 };
 
-type Names = HashMap<u64, String>;
+pub(super) type Names = HashMap<u64, String>;
+
+/// The files of a merge without their history, and the tags each side gave automatically since the base.
+pub(super) struct Sides {
+    pub base: Files,
+    pub ours: Files,
+    pub theirs: Files,
+    pub marks: [BTreeSet<String>; 2],
+}
+
+impl Sides {
+    /// The sides of the files read with their history.
+    pub fn of(mut base: Files, mut ours: Files, mut theirs: Files) -> Result<Sides, String> {
+        let before = take_history(&mut base)?;
+        let marks = [merge_check::automatic_tags(&before, &take_history(&mut ours)?), merge_check::automatic_tags(&before, &take_history(&mut theirs)?)];
+        Ok(Sides { base, ours, theirs, marks })
+    }
+}
 
 fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let given = |name: &str| a.str(name).map(str::trim).filter(|v| !v.is_empty());
@@ -58,15 +75,12 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let base_at = bases.first().ok_or_else(|| tr("The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)"))?;
     let missing = || tr_fmt!("{} is missing at this revision", entry);
     let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR], &|_| false);
-    // A project both sides added since: everything in it is new.
-    let mut base = at(base_at)?.unwrap_or_default();
-    let mut theirs = at(&theirs_at)?.ok_or_else(missing)?;
-    let mut ours = match &ours_at {
+    let ours = match &ours_at {
         Some(rev) => at(rev)?.ok_or_else(missing)?,
         None => folder_files(dir, &entry, &|_| false)?,
     };
-    let before = take_history(&mut base)?;
-    let marks = [merge_check::automatic_tags(&before, &take_history(&mut ours)?), merge_check::automatic_tags(&before, &take_history(&mut theirs)?)];
+    // A project both sides added since: everything in it is new.
+    let Sides { base, ours, theirs, marks } = Sides::of(at(base_at)?.unwrap_or_default(), ours, at(&theirs_at)?.ok_or_else(missing)?)?;
 
     let found = analyse(&base, &ours, &theirs);
     let refused: Vec<&str> = found.iter().filter(|f| matches!(f.kind, Found::Change(Change::Refused(_)))).map(|f| f.file.as_str()).collect();
@@ -112,7 +126,7 @@ fn unreadable(side: Side, files: &Files, entry: &str, error: &str, refused: &[&s
 }
 
 /// Takes the files of the history out of `files` and reads their segments.
-fn take_history(files: &mut Files) -> Result<Vec<Segment>, String> {
+pub(super) fn take_history(files: &mut Files) -> Result<Vec<Segment>, String> {
     let memory = fsys::MemoryFs::shared();
     let root = Path::new("/folder");
     let in_history = |name: &str| name.strip_prefix(journal_history::DIR).is_some_and(|rest| rest.starts_with('/'));
@@ -125,7 +139,7 @@ fn take_history(files: &mut Files) -> Result<Vec<Segment>, String> {
 }
 
 /// A finding of the analysis as the answer gives it. `automatic`: whether each side gave a tag automatically.
-fn finding(f: &Finding, names: &[Names], automatic: impl Fn(&str) -> [bool; 2]) -> Value {
+pub(super) fn finding(f: &Finding, names: &[Names], automatic: impl Fn(&str) -> [bool; 2]) -> Value {
     let object = object_at(&f.file, &f.place, names);
     let place = match (&object, f.place.as_str()) {
         (Some(name), "/") => format!("{name} ({})", f.file),
@@ -174,7 +188,7 @@ fn finding(f: &Finding, names: &[Names], automatic: impl Fn(&str) -> [bool; 2]) 
 }
 
 /// A clash of wire numbers or page numbers as the answer gives it.
-fn number(kind: &str, clash: &Clash, automatic: Option<[bool; 2]>, names: &[Names]) -> Value {
+pub(super) fn number(kind: &str, clash: &Clash, automatic: Option<[bool; 2]>, names: &[Names]) -> Value {
     let number = &clash.number;
     let mut out = json!({ "kind": kind, "number": number, "conflict": false });
     sides(&mut out, [&clash.ours, &clash.theirs], automatic, names);

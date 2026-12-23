@@ -409,6 +409,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (dans le dossier de projet, ou `--path <folder>`) règle les deux, ainsi que `core.longpaths`, pour vous.
+  Il enregistre aussi un hook git, `post-merge`, qui liste après chaque fusion ce que les deux côtés ont touché
+  (`check_merged`, voir plus bas). Un hook `post-merge` déjà présent est conservé, et si `core.hooksPath` désigne un
+  dossier hors de `.git`, rien n'y est écrit : `hook` dans la réponse donne alors la ligne à ajouter à ce hook.
 
   **Pull requests sur GitHub :** `openecraft-cli setup_git --workflow` dans le dossier de projet écrit aussi
   `.github/workflows/openecraft.yml` dans le dépôt ; validez ce fichier. À chaque pull request, le workflow
@@ -483,6 +486,26 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   restent tels quels. Pendant une fusion en cours dans le dossier, ou après un enregistrement interrompu du projet, elle a
   besoin de `--ours`. Un fichier illisible d'un côté est listé comme `refused`, et aucun numéro n'est alors comparé
   (`numbers_compared`).
+- **Contrôle après une fusion** : `openecraft-cli check_merged` (`--path` : un dossier de projet ou un dossier qui en
+  contient plusieurs ; aussi par MCP) liste la même chose sous forme de texte pour la fusion qui est le dernier commit,
+  entre ses parents, ou pour une fusion squash pas encore validée ; il n'affiche rien si le dernier commit n'est pas
+  une fusion. Le hook de `setup_git` l'exécute, aussi après une avance rapide (`git pull`) vers une fusion faite
+  ailleurs, et l'éditeur l'exécute quand il ouvre un dossier de projet ou un projet fractionné et montre la liste comme
+  message dans la barre d'état jusqu'au prochain commit (il lui faut `openecraft-cli` à côté de lui, comme le placent les
+  installateurs). git n'exécute aucun hook pour le commit qui termine une fusion avec conflits, ni après un rebase :
+  lancez vous-même la commande après la première, ou ouvrez le projet. Pour l'éditeur, git ne télécharge rien : dans un
+  clone partiel, il indique que le projet n'a pas pu être contrôlé quand des objets manquent, et la commande les
+  télécharge.
+- **Redonner les valeurs automatiques après une fusion** : `openecraft-cli merge_renumber --project plant/plant.oecproj`
+  (aussi par MCP) trouve les repères et numéros de fil que les deux côtés de la dernière fusion git ont donnés à des
+  objets différents, et donne à ceux du côté entrant qui ont été donnés automatiquement la prochaine valeur libre : `-K5`
+  des deux branches devient `-K5` et `-K6`. `--dry_run true` liste d'abord les nouvelles valeurs ; la modification est
+  une seule étape d'annulation. `changed` contient les nouvelles valeurs, `left` ce qui reste, avec la raison
+  (`reason`) : valeurs saisies du côté entrant, numéros de page (rien n'indique si l'un d'eux a été donné
+  automatiquement) et ce qui est validé ou protégé. `--merge` nomme un autre commit de fusion que le dernier de la
+  branche. À exécuter avant d'enregistrer d'autres modifications du projet fusionné : deux appareils d'un même repère
+  sont lus comme un seul, et après un enregistrement plus rien ne les distingue. Un serveur MCP qui a le projet ouvert
+  le rouvre d'abord après la fusion.
 - **État du dépôt** : `openecraft-cli git_status --path plant` (aussi par MCP) montre la branche, de combien de commits elle
   est en avance (`ahead`) et en retard (`behind`) sur sa branche amont (selon le dernier `git fetch`), ce qui est en cours
   (`under_way` : `merge`, `squash_merge`, `rebase`, `cherry_pick` ou `revert`) et les modifications non validées

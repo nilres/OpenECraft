@@ -63,8 +63,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 150: `repair_project` repairs the files of a project folder from its backup on disk (roadmap 3.17);
     // 151: `changed_pages` reads another state of a project folder from git (roadmap 3.17);
     // 152: `merge_check` reads both sides of a merge from git and the project folder on disk (roadmap 3.31);
-    // 153: `git_status` reads the repository of a project folder and its files on disk (roadmap 3.29).
-    assert!(all().count() <= 153, "the project commands are plugin commands: {}", all().count());
+    // 153: `merge_renumber` reads the sides of a merge from git and the merged files on disk (roadmap 3.31);
+    // 154: `check_merged` reads the sides of the last merge from git (roadmap 3.31);
+    // 155: `git_status` reads the repository of a project folder and its files on disk (roadmap 3.29).
+    assert!(all().count() <= 155, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

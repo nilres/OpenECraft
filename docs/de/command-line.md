@@ -411,6 +411,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (im Projektordner oder `--path <folder>`) setzt beides und `core.longpaths` für Sie.
+  Außerdem registriert es einen git-Hook, `post-merge`, der nach jedem Merge auflistet, was beide Seiten berührt haben
+  (`check_merged`, siehe unten). Ein schon vorhandener Hook `post-merge` bleibt erhalten, und wenn `core.hooksPath` auf
+  einen Ordner außerhalb von `.git` zeigt, wird dort nichts geschrieben: `hook` in der Antwort nennt dann die Zeile, die
+  in diesen Hook gehört.
 
   **Pull Requests auf GitHub:** `openecraft-cli setup_git --workflow` im Projektordner schreibt außerdem
   `.github/workflows/openecraft.yml` in das Repository; checken Sie die Datei ein. Bei jedem Pull Request
@@ -485,6 +489,26 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   der Index von git und die Zweige bleiben, wie sie sind. Während im Ordner ein Merge im Gange ist
   oder nach einem abgebrochenen Speichern des Projekts braucht er `--ours`. Eine Datei, die auf einer Seite nicht gelesen
   werden kann, steht als `refused` in der Liste, und dann werden keine Nummern verglichen (`numbers_compared`).
+- **Prüfung nach einem Merge**: `openecraft-cli check_merged` (`--path`: ein Projektordner oder ein Ordner mit mehreren;
+  auch über MCP) listet dasselbe als Text für den Merge, der der letzte Commit ist, zwischen dessen Eltern, oder
+  für einen Squash-Merge, der noch nicht committet ist; ist der letzte Commit kein Merge, gibt es nichts aus. Der Hook
+  von `setup_git` führt es aus, auch nach einem Fast-Forward (`git pull`) auf einen anderswo gemachten Merge, und der
+  Editor führt es aus, wenn er einen Projektordner oder ein geteiltes Projekt öffnet, und zeigt die Liste bis zum
+  nächsten Commit als Meldung in der Statusleiste (er braucht dafür `openecraft-cli` neben sich, wie die
+  Installationsprogramme es ablegen). Für den Commit, der einen Merge mit Konflikten beendet, und nach einem Rebase führt
+  git keinen Hook aus: Rufen Sie den Befehl nach dem ersten selbst auf oder öffnen Sie das Projekt. Für den Editor holt
+  git nichts nach: In einem Teilklon meldet er, dass das Projekt nicht geprüft werden konnte, wenn Objekte fehlen, und
+  der Befehl holt sie.
+- **Automatische Werte nach einem Merge neu vergeben**: `openecraft-cli merge_renumber --project plant/plant.oecproj`
+  (auch über MCP) findet die Betriebsmittelkennzeichen und Drahtnummern, die beide Seiten des letzten git-Merges
+  verschiedenen Objekten gegeben haben, und gibt denen der hereinkommenden Seite, die automatisch vergeben wurden, den
+  nächsten freien Wert: Aus `-K5` beider Zweige werden `-K5` und `-K6`. `--dry_run true` listet zuerst die neuen Werte;
+  die Änderung ist ein Schritt zum Rückgängigmachen. `changed` enthält die neuen Werte, `left` das, was bleibt, mit dem
+  Grund (`reason`): auf der hereinkommenden Seite eingegebene Werte, Seitennummern (nichts sagt, ob eine automatisch
+  vergeben wurde) und was freigegeben oder geschützt ist. `--merge` nennt einen anderen Merge-Commit als den letzten des
+  Zweigs. Vor dem Speichern anderer Änderungen am zusammengeführten Projekt ausführen: Zwei Betriebsmittel mit einem
+  Kennzeichen werden als eines gelesen, und nach dem Speichern unterscheidet sie nichts mehr. Ein MCP-Server, der das
+  Projekt geöffnet hat, öffnet es nach dem Merge zuerst erneut.
 - **Zustand des Repositorys**: `openecraft-cli git_status --path plant` (auch über MCP) zeigt den Zweig, wie viele Commits
   er vor (`ahead`) und hinter (`behind`) seinem Upstream-Branch liegt (Stand des letzten `git fetch`), was im Gange ist
   (`under_way`: `merge`, `squash_merge`, `rebase`, `cherry_pick` oder `revert`), und die nicht committeten Änderungen

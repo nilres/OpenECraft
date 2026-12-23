@@ -53,7 +53,7 @@ pub fn half_merged(dir: &Path) -> Result<bool, String> {
 }
 
 /// The file or folder `name` of the git folder of `dir`.
-pub(crate) fn git_path(dir: &Path, name: &str) -> Result<PathBuf, String> {
+pub fn git_path(dir: &Path, name: &str) -> Result<PathBuf, String> {
     Ok(dir.join(String::from_utf8_lossy(&git(dir, &["rev-parse", "--git-path", name], None)?).trim()))
 }
 
@@ -76,11 +76,16 @@ pub fn merge_bases(dir: &Path, ours: &str, theirs: &str) -> Result<Vec<String>, 
     }
 }
 
+/// The names of what the folder `dir` holds at the revision `rev`.
+pub fn names_at(dir: &Path, rev: &str) -> Result<Vec<String>, String> {
+    Ok(String::from_utf8_lossy(&git(dir, &["ls-tree", "-z", "--name-only", rev, "--", "."], None)?).split('\0').map(str::to_string).collect())
+}
+
 /// The files of the project of the manifest or index `name` in `dir` as the revision `rev` holds them, its own files
 /// only and those of the folders `more`, the entry under `name` however git keeps its case; none when it has no such project.
 /// Its documents and models are listed empty but for those `whole` names.
 pub fn files_at(dir: &Path, rev: &str, name: &str, more: &[&str], whole: &dyn Fn(&str) -> bool) -> Result<Option<Files>, String> {
-    let names = String::from_utf8_lossy(&git(dir, &["ls-tree", "-z", "--name-only", rev, "--", "."], None)?).split('\0').map(str::to_string).collect::<Vec<_>>();
+    let names = names_at(dir, rev)?;
     let entry = entry_in(&names, name);
     if !names.contains(&entry) {
         return Ok(None);
@@ -102,7 +107,7 @@ pub fn project_at(dir: &Path, name: &str, rev: &str, whole: bool) -> Result<Opti
 
 /// The name of the manifest or index `name` among the names of a revision's folder: as git
 /// keeps it, also when the project was opened under another case of it.
-fn entry_in(names: &[String], name: &str) -> String {
+pub fn entry_in(names: &[String], name: &str) -> String {
     if names.iter().any(|n| n == name) {
         return name.to_string();
     }
@@ -110,7 +115,7 @@ fn entry_in(names: &[String], name: &str) -> String {
 }
 
 /// Runs git in `dir`: its exit code, output and error output.
-pub(crate) fn git_status(dir: &Path, args: &[&str]) -> Result<(i32, Vec<u8>, Vec<u8>), String> {
+pub fn git_status(dir: &Path, args: &[&str]) -> Result<(i32, Vec<u8>, Vec<u8>), String> {
     let out = git_command(dir, args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
     Ok((out.status.code().unwrap_or(-1), out.stdout, out.stderr))
 }
