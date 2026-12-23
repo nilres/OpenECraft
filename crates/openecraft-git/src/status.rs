@@ -2,7 +2,7 @@
 //! under way in it, and the changes not committed, as files and as the two projects to compare. Only reads: neither
 //! the index nor the network is touched, so ahead and behind count against the last fetch.
 
-use super::{files_at, folder_files, git, git_path, git_status, in_work_tree, project_paths};
+use crate::repo::{files_at, folder_files, git, git_path, git_status, in_work_tree, project_paths};
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::Project;
 use openecraft_core::storage::snapshots;
