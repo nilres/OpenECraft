@@ -128,9 +128,25 @@ fn every_merger_of_an_extension_is_found_the_first_one_first() {
     let mut p = Plugins::new(Vec::<String>::new());
     p.add(&CsvMerger, Origin::BuiltIn).unwrap();
     let names: Vec<&str> = p.mergers_for("devices.Csv").iter().map(|m| m.name.as_str()).collect();
-    assert_eq!(names, ["device_list", "other_list"]);
+    // Those that read records come before the connectors of the integration.
+    assert_eq!(names[..2], ["device_list", "other_list"]);
+    assert!(names.contains(&"erp") && names.contains(&"mcad"));
     assert_eq!(p.merger_for("devices.csv").unwrap().name, names[0]);
     assert!(p.mergers_for("plant.oec").is_empty());
+}
+
+#[test]
+fn a_merger_is_not_guessed_among_several_connectors() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let names = |p: &Plugins, file: &str| p.mergers_for(file).iter().map(|m| m.name.clone()).collect::<Vec<_>>();
+    assert_eq!(p.merger_for("panel.FCStd").unwrap().name, "freecad");
+    assert_eq!(p.merger_for("board.net").unwrap().name, "kicad");
+    assert!(p.merger_for("bom.json").is_none() && names(&p, "bom.json").len() > 1);
+    // Without the device list only connectors are left.
+    p.set_enabled("project_imports", false);
+    assert!(p.merger_for("devices.csv").is_none() && names(&p, "devices.csv").len() > 1);
+    p.set_enabled("integration", false);
+    assert!(names(&p, "bom.json").is_empty() && p.merger("plm").is_none());
 }
 
 /// Roadmap 2.6 done-when: a custom property with a unit is added, stored, queried and shown
@@ -1297,7 +1313,7 @@ fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
     let since = Told::at(&h);
     p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
     let after = prj.clone();
-    let errors = p.project_changed(&prj, &h, since);
+    let errors = p.project_changed(&prj, &h, since).errors;
     assert!(errors.len() == 1 && errors[0].contains("everything") && errors[0].contains("full"), "{errors:?}");
     assert!(prj == after && h.can_undo(), "the change stays");
 }
@@ -1346,7 +1362,7 @@ fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
     assert_eq!(names(&events), ["pages", "all"]);
     let (_, e) = &events[0];
     assert!(!e.pages.is_empty() && e.enclosures.is_empty() && e.areas.iter().all(|a| a == "pages"), "{e:?}");
-    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into() }]);
+    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into(), cause: None, operation: None, made_here: true }]);
     // Nothing changed since: no event.
     assert!(tell(&h, &prj).is_empty());
     // An enclosure: the layout handler, not the page handler.
@@ -2099,4 +2115,94 @@ fn dynamic_batch_joins_1000_steps_rolls_back_and_supports_dry_run_diff() {
     assert_eq!(history.undo_steps(), 1, "1001 dynamic steps collapse into one undo step");
     assert_eq!(history.undo(&mut prj), None, "single undo reverts all 1001 steps");
     assert!(!prj.strips.contains_key("-X1"));
+}
+
+/// A handler that answers with `steps`.
+struct Answering(&'static str, Value);
+
+impl Plugin for Answering {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed(self.0), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let steps = self.1.as_array().unwrap().clone();
+        reg.on_change_edit(self.0, crate::Subscription::default(), move |_, _| Ok(steps.clone()));
+        Ok(())
+    }
+}
+
+#[test]
+fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages[0].name.clone();
+    let describe = json!({ "command": "set_page", "args": { "page": page, "description": "Answered" } });
+    p.add(&Answering("fails", json!([describe, { "command": "set_page", "args": { "page": "no such page" } }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("defines", json!([{ "command": "define_script", "args": { "definition": {} } }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("unknown", json!([{ "command": "no_such_command" }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("works", json!([describe])), Origin::BuiltIn).unwrap();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let heard = p.project_changed(&prj, &h, told);
+    assert!(heard.errors.is_empty() && heard.answers.len() == 4, "{heard:?}");
+    // The first one fails at its second step and is taken back, which undoes nothing the others answered.
+    let before = prj.clone();
+    let batch = p.answered(&heard.answers[0], &h, &prj).unwrap().unwrap();
+    p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Plugin, false, false).unwrap_err();
+    assert!(prj == before);
+    for (i, name) in [(1, "define_script"), (2, "no_such_command")] {
+        let e = p.answered(&heard.answers[i], &h, &prj).err().unwrap();
+        assert!(e.contains(name) && e.contains(heard.answers[i].cause.plugin.as_str()), "{e}");
+    }
+    assert!(p.answered(&heard.answers[3], &h, &prj).unwrap().is_some());
+    p.step_guard = Some(std::sync::Arc::new(|_, name, _| Err(format!("{name} is not offered"))));
+    assert!(p.answered(&heard.answers[3], &h, &prj).err().unwrap().contains("set_page is not offered"));
+    p.step_guard = None;
+    // Not for a plugin switched off meanwhile, nor once the edit is undone.
+    p.set_enabled("works", false);
+    assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
+    p.set_enabled("works", true);
+    h.undo(&mut prj);
+    assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
+}
+
+/// A step of an event, made here or not, with the plugin and the depth of its cause.
+fn event_step(seq: u64, made_here: bool, cause: Option<(&str, u32)>) -> crate::EventStep {
+    let cause = cause.map(|(plugin, depth)| openecraft_core::engine::Cause { plugin: plugin.into(), seq: 0, depth });
+    crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause, operation: None, made_here }
+}
+
+#[test]
+fn a_handler_answers_the_steps_made_here_that_are_not_its_own() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Answering("works", json!([{ "command": "list_pages" }])), Origin::BuiltIn).unwrap();
+    let prj = demo_project();
+    let depths = |steps: Vec<crate::EventStep>| {
+        let event = crate::ProjectEvent { everything: true, steps, ..Default::default() };
+        let heard = tell(&p.event_handlers(&prj), &prj, &event);
+        (heard.answers.iter().map(|a| a.cause.depth).collect::<Vec<_>>(), heard.errors.len())
+    };
+    assert_eq!(depths(vec![event_step(1, true, None)]), (vec![1], 0));
+    // Its own step with one another program made: that program answers the other.
+    assert_eq!(depths(vec![event_step(1, true, Some(("works", 1))), event_step(2, false, None)]), (vec![], 0));
+    assert_eq!(depths(vec![event_step(1, true, Some(("other", 3)))]), (vec![4], 0));
+    // A direct edit starts anew, however long the answers beside it have gone on.
+    assert_eq!(depths(vec![event_step(1, true, Some(("works", MAX_CHAIN))), event_step(2, true, None)]), (vec![1], 0));
+    assert_eq!(depths(vec![event_step(1, false, Some(("other", MAX_CHAIN))), event_step(2, true, Some(("other", 1)))]), (vec![2], 0));
+    assert_eq!(depths(vec![event_step(1, true, Some(("other", MAX_CHAIN)))]), (vec![], 1));
+}
+
+#[test]
+fn a_plugin_with_an_id_like_the_command_of_a_script_is_answered() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Answering("script_tools", json!([{ "command": "list_pages" }])), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let heard = p.project_changed(&prj, &h, told);
+    assert_eq!(heard.answers.len(), 1, "{heard:?}");
+    assert!(p.answered(&heard.answers[0], &h, &prj).unwrap().is_some());
 }

@@ -36,8 +36,14 @@ pub const TIMEOUT: Duration = Duration::from_secs(300);
 /// Longest it may take for an event, which comes with every change and has no result to wait for.
 const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
 
+/// Longest it may take to check a deletion, for which the user waits.
+const REMOVAL_TIMEOUT: Duration = Duration::from_secs(2);
+
 /// The time a program gets for `request`, with `longest` for a command.
 fn time_for(request: &Value, longest: Duration) -> Duration {
+    if request["method"] == "before_removal" {
+        return longest.min(REMOVAL_TIMEOUT);
+    }
     if request["method"] == "event" || request["method"] == "events" { longest.min(EVENT_TIMEOUT) } else { longest }
 }
 
@@ -93,6 +99,12 @@ struct Description {
     report_steps: Vec<StepDesc>,
     /// Machine translations of the project texts: answered by `translate` with one translation per line.
     translators: Vec<PaneDesc>,
+    /// Data only: kinds of records the plugin keeps in the project ([`Registry::record_kind`]).
+    record_kinds: Vec<RecordKindDesc>,
+    /// Kinds of operations ([`Registry::operation_kind`]): answered by `apply`.
+    operations: Vec<OperationDesc>,
+    /// Checks asked before objects are deleted: answered by `before_removal`.
+    before_removal: Vec<RemovalDesc>,
     /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
     plc_gateways: Vec<gateway::GatewayDesc>,
 }
@@ -113,12 +125,28 @@ enum EventDesc {
         /// Seconds: the events are gathered and sent as one `events` request at most once in this time ([`Outbox`]).
         #[serde(default)]
         interval: Option<f64>,
+        /// Whether the `commands` of the answer to an event run on the project.
+        #[serde(default)]
+        edits: bool,
+        /// Whether it is told of the steps it made that way.
+        #[serde(default)]
+        own: bool,
     },
 }
 
 /// The fields of an `event` request, and of an event of an `events` request.
 fn event_value(ev: &crate::ProjectEvent) -> Value {
-    let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
+    let step = |s: &crate::EventStep| {
+        let mut v = json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command });
+        if let Some(c) = &s.cause {
+            v["cause"] = json!({ "plugin": c.plugin, "seq": c.seq });
+        }
+        if let Some(o) = &s.operation {
+            v["operation"] = json!(o);
+        }
+        v
+    };
+    let steps: Vec<Value> = ev.steps.iter().map(step).collect();
     json!({ "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })
 }
 
@@ -214,6 +242,46 @@ impl Drop for Outbox {
     fn drop(&mut self) {
         self.flush();
     }
+}
+
+#[derive(Deserialize)]
+struct RemovalDesc {
+    name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
+    #[serde(default)]
+    title: String,
+    /// The kinds of object it is asked about; empty: all.
+    #[serde(default)]
+    kinds: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct OperationDesc {
+    #[serde(flatten)]
+    command: CommandDesc,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    changes: Vec<String>,
+}
+
+/// The answer of `apply`: records to set and to delete, then a changed project; all of it optional.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Applied {
+    records: Vec<Value>,
+    deleted_records: Vec<u64>,
+    project: Option<Value>,
+    result: Value,
+}
+
+#[derive(Deserialize)]
+struct RecordKindDesc {
+    name: String,
+    #[serde(flatten)]
+    kind: openecraft_core::model::records::RecordKind,
 }
 
 #[derive(Deserialize)]
@@ -483,6 +551,40 @@ impl External {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
         }
         Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+    }
+}
+
+impl External {
+    fn add_operation(&self, reg: &mut Registry, o: OperationDesc, own: &crate::builtin::records::Kinds) {
+        let (c, t, kinds, id) = (o.command, self.transport.clone(), own.clone(), self.info.id.clone());
+        let (name, g) = (c.name.clone(), c.graphics.unwrap_or(self.graphics));
+        let changes: Vec<&str> = o.changes.iter().map(String::as_str).collect();
+        reg.operation_kind(c.name.clone(), (text(o.title, &c.name), text(c.help, &c.name)), c.params, &changes, move |ctx, args| {
+            let a: Applied = decode(ask(&t, json!({ "method": "apply", "name": name, "params": args.0, "project": project_value(ctx.project(), g)? }))?)?;
+            if let Some(changed) = a.project {
+                crate::host::edit_copy(ctx, |p| {
+                    *p = answered_project(p, changed, g)?;
+                    Ok(())
+                })?;
+            }
+            for record in a.records {
+                let mut record: serde_json::Map<String, Value> = decode(record)?;
+                // The kind by its name in the plugin.
+                if let Some(kind) = record.get("kind").and_then(Value::as_str).filter(|k| !k.contains('.')) {
+                    let key = format!("{id}.{kind}");
+                    record.insert("kind".into(), key.into());
+                }
+                crate::builtin::records::set_record(ctx, &crate::params::Args(&record), &kinds)?;
+            }
+            for id in a.deleted_records {
+                crate::builtin::records::delete_record(ctx, id, &kinds)?;
+            }
+            Ok(a.result)
+        })
+        .effect(c.effect);
+        if let Some(right) = &c.right {
+            reg.right(right);
+        }
     }
 }
 
@@ -936,9 +1038,9 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
-            let (e, of, interval) = match e {
-                EventDesc::Name(e) => (e, crate::Subscription::default(), None),
-                EventDesc::Of { event, areas, kinds, objects, interval } => (event, crate::Subscription { areas, kinds, objects }, interval),
+            let (e, of, interval, edits) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default(), None, false),
+                EventDesc::Of { event, areas, kinds, objects, interval, edits, own } => (event, crate::Subscription { areas, kinds, objects, own }, interval, edits),
             };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
@@ -948,6 +1050,9 @@ impl Plugin for External {
             if let Some(name) = unknown {
                 return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", self.info.id, name));
             }
+            if edits && interval.is_some() {
+                return Err(tr_fmt!("Plugin {}: an event with an interval cannot edit", self.info.id));
+            }
             let t = self.transport.clone();
             // The ids of what changed, not the project: an event comes with every change.
             match interval {
@@ -956,16 +1061,36 @@ impl Plugin for External {
                     reg.on_change_of(e, of, move |_, ev| outbox.push(ev));
                 }
                 None => {
-                    reg.on_change_of(e, of, move |_, ev| {
+                    reg.on_change_edit(e, of, move |_, ev| {
                         let mut request = event_value(ev);
                         request["method"] = "event".into();
-                        ask(&t, request).map(|_| ())
+                        let mut answer = ask(&t, request)?;
+                        match answer.get_mut("commands").filter(|_| edits).map(Value::take) {
+                            None | Some(Value::Null) => Ok(Vec::new()),
+                            Some(Value::Array(steps)) => Ok(steps),
+                            Some(_) => Err(tr_fmt!("Invalid answer of the plugin: {}", "commands")),
+                        }
                     });
                 }
             }
         }
         for s in desc.symbols {
             reg.symbol(s);
+        }
+        for c in desc.before_removal {
+            let (t, name, g) = (self.transport.clone(), c.name.clone(), c.graphics.unwrap_or(self.graphics));
+            let kinds: Vec<&str> = c.kinds.iter().map(String::as_str).collect();
+            reg.before_removal(c.name.clone(), text(c.title, &c.name), &kinds, move |prj, removed| {
+                let answer = ask(&t, json!({ "method": "before_removal", "name": name, "removed": removed, "project": project_value(prj, g)? }))?;
+                Ok(answer.get("refuse").and_then(Value::as_str).filter(|r| !r.is_empty()).map(String::from))
+            });
+        }
+        let own: crate::builtin::records::Kinds = Arc::new(std::sync::RwLock::new(desc.record_kinds.iter().map(|k| (format!("{}.{}", self.info.id, k.name), k.kind.clone())).collect()));
+        for o in desc.operations {
+            self.add_operation(reg, o, &own);
+        }
+        for k in desc.record_kinds {
+            reg.record_kind(k.name, k.kind);
         }
         for p in desc.panes {
             let (t, name, g) = (self.transport.clone(), p.name.clone(), self.graphics);

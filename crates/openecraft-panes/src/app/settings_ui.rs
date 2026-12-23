@@ -145,6 +145,8 @@ pub struct SettingsUi {
     /// A number of the General or the environment page being dragged, written when the
     /// drag ends.
     pub counting: Option<(&'static str, usize)>,
+    /// A shift of the connection point designations being changed, written when the editing ends.
+    pub shifting: Option<(&'static str, f32)>,
     /// A folder or the category tree of the paths page being typed, written when the field
     /// loses the focus, the page is left or the dialog closes.
     pub typing: Option<(&'static str, String)>,
@@ -194,6 +196,7 @@ impl Default for SettingsUi {
             refused: false,
             identity: None,
             counting: None,
+            shifting: None,
             coloring: None,
             typing: None,
             writer: crate::io::set_user_setting,

@@ -518,3 +518,9 @@
 518	project.units
 519	page.cover_layout
 520	device.parts_power_loss
+521	project.pin_label_side
+522	project.pin_label_offset_x
+523	project.pin_label_offset_y
+524	page.pin_label_side
+525	page.pin_label_offset_x
+526	page.pin_label_offset_y

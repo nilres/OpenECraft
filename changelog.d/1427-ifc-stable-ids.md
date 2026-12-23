@@ -1,0 +1,1 @@
+- **IFC export with lasting IDs:** a BIM program recognises an enclosure and its devices when the panel layout is exported again, also after devices were added, moved or renamed. Projects of old files without a project ID keep the IDs they had.

@@ -230,10 +230,10 @@ what is built; the text above is the target.
 | `route_node`, `route_segment` of the plant | `Field::nodes`, `Field::segments` | Coordinates in metres on no page; places of devices are `Field::places` |
 | `route_segment` between buildings | `Layout::site_links` | Joins two building entries; 2.27 leaves it as it is |
 | Medium class, cross-section | `RoutingPath::kind`, `classes`, `width`, `reserve`; `Segment::classes`, `width`, `height`, `reserve` | |
-| Length override | `Segment::length`, `SiteLink::length` | On a path with 2.27 PR 1 |
-| Closed flag | None | On a path with 2.27 PR 1, on a duct with PR 2, on a segment with PR 4 |
+| Length override | `Segment::length`, `SiteLink::length` | `RoutingPath::length` too: for wires and hoses in ducts, for cables in 3D with 2.27 PR 2 |
+| Closed flag | `RoutingPath::closed` | On a duct with 2.27 PR 2, on a segment with PR 4 |
 | `route_pin` of a cable of the plant | `RouteDef` (`via`, `avoid`) | `via` names nodes in order, `avoid` segments |
-| `route_pin` in a cabinet | `Layout::controls`, `Layout::frozen` | Points in space, not segments; segments with 2.27 PR 3 |
+| `route_pin` in a cabinet | `Layout::route_rules`, `Layout::controls`, `Layout::frozen` | The rules, in the order of their priority, name ducts and paths to take or avoid by ID; the others hold points in space |
 | `route`, `fill` | The queries `wiring_of`, `rerouted`, `duct_fill`, `field_plan` and those of the 3D router | |
 | `joint_path` | None | F09.13 |
 

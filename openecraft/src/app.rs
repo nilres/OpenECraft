@@ -527,6 +527,7 @@ impl App {
         let mut disabled_plugins: Vec<String> = Vec::new();
         let mut trusted_masters = std::collections::BTreeSet::new();
         let mut plugin_folders: Vec<String> = Vec::new();
+        let mut script_triggers: Vec<String> = Vec::new();
         let mut language: Option<String> = None;
         let mut shortcuts = crate::shortcuts::Shortcuts::default();
         let mut gestures = crate::gestures::Gestures::default();
@@ -574,6 +575,7 @@ impl App {
             disabled_plugins = stored::get(storage, plugins_ui::STORAGE_KEY).unwrap_or_default();
             trusted_masters = stored::get(storage, library_sync_ui::TRUSTED_KEY).unwrap_or_default();
             plugin_folders = stored::get(storage, plugins_ui::FOLDERS_KEY).unwrap_or_default();
+            script_triggers = stored::get(storage, plugins_ui::TRIGGERS_KEY).unwrap_or_default();
             if let Some(stored) = stored::get(storage, crate::shortcuts::STORAGE_KEY) {
                 shortcuts = crate::shortcuts::Shortcuts::from_storage(&stored);
             }
@@ -651,6 +653,10 @@ impl App {
         }
         for id in &disabled_plugins {
             plugins.set_enabled(id, false);
+        }
+        plugins.asks_for_triggers = true;
+        for key in &script_triggers {
+            plugins.trust_trigger(key.clone());
         }
         let first_start = !shell.started && !stored;
         let whats_new = whats_new::at_start(first_start, &shell.seen_version);
@@ -816,7 +822,7 @@ impl App {
             branches_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
-            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders),
+            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers),
             autosave,
             browser,
             browser_read_only: false,
@@ -1204,6 +1210,8 @@ impl App {
         use crate::startup::Origin;
         if let Some(sh) = &self.remote.shared {
             Origin::Server { url: &self.remote.url, name: &sh.name, link: self.remote.link }
+        } else if let Some(name) = self.session.branch_name() {
+            Origin::Branch(name)
         } else if let Some(f) = &self.session.file_name {
             Origin::File(f)
         } else if let Some(p) = &self.recovery {
@@ -1608,6 +1616,10 @@ impl App {
         let can_commit = !self.input_busy(ctx);
         if self.session.commit(can_commit) {
             // Undo, the title and the status bar show the change at once.
+            ctx.request_repaint();
+        }
+        // A drawing of a page shown loads before the next frame, which draws it (the browser).
+        if self.session.drawings_wanted() {
             ctx.request_repaint();
         }
         if can_commit {
@@ -2170,6 +2182,7 @@ impl eframe::App for App {
         self.panel_ui.double_click_other = self.shell.double_click_other;
         self.panel_ui.gpu_3d = self.shell.gpu_3d && frame.gl().is_some();
         self.lighting.view.gpu_3d = self.panel_ui.gpu_3d;
+        self.editor.gpu_pages = openecraft_canvas::scene2d::gpu::from_env() && frame.gl().is_some();
         openecraft_ui::nav::set(&ctx, self.editor.gestures.nav(self.shell.nav));
         crate::shortcuts::set(&ctx, &self.editor.shortcuts);
         crate::gestures::set(&ctx, &self.editor.gestures);
@@ -2377,6 +2390,7 @@ impl eframe::App for App {
         stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins.disabled());
         stored::set(storage, library_sync_ui::TRUSTED_KEY, &self.library_masters.trusted);
         stored::set(storage, plugins_ui::FOLDERS_KEY, &self.plugins_ui.folders());
+        stored::set(storage, plugins_ui::TRIGGERS_KEY, &self.plugins_ui.trusted);
         stored::set(storage, crate::shortcuts::STORAGE_KEY, &self.editor.shortcuts.to_storage());
         stored::set(storage, crate::gestures::STORAGE_KEY, &self.editor.gestures.to_storage());
         stored::set(storage, crate::workspaces::STORAGE_KEY, &self.layouts);

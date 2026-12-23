@@ -144,7 +144,7 @@ Imports a file of another system into the open project, e.g. a device list: matc
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Tuo osatiedoston osapalvelimeen; EDZ-tiedoston kuvat ja makrot tallennetaan osiensa yhteyteen
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Tuo laitekuvauksia GSDML- (PROFINET) tai ESI-tiedostosta (EtherCAT) projektiin
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ei tuo mitään: kertoo, mitä ennen tuontia on hyvä tietää (esim. kuinka moni lehti ei mahdu sivulleen) ja mitä parametreja tuojalla on
-Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)	Tuo vain näiden pilkuilla erotettujen laitetunnusten tietueet (oletus: kaikki paitsi poistot; laite poistetaan vain, jos sen tunnus on mainittu tässä)
+Imports only the rows of these keys (device tags, part numbers, pages), separated by commas (default: all but deletions; a device is deleted only when its tag is named here)	Tuo vain näiden pilkuilla erotettujen avainten (laitetunnukset, osanumerot, sivut) rivit (oletus: kaikki paitsi poistot; laite poistetaan vain, jos sen tunnus on mainittu tässä)
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Tuo esisuunnittelun segmentit ja suunnitellut laitteet CSV- tai Excel-tiedostosta (sarakkeet Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Tuo tarkastajan projektin PDF-vientiin tekemät kommentit (huomautukset, tekstiruudut, korostukset, muodot, vastaukset) tarkastustasolle; aiemmin tuodut kommentit ohitetaan
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Lisää makron makrokirjastotiedostosta: ikkunamakron sivulle makrolaatikkona, sivumakron uutena sivuna sen jälkeen
@@ -190,7 +190,7 @@ Name of a built-in template (list_structure_templates)	Sisäisen mallin nimi (li
 Name of a template (list_project_templates) or a template file	Mallin nimi (list_project_templates) tai mallitiedosto
 Name of the check scheme (default: the one the project uses)	Tarkistusskeeman nimi (oletus: projektin käyttämä skeema)
 Name of the copy and its file (one project only), without the characters file systems refuse	Kopion ja sen tiedoston nimi (vain yksi projekti) ilman merkkejä, joita tiedostojärjestelmät eivät hyväksy
-Name of the import (default: chosen by the extension)	Tuonnin nimi (oletus: valitaan tiedostopäätteen mukaan)
+Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)	Tuonnin nimi: device_list tai liitin, esim. erp, pdm, plm, ecad tai mcad (oletus: valitaan tiedostopäätteen mukaan, pakollinen, kun useampi liitin käyttää samaa päätettä)
 Name of the importer (default: chosen by the extension)	Tuojan nimi (oletus: valitaan tiedostopäätteen mukaan)
 Name of the knowledge vault (default Vault)	Vaultin nimi (oletus Vault)
 Name of the pane	Ruudun nimi
@@ -380,7 +380,6 @@ The file has {} pages	Tiedostossa on {} sivua
 The file name {} cannot name the files of the steps	Tiedostonimeä {} ei voi käyttää vaiheiden tiedostojen nimeämiseen
 The folder has no EPLAN window macros	Kansiossa ei ole EPLAN-ikkunamakroja
 The history of the project folder cannot be written: {}	Projektikansion historiaa ei voi kirjoittaa: {}
-The history segment {} fails its hash chain or cannot be read; project_history lists the details	Historiaosuus {} rikkoo tiivisteketjunsa tai sitä ei voida lukea; project_history näyttää yksityiskohdat
 The open project has unsaved changes: save it first or pass discard	Avoimessa projektissa on tallentamattomia muutoksia: tallenna se ensin tai anna discard
 The part number must not be empty	Osanumero ei saa olla tyhjä
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Osat on tarkoitettu OpenECraftin yhteisiin osiin: jokainen tarvitsee lisenssinsä

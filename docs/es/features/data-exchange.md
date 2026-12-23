@@ -15,11 +15,14 @@ Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
-página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004;
+página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004,
+o las páginas elegidas como un archivo cada una en un archivo ZIP (`dxf_zip`, `dwg_zip`), con el
+nombre de la página, a petición en una carpeta por identificador de estructura del árbol de
+páginas (`folders`);
 cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de
 función y sus designaciones de conexión como atributos (opción de exportación *Explode*,
-`explode`: líneas y textos sueltos en su lugar), SVG por página, páginas como imágenes **PNG** (`png` una página, `png_zip` un archivo por página con su nombre; de 100 a
-10000 píxeles de ancho, en color, gris o blanco y negro), las páginas como dibujo de **Visio** (`vsdx`, una página del dibujo por página, cada símbolo un grupo con el nombre de su equipo, los repetidos colocados desde un patrón común; `explode`: formas sueltas; *Archivo › Importación* lee dibujos `.vsdx` y `.vdx` con sus patrones (plantillas) como páginas de esquema, `visio`), HTML imprimible, lista de hilos para producción (CSV con números de hilo,
+`explode`: líneas y textos sueltos en su lugar), SVG por página, páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
+10000 píxeles de ancho, en color, gris o blanco y negro; `depth`: 24 bits color, 8 bits gris o 1 bit, `quality` de un JPG), las páginas como dibujo de **Visio** (`vsdx`, una página del dibujo por página, cada símbolo un grupo con el nombre de su equipo, los repetidos colocados desde un patrón común; `explode`: formas sueltas; *Archivo › Importación* lee dibujos `.vsdx` y `.vdx` con sus patrones (plantillas) como páginas de esquema, `visio`), HTML imprimible, lista de hilos para producción (CSV con números de hilo,
 extremos, color, sección, longitud tendida, longitud de pelado y terminación de
 ambos extremos (puntera según DIN 46228-4, puntera doble, terminal de anillo, de
 horquilla, de punta, faston macho o faston hembra) con sus artículos, una puntera doble
@@ -33,7 +36,11 @@ datos NC de las placas de montaje, el **diseño del armario en 3D** como **glTF 
 (MCAD; sólidos facetados con colores, milímetros, z hacia arriba), **IGES 5.3** (MCAD;
 sólidos B-rep con caras planas, cáscaras abiertas para mallas no cerradas, colores y
 nombres), **IFC4** (BIM; un cuadro de distribución por envolvente con sus componentes
-como elementos triangulados), **JT** (visores PLM; mallas de tiras de triángulos por
+como elementos triangulados; el GlobalId de una envolvente y de cada elemento es el GUID del
+objeto, de modo que un programa BIM lo reconoce en la siguiente exportación aunque se haya
+movido o renombrado; el conjunto de propiedades `OpenECraft_Part` de una envolvente y de cada
+elemento contiene la designación de dispositivo, el número de artículo, el fabricante, el
+número de tipo, la descripción y el peso en kg de su artículo (en un carril, una canaleta o un embarrado, según la longitud cortada), si el proyecto los conoce), **JT** (visores PLM; mallas de tiras de triángulos por
 elemento, estructura JT 8.1), **Parasolid XT** (MCAD como SolidWorks, NX, Solid Edge,
 Onshape; texto de transmisión del esquema V13 en metros, cada pieza cerrada un cuerpo
 sólido facetado cuyos triángulos coplanarios se fusionan en caras planas, las mallas
@@ -118,6 +125,11 @@ conector; el registro de intercambio se conserva en el proyecto. Los dispositivo
 posiciones en el diseño del armario y las páginas llevan el GUID del objeto
 (`guid`), de modo que una importación encuentra por él un dispositivo o una página
 renombrados desde la exportación.
+
+Los mismos archivos los lee *Archivo › Importación › Importar en el proyecto abierto* (línea de
+comandos y MCP: `import_into`, p. ej. `--merger plm --options profile=Nombre`), que muestra lo que
+cambian en la vista previa de importación y lo aplica como un solo paso de deshacer; los conflictos
+se quedan como están en el proyecto.
 
 ## KiCad y FreeCAD
 

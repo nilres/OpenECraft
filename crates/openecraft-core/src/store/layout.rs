@@ -1440,12 +1440,12 @@ impl ProjectFolder {
         result
     }
 
-    /// A change of the file format (standards that gained or lost their items) goes to the
-    /// manifest too, which older versions read before the project: in the same step.
+    /// A new name of the project and a change of its file format go to the manifest too, which
+    /// older versions read before the project: in the same step.
     /// A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
     /// Under a lease a raised layout goes with it, before the files.
-    fn stage_format(&self, changes: &Changeset, manifest: &mut Option<Manifest>, writes: &mut Vec<(String, Vec<u8>)>, saved: &mut Saved) -> Result<(), String> {
-        if let Some(format) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)) {
+    fn stage_manifest(&self, changes: &Changeset, manifest: &mut Option<Manifest>, writes: &mut Vec<(String, Vec<u8>)>, saved: &mut Saved) -> Result<(), String> {
+        if let Some((format, name)) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index).zip(storage::index_name(index))) {
             let base = match &*manifest {
                 Some(raised) => Ok(Some(raised.clone())),
                 None => self.disk_manifest(),
@@ -1454,8 +1454,8 @@ impl ProjectFolder {
                 Err(_) => saved.foreign += 1,
                 Ok(base) => {
                     let base = base.unwrap_or_else(|| self.manifest.clone());
-                    if base.format != format {
-                        let changed = Manifest { format, ..base };
+                    if base.format != format || base.name != name {
+                        let changed = Manifest { format, name, ..base };
                         if manifest.is_some() {
                             *manifest = Some(changed);
                         } else {
@@ -1581,7 +1581,7 @@ impl ProjectFolder {
         for rel in &gone {
             seen.remove(rel);
         }
-        self.stage_format(changes, &mut manifest, &mut staged.writes, &mut saved)?;
+        self.stage_manifest(changes, &mut manifest, &mut staged.writes, &mut saved)?;
         // The record of the hashes, and the folded number, after the files: in the same step. The
         // record is a cache: a folder of the journal that cannot be made (a file in its place) leaves
         // both out instead of failing the step.
@@ -1667,20 +1667,20 @@ impl ProjectFolder {
     /// The archive (`.oecz`, version 3) of this folder with `prj` as its project: the
     /// files the folder would hold after a save (the manifest with the project's name,
     /// `project.json`, `pages/`, `data/`, `documents/`) and the `models/`, `library/` and
-    /// `history/` files of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
+    /// `history/` files (not with `no_history`) of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
     /// The PDF is drawn with the reports of a registry (built-in and of plugins), as
     /// `archive::archive_with`.
     pub fn archive_with(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
-        let beside = self.beside_project()?;
+        let beside = self.beside_project(opts)?;
         self.archive_beside(prj, opts, reports, beside)
     }
 
-    /// The `models/`, `library/` and `history/` files of the disk an archive of this folder takes
-    /// ([`ProjectFolder::archive_with`]), read at once: an archive written beside the window (a job)
+    /// The `models/`, `library/` and (not with `no_history`) `history/` files of the disk an archive
+    /// of this folder takes ([`ProjectFolder::archive_with`]), read at once: an archive written beside the window (a job)
     /// takes them as they were when it started, while the window's saves go on.
-    pub fn beside_project(&self) -> Result<Beside, String> {
+    pub fn beside_project(&self, opts: &ArchiveOptions) -> Result<Beside, String> {
         let mut files = Vec::new();
-        for top in [MODELS, LIBRARY, "history"] {
+        for top in [MODELS, LIBRARY].into_iter().chain((!opts.no_history).then_some("history")) {
             for path in walk(&*self.fs, &self.dir().join(top)) {
                 let rel = rel_path(self.dir(), &path);
                 if !volatile(&rel) && !library::is_file(&rel) {
@@ -1691,7 +1691,7 @@ impl ProjectFolder {
         Ok(Beside(files))
     }
 
-    /// [`ProjectFolder::archive_with`] with the files `beside` read before.
+    /// [`ProjectFolder::archive_with`] with the files `beside` read before with the same options.
     pub fn archive_beside(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports, beside: Beside) -> Result<Vec<u8>, String> {
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -2030,7 +2030,7 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of each system in a file of their own (split layout 8, 3.22 follow-ups PR 4); 24 the library files
 /// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
 /// (roadmap 2.44 PR 5); 26 the maps keyed by device or route by the ids of the devices and cables
-/// (split layout 9, roadmap 2.2b PR 5d). A save or
+/// (split layout 9, roadmap 2.2b PR 5d), and the records of plugins (roadmap 2.47). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
 pub const FOLDER_LAYOUT: u32 = 26;

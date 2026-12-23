@@ -359,6 +359,9 @@ impl Session {
             if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)) {
                 return Err(reason);
             }
+            if let Some(reason) = openecraft_api::removal::ask(self.plugins.removal_checks(), h.committed(), &next).refused {
+                return Err(reason);
+            }
             let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
             // The ops are all that differs from the committed project.
             let done = ops.is_empty() || with_origin(h, origin, |h| {
@@ -757,6 +760,15 @@ impl Session {
         Ok(())
     }
 
+    /// An agent kept on a branch writes projects only to new files: the one at `path` is another project, or the one the
+    /// branch belongs to.
+    pub fn may_replace(&self, path: &Path) -> Result<(), String> {
+        match self.mcp_branch.as_ref().filter(|_| path.exists()) {
+            Some(branch) => Err(crate::mcp::only_branch(branch)),
+            None => Ok(()),
+        }
+    }
+
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         if self.dry_run {
@@ -765,10 +777,8 @@ impl Session {
         if let Some(on) = &self.branch {
             return Err(tr_fmt!("The branch {} is saved by itself; switch back to the project to save it", on.branch.branch.name));
         }
-        if let Some(branch) = &self.mcp_branch {
-            if path.map(Path::new).or(self.path.as_deref()).is_some_and(Path::exists) {
-                return Err(crate::mcp::only_branch(branch));
-            }
+        if let Some(path) = path.map(Path::new).or(self.path.as_deref()) {
+            self.may_replace(path)?;
         }
         let saved = self.save_as(path);
         // Not saved elsewhere: the folder this run let go for it is hosted again (or joined).
@@ -1541,11 +1551,44 @@ impl Session {
     /// ([`Session::edit_typed`], [`Session::run_command`]), so there is nothing left to record.
     pub fn commit(&mut self) {
         self.write_folder();
-        if let (Some(h), Some(prj)) = (&self.history, &self.project) {
-            let errors = self.plugins.project_changed(prj, h, self.told);
+        // An edit of a handler is a change the handlers are told of too: at most `MAX_CHAIN` rounds.
+        while let (Some(h), Some(prj)) = (&self.history, &self.project) {
+            let heard = self.plugins.project_changed(prj, h, self.told);
             self.told = openecraft_api::Told::at(h);
-            self.warnings.extend(errors);
+            self.warnings.extend(heard.errors);
+            if heard.answers.is_empty() {
+                return;
+            }
+            for answer in heard.answers {
+                if let Err(e) = self.run_answer(&answer) {
+                    self.warnings.push(e);
+                }
+            }
+            // An answer the host refuses is no failure of the tool that was answered.
+            let before = self.refused.take();
+            self.write_folder();
+            match before {
+                Some(e) => self.refused = Some(e),
+                None => self.warnings.extend(self.refused.take()),
+            }
         }
+    }
+
+    /// Runs the edit an event handler asked for as one undo step of its own.
+    fn run_answer(&mut self, answer: &openecraft_api::Answer) -> Result<(), String> {
+        let (Some(h), Some(prj)) = (&mut self.history, &self.project) else { return Ok(()) };
+        let Some(batch) = self.plugins.answered(answer, h, prj)? else { return Ok(()) };
+        h.cause = Some(answer.cause.clone());
+        let own = std::mem::replace(&mut self.origin, openecraft_core::engine::Origin::Plugin);
+        let ran = match batch.as_slice() {
+            [(command, args)] => self.run_command(command, args).map(|_| ()),
+            _ => self.run_batch(&batch).map(|_| ()),
+        };
+        self.origin = own;
+        if let Some(h) = &mut self.history {
+            h.cause = None;
+        }
+        ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
     }
 
     /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`):
@@ -1572,9 +1615,18 @@ impl Session {
 
     /// Undoes the last change; false if there is none.
     pub fn undo(&mut self) -> Result<bool, String> {
+        self.undo_step(false)
+    }
+
+    /// [`Session::undo`] of what of the last step no other program or user changed since.
+    pub fn undo_rest(&mut self) -> Result<bool, String> {
+        self.undo_step(true)
+    }
+
+    fn undo_step(&mut self, rest: bool) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
-        let refused = h.undo(prj);
+        let refused = if rest { h.undo_rest(prj) } else { h.undo(prj) };
         self.write_folder();
         refused.map_or(Ok(can), Err).and_then(|can| self.host_refused().map(|()| can))
     }

@@ -14,10 +14,12 @@ project on A4; comments made on it are read back at their place), **DXF** and **
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
-paper size, in a DXF or DWG of AutoCAD 2004; every symbol is a block reference with its device
+paper size, in a DXF or DWG of AutoCAD 2004, or the chosen pages as a file each in a ZIP archive
+(`dxf_zip`, `dwg_zip`), named after the page, on request in a folder per structure
+identifier of the page tree (`folders`); every symbol is a block reference with its device
 tag, function text and connection point designations as attributes (export option
-*Explode*, `explode`: single lines and texts instead), SVG per page, pages as **PNG** pictures (`png` one page, `png_zip` a file per page named after it; 100 to 10000
-pixels wide, in colour, grey or black and white), the pages as a **Visio** drawing (`vsdx`, a page of the drawing per page, every symbol a group named after its device, repeated ones placed from a shared master; `explode`: single shapes; *File › Import* reads `.vsdx` and `.vdx` drawings with their masters (stencils) as schematic pages, `visio`), printable HTML, production wire list (CSV with wire numbers,
+*Explode*, `explode`: single lines and texts instead), SVG per page, pages as pictures (**PNG**, **JPG**, **BMP**, **GIF** or **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` one page, `png_zip` a file per page named after it, of the file type `type`; 100 to 10000
+pixels wide, in colour, grey or black and white; `depth`: 24 bit colour, 8 bit grey or 1 bit, `quality` of a JPG), the pages as a **Visio** drawing (`vsdx`, a page of the drawing per page, every symbol a group named after its device, repeated ones placed from a shared master; `explode`: single shapes; *File › Import* reads `.vsdx` and `.vdx` drawings with their masters (stencils) as schematic pages, `visio`), printable HTML, production wire list (CSV with wire numbers,
 ends, colour, cross-section, routed length, stripping length and termination of
 both ends (ferrule per DIN 46228-4, twin ferrule, ring, fork, pin, flat plug or
 receptacle terminal) with their parts, a twin ferrule named with the other wire and
@@ -30,7 +32,10 @@ PLM; metres, one node per enclosure and item, colours), **STEP AP214** (MCAD;
 faceted solids with colours, millimetres, z up), **IGES 5.3** (MCAD; B-rep solids
 with planar faces, open shells for non-closed meshes, colours and names), **IFC4**
 (BIM; a distribution board per enclosure with its components as triangulated
-elements), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
+elements; the GlobalId of an enclosure and of each item is the GUID of the object, so a
+BIM program finds it in the next export although it was moved or renamed; the property set `OpenECraft_Part` of an enclosure and
+of each item has the device tag, part number, manufacturer, type number, description and
+weight in kg of its part (of a rail, duct or busbar for its cut length), as far as the project knows them), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
 **Parasolid XT** (MCAD such as SolidWorks, NX, Solid Edge, Onshape; transmit text of
 schema V13 in metres, every closed part a faceted solid body whose coplanar
 triangles are merged into planar faces, open meshes a sheet body) and **SolidCraft**
@@ -107,6 +112,10 @@ other system left unchanged never overwrite local edits. A neutral exchange file
 the exchange log is kept in the project. Devices, their places in the panel layout and
 pages carry the GUID of the object (`guid`), so an import finds a device or page that
 was renamed since the export by it.
+
+The same files are read by *File › Import › Import into open project* (command line and MCP:
+`import_into`, e.g. `--merger plm --options profile=Name`), which shows what they change in the
+import preview and applies it as one undo step; conflicts stay as they are in the project.
 
 ## KiCad and FreeCAD
 
