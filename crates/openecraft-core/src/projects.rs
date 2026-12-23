@@ -494,7 +494,7 @@ impl Batch {
             let m = archive::manifest(bytes).unwrap_or_default();
             let pdf = pdf.filter(|_| m.files.iter().any(|f| f == "project.pdf"));
             let (pdf, reports) = pdf.unzip();
-            archive::archive_with(&prj, &archive::ArchiveOptions { comment: m.comment, date: date.into(), pdf, compact: false }, reports.map(|of| of(&prj)).unwrap_or_default())?
+            archive::archive_with(&prj, &archive::ArchiveOptions { comment: m.comment, date: date.into(), pdf, ..Default::default() }, reports.map(|of| of(&prj)).unwrap_or_default())?
         } else {
             prj.checked_json()?.into_bytes()
         };
