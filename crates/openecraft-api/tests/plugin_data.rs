@@ -40,7 +40,7 @@ impl Copy {
 }
 
 fn whole_life(plugin: &dyn Plugin) {
-    let mut plugins = Plugins::builtin();
+    let mut plugins = Plugins::new([] as [&str; 0]);
     plugins.add(plugin, Origin::External("measuring_points".into())).unwrap();
     let mut start = Project::default();
     if start.pages.is_empty() {
@@ -52,10 +52,10 @@ fn whole_life(plugin: &dyn Plugin) {
     // Done, undone and redone, without the plugin.
     a.run(&plugins, "add_measuring_point", json!({ "page": page, "limit": 5 })).unwrap();
     assert_eq!(a.points(), [("MP1".to_string(), Some(5.0))]);
-    let none = Plugins::builtin();
+    let none = Plugins::new([] as [&str; 0]);
     assert!(none.command("add_measuring_point").is_none());
-    assert!(a.history.undo(&mut a.prj) && a.prj.records.is_empty());
-    assert!(a.history.redo(&mut a.prj));
+    assert!(a.history.undo(&mut a.prj).is_some() && a.prj.records.is_empty());
+    assert!(a.history.redo(&mut a.prj).is_some());
     assert_eq!(a.points().len(), 1);
 
     // Journalled with its kind, and replayed over the project as it was.

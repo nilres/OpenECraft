@@ -47,7 +47,7 @@ fn the_kinds_of_a_missing_plugin_are_shown_and_not_editable() {
     prj.record_kinds.insert("gone.thing".into(), RecordKind::default());
     // The project was edited with a newer version of the plugin.
     prj.record_kinds.insert("meter.point".into(), RecordKind { version: 2, title: "Newer".into(), ..point() });
-    let mut plugins = Plugins::builtin();
+    let mut plugins = Plugins::new([] as [&str; 0]);
     plugins.add(&Meter, Origin::BuiltIn).unwrap();
     let all = kinds(&plugins, &prj);
     assert_eq!(all.iter().map(|(k, (kind, there))| (k.as_str(), title(k, kind), *there)).collect::<Vec<_>>(), [("gone.thing", "gone.thing", false), ("meter.point", "Newer", true)]);
