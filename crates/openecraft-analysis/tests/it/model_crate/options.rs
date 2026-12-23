@@ -698,6 +698,28 @@ fn a_kept_page_comes_back_after_the_page_named() {
 }
 
 #[test]
+fn another_state_of_switched_off_content_comes_back_switched_off() {
+    let (mut prj, id) = mixed();
+    set_active(&mut prj, "Off", false).unwrap();
+    let symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
+        Item::Symbol(s) => Some(s.clone()),
+        _ => None,
+    });
+    let mut symbol = symbols.last().unwrap();
+    symbol.function_text = "Another state".into();
+    prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Symbol(symbol), order: Vec::new() }]);
+    settle(&mut prj);
+    let kept: Vec<u64> = prj.lost_content().map(|(item, _)| item.id()).collect();
+    assert_eq!(kept.len(), 1);
+    assert!(prj.option_content().get(&kept[0]).is_some_and(|(kind, page)| *kind == "symbol" && page.is_none()), "listed with its option");
+    let symbols = page_of(&prj, id).symbols.len();
+    assert_eq!(restore_lost(&mut prj, id, &[]), Ok(1));
+    let page = page_of(&prj, id);
+    assert_eq!((page.symbols.len(), page.switched_off_items().len()), (symbols, 6));
+    assert_ids_once(&prj, "another state");
+}
+
+#[test]
 fn the_content_of_options_is_listed_with_its_kind_and_page() {
     let (mut on, id) = mixed();
     let listed = |prj: &Project| prj.option_content().into_iter().map(|(id, (kind, pg))| (id, kind, pg.map(|p| p.id))).collect::<Vec<_>>();
@@ -785,4 +807,166 @@ fn a_copied_page_takes_its_switched_off_content_along() {
     assert!(!to.model_options.get("Off").unwrap().active);
     assert_eq!(page_of(&to, copied.pages[0]).switched_off_items().len(), 5);
     assert_ids_once(&to, "transferred");
+}
+
+/// A project whose option is off and holds a symbol, a wire and a text of the first page and the second page,
+/// each with a name of the project nothing else uses.
+fn used_while_off() -> Project {
+    let mut prj = with_pages(2);
+    let (symbol, wire, text) = (prj.new_id(), prj.new_id(), prj.new_id());
+    prj.pages[0].symbols.push(SymbolInst { id: symbol, tag: "-K9".into(), sym: "user:own".into(), scheme: "Own".into(), function_def: "user.own".into(), function_text: "Only here".into(), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: wire, class: "Own".into(), ..Default::default() });
+    prj.pages[0].texts.push(TextItem { id: text, text: "A note".into(), layer: "Own".into(), ..Default::default() });
+    prj.pages[1].location = "OWN".into();
+    prj.pages[1].type_key = "own".into();
+    let page = prj.pages[1].id;
+    define(&mut prj, "Off", "", "").unwrap();
+    assign(&mut prj, "Off", &[symbol, wire, text, page]).unwrap();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty() && prj.pages[0].wires.is_empty() && prj.pages[0].texts.is_empty());
+    prj
+}
+
+#[test]
+fn switched_off_content_follows_the_names_of_the_project() {
+    use openecraft_core::{functions, graphics, props};
+    let mut prj = used_while_off();
+    graphics::rename_layer(&mut prj, "Own", "New");
+    assert_eq!(prj.rename_class_references("Own", "New"), 1);
+    prj.property_db.schemes.push(props::Scheme { name: "Own".into(), ..Default::default() });
+    props::rename_scheme(&mut prj, "Own", "New").unwrap();
+    assert_eq!(functions::remove(&mut prj, "user.own"), 1);
+    let scheme = prj.library_id(props::KIND, "New");
+    set_active(&mut prj, "Off", true).unwrap();
+    let page = &prj.pages[0];
+    assert_eq!((page.texts[0].layer.as_str(), page.wires[0].class.as_str()), ("New", "New"));
+    assert_eq!((page.symbols[0].scheme.as_str(), page.symbols[0].function_def.as_str()), (scheme.as_str(), ""));
+}
+
+#[test]
+fn what_only_switched_off_content_uses_is_in_use() {
+    use openecraft_core::{maintenance, props, structure, symlib, translation};
+    let mut prj = used_while_off();
+    prj.structures.define(structure::Aspect::Location, "OWN", "");
+    prj.structures.define(structure::Aspect::Location, "SPARE", "");
+    for line in ["Only here", "Spare"] {
+        prj.languages.dictionary.insert(line.into(), Default::default());
+    }
+    for name in ["Own", "Spare"] {
+        prj.property_db.schemes.push(props::Scheme { name: name.into(), ..Default::default() });
+    }
+    let plan = maintenance::plan(&prj, &Default::default());
+    assert_eq!(plan.remove.structure, ["+SPARE"]);
+    assert_eq!(plan.remove.translations, ["Spare"]);
+    assert_eq!(plan.remove.schemes, ["Spare"]);
+    assert_eq!((structure::remove_unused(&mut prj), translation::remove_unused(&mut prj)), (1, 1));
+    assert_eq!((symlib::usage(&prj, "user:own"), symlib::usage_counts(&prj).get("user:own")), (1, Some(&1)));
+    // Nothing else of the project is read as switched on by this.
+    assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty());
+}
+
+#[test]
+fn a_deleted_device_keeps_the_data_its_switched_off_function_needs() {
+    let mut prj = used_while_off();
+    prj.devices.insert("-K9".into(), Default::default());
+    openecraft_core::cross_select::delete_device(&mut prj, "-K9");
+    assert!(prj.devices.contains_key("-K9"));
+    set_active(&mut prj, "Off", true).unwrap();
+    openecraft_core::cross_select::delete_device(&mut prj, "-K9");
+    assert!(!prj.devices.contains_key("-K9") && prj.pages[0].symbols.is_empty());
+}
+
+/// The step that switches the option *Off* to `active`.
+fn switch(active: bool) -> openecraft_core::engine::TypedOp {
+    openecraft_core::engine::TypedOp::SwitchOption { option: "Off".into(), before: !active, after: active }
+}
+
+#[test]
+fn a_switch_as_an_op_gives_the_project_and_the_changes_of_the_same_edit() {
+    use openecraft_core::analysis::{Analysis, QueryDb};
+    use openecraft_core::changes::{ChangeSet, Input, Objects};
+    use openecraft_core::engine::{diff, Op};
+    let (mut prj, id) = mixed();
+    let page = prj.pages[1].id;
+    let mut db = QueryDb::default();
+    db.analyse(&prj);
+    for active in [false, true, false] {
+        let before = prj.clone();
+        let mut edited = prj.clone();
+        set_active(&mut edited, "Off", active).unwrap();
+        let ops = [Op::Typed(switch(active))];
+        prj.apply_step(&ops).unwrap();
+        assert!(prj == edited, "active {active}");
+        let set = ChangeSet::of_ops_in(&ops, &prj);
+        assert_eq!(set.0, [Input::Page(page), Input::Page(id), Input::Pages, Input::Area("model_options")].into(), "active {active}");
+        // The objects that came or went, as the edit names them.
+        let as_edit: Vec<Op> = diff(&before, &prj).into_iter().map(Op::Typed).collect();
+        assert_eq!(Objects::of_ops_in(&ops, &prj), Objects::of_ops_in(&as_edit, &prj), "active {active}");
+        db.set_changes(set);
+        let (kept, fresh) = (db.analyse(&prj), Analysis::build(&prj));
+        assert!(kept.netlist == fresh.netlist && kept.index == fresh.index && kept.connections == fresh.connections && kept.wiring == fresh.wiring && kept.routing == fresh.routing, "active {active}");
+        let mut back = prj.clone();
+        back.apply_step(&[ops[0].inverse()]).unwrap();
+        assert!(back == before, "undo, active {active}");
+    }
+    // Not what the op expects, and an option that is not there: nothing changes.
+    let held = prj.clone();
+    assert!(switch(false).apply(&mut prj).is_err());
+    assert!(openecraft_core::engine::TypedOp::SwitchOption { option: "None".into(), before: true, after: false }.apply(&mut prj).is_err());
+    assert!(prj == held);
+    // Beside another op of the options what belonged to the option is not known: every page may differ.
+    let other = Op::Typed(openecraft_core::engine::TypedOp::set_field(
+        openecraft_core::engine::FieldValue::model_options(Default::default()),
+        openecraft_core::engine::FieldValue::model_options(prj.model_options.clone()),
+    ));
+    let ops = [Op::Typed(switch(false)), other];
+    assert!(ChangeSet::of_ops_in(&ops, &prj).contains(Input::Pages) && Objects::of_ops_in(&ops, &prj).partial);
+}
+
+#[test]
+fn a_switch_in_the_journal_is_replayed_also_after_lines_of_the_builds_before_it() {
+    use openecraft_core::engine::replay::{replay, Report};
+    use openecraft_core::engine::{diff, journal, journal::Line, ClientId, Op, Origin, Txn, TypedOp};
+    let (on, _) = mixed();
+    let mut off = on.clone();
+    set_active(&mut off, "Off", false).unwrap();
+    let line = |seq, ops: Vec<TypedOp>| Line::at(seq, 1, "a1b2", &Txn::new(ClientId(1), Origin::Editor, "set_model_option", 0, ops.into_iter().map(Op::Typed).collect()), 0);
+    // The builds before wrote the pages and the options, this one the option alone.
+    let segment: String = [line(1, diff(&on, &off)), line(2, vec![switch(true)]), line(3, vec![switch(false)])].iter().map(|l| l.encode().unwrap()).collect();
+    assert!(segment.lines().nth(1).unwrap().contains(r#"{"typed":{"switch_option":{"option":"Off","before":false,"after":true}}}"#), "{segment}");
+    let read = journal::lines(segment.as_bytes());
+    assert!(read.error.is_none() && read.lines.len() == 3);
+    let run = |prj: &mut Project, lines: &[Line]| {
+        let mut report = Report::default();
+        lines.iter().for_each(|l| replay(prj, l, &mut report));
+        report
+    };
+    let mut prj = on.clone();
+    for (n, want) in [(1, &off), (2, &on), (3, &off)] {
+        let mut prj = on.clone();
+        let report = run(&mut prj, &read.lines[..n]);
+        assert!(report.conflicts.is_empty() && prj == *want, "{n} lines: {:?}", report.conflicts);
+    }
+    // Twice, as after a kill before the fold.
+    for _ in 0..2 {
+        assert!(run(&mut prj, &read.lines).conflicts.is_empty());
+        assert!(prj == off);
+    }
+    // Over files changed meanwhile: a page more, an item of the option gone, the option switched already.
+    let mut other = on.clone();
+    let id = other.new_id();
+    other.pages.push(Page::new(id, "99", "", PageKind::Schematic));
+    other.pages.iter_mut().for_each(|pg| pg.texts.retain(|t| t.text != "Off"));
+    let last = &read.lines[2..];
+    let report = run(&mut other, last);
+    assert!(report.conflicts.is_empty() && report.applied == 1);
+    assert!(!other.model_options.get("Off").unwrap().active && other.pages.iter().any(|pg| pg.id == id));
+    assert_eq!(run(&mut other, last).already, 1);
+    // Without the option: a conflict that names it, and no op.
+    other.model_options.options.clear();
+    settle(&mut other);
+    let held = other.clone();
+    let report = run(&mut other, last);
+    assert_eq!(report.conflicts.iter().map(|c| (c.target.as_str(), c.ours.is_none())).collect::<Vec<_>>(), [("option:Off", true)]);
+    assert!(other == held);
 }

@@ -28,6 +28,9 @@ pub enum Input {
     /// A row of the device table, by the hash of its tag ([`Input::device`]), always beside
     /// `Area("devices")`; 0: any row (a change that names none).
     Device(u64),
+    /// A row of a group of records kept by a stable id (`"devices"`: the device table by the id of the device,
+    /// [`crate::model::by_device`]), always beside the input of the group; 0: any row of the group.
+    Record(&'static str, u64),
     /// Everything: the history no longer knows the changes.
     All,
 }
@@ -42,6 +45,7 @@ impl Input {
             Input::Layout => Key::new("layout", &()),
             Input::Area(name) => Key::new("area", *name),
             Input::Device(hash) => Key::new("device", hash),
+            Input::Record(group, id) => Key::new(group, id),
             Input::All => Key::new("all", &()),
         }
     }
@@ -71,11 +75,13 @@ impl ChangeSet {
                 (FieldValue::pages(a), FieldValue::pages(b)) => by_id(a, b, |p: &Page| p.id, Input::Page, Input::Pages, &mut out),
                 (FieldValue::layout(a), FieldValue::layout(b)) => layout(a, b, &mut out),
                 (FieldValue::devices(a), FieldValue::devices(b)) => {
-                    let mut rows: BTreeSet<Input> = a.iter().filter(|(tag, row)| b.get(tag.as_str()) != Some(*row)).map(|(tag, _)| Input::device(tag)).collect();
-                    rows.extend(b.keys().filter(|tag| a.get(tag.as_str()).is_none()).map(|tag| Input::device(tag)));
+                    let changed: Vec<(&String, Option<u64>)> = a.iter().filter(|(tag, row)| b.get(tag.as_str()) != Some(*row)).map(|(tag, _)| (tag, a.id_of(tag.as_str()))).chain(b.keys().filter(|tag| a.get(tag.as_str()).is_none()).map(|tag| (tag, b.id_of(tag.as_str())))).collect();
+                    let mut rows: BTreeSet<Input> = changed.iter().map(|(tag, _)| Input::device(tag)).collect();
+                    // A row whose id is pending ([`crate::model::by_device::is_pending`]) names no record.
+                    rows.extend(changed.iter().map(|(_, id)| Input::Record("devices", id.filter(|id| !crate::model::by_device::is_pending(*id)).unwrap_or(0))));
                     // The field differs beyond its rows (their ids): no row named, any may differ.
-                    if rows.is_empty() {
-                        rows.insert(Input::Device(0));
+                    if changed.is_empty() {
+                        rows.extend([Input::Device(0), Input::Record("devices", 0)]);
                     }
                     out.insert(Input::Area("devices"));
                     out.extend(rows);
@@ -102,12 +108,20 @@ impl ChangeSet {
     }
 
     /// [`ChangeSet::of_ops`] for ops that were applied: `prj` is the project after them, which names the
-    /// pages a [`TypedOp::RenameSegment`] changed (the op alone cannot).
+    /// pages a [`TypedOp::RenameSegment`] or a [`TypedOp::SwitchOption`] changed (the op alone cannot).
     pub fn of_ops_in(ops: &[Op], prj: &Project) -> ChangeSet {
         let mut set = ChangeSet::default();
         for op in ops {
             match op {
+                Op::Typed(TypedOp::SwitchOption { option, .. }) => set.of_switch(Switched::of(prj, option, ops)),
                 Op::Typed(TypedOp::RenameSegment { id, after, .. }) => set.of_rename(prj, *id, after),
+                // The id of the op, and that of the row in the project after it, else of the device (a row deleted); a
+                // device deleted with it has its `DeviceId` op, which names the id.
+                Op::Typed(TypedOp::Device { tag, id, .. }) => {
+                    let held = prj.devices.id_of(tag.as_str()).filter(|id| !crate::model::by_device::is_pending(*id)).or_else(|| prj.names.get(tag.as_str()).copied());
+                    set.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", held.or(*id).unwrap_or(0))]);
+                    set.0.extend(id.map(|id| Input::Record("devices", id)));
+                }
                 op => set.extend(&ChangeSet::of_ops(std::slice::from_ref(op))),
             }
         }
@@ -136,6 +150,20 @@ impl ChangeSet {
         }
     }
 
+    /// An option was switched: the pages that hold something of it, in effect or not. Every page where that is not known.
+    fn of_switch(&mut self, content: Option<Switched>) {
+        self.0.insert(Input::Area("model_options"));
+        let Some(content) = content else {
+            self.0.insert(Input::Pages);
+            return;
+        };
+        if !content.pages.is_empty() {
+            self.0.insert(Input::Pages);
+        }
+        self.0.extend(content.pages.iter().map(|pg| Input::Page(pg.id)));
+        self.0.extend(content.on.iter().map(|page| Input::Page(*page)));
+    }
+
     /// A page object that is created, deleted or moved changes its page; a page changes the
     /// list of pages too; a property changes the page it is on.
     fn of_typed(&mut self, op: &TypedOp) {
@@ -156,14 +184,16 @@ impl ChangeSet {
                 page(self, from.parent);
                 page(self, to.parent);
             }
-            TypedOp::Device { tag, .. } => {
-                self.0.extend([Input::Area("devices"), Input::device(tag)]);
+            // An op without the id of the device does not name the row ([`ChangeSet::of_ops_in`] does): any row.
+            TypedOp::Device { tag, id, .. } => {
+                self.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", id.unwrap_or(0))]);
             }
-            TypedOp::DeviceId { tag, .. } => {
+            TypedOp::DeviceId { tag, before, after } => {
                 self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(tag)]);
+                self.0.extend([before, after].into_iter().flatten().map(|id| Input::Record("devices", *id)));
             }
-            TypedOp::RenameDevice { before, after, .. } => {
-                self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(before), Input::device(after)]);
+            TypedOp::RenameDevice { id, before, after } => {
+                self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(before), Input::device(after), Input::Record("devices", *id)]);
             }
             TypedOp::PartRow { .. } => {
                 self.0.insert(Input::Area("parts"));
@@ -182,6 +212,7 @@ impl ChangeSet {
             TypedOp::RenameSegment { .. } => {
                 self.0.extend([Input::Pages, Input::Area("structures"), Input::Area("report_blocks"), Input::Area("preplanning"), Input::Area("model_options")]);
             }
+            TypedOp::SwitchOption { .. } => self.of_switch(None),
             TypedOp::SetField { before, after } => self.extend(&ChangeSet::of_patch(&Patch { changes: vec![Change { before: before.clone(), after: after.clone() }] })),
         }
     }
@@ -207,9 +238,31 @@ impl ChangeSet {
     }
 
     /// Whether something beyond the pages changed (the panel layout, the library, a
-    /// side table): what the project holds besides its pages is read again.
+    /// side table): what the project holds besides its pages is read again. A record of a group
+    /// counts through the input of its group (`Area("devices")`), which is always beside it.
     pub fn beyond_pages(&self) -> bool {
-        self.iter().any(|i| !matches!(i, Input::Page(_) | Input::Pages))
+        self.iter().any(|i| !matches!(i, Input::Page(_) | Input::Pages | Input::Record(..)))
+    }
+
+    /// The records of `group` that may differ, by id; `None`: any (everything changed, a row
+    /// not named, or the group changed without naming its rows).
+    pub fn records(&self, group: &str) -> Option<BTreeSet<u64>> {
+        let mut out = BTreeSet::new();
+        for input in self.iter() {
+            match input {
+                Input::All => return None,
+                Input::Record(g, 0) if g == group => return None,
+                Input::Record(g, id) if g == group => {
+                    out.insert(id);
+                }
+                _ => {}
+            }
+        }
+        // The group changed by a producer that names no records.
+        if out.is_empty() && self.iter().any(|i| i == Input::Area("devices") && group == "devices") {
+            return None;
+        }
+        Some(out)
     }
 
     /// The pages changed when that is all that changed among the objects: no page added, removed
@@ -221,7 +274,7 @@ impl ChangeSet {
             match input {
                 Input::Page(id) => pages.push(id),
                 Input::Pages | Input::All | Input::Device(_) | Input::Area("devices" | "names" | "parts" | "pages") => return None,
-                Input::Enclosure(_) | Input::Layout | Input::Area(_) => {}
+                Input::Enclosure(_) | Input::Layout | Input::Area(_) | Input::Record(..) => {}
             }
         }
         Some(pages)
@@ -361,6 +414,7 @@ impl Objects {
             match op {
                 Op::Rebase(p) => o.partial |= p.changes.iter().any(|c| holds_objects(c.field())),
                 Op::ReplaceProject => o.partial = true,
+                Op::Typed(TypedOp::SwitchOption { option, after, .. }) => o.of_switch(Switched::of(prj, option, ops), *after),
                 Op::Typed(t) => o.of_typed(t, prj, &with_id),
             }
         }
@@ -414,10 +468,26 @@ impl Objects {
             },
             TypedOp::RenameDevice { id, .. } => self.add(ObjectChange::Changed, "device", *id),
             // The texts of every holder of the level change, unnamed.
-            TypedOp::RenameSegment { .. } => self.partial = true,
+            TypedOp::RenameSegment { .. } | TypedOp::SwitchOption { .. } => self.partial = true,
             TypedOp::SetField { after, .. } => self.partial |= holds_objects(after.name()),
             TypedOp::PartRow { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => {}
         }
+    }
+
+    /// An option was switched: what belongs to it comes to its pages (`on`) or leaves them.
+    fn of_switch(&mut self, content: Option<Switched>, on: bool) {
+        let Some(content) = content else {
+            self.partial = true;
+            return;
+        };
+        let change = if on { ObjectChange::Created } else { ObjectChange::Deleted };
+        for pg in content.pages {
+            self.add(change, "page", pg.id);
+            self.partial |= !crate::engine::objects_on(pg, |kind, id| self.add(change, kind_name(kind), id));
+        }
+        content.on.into_iter().for_each(|page| self.add(ObjectChange::Changed, "page", page));
+        content.items.into_iter().for_each(|(kind, id)| self.add(change, kind, id));
+        self.partial |= content.partial;
     }
 
     pub fn extend(&mut self, other: &Objects) {
@@ -429,6 +499,47 @@ impl Objects {
 
     pub fn is_empty(&self) -> bool {
         self.ids.is_empty() && !self.partial
+    }
+}
+
+/// What a [`TypedOp::SwitchOption`] puts into effect or takes out of it.
+struct Switched<'a> {
+    pages: Vec<&'a Page>,
+    /// The pages of the project with items of the option, and these items by kind.
+    on: BTreeSet<u64>,
+    items: Vec<(&'static str, u64)>,
+    /// A page has items whose kinds are not known: its drawing is not loaded.
+    partial: bool,
+}
+
+impl<'a> Switched<'a> {
+    /// The content of the option `name` in `prj`, the project after `ops`. `None` when it is not known: the option is
+    /// gone, or another of the ops set the options, so that something else may belong to it than when it was switched.
+    fn of(prj: &'a Project, name: &str, ops: &[Op]) -> Option<Switched<'a>> {
+        let sets_options = |op: &Op| match op {
+            Op::Rebase(p) => p.changes.iter().any(|c| c.field() == "model_options"),
+            Op::Typed(TypedOp::SetField { after, .. }) => after.name() == "model_options",
+            _ => false,
+        };
+        let members = &prj.model_options.get(name).filter(|_| !ops.iter().any(sets_options))?.members;
+        let mut out = Switched { pages: prj.whole_pages().filter(|pg| members.contains(&pg.id)).collect(), on: BTreeSet::new(), items: Vec::new(), partial: false };
+        for pg in &prj.pages {
+            let known = out.items.len();
+            let all = crate::engine::objects_on(pg, |kind, id| {
+                if members.contains(&id) {
+                    out.items.push((kind_name(kind), id));
+                }
+            });
+            // The number of a wire goes with the wire.
+            out.items.extend(pg.conn_defs.iter().filter(|c| c.hidden && !members.contains(&c.id) && members.contains(&c.line)).map(|c| ("conn_def", c.id)));
+            out.items.extend(pg.switched_off_items().iter().filter(|s| s.item.is_in(members)).map(|s| (s.item.kind(), s.item.id())));
+            let drawn = !all && pg.drawn_ids().iter().any(|id| members.contains(id));
+            out.partial |= drawn;
+            if drawn || out.items.len() > known {
+                out.on.insert(pg.id);
+            }
+        }
+        Some(out)
     }
 }
 

@@ -54,6 +54,7 @@ fn the_view_of_a_switched_off_page_holds_it_alone_and_goes_with_it() {
     assert!(OffPage::open(&prj, 1, 1, &Editor::default()).is_none(), "a page in effect has its own place");
     let mut view = OffPage::open(&prj, 1, 3, &Editor::default()).unwrap();
     assert_eq!((view.page().id, view.prj.pages.len()), (3, 1));
+    assert!(view.analysis.routes_pending, "the 3D routing is not searched for it");
     let ctx = egui::Context::default();
     ctx.run_ui(egui::RawInput::default(), |ui| view.ui(ui, true)).drop_without_applying_deltas();
     assert!(prj == before);

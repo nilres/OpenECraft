@@ -9,6 +9,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, SwitchedOff};
 
@@ -256,6 +257,36 @@ impl Project {
         own.and_then(|s| inactive(&s.item)).or_else(|| {
             self.model_options.switched_off_pages.iter().find(|p| p.item.id() == id || matches!(&p.item, Item::Page(pg) if item_ids(pg).contains(&id))).and_then(|p| inactive(&p.item))
         })
+    }
+
+    /// Every symbol of the project, those of inactive options too, to change it.
+    pub fn each_symbol_mut(&mut self, f: &mut dyn FnMut(&mut SymbolInst)) {
+        for s in self.whole_pages_mut().flat_map(|pg| &mut pg.symbols) {
+            f(s);
+        }
+        self.each_switched_off_mut(&mut |item| {
+            if let Item::Symbol(s) = item {
+                f(s);
+            }
+        });
+    }
+
+    /// The project with the content of all options on its pages, to tell what something is still used by.
+    /// Lost items are on a page of their own. The project itself when nothing is switched off.
+    pub fn whole_project(&self) -> Cow<'_, Project> {
+        if !self.holds_switched_off() {
+            return Cow::Borrowed(self);
+        }
+        let mut lost = Page::new(0, "", "", PageKind::Schematic);
+        let items = self.lost_content().filter(|(item, _)| !matches!(item, Item::Page(_)));
+        lost.switched_off = items.map(|(item, _)| SwitchedOff { index: 0, item: item.clone() }).collect();
+        let mut out = self.without_pages();
+        out.drop_switched_off_pages();
+        out.pages = self.whole_pages().cloned().chain(std::iter::once(lost)).collect();
+        for pg in &mut out.pages {
+            settle_page(pg, &BTreeSet::new());
+        }
+        Cow::Owned(out)
     }
 
     /// The ids of all content that is not in effect.
@@ -579,9 +610,19 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     Ok(n)
 }
 
-/// Sets the options with a condition by the configurator options. Returns the
-/// options switched with their new state.
-pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String> {
+/// The project after the option `name` is switched and switched back, with the number of objects moved: the places of
+/// the switched-off objects as a switch gives them. It differs from `prj` when these were edited around since (a page
+/// added, an object before one deleted), and a [`crate::engine::TypedOp::SwitchOption`] is exact from it on.
+pub fn there_and_back(prj: &Project, name: &str) -> Result<(usize, Project), String> {
+    let mut out = prj.clone();
+    let was = prj.model_options.get(name).is_some_and(|o| o.active);
+    let n = set_active(&mut out, name, !was)?;
+    set_active(&mut out, name, was)?;
+    Ok((n, out))
+}
+
+/// The options whose condition on the configurator options says otherwise than they are, with the state it gives.
+pub fn by_conditions(prj: &Project) -> Result<Vec<(String, bool)>, String> {
     let wanted: Vec<(String, bool)> = prj
         .model_options
         .options
@@ -589,14 +630,17 @@ pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String
         .filter(|o| !o.condition.trim().is_empty())
         .map(|o| Ok((o.name.clone(), prj.configuration.holds(&o.condition)?)))
         .collect::<Result<_, String>>()?;
-    let mut switched = Vec::new();
-    for (name, active) in wanted {
-        if prj.model_options.get(&name).is_some_and(|o| o.active != active) {
-            set_active(prj, &name, active)?;
-            switched.push((name, active));
-        }
+    Ok(wanted.into_iter().filter(|(name, active)| prj.model_options.get(name).is_some_and(|o| o.active != *active)).collect())
+}
+
+/// Sets the options with a condition by the configurator options. Returns the
+/// options switched with their new state.
+pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String> {
+    let wanted = by_conditions(prj)?;
+    for (name, active) in &wanted {
+        set_active(prj, name, *active)?;
     }
-    Ok(switched)
+    Ok(wanted)
 }
 
 /// The id is a page or an item on a page.
@@ -769,19 +813,24 @@ pub fn settle(prj: &mut Project) -> usize {
         }
     }
     // A project has a page: when joined projects would leave none, all stay.
-    if prj.pages.iter().any(|pg| off.contains(&pg.id)) && !prj.pages.iter().all(|pg| off.contains(&pg.id)) {
+    let leave = prj.pages.iter().any(|pg| off.contains(&pg.id)) && !prj.pages.iter().all(|pg| off.contains(&pg.id));
+    if leave || !moved.is_empty() {
         let order = page_order(prj, []);
-        let mut before = 0;
-        for (index, pg) in std::mem::take(&mut prj.pages).into_iter().enumerate() {
-            let id = pg.id;
-            if off.contains(&id) {
-                moved.insert(id);
-                prj.model_options.switched_off_pages.push(Parked { page: before, index, item: Item::Page(Box::new(pg)), order: order.clone() });
-            } else {
-                prj.pages.push(pg);
+        let (gone, stay): (Vec<Page>, Vec<Page>) = std::mem::take(&mut prj.pages).into_iter().partition(|pg| leave && off.contains(&pg.id));
+        prj.pages = stay;
+        moved.extend(gone.iter().map(|pg| pg.id));
+        prj.model_options.switched_off_pages.extend(gone.into_iter().map(|pg| Parked { page: 0, index: 0, item: Item::Page(Box::new(pg)), order: Vec::new() }));
+        // Every switched-off page by its place among all pages, whatever was switched before: switching back gives the
+        // same project ([`crate::engine::TypedOp::SwitchOption`]).
+        let place: HashMap<u64, usize> = order.iter().enumerate().map(|(i, id)| (*id, i)).collect();
+        let on: HashSet<u64> = prj.pages.iter().map(|pg| pg.id).collect();
+        for p in &mut prj.model_options.switched_off_pages {
+            if let Some(&i) = place.get(&p.item.id()) {
+                (p.page, p.index) = (order[..i].iter().rev().copied().find(|id| on.contains(id)).unwrap_or(0), i);
+                p.order.clone_from(&order);
             }
-            before = id;
         }
+        prj.model_options.switched_off_pages.sort_by_key(|p| place.get(&p.item.id()).copied());
     }
     let mut n = moved.len();
     for pg in prj.whole_pages_mut() {
@@ -851,7 +900,14 @@ fn set_copies_apart(prj: &mut Project) {
         if held_as(prj, item.id()).is_some_and(|held| held == item) {
             continue;
         }
+        let before = whole_ids(&item);
         renew(prj, &mut item);
+        // It belongs to the options of the object it is a copy of.
+        let after = whole_ids(&item);
+        for o in &mut prj.model_options.options {
+            let copied: Vec<u64> = before.iter().zip(&after).filter(|(old, _)| o.members.contains(old)).map(|(_, new)| *new).collect();
+            o.members.extend(copied);
+        }
         prj.model_options.lost.push(Parked { page: 0, index: 0, item, order: Vec::new() });
     }
 }
@@ -878,6 +934,17 @@ fn held_as(prj: &Project, id: u64) -> Option<Item> {
             .or_else(|| of(&pg.junctions, |x| x.id == id))
             .or_else(|| pg.switched_off.iter().find(|s| s.item.id() == id).map(|s| s.item.clone()))
     })
+}
+
+/// The id of `item` and those of all that is on it, in the order of the lists of a page with all of it in effect.
+fn whole_ids(item: &Item) -> Vec<u64> {
+    let mut ids = vec![item.id()];
+    if let Item::Page(pg) = item {
+        let mut pg = pg.clone();
+        pg.switch_all_on();
+        ids.extend(item_ids(&pg));
+    }
+    ids
 }
 
 /// Gives `item` and what is on it new ids.

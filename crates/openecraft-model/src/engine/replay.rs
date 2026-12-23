@@ -16,7 +16,7 @@ use crate::model::options::ModelOptions;
 use crate::model::Project;
 
 use super::journal::{Line, LineOp};
-use super::object::{find, id_count, key_id, PropRef, TypedOp, Value};
+use super::object::{find, id_count, key_id, list_len, Object, Place, PropRef, TypedOp, Value};
 use super::op::{on_page, FieldValue, Op};
 
 /// A change of a line that the project holds otherwise: what it addresses, the property and
@@ -27,7 +27,7 @@ pub struct Conflict {
     /// The sequence number of the line.
     pub seq: u64,
     /// What the op addresses: an object id, `device:<tag>`, `field:<name>`, `part:<index>`,
-    /// `segment:<id>` or `foreign_key:<system>/<id>`.
+    /// `segment:<id>`, `foreign_key:<system>/<id>` or `option:<name>`.
     pub target: String,
     /// The property or the properties (`/`-paths of the values, `,`-separated) that differ.
     pub property: String,
@@ -67,6 +67,17 @@ enum Outcome {
 
 /// Replays `line` over `p`.
 pub fn replay(p: &mut Project, line: &Line, report: &mut Report) {
+    replay_with(p, line, report, false);
+}
+
+/// Replays `line`, a change of others, over `p` where the line's values win: the op of a
+/// conflict ([`Conflict::ours`]) is put at once, before the next op of the line is checked
+/// (the conflict is reported all the same, the op counted applied).
+pub fn replay_theirs(p: &mut Project, line: &Line, report: &mut Report) {
+    replay_with(p, line, report, true);
+}
+
+fn replay_with(p: &mut Project, line: &Line, report: &mut Report, theirs: bool) {
     report.lines += 1;
     let mut done = Vec::new();
     for op in &line.ops {
@@ -96,7 +107,15 @@ pub fn replay(p: &mut Project, line: &Line, report: &mut Report) {
                 report.merged += 1;
                 done.push(Op::Typed(op));
             }
-            Outcome::Conflict(target, property, ours) => report.conflicts.push(Conflict { seq: line.seq, target, property, ours }),
+            Outcome::Conflict(target, property, ours) => {
+                if let Some(op) = ours.as_ref().filter(|_| theirs) {
+                    if op.apply(p).is_ok() {
+                        report.applied += 1;
+                        done.push(Op::Typed(op.clone()));
+                    }
+                }
+                report.conflicts.push(Conflict { seq: line.seq, target, property, ours });
+            }
         }
     }
     // As the end of a step ([`Project::apply_step`]).
@@ -106,6 +125,22 @@ pub fn replay(p: &mut Project, line: &Line, report: &mut Report) {
             p.settle_device_refs();
         }
     }
+}
+
+/// The op that takes `object` from where it is (`at`) to `to`: a reorder within its parent, a move otherwise.
+fn relocate(object: u64, at: Place, to: Place) -> TypedOp {
+    if at.parent == to.parent {
+        TypedOp::Reorder { object, parent: to.parent, from: at.index, to: to.index }
+    } else {
+        TypedOp::Move { object, from: at, to }
+    }
+}
+
+/// `op` when it can be put over `p` as it is (tried, then taken back): a create, move or reorder.
+fn fitting(p: &mut Project, op: TypedOp) -> Option<TypedOp> {
+    op.apply(p).ok()?;
+    _ = op.inverse().apply(p);
+    Some(op)
 }
 
 /// `op` with the devices it names by id ([`key_id`]) named by the tags `p` has for them; none when
@@ -196,14 +231,24 @@ fn replay_parked(p: &mut Project, op: &TypedOp, before: &FieldValue, after: &Fie
     }
 }
 
+/// Replays a create of `object` at `at` (`op`).
+fn replay_create(p: &mut Project, op: &TypedOp, at: Place, object: &Object) -> Outcome {
+    if id_count(p, object.id()) > 0 {
+        return Outcome::Already;
+    }
+    match put(p, op, &object.id().to_string()) {
+        // A place past the end of a shorter list (objects the line's project has and this one lacks): its end.
+        Outcome::Conflict(target, why, None) => {
+            let end = list_len(p, at.parent, object).filter(|n| at.index > *n).map(|index| TypedOp::Create { at: Place { parent: at.parent, index }, object: object.clone() });
+            Outcome::Conflict(target, why, end.and_then(|op| fitting(p, op)))
+        }
+        done => done,
+    }
+}
+
 fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
     match op {
-        TypedOp::Create { object, .. } => {
-            if id_count(p, object.id()) > 0 {
-                return Outcome::Already;
-            }
-            put(p, op, &object.id().to_string())
-        }
+        TypedOp::Create { at, object } => replay_create(p, op, *at, object),
         TypedOp::Delete { object, .. } => {
             let target = object.id().to_string();
             match find(p, object.id()) {
@@ -244,7 +289,8 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
             match find(p, *object) {
                 Some((at, _)) if at == *to => Outcome::Already,
                 Some((at, _)) if at == *from => put(p, op, &target),
-                _ => Outcome::Conflict(target, "place".into(), None),
+                Some((at, _)) => Outcome::Conflict(target, "place".into(), fitting(p, relocate(*object, at, *to))),
+                None => Outcome::Conflict(target, "place".into(), None),
             }
         }
         TypedOp::Reorder { object, parent, from, to } => {
@@ -252,7 +298,8 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
             match find(p, *object) {
                 Some((at, _)) if at.parent == *parent && at.index == *to => Outcome::Already,
                 Some((at, _)) if at.parent == *parent && at.index == *from => put(p, op, &target),
-                _ => Outcome::Conflict(target, "place".into(), None),
+                Some((at, _)) => Outcome::Conflict(target, "place".into(), fitting(p, relocate(*object, at, Place { parent: *parent, index: *to }))),
+                None => Outcome::Conflict(target, "place".into(), None),
             }
         }
         TypedOp::Device { tag, id, before, after } => {
@@ -348,6 +395,14 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
             }
         }
         TypedOp::Allocate { group, scope, value, before, after } => replay_allocate(p, op, (group, scope, value), *before, *after),
+        TypedOp::SwitchOption { option, after, .. } => {
+            let target = format!("option:{option}");
+            match p.model_options.get(option).map(|o| o.active) {
+                None => Outcome::Conflict(target, "active".into(), None),
+                Some(now) if now == *after => Outcome::Already,
+                Some(_) => put(p, op, &target),
+            }
+        }
     }
 }
 

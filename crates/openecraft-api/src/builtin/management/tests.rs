@@ -1,4 +1,6 @@
-use serde_json::json;
+use super::*;
+use crate::builtin::step_testing::{attempt, refused, step, typed_ops};
+use crate::Plugins;
 
 #[test]
 fn the_management_commands_make_typed_steps_that_undo() {
@@ -330,4 +332,143 @@ fn revisions_are_edited_and_deleted_by_commands() {
     let run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj.clone(), args.as_object().unwrap());
     assert!(run("delete_revision", json!({ "revision": "Q" })).is_err());
     assert!(run("edit_revision", json!({ "revision": "Q", "author": "x" })).is_err());
+}
+
+/// The options switched by the ops of a step, and whether the step has no other op of the pages or the options.
+fn switches(ops: &[TypedOp]) -> (Vec<(String, bool)>, bool) {
+    let switched = ops.iter().filter_map(|op| if let TypedOp::SwitchOption { option, after, .. } = op { Some((option.clone(), *after)) } else { None }).collect();
+    let alone = ops.iter().all(|op| match op {
+        TypedOp::SwitchOption { .. } => true,
+        TypedOp::SetField { after, .. } => !matches!(after.name(), "pages" | "model_options"),
+        _ => false,
+    });
+    (switched, alone)
+}
+
+/// A project of `n` pages with two texts each, the second of the option *Heating*, and an option *Page* with the second page.
+fn with_heating(n: usize) -> Project {
+    use openecraft_core::model::{Page, PageKind, TextItem};
+    let mut prj = Project::new_default();
+    let mut ids = Vec::new();
+    for i in 1..=n {
+        let mut pg = Page::new(prj.new_id(), &(i + 1).to_string(), "Schematic", PageKind::Schematic);
+        for text in ["Stays", "Heating"] {
+            pg.texts.push(TextItem { id: prj.new_id(), text: text.into(), ..Default::default() });
+        }
+        ids.push(pg.texts[1].id);
+        prj.pages.push(pg);
+    }
+    for name in ["Heating", "Page"] {
+        options::define(&mut prj, name, "", "").unwrap();
+    }
+    options::assign(&mut prj, "Heating", &ids).unwrap();
+    let second = prj.pages[1].id;
+    options::assign(&mut prj, "Page", &[second]).unwrap();
+    prj.normalize();
+    prj
+}
+
+#[test]
+fn switching_an_option_with_items_on_500_pages_is_one_short_line() {
+    use openecraft_core::engine::{journal::Line, ClientId, Op, Origin, Txn};
+    let p = Plugins::new(Vec::<String>::new());
+    let on = with_heating(500);
+    let mut prj = on.clone();
+    for active in [false, true] {
+        let args = json!({ "name": "Heating", "active": active });
+        let (ops, after) = typed_ops(&p, &prj, "set_model_option", args.clone());
+        assert_eq!(switches(&ops), (vec![("Heating".to_string(), active)], true), "{ops:?}");
+        let line = Line::at(1, 1, "a1b2", &Txn::new(ClientId(1), Origin::Editor, "set_model_option", 0, ops.into_iter().map(Op::Typed).collect()), 0).encode().unwrap();
+        assert!(line.len() < 1000, "{} bytes: {line}", line.len());
+        // The project the switch gave before it was an op.
+        let mut same = prj.clone();
+        options::set_active(&mut same, "Heating", active).unwrap();
+        assert!(after.pages == same.pages && after.model_options == same.model_options);
+        prj = step(&p, &prj, "set_model_option", args, true, &[on.pages[1].id, on.pages[500].id]);
+    }
+    assert!(prj.pages == on.pages);
+}
+
+/// A project with its history and its state after every step.
+struct Steps {
+    plugins: Plugins,
+    work: Project,
+    h: openecraft_core::history::History,
+    states: Vec<Project>,
+}
+
+impl Steps {
+    fn new(prj: Project) -> Steps {
+        Steps { plugins: Plugins::new(Vec::<String>::new()), h: openecraft_core::history::History::new(&prj), states: vec![prj.clone()], work: prj }
+    }
+
+    /// Switches an option; whether the step holds nothing of its content.
+    fn switch(&mut self, name: &str, active: bool) -> bool {
+        let args = json!({ "name": name, "active": active });
+        let command = self.plugins.command("set_model_option").unwrap();
+        self.plugins.run_txn(command, &mut self.h, &mut self.work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{args}: {e}"));
+        self.states.push(self.work.clone());
+        let ops: Vec<TypedOp> = self.h.log().entries().last().unwrap().txn.ops.iter().filter_map(|o| if let openecraft_core::engine::Op::Typed(t) = o { Some(t.clone()) } else { None }).collect();
+        let (switched, alone) = switches(&ops);
+        assert_eq!(switched, [(name.to_string(), active)], "{ops:?}");
+        alone
+    }
+
+    fn edit(&mut self, f: impl FnOnce(&mut Project)) {
+        let before = self.work.clone();
+        f(&mut self.work);
+        let ops = openecraft_core::engine::diff(&before, &self.work).into_iter().map(openecraft_core::engine::Op::Typed).collect();
+        assert!(self.h.track_ops(&self.work, ops, "edit"));
+        self.states.push(self.work.clone());
+    }
+}
+
+#[test]
+fn switched_options_are_undone_exactly_whatever_was_edited_around_their_content() {
+    use openecraft_core::model::{Page, PageKind};
+    let mut start = with_heating(4);
+    let third = start.pages[2].id;
+    options::define(&mut start, "Other page", "", "").unwrap();
+    options::assign(&mut start, "Other page", &[third]).unwrap();
+    start.normalize();
+    let mut s = Steps::new(start);
+    // Two pages, switched back in the order they went; the options are set in between.
+    assert!(s.switch("Page", false) && s.switch("Other page", false));
+    s.edit(|p| options::define(p, "Late", "", "").unwrap());
+    assert!(s.switch("Page", true) && s.switch("Page", false) && s.switch("Other page", true) && s.switch("Heating", false));
+    // The text before a switched-off one is deleted, a page comes between those there.
+    s.edit(|p| p.pages.last_mut().unwrap().texts.clear());
+    assert_eq!(s.work.pages.last().unwrap().switched_off_items()[0].index, 1, "a place that is not there now");
+    s.edit(|p| {
+        let id = p.new_id();
+        p.pages.insert(1, Page::new(id, "1a", "Schematic", PageKind::Schematic));
+    });
+    s.edit(|p| options::define(p, "Later", "", "").unwrap());
+    // The first switch after it sets these places too, the next ones are the option alone again.
+    assert!(!s.switch("Heating", true) && s.switch("Heating", false) && s.switch("Heating", true));
+    assert!(!s.switch("Page", true) && s.switch("Page", false) && s.switch("Page", true));
+    let Steps { mut work, mut h, states, .. } = s;
+    for _ in 0..2 {
+        for (i, state) in states.iter().enumerate().rev().skip(1) {
+            assert!(h.undo(&mut work).is_none(), "undo to {i}");
+            assert!(work == *state, "undo to {i}");
+        }
+        for (i, state) in states.iter().enumerate().skip(1) {
+            assert!(h.redo(&mut work).is_none(), "redo to {i}");
+            assert!(work == *state, "redo to {i}");
+        }
+    }
+}
+
+#[test]
+fn a_switch_that_changes_nothing_is_no_step_and_one_that_cannot_be_is_refused() {
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = with_heating(3);
+    let (r, work, steps) = attempt(&p, &prj, "set_model_option", json!({ "name": "Heating", "active": true }));
+    assert_eq!((r.unwrap()["moved"].as_u64(), work == prj, steps), (Some(0), true, 0));
+    refused(&p, &prj, "set_model_option", json!({ "name": "None", "active": false }));
+    let mut all = prj.clone();
+    let ids: Vec<u64> = all.pages.iter().map(|pg| pg.id).collect();
+    options::assign(&mut all, "Page", &ids).unwrap();
+    refused(&p, &all, "set_model_option", json!({ "name": "Page", "active": false }));
 }

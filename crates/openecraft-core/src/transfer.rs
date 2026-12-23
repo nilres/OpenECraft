@@ -129,23 +129,25 @@ fn copy_classes<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item =
     }
 }
 
-/// The layers the items of a clip are on, placed property texts too.
+/// The layers the items of a clip are on, texts of symbols and wires too.
 fn clip_layers(clip: &Clip) -> impl Iterator<Item = &String> {
     clip.texts.iter().map(|t| &t.layer)
         .chain(clip.shapes.iter().map(|s| &s.layer))
         .chain(clip.dimensions.iter().map(|d| &d.layer))
         .chain(clip.images.iter().map(|i| &i.layer))
-        .chain(clip.symbols.iter().flat_map(|s| s.props.iter().map(|p| &p.text.layer)))
+        .chain(clip.symbols.iter().flat_map(crate::graphics::symbol_text_layers))
+        .chain(clip.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
-/// The layers the items of a page are on, placed property texts too.
+/// The layers the items of a page are on, texts of symbols and wires too.
 fn page_layers(pg: &Page) -> impl Iterator<Item = &String> {
     let g = pg.graphics();
     pg.texts.iter().map(|t| &t.layer)
         .chain(g.shapes().iter().map(|s| &s.layer))
         .chain(g.dimensions().iter().map(|d| &d.layer))
         .chain(g.images().iter().map(|i| &i.layer))
-        .chain(pg.symbols.iter().flat_map(|s| s.props.iter().map(|p| &p.text.layer)))
+        .chain(pg.symbols.iter().flat_map(crate::graphics::symbol_text_layers))
+        .chain(pg.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
 /// Copies the title block `name` of `from` when `to` has none of that name.
@@ -205,7 +207,7 @@ fn copy_page_type(from: &Project, to: &mut Project, page: &Page, copied: &mut Co
 
 /// Copies the symbols the pages use and the parts `parts` that `to` lacks from `from`.
 fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeSet<String>, copied: &mut Copied) {
-    let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::scale_of(&s.sym).0).collect();
+    let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::library_key(&s.sym)).collect();
     for key in keys {
         if to.symbol(key).is_some() {
             continue;
@@ -270,9 +272,9 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
 }
 
 /// The source with the chosen pages only, the device and cable tags `to` uses renamed
-/// on all of them at once (one rename against the target's tags of before the copy), and
-/// the property rows of the pages and their objects as text values.
-fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) -> Project {
+/// on all of them at once (one rename against the target's tags of before the copy, marked
+/// there as given automatically), and the property rows of the pages and their objects as text values.
+fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied) -> Project {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
     // Copied whole: what an option switches off is in effect until the target has its options.
@@ -296,7 +298,7 @@ fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) ->
     for tag in tags.iter().filter(|t| taken.contains(*t)) {
         let dt = crate::structure::Dt::parse(tag);
         let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| "X".into());
-        let new = to.next_tag_reserved(&dt.structure(), &letter, &reserved);
+        let new = to.allocate_tag_reserved(&dt.structure(), &letter, &reserved);
         reserved.insert(new.clone());
         ops::rename_device(&mut stage, tag, &new);
         copied.renamed.push((tag.clone(), new));
