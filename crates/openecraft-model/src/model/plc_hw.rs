@@ -32,6 +32,9 @@ pub struct Hardware {
     pub networks: Vec<BusSystem>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub connections: Vec<BusConnection>,
+    /// The bus ports of devices that are no stations, in the order shown.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ports: Vec<BusPort>,
     /// Imported device descriptions (GSDML, ESI, AutomationML).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub descriptions: Vec<DeviceDescription>,
@@ -218,7 +221,29 @@ pub struct BusConnection {
     pub cable: super::device_ref::CableText,
 }
 
-/// One end of a bus connection: a port of a station.
+/// A bus port of a device that is no station (roadmap 2.30 PR 5): a drive, valve terminal or converter on a bus.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BusPort {
+    /// Hidden ID, which connections refer to.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub id: u64,
+    pub device: super::device_ref::DeviceText,
+    /// Designation, e.g. X1 P1.
+    pub name: String,
+    pub kind: BusKind,
+    /// Hidden ID of the bus system the port is on (0: none).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub bus: u64,
+    /// The bus system by name, while no bus system has that name (see [`Station::network_name`]).
+    #[serde(rename = "network", skip_serializing_if = "String::is_empty")]
+    pub network_name: String,
+    /// IP address or bus address; the ports of a device may share one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub address: String,
+}
+
+/// One end of a bus connection: a port of a station, by its name, or of another device, by the ID of its row.
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PortRef {
@@ -228,7 +253,14 @@ pub struct PortRef {
     /// The station by name, as older files hold it (see [`Station::network_name`]).
     #[serde(rename = "station", skip_serializing_if = "String::is_empty")]
     pub station_name: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub port: String,
+    /// Hidden ID of a [`BusPort`] (0: a port of a station).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub device_port: u64,
+    /// The device of a [`BusPort`] by tag, as another project takes it, with its name in `port`.
+    #[serde(rename = "device", skip_serializing_if = "String::is_empty")]
+    pub device_name: String,
 }
 
 impl Scheme {
@@ -346,9 +378,41 @@ impl Hardware {
         if p.station_name.is_empty() { self.station_name(p.station) } else { &p.station_name }
     }
 
-    /// A port as `station:port`.
+    /// A port as `station:port` or `device:port`.
     pub fn port_text(&self, p: &PortRef) -> String {
-        format!("{}:{}", self.port_station(p), p.port)
+        match self.device_port(p) {
+            Some(d) => d.text(),
+            None if !p.device_name.is_empty() => format!("{}:{}", p.device_name, p.port),
+            None => format!("{}:{}", self.port_station(p), p.port),
+        }
+    }
+
+    /// The row of a port that is on a device without station.
+    pub fn device_port(&self, p: &PortRef) -> Option<&BusPort> {
+        self.ports.iter().find(|d| p.device_port != 0 && d.id == p.device_port)
+    }
+
+    /// The row of the port `name` of the device `tag`.
+    pub fn port_of(&self, tag: &str, name: &str) -> Option<&BusPort> {
+        self.ports.iter().find(|d| d.device == tag && d.name == name)
+    }
+
+    /// The port `port` of the station `owner`, or of the device of that tag.
+    pub fn find_port(&self, owner: &str, port: &str) -> Option<PortRef> {
+        match self.station_id(owner) {
+            0 => self.port_of(owner, port).map(|d| PortRef::of_device(d.id)),
+            id => Some(PortRef::new(id, port)),
+        }
+    }
+
+    /// Whether the port exists, as far as the rows tell (the ports of a station are in its description).
+    fn has_port(&self, p: &PortRef) -> bool {
+        self.device_port(p).is_some() || self.station_by_id(p.station).is_some()
+    }
+
+    /// The bus system of the station or device of a port (0: none).
+    pub fn port_bus(&self, p: &PortRef) -> u64 {
+        self.device_port(p).map(|d| d.bus).or_else(|| self.station_by_id(p.station).map(|s| s.bus)).unwrap_or(0)
     }
 
     /// The name of the station a card is on, by its ID or the name an older file gave it.
@@ -439,6 +503,7 @@ impl Hardware {
     /// `id` gives the ID of a name, a name without one stays.
     pub fn resolve_bus_names(&mut self, id: impl Fn(&str) -> Option<u64>) {
         let refs = self.stations.iter_mut().map(|s| (&mut s.bus, &mut s.network_name));
+        let refs = refs.chain(self.ports.iter_mut().map(|p| (&mut p.bus, &mut p.network_name)));
         for (bus, name) in refs.chain(self.connections.iter_mut().map(|c| (&mut c.bus, &mut c.network_name))) {
             if let Some(i) = (!name.is_empty()).then(|| id(name)).flatten() {
                 *bus = i;
@@ -477,6 +542,11 @@ impl Hardware {
         self.resolve_bus_names(|name| ids.get(name).copied());
         let ids = self.station_ids();
         self.resolve_station_names(|name| ids.get(name).copied());
+        for p in self.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]).filter(|p| !p.device_name.is_empty()) {
+            if let Some(d) = self.ports.iter().find(|d| d.id != 0 && d.device == p.device_name.as_str() && d.name == p.port) {
+                *p = PortRef::of_device(d.id);
+            }
+        }
     }
 
     /// Resolves [`super::PlcCard::station_name`] of `cards` to the stations of this hardware.
@@ -526,9 +596,20 @@ impl Hardware {
             // The cable by its tag alone: the id of its cable is this project's.
             c.cable.set(c.cable.to_string());
             for p in [&mut c.a, &mut c.b] {
+                if let Some(d) = self.device_port(p) {
+                    *p = PortRef { device_name: d.device.to_string(), port: d.name.clone(), ..Default::default() };
+                    continue;
+                }
                 p.station_name = self.port_station(p).to_string();
                 p.station = 0;
             }
+        }
+        for p in &mut hw.ports {
+            if p.network_name.is_empty() {
+                p.network_name = self.bus_name(p.bus).to_string();
+            }
+            (p.id, p.bus) = (0, 0);
+            p.device.set(p.device.to_string());
         }
         hw.networks.iter_mut().for_each(|n| n.id = 0);
         hw
@@ -562,20 +643,35 @@ impl Hardware {
         for st in self.stations.iter_mut().filter(|s| s.bus == id) {
             st.bus = 0;
         }
+        for p in self.ports.iter_mut().filter(|p| p.bus == id) {
+            p.bus = 0;
+        }
     }
 
-    /// Connects two ports; replaces connections already on them.
+    /// Removes the bus port of the ID `id` with its connections.
+    pub fn remove_port(&mut self, id: u64) {
+        self.ports.retain(|p| p.id != id);
+        self.connections.retain(|c| id == 0 || (c.a.device_port != id && c.b.device_port != id));
+    }
+
+    /// Connects two ports; replaces connections already on them. The port of a device without bus system
+    /// joins the one of the connection.
     pub fn connect(&mut self, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
         for p in [&a, &b] {
-            if self.station_by_id(p.station).is_none() {
-                return Err(tr_fmt!("No station {}", self.port_station(p)));
+            if !self.has_port(p) {
+                return Err(match p.device_port {
+                    0 => tr_fmt!("No station {}", self.port_station(p)),
+                    _ => tr("The bus port was deleted").into(),
+                });
             }
         }
         if a == b {
             return Err(tr("A port cannot be connected to itself").into());
         }
-        let net = |id: u64| self.station_by_id(id).map_or(0, |s| s.bus);
-        let bus = if net(a.station) == 0 { net(b.station) } else { net(a.station) };
+        let bus = if self.port_bus(&a) == 0 { self.port_bus(&b) } else { self.port_bus(&a) };
+        for p in self.ports.iter_mut().filter(|p| p.bus == 0 && [a.device_port, b.device_port].contains(&p.id)) {
+            p.bus = bus;
+        }
         self.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
         // A full port gives up its oldest cable.
         let limit = self.bus(bus).map(|n| n.kind.cables_per_port()).unwrap_or(1);
@@ -590,7 +686,19 @@ impl Hardware {
     }
 }
 
+impl BusPort {
+    /// The port as `device:port`.
+    pub fn text(&self) -> String {
+        format!("{}:{}", self.device, self.name)
+    }
+}
+
 impl PortRef {
+    /// The port of a device without station whose row has the ID `id`.
+    pub fn of_device(id: u64) -> PortRef {
+        PortRef { device_port: id, ..Default::default() }
+    }
+
     /// A port of the station of ID `station`.
     pub fn new(station: u64, port: &str) -> PortRef {
         PortRef { station, port: port.into(), ..Default::default() }

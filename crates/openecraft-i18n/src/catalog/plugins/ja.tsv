@@ -201,7 +201,6 @@ Connection point designations, comma separated, e.g. 13,14	接続ポイントの
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	接続点（例：-K1:13）または機器（例：-K1、そのすべての接続点）
 Connector id (required unless removing)	コネクター ID (削除時以外は必須)
 Connects two connection points with wires routed around symbols and other wires	シンボルや他の電線を回避するルートの電線で 2 つの接続ポイントを接続します
-Connects two ports of stations with a network cable; connections already on these ports are replaced	ステーションの 2 つのポートをネットワークケーブルで接続します。これらのポートの既存の接続は置き換えられます
 Constraints of the panel layout	盤レイアウトの制約
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	ライブラリ項目を General 以外の規格へコピーします。プロジェクトが今解決しているもの、または別の規格のものを使います
 Copies function texts between the single-line diagram and the schematic where one side is empty	単線結線図と回路図の間で、一方が空の機能テキストをコピーします
@@ -402,7 +401,6 @@ First byte of the outputs if it differs; -1 removes it	出力の先頭バイト 
 First counter value (default 1)	カウンターの開始値 (既定 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先に、文字がプロジェクトの英字コードに合わない機器にそのクラスのコードを付けます (-K3 から -QA3、すべての機能とともに)
 First page number (default 1)	最初のページ番号 (既定 1)
-First port as station:port, e.g. PLC1:X1 P2	1 つ目のポート (ステーション:ポート、例: PLC1:X1 P2)
 First row with the column names	最初の行に列名を含める
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	筐体またはすべての筐体のフィールドグリッドの全パネルの樹脂カバーを取り付けるか、すべて取り外します
 Fix the errors	エラーを修正
@@ -1067,7 +1065,6 @@ Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
 Points in between: [[x, y], …]	中間点: [[x, y], …]
 Points in mm: [[x, y], …]	点 (mm): [[x, y], …]
-Port as station:port	ポート (ステーション:ポート)
 Port must be given as station:port: {}	ポートは ステーション:ポート の形式で指定する必要があります: {}
 Port {} is not connected	ポート {} は接続されていません
 Position down in metres	下方向の位置 (m)
@@ -1224,7 +1221,6 @@ Saves the planned devices of a segment as a template	セグメントの計画済
 Saves the properties placed at a symbol as a placement scheme	シンボルに配置されたプロパティを配置スキームとして保存します
 Saw cut	鋸の切り代
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	尺度 1 : n：ページの 1 ミリメートルあたりの図面のミリメートル数（レベルの下では 1）
-Second port as station:port	2 つ目のポート (ステーション:ポート)
 Seconds for the whole way (default: 1)	全行程にかかる秒数 (既定: 1)
 Segment path, e.g. Plant/Area 1	セグメントパス (例: Plant/Area 1)
 Segments not to use, comma separated	使用しない区間 (カンマ区切り)

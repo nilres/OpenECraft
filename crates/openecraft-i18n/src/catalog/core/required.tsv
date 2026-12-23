@@ -312,9 +312,15 @@ Bundle Ø {} mm	Bündel-Ø {} mm	Ø du faisceau {} mm	Ø del mazo {} mm
 Buried	Erdverlegt	Enterré	Enterrado
 Bus address	Busadresse	Adresse bus	Dirección de bus
 Bus connection to {}: the station does not exist	Busverbindung zu {}: Die Station existiert nicht	Liaison bus vers {} : la station n'existe pas	Conexión de bus a {}: la estación no existe
+Bus connection {} - {}: a bus port was deleted	Busverbindung {} - {}: Ein Busport wurde gelöscht	Liaison bus {} - {} : un port de bus a été supprimé	Conexión de bus {} - {}: se eliminó un puerto de bus
 Bus connection {} - {}: cable {} does not exist	Busverbindung {} - {}: Kabel {} existiert nicht	Liaison bus {} - {} : le câble {} n'existe pas	Conexión de bus {} - {}: el cable {} no existe
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
 Bus current (mA)	Busstrom (mA)	Courant de bus (mA)	Corriente de bus (mA)
+Bus port {} exists more than once	Busport {} gibt es mehrfach	Le port de bus {} existe plusieurs fois	El puerto de bus {} existe más de una vez
+Bus port {}: bus system {} does not exist	Busport {}: Bussystem {} existiert nicht	Port de bus {} : le système de bus {} n'existe pas	Puerto de bus {}: el sistema de bus {} no existe
+Bus port {}: its bus system was deleted	Busport {}: Sein Bussystem wurde gelöscht	Port de bus {} : son système de bus a été supprimé	Puerto de bus {}: su sistema de bus se eliminó
+Bus port {}: the device does not exist	Busport {}: Das Betriebsmittel existiert nicht	Port de bus {} : l'appareil n'existe pas	Puerto de bus {}: el dispositivo no existe
+Bus port {}: the device is a station, which has ports of its own	Busport {}: Das Betriebsmittel ist eine Station, die eigene Ports hat	Port de bus {} : l'appareil est une station, qui a ses propres ports	Puerto de bus {}: el dispositivo es una estación, que tiene puertos propios
 Busbar bridge	Sammelschiene	Barre de pontage	Barra de puenteo
 Busbar machine	Schienenbearbeitungsmaschine	Machine à barres	Máquina de pletinas
 Busbar ratings	Bemessungswerte der Sammelschienen	Caractéristiques assignées des jeux de barres	Valores asignados de los embarrados
@@ -694,6 +700,7 @@ Device tag {} must start with -, =, + or #	Betriebsmittelkennzeichen {} muss mit
 Device tags the project has already: {}. The symbols join these devices, which keep the data they have	Betriebsmittelkennzeichen, die das Projekt schon hat: {}. Die Symbole kommen zu diesen Betriebsmitteln, die ihre vorhandenen Daten behalten	Repères d'appareil que le projet a déjà : {}. Les symboles rejoignent ces appareils, qui conservent leurs données	Designaciones de dispositivo que el proyecto ya tiene: {}. Los símbolos se unen a estos dispositivos, que conservan los datos que tienen
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe
+Device {} is not connected to bus {}	Betriebsmittel {} ist nicht mit Bus {} verbunden	L'appareil {} n'est pas relié au bus {}	El dispositivo {} no está conectado al bus {}
 Device {} is protected: its parts cannot be changed and its functions cannot be deleted	Betriebsmittel {} ist geschützt: Seine Artikel können nicht geändert und seine Funktionen nicht gelöscht werden	L'appareil {} est protégé : ses articles ne peuvent pas être modifiés ni ses fonctions supprimées	El equipo {} está protegido: sus artículos no se pueden cambiar ni sus funciones borrar
 Devices and connection points	Geräte und Anschlüsse	Appareils et points de connexion	Dispositivos y puntos de conexión
 Devices by structure	Betriebsmittel nach Struktur	Appareils par structure	Dispositivos por estructura
@@ -2756,6 +2763,7 @@ The board has no outline on the layer Edge.Cuts	Die Platine hat keinen Umriss au
 The branch {} cannot be read: {}	Der Zweig {} kann nicht gelesen werden: {}	La branche {} ne peut pas être lue : {}	La rama {} no se puede leer: {}
 The branch {} cannot be written: {}	Der Zweig {} kann nicht geschrieben werden: {}	La branche {} ne peut pas être écrite : {}	La rama {} no se puede escribir: {}
 The branch {} exists already	Der Zweig {} existiert bereits	La branche {} existe déjà	La rama {} ya existe
+The bus port was deleted	Der Busport wurde gelöscht	Le port de bus a été supprimé	El puerto de bus se eliminó
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Die Schrankanreihung in ihrem Raum: L-förmiger Grundriss, Innenwand, Tür und Fenster, die Anreihung an ihrem Platz, eine Tragschiene mit Steckdose an einer Wand, eine wandmontierte Notleuchte und eine Kabelrinne unter der Decke.	Les armoires juxtaposées dans leur local : plan en L, cloison, porte et fenêtre, les armoires à leur place, un rail avec une prise murale, un éclairage de secours fixé au mur et un chemin de câbles sous le plafond.	La batería de armarios en su sala: planta en L, tabique, puerta y ventana, la batería en su lugar, un carril con una toma de corriente en una pared, una luz de emergencia montada en la pared y una bandeja de cables bajo el techo.
 The cable of {} needs at least {} cores	Das Kabel von {} braucht mindestens {} Adern	Le câble de {} doit avoir au moins {} conducteurs	El cable de {} necesita al menos {} conductores
 The cable tag {} cannot be built from its structure and name; it is kept as written	Das Kabelkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère de câble {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de cable {} no se puede construir con su estructura y nombre; se conserva tal como está escrita

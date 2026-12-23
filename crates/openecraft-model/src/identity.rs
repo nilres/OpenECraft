@@ -52,7 +52,8 @@ impl Project {
         ids.extend(self.preplanning.ids());
         // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
         ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
-        // Their racks (PR 3).
+        // The bus ports of other devices (PR 5) and the racks (PR 3).
+        ids.extend(self.plc.ports.iter().map(|p| p.id).filter(|id| *id != 0));
         ids.extend(self.plc.stations.iter().flat_map(|s| &s.racks).map(|r| r.id).filter(|id| *id != 0));
         ids
     }
@@ -439,7 +440,7 @@ impl Project {
         list("review", &mut self.review.requests.iter_mut().flat_map(|r| &mut r.devices));
         list("inspection", &mut self.inspection.results.iter_mut().map(|r| &mut r.circuit).chain(self.inspection.sources.iter_mut().map(|crate::model::inspection::SourceResult { device, .. }| device)));
         list("fluid", &mut self.fluid.groups.iter_mut().flat_map(|crate::model::electrofluid::DeviceGroup { tag, members, .. }| std::iter::once(tag).chain(members)).chain(self.fluid.links.values_mut().flatten()));
-        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag));
+        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag).chain(self.plc.ports.iter_mut().map(|crate::model::plc_hw::BusPort { device, .. }| device)));
         let sim = &mut self.simulation;
         list("simulation", &mut sim.motions.iter_mut().flat_map(|m| m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|crate::model::simulation::Cam { device, .. }| device))).chain(sim.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut)));
         if walks("model_options") {
@@ -783,7 +784,7 @@ impl Project {
             && self.review.requests.iter().flat_map(|r| &r.devices).all(held)
             && self.inspection.results.iter().map(|r| &r.circuit).chain(self.inspection.sources.iter().map(|s| &s.device)).all(held)
             && self.fluid.groups.iter().flat_map(|g| std::iter::once(&g.tag).chain(&g.members)).chain(self.fluid.links.values().flatten()).all(held)
-            && self.plc.stations.iter().map(|s| &s.tag).all(held)
+            && self.plc.stations.iter().map(|s| &s.tag).chain(self.plc.ports.iter().map(|p| &p.device)).all(held)
             && self.layout.manufacturing.bars.iter().filter_map(|b| b.place.as_ref()).flat_map(|pl| [&pl.start_joint, &pl.end_joint]).all(held)
             && self.layout.plot.solar.iter().chain(self.layout.buildings.iter().flat_map(|b| b.roofs.iter().flat_map(|r| &r.solar))).all(|a| [&a.device, &a.earthing, &a.combiner].into_iter().chain(a.strings.iter().map(|s| &s.inverter)).all(held))
             && self.layout.buildings.iter().flat_map(|b| &b.electrodes).all(|e| held(&e.busbar))

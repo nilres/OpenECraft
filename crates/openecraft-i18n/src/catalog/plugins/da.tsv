@@ -205,7 +205,6 @@ Connection point designations, comma separated, e.g. 13,14	Tilslutningsbetegnels
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Tilslutningspunkt, f.eks. -K1:13, eller en enhed, f.eks. -K1 (alle dens tilslutningspunkter)
 Connector id (required unless removing)	Connector-id (påkrævet, undtagen ved fjernelse)
 Connects two connection points with wires routed around symbols and other wires	Forbinder to tilslutningspunkter med ledninger, der føres uden om symboler og andre ledninger
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Forbinder to porte på stationer med et netværkskabel; eksisterende forbindelser på disse porte erstattes
 Constraints of the panel layout	Betingelser for tavlelayoutet
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierer et bibliotekselement til en anden standard end General, som projektet finder det nu eller fra en anden standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierer funktionstekster mellem enstregsdiagrammet og diagrammet, hvor den ene side er tom
@@ -406,7 +405,6 @@ First byte of the outputs if it differs; -1 removes it	Første byte for udgangen
 First counter value (default 1)	Første tællerværdi (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Giv først de komponenter, hvis bogstaver ikke passer til projektets bogstavkoder, deres klasses kode (-K3 til -QA3, med alle deres funktioner)
 First page number (default 1)	Første sidenummer (standard 1)
-First port as station:port, e.g. PLC1:X1 P2	Første port som station:port, f.eks. PLC1:X1 P2
 First row with the column names	Første række med kolonnenavnene
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterer plastafdækningerne på alle felter i feltrasteret i en kapsling eller i hver kapsling, eller tager dem alle af
 Fix the errors	Ret fejlene
@@ -1081,7 +1079,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]
 Points in mm: [[x, y], …]	Punkter i mm: [[x, y], …]
-Port as station:port	Port som station:port
 Port must be given as station:port: {}	Porten skal angives som station:port: {}
 Port {} is not connected	Porten {} er ikke forbundet
 Position down in metres	Position nedad i meter
@@ -1240,7 +1237,6 @@ Saves the planned devices of a segment as a template	Gemmer et segments planlagt
 Saves the properties placed at a symbol as a placement scheme	Gemmer de egenskaber, der er placeret ved et symbol, som et placeringsskema
 Saw cut	Savsnit
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter af tegningen pr. millimeter af siden (1 under en etage)
-Second port as station:port	Anden port som station:port
 Seconds for the whole way (default: 1)	Sekunder for hele vejen (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsti, f.eks. Plant/Area 1
 Segments not to use, comma separated	Afsnit, der ikke må bruges, kommasepareret

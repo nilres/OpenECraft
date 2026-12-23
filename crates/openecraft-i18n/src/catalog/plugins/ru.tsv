@@ -205,7 +205,6 @@ Connection point designations, comma separated, e.g. 13,14	Обозначени�
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка подключения, напр. -K1:13, или устройство, напр. -K1 (все его точки подключения)
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Соединяет два порта станций сетевым кабелем; существующие соединения на этих портах заменяются
 Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
@@ -406,7 +405,6 @@ First byte of the outputs if it differs; -1 removes it	Первый байт в�
 First counter value (default 1)	Первое значение счётчика (по умолчанию 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Сначала дать устройствам, буквы которых не соответствуют буквенным кодам проекта, код их класса (-K3 в -QA3, со всеми их функциями)
 First page number (default 1)	Номер первого листа (по умолчанию 1)
-First port as station:port, e.g. PLC1:X1 P2	Первый порт в виде станция:порт, например PLC1:X1 P2
 First row with the column names	Первая строка с именами столбцов
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Устанавливает пластиковые крышки всех полей сетки полей шкафа или каждого шкафа либо снимает их все
 Fix the errors	Исправить ошибки
@@ -1081,7 +1079,6 @@ Plugin {}: {}	Плагин {}: {}
 Plugs and their pins	Штекеры и их контакты
 Points in between: [[x, y], …]	Промежуточные точки: [[x, y], …]
 Points in mm: [[x, y], …]	Точки в мм: [[x, y], …]
-Port as station:port	Порт в виде станция:порт
 Port must be given as station:port: {}	Порт должен быть указан в виде станция:порт: {}
 Port {} is not connected	Порт {} не подключён
 Position down in metres	Положение вниз в метрах
@@ -1240,7 +1237,6 @@ Saves the planned devices of a segment as a template	Сохраняет запл
 Saves the properties placed at a symbol as a placement scheme	Сохраняет свойства, размещённые у символа, как схему размещения
 Saw cut	Пропил
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Масштаб 1 : n: миллиметры чертежа на миллиметр страницы (1 под уровнем)
-Second port as station:port	Второй порт в виде станция:порт
 Seconds for the whole way (default: 1)	Секунд на весь путь (по умолчанию: 1)
 Segment path, e.g. Plant/Area 1	Путь сегмента, например Plant/Area 1
 Segments not to use, comma separated	Участки, которые нельзя использовать, через запятую

@@ -206,7 +206,6 @@ Connection point designations, comma separated, e.g. 13,14	Bağlantı noktası t
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Bağlantı noktası, ör. -K1:13, veya bir cihaz, ör. -K1 (tüm bağlantı noktaları)
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
-Connects two ports of stations with a network cable; connections already on these ports are replaced	İstasyonların iki portunu bir ağ kablosuyla bağlar; bu portlardaki mevcut bağlantılar değiştirilir
 Constraints of the panel layout	Pano yerleşiminin kısıtları
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Bir kütüphane öğesini, projenin şu an çözdüğü haliyle veya başka bir standarttan, General dışındaki bir standarda kopyalar
 Copies function texts between the single-line diagram and the schematic where one side is empty	Bir tarafın boş olduğu yerlerde fonksiyon metinlerini tek hat şeması ile şema arasında kopyalar
@@ -407,7 +406,6 @@ First byte of the outputs if it differs; -1 removes it	Farklıysa çıkışları
 First counter value (default 1)	İlk sayaç değeri (varsayılan 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Önce harfleri projenin harf kodlarına uymayan cihazlara sınıflarının kodunu ver (-K3'ten -QA3'e, tüm işlevleriyle)
 First page number (default 1)	İlk sayfa numarası (varsayılan 1)
-First port as station:port, e.g. PLC1:X1 P2	istasyon:port biçiminde ilk port, ör. PLC1:X1 P2
 First row with the column names	Sütun adlarını içeren ilk satır
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Bir panonun veya her panonun alan ızgarasındaki tüm panellerin plastik kapaklarını takar ya da hepsini çıkarır
 Fix the errors	Hataları düzelt
@@ -1084,7 +1082,6 @@ Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
 Points in between: [[x, y], …]	Aradaki noktalar: [[x, y], …]
 Points in mm: [[x, y], …]	mm cinsinden noktalar: [[x, y], …]
-Port as station:port	istasyon:port biçiminde port
 Port must be given as station:port: {}	Port istasyon:port biçiminde verilmelidir: {}
 Port {} is not connected	Port {} bağlı değil
 Position down in metres	Metre cinsinden aşağı konum
@@ -1243,7 +1240,6 @@ Saves the planned devices of a segment as a template	Bir segmentin planlanmış 
 Saves the properties placed at a symbol as a placement scheme	Bir sembole yerleştirilen özellikleri yerleştirme şeması olarak kaydeder
 Saw cut	Testere kesimi
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Ölçek 1 : n: çizimin milimetresi, sayfanın milimetresi başına (bir seviyenin altında 1)
-Second port as station:port	istasyon:port biçiminde ikinci port
 Seconds for the whole way (default: 1)	Tüm yolun saniye cinsinden süresi (varsayılan: 1)
 Segment path, e.g. Plant/Area 1	Segment yolu, ör. Plant/Area 1
 Segments not to use, comma separated	Kullanılmayacak segmentler, virgülle ayrılmış

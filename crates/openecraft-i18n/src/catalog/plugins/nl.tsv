@@ -205,7 +205,6 @@ Connection point designations, comma separated, e.g. 13,14	Aansluitbenamingen, g
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Aansluitpunt, bijv. -K1:13, of een apparaat, bijv. -K1 (al zijn aansluitpunten)
 Connector id (required unless removing)	Connector-ID (vereist, behalve bij verwijderen)
 Connects two connection points with wires routed around symbols and other wires	Verbindt twee aansluitpunten met draden die om symbolen en andere draden heen worden gerouteerd
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Verbindt twee poorten van stations met een netwerkkabel; bestaande verbindingen op deze poorten worden vervangen
 Constraints of the panel layout	Voorwaarden van de kastindeling
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopieert een bibliotheekitem naar een andere norm dan General, zoals het project het nu oplost of uit een andere norm
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopieert functieteksten tussen het eenlijnschema en het schema waar één kant leeg is
@@ -406,7 +405,6 @@ First byte of the outputs if it differs; -1 removes it	Eerste byte van de uitgan
 First counter value (default 1)	Eerste tellerwaarde (standaard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Geef eerst de apparaten waarvan de letters niet bij de lettercodes van het project passen de code van hun klasse (-K3 naar -QA3, met al hun functies)
 First page number (default 1)	Eerste paginanummer (standaard 1)
-First port as station:port, e.g. PLC1:X1 P2	Eerste poort als station:poort, bijv. PLC1:X1 P2
 First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af
 Fix the errors	Fouten verhelpen
@@ -1081,7 +1079,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stekkers en hun pinnen
 Points in between: [[x, y], …]	Tussenliggende punten: [[x, y], …]
 Points in mm: [[x, y], …]	Punten in mm: [[x, y], …]
-Port as station:port	Poort als station:poort
 Port must be given as station:port: {}	Poort moet worden opgegeven als station:poort: {}
 Port {} is not connected	Poort {} is niet verbonden
 Position down in metres	Positie naar beneden in meter
@@ -1240,7 +1237,6 @@ Saves the planned devices of a segment as a template	Slaat de geplande apparaten
 Saves the properties placed at a symbol as a placement scheme	Slaat de bij een symbool geplaatste eigenschappen op als plaatsingsschema
 Saw cut	Zaagsnede
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Schaal 1 : n: millimeter van de tekening per millimeter van de pagina (1 onder een niveau)
-Second port as station:port	Tweede poort als station:poort
 Seconds for the whole way (default: 1)	Seconden voor de hele weg (standaard: 1)
 Segment path, e.g. Plant/Area 1	Segmentpad, bijv. Plant/Area 1
 Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden door komma's

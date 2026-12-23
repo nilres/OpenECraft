@@ -777,7 +777,7 @@ fn cable_ends(prj: &Project, cores: &[String], conns: &[&Connection]) -> Option<
 
 /// The two end tags of a cable: its source and target when it names them (`cable.source`,
 /// `cable.target`, devices its cores connect; the cables of the installation), else from
-/// its cores, bus cables between the stations of their bus connection.
+/// its cores, bus cables between the stations and devices of their bus connection.
 pub fn cable_end_tags(prj: &Project, c: &Cable, cores: &[&Connection]) -> Option<(String, String)> {
     let named = |k: &str| c.own(prj, k).map(|t| t.into_owned());
     if let (Some(a), Some(b)) = (named("cable.source"), named("cable.target")) {
@@ -788,8 +788,8 @@ pub fn cable_end_tags(prj: &Project, c: &Cable, cores: &[&Connection]) -> Option
     }
     let bus = || {
         let link = crate::plc_hw::cable_links(prj, &c.tag).into_iter().next()?;
-        let tag = |s: u64| prj.plc.station_by_id(s).map(|s| s.tag.to_string()).filter(|t| !t.is_empty());
-        Some((tag(link.a.station)?, tag(link.b.station)?))
+        let tag = |p| crate::plc_hw::port_device(prj, p).map(String::from);
+        Some((tag(&link.a)?, tag(&link.b)?))
     };
     cable_ends(prj, &c.core_list(), cores).or_else(bus)
 }

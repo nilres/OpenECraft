@@ -205,7 +205,6 @@ Connection point designations, comma separated, e.g. 13,14	Denumiri ale punctelo
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punct de conectare, de ex. -K1:13, sau un echipament, de ex. -K1 (toate punctele sale de conectare)
 Connector id (required unless removing)	ID conector (obligatoriu, cu excepția eliminării)
 Connects two connection points with wires routed around symbols and other wires	Conectează două puncte de conexiune cu conductoare care ocolesc simbolurile și alte conductoare
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Conectează două porturi ale unor stații cu un cablu de rețea; conexiunile existente pe aceste porturi sunt înlocuite
 Constraints of the panel layout	Constrângerile dispunerii dulapului
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copiază un element de bibliotecă într-un standard diferit de General, așa cum îl rezolvă proiectul acum sau dintr-un alt standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Copiază textele de funcție între schema monofilară și schema multifilară acolo unde una dintre ele este goală
@@ -406,7 +405,6 @@ First byte of the outputs if it differs; -1 removes it	Primul octet al ieșirilo
 First counter value (default 1)	Prima valoare a contorului (implicit 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dă mai întâi dispozitivelor ale căror litere nu se potrivesc cu codurile de litere ale proiectului codul clasei lor (-K3 în -QA3, cu toate funcțiile lor)
 First page number (default 1)	Numărul primei pagini (implicit 1)
-First port as station:port, e.g. PLC1:X1 P2	Primul port ca stație:port, de ex. PLC1:X1 P2
 First row with the column names	Primul rând cu numele coloanelor
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Montează capacele din plastic ale tuturor câmpurilor grilei unei carcase, sau ale fiecărei carcase, sau le scoate pe toate
 Fix the errors	Remediază erorile
@@ -1081,7 +1079,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Conectori și pinii lor
 Points in between: [[x, y], …]	Puncte intermediare: [[x, y], …]
 Points in mm: [[x, y], …]	Puncte în mm: [[x, y], …]
-Port as station:port	Port ca stație:port
 Port must be given as station:port: {}	Portul trebuie indicat ca stație:port: {}
 Port {} is not connected	Portul {} nu este conectat
 Position down in metres	Poziție în jos în metri
@@ -1240,7 +1237,6 @@ Saves the planned devices of a segment as a template	Salvează dispozitivele pla
 Saves the properties placed at a symbol as a placement scheme	Salvează proprietățile plasate la un simbol ca schemă de plasare
 Saw cut	Tăietură de ferăstrău
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Scară 1 : n: milimetri ai desenului pe milimetru al paginii (1 sub un nivel)
-Second port as station:port	Al doilea port ca stație:port
 Seconds for the whole way (default: 1)	Secunde pentru întreaga cursă (implicit: 1)
 Segment path, e.g. Plant/Area 1	Calea segmentului, de ex. Plant/Area 1
 Segments not to use, comma separated	Segmente care nu trebuie folosite, separate prin virgule

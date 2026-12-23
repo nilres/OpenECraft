@@ -4333,6 +4333,11 @@ impl Project {
                 self.plc.stations[i].id = self.new_id();
             }
         }
+        for i in 0..self.plc.ports.len() {
+            if self.plc.ports[i].id == 0 {
+                self.plc.ports[i].id = self.new_id();
+            }
+        }
         let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
         let stations = self.plc.station_ids();
         self.plc.resolve_own_names();

@@ -6,7 +6,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::plc_hw::{self, BusKind, BusSystem, DeviceDescription, PortRef, Scheme, Station, StationKind};
+use openecraft_core::plc_hw::{self, BusKind, BusPort, BusSystem, DeviceDescription, PortRef, Scheme, Station, StationKind};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -130,11 +130,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_bus_system,
     },
     CtxSpec {
-        name: "connect_ports",
-        help: tr_const!("Connects two ports of stations with a network cable; connections already on these ports are replaced"),
+        name: "set_bus_port",
+        help: tr_const!("Creates or changes a bus port of a device that is no PLC station (drive, valve terminal, converter), so that it joins a bus system"),
         params: &[
-            param("a", Kind::Str, tr_const!("First port as station:port, e.g. PLC1:X1 P2")),
-            param("b", Kind::Str, tr_const!("Second port as station:port")),
+            param("device", Kind::Str, tr_const!("Device tag, e.g. -T1")),
+            param("port", Kind::Str, tr_const!("Port designation, e.g. X1 P1")),
+            optional("new_name", Kind::Str, tr_const!("Renames the port")),
+            optional("kind", Kind::Str, tr_const!("profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen; empty: the kind of the bus system")),
+            optional("network", Kind::Str, tr_const!("Bus system name")),
+            optional("address", Kind::Str, tr_const!("IP address or bus address")),
+        ],
+        run: set_bus_port,
+    },
+    CtxSpec {
+        name: "remove_bus_port",
+        help: tr_const!("Removes a bus port of a device with its bus connections"),
+        params: &[param("device", Kind::Str, tr_const!("Device tag, e.g. -T1")), param("port", Kind::Str, tr_const!("Port designation, e.g. X1 P1"))],
+        run: remove_bus_port,
+    },
+    CtxSpec {
+        name: "connect_ports",
+        help: tr_const!("Connects two ports of stations or devices with a network cable; connections already on these ports are replaced"),
+        params: &[
+            param("a", Kind::Str, tr_const!("First port as station:port or device:port, e.g. PLC1:X1 P2")),
+            param("b", Kind::Str, tr_const!("Second port as station:port or device:port")),
             optional("cable", Kind::Str, tr_const!("Cable tag")),
             optional("create_cable", Kind::Bool, tr_const!("Creates a bus cable for the connection (without cable tag)")),
         ],
@@ -155,7 +174,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "disconnect_port",
         help: tr_const!("Removes the bus connection of a port"),
-        params: &[param("port", Kind::Str, tr_const!("Port as station:port"))],
+        params: &[param("port", Kind::Str, tr_const!("Port as station:port or device:port"))],
         run: disconnect_port,
     },
 ];
@@ -223,6 +242,7 @@ pub fn hardware_json(prj: &Project) -> Value {
         "stations": stations,
         "unassigned_cards": unassigned,
         "bus_systems": hw.networks.iter().map(|n| json!({ "name": n.name, "kind": n.kind.key(), "subnet": n.subnet })).collect::<Vec<_>>(),
+        "bus_ports": hw.ports.iter().map(|p| json!({ "device": p.device, "port": p.name, "kind": p.kind.key(), "network": if p.network_name.is_empty() { hw.bus_name(p.bus) } else { &p.network_name }, "address": p.address })).collect::<Vec<_>>(),
         "connections": hw.connections.iter().map(|c| json!({ "network": if c.network_name.is_empty() { hw.bus_name(c.bus) } else { &c.network_name }, "a": hw.port_text(&c.a), "b": hw.port_text(&c.b), "cable": c.cable })).collect::<Vec<_>>(),
         "bus_cables": prj.cables.iter().filter(|c| c.bus.is_some() || !plc_hw::cable_links(prj, &c.tag).is_empty()).map(|c| json!({
             "cable": c.tag,
@@ -505,13 +525,71 @@ fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-/// A port given as `station:port`, by the ID of its station.
+fn set_bus_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (tag, name) = (a.req("device").trim().to_string(), a.req("port").trim().to_string());
+        if name.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "port"));
+        }
+        if !prj.all_tags().contains(&tag) && !prj.unplaced_tags().any(|t| t == tag) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
+        }
+        if let Some(st) = prj.plc.stations.iter().find(|s| s.tag == tag) {
+            return Err(tr_fmt!("Device {} is the station {}, which has ports of its own", tag, st.name));
+        }
+        let kind = a.str("kind").filter(|k| !k.trim().is_empty()).map(|k| BusKind::parse(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown bus system: {}", k)))).transpose()?;
+        let bus = match a.str("network") {
+            Some(n) if n.trim().is_empty() => Some(0),
+            Some(n) => Some(prj.plc.network(n).or_else(|| prj.plc.network(n.trim())).map(|n| n.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No bus system {}", n)))?),
+            None => None,
+        };
+        let new_name = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
+        if let Some(new) = new_name.filter(|n| prj.plc.port_of(&tag, n).is_some()) {
+            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Device {} has a bus port {} already", tag, new)));
+        }
+        if prj.plc.port_of(&tag, &name).is_none() {
+            let id = prj.new_id();
+            prj.plc.ports.push(BusPort { id, device: tag.as_str().into(), name: name.clone(), ..Default::default() });
+        }
+        let net_kind = bus.and_then(|id| prj.plc.bus(id)).map(|n| n.kind);
+        let p = prj.plc.ports.iter_mut().find(|p| p.device == tag && p.name == name).unwrap();
+        // Connections refer to the ID: a rename changes only the name.
+        if let Some(new) = new_name {
+            p.name = new.to_string();
+        }
+        if let Some(id) = bus {
+            p.bus = id;
+            p.network_name.clear();
+        }
+        if let Some(k) = kind.or(net_kind) {
+            p.kind = k;
+        }
+        if let Some(v) = a.str("address") {
+            p.address = v.trim().to_string();
+        }
+        Ok(hardware_json(prj))
+    })
+}
+
+fn remove_bus_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (tag, name) = (a.req("device").trim(), a.req("port").trim());
+        let Some(id) = prj.plc.port_of(tag, name).map(|p| p.id) else {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Device {} has no bus port {}", tag, name)));
+        };
+        prj.plc.remove_port(id);
+        Ok(hardware_json(prj))
+    })
+}
+
+/// A port given as `station:port` or `device:port`, by the ID of its station or its own.
 fn port(prj: &Project, s: &str) -> Result<PortRef, String> {
     let (st, p) = s.split_once(':').ok_or_else(|| tr_fmt!("Port must be given as station:port: {}", s))?;
-    match prj.plc.station_id(st.trim()) {
-        0 => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", st.trim()))),
-        id => Ok(PortRef::new(id, p.trim())),
-    }
+    let (st, p) = (st.trim(), p.trim());
+    prj.plc.find_port(st, p).ok_or_else(|| {
+        let device = prj.plc.ports.iter().any(|d| d.device == st);
+        crate::coded(crate::ErrorKind::NotFound, if device { tr_fmt!("Device {} has no bus port {}", st, p) } else { tr_fmt!("No station {}", st) })
+    })
 }
 
 fn connect_ports(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

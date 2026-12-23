@@ -157,6 +157,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     for s in &mut prj.plc.stations {
         f(Kind::Device, s.tag.parts_mut().0);
     }
+    for p in &mut prj.plc.ports {
+        f(Kind::Device, p.device.parts_mut().0);
+    }
     for crate::model::plc_hw::BusConnection { cable, .. } in &mut prj.plc.connections {
         cable_text(f, cable);
     }
