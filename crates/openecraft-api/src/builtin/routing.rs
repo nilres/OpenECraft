@@ -719,7 +719,7 @@ fn rule_json(prj: &Project, n: usize, r: &RouteRule) -> Value {
 
 fn list_route_rules(prj: &Project, _a: &Args) -> Result<Value, String> {
     let rules: Vec<Value> = prj.layout.route_rules.iter().enumerate().map(|(n, r)| rule_json(prj, n, r)).collect();
-    let problems: Vec<String> = if rules.is_empty() { Vec::new() } else { openecraft_core::panel::route_rules::problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect() };
+    let problems: Vec<String> = if rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect() };
     Ok(json!({ "rules": rules, "problems": problems }))
 }
 
