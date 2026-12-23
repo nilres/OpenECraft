@@ -1848,15 +1848,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 }
                 let mut own = mine.clone();
                 let beside = leader.as_ref().filter(|_| inside).and_then(|l| manual::Beside::of(l, h, &mut own, beside_on[i]));
-                let led = if own.is_empty() && beside.is_none() && !slant_end { None } else { laying.through(leg.a, leg.b, &own, slant_end && i + 1 == legs.len(), beside.as_ref()) };
-                // With tighter bends where it has no room for those of its radius.
-                let tighter = || manual::TIGHTER.iter().filter(|_| !own.is_empty()).find_map(|share| {
-                    let r = radius * share;
-                    let req = grid::Request { turn: (space.cell * 0.5).max(r), ..job.request(leg, space, &ignore, rules) };
-                    let laying = manual::Laying { req: &req, radius: r, ..laying };
-                    Some((laying.through(leg.a, leg.b, &own, slant_end && i + 1 == legs.len(), beside.as_ref()).filter(|l| l.missed.len() < own.len())?, r))
-                });
-                let led = led.map(|l| (l, radius)).or_else(tighter);
+                let led = if own.is_empty() && beside.is_none() && !slant_end { None } else { laying.best_through(leg.a, leg.b, &own, slant_end && i + 1 == legs.len(), beside.as_ref()) };
                 if led.is_none() && !own.is_empty() {
                     // Told below why it finds none.
                     on_legs.extend(mine.iter().map(|s| s.number));
@@ -1878,7 +1870,17 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                     None => None,
                 }
             } else if vias.is_empty() {
-                None
+                // The short cores of a cable the way one lays them by hand: the cells of the
+                // automatic routing are too large for them.
+                let others = laid.get(&leg.lineup).cloned().unwrap_or_default();
+                let laying = manual::Laying { space, req: &req, radius, rules, others: &others };
+                let led = job.core.as_ref().filter(|_| thawed.get(i).is_none()).and_then(|_| laying.best_through(leg.a, leg.b, &[], false, None));
+                led.map(|(led, r)| {
+                    if r < radius {
+                        tighter_bends = Some(r);
+                    }
+                    led.way
+                })
             } else {
                 match controls::route_through(space, leg.a, leg.b, &vias, &req, rules) {
                     Ok((w, at)) => {
@@ -1957,6 +1959,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             }
             item.control_error = told.first().cloned();
             problems.extend(told.into_iter().map(|message| Problem { level: Level::Warning, message, target: job.target }));
+        } else if let Some(r) = tighter_bends {
+            problems.push(Problem { level: Level::Warning, message: manual::tighter_message(job.kind, &job.label, r, radius), target: job.target });
         }
         if known && controls.get(job.key.as_str()).is_some_and(|c| !c.is_empty()) {
             let message = tr_fmt!("{} {} runs to the door: it cannot be led through its control points. Remove them.", job.kind.title(), job.label);

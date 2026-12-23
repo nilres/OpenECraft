@@ -1677,7 +1677,7 @@ comando.
 Comandos: `add_control_point` y `move_control_point` admiten `face` (y `z`, cuánto está
 separado el punto de ella) o `duct` y `side`, `before` y `slant`; `set_route_slant`
 cambia un tramo, `follow_route` tiende un recorrido junto a su `leader`, en todo su
-camino o de `from` a `to`, y sin estos datos lo suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
+camino o de `from` a `to` (sus propios puntos de paso de antes y después se conservan), y sin estos datos lo suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
 canaletas en las que pueden estar sus puntos; `lay_route` lo tiende en un paso por una
 lista de `points`, con `followers` a su lado, en la cuadrícula de los puntos de paso salvo
 con `exact`. Cada una de estas órdenes responde con la `route` resultante: longitud y
@@ -1687,7 +1687,7 @@ lista solo los recorridos tendidos a mano y los que siguen a otro; `ways` añade
 de cada uno. Un hilo se nombra por sus extremos en cualquier orden o por su número.
 
 También se puede tender a mano un hilo o un cable para el que el enrutado automático no
-encuentra camino. Donde falta sitio para su radio de curvatura, se tiende con uno menor y
+encuentra camino. Donde falta sitio para su radio de curvatura, o solo queda un largo rodeo, se tiende con uno menor y
 un mensaje lo indica (`laid_radius_mm` en las respuestas de los comandos).
 
 **Quitar la cubierta de un cable.** Un cable demasiado grueso para las ranuras de una canaleta

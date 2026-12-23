@@ -1483,7 +1483,7 @@ in the cabinet or both; from and to where is set by command.
 Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
 point is lifted off it) or `duct` and `side`, `before` and `slant`; `set_route_slant`
 changes a stretch, `follow_route` lays a route beside its `leader`, all its way or `from` and
-`to` a point, and without any of them stops it. `show_route` tells how one route runs, corner by corner, with the faces and cable
+`to` a point (its own control points before and after stay), and without any of them stops it. `show_route` tells how one route runs, corner by corner, with the faces and cable
 ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,
 with `followers` beside it, on the control point grid unless `exact`. Each of these
 commands answers with the `route` that came out: its length and way, `missed_points`,
@@ -1493,7 +1493,7 @@ routes laid by hand and those that follow another one; `ways` adds the way of ea
 wire is named by its ends in either order or by its number.
 
 A wire or cable the automatic routing finds no way for can be laid by hand too. Where it
-has no room for its bend radius, it is laid with a smaller one and a message tells which
+has no room for its bend radius, or only a long way round, it is laid with a smaller one and a message tells which
 (`laid_radius_mm` in the answers of the commands).
 
 **Stripping a cable.** A cable too thick for the slots of a cable duct can end before the

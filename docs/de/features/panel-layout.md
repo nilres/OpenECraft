@@ -1676,7 +1676,7 @@ festgelegt.
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
 der Punkt von ihr abgehoben ist) oder `duct` und `side`, `before` und `slant`;
 `set_route_slant` ändert ein Teilstück, `follow_route` legt eine Verlegung neben ihren
-`leader`, auf dem ganzen Weg oder ab `from` und bis `to`, und löst sie ohne diese Angaben. `show_route` zeigt Ecke für Ecke, wie eine Verlegung
+`leader`, auf dem ganzen Weg oder ab `from` und bis `to` (eigene Stützpunkte davor und danach bleiben), und löst sie ohne diese Angaben. `show_route` zeigt Ecke für Ecke, wie eine Verlegung
 läuft, dazu die Flächen und Kabelkanäle, auf denen ihre Punkte liegen können;
 `lay_route` verlegt sie in einem Schritt durch eine Liste von `points`, mit `followers`
 daneben, auf dem Raster der Stützpunkte, außer mit `exact`. Jeder dieser Befehle
@@ -1687,7 +1687,7 @@ verlegte Wege und solche, die einem anderen folgen; `ways` gibt den Weg von jede
 Eine Leitung wird mit ihren Enden in beliebiger Reihenfolge oder mit ihrer Nummer genannt.
 
 Auch eine Leitung oder ein Kabel, für das die automatische Verlegung keinen Weg findet,
-lässt sich von Hand verlegen. Wo der Platz für den Biegeradius fehlt, wird mit einem
+lässt sich von Hand verlegen. Wo der Platz für den Biegeradius fehlt oder nur ein langer Umweg bliebe, wird mit einem
 kleineren verlegt, und eine Meldung nennt ihn (`laid_radius_mm` in den Antworten der
 Befehle).
 

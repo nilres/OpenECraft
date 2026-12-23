@@ -225,7 +225,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "follow_route",
-        help: tr_const!("Lays a wire, cable or tube beside another one: it goes along when that one is laid another way, and takes over its control points when that one is deleted. With from and to it runs beside it only between these places; points added before and after (add_control_point) lead it there and on. Without a leader, from and to it stops following and keeps its way as control points"),
+        help: tr_const!("Lays a wire, cable or tube beside another one: it goes along when that one is laid another way, and takes over its control points when that one is deleted. With from and to it runs beside it only between these places; control points of its own before and after stay and lead it there and on, more are added with add_control_point. Without a leader, from and to it stops following and keeps its way as control points"),
         params: &[
             param("key", Kind::Str, ROUTE_KEY),
             optional("leader", Kind::Str, tr_const!("Key of the route it follows (if missing the one it follows already with from or to, otherwise it stops following)")),
@@ -834,6 +834,13 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
     Ok(if exact { point } else { routing3d::manual::on_grid(prj, point, [true; 2]) })
 }
 
+/// Where a route bends first out of its ends; a core of a cable out of its connection point
+/// only, its other end lies in the cable duct already.
+fn ways_out(it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
+    let out = |e: &routing3d::End| e.point.map(|q| std::array::from_fn(|k| q[k] + e.leave.map_or(0.0, |d| d[k]) * it.bend_radius));
+    it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect()
+}
+
 fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let list = |name: &str| a.value(name).and_then(Value::as_array).cloned().unwrap_or_default();
     let (points, followers) = (list("points"), list("followers"));
@@ -844,7 +851,7 @@ fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let it = an.routing.item(key).ok_or_else(|| no_route(key))?;
         let first = home_of(prj, it);
         let home = a.str("enclosure").unwrap_or(&first);
-        let ends: Vec<[f32; 3]> = it.ends.iter().filter_map(|e| e.point).collect();
+        let ends = ways_out(it);
         let laid = points.iter().enumerate().map(|(n, v)| point_of(prj, v, home, &ends, a.flag("exact")).map_err(|e| tr_fmt!("Point {}: {}", n + 1, e))).collect::<Result<Vec<_>, _>>()?;
         routing3d::manual::lay(prj, &an.routing, key, laid, a.flag("slant_end"))?;
         let beside = followers.iter().map(|f| key_of(an, f.as_str().unwrap_or_default())).collect::<Result<Vec<_>, _>>()?;
@@ -958,6 +965,8 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let joints = [(Joint::From, "from"), (Joint::To, "to")].map(|(j, name)| (j, name, a.value(name).filter(|v| !v.is_null())));
         let some = joints.iter().any(|j| j.2.is_some());
         let leader = a.str("leader").map(|l| key_of(an, l)).transpose()?;
+        // Its own points stay before and after the stretch beside the other route.
+        let own = routing3d::manual::control(&prj.layout, key).filter(|c| some && leader.is_some() && leader != now && (now.is_none() || c.joined())).cloned();
         match leader.as_deref() {
             Some(leader) if some && now.as_deref() == Some(leader) => {}
             Some(leader) => routing3d::manual::follow(prj, &an.routing, &an.wiring, key, leader)?,
@@ -971,6 +980,9 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let Some(v) = v else { continue };
             let point = if v.as_object().is_some_and(|m| m.is_empty()) { None } else { Some(point_of(prj, v, &home, &[], true).map_err(|e| format!("{name}: {e}"))?) };
             routing3d::manual::join(prj, &an.routing, key, joint, point)?;
+        }
+        if let Some(own) = own {
+            routing3d::manual::keep_own(prj, &an.routing, key, &own);
         }
         let follows = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
         Ok(json!({ "follows": follows }))

@@ -389,3 +389,17 @@ fn a_wire_that_follows_makes_no_way_back_to_the_start_of_the_other_one() {
     let back = it.points.iter().map(|q| q[0]).fold(f32::INFINITY, f32::min);
     assert!(it.follows.is_some() && back > start[0] - 45.0, "from {start:?}: {:?}", it.points);
 }
+
+#[test]
+fn a_wire_that_follows_leaves_the_other_one_through_the_cable_ducts() {
+    let (lead, key) = ("-K1:2|-X1:1", "-X1:PE|-T1:PE");
+    let mut prj = demo_project();
+    lay(&mut prj, lead, &[(300.0, 460.0), (300.0, 560.0)]);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, key, lead).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    // No long stretch in front of the devices.
+    let in_front: f32 = it.points.windows(2).filter(|s| s[0][2].min(s[1][2]) > 90.0).map(|s| dist(s[0], s[1])).sum();
+    assert!(it.follows.is_some() && in_front < 100.0, "{in_front}: {:?}", it.points);
+}

@@ -547,3 +547,36 @@ fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
         assert!(run(&mut s, "strip_cable", args).is_err());
     }
 }
+
+#[test]
+fn a_route_that_follows_from_a_place_on_keeps_its_points_before_it() {
+    let mut s = demo();
+    let (l, f) = ("-K1:2|-X1:1", "-K1:4|-X1:2");
+    run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": 300, "y": 460 }, { "x": 300, "y": 560 }] })).unwrap();
+    let own = run(&mut s, "lay_route", json!({ "key": f, "points": [{ "x": 160, "y": 440 }, { "x": 240, "y": 440 }, { "x": 320, "y": 510 }, { "x": 340, "y": 600 }] })).unwrap()["control_points"].clone();
+    let joints = |out: &Value| out["control_points"].as_array().unwrap().iter().map(|p| p["follows"].clone()).collect::<Vec<_>>();
+    // Between two places: those of its own before and after them stay.
+    let out = run(&mut s, "follow_route", json!({ "key": f, "leader": l, "from": { "x": 300, "y": 470 }, "to": { "x": 300, "y": 550 } })).unwrap();
+    assert_eq!(joints(&out), [Value::Null, Value::Null, json!("from"), json!("to"), Value::Null], "{out}");
+    let points = &out["control_points"];
+    assert_eq!((&points[0], &points[1], &points[4]), (&own[0], &own[1], &own[3]));
+    // All its way beside it: led by none of its own.
+    let all = run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    assert!(joints(&all).iter().all(Value::is_null) && all["follows"] == json!(l));
+}
+
+#[test]
+fn the_cores_of_a_stripped_cable_take_no_long_way_round() {
+    for z in [30, 75] {
+        let mut s = demo();
+        run(&mut s, "routing_rules", json!({ "bend_wire": 5 })).unwrap();
+        let out = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": 1, "point": { "enclosure": "+CAB1", "x": 125, "y": 755, "z": z } })).unwrap();
+        let cores = out["route"]["cores"].as_array().unwrap().clone();
+        assert!(cores.len() == 4 && cores.iter().all(|c| (100.0..300.0).contains(&c["length_mm"].as_f64().unwrap())), "{cores:?}");
+        // A slot as high as its connection point, wherever the sheath ends.
+        let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.y == 710.0).unwrap().id;
+        let laid = run(&mut s, "lay_route", json!({ "key": cores[0]["key"], "points": [{ "enclosure": "+CAB1", "duct": duct, "x": 107 }] })).unwrap();
+        let height = laid["control_points"][0]["at"][1].as_f64().unwrap();
+        assert!((20.0..32.0).contains(&height), "{height}");
+    }
+}

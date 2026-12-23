@@ -1720,7 +1720,7 @@ partir d'où et jusqu'où se règle par commande.
 Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
 combien le point en est écarté) ou `duct` et `side`, `before` et `slant` ;
 `set_route_slant` change un tronçon, `follow_route` pose un parcours à côté de son
-`leader`, sur tout son chemin ou de `from` à `to`, et, sans ces indications, l'en détache. `show_route` montre coin par coin comment passe un
+`leader`, sur tout son chemin ou de `from` à `to` (ses propres points de passage avant et après restent), et, sans ces indications, l'en détache. `show_route` montre coin par coin comment passe un
 parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`
 le pose en une étape par une liste de `points`, avec des `followers` à côté, sur la grille
 des points de passage sauf avec `exact`. Chacune de ces commandes répond avec la `route`
@@ -1731,7 +1731,7 @@ suivent un autre ; `ways` y ajoute le chemin de chacun. Un fil est désigné par
 extrémités dans un ordre quelconque ou par son numéro.
 
 Un fil ou un câble pour lequel le routage automatique ne trouve aucun chemin peut aussi
-être posé à la main. Là où la place manque pour son rayon de courbure, il est posé avec un
+être posé à la main. Là où la place manque pour son rayon de courbure, ou s'il ne reste qu'un long détour, il est posé avec un
 rayon plus petit, qu'un message indique (`laid_radius_mm` dans les réponses des commandes).
 
 **Dégainer un câble.** Un câble trop épais pour les fentes d'une goulotte peut finir avant
