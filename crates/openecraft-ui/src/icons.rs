@@ -139,6 +139,10 @@ pub enum Icon {
     Busbar,
     Cutout,
     RoutingPath,
+    RouteByHand,
+    FollowRoute,
+    SlantRoute,
+    RouteAutomatically,
     Reservation,
     Cube,
     Front,
@@ -207,7 +211,7 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 190] = [
+    pub const ALL: [Icon; 194] = [
         Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -221,7 +225,7 @@ impl Icon {
         Icon::Field, Icon::Marking, Icon::CrossRef, Icon::Check, Icon::Warning, Icon::Error, Icon::Clock, Icon::Compare,
         Icon::ChangeRequest, Icon::Languages, Icon::Configurator, Icon::Management, Icon::Calculator, Icon::Fluid, Icon::Integration,
         Icon::Plugin, Icon::SymbolEditor, Icon::Forms, Icon::Enclosure, Icon::Rail, Icon::Duct, Icon::Busbar, Icon::Cutout,
-        Icon::RoutingPath, Icon::Reservation, Icon::Cube, Icon::Front, Icon::Door, Icon::Wall, Icon::Planes, Icon::PlatePlane, Icon::Partition, Icon::Barrier, Icon::SwingFrame, Icon::Accessory, Icon::Drill, Icon::Wiring,
+        Icon::RoutingPath, Icon::RouteByHand, Icon::FollowRoute, Icon::SlantRoute, Icon::RouteAutomatically, Icon::Reservation, Icon::Cube, Icon::Front, Icon::Door, Icon::Wall, Icon::Planes, Icon::PlatePlane, Icon::Partition, Icon::Barrier, Icon::SwingFrame, Icon::Accessory, Icon::Drill, Icon::Wiring,
         Icon::Mounting, Icon::Tablet, Icon::Star, Icon::StarFilled, Icon::Pin, Icon::Close, Icon::Filter, Icon::Tree, Icon::List,
         Icon::Lock, Icon::Unlock, Icon::Freeze, Icon::Plus, Icon::ChevronDown, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronLeft, Icon::Float,
         Icon::Dot, Icon::Dots, Icon::Keyboard, Icon::Book, Icon::Unplaced, Icon::Heat, Icon::Eye, Icon::ZoomIn,
@@ -400,6 +404,10 @@ impl Icon {
             Icon::Busbar => "R 1.5 3 13 2 ; R 1.5 7 13 2 ; R 1.5 11 13 2",
             Icon::Cutout => "R 1.5 1.5 13 13 ; C 8 8 3.5",
             Icon::RoutingPath => "M 2 14 2 9 8 9 8 4 14 4 ; D 2 14 1.1 ; D 14 4 1.1",
+            Icon::RouteByHand => "M 2 14 2 8 9 8 9 3 14 3 ; C 2 8 1.6 ; C 9 8 1.6 ; D 9 3 1.1 ; D 2 14 1.1 ; D 14 3 1.1",
+            Icon::FollowRoute => "M 2 12 2 5 9 5 9 2 14 2 ; M 5 14 5 8 12 8 12 5 14 5 ; M 7 11 9 13 7 15 ; M 9 13 4 13",
+            Icon::SlantRoute => "M 2 13 5 13 11 4 14 4 ; C 5 13 1.6 ; C 11 4 1.6",
+            Icon::RouteAutomatically => "M 13.5 8 13 10.5 11 12.8 8 13.5 5 12.8 3 10.5 2.5 8 3 5.5 5 3.2 8 2.5 11 3.2 12.5 4.8 ; M 13 1.5 13 5 9.5 5 ; M 5.5 10 5.5 7 10.5 7 ; D 5.5 10 1.1 ; D 10.5 7 1.1",
             Icon::Reservation => "R 2 2 12 12 ; M 2 7 7 2 ; M 2 12 12 2 ; M 7 14 14 7 ; M 12 14 14 12",
             Icon::Cube => "P 8 1.5 14 4.5 14 11.5 8 14.5 2 11.5 2 4.5 ; M 2 4.5 8 7.5 14 4.5 ; M 8 7.5 8 14.5",
             Icon::Front => "R 2 2 12 12 ; R 4.5 4.5 3 3 ; R 9 4.5 3 3 ; M 4 11 12 11",

@@ -206,6 +206,12 @@ impl Section {
                         id => id,
                     };
                 }
+                for p in &mut hw.ports {
+                    p.id = match to.plc.port_of(&p.device, &p.name) {
+                        Some(old) => old.id,
+                        None => to.new_id(),
+                    };
+                }
                 hw.resolve_own_names();
                 // The cards of `to` stay on the stations of their names.
                 to.plc_cards = to.plc.cards_named(&to.plc_cards);

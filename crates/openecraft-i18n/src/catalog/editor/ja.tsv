@@ -1911,7 +1911,6 @@ OpenECraft {} is up to date	OpenECraft {} は最新です
 Opened {}	{} を開きました
 Opened {} from Vault (version {})	Vault から {} を開きました (バージョン {})
 Opened {} from the project server	プロジェクトサーバーから {} を開きました
-Opening	開口部
 Opening angle of the door in the 3D view	3D ビューでのドアの開き角度
 Opening in the mounting plate / door: click two corners (round: in the properties)	取付板 / 扉の開口部: 2 つのコーナーをクリック (円形: プロパティで設定)
 Opening {}…	{} を開いています…
@@ -2414,7 +2413,6 @@ Routing around symbols	シンボル回避ルート
 Routing path	配線経路
 Routing path {} mm – double-click or Enter to finish	配線経路 {} mm – ダブルクリックまたは Enter で終了
 Routing paths	配線経路
-Routing rules	配線ルール
 Routing the cables and wires again… the routes shown are from before the last change	ケーブルと電線を再ルーティング中…表示中の経路は最後の変更前のものです
 Row	行
 Row distance	列間隔

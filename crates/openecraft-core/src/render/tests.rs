@@ -31,7 +31,7 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     project.pages[0].frame="Source frame".into();
     project.pages[0].description="Initial caption".into();
     project.forms.frames.push(crate::frame::PlotFrame {name:"Source frame".into(),artwork:vec![
-        Prim::Line {a:p(1.,2.),b:p(10.,2.),dashed:false},
+        Prim::Line {a:p(1.,2.),b:p(10.,2.),dashed:false, color: None, width: 0.0 },
         Prim::PropertyBlock(PropertyBlock {rows:vec![BlockRow::Property("page.description".into())],pos:p(10.,20.),
             step:p(0.,3.),size:2.,anchor:Anchor::Left,angle:0.,align:BlockAlign::Start,color:None})],..Default::default()});
     let mut first=Rec::default();draw_frame(&mut first,&project,0);
@@ -157,6 +157,40 @@ fn the_title_block_follows_the_frame_drawn() {
         assert_eq!(text, text2);
         assert!((q2.y - q.y - 16.0).abs() < 1e-3 && (q2.x - q.x).abs() < 1e-3);
     }
+}
+
+/// The strokes a drawing takes: width and ink.
+#[derive(Default)]
+struct Strokes(Vec<(f32, Ink)>);
+
+impl Draw for Strokes {
+    fn line(&mut self, _: P, _: P, width: f32, ink: Ink, _: bool) {
+        self.0.push((width, ink));
+    }
+    fn poly(&mut self, _: &[P], _: bool, width: f32, ink: Ink, _: bool) {
+        self.0.push((width, ink));
+    }
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn rect(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+}
+
+/// Lines and polygons of a symbol are drawn in their own colour and width, those without in the
+/// line colour and the width of the symbols; a colour gives way to a highlight.
+#[test]
+fn lines_and_polygons_of_a_symbol_keep_their_own_colour_and_width() {
+    let red = [200, 30, 40];
+    let line = |color, width| Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: false, color, width };
+    let poly = |color, width| Prim::Poly { pts: vec![p(0.0, 0.0), p(8.0, 0.0), p(8.0, 8.0)], closed: true, fill: false, color, width };
+    let prims = [line(None, 0.0), line(Some(red), 0.7), poly(None, 0.0), poly(Some(red), 0.7)];
+    let drawn = |ink| {
+        let mut d = Strokes::default();
+        draw_prims(&mut d, &prims, &SymbolInst::default(), ink);
+        d.0
+    };
+    let (plain, own) = ((SYMBOL_W, Ink::Line), (0.7, Ink::Color(red)));
+    assert_eq!(drawn(Ink::Line), [plain, own, plain, own]);
+    assert!(drawn(Ink::Text).iter().all(|(_, ink)| *ink == Ink::Text));
 }
 
 /// A coloured logo in the artwork of a plot frame keeps its colours; what has none is
@@ -2317,7 +2351,7 @@ fn a_plc_point_without_function_text_has_no_tag_block_bounds() {
 fn a_symbol_with_a_tag_field_writes_its_tag_once() {
     let mut prj = Project::default();
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:tagged".into(), show_tag: true,
-        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false }, Prim::Field { kind: FieldKind::Tag, pos: p(3., 0.), size: 2., anchor: Anchor::Left, angle: None }],
+        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false, color: None, width: 0.0 }, Prim::Field { kind: FieldKind::Tag, pos: p(3., 0.), size: 2., anchor: Anchor::Left, angle: None }],
         pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:tagged".into(), pos: p(100.0, 100.0), tag: "-B1".into(), function_text: "Level".into(), ..Default::default() });
     let an = Analysis::build(&prj);
@@ -2334,7 +2368,7 @@ fn the_tag_fields_of_a_symbol_follow_the_notation() {
     let mut prj = Project::default();
     let field = |kind, y| Prim::Field { kind, pos: p(3., y), size: 2., anchor: Anchor::Left, angle: None };
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:fields".into(), show_tag: true,
-        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false }, field(FieldKind::Tag, -3.), field(FieldKind::TagName, 0.), field(FieldKind::Product(2), 3.)],
+        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false, color: None, width: 0.0 }, field(FieldKind::Tag, -3.), field(FieldKind::TagName, 0.), field(FieldKind::Product(2), 3.)],
         pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:fields".into(), pos: p(100.0, 100.0), tag: "=A1-U1-K1".into(), ..Default::default() });
     prj.structures.notation.set(crate::structure::Aspect::Function, Some("!"), None);

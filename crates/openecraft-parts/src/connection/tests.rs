@@ -149,13 +149,35 @@ fn json_keeps_old_files_valid() {
 #[test]
 fn text_form_keeps_wire_limits() {
     let points = vec![
-        ConnectionPoint { pin: "1".into(), pos: [5.0, 0.0, 40.0], exit: Exit::Up, min_cross_section: 0.2, max_cross_section: 1.5, max_wires: 1 },
+        ConnectionPoint { pin: "1".into(), pos: [5.0, 0.0, 40.0], exit: Exit::Up, min_cross_section: 0.2, max_cross_section: 1.5, max_wires: 1, ..Default::default() },
         ConnectionPoint { pin: "2".into(), pos: [5.0, 90.0, 40.0], exit: Exit::Down, ..Default::default() },
     ];
     let text = points_to_text(&points);
     assert_eq!(text, "1:5/0/40/up/0.2/1.5/1|2:5/90/40/down");
     assert_eq!(points_from_text(&text), points);
     assert!(points[0].has_wire_limits() && !points[1].has_wire_limits());
+    // A known opening, and one entered at an angle.
+    let slanted = vec![
+        ConnectionPoint { pin: "L".into(), pos: [44.0, 23.0, 33.0], exit: Exit::Up, depth: 4.5, turn: -30.0, ..Default::default() },
+        ConnectionPoint { pin: "N".into(), pos: [44.0, 23.0, 43.0], exit: Exit::Up, tilt: 15.0, ..Default::default() },
+    ];
+    let text = points_to_text(&slanted);
+    assert_eq!(text, "L:44/23/33/up/0/0/0/4.5/-30/0|N:44/23/43/up/0/0/0/0/0/15");
+    assert_eq!(points_from_text(&text), slanted);
     // Five or six fields are broken.
     assert!(points_from_text("1:5/0/40/up/0.2|2:5/0/40/up/0.2/1.5").is_empty());
+}
+
+#[test]
+fn a_connection_point_may_be_entered_at_an_angle() {
+    let at = |exit, turn, tilt| ConnectionPoint { exit, turn, tilt, ..Default::default() }.direction().map(|v| (v * 1000.0).round() / 1000.0 + 0.0);
+    for e in Exit::ALL {
+        assert_eq!(at(e, 0.0, 0.0), e.vector());
+    }
+    // Turned clockwise seen from the front, tilted to the front.
+    assert_eq!(at(Exit::Up, -30.0, 0.0), [-0.5, -0.866, 0.0]);
+    assert_eq!(at(Exit::Up, 90.0, 0.0), Exit::Right.vector());
+    assert_eq!(at(Exit::Down, 0.0, 30.0), [0.0, 0.866, 0.5]);
+    // To the front, tilted to the right.
+    assert_eq!(at(Exit::Front, 90.0, 30.0), [0.5, 0.0, 0.866]);
 }

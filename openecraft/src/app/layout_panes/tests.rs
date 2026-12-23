@@ -114,6 +114,23 @@ fn a_click_in_an_open_popup_outside_the_views_compares_them() {
 }
 
 #[test]
+fn what_the_ribbon_asks_of_a_route_is_an_edit_with_the_pointer_outside_the_view() {
+    use openecraft_core::model::routing3d::{ControlPoint, RouteControl};
+    let (ctx, mut app) = app();
+    let mut prj = openecraft_core::sample::demo_project();
+    let point = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 100.0, 50.0], ..Default::default() };
+    prj.layout.controls.push(RouteControl { key: "-W1".into(), points: vec![point], ..Default::default() });
+    app.replace_project(prj, None);
+    draw(&ctx, &mut app, Vec::new(), all_views);
+    assert!(!app.session.has_open_ops());
+    app.panel_ui.selected_route = Some("-W1".into());
+    app.panel_ui.route_automatically();
+    draw(&ctx, &mut app, Vec::new(), all_views);
+    assert!(app.session.prj.layout.controls.is_empty());
+    assert!(app.session.has_open_ops(), "an edit to undo");
+}
+
+#[test]
 fn a_change_of_a_view_stays_open_and_is_one_step_when_the_gesture_ends() {
     let (_, mut app) = app();
     let before = project(&app.session);
