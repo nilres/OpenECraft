@@ -202,7 +202,7 @@ fn the_ducts_of_general_rules_are_taken_in_the_order_they_come() {
 fn routed(from: &str, to: &str, potential: &str, skipped: Vec<(Step, Option<u64>)>) -> RoutedWire {
     let mut w: RoutedWire = serde_json::from_value(serde_json::json!({
         "enclosure": 0, "from": from, "to": to, "net": potential, "potential": potential, "color": "", "cross_section": "", "number": "", "cable": "",
-        "route": Route::default(), "length": 0.0, "items": [0, 0], "ends": ["Centre", "Centre"], "door": [null, null], "door_routes": [null, null],
+        "route": { "points": [], "plate_length": 0.0, "via_ducts": true, "runs": [] }, "length": 0.0, "items": [0, 0], "ends": ["Centre", "Centre"], "door": [null, null], "door_routes": [null, null],
         "terminals": [null, null], "axes": [null, null], "legs": [],
     }))
     .unwrap();

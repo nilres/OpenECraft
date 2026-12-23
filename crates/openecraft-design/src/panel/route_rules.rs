@@ -277,7 +277,7 @@ pub fn follow<T>(steps: &[Step], usable: bool, mut attempt: impl FnMut(&Steps) -
 fn object(layout: &Layout, id: u64) -> Option<(usize, Vec<V3>)> {
     layout.enclosures.iter().enumerate().find_map(|(ei, e)| {
         if let Some(path) = e.paths.iter().find(|x| x.id == id) {
-            return Some((ei, path.points.clone())).filter(|_| path.points.len() > 1);
+            return (path.points.len() > 1).then(|| (ei, path.points.clone()));
         }
         let duct = e.items.iter().find(|i| i.id == id && i.kind == ItemKind::Duct)?;
         Some((ei, duct_line(e, duct).to_vec()))
