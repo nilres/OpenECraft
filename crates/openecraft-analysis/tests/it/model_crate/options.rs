@@ -1045,7 +1045,7 @@ fn the_identifiers_of_a_switched_off_structure_box_follow_the_structure() {
     let level = |prj: &Project, text: &str| prj.structures.segments.iter().any(|s| s.identifier == text);
     assert!(level(&prj, "A1.P2"), "its row stays while it is switched off");
     // The file names the row, and reading gives the text back.
-    assert!(Project::from_json(&openecraft_core::storage::to_json(&prj)).unwrap() == prj);
+    assert!(Project::from_json(&prj.to_json()).unwrap() == prj);
     let row = prj.structures.segments.iter().find(|s| s.identifier == "A1").unwrap().id;
     let mut lost = prj.clone();
     prj.rename_level(row, "A1", "B1").unwrap();
@@ -1057,7 +1057,7 @@ fn the_identifiers_of_a_switched_off_structure_box_follow_the_structure() {
     lost.pages.remove(page);
     lost.model_options.hold(vec![Parked { page: id, index: 0, item, order: Vec::new() }]);
     lost.normalize();
-    assert!(level(&lost, "A1.P2") && Project::from_json(&openecraft_core::storage::to_json(&lost)).unwrap() == lost);
+    assert!(level(&lost, "A1.P2") && Project::from_json(&lost.to_json()).unwrap() == lost);
     let row = lost.structures.segments.iter().find(|s| s.identifier == "A1").unwrap().id;
     lost.rename_level(row, "A1", "B1").unwrap();
     assert_eq!(restore_lost(&mut lost, lost.pages[0].id, &[101]).unwrap(), 1);
