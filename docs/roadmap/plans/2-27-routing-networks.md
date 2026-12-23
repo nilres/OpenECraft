@@ -98,9 +98,8 @@ cabinet again.
   fill; PR 1 compares them for the demo and every example project.
 - **PR 4 can change a tie.** Between two ways of equal length in the plant network the order in the record decides today,
   then the segment ID. The cables on such ways, and the fill there, can then change. The changelog of PR 4 says so.
-- A project that holds a closed path or a set length (PR 1), a closed duct or a preferred duct or path (PR 2), a pin (PR 3)
-  or a closed segment (PR 4) is written in `NEWEST_FORMAT` (`Project::holds_newest`), also when only a panel macro holds
-  such a duct, or a revision or baseline such a record. Every other project keeps its format.
+- Every project is written in `NEWEST_FORMAT` since 2026.12.22, so 0.1.7 refuses a file with a closed path, a set length or
+  a pin instead of dropping it on a save. A new field needs its line in `docs/architecture/versions.md`.
 - The records stay in `data/layout.json` and `data/field.json`. The merge driver merges paths, ducts and segments by `id`
   and field by field, so one branch can close a path that another moves. `RouteControl`, `FrozenRoute` and `RouteDef`
   have no `id`: two branches that each add one conflict in the whole list. A pin (PR 3) therefore has an `id`.
