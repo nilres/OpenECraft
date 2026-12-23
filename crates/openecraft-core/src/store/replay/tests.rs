@@ -149,7 +149,7 @@ fn the_lines_of_a_running_session_are_left_to_it() {
 
 /// A line of version 1 that sets the row of the device `tag` (by its tag, as version 1 names it).
 fn device_line_v1(seq: u64, tag: &str, before: &crate::model::DeviceData, after: &crate::model::DeviceData) -> String {
-    let op = TypedOp::Device { tag: tag.into(), before: Some(Box::new(before.clone())), after: Some(Box::new(after.clone())) };
+    let op = TypedOp::Device { tag: tag.into(), id: None, before: Some(Box::new(before.clone())), after: Some(Box::new(after.clone())) };
     let txn = Txn::new(ClientId(1), Origin::Editor, "set_device", 0, vec![Op::Typed(op)]);
     let mut line: serde_json::Value = serde_json::from_str(&Line::at(seq, 1, "a1b2", &txn, 0).to_json()).unwrap();
     line["v"] = 1.into();
