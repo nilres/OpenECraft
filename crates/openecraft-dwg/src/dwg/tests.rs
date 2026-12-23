@@ -64,6 +64,34 @@ fn files_that_are_no_dwg_are_refused() {
     assert_eq!(prj.pages.len(), 1);
 }
 
+/// The file header of a drawing of AutoCAD 2004 at `at`, decrypted.
+fn file_header(dwg: &[u8], at: usize) -> Vec<u8> {
+    dwg[at..at + FILE_HEADER].iter().zip(magic_sequence()).map(|(b, m)| b ^ m).collect()
+}
+
+#[test]
+fn the_second_file_header_follows_an_empty_page_header() {
+    // #1421: nanoCAD repaired the drawings, the empty page header in front of the copy was missing.
+    let demo = demo_project();
+    let dwg = pages_dwg(&demo, &[k1_page(&demo)]).unwrap();
+    let at = dwg.len() - FILE_HEADER;
+    assert_eq!(dwg[at - EMPTY_PAGE.len()..at], EMPTY_PAGE);
+    assert_eq!(dwg[at..], dwg[0x80..0x80 + FILE_HEADER]);
+    let mut header = file_header(&dwg, 0x80);
+    assert!(header.starts_with(b"AcFssFcAJMB\0"));
+    assert_eq!(header[0x34..0x3C], (at as u64).to_le_bytes());
+    let crc = header[0x68..].to_vec();
+    header[0x68..].fill(0);
+    assert_eq!(crc, crc32(&header).to_le_bytes());
+    assert_eq!(with_second_header(dwg.clone()), dwg);
+    assert!(to_dxf(&dwg).unwrap().contains("\nOEC_WIRES\n"));
+    for dwg in [nc_dwg(&demo, 0, Face::Plate).unwrap(), sheets_dwg(&demo, &openecraft_analysis::builtin_analysis(&demo), &[k1_page(&demo)], true).unwrap()] {
+        assert_eq!(dwg[dwg.len() - FILE_HEADER - EMPTY_PAGE.len()..dwg.len() - FILE_HEADER], EMPTY_PAGE);
+    }
+    // Other bytes are left as they are.
+    assert_eq!(with_second_header(b"AC1015 drawing".to_vec()), b"AC1015 drawing");
+}
+
 /// A DWG drawing with one text, its texts written in the code page `code_page`.
 fn dwg_with_text(text: &str, code_page: &str) -> Vec<u8> {
     let dxf = format!("0\nSECTION\n2\nENTITIES\n0\nTEXT\n8\n0\n10\n10\n20\n10\n40\n2.5\n1\n{text}\n0\nENDSEC\n0\nEOF\n");
