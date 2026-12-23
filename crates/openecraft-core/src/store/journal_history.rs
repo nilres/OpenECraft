@@ -503,8 +503,8 @@ fn past_of(line: &Line, own: &str, live: bool, me: ClientId) -> Past {
     match line.command.as_str() {
         "undo" => Past::Undo(by, line.ops.len()),
         "redo" => Past::Redo(by, line.ops.len(), who),
-        // A line of a newer format may name devices by id (roadmap 2.2b PR 5), which only the replay names by tag.
-        _ if line.v > crate::engine::journal::VERSION => Past::Barrier,
+        // A line of a newer format, or one that names a device by id (roadmap 2.2b PR 5), which only the replay names by tag.
+        _ if line.v > crate::engine::journal::VERSION || line.ops.iter().any(|op| matches!(op, LineOp::Typed(t) if t.names_device_by_id())) => Past::Barrier,
         command => {
             let ops: Option<Vec<Op>> = line.ops.iter().map(|op| if let LineOp::Typed(t) = op { Some(Op::Typed(t.clone())) } else { None }).collect();
             match ops {
@@ -534,7 +534,7 @@ pub struct Query {
 }
 
 impl Query {
-    fn matches(&self, line: &Line) -> bool {
+    fn matches(&self, line: &Line, devices: &[Option<u64>]) -> bool {
         let is = |want: &Option<String>, have: &str| want.as_deref().is_none_or(|w| w == have);
         is(&self.client, &line.client)
             && is(&self.session, &line.session)
@@ -543,8 +543,48 @@ impl Query {
             && self.front_end.is_none_or(|f| f == line.front_end)
             && self.since.as_deref().is_none_or(|s| line.time.as_str() >= s)
             && self.until.as_deref().is_none_or(|u| line.time.get(..u.len()).unwrap_or(&line.time) <= u)
-            && self.object.is_none_or(|id| line.ops.iter().any(|op| touches(op, id)))
+            && self.object.is_none_or(|id| line.ops.iter().zip(devices).any(|(op, device)| touches(op, id) || *device == Some(id)))
     }
+}
+
+/// The device id of each op of `line` that sets a device row, none for the others: the op's own
+/// (line version 2), else the id an op of the line gives, takes or moves to its tag, else the id the
+/// lines before bound to it (`ids`, tag to id). Then follows the ids of the line in `ids`. So a row
+/// op of a line of version 1, which has the tag only, is answered by the id of its device too.
+/// shortcut: a device bound before the first line of the history stays unknown to version 1 lines;
+/// read `names` of the project at the first segment if that is asked for.
+fn device_ids(line: &Line, ids: &mut HashMap<String, u64>) -> Vec<Option<u64>> {
+    let of_line = |tag: &String| {
+        line.ops.iter().find_map(|o| match o {
+            LineOp::Typed(TypedOp::DeviceId { tag: t, before, after }) if t == tag => before.or(*after),
+            LineOp::Typed(TypedOp::RenameDevice { id, after, .. }) if after == tag => Some(*id),
+            _ => None,
+        })
+    };
+    let devices = line
+        .ops
+        .iter()
+        .map(|op| match op {
+            LineOp::Typed(TypedOp::Device { tag, id, .. }) => id.or_else(|| of_line(tag)).or_else(|| ids.get(tag).copied()),
+            _ => None,
+        })
+        .collect();
+    for op in &line.ops {
+        match op {
+            LineOp::Typed(TypedOp::DeviceId { tag, after: Some(id), .. }) => {
+                ids.insert(tag.clone(), *id);
+            }
+            LineOp::Typed(TypedOp::DeviceId { tag, after: None, .. }) => {
+                ids.remove(tag);
+            }
+            LineOp::Typed(TypedOp::RenameDevice { id, before, after }) => {
+                ids.remove(before);
+                ids.insert(after.clone(), *id);
+            }
+            _ => {}
+        }
+    }
+    devices
 }
 
 /// Whether `op` touches the object `id`.
@@ -559,7 +599,7 @@ fn touches(op: &LineOp, id: u64) -> bool {
 
 /// An op as the answer of [`query`] gives it: whole when small, else its kind and the objects
 /// it touches (a created, deleted or replaced object, a device row, a field of the project).
-fn op_json(op: &LineOp) -> serde_json::Value {
+fn op_json(op: &LineOp, device: Option<u64>) -> serde_json::Value {
     let LineOp::Typed(t) = op else { return serde_json::to_value(op).unwrap_or_default() };
     let (kind, about) = match t {
         TypedOp::Create { .. } => ("create", serde_json::Value::Null),
@@ -570,7 +610,8 @@ fn op_json(op: &LineOp) -> serde_json::Value {
         TypedOp::SetField { after, .. } => ("set_field", after.name().into()),
         small => return serde_json::to_value(small).unwrap_or_default(),
     };
-    serde_json::json!({ kind: { "objects": t.objects(), "of": about } })
+    let objects: Vec<u64> = t.objects().into_iter().chain(device).collect();
+    serde_json::json!({ kind: { "objects": objects, "of": about } })
 }
 
 /// The answer of the tool `project_history` on the history of `project_dir`: the lines that
@@ -578,14 +619,21 @@ fn op_json(op: &LineOp) -> serde_json::Value {
 /// finds wrong with the segments.
 pub fn query(fs: &dyn FileSystem, project_dir: &Path, q: &Query) -> serde_json::Value {
     let segments = read(fs, project_dir);
-    let matched: Vec<&Line> = ordered(&segments).into_iter().filter(|l| q.matches(l)).collect();
+    let mut ids = HashMap::new();
+    let matched: Vec<(&Line, Vec<Option<u64>>)> = ordered(&segments)
+        .into_iter()
+        .filter_map(|l| {
+            let devices = device_ids(l, &mut ids);
+            q.matches(l, &devices).then_some((l, devices))
+        })
+        .collect();
     let skip = if q.limit == 0 { 0 } else { matched.len().saturating_sub(q.limit) };
     let lines: Vec<serde_json::Value> = matched[skip..]
         .iter()
-        .map(|l| {
+        .map(|(l, devices)| {
             serde_json::json!({
                 "seq": l.seq, "client": l.client, "session": l.session, "time": l.time,
-                "front_end": l.front_end, "author": l.author, "command": l.command, "ops": l.ops.iter().map(op_json).collect::<Vec<_>>(),
+                "front_end": l.front_end, "author": l.author, "command": l.command, "ops": l.ops.iter().zip(devices).map(|(op, device)| op_json(op, *device)).collect::<Vec<_>>(),
             })
         })
         .collect();

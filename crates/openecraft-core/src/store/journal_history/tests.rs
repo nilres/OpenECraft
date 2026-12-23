@@ -258,6 +258,46 @@ fn a_query_filters_the_ordered_lines_and_names_a_broken_chain() {
     assert_eq!(query(&fs, dir(), &Query::default())["broken"], serde_json::json!([{ "kind": "changed", "segment": "12/2026-12-03-a1b2.jsonl", "by": "12/2026-12-03-e5f6.jsonl" }]));
 }
 
+/// A query by the id of a device answers the same for lines of version 1, whose row ops name the
+/// device by its tag only, as for lines of version 2, which carry its id: across a rename too, and
+/// never with the row of another device (roadmap 2.2b PR 5).
+#[test]
+fn a_query_by_device_answers_the_same_for_lines_of_both_versions() {
+    let row = |tag: &str, id: Option<u64>, before: Option<&str>, after: Option<&str>| {
+        let data = |d: Option<&str>| d.map(|d| Box::new(crate::model::DeviceData { description: d.into(), ..Default::default() }));
+        TypedOp::Device { tag: tag.into(), id, before: data(before), after: data(after) }
+    };
+    let txns = |v2: bool| {
+        let id = |id: u64| v2.then_some(id);
+        [
+            vec![row("-K1", None, None, Some("Pump")), TypedOp::DeviceId { tag: "-K1".into(), before: None, after: Some(77) }],
+            vec![row("-K1", id(77), Some("Pump"), Some("Fan"))],
+            vec![TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }],
+            vec![row("-K5", id(99), Some("Valve"), Some("Gate"))],
+            vec![row("-K2", id(77), Some("Fan"), Some("Fan 2"))],
+            vec![row("-K2", id(77), Some("Fan 2"), None), TypedOp::DeviceId { tag: "-K2".into(), before: Some(77), after: None }],
+        ]
+    };
+    let answer = |v2: bool| {
+        let fs = MemoryFs::default();
+        let lines: Vec<Line> = txns(v2)
+            .into_iter()
+            .enumerate()
+            .map(|(i, ops)| {
+                let mut line = Line::at(i as u64 + 1, 12, "a1b2", &Txn::new(ClientId(12), Origin::Editor, "edit", 0, ops.into_iter().map(Op::Typed).collect()), 1_796_256_000_000);
+                line.v = if v2 { 2 } else { 1 };
+                line
+            })
+            .collect();
+        keep(&fs, dir(), &lines).unwrap();
+        query(&fs, dir(), &Query { object: Some(77), ..Query::default() })
+    };
+    let (v1, v2) = (answer(false), answer(true));
+    assert_eq!(v1["lines"].as_array().unwrap().iter().map(|l| l["seq"].as_u64().unwrap()).collect::<Vec<_>>(), [1, 2, 3, 5, 6]);
+    assert_eq!(v1["lines"][3]["ops"][0], serde_json::json!({ "device": { "objects": [77], "of": "-K2" } }));
+    assert_eq!(v1, v2);
+}
+
 #[test]
 fn the_past_of_undo_is_the_history_then_the_journal_it_lacks() {
     let fs = MemoryFs::default();
@@ -284,6 +324,35 @@ fn a_step_of_a_newer_line_format_is_a_barrier() {
     keep(&fs, dir(), &[line(1, 12, "a1b2", 0), newer]).unwrap();
     let past = past(&fs, dir(), 12, ClientId(0));
     assert!(matches!(past.as_slice(), [Past::Do(..), Past::Barrier]), "{past:?}");
+}
+
+/// A line of the version this build writes carries the id of a device row beside its tag: undone
+/// after a reopen, it takes the row back by its tag. A line that names the device by its id alone
+/// is a barrier, so that no undo writes the id key into the project (roadmap 2.2b PR 5).
+#[test]
+fn a_device_row_of_the_written_version_is_undone_after_a_reopen_and_one_named_by_id_is_a_barrier() {
+    use crate::engine::Engine;
+    let data = |d: &str| Some(Box::new(crate::model::DeviceData { description: d.into(), ..Default::default() }));
+    let mut prj = crate::model::Project::default();
+    prj.names.insert("-K1".into(), 77);
+    prj.devices.insert("-K1".into(), crate::model::DeviceData { description: "Fan".into(), ..Default::default() });
+    prj.adopt_device_ids();
+    let edit = |tag: &str| Txn::new(ClientId(1), Origin::Editor, "edit", 0, vec![Op::Typed(TypedOp::Device { tag: tag.into(), id: Some(77), before: data("Pump"), after: data("Fan") })]);
+    let fs = MemoryFs::default();
+    let written = Line::at(1, 12, "a1b2", &edit("-K1"), 1_796_256_000_000);
+    assert_eq!(written.v, crate::engine::journal::VERSION);
+    keep(&fs, dir(), &[written]).unwrap();
+    let mut e = Engine::new(prj);
+    e.resume(ClientId(0), past(&fs, dir(), 12, ClientId(0)));
+    assert_eq!(e.undo_steps(ClientId(0)), 1);
+    e.undo(ClientId(0), 0).unwrap();
+    assert_eq!(e.project().devices.get("-K1").map(|d| d.description.as_str()), Some("Pump"));
+
+    let fs = MemoryFs::default();
+    let by_id = format!("{}77", crate::model::structure_refs::PENDING_MARK);
+    keep(&fs, dir(), &[Line::at(1, 12, "a1b2", &edit(&by_id), 1_796_256_000_000)]).unwrap();
+    let past = past(&fs, dir(), 12, ClientId(0));
+    assert!(matches!(past.as_slice(), [Past::Barrier]), "{past:?}");
 }
 
 #[test]

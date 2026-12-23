@@ -11,12 +11,13 @@ use super::object::TypedOp;
 use super::op::Op;
 use super::txn::{Origin, Txn};
 
-/// The version of the line format (`v`) this version writes.
-pub const VERSION: u32 = 1;
+/// The version of the line format (`v`) this version writes. Version 2 gives a device row op the
+/// id of its device beside the tag (roadmap 2.2b PR 5, `TypedOp::Device`); version 1 has the tag only.
+pub const VERSION: u32 = 2;
 
 /// The newest version of the line format this version reads; a line of a newer one is refused
-/// (an error when read). Version 2 may name a device by its id where version 1 has its tag
-/// (roadmap 2.2b PR 5, `object::device_key`).
+/// (an error when read). Version 2 may also name a device by its id where version 1 has its tag
+/// (`object::device_key`).
 pub const READ_VERSION: u32 = 2;
 
 /// One transaction of the journal.

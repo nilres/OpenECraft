@@ -497,10 +497,14 @@ pub enum TypedOp {
     Reorder { object: u64, parent: u64, from: usize, to: usize },
     /// Sets the row of a device in the device table of the project (keyed by tag): created
     /// (`before` is `None`), deleted (`after` is `None`) or changed. Ids of devices live in
-    /// `Project::names` and are set by [`TypedOp::DeviceId`] and [`TypedOp::RenameDevice`].
+    /// `Project::names` and are set by [`TypedOp::DeviceId`] and [`TypedOp::RenameDevice`]; `id` is the id
+    /// the tag has when the op applies, or the step gives it for a row it creates (none for a device without
+    /// one, as in a line of version 1), which a replay follows to the device's tag then (roadmap 2.2b PR 5).
     Device {
         #[serde(deserialize_with = "device_key")]
         tag: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        id: Option<u64>,
         before: Option<Box<DeviceData>>,
         after: Option<Box<DeviceData>>,
     },
@@ -545,6 +549,16 @@ pub enum TypedOp {
 }
 
 impl TypedOp {
+    /// Whether the op names a device by its id where it applies by tag (a journal line of version 2,
+    /// [`device_key`]): only the replay names it by the tag the project has for it.
+    pub fn names_device_by_id(&self) -> bool {
+        match self {
+            TypedOp::Device { tag, .. } | TypedOp::DeviceId { tag, .. } => key_id(tag).is_some(),
+            TypedOp::SetProp { before, after, .. } => [before, after].into_iter().any(|v| matches!(v, Value::Text(key) if key_id(key).is_some())),
+            _ => false,
+        }
+    }
+
     /// Whether the op sets the pages, the device rows or the parts whole (what [`super::diff`]
     /// falls back to where ids repeat): a typed command never needs it.
     pub fn is_whole_objects(&self) -> bool {
@@ -585,7 +599,7 @@ impl TypedOp {
             TypedOp::Update { object, page, before, after } => TypedOp::Update { object: *object, page: *page, before: after.clone(), after: before.clone() },
             TypedOp::Move { object, from, to } => TypedOp::Move { object: *object, from: *to, to: *from },
             TypedOp::Reorder { object, parent, from, to } => TypedOp::Reorder { object: *object, parent: *parent, from: *to, to: *from },
-            TypedOp::Device { tag, before, after } => TypedOp::Device { tag: tag.clone(), before: after.clone(), after: before.clone() },
+            TypedOp::Device { tag, id, before, after } => TypedOp::Device { tag: tag.clone(), id: *id, before: after.clone(), after: before.clone() },
             TypedOp::DeviceId { tag, before, after } => TypedOp::DeviceId { tag: tag.clone(), before: *after, after: *before },
             TypedOp::RenameDevice { id, before, after } => TypedOp::RenameDevice { id: *id, before: after.clone(), after: before.clone() },
             TypedOp::PartRow { at, before, after } => TypedOp::PartRow { at: *at, before: after.clone(), after: before.clone() },
@@ -644,7 +658,7 @@ impl TypedOp {
                 // The target index counts after the object left its place.
                 relocate(p, *object, at, Place { parent: *parent, index: *to })
             }
-            TypedOp::Device { tag, before, after } => super::tables::set_device(p, tag, before, after),
+            TypedOp::Device { tag, before, after, .. } => super::tables::set_device(p, tag, before, after),
             TypedOp::DeviceId { tag, before, after } => super::tables::set_device_id(&mut p.names, tag, *before, *after).map(|()| p.adopt_device_id(tag)),
             TypedOp::ForeignKey { system, foreign, before, after } => super::tables::set_foreign_key(&mut p.foreign_keys, system, foreign, *before, *after),
             TypedOp::Allocate { group, scope, before, after, .. } => {
