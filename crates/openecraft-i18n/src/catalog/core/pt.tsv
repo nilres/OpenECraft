@@ -1417,6 +1417,8 @@ Operating hours	Horas de operação
 Operating range of the coil	Faixa de operação da bobina
 Operator desk	Mesa de comando
 Operator panel	Painel de operação
+Option content {} is kept without a page: its page {} no longer exists	O conteúdo de opção {} é mantido sem página: a sua página {} não existe mais
+Option content {} is kept without a page: the project holds another state of it	O conteúdo de opção {} é mantido sem página: o projeto contém outro estado dele
 Option {} is inactive: its content is hidden	A opção {} está inativa: seu conteúdo está oculto
 Option {}: {}	Opção {}: {}
 Option {}: {} assigned objects no longer exist	Opção {}: {} objetos atribuídos não existem mais

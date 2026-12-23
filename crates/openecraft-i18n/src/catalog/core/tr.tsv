@@ -1415,6 +1415,8 @@ Operating hours	Çalışma saatleri
 Operating range of the coil	Bobinin çalışma aralığı
 Operator desk	Operatör masası
 Operator panel	Operatör paneli
+Option content {} is kept without a page: its page {} no longer exists	Seçenek içeriği {} sayfasız saklanıyor: sayfası {} artık yok
+Option content {} is kept without a page: the project holds another state of it	Seçenek içeriği {} sayfasız saklanıyor: projede bunun başka bir durumu var
 Option {} is inactive: its content is hidden	{} seçeneği etkin değil: içeriği gizli
 Option {}: {}	{} seçeneği: {}
 Option {}: {} assigned objects no longer exist	{} seçeneği: atanmış {} nesne artık mevcut değil

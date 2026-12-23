@@ -1415,6 +1415,8 @@ Operating hours	Üzemórák
 Operating range of the coil	A tekercs működési tartománya
 Operator desk	Kezelőpult
 Operator panel	Kezelőpanel
+Option content {} is kept without a page: its page {} no longer exists	A(z) {} opciótartalom oldal nélkül marad meg: a(z) {} oldala már nem létezik
+Option content {} is kept without a page: the project holds another state of it	A(z) {} opciótartalom oldal nélkül marad meg: a projekt egy másik állapotát tartalmazza
 Option {} is inactive: its content is hidden	A(z) {} opció inaktív: a tartalma rejtve van
 Option {}: {}	{} opció: {}
 Option {}: {} assigned objects no longer exist	{} opció: {} hozzárendelt objektum már nem létezik

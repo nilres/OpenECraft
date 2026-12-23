@@ -593,13 +593,10 @@ fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn unassign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let mut ids = a.ids("ids");
-        // Pages of inactive options are not in the page list: look them up in the parked content.
+        // Pages of inactive options are not in the page list: look them up among the switched-off ones.
         for n in page_list(a) {
-            let parked = prj.model_options.options.iter().flat_map(|o| &o.parked).find_map(|p| match &p.item {
-                options::Item::Page(pg) if pg.name == n || openecraft_core::structure::page_full_name(pg) == n => Some(pg.id),
-                _ => None,
-            });
-            ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(parked).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No page {}", n)))?);
+            let off = prj.whole_pages().skip(prj.pages.len()).find(|pg| pg.name == n || openecraft_core::structure::page_full_name(pg) == n).map(|pg| pg.id);
+            ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(off).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No page {}", n)))?);
         }
         if ids.is_empty() {
             return Err(tr("Pass ids or pages").into());

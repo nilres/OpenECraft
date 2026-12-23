@@ -1416,6 +1416,8 @@ Operating hours	Наработка в часах
 Operating range of the coil	Рабочий диапазон катушки
 Operator desk	Пульт оператора
 Operator panel	Пульт оператора
+Option content {} is kept without a page: its page {} no longer exists	Содержимое опции {} сохранено без страницы: его страница {} больше не существует
+Option content {} is kept without a page: the project holds another state of it	Содержимое опции {} сохранено без страницы: в проекте есть другое его состояние
 Option {} is inactive: its content is hidden	Опция {} неактивна: её содержимое скрыто
 Option {}: {}	Опция {}: {}
 Option {}: {} assigned objects no longer exist	Опция {}: назначенных объектов больше не существует: {}

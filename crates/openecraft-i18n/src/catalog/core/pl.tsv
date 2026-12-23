@@ -1428,6 +1428,8 @@ Operating hours	Godziny pracy
 Operating range of the coil	Zakres pracy cewki
 Operator desk	Pulpit operatorski
 Operator panel	Panel operatorski
+Option content {} is kept without a page: its page {} no longer exists	Zawartość opcji {} zachowano bez strony: jej strona {} już nie istnieje
+Option content {} is kept without a page: the project holds another state of it	Zawartość opcji {} zachowano bez strony: projekt zawiera jej inny stan
 Option {} is inactive: its content is hidden	Opcja {} jest nieaktywna: jej zawartość jest ukryta
 Option {}: {}	Opcja {}: {}
 Option {}: {} assigned objects no longer exist	Opcja {}: przypisane obiekty, które już nie istnieją: {}

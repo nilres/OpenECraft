@@ -2024,10 +2024,7 @@ fn ordinary_device_identity(prj:&Project,tag:&str)->bool {
     if prj.devices.contains_key(tag) || prj.strips.contains_key(tag) || prj.plugs.contains_key(tag) || prj.plc_cards.contains_key(tag)
         || prj.pages.iter().flat_map(|page|&page.symbols).any(ordinary)
         || prj.layout.enclosures.iter().any(|enclosure|enclosure.device_tag==tag || enclosure.items.iter().any(|item|item.tag==tag)) {return true}
-    use crate::model::options::Item;
-    prj.model_options.options.iter().flat_map(|option|&option.parked).any(|parked|match &parked.item {
-        Item::Symbol(symbol)=>ordinary(symbol),Item::Page(page)=>page.symbols.iter().any(ordinary),_=>false,
-    })
+    prj.switched_off().flat_map(|item|item.symbols()).any(ordinary)
 }
 
 fn sole_cable_id(prj:&Project,tag:&str)->Option<u64> {
@@ -2106,16 +2103,14 @@ fn edit_cable_references(prj:&mut Project,old:&str,new:&str) {
     if old.is_empty() || old==new {return}
     for page in &mut prj.pages {edit_cable_page(page,old,new);}
     use crate::model::options::Item;
-    for parked in prj.model_options.options.iter_mut().flat_map(|option|&mut option.parked) {
-        match &mut parked.item {
-            Item::Page(page)=>edit_cable_page(page,old,new),
-            Item::Symbol(symbol)=>edit_cable_symbol(symbol,old,new),
-            Item::Wire(wire)=>edit_cable_wire(wire,old,new),
-            Item::ConnDef(point)=>edit_cable_conn(point,old,new),
-            Item::CableDef(line) if line.cable==old=>line.set_cable(new),
-            _=>{}
-        }
-    }
+    prj.each_switched_off_mut(&mut |item|match item {
+        Item::Page(page)=>edit_cable_page(page,old,new),
+        Item::Symbol(symbol)=>edit_cable_symbol(symbol,old,new),
+        Item::Wire(wire)=>edit_cable_wire(wire,old,new),
+        Item::ConnDef(point)=>edit_cable_conn(point,old,new),
+        Item::CableDef(line) if line.cable==old=>line.set_cable(new),
+        _=>{}
+    });
 }
 
 /// Takes the catalog type, cores, cross section and declared outer diameter.

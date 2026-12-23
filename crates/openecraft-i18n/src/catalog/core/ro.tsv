@@ -1416,6 +1416,8 @@ Operating hours	Ore de funcționare
 Operating range of the coil	Domeniul de funcționare al bobinei
 Operator desk	Pupitru de comandă
 Operator panel	Panou de operare
+Option content {} is kept without a page: its page {} no longer exists	Conținutul de opțiune {} este păstrat fără pagină: pagina sa {} nu mai există
+Option content {} is kept without a page: the project holds another state of it	Conținutul de opțiune {} este păstrat fără pagină: proiectul conține o altă stare a lui
 Option {} is inactive: its content is hidden	Opțiunea {} este inactivă: conținutul său este ascuns
 Option {}: {}	Opțiunea {}: {}
 Option {}: {} assigned objects no longer exist	Opțiunea {}: {} obiecte atribuite nu mai există

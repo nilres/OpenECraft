@@ -1416,6 +1416,8 @@ Operating hours	Driftstimer
 Operating range of the coil	Spolens arbejdsområde
 Operator desk	Betjeningspult
 Operator panel	Betjeningspanel
+Option content {} is kept without a page: its page {} no longer exists	Optionsindhold {} bevares uden side: dets side {} findes ikke længere
+Option content {} is kept without a page: the project holds another state of it	Optionsindhold {} bevares uden side: projektet har en anden tilstand af det
 Option {} is inactive: its content is hidden	Option {} er inaktiv: dens indhold er skjult
 Option {}: {}	Option {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} tildelte objekter findes ikke længere

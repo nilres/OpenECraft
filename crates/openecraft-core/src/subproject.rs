@@ -65,7 +65,7 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
             return Err(tr_fmt!("Page {}: mounting layout pages stay in the main project", pg.name));
         }
     }
-    if let Some(o) = prj.model_options.parked_on(&chosen).first() {
+    if let Some(o) = crate::options::hiding(prj, &chosen).first() {
         return Err(tr_fmt!("Activate option {} first: it hides content of these pages", o));
     }
 
@@ -98,6 +98,7 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
         o.members.retain(|id| ids.contains(id));
     }
     sub.model_options.options.retain(|o| !o.members.is_empty());
+    sub.drop_switched_off_pages();
     sub.subprojects = Subprojects {
         parent: Some(Parent { project: prj.info.name.clone(), name: name.into(), pages: pages.to_vec(), exported: date.into() }),
         children: Vec::new(),
@@ -156,8 +157,9 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     if sub.next_id < child.first_id {
         return Err(tr_fmt!("The file is from an earlier extraction of subproject {}", child.name));
     }
-    if let Some(o) = sub.model_options.options.iter().find(|o| !o.parked.is_empty()) {
-        return Err(tr_fmt!("Activate option {} in the subproject first", o.name));
+    let all: BTreeSet<u64> = sub.whole_pages().map(|p| p.id).collect();
+    if let Some(o) = crate::options::hiding(sub, &all).first() {
+        return Err(tr_fmt!("Activate option {} in the subproject first", o));
     }
     let old: BTreeSet<u64> = child.pages.iter().copied().collect();
     let removed: Vec<Page> = prj.pages.iter().filter(|p| old.contains(&p.id)).cloned().collect();

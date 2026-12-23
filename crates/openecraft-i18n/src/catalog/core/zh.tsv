@@ -1337,6 +1337,8 @@ Operating hours	运行小时数
 Operating range of the coil	线圈工作范围
 Operator desk	操作台
 Operator panel	操作面板
+Option content {} is kept without a page: its page {} no longer exists	选项内容 {} 在没有页的情况下保留：其页 {} 已不存在
+Option content {} is kept without a page: the project holds another state of it	选项内容 {} 在没有页的情况下保留：项目中有它的另一个状态
 Option {} is inactive: its content is hidden	选项 {} 未激活：其内容已隐藏
 Option {}: {}	选项 {}：{}
 Option {}: {} assigned objects no longer exist	选项 {}：{} 个已分配的对象已不存在

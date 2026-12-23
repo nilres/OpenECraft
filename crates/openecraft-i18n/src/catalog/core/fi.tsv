@@ -1699,6 +1699,8 @@ Operating range of the coil	Kelan toiminta-alue
 Operation	Työstö
 Operator desk	Ohjauspöytä
 Operator panel	Ohjauspaneeli
+Option content {} is kept without a page: its page {} no longer exists	Option sisältö {} säilytetään ilman sivua: sen sivua {} ei enää ole
+Option content {} is kept without a page: the project holds another state of it	Option sisältö {} säilytetään ilman sivua: projektissa on siitä toinen tila
 Option {} is inactive: its content is hidden	Vaihtoehto {} ei ole aktiivinen: sen sisältö on piilotettu
 Option {}: {}	Vaihtoehto {}: {}
 Option {}: {} assigned objects no longer exist	Vaihtoehto {}: {} määritettyä objektia ei enää ole

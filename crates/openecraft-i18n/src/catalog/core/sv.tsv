@@ -1416,6 +1416,8 @@ Operating hours	Drifttimmar
 Operating range of the coil	Spolens arbetsområde
 Operator desk	Manöverpulpet
 Operator panel	Manöverpanel
+Option content {} is kept without a page: its page {} no longer exists	Alternativinnehåll {} behålls utan sida: dess sida {} finns inte längre
+Option content {} is kept without a page: the project holds another state of it	Alternativinnehåll {} behålls utan sida: projektet har ett annat tillstånd av det
 Option {} is inactive: its content is hidden	Alternativ {} är inaktivt: dess innehåll är dolt
 Option {}: {}	Alternativ {}: {}
 Option {}: {} assigned objects no longer exist	Alternativ {}: {} tilldelade objekt finns inte längre

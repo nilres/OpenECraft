@@ -451,7 +451,7 @@ fn copy_properties<'a>(from: &Project, to: &mut Project, keys: impl Iterator<Ite
 /// the source hides some of it, or when the target has the option of that name switched
 /// off (the copies would be shown while the option's other content is not).
 fn check_options(from: &Project, ids: &BTreeSet<u64>, to: &Project) -> Result<(), String> {
-    if let Some(o) = from.model_options.parked_on(ids).first() {
+    if let Some(o) = crate::options::hiding(from, ids).first() {
         return Err(tr_fmt!("Activate option {} first: it hides content of these pages", o));
     }
     for o in from.model_options.options.iter().filter(|o| o.members.iter().any(|id| ids.contains(id))) {
@@ -480,7 +480,7 @@ fn copy_options(from: &Project, to: &mut Project, new: &BTreeMap<u64, u64>, copi
                 if condition.is_empty() && !o.condition.trim().is_empty() {
                     copied.unconditioned.push(o.name.clone());
                 }
-                to.model_options.options.push(crate::options::ModelOption { members, parked: Vec::new(), condition, ..o.clone() });
+                to.model_options.options.push(crate::options::ModelOption { members, condition, ..o.clone() });
                 copied.options.push(o.name.clone());
             }
         }

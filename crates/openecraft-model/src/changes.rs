@@ -8,7 +8,6 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use openecraft_query::{Key, StableKey};
 
 use crate::engine::{Change, FieldValue, Object, ObjectKind, Op, Patch, PropRef, TypedOp, PROJECT};
-use crate::model::options::Item;
 use crate::model::structure::{Aspect, Dt};
 use crate::model::structure_levels::at_or_below;
 use crate::model::{Layout, Page, Project};
@@ -132,8 +131,7 @@ impl ChangeSet {
         if prj.preplanning.segments.iter().any(|s| level(Aspect::Function, &s.function) || level(Aspect::Location, &s.location)) {
             self.0.insert(Input::Area("preplanning"));
         }
-        let parked = prj.model_options.options.iter().flat_map(|o| &o.parked).filter_map(|p| if let Item::Page(pg) = &p.item { Some(pg) } else { None });
-        if parked.into_iter().any(|pg| page_holds(pg)) {
+        if prj.whole_pages().skip(prj.pages.len()).any(page_holds) {
             self.0.insert(Input::Area("model_options"));
         }
     }

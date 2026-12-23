@@ -1759,6 +1759,8 @@ Operating range of the coil	Arbeitsbereich der Spule	Plage de fonctionnement de 
 Operation	Bearbeitung	Opération	Operación
 Operator desk	Bedienpult	Pupitre de commande	Pupitre de mando
 Operator panel	Bedienpult	Pupitre de commande	Panel de mando
+Option content {} is kept without a page: its page {} no longer exists	Optionsinhalt {} bleibt ohne Seite erhalten: seine Seite {} existiert nicht mehr	Le contenu d'option {} est conservé sans page : sa page {} n'existe plus	El contenido de opción {} se conserva sin página: su página {} ya no existe
+Option content {} is kept without a page: the project holds another state of it	Optionsinhalt {} bleibt ohne Seite erhalten: das Projekt enthält einen anderen Stand davon	Le contenu d'option {} est conservé sans page : le projet en contient un autre état	El contenido de opción {} se conserva sin página: el proyecto contiene otro estado de él
 Option {} is inactive: its content is hidden	Option {} ist inaktiv: Ihr Inhalt ist ausgeblendet	L'option {} est inactive : son contenu est masqué	La opción {} está inactiva: su contenido está oculto
 Option {}: {}	Option {}: {}	Option {} : {}	Opción {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} zugeordnete Objekte existieren nicht mehr	Option {} : {} objets affectés n'existent plus	Opción {}: {} objetos asignados ya no existen

@@ -1345,6 +1345,8 @@ Operating hours	운전 시간
 Operating range of the coil	코일 작동 범위
 Operator desk	조작 데스크
 Operator panel	조작 패널
+Option content {} is kept without a page: its page {} no longer exists	옵션 내용 {}은(는) 페이지 없이 유지됩니다: 해당 페이지 {}이(가) 더 이상 없습니다
+Option content {} is kept without a page: the project holds another state of it	옵션 내용 {}은(는) 페이지 없이 유지됩니다: 프로젝트에 다른 상태가 있습니다
 Option {} is inactive: its content is hidden	옵션 {}이(가) 비활성 상태입니다. 해당 내용이 숨겨져 있습니다
 Option {}: {}	옵션 {}: {}
 Option {}: {} assigned objects no longer exist	옵션 {}: 할당된 개체 {}개가 더 이상 존재하지 않습니다

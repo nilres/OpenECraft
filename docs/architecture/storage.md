@@ -505,9 +505,9 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   refresh loads them again only when a side changed.
 - **External plugins (PR 10):** an entry of an external plugin that declares `"graphics": false` (its own, or the
   plugin's in `plugin.json`) gets the project in the engineering form (`graphics_apart` around all of it: also the
-  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages parked by
+  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages switched off by
   model options), so nothing is loaded for it. The pages of a command's answer keep the drawing of the page sent
-  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and parked pages across both, the pages
+  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and switched-off pages across both, the pages
   of a revision or its project with those of the one sent it stands for, by name in order, a renamed one by place
   among those no name took, and those of a revision the command adds with the pages): one answered without a drawing
   in the engineering form, or with the drawing of the page's graphics file by its hash (`DiskCell::hash_of`), takes
