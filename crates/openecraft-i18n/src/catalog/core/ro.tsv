@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Nume complet al paginii (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Porțiunea cea mai plină (mm)
 Function and location	Funcție și loc de montare
 Function category	Categorie de funcție
+Function definition {} does not fit the symbol {}: it is for another kind of function	Definiția de funcție {} nu se potrivește simbolului {}: este pentru alt tip de funcție
 Function definition {} has the item number {} of the built-in definition {}	Definiția de funcție {} are numărul de element {} al definiției livrate {}
+Function definition {} has {} connection points, the symbol {} only {}	Definiția de funcție {} are {} puncte de conexiune, simbolul {} doar {}
 Function definitions {} and {} have the same item number {}	Definițiile de funcție {} și {} au același număr de element {}
 Function of the page	Funcția paginii
 Function text shown	Text de funcție afișat
@@ -1646,6 +1648,7 @@ Power factor	Factor de putere
 Power factor cos phi	Factor de putere cos phi
 Power factor meter	Cosfimetru
 Power loss (W)	Putere disipată (W)
+Power loss of the parts	Puterea disipată a pieselor
 Power module	Modul de alimentare
 Power per area (W/m²)	Putere pe suprafață (W/m²)
 Power supplies, transformers	Surse de alimentare, transformatoare
@@ -1874,6 +1877,8 @@ Routing list (3D)	Listă de pozare (3D)
 Row {} not found	Rândul {} nu a fost găsit
 Row {}: no job	Rândul {}: nicio comandă de lucru
 Row {}: unknown status {}	Rândul {}: stare necunoscută {}
+Rule check {}	Verificarea regulii {}
+Rule checks	Verificări ale regulilor
 Rule set verification	Verificare conform seturilor de reguli
 Rule {}: no macro {}	Regula {}: niciun macro {}
 Rule {}: {}	Regula {}: {}
@@ -1896,6 +1901,7 @@ Safety integrity level (SIL)	Nivel de integritate a siguranței (SIL)
 Safety relay	Releu de siguranță
 Safety relays need their performance level (ISO 13849-1, 6.3)	Releele de securitate necesită nivelul lor de performanță (ISO 13849-1, 6.3)
 Safety relevant	Relevant pentru siguranță
+Safety row {}	Rând de siguranță {}
 Safety-related parts of control systems: reliability data of the safety devices	Părți ale sistemelor de comandă legate de securitate: date de fiabilitate ale dispozitivelor de securitate
 Sales area	Zonă de vânzare
 Salinity meter	Salinometru
@@ -2689,7 +2695,9 @@ yellow	galben
 {} (routed)	{} (pozat)
 {} (set on another wire of this connection)	{} (setat pe alt conductor al acestei conexiuni)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
 {} and {} are not selective	{} și {} nu sunt selective
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele
 {} and {} join more than one connection	{} și {} unesc mai mult de o conexiune
 {} busbar systems have no short-circuit withstand data	{} sisteme de bare nu au date privind rezistența la scurtcircuit
 {} cannot be changed	{} nu poate fi modificat
@@ -2731,6 +2739,7 @@ yellow	galben
 {} is a built-in property	{} este o proprietate integrată
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
+{} is a cable or a harness and cannot be merged with a device	{} este un cablu sau un cablaj și nu poate fi unit cu un dispozitiv
 {} is a colour code of IEC 60757	{} este un cod de culoare IEC 60757
 {} is a further placement of a function with another device tag	{} este o plasare suplimentară a unei funcții cu alt identificator de dispozitiv
 {} is a further placement of a placement, not of a function	{} este o plasare suplimentară a unei plasări, nu a unei funcții

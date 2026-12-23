@@ -93,6 +93,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("tag", Kind::Str, tr_const!("Current device tag")),
             param("new_tag", Kind::Str, tr_const!("New device tag")),
+            optional("merge", Kind::Bool, tr_const!("Join the device of the new tag when it exists: functions, parts and data go to it (default off)")),
         ],
         run: rename_device,
     },
@@ -624,6 +625,23 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let (old, new) = (a.req("tag").trim(), a.req("new_tag").trim());
     if !prj.all_tags().iter().any(|t| t == old) && !prj.unplaced_tags().any(|t|t==old) {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", old)));
+    }
+    let exists = openecraft_core::placement_ops::meets_device(prj, old, new);
+    let shared = prj.cable(new).is_some() || prj.harnesses.iter().any(|h| h.tag == *new);
+    if new != old && a.flag("merge") && (exists || shared) {
+        if let Some(problem) = openecraft_core::placement_ops::merge_problem(prj, old, new) {
+            return Err(problem);
+        }
+        let released = ops::rename_released(prj, old);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+        openecraft_core::placement_ops::merge_device(prj, old, new);
+        openecraft_core::netlist::ends::align_routes(prj);
+        return Ok(json!({ "old": old, "new": new, "merged": true }));
+    }
+    if exists && openecraft_core::placement_ops::merge_problem(prj, old, new).is_none() {
+        return Err(tr_fmt!("Device {} already exists; with merge, {} joins it", new, old));
     }
     if let Some(problem) = ops::rename_problem_typed(prj, old, new) {
         return Err(problem);
