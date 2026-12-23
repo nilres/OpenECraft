@@ -481,7 +481,9 @@ vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). 
 fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
 DXF- / DWG-Export je Ebene. *Nach oben* und *Nach unten* ändern die Reihenfolge der Liste (Befehl
 `move_layer`; Umbenennen und Löschen sind `rename_layer` und `remove_layer`); die Reihenfolge dient
-nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
+nur der Anzeige und ändert nicht, was obenauf gezeichnet wird. Die Texte von Symbolen und Verbindungen
+(Betriebsmittelkennzeichen, platzierte Eigenschaften, Anschlussbezeichnungen, Kontaktspiegel, Verbindungsbeschriftungen)
+lassen sich im Textmodus auf eine Ebene legen und übernehmen deren Farbe, Textstil, Transparenz und Sichtbarkeit.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 

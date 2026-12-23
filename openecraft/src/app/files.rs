@@ -65,6 +65,10 @@ impl App {
         }
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
+        // A branch is written as it is edited; the project waits beside it (Save as writes the branch as a project).
+        if let Some(name) = self.session.branch_name().filter(|_| !save_as) {
+            return self.notify_warning(ctx, tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
+        }
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();
         // The record of the counter before the files that hold the new ids: without it
@@ -530,13 +534,25 @@ impl App {
     /// the company library of the parts server).
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
-            Ok(lib) => match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
-                Ok(n) => {
-                    self.notify(ctx, tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", n.title_blocks, n.schemes, n.report_defs));
-                    self.notify_shadowed(ctx, &n.shadowed);
+            Ok(mut lib) => {
+                // The project's newer revisions of items stay (3.13), as on the command line; the steps not folded yet count.
+                self.session.fold_committed();
+                let folder = super::library_items_ui::folder(&self.session);
+                let older = match openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &self.session.prj, &mut lib) {
+                    Ok(older) => older,
+                    Err(e) => return self.notify_error(ctx, e),
+                };
+                match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
+                    Ok(n) => {
+                        self.notify(ctx, tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", n.title_blocks, n.schemes, n.report_defs));
+                        self.notify_shadowed(ctx, &n.shadowed);
+                        if !older.is_empty() {
+                            self.notify(ctx, tr_fmt!("Not imported, as the project has newer revisions of them: {}", older.join(", ")));
+                        }
+                    }
+                    Err(e) => self.notify_error(ctx, e),
                 }
-                Err(e) => self.notify_error(ctx, e),
-            },
+            }
             Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
         }
     }
@@ -1614,10 +1630,8 @@ impl App {
                 let facts = list.iter().map(|p| PartFacts::of(p, source.kind, &front_views)).collect();
                 // The database before, taken back when the project refuses the parts: both keep the same parts.
                 let old = self.parts_db.clone();
-                for p in &list {
-                    self.parts_db.upsert(p.clone());
-                }
-                self.parts_db.sort();
+                // A variant of the file keeps its values, whatever its part was before.
+                self.parts_db.merge(list.clone());
                 // A part the project has already takes what the import brings, as one undo step.
                 let db = &self.parts_db;
                 let refreshed = step(&mut self.session, "import_parts", |prj| {
