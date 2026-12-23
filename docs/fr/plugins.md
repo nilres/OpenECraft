@@ -241,7 +241,7 @@ leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severi
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) sont ce que montrent le volet
 Messages et la liste du volet Révision. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
-supprime. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
+supprime ; renommer une propriété réécrit leurs formats qui la lisent. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
 (`Plugins::view_of` en trouve une par son nom) ; un nom déjà listé est omis. `list_views`
 les liste et `run_view` affiche un groupe d'une vue : les groupes qu'il contient, chacun
 avec son `path` et son nombre d'objets, et les objets directement dedans (à partir de
