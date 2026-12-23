@@ -60,7 +60,7 @@ pub struct Station {
     pub name: String,
     pub kind: StationKind,
     /// Device tag of the CPU / bus coupler / drive.
-    pub tag: String,
+    pub tag: super::device_ref::DeviceText,
     /// Device description of the head (CPU, coupler).
     pub device: String,
     pub scheme: Scheme,
@@ -101,6 +101,68 @@ pub struct Rack {
     /// Part number of the rack.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+}
+
+/// The process image an address area is in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AreaSpace {
+    #[default]
+    Input,
+    Output,
+}
+
+/// An address area of a PLC card (roadmap 2.30 PR 4): `size` bits from byte `start` of
+/// its process image.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AddressArea {
+    pub space: AreaSpace,
+    pub start: u32,
+    pub size: u32,
+}
+
+impl AddressArea {
+    pub fn new(input: bool, start: u32, size: u32) -> Self {
+        AddressArea { space: if input { AreaSpace::Input } else { AreaSpace::Output }, start, size }
+    }
+
+    pub fn input(&self) -> bool {
+        self.space == AreaSpace::Input
+    }
+
+    /// The bits it takes in its process image, from the first.
+    pub fn bits(&self) -> std::ops::Range<u64> {
+        let from = u64::from(self.start) * 8;
+        from..from + u64::from(self.size)
+    }
+
+    /// Whether both take a bit of the same process image.
+    pub fn overlaps(&self, other: &AddressArea) -> bool {
+        let (a, b) = (self.bits(), other.bits());
+        self.space == other.space && a.start < b.end && b.start < a.end
+    }
+
+    /// Areas as `I0:16, Q4:8` (process image, start byte, size in bits, at least one); empty text: none.
+    pub fn parse_list(text: &str) -> Result<Vec<AddressArea>, String> {
+        text.split(',').map(str::trim).filter(|t| !t.is_empty()).map(|t| {
+            let bad = || tr_fmt!("Invalid address area {}", t);
+            let input = match t.chars().next().map(|c| c.to_ascii_uppercase()) {
+                Some('I' | 'E') => true,
+                Some('Q' | 'A' | 'O') => false,
+                _ => return Err(bad()),
+            };
+            let (start, size) = t[1..].split_once(':').ok_or_else(bad)?;
+            let size: u32 = size.trim().parse().ok().filter(|n| *n > 0).ok_or_else(bad)?;
+            Ok(AddressArea::new(input, start.trim().parse().map_err(|_| bad())?, size))
+        }).collect()
+    }
+}
+
+impl std::fmt::Display for AddressArea {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}{}:{}", if self.input() { 'I' } else { 'Q' }, self.start, self.size)
+    }
 }
 
 fn is_zero_u32(n: &u32) -> bool {
@@ -152,8 +214,8 @@ pub struct BusConnection {
     pub network_name: String,
     pub a: PortRef,
     pub b: PortRef,
-    /// Cable tag (cables of the project).
-    pub cable: String,
+    /// Cable tag (cables of the project), bound to the cable by id.
+    pub cable: super::device_ref::CableText,
 }
 
 /// One end of a bus connection: a port of a station.
@@ -222,7 +284,7 @@ pub fn word_width(prefix: &str) -> u32 {
 
 pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> String {
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
-    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+    let start = data.start(input);
     prj.plc.station_by_id(data.station).map(|s| s.scheme).unwrap_or_default().format(
         input,
         start,
@@ -235,7 +297,7 @@ pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> St
 /// prefix of addresses the card already has (`AIW0`, `AIW2`; `AID0`, `AID4`).
 pub fn card_word_address(prj: &super::Project, card: &str, input: bool, n: u32, prefix: Option<&str>) -> String {
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
-    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+    let start = data.start(input);
     let scheme = prj.plc.station_by_id(data.station).map(|s| s.scheme).unwrap_or_default();
     match prefix.filter(|_| scheme != Scheme::Rockwell) {
         Some(prefix) => format!("{prefix}{}", start + n * word_width(prefix)),
@@ -446,7 +508,9 @@ impl Hardware {
     pub fn named(&self, st: &Station) -> Station {
         let network_name = if st.network_name.is_empty() { self.bus_name(st.bus) } else { &st.network_name };
         let racks = st.racks.iter().map(|r| Rack { id: 0, ..r.clone() }).collect();
-        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), racks, ..st.clone() }
+        // The head by its tag alone: the id of its device is this project's.
+        let tag = super::device_ref::DeviceText::from(st.tag.as_str());
+        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), racks, tag, ..st.clone() }
     }
 
     /// This hardware with its bus systems and stations referred to by name and without IDs, as
@@ -459,6 +523,8 @@ impl Hardware {
                 c.network_name = self.bus_name(c.bus).to_string();
             }
             c.bus = 0;
+            // The cable by its tag alone: the id of its cable is this project's.
+            c.cable.set(c.cable.to_string());
             for p in [&mut c.a, &mut c.b] {
                 p.station_name = self.port_station(p).to_string();
                 p.station = 0;
@@ -587,3 +653,6 @@ impl Scheme {
         Scheme::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(s.trim()))
     }
 }
+
+#[cfg(test)]
+mod tests;
