@@ -544,6 +544,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   antiguos: `rename_device` `old` / `new` (ahora `tag` / `new_tag`), `rename` de
   `set_potential`, `set_fluid_group` y `set_pct_loop` (ahora `new_name`), `replace_text`
   `text` / `with` (ahora `find` / `replace`).
+- Exigir cifrado: las solicitudes por `http://` sin cifrar solo van a este equipo
+  (`localhost`, `127.0.0.1`, `::1`); cualquier otro servidor se alcanza por `https://`.
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false` permite `http://` para pruebas y redes de
+  laboratorio cerradas ([servidor de proyectos](project-server.md)).
 - Servidor de artículos: `--server` / `--token`, las variables de entorno
   `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN` o la herramienta `parts_connect` (también con
   `user` / `password`); por defecto el servidor de artículos público

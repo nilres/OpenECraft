@@ -615,6 +615,16 @@ del símbolo) que la colocación automática prueba primero para la designación
 de conexión; si está ocupado, siguen los demás lados. `set_pin_designation_side` acepta
 `symbol`, `pin` y `side` (uno de ellos o `auto`); el editor de símbolos expone los mismos
 lados.
+Los símbolos de usuario pueden declarar `inputs`, una lista de parámetros con `name`, `kind` (`bool`,
+`number` o `text`), `default` y `values` (los valores que admiten; vacío: todos). Un punto de conexión
+con `when` y un gráfico de la forma `{"When": {"when": "outlets >= 2", "draw": {…}}}` solo están
+presentes mientras esta condición del lenguaje de formato se cumple para los valores del símbolo
+colocado, que forman parte de su clave: `user:socket?outlets=3&usb=true`. Una condición que no se puede
+decidir muestra su elemento. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) define
+valores de un símbolo colocado, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) las
+entradas y condiciones de un símbolo de usuario; ambos rechazan quitar un punto de conexión que tiene un
+hilo. La comprobación `symbol_inputs` notifica valores ausentes o erróneos y condiciones que no
+funcionan.
 La propiedad de página `page.explicit_wire_junctions` hace que los cruces de un extremo con
 el interior de un hilo no conduzcan salvo que un nodo de conexión los una, y los puertos de
 dispositivo conectan solo con extremos de hilo dibujados. Las fijaciones internas de

@@ -748,6 +748,8 @@ Full page name (=A1+CAB1&EFS/3)	전체 페이지 이름(=A1+CAB1&EFS/3)
 Fullest stretch (mm)	가장 많이 찬 구간(mm)
 Function and location	기능 및 위치
 Function category	기능 범주
+Function definition {} does not fit the symbol {}: it is for another kind of function	기능 정의 {}은(는) 심벌 {}에 맞지 않습니다: 다른 종류의 기능용입니다
+Function definition {} has {} connection points, the symbol {} only {}	기능 정의 {}의 연결점은 {}개이지만 심벌 {}은(는) {}개뿐입니다
 Function of the page	페이지 기능
 Function text shown	표시되는 기능 텍스트
 Function, installation site and location	기능, 설치 장소 및 위치
@@ -1798,6 +1800,8 @@ Routing list (3D)	배선 경로 목록(3D)
 Row {} not found	행 {}을(를) 찾을 수 없음
 Row {}: no job	{}행: 작업 없음
 Row {}: unknown status {}	{}행: 알 수 없는 상태 {}
+Rule check {}	규칙 검사 {}
+Rule checks	규칙 검사
 Rule set verification	규칙 세트 검증
 Rule {}: no macro {}	규칙 {}: 매크로 {} 없음
 Rule {}: {}	규칙 {}: {}
@@ -1820,6 +1824,7 @@ Safety integrity level (SIL)	안전 무결성 수준(SIL)
 Safety relay	안전 릴레이
 Safety relays need their performance level (ISO 13849-1, 6.3)	안전 릴레이에는 성능 수준이 필요합니다(ISO 13849-1, 6.3)
 Safety relevant	안전 관련
+Safety row {}	안전 행 {}
 Safety-related parts of control systems: reliability data of the safety devices	제어 시스템의 안전 관련 부품: 안전 장치의 신뢰성 데이터
 Sales area	판매 공간
 Salinity meter	염도계
@@ -2475,7 +2480,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도
-Yes / no	예 / 아니요
 Zener diode	제너 다이오드
 above	위쪽
 accepted	수락됨
