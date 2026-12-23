@@ -661,7 +661,7 @@ fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
 /// 2D and in 3D, and an overview only show it. A device with contacts alone or a device box is left to the check
 /// `devices`; one drawn with terminals, plug pins or PLC points has no main function by nature.
 fn check_main_functions(prj: &Project, idx: &Index) -> Vec<Issue> {
-    use openecraft_core::placements::{draws_main, may_be_main, parked};
+    use openecraft_core::placements::{draws_main, may_be_main};
     let symbol = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id);
     let open = |tag: &str| {
         idx.devices.get(tag).is_none_or(|d| {
@@ -688,12 +688,11 @@ fn check_main_functions(prj: &Project, idx: &Index) -> Vec<Issue> {
     if devices.is_empty() {
         return Vec::new();
     }
-    // What has no main function and what an inactive option holds.
+    // What has no main function.
     let mut without: BTreeSet<&str> = prj.strips.keys().chain(prj.plugs.keys()).chain(prj.plc_cards.keys()).map(String::as_str).collect();
     without.extend(prj.cables.iter().map(|c| c.tag.as_str()));
     without.extend(prj.fluid.groups.iter().map(|g| g.tag.as_str()));
     without.extend(prj.layout.enclosures.iter().map(|e| e.device_tag.as_str()));
-    without.extend(parked(prj).map(|s| s.tag.as_str()));
     let mut known: HashMap<&str, bool> = HashMap::new();
     let mut found: Vec<(&str, Option<(usize, u64)>)> = Vec::new();
     let material = |tag: &str| prj.devices.get(tag).is_some_and(|d| openecraft_core::parts::is_material_device(prj, tag, d));

@@ -142,7 +142,7 @@ impl Project {
 }
 
 /// The symbols of inactive options, alone or with their page.
-pub fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
+fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
     prj.switched_off().flat_map(|item| item.symbols())
 }
 

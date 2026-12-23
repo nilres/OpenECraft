@@ -344,20 +344,20 @@ fn with_a_breaker_without_a_symbol(prj: &mut Project) {
     prj.devices.entry("-ZZ-Q1".into()).or_default().parts.push(part);
 }
 
-fn with_its_symbol_in_an_inactive_option(prj: &mut Project) {
-    use openecraft_core::options;
+fn with_its_symbol_placed(prj: &mut Project) {
     let mut symbol = SymbolInst { id: prj.new_id(), sym: "cb3".into(), ..Default::default() };
     symbol.set_tag("-ZZ-Q1");
-    let id = symbol.id;
-    prj.pages[0].symbols.push(symbol);
+    let page = prj.pages.iter().position(|p| prj.analysed(p)).unwrap();
+    prj.pages[page].symbols.push(symbol);
+}
+
+/// Switched-off content counts for no check (roadmap 2.23): the device is listed again.
+fn with_its_symbol_switched_off(prj: &mut Project) {
+    use openecraft_core::options;
+    let id = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-ZZ-Q1").unwrap().id;
     options::define(prj, "ZZ", "", "").unwrap();
     options::assign(prj, "ZZ", &[id]).unwrap();
     options::set_active(prj, "ZZ", false).unwrap();
-}
-
-fn with_its_symbol_in_no_option(prj: &mut Project) {
-    openecraft_core::options::set_active(prj, "ZZ", true).unwrap();
-    prj.pages[0].symbols.retain(|s| s.tag != "-ZZ-Q1");
 }
 
 /// The template defines the placeholder of [`with_a_loose_accessory`]: the accessory is not reported.
@@ -424,7 +424,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
     let cases: Vec<Case> = vec![
         ("accessories", demo_project, vec![with_a_loose_accessory, with_the_placeholder_defined]),
         ("required_accessories", demo_project, vec![with_a_missing_required_accessory]),
-        ("main_functions", demo_project, vec![with_a_breaker_without_a_symbol, with_its_symbol_in_an_inactive_option, with_its_symbol_in_no_option]),
+        ("main_functions", demo_project, vec![with_a_breaker_without_a_symbol, with_its_symbol_placed, with_its_symbol_switched_off]),
         ("busbars", || example("building_services").unwrap(), vec![with_busbars_apart]),
         ("potentials", demo_project, vec![with_a_potential_defined_twice]),
         ("plugs", || example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
