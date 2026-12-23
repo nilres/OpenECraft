@@ -212,6 +212,31 @@ pub fn may_hide(a: &(V3, V3), b: &(V3, V3), eye: V3) -> bool {
     !(0..3).any(|k| (a.1[k] <= b.0[k] && eye[k] >= a.1[k]) || (b.1[k] <= a.0[k] && eye[k] <= a.0[k]))
 }
 
+/// Where the segments from `a` along `da` and from `b` along `db` come nearest: the
+/// share of each.
+pub fn segments_closest(a: V3, da: V3, b: V3, db: V3) -> (f32, f32) {
+    let r = sub(a, b);
+    let (la, lb, f) = (dot(da, da), dot(db, db), dot(db, r));
+    if la <= 1e-9 || lb <= 1e-9 {
+        return match (la <= 1e-9, lb <= 1e-9) {
+            (true, true) => (0.0, 0.0),
+            (true, false) => (0.0, (f / lb).clamp(0.0, 1.0)),
+            _ => ((-dot(da, r) / la).clamp(0.0, 1.0), 0.0),
+        };
+    }
+    let (c, k) = (dot(da, r), dot(da, db));
+    let denom = la * lb - k * k;
+    let s = if denom > 1e-9 { ((k * f - c * lb) / denom).clamp(0.0, 1.0) } else { 0.0 };
+    let t = (k * s + f) / lb;
+    if t < 0.0 {
+        ((-c / la).clamp(0.0, 1.0), 0.0)
+    } else if t > 1.0 {
+        (((k - c) / la).clamp(0.0, 1.0), 1.0)
+    } else {
+        (s, t)
+    }
+}
+
 /// The part `t0 .. t1` (0 at `a`, 1 at `b`) of a segment inside a box, if any.
 pub fn segment_in_box(a: V3, b: V3, (lo, hi): (V3, V3)) -> Option<(f32, f32)> {
     let (mut t0, mut t1) = (0.0f32, 1.0f32);

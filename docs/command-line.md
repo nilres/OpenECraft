@@ -216,7 +216,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.min_text_height` and `project.text_clearance` are the limits of the check
   `readability` in mm (0 to 20): the least height of the capitals (1 without a value, below it
   an error), the minimum (1.8 without a value, below it a warning) and the space between the
-  texts of two items (0); `check_settings` shows them.
+  texts of two items (0); `check_settings` shows them. `project.pin_label_side` (`Left` or
+  `Right`), `project.pin_label_offset_x` and `project.pin_label_offset_y` (mm, -50 to 50) move the
+  automatically placed connection point designations; the page properties of the same names win.
   `upgrade_text_heights` takes over the text sizes of a project made before they were heights
   of the capitals (`open_project` says so). `project.active_representation_types` lists the representation types the project uses, their
   keys separated by commas (`multi_line,single_line`; empty: all): a symbol of another type cannot be
@@ -583,6 +585,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   projects or plugin folders. Relative paths are in `OPENECRAFT_MCP_ROOT`, also when the
   client starts the server in a folder of its own (Claude Desktop); the instructions of
   the server name the folder to the agent.
+- `OPENECRAFT_SCRIPT_TRIGGERS` names the stored scripts of a project that may run by themselves
+  after the changes their `on` names, separated by commas, `*` for all; without it none does
+  ([Stored scripts](plugins.md#stored-scripts)).
 - `OPENECRAFT_MCP_TOOLS` chooses the tools the MCP server offers. By default it offers
   the core tools for schematics (`core`, about 50: projects, pages, symbols, wires,
   cables, parts, check, reports, exports; about 30 kB) and reaches the others (all of
@@ -657,7 +662,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Revision marks per export**: `export --format pdf --options "since=A"` marks the
   changes since revision A in this file only, `style=Red` draws them in that revision
   style of the project; an empty value (`since=`, `style=`) takes the last released
-  revision or the built-in style. The PDF, SVG, PNG, HTML, DXF and DWG exports take both;
+  revision or the built-in style. The PDF, SVG, picture (PNG, JPG, BMP, GIF, TIFF), HTML, DXF
+  and DWG exports take both;
   without them an export follows the choice of the project (`set_revision_marking`),
   which stays as it is ([revisions](features/revisions-and-review.md)).
 - **Report blocks by structure level**: `list_report_tree` shows the report blocks as a

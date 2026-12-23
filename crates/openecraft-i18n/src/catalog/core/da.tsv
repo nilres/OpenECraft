@@ -579,6 +579,7 @@ Door leaf {}	Dørfløj {}
 Door leaf {} (front view)	Dørfløj {} (frontvisning)
 Double socket outlet with PE	Dobbelt stikkontakt med jord
 Downstream	Efterfølgende
+Downward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne nedad
 Drag chain	Slæbekæde
 Drawing number	Tegningsnummer
 Drill	Bor
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Hovedkontakter 4-polet
 Main distribution board	Hovedtavle
 Main function	Hovedfunktion
 Main function with contact image	Hovedfunktion med kontaktbillede
+Main functions	Hovedfunktioner
 Main switch	Hovedafbryder
 Main switch 1-pole	Hovedafbryder 1-polet
 Main switch 2-pole	Hovedafbryder 2-polet
@@ -1842,6 +1844,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Højre dørfløj
 Right door leaf (front view)	Højre dørfløj (frontvisning)
 Right side panel	Højre sideplade
+Rightward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne til højre
 Ring earth electrode	Ringjord
 Ring terminal	Ringkabelsko
 Rivet nut	Nittemøtrik
@@ -1990,6 +1993,7 @@ Short circuit between potentials {}	Kortslutning mellem potentialerne {}
 Short circuit between {} and {}	Kortslutning mellem {} og {}
 Short circuit between {} and {} through {}	Kortslutning mellem {} og {} via {}
 Shut-off valve	Afspærringsventil
+Side of the connection point designations	Side for tilslutningsbetegnelserne
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- og betjeningsenheder
@@ -2921,6 +2925,7 @@ yellow	gul
 {}: linked to several fluid devices ({})	{}: tilknyttet flere fluidenheder ({})
 {}: load {} A above the usable {} A	{}: Belastningen {} A er over de anvendelige {} A
 {}: load {} A above the usable {} A of the power supply	{}: Belastningen {} A er over strømforsyningens anvendelige {} A
+{}: main function not placed	{}: hovedfunktion ikke placeret
 {}: main function placed {} times	{}: hovedfunktion placeret {} gange
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: indkoblingsevne {} kA under stødkortslutningsstrømmen {} kA
 {}: member of several device groups ({})	{}: medlem af flere enhedsgrupper ({})
