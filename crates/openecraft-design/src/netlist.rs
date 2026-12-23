@@ -706,17 +706,18 @@ pub fn cored(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
 /// is known of it.
 pub fn wire_cores(connections: &[Connection]) -> HashMap<(usize, u64), (&str, &str)> {
     // The connections of a net share one list of its wires: each list is walked once.
-    let mut lists: HashMap<*const [(usize, u64)], (&[(usize, u64)], Option<(&str, &str)>)> = HashMap::new();
+    type Held<'a> = Option<(&'a str, &'a str)>;
+    let mut lists: HashMap<*const [(usize, u64)], (&Connection, Held)> = HashMap::new();
     for c in connections {
         let value = Some((c.cable.as_str(), c.core.as_str()));
-        let held = lists.entry(Arc::as_ptr(&c.wires)).or_insert((&c.wires, value));
+        let held = lists.entry(Arc::as_ptr(&c.wires)).or_insert((c, value));
         if held.1 != value {
             held.1 = None;
         }
     }
-    let mut out: HashMap<(usize, u64), Option<(&str, &str)>> = HashMap::new();
-    for (wires, value) in lists.into_values() {
-        for w in wires {
+    let mut out: HashMap<(usize, u64), Held> = HashMap::new();
+    for (c, value) in lists.into_values() {
+        for w in c.wires.iter() {
             let held = out.entry(*w).or_insert(value);
             if *held != value {
                 *held = None;
