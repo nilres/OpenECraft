@@ -1744,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is a built-in title block; give the title block a new name	{} è un cartiglio integrato; assegna un nuovo nome al cartiglio
 {} is a room already	{} è già un locale
 {} is a room: use mount_on_wall	{} è un locale: usare mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} è già posizionato nel quadro {}: modificare la posizione con set_panel_item
 {} is ambiguous: use #id:pin	{} è ambiguo: usa #id:pin
 {} is an enclosure already	{} è già un armadio
 {} is no EPLAN variant of part {} and no symbol of the project	{} non è una variante EPLAN dell'articolo {} né un simbolo del progetto

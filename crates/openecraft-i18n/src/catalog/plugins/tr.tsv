@@ -1747,6 +1747,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is a built-in title block; give the title block a new name	{} yerleşik bir antettir; antede yeni bir ad verin
 {} is a room already	{} zaten bir oda
 {} is a room: use mount_on_wall	{} bir odadır: mount_on_wall kullanın
+{} is already placed in enclosure {}: change its position with set_panel_item	{} zaten {} panosuna yerleştirilmiş: konumunu set_panel_item ile değiştirin
 {} is ambiguous: use #id:pin	{} belirsiz: #id:pin kullanın
 {} is an enclosure already	{} zaten bir pano
 {} is no EPLAN variant of part {} and no symbol of the project	{} ne {} parçasının bir EPLAN varyantı ne de projenin bir sembolü

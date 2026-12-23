@@ -1744,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is a built-in title block; give the title block a new name	{} is een ingebouwd titelblok; geef het titelblok een nieuwe naam
 {} is a room already	{} is al een ruimte
 {} is a room: use mount_on_wall	{} is een ruimte: gebruik mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} is al geplaatst in behuizing {}: wijzig de positie met set_panel_item
 {} is ambiguous: use #id:pin	{} is dubbelzinnig: gebruik #id:pin
 {} is an enclosure already	{} is al een behuizing
 {} is no EPLAN variant of part {} and no symbol of the project	{} is geen EPLAN-variant van artikel {} en geen symbool van het project

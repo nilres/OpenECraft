@@ -1747,6 +1747,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is a built-in title block; give the title block a new name	{} jest wbudowaną tabliczką rysunkową; nadaj tabliczce nową nazwę
 {} is a room already	{} jest już pomieszczeniem
 {} is a room: use mount_on_wall	{} jest pomieszczeniem: użyj mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} jest już umieszczone w obudowie {}: zmień położenie za pomocą set_panel_item
 {} is ambiguous: use #id:pin	{} jest niejednoznaczny: użyj #id:pin
 {} is an enclosure already	{} jest już obudową
 {} is no EPLAN variant of part {} and no symbol of the project	{} nie jest wariantem EPLAN artykułu {} ani symbolem projektu

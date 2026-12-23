@@ -1744,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is a built-in title block; give the title block a new name	{} je vestavěné rohové razítko; dejte razítku nový název
 {} is a room already	{} je již místnost
 {} is a room: use mount_on_wall	{} je místnost: použijte mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} je již umístěno ve skříni {}: změňte polohu pomocí set_panel_item
 {} is ambiguous: use #id:pin	{} je nejednoznačné: použijte #id:pin
 {} is an enclosure already	{} je již skříň
 {} is no EPLAN variant of part {} and no symbol of the project	{} není variantou EPLAN artiklu {} ani symbolem projektu

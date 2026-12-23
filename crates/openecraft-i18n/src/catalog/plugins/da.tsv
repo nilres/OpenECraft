@@ -1744,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} is a built-in title block; give the title block a new name	{} er et indbygget tegningshoved; giv tegningshovedet et nyt navn
 {} is a room already	{} er allerede et rum
 {} is a room: use mount_on_wall	{} er et rum: brug mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} er allerede placeret i kapslingen {}: skift position med set_panel_item
 {} is ambiguous: use #id:pin	{} er tvetydig: Brug #id:pin
 {} is an enclosure already	{} er allerede en kapsling
 {} is no EPLAN variant of part {} and no symbol of the project	{} er hverken en EPLAN-variant af artiklen {} eller et symbol i projektet

@@ -1757,6 +1757,7 @@ Import workspaces…	Arbeitsbereiche importieren…	Importer des espaces de trav
 Imported	Importiert	Importé	Importado
 Imported {}	{} importiert	{} importé	{} importado
 Imported {} entries of the property library	{} Einträge der Eigenschaftsbibliothek importiert	{} entrées de la bibliothèque de propriétés importées	Se importaron {} entradas de la biblioteca de propiedades
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} Einträge der Eigenschaftsbibliothek importiert; die neueren Revisionen des Projekts behalten für: {}	{} entrées de la bibliothèque de propriétés importées ; les révisions plus récentes du projet conservées pour : {}	Se importaron {} entradas de la biblioteca de propiedades; se conservaron las revisiones más recientes del proyecto de: {}
 Imported {} into the parts database	{} in die Artikeldatenbank importiert	{} importé dans la base d'articles	{} importado en la base de datos de artículos
 Imported {} macros	{} Makros importiert	{} macros importées	{} macros importadas
 Imported {} page templates	{} Seitenvorlagen importiert	{} modèles de page importés	{} plantillas de página importadas
@@ -2419,6 +2420,7 @@ Not declared	Nicht angegeben	Non déclarée	No declarada
 Not every setting of the settings files of this computer could be read	Nicht jede Einstellung der Einstellungsdateien dieses Computers konnte gelesen werden	Tous les paramètres des fichiers de paramètres de cet ordinateur n'ont pas pu être lus	No se pudieron leer todos los ajustes de los archivos de ajustes de este equipo
 Not found: {}	Nicht gefunden: {}	Introuvable : {}	No encontrado: {}
 Not imported, as a standard of the project has them: {}	Nicht importiert, da eine Norm des Projekts sie hat: {}	Non importés, car une norme du projet les a : {}	No importados, porque una norma del proyecto los tiene: {}
+Not imported, as the project has newer revisions of them: {}	Nicht importiert, da das Projekt neuere Revisionen davon hat: {}	Non importés, car le projet en a des révisions plus récentes : {}	No importados, porque el proyecto tiene revisiones más recientes de ellos: {}
 Not imported: {}	Nicht importiert: {}	Non importé : {}	No importado: {}
 Not in the EPLAN master data: {}	Nicht in den EPLAN-Stammdaten: {}	Absent des données de base EPLAN : {}	No está en los datos maestros de EPLAN: {}
 Not in the project parts – synchronize in parts management	Nicht in den Projektartikeln – in der Artikelverwaltung synchronisieren	Absent des articles du projet – synchroniser dans la gestion des articles	No está en los artículos del proyecto – sincroniza en la gestión de artículos

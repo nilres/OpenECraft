@@ -1319,6 +1319,7 @@ Import workspaces…	Munkaterületek importálása…
 Imported	Importált
 Imported {}	{} importálva
 Imported {} entries of the property library	A tulajdonságkönyvtár {} bejegyzése importálva
+Imported {} entries of the property library; kept the project's newer revisions of {}	A tulajdonságkönyvtár {} bejegyzése importálva; a projekt újabb revíziói megmaradtak: {}
 Imported {} into the parts database	{} importálva az alkatrész-adatbázisba
 Imported {} macros	{} makró importálva
 Imported {} page templates	{} oldalsablon importálva
@@ -1851,6 +1852,7 @@ Not declared	Nincs megadva
 Not every setting of the settings files of this computer could be read	A számítógép beállításfájljainak nem minden beállítása volt olvasható
 Not found: {}	Nem található: {}
 Not imported, as a standard of the project has them: {}	Nincs importálva, mert a projekt egyik szabványában megvannak: {}
+Not imported, as the project has newer revisions of them: {}	Nincs importálva, mert a projektben újabb revíziójuk van: {}
 Not in the EPLAN master data: {}	Nincs az EPLAN-törzsadatokban: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
 Not known until the project is checked again	Nem ismert, amíg a projektet újra nem ellenőrzik

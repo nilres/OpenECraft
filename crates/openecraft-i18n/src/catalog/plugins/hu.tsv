@@ -1744,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is a built-in title block; give the title block a new name	{} beépített szövegmező; adjon új nevet a szövegmezőnek
 {} is a room already	A(z) {} már helyiség
 {} is a room: use mount_on_wall	A(z) {} egy helyiség: használja a mount_on_wall parancsot
+{} is already placed in enclosure {}: change its position with set_panel_item	{} már el van helyezve a(z) {} szekrényben: a helyzetét a set_panel_item paranccsal módosítsa
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
 {} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
