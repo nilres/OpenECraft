@@ -136,3 +136,49 @@ fn an_items_pose_has_the_box_of_the_3d_view_on_every_face() {
         }
     }
 }
+
+/// What the solids of the first enclosure show.
+fn sources(prj: &Project) -> Vec<Source> {
+    scene_sources(prj).swap_remove(0).1
+}
+
+#[test]
+fn a_solid_is_named_by_ids_and_not_by_names_or_places() {
+    use crate::panel::{MountingPlane, PanelItem};
+    let mut prj = demo_project();
+    let bar = |id| crate::manufacturing::CopperBar { id, enclosure: prj.layout.enclosures[0].name.clone(), name: format!("L{id}"), width: 30.0, thickness: 10.0, count: 1, segments: vec![200.0], place: Some(Default::default()), ..Default::default() };
+    let bars = vec![bar(1), bar(2)];
+    prj.layout.manufacturing.bars = bars;
+    let plane = panel::add_plane(&mut prj, 0, MountingPlane { x: 20.0, y: 100.0, w: 150.0, h: 400.0, distance: 50.0, thickness: 3.0, ..Default::default() }).unwrap();
+    let before = sources(&prj);
+    for (i, s) in before.iter().enumerate() {
+        assert!(!before[..i].iter().any(|b| (b.object, &b.role) == (s.object, &s.role)), "two solids are {s:?}");
+        assert_eq!(s.item.is_some(), prj.layout.enclosures[0].items.iter().any(|it| it.id == s.object && s.role.is_empty()), "{s:?}");
+    }
+    assert!(before.contains(&Source::of(plane, "")) && before.contains(&Source::of(1, "copper bar")));
+    // The enclosure renamed and enlarged, its items moved, a new one in front of them.
+    let id = prj.new_id();
+    let e = &mut prj.layout.enclosures[0];
+    (e.name, e.width) = ("+OTHER".into(), e.width + 200.0);
+    for it in &mut e.items {
+        (it.x, it.tag) = (it.x + 10.0, format!("{}X", it.tag));
+    }
+    e.items.insert(0, PanelItem { id, kind: ItemKind::Device, tag: "-K99".into(), w: 20.0, h: 20.0, d: 20.0, ..Default::default() });
+    for b in &mut prj.layout.manufacturing.bars {
+        b.enclosure = "+OTHER".into();
+    }
+    let mut after = sources(&prj);
+    after.retain(|s| *s != Source::item(id, ""));
+    assert_eq!(after, before);
+}
+
+#[test]
+fn the_walls_of_a_room_are_told_apart() {
+    let mut prj = Project::default();
+    let room = panel::new_room(&mut prj, "+R1", 5000.0, 4000.0, 2500.0);
+    prj.layout.enclosures.push(room);
+    let of = sources(&prj);
+    let mut roles: Vec<&str> = of.iter().map(|s| s.role.as_str()).collect();
+    roles.sort_unstable();
+    assert_eq!(roles, ["ceiling", "wall 0", "wall 1", "wall 2", "wall 3"]);
+}

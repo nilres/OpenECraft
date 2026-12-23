@@ -4,6 +4,7 @@
 use crate::jobs::Job;
 use openecraft_api::params::Param;
 use openecraft_api::{Command, PluginPane, Table};
+use openecraft_core::model::scripts::Script;
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr, tr_fmt, Lang};
 use serde_json::{Map, Value};
@@ -12,6 +13,8 @@ use std::collections::HashMap;
 /// Storage key of the disabled plugin ids.
 pub const STORAGE_KEY: &str = "disabled_plugins";
 pub const FOLDERS_KEY: &str = "plugin_folders";
+/// Storage key of the stored scripts that may run by themselves on this computer (`openecraft_api::trigger_key`).
+pub const TRIGGERS_KEY: &str = "script_triggers";
 
 #[derive(Default)]
 pub struct PluginsUi {
@@ -19,6 +22,9 @@ pub struct PluginsUi {
     pub open: bool,
     pub folder: String,
     pub folders: Vec<String>,
+    /// The stored scripts the user allowed to run by themselves, and those not allowed in this session, by their key.
+    pub trusted: Vec<String>,
+    pub declined: Vec<String>,
     /// Command whose parameters are entered, with the text typed per parameter.
     pub command: Option<(Command, Vec<String>)>,
     /// Answer of the last command run.
@@ -35,6 +41,11 @@ pub struct PluginsUi {
 impl PluginsUi {
     pub fn with_folders(folders: Vec<String>) -> Self {
         Self { folders, ..Default::default() }
+    }
+
+    /// With the stored scripts allowed to run by themselves in earlier sessions.
+    pub fn with_trusted(self, trusted: Vec<String>) -> Self {
+        Self { trusted, ..self }
     }
 
     /// Drops what the panes of the plugins showed of the project of a window that was closed.
@@ -61,6 +72,61 @@ impl PluginsUi {
         self.folders.push(folder.to_string());
         true
     }
+}
+
+/// The script of `prj` that was to run by itself and that the user was not asked for yet; none that is no command any
+/// more (the plugin of the scripts switched off), since nothing would run it.
+pub fn trigger_to_allow(plugins: &openecraft_api::Plugins, st: &PluginsUi, prj: &Project) -> Option<Script> {
+    plugins.held_back().into_iter().find(|s| {
+        let key = openecraft_api::trigger_key(s);
+        let offered = || plugins.command_of(prj, &s.command()).and_then(|c| c.script).is_some_and(|now| *now == *s);
+        !st.trusted.contains(&key) && !st.declined.contains(&key) && offered()
+    })
+}
+
+/// How long the buttons of [`trigger_ask_window`] take no click once it opened, in seconds.
+pub const TRIGGER_ASK_WAIT: f64 = 1.0;
+
+/// The window that asks the user to let a stored script run by itself; `changes`: the commands by which it changes the
+/// project. True when allowed, false when not. It opens by itself while the user draws: its buttons take a click only
+/// after [`TRIGGER_ASK_WAIT`], so that one meant for the drawing answers nothing.
+pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Context) -> Option<bool> {
+    let mut answer = None;
+    let now = ctx.input(|i| i.time);
+    // When it opened and the last frame it was in: after a frame without it (another project shown) it opens anew.
+    let (id, frame) = (egui::Id::unique(("trigger_ask", ctx.viewport_id(), openecraft_api::trigger_key(script))), ctx.cumulative_frame_nr());
+    let opened = ctx.data_mut(|d| {
+        let opened = d.get_temp::<(f64, u64)>(id).filter(|(_, seen)| seen + 1 >= frame).map_or(now, |(opened, _)| opened);
+        d.insert_temp(id, (opened, frame));
+        opened
+    });
+    let wait = opened + TRIGGER_ASK_WAIT - now;
+    if wait > 0.0 {
+        ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));
+    }
+    egui::Window::new(tr("Let a script run by itself?")).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
+        ui.set_max_width(460.0);
+        ui.label(tr("This project has a stored script that is to run by itself after changes of the project:"));
+        ui.monospace(&script.name);
+        if !script.help.trim().is_empty() {
+            // Text of the project, of any length: it must not push the buttons out of the window.
+            egui::ScrollArea::vertical().id_salt("trigger_help").max_height(120.0).show(ui, |ui| ui.weak(&script.help));
+        }
+        ui.label(if changes.is_empty() { tr("It only reads the project.") } else { tr("It changes the project with these commands:") });
+        if !changes.is_empty() {
+            egui::ScrollArea::vertical().id_salt("trigger_commands").max_height(120.0).show(ui, |ui| ui.monospace(changes.join(", ")));
+        }
+        ui.label(tr("Allow it only if you trust who wrote it. It then runs from the next change on; this computer remembers it until the script is changed."));
+        ui.horizontal(|ui| {
+            if ui.add_enabled(wait <= 0.0, egui::Button::new(tr("Let it run"))).clicked() {
+                answer = Some(true);
+            }
+            if ui.add_enabled(wait <= 0.0, egui::Button::new(tr("Do not allow"))).clicked() {
+                answer = Some(false);
+            }
+        });
+    });
+    answer
 }
 
 /// The first texts of the form of a command opened from the page `page` (its name) with the items `selection` selected:

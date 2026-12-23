@@ -224,6 +224,21 @@ impl Palette {
         Palette::with_sheet(dark, dark && crate::env::dark_sheets())
     }
 
+    /// The colours of a drawing that stands on the user interface itself instead of a sheet
+    /// (the previews of the symbols, the notes at the edge of a view): those of its theme, whatever
+    /// the colour of the sheets. [`Palette::new`] is only for what stands on its `paper`.
+    pub fn on_ui(dark: bool) -> Palette {
+        Palette::with_sheet(dark, dark)
+    }
+
+    /// A white sheet under a drawing without a page (the panel layout, a floor plan) where white
+    /// sheets lie on a dark canvas: its black lines would vanish there. Nothing otherwise.
+    pub(crate) fn lay_sheet(&self, painter: &egui::Painter, sheet: Rect) {
+        if !self.dark && self.canvas == Palette::theme(true).canvas {
+            painter.rect_filled(sheet, 0.0, self.paper);
+        }
+    }
+
     /// The colours of a dark or white sheet (`dark_sheet`) on the canvas of the theme (`dark`).
     pub fn with_sheet(dark: bool, dark_sheet: bool) -> Palette {
         let mut theme = Palette::theme(dark_sheet);
@@ -388,6 +403,14 @@ impl EguiDraw<'_> {
     fn stroke(&self, width: f32, ink: Ink) -> Stroke {
         Stroke::new((width * self.zoom).max(1.0), self.color(ink))
     }
+    fn outline(&self, v: Vec<Pos2>, closed: bool, st: Stroke) {
+        match stroke_runs(v, closed) {
+            Runs::Loop(v) => {
+                self.painter.add(EShape::closed_line(v, st));
+            }
+            Runs::Open(runs) => self.painter.extend(runs.into_iter().map(|run| EShape::line(run, st))),
+        }
+    }
 }
 
 impl Draw for EguiDraw<'_> {
@@ -417,23 +440,16 @@ impl Draw for EguiDraw<'_> {
         let v: Vec<Pos2> = pts.iter().map(|q| self.w2s(*q)).collect();
         if fill {
             let st = if width > 0.0 { self.stroke(width, ink) } else { Stroke::NONE };
-            if pts.len() > 3 && !convex(pts) {
-                // Fan triangles of the even-odd filled area.
+            if unfit_for_egui(pts) {
                 self.painter.add(EShape::mesh(fill_mesh(pts, &v, self.color(ink))));
                 if width > 0.0 {
-                    self.painter.add(EShape::closed_line(v, st));
+                    self.outline(v, true, st);
                 }
             } else {
                 self.painter.add(EShape::convex_polygon(v, self.color(ink), st));
             }
         } else {
-            let st = self.stroke(width, ink);
-            match stroke_runs(v, closed) {
-                Runs::Loop(v) => {
-                    self.painter.add(EShape::closed_line(v, st));
-                }
-                Runs::Open(runs) => self.painter.extend(runs.into_iter().map(|run| EShape::line(run, st))),
-            }
+            self.outline(v, closed, self.stroke(width, ink));
         }
     }
 
@@ -575,11 +591,32 @@ pub(crate) fn convex(pts: &[P]) -> bool {
     true
 }
 
-/// Ear clipping of a simple polygon (screen points `v`, page points `pts`).
+/// A filled area egui cannot draw as a convex polygon: one that is not convex, or one with a
+/// corner under about 20°, such as a face of a 3D model seen edge-on. egui feathers and
+/// strokes those with miters that grow without limit, as spikes across the page.
+pub(crate) fn unfit_for_egui(pts: &[P]) -> bool {
+    let mut v: Vec<Pos2> = pts.iter().map(|q| pos2(q.x, q.y)).collect();
+    v.dedup();
+    if v.len() > 1 && v[0] == v[v.len() - 1] {
+        v.pop();
+    }
+    let n = v.len();
+    let turn = |i: usize| (v[i] - v[(i + n - 1) % n]).normalized().dot((v[(i + 1) % n] - v[i]).normalized());
+    pts.len() > 3 && !convex(pts) || (0..n).any(|i| turn(i) < -0.94)
+}
+
+/// The triangles of a simple polygon (screen points `v`, page points `pts`): a fan of a
+/// convex one, otherwise by ear clipping.
 pub(crate) fn fill_mesh(pts: &[P], v: &[Pos2], color: Color32) -> egui::Mesh {
     let mut mesh = egui::Mesh::default();
     for q in v {
         mesh.colored_vertex(*q, color);
+    }
+    if convex(pts) {
+        for i in 2..pts.len() as u32 {
+            mesh.add_triangle(0, i - 1, i);
+        }
+        return mesh;
     }
     let area: f32 = (0..pts.len()).map(|i| {
         let (a, b) = (pts[i], pts[(i + 1) % pts.len()]);
@@ -1653,8 +1690,10 @@ impl Editor {
     /// committed yet, the frame), built afresh for every call when no analysis is known.
     fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
         let page = &prj.pages[page_i];
-        let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
-        let (dimensions, shapes, images) = page.graphics_ready().map_or((0, 0, 0), |g| (g.dimensions().len(), g.shapes().len(), g.images().len()));
+        // While the drawing loads (the browser) its items are left out: the frame never loads it.
+        let drawn = page.graphics_ready();
+        let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page_with(prj, page_i, drawn)) };
+        let (dimensions, shapes, images) = drawn.map_or((0, 0, 0), |g| (g.dimensions().len(), g.shapes().len(), g.images().len()));
         let key = (
             page.id,
             analysis,
@@ -1665,7 +1704,7 @@ impl Editor {
         match cache.as_ref().filter(|(k, _)| *k == key) {
             Some((_, ix)) => ix.clone(),
             None => {
-                let ix = Arc::new(PageIndex::of_page(prj, page_i));
+                let ix = Arc::new(PageIndex::of_page_with(prj, page_i, drawn));
                 *cache = Some((key, ix.clone()));
                 ix
             }
@@ -2042,6 +2081,8 @@ impl Editor {
             review_selected: self.review_selected,
             screen: true,
             macro_boxes: self.show_macro_boxes,
+            // A page whose drawing loads is drawn without it, never waiting for the disk.
+            drawing_ready: true,
             ..Default::default()
         };
         // Highlight the complete potential of a selected wire.
@@ -2280,12 +2321,12 @@ impl Editor {
             } else {
                 tr("Generated page – edit via page properties")
             };
-            painter.text(rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.frame);
+            canvas_note(&painter, rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, Palette::on_ui(dark).frame);
         }
         // A graphics file that cannot be read: the page shows nothing drawn and keeps the file.
         if let Some(failed) = prj.pages[page_i].graphics_failed() {
             let msg = tr_fmt!("The drawing of this page cannot be read and is not saved until the file is repaired: {}", failed);
-            painter.text(rect.left_top() + vec2(10.0, 30.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.error);
+            canvas_note(&painter, rect.left_top() + vec2(10.0, 32.0), Align2::LEFT_TOP, &msg, Palette::on_ui(dark).error);
         }
 
         // Status line
@@ -3637,6 +3678,15 @@ impl Editor {
     }
 }
 
+/// A note on the canvas, on a ground of its colour: a sheet may lie under it.
+pub(crate) fn canvas_note(painter: &egui::Painter, at: Pos2, align: Align2, text: &str, color: Color32) {
+    let canvas = Palette::theme(painter.ctx().global_style().visuals.dark_mode).canvas;
+    let text = painter.layout_no_wrap(text.to_string(), FontId::proportional(13.0), color);
+    let place = align.anchor_size(at, text.size());
+    painter.rect_filled(place.expand(3.0), 3.0, canvas.gamma_multiply(0.85));
+    painter.galley(place.min, text, color);
+}
+
 /// Draws a symbol preview into a small rectangle (symbol library).
 pub fn symbol_icon(ui: &mut egui::Ui, prj: &Project, key: &str, size: Vec2) -> egui::Response {
     let (resp, painter) = ui.allocate_painter(size, Sense::click());
@@ -3644,7 +3694,7 @@ pub fn symbol_icon(ui: &mut egui::Ui, prj: &Project, key: &str, size: Vec2) -> e
         return resp;
     }
     let Some(def) = prj.symbol(key) else { return resp };
-    let pal = Palette::new(ui.visuals().dark_mode);
+    let pal = Palette::on_ui(ui.visuals().dark_mode);
     let b = def.bounds;
     let zoom = ((size.x - 6.0) / b.width()).min((size.y - 6.0) / b.height()).min(3.2);
     let center = resp.rect.center();

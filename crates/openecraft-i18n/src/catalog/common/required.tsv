@@ -125,6 +125,7 @@ Clearance top	Abstand oben	Dégagement en haut	Distancia superior
 Clearances	Abstände	Distances	Distancias
 Client	Auftraggeber	Client	Cliente
 Close	Schließen	Fermer	Cerrar
+Closed: nothing is routed along it	Gesperrt: Nichts wird darin verlegt	Bloqué : rien n'y est routé	Bloqueada: no se tiende nada por ella
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access verlangt eine Anmeldung: Mit Cloudflare Access anmelden verwenden	Cloudflare Access demande une connexion : utilisez Se connecter avec Cloudflare Access	Cloudflare Access pide un inicio de sesión: use Iniciar sesión con Cloudflare Access
 Code	Kurzzeichen	Code	Código
 Coding: {}	Kodierung: {}	Codage : {}	Codificación: {}
@@ -327,6 +328,7 @@ Heat pump	Wärmepumpe	Pompe à chaleur	Bomba de calor
 Heating	Heizung	Chauffage	Calefacción
 Height	Höhe	Hauteur	Altura
 Height above floor	Höhe über Boden	Hauteur au-dessus du sol	Altura sobre el suelo
+Height above the mounting plate	Höhe über der Montageplatte	Hauteur au-dessus de la plaque de montage	Altura sobre la placa de montaje
 Hide automatic wire and cable labels	Automatische Draht- und Kabelbeschriftungen ausblenden	Masquer les étiquettes automatiques des fils et câbles	Ocultar las etiquetas automáticas de hilos y cables
 Highest short-circuit current	Größter Kurzschlussstrom	Courant de court-circuit maximal	Corriente de cortocircuito máxima
 History	Verlauf	Historique	Historial
@@ -390,12 +392,14 @@ Last changed by	Zuletzt geändert von	Dernière modification par	Última modific
 Layer	Ebene	Calque	Capa
 Layers	Ebenen	Calques	Capas
 Leave out checkpoints, release projects and wiring marks	Zwischenstände, Projektstände der Freigaben und Verdrahtungsmarkierungen weglassen	Omettre les points de contrôle, les projets des diffusions et les marques de câblage	Omitir los puntos de control, los proyectos de las liberaciones y las marcas de cableado
+Leave out the history of the project folder (who changed what and when)	Den Verlauf des Projektordners weglassen (wer was wann geändert hat)	Omettre l'historique du dossier de projet (qui a modifié quoi et quand)	Omitir el historial de la carpeta de proyecto (quién cambió qué y cuándo)
 Left	Links	Gauche	Izquierda
 Left side	Linke Seite	Côté gauche	Lado izquierdo
 Legal and privacy	Rechtliches und Datenschutz	Mentions légales et confidentialité	Aviso legal y privacidad
 Legal notice	Impressum	Mentions légales	Aviso legal
 Legal notice of the operator, disclaimer and privacy notice	Impressum des Betreibers, Haftungsausschluss und Datenschutzerklärung	Mentions légales de l'exploitant, clause de non-responsabilité et déclaration de confidentialité	Aviso legal del operador, exención de responsabilidad y aviso de privacidad
 Length	Länge	Longueur	Longitud
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Länge in mm, die für Drähte und Schläuche zwischen Kabelkanälen zählt (0: wie gezeichnet)	Longueur en mm comptée pour les fils et les tuyaux entre goulottes (0 : comme dessinée)	Longitud en mm que cuenta para cables y mangueras entre canaletas (0: como está dibujada)
 Letter-code class	Kennbuchstabenklasse	Classe des codes lettres	Clase del código de letras
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Buchstaben A bis Z, weitere zulässige Kennbuchstaben nach | (QA|FC); leer: die Buchstaben der Symbole	Lettres A à Z, autres codes admis après | (QA|FC) ; vide : les lettres des symboles	Letras de la A a la Z, otros códigos admitidos tras | (QA|FC); vacío: las letras de los símbolos
 Level	Etage	Niveau	Nivel
@@ -598,6 +602,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK	OK	OK
 Object	Objekt	Objet	Objeto
 Off	Aus	Désactivé	Desactivado
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ältere Versionen von OpenECraft, auch die von Kollegen, können das konvertierte Projekt nicht öffnen.	Les versions antérieures d'OpenECraft, y compris celles de vos collègues, ne peuvent pas ouvrir le projet converti.	Las versiones anteriores de OpenECraft, también las de sus compañeros, no pueden abrir el proyecto convertido.
 On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
@@ -940,6 +945,7 @@ The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Die Blendung wird an angenommenen Sitzplätzen bewertet: in einem Raster, sitzend, mit Blick entlang beider Achsen des Raums	L'éblouissement est évalué à des places supposées : sur une grille, assis, regardant le long des deux axes de la salle	El deslumbramiento se evalúa en asientos supuestos: sobre una retícula, sentado, mirando a lo largo de ambos ejes de la sala
 The glare rating UGR {} is above its limit of {}	Die Blendungsbewertung UGR {} liegt über ihrem Grenzwert von {}	L'indice d'éblouissement UGR {} dépasse sa limite de {}	El índice de deslumbramiento UGR {} supera su límite de {}
+The history segment {} fails its hash chain or cannot be read; project_history lists the details	Das Verlaufssegment {} verletzt seine Hash-Kette oder kann nicht gelesen werden; project_history listet die Einzelheiten	Le segment d'historique {} rompt sa chaîne de hachage ou ne peut pas être lu ; project_history en donne le détail	El segmento del historial {} rompe su cadena de hash o no se puede leer; project_history muestra los detalles
 The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identificateur ne doit pas être vide	El identificador no debe estar vacío
 The long side of the modules along the rows	Die lange Seite der Module entlang der Reihen	Le grand côté des modules le long des rangées	El lado largo de los módulos a lo largo de las filas
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre

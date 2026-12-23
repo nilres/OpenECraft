@@ -37,6 +37,10 @@ pub struct History {
     /// Recorded with the next steps in the log; the front end sets them.
     pub client: ClientId,
     pub origin: Origin,
+    /// Set while the commands an event handler answered, or those of a stored script, run.
+    pub cause: Option<crate::engine::Cause>,
+    /// Set while steps are made that no event handler here answers (`Txn::told_only`).
+    pub told_only: bool,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
@@ -51,6 +55,8 @@ pub struct History {
     spare: bool,
     /// Steps kept beyond that while a stored script runs, maybe as a step of a batch ([`History::nest`]).
     nested: usize,
+    /// The day before which the steps were removed from the history of the folder ([`History::set_cleaned`]).
+    cleaned: Option<String>,
 }
 
 impl History {
@@ -66,12 +72,15 @@ impl History {
             seen: 0,
             client: ClientId::default(),
             origin: Origin::default(),
+            cause: None,
+            told_only: false,
             time_ms: 0,
             known: false,
             limit: MAX_STEPS,
             limit_of: None,
             spare: false,
             nested: 0,
+            cleaned: None,
         }
     }
 
@@ -151,7 +160,7 @@ impl History {
     pub fn try_track_ops(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> Result<bool, crate::engine::EngineError> {
         let known = std::mem::take(&mut self.known);
         let pages = known.then(|| ChangeSet::of_ops_in(&ops, prj).only_pages()).flatten();
-        let txn = Txn::new(self.client, self.origin, command, self.time_ms, ops);
+        let txn = Txn { cause: self.cause.clone(), told_only: self.told_only, ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
         Ok(self.stepped(done))
     }
@@ -184,6 +193,7 @@ impl History {
         self.engine.replace(self.client, self.origin, command, self.time_ms, prj.clone());
         self.undo.clear();
         self.redo.clear();
+        self.cleaned = None;
         self.state = self.new_state();
         self.follow_limit();
         self.rev += 1;
@@ -202,6 +212,17 @@ impl History {
         self.redo.clear();
         self.follow_limit();
         self.undo_steps()
+    }
+
+    /// The steps of this client before `day` were removed from the history of its folder
+    /// (`clean_history`, roadmap 3.15): an undo that reaches them says so once.
+    pub fn set_cleaned(&mut self, day: Option<String>) {
+        self.cleaned = day;
+    }
+
+    /// Whether an undo has a step to take back, or to tell that a clean-up removed it.
+    pub fn undo_answers(&self) -> bool {
+        self.can_undo() || self.cleaned.is_some()
     }
 
     /// Keeps what the newest log entry changed under the new revision.
@@ -401,9 +422,15 @@ impl History {
     /// Takes the last step back; gives the reason when that would change a protected object or device
     /// (roadmap 2.36) or what another client changed since (2.40), and then the project stays as it was.
     pub fn undo(&mut self, prj: &mut Project) -> Option<String> {
+        if !self.can_undo() {
+            use openecraft_base::error_kind::{coded, ErrorKind};
+            let day = self.cleaned.take()?;
+            return Some(coded(ErrorKind::Refused, openecraft_i18n::tr_fmt!("Not undone: the steps before {} were removed from the history of the project folder", day)));
+        }
         let conflicts = if self.can_undo() { self.engine.undo_conflicts(self.client) } else { Vec::new() };
         if !conflicts.is_empty() {
-            return Some(crate::engine::writes::notice(&conflicts, self.engine.project()));
+            let notice = crate::engine::writes::notice(&conflicts, self.engine.project());
+            return Some(if self.can_undo_rest() { format!("{notice}\n{}", openecraft_i18n::tr("Undo the rest takes back what of the step nobody else changed.")) } else { notice });
         }
         let before = self.protected_before();
         if !self.step_back(prj) {
@@ -426,12 +453,18 @@ impl History {
         coded(ErrorKind::Locked, openecraft_i18n::tr("Not undone: the project no longer holds what this step left").to_string())
     }
 
+    /// Whether [`History::undo`] is refused for changes of others and [`History::undo_rest`] has something to take back.
+    pub fn can_undo_rest(&self) -> bool {
+        self.can_undo() && self.engine.can_undo_rest(self.client)
+    }
+
     /// Undo the rest (AG-23 step 4, after [`History::undo`] was refused for changes of others):
     /// takes back what of the last step no other client changed since. Gives the notice when
     /// they changed all of it, or the reason of a protection, and then the project stays as it was.
+    /// Without a part to leave out it is [`History::undo`], with its notices.
     pub fn undo_rest(&mut self, prj: &mut Project) -> Option<String> {
-        if !self.can_undo() {
-            return None;
+        if !self.can_undo_rest() {
+            return self.undo(prj);
         }
         let conflicts = self.engine.undo_conflicts(self.client);
         let before = self.protected_before();

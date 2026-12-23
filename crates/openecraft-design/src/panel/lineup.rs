@@ -8,7 +8,7 @@
 //! the vertical.
 
 use crate::panel::EnclosureExt;
-use super::{item_box, route_ends, Enclosure, Face, ItemKind, Layout, PanelItem, Route, WireEnd, DUCT_PROFILE, PLATE_MARGIN, PLATE_Z};
+use super::{item_box, Carried, Enclosure, Face, ItemKind, Layout, Networks, PanelItem, Route, WireEnd, DUCT_PROFILE, PLATE_MARGIN, PLATE_Z};
 use crate::geom::{p, P};
 use crate::model::Project;
 use crate::parts::vec3::V3;
@@ -447,7 +447,13 @@ fn passage_end(e: &Enclosure, o: V3, at: V3) -> (P, f32) {
 /// line-up, through the enclosures between them and their cable passages: the
 /// passages are chosen so that the whole way is shortest. Returns the route in the
 /// first enclosure and the legs in the others, or the reason why there is no way.
-pub fn route_across(layout: &Layout, pos: &[V3], (a, from): (usize, WireEnd), (b, to): (usize, WireEnd)) -> Result<(Route, Vec<Leg>), &'static str> {
+pub fn route_across(layout: &Layout, pos: &[V3], from: (usize, WireEnd), to: (usize, WireEnd)) -> Result<(Route, Vec<Leg>), &'static str> {
+    route_through(&Networks::new(layout), pos, from, to, None)
+}
+
+/// [`route_across`] in the networks of the enclosures, for what is `carried`.
+pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, WireEnd), (b, to): (usize, WireEnd), carried: Option<Carried>) -> Result<(Route, Vec<Leg>), &'static str> {
+    let layout = networks.layout;
     let lu = lineup_of(layout, a);
     let (Some(ia), Some(ib)) = (lu.iter().position(|&i| i == a), lu.iter().position(|&i| i == b)) else { return Err(NOT_BAYED) };
     let chain: Vec<usize> = if ia <= ib { lu[ia..=ib].to_vec() } else { lu[ib..=ia].iter().rev().copied().collect() };
@@ -457,7 +463,7 @@ pub fn route_across(layout: &Layout, pos: &[V3], (a, from): (usize, WireEnd), (b
         return Err(NO_PASSAGE);
     }
     let end = |k: usize, at: V3| passage_end(&layout.enclosures[chain[k]], pos[chain[k]], at);
-    let route = |k: usize, s: WireEnd, t: WireEnd| route_ends(&layout.enclosures[chain[k]], s, t);
+    let route = |k: usize, s: WireEnd, t: WireEnd| networks.of(chain[k]).route(s, t, carried, &|_, _, _| 1.0);
     let n = hops.len();
     // Shortest way to each passage of a hop, and the passage of the hop before it.
     let mut cost: Vec<f32> = hops[0]

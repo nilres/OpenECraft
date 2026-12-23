@@ -588,6 +588,15 @@ se reflète avec le symbole et ne déplace jamais le point de connexion. Command
 `place_pin_label`. La désignation d'un symbole à un seul point de connexion (tel qu'un
 point de connexion d'appareil) se glisse librement et garde son alignement.
 
+*Fichier › Paramètres › Autres paramètres du projet › Désignations de connexion* déplace les
+désignations placées automatiquement dans tout le projet : le *Côté* les essaie d'abord à
+gauche des traits (au-dessus des traits horizontaux) ou à droite (en dessous des traits
+horizontaux), et les deux décalages les déplacent en mm vers la droite et vers le bas
+(négatif : vers la gauche et vers le haut). Une page prend ses propres valeurs parmi ses
+propriétés (`page.pin_label_side`, `page.pin_label_offset_x`, `page.pin_label_offset_y`).
+Une désignation placée à la main, ou dont le symbole a son propre décalage pour elles,
+reste où elle est.
+
 Un symbole personnel peut indiquer le côté où chaque désignation est essayée d'abord :
 sélectionnez un point de connexion dans l'éditeur de symboles et choisissez *Côté de la
 désignation*. Donnez le même côté aux points de connexion supérieurs d'un disjoncteur

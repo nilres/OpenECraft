@@ -33,6 +33,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
             plate_length: 0.0,
             via_ducts: true,
             runs: runs.iter().map(|&(from, to)| DuctRun { duct: 7, from, to }).collect(),
+            space: Vec::new(),
         },
         length: 0.0,
         items: (1, 2),

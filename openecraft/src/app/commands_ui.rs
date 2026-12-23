@@ -69,6 +69,7 @@ impl App {
         }
         match cmd {
             Cmd::Undo => self.session.can_undo(),
+            Cmd::UndoRest => self.session.can_undo_rest(),
             Cmd::AddPluginSymbols => self.plugins.symbols().any(|s| self.session.prj.symbol(&s.key).is_none()),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
@@ -90,7 +91,7 @@ impl App {
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_held_by_other(page)),
             Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
             Cmd::PastePages => self.page_clip.is_some(),
-            Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy(),
+            Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy() && self.session_of(crate::projects::MAIN).is_some_and(|s| s.branch_name().is_none()),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
@@ -112,6 +113,7 @@ impl App {
             Cmd::DeleteCompletely => has_sel && !self.view_only(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
+            Cmd::PaneInWindow => self.own_windows && !self.closed && self.pane_for_window().is_some(),
             Cmd::PageInWindow => {
                 self.own_windows
                     && match self.shell.windows.main_window() {
@@ -638,6 +640,11 @@ impl App {
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::UndoRest => {
+                self.editor.cancel();
+                self.session.undo_rest();
+                self.session.refresh_analysis(&self.plugins);
+            }
             Cmd::Delete if self.active_doc == Pane::LightingView => {
                 if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
                     self.notify_error(ctx, e);
@@ -907,6 +914,11 @@ impl App {
                 }
                 self.panel_ui.view = crate::panel_ui::View::ThreeD;
                 self.open_in_window(Pane::LayoutView);
+            }
+            Cmd::PaneInWindow => {
+                if let Some(p) = self.pane_for_window() {
+                    self.open_in_window(p);
+                }
             }
             Cmd::PageInWindow => self.open_in_window(Pane::Page),
             Cmd::OpenInNewWindow => self.project_in_new_window(ctx, true),
@@ -1710,7 +1722,7 @@ impl App {
     /// The pane whose tabs the tab keys switch, and the window it is in (`MAIN_WINDOW`
     /// for the main one): the pane in use, else (none in use, or it closed) the document
     /// worked in. A floating pane or one hidden to an edge has no tabs.
-    fn tab_group_pane(&self) -> Option<(Pane, u32)> {
+    pub(super) fn tab_group_pane(&self) -> Option<(Pane, u32)> {
         let place = |p: Pane| match self.shell.windows.find(p) {
             Some(id) => Some((p, id)),
             None => crate::dock::find(&self.dock, p).map(|_| (p, crate::pane_windows::MAIN_WINDOW)),
@@ -1723,7 +1735,7 @@ impl App {
     }
 
     /// The tree of the main window or of a window of panes.
-    fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
+    pub(super) fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
         if window == crate::pane_windows::MAIN_WINDOW {
             Some(&self.dock)
         } else {
