@@ -1115,7 +1115,7 @@ fn a_ratchet_fails_a_new_site_and_a_stale_count() {
 /// The ratchet of the tag texts (`structure_text.txt`, plan 2.2 decision 6): the text of a
 /// device tag is derived from its name row, set through the setters of the holder
 /// (`SymbolInst::set_tag`); `.tag = …` assignments are counted per file (of every holder of a
-/// field `tag`, `&mut x.tag` and `x.tag.clear()` count too; the holders of later pull requests are on the list until they have setters).
+/// field `tag`, `&mut x.tag` and `x.tag.clear()` count too; the own tags of cables and harnesses, which stay texts, are on the list).
 const TAG_TEXT_WRITES: &str = include_str!("structure_text.txt");
 
 /// Writes to `x.tag` of a source text, not counting comments: assignments, `&mut x.tag`

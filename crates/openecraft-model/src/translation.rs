@@ -60,7 +60,7 @@ impl Languages {
         placeholders::check_new(&before.dictionary, &self.dictionary)
     }
 
-    /// Whether an entry has placeholders ([`placeholders::has`]), which only [`crate::model::NEWEST_FORMAT`] knows.
+    /// Whether an entry has placeholders ([`placeholders::has`]), which the versions before 2026.12.21 took as literal texts.
     pub fn holds_newest(&self) -> bool {
         self.dictionary.keys().any(|line| placeholders::has(line))
     }

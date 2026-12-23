@@ -5,8 +5,8 @@
 //! the tag and nothing else ([`ByDevice::rename`]). The references of the project still hold
 //! the tag as text, so the table answers calls by tag, as a `BTreeMap<String, T>` did, and
 //! walks its rows in the order of the tags: reports and exports keep their order. The tag
-//! index is the text of the name of each id; the store form and the exchange form write the
-//! same map by tag as before, so no file changes.
+//! index is the text of the name of each id; the exchange form writes the map by tag, the store
+//! form by the id of the device (`~17`, roadmap 2.2b PR 5d), so a rename changes no row of a file.
 //!
 //! A row put in by its tag alone (the callers know no id) gets a pending id of its own until
 //! [`crate::Project::sync_device_ids`] gives it the id the project has for the tag
@@ -176,12 +176,12 @@ impl<T> ByDevice<T> {
 
     /// Moves the rows read under the key of the id of their device (`~17`, read as `?17`:
     /// [`super::device_ref::read_key`]) to the tag `tag_of` gives the id; a row of an id without
-    /// one keeps its `?17`.
-    pub fn resolve_keys<'a>(&mut self, tag_of: impl Fn(u64) -> Option<&'a str>) {
+    /// one, or whose tag has a row already, keeps its `?17` (`verify` lists it).
+    pub fn resolve_keys(&mut self, tag_of: impl Fn(u64) -> Option<String>) {
         let waiting: Vec<(String, u64)> = self.tags.keys().filter_map(|t| Some((t.clone(), t.strip_prefix('?')?.parse().ok()?))).collect();
         for (text, id) in waiting {
             if let Some(tag) = tag_of(id) {
-                self.rename(&text, tag);
+                self.rename(&text, &tag);
             }
         }
     }
@@ -437,11 +437,15 @@ impl<'a, T> Entry<'a, T> {
     }
 }
 
+/// The store form keys a row by the id of its device (`~17`, roadmap 2.2b PR 5d), in the order of
+/// the keys, so that a rename changes no row; the exchange form by its tag.
 impl<T: Serialize> Serialize for ByDevice<T> {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let mut map = s.serialize_map(Some(self.len()))?;
-        for (tag, row) in self.iter() {
-            map.serialize_entry(tag, row)?;
+        let mut rows: Vec<(std::borrow::Cow<str>, &T)> = self.iter().map(|(tag, row)| (super::device_ref::device_key(tag, self.id_of(tag.as_str()).filter(|id| !is_pending(*id))), row)).collect();
+        rows.sort_by(|a, b| a.0.cmp(&b.0));
+        let mut map = s.serialize_map(Some(rows.len()))?;
+        for (key, row) in rows {
+            map.serialize_entry(&key, row)?;
         }
         map.end()
     }
