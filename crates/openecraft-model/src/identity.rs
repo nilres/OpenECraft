@@ -591,15 +591,60 @@ impl Project {
     }
 
     /// Names what a file named by id (the store form of roadmap 2.2b PR 5) by the tags of the ids:
-    /// the rows of the four device tables and every holder ([`Project::refresh_device_tags`]).
-    pub(crate) fn resolve_device_keys(&mut self) {
+    /// the rows of the four device tables and every holder ([`Project::refresh_device_tags`]). An id
+    /// of `rowless` stands for the device or cable of its tag; a device without a row gets its id back.
+    pub(crate) fn resolve_device_keys(&mut self, rowless: &crate::model::names::Rowless) {
+        if !rowless.is_empty() {
+            self.name_rowless(rowless);
+        }
         let names = &self.names;
-        let tag_of = |id| names.tag_of(id);
+        let tag_of = |id: u64| names.tag_of(id).or_else(|| rowless.devices.get(&id).map(String::as_str));
         self.devices.resolve_keys(tag_of);
         self.strips.resolve_keys(tag_of);
         self.plugs.resolve_keys(tag_of);
         self.plc_cards.resolve_keys(tag_of);
         self.refresh_device_tags();
+    }
+
+    /// Names every holder of an id of `rowless` by its tag and binds it to what has the tag now.
+    fn name_rowless(&mut self, rowless: &crate::model::names::Rowless) {
+        use crate::model::device_ref::{CableRef, DeviceRef};
+        let waiting = |t: &String| t.strip_prefix('?').and_then(|id| id.parse::<u64>().ok());
+        let tables = self.devices.keys().chain(self.strips.keys()).chain(self.plugs.keys()).chain(self.plc_cards.keys());
+        let named = std::cell::RefCell::new(tables.filter_map(waiting).collect::<BTreeSet<u64>>());
+        self.each_ref_mut(
+            None,
+            |_, _, s| named.borrow_mut().extend(s.device.id()),
+            |_, _, _| {},
+            |_, _, r| named.borrow_mut().extend(r.id()),
+        );
+        for id in named.into_inner() {
+            let Some(tag) = rowless.devices.get(&id) else { continue };
+            if self.names.tag_of(id).is_none() && !self.names.contains_key(tag.as_str()) {
+                self.names.insert(tag.clone(), id);
+            }
+        }
+        self.each_ref_mut(
+            None,
+            |names, _, crate::model::SymbolInst { tag: text, device, .. }| {
+                if let Some(tag) = device.id().filter(|id| names.tag_of(*id).is_none()).and_then(|id| rowless.devices.get(&id)) {
+                    *text = tag.clone();
+                    *device = DeviceRef(names.get(tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+            |cables, text, r| {
+                if let Some(tag) = r.id().filter(|id| cables.tag_of(*id).is_none()).and_then(|id| rowless.cables.get(&id)) {
+                    *text = tag.clone();
+                    *r = CableRef(cables.id_of(tag));
+                }
+            },
+            |names, text, r| {
+                if let Some(tag) = r.id().filter(|id| names.tag_of(*id).is_none()).and_then(|id| rowless.devices.get(&id)) {
+                    *text = tag.clone();
+                    *r = DeviceRef(names.get(tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+        );
     }
 
     /// Makes the text of every bound holder the tag of its device or cable: after the row of a
@@ -776,12 +821,15 @@ impl Project {
         self.devices.ids_agree(id) && self.strips.ids_agree(id) && self.plugs.ids_agree(id) && self.plc_cards.ids_agree(id)
     }
 
-    /// Whether an id of a device or a cable of `last` is gone (deleted, or its tag took another id):
-    /// the store form of `last` may name it in a holder whose text stays, so no file of the holders
-    /// ([`REF_FIELDS`]) can be kept as `last` wrote it.
-    pub fn refs_moved_from(&self, last: &Project) -> bool {
-        let cables: std::collections::HashSet<u64> = self.cables.iter().map(|c| c.id).collect();
-        last.names.iter().any(|(_, id)| self.names.tag_of(*id).is_none()) || last.cables.iter().any(|c| !cables.contains(&c.id))
+    /// The tags of the devices and cables the store form of `last` names by another id than that of
+    /// this project (the device is gone, or the tag is that of another one now): what shows such a tag is
+    /// written again, also where its text stays.
+    pub fn refs_moved_from<'a>(&self, last: &'a Project) -> MovedRefs<'a> {
+        let cables = crate::model::structure_refs::cable_ids(&self.cables);
+        MovedRefs {
+            devices: last.names.iter().filter(|(tag, id)| self.names.get(tag.as_str()) != Some(*id)).map(|(tag, _)| tag.as_str()).collect(),
+            cables: crate::model::structure_refs::cable_ids(&last.cables).into_iter().filter(|(tag, id)| cables.get(tag) != Some(id)).map(|(tag, _)| tag).collect(),
+        }
     }
 
     /// The fields of a project whose holders name devices or cables ([`Project::bind_devices`]).
@@ -810,6 +858,41 @@ impl Project {
         let number = self.clients.join(name)?;
         self.use_client(number);
         Ok(number)
+    }
+}
+
+/// The tags whose id is another now ([`Project::refs_moved_from`]).
+#[derive(Debug, Default)]
+pub struct MovedRefs<'a> {
+    devices: std::collections::HashSet<&'a str>,
+    cables: std::collections::HashSet<&'a str>,
+}
+
+impl MovedRefs<'_> {
+    pub fn is_empty(&self) -> bool {
+        self.devices.is_empty() && self.cables.is_empty()
+    }
+
+    /// Whether a holder of the page `pg` shows one of the tags.
+    pub fn on(&self, pg: &crate::model::Page) -> bool {
+        use crate::model::options::Item;
+        if self.is_empty() {
+            return false;
+        }
+        let sym = |s: &crate::model::SymbolInst| self.devices.contains(s.tag.as_str());
+        let cab = |tag: &str| self.cables.contains(tag);
+        pg.symbols.iter().any(sym)
+            || pg.wires.iter().any(|w| cab(&w.cable))
+            || pg.conn_defs.iter().any(|c| cab(&c.cable))
+            || pg.cable_defs.iter().any(|c| cab(&c.cable))
+            || pg.switched_off.iter().any(|s| match &s.item {
+                Item::Symbol(s) => sym(s),
+                Item::Page(pg) => self.on(pg),
+                Item::Wire(w) => cab(&w.cable),
+                Item::ConnDef(c) => cab(&c.cable),
+                Item::CableDef(c) => cab(&c.cable),
+                _ => false,
+            })
     }
 }
 

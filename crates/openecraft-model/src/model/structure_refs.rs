@@ -43,17 +43,28 @@ pub struct Rows([HashMap<String, u64>; 6], Rc<Vec<ObjectName>>, Rc<Tags>);
 #[derive(Debug, Default, PartialEq)]
 struct Tags([HashMap<String, u64>; 2]);
 
+/// The ids the store form names cables by: none for a tag two cables have ([`crate::Project::cable`]), nor for
+/// an id two cables have, which reading could not tell apart.
+pub(crate) fn cable_ids(cables: &[crate::model::Cable]) -> HashMap<&str, u64> {
+    let mut held: HashMap<u64, usize> = HashMap::with_capacity(cables.len());
+    let mut ids: HashMap<&str, u64> = HashMap::with_capacity(cables.len());
+    for c in cables.iter().filter(|c| c.id != 0) {
+        *held.entry(c.id).or_default() += 1;
+        if !c.tag.is_empty() {
+            ids.entry(c.tag.as_str()).and_modify(|id| *id = 0).or_insert(c.id);
+        }
+    }
+    ids.retain(|_, id| held.get(&*id) == Some(&1));
+    ids
+}
+
 impl Rows {
     /// The rows of the project and its names (`crate::names`): what the store form writes.
     pub fn of_project(prj: &Project) -> Rows {
         let mut rows = Rows::of(&prj.structures);
         rows.1 = Rc::new(prj.names());
         let devices = prj.names.iter().map(|(tag, id)| (tag.clone(), *id)).collect();
-        let mut cables = HashMap::new();
-        for c in prj.cables.iter().filter(|c| c.id != 0 && !c.tag.is_empty()) {
-            // A tag of two cables names neither ([`crate::Project::cable`]).
-            cables.entry(c.tag.clone()).and_modify(|id: &mut u64| *id = 0).or_insert(c.id);
-        }
+        let cables = cable_ids(&prj.cables).into_iter().map(|(tag, id)| (tag.to_string(), id)).collect();
         rows.2 = Rc::new(Tags([devices, cables]));
         rows
     }
@@ -476,9 +487,9 @@ impl Project {
         let before = PENDING.with(|p| p.replace(waiting));
         self.resolve_structure_refs();
         PENDING.with(|p| p.set(before));
-        self.resolve_names();
+        let rowless = self.resolve_names();
         if ids {
-            self.resolve_device_keys();
+            self.resolve_device_keys(&rowless);
         }
     }
 

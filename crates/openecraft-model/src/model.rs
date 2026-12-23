@@ -4203,10 +4203,10 @@ impl Project {
     /// What a file names by id, replaced by the texts of the rows: structure identifiers and device names.
     fn resolve_references(&mut self) {
         self.resolve_structure_refs();
-        self.resolve_names();
+        let rowless = self.resolve_names();
         // Parts read on other threads report theirs to `resolve_parts` (`structure_refs::reading_part`).
         if device_ref::take_read_ids() {
-            self.resolve_device_keys();
+            self.resolve_device_keys(&rowless);
         }
     }
 

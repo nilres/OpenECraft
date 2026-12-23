@@ -44,7 +44,7 @@ pub struct Layout {
     #[serde(skip_serializing_if = "is_on")]
     pub auto_glands: bool,
     /// 3D macros of the project (groups of items to insert again).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "super::device_ref::by_text")]
     pub macros: Vec<PanelMacro>,
     /// Rules of the 3D routing.
     #[serde(skip_serializing_if = "super::routing3d::RoutingRules::is_default")]

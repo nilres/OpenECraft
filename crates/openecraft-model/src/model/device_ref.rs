@@ -270,7 +270,13 @@ struct IdForm<'a> {
 /// Writes a map whose keys are references as texts: keys by id are roadmap 2.2b PR 5d
 /// (`#[serde(serialize_with = "...::keyed_by_text")]`).
 pub fn keyed_by_text<T: serde::Serialize, S: serde::Serializer>(map: &T, s: S) -> Result<S::Ok, S::Error> {
-    super::structure_refs::nested(|| map.serialize(s))
+    by_text(map, s)
+}
+
+/// Writes a field of the project whose references are no holders of its devices (`Project::bind_devices` does not
+/// walk them: the 3D macros of the layout) as texts: reading would not find the tags of their ids.
+pub fn by_text<T: serde::Serialize, S: serde::Serializer>(value: &T, s: S) -> Result<S::Ok, S::Error> {
+    super::structure_refs::nested(|| value.serialize(s))
 }
 
 impl<'de, R: Reference> serde::Deserialize<'de> for RefText<R> {

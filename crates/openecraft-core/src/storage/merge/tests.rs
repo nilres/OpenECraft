@@ -1454,3 +1454,48 @@ fn constraints_of_both_sides_are_kept() {
     values.sort_by(f32::total_cmp);
     assert_eq!(values, [1.0, 2.0, 3.0]);
 }
+
+/// A symbol of the device `tag` on page `page` of `prj`; its id.
+fn place(prj: &mut Project, page: usize, tag: &str) -> u64 {
+    let id = prj.new_id();
+    let symbol = crate::model::SymbolInst { id, tag: tag.into(), device: Default::default(), ..prj.pages[1].symbols[0].clone() };
+    prj.pages[page].symbols.push(symbol);
+    prj.sync_device_ids();
+    id
+}
+
+fn tag_of(prj: &Project, symbol: u64) -> &str {
+    &prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == symbol).unwrap().tag
+}
+
+#[test]
+fn a_tag_given_on_two_branches_is_one_device_and_every_symbol_shows_it() {
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    theirs.id_floor.0 = ours.peek_id().1 + 1000;
+    let (a, b) = (place(&mut ours, 0, "-K990"), place(&mut theirs, 1, "-K990"));
+    assert_ne!(ours.names["-K990"], theirs.names["-K990"]);
+    let (files, conflicts) = merge_files(&split(&base).unwrap(), &split(&ours).unwrap(), &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join(&files).unwrap().0;
+    assert_eq!((tag_of(&merged, a), tag_of(&merged, b)), ("-K990", "-K990"));
+    assert_eq!(merged.names["-K990"], ours.names["-K990"].min(theirs.names["-K990"]));
+    // The page that names the other id is written again before its row goes.
+    assert!(crate::storage::pages_stale(Some(&files[INDEX]), files.get("data/structures.json").map(Vec::as_slice), &merged));
+}
+
+#[test]
+fn a_device_removed_on_one_branch_and_placed_again_on_the_other_keeps_its_tag() {
+    let mut base = demo_project();
+    let first = place(&mut base, 0, "-K990");
+    for swapped in [false, true] {
+        let (mut removes, mut places) = (base.clone(), base.clone());
+        removes.pages[0].symbols.retain(|s| s.id != first);
+        removes.sync_device_ids();
+        assert!(!removes.names.contains_key("-K990"));
+        let added = place(&mut places, 1, "-K990");
+        let (merged, conflicts) = if swapped { merge_projects(&base, &places, &removes) } else { merge_projects(&base, &removes, &places) };
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert_eq!((tag_of(&merged, added), merged.names.get("-K990")), ("-K990", base.names.get("-K990")));
+    }
+}

@@ -138,3 +138,59 @@ fn a_page_read_alone_writes_its_ids_again() {
     let again = structure_refs::store_form(&structure_refs::rows_of_file(&pg), || structure_refs::pages_scope(|| serde_json::to_value(&pg).unwrap()));
     assert_eq!(again["symbols"][0]["tag"], serde_json::json!({ "id": 77 }));
 }
+
+/// Merged files with two rows of one name (plan 2.2, decision 10): the lower id stays, and what the files name by
+/// the other one is that device too.
+#[test]
+fn a_holder_named_by_the_id_of_a_joined_row_shows_the_tag() {
+    let mut v: serde_json::Value = serde_json::from_str(&held().to_json()).unwrap();
+    v["names"].as_array_mut().unwrap().push(serde_json::json!({ "id": 99, "name": "-K1" }));
+    v["pages"][0]["symbols"][0]["tag"] = serde_json::json!({ "id": 99 });
+    v["wiring_marks"][0]["from"] = serde_json::json!({ "id": 99, "pin": "1" });
+    v["layout"]["enclosures"][0]["device_tag"] = serde_json::json!({ "id": 99 });
+    let back = Project::read_json(&v.to_string()).unwrap();
+    assert_eq!((back.names.get("-K1"), back.names.tag_of(99)), (Some(&77), None));
+    let symbol = &back.pages[0].symbols[0];
+    assert_eq!((symbol.tag.as_str(), symbol.device.id()), ("-K1", Some(77)));
+    assert_eq!((back.wiring_marks[0].from.as_str(), back.wiring_marks[0].from.id()), ("-K1:1", Some(77)));
+    assert_eq!(back.layout.enclosures[0].device_tag, "-K1");
+}
+
+/// A row a merge kept for the files that name it: the device is there again with its id, the cable is a name
+/// without a cable; one nothing names is no device.
+#[test]
+fn a_holder_of_a_removed_row_shows_the_tag() {
+    let mut v: serde_json::Value = serde_json::from_str(&held().to_json()).unwrap();
+    v["names"].as_array_mut().unwrap().iter_mut().filter(|n| n["id"] == 77 || n["id"] == 90).for_each(|n| n["removed"] = true.into());
+    v["names"].as_array_mut().unwrap().push(serde_json::json!({ "id": 98, "name": "-K98", "removed": true }));
+    v["cables"] = serde_json::json!([]);
+    let back = Project::read_json(&v.to_string()).unwrap();
+    assert_eq!((back.pages[0].symbols[0].tag.as_str(), back.names.get("-K1")), ("-K1", Some(&77)));
+    assert_eq!(back.wiring_marks[0].from.as_str(), "-K1:1");
+    let wire = &back.pages[0].wires[0];
+    assert_eq!((wire.cable.as_str(), wire.cable_ref.id()), ("-W1", None));
+    assert!(!back.names.contains_key("-K98"));
+    assert!(!back.to_json().contains("\"removed\": true"), "the next save has no such row");
+}
+
+/// Reading refuses an id two cables have, so the store form does not name them by it.
+#[test]
+fn cables_that_share_an_id_are_named_by_their_tags() {
+    let mut prj = held();
+    prj.cables.push(crate::model::Cable { id: 90, tag: "-W2".into(), ..Default::default() });
+    let mut other = prj.pages[0].wires[0].clone();
+    (other.id, other.cable) = (11, "-W2".into());
+    prj.pages[0].wires.push(other);
+    let back = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(back.pages[0].wires.iter().map(|w| w.cable.as_str()).collect::<Vec<_>>(), ["-W1", "-W2"]);
+}
+
+/// The items of a 3D macro are no holders of the devices of the project: an imported one keeps its text.
+#[test]
+fn the_items_of_a_macro_keep_their_texts() {
+    use crate::model::panel::{PanelItem, PanelMacro};
+    let mut prj = held();
+    prj.layout.macros.push(PanelMacro { name: "m".into(), items: vec![PanelItem { id: 12, tag: "-K1".into(), ..Default::default() }], ..Default::default() });
+    let back = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(back.layout.macros[0].items[0].tag, "-K1");
+}

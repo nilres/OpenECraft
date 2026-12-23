@@ -232,8 +232,8 @@ fn check(base: &Project, main: &Project, head: &Project, merged: &Project) -> Re
             return Err(tr_fmt!("The project and the branch each have a device {} of their own: rename one of them, then merge", tag));
         }
     }
-    // The files name a device by its tag: what one side added to a device under the name the other side changed would be
-    // a second device.
+    // Pages name a device by its id and follow the new name; its data and the keys of its routes are filed by its tag:
+    // what one side added there under the name the other side changed would be a second device.
     let used = merged.device_tags();
     for (tag, id) in base.names.iter() {
         for (renamed, other) in [(head, main), (main, head)] {

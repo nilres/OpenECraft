@@ -203,10 +203,15 @@ impl Changeset {
     /// split to find the files that go, so the cost follows what changed, not the project. The
     /// whole project is compared when `set` does not name the pages ([`touched_pages`]).
     pub fn touched_in(old: &Project, new: &Project, set: &ChangeSet, present: storage::Present) -> Result<Changeset, String> {
-        // A page the operations did not touch may name a device or cable by an id that is gone (`Project::refs_moved_from`).
-        let Some(pages) = touched_pages(old, new, set).filter(|_| !new.refs_moved_from(old)) else { return Changeset::between_in(Some(old), new, false, present) };
+        let Some(mut pages) = touched_pages(old, new, set) else { return Changeset::between_in(Some(old), new, false, present) };
+        // A page the operations did not touch may show a tag whose id is another now.
+        let moved = new.complete().refs_moved_from(old);
+        pages.extend(new.pages.iter().filter(|pg| moved.on(pg)).map(|pg| pg.id));
         let (changed, kept) = storage::split_touched_in(new, old, &pages, present)?;
-        let fields = storage::other_fields(new, old);
+        let mut fields = storage::other_fields(new, old);
+        if !moved.is_empty() {
+            fields.extend(crate::model::Project::REF_FIELDS.into_iter().filter(|field| *field != "pages"));
+        }
         let before = storage::split_scope(old, &pages, &fields, present)?;
         Ok(Changeset::assemble(Some(old), new, changed, &kept, before, present))
     }

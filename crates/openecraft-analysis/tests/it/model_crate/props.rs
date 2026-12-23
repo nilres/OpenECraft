@@ -183,7 +183,7 @@ fn a_text_changed_at_a_symbol_is_kept_on_a_save_until_its_scheme_is_removed() {
     let mut off = Project::default();
     off.model_options.hold(vec![Parked { page: page.id, index: 0, item: Item::Symbol(Box::new(page.symbols[0].clone())), order: Vec::new() }]);
     let kept = |prj: &Project| prj.switched_off().any(|item| item.symbols().iter().any(|s| s.props[0].local));
-    assert!(kept(&off) && kept(&read(&off)));
+    assert!(kept(&off) && kept(&Project::read_json(&off.to_json()).unwrap()));
     let mut revision = Project::default();
     revision.revisions.push(openecraft_core::revision::Revision { pages: openecraft_core::revision::Snapshot(std::sync::Arc::new(vec![page])), ..Default::default() });
     assert!(read(&revision).revisions[0].pages.0[0].symbols[0].props[0].local);
