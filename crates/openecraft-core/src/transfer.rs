@@ -582,6 +582,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         // A report block of the source is no block of the target.
         if let Some(r) = &mut page.report {
             r.block.clear();
+            r.held = false;
         }
         copied.pages.push(page.id);
         copied.objects.extend(crate::options::item_ids(&page));
