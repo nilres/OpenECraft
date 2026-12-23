@@ -112,7 +112,7 @@ fn a_wire_on_a_path_in_a_duct_fills_the_duct() {
         e.paths.push(path(&e, 9, &corners, 50.0));
         for full in [1.0, 10.0] {
             let r = Network::new(&e).route(WireEnd::at(p(20.0, 560.0)), WireEnd::at(p(100.0, 80.0)), Some(WIRE), &|duct, _, _| if duct == 2 { full } else { 1.0 });
-            let runs: Vec<_> = r.runs.iter().map(|r| (r.duct, r.from.round(), r.to.round())).collect();
+            let runs: Vec<_> = r.runs.iter().map(|d| (d.duct, d.from.round(), d.to.round())).collect();
             assert_eq!(runs, [(2, 20.0, 500.0), (1, 100.0, 500.0)], "{corners:?}, {full}");
         }
         corners.reverse();
