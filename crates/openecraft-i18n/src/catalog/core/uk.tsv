@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Повна назва сторінки (=A1+CAB1
 Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
+Function definition {} does not fit the symbol {}: it is for another kind of function	Визначення функції {} не підходить до символу {}: воно для іншого виду функції
 Function definition {} has the item number {} of the built-in definition {}	Визначення функції {} має номер елемента {} постачуваного визначення {}
+Function definition {} has {} connection points, the symbol {} only {}	Визначення функції {} має {} точок підключення, символ {} — лише {}
 Function definitions {} and {} have the same item number {}	Визначення функцій {} і {} мають однаковий номер елемента {}
 Function of the page	Функція сторінки
 Function text shown	Показаний текст функції
@@ -1645,6 +1647,7 @@ Power factor	Коефіцієнт потужності
 Power factor cos phi	Коефіцієнт потужності cos phi
 Power factor meter	Вимірювач коефіцієнта потужності
 Power loss (W)	Втрати потужності (W)
+Power loss of the parts	Втрати потужності деталей
 Power module	Модуль живлення
 Power per area (W/m²)	Потужність на площу (W/m²)
 Power supplies, transformers	Блоки живлення, трансформатори
@@ -1873,6 +1876,8 @@ Routing list (3D)	Перелік прокладання (3D)
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}
+Rule check {}	Перевірка правила {}
+Rule checks	Перевірки правил
 Rule set verification	Перевірка за наборами правил
 Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: {}	Правило {}: {}
@@ -1895,6 +1900,7 @@ Safety integrity level (SIL)	Рівень повноти безпеки (SIL)
 Safety relay	Реле безпеки
 Safety relays need their performance level (ISO 13849-1, 6.3)	Реле безпеки потребують свого рівня ефективності PL (ISO 13849-1, 6.3)
 Safety relevant	Важливо для безпеки
+Safety row {}	Рядок безпеки {}
 Safety-related parts of control systems: reliability data of the safety devices	Пов’язані з безпекою частини систем керування: дані надійності пристроїв безпеки
 Sales area	Торговий зал
 Salinity meter	Солемір
@@ -2691,7 +2697,9 @@ yellow	жовтий
 {} (routed)	{} (прокладено)
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не підключено до системи вирівнювання потенціалів
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
 {} busbar systems have no short-circuit withstand data	{} систем збірних шин не мають даних про стійкість до короткого замикання
 {} cannot be changed	{} не можна змінити
@@ -2733,6 +2741,7 @@ yellow	жовтий
 {} is a built-in property	{} – вбудована властивість
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
+{} is a cable or a harness and cannot be merged with a device	{} — кабель або джгут, його не можна об'єднати з пристроєм
 {} is a colour code of IEC 60757	{} — код кольору за IEC 60757
 {} is a further placement of a function with another device tag	{} — додаткове розміщення функції з іншим позначенням пристрою
 {} is a further placement of a placement, not of a function	{} — додаткове розміщення розміщення, а не функції

@@ -279,6 +279,7 @@ Ask again before this change	Spørg igen før denne ændring
 Ask or tell the assistant… # names a page or device, / a prompt	Spørg assistenten eller giv den en opgave… # angiver en side eller enhed, / en prompt
 Ask the AI assistant	Spørg AI-assistenten
 Ask the AI assistant about the selection	Spørg AI-assistenten om markeringen
+Asks before the two devices are joined	Spørger, før de to enheder lægges sammen
 Aspects of the pages	Sidernes aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, betegnelser og arbejdsområder som fil til andre projekter
 Assembly {}	Samling {}
@@ -798,6 +799,7 @@ Device numbering…	Nummerering af enheder…
 Device properties	Enhedsegenskaber
 Device selection	Valg af enhed
 Device tags, separated by commas	Enhedsmærkninger, adskilt af kommaer
+Device {} exists: {} joins it with its functions, parts and places.	Enheden {} findes: {} lægges sammen med den med funktioner, varer og pladser.
 Device, terminal, wire and cable markers for marking software	Enheds-, klem-, lednings- og kabelmærkater til mærkningssoftware
 Devices ({})	Enheder ({})
 Devices are not copied: a device is placed once.	Enheder kopieres ikke: En enhed placeres én gang.
@@ -1594,6 +1596,7 @@ Measured	Målt
 Measures against common cause failure (at least 65 points)	Foranstaltninger mod fejl af fælles årsag (mindst 65 point)
 Median illuminance outside	Median af belysningsstyrken udenfor
 Merge a symbol library file	Flet en symbolbiblioteksfil
+Merge devices	Sammenlæg enheder
 Merged with the parts already known: {}	Flettet med allerede kendte artikler: {}
 Messages ({})	Meddelelser ({})
 Messages of this session	Meddelelser fra denne session
@@ -2972,6 +2975,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Rummenes dagslys over grundens vejrår: den andel af brugstimerne, hvor det alene når den krævede belysningsstyrke, de for mørke og for lyse timer, soltimerne og hver time af året for det valgte rum
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagene fra venstre mod højre, hver dags timer nedefra og op, i farverne for middelbelysningsstyrken over arbejdsplanet; linjerne markerer brugstimerne
 The definition was changed meanwhile: Save replaces that version	Definitionen er ændret i mellemtiden: Gem erstatter den version
+The description and the values of the existing device stay; only missing ones are filled in.	Beskrivelsen og værdierne for den eksisterende enhed bevares; kun manglende udfyldes.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Enheden eller samledåsen i gruppen, som den næste enheds kabel kommer fra: gruppen forgrener sig der
 The devices do not fit onto the rail	Enhederne passer ikke på skinnen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens enheder med tilstand, spænding og strøm samt projektets scenarier
