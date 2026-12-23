@@ -26,6 +26,8 @@ fn socket() -> UserSymbol {
 /// A socket outlet with wires to a second one at L, N and PE.
 fn project() -> Project {
     let mut prj = Project::default();
+    // Not the id of a symbol: a model option takes both by their ids.
+    prj.pages[0].id = 100;
     prj.symbols.push(socket());
     for (id, y) in [(1, 180.0), (2, 100.0)] {
         prj.pages[0].symbols.push(SymbolInst { id, sym: "user:socket".into(), tag: format!("-X{id}"), pos: p(60.0, y), pins: vec!["L".into(), "N".into(), "PE".into()], ..Default::default() });

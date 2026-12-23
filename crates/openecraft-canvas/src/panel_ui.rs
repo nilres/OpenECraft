@@ -163,6 +163,21 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
     }
 }
 
+/// Devices that are moved on their own snap onto rails.
+fn snap_moved(e: &mut Enclosure, moved: Vec<u64>) {
+    if e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id)) {
+        return;
+    }
+    let single = moved.len() == 1;
+    for id in moved {
+        if let Some(idx) = e.items.iter().position(|i| i.id == id) {
+            let mut it = e.items[idx].clone();
+            if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
+            e.items[idx] = it;
+        }
+    }
+}
+
 fn selected_profile<'a>(e: &'a Enclosure, selection: &BTreeSet<u64>, face: Face) -> Option<&'a PanelItem> {
     let mut profiles = selection.iter().filter_map(|id| {
         e.item(*id).filter(|i| i.face == face && matches!(i.kind, ItemKind::Rail | ItemKind::Duct))
@@ -5144,19 +5159,8 @@ impl PanelUi {
                             it.y = y0 + dy;
                         }
                     }
-                    // Devices that are moved on their own snap onto rails.
                     let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                    let moving_rails = e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id));
-                    if !moving_rails {
-                        let single = moved.len() == 1;
-                        for id in moved {
-                            if let Some(idx) = e.items.iter().position(|i| i.id == id) {
-                                let mut it = e.items[idx].clone();
-                                if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
-                                e.items[idx] = it;
-                            }
-                        }
-                    }
+                    snap_moved(e, moved);
                     self.status = format!("ΔX {dx:.0}  ΔY {dy:.0} mm");
                 }
             }
