@@ -485,7 +485,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   is answered after it. When the server ends it writes the files, and an editor that
   follows it takes over the folder; when it is killed, the editor or the next program
   replays its journal, so nothing is lost. A one-shot run of the command line never hosts:
-  it writes the files before it ends. An `open_project` or a `save_project` elsewhere that fails keeps the folder hosted. The tools that read or write the files of the folder it
+  it writes the files before it ends. An `open_project` or a `save_project` elsewhere that fails keeps the folder hosted. A `save_project` onto a project folder another program has open is refused. The tools that read or write the files of the folder it
   hosts (`show_file`, `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
   `reorganize_project`, `file_schemas`, `project_history`, `library_history`) write them first. Files another program changed meanwhile (a hand
   edit, a checkout of git) are kept: the server reads the project again with them, makes its

@@ -15,8 +15,8 @@
 //! would only make the next program wait for it ([`Session::hosts`]).
 
 use super::{join_host, step_txn, with_origin, Session};
-use openecraft_core::engine::journal::Line;
-use openecraft_core::engine::{self, replay as replay_line, ClientId, Op, Txn};
+use openecraft_core::engine::journal::{Line, LineOp};
+use openecraft_core::engine::{self, replay as replay_line, ClientId, Op, Txn, TypedOp};
 use openecraft_core::fsys::{self, Native};
 use openecraft_core::model::Project;
 use openecraft_core::store::journal::{self, Journal};
@@ -41,6 +41,14 @@ const LAST_ANSWERS: Duration = Duration::from_secs(10);
 fn folder_of(manifest: &Path) -> Option<PathBuf> {
     let dir = manifest.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
     Some(crate::mcp::resolve(dir))
+}
+
+/// The changes `ops` as a line to replay with all their values: a line of the journal holds
+/// the pages, device rows or parts an op sets whole by their names only.
+fn line_of(ops: Vec<TypedOp>) -> Line {
+    let mut line = Line::at(0, 0, "", &Txn::new(ClientId(0), engine::Origin::Mcp, "foreign_files", 0, Vec::new()), 0);
+    line.ops = ops.into_iter().map(LineOp::Typed).collect();
+    line
 }
 
 /// The folder this run hosts: its journal and the listener for the other programs.
@@ -283,14 +291,14 @@ impl Session {
         let path = self.path.clone().ok_or_else(super::no_project)?;
         let loaded = ProjectFolderStore::open(&path)?.load()?;
         let mine = before.zip(self.project.as_ref()).map(|(before, now)| engine::diff(before, now)).unwrap_or_default();
-        let mine = Txn::new(ClientId(0), self.origin, "foreign_files", 0, mine.into_iter().map(Op::Typed).collect());
         // The folder stays hosted: the project is replaced under it.
-        let (hosting, replayed) = (self.hosting.take(), self.replayed.take());
+        let (hosting, replayed, raise) = (self.hosting.take(), self.replayed.take(), self.raise);
         // The lines in the journal are the history of the steps so far.
         self.historied = self.last_step();
         self.replace_tracked(loaded.project, Some(path), None);
         self.changed = loaded.changed;
-        (self.hosting, self.replayed) = (hosting, replayed);
+        // The consent to the newest file format is for the folder, not for this reading of it.
+        (self.hosting, self.replayed, self.raise) = (hosting, replayed, raise);
         let last = self.last_step();
         if let Some(h) = &mut self.hosting {
             // The project read is no step of the journal: the files hold it.
@@ -301,7 +309,7 @@ impl Session {
         let mut report = replay_line::Report::default();
         if let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) {
             let mut next = prj.clone();
-            replay_line::replay(&mut next, &Line::at(0, 0, "", &mine, 0), &mut report);
+            replay_line::replay(&mut next, &line_of(mine), &mut report);
             if report.changed() && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files")) {
                 *prj = next;
             }
@@ -432,6 +440,22 @@ impl Session {
     pub(crate) fn hosts_path(&self, path: &Path) -> bool {
         let Some(h) = &self.hosting else { return false };
         crate::mcp::resolve(path).starts_with(&h.dir) || super::same_file(&h.dir, path)
+    }
+
+    /// Whether `path` is the manifest of another project folder than the open one that a
+    /// program has open now: its files are written by that program alone.
+    pub(super) fn hosted_by_another(&self, path: &Path) -> bool {
+        if !layout::is_manifest(path) || !path.is_file() || self.path.as_deref().is_some_and(|own| super::same_file(own, path)) {
+            return false;
+        }
+        folder_of(path).is_some_and(|dir| local::is_hosted(&Native, &dir))
+    }
+
+    /// The next lines of the journal name the author the revision lines name now ([`Session::follow_author`]).
+    pub(super) fn follow_journal_author(&mut self) {
+        if let Some(h) = &mut self.hosting {
+            h.journal.set_author(&self.writer.author);
+        }
     }
 
     /// [`Session::fold_hosted`] for a tool that works on the files of `path`: an error when the

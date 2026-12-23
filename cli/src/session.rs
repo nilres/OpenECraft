@@ -587,6 +587,10 @@ impl Session {
     }
 
     fn save_as(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
+        // Files written beside the program that has the other folder open would be another program's to it.
+        if let Some(other) = path.filter(|p| self.hosted_by_another(Path::new(p))) {
+            return Err(tr_fmt!("{} is open in another program: close it there or choose another place", other));
+        }
         self.forget_parts_index();
         if self.host.is_some() {
             let own = self.path.clone().ok_or_else(no_project)?;
@@ -1095,6 +1099,7 @@ impl Session {
     /// `--author` names one: after a write of a settings file.
     pub fn follow_author(&mut self) {
         self.writer.author = self.author_name();
+        self.follow_journal_author();
     }
 
     /// The history of the library items of the open project folder, read now; none for a

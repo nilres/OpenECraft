@@ -969,7 +969,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   open; a run of the command line whose host was killed replays those lines too before
   it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
   exclusive create, heartbeat, the fences `.save/<n>/`), not used yet.
-  Limits: only the editor hosts (a long-lived MCP server or command line run joins, never hosts); the guests on
+  An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`).
+  Limits: a one-shot command line run joins and never hosts; the guests on
   a network share, the hook installed for the user (3.29) and the browser's tabs come later.
 
 ## Speed of the storage layer

@@ -15,3 +15,4 @@
   or a `save_project` elsewhere that fails no longer lets go of the folder.
   A change that needs the newest file format waits in the journal until `save_project`
   with `upgrade` writes it, which keeps the original beside the folder.
+  `save_project` onto a project folder another program has open is refused.
