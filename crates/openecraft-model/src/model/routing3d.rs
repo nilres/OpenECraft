@@ -57,6 +57,8 @@ pub enum Class {
 pub struct RoutingRules {
     /// Edge length of the routing grid, mm.
     pub grid: f32,
+    /// Distance of the lines the control points of all routes snap to, mm; 0: none.
+    pub point_grid: f32,
     /// Distance routes keep from devices, rails and busbars, mm.
     pub clearance: f32,
     /// A way through free air costs this many times the way in a duct or path.
@@ -70,6 +72,14 @@ pub struct RoutingRules {
     /// Opt in to retaining impossible ahead searches when channel fill changes.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub reuse_failed_searches: bool,
+    /// The cable ducts are filled from their floor up; otherwise the wires lie in them as
+    /// high as they come through the walls.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub fill_from_floor: bool,
+    /// Wires to the door run straight out of their connection points there and in a loop
+    /// round the hinge as long as the way round it; otherwise the loop is taken as 150 mm.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hinge_loop: bool,
     /// Smallest bend radius as a multiple of the outer diameter: wires, cables, tubes.
     pub bend_wire: f32,
     pub bend_cable: f32,
@@ -225,15 +235,92 @@ pub struct FrozenLeg {
     pub points: Vec<V3>,
 }
 
-/// The control points a cable or tube is led through (added on its route and moved in
-/// the panel layout): it is routed from its start through them, in order, to its end,
-/// keeping its bend radius and clear of everything.
+/// How a wire, cable or tube is laid by hand; one without it is laid by the automatic
+/// routing. Either it is led through control points (added on its route or placed one
+/// after the other in the panel layout), in order from its start to its end, or it
+/// follows another route side by side. It keeps its bend radius and clear of everything.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RouteControl {
     /// Key of the route (`crate::routing3d::RoutedItem::key`), bound to its devices or cable by id in memory.
     pub key: super::device_ref::RouteText,
     pub points: Vec<ControlPoint>,
+    /// The stretch from the last control point to the end runs straight, at any angle.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub slant_end: bool,
+    /// Key of the route this one runs beside: all its way, or from and to where its own
+    /// `points` say ([`ControlPoint::joint`]); those before and after lead it there. Without
+    /// such a point its own ones lead it only where that route is gone and had no control
+    /// points it could take over.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub follow: Option<super::device_ref::RouteText>,
+    /// Its layer in the cable ducts: it lies under the routes of higher layers and over those
+    /// of lower ones. 0: that of all routes nothing is set for.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub layer: i32,
+    /// Cables: where the sheath ends at the first and at the second end. From there on the
+    /// cores run one by one, each a route of its own; without it they part at the device.
+    #[serde(skip_serializing_if = "unstripped")]
+    pub strip: [Option<ControlPoint>; 2],
+}
+
+fn unstripped(strip: &[Option<ControlPoint>; 2]) -> bool {
+    *strip == [None; 2]
+}
+
+/// A rule of the ordered list of routing rules (`Layout::route_rules`, roadmap 2.27): the
+/// cable ducts and routing paths what it applies to takes, in order, or avoids. The order of
+/// the list is the priority. A step that cannot be followed is skipped and reported
+/// (`crate::panel::route_rules`); it stays here until it is removed.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouteRule {
+    pub id: u64,
+    pub applies_to: RuleTarget,
+    pub steps: Vec<RouteStep>,
+}
+
+/// What a routing rule applies to.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum RuleTarget {
+    /// One wire by its two ends (`-K1:2|-X1:1`, `crate::routing3d::wire_key`), either way round.
+    Wire(super::device_ref::RouteText),
+}
+
+impl Default for RuleTarget {
+    fn default() -> Self {
+        RuleTarget::Wire(Default::default())
+    }
+}
+
+impl RouteRule {
+    /// The key of the wire it applies to, bound to its devices by id in memory.
+    pub fn wire(&self) -> &super::device_ref::RouteText {
+        let RuleTarget::Wire(key) = &self.applies_to;
+        key
+    }
+
+    pub fn wire_mut(&mut self) -> &mut super::device_ref::RouteText {
+        let RuleTarget::Wire(key) = &mut self.applies_to;
+        key
+    }
+}
+
+/// A step of a routing rule.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouteStep {
+    pub take: Take,
+    /// Id of the cable duct or routing path; it may outlive it.
+    pub object: u64,
+}
+
+/// What a step does with its duct or path.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Take {
+    #[default]
+    Through,
+    Avoid,
 }
 
 /// A control point of a route (see [`RouteControl`]).
@@ -242,7 +329,55 @@ pub struct RouteControl {
 pub struct ControlPoint {
     /// Id of the enclosure (cabinet or room) the point is relative to.
     pub enclosure: u64,
+    /// Free in space: enclosure coordinates. On a surface (`on`): where it lies on it and
+    /// how far it is lifted off it (0: the route lies on the surface, over a device in
+    /// front of it).
     pub at: V3,
+    /// The surface it lies on; none: free in space.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on: Option<Surface>,
+    /// The stretch that leads to it runs straight, at any angle, not in right angles.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub slant: bool,
+    /// The route goes over to the one it follows, or leaves it, where that one comes nearest
+    /// to this point ([`RouteControl::follow`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub joint: Option<Joint>,
+}
+
+/// An end of the stretch a route follows another one on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Joint {
+    /// It follows it from here on.
+    From,
+    /// It follows it up to here.
+    To,
+}
+
+impl Joint {
+    fn turned(self) -> Joint {
+        match self {
+            Joint::From => Joint::To,
+            Joint::To => Joint::From,
+        }
+    }
+}
+
+impl ControlPoint {
+    /// It lies on the door and turns with it.
+    pub fn on_door(&self) -> bool {
+        self.on == Some(Surface::Face(super::panel::Face::Door))
+    }
+}
+
+/// What a control point lies on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Surface {
+    /// A face of the enclosure: face x and y.
+    Face(super::panel::Face),
+    /// Side wall 0 or 1 of a cable duct (by item id), through whose slots the route passes
+    /// there: along the duct from its start and the height above its base.
+    Duct(u64, u8),
 }
 
 /// What is routed.
@@ -258,12 +393,15 @@ impl Default for RoutingRules {
     fn default() -> Self {
         RoutingRules {
             grid: 25.0,
+            point_grid: 2.0,
             clearance: 5.0,
             free_factor: 2.0,
             segregation: 100.0,
             segregation_factor: 4.0,
             wires_3d: false,
             reuse_failed_searches: false,
+            fill_from_floor: false,
+            hinge_loop: false,
             bend_wire: 4.0,
             bend_cable: 4.0,
             bend_tube: 5.0,
@@ -522,3 +660,43 @@ impl Laying {
         }
     }
 }
+
+impl RouteControl {
+    /// It leads the route: through control points of its own or beside another one.
+    pub fn leads(&self) -> bool {
+        !self.points.is_empty() || self.follow.is_some()
+    }
+
+    /// Nothing is set for the route.
+    pub fn is_idle(&self) -> bool {
+        !self.leads() && self.layer == 0 && unstripped(&self.strip)
+    }
+
+    /// It follows another route from or to a point of its own, not all its way.
+    pub fn joined(&self) -> bool {
+        self.follow.is_some() && self.points.iter().any(|p| p.joint.is_some())
+    }
+
+    /// The number of the control point where it goes over to the route it follows, or where
+    /// it leaves it.
+    pub fn joint(&self, joint: Joint) -> Option<usize> {
+        self.points.iter().position(|p| p.joint == Some(joint))
+    }
+
+    /// Turned round: the last control point first, each stretch as it ran.
+    pub fn turn(&mut self) {
+        let mut slants: Vec<bool> = self.points.iter().map(|p| p.slant).collect();
+        slants.push(self.slant_end);
+        slants.reverse();
+        self.points.reverse();
+        for (p, s) in self.points.iter_mut().zip(&slants) {
+            p.slant = *s;
+            p.joint = p.joint.map(Joint::turned);
+        }
+        self.slant_end = slants[slants.len() - 1];
+        self.strip.swap(0, 1);
+    }
+}
+
+#[cfg(test)]
+mod tests;

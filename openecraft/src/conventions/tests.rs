@@ -521,7 +521,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("unplaced", &["model", "parts", "plc", "plc_hw", "symbols"]),
     ("mounting", &["model"]),
     ("wirenum", &["frame", "model", "netlist"]),
-    ("changes", &["engine", "model"]),
+    ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
     ("translation", &["model"]),
     ("options", &["model"]),
@@ -548,7 +548,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("climate", &["issue", "model", "panel", "parts", "properties", "sizing", "strips", "table"]),
     ("manufacturing", &["geom", "model", "panel", "parts", "production"]),
     ("routing", &["cabledef", "conndef", "device_boxes", "frame", "geom", "model", "netlist", "ops", "settings", "symbols", "symlib"]),
-    ("routing3d", &["fluid", "geom", "harness", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),
+    ("routing3d", &["fluid", "geom", "harness", "issue", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),
     ("field", &["geom", "issue", "model", "netlist", "panel", "parts", "production", "render", "routing3d", "structure", "svg", "symbols"]),
     // strips, plugs, tables: the potential shown, passed on through poles (`potentials::potential_at`)
     ("strips", &["frame", "model", "netlist", "parts", "potentials", "symbols", "text"]),
@@ -594,7 +594,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sizing", "strips", "symbols", "wirenum", "xlsx"]),
     ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
-    ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "storage"]),
+    ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "storage", "structure"]),
     ("compare", &["model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
@@ -616,7 +616,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("checks", &["issue", "model", "options"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "field", "index", "model", "netlist", "parts", "production", "routing3d", "table"]),
+    ("report_queries", &["analysis", "ext", "field", "index", "model", "netlist", "panel", "parts", "production", "routing3d", "table"]),
     ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "settings", "structure", "structure_boxes", "symbols", "symlib", "text", "text_height", "wirenum"]),
@@ -1928,7 +1928,7 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 49] = [
+    const READERS: [(&str, &str); 50] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
         ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
         ("crates/openecraft-api/src/builtin/tables.rs", "the command find, when it is asked for"),
@@ -1961,6 +1961,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/model/options.rs", "the lists themselves"),
         ("crates/openecraft-model/src/model/page_graphics.rs", "the drawings of all pages"),
         ("crates/openecraft-model/src/model/potentials.rs", "connection classes follow a rename"),
+        ("crates/openecraft-model/src/model/region.rs", "the identifiers of all structure boxes"),
         ("crates/openecraft-model/src/model/structure_levels.rs", "the levels of all identifiers"),
         ("crates/openecraft-model/src/model/structure_refs.rs", "the rows of all identifiers"),
         ("crates/openecraft-model/src/options.rs", "the filter"),
@@ -1992,7 +1993,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 30] = [
+    const NAMES: [&str; 33] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -2023,6 +2024,9 @@ fn reads_switched_off(code: &str) -> bool {
         "whole_pages_mut",
         "whole_project",
         "lost_content",
+        "lost_structures",
+        "held_structures",
+        "held_structures_mut",
     ];
     let word = |c: char| c.is_alphanumeric() || c == '_';
     NAMES.iter().any(|name| code.match_indices(name).any(|(i, _)| (name.starts_with('.') || !code[..i].ends_with(word)) && !code[i + name.len()..].starts_with(word)))

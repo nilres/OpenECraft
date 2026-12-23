@@ -264,6 +264,18 @@ fn a_constraint_may_outlive_its_item_but_names_it_by_a_number() {
 }
 
 #[test]
+fn a_routing_rule_may_outlive_its_duct_but_names_it_by_a_number() {
+    let mut files = demo();
+    let mut layout = read(&files, LAYOUT_FILE);
+    layout["route_rules"] = json!([{ "id": 9103, "applies_to": { "Wire": "-K1:2|-X1:1" }, "steps": [{ "take": "Through", "object": 9104 }] }]);
+    write(&mut files, LAYOUT_FILE, &layout);
+    assert_eq!(of(&run(&files), Problem::MissingObject), Vec::<String>::new());
+    layout["route_rules"][0]["steps"][0]["object"] = json!("9104");
+    write(&mut files, LAYOUT_FILE, &layout);
+    assert_eq!(of(&run(&files), Problem::MalformedId).len(), 1);
+}
+
+#[test]
 fn ids_of_a_client_without_its_file_are_named() {
     let mut files = demo();
     let path = file_with(&files, "data/cables/0.");

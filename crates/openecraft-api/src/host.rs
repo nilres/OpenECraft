@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merge, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Cause, Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -69,7 +69,7 @@ fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
     let from = if last_seq(history) < told.seq { 0 } else { told.seq };
     let entries = history.log().entries().iter().filter(|e| e.seq > from);
     let made_here = |e: &openecraft_core::engine::Entry| e.kind == openecraft_core::engine::Kind::Do && e.txn.client == history.client && !e.txn.told_only && !e.txn.ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Rebase(_)));
-    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), made_here: made_here(e) }).collect()
+    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), operation: e.txn.operation.clone(), made_here: made_here(e) }).collect()
 }
 
 /// The most answers of event handlers one after another, each to the step of the one before.
@@ -233,6 +233,7 @@ impl<'a> DynamicBatch<'a> {
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
             .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
             .or_else(|| plugins.rights.refused(self.history.committed(), self.prj))
+            .or_else(|| crate::removal::ask(plugins.removal_checks(), self.history.committed(), self.prj).refused)
         {
             *self.prj = before;
             return Err(reason);
@@ -294,6 +295,8 @@ pub struct Plugins {
     translators: crate::builtin::languages::Translators,
     /// The commands of the enabled plugins, for the built-in `define_script`.
     known: crate::builtin::scripts::Commands,
+    /// The record kinds of the enabled plugins, for the built-in commands of records.
+    record_kinds: crate::builtin::records::Kinds,
     /// The limits a front end sets each command of a stored script (roadmap 2.44): what a script calls is only known while it
     /// runs, so the front end cannot look at it before. May change the arguments or refuse the command.
     pub step_guard: Option<StepGuard>,
@@ -311,7 +314,7 @@ impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone(), p.record_kinds.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -363,6 +366,15 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
+        if let Some(kind) = registry.removal_checks.iter().flat_map(|c| &c.kinds).find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())) {
+            return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", info.id, kind));
+        }
+        for (name, kind) in &registry.record_kinds {
+            let twice = registry.record_kinds.iter().filter(|(n, _)| n == name).count() > 1;
+            if let Some(bad) = std::iter::once(name).chain(kind.fields.keys()).find(|n| twice || !is_snake_case(n)) {
+                return Err(tr_fmt!("Plugin {}: the name '{}' is invalid or already taken", info.id, bad));
+            }
+        }
         for s in &registry.symbols {
             let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
             // A key like `user:lamp@2` is the symbol `user:lamp` drawn larger.
@@ -386,6 +398,7 @@ impl Plugins {
             let run = e.run.clone();
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
         }
+        crate::operations::declare(&info.id, &mut registry)?;
         if let Ok(mut known) = self.known.write() {
             known.extend(registry.commands.iter().map(|c| (c.name.clone(), c.params.clone())));
         }
@@ -406,6 +419,9 @@ impl Plugins {
         }
         if let Ok(mut translators) = self.translators.write() {
             *translators = self.translators().cloned().collect();
+        }
+        if let Ok(mut kinds) = self.record_kinds.write() {
+            *kinds = self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.record_kinds.iter().map(|(name, kind)| (format!("{}.{name}", l.info.id), kind.clone()))).collect();
         }
     }
 
@@ -491,6 +507,7 @@ impl Plugins {
                 needs_project: true,
                 right: None,
                 script: Some(std::sync::Arc::new(s.clone())),
+                operation: None,
             }
         })
     }
@@ -730,14 +747,19 @@ impl Plugins {
         self.mergers().find(|m| m.name == name)
     }
 
-    /// The merger that reads files with this name.
+    /// The merger that reads files with this name when none is chosen: the first that reads
+    /// records, else the only one. None when several others read it: which one fits the file
+    /// is not guessed ([`Plugins::mergers_for`] names them).
     pub fn merger_for(&self, file: &str) -> Option<&Merger> {
-        self.mergers().find(|m| m.reads(file))
+        let all = self.mergers_for(file);
+        all.first().copied().filter(|m| all.len() == 1 || matches!(m.run, Merge::Records(_)))
     }
 
-    /// All mergers that read files with this name, the one of `merger_for` first.
+    /// All mergers that read files with this name, those that read records first.
     pub fn mergers_for(&self, file: &str) -> Vec<&Merger> {
-        self.mergers().filter(|m| m.reads(file)).collect()
+        let mut all: Vec<&Merger> = self.mergers().filter(|m| m.reads(file)).collect();
+        all.sort_by_key(|m| !matches!(m.run, Merge::Records(_)));
+        all
     }
 
     /// The schemes of letter codes the plugins offer (the built-in ones first).
@@ -792,6 +814,16 @@ impl Plugins {
         if let Ok(mut models) = self.models.write() {
             models.links = names.iter().map(|n| n.to_string()).collect();
         }
+    }
+
+    /// The record kinds of the enabled plugins by their key `<plugin>.<name>`.
+    pub fn record_kinds(&self) -> std::collections::BTreeMap<String, openecraft_core::model::records::RecordKind> {
+        self.record_kinds.read().map(|kinds| kinds.clone()).unwrap_or_default()
+    }
+
+    /// The checks asked before objects are deleted.
+    pub fn removal_checks(&self) -> impl Iterator<Item = &crate::RemovalCheck> {
+        self.enabled().flat_map(|r| &r.removal_checks)
     }
 
     /// The machine translations of the project texts, the built-in ones first.
@@ -975,7 +1007,14 @@ impl Plugins {
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
         // A command with a context is also asked whether it makes a message set to prevent errors (F15.2); a plain one after its fixups.
         let prevented = || command.ctx.as_ref().and_then(|_| crate::prevent::prevented(self.checks(), history.committed(), prj));
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))) {
+        let mut failed = Vec::new();
+        let mut ask = |prj: &Project, history: &History| {
+            let asked = crate::removal::ask(self.removal_checks(), history.committed(), prj);
+            failed.extend(asked.failed);
+            asked.refused
+        };
+        let mut removal = |r: Option<String>| r.or_else(|| command.ctx.as_ref().and_then(|_| ask(prj, history)));
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))).map(|(v, r)| (v, removal(r))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -1027,18 +1066,23 @@ impl Plugins {
         }
         // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
         let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
-        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
+        if let Some(reason) = command.ctx.is_none().then(|| refused().or_else(|| ask(prj, history))).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
             return Err(reason);
+        }
+        if let (Some(map), false) = (value.as_object_mut(), failed.is_empty()) {
+            map.insert("removal_checks_failed".into(), Value::from(failed));
         }
         // A plain command (`Registry::command`) changed the project in place: its step is the typed ops of what it did with
         // its fixups (`engine::diff`; where old files repeat ids, the pages are set whole, as on a copy).
         let ops = ops.unwrap_or_else(|| openecraft_core::engine::diff(history.committed(), prj).into_iter().map(openecraft_core::engine::Op::Typed).collect());
         let undo: Vec<_> = ops.iter().rev().map(openecraft_core::engine::Op::inverse).collect();
         let own = std::mem::replace(&mut history.origin, origin);
+        history.operation = command.operation.as_ref().map(|o| openecraft_core::engine::Operation { kind: o.key.clone(), params: args.clone() });
         let done = ops.is_empty() || history.track_ops(prj, ops, &command.name);
+        history.operation = None;
         history.origin = own;
         // The ops do not fit the committed project (an edit still pending, which the front ends commit first): the
         // command is taken back, so that no change is left without a step.

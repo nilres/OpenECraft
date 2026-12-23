@@ -350,3 +350,34 @@ fn guids_of_another_project_or_of_deleted_objects_fall_back_to_the_tag() {
         assert_eq!(p.changes.iter().map(|ch| ch.key.as_str()).collect::<Vec<_>>(), [tag.as_str()], "{p:?}");
     }
 }
+
+#[test]
+fn a_part_named_by_several_records_shows_each_change_once() {
+    let (mut prj, an) = setup();
+    let c = connector("plm").unwrap();
+    let part = prj.parts[0].number.clone();
+    let file = serde_json::json!([
+        { "part_number": part, "item_id": "ITEM-1", "revision": "A" },
+        { "part_number": part, "item_id": "ITEM-1", "revision": "B" },
+    ])
+    .to_string();
+    let p = propose(&prj, &an, c, file.as_bytes(), &BTreeMap::new()).unwrap();
+    assert_eq!(p.rows.len(), 1);
+    let shown: Vec<_> = p.rows[0].changes.iter().map(|ch| (ch.field.as_str(), ch.new.as_str())).collect();
+    assert_eq!(shown, [("item_id", "ITEM-1"), ("revision", "B")]);
+    // The import tool leaves the same values.
+    let mut other = prj.clone();
+    let changes = import(&prj, &an, c, &file, &BTreeMap::new()).unwrap().changes;
+    assert_eq!(changes.len(), 4, "its answer keeps every record");
+    apply(&mut other, &an, c, &changes, false, "");
+    assert_eq!(apply_proposal(&mut prj, &an, c, &p, ""), 2);
+    assert_eq!(prj.integration.items, other.integration.items);
+}
+
+#[test]
+fn a_number_too_large_to_be_stored_is_not_imported() {
+    let (prj, an) = setup();
+    let huge = "9".repeat(60);
+    let text = format!("part_number;price;stock;lead_time_days\n{};{huge};{huge};{huge}\n", prj.parts[0].number);
+    assert!(import(&prj, &an, connector("erp").unwrap(), &text, &BTreeMap::new()).unwrap().changes.is_empty());
+}

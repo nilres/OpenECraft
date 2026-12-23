@@ -152,8 +152,8 @@ fn one_entry_with_a_placeholder_translates_every_numbered_text_and_none_of_them_
     assert_eq!(translated(&prj, "de").pages[0].symbols[0].function_text, "Antrieb 1\nAntrieb 40\nMotor A");
     assert_eq!(missing(&prj, "de"), ["Motor A"]);
     assert_eq!(missing_words(&prj, "de").len(), 1);
-    assert_eq!(missing(&prj, "fr").len(), 3);
-    assert_eq!(collect(&mut prj), 3, "French is open");
+    assert_eq!(missing(&prj, "fr"), ["Motor %0", "Motor A"]);
+    assert_eq!(collect(&mut prj), 1, "Motor %0 is there already");
     prj.languages.dictionary.retain(|line, _| line == "Motor %0");
     set(&mut prj, "Motor %0", "fr", "Moteur %0");
     assert_eq!(collect(&mut prj), 1, "only Motor A needs an entry");
@@ -204,7 +204,7 @@ fn the_system_dictionary_gives_its_entry_with_placeholders_once() {
     let system = dictionary_from_csv("en;de-de\nMotor %0;Antrieb %0\n%0.%1kw;%0,%1 kW\n").unwrap();
     with_system_dictionary(system, || {
         let words: Vec<_> = missing_words(&prj, "de").into_iter().map(|m| m.system.unwrap()).collect();
-        assert_eq!(words, ["1,3 kW", "Antrieb 1", "Antrieb 2"]);
+        assert_eq!(words, ["1,3 kW", "Antrieb %0"]);
         assert!(suggestions(&prj, "mot", 10).is_empty(), "an entry with placeholders is no text for a project");
         let typed = suggestions(&prj, "Motor 3", 10);
         assert_eq!(typed, [Suggestion { text: "Motor 3".into(), translations: BTreeMap::from([("de".to_string(), "Antrieb 3".to_string())]), system: true }]);
@@ -231,4 +231,104 @@ fn an_entry_with_a_placeholder_is_told_from_a_literal_one() {
     for line in ["Motor %0", "Load 100%0"] {
         assert!(with(line), "{line}");
     }
+}
+
+#[test]
+fn a_text_that_is_not_translated_stays_as_it_is_and_is_nowhere_asked_for() {
+    let mut prj = texts("OEC-5\n  Siemens \nMotor");
+    set(&mut prj, "Siemens", "de", "Falsch");
+    assert_eq!(missing(&prj, "de"), ["Motor", "OEC-5"]);
+    assert_eq!(prj.languages.add_keep("OEC-%0\n Siemens \n\n"), 2);
+    assert_eq!(prj.languages.add_keep("Siemens"), 0, "it is on the list");
+    set(&mut prj, "OEC-%0", "fr", "Faux %0");
+    for lang in ["de", "fr"] {
+        assert_eq!(translated(&prj, lang).pages[0].symbols[0].function_text, "OEC-5\n  Siemens \nMotor", "the list beats the dictionary");
+        assert_eq!(missing(&prj, lang), ["Motor"]);
+        assert_eq!(missing_words(&prj, lang).len(), 1);
+    }
+    assert_eq!(fill(&mut prj, "de", &BTreeMap::from([("OEC-5".to_string(), "x".to_string())])), (0, 1), "a machine is not asked");
+    assert_eq!(collect(&mut prj), 1, "Motor");
+    assert_eq!(to_csv(&prj), "en;de;fr\nMotor;;\n", "a translator does not get them");
+    assert!(suggestions(&prj, "sie", 10).is_empty());
+    let system = dictionary_from_csv("en;de\nOEC-5;x\nMotor;Antrieb\n").unwrap();
+    with_system_dictionary(system, || assert_eq!(take_system(&mut prj.clone()), 1));
+    assert_eq!(remove_unused(&mut prj), 0, "their entries stay");
+    assert_eq!(prj.languages.remove_keep("OEC-5"), 0, "the entry is OEC-%0");
+    assert_eq!(prj.languages.remove_keep("Siemens\nOEC-%0"), 2);
+    assert_eq!(translated(&prj, "de").pages[0].symbols[0].function_text, "OEC-5\n  Falsch\nMotor", "the translation counts again");
+    assert_eq!(missing(&prj, "de"), ["Motor", "OEC-5"]);
+}
+
+#[test]
+fn the_list_of_texts_that_are_not_translated_is_left_out_of_the_file_when_empty() {
+    let mut langs = texts("Siemens").languages;
+    assert!(serde_json::to_value(&langs).unwrap().get("keep").is_none());
+    langs.add_keep("Siemens");
+    let json = serde_json::to_value(&langs).unwrap();
+    assert_eq!(json["keep"], serde_json::json!({ "Siemens": {} }));
+    assert_eq!(serde_json::from_value::<Languages>(json).unwrap(), langs);
+}
+
+#[test]
+fn texts_that_differ_only_in_their_numbers_are_one_line_to_translate_with_all_their_places() {
+    let mut prj = texts("");
+    prj.pages[0].symbols = (1..=40).map(|n| SymbolInst { id: n, function_text: format!("Motor {n}"), ..Default::default() }).collect();
+    prj.pages[0].description = "24 V DC\n7".into();
+    let de = missing_words(&prj, "de");
+    assert_eq!(de.iter().map(|m| (m.text.as_str(), m.places.len())).collect::<Vec<_>>(), [("24 V DC", 1), ("Motor %0", 40)], "a text alone is no pattern, digits are no word");
+    assert_eq!(missing(&prj, "de"), ["24 V DC", "Motor %0"]);
+    assert_eq!(missing_counts(&prj), [("de".to_string(), 2), ("fr".to_string(), 2)]);
+    set(&mut prj, &de[1].text, "de", "Antrieb %0");
+    assert_eq!(prj.languages.dictionary.keys().collect::<Vec<_>>(), ["Motor %0"]);
+    assert_eq!(missing(&prj, "de"), ["24 V DC"]);
+    assert_eq!(translated(&prj, "de").pages[0].symbols[39].function_text, "Antrieb 40");
+}
+
+#[test]
+fn a_group_needs_two_different_texts_of_the_project_that_are_translated() {
+    let mut prj = texts("Motor 1\nMotor 1\n1.3kw\n10.5kw");
+    assert_eq!(missing(&prj, "de"), ["%0.%1kw", "Motor 1"]);
+    prj = texts("Motor 1\nMotor 2\nMotor 3");
+    set(&mut prj, "Motor 1", "de", "Hauptantrieb 1");
+    set(&mut prj, "Motor 2", "de", "Antrieb 2");
+    assert_eq!(missing(&prj, "de"), ["Motor %0"], "the translated ones count too: the line is the same in every language");
+    assert_eq!(missing(&prj, "fr"), ["Motor %0"]);
+    set(&mut prj, "Motor %0", "de", "Antrieb %0");
+    assert_eq!(translated(&prj, "de").pages[0].symbols[0].function_text, "Hauptantrieb 1\nAntrieb 2\nAntrieb 3");
+    prj = texts("Motor 1\nMotor 2");
+    prj.languages.add_keep("Motor 1");
+    assert_eq!(missing(&prj, "de"), ["Motor 2"], "a text that is not translated is none");
+}
+
+#[test]
+fn collect_makes_one_entry_of_a_group_that_a_csv_brings_back_translated() {
+    let mut prj = texts("Motor 1\nMotor 2\nMotor 3\nPump 1");
+    prj.languages.dictionary.insert("Motor 1".into(), BTreeMap::new());
+    set(&mut prj, "Motor 2", "de", "Antrieb 2");
+    assert_eq!(collect(&mut prj), 2);
+    assert_eq!(to_csv(&prj), "en;de;fr\nMotor %0;;\nMotor 2;Antrieb 2;\nPump 1;;\n", "the empty entry of Motor 1 is replaced, a translation stays");
+    assert_eq!(collect(&mut prj), 0);
+    from_csv(&mut prj, "en;de;fr\nMotor %0;Antrieb %0;Moteur %0\nPump 1;Pumpe 1;Pompe 1\n").unwrap();
+    assert_eq!(missing_counts(&prj), [("de".to_string(), 0), ("fr".to_string(), 0)]);
+    assert_eq!(remove_unused(&mut prj), 0);
+}
+
+#[test]
+fn a_machine_that_loses_the_number_of_a_group_is_not_taken() {
+    let mut prj = texts("Motor 1\nMotor 2");
+    assert_eq!(fill(&mut prj, "de", &BTreeMap::from([("Motor %0".to_string(), "Antrieb % 0".to_string())])), (0, 1));
+    assert_eq!(fill(&mut prj, "de", &BTreeMap::from([("Motor %0".to_string(), "Antrieb %0".to_string())])), (1, 0));
+    assert!(missing(&prj, "de").is_empty() && prj.languages.is_machine("Motor %0", "de"));
+}
+
+#[test]
+fn the_system_dictionary_gives_the_numbers_of_a_group_it_has() {
+    let mut prj = texts("Motor 1\nMotor 2\nMotor 3");
+    let system = dictionary_from_csv("en;de\nMotor 1;Hauptantrieb\n").unwrap();
+    with_system_dictionary(system, || {
+        assert_eq!(missing_words(&prj, "de")[0].system, None, "what it has for one number is none for all");
+        assert_eq!(take_system(&mut prj), 1);
+    });
+    assert_eq!(prj.languages.lookup("Motor 1", "de").as_deref(), Some("Hauptantrieb"));
+    assert_eq!(missing_words(&prj, "de")[0].places.len(), 2);
 }

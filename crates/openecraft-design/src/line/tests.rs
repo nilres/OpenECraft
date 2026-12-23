@@ -164,3 +164,69 @@ fn the_rows_follow_the_core_of_a_pre_planned_point() {
     assert_eq!(prj.cables[0].core_row("2").and_then(|r| r.connection), None);
     assert_eq!(prj.cables[0].core_row("3").and_then(|r| r.connection), Some(key));
 }
+
+/// -W1 with core 1 on the first wire, the second wire without cable, its connection on core 3 by
+/// its row only.
+fn carried_by_a_row_only() -> Project {
+    let mut prj = project();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    sync(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let free = crate::netlist::connections_of(&prj, &nl, &open, |_| true).into_iter().find(|c| c.core.is_empty()).unwrap().key;
+    prj.cables[0].core_row_mut("3", || 99).unwrap().connection = Some(free);
+    prj
+}
+
+/// Plan 2.29, PR 3b: a wire reads the cable and core of the row that carries its connection; the
+/// net of a wire without cable is among the cored ones through the row.
+#[test]
+fn a_wire_reads_the_core_of_the_row_that_carries_its_connection() {
+    let prj = carried_by_a_row_only();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    assert_eq!(cored, crate::netlist::connections(&prj, &nl, &open));
+    let cores = crate::netlist::wire_cores(&cored);
+    let [first, second] = [0, 1].map(|i| (0, prj.pages[0].wires[i].id));
+    assert_eq!(cores.get(&first), Some(&("-W1", "1")));
+    assert_eq!(cores.get(&second), Some(&("-W1", "3")));
+    // Without the row the second wire is no cable's and its net not a cored one.
+    let mut free = prj.clone();
+    free.cables[0].core_rows.retain(|r| r.name != "3");
+    let cored = crate::netlist::cored(&free, &nl, &open);
+    assert_eq!(cored.len(), 1);
+    assert_eq!(crate::netlist::wire_cores(&cored).get(&second), None);
+}
+
+/// Plan 2.29, PR 3b: the connections of a net without traced routes share its wires; where they
+/// run on different cores a wire is left out and keeps its own fields.
+#[test]
+fn a_wire_of_connections_on_different_cores_is_left_out() {
+    let mut prj = carried_by_a_row_only();
+    coil(&mut prj, 220.0, "-K3");
+    wire(&mut prj, p(140.0, 74.0), p(220.0, 74.0), "");
+    prj.pages[0].wires[2].cable.clear();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    let second = (0, prj.pages[0].wires[1].id);
+    let held: Vec<_> = cored.iter().filter(|c| c.wires.contains(&second)).map(|c| (c.cable.as_str(), c.core.as_str(), c.route_traced)).collect();
+    assert_eq!(held.len(), 2, "{held:?}");
+    assert_eq!(crate::netlist::wire_cores(&cored).get(&second), None);
+}
+
+/// Plan 2.29, PR 3b: the net a pre-planned point is drawn by is among the cored ones, so the point
+/// is no connection of its own there.
+#[test]
+fn a_drawn_pre_planned_point_is_no_cored_connection_of_its_own() {
+    let mut prj = project();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    let (a, b) = (prj.pages[0].symbols[0].id, prj.pages[0].symbols[1].id);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(PinKey(a, 1)), to: Some(PinKey(b, 1)), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = crate::netlist::connections(&prj, &nl, &open);
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    assert_eq!(cored.len(), 2);
+    assert!(cored.iter().all(|c| all.contains(c)));
+}
