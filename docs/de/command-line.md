@@ -326,7 +326,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   bekannt), und `notes` nennt, was sich nicht wiederherstellen ließ. `--apply` kopiert die
   beschädigten Dateien neben den Ordner (`<folder>.damaged-<date>.bak`) und schreibt die
   reparierten; jede andere Datei bleibt, wie sie ist, auch wenn sie neuer als die Sicherung
-  ist. Ohne Sicherung, mit einer beschädigten oder mit der eines anderen Projekts verweigert
+  ist. Nur die Zeichnung einer verlorenen Seite kommt zu den Kopien, und der Index nennt diese
+  Seite nicht mehr. Ohne Sicherung, mit einer beschädigten oder mit der eines anderen Projekts verweigert
   der Befehl die Reparatur.
 - **Verlauf eines Projektordners:** `project_history` listet die in `history/`
   gespeicherten Operationen in der Reihenfolge, in der sie entstanden, jede Änderung mit

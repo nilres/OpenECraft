@@ -326,7 +326,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`false` : des modifications ultérieures manquent ; `null` : inconnu), et `notes` nomme ce
   qui n'a pas pu être récupéré. `--apply` copie les fichiers endommagés à côté du dossier
   (`<folder>.damaged-<date>.bak`) et écrit les fichiers réparés ; tous les autres fichiers
-  restent tels quels, même plus récents que la sauvegarde. Sans sauvegarde, avec une
+  restent tels quels, même plus récents que la sauvegarde. Seul le dessin d'une page perdue
+  rejoint les copies, et l'index ne nomme plus cette page. Sans sauvegarde, avec une
   sauvegarde endommagée ou celle d'un autre projet, la commande refuse.
 - **Historique d'un dossier de projet :** `project_history` liste les opérations
   conservées dans `history/` dans l'ordre où elles ont été faites, chaque modification

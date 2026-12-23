@@ -581,3 +581,26 @@ fn repair_project_takes_a_damaged_page_from_the_backup() {
     let kept = PathBuf::from(out["kept"].as_str().unwrap());
     assert_eq!(std::fs::read(kept.join("pages").join("3.json")).unwrap(), good[..good.len() / 2]);
 }
+
+/// A repair of the project the session has open reads it again: the next change keeps what another program wrote.
+#[test]
+fn repair_project_of_the_open_project_reads_it_again() {
+    let dir = demo_folder("files-repair-open");
+    let (page, other) = (dir.join("pages").join("3.json"), dir.join("pages").join("2.json"));
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": dir.join("demo.oecproj").to_str().unwrap() })).unwrap();
+    // The first save takes the backup.
+    run(&mut s, "set_page", json!({ "page": "2", "function": "OTHER" })).unwrap();
+    run(&mut s, "save_project", json!({})).unwrap();
+    let mut outside: Value = serde_json::from_slice(&std::fs::read(&other).unwrap()).unwrap();
+    outside["description"] = json!("Changed outside");
+    std::fs::write(&other, serde_json::to_vec(&outside).unwrap()).unwrap();
+    std::fs::write(&page, b"{").unwrap();
+
+    run(&mut s, "repair_project", json!({ "path": dir.to_str().unwrap(), "apply": true })).unwrap();
+    let name = outside["name"].as_str().unwrap();
+    run(&mut s, "set_page", json!({ "page": name, "function": "AGAIN" })).unwrap();
+    run(&mut s, "save_project", json!({})).unwrap();
+    let text = std::fs::read_to_string(&other).unwrap();
+    assert!(text.contains("Changed outside") && text.contains("AGAIN"), "{text}");
+}

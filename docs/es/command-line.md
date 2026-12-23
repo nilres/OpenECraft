@@ -322,7 +322,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   faltan cambios posteriores; `null`: no se sabe), y `notes` nombra lo que no se pudo
   recuperar. `--apply` copia los archivos dañados junto a la carpeta
   (`<folder>.damaged-<date>.bak`) y escribe los reparados; los demás archivos se quedan como
-  están, también si son más recientes que la copia. Sin copia de seguridad, con una dañada o
+  están, también si son más recientes que la copia. Solo el dibujo de una página perdida pasa a
+  las copias, y el índice ya no nombra esa página. Sin copia de seguridad, con una dañada o
   con la de otro proyecto, el comando se niega.
 - **Historial de una carpeta de proyecto:** `project_history` lista las operaciones
   guardadas en `history/` en el orden en que se hicieron, cada cambio con su hora (UTC),

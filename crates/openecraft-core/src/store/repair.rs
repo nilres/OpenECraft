@@ -4,7 +4,8 @@
 //! over it (`engine::replay`, which applies a change that is there already only once) and
 //! takes the damaged and missing files, and only those, from the result. The other files stay
 //! as they are in the folder, however old the backup is; the index alone is written without the
-//! pages that could not be recovered, as the folder would not open otherwise. [`apply`] first
+//! pages that could not be recovered, as the folder would not open otherwise, and the drawings
+//! of those pages leave it, as the next save would delete them. [`apply`] first
 //! copies the files it changes beside the folder, then writes the repaired ones as one step of
 //! the save journal ([`fold`]), so that a crash leaves the folder damaged as it was or repaired.
 //! The lines of the operation journal that no fold holds are left to the next open
@@ -33,7 +34,7 @@ pub enum Source {
     Backup,
     /// The backup and the changes of the history after it.
     History,
-    /// Neither holds the file: it is lost.
+    /// Neither holds the file, or it is the sound drawing of a page that neither holds: it is lost.
     Lost,
 }
 
@@ -199,8 +200,15 @@ pub(crate) fn plan_in(fs: &Fs, manifest: &Path) -> Result<Plan, String> {
     if let Some(index) = storage::index_without(index, &gone)? {
         repaired.insert(INDEX_FILE.to_string(), index);
     }
-    // The embedded files the project names, by their content.
-    let named: BTreeSet<String> = repaired.iter().filter(|(rel, _)| rel.ends_with(".json")).flat_map(|(_, content)| storage::named_embedded(content)).map(|path| disk_name(&path)).collect();
+    // The drawing of a lost page, though sound: no page takes it, and the next save would delete it.
+    let drawings: Vec<(String, String)> = repaired.keys().filter_map(|rel| Some((rel.clone(), graphics::page_file(rel)?))).filter(|(_, page)| done.iter().any(|d| d.source == Source::Lost && d.file == *page)).collect();
+    for (rel, page) in drawings {
+        repaired.remove(&rel);
+        done.retain(|d| d.file != rel);
+        done.push(Repaired { file: rel, damage: tr_fmt!("The page {} of this drawing is lost: the drawing is kept beside the folder", page), source: Source::Lost, as_saved: Some(false) });
+    }
+    // The embedded files the project names, by their content. The snapshots of the revisions keep their own.
+    let named: BTreeSet<String> = repaired.iter().filter(|(rel, _)| rel.ends_with(".json") && !rel.starts_with(snapshots::DIR)).flat_map(|(_, content)| storage::named_embedded(content)).map(|path| disk_name(&path)).collect();
     for rel in named.into_iter().filter(|rel| !repaired.contains_key(rel)).collect::<Vec<_>>() {
         let content = recovered(&rel);
         let source = if content.is_some() { Source::Backup } else { Source::Lost };
@@ -269,7 +277,7 @@ impl Plan {
             writes.push((integrity::HASHES.to_string(), integrity::hashes_json(&recorded).into_bytes()));
         }
         fold::apply(fs, dir, &writes, &self.removes, &fold::Retry::default()).map_err(|stopped| stopped.error)?;
-        layout::forget(&self.fs, &self.manifest);
+        layout::forget_record(&self.fs, &self.manifest);
         ProjectFolder::open_in(&self.fs, &self.manifest)?.peek()?;
         Ok(kept)
     }

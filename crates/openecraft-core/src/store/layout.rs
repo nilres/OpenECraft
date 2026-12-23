@@ -444,12 +444,18 @@ pub(super) fn project_files(fs: &dyn FileSystem, manifest: &Path) -> Result<File
     paths.map(|(rel, path)| fs.read(&path).map(|content| (rel, content)).map_err(|e| cannot_read(&path, &e))).collect()
 }
 
-/// Forgets what this process knows of the files of `manifest`: they were written past its
-/// [`ProjectFolder`] (`store::repair`), or their file system in memory goes.
+/// Forgets what this process knows of the files of `manifest`: their file system in memory goes.
 pub(super) fn forget(fs: &Fs, manifest: &Path) {
     if let Ok(mut all) = SEEN.lock() {
         all.remove(&(fs.id(), manifest.to_path_buf()));
     }
+    forget_record(fs, manifest);
+}
+
+/// Forgets the record of the hashes this process wrote last: it was written past its
+/// [`ProjectFolder`] (`store::repair`). The files seen stay known as they were read, so that a
+/// session with the project open keeps those that changed since as another program's.
+pub(super) fn forget_record(fs: &Fs, manifest: &Path) {
     if let Ok(mut all) = RECORDED.lock() {
         all.remove(&(fs.id(), folder_of(manifest).join(integrity::HASHES)));
     }

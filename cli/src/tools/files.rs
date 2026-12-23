@@ -300,10 +300,18 @@ fn repair_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             return Err(format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", beside.display(), root.display()));
         }
     }
+    let open = s.path.clone().filter(|p| a.flag("apply") && crate::session::same_file(p, &on.opener));
+    if open.is_some() && s.unsaved() {
+        return Err(tr("Save the open project first").into());
+    }
     let plan = repair::plan(&on.opener)?;
     let mut out = json!({ "path": fsys::display_path(&on.opener), "backup": plan.backup, "files": plan.files, "notes": plan.notes, "applied": a.flag("apply") });
     if a.flag("apply") {
         out["kept"] = json!(fsys::display_path(&plan.apply()?));
+    }
+    // The open project is read again from the files as they are now.
+    if let Some(path) = open {
+        s.open(&path.display().to_string())?;
     }
     Ok(out)
 }

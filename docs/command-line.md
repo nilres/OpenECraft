@@ -299,7 +299,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the repaired file is the one OpenECraft wrote last (`false`: later changes are missing;
   `null`: not known), and `notes` names what could not be recovered. `--apply` copies the
   damaged files beside the folder (`<folder>.damaged-<date>.bak`) and writes the repaired
-  ones; every other file stays as it is, also when it is newer than the backup. Without a
+  ones; every other file stays as it is, also when it is newer than the backup. Only the
+  drawing of a lost page moves to the copies, and the index no longer names that page. Without a
   backup, with a damaged one or with one of another project the command refuses.
 - **History of a project folder:** `project_history` lists the operations kept in
   `history/` in the order they were made, each change with its time (UTC), client,

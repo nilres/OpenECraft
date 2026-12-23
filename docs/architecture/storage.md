@@ -869,7 +869,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   plan unpacks the backup in memory, replays over the whole project of the backup the lines of `history/` the backup
   lacks (those the operation journal has folded but not handed over included), and takes from the result only the files
   that do not parse, hold conflict markers or are missing though the index or a repaired file names them; the other files of the folder
-  are never replaced. Only the index is written without the pages neither the backup nor the history holds. Each repaired
+  are never replaced. Only the index is written without the pages neither the backup nor the history holds, and the sound drawings of those
+  pages go to the copies beside the folder, as the next save would delete them. Each repaired
   file is compared with its hash in `journal/folded.json`, which tells whether changes are missing. Applying copies the
   files it changes to `<folder>.damaged-<date>.bak` beside the folder, then writes the repaired ones and the record as one
   step of the save journal `store::fold`, and opens the project. Refused: no backup, a damaged one, one of another project

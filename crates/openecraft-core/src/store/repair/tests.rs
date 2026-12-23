@@ -53,10 +53,13 @@ impl Plant {
         self.step(op, kept);
     }
 
-    /// Adds an empty page at the end; returns its file.
-    fn add_page(&mut self, kept: bool) -> String {
+    /// Adds a page at the end, with a shape when `drawn`; returns its file.
+    fn add_page(&mut self, kept: bool, drawn: bool) -> String {
         let index = self.prj.pages.len();
-        let page = crate::model::Page::new(self.prj.new_id(), "Added", "", crate::model::PageKind::Schematic);
+        let mut page = crate::model::Page::new(self.prj.new_id(), "Added", "", crate::model::PageKind::Schematic);
+        if drawn {
+            page.graphics_mut().shapes_mut().push(crate::model::Shape { id: self.prj.new_id(), ..Default::default() });
+        }
         self.step(TypedOp::Create { at: Place { parent: PROJECT, index }, object: Object::Page(Box::new(page)) }, kept);
         self.page_file(index)
     }
@@ -136,7 +139,7 @@ fn an_undamaged_file_newer_than_the_backup_stays_though_the_history_lacks_it() {
 #[test]
 fn a_page_and_the_index_with_both_sides_of_a_merge_are_repaired() {
     let mut plant = edited();
-    let added = plant.add_page(true);
+    let added = plant.add_page(true, false);
     let good = plant.files();
     let marked = |content: &[u8]| [&b"<<<<<<< HEAD\n"[..], content, b"=======\n", content, b">>>>>>> branch\n"].concat();
     // The page was made after the backup, which the index in the backup does not name either.
@@ -189,17 +192,60 @@ fn without_a_history_the_state_of_the_backup_comes_back_and_the_loss_is_named() 
 #[test]
 fn a_page_neither_the_backup_nor_the_history_holds_is_listed_as_lost() {
     let mut plant = edited();
-    let added = plant.add_page(false);
+    let added = plant.add_page(false, true);
+    let drawn = added.replace(".json", graphics::EXT);
+    let drawing = plant.read(&drawn);
     let index = plant.read(INDEX_FILE);
     plant.write(&added, DAMAGED);
     let plan = plant.plan().unwrap();
-    assert_eq!(sources(&plan), [(added.as_str(), Source::Lost, Some(false))]);
+    assert_eq!(sources(&plan), [(added.as_str(), Source::Lost, Some(false)), (drawn.as_str(), Source::Lost, Some(false))]);
     let kept = plan.apply().unwrap();
     assert_eq!(plant.fs.read(&kept.join(&added)).unwrap(), DAMAGED);
     assert_eq!(plant.fs.read(&kept.join(INDEX_FILE)).unwrap(), index, "the index named the page");
+    assert_eq!(plant.fs.read(&kept.join(&drawn)).unwrap(), drawing, "the sound drawing is kept with its page");
+    assert!(!plant.files().contains_key(&drawn));
     let loaded = plant.load().unwrap().project;
     assert_eq!(loaded.pages.len(), plant.prj.pages.len() - 1);
     assert_eq!(loaded.pages[0].name, "Second");
+}
+
+#[test]
+fn a_session_that_has_the_project_open_keeps_what_another_program_wrote() {
+    let mut plant = edited();
+    let (page, other) = (plant.page_file(0), plant.page_file(1));
+    let outside = String::from_utf8(plant.read(&other)).unwrap().replace("\"Other\"", "\"Outside\"");
+    plant.write(&other, outside.as_bytes());
+    plant.write(&page, DAMAGED);
+    plant.plan().unwrap().apply().unwrap();
+    // The project in memory is from before the change outside.
+    plant.prj.pages[1].name = "Inside".into();
+    let saved = ProjectFolderStore::open_in(&plant.shared(), Path::new(MANIFEST)).unwrap().save(&plant.prj);
+    assert!(saved.unwrap_err().contains("another program"));
+    assert_eq!(plant.read(&other), outside.as_bytes());
+}
+
+#[test]
+fn an_embedded_file_only_a_snapshot_of_a_revision_names_is_not_missed() {
+    let mut plant = Plant::new();
+    // Released with a document on a page, which goes before the backup is taken.
+    *plant.prj.pages[1].graphics_mut().document_mut() = Some(crate::document::Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    crate::revision::create(&mut plant.prj, "A", "2026-12-18", "ann", "Release", false);
+    let save = |plant: &Plant| ProjectFolderStore::open_in(&plant.shared(), Path::new(MANIFEST)).unwrap().save(&plant.prj).unwrap();
+    save(&plant);
+    let documents = |plant: &Plant| plant.files().into_keys().filter(|rel| rel.starts_with("documents/")).collect::<Vec<_>>();
+    let [document] = &documents(&plant)[..] else { panic!("{:?}", documents(&plant)) };
+    *plant.prj.pages[1].graphics_mut().document_mut() = None;
+    save(&plant);
+    assert!(plant.files().iter().any(|(rel, content)| rel.starts_with("revisions/files/") && storage::named_embedded(content).iter().any(|path| disk_name(path) == *document)));
+    if plant.files().contains_key(document) {
+        plant.fs.remove_file(&plant.dir().join(document)).unwrap();
+    }
+    let (page, good) = (plant.page_file(0), plant.files());
+    plant.write(&page, DAMAGED);
+    let plan = plant.plan().unwrap();
+    assert_eq!(plan.files.iter().map(|f| f.file.as_str()).collect::<Vec<_>>(), [page.as_str()]);
+    plan.apply().unwrap();
+    assert!(plant.files() == good);
 }
 
 #[test]
