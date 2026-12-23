@@ -1157,20 +1157,15 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
     }
 }
 
+/// Every project is written in [`crate::model::FORMAT`]: a merge of the files keeps it, also where the
+/// standards of the sides are a conflict.
 #[test]
-fn a_merged_index_takes_the_format_its_standards_need() {
-    use crate::model::{FORMAT, STANDARDS_FORMAT};
+fn a_merged_index_keeps_the_format() {
+    use crate::model::FORMAT;
     let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
-    // Without the points placed for wire numbers, which need a newer format on their own.
-    let mut plain = demo_project();
-    plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
-    // And without part references, which need the newest format too (roadmap 2.22).
-    plain.devices.values_mut().for_each(|d| d.parts.clear());
-    plain.format = plain.file_format();
+    let plain = demo_project();
     let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
-    // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
-    // are a conflict that keeps ours, the format must not take their change alone.
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     ours.standards.libraries.entry("nfpa".into()).or_default().plot_frame.push(frame("B"));
     theirs.standards.libraries.clear();
@@ -1178,16 +1173,11 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     assert_eq!(conflicts, ["project.oecp: project.standards"]);
     let merged = join(&files).unwrap().0;
     assert!(merged.standards.libraries.contains_key("nfpa"));
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(STANDARDS_FORMAT));
-    // Both sides without standards: the older format stays.
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
     let mut renamed = plain.clone();
     renamed.info.name = "Renamed".into();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
-    // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
-    let numbered = demo_project();
-    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::DATED_FORMAT));
 }
 
 #[test]
@@ -1443,4 +1433,69 @@ fn foreign_keys_of_one_system_merge_key_by_key() {
     let (out, conflicts) = merge_projects(&base, &ours, &theirs);
     assert_eq!(conflicts.len(), 1, "{conflicts:?}");
     assert_eq!(out.foreign_keys.object("eplan", "P1"), Some(a));
+}
+
+#[test]
+fn constraints_of_both_sides_are_kept() {
+    use crate::model::panel::{Constraint, ConstraintRef};
+    let mut base = demo_project();
+    let items: Vec<u64> = base.layout.enclosures[0].items.iter().take(2).map(|i| i.id).collect();
+    let add = |prj: &mut Project, client: u16, value: f32| {
+        let refs = items.iter().map(|item| ConstraintRef { item: *item, point: "origin".into() }).collect();
+        prj.layout.enclosures[0].constraints.push(Constraint { id: crate::objectid::make(client, 9000), refs, value, ..Default::default() });
+    };
+    add(&mut base, 0, 1.0);
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    add(&mut ours, 1, 2.0);
+    add(&mut theirs, 2, 3.0);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let mut values: Vec<f32> = merged.layout.enclosures[0].constraints.iter().map(|c| c.value).collect();
+    values.sort_by(f32::total_cmp);
+    assert_eq!(values, [1.0, 2.0, 3.0]);
+}
+
+/// A symbol of the device `tag` on page `page` of `prj`; its id.
+fn place(prj: &mut Project, page: usize, tag: &str) -> u64 {
+    let id = prj.new_id();
+    let symbol = crate::model::SymbolInst { id, tag: tag.into(), device: Default::default(), ..prj.pages[1].symbols[0].clone() };
+    prj.pages[page].symbols.push(symbol);
+    prj.sync_device_ids();
+    id
+}
+
+fn tag_of(prj: &Project, symbol: u64) -> &str {
+    &prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == symbol).unwrap().tag
+}
+
+#[test]
+fn a_tag_given_on_two_branches_is_one_device_and_every_symbol_shows_it() {
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    theirs.id_floor.0 = ours.peek_id().1 + 1000;
+    let (a, b) = (place(&mut ours, 0, "-K990"), place(&mut theirs, 1, "-K990"));
+    assert_ne!(ours.names["-K990"], theirs.names["-K990"]);
+    let (files, conflicts) = merge_files(&split(&base).unwrap(), &split(&ours).unwrap(), &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join(&files).unwrap().0;
+    assert_eq!((tag_of(&merged, a), tag_of(&merged, b)), ("-K990", "-K990"));
+    assert_eq!(merged.names["-K990"], ours.names["-K990"].min(theirs.names["-K990"]));
+    // The page that names the other id is written again before its row goes.
+    assert!(crate::storage::pages_stale(Some(&files[INDEX]), files.get("data/structures.json").map(Vec::as_slice), &merged));
+}
+
+#[test]
+fn a_device_removed_on_one_branch_and_placed_again_on_the_other_keeps_its_tag() {
+    let mut base = demo_project();
+    let first = place(&mut base, 0, "-K990");
+    for swapped in [false, true] {
+        let (mut removes, mut places) = (base.clone(), base.clone());
+        removes.pages[0].symbols.retain(|s| s.id != first);
+        removes.sync_device_ids();
+        assert!(!removes.names.contains_key("-K990"));
+        let added = place(&mut places, 1, "-K990");
+        let (merged, conflicts) = if swapped { merge_projects(&base, &places, &removes) } else { merge_projects(&base, &removes, &places) };
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert_eq!((tag_of(&merged, added), merged.names.get("-K990")), ("-K990", base.names.get("-K990")));
+    }
 }

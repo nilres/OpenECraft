@@ -75,8 +75,8 @@ fn projects_are_archived_converted_and_verified() {
     let old = dir.join("old.oec");
     std::fs::write(&old, r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#).unwrap();
     let c = run(&mut s, "convert_project", json!({ "path": old.display().to_string() })).unwrap();
-    assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(0), Some(u64::from(openecraft_core::model::FORMAT))));
-    assert!(std::fs::read_to_string(&old).unwrap().contains(&format!("\"format\": {}", openecraft_core::model::FORMAT)));
+    assert_eq!((c["from"].as_u64(), &c["to"]), (Some(0), &openecraft_core::model::FORMAT.shown()));
+    assert!(std::fs::read_to_string(&old).unwrap().contains(&format!("\"format\": {}", openecraft_core::model::FORMAT.number())));
     // The original is kept beside it.
     assert!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap().contains("\"name\": \"Old\""));
     let c = run(&mut s, "convert_project", json!({ "path": path })).unwrap();
@@ -231,6 +231,17 @@ fn model_options_hide_and_show_content() {
     let out = run(&mut s, "set_model_option", json!({ "name": "PLC", "active": false })).unwrap();
     assert_eq!(out["moved"], 1);
     assert_eq!(s.project().unwrap().pages.len(), pages - 1);
+    // Found when asked for, with the option; the list names the page.
+    let tag = json!({ "text": "-A1", "kinds": "device" });
+    let without = run(&mut s, "find", tag.clone()).unwrap();
+    assert!(without.as_array().unwrap().iter().all(|h| h.get("option").is_none()));
+    let mut asked = tag;
+    asked["switched_off"] = json!(true);
+    let with = run(&mut s, "find", asked).unwrap();
+    assert!(with.as_array().unwrap().iter().any(|h| h["option"] == "PLC" && h["page"] == "4"), "{with}");
+    let list = run(&mut s, "list_model_options", json!({})).unwrap();
+    assert_eq!((&list[0]["members"], &list[0]["content"][0]["kind"], &list[0]["content"][0]["page"]), (&json!(1), &json!("page"), &json!("4")));
+    assert!(run(&mut s, "restore_lost_content", json!({ "page": "2" })).is_err(), "nothing is kept without a page");
     run(&mut s, "undo", json!({})).unwrap();
     assert_eq!(s.project().unwrap().pages.len(), pages);
     run(&mut s, "set_model_option", json!({ "name": "PLC", "active": false })).unwrap();
@@ -357,7 +368,7 @@ fn an_older_project_folder_is_converted_in_place_and_then_written() {
     // convert_project upgrades the folder in place, keeping its project ID.
     let mut s = session();
     let c = run(&mut s, "convert_project", json!({ "path": path })).unwrap();
-    assert_eq!(c["from"].as_u64(), Some(u64::from(openecraft_core::model::FORMAT - 1)));
+    assert_eq!(c["from"], (openecraft_core::model::FORMAT - 1).shown());
     assert!(dir.join(format!("plant.format{}.bak", openecraft_core::model::FORMAT - 1)).join("project.json").is_file());
     edit(true);
     let mut s = session();
@@ -400,7 +411,7 @@ fn reorganize_project_keeps_a_backup_and_the_same_project() {
     make_older(&dir.join("plant").join("project.json"));
     let mut s = session();
     let r = run(&mut s, "reorganize_project", json!({ "path": path })).unwrap();
-    assert_eq!(r["from"].as_u64(), Some(u64::from(openecraft_core::model::FORMAT - 1)));
+    assert_eq!(r["from"], (openecraft_core::model::FORMAT - 1).shown());
     assert_eq!(r["check"]["passed"], json!(true), "{r}");
     let backup = std::path::PathBuf::from(r["backup"].as_str().unwrap());
     assert!(backup.join("project.json").is_file() && backup.join("plant.oecproj").is_file());

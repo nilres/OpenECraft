@@ -735,7 +735,7 @@ pub fn remove_block(prj: &mut Project, block: usize) {
     if prj.report_blocks.iter().any(|b| b.name == name) {
         return;
     }
-    for r in prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(&name)) {
+    for r in prj.whole_pages_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(&name)) {
         r.block.clear();
     }
 }
@@ -990,7 +990,7 @@ pub fn rename_block(prj: &mut Project, old: &str, new: &str) -> bool {
     }
     let Some(b) = prj.report_blocks.iter_mut().find(|b| b.name == old) else { return false };
     b.name = new.to_string();
-    for r in prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(old)) {
+    for r in prj.whole_pages_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(old)) {
         r.block = new.to_string();
     }
     true

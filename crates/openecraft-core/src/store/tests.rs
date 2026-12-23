@@ -426,6 +426,7 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     let saved = store.commit_folded(&changes, Some(4), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved.foreign, 1);
     assert_eq!(fs.read(&dir.join(format!("pages/{id}.json"))).unwrap(), b"{\"theirs\":true}");
+    assert_eq!(journal::folded_seq(&*fs, dir).unwrap(), 3, "the lines whose change the files lack stay to be replayed");
 }
 
 /// The files of a fold that stopped right after its save journal was written: the page `id`
@@ -458,10 +459,10 @@ fn a_full_save_finishes_a_stopped_fold_first() {
     assert!(!fs.exists(&dir.join(fold::JOURNAL)) && !fs.exists(&dir.join(format!("{page}.tmp"))));
 }
 
-/// A file of the format 8 counts as raised once the project needs the newest format; a project in
-/// that format, an older file (asked about when it was opened) and a missing one do not.
+/// Every project is written in [`FORMAT`]: no file of it is raised, an older file was asked about
+/// when it was opened, a missing one is none; the original of either is kept beside it.
 #[test]
-fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
+fn a_project_raises_no_file_it_is_written_over() {
     let dir = temp_dir("raised");
     let plain = Project::default();
     let mut raised = plain.clone();
@@ -474,7 +475,7 @@ fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
     FolderStore::create(&split, &plain).unwrap();
     for path in [&file, &manifest, &split] {
         assert_eq!(raised_from(&fsys::Native, path, &plain), None, "{}", path.display());
-        assert_eq!(raised_from(&fsys::Native, path, &raised), Some(FORMAT), "{}", path.display());
+        assert_eq!(raised_from(&fsys::Native, path, &raised), None, "{}", path.display());
     }
     assert_eq!(keep_original(&file, FORMAT).unwrap(), dir.join(format!("plant.oec.format{FORMAT}.bak")));
     let copy = keep_original(&manifest, FORMAT).unwrap();
@@ -486,15 +487,43 @@ fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The release that names the newest format after its date upgrades the files of 11 (and of 8
-/// to 10) that need it, as it upgrades every older format.
+/// A later format that only some projects need raises the files of [`FORMAT`] that it is written
+/// over, as it upgrades every older format.
 #[test]
-fn a_dated_newest_format_upgrades_the_files_of_11() {
+fn a_dated_newest_format_raises_the_files_of_the_format() {
     let (eleven, dated) = (crate::model::FileFormat::counted(11), crate::model::FileFormat::dated(2027, 1, 15));
-    assert!(raises_to(eleven, dated, dated));
     assert!(raises_to(FORMAT, dated, dated));
-    assert!(!raises_to(eleven, crate::model::REGIONS_FORMAT, dated), "a project without the newest data is written in an older format");
+    assert!(!raises_to(FORMAT, FORMAT, dated), "a project without the newest data is written in the format");
     assert!(!raises_to(dated, dated, dated));
     assert!(!raises_to(FORMAT - 1, dated, dated), "asked about when it was opened");
     assert!(crate::archive::refuse_newer_than(eleven, dated).is_ok());
+}
+
+/// The device `-K1` of a page renamed and its tag given to a new device: the page shows the same texts, but its file
+/// names the old device by id.
+#[test]
+fn a_page_whose_tag_is_another_device_now_is_written_again() {
+    let mut old = with_cables().complete().into_owned();
+    let tag = old.pages[1].symbols.iter().find(|s| !s.tag.is_empty() && !s.is_cable_symbol()).unwrap().tag.clone();
+    old.devices.entry(tag.clone()).or_default();
+    let id = old.names.get(&tag).copied().unwrap();
+    let (new, set) = edited(&old, |p| {
+        let id = p.names.remove(&tag).unwrap();
+        p.names.insert("-K990".into(), id);
+        let (symbol, device) = (p.new_id(), p.new_id());
+        p.names.insert(tag.clone(), device);
+        let moved = crate::model::SymbolInst { id: symbol, tag: "-K990".into(), ..p.pages[1].symbols[0].clone() };
+        p.pages[0].symbols.push(moved);
+    });
+    let tags = |p: &Project| p.pages.iter().map(|pg| pg.symbols.iter().map(|s| s.tag.clone()).collect::<Vec<_>>()).collect::<Vec<_>>();
+    assert_eq!(tags(&new)[1], tags(&old)[1]);
+    let (changed, _) = storage::split_since(&new, Some(&old)).unwrap();
+    let mut files = storage::split(&old).unwrap();
+    files.extend(changed);
+    assert_eq!(tags(&storage::join(&files).unwrap().0), tags(&new));
+    let touched = Changeset::touched_in(&old, &new, &set, &storage::nothing_present).unwrap();
+    assert!(touched == Changeset::between(Some(&old), &new).unwrap());
+    // The row of the device is in the file of its new id alone.
+    let row = |id: u64| storage::record_path("data/devices", &storage::file_stem(&crate::model::device_ref::id_key(id, None)), true);
+    assert!(touched.removed.contains(&row(id)) && touched.records.contains_key(&row(new.names.get(&tag).copied().unwrap())), "{:?}", touched.removed);
 }

@@ -175,7 +175,12 @@
             "type": "string"
           },
           "tag": {
-            "type": "string"
+            "properties": {
+              "id": {
+                "type": "number"
+              }
+            },
+            "type": "object"
           },
           "tag_offset": {
             "properties": {
@@ -269,7 +274,12 @@
             "type": "object"
           },
           "cable": {
-            "type": "string"
+            "properties": {
+              "id": {
+                "type": "number"
+              }
+            },
+            "type": "object"
           },
           "color": {
             "type": "string"

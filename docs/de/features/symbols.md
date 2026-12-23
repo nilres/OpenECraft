@@ -61,6 +61,16 @@ Klemmenleisten, Nummerierung und Berichten wie die IEC-Klemmen. Eigene Symbole w
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
 
+Ein Symbol kann **Eingaben** haben: Parameter wie die Anzahl der Steckplätze oder USB, jeweils
+mit einer Art (ja / nein, Zahl, Text), einer Vorgabe und den möglichen Werten. Im Symboleditor
+bekommen Anschlusspunkte und Grafiken eine Bedingung darüber (`usb`, `outlets >= 2`): Sie sind
+da, solange sie gilt, und eine Vorschau zeigt jede Kombination. Die Eigenschaften eines
+platzierten Symbols zeigen seine Eingaben als Felder (Befehl `set_symbol_inputs`). Eine
+Änderung behält Kennzeichen und Leitungen; eine, die einen Anschlusspunkt mit einer Leitung
+entfernen würde, wird abgelehnt und nennt die Leitung. Das Installationssymbol *Steckdose, 1-
+bis 4-fach* zeichnet so einfach bis vierfach mit und ohne USB und IP44. Die Prüfung *Eingaben
+von Symbolen* listet Eingaben ohne Wert.
+
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
 wird jede Klemme quadratisch gezeichnet, mit `nfpa` erhalten Spulen, Kontakte, Taster,
@@ -108,6 +118,14 @@ unten, im 4-mm-Raster, jeder mit eigenem Namen und eigenem Punkt); er antwortet 
 was dem Symbol noch fehlt. Gefüllte Formen einer Zeichnung bleiben nur gefüllt, wenn sie
 schwarz oder fast schwarz sind; hellere werden zu Umrissen. Eine Bilddatei darf bis zu
 4 MiB groß sein.
+**DXF:** *Exportieren… › Das ausgewählte Symbol als DXF-Zeichnung* schreibt das ganze
+Symbol: Linien, Umrisse, Kreise und Texte als solche, alles andere (Füllungen, Farben,
+Bedingungen, Felder, Bilder) als Blöcke, die es enthalten, die Anschlusspunkte als Blöcke
+`OEC_PIN` mit Feldern und die Brücken als Linien der Ebene `OEC_BRIDGE`. *Importieren…*
+liest eine solche Zeichnung zurück, auch nach Änderungen in einem CAD-Programm, und die
+Zeichnung jedes anderen Programms als Grafik eines neuen Symbols; enthält das geöffnete
+Symbol Objekte, fragt der Editor, ob die Zeichnung daran angehängt wird. Eine Zeichnung
+darf bis zu 5 MB und 50.000 Objekte haben.
 Ein ausgewähltes Element zeigt **Griffe** wie die Formen einer Seite: die Ecken und
 Kantenmitten von Rechtecken, die Ecken von Bildern (das Seitenverhältnis bleibt), die
 Enden und Eckpunkte von Linien und Polylinien, vier Punkte eines Kreises für seinen

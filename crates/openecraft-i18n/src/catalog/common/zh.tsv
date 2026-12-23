@@ -524,6 +524,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	对象
 Off	关
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
 Only rows containing this text	仅包含此文本的行
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
@@ -799,6 +800,7 @@ State	状态
 Status	状态
 Step {} of the batch ({}) failed, the batch was taken back: {}	批处理的第 {} 步（{}）失败，整个批处理已撤回：{}
 Stop	停止
+Stored scripts	已保存的脚本
 String	组串
 Strip	剥线
 Structure	结构
@@ -900,6 +902,7 @@ Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框
+Unknown name {} in the formula	公式中有未知名称 {}
 Unknown node: {}	未知节点：{}
 Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
@@ -955,6 +958,7 @@ Working plane	工作面
 X position in mm (window macros)	X 位置 (mm)（窗口宏）
 Y position in mm, downwards (window macros)	Y 位置 (mm)，向下（窗口宏）
 Yes	是
+Yes / no	是 / 否
 Zs max (Ω)	Zs 最大值 (Ω)
 access denied	拒绝访问
 approved	已批准
@@ -995,6 +999,7 @@ yes	是
 {} lx, uniformity {}	{} lx，均匀度 {}
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
+{} on page {}	页 {1} 上的 {0}
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} symbols	{} 个符号

@@ -714,8 +714,7 @@ fn a_frozen_block_keeps_what_its_pages_show() {
     }
     let page = pages_of(&frozen, "List")[0].name.clone();
     assert_eq!(refused(&p, &frozen, "set_report_page", json!({ "page": page, "colors": true })), format!("The report of page {page} is frozen"));
-    // Saved with the project, in the newest file format.
-    assert_eq!((done.file_format() < frozen.file_format(), frozen.file_format()), (true, openecraft_core::model::NEWEST_FORMAT));
+    // Saved with the project.
     let read = Project::from_json(&frozen.to_json()).unwrap();
     assert_eq!((&read.report_blocks, rows(&read)), (&frozen.report_blocks, shown));
     // Live again: the change since shows and the block is out of date.

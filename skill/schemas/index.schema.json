@@ -65,7 +65,12 @@
                   },
                   "members": {
                     "items": {
-                      "type": "string"
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
                     },
                     "type": "array"
                   },
@@ -86,7 +91,12 @@
             "links": {
               "additionalProperties": {
                 "items": {
-                  "type": "string"
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
                 },
                 "type": "array"
               },
@@ -215,7 +225,12 @@
                 "properties": {
                   "forward": {
                     "items": {
-                      "type": "string"
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
                     },
                     "type": "array"
                   },
@@ -229,7 +244,12 @@
                     "items": {
                       "properties": {
                         "device": {
-                          "type": "string"
+                          "properties": {
+                            "id": {
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
                         },
                         "from": {
                           "type": "number"
@@ -268,7 +288,15 @@
                         "Expect": {
                           "properties": {
                             "device": {
-                              "type": "string"
+                              "properties": {
+                                "id": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": [
+                                "object",
+                                "string"
+                              ]
                             },
                             "state": {
                               "properties": {
@@ -287,7 +315,12 @@
                         "Set": {
                           "properties": {
                             "device": {
-                              "type": "string"
+                              "properties": {
+                                "id": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
                             },
                             "on": {
                               "type": "boolean"
