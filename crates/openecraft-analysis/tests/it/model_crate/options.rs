@@ -1112,3 +1112,19 @@ fn the_identifiers_of_a_switched_off_structure_box_follow_the_structure() {
     set_active(&mut lost, "Off", true).unwrap();
     assert_eq!(lost.pages[0].structure_boxes[0].structure.function, "B1.P2");
 }
+
+#[test]
+fn a_lost_macro_box_comes_back_with_what_the_macro_placed_and_is_not_counted() {
+    let (mut prj, id) = with_area();
+    set_active(&mut prj, "Off", false).unwrap();
+    let page = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let held = prj.pages[page].switched_off_items().iter().filter(|s| [104, 108].contains(&s.item.id()));
+    let lost: Vec<Parked> = held.map(|s| Parked { page: id, index: s.index, item: s.item.clone(), order: Vec::new() }).collect();
+    assert_eq!(lost.len(), 2);
+    prj.pages.remove(page);
+    prj.model_options.hold(lost);
+    let first = prj.pages[0].id;
+    assert_eq!(restore_lost(&mut prj, first, &[104]).unwrap(), 1);
+    assert_eq!(prj.pages[0].switched_off_items().iter().map(|s| s.item.id()).collect::<Vec<_>>(), [104, 108]);
+    assert_eq!(prj.lost_content().count(), 0);
+}

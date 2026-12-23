@@ -620,7 +620,8 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     }
     let (back, stay): (Vec<Parked>, Vec<Parked>) = std::mem::take(&mut prj.model_options.lost).into_iter().partition(chosen);
     prj.model_options.lost = stay;
-    let n = back.iter().filter(|p| p.item.numbered_line().is_none()).count();
+    // As a switch counts them: the number of a wire and the box of a macro come along.
+    let n = back.iter().filter(|p| p.item.numbered_line().is_none() && !matches!(p.item, Item::MacroBox(_))).count();
     let mut next = at + 1;
     for p in back {
         match p.item {
