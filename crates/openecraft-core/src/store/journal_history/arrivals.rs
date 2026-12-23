@@ -66,7 +66,7 @@ fn save(fs: &dyn FileSystem, project_dir: &Path, arrivals: &Arrivals) {
     }
 }
 
-/// Writes down what merges brought since the last look ([`look`]), for the client `own` that starts writing the folder.
+/// Writes down what merges brought since the last look ([`look`]), for the client `own`, before the first line it writes.
 pub fn note(fs: &dyn FileSystem, project_dir: &Path, own: u16) {
     let next = look(fs, project_dir, own);
     if load(fs, project_dir).as_ref() != Some(&next) {
