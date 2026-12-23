@@ -100,6 +100,7 @@ pub mod typed_text;
 pub mod simulation_ui;
 pub mod singleline_ui;
 pub mod remote_ui;
+pub mod branches_ui;
 pub mod requests_ui;
 pub mod review_ui;
 pub mod revisions_ui;
