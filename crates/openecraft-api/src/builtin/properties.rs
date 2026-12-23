@@ -963,6 +963,7 @@ fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let sid = prj.library_id(props::KIND, &name);
     if let Some(sym) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|x| x.id == id) {
         sym.scheme = sid;
+        props::forget_changes(sym);
     }
     Ok(scheme_json(prj, props::scheme(prj, &name).unwrap(), 1))
 }
@@ -1051,11 +1052,10 @@ fn reset_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (pi, si) = editable_symbol(prj, id)?;
     let sym = &prj.pages[pi].symbols[si];
     let scheme = props::scheme(prj, &sym.scheme).cloned().ok_or_else(|| tr_fmt!("Symbol {} uses no placement scheme", id))?;
-    if !scheme.entries.iter().any(|e| e.key == key) {
-        return remove_placed_property(prj, a);
+    if !props::reset_property(&symbols, &mut prj.pages[pi].symbols[si], &scheme, key) {
+        remove_placed_property(prj, a)?;
     }
-    let sym = &mut prj.pages[pi].symbols[si];
-    props::reset_property(&symbols, sym, &scheme, key);
+    let sym = &prj.pages[pi].symbols[si];
     Ok(json!({ "id": id, "key": key, "scheme": scheme.name, "placed": sym.props.len(), "user_defined": sym.props.iter().any(|pp| pp.local) }))
 }
 

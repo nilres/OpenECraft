@@ -264,6 +264,12 @@ pub fn place_again(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &
     s.props = props;
 }
 
+/// Takes the marks of the texts changed at a symbol (`local`) away: what is placed there is now what
+/// its scheme places, or it has no scheme any more.
+pub fn forget_changes(s: &mut SymbolInst) {
+    s.props.iter_mut().for_each(|pp| pp.local = false);
+}
+
 /// Takes the scheme's entries of `key` again at a symbol in place of its texts of that key,
 /// marks and all. False where the scheme does not place `key`.
 pub fn reset_property(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, key: &str) -> bool {
@@ -452,6 +458,7 @@ pub fn remove_scheme(prj: &mut Project, name: &str) {
     prj.each_symbol_mut(&mut |s| {
         if used(&s.scheme) {
             s.scheme.clear();
+            forget_changes(s);
         }
     });
     if let Some(ids) = prj.library_ids.get_mut(KIND) {

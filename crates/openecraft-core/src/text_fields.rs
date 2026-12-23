@@ -324,7 +324,10 @@ pub fn copy_settings(prj: &mut Project, page_i: usize, from: u64, to: &BTreeSet<
         s.contact_text = src.contact_text.clone();
         for (i, pp) in src.props.iter().enumerate() {
             if let Some(x) = s.props.iter_mut().find(|x| x.key == pp.key) {
-                *x = PlacedProp { offset: place(FieldKey::Prop(i), pp.offset), ..pp.clone() };
+                let offset = place(FieldKey::Prop(i), pp.offset);
+                // Marked where it is no longer the text the scheme of this symbol places.
+                let local = !s.scheme.is_empty() && (pp.local || s.scheme != src.scheme || offset != pp.offset);
+                *x = PlacedProp { offset, local, ..pp.clone() };
             }
         }
         taken += 1;
@@ -402,14 +405,14 @@ pub fn edit_prop(prj: &mut Project, page_i: usize, owner: u64, i: usize, edit: i
 }
 
 /// [`edit_prop`] for a change made at the symbol (moved, turned, formatted): at a symbol of a
-/// scheme the text is marked, so that placing the scheme again keeps it.
+/// scheme a text it changes is marked, so that placing the scheme again keeps it.
 fn edit_local(prj: &mut Project, page_i: usize, owner: u64, i: usize, edit: impl FnOnce(&mut PlacedProp)) {
-    edit_prop(prj, page_i, owner, i, edit);
-    if let Some(s) = prj.pages[page_i].symbols.iter_mut().find(|s| s.id == owner).filter(|s| !s.scheme.is_empty()) {
-        if let Some(pp) = s.props.get_mut(i) {
-            pp.local = true;
-        }
-    }
+    let at_scheme = prj.pages[page_i].symbols.iter().any(|s| s.id == owner && !s.scheme.is_empty());
+    edit_prop(prj, page_i, owner, i, |pp| {
+        let before = pp.clone();
+        edit(pp);
+        pp.local |= at_scheme && *pp != before;
+    });
 }
 
 /// The settings of a field the project keeps.

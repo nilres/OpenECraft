@@ -153,7 +153,7 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// (dropped on a save as well, roadmap 3.7), a symbol with inputs or conditions
 /// ([`symlib::SymbolInput`], roadmap 2.48), segment definitions or the hashes of a `refines` link
 /// ([`preplanning::Preplanning::holds_newest`]), a panel item mounted by a pair of points
-/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too) or a PLC station is written in it, also when only an item of a standard holds them
+/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too), a property text changed at a symbol of a scheme ([`PlacedProp::local`], dropped on a save too) or a PLC station is written in it, also when only an item of a standard holds them
 /// ([`standards::Shelf::holds_newest`]); every other stays in [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
@@ -4236,7 +4236,7 @@ impl Project {
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
     /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
-    /// PLC card with address areas, content of an inactive option, a panel item mounted by a pair of points, a constraint between panel items, a check scheme with trades, a symbol with inputs or conditions or an item number of a symbol or function definition,
+    /// PLC card with address areas, content of an inactive option, a panel item mounted by a pair of points, a constraint between panel items, a check scheme with trades, a symbol with inputs or conditions, a text changed at a symbol of a scheme or an item number of a symbol or function definition,
     /// also in the items of a standard ([`standards::Shelf::holds_newest`]) and in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
@@ -4248,7 +4248,7 @@ impl Project {
         let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
         // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
         // 0.1.7 cannot read the condition of a graphic and drops the inputs of a symbol (roadmap 2.48).
-        let symbols = self.symbols.iter().any(symlib::UserSymbol::holds_newest) || self.places_values();
+        let symbols = self.symbols.iter().any(symlib::UserSymbol::holds_newest) || self.places_newest();
         let numbers = self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
         let planning = self.preplanning.holds_newest();
@@ -4261,13 +4261,13 @@ impl Project {
         switched_off || profile_checks || stations || trades || areas || symbols || numbers || planning || pairs || items || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest() || r.pages.0.iter().any(|pg| !pg.switched_off.is_empty())) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
-    /// Whether a symbol is placed with values of its inputs, also a parked one or one of a page
-    /// kept by a revision ([`SymbolInst::has_input_values`]).
-    fn places_values(&self) -> bool {
-        let valued = SymbolInst::has_input_values;
-        let on = |pages: &[Page]| pages.iter().flat_map(|pg| &pg.symbols).any(valued);
-        let off = |s: &options::SwitchedOff| s.item.symbols().iter().any(valued);
-        let parked = self.switched_off().any(|item| item.symbols().iter().any(valued)) || self.revisions.iter().any(|r| r.pages.0.iter().any(|pg| pg.switched_off.iter().any(off)));
+    /// Whether a symbol is placed with values of its inputs or keeps texts changed at it, also a
+    /// parked one or one of a page kept by a revision ([`SymbolInst::holds_newest`]).
+    fn places_newest(&self) -> bool {
+        let newest = SymbolInst::holds_newest;
+        let on = |pages: &[Page]| pages.iter().flat_map(|pg| &pg.symbols).any(newest);
+        let off = |s: &options::SwitchedOff| s.item.symbols().iter().any(newest);
+        let parked = self.switched_off().any(|item| item.symbols().iter().any(newest)) || self.revisions.iter().any(|r| r.pages.0.iter().any(|pg| pg.switched_off.iter().any(off)));
         parked || on(&self.pages) || self.revisions.iter().any(|r| on(&r.pages.0))
     }
 

@@ -372,13 +372,20 @@ fn a_text_changed_at_a_symbol_survives_placing_its_scheme_again_until_it_is_rese
     // Reset: the scheme's text again; a text the scheme does not place goes.
     let r = run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.rated_power" })).unwrap();
     assert_eq!((r["scheme"].clone(), r["user_defined"].clone()), (json!("Plate"), json!(true)));
-    run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).unwrap();
+    let r = run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).unwrap();
+    assert_eq!(r, json!({ "id": m2, "key": "device.supplementary[3]", "scheme": "Plate", "placed": 2, "user_defined": false }));
     assert_eq!(props(&mut s, m2), props(&mut s, id));
     assert!(run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).is_err());
     // Placing the scheme at chosen symbols replaces their changes.
     run(&mut s, "place_property", json!({ "id": m2, "key": "device.speed", "dx": 40 })).unwrap();
     run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
     assert_eq!(props(&mut s, m2), props(&mut s, id));
+    // Saved as a scheme, the changes are what the scheme places: the symbol follows it.
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.speed", "dx": 40 })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Wide", "id": m2 })).unwrap();
+    assert!(props(&mut s, m2).iter().all(|pp| !pp.local));
+    run(&mut s, "edit_property_schemes", json!({ "schemes": "Wide", "settings": { "underline": true } })).unwrap();
+    assert!(props(&mut s, m2).iter().all(|pp| pp.text.underline));
 }
 
 #[test]
