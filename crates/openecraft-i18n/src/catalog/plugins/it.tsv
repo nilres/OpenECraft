@@ -204,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Designazioni dei punt
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punto di connessione, ad es. -K1:13, o un dispositivo, ad es. -K1 (tutti i suoi punti di connessione)
 Connector id (required unless removing)	ID del connettore (obbligatorio tranne che per la rimozione)
 Connects two connection points with wires routed around symbols and other wires	Collega due punti di connessione con conduttori instradati attorno ai simboli e agli altri conduttori
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Collega due porte di stazioni con un cavo di rete; i collegamenti già presenti su queste porte vengono sostituiti
 Constraints of the panel layout	Vincoli della disposizione del quadro
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copia un elemento di libreria in una norma diversa da General, come il progetto lo risolve ora o da un'altra norma
 Copies function texts between the single-line diagram and the schematic where one side is empty	Copia i testi di funzione tra lo schema unifilare e lo schema dove un lato è vuoto
@@ -405,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Primo byte delle uscite, 
 First counter value (default 1)	Primo valore del contatore (predefinito 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dare prima ai dispositivi le cui lettere non corrispondono ai codici letterali del progetto il codice della loro classe (da -K3 a -QA3, con tutte le loro funzioni)
 First page number (default 1)	Primo numero di pagina (predefinito 1)
-First port as station:port, e.g. PLC1:X1 P2	Prima porta come stazione:porta, ad es. PLC1:X1 P2
 First row with the column names	Prima riga con i nomi delle colonne
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monta le coperture in plastica di tutti i campi della griglia di un involucro, o di ogni involucro, o le toglie tutte
 Fix the errors	Correggi gli errori
@@ -1080,7 +1078,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Connettori e relativi pin
 Points in between: [[x, y], …]	Punti intermedi: [[x, y], …]
 Points in mm: [[x, y], …]	Punti in mm: [[x, y], …]
-Port as station:port	Porta come stazione:porta
 Port must be given as station:port: {}	La porta deve essere indicata come stazione:porta: {}
 Port {} is not connected	La porta {} non è collegata
 Position down in metres	Posizione verso il basso in metri
@@ -1238,7 +1235,6 @@ Saves the planned devices of a segment as a template	Salva i dispositivi pianifi
 Saves the properties placed at a symbol as a placement scheme	Salva le proprietà posizionate su un simbolo come schema di posizionamento
 Saw cut	Taglio della sega
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Scala 1 : n: millimetri del disegno per millimetro della pagina (1 sotto un piano)
-Second port as station:port	Seconda porta come stazione:porta
 Seconds for the whole way (default: 1)	Secondi per l'intera corsa (predefinito: 1)
 Segment path, e.g. Plant/Area 1	Percorso del segmento, ad es. Plant/Area 1
 Segments not to use, comma separated	Tratti da non utilizzare, separati da virgola

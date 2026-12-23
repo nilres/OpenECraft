@@ -346,7 +346,6 @@ Connection {} is already carried by core {} of cable {}	Yhteys {} kulkee jo kaap
 Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poistettaessa)
 Connects modules of a PV array as a string: modules in series, strings of this kind in parallel, on an MPP tracker of an inverter or charge controller; without series the modules no string takes yet, without inverter the first device with PV input data	Kytkee aurinkopaneelikentän moduulit paneeliketjuksi: moduulit sarjaan, tämän tyyppiset paneeliketjut rinnan, invertterin tai lataussäätimen MPP-seuraajaan; ilman series-arvoa moduulit joita mikään paneeliketju ei vielä käytä, ilman inverter-arvoa ensimmäinen laite jolla on PV-tulotiedot
 Connects two connection points with wires routed around symbols and other wires	Yhdistää kaksi liitäntäpistettä johdoilla, jotka reititetään symbolien ja muiden johtojen ympäri
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Yhdistää asemien kaksi porttia verkkokaapelilla; näiden porttien olemassa olevat yhteydet korvataan
 Constraints of the panel layout	Kaappiasettelun ehdot
 Content of the file in base64; an SVG drawing also as its text	Tiedoston sisältö base64-muodossa; SVG-piirustus myös tekstinä
 Continues a report page on following pages added and removed with its rows (it becomes a report block that follows the project)	Jatkaa raporttisivua seuraaville sivuille, joita lisätään ja poistetaan rivien mukaan (siitä tulee projektia seuraava raporttilohko)
@@ -645,7 +644,6 @@ First counter value (default 1)	Laskurin ensimmäinen arvo (oletus 1)
 First device number (default 1); numbers other devices of the line have are skipped	Ensimmäinen laitenumero (oletus 1); linjan muilla laitteilla olevat numerot ohitetaan
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Anna ensin laitteille, joiden kirjaimet eivät sovi projektin kirjaintunnuksiin, niiden luokan tunnus (-K3:sta -QA3, kaikkine toimintoineen)
 First page number (default 1)	Ensimmäinen sivunumero (oletus 1)
-First port as station:port, e.g. PLC1:X1 P2	Ensimmäinen portti muodossa asema:portti, esim. PLC1:X1 P2
 First row with the column names	Ensimmäinen rivi sarakkeiden nimillä
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Asentaa kotelon tai jokaisen kotelon kenttäruudukon kaikkien kenttien muovisuojukset tai irrottaa ne kaikki
 Fix the errors	Korjaa virheet
@@ -1752,7 +1750,6 @@ Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse th
 Points in mm: [[x, y], …]	Pisteet millimetreinä: [[x, y], …]
 Points of the centre curve between the nodes: x,y,z separated by semicolons, mm	Keskilinjan pisteet solmujen välillä: x,y,z puolipistein erotettuina, mm
 Polylines and polygons: the smooth curve through the points (a spline) instead of straight lines	Murtoviivat ja monikulmiot: sileä käyrä pisteiden kautta (splini) suorien viivojen sijaan
-Port as station:port	Portti muodossa asema:portti
 Port function, or automatic	Liitäntätoiminto tai automatic
 Port must be given as station:port: {}	Portti on annettava muodossa asema:portti: {}
 Port {} is not connected	Porttia {} ei ole yhdistetty
@@ -2011,7 +2008,6 @@ Saves the planned devices of a segment as a template	Tallentaa segmentin suunnit
 Saves the properties placed at a symbol as a placement scheme	Tallentaa symboliin sijoitetut ominaisuudet sijoitteluskeemaksi
 Saw cut	Sahausrako
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Mittakaava 1 : n: piirustuksen millimetrit sivun millimetriä kohti (1 kerroksen alla)
-Second port as station:port	Toinen portti muodossa asema:portti
 Seconds for the whole way (default: 1)	Koko matkan kesto sekunteina (oletus: 1)
 Section number as shown by list_sections, e.g. 2.3	Osion numero komennon list_sections mukaisesti, esim. 2.3
 Section of the generated pages (list_sections); empty: the section of the block's first page	Luotujen sivujen osio (list_sections); tyhjä: lohkon ensimmäisen sivun osio

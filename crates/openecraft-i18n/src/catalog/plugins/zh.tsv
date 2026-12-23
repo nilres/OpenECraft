@@ -200,7 +200,6 @@ Connection point designations, comma separated, e.g. 13,14	连接点标识，以
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	连接点，如 -K1:13，或设备，如 -K1（其所有连接点）
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
-Connects two ports of stations with a network cable; connections already on these ports are replaced	用网线连接两个站的端口；这些端口上已有的连接将被替换
 Constraints of the panel layout	柜体布局的约束
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
 Copies function texts between the single-line diagram and the schematic where one side is empty	在单线图和原理图之间复制功能文本（仅当一侧为空时）
@@ -401,7 +400,6 @@ First byte of the outputs if it differs; -1 removes it	输出的第一个字节�
 First counter value (default 1)	计数器起始值（默认 1）
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先将字母与项目字母代码不符的设备改为其类别的代码（-K3 改为 -QA3，连同其所有功能）
 First page number (default 1)	起始页号（默认 1）
-First port as station:port, e.g. PLC1:X1 P2	第一个端口，格式为 station:port，例如 PLC1:X1 P2
 First row with the column names	包含列名的第一行
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	安装一个机柜或每个机柜的区域网格中所有面板的塑料盖板，或将其全部拆下
 Fix the errors	修复错误
@@ -1066,7 +1064,6 @@ Plugin {}: {}	插件 {}：{}
 Plugs and their pins	插头及其插针
 Points in between: [[x, y], …]	中间点：[[x, y], …]
 Points in mm: [[x, y], …]	点 (mm)：[[x, y], …]
-Port as station:port	端口，格式为 station:port
 Port must be given as station:port: {}	端口必须以 station:port 格式指定：{}
 Port {} is not connected	端口 {} 未连接
 Position down in metres	向下的位置，单位为米
@@ -1222,7 +1219,6 @@ Saves the planned devices of a segment as a template	将规划段的已规划设
 Saves the properties placed at a symbol as a placement scheme	将放置在符号处的属性保存为放置方案
 Saw cut	锯切
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	比例 1 : n：图纸的毫米数，对应页的每毫米（楼层下为 1）
-Second port as station:port	第二个端口，格式为 station:port
 Seconds for the whole way (default: 1)	走完整个行程所需的秒数（默认：1）
 Segment path, e.g. Plant/Area 1	规划段路径，例如 Plant/Area 1
 Segments not to use, comma separated	不得使用的布线段，以逗号分隔

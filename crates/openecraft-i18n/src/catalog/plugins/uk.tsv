@@ -204,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Позначення 
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка підключення, напр. -K1:13, або пристрій, напр. -K1 (усі його точки підключення)
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
-Connects two ports of stations with a network cable; connections already on these ports are replaced	З’єднує два порти станцій мережевим кабелем; наявні з’єднання на цих портах замінюються
 Constraints of the panel layout	Залежності компонування шафи
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копіює елемент бібліотеки до стандарту, відмінного від General, як його зараз знаходить проєкт, або з іншого стандарту
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копіює тексти функцій між однолінійною схемою та схемою там, де одна сторона порожня
@@ -405,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Перший байт в�
 First counter value (default 1)	Перше значення лічильника (за замовчуванням 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Спочатку дати пристроям, літери яких не відповідають літерним кодам проєкту, код їхнього класу (-K3 на -QA3, з усіма їхніми функціями)
 First page number (default 1)	Номер першої сторінки (за замовчуванням 1)
-First port as station:port, e.g. PLC1:X1 P2	Перший порт у форматі станція:порт, напр. PLC1:X1 P2
 First row with the column names	Перший рядок із назвами стовпців
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Встановлює пластикові кришки всіх полів сітки полів шафи або кожної шафи чи знімає їх усі
 Fix the errors	Виправити помилки
@@ -1080,7 +1078,6 @@ Plugin {}: {}	Плагін {}: {}
 Plugs and their pins	Штекери та їхні контакти
 Points in between: [[x, y], …]	Проміжні точки: [[x, y], …]
 Points in mm: [[x, y], …]	Точки в мм: [[x, y], …]
-Port as station:port	Порт у форматі станція:порт
 Port must be given as station:port: {}	Порт слід вказати у форматі станція:порт: {}
 Port {} is not connected	Порт {} не підключено
 Position down in metres	Позиція донизу в метрах
@@ -1238,7 +1235,6 @@ Saves the planned devices of a segment as a template	Зберігає запла
 Saves the properties placed at a symbol as a placement scheme	Зберігає властивості, розміщені на символі, як схему розміщення
 Saw cut	Пропил
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Масштаб 1 : n: міліметри креслення на міліметр сторінки (1 під поверхом)
-Second port as station:port	Другий порт у форматі станція:порт
 Seconds for the whole way (default: 1)	Секунд на весь шлях (за замовчуванням: 1)
 Segment path, e.g. Plant/Area 1	Шлях сегмента, напр. Plant/Area 1
 Segments not to use, comma separated	Ділянки, яких слід уникати, через кому

@@ -204,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Csatlakozásmegnevez�
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Csatlakozási pont, pl. -K1:13, vagy eszköz, pl. -K1 (minden csatlakozási pontja)
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Két állomásport összekötése hálózati kábellel; az e portokon már meglévő kapcsolatok lecserélődnek
 Constraints of the panel layout	A szekrényelrendezés kényszerei
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Egy könyvtárelemet a General-tól eltérő szabványba másol, ahogy a projekt most feloldja, vagy egy másik szabványból
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
@@ -405,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
-First port as station:port, e.g. PLC1:X1 P2	Első port állomás:port alakban, pl. PLC1:X1 P2
 First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi
 Fix the errors	Hibák javítása
@@ -1080,7 +1078,6 @@ Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
 Points in mm: [[x, y], …]	Pontok mm-ben: [[x, y], …]
-Port as station:port	Port állomás:port alakban
 Port must be given as station:port: {}	A portot állomás:port alakban kell megadni: {}
 Port {} is not connected	A(z) {} port nincs csatlakoztatva
 Position down in metres	Pozíció lefelé, méterben
@@ -1238,7 +1235,6 @@ Saves the planned devices of a segment as a template	Sablonként menti egy szegm
 Saves the properties placed at a symbol as a placement scheme	Elmenti egy szimbólumon elhelyezett tulajdonságokat elhelyezési sémaként
 Saw cut	Fűrészvágás
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Lépték 1 : n: a rajz milliméterei az oldal egy milliméterére (1 egy szint alatt)
-Second port as station:port	Második port állomás:port alakban
 Seconds for the whole way (default: 1)	A teljes út ideje másodpercben (alapértelmezés: 1)
 Segment path, e.g. Plant/Area 1	Szegmens elérési útja, pl. Plant/Area 1
 Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasztva
