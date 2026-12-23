@@ -72,7 +72,7 @@ fn the_system_dictionary_is_named_by_missing_words_and_taken_in_one_step() {
         let before = translation::missing(s.project().unwrap(), "de").len();
         assert_eq!(run(&mut s, "take_system_translations", json!({})).unwrap()["taken"], 1);
         assert_eq!(translation::missing(s.project().unwrap(), "de").len(), before - 1);
-        assert_eq!(s.project().unwrap().languages.lookup("Power supply conveyor motor", "de"), Some("Einspeisung Förderbandmotor"));
+        assert_eq!(s.project().unwrap().languages.lookup("Power supply conveyor motor", "de").as_deref(), Some("Einspeisung Förderbandmotor"));
     });
 }
 
@@ -138,9 +138,9 @@ fn machine_translate_fills_the_missing_lines_with_a_translator_of_a_plugin() {
     assert_eq!((v["translator"].as_str(), v["filled"].as_u64()), (Some("brackets"), Some(missing.len() as u64)));
     assert_eq!(v["targets"][0]["untranslated"], 0);
     let prj = s.project().unwrap();
-    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(format!("[de] {}", missing[0]).as_str()));
+    assert_eq!(prj.languages.lookup(&missing[0], "de").as_deref(), Some(format!("[de] {}", missing[0]).as_str()));
     assert!(prj.languages.is_machine(&missing[0], "de"));
-    assert_eq!(prj.languages.lookup("Power supply conveyor motor", "de"), Some("Einspeisung Förderbandmotor"), "a translation of a person stays");
+    assert_eq!(prj.languages.lookup("Power supply conveyor motor", "de").as_deref(), Some("Einspeisung Förderbandmotor"), "a translation of a person stays");
     assert_eq!(run(&mut s, "machine_translate", json!({ "language": "de" })).unwrap()["filled"], 0, "nothing left to send");
 }
 
@@ -171,4 +171,18 @@ fn suggest_translations_lists_the_matching_lines_of_both_dictionaries() {
         assert_eq!(v[1]["system"], true);
         assert_eq!(run(&mut s, "suggest_translations", json!({ "text": "conveyor", "limit": 1 })).unwrap().as_array().unwrap().len(), 1);
     });
+}
+
+#[test]
+fn a_placeholder_covers_the_numbered_texts_and_one_the_line_lacks_is_refused() {
+    let mut s = demo();
+    run(&mut s, "set_project_languages", json!({ "source": "en", "targets": "de" })).unwrap();
+    let set = |t: &str| json!({ "text": "Motor %0", "language": "de", "translation": t });
+    assert!(run(&mut s, "set_translation", set("Antrieb %1")).unwrap_err().contains("%1"));
+    assert!(run(&mut s, "fill_translations", json!({ "language": "de", "translations": { "Pump": "Pumpe", "Motor %0": "Antrieb %1" } })).unwrap_err().contains("%1"));
+    assert!(s.project().unwrap().languages.dictionary.is_empty());
+    run(&mut s, "set_translation", set("Antrieb %0")).unwrap();
+    s.project_mut().unwrap().pages[0].description = "Motor 7".into();
+    let words = run(&mut s, "missing_words", json!({ "language": "de" })).unwrap();
+    assert!(!words[0]["words"].as_array().unwrap().iter().any(|w| w["text"] == "Motor 7"));
 }

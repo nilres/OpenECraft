@@ -72,7 +72,7 @@ fn import_system_dictionary(_: &mut Session, a: &Args) -> Result<Value, String> 
     let other = translation::dictionary_from_csv(&csv_text(a)?)?;
     let (path, system) = dictionary_file(a)?;
     let mut dict = places::read_dictionary(&path)?;
-    let n = translation::merge(&mut dict, other);
+    let n = translation::merge(&mut dict, other)?;
     places::write_dictionary(&path, &dict)?;
     let mut v = dictionary_json(&path, &dict);
     if system {

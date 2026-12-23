@@ -49,6 +49,8 @@ pub struct History {
     /// The engine holds one step beyond the limit, the oldest, which undo does not reach:
     /// kept after a new step so that [`History::join_last`] still finds the step before it.
     spare: bool,
+    /// Steps kept beyond that while a stored script runs, maybe as a step of a batch ([`History::nest`]).
+    nested: usize,
 }
 
 impl History {
@@ -69,6 +71,7 @@ impl History {
             limit: MAX_STEPS,
             limit_of: None,
             spare: false,
+            nested: 0,
         }
     }
 
@@ -110,10 +113,17 @@ impl History {
         self.cap_to(steps, 1);
     }
 
+    /// A batch in a batch starts or ends: the steps of the inner one must not push the step the outer one has made out of
+    /// a short history, or the two could not be joined or taken back.
+    pub fn nest(&mut self, on: bool) {
+        self.nested = usize::from(on);
+        self.cap();
+    }
+
     fn cap_to(&mut self, steps: usize, spare: usize) {
         self.limit = steps.max(1);
-        self.engine.set_limit(self.limit + 1);
-        self.engine.trim(self.client, self.limit + spare);
+        self.engine.set_limit(self.limit + 1 + self.nested);
+        self.engine.trim(self.client, self.limit + spare + self.nested);
         let kept = self.engine.undo_steps(self.client);
         self.spare = kept > self.limit;
         // The ids go with the steps, the spare one included: a join takes one of each.

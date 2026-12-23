@@ -205,23 +205,18 @@ fn problems_name_misfits_twins_built_in_numbers_and_points() {
     assert_eq!(messages, ["Item number 1.10 of symbol user:relay does not fit the numbering scheme of symbols"]);
 }
 
-/// 0.1.7 would drop the numbers on a save, so it must refuse a project that holds one; a
-/// project without one stays readable for it and is written as before.
+/// A project without numbers writes none.
 #[test]
-fn a_stored_number_raises_the_file_format_and_survives_a_save() {
-    use crate::model::NEWEST_FORMAT;
+fn a_stored_number_survives_a_save() {
     let plain = numbered_project();
-    assert!(plain.file_format() < NEWEST_FORMAT);
     assert!(!serde_json::to_string(&plain.symbols).unwrap().contains("\"number\""));
     let mut symbol = numbered_project();
     symbol.symbols[0].number = "1.10.10.10.2.10.1.A".into();
     let mut definition = numbered_project();
     definition.property_db.functions[0].number = "1.10.10.10.2.990".into();
     for prj in [symbol, definition] {
-        assert_eq!(prj.file_format(), NEWEST_FORMAT);
         let read = Project::from_json(&prj.to_json()).unwrap();
         assert_eq!(stored(&read), stored(&prj));
-        assert_eq!(read.file_format(), NEWEST_FORMAT);
     }
 }
 

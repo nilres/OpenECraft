@@ -312,3 +312,23 @@ fn junction_dots_stay_filled_in_a_dwg() {
     assert_eq!(circles.len(), 2, "{circles:?}");
     assert!(circles[0].0.same(circles[1].0) && (circles[0].1 - circles[1].1).abs() < 1e-3, "{circles:?}");
 }
+
+/// A drawing with a block whose reference has the device tag -M1.
+const TAGGED: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n8\n0\n2\nMOTOR\n70\n2\n10\n0\n20\n0\n3\nMOTOR\n0\nCIRCLE\n8\n0\n10\n0\n20\n0\n40\n5\n0\nENDBLK\n8\n0\n0\nENDSEC\n\
+0\nSECTION\n2\nENTITIES\n0\nINSERT\n8\n0\n66\n1\n2\nMOTOR\n10\n50\n20\n50\n0\nATTRIB\n8\n0\n10\n60\n20\n50\n40\n2.5\n1\n-M1\n2\nTAG\n70\n0\n0\nSEQEND\n8\n0\n0\nENDSEC\n0\nEOF\n";
+
+#[test]
+fn a_dwg_is_proposed_like_its_dxf() {
+    let dwg = from_dxf(TAGGED).unwrap();
+    assert!(is_dwg(&dwg) && dxf_import::tagged_blocks(&drawing_dxf(&dwg).unwrap()));
+    let opts = || DxfOptions { symbols: Some(Default::default()), ..Default::default() };
+    let mut prj = Project::default();
+    let p = propose_drawing(&prj, &dwg, "Old drawing", 0, opts()).unwrap();
+    assert_eq!(prj, Project::default());
+    let keys: Vec<&str> = p.rows.iter().map(|r| r.key.as_str()).collect();
+    assert_eq!(keys, ["2", "MOTOR", "-M1"]);
+    assert_eq!(p, propose_drawing(&prj, TAGGED.as_bytes(), "Old drawing", 0, opts()).unwrap());
+    let r = import_drawing(&mut prj, &dwg, "Old drawing", 0, opts()).unwrap();
+    assert_eq!((prj.pages[r.page].name.as_str(), prj.symbols[0].name.as_str(), prj.pages[r.page].symbols[0].tag.as_str()), ("2", "MOTOR", "-M1"));
+    assert!(propose_drawing(&prj, b"AC1018 damaged", "x", 0, opts()).unwrap_err().contains("DWG"));
+}

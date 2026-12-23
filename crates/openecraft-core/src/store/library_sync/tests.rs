@@ -575,3 +575,21 @@ fn following_a_master_takes_only_the_items_newer_in_it() {
     let followed: Vec<(&str, Case, bool)> = p.rows.iter().map(|r| (r.key.as_str(), r.case, r.followed())).collect();
     assert_eq!(followed, vec![("n", Case::SourceNewer, true), ("p", Case::Pinned, false), ("o", Case::OlderInSource, false), ("m", Case::New, false)]);
 }
+
+#[test]
+fn a_dictionary_that_names_a_placeholder_its_line_lacks_is_not_taken() {
+    let (p, prj) = pair("placeholders");
+    let with = |line: &str, t: &str| {
+        let mut next = prj.clone();
+        next.languages.dictionary.insert(line.into(), BTreeMap::from([("de".to_string(), t.to_string())]));
+        next
+    };
+    let c_dir = p.copy.parent().unwrap();
+    let mut w = writer(&p.rec, || 1_000);
+    commit(&p.fs, &p.copy, &prj, &with("Motor %0", "Motor %1"), &mut w);
+    let e = sync(&*p.fs, &prj, p.original.parent(), c_dir, false, &[]).unwrap_err();
+    assert!(e.contains("%1"), "{e}");
+    commit(&p.fs, &p.copy, &with("Motor %0", "Motor %1"), &with("Motor %0", "Antrieb %0"), &mut w);
+    let (_, taken) = sync_and_save(&p.fs, &p.original, &prj, c_dir, &[], &mut w);
+    assert_eq!(taken.languages.lookup("Motor 3", "de").as_deref(), Some("Antrieb 3"));
+}

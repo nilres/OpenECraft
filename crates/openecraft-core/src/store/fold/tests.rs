@@ -660,3 +660,93 @@ fn a_page_changed_again_after_a_stopped_step_is_no_file_of_another_program() {
     let read = ProjectFolderStore::open_in(&plain, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.pages[1].name, "Second");
 }
+
+/// A project folder of split layout 8 (folder layout 25) on a memory file system, with its project.
+fn folder_of_layout_8(format: crate::model::FileFormat) -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
+    let mem = MemoryFs::shared();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let plain: Fs = mem.clone();
+    let prj = crate::storage::with_keyed_maps(crate::sample::demo_project());
+    ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
+    let index = PathBuf::from("/plant/project.json");
+    let mut node: serde_json::Value = serde_json::from_slice(&mem.read(&index).unwrap()).unwrap();
+    node["project"]["format"] = format.number().into();
+    mem.write(&index, crate::storage::canonical(&node).unwrap().as_slice()).unwrap();
+    (mem, manifest, prj)
+}
+
+/// The formats a folder of layout 8 was written in: by the builds before the store form by ID and by
+/// those of its first steps.
+const LAYOUT_8_FORMATS: [crate::model::FileFormat; 2] = [crate::model::PROP_IDS_FORMAT, crate::model::FORMAT];
+
+/// The files of the tables by device in `mem` named by the tag of a device of `prj` (layouts before 9).
+fn tag_named(mem: &MemoryFs, prj: &crate::model::Project) -> Vec<String> {
+    let stems: Vec<String> = prj.complete().names.iter().map(|(tag, _)| format!("/{}.json", crate::storage::file_stem(tag))).collect();
+    let files = mem.files().into_iter().map(|p| p.to_string_lossy().replace('\\', "/"));
+    files.filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.contains(&format!("/data/{f}/"))) && stems.iter().any(|s| p.ends_with(s.as_str()))).collect()
+}
+
+/// The tables by device, the layings and the fluid links of a project as the exchange form writes them.
+fn keyed(prj: &crate::model::Project) -> serde_json::Value {
+    serde_json::json!([prj.devices, prj.strips, prj.plugs, prj.plc_cards, prj.layout.laying, prj.fluid.links])
+}
+
+#[test]
+fn an_upgrade_killed_before_its_journal_leaves_the_folder_of_the_older_layout() {
+    for format in LAYOUT_8_FORMATS {
+        let (mem, manifest, prj) = folder_of_layout_8(format);
+        assert!(!tag_named(&mem, &prj).is_empty());
+        // The files of the project: not the journal, the lock, the cache or the backup of the session.
+        // The manifest names the new layout before any file is written (`ProjectFolder::stamp`).
+        let own = |p: &PathBuf| ["project.json", "/data/", "/pages/"].iter().any(|part| p.to_string_lossy().replace('\\', "/").contains(part));
+        let before = mem.files().into_iter().filter(own).map(|p| (p.clone(), mem.read(&p).unwrap())).collect::<Vec<_>>();
+        let faulty = Arc::new(Faulty::new(&mem));
+        let fs: Fs = faulty.clone();
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        let base = store.load().unwrap().project;
+        assert!(store.pages_stale(&base).unwrap());
+        *faulty.writes_fail_from.lock().unwrap() = Some(3);
+        let set = store.changes(Some(&base), &base, true).unwrap();
+        assert!(!store.commit_folded(&set, None, &quick(), None).unwrap_err().journaled);
+        // Every file is as it was: reopened, the project of the older layout, still to be upgraded.
+        let plain: Fs = mem.clone();
+        let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+        let read = store.load().unwrap().project;
+        assert_eq!(keyed(&read), keyed(&prj));
+        assert!(store.pages_stale(&read).unwrap());
+        let changed: Vec<_> = before.iter().filter(|(p, content)| mem.read(p).ok().as_ref() != Some(content)).map(|(p, _)| p).collect();
+        assert!(changed.is_empty() && mem.files().into_iter().filter(own).count() == before.len(), "{format}: {changed:?}");
+    }
+}
+
+#[test]
+fn an_upgrade_killed_at_any_step_reopens_with_the_same_project() {
+    for format in LAYOUT_8_FORMATS {
+        let (mut journaled, mut before) = (0, 0);
+        for killed_after in 1.. {
+            let (mem, manifest, prj) = folder_of_layout_8(format);
+            let faulty = Arc::new(Faulty::new(&mem));
+            let fs: Fs = faulty.clone();
+            let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+            let base = store.load().unwrap().project;
+            *faulty.fail_after.lock().unwrap() = Some(killed_after);
+            let set = store.changes(Some(&base), &base, true).unwrap();
+            let Err(stopped) = store.commit_folded(&set, None, &quick(), None) else { break };
+            // Reopened: the same project; after the journal the next open finishes the step, before it the folder is still to be upgraded.
+            let plain: Fs = mem.clone();
+            let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+            let read = store.load().unwrap().project;
+            assert_eq!(keyed(&read), keyed(&prj), "{killed_after}");
+            assert_eq!(store.pages_stale(&read).unwrap(), !stopped.journaled, "{killed_after}");
+            assert!(!mem.exists(&manifest.parent().unwrap().join(JOURNAL)), "{killed_after}");
+            if stopped.journaled {
+                journaled += 1;
+                assert_eq!(tag_named(&mem, &prj), Vec::<String>::new(), "{format} {killed_after}");
+            } else {
+                before += 1;
+            }
+        }
+        assert!(journaled > 0 && before > 0, "{format}: {journaled} {before}");
+    }
+}

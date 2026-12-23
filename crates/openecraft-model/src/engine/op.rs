@@ -224,6 +224,7 @@ project_fields!(
     structures: structure::Structures,
     page_templates: Vec<page_templates::PageTemplate>,
     page_types: Vec<crate::model::page_types::PageType>,
+    scripts: Vec<crate::model::scripts::Script>,
     layers: Vec<graphics::Layer>,
     line_types: Vec<graphics::LineTypeDef>,
     plot_table: Option<graphics::PlotTable>,

@@ -1041,6 +1041,143 @@ pub fn next_tab(tree: &Tree<Pane>, pane: Pane, forward: bool) -> Option<Pane> {
     first_pane(tree, tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }])
 }
 
+/// A marker of the cross shown over the tabs under the pointer while a pane is dragged
+/// (docking aid): dropped on a side marker the pane docks beside those tabs, on the
+/// centre one it becomes one of their tabs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Marker {
+    Left,
+    Right,
+    Top,
+    Bottom,
+    Center,
+}
+
+impl Marker {
+    pub const ALL: [Marker; 5] = [Marker::Left, Marker::Right, Marker::Top, Marker::Bottom, Marker::Center];
+
+    /// The direction a pane docks in and whether after the tabs (on their right, below
+    /// them); `None` for the centre (a tab).
+    pub fn side(self) -> Option<(LinearDir, bool)> {
+        match self {
+            Marker::Left => Some((LinearDir::Horizontal, false)),
+            Marker::Right => Some((LinearDir::Horizontal, true)),
+            Marker::Top => Some((LinearDir::Vertical, false)),
+            Marker::Bottom => Some((LinearDir::Vertical, true)),
+            Marker::Center => None,
+        }
+    }
+}
+
+/// Size of a marker of the cross in points.
+pub const MARKER_SIZE: f32 = 28.0;
+/// Room between the markers of the cross.
+const MARKER_GAP: f32 = 4.0;
+
+/// The markers of the cross over the tabs in `rect`, in its middle; none when the tabs
+/// are smaller than the cross.
+pub fn markers(rect: egui::Rect) -> Vec<(Marker, egui::Rect)> {
+    let step = MARKER_SIZE + MARKER_GAP;
+    let span = 3.0 * MARKER_SIZE + 2.0 * MARKER_GAP;
+    if rect.width() < span || rect.height() < span {
+        return Vec::new();
+    }
+    let c = rect.center();
+    Marker::ALL
+        .into_iter()
+        .map(|m| {
+            let (dx, dy) = match m {
+                Marker::Left => (-1.0, 0.0),
+                Marker::Right => (1.0, 0.0),
+                Marker::Top => (0.0, -1.0),
+                Marker::Bottom => (0.0, 1.0),
+                Marker::Center => (0.0, 0.0),
+            };
+            (m, egui::Rect::from_center_size(c + egui::vec2(dx * step, dy * step), egui::Vec2::splat(MARKER_SIZE)))
+        })
+        .collect()
+}
+
+/// The marker of the cross over `rect` at `pos`.
+pub fn marker_at(rect: egui::Rect, pos: egui::Pos2) -> Option<Marker> {
+    markers(rect).into_iter().find(|(_, r)| r.contains(pos)).map(|(m, _)| m)
+}
+
+/// The room of `rect` a pane dropped on `marker` takes: a half for a side, all of it as a
+/// tab.
+pub fn marker_preview(rect: egui::Rect, marker: Marker) -> egui::Rect {
+    match marker {
+        Marker::Left => rect.split_left_right_at_fraction(0.5).0,
+        Marker::Right => rect.split_left_right_at_fraction(0.5).1,
+        Marker::Top => rect.split_top_bottom_at_fraction(0.5).0,
+        Marker::Bottom => rect.split_top_bottom_at_fraction(0.5).1,
+        Marker::Center => rect,
+    }
+}
+
+/// Whether the tile `id` is `outer` or lies inside it.
+fn is_within(tree: &Tree<Pane>, mut id: TileId, outer: TileId) -> bool {
+    loop {
+        if id == outer {
+            return true;
+        }
+        match tree.tiles.parent_of(id) {
+            Some(p) => id = p,
+            None => return false,
+        }
+    }
+}
+
+/// The tabs the dragged tile can dock at with the cross under `pos`: the innermost tabs
+/// laid out there, neither within the dragged tile nor holding it alone.
+pub fn drop_target(tree: &Tree<Pane>, dragged: TileId, pos: egui::Pos2) -> Option<TileId> {
+    tree.tiles
+        .iter()
+        .filter_map(|(id, tile)| match tile {
+            Tile::Container(Container::Tabs(t)) if t.children != [dragged] && !is_within(tree, *id, dragged) => tree.tiles.rect(*id).filter(|r| r.contains(pos)).map(|r| (*id, r)),
+            _ => None,
+        })
+        .min_by(|a, b| a.1.area().total_cmp(&b.1.area()))
+        .map(|(id, _)| id)
+}
+
+/// Docks the dragged tile at the tabs `target` by the marker it was dropped on: beside
+/// them in tabs of its own, or as their tab (made active). `false` if it cannot go there.
+pub fn dock_at(tree: &mut Tree<Pane>, dragged: TileId, target: TileId, marker: Marker) -> bool {
+    match tree.tiles.get(target) {
+        Some(Tile::Container(Container::Tabs(t))) if t.children != [dragged] => {}
+        _ => return false,
+    }
+    if is_within(tree, target, dragged) {
+        return false;
+    }
+    let Some(parent) = tree.tiles.parent_of(dragged) else { return false };
+    if let Some(Tile::Container(c)) = tree.tiles.get_mut(parent) {
+        c.remove_child(dragged);
+        if let Container::Tabs(t) = c {
+            if t.active == Some(dragged) {
+                t.active = t.children.first().copied();
+            }
+        }
+    }
+    match marker.side() {
+        None => {
+            if let Some(Tile::Container(Container::Tabs(t))) = tree.tiles.get_mut(target) {
+                t.add_child(dragged);
+                t.set_active(dragged);
+            }
+        }
+        Some((dir, after)) => {
+            let new = match tree.tiles.get(dragged) {
+                Some(Tile::Container(Container::Tabs(_))) => dragged,
+                _ => tree.tiles.insert_tab_tile(vec![dragged]),
+            };
+            insert_next_to(tree, target, new, dir, after);
+        }
+    }
+    true
+}
+
 /// A tab label of at most `max` characters, cut with an ellipsis.
 pub fn truncate_label(text: &str, max: usize) -> String {
     if text.chars().count() <= max {
