@@ -384,6 +384,11 @@ fn same_dir(fs: &dyn FileSystem, dir: &Path, copy: &Path) -> bool {
         })
 }
 
+/// Copies the folder `from` with all it holds to `to`; `.git` is left out.
+pub fn copy_folder(from: &Path, to: &Path) -> Result<(), String> {
+    copy_dir(&fsys::Native, from, to)
+}
+
 fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     make_dir(fs, to)?;
     for entry in fs.list(from).map_err(|e| cannot_read(from, &e))? {
