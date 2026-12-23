@@ -478,7 +478,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   que les importations gardent sous la forme de leur source (`data/import_sources/`,
   `source_data`), ni là où un type d'objet a des textes comme ID (vérifications, règles).
   Un problème n'a pas de colonne : dans un fichier écrit sur une ligne, tous les problèmes
-  sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. Un hook de pré-commit viendra plus tard. `file_schemas` écrit
+  sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. Le hook pre-commit de git appelle
+  `fold_journal` (ci-dessous). `file_schemas` écrit
   un schéma JSON (brouillon 2020-12) pour chaque type de fichier dans un dossier (`--path`),
   `<kind>.schema.json` : le cadre du fichier (la clé unique d'un fichier de table, les clés
   d'ID d'un fichier de groupe, l'enveloppe d'un élément de bibliothèque) autour de
@@ -497,6 +498,31 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
   openecraft-cli file_schemas --project plant
+  ```
+
+- **Une exécution à côté de l'éditeur.** Quand l'éditeur a ouvert un dossier de projet,
+  il en est l'hôte : une exécution de la ligne de commande ou du serveur MCP qui ouvre le
+  dossier le rejoint au lieu d'écrire les fichiers. L'éditeur écrit d'abord ce que
+  contient son journal des transactions dans les fichiers, puis l'exécution les lit ;
+  chaque étape de l'exécution va à l'éditeur, qui l'affiche aussitôt, la met dans son
+  historique d'annulation et l'écrit dans son journal, de sorte que le dossier a un seul
+  journal. Quand l'éditeur refuse une étape (il a modifié la même valeur entre-temps), la
+  commande échoue et l'exécution relit le projet depuis l'éditeur. Quand l'éditeur ne
+  répond pas, l'exécution lit les fichiers tels qu'ils sont et n'écrit rien.
+  Quand l'éditeur se ferme, l'exécution écrit ensuite seule les fichiers ; quand il rouvre
+  le dossier, l'exécution le rejoint. Quand l'éditeur s'est arrêté avant d'écrire son
+  journal dans les fichiers (un plantage, une coupure de courant), l'exécution rejoue
+  d'abord ce que contient le journal. Un second éditeur qui ouvre le dossier rejoint le
+  premier de la même façon et affiche ses modifications ; quand le premier se ferme, le
+  second reprend le dossier et son journal.
+  `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son
+  journal dans les fichiers et échoue tant que des modifications du journal ne sont pas
+  dans les fichiers, de sorte que le commit est refusé. L'éditeur n'installe pas encore le
+  hook ; enregistré comme `.git/hooks/pre-commit`, il tient en une ligne :
+
+  ```bash
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
   ```
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné

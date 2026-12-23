@@ -55,6 +55,13 @@ pub static TOOLS: &[Tool] = &[
         run: find_device,
     },
     Tool {
+        name: "fold_journal",
+        help: tr_const!("For the pre-commit hook of git: asks the editor that has the project folder open to write the changes of its operation journal into the files now, and fails while changes of the journal are not in the files (no program answered, or one that ended left them), so that the commit is refused"),
+        params: &[optional("path", Kind::Str, tr_const!("Project folder or its .oecproj file; the current folder when left out"))],
+        needs_project: false,
+        run: fold_journal,
+    },
+    Tool {
         name: "file_schemas",
         help: tr_const!("Writes a JSON Schema (draft 2020-12) for each kind of file of a project folder or split project into a folder, <kind>.schema.json: the frame of the file with the records learnt from the demo and every example project, the property values with the built-in definitions. The agent skill set holds them in skill/schemas/. With project instead of path, the schemas of that project with its own property definitions too, in its .cache/schemas/, and a .vscode/settings.json that gives each file its schema if the folder has none"),
         params: &[
@@ -65,6 +72,15 @@ pub static TOOLS: &[Tool] = &[
         run: file_schemas,
     },
 ];
+
+/// Folds the journal of a project folder before a commit of git ([`openecraft_core::store::local::fold_before_commit`]).
+fn fold_journal(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = Path::new(a.str("path").unwrap_or("."));
+    // A split project has no journal: nothing waits.
+    let on = OnDisk::named(path)?;
+    let seq = openecraft_core::store::local::fold_before_commit(&fsys::Native, &on.dir)?;
+    Ok(json!({ "folded": seq }))
+}
 
 /// Keys whose numbers are object ids.
 const ID_KEYS: &[&str] = &["id", "ids", "section", "parent", "structure", "page", "pages", "wire", "wires", "object", "device", "cable", "harness", "enclosure", "Mounting", "mounted_on", "item", "items", "node", "nodes"];

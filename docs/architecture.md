@@ -317,7 +317,12 @@ Layers, bottom up (a module may use its own layer and the layers below):
    writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
    the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3; `store/journal_history` keeps
    the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
-   segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4);
+   segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
+   lets the other programs of the computer join the program that hosts a project folder
+   (`.lock`, `.session/local.json`, requests to fold and to apply a transaction over
+   127.0.0.1) and refuses a commit of git while journal lines wait, roadmap 3.26 PR 5, and
+   `store/local/guest` lets a second editor follow the host until it takes over; `store/lease`
+   holds the lease of a host on a network share, `.session/<n>.json`, roadmap 3.26 PR 5b);
    `store/history` writes the
    revision lines of the library items, roadmap 3.13: a save or commit with a `Writer` (one per open
    project, kept by the editor's and the command line's sessions) appends the entries of the item files
@@ -619,7 +624,7 @@ the number of a part of a device with the analysis refreshed from the cache, a p
 all built-in checks and the device view of roadmap 2.41 on the same project with structure in its tags
 (`sample::structured_bench_project`): opened (index, rows and tree), after the edit of one symbol
 (`Session::view`: the index patched, the rows of the devices of that page evaluated, which it asserts) and on a
-keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Apart from the benchmark project it imports a device list of 100,000 rows again by the foreign keys of its system, as `import_into` applies it, and writes the list with those keys (3.22 follow-ups PR 4: each key found by the index by object of `ForeignKeys`). Each result has a *target*, the budget above, which is only reported,
+keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Apart from the benchmark project it imports a device list of 100,000 rows again by the foreign keys of its system, as `import_into` applies it, and writes the list with those keys (3.22 follow-ups PR 4: each key found by the index by object of `ForeignKeys`), and it searches the mounting points in reach of a dragged device in an enclosure of 2,000 items (roadmap 2.26; alone with `-- layout`). Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the
 targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
 machines; they are lowered towards the targets as the architecture lands, and a limit never
