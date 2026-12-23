@@ -1624,7 +1624,7 @@ fn the_roots_of_the_loads_the_assemblies_and_the_inspection_check_names_and_run_
 }
 
 /// The times of the reports on the electrical calculations and the inspection against their functions, on a project
-/// with 300 circuits, motors and power supplies' loads. Median of three.
+/// with 300 circuits, heaters, coils and power supplies. Median of three.
 /// `cargo test -p openecraft-analysis --lib electrical_reports_against -- --ignored --nocapture`
 #[test]
 #[ignore = "timing, run by hand"]
@@ -1646,6 +1646,9 @@ fn time_the_electrical_reports_against_their_functions() {
         k.part(&f, FnKind::Breaker1, "1 2", |p| (p.current, p.type_number) = ("16 A".into(), "B16".into()));
         k.part(&m, FnKind::Heater, "1 2", |p| p.power = "1 kW".into());
         k.part(&c, FnKind::Coil, "A1 A2", |p| p.tech_data = "Coil power: 6 W".into());
+        let s = format!("-T{}", 100 + i);
+        k.sym("psu", x, 150.0, &s, "");
+        k.part(&s, FnKind::PowerSupply, "L N PE L+ M", |p| (p.voltage, p.current) = ("230 V AC / 24 V DC".into(), "5 A".into()));
     }
     let mut prj = k.prj;
     let a = prj.layout.enclosures[0].clone();

@@ -14,7 +14,6 @@ use crate::model::Project;
 use crate::netlist::{Connection, Netlist};
 use crate::protection::Protection;
 use crate::shortcircuit::{at_bars, faults, Bars};
-use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
 
 /// A line-up of enclosures (or one enclosure) as an assembly.
