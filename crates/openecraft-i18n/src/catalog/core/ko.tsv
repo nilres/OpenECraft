@@ -552,6 +552,7 @@ Door leaf {}	도어 날개 {}
 Door leaf {} (front view)	도어 날개 {}(정면도)
 Double socket outlet with PE	접지극 2구 콘센트
 Downstream	하위
+Downward shift of the connection point designations	연결 지점 명칭을 아래로 이동
 Drag chain	케이블 체인
 Drawing number	도면 번호
 Drill	드릴
@@ -1763,6 +1764,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	오른쪽 도어 날개
 Right door leaf (front view)	오른쪽 도어 날개(정면도)
 Right side panel	오른쪽 측면 패널
+Rightward shift of the connection point designations	연결 지점 명칭을 오른쪽으로 이동
 Ring earth electrode	환상 접지극
 Ring terminal	링 단자
 Rivet nut	리벳 너트
@@ -1910,6 +1912,7 @@ Short circuit between potentials {}	전위 간 단락: {}
 Short circuit between {} and {}	{}와(과) {} 사이가 단락되었습니다
 Short circuit between {} and {} through {}	{}와(과) {} 사이가 {}을(를) 통해 단락되었습니다
 Shut-off valve	차단 밸브
+Side of the connection point designations	연결 지점 명칭의 쪽
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	신호
 Signal and operating devices	신호 및 조작 장치

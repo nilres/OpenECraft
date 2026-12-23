@@ -739,6 +739,7 @@ Door leaf {} (front view)	Ovilehti {} (etunäkymä)
 Doors and windows go into walls	Ovet ja ikkunat sijoitetaan seiniin
 Double socket outlet with PE	Maadoitettu 2-osainen pistorasia
 Downstream	Jälkeinen
+Downward shift of the connection point designations	Liitäntäpisteiden merkintöjen siirto alaspäin
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
 Drill	Pora
@@ -2264,6 +2265,7 @@ Revision {} is in review: withdraw it before changing released pages	Revisio {} 
 Right door leaf	Oikea ovilehti
 Right door leaf (front view)	Oikea ovilehti (etunäkymä)
 Right side panel	Oikea sivuseinä
+Rightward shift of the connection point designations	Liitäntäpisteiden merkintöjen siirto oikealle
 Ring earth electrode	Rengasmaadoitus
 Ring terminal	Rengaskaapelikenkä
 Rivet nut	Niittimutteri
@@ -2433,6 +2435,7 @@ Short circuit between {} and {} through {}	Oikosulku {} – {} ({} kautta)
 Shortest trip time of selective RCDs at 5 × IΔn (ms)	Selektiivisten vikavirtasuojien lyhin laukaisuaika virralla 5 × IΔn (ms)
 Shortest trip time of selective RCDs at IΔn (ms)	Selektiivisten vikavirtasuojien lyhin laukaisuaika virralla IΔn (ms)
 Shut-off valve	Sulkuventtiili
+Side of the connection point designations	Liitäntäpisteiden merkintöjen puoli
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaali
 Signal and operating devices	Merkinanto- ja ohjauslaitteet

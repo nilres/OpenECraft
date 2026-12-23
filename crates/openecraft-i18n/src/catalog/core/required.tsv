@@ -749,6 +749,7 @@ Door leaf {} (front view)	Türflügel {} (Frontansicht)	Vantail {} (vue de face)
 Doors and windows go into walls	Türen und Fenster kommen in Wände	Les portes et fenêtres se placent dans les murs	Las puertas y ventanas van en las paredes
 Double socket outlet with PE	Doppelsteckdose mit Schutzkontakt	Prise double avec terre	Toma doble con tierra
 Downstream	Nachgeschaltet	Aval	Aguas abajo
+Downward shift of the connection point designations	Abwärtsverschiebung der Anschlussbezeichnungen	Décalage vers le bas des désignations de connexion	Desplazamiento hacia abajo de las designaciones de conexión
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
 Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
 Drill	Bohrer	Foret	Broca
@@ -2282,6 +2283,7 @@ Revision {} is in review: withdraw it before changing released pages	Revision {}
 Right door leaf	Rechter Türflügel	Vantail droit de la porte	Hoja derecha de la puerta
 Right door leaf (front view)	Rechter Türflügel (Frontansicht)	Vantail droit de la porte (vue de face)	Hoja derecha de la puerta (vista frontal)
 Right side panel	Rechte Seitenwand	Paroi latérale droite	Panel lateral derecho
+Rightward shift of the connection point designations	Rechtsverschiebung der Anschlussbezeichnungen	Décalage à droite des désignations de connexion	Desplazamiento a la derecha de las designaciones de conexión
 Ring earth electrode	Ringerder	Boucle de terre	Anillo de tierra
 Ring terminal	Ringkabelschuh	Cosse à œillet	Terminal de ojal
 Rivet nut	Einnietmutter	Écrou à sertir	Tuerca remachable
@@ -2451,6 +2453,7 @@ Short circuit between {} and {} through {}	Kurzschluss zwischen {} und {} über 
 Shortest trip time of selective RCDs at 5 × IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à 5 × IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Shortest trip time of selective RCDs at IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a IΔn (ms)
 Shut-off valve	Absperrventil	Vanne d'arrêt	Válvula de cierre
+Side of the connection point designations	Seite der Anschlussbezeichnungen	Côté des désignations de connexion	Lado de las designaciones de conexión
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal	Signal	Señal
 Signal and operating devices	Melde- und Bediengeräte	Appareils de signalisation et de commande	Aparatos de señalización y mando

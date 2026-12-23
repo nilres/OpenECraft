@@ -586,6 +586,7 @@ Door leaf {}	Skrzydło drzwi {}
 Door leaf {} (front view)	Skrzydło drzwi {} (widok z przodu)
 Double socket outlet with PE	Gniazdo podwójne z uziemieniem
 Downstream	Za
+Downward shift of the connection point designations	Przesunięcie oznaczeń punktów połączeń w dół
 Drag chain	Prowadnik kablowy
 Drawing number	Numer rysunku
 Drill	Wiertło
@@ -1855,6 +1856,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Prawe skrzydło drzwi
 Right door leaf (front view)	Prawe skrzydło drzwi (widok z przodu)
 Right side panel	Prawa ściana boczna
+Rightward shift of the connection point designations	Przesunięcie oznaczeń punktów połączeń w prawo
 Ring earth electrode	Uziom otokowy
 Ring terminal	Końcówka oczkowa
 Rivet nut	Nitonakrętka
@@ -2005,6 +2007,7 @@ Short circuit between potentials {}	Zwarcie między potencjałami {}
 Short circuit between {} and {}	Zwarcie między {} a {}
 Short circuit between {} and {} through {}	Zwarcie między {} a {} przez {}
 Shut-off valve	Zawór odcinający
+Side of the connection point designations	Strona oznaczeń punktów połączeń
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sygnał
 Signal and operating devices	Aparatura sygnalizacyjna i sterownicza

@@ -579,6 +579,7 @@ Door leaf {}	Dørfløj {}
 Door leaf {} (front view)	Dørfløj {} (frontvisning)
 Double socket outlet with PE	Dobbelt stikkontakt med jord
 Downstream	Efterfølgende
+Downward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne nedad
 Drag chain	Slæbekæde
 Drawing number	Tegningsnummer
 Drill	Bor
@@ -1842,6 +1843,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Højre dørfløj
 Right door leaf (front view)	Højre dørfløj (frontvisning)
 Right side panel	Højre sideplade
+Rightward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne til højre
 Ring earth electrode	Ringjord
 Ring terminal	Ringkabelsko
 Rivet nut	Nittemøtrik
@@ -1990,6 +1992,7 @@ Short circuit between potentials {}	Kortslutning mellem potentialerne {}
 Short circuit between {} and {}	Kortslutning mellem {} og {}
 Short circuit between {} and {} through {}	Kortslutning mellem {} og {} via {}
 Shut-off valve	Afspærringsventil
+Side of the connection point designations	Side for tilslutningsbetegnelserne
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- og betjeningsenheder

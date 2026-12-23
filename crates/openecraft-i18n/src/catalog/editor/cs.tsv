@@ -1109,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
 For the daylight at a moment; the daylight factor is calculated without them	Pro denní světlo v určitém okamžiku; činitel denní osvětlenosti se počítá bez nich
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Pro automaticky umístěná označení: Vlevo je nad a Vpravo pod vodorovným přívodem. Stránka může mít vlastní hodnoty mezi svými vlastnostmi; označení umístěné ručně nebo posunuté u svého symbolu zůstane na místě.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pro import do správy artiklů EPLAN (atributy P_ARTICLE_*, texty v en_US)
 For the pages of all sections: . gives C.1, nothing C1	Pro stránky všech oddílů: . dá C.1, nic dá C1
 Form	Forma
@@ -2066,6 +2067,7 @@ Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
 Pairs in schematic order (1-2, 3-4 …)	Dvojice v pořadí schématu (1-2, 3-4 …)
 Pan the 3D view	Posouvat 3D pohled
 Pan the page, the panel layout and the plans	Posouvat stránku, rozvržení rozváděče a plány
+Pane in new window	Panel v novém okně
 Pane menu	Nabídka panelu
 Panel wiring report	Výkaz zapojení rozváděče
 Panes	Panely
@@ -2733,6 +2735,7 @@ Shows the observer in the lighting view	Zobrazí pozorovatele v zobrazení osvě
 Shows the page and the 3D view side by side in this workspace	Zobrazí stránku a 3D pohled vedle sebe v tomto pracovním prostoru
 Shows the page as a second page in a window of its own, to move to another monitor	Zobrazí stránku jako druhou stránku ve vlastním okně, které lze přesunout na jiný monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Zobrazí stránku ve vlastním okně s pásem karet, které lze přesunout na jiný monitor; úpravy zůstávají v souladu s hlavním oknem
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Zobrazí naposledy kliknutý panel (vlastnosti, navigátor, nástroj, …) ve vlastním okně, které lze přesunout na jiný monitor; přetažení jeho karty z okna udělá totéž
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zobrazí vlastnosti uložené na projektovém serveru; změníte je zde, pokud smíte a nikdo nezamkl data projektu
 Shows the room in the lighting view	Zobrazí místnost v zobrazení osvětlení
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Zobrazí místnosti ve dne v okamžiku pozemku, svítidla vypnutá: osvětlenost na jejich pracovních rovinách pod sluncem tam, kde pak stojí, a oblohou dané hodiny, se slunečními skvrnami na podlahách a stěnách
