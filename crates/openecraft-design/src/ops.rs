@@ -573,7 +573,8 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
     if s.sym == key {
         return Ok(Vec::new());
     }
-    if crate::symlib::library_key(&key) == s.library_key() && crate::symlib::inputs::values_of(&key) != crate::symlib::inputs::values_of(&s.sym) {
+    let library = crate::symlib::library_key(&key) == s.library_key() && crate::symlib::library_symbol(prj, &key).is_some();
+    if library && crate::symlib::inputs::values_of(&key) != crate::symlib::inputs::values_of(&s.sym) {
         return crate::symbol_inputs::redraw_as(prj, page, id, &key);
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;

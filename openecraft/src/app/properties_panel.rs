@@ -923,6 +923,14 @@ impl App {
                         }
                         ui.end_row();
                     }
+                    for (input, value) in openecraft_core::symbol_inputs::inputs_of(&self.session.prj, &s.sym) {
+                        ui.label(&input.name);
+                        let id = egui::Id::unique(("symbol_input_value", s.id, &input.name));
+                        if let Some(value) = openecraft_panes::app::symbol_inputs_ui::value_field(ui, id, &input, value.as_deref()) {
+                            out.steps.push(Step::SymbolInput { symbol: s.id, name: input.name.clone(), value });
+                        }
+                        ui.end_row();
+                    }
                 });
                 ui_kit::hairline(ui);
                 ui.horizontal_wrapped(|ui| {

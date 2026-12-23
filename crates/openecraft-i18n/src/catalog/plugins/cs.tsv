@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Definice kabelu vyžaduje počáteční a koncový bod
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Běžné stínění: screen, roller_blind, blackout, venetian_25 nebo louvres_80
 A connection needs two different connection points	Spojení potřebuje dva různé přípojné body
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Vazba říká, jak vůči sobě leží dva prvky skříně. Prvky lze posunout: nic je samo nenásleduje. Náprava: vraťte prvky zpět, změňte hodnotu vazby nebo ji smažte.
 A copper bar needs at least one segment	Měděná přípojnice potřebuje alespoň jeden úsek
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID konektoru (povinné, pokud se neodebírá)
 Connects two connection points with wires routed around symbols and other wires	Propojí dva přípojné body vodiči vedenými kolem symbolů a jiných vodičů
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Spojí dva porty stanic síťovým kabelem; stávající spojení na těchto portech se nahradí
+Constraints of the panel layout	Vazby rozložení rozvaděče
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Zkopíruje položku knihovny do jiné normy než General, jak ji projekt nyní řeší, nebo z jiné normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Zkopíruje texty funkcí mezi jednopólovým schématem a schématem zapojení tam, kde je jedna strana prázdná
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti s daty jejich přístrojů (díly, kabely, svorkovnice, karty PLC); přístroje dostanou nová označení, svorky nová čísla
@@ -472,6 +474,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor na ní přichytává (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, platí velikost mřížky uživatele
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Úchopový bod přístroje: start (levý nebo horní okraj), center (výchozí) nebo end (pravý nebo dolní okraj)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Předá programy skříně do výroby jako zakázku: manifest a programy všech jejích ploch a měděných přípojnic
 Has a divider between power and signal cables	Má přepážku mezi silovými a signálními kabely
 Height above the floor in metres	Výška nad podlahou v metrech
@@ -658,6 +661,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Vypíše položky knihovny projektu s druhem, klíčem, ID a hashem obsahu; hash se mění s každou změnou položky, včetně přejmenování, pokud položka obsahuje svůj název
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Vypíše řádky textů projektu bez překladu pro každý cílový jazyk s místy, kde se vyskytují
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Vypíše montážní body lišt skříně a úchopové body jejích přístrojů s jejich polohou na ploše a dvojici, kterou je každý přístroj namontován
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Vypíše schémata číslování položek knihovny: druh, segmenty a úrovně stromu
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the page types: the built-in ones and those of the project, with their flags	Vypíše typy stránek: vestavěné a typy projektu, s jejich příznaky
@@ -753,7 +757,9 @@ Motions of the simulation	Pohyby simulace
 Mounting height above the floor in mm (default: that of the part)	Montážní výška nad podlahou v mm (výchozí: ta z dílu)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montážní rovina: její název nebo číslo v rozváděči (1 je první)
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Montážní bod lišty: line (kdekoli, výchozí), start (levý nebo horní konec), center nebo end (pravý nebo dolní konec)
 Mounting size must contain a positive width and height	Montážní velikost musí obsahovat kladnou šířku a výšku
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Namontuje přístroj na lištu dvojicí bodů: jeho úchopový bod leží na montážním bodu lišty (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Přesune sloupec schématu popisování před jiný sloupec; exportované popisy mají toto pořadí
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Přesune průchozí bod trasy vodiče, kabelu nebo trubky; vedení hlásí chybu, kde jím trasa nemůže vést
 Moves a core of a cable before another core; wires keep their cores	Přesune žílu kabelu před jinou žílu; vodiče si ponechají své žíly
@@ -1020,6 +1026,7 @@ Pin designation	Označení pinu
 Pin designation to put it before; without it: at the end	Označení pinu, před který ho umístit; bez něj: na konec
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Připne položku knihovny k revizi projektu: synchronizace knihovny ji uvede jako připnutou a nenahradí ji ani neodstraní, ani když je zdroj novější, dokud nebude odepnuta
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Připne položku knihovny k normě ze seznamu jejího druhu, aby se její klíč řešil odtud bez ohledu na to, co stojí před ní
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Poloha úchopového bodu na přímce v mm od začátku lišty; výchozí je místo nejblíže přístroji
 Placed by hand: X offset of its first contact from the insertion point in mm	Umístěno ručně: posun X prvního kontaktu od vkládacího bodu v mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Umístěno ručně: posun Y prvního kontaktu od vkládacího bodu v mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Hodnoty zástupných symbolů KEY=hodnota; KEY2=hodnota (může používat {OPTION})
@@ -1115,6 +1122,7 @@ Quantity per end (default 1)	Množství na konec (výchozí 1)
 R/X ratio of the supply impedance	Poměr R/X impedance napájení
 Rack number	Číslo nosného rámu
 Rail id (action rail)	ID lišty (akce rail)
+Rail id; the nearest rail on the face of the device by default	ID lišty; výchozí je nejbližší lišta na ploše přístroje
 Rapid traverse, mm/min	Rychloposuv, mm/min
 Rated current of the supply in A (0: not limited)	Jmenovitý proud přívodu v A (0: neomezeno)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Jmenovitý výkon napájecího transformátoru v kVA (0: žádný, zkratové proudy jsou zadány)

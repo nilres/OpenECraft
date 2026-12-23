@@ -529,7 +529,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("identity", &["model", "objectid", "options", "properties", "schema", "uuid"]),
     ("names", &["issue", "model", "structure"]),
     ("potentials", &["functions", "model", "netlist", "wirenum"]),
-    ("functions", &["model", "parts", "properties", "props", "symbols"]),
+    ("functions", &["model", "parts", "properties", "props", "symbols", "symlib"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).
     ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "text_height", "units"]),
@@ -594,6 +594,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
     ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
+    ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "storage"]),
     ("compare", &["model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
@@ -1926,7 +1927,7 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 45] = [
+    const READERS: [(&str, &str); 46] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
         ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
         ("crates/openecraft-canvas/src/editor.rs", "the page shown draws it faint"),
@@ -1945,6 +1946,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-design/src/interchange.rs", "ids in use"),
         ("crates/openecraft-design/src/ops.rs", "names and references follow a rename"),
         ("crates/openecraft-design/src/strips.rs", "a jumper to a terminal that is switched off is no loose end"),
+        ("crates/openecraft-design/src/symbol_inputs.rs", "the values of placed symbols follow a renamed input"),
         ("crates/openecraft-model/src/changes.rs", "what an edit touched"),
         ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
         ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),

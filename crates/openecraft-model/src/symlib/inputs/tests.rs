@@ -125,9 +125,9 @@ fn keys_keep_values_and_scale() {
     assert_eq!(with_values(&key, &values_of(&key)), key, "one spelling for the same values");
     assert_eq!(with_values(&key, &Values::new()), "user:socket@0.5");
     assert_eq!(placed_as("user:other", &key), key.replace("user:socket", "user:other"));
-    assert_eq!(with_values("cb1", &list), "cb1", "a built-in symbol takes none");
+    assert_eq!(with_values("inst_socket_outlet", &values(&[("usb", "true")])), "inst_socket_outlet?usb=true", "a shipped symbol takes them too");
     // Keys that only look alike stay whole.
-    for key in ["user:what?", "user:a?b", "user:a?B=1", "cb1?usb=true"] {
+    for key in ["user:what?", "user:a?b", "user:a?B=1"] {
         assert_eq!((library_key(key), values_of(key)), (key, Values::new()));
     }
 }

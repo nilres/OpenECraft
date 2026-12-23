@@ -1405,7 +1405,9 @@ One schematic page, the potentials of IEC 60204-1	Одна сторінка сх
 One-way flow control valve	Дросель зі зворотним клапаном
 Only a luminaire on the ceiling hangs below it	Лише світильник на стелі можна підвісити під нею
 Only a luminaire on the ceiling is moved on the floor plan	Лише світильник на стелі переміщується на плані
+Only a place on the line of the rail takes an offset	Зміщення має лише місце на лінії рейки
 Only another enclosure can be bayed there	Туди можна прибудувати лише іншу шафу
+Only devices are mounted on a rail	На рейку монтуються лише пристрої
 Only revisions that are not released can be submitted	Подавати можна лише незатверджені ревізії
 Only symbols of the symbol library can be scaled	Масштабувати можна лише символи з бібліотеки символів
 Only {}	Лише {}
@@ -2030,6 +2032,7 @@ Smoke alarm	Димовий сповіщувач
 Smoke detector	Димовий сповіщувач
 Socket outlet	Штепсельна розетка
 Socket outlet three-phase	Штепсельна розетка трифазна
+Socket outlet, 1 to 4 outlets	Розетка, від 1 до 4 місць
 Socket outlets and power	Розетки та силова мережа
 Socket side (female)	Бік гнізд (розетка)
 Soft starter	Пристрій плавного пуску
@@ -2271,6 +2274,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Світильник мож�
 The macro box has no items left	У рамці макросу не залишилося елементів
 The maintenance factor is above 0 and at most 1	Коефіцієнт обслуговування більший за 0 і не більший за 1
 The median illuminance outside is 0 or above	Медіана зовнішньої освітленості дорівнює 0 або більша
+The middle of the device would not be on the rail	Середина пристрою опинилася б поза рейкою
 The middle of the furniture has to lie in the floor plan of {}	Середина меблів має лежати на плані {}
 The middle of the task area has to lie in the floor plan of {}	Середина зони зорової задачі має лежати на плані {}
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
@@ -2344,6 +2348,7 @@ The workbook has no sheet	Книга не містить аркушів
 The working plane has to lie between the floor and the ceiling at {} mm	Робоча площина має лежати між підлогою та стелею на {} mm
 The year of weather does not hold the 8760 hours of a year	Рік погоди не містить 8760 годин року
 There is no element at place {}	На позиції {} немає елемента
+There is no mounting rail on the face of the device	На поверхні пристрою немає монтажної рейки
 Thermal overload relay	Теплове реле перевантаження
 Thermal overload relay 1-pole	Теплове реле перевантаження, 1-полюсне
 Thermal overload relay 2-pole	Теплове реле перевантаження, 2-полюсне
@@ -2465,10 +2470,12 @@ Unknown cable {}	Невідомий кабель {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Невідомий обсяг копіювання {}: вкажіть full, without_reports, header або interactive
 Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
+Unknown handle: {}	Невідома точка захоплення: {}
 Unknown job {}	Невідоме завдання {}
 Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown macro	Невідомий макрос
+Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
 Unknown representation type: {}	Невідомий тип подання: {}
@@ -2582,7 +2589,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Неправильна кількість значень для {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
-Yes / no	Так / ні
 Zener diode	Стабілітрон
 above	зверху
 accepted	прийнято
@@ -2973,6 +2979,8 @@ yellow	жовтий
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система збірних шин з {} шинами з'єднує {} провідники ({}): коротке замикання
 {}: the busbar {} of earth electrode {} does not exist	{}: шини {} заземлювача {} не існує
 {}: the class {} has the letter code {} in {}	{}: клас {} має літерний код {} у {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: залежність {} ({}) вказує елемент або точку, яких немає
+{}: the constraint {} ({}) of {} is off by {}	{}: залежність {} ({}) для {} порушено на {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: виріз для {} виходить за стик між стулками дверей і виконується вручну
 {}: the device has its main function at symbol {}; place that function instead	{}: головна функція пристрою знаходиться біля символу {}; розмістіть натомість її
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: пристрій не має головної функції для розміщення в компонуванні шафи; використовуйте place_panel_device

@@ -625,6 +625,8 @@ impl Check<'_> {
                 refer(&["project", "names"], "structure", &rows, ROW);
             } else if name == LAYOUT_FILE {
                 refer(&["enclosures", "items"], "mounted_on", &items, ITEM);
+                // A constraint may outlive its items: the check `layout_constraints` reports it.
+                refer(&["enclosures", "constraints", "refs"], "item", &None, ITEM);
                 refer(&["enclosures"], "bayed_to", &enclosures, ENCLOSURE);
                 refer(&["enclosures"], "room", &enclosures, ENCLOSURE);
                 refer(&["enclosures"], "level", &levels, LEVEL);
