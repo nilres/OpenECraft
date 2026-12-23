@@ -1,6 +1,7 @@
 # Assignments `x.tag = …` outside tests, per file (checked by openecraft/src/conventions/tests.rs; the counts may only fall).
-# A symbol's tag is set with `SymbolInst::set_tag` (plan 2.2b PR 3); what is left are the setters themselves and the
-# holders of the next pull requests (cables, harnesses); a panel item uses `PanelItem::set_tag`.
+# A symbol's tag is set with `SymbolInst::set_tag` (plan 2.2b PR 3), a panel item's with `PanelItem::set_tag`; what is left
+# are the setters themselves, the walk over every tag field (`tag_fields`), the own tags of cables and harnesses, which
+# stay texts of their rows in the store form too (plan 2.2b PR 5), and the editors' own state.
 crates/openecraft-api/src/builtin/routing.rs 1
 crates/openecraft-design/src/cabledef.rs 1
 crates/openecraft-design/src/macros.rs 1

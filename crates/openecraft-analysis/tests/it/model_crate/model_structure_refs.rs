@@ -1300,3 +1300,101 @@ fn verify_reports_a_lost_row_of_a_report_block_once() {
     let found = openecraft_core::verify::verify_with(&back, &an).findings.iter().filter(|f| f.message.contains("report block") && f.message.contains(&format!("row {gone},"))).count();
     assert_eq!(found, 1);
 }
+
+/// Every string of the store form `v` with where it is: the values, and the keys of the maps (`<at>.<key>#key`).
+fn strings(v: &Value, at: String, out: &mut Vec<(String, String)>) {
+    match v {
+        Value::String(s) => out.push((at, s.clone())),
+        Value::Array(a) => a.iter().enumerate().for_each(|(i, x)| strings(x, format!("{at}[{i}]"), out)),
+        Value::Object(o) => o.iter().for_each(|(k, x)| {
+            out.push((format!("{at}.{k}#key"), k.clone()));
+            strings(x, format!("{at}.{k}"), out)
+        }),
+        _ => {}
+    }
+}
+
+/// Roadmap 2.2 done-when test 2 (2.2b PR 5c and 5d): the store form of no example holds a device tag, a
+/// connection point of one or a cable tag as a text, neither in a holder nor as the key of a map (tables by
+/// device, layings of routes `a|b` and `hose:a|b`, fluid links); each names its device or cable by id. Named
+/// exceptions: the rows of the names and the tags of cables and harnesses (they are the tags), free texts of
+/// pages and property rows, and the revisions (snapshots keep their texts).
+#[test]
+fn no_device_or_cable_tag_is_stored_as_text_in_any_example() {
+    const EXCEPTIONS: [&str; 4] = [".names[", ".texts[", ".property_rows[", ".revisions["];
+    let own_tag = |at: &str| ["cables", "harnesses"].iter().any(|list| at.strip_prefix(&format!(".{list}[")).and_then(|rest| rest.split_once("]")).is_some_and(|(i, rest)| i.parse::<usize>().is_ok() && rest == ".tag"));
+    for (name, prj) in projects() {
+        let tags: std::collections::HashSet<&str> = prj.names.iter().map(|(tag, _)| tag.as_str()).chain(prj.cables.iter().map(|c| c.tag.as_str()).filter(|t| !t.is_empty())).collect();
+        let names_tag = |s: &str| s.split('|').map(|end| end.strip_prefix("hose:").unwrap_or(end)).any(|end| tags.contains(end) || end.split_once(':').is_some_and(|(tag, _)| tags.contains(tag)));
+        let mut all = Vec::new();
+        strings(&stored(&prj), String::new(), &mut all);
+        let held: Vec<_> = all.into_iter().filter(|(_, s)| names_tag(s)).filter(|(at, _)| !EXCEPTIONS.iter().any(|e| at.contains(e)) && !own_tag(at)).collect();
+        assert!(held.is_empty(), "{name}: {held:?}");
+    }
+}
+
+/// The exchange form keeps the texts: no holder of any example names its device by id there.
+#[test]
+fn the_exchange_form_of_every_example_names_devices_by_tag() {
+    for (name, prj) in projects() {
+        let text = exchange(&prj).to_string();
+        let by_id = stored(&prj).to_string();
+        let bound = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.device.id().is_some());
+        if let Some(s) = bound {
+            let id = s.device.id().unwrap();
+            assert!(by_id.contains(&format!("\"tag\":{{\"id\":{id}}}")), "{name}");
+            assert!(!text.contains(&format!("\"tag\":{{\"id\":{id}}}")) && text.contains(&format!("\"tag\":{}", serde_json::to_string(&s.tag).unwrap())), "{name}");
+        }
+    }
+}
+
+/// A device of the demo with a row in the table by device, a laying of a route between two of its points and
+/// a fluid link to another device, the tags and ids of both.
+fn keyed_maps() -> (Project, (String, u64), (String, u64)) {
+    let mut prj = demo_project();
+    prj.normalize();
+    let tag = prj.devices.iter().map(|(t, _)| t.clone()).find(|t| prj.names.get(t).is_some()).expect("a device row of a named device");
+    let other = prj.names.iter().map(|(t, _)| t.clone()).find(|t| *t != tag).unwrap();
+    let (id, other_id) = (prj.names.get(&tag).copied().unwrap(), prj.names.get(&other).copied().unwrap());
+    prj.layout.laying.insert(format!("{tag}:1|{other}:2").into(), openecraft_core::model::routing3d::Laying::default());
+    prj.layout.laying.insert(format!("hose:{tag}:P|free:1").into(), openecraft_core::model::routing3d::Laying::default());
+    prj.fluid.links.insert(tag.as_str().into(), vec![other.as_str().into()]);
+    prj.bind_devices();
+    (prj, (tag, id), (other, other_id))
+}
+
+/// Roadmap 2.2b PR 5d: the maps keyed by a device or a route are keyed by the ids in the store form (a free end
+/// stays a text) and read back bound; the exchange form keeps the texts.
+#[test]
+fn the_maps_keyed_by_device_or_route_name_the_ids_in_the_store_form_only() {
+    let (prj, (tag, id), (other, other_id)) = keyed_maps();
+    let v = stored(&prj);
+    assert!(v["devices"].get(format!("~{id}")).is_some() && v["devices"].get(&tag).is_none(), "{}", v["devices"]);
+    let laying = &v["layout"]["laying"];
+    assert!(laying.get(format!("~{id}:1|~{other_id}:2")).is_some() && laying.get(format!("hose:~{id}:P|free:1")).is_some(), "{laying}");
+    assert_eq!(v["fluid"]["links"], json!({ format!("~{id}"): [{ "id": other_id }] }));
+    let x = exchange(&prj);
+    assert!(x["devices"].get(&tag).is_some() && x["layout"]["laying"].get(format!("{tag}:1|{other}:2")).is_some(), "{}", x["layout"]["laying"]);
+    assert_eq!(x["fluid"]["links"], json!({ tag.clone(): [other.clone()] }));
+    let back = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(back.devices, prj.devices);
+    assert_eq!(back.layout.laying, prj.layout.laying);
+    assert_eq!(back.fluid.links, prj.fluid.links);
+    assert!(back.layout.laying.keys().all(|k| k.id().is_some()) && back.fluid.links.keys().all(|k| k.id() == Some(id)));
+    assert_eq!(serde_json::to_value(&back).unwrap(), x);
+}
+
+/// A rename changes the row of the name and none of the keys of the store form.
+#[test]
+fn a_rename_changes_no_key_of_a_map_by_device_or_route() {
+    let (mut prj, (tag, _), _) = keyed_maps();
+    let before = stored(&prj);
+    openecraft_core::ops::rename_device(&mut prj, &tag, "-RENAMED9");
+    prj.refresh_device_tags();
+    assert!(prj.devices.get("-RENAMED9").is_some() && prj.fluid.links.keys().any(|k| k.as_str() == "-RENAMED9"));
+    let after = stored(&prj);
+    for field in [&["devices"][..], &["layout", "laying"], &["fluid", "links"]] {
+        let at = |v: &Value| field.iter().fold(v.clone(), |v, f| v[f].clone());
+        assert_eq!(at(&after), at(&before), "{field:?}");
+    }
+}

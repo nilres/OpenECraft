@@ -1614,5 +1614,5 @@ fn translators_are_read_from_describe_and_answered_by_translate() {
     let c = p.command("machine_translate").unwrap().clone();
     let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
     assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
-    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(missing[0].to_uppercase().as_str()));
+    assert_eq!(prj.languages.lookup(&missing[0], "de").as_deref(), Some(missing[0].to_uppercase().as_str()));
 }

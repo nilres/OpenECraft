@@ -1183,6 +1183,7 @@ pub fn shipped_symbol_file(symbol: &crate::model::symlib::UserSymbol, standard: 
 pub(crate) fn layout_9_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
     extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new()).unwrap();
+    crate::storage::to_layout_8(&mut files, prj);
     files
 }
 
@@ -1192,6 +1193,7 @@ pub(crate) fn layout_9_files(prj: &Project) -> Files {
 pub(crate) fn layout_10_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
     extract_kinds(&mut files, &KINDS[..LAYOUT_10_KINDS], |_| true, &mut Filed::new()).unwrap();
+    crate::storage::to_layout_8(&mut files, prj);
     files
 }
 
@@ -1204,6 +1206,7 @@ pub(crate) fn layout_12_files(prj: &Project) -> Files {
     extract_kinds(&mut files, &KINDS[..LAYOUT_12_KINDS], |_| true, &mut filed).unwrap();
     let index = crate::storage::index_with_library(&files[INDEX], 1, filed).unwrap().unwrap();
     files.insert(INDEX.into(), index);
+    crate::storage::to_layout_8(&mut files, prj);
     files
 }
 
@@ -1217,6 +1220,7 @@ pub(crate) fn layout_19_files(prj: &Project) -> Files {
     if let Some(index) = crate::storage::index_with_library(&files[INDEX], INDEX_LIBRARY, filed).unwrap() {
         files.insert(INDEX.into(), index);
     }
+    crate::storage::to_layout_8(&mut files, prj);
     files
 }
 

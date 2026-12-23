@@ -1307,6 +1307,7 @@ Names snapshot {}, which the files do not have	Wskazuje migawkę {}, której nie
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
 Needs the right {}	Wymaga uprawnienia {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	To nie jest ani skoroszyt programu Excel (.xlsx), ani plik CSV w UTF-8
 Net {}	Sieć {}
 Nets	Sieci
 Network (m)	Sieć (m)
@@ -2904,6 +2905,7 @@ yellow	żółty
 {}: category 4 needs a high DCavg and MTTFd	{}: kategoria 4 wymaga wysokiego DCavg i MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
+{}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
 {}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})

@@ -65,6 +65,8 @@ pub enum Kind {
     Wire,
     /// A page, by its full name.
     Document,
+    /// A symbol definition of the project, by name.
+    Symbol,
     Project,
     /// A station of the PLC hardware, by name.
     PlcStation,

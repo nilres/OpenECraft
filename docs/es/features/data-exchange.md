@@ -57,6 +57,17 @@ las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 20
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.
 
+Un dibujo cuyos bloques llevan una designación de dispositivo como atributo (`TAG`, `NAME`,
+`DEVICE`, `DESIGNATION` o `BMK`) se abre primero en la vista previa de importación. La vista
+previa lista la página, los símbolos y los dispositivos que la importación añadiría, los
+dispositivos que el proyecto ya tiene (encontrados por su designación; conservan sus datos y
+solo reciben los artículos y las propiedades que les faltan) y las entidades que deja fuera.
+Nada cambia hasta *Importar todo*, que importa el dibujo como un solo paso de deshacer y
+muestra la página nueva. Los parámetros sobre la lista convierten los bloques en símbolos
+(marcado al principio), reducen un dibujo grande y asignan los atributos, p. ej.
+`BMK=tag,PN=part`. Línea de comandos / MCP: `import_dxf` e `import_dwg` con `symbols`, y
+`dry_run` para la propuesta.
+
 **Dibujos de referencia** (*Insertar › Dibujo de referencia…*; la sección *Dibujos de
 referencia* de las *Propiedades de la página* y, para un nivel, de la pestaña *Plano en
 papel* del panel *Edificios*): el DXF o DWG de otro oficio – el plano del arquitecto, el

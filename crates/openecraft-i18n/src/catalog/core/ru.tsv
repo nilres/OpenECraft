@@ -1296,6 +1296,7 @@ Names snapshot {}, which the files do not have	Ссылается на сним�
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
 Needs the right {}	Требуется право {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не книга Excel (.xlsx) и не файл CSV в UTF-8
 Net {}	Цепь {}
 Nets	Цепи
 Network (m)	Сеть (м)
@@ -2883,6 +2884,7 @@ yellow	жёлтый
 {}: category 4 needs a high DCavg and MTTFd	{}: для категории 4 нужны высокие DCavg и MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: для категории {} нужен DCavg не менее 60 %
 {}: category {} needs measures against common cause failure	{}: для категории {} нужны меры против отказов по общей причине
+{}: column {} holds a formula without a value: {}	{}: столбец {} содержит формулу без значения: {}
 {}: compression method not supported	{}: метод сжатия не поддерживается
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки подключения {} символа подключены; парной перекрёстной ссылкой может быть только изображение без проводов
 {}: connection points {} used by {} functions (pages {})	{}: точки подключения {} используются {} функциями (страницы {})

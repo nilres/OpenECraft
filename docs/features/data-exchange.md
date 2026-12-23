@@ -52,6 +52,16 @@ with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in 
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
 
+A drawing whose blocks carry a device tag as an attribute (`TAG`, `NAME`, `DEVICE`,
+`DESIGNATION` or `BMK`) opens in the import preview first. The preview lists the page, the
+symbols and the devices the import would add, the devices the project has already (found
+by their tag; they keep their data and get only the parts and properties they lack) and the
+entities it leaves out. Nothing changes until *Import all*, which imports the drawing as one
+undo step and shows the new page. The parameters above the list turn the blocks into symbols
+(ticked at first), scale a large drawing down and map the attributes, e.g.
+`BMK=tag,PN=part`. Command line / MCP: `import_dxf` and `import_dwg` with `symbols`, and
+`dry_run` for the proposal.
+
 **Reference drawings** (*Insert › Reference drawing…*; the section *Reference drawings*
 of the *Page properties* and, for a level, of the tab *Floor plan on paper* of the
 *Buildings* pane): the DXF or DWG of another trade – the architect's floor plan, the

@@ -50,6 +50,7 @@ openecraft-aml = { path = "../crates/openecraft-aml" }
 openecraft-integration = { path = "../crates/openecraft-integration" }
 openecraft-pdf = { path = "../crates/openecraft-pdf" }
 openecraft-dwg = { path = "../crates/openecraft-dwg" }
+openecraft-dxf = { path = "../crates/openecraft-dxf" }
 openecraft-remote = { path = "../crates/openecraft-remote" }
 openecraft-panes = { path = "../crates/openecraft-panes" }
 
