@@ -555,6 +555,7 @@ Door leaf {}	扉 {}
 Door leaf {} (front view)	扉 {} (正面図)
 Double socket outlet with PE	接地極付き 2 口コンセント
 Downstream	下位
+Downward shift of the connection point designations	接続ポイントの名称の下への移動
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
 Drill	ドリル
@@ -1084,6 +1085,7 @@ Main contacts 4-pole	主接点 4 極
 Main distribution board	主分電盤
 Main function	主機能
 Main function with contact image	接点イメージ付きの主機能
+Main functions	主機能
 Main switch	主開閉器
 Main switch 1-pole	主開閉器 1 極
 Main switch 2-pole	主開閉器 2 極
@@ -1278,7 +1280,6 @@ No report block at or below {}	{} 以下にレポートブロックがありま�
 No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
 No revision style {}	リビジョンスタイル {} はありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
-No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
 No subproject {}	サブプロジェクト {} がありません
 No such page or level	そのようなページまたはレベルはありません
@@ -1779,6 +1780,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	右扉
 Right door leaf (front view)	右扉 (正面図)
 Right side panel	右側板
+Rightward shift of the connection point designations	接続ポイントの名称の右への移動
 Ring earth electrode	環状接地極
 Ring terminal	丸形端子
 Rivet nut	リベットナット
@@ -1926,6 +1928,7 @@ Short circuit between potentials {}	電位 {} の間で短絡しています
 Short circuit between {} and {}	{} と {} の間が短絡しています
 Short circuit between {} and {} through {}	{} と {} の間が {} を経て短絡しています
 Shut-off valve	遮断弁
+Side of the connection point designations	接続ポイントの名称の側
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
 Signal and operating devices	表示機器と操作機器
@@ -2814,6 +2817,7 @@ yellow	黄
 {}: linked to several fluid devices ({})	{}: 複数の流体デバイスにリンクされています ({})
 {}: load {} A above the usable {} A	{}: 負荷 {} A が使用可能な {} A を超えています
 {}: load {} A above the usable {} A of the power supply	{}: 負荷 {} A が電源装置の使用可能な {} A を超えています
+{}: main function not placed	{}: 主機能が配置されていません
 {}: main function placed {} times	{}: 主機能が {} 回配置されています
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: 投入容量 {} kA が短絡ピーク電流 {} kA を下回っています
 {}: member of several device groups ({})	{}: 複数のデバイスグループのメンバーです ({})

@@ -113,12 +113,25 @@ enum EventDesc {
         /// Seconds: the events are gathered and sent as one `events` request at most once in this time ([`Outbox`]).
         #[serde(default)]
         interval: Option<f64>,
+        /// Whether the `commands` of the answer to an event run on the project.
+        #[serde(default)]
+        edits: bool,
+        /// Whether it is told of the steps it made that way.
+        #[serde(default)]
+        own: bool,
     },
 }
 
 /// The fields of an `event` request, and of an event of an `events` request.
 fn event_value(ev: &crate::ProjectEvent) -> Value {
-    let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
+    let step = |s: &crate::EventStep| {
+        let mut v = json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command });
+        if let Some(c) = &s.cause {
+            v["cause"] = json!({ "plugin": c.plugin, "seq": c.seq });
+        }
+        v
+    };
+    let steps: Vec<Value> = ev.steps.iter().map(step).collect();
     json!({ "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })
 }
 
@@ -936,9 +949,9 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
-            let (e, of, interval) = match e {
-                EventDesc::Name(e) => (e, crate::Subscription::default(), None),
-                EventDesc::Of { event, areas, kinds, objects, interval } => (event, crate::Subscription { areas, kinds, objects }, interval),
+            let (e, of, interval, edits) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default(), None, false),
+                EventDesc::Of { event, areas, kinds, objects, interval, edits, own } => (event, crate::Subscription { areas, kinds, objects, own }, interval, edits),
             };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
@@ -948,6 +961,9 @@ impl Plugin for External {
             if let Some(name) = unknown {
                 return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", self.info.id, name));
             }
+            if edits && interval.is_some() {
+                return Err(tr_fmt!("Plugin {}: an event with an interval cannot edit", self.info.id));
+            }
             let t = self.transport.clone();
             // The ids of what changed, not the project: an event comes with every change.
             match interval {
@@ -956,10 +972,15 @@ impl Plugin for External {
                     reg.on_change_of(e, of, move |_, ev| outbox.push(ev));
                 }
                 None => {
-                    reg.on_change_of(e, of, move |_, ev| {
+                    reg.on_change_edit(e, of, move |_, ev| {
                         let mut request = event_value(ev);
                         request["method"] = "event".into();
-                        ask(&t, request).map(|_| ())
+                        let mut answer = ask(&t, request)?;
+                        match answer.get_mut("commands").filter(|_| edits).map(Value::take) {
+                            None | Some(Value::Null) => Ok(Vec::new()),
+                            Some(Value::Array(steps)) => Ok(steps),
+                            Some(_) => Err(tr_fmt!("Invalid answer of the plugin: {}", "commands")),
+                        }
                     });
                 }
             }

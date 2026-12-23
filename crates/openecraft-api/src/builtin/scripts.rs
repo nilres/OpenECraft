@@ -40,7 +40,7 @@ impl Plugin for Scripts {
             vec![param(
                 "definition",
                 Kind::Object,
-                tr_const!("The script: name (snake_case), help, params ([{\"name\", \"kind\": \"str\" | \"int\" | \"num\" | \"bool\" | \"ids\" | \"points\" | \"object\" | \"list\", \"required\", \"help\", \"default\"}]) and steps ([{\"command\", \"args\", \"if\", \"for_each\", \"as\", \"result\"}]). An argument is a literal or an expression {\"=\": \"tag & \\\"-1\\\"\"} over the parameters and the results of earlier steps; for_each names a list, whose elements are called item or as the step says"),
+                tr_const!("The script: name (snake_case), help, params ([{\"name\", \"kind\": \"str\" | \"int\" | \"num\" | \"bool\" | \"ids\" | \"points\" | \"object\" | \"list\", \"required\", \"help\", \"default\"}]) on ({\"areas\", \"kinds\", \"objects\"}, only for a script that runs by itself after such changes, whose parameters created, changed, moved, deleted, objects, pages and enclosures get their ids) and steps ([{\"command\", \"args\", \"if\", \"for_each\", \"as\", \"result\"}]). An argument is a literal or an expression {\"=\": \"tag & \\\"-1\\\"\"} over the parameters and the results of earlier steps; for_each names a list, whose elements are called item or as the step says"),
             )],
             move |ctx, a| define_script(ctx, a, &commands),
         );

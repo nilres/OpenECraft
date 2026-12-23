@@ -302,7 +302,7 @@ pub fn paint_scan(ui: &egui::Ui, size: Rect, prj: &Project, plan: &SitePlan, bi:
 /// The reference drawings of the level of `plan` (none for all levels), under the rooms.
 fn paint_ref_drawings(painter: &egui::Painter, frame: &Frame, prj: &Project, plan: &SitePlan, dark: bool) {
     let Some(lv) = bld::level_by_id(&prj.layout, plan.level).filter(|l| !l.ref_drawings.is_empty()) else { return };
-    let pal = crate::editor::Palette::new(dark);
+    let pal = crate::editor::Palette::on_ui(dark);
     let mut d = crate::editor::EguiDraw { painter, origin: frame.origin, zoom: frame.scale, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
     let to_plant = ref_drawing::building_to_plant(prj, plan.level);
     for r in &lv.ref_drawings {
@@ -396,7 +396,7 @@ pub fn paint_installation(ui: &egui::Ui, size: Rect, prj: &Project, plan: &SiteP
         }
     }
     // The symbols as on installation plan pages, drawn at 3 points per millimetre.
-    let pal = crate::editor::Palette::new(ui.visuals().dark_mode);
+    let pal = crate::editor::Palette::on_ui(ui.visuals().dark_mode);
     let zoom = 3.0;
     let mut d = crate::editor::EguiDraw { painter: &painter, origin: Pos2::ZERO, zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
     for p in &items {

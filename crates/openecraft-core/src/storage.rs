@@ -415,6 +415,26 @@ pub fn index_format(index: &[u8]) -> Option<FileFormat> {
     head(Some(index)).map(|(_, format)| format)
 }
 
+/// The name of the project an index holds (none: it cannot be read).
+pub(crate) fn index_name(index: &[u8]) -> Option<String> {
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        info: HeadInfo,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadInfo {
+        name: String,
+    }
+    serde_json::from_slice::<Head>(index).ok().map(|head| head.project.info.name)
+}
+
 /// The layout and the format an index names (none: it cannot be read). A `format` that
 /// names no format counts as newer than every one.
 fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {

@@ -107,6 +107,7 @@ Clearance top	顶部间距
 Clearances	间距
 Client	客户
 Close	关闭
+Closed: nothing is routed along it	已关闭：不沿此路径布线
 Code	代码
 Coding: {}	编码：{}
 Coil voltage	线圈电压
@@ -290,6 +291,7 @@ Harnesses	线束
 Heating	加热
 Height	高度
 Height above floor	离地高度
+Height above the mounting plate	安装板以上高度
 Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
@@ -351,6 +353,7 @@ Legal and privacy	法定信息与隐私
 Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	线槽之间的导线和软管所计的长度，单位 mm（0：按绘制）
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
@@ -478,6 +481,7 @@ No report block {}	没有报表块 {}
 No revision {}	没有修订 {}
 No room named {}	没有名为 {} 的房间
 No routed wire {} – {}	没有已布线的导线 {} – {}
+No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No rule {}	没有规则 {}
 No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
@@ -531,6 +535,7 @@ Only web and e-mail addresses (http, https, mailto) are links	只有网址和电
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
+Opening	开口
 Operating pressure	工作压力
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
@@ -727,6 +732,7 @@ Rotation	旋转
 Round	圆形
 Route	布线
 Routing	布线
+Routing rules	布线规则
 Rows of modules (east-west: rows of pairs)	组件行数（东西向：成对的行）
 Rule	规则
 Rule set	规则集

@@ -23,8 +23,10 @@ use serde_json::Value;
 const NOT_VISITED: &[(&str, &str)] = &[
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
+    ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
     ("PlcCard.device", "description of the module, not a device tag"),
     ("Station.device", "description of the head, not a device tag"),
+    ("PortRef.device_name", "names a bus port that does not exist, as the file wrote it; one that exists is referred to by its ID"),
     ("Dock.to", "property key of a placed text"),
     ("ClassRule.a", "name of a collision class"),
     ("ClassRule.b", "name of a collision class"),
@@ -47,6 +49,7 @@ const VISITED: &[&str] = &[
     "Project.strips",
     "Project.plugs",
     "Project.plc_cards",
+    "BusPort.device",
     "Project.names",
     "FluidSettings.links",
     "SymbolInst.tag",

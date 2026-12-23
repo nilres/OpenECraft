@@ -51,6 +51,7 @@ A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Kangas päästää läpi 0–1 valosta, ja sen aukot ovat korkeintaan yhtä suuret
 A fax image of the PDF file cannot be read	PDF-tiedoston faksikuvaa ei voi lukea
 A filler needs a minimum width	Täytemerkki tarvitsee vähimmäisleveyden
+A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it	Kansio sivupuun jokaiselle rakennetunnukselle, esim. =A1 ja siinä +CAB1
 A function of {} is protected: remove its protection to change or delete it	Kohteen {} toiminto on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
 A global replacement table has no next level to fall back to	Yleisellä korvaustaulukolla ei ole seuraavaa tasoa, johon siirtyä
 A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
@@ -130,6 +131,9 @@ A whole building in two rooms: the supply cable and the water main come in throu
 A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
 A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.	Johdin päättyy piirtoalueen sisällä saavuttamatta liitäntäpistettä, toista johdinta tai katkospistettä, joten tämä pää ei yhdistä mitään. Vasemman ja oikean reunan lähellä olevia päitä ei ilmoiteta. Korjaus: jatka johdinta sille tarkoitettuun liitäntäpisteeseen tai poista irrallinen pää.
 A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely, kaapelimäärittely, väyläyhteys tai kenttäkaapeli näyttää muun tunnuksen kuin kaapelinsa nimen
+A {} picture has at most {} pixels a side, not {}: choose a smaller width or another file type	{}-kuvan sivulla on enintään {} pikseliä, ei {}: valitse pienempi leveys tai toinen tiedostotyyppi
+A {} picture has no colour depth of {} bit	{}-kuvalla ei ole {} bitin värisyvyyttä
+A {} picture has no quality: only JPG has one	{}-kuvalla ei ole laatua: vain JPG:llä on
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -228,6 +232,7 @@ Auxiliary relay coil R (JIS)	Apureleen kela R (JIS)
 Average (lx)	Keskiarvo (lx)
 Axis of imported 3D models that points up	Tuotujen 3D-mallien ylöspäin osoittava akseli
 B10d	B10d
+BMP picture (one page)	BMP-kuva (yksi sivu)
 Ball valve	Palloventtiili
 Bar	Baari
 Bare conductor	Kuorittu johdin
@@ -454,6 +459,7 @@ Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collecting the connections	Kerätään yhteyksiä
 Collision	Törmäys
+Colour depth in bits: 24 (default; a GIF has up to 256 colours instead), 8 (grey) or 1 (black and white, not for JPG)	Värisyvyys bitteinä: 24 (oletus; GIF-kuvassa sen sijaan enintään 256 väriä), 8 (harmaa) tai 1 (mustavalkoinen, ei JPG-kuvalle)
 Colour of highlighted objects	Korostettujen objektien väri
 Colour of new objects being placed	Sijoitettavien uusien objektien väri
 Colour of selected objects	Valittujen objektien väri
@@ -739,6 +745,7 @@ Door leaf {} (front view)	Ovilehti {} (etunäkymä)
 Doors and windows go into walls	Ovet ja ikkunat sijoitetaan seiniin
 Double socket outlet with PE	Maadoitettu 2-osainen pistorasia
 Downstream	Jälkeinen
+Downward shift of the connection point designations	Liitäntäpisteiden merkintöjen siirto alaspäin
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
 Drill	Pora
@@ -888,6 +895,7 @@ Field segment {} is filled to {} % (allowed {} %)	Reittiosuuden {} täyttöaste 
 Field segment {} refers to the missing node {}	Reittiosuus {} viittaa puuttuvaan solmuun {}
 Fieldbus	Kenttäväylä
 File name written into the file header	Tiedoston otsakkeeseen kirjoitettava tiedostonimi
+File type of the pictures: png (default), jpg, bmp, gif or tiff	Kuvien tiedostotyyppi: png (oletus), jpg, bmp, gif tai tiff
 Fill level (%)	Täyttöaste (%)
 Filling the cable ducts	Täytetään kaapelikouruja
 Fills	Täytöt
@@ -1007,6 +1015,7 @@ Fuse, LV HBC, 2-pole	Kahvasulake, 2-napainen
 Fuse, LV HBC, 3-pole	Kahvasulake, 3-napainen
 GB (GB/T 4728)	GB (GB/T 4728)
 GB/T 7159 (China)	GB/T 7159 (Kiina)
+GIF picture (one page)	GIF-kuva (yksi sivu)
 GOST (ESKD)	GOST (ESKD)
 GOST 2.710 (Russia and the CIS)	GOST 2.710 (Venäjä ja IVY)
 GTIN	GTIN
@@ -1258,6 +1267,7 @@ Items	Kohteet
 Items from standards further down the list	Kohteet listassa alempana olevista standardeista
 JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japani)
+JPG picture (one page)	JPG-kuva (yksi sivu)
 Joule	Joule
 Jumper kind	Siltatyyppi
 Jumpers	Sillat
@@ -1400,6 +1410,7 @@ Main contacts 4-pole	Pääkoskettimet 4-napaiset
 Main distribution board	Pääkeskus
 Main function	Päätoiminto
 Main function with contact image	Päätoiminto kosketinkuvalla
+Main functions	Päätoiminnot
 Main supply	Pääsyöttö
 Main supply and metering	Pääsyöttö ja mittaus
 Main supply and meters	Pääsyöttö ja mittarit
@@ -1638,7 +1649,6 @@ No revision style {}	Ei revisiotyyliä {}
 No room has luminaires or asks for light	Yhdelläkään tilalla ei ole valaisimia eikä se vaadi valoa
 No rooms found in the floor plan	Pohjapiirroksesta ei löytynyt tiloja
 No rooms on this level	Tässä kerroksessa ei ole tiloja
-No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
 No subproject {}	Aliprojektia {} ei ole
 No such inner wall	Tällaista väliseinää ei ole
@@ -1899,7 +1909,9 @@ Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olema
 Page {}: mounting layout pages stay in the main project	Sivu {}: asennuskuvan sivut jäävät pääprojektiin
 Page {}: pages of the panel layout and of buildings stay in their project	Sivu {}: kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Page {}: unknown symbol {}	Sivu {}: tuntematon symboli {}
-Pages as PNG pictures (ZIP)	Sivut PNG-kuvina (ZIP)
+Pages as DWG drawings (ZIP)	Sivut DWG-piirustuksina (ZIP)
+Pages as DXF drawings (ZIP)	Sivut DXF-piirustuksina (ZIP)
+Pages as pictures (ZIP)	Sivut kuvina (ZIP)
 Pages by section	Sivut osioittain
 Pages by structure	Sivut rakenteittain
 Pages in section	Sivut osiossa
@@ -2157,6 +2169,7 @@ Pushbutton NO	Painike sulkeutuva
 Pyramid roof	Telttakatto
 QR code	QR-koodi
 Qty	Määrä
+Quality of a JPG, 1 to 100 (default: 90)	JPG-kuvan laatu, 1–100 (oletus: 90)
 Quantity with unit	Suure yksikköineen
 Quick coupling (outlet)	Pikaliitin (lähtö)
 RCBO	Vikavirtasuojakatkaisija (RCBO)
@@ -2263,6 +2276,7 @@ Revision {} is in review: withdraw it before changing released pages	Revisio {} 
 Right door leaf	Oikea ovilehti
 Right door leaf (front view)	Oikea ovilehti (etunäkymä)
 Right side panel	Oikea sivuseinä
+Rightward shift of the connection point designations	Liitäntäpisteiden merkintöjen siirto oikealle
 Ring earth electrode	Rengasmaadoitus
 Ring terminal	Rengaskaapelikenkä
 Rivet nut	Niittimutteri
@@ -2432,6 +2446,7 @@ Short circuit between {} and {} through {}	Oikosulku {} – {} ({} kautta)
 Shortest trip time of selective RCDs at 5 × IΔn (ms)	Selektiivisten vikavirtasuojien lyhin laukaisuaika virralla 5 × IΔn (ms)
 Shortest trip time of selective RCDs at IΔn (ms)	Selektiivisten vikavirtasuojien lyhin laukaisuaika virralla IΔn (ms)
 Shut-off valve	Sulkuventtiili
+Side of the connection point designations	Liitäntäpisteiden merkintöjen puoli
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaali
 Signal and operating devices	Merkinanto- ja ohjauslaitteet
@@ -2628,6 +2643,7 @@ Symbols {} and {} have the same item number {}	Symboleilla {} ja {} on sama nimi
 Syntax error in the formula at {}	Syntaksivirhe kaavassa kohdassa {}
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	Järjestelmä, jonka ID:t tiedostoon kirjoitetaan, esim. erp (oletus: openecraft, tämän projektin ID:t, jotta tiedosto voidaan tuoda uudelleen muualla muokkaamisen jälkeen)
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sivun {} T-haara ei sovi johtimiinsa: se tarvitsee yhden johtimen suunnassaan, kaksi poikittain eikä liitäntäpistettä siinä
+TIFF picture (one page)	TIFF-kuva (yksi sivu)
 TN system	TN-järjestelmä
 TT system	TT-järjestelmä
 Tabloid ladder (NFPA)	Tabloid tikapuu (NFPA)
@@ -2891,6 +2907,7 @@ The property {} that the format reads was removed	Muotoilun lukema ominaisuus {}
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}
 The pump room in a plant of two buildings: the main building with the electrical room on its ground level and the control room above, joined by a shaft; the pump house with pump motor 2, linked by a cable trench between the building entries through which its motor cable is routed; façade lights on the outside walls and a weather station on the roof.	Pumppuhuone kahden rakennuksen laitoksessa: päärakennus, jonka pohjakerroksessa on sähkötila ja yläpuolella valvomo kuilulla yhdistettyinä; pumppaamorakennus pumppumoottoreineen 2, johon johtaa rakennusten läpivientien välinen kaapelikanaali moottorikaapelille; julkisivuvalaisimet ulkoseinillä ja sääasema katolla.
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumppaamo kahteen rinnakkain liitettyyn lattiakaappiin rakennettuna: kiskojärjestelmä, kiskot ja johtokanavat, ovilaitteet ja kahvat, suodatintuuletin, valaisin, PE-kisko, kaapeliläpiviennit, kaapeliläpivienti kaappien välillä, ilmastointilaskenta, kanavien täyttöaste ja 3D-reititys.
+The quality of a JPG picture is {} to {}, not {}	JPG-kuvan laatu on {}–{}, ei {}
 The quote in the pattern {} is not closed	Mallin {} lainausmerkkiä ei ole suljettu
 The record names no device tag	Tietueessa ei ole laitetunnusta
 The record of the key {} has the ID {}	Avaimen {} tietueen tunnus on {}
@@ -3101,6 +3118,7 @@ Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown object: {}	Tuntematon objekti: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
 Unknown override level: {}	Tuntematon ohitustaso: {}
+Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown representation type: {}	Tuntematon esitystyyppi: {}
@@ -3744,6 +3762,7 @@ yellow	keltainen
 {}: linked to several fluid devices ({})	{}: linkitetty useisiin fluidilaitteisiin ({})
 {}: load {} A above the usable {} A	{}: kuorma {} A yli käytettävissä olevan {} A
 {}: load {} A above the usable {} A of the power supply	{}: kuorma {} A yli virtalähteen käytettävissä olevan {} A
+{}: main function not placed	{}: päätoimintoa ei ole sijoitettu
 {}: main function placed {} times	{}: päätoiminto sijoitettu {} kertaa
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: sulkemiskyky {} kA on pienempi kuin sysäysoikosulkuvirta {} kA
 {}: member of several device groups ({})	{}: useiden laiteryhmien jäsen ({})

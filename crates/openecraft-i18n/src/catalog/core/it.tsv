@@ -579,6 +579,7 @@ Door leaf {}	Anta {}
 Door leaf {} (front view)	Anta {} (vista frontale)
 Double socket outlet with PE	Presa doppia con contatto di terra
 Downstream	A valle
+Downward shift of the connection point designations	Spostamento delle designazioni dei punti di connessione verso il basso
 Drag chain	Catena portacavi
 Drawing number	Numero disegno
 Drill	Punta
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Contatti principali 4 poli
 Main distribution board	Quadro di distribuzione principale
 Main function	Funzione principale
 Main function with contact image	Funzione principale con immagine contatti
+Main functions	Funzioni principali
 Main switch	Interruttore generale
 Main switch 1-pole	Interruttore generale unipolare
 Main switch 2-pole	Interruttore generale bipolare
@@ -1329,7 +1331,6 @@ No report block at or below {}	Nessun blocco di report in o sotto {}
 No revision style with the ID {}	Nessuno stile di revisione con ID {}
 No revision style {}	Nessuno stile di revisione {}
 No room has luminaires or asks for light	Nessun locale ha apparecchi di illuminazione o richiede luce
-No routed wire, cable or tube {}	Nessun conduttore, cavo o tubo posato {}
 No segment template named {}	Nessun modello di segmento denominato {}
 No subproject {}	Nessun sottoprogetto {}
 No such page or level	Pagina o piano inesistente
@@ -1843,6 +1844,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Anta destra della porta
 Right door leaf (front view)	Anta destra della porta (vista frontale)
 Right side panel	Parete laterale destra
+Rightward shift of the connection point designations	Spostamento delle designazioni dei punti di connessione verso destra
 Ring earth electrode	Dispersore ad anello
 Ring terminal	Capocorda ad occhiello
 Rivet nut	Inserto filettato
@@ -1991,6 +1993,7 @@ Short circuit between potentials {}	Cortocircuito tra i potenziali {}
 Short circuit between {} and {}	Cortocircuito tra {} e {}
 Short circuit between {} and {} through {}	Cortocircuito tra {} e {} tramite {}
 Shut-off valve	Valvola di intercettazione
+Side of the connection point designations	Lato delle designazioni dei punti di connessione
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Segnale
 Signal and operating devices	Dispositivi di segnalazione e comando
@@ -2923,6 +2926,7 @@ yellow	giallo
 {}: linked to several fluid devices ({})	{}: collegato a più dispositivi fluidici ({})
 {}: load {} A above the usable {} A	{}: carico {} A superiore ai {} A utilizzabili
 {}: load {} A above the usable {} A of the power supply	{}: carico {} A superiore ai {} A utilizzabili dell'alimentatore
+{}: main function not placed	{}: funzione principale non posizionata
 {}: main function placed {} times	{}: funzione principale posizionata {} volte
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: potere di chiusura {} kA inferiore alla corrente di cortocircuito di picco {} kA
 {}: member of several device groups ({})	{}: membro di più gruppi di dispositivi ({})

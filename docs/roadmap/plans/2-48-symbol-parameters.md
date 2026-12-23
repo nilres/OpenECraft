@@ -58,8 +58,9 @@ Lane A's, open to change.
    The wrapper is a variant `Prim::When`, so a condition moves, copies and is deleted with its graphic, and a diff shows it
    where it applies. A map from index to condition would go wrong with every graphic inserted before it.
 3. **Files without inputs do not change.** All fields are left out when empty. A project whose symbols have inputs or
-   conditions is written in format 2026.12.21 (`Project::holds_newest`), which is not released yet: 0.1.7 cannot read the
-   wrapper and refuses the file with its message to update. No new format is needed.
+   conditions needs format 2026.12.21 or newer, which 0.1.7 does not have: it cannot read the wrapper and refuses the file
+   with its message to update. Every project is written in the newer 2026.12.22 since 2.2b, so nothing here chooses the
+   format any more.
 4. **A placed symbol carries its values in its key,** as it does its scale: `user:socket?outlets=3&usb=true@0.5`. The key is
    canonical: names sorted, only the values given, and `% & = ? @` and spaces
    written as `%xx`. Reasons:
@@ -67,10 +68,11 @@ Lane A's, open to change.
      beside the key would give every caller that forgets it the wrong points;
    - copy, paste, macros, merge, undo, the journal and the clipboard carry it already.
 
-   `symlib::library_key` gives the key of the symbol without values and scale, `symlib::input_values` the values. **2.49 takes
-   the values over** with these two functions: placing a macro makes `config_value` records from them, and the key becomes
-   what the instance resolves to.
-5. **Resolved once per combination.** `symlib::resolve_inputs(symbol, values)` evaluates the conditions and gives a plain
+   `symlib::library_key` gives the key of the symbol without values and scale, `symlib::inputs::values_of` the values, and
+   `symlib::inputs::with_values` the key with other values. **2.49 builds on these:** the values of a placed macro
+   stand in its own record, and the key of each symbol in it becomes what they resolve to
+   ([plan 2.49](2-49-macro-classes.md)).
+5. **Resolved once per combination.** `symlib::inputs::resolve(symbol, values)` evaluates the conditions and gives a plain
    symbol: only the elements that show, with every pin index moved to its new place (`bridges`, `fluid_ports`,
    `pin_directions`, `pin_label_sides`, `plc_channels`, pin fields of texts and attribute blocks). `to_def` follows. A key
    without values draws with the defaults and is in the table like every other symbol. A key with values is made when it is
@@ -82,7 +84,7 @@ Lane A's, open to change.
 8. **The check `symbol_inputs`** reports, for a placed symbol, an input with neither a value nor a default, a value the input
    does not take, and a value for an input the symbol does not have; for a symbol of the project, a condition that does not
    parse, fails or reads a name that is no input.
-9. **Changing values is one operation,** `ops::set_symbol_inputs`. Old and new connection points are matched by their place in
+9. **Changing values is one operation,** `symbol_inputs::set_symbol_inputs`. Old and new connection points are matched by their place in
    the symbol before the conditions are applied, then by designation among those left: a contact pair drawn at two places
    by two conditions is one point that moves. Points that stay keep number, designation, placement, preset end and values;
    wires follow points that move.
@@ -93,19 +95,19 @@ Lane A's, open to change.
     stays and its end is reported as open.
 11. **Replacing a symbol** keeps the values of the inputs the new symbol has too, so that IEC and NFPA drawings of one device
     can be exchanged.
-12. **Netlist, reports and exports** (SVG, PDF, DXF, DWG, Visio) read the resolved symbol and change nothing. Formats that
-    export symbol definitions (KiCad, EPLAN) write one definition for each combination placed, since they know no
-    conditions. Lists of the symbols used count by symbol, not by combination; the Insert center shows the symbol once.
+12. **Netlist, reports and exports** (SVG, PDF, DXF, DWG, Visio) read the resolved symbol and change nothing. Only the
+    KiCad export writes symbols from their definitions: one for each combination placed, since KiCad knows no
+    conditions. The masters of a Visio file are made from what was drawn. Lists of the symbols used count by symbol, not by combination; the Insert center shows the symbol once.
     A legend that draws symbols draws one row for each combination, since each looks different.
 
 ## Pull requests
 
 | PR | Content | Tests |
 | --- | --- | --- |
-| 1 | **Model.** `SymbolInput`, `UserPin::when`, `Prim::When`, `resolve_inputs`, the key with values, the table, the file format, paste, scale and copies that keep the values | All 16 socket outlets, graphics and points; every pin index moved; keys round trip with special characters; paste, rescale and copy keep the values; a file without inputs is unchanged; an undecided condition shows its element; the format is raised |
+| 1 | **Model.** `SymbolInput`, `UserPin::when`, `Prim::When`, `inputs::resolve`, the key with values, the table, the file format, paste, scale and copies that keep the values | All 16 socket outlets, graphics and points; every pin index moved; keys round trip with special characters; paste, rescale and copy keep the values; a file without inputs is unchanged; an undecided condition shows its element; the format is raised |
 | 2 | **Commands and check.** `set_symbol_inputs` (values of a placed symbol, refused for a wired point), `define_symbol_inputs` (inputs and conditions of a library symbol), values in `replace_symbol`, the check `symbol_inputs` | A point appears and disappears; exchanged points keep their own numbers and wires; the refusal names the wire and changes nothing; the check reports each case; the commands run through `Plugins`; rights on locked pages |
 | 3 | **Editor.** Symbol editor: a list of inputs, a condition for the selected elements, a preview of any combination with the hidden elements faint; Properties: the values as fields | The panes with the test kit; hidden elements stay selectable; copy and paste keep conditions |
-| 4 | **Shipped socket outlet and exports.** `inst_socket_outlet` in `library/iec/` with `outlets`, `usb` and `ip44`; values on shipped symbols; one definition for each combination in KiCad and EPLAN exports; the documentation in four languages | The shipped symbol draws every combination; an export with two combinations has both |
+| 4 | **Shipped socket outlet and exports.** `inst_socket_outlet` in `library/iec/` with `outlets`, `usb` and `ip44`; values on shipped symbols; one definition for each combination in the KiCad export; the documentation in four languages | The shipped symbol draws every combination; an export with two combinations has both |
 
 PR 2 stands on PR 1; 3 and 4 stand on PR 2.
 

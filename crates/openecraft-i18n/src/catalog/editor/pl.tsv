@@ -1109,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Dla artykułów bez Stock length; dłuższe profile muszą być łączone
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Dla artykułów bez danych temperaturowych (Max temperature, Operating temperature); 0: nie sprawdzane
 For the daylight at a moment; the daylight factor is calculated without them	Dla światła dziennego w danym momencie; współczynnik światła dziennego jest obliczany bez nich
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Dla oznaczeń umieszczanych automatycznie: Lewo jest nad, a Prawo pod poziomym wyprowadzeniem. Strona może mieć własne wartości we właściwościach; oznaczenie umieszczone ręcznie lub przesunięte przy swoim symbolu pozostaje na miejscu.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Do importu do zarządzania artykułami EPLAN (atrybuty P_ARTICLE_*, teksty w en_US)
 For the pages of all sections: . gives C.1, nothing C1	Dla stron wszystkich sekcji: . daje C.1, nic daje C1
 Form	Forma
@@ -1227,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Elementy grzejne, 
 Height (mm)	Wysokość (mm)
 Height above sea level	Wysokość nad poziomem morza
 Height above the floor	Wysokość nad podłogą
-Height above the mounting plate	Wysokość nad płytą montażową
 Height above the plate	Wysokość nad płytą
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Wysokość jego dolnej krawędzi nad podłogą: półka na ścianie, szafka wisząca
 Height of the eyes	Wysokość oczu
@@ -1969,7 +1969,6 @@ OpenECraft {} is up to date	OpenECraft {} jest aktualny
 Opened {}	Otwarto {}
 Opened {} from Vault (version {})	Otwarto {} z Vault (wersja {})
 Opened {} from the project server	Otwarto {} z serwera projektów
-Opening	Otwór
 Opening angle of the door in the 3D view	Kąt otwarcia drzwi w widoku 3D
 Opening in the mounting plate / door: click two corners (round: in the properties)	Otwór w płycie montażowej / drzwiach: kliknij dwa narożniki (okrągły: we właściwościach)
 Opening {}…	Otwieranie {}…
@@ -2067,6 +2066,7 @@ Pages, panel layout and plans	Strony, zabudowa szafy i rzuty
 Pairs in schematic order (1-2, 3-4 …)	Par w kolejności schematu (1-2, 3-4 …)
 Pan the 3D view	Przesuwanie widoku 3D
 Pan the page, the panel layout and the plans	Przesuwanie strony, zabudowy szafy i rzutów
+Pane in new window	Panel w nowym oknie
 Pane menu	Menu panelu
 Panel wiring report	Raport okablowania szafy
 Panes	Panele
@@ -2489,7 +2489,6 @@ Routing around symbols	Prowadzenie wokół symboli
 Routing path	Ścieżka prowadzenia
 Routing path {} mm – double-click or Enter to finish	Ścieżka prowadzenia {} mm – dwukrotne kliknięcie lub Enter kończy
 Routing paths	Ścieżki prowadzenia
-Routing rules	Reguły prowadzenia
 Routing the cables and wires again… the routes shown are from before the last change	Ponowne prowadzenie kabli i przewodów… pokazane trasy są sprzed ostatniej zmiany
 Row	Wiersz
 Row distance	Odstęp rzędów
@@ -2652,6 +2651,7 @@ Servers	Serwery
 Service space in front	Przestrzeń serwisowa z przodu
 Set base point	Ustaw punkt bazowy
 Set by hand	Ustaw ręcznie
+Set length	Zadana długość
 Set the cable lengths to the planned cut lengths	Ustaw długości kabli na zaplanowane długości cięcia
 Set value	Ustaw wartość
 Sets the aspects of the pages and adds the template's identifiers	Ustawia aspekty stron i dodaje identyfikatory szablonu
@@ -2734,6 +2734,7 @@ Shows the observer in the lighting view	Pokazuje obserwatora w widoku oświetlen
 Shows the page and the 3D view side by side in this workspace	Pokazuje stronę i widok 3D obok siebie w tym obszarze roboczym
 Shows the page as a second page in a window of its own, to move to another monitor	Pokazuje stronę jako drugą stronę we własnym oknie, które można przenieść na inny monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Pokazuje stronę we własnym oknie ze wstążką, do przeniesienia na inny monitor; zmiany pozostają zgodne z oknem głównym
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Pokazuje ostatnio kliknięty panel (właściwości, nawigator, narzędzie, …) we własnym oknie, które można przenieść na inny monitor; przeciągnięcie jego karty poza okno działa tak samo
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Pokazuje właściwości zapisane na serwerze projektów; zmieniasz je tutaj, jeśli masz do tego prawo i nikt nie zablokował danych projektu
 Shows the room in the lighting view	Pokazuje pomieszczenie w widoku oświetlenia
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Pokazuje pomieszczenia w dzień w momencie ustawionym dla działki, przy wyłączonych oprawach: natężenie oświetlenia na ich płaszczyznach roboczych pod słońcem tam, gdzie wtedy stoi, i niebem tej godziny, z plamami słońca na podłogach i ścianach

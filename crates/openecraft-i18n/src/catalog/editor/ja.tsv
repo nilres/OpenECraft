@@ -1079,6 +1079,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length のない部品用。これより長いプロファイルは継ぎ足す必要があります
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	温度データ (Max temperature, Operating temperature) のない部品用。0: チェックしない
 For the daylight at a moment; the daylight factor is calculated without them	ある時刻の昼光用。昼光率はこれらなしで計算されます
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	自動配置された名称に適用されます。水平な線では、左は上、右は下です。ページはプロパティに独自の値を持てます。手動で配置した名称やシンボルで移動した名称はそのままです。
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 部品管理へのインポート用 (P_ARTICLE_* 属性、テキストは en_US)
 For the pages of all sections: . gives C.1, nothing C1	すべてのセクションのページに適用：. で C.1、なしで C1
 Form	形式
@@ -1196,7 +1197,6 @@ Heating elements, heating circuit manifolds and control boxes	発熱体、暖房
 Height (mm)	高さ (mm)
 Height above sea level	標高
 Height above the floor	床面からの高さ
-Height above the mounting plate	取付板からの高さ
 Height above the plate	板からの高さ
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	下端の床からの高さ: 壁の棚、吊り戸棚
 Height of the eyes	目の高さ
@@ -1911,7 +1911,6 @@ OpenECraft {} is up to date	OpenECraft {} は最新です
 Opened {}	{} を開きました
 Opened {} from Vault (version {})	Vault から {} を開きました (バージョン {})
 Opened {} from the project server	プロジェクトサーバーから {} を開きました
-Opening	開口部
 Opening angle of the door in the 3D view	3D ビューでのドアの開き角度
 Opening in the mounting plate / door: click two corners (round: in the properties)	取付板 / 扉の開口部: 2 つのコーナーをクリック (円形: プロパティで設定)
 Opening {}…	{} を開いています…
@@ -2008,6 +2007,7 @@ Pages, panel layout and plans	ページ、盤レイアウト、図面
 Pairs in schematic order (1-2, 3-4 …)	回路図の順序でペア (1-2、3-4 …)
 Pan the 3D view	3D ビューをパン
 Pan the page, the panel layout and the plans	ページ、盤レイアウト、図面をパン
+Pane in new window	新しいウィンドウでパネル
 Pane menu	ペインメニュー
 Panel wiring report	盤配線レポート
 Panes	ペイン
@@ -2413,7 +2413,6 @@ Routing around symbols	シンボル回避ルート
 Routing path	配線経路
 Routing path {} mm – double-click or Enter to finish	配線経路 {} mm – ダブルクリックまたは Enter で終了
 Routing paths	配線経路
-Routing rules	配線ルール
 Routing the cables and wires again… the routes shown are from before the last change	ケーブルと電線を再ルーティング中…表示中の経路は最後の変更前のものです
 Row	行
 Row distance	列間隔
@@ -2571,6 +2570,7 @@ Servers	サーバー
 Service space in front	前面のサービススペース
 Set base point	基点を設定
 Set by hand	手動で設定
+Set length	指定した長さ
 Set the cable lengths to the planned cut lengths	ケーブル長を計画された切断長に設定します
 Set value	値を設定
 Sets the aspects of the pages and adds the template's identifiers	ページのアスペクトを設定し、テンプレートの識別子を追加します
@@ -2652,6 +2652,7 @@ Shows the observer in the lighting view	照明ビューに観測者を表示し�
 Shows the page and the 3D view side by side in this workspace	このワークスペースでページと 3D ビューを並べて表示します
 Shows the page as a second page in a window of its own, to move to another monitor	ページを2番目のページとして独立したウィンドウで表示し、別のモニターに移せます
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	ページをリボン付きの独立したウィンドウで表示し、別のモニターに移せます。編集はメインウィンドウと同期します
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	最後にクリックしたパネル（プロパティ、ナビゲーター、ツールなど）を独立したウィンドウで表示し、別のモニターに移せます。タブをウィンドウの外へドラッグしても同じです
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	プロジェクトサーバーに保存されているプロパティを表示します。権限があり、誰もプロジェクトデータをロックしていなければ、ここで変更できます
 Shows the room in the lighting view	照明ビューに部屋を表示します
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	照明器具を消灯し、敷地の時刻の昼間の部屋を表示します: そのときの太陽の位置とその時刻の空の下での作業面の照度を、床と壁の日だまりとともに表示します

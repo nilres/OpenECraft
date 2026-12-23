@@ -579,6 +579,7 @@ Door leaf {}	Canatul {}
 Door leaf {} (front view)	Canatul {} (vedere frontală)
 Double socket outlet with PE	Priză dublă cu PE
 Downstream	Aval
+Downward shift of the connection point designations	Deplasarea denumirilor punctelor de conexiune în jos
 Drag chain	Lanț portcablu
 Drawing number	Număr desen
 Drill	Burghiu
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Contacte principale tetrapolare
 Main distribution board	Tablou principal de distribuție
 Main function	Funcție principală
 Main function with contact image	Funcție principală cu imaginea contactelor
+Main functions	Funcții principale
 Main switch	Întrerupător principal
 Main switch 1-pole	Întrerupător principal monopolar
 Main switch 2-pole	Întrerupător principal bipolar
@@ -1329,7 +1331,6 @@ No report block at or below {}	Niciun bloc de raport pe sau sub {}
 No revision style with the ID {}	Niciun stil de revizie cu ID-ul {}
 No revision style {}	Niciun stil de revizie {}
 No room has luminaires or asks for light	Nicio încăpere nu are corpuri de iluminat sau nu cere lumină
-No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No segment template named {}	Niciun șablon de segment cu numele {}
 No subproject {}	Nu există subproiectul {}
 No such page or level	Nu există o astfel de pagină sau un astfel de nivel
@@ -1842,6 +1843,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Canatul drept al ușii
 Right door leaf (front view)	Canatul drept al ușii (vedere frontală)
 Right side panel	Perete lateral dreapta
+Rightward shift of the connection point designations	Deplasarea denumirilor punctelor de conexiune spre dreapta
 Ring earth electrode	Priză de pământ inelară
 Ring terminal	Papuc inel
 Rivet nut	Piuliță nituită
@@ -1990,6 +1992,7 @@ Short circuit between potentials {}	Scurtcircuit între potențialele {}
 Short circuit between {} and {}	Scurtcircuit între {} și {}
 Short circuit between {} and {} through {}	Scurtcircuit între {} și {} prin {}
 Shut-off valve	Robinet de închidere
+Side of the connection point designations	Partea denumirilor punctelor de conexiune
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Semnal
 Signal and operating devices	Dispozitive de semnalizare și comandă
@@ -2922,6 +2925,7 @@ yellow	galben
 {}: linked to several fluid devices ({})	{}: legat de mai multe dispozitive de fluid ({})
 {}: load {} A above the usable {} A	{}: sarcină {} A peste cei {} A utilizabili
 {}: load {} A above the usable {} A of the power supply	{}: sarcină {} A peste cei {} A utilizabili ai sursei de alimentare
+{}: main function not placed	{}: funcția principală nu este plasată
 {}: main function placed {} times	{}: funcția principală este plasată de {} ori
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: capacitatea de închidere {} kA este sub curentul de scurtcircuit de vârf {} kA
 {}: member of several device groups ({})	{}: membru al mai multor grupuri de dispozitive ({})
