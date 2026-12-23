@@ -17,6 +17,9 @@
 //! glow painter would make of the tessellated output. The time of the graphics card itself
 //! is not measured here: no runner has one; the frame statistics of the editor
 //! (`frame_stats`) are to gain it for a run by hand.
+//!
+//! `OEC_GPU_PAGES=1` measures the retained scene (`scene2d`) instead of the painter: the bytes and
+//! draw calls of its `SceneStats` are added to those of the painter's meshes.
 
 use egui::epaint::{Primitive, Vertex};
 use egui::{pos2, vec2, Event, Pos2, RawInput, Rect, Vec2, ViewportId, ViewportInfo};
@@ -101,6 +104,7 @@ impl Harness {
         let ctx = egui::Context::default();
         openecraft_ui::fonts::install(&ctx, &[]);
         let mut h = Harness { ctx, ed: Editor::default(), session, held: HeldCopy::default(), plugins, page, time: 0.0, first: true };
+        h.ed.gpu_pages = openecraft_canvas::scene2d::gpu::from_env();
         // The view fits the page; the font atlas is filled.
         for _ in 0..3 {
             h.frame(Vec::new(), 1.0, None, None);
@@ -142,6 +146,10 @@ impl Harness {
                 bytes += m.vertices.len() * std::mem::size_of::<Vertex>() + m.indices.len() * 4;
                 calls += 1;
             }
+        }
+        if let Some(s) = self.ed.scene_stats {
+            bytes += s.bytes;
+            calls += s.draw_calls;
         }
         for (id, deltas) in &out.textures_delta.set {
             for d in deltas {
