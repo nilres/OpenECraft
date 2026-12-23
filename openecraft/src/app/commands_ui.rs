@@ -367,10 +367,10 @@ impl App {
         use openecraft_core::symbols::Func;
         let prj = &self.session.prj;
         let function = prj.function_id(req.function).ok()?;
-        let overview = |s: &SymbolInst| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Overview);
-        let new = SymbolInst { sym: req.symbol.clone(), ..Default::default() };
         let (_, s) = openecraft_core::properties::find_symbol(prj, function)?;
-        if !overview(s) || overview(&new) || prj.pages[req.page].kind == PageKind::Overview {
+        let drawn = prj.symbol(&s.sym).is_some_and(|def| s.func(&def) == Func::Overview);
+        let placed = prj.symbol(&req.symbol).is_some_and(|symbol| symbol.func == Func::Overview);
+        if !drawn || placed || prj.pages[req.page].kind == PageKind::Overview {
             return None;
         }
         (0..prj.pages.len()).filter(|i| prj.pages[*i].symbols.iter().any(|s| s.id == function || s.function == function)).find_map(|i| self.page_holder(i))
