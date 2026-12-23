@@ -1777,8 +1777,6 @@ impl Editor {
         }
     }
 
-    /// Loads textures of the page's images and of the pictures of its title block
-    /// and report form that are new or changed.
     /// Keeps what inactive options keep on the page for drawing it faint; nothing while it is hidden.
     fn follow_switched_off(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize, analysis: u64) {
         let page = &prj.pages[page_i];
@@ -1800,6 +1798,8 @@ impl Editor {
         Editor { zoom: self.zoom, ..Editor::default() }.hit_for_action(off.project(), 0, q).filter(|id| off.holds(*id))
     }
 
+    /// Loads textures of the page's images and of the pictures of its title block
+    /// and report form that are new or changed.
     fn update_textures(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize) {
         // Nothing to load while the drawn fields are not: drawing never waits on the disk.
         load_images(ctx, &mut self.textures, prj.pages[page_i].graphics_ready().map_or(&[][..], |g| g.images()));

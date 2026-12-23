@@ -3,9 +3,10 @@
 //! among the pages of the project, so the page worked in never is one: a command cannot reach it.
 
 use crate::editor::Editor;
-use openecraft_core::analysis::Analysis;
+use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::model::{Page, PageKind, Project};
+use openecraft_core::routing3d::Routing;
 use openecraft_core::structure;
 use openecraft_i18n::tr;
 use std::collections::HashMap;
@@ -77,6 +78,12 @@ impl PageRows {
     }
 }
 
+/// The analysis of the page `alone`, without searching the 3D routing: the page shows no routes, and the search would
+/// hold up the window after every edit.
+fn analysis_of(alone: &Project) -> Analysis {
+    QueryDb::default().analyse_kept(alone, &Routing::default())
+}
+
 /// A switched-off page shown read-only: a copy in a project of its own.
 pub struct OffPage {
     pub id: u64,
@@ -93,7 +100,7 @@ impl OffPage {
         let mut editor = settings.for_second_page();
         editor.read_only = true;
         editor.keys_active = false;
-        Some(OffPage { id, generation, analysis: Analysis::build(&alone), prj: alone, editor })
+        Some(OffPage { id, generation, analysis: analysis_of(&alone), prj: alone, editor })
     }
 
     /// Takes the page as `prj` has it now, once an edit is `done`; false when it is no longer switched off.
@@ -102,7 +109,7 @@ impl OffPage {
             return true;
         }
         let Some(alone) = prj.switched_off_page_alone(self.id) else { return false };
-        self.analysis = Analysis::build(&alone);
+        self.analysis = analysis_of(&alone);
         self.prj = alone;
         self.generation = generation;
         true
