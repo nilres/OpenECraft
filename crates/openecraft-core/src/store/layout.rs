@@ -2028,10 +2028,32 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// library files of the numbering schemes of the revision index (roadmap F19.4); 23 the foreign keys
 /// of each system in a file of their own (split layout 8, 3.22 follow-ups PR 4); 24 the library files
 /// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
-/// (roadmap 2.44 PR 5). A save or
+/// (roadmap 2.44 PR 5); 26 the maps keyed by device or route by the ids of the devices and cables
+/// (split layout 9, roadmap 2.2b PR 5d). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub const FOLDER_LAYOUT: u32 = 25;
+pub const FOLDER_LAYOUT: u32 = 26;
+
+/// Makes the project folder of `manifest`, written by this version for `prj`, one of folder layout 25
+/// (split layout 8, [`storage::to_layout_8`]): the maps keyed by device or route by their texts.
+#[cfg(test)]
+pub(crate) fn as_layout_8(fs: &dyn FileSystem, manifest: &Path, prj: &Project) {
+    let dir = folder_of(manifest);
+    let disk = |name: &str| dir.join(if name == storage::INDEX { INDEX_FILE } else { name });
+    let mut files: storage::Files = storage::split(prj).unwrap().into_keys().filter(|name| name == storage::INDEX || name.starts_with("data/")).filter_map(|name| fs.read(&disk(&name)).ok().map(|content| (name, content))).collect();
+    let before: Vec<String> = files.keys().cloned().collect();
+    storage::to_layout_8(&mut files, prj);
+    for gone in before.iter().filter(|name| !files.contains_key(*name)) {
+        fs.remove_file(&disk(gone)).unwrap();
+    }
+    for (name, content) in &files {
+        fs.create_dir_all(disk(name).parent().unwrap()).unwrap();
+        fs.write(&disk(name), content).unwrap();
+    }
+    let mut stamp: serde_json::Value = serde_json::from_slice(&fs.read(manifest).unwrap()).unwrap();
+    stamp["layout"] = 25.into();
+    fs.write(manifest, stamp.to_string().as_bytes()).unwrap();
+}
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

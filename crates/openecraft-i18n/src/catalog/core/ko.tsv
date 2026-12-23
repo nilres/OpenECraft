@@ -1232,6 +1232,7 @@ Names section {}, which the files do not have	파일에 없는 구역 {}을(를)
 Names structure identifier row {}, which the files do not have	파일에 없는 구조 식별자 행 {}을(를) 가리킵니다
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
 Needs the right {}	권한 {} 필요
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel 통합 문서(.xlsx)도 UTF-8 CSV 파일도 아닙니다
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)
@@ -2756,6 +2757,7 @@ yellow	노랑
 {}: category 4 needs a high DCavg and MTTFd	{}: 카테고리 4에는 높은 DCavg와 MTTFd가 필요합니다
 {}: category {} needs a DCavg of at least 60 %	{0}: 카테고리 {1}에는 60 % 이상의 DCavg가 필요합니다
 {}: category {} needs measures against common cause failure	{0}: 카테고리 {1}에는 공통 원인 고장에 대한 대책이 필요합니다
+{}: column {} holds a formula without a value: {}	{}: 열 {}에 값이 없는 수식이 있습니다: {}
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
 {}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})

@@ -373,7 +373,7 @@ fn a_project_folder_of_an_older_format_is_read_freely_and_written_only_with_upgr
     let backup = dir.join(format!("plant.format{}.bak", FORMAT - 1));
     let mut s = session();
     let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
-    assert_eq!(out["format"].as_u64(), Some(u64::from(FORMAT - 1)));
+    assert_eq!(out["format"], (FORMAT - 1).shown());
     // A change is not written into the folder without consent, and the answer says so.
     let out = run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
     assert!(out["warning"].as_str().unwrap().contains("upgrade"), "{out}");

@@ -36,13 +36,36 @@ pub const PENDING_MARK: char = '\u{1}';
 
 /// The ids of the rows by aspect and text: what the store form writes.
 #[derive(Clone, Debug, Default, PartialEq)]
-pub struct Rows([HashMap<String, u64>; 6], Rc<Vec<ObjectName>>);
+pub struct Rows([HashMap<String, u64>; 6], Rc<Vec<ObjectName>>, Rc<Tags>);
+
+/// The ids of the devices and of the cables by tag: a holder is written by the id its text names
+/// ([`stored_ref`]).
+#[derive(Debug, Default, PartialEq)]
+struct Tags([HashMap<String, u64>; 2]);
+
+/// The ids the store form names cables by: none for a tag two cables have ([`crate::Project::cable`]), nor for
+/// an id two cables have, which reading could not tell apart.
+pub(crate) fn cable_ids(cables: &[crate::model::Cable]) -> HashMap<&str, u64> {
+    let mut held: HashMap<u64, usize> = HashMap::with_capacity(cables.len());
+    let mut ids: HashMap<&str, u64> = HashMap::with_capacity(cables.len());
+    for c in cables.iter().filter(|c| c.id != 0) {
+        *held.entry(c.id).or_default() += 1;
+        if !c.tag.is_empty() {
+            ids.entry(c.tag.as_str()).and_modify(|id| *id = 0).or_insert(c.id);
+        }
+    }
+    ids.retain(|_, id| held.get(&*id) == Some(&1));
+    ids
+}
 
 impl Rows {
     /// The rows of the project and its names (`crate::names`): what the store form writes.
     pub fn of_project(prj: &Project) -> Rows {
         let mut rows = Rows::of(&prj.structures);
         rows.1 = Rc::new(prj.names());
+        let devices = prj.names.iter().map(|(tag, id)| (tag.clone(), *id)).collect();
+        let cables = cable_ids(&prj.cables).into_iter().map(|(tag, id)| (tag.to_string(), id)).collect();
+        rows.2 = Rc::new(Tags([devices, cables]));
         rows
     }
 
@@ -105,6 +128,8 @@ thread_local! {
     static STORE: RefCell<Option<Rc<Rows>>> = const { RefCell::new(None) };
     /// Depth of the holders of the project's own pages being written or read.
     static SCOPE: Cell<u32> = const { Cell::new(0) };
+    /// The side tables of the project's own devices are being written ([`holders`]).
+    static HOLDERS: Cell<bool> = const { Cell::new(false) };
     /// Reading a project file ([`reading`]): ids may stand for rows.
     static READING: Cell<bool> = const { Cell::new(false) };
     /// Texts read that stand for a row and wait for [`resolve`].
@@ -133,6 +158,51 @@ pub fn store_form<R>(rows: &Rows, work: impl FnOnce() -> R) -> R {
     work()
 }
 
+/// The id, and the pin of a connection point, the store form writes for a holder that shows `text`
+/// (a cable when `cable`; bound to `id`): the device or cable the text names, as binding does
+/// (`Project::bind_devices`; a device with `:pin`), or the id the text waits for
+/// ([`missing_row_text`]: a page the merge driver read alone). Else, also outside the store form and
+/// in a [`nested`] project, the holder is written as its text.
+pub(crate) fn stored_ref(cable: bool, id: Option<u64>, text: &str) -> Option<(u64, Option<&str>)> {
+    // Only the holders `Project::refresh_device_tags` names again when the project is read: not those of revisions or page templates.
+    if text.is_empty() || (SCOPE.with(Cell::get) == 0 && !HOLDERS.with(Cell::get)) {
+        return None;
+    }
+    STORE.with(|s| {
+        let store = s.borrow();
+        let ids = &store.as_ref()?.2.0[usize::from(cable)];
+        if let Some(named) = ids.get(text).filter(|id| **id != 0) {
+            return Some((*named, None));
+        }
+        if !cable {
+            let pinned = text.match_indices(':').find_map(|(at, _)| ids.get(&text[..at]).map(|id| (*id, Some(&text[at + 1..]))));
+            if pinned.is_some() {
+                return pinned;
+            }
+        }
+        let id = id?;
+        let rest = text.strip_prefix(missing_row_text(id).as_str())?;
+        match rest {
+            "" => Some((id, None)),
+            _ if cable => None,
+            _ => rest.strip_prefix(':').map(|pin| (id, Some(pin))),
+        }
+    })
+}
+
+/// `serialize_with` of a field of the project with holders of its devices beside the pages (the layout,
+/// harnesses, side tables, [`Project::REF_FIELDS`]): in the store form they name them by id.
+pub fn holders<T: Serialize, S: Serializer>(value: &T, s: S) -> Result<S::Ok, S::Error> {
+    holders_scope(|| value.serialize(s))
+}
+
+/// Runs `work` as the writing of holders of the project's devices beside the pages ([`holders`]).
+pub fn holders_scope<R>(work: impl FnOnce() -> R) -> R {
+    let before = HOLDERS.with(|h| h.replace(true));
+    let _restore = Restore(move || HOLDERS.with(|h| h.set(before)));
+    work()
+}
+
 /// Runs `work` as part of the holders of the project's own pages: the store form (if on)
 /// and ids as texts apply inside.
 pub fn pages_scope<R>(work: impl FnOnce() -> R) -> R {
@@ -145,13 +215,14 @@ pub fn pages_scope<R>(work: impl FnOnce() -> R) -> R {
 /// directions (a baseline has rows of its own, ids of the outer project would be wrong).
 pub(crate) fn nested<R>(work: impl FnOnce() -> R) -> R {
     let store = STORE.with(|s| s.borrow_mut().take());
-    let (scope, reading) = (SCOPE.with(|d| d.replace(0)), READING.with(|r| r.replace(false)));
-    let mut saved = Some((store, scope, reading));
+    let (scope, reading, holders) = (SCOPE.with(|d| d.replace(0)), READING.with(|r| r.replace(false)), HOLDERS.with(|h| h.replace(false)));
+    let mut saved = Some((store, scope, reading, holders));
     let _restore = Restore(move || {
-        if let Some((store, scope, reading)) = saved.take() {
+        if let Some((store, scope, reading, holders)) = saved.take() {
             STORE.with(|s| *s.borrow_mut() = store);
             SCOPE.with(|d| d.set(scope));
             READING.with(|r| r.set(reading));
+            HOLDERS.with(|h| h.set(holders));
         }
     });
     work()
@@ -176,11 +247,13 @@ pub(crate) fn reading<T>(read: impl FnOnce() -> Result<T, String>, finish: impl 
 
 /// Reads a part of a project file on this thread as [`reading`] reads a whole one (the open
 /// cache reads its pages on all threads): ids of rows in the holders of its pages wait for
-/// [`Project::resolve_parts`]. Returns the part and the number of them.
-pub fn reading_part<T>(read: impl FnOnce() -> Result<T, String>) -> Result<(T, usize), String> {
+/// [`Project::resolve_parts`], as do devices and cables named by id. Returns the part, the number of
+/// those rows and whether it named a device or cable by id.
+pub fn reading_part<T>(read: impl FnOnce() -> Result<T, String>) -> Result<(T, usize, bool), String> {
     let mut waiting = 0;
+    super::device_ref::take_read_ids();
     let value = reading(read, |_| waiting = PENDING.with(Cell::get))?;
-    Ok((value, waiting))
+    Ok((value, waiting, super::device_ref::take_read_ids()))
 }
 
 fn active() -> bool {
@@ -408,12 +481,16 @@ pub mod box_structure {
 
 impl Project {
     /// Resolves a project assembled from parts read with [`reading_part`], `waiting` the sum of
-    /// the numbers they returned: what [`Project::read_json`] does at the end of a file.
-    pub fn resolve_parts(&mut self, waiting: usize) {
+    /// the numbers they returned and `ids` whether one named a device or cable by id: what
+    /// [`Project::read_json`] does at the end of a file.
+    pub fn resolve_parts(&mut self, waiting: usize, ids: bool) {
         let before = PENDING.with(|p| p.replace(waiting));
         self.resolve_structure_refs();
         PENDING.with(|p| p.set(before));
-        self.resolve_names();
+        let rowless = self.resolve_names();
+        if ids {
+            self.resolve_device_keys(&rowless);
+        }
     }
 
     /// Replaces what stands for a row in the pages of the project by the identifier of the row;

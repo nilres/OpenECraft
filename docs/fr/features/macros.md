@@ -75,6 +75,8 @@ CSV pour les modifications dans un tableur (lignes par clé, seules les cellules
 sont appliquées) ; les lignes sur des pages validées restent inchangées. Renommer un
 appareil entraîne ses données de bornier, de connecteur et de carte API.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
-modifier, importer) ; les tableaux de rapport s'exportent comme classeurs Excel depuis la
+modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`
+écrit un tableau, `table_import` applique le fichier modifié (CSV ou Excel, reconnu à son
+contenu) ; les tableaux de rapport s'exportent comme classeurs Excel depuis la
 fenêtre Rapports et avec `report --format xlsx --path …` (ligne d'en-tête en gras et
 figée avec filtre, nombres comme nombres, codes tels que `007` conservés comme texte).

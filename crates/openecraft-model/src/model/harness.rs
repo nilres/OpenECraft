@@ -163,9 +163,10 @@ pub struct Fixing {
 
 /// End treatment of a connector (`pin` empty) or of one of its pins.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct End {
-    /// Device tag of the connector.
+    /// Device tag of the connector; the store form writes the id of the device.
+    #[serde(serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub device: String,
     /// The device of `device` by id, in memory only (set the text with [`End::set_device`]).
     #[serde(skip)]
@@ -183,6 +184,10 @@ pub struct End {
     /// KBL connector usage: "", "no end", "ring terminal", "splice" or "dangler".
     pub usage: String,
 }
+
+super::device_ref::ref_pairs!(End, |e| [super::device_ref::pair::device(e.device_ref, &e.device), 0], |e, [id, _]| if id != 0 {
+    e.device_ref = DeviceRef(id);
+});
 
 impl End {
     /// Sets the device tag. The end is unbound until [`crate::Project::bind_devices`] (which every
