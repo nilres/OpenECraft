@@ -67,7 +67,70 @@ pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
 /// ([`SymbolInst::sort_key`]), a terminal without one placed by designation among the keyed
 /// ones ([`terminal_order::sort`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
+    if let Some(list) = kept_strip(prj, strip, |k| k.terminals.clone()) {
+        return list;
+    }
     terminals_where(prj, |tag| tag == strip).remove(strip).unwrap_or_default()
+}
+
+/// What the pages say of one strip: whether it is one ([`is_strip`]) and its [`terminals`].
+struct KeptStrip {
+    is_strip: bool,
+    terminals: Vec<Terminal>,
+}
+
+/// Some strips of one project by tag.
+struct StripsOf {
+    project: *const Project,
+    strips: std::collections::HashMap<String, KeptStrip>,
+}
+
+thread_local! {
+    static KEPT_STRIPS: std::cell::RefCell<Option<StripsOf>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Keeps strips while it lives ([`keep_strips`]); it borrows the project, which cannot change meanwhile.
+#[must_use]
+pub struct KeptStrips<'a> {
+    before: Option<StripsOf>,
+    _project: std::marker::PhantomData<&'a Project>,
+}
+
+impl Drop for KeptStrips<'_> {
+    fn drop(&mut self) {
+        let before = self.before.take();
+        KEPT_STRIPS.with(|k| *k.borrow_mut() = before);
+    }
+}
+
+/// What `read` gives of a strip kept for this project ([`keep_strips`]); none when it is not kept.
+fn kept_strip<T>(prj: &Project, tag: &str, read: impl FnOnce(&KeptStrip) -> T) -> Option<T> {
+    KEPT_STRIPS.with(|k| {
+        let kept = k.borrow();
+        kept.as_ref().filter(|k| std::ptr::eq(k.project, prj)).and_then(|k| k.strips.get(tag)).map(read)
+    })
+}
+
+/// For a calculation on the strips `tags` of `prj`: until the result is dropped, [`is_strip`], [`terminals`] and what
+/// builds on them find these (on this thread) without going through all pages for each.
+pub fn keep_strips<'a>(prj: &'a Project, tags: &std::collections::BTreeSet<&str>) -> KeptStrips<'a> {
+    let table = prj.symbol_table();
+    let mut funcs: std::collections::HashMap<&str, (bool, bool)> = std::collections::HashMap::new();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| tags.contains(s.tag.as_str())) {
+        let Some(d) = table.get(&s.sym) else { continue };
+        let func = s.func(&d);
+        let (main, terminal) = funcs.entry(s.tag.as_str()).or_default();
+        *main |= matches!(func, Func::Main { .. }) && s.box_role == DeviceBoxRole::Device;
+        *terminal |= matches!(func, Func::Terminal);
+    }
+    let mut lists = terminals_where(prj, |tag| tags.contains(tag));
+    let mut strips = std::collections::HashMap::new();
+    for tag in tags.iter().copied() {
+        let (main, terminal) = funcs.get(tag).copied().unwrap_or_default();
+        strips.insert(tag.to_string(), KeptStrip { is_strip: terminal && !main, terminals: lists.remove(tag).unwrap_or_default() });
+    }
+    let kept = StripsOf { project: prj, strips };
+    KeptStrips { before: KEPT_STRIPS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
 }
 
 /// The terminals of the strips `want` takes, by strip, each as [`terminals`] gives them: one walk
@@ -1377,6 +1440,9 @@ pub fn link_problems(prj: &Project, strip: &str) -> Vec<LinkProblem> {
 
 /// A device is a terminal strip: it has terminals and no main function.
 pub fn is_strip(prj: &Project, tag: &str) -> bool {
+    if let Some(strip) = kept_strip(prj, tag, |k| k.is_strip) {
+        return strip;
+    }
     let funcs = || prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).filter_map(|s| prj.symbol(&s.sym).map(|d| (s.func(&d), s.box_role)));
     !funcs().any(|(f, role)| matches!(f, Func::Main { .. }) && role == DeviceBoxRole::Device) && funcs().any(|(f, _)| matches!(f, Func::Terminal))
 }
@@ -1500,8 +1566,11 @@ pub fn parts_in(prj: &Project, e: &crate::model::panel::Enclosure, tag: &str) ->
 }
 
 /// The enclosure that has device `tag` already, when a further placement would have it twice: the device as a whole, or
-/// its terminal `terminal` more often than the strip has one of that designation.
+/// its terminal `terminal` more often than the strip has one of that designation. An item without a tag is no device.
 pub fn placed_in<'a>(prj: &'a Project, tag: &str, terminal: &str) -> Option<&'a str> {
+    if tag.is_empty() {
+        return None;
+    }
     let mut placed = prj.layout.enclosures.iter().flat_map(|e| e.items.iter().map(move |i| (e.name.as_str(), i)));
     let of = |i: &crate::model::panel::PanelItem| i.kind == crate::model::panel::ItemKind::Device && i.tag == tag;
     if terminal.is_empty() {

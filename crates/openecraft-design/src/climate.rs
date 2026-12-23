@@ -108,24 +108,36 @@ pub(crate) struct PlacedLoss<'a> {
 pub(crate) fn placed_losses<'a>(prj: &'a Project, e: &'a Enclosure) -> Vec<PlacedLoss<'a>> {
     let _kept = keep_symbols(prj);
     let mut seen = std::collections::BTreeSet::new();
-    e.items
+    let mut devices: Vec<PlacedLoss<'a>> = e
+        .items
         .iter()
         .filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty() && seen.insert(i.tag.as_str()))
         .map(|i| {
             let tag = i.tag.as_str();
             let refs = prj.devices.get(tag).map_or(&[][..], |d| d.parts.as_slice());
-            let mut parts: Vec<_> = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
-            let mut loss = device_loss(prj, tag);
-            // The strip is laid out only for a loss to share: that walks the pages.
-            if let Some((l, origin)) = loss.filter(|(l, _)| *l > 0.0 && parts.iter().any(|(p, _)| strips::is_terminal_part(p)) && strips::counts_terminals(prj, tag)) {
-                let (here, share) = strips::parts_in(prj, e, tag);
-                parts = here.iter().filter_map(|(n, q)| Some((part_by_number(prj, n)?, *q))).collect();
-                let sum = || parts.iter().map(|(p, n)| p.power_loss().unwrap_or(0.0) * n).sum();
-                loss = Some((if origin == Origin::Part { sum() } else { l * share }, origin));
-            }
-            PlacedLoss { tag, loss, parts }
+            let parts = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
+            PlacedLoss { tag, loss: device_loss(prj, tag), parts }
         })
-        .collect()
+        .collect();
+    // A strip is laid out only for a loss to share: that reads the pages, once for all strips of the enclosure.
+    let mut tags = std::collections::BTreeSet::new();
+    for d in &devices {
+        if d.loss.is_some_and(|(l, _)| l > 0.0) && d.parts.iter().any(|(p, _)| strips::is_terminal_part(p)) {
+            tags.insert(d.tag);
+        }
+    }
+    if tags.is_empty() {
+        return devices;
+    }
+    let _strips = strips::keep_strips(prj, &tags);
+    for d in &mut devices {
+        let Some((l, origin)) = d.loss.filter(|_| tags.contains(d.tag) && strips::counts_terminals(prj, d.tag)) else { continue };
+        let (here, share) = strips::parts_in(prj, e, d.tag);
+        d.parts = here.iter().filter_map(|(n, q)| Some((part_by_number(prj, n)?, *q))).collect();
+        let loss: f32 = if origin == Origin::Part { d.parts.iter().map(|(p, n)| p.power_loss().unwrap_or(0.0) * n).sum() } else { l * share };
+        d.loss = Some((loss, origin));
+    }
+    devices
 }
 
 /// Power loss of the devices placed in an enclosure and the devices that have parts

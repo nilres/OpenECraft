@@ -578,4 +578,8 @@ fn terminals_lose_their_power_once_and_a_device_is_placed_once() {
         run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB8", "tag": "-X99", "terminal": t, "part": part, "width": 5.2, "height": 48.6 })).unwrap();
     }
     assert_eq!(loss(&mut s, "+CAB8"), (3.0, 3.0));
+    // Footprints without a tag stand for no device: any number of them.
+    for x in [10, 60] {
+        run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB8", "tag": "", "width": 40, "height": 50, "x": x })).unwrap();
+    }
 }

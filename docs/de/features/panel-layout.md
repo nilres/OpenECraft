@@ -379,7 +379,7 @@ bereits füllen; das ausgewählte Betriebsmittel zeigt seine Anschlusspunkte.
 IEC/TR 60890, in den Gehäuseeigenschaften: Verlustleistung der platzierten
 Betriebsmittel aus den Montage- oder technischen Daten ihrer Artikel (`Power loss: 7.5 W`), oder die
 *Verlustleistung* in den Eigenschaften des einzelnen Betriebsmittels (z. B. ein Netzteil mit
-halber Last), plus eine
+halber Last), jede Klemme einer Leiste einmal, in dem Gehäuse, in dem sie platziert ist, plus eine
 zusätzliche Verlustleistung, wirksame Oberfläche nach Aufstellungsart (einzeln, in
 einer Reihe, frei stehend, an der Wand, mit abgedecktem Dach), Werkstoff
 (Wärmedurchgangskoeffizient), Umgebungs- und zulässige Innentemperatur
