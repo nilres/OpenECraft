@@ -52,8 +52,20 @@ fn app(token: Option<&str>) -> Router {
 }
 
 fn app_with(token: Option<&str>, web: bool) -> Router {
-    let server = Server { store: Store::in_memory(), sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
-    router(AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()), cloudflare: None, trusted_proxies: Default::default() })
+    app_of(Store::in_memory(), token, web)
+}
+
+fn app_of(store: Store, token: Option<&str>, web: bool) -> Router {
+    router(state_of(store, token, web))
+}
+
+fn state(token: Option<&str>, web: bool) -> AppState {
+    state_of(Store::in_memory(), token, web)
+}
+
+fn state_of(store: Store, token: Option<&str>, web: bool) -> AppState {
+    let server = Server { store, sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
+    AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()), cloudflare: None, trusted_proxies: Default::default() }
 }
 
 async fn call(app: &Router, method: &str, uri: &str, token: Option<&str>, body: String) -> (StatusCode, String) {
@@ -479,6 +491,31 @@ async fn failed_sign_ins_are_throttled() {
 }
 
 #[tokio::test]
+async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
+    let app = router(AppState { trusted_proxies: openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }, ..state(None, false) });
+    let admin = UserUpdate { password: Some("root-password".into()), role: Some(ProjectRole::Admin), projects: vec![], groups: None };
+    let _: ProjectUser = ok(&app, "PUT", "/api/v1/users/root", &admin).await;
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
+        let req = Request::builder()
+            .method("POST")
+            .uri("/api/v1/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("CF-Connecting-IP", spoofed)
+            .header("X-Forwarded-For", client)
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+            .body(Body::from(r#"{"user": "root", "password": "guess"}"#))
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().status()
+    };
+    for i in 0..openecraft_auth::throttle::FREE_ATTEMPTS {
+        assert_eq!(login(format!("198.51.100.{i}"), "203.0.113.1").await, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.2").await, StatusCode::UNAUTHORIZED, "another client is not slowed down");
+}
+
+#[tokio::test]
 async fn saves_with_a_base_revision_lock_free_changes_and_report_the_rest() {
     let app = app(None);
     let anna = create(&app, "anna").await;
@@ -631,6 +668,22 @@ async fn open_servers_are_not_taken_over_from_outside() {
     assert_eq!(from(&app, [203, 0, 113, 9], "PUT", "/api/v1/access", &Policy::<ProjectRight>::default()).await, StatusCode::FORBIDDEN);
     // The machine of the server sets up the first administrator.
     assert_eq!(from(&app, [127, 0, 0, 1], "PUT", "/api/v1/users/root", &admin).await, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn clients_of_a_proxy_do_not_pass_as_the_machine_of_the_server() {
+    let app = router(AppState { trusted_proxies: openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }, ..state(None, false) });
+    let admin = UserUpdate { password: Some("intruder-password".into()), role: Some(ProjectRole::Admin), projects: vec![], groups: None };
+    let req = Request::builder()
+        .method("PUT")
+        .uri("/api/v1/users/intruder")
+        .header(header::CONTENT_TYPE, "application/json")
+        .header("CF-Connecting-IP", "127.0.0.1")
+        .header("X-Forwarded-For", "203.0.113.9")
+        .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+        .body(Body::from(serde_json::to_string(&admin).unwrap()))
+        .unwrap();
+    assert_eq!(app.oneshot(req).await.unwrap().status(), StatusCode::FORBIDDEN);
 }
 
 #[tokio::test]
@@ -1323,26 +1376,44 @@ async fn a_save_is_refused_before_its_body_is_sent() {
 
 #[tokio::test]
 async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open() {
-    let app = app(None);
-    let anna = create(&app, "anna").await;
+    use openecraft_core::model::{FileFormat, ProjectInfo, FORMAT};
+    // The files on disk are of the format before the ID form, read as they are.
+    let older = FileFormat::dated(2026, 12, 21);
+    let mut store = Store::in_memory();
+    store.create("Plant 1", two_pages(), "admin", 1, None).unwrap();
+    store.projects.get_mut("Plant 1").unwrap().format = older;
+    let app = app_of(store, None, false);
+    let anna = open(&app, "anna").await;
     let ben = open(&app, "ben").await;
     let path = "/api/v1/projects/Plant%201";
+    // Not by the properties of the project either.
+    let loaded = properties(&app, "Plant%201").await;
+    let update = PropertiesUpdate { user: "carl".into(), revision: loaded.revision, info: ProjectInfo { description: "Raised".into(), ..loaded.info.clone() } };
+    let (code, msg) = error(&app, "PUT", &format!("{path}/properties"), &update).await;
+    assert_eq!(code, StatusCode::CONFLICT);
+    assert!(msg.contains("2 other open sessions"), "{msg}");
     let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: anna.session.clone(), targets: vec![Target::Project] }).await;
     let mut a = anna.snapshot.project.clone();
-    a.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
-    a.standards.order = vec!["iec".into()];
+    a.info.description = "Raised".into();
     let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
     let (code, msg) = error(&app, "PUT", path, &req).await;
     assert_eq!(code, StatusCode::CONFLICT);
     assert!(msg.contains("file format") && msg.contains("1 other open sessions"), "{msg}");
     let snap: Snapshot = ok(&app, "GET", path, &()).await;
-    assert!(snap.project.standards.libraries.is_empty() && snap.project.format == openecraft_core::model::FORMAT);
-    // Ben closes: the save goes through in the newer format.
+    assert!(snap.project.info.description.is_empty());
+    // Ben closes: the save goes through and writes the newer format.
     let (code, _) = call(&app, "POST", &format!("{path}/close"), None, serde_json::to_string(&ben.session).unwrap()).await;
     assert!(code.is_success());
     let saved: Snapshot = ok(&app, "PUT", path, &req).await;
-    assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
-    assert!(!saved.project.standards.libraries.is_empty());
+    assert_eq!((saved.project.info.description.as_str(), saved.project.format), ("Raised", FORMAT));
+    // Written in it, the project is saved while others have it open again.
+    let ben = open(&app, "ben").await;
+    let mut a = saved.project.clone();
+    a.info.description = "Again".into();
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: saved.revision, ..Default::default() };
+    let again: Snapshot = ok(&app, "PUT", path, &req).await;
+    assert_eq!(again.project.info.description, "Again");
+    drop(ben);
 }
 
 #[tokio::test]

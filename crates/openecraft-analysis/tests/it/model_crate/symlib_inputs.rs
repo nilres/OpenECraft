@@ -1,6 +1,6 @@
 //! Symbols with inputs placed in a project (roadmap 2.48).
 use openecraft_core::geom::p;
-use openecraft_core::model::{Project, SymbolInst, Wire, NEWEST_FORMAT};
+use openecraft_core::model::{Project, SymbolInst, Wire};
 use openecraft_core::ops;
 use openecraft_core::symbols::{Anchor, Func, Prim};
 use openecraft_core::symlib::{inputs, InputKind, SymbolInput, UserPin, UserSymbol};
@@ -71,16 +71,12 @@ fn an_edited_condition_is_drawn_at_once() {
 }
 
 #[test]
-fn a_saved_variant_keeps_its_points_and_needs_the_newest_format() {
+fn a_saved_variant_keeps_its_points() {
     let prj = project();
-    assert_eq!(prj.file_format(), NEWEST_FORMAT);
     let back = Project::from_json(&prj.to_json()).unwrap();
     let s = &back.pages[0].symbols[0];
     assert_eq!((s.sym.as_str(), &s.pins), (PLACED, &prj.pages[0].symbols[0].pins));
     assert_eq!(back.symbols[0].inputs, prj.symbols[0].inputs);
-    let mut plain = Project::default();
-    plain.symbols.push(UserSymbol { inputs: Vec::new(), prims: Vec::new(), pins: Vec::new(), ..socket("user:plain") });
-    assert!(plain.file_format() < NEWEST_FORMAT);
 }
 
 #[test]
@@ -157,29 +153,6 @@ fn a_shipped_symbol_with_values_is_still_that_symbol() {
     // A list of standards finds the same drawing.
     prj.standards.order = vec!["nfpa".into(), "iec".into()];
     assert_eq!(prj.symbol(key).unwrap().prims.iter().filter(|x| matches!(x, Prim::Poly { .. })).count(), 3);
-    // A file with such a placement is not for a version that does not know the values.
-    let mut placed = Project::default();
-    placed.pages[0].symbols.push(SymbolInst { id: 1, sym: plain.into(), ..Default::default() });
-    assert!(placed.file_format() < NEWEST_FORMAT);
-    placed.pages[0].symbols[0].sym = key.into();
-    assert_eq!(placed.file_format(), NEWEST_FORMAT);
-    // Nor one that keeps it beside the pages: switched off, in a page template or on a page of a revision.
-    use openecraft_core::model::options::{Item, Parked};
-    let page = placed.pages[0].clone();
-    let switched_off = |item: Item| {
-        let mut prj = Project::default();
-        prj.model_options.hold(vec![Parked { page: page.id, index: 0, item, order: Vec::new() }]);
-        prj
-    };
-    assert_eq!(switched_off(Item::Page(Box::new(page.clone()))).file_format(), NEWEST_FORMAT);
-    assert_eq!(switched_off(Item::Symbol(Box::new(page.symbols[0].clone()))).file_format(), NEWEST_FORMAT);
-    let mut template = Project::default();
-    template.page_templates.push(openecraft_core::page_templates::PageTemplate::default());
-    template.page_templates[0].content.symbols.push(page.symbols[0].clone());
-    assert_eq!(template.file_format(), NEWEST_FORMAT);
-    let mut revision = Project::default();
-    revision.revisions.push(openecraft_core::revision::Revision { pages: openecraft_core::revision::Snapshot(std::sync::Arc::new(vec![page])), ..Default::default() });
-    assert_eq!(revision.file_format(), NEWEST_FORMAT);
 }
 
 #[test]
@@ -192,15 +165,6 @@ fn a_copy_of_the_socket_outlet_keeps_its_inputs_and_the_values_placed() {
     assert_eq!((prj.symbols[0].inputs.len(), prj.symbols[0].based_on.as_str()), (3, "inst_socket_outlet"));
     assert_eq!(prj.pages[0].symbols[0].sym, format!("{copy}?outlets=4&usb=true"));
     assert_eq!(format!("{:?}", prj.symbol(&prj.pages[0].symbols[0].sym).unwrap().prims), before);
-}
-
-#[test]
-fn a_page_template_with_such_a_symbol_needs_the_newest_format_too() {
-    let mut prj = Project::default();
-    prj.page_templates.push(openecraft_core::page_templates::PageTemplate::default());
-    assert!(prj.file_format() < NEWEST_FORMAT);
-    prj.page_templates[0].content.symbol_defs.push(socket("user:socket"));
-    assert_eq!(prj.file_format(), NEWEST_FORMAT);
 }
 
 #[test]

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts the image of the parts server or of the project server once and checks that
-# it answers and brings the third-party licenses; used by the CI workflows (ci.yml,
-# docker-parts-server.yml, docker-project-server.yml).
+# it answers, brings the third-party licenses and stops cleanly; used by the
+# CI workflows (ci.yml, docker-parts-server.yml, docker-project-server.yml).
 #
 #   bash installer/docker/check-server.sh parts|project [image] [port]
 set -euo pipefail
@@ -32,5 +32,9 @@ docker run -d --name "$name" -p "$port:$inner" -e "$token=ci-token" "$image" "${
 for _ in $(seq 120); do curl -fs "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
 curl -fsS "http://127.0.0.1:$port/" > /dev/null || { docker logs "$name"; exit 1; }
 docker exec "$name" ls /usr/share/doc/openecraft/THIRD-PARTY-LICENSES.html
+docker stop "$name" > /dev/null
 docker logs "$name"
+# 137: the server ignored SIGTERM and was killed after the 10 s of docker stop.
+code=$(docker inspect -f '{{.State.ExitCode}}' "$name")
+[ "$code" = 0 ] || { echo "docker stop ended with exit code $code instead of 0" >&2; exit 1; }
 echo "$image serves the $1 server"

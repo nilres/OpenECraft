@@ -27,20 +27,6 @@ impl SymbolInst {
         self.function != 0
     }
 
-    /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
-    /// wrongly: a further placement, an auxiliary function, or a terminal or plug pin with a key of
-    /// its place (roadmap 2.21, which those builds would sort by designation), or a function that
-    /// keeps its function template (roadmap 2.22).
-    pub fn newest_format(&self) -> bool {
-        self.is_placement() || self.auxiliary || !self.sort_key.is_empty() || self.block != 0 || self.template != 0
-    }
-
-    /// Whether it is placed with values of its symbol's inputs (`key?input=value`): 0.1.7 knows
-    /// no such key.
-    pub fn has_input_values(&self) -> bool {
-        self.sym.contains('?') && self.library_key() != self.sym
-    }
-
     /// What the symbol is in the evaluation: the function of its definition, an overview
     /// for a further placement, or an auxiliary function where the symbol of a main function is
     /// not the main function of its device ([`SymbolInst::auxiliary`]).

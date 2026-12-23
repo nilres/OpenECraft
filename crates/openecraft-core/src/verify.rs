@@ -150,7 +150,12 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     if !devices_agree {
         push(Severity::Warning, tr("A symbol shows a tag other than the name of its device").to_string(), None, true);
     }
-    if !cables_agree {
+    // A cable named by an id the file lacks (a merge) is no cable of the project.
+    let missing = crate::model::structure_refs::is_missing_row;
+    let lost_cable = |pg: &crate::model::Page| pg.wires.iter().any(|w| missing(&w.cable)) || pg.conn_defs.iter().any(|c| missing(&c.cable)) || pg.cable_defs.iter().any(|c| missing(&c.cable));
+    if prj.whole_pages().any(lost_cable) {
+        push(Severity::Warning, tr("A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable").to_string(), None, false);
+    } else if !cables_agree {
         push(Severity::Warning, tr("A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable").to_string(), None, true);
     }
     if !layout_agrees {

@@ -3,6 +3,7 @@
 //! keys, see `parts-server.example.toml`), the file over the defaults.
 
 use crate::storage::StorageKind;
+use axum::http::HeaderName;
 use clap::Parser;
 use openecraft_auth::{server_config, tls};
 use openecraft_parts::api::{HistoryRetention, DEFAULT_PORT, HISTORY_KEEP};
@@ -79,11 +80,15 @@ pub struct Args {
     /// afterwards (`false`: less memory at rest, slower searches) [default: true].
     #[arg(long, env = "OPENECRAFT_SEARCH_INDEX", value_parser = clap::builder::BoolishValueParser::new())]
     search_index: Option<bool>,
-    /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
-    /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
-    /// machine; repeatable.
+    /// Reverse proxy whose `--client-ip-header` names the client (counted for failed
+    /// sign-ins), e.g. `127.0.0.1` for nginx or cloudflared on this machine; repeatable.
     #[arg(long = "trusted-proxy", value_delimiter = ',')]
     trusted_proxies: Vec<IpAddr>,
+    /// Header a trusted proxy names the client in, as its last address; it has to set
+    /// or remove what the client sent in it. `CF-Connecting-IP` only if every request
+    /// comes through Cloudflare [default: X-Forwarded-For].
+    #[arg(long)]
+    client_ip_header: Option<String>,
     /// Certificate chain (PEM) for HTTPS, with `--tls-key`; without a TLS option the
     /// server speaks plain HTTP (behind a reverse proxy that encrypts).
     #[arg(long, env = "OPENECRAFT_TLS_CERT")]
@@ -139,6 +144,7 @@ struct File {
     dashboard: Option<bool>,
     search_index: Option<bool>,
     trusted_proxies: Vec<IpAddr>,
+    client_ip_header: Option<String>,
     base_path: Option<String>,
     history_keep: Option<u64>,
     history_max_age_days: Option<u64>,
@@ -179,6 +185,8 @@ pub struct Settings {
     pub search_index: bool,
     /// Reverse proxies whose headers name the client.
     pub trusted_proxies: Vec<IpAddr>,
+    /// The header they name it in.
+    pub client_ip_header: HeaderName,
     /// Path the server is also reached under (`/parts`, no trailing slash).
     pub base_path: Option<String>,
     /// History kept per part.
@@ -210,6 +218,7 @@ impl Settings {
     /// [`Settings::merge`] with the settings that can be wrong checked.
     fn checked(args: Args, file: File) -> Result<Settings, String> {
         let base_path = openecraft_web::base_path::parse(args.base_path.as_deref().or(file.base_path.as_deref()).unwrap_or(""))?;
+        let client_ip_header = openecraft_auth::client_ip_header(args.client_ip_header.as_deref().or(file.client_ip_header.as_deref()))?;
         let in_file = |p: PathBuf| match &args.config {
             Some(config) => server_config::relative_to(config, p),
             None => p,
@@ -219,7 +228,7 @@ impl Settings {
         let self_signed = args.tls_self_signed.or(file.tls_self_signed).unwrap_or(false);
         let settings = Settings::merge(args, file);
         let tls = tls::Source::from_options(cert, key, self_signed, settings.data.with_extension("tls"))?;
-        Ok(Settings { base_path, tls, ..settings })
+        Ok(Settings { base_path, client_ip_header, tls, ..settings })
     }
 
     fn merge(args: Args, file: File) -> Settings {
@@ -243,6 +252,7 @@ impl Settings {
             dashboard: args.dashboard.or(file.dashboard),
             search_index: args.search_index.or(file.search_index).unwrap_or(true),
             trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
+            client_ip_header: openecraft_auth::DEFAULT_CLIENT_IP_HEADER,
             base_path: None,
             history: HistoryRetention {
                 keep: args.history_keep.or(file.history_keep).map_or(HISTORY_KEEP, |n| usize::try_from(n).unwrap_or(usize::MAX).max(1)),

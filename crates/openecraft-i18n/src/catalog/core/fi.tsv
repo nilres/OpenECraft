@@ -1585,6 +1585,7 @@ Names snapshot {}, which the files do not have	Viittaa tilannevedokseen {}, jota
 Names structure identifier row {}, which the files do not have	Viittaa rakennetunnusten riviin {}, jota tiedostoissa ei ole
 Names {}, which the files do not have	Viittaa kohteeseen {}, jota tiedostoissa ei ole
 Needs the right {}	Vaatii oikeuden {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Ei Excel-työkirja (.xlsx) eikä CSV-tiedosto UTF-8-muodossa
 Net {}	Verkko {}
 Nets	Verkot
 Network (m)	Verkko (m)
@@ -3097,11 +3098,9 @@ Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown mounting point: {}	Tuntematon asennuspiste: {}
-Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
 Unknown override level: {}	Tuntematon ohitustaso: {}
-Unknown parameter: {} (known: {})	Tuntematon parametri: {} (tunnetut: {})
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown representation type: {}	Tuntematon esitystyyppi: {}
@@ -3691,6 +3690,7 @@ yellow	keltainen
 {}: category 4 needs a high DCavg and MTTFd	{}: luokka 4 vaatii korkean DCavg- ja MTTFd-arvon
 {}: category {} needs a DCavg of at least 60 %	{}: luokka {} vaatii vähintään 60 %:n DCavg-arvon
 {}: category {} needs measures against common cause failure	{}: luokka {} vaatii toimenpiteitä yhteisvikoja vastaan
+{}: column {} holds a formula without a value: {}	{}: sarakkeessa {} on kaava ilman arvoa: {}
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
 {}: connection points {} used by {} functions (pages {})	{}: liitäntäpisteitä {} käyttää {} toimintoa (sivut {})
