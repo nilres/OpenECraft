@@ -93,6 +93,30 @@ fn core_look(prj: &Project, it: &openecraft_core::routing3d::RoutedItem) -> (Col
     (color, stripe, width, it.diameter, super::scene3d::wire_looks(super::WireColors::of(prj), name, false), RouteRef::Item(it.key.clone()))
 }
 
+/// Where a core of a stripped cable comes out of the end of its sheath, and the direction it
+/// leaves it in, `cell` long, seen through `view`: the cores beside each other within the
+/// sheath, on in its direction where the core does not turn back.
+fn out_of_sheath(an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, cell: f32, view: &dyn Fn([f32; 3]) -> [f32; 3]) -> Option<([f32; 3], [f32; 3])> {
+    use openecraft_core::parts::vec3::{cross, dot, scale};
+    let core = it.core.as_ref()?;
+    let cable = an.routing.item(&core.cable)?;
+    let mut sheath: Vec<[f32; 3]> = cable.stretches().into_iter().flat_map(|s| s.1.iter().copied()).collect();
+    if core.end == 1 {
+        sheath.reverse();
+    }
+    let own = it.stretches();
+    let [at, next, ..] = *own.first()?.1 else { return None };
+    let inside = *sheath.iter().find(|q| dist(**q, at) > 1.0)?;
+    let out = norm(sub(at, inside));
+    let beside: Vec<&str> = an.routing.items.iter().filter(|i| i.core.as_ref().is_some_and(|c| c.cable == core.cable && c.end == core.end)).map(|i| i.key.as_str()).collect();
+    let n = beside.iter().position(|k| *k == it.key)?;
+    let ring = if beside.len() > 1 { (cable.diameter - it.diameter).max(0.0) / 2.0 } else { 0.0 };
+    let (e1, turn) = (any_across(out), n as f32 / beside.len() as f32 * std::f32::consts::TAU);
+    let from = add(at, add(scale(e1, ring * turn.cos()), scale(cross(out, e1), ring * turn.sin())));
+    let on = if dot(sub(next, at), out) >= 0.0 { out } else { norm(sub(next, at)) };
+    Some((view(from), sub(view(add(from, scale(on, cell))), view(from))))
+}
+
 /// How the core of the cable `cable` looks at the connection point `at`.
 pub(super) fn core_end(prj: &Project, an: &Analysis, cable: &str, at: &str) -> super::scene3d::EndLook {
     super::terminations::core_ends(prj, an, cable)
@@ -1016,7 +1040,7 @@ impl PanelUi {
                 let tied = tied_on(prj, it, leg, diameter);
                 // The way out of the ends of the route (not where the cores part there).
                 let cell = prj.layout.routing.grid.max(if in_room { openecraft_core::routing3d::room::ROOM_GRID } else { 5.0 });
-                let leave = ways_out(it, [points.first().filter(|_| s == 0), points.last().filter(|_| s == last)], cell, &|q| to_view(leg, q));
+                let mut leave = ways_out(it, [points.first().filter(|_| s == 0), points.last().filter(|_| s == last)], cell, &|q| to_view(leg, q));
                 // A wire's ends at the ends of the route (not into an enclosure not shown).
                 let core = it.core.as_ref().filter(|_| s == last).map(|c| core_end(prj, an, &c.cable, it.key.split_once('|').map_or("", |k| k.1)));
                 let ends = [(0, s == 0), (1, s == last)].map(|(k, at_end)| if let Some(look) = core.clone().filter(|_| k == 1) { look } else if at_end && it.wire.is_some() && it.ends[k].item.is_some() && it.ends[k].cores.is_empty() { route_end(prj, an, it, k) } else { Default::default() });
@@ -1024,6 +1048,7 @@ impl PanelUi {
                 let mut bends = bends.to_vec();
                 bends.resize(points.len(), 0.0);
                 let into = [0, 1].map(|k| if (it.wire.is_some() || it.core.is_some()) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
+                out_of_sheath(an, it, cell, &|q| to_view(leg, q)).filter(|_| s == 0).into_iter().for_each(|out| (points[0], leave[0]) = out);
                 // The cores part a little before the devices at the ends of the first and the
                 // last stretch, each into its connection point.
                 let (mut cores, mut core_pins): (Vec<Vec<[f32; 3]>>, Vec<String>) = Default::default();

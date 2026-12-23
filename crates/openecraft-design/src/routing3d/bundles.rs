@@ -10,6 +10,7 @@
 use super::{Class, RoutedItem};
 use crate::parts::vec3::{add, cross, dist, dot, fillet_each, norm, segment_in_box, sub, V3};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 
 /// Stretch shared by two or more routed items.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -461,7 +462,20 @@ fn on_lanes(ways: &[Way], moves: &HashMap<(usize, usize), V3>, channels: &[Chann
     over_one_another(&mut laid, &half, channels);
     laid.into_iter()
         .zip(ways)
-        .map(|((points, radii, passages), way)| if way.held { (points, radii) } else { in_ducts(points, radii, way.diameter / 2.0, channels, &passages) })
+        .map(|((points, radii, passages), way)| {
+            if way.held {
+                return (points, radii);
+            }
+            let (mut points, radii) = in_ducts(points, radii, way.diameter / 2.0, channels, &passages);
+            // Over the wall of a channel it rises from its end, which stays.
+            if let (Some(q), Some(end)) = (points.first_mut(), way.points.first().filter(|_| way.leave[0] != [0.0; 3])) {
+                *q = *end;
+            }
+            if let (Some(q), Some(end)) = (points.last_mut(), way.points.last().filter(|_| way.leave[1] != [0.0; 3])) {
+                *q = *end;
+            }
+            (points, radii)
+        })
         .collect()
 }
 
@@ -1383,7 +1397,7 @@ fn lay(points: &[V3], radii: &[f32], offsets: &[V3], tied: &[bool], leave: [V3; 
                 return 0.0;
             }
             let turn = dot(lanes[k - 1].1, lanes[k].1).clamp(-1.0, 1.0).acos();
-            nodes[k].1 * (turn / 2.0).tan().min(1.0)
+            nodes[k].1 * (turn.min(FRAC_PI_2) / 2.0).tan()
         })
         .collect();
     // Onto a lane of a bundle of ways tied together a way comes from its end point on a
@@ -1562,6 +1576,10 @@ pub const ROUNDS: usize = 250;
 /// How far (mm) the drawn bends of the ways lie inside their arcs at most ([`lay_out`]).
 const ARC_SAG: f32 = 0.25;
 
+/// Half the turn (radians) of a way that runs back on itself: a little less than a right
+/// angle, whose tangent is no number to go on with.
+const TURNED_BACK: f32 = 1.5;
+
 /// Overlap (mm) [`separate`] leaves more with every round.
 const SLACK_GROWTH: f32 = 0.002;
 
@@ -1613,7 +1631,7 @@ pub fn lay_out(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[Chan
             // Bends fine enough to lie no further than [`ARC_SAG`] inside their arcs: ways
             // side by side round a corner do not meet where their arcs are drawn.
             let widest = radii.iter().copied().fold(0.0, f32::max);
-            let steps = if widest > ARC_SAG { (std::f32::consts::FRAC_PI_4 / (1.0 - ARC_SAG / widest).acos()).ceil() as usize } else { 0 };
+            let steps = if widest > ARC_SAG { (FRAC_PI_4 / (1.0 - ARC_SAG / widest).acos()).ceil() as usize } else { 0 };
             let mut bent = fillet_each(points, radii, steps.clamp(w.steps.max(4), 24));
             // Bent, it comes no nearer to the surface it runs along than its lowest corner.
             if w.rest != [0.0; 3] {
@@ -1656,7 +1674,7 @@ pub fn straight_out(points: &mut [V3], radii: &mut [f32], straight: f32, moves: 
     }
     // (Far enough for the bend with its radius behind it.)
     let half = dot(d, norm(sub(points[2], points[1]))).clamp(-1.0, 1.0).acos() / 2.0;
-    let bend = if half > 1e-3 { radii.get(1).copied().unwrap_or(0.0) * half.tan().min(1.0) } else { 0.0 };
+    let bend = if half > 1e-3 { radii.get(1).copied().unwrap_or(0.0) * half.min(FRAC_PI_4).tan() } else { 0.0 };
     let short = straight + bend.max(0.5) - first;
     if short > 0.0 && moves {
         let across = dot(norm(sub(points[2], points[1])), d).abs() < 0.1;
@@ -1669,7 +1687,7 @@ pub fn straight_out(points: &mut [V3], radii: &mut [f32], straight: f32, moves: 
     let (first, on) = (dist(points[0], points[1]), norm(sub(points[2], points[1])));
     let half = dot(d, on).clamp(-1.0, 1.0).acos() / 2.0;
     if let Some(r) = radii.get_mut(1).filter(|_| half > 1e-3) {
-        *r = r.min((first - straight).max(0.0) / half.tan());
+        *r = r.min((first - straight).max(0.0) / half.min(TURNED_BACK).tan());
     }
 }
 

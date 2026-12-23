@@ -830,3 +830,19 @@ fn ways_apart_from_each_other_in_a_duct_do_not_share_a_lane() {
     let at: Vec<V3> = spread_ways(&ways, 8.0, &[], &[duct], &[]).iter().map(|(p, _)| passing(p, 0, 250.0)).collect();
     assert!(dist(at[0], at[1]) >= 4.0 && at.iter().all(|q| (q[2] - 4.5).abs() < 0.1), "{at:?}");
 }
+
+#[test]
+fn a_way_that_turns_back_on_itself_stays_where_it_was_routed() {
+    // Down a duct to its end and back up a little on the same line, another way beside it.
+    let line = |y: f32| vec![[y, -100.0, 0.0], [y, y, 0.0], [300.0, y, 0.0], [252.0, y, 0.0], [252.0, 100.0, 0.0]];
+    let lines = [line(0.0), line(1.0)];
+    let way = |line| Way { points: line, radii: &[0.0, 9.5, 9.5, 9.5, 0.0], diameter: 2.4, rest: [0.0, 0.0, 1.0], below: 30.0, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] };
+    let ways: Vec<Way> = lines.iter().map(|l| way(l)).collect();
+    for (p, _) in spread_ways(&ways, 8.0, &[], &[], &[]) {
+        assert!(p.iter().flatten().all(|v| v.abs() < 350.0), "{p:?}");
+    }
+    let mut points = vec![[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [-50.0, 0.0, 0.0], [-50.0, 80.0, 0.0]];
+    let mut radii = vec![0.0, 9.5, 9.5, 0.0];
+    straight_out(&mut points, &mut radii, 14.0, true);
+    assert!(points.iter().flatten().all(|v| v.abs() < 100.0) && radii.iter().all(|r| (0.0..=9.5).contains(r)), "{points:?} {radii:?}");
+}

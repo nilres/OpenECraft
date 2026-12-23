@@ -428,3 +428,24 @@ fn an_earthing_line_selected_takes_the_selection_colour_without_a_new_scene() {
     // The others as they are.
     assert!(scene.wires.iter().map(|w| &w.line).filter(|l| !lines.iter().any(|m| std::ptr::eq(*m, *l))).all(|l| scene.look(l, &h) == Some((l.color, l.stripe, l.least))));
 }
+
+#[test]
+fn the_cores_of_a_stripped_cable_come_out_of_its_sheath() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let mark = openecraft_core::model::routing3d::ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 755.0, 40.0], on: None, slant: false, joint: None };
+    openecraft_core::routing3d::manual::strip(&mut prj, &an.routing, "-W1", 0, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { show_wires: true, ..Default::default() };
+    let (scene, _) = scene_of(&mut ui, &prj, &an, 0);
+    let tube = |key: &str| scene.tube_paths.iter().find(|(_, _, t)| matches!(t, RouteRef::Item(k) if k == key)).unwrap();
+    let (sheath, thick, _) = tube("-W1");
+    let mut starts: Vec<V3> = Vec::new();
+    for it in an.routing.items.iter().filter(|i| i.core.is_some()) {
+        let (way, r, _) = tube(&it.key);
+        assert!(vec3::dist(way[0], sheath[0]) + r <= thick + 0.1, "{}: {:?} {:?}", it.key, way[0], sheath[0]);
+        assert!(starts.iter().all(|q| vec3::dist(*q, way[0]) > 2.0 * r - 0.1), "{}: beside the others", it.key);
+        starts.push(way[0]);
+    }
+    assert_eq!(starts.len(), 4);
+}
