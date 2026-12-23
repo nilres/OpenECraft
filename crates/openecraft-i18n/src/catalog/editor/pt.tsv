@@ -1228,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Elementos de aquec
 Height (mm)	Altura (mm)
 Height above sea level	Altitude
 Height above the floor	Altura acima do piso
-Height above the mounting plate	Altura acima da placa de montagem
 Height above the plate	Altura acima da placa
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Altura de sua borda inferior acima do piso: uma prateleira em uma parede, um armário suspenso
 Height of the eyes	Altura dos olhos
@@ -2653,6 +2652,7 @@ Servers	Servidores
 Service space in front	Espaço de serviço à frente
 Set base point	Definir ponto base
 Set by hand	Definir manualmente
+Set length	Comprimento definido
 Set the cable lengths to the planned cut lengths	Definir os comprimentos de cabo como os comprimentos de corte planejados
 Set value	Definir valor
 Sets the aspects of the pages and adds the template's identifiers	Define os aspectos das páginas e adiciona os identificadores do modelo

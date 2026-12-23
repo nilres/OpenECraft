@@ -1130,6 +1130,7 @@ Main contacts 4-pole	Főérintkezők, 4 pólusú
 Main distribution board	Főelosztó
 Main function	Főfunkció
 Main function with contact image	Főfunkció érintkezőtükörrel
+Main functions	Főfunkciók
 Main switch	Főkapcsoló
 Main switch 1-pole	Főkapcsoló, 1 pólusú
 Main switch 2-pole	Főkapcsoló, 2 pólusú
@@ -2923,6 +2924,7 @@ yellow	sárga
 {}: linked to several fluid devices ({})	{}: több fluidkészülékhez kapcsolva ({})
 {}: load {} A above the usable {} A	{}: a(z) {} A terhelés meghaladja a használható {} A-t
 {}: load {} A above the usable {} A of the power supply	{}: a(z) {} A terhelés meghaladja a tápegység használható {} A-ét
+{}: main function not placed	{}: a főfunkció nincs elhelyezve
 {}: main function placed {} times	{}: a főfunkció {}-szor van elhelyezve
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: a(z) {} kA bekapcsolóképesség kisebb a(z) {} kA zárlati csúcsáramnál
 {}: member of several device groups ({})	{}: több készülékcsoport tagja ({})

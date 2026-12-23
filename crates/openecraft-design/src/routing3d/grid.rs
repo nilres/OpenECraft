@@ -697,6 +697,10 @@ impl Space {
                 items: 0,
                 implied: false,
             });
+            // Listed, but no way.
+            if p.closed {
+                continue;
+            }
             let mark = self.paths.len() as u16;
             // At least the cells around the centre line.
             let r = (p.width / 2.0).max(self.cell * 0.75);

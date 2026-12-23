@@ -1130,6 +1130,7 @@ Main contacts 4-pole	Головні контакти, 4-полюсні
 Main distribution board	Головний розподільний щит
 Main function	Головна функція
 Main function with contact image	Головна функція із зображенням контактів
+Main functions	Головні функції
 Main switch	Головний вимикач
 Main switch 1-pole	Головний вимикач, 1-полюсний
 Main switch 2-pole	Головний вимикач, 2-полюсний
@@ -2923,6 +2924,7 @@ yellow	жовтий
 {}: linked to several fluid devices ({})	{}: пов’язано з кількома гідропневматичними пристроями ({})
 {}: load {} A above the usable {} A	{}: навантаження {} A перевищує допустимі {} A
 {}: load {} A above the usable {} A of the power supply	{}: навантаження {} A перевищує допустимі {} A блока живлення
+{}: main function not placed	{}: головну функцію не розміщено
 {}: main function placed {} times	{}: головну функцію розміщено {} раз(и)
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: комутаційна здатність на ввімкнення {} kA нижча за ударний струм короткого замикання {} kA
 {}: member of several device groups ({})	{}: член кількох груп пристроїв ({})

@@ -1231,7 +1231,6 @@ Heating elements, heating circuit manifolds and control boxes	Fűtőelemek, fűt
 Height (mm)	Magasság (mm)
 Height above sea level	Tengerszint feletti magasság
 Height above the floor	Padló feletti magasság
-Height above the mounting plate	Magasság a szerelőlap fölött
 Height above the plate	Magasság a lap fölött
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Alsó élének magassága a padló felett: egy polc a falon, egy függő szekrény
 Height of the eyes	A szemek magassága
@@ -2658,6 +2657,7 @@ Servers	Kiszolgálók
 Service space in front	Szervizterület elöl
 Set base point	Bázispont beállítása
 Set by hand	Kézi beállítás
+Set length	Megadott hossz
 Set the cable lengths to the planned cut lengths	A kábelhosszak beállítása a tervezett vágási hosszakra
 Set value	Érték beállítása
 Sets the aspects of the pages and adds the template's identifiers	Beállítja az oldalak aspektusait, és hozzáadja a sablon azonosítóit

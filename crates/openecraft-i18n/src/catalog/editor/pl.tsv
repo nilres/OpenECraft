@@ -1228,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Elementy grzejne, 
 Height (mm)	Wysokość (mm)
 Height above sea level	Wysokość nad poziomem morza
 Height above the floor	Wysokość nad podłogą
-Height above the mounting plate	Wysokość nad płytą montażową
 Height above the plate	Wysokość nad płytą
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Wysokość jego dolnej krawędzi nad podłogą: półka na ścianie, szafka wisząca
 Height of the eyes	Wysokość oczu
@@ -2654,6 +2653,7 @@ Servers	Serwery
 Service space in front	Przestrzeń serwisowa z przodu
 Set base point	Ustaw punkt bazowy
 Set by hand	Ustaw ręcznie
+Set length	Zadana długość
 Set the cable lengths to the planned cut lengths	Ustaw długości kabli na zaplanowane długości cięcia
 Set value	Ustaw wartość
 Sets the aspects of the pages and adds the template's identifiers	Ustawia aspekty stron i dodaje identyfikatory szablonu

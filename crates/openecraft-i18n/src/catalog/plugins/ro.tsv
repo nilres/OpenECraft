@@ -12,6 +12,7 @@ A new formula {} needs its formula	O formulă nouă {} are nevoie de formula sa
 A new page type needs the built-in type it is based on: {}	Un tip de pagină nou are nevoie de tipul încorporat pe care se bazează: {}
 A page type key is lower case letters, digits and _: {}	Cheia unui tip de pagină are litere mici, cifre și _: {}
 A page type that connects automatically must be analysed	Un tip de pagină care conectează automat trebuie analizat
+A pipe run keeps its corners: remove it and add it anew	Un traseu de conducte își păstrează colțurile: eliminați-l și adăugați-l din nou
 A report definition named {} exists already	Există deja o definiție de raport numită {}
 A segment cannot be moved below itself	Un segment nu poate fi mutat sub el însuși
 A segment needs two different nodes	Un segment necesită două noduri diferite
@@ -67,6 +68,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Toate punctele axei sale în planul clădirii (x, z în mm), de la început până la ieșire
 Allow renaming onto an identifier in use: both become one	Permite redenumirea într-un identificator folosit: ambele devin unul
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Clase permise, separate prin virgulă: power, control, signal, fluid (implicit toate)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Clase permise, separate prin virgulă: power, control, signal, fluid (gol: toate)
 Allowed values separated by commas (empty: any value)	Valori permise, separate prin virgule (gol: orice valoare)
 Also create a bus cable for every connection without cable	Creează și un cablu de magistrală pentru fiecare conexiune fără cablu
 Also give the daylight autonomy and the hours of sun at every point of the grid	Furnizează și autonomia în lumină naturală și orele de soare în fiecare punct al grilei
@@ -146,6 +148,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Modifică un simbol plasat; când acesta se mută, capetele conductoarelor conectate îl urmează
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Modifică un desen de referință: nume, fișier legat, plasare (origine, scară, unghi), cât de șters este desenat și care dintre straturile sale sunt afișate și tipărite
 Changes a region (only the given properties); the devices in it follow	Modifică o regiune (doar proprietățile date); dispozitivele din ea urmează
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Modifică o cale de pozare: punctele de colț, înălțimea, lățimea, felul, clasele, rezerva și numele; o închide sau îi impune o lungime
 Changes a text (only the given properties)	Modifică un text (numai proprietățile indicate)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Modifică o priză de pământ a unei clădiri: locul, lungimea, distanța față de pereți, adâncimea, ochiul, articolul sau bara; o redenumește sau o elimină
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	Modifică o cale de evacuare: numele ei, lățimea, toate punctele sau un punct care este mutat, adăugat sau eliminat
@@ -508,6 +511,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	Cât de jos este suspendat sub tavan, în mm (0: pe tavan)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Cât de mult este coborâtă de la muchia superioară a ferestrei, de la 0 (sus) la 1 (complet coborâtă)
 Hyperlink (URL)	Hyperlink (URL)
+ID of the routing path	ID-ul căii de pozare
 IP address or bus address	Adresă IP sau adresă de magistrală
 IT system with distributed neutral	Sistem IT cu neutru distribuit
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Id-ul unei piese de mobilier pe care se află zona de lucru: aceasta preia locul, dimensiunea și muchia ei superioară
@@ -872,6 +876,7 @@ No region with id {}	Nicio regiune cu id-ul {}
 No report definition named {}	Nicio definiție de raport cu numele {}
 No routed item {}	Niciun element pozat {}
 No routing path or reservation {}	Nicio cale de pozare sau rezervare {}
+No routing path {}	Nicio cale de pozare {}
 No rule for {} and {}	Nicio regulă pentru {} și {}
 No rule library or rule set {}	Nicio bibliotecă de reguli sau set de reguli {}
 No safety function {}	Nicio funcție de securitate {}

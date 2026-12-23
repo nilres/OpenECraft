@@ -320,6 +320,7 @@ All user symbols as library file	Alle Benutzersymbole als Bibliotheksdatei	Tous 
 All wires of this potential are highlighted.	Alle Leitungen dieses Potenzials sind hervorgehoben.	Tous les fils de ce potentiel sont mis en évidence.	Todos los hilos de este potencial están resaltados.
 Allow	Erlauben	Autoriser	Permitir
 Allow in this chat	In diesem Chat erlauben	Autoriser dans cette discussion	Permitir en este chat
+Allow it only if you trust who wrote it. It then runs from the next change on; this computer remembers it until the script is changed.	Erlauben Sie es nur, wenn Sie dem Verfasser vertrauen. Es läuft dann ab der nächsten Änderung; dieser Computer merkt es sich, bis das Skript geändert wird.	Ne l'autorisez que si vous faites confiance à son auteur. Il s'exécute alors à partir de la prochaine modification ; cet ordinateur s'en souvient jusqu'à ce que le script soit modifié.	Permítalo solo si confía en quien lo escribió. Se ejecuta entonces a partir del próximo cambio; este ordenador lo recuerda hasta que se modifique el script.
 Allow until the editor closes	Erlauben, bis der Editor schließt	Autoriser jusqu'à la fermeture de l'éditeur	Permitir hasta que se cierre el editor
 Along:	Dazu:	Avec :	Con:
 Also copy revisions, checkpoints and review records	Auch Revisionen, Zwischenstände und Prüfvermerke kopieren	Copier aussi les révisions, les points de contrôle et les notes de révision	Copiar también revisiones, puntos de control y notas de revisión
@@ -1169,6 +1170,7 @@ Distribute vertically	Vertikal verteilen	Répartir verticalement	Distribuir vert
 Distributed neutral	Neutralleiter mitgeführt	Neutre distribué	Neutro distribuido
 Diversity factor	Gleichzeitigkeitsfaktor	Facteur de simultanéité	Factor de simultaneidad
 Divider	Trennsteg	Séparateur	Separador
+Do not allow	Nicht erlauben	Ne pas autoriser	No permitir
 Do not look for updates	Nicht nach Updates suchen	Ne pas rechercher de mises à jour	No buscar actualizaciones
 Do not take over	Nicht übernehmen	Ne pas reprendre	No adoptar
 Do the gesture…	Geste ausführen…	Faites le geste…	Haga el gesto…
@@ -1661,7 +1663,6 @@ Heating elements, heating circuit manifolds and control boxes	Heizelemente, Heiz
 Height (mm)	Höhe (mm)	Hauteur (mm)	Altura (mm)
 Height above sea level	Höhe über dem Meeresspiegel	Altitude	Altura sobre el nivel del mar
 Height above the floor	Höhe über dem Boden	Hauteur au-dessus du sol	Altura sobre el suelo
-Height above the mounting plate	Höhe über der Montageplatte	Hauteur au-dessus de la plaque de montage	Altura sobre la placa de montaje
 Height above the plate	Höhe über der Platte	Hauteur au-dessus de la plaque	Altura sobre la placa
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höhe seiner Unterkante über dem Boden: ein Regal an einer Wand, ein Hängeschrank	Hauteur de son bord inférieur au-dessus du sol : une étagère murale, une armoire suspendue	Altura de su borde inferior sobre el suelo: una estantería en una pared, un armario colgado
 Height of the eyes	Augenhöhe	Hauteur des yeux	Altura de los ojos
@@ -1859,6 +1860,8 @@ Invert the direction of panning by scrolling	Richtung des Verschiebens durch Scr
 Invert vertically	Vertikal umkehren	Inverser verticalement	Invertir verticalmente
 Inverter or charge controller (devices with PV input data)	Wechselrichter oder Laderegler (Betriebsmittel mit PV-Eingangsdaten)	Onduleur ou régulateur de charge (appareils avec des données d'entrée PV)	Inversor o regulador de carga (dispositivos con datos de entrada FV)
 Isolines	Isolinien	Isolignes	Isolíneas
+It changes the project with these commands:	Es ändert das Projekt mit diesen Befehlen:	Il modifie le projet avec ces commandes :	Cambia el proyecto con estos comandos:
+It only reads the project.	Es liest das Projekt nur.	Il ne fait que lire le projet.	Solo lee el proyecto.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Es läuft mit Ihren Rechten und kann Maschinen im Netzwerk erreichen. Starten Sie es nur, wenn Sie seinem Plugin vertrauen.	Il s'exécute avec vos droits et peut atteindre des machines du réseau. Ne le lancez que si vous faites confiance à son plugin.	Se ejecuta con sus permisos y puede llegar a máquinas de la red. Inícielo solo si confía en su plugin.
 It stands through the working plane: the points in it are no part of the plane	Es steht durch die Nutzebene: die Punkte darin gehören nicht zur Ebene	Il traverse le plan utile : les points qu'il contient ne font pas partie du plan	Atraviesa el plano de trabajo: los puntos que contiene no forman parte del plano
 It takes the place of the bundled template of this name.	Sie tritt an die Stelle der mitgelieferten Vorlage dieses Namens.	Il prend la place du modèle fourni de ce nom.	Ocupa el lugar de la plantilla incluida con este nombre.
@@ -1984,7 +1987,9 @@ Length {} mm	Länge {} mm	Longueur {} mm	Longitud {} mm
 Length; its end moves	Länge; ihr Ende verschiebt sich	Longueur ; son extrémité se déplace	Longitud; su extremo se mueve
 Lengths in inches, the NFPA symbols and the ladder frame of 11 x 17 in whose rungs are numbered after the page (page 20: 2001 to 2060); off: millimetres and IEC	Längen in Zoll, die NFPA-Symbole und der Leiterrahmen von 11 x 17 in, dessen Sprossen nach der Seite nummeriert sind (Seite 20: 2001 bis 2060); aus: Millimeter und IEC	Longueurs en pouces, les symboles NFPA et le cadre en échelle de 11 x 17 in dont les barreaux sont numérotés d'après la page (page 20 : 2001 à 2060) ; désactivé : millimètres et CEI	Longitudes en pulgadas, los símbolos NFPA y el marco de escalera de 11 x 17 in cuyos peldaños se numeran según la página (página 20: 2001 a 2060); desactivado: milímetros e IEC
 Let AI agents use the open project	KI-Agenten das geöffnete Projekt nutzen lassen	Laisser les agents IA utiliser le projet ouvert	Permitir que los agentes de IA usen el proyecto abierto
+Let a script run by itself?	Ein Skript von selbst laufen lassen?	Laisser un script s'exécuter de lui-même ?	¿Dejar que un script se ejecute solo?
 Let go	Freigeben	Libérer	Liberar
+Let it run	Laufen lassen	Le laisser s'exécuter	Dejar que se ejecute
 Lets 10 ms of the simulation pass while it is paused	Lässt 10 ms der Simulation vergehen, während sie pausiert	Laisse passer 10 ms de la simulation pendant qu'elle est en pause	Deja pasar 10 ms de la simulación mientras está en pausa
 Letter codes	Kennbuchstaben	Codes lettres	Códigos de letras
 Letters of the symbols	Buchstaben der Symbole	Lettres des symboles	Letras de los símbolos
@@ -3472,6 +3477,7 @@ Service space in front	Serviceraum davor	Espace de service devant	Espacio de ser
 Set base point	Basispunkt setzen	Définir le point de base	Fijar punto base
 Set by hand	Von Hand setzen	Régler à la main	Fijar a mano
 Set for the project	Für das Projekt gesetzt	Défini pour le projet	Fijado para el proyecto
+Set length	Vorgegebene Länge	Longueur imposée	Longitud fijada
 Set one by one	Einzeln festlegen	Définir un par un	Definir uno por uno
 Set scale	Maßstab setzen	Définir l'échelle	Fijar escala
 Set the cable lengths to the planned cut lengths	Kabellängen auf die geplanten Schnittlängen setzen	Régler les longueurs de câble sur les longueurs de coupe prévues	Fijar las longitudes de cable en las longitudes de corte planificadas
@@ -4246,6 +4252,7 @@ This page	Diese Seite	Cette page	Esta página
 This page contains schematic content which is not evaluated on non-schematic pages.	Diese Seite enthält Schaltplaninhalte, die auf Nicht-Schaltplanseiten nicht ausgewertet werden.	Cette page contient des éléments de schéma qui ne sont pas évalués sur les pages autres que les schémas.	Esta página contiene contenido de esquema que no se evalúa en páginas que no son de esquema.
 This page in the simulated state (SVG)	Diese Seite im simulierten Zustand (SVG)	Cette page dans l'état simulé (SVG)	Esta página en el estado simulado (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Dieser Projektordner scheint eine Kopie von {} zu sein. Eine neue Projekt-ID vergeben?	Ce dossier de projet semble être une copie de {}. Lui donner un nouvel ID de projet ?	Esta carpeta de proyecto parece una copia de {}. ¿Darle un nuevo ID de proyecto?
+This project has a stored script that is to run by itself after changes of the project:	Dieses Projekt hat ein gespeichertes Skript, das nach Änderungen des Projekts von selbst laufen soll:	Ce projet contient un script enregistré qui doit s'exécuter de lui-même après des modifications du projet :	Este proyecto tiene un script guardado que debe ejecutarse solo tras los cambios del proyecto:
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dieses Projekt ist Teilprojekt {} von {} (ausgelagert {}). Speichern Sie es und fügen Sie es nach getaner Arbeit in das Hauptprojekt ein.	Ce projet est le sous-projet {} de {} (extrait le {}). Enregistrez-le et insérez-le dans le projet principal une fois le travail terminé.	Este proyecto es el subproyecto {} de {} (extraído el {}). Guárdelo e insértelo en el proyecto principal cuando termine el trabajo.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dieses Projekt wurde angelegt, bevor Textgrößen Höhen der Großbuchstaben waren (ISO 3098): seine Texte werden jetzt etwa 11 % größer gedruckt. Was soll mit seinen Textgrößen geschehen?	Ce projet a été créé avant que les tailles des textes soient des hauteurs des majuscules (ISO 3098) : ses textes s’impriment maintenant environ 11 % plus grands. Que deviennent ses tailles de texte ?	Este proyecto se creó antes de que los tamaños de los textos fueran alturas de las mayúsculas (ISO 3098): sus textos se imprimen ahora un 11 % más grandes. ¿Qué pasa con sus tamaños de texto?
 This server cannot validate a saved sign-in. Sign in with your password.	Dieser Server kann eine gespeicherte Anmeldung nicht prüfen. Melden Sie sich mit Ihrem Passwort an.	Ce serveur ne peut pas vérifier une connexion enregistrée. Connectez-vous avec votre mot de passe.	Este servidor no puede validar una sesión guardada. Inicie sesión con su contraseña.

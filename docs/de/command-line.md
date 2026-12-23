@@ -334,6 +334,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   für alle), `matched` wie viele passten. `broken` nennt die Segmente, die fehlen, nach
   dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
   `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
+  Ein Archiv (`archive_project`) enthält `history/`; `--no_history` lässt es weg, zum
+  Beispiel für einen Kunden.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
@@ -655,6 +657,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Plugin-Ordner. Relative Pfade liegen in `OPENECRAFT_MCP_ROOT`, auch wenn der Client
   den Server in einem eigenen Ordner startet (Claude Desktop); die Anweisungen des
   Servers nennen dem Agenten den Ordner.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nennt die gespeicherten Skripte eines Projekts, die nach den
+  Änderungen in ihrem `on` von selbst laufen dürfen, durch Kommas getrennt, `*` für alle; ohne
+  sie läuft keines von selbst ([Gespeicherte Skripte](plugins.md#gespeicherte-skripte)).
 - `OPENECRAFT_MCP_TOOLS` wählt die Werkzeuge, die der MCP-Server anbietet. Standardmäßig
   bietet er die Kernwerkzeuge für Schaltpläne (`core`, etwa 50: Projekte, Seiten,
   Symbole, Leiter, Kabel, Artikel, Prüfung, Berichte, Exporte; etwa 30 kB) und erreicht
@@ -738,7 +743,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Revisionsmarkierungen je Export**: `export --format pdf --options "since=A"`
   markiert die Änderungen seit Revision A nur in dieser Datei, `style=Red` zeichnet sie
   in diesem Revisionsstil des Projekts; ein leerer Wert (`since=`, `style=`) nimmt die
-  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, PNG, HTML, DXF
+  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, PNG, JPG, BMP,
+  GIF, TIFF, HTML, DXF
   und DWG nehmen beide; ohne sie folgt ein Export der Wahl des Projekts
   (`set_revision_marking`), die bleibt, wie sie ist
   ([Revisionen](features/revisions-and-review.md)).

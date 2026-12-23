@@ -8,7 +8,7 @@
 //! once and keep their places round its corners.
 
 use super::{Class, RoutedItem};
-use crate::parts::vec3::{add, cross, dist, dot, fillet_each, norm, segment_in_box, sub, V3};
+use crate::parts::vec3::{add, cross, dist, dot, fillet_each, norm, segment_in_box, segments_closest, sub, V3};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// Stretch shared by two or more routed items.
@@ -688,7 +688,7 @@ fn in_ducts(points: Vec<V3>, radii: Vec<f32>, half: f32, channels: &[Channel]) -
 /// Least distance between two segments (for the tests).
 #[cfg(test)]
 pub(super) fn segment_gap_for_test(a: V3, b: V3, c: V3, d: V3) -> f32 {
-    let (u, t) = closest(a, sub(b, a), c, sub(d, c));
+    let (u, t) = segments_closest(a, sub(b, a), c, sub(d, c));
     dist(add(a, scale(sub(b, a), u)), add(c, scale(sub(d, c), t)))
 }
 
@@ -1489,7 +1489,7 @@ pub fn separate_with(strands: &[Strand], obstacles: &[(V3, V3)], channels: &[Cha
                             seen.push(j);
                             let need = radius[s] + radius[owner[j]];
                             let (own, other) = (sub(b, a), sub(at[j + 1], at[j]));
-                            let (u, t) = closest(a, own, at[j], other);
+                            let (u, t) = segments_closest(a, own, at[j], other);
                             let (p, q) = (add(a, scale(own, u)), add(at[j], scale(other, t)));
                             let d = dist(p, q);
                             if d >= need - slack {
@@ -1679,31 +1679,6 @@ fn samples(strands: &[Strand], obstacles: &[(V3, V3)]) -> Samples {
         out.spans.push(start..out.at.len());
     }
     out
-}
-
-/// Where the segments from `a` along `da` and from `b` along `db` come nearest: the
-/// share of each.
-fn closest(a: V3, da: V3, b: V3, db: V3) -> (f32, f32) {
-    let r = sub(a, b);
-    let (la, lb, f) = (dot(da, da), dot(db, db), dot(db, r));
-    if la <= 1e-9 || lb <= 1e-9 {
-        return match (la <= 1e-9, lb <= 1e-9) {
-            (true, true) => (0.0, 0.0),
-            (true, false) => (0.0, (f / lb).clamp(0.0, 1.0)),
-            _ => ((-dot(da, r) / la).clamp(0.0, 1.0), 0.0),
-        };
-    }
-    let (c, k) = (dot(da, r), dot(da, db));
-    let denom = la * lb - k * k;
-    let s = if denom > 1e-9 { ((k * f - c * lb) / denom).clamp(0.0, 1.0) } else { 0.0 };
-    let t = (k * s + f) / lb;
-    if t < 0.0 {
-        ((-c / la).clamp(0.0, 1.0), 0.0)
-    } else if t > 1.0 {
-        (((k - c) / la).clamp(0.0, 1.0), 1.0)
-    } else {
-        (s, t)
-    }
 }
 
 /// The cells of a grid from `lo` to `hi`.
