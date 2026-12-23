@@ -1230,7 +1230,8 @@ fn folders_of_every_layout_before_9_are_saved_with_the_maps_by_id() {
         let stems: Vec<String> = names.iter().map(|(tag, _)| format!("/{}.json", crate::storage::file_stem(tag))).collect();
         files.keys().filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.starts_with(&format!("data/{f}/"))) && stems.iter().any(|s| p.ends_with(s.as_str()))).cloned().collect()
     };
-    let layouts: [(&str, fn(&Project) -> Files); 9] = [
+    type Generator = fn(&Project) -> Files;
+    let layouts: [(&str, Generator); 9] = [
         ("2", crate::storage::layout_2_files),
         ("3", crate::storage::layout_3_files),
         ("4", crate::storage::layout_4_files),
