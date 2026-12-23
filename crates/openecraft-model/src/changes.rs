@@ -115,11 +115,12 @@ impl ChangeSet {
         for op in ops {
             match op {
                 Op::Typed(TypedOp::RenameSegment { id, after, .. }) => set.of_rename(prj, *id, after),
-                // The id of the row in the project after the op, else of the device (a row deleted); a
+                // The id of the op, and that of the row in the project after it, else of the device (a row deleted); a
                 // device deleted with it has its `DeviceId` op, which names the id.
-                Op::Typed(TypedOp::Device { tag, .. }) => {
-                    let id = prj.devices.id_of(tag.as_str()).filter(|id| !crate::model::by_device::is_pending(*id)).or_else(|| prj.names.get(tag.as_str()).copied());
-                    set.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", id.unwrap_or(0))]);
+                Op::Typed(TypedOp::Device { tag, id, .. }) => {
+                    let held = prj.devices.id_of(tag.as_str()).filter(|id| !crate::model::by_device::is_pending(*id)).or_else(|| prj.names.get(tag.as_str()).copied());
+                    set.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", held.or(*id).unwrap_or(0))]);
+                    set.0.extend(id.map(|id| Input::Record("devices", id)));
                 }
                 op => set.extend(&ChangeSet::of_ops(std::slice::from_ref(op))),
             }
@@ -170,9 +171,9 @@ impl ChangeSet {
                 page(self, from.parent);
                 page(self, to.parent);
             }
-            // The op alone does not name the id of the row ([`ChangeSet::of_ops_in`] does): any row.
-            TypedOp::Device { tag, .. } => {
-                self.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", 0)]);
+            // An op without the id of the device does not name the row ([`ChangeSet::of_ops_in`] does): any row.
+            TypedOp::Device { tag, id, .. } => {
+                self.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", id.unwrap_or(0))]);
             }
             TypedOp::DeviceId { tag, before, after } => {
                 self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(tag)]);

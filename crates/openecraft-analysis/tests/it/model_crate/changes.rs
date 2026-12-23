@@ -205,9 +205,11 @@ fn a_device_row_is_named_by_its_tag_beside_the_devices() {
     use openecraft_core::engine::{Op, TypedOp};
     let of = |op: TypedOp| ChangeSet::of_ops(&[Op::Typed(op)]);
     let row = of(TypedOp::Device { tag: "-K1".into(), id: None, before: None, after: Some(Box::default()) });
-    // The op alone does not name the id of the row: any record.
+    // An op without the id of the device does not name the row: any record.
     assert_eq!(row, set(&[Input::Area("devices"), Input::device("-K1"), Input::Record("devices", 0)]));
     assert_eq!(row.records("devices"), None);
+    let named = of(TypedOp::Device { tag: "-K1".into(), id: Some(7), before: None, after: Some(Box::default()) });
+    assert_eq!(named.records("devices"), Some(BTreeSet::from([7])));
     assert_eq!(row.devices(), Some(BTreeSet::from([match Input::device("-K1") { Input::Device(h) => h, _ => unreachable!() }])));
     assert_ne!(Input::device("-K1"), Input::device("-K2"));
     assert_ne!(Input::device(""), Input::Device(0), "0 is kept for any row");
@@ -287,4 +289,13 @@ fn an_applied_device_row_is_named_by_the_id_of_its_device() {
     let set = ChangeSet::of_ops_in(&[op], &prj);
     assert_eq!(set.records("devices"), Some(BTreeSet::from([id])));
     assert!(set.contains(Input::device(&tag)) && set.beyond_pages(), "{set:?}");
+}
+
+#[test]
+fn a_device_row_of_a_tag_the_project_no_longer_has_is_named_by_the_id_of_the_op() {
+    use openecraft_core::engine::{Op, TypedOp};
+    let (prj, _, _) = setup();
+    let op = |id| Op::Typed(TypedOp::Device { tag: "-GONE99".into(), id, before: None, after: Some(Box::default()) });
+    assert_eq!(ChangeSet::of_ops_in(&[op(Some(77))], &prj).records("devices"), Some(BTreeSet::from([77])));
+    assert_eq!(ChangeSet::of_ops_in(&[op(None)], &prj).records("devices"), None, "no id: any row");
 }

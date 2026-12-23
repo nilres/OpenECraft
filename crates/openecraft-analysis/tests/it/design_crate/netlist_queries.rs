@@ -622,3 +622,19 @@ fn a_part_of_a_device_that_places_its_symbols_reaches_the_connections() {
     assert_eq!(q.recomputed("connections"), conns + 1);
     assert_ne!(legacy(&prj).2, before, "the part read places -K1 and changes its connections");
 }
+
+#[test]
+fn a_deleted_device_row_and_its_undo_reach_the_connections() {
+    let mut prj = k1_of_two_parts();
+    prj.devices.get_mut("-K1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "SECOND.PART".into(), count: 1, ..Default::default() });
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let placed = legacy(&prj).2;
+    let row = prj.devices.get("-K1").cloned().unwrap();
+    let delete = openecraft_core::engine::TypedOp::Device { tag: "-K1".into(), id: None, before: Some(Box::new(row)), after: None };
+    let undo = delete.inverse();
+    apply_same(&mut prj, &mut q, vec![delete], "row deleted");
+    assert_ne!(legacy(&prj).2, placed, "without its row -K1 is placed nowhere");
+    apply_same(&mut prj, &mut q, vec![undo], "deleted row back");
+    assert!(legacy(&prj).2 == placed);
+}
