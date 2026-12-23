@@ -97,6 +97,12 @@ to IDs one table at a time, then add the rows AG-12 has that the code lacks.
 - Check: a symbolic address used twice in one address space (E-10-036).
 - Done when: two cards with overlapping output areas and two points with one symbolic address are reported, each by a
   test.
+- Built: `PlcCard::areas` (`AddressArea`: `space`, `start` byte, `size` in bits), empty unless stored; `plc_hw::modules`
+  derives them from the start bytes and the description otherwise. Stored areas set the start bytes
+  (`PlcCard::set_areas`) and move with them (`follow_starts`: `set_plc_card`, `plc::set_card`, the automatic
+  configuration). `plc_hardware` compares the areas of an address space by bit. `terminal_strips_and_plc` reports a
+  symbolic address used twice in an address space, without regard to case (`plc::duplicate_symbols`). `set_plc_card`
+  takes `areas` (`I0:16, Q4:8`); `get_plc_hardware` shows them. The editor's PLC pane does not show areas yet.
 
 ### PR 5: Bus ports on any device (M)
 

@@ -908,10 +908,10 @@ fn the_wires_of_one_connection_share_a_core() {
 fn renaming_reaches_lists_of_tags_and_inactive_options() {
     let mut prj = openecraft_core::sample::demo_project();
     let (pi, tag) = prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag.starts_with("-K")).map(|s| (i, s.tag.clone()))).unwrap();
-    prj.pct_loops.push(openecraft_core::model::process::PctLoop { devices: vec![tag.clone()], ..Default::default() });
-    let subsystem = openecraft_core::model::safety::Subsystem { devices: vec![tag.clone()], channel2: vec![tag.clone()], ..Default::default() };
+    prj.pct_loops.push(openecraft_core::model::process::PctLoop { devices: vec![tag.as_str().into()], ..Default::default() });
+    let subsystem = openecraft_core::model::safety::Subsystem { devices: vec![tag.as_str().into()], channel2: vec![tag.as_str().into()], ..Default::default() };
     prj.electrical.safety.push(openecraft_core::model::safety::SafetyFunction { subsystems: vec![subsystem], ..Default::default() });
-    prj.review.requests.push(openecraft_core::model::review::ChangeRequest { id: 1, rev: 1, devices: vec![tag.clone()], ..Default::default() });
+    prj.review.requests.push(openecraft_core::model::review::ChangeRequest { id: 1, rev: 1, devices: vec![tag.as_str().into()], ..Default::default() });
     let sym = prj.pages[pi].symbols.iter().find(|s| s.tag == tag).unwrap().id;
     openecraft_core::options::define(&mut prj, "Opt", "", "").unwrap();
     openecraft_core::options::assign(&mut prj, "Opt", &[sym]).unwrap();
@@ -919,8 +919,8 @@ fn renaming_reaches_lists_of_tags_and_inactive_options() {
     rename_device(&mut prj, &tag, "-K99");
     assert_eq!(prj.pct_loops[0].devices, ["-K99"]);
     let s = &prj.electrical.safety[0].subsystems[0];
-    assert_eq!((s.devices.as_slice(), s.channel2.as_slice()), (&["-K99".to_string()][..], &["-K99".to_string()][..]));
-    assert_eq!((prj.review.requests[0].devices.as_slice(), prj.review.requests[0].rev), (&["-K99".to_string()][..], 2));
+    assert_eq!((s.devices.as_slice(), s.channel2.as_slice()), (&["-K99".into()][..], &["-K99".into()][..]));
+    assert_eq!((prj.review.requests[0].devices.as_slice(), prj.review.requests[0].rev), (&["-K99".into()][..], 2));
     openecraft_core::options::set_active(&mut prj, "Opt", true).unwrap();
     assert_eq!(prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == sym).map(|s| s.tag.as_str()), Some("-K99"));
 }
@@ -1785,6 +1785,30 @@ fn replace_symbol_for_all_leaves_released_pages_and_pages_held_by_others() {
     assert!(err.contains("released pages"), "{err}");
     assert!(replace_symbol_for_all(&mut prj, "lamp", "no_such_symbol", &held).unwrap_err().contains("no_such_symbol"));
     assert_eq!(prj, before);
+}
+
+#[test]
+fn symbol_types_counts_every_symbol_of_the_project_in_one_pass() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    for (page, id, sym) in [(0, 1, "heater"), (0, 2, "heater"), (0, 3, "lamp"), (1, 4, "heater"), (1, 5, "no_such_symbol")] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: sym.into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.pages[1].symbols.push(SymbolInst { id: 6, sym: openecraft_core::symbols::DEVICE_BOX.into(), ..Default::default() });
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        pg.id = 100 + i as u64;
+    }
+    prj.pages[1].locked = true;
+    let types = symbol_types(&prj, &BTreeSet::new());
+    assert_eq!(types.keys().map(String::as_str).collect::<Vec<_>>(), ["heater", "lamp"], "unknown symbols and device boxes are left out");
+    assert_eq!(types["heater"], of_symbol_type(&prj, "heater", &BTreeSet::new()));
+    assert_eq!((types["heater"].placed.clone(), types["heater"].released, types["heater"].total()), (vec![(0, 1), (0, 2)], 1, 3));
+    // Placements on several pages take only what fits all of them.
+    let across = replacements_for(&prj, &[(0, 1), (1, 4)]);
+    assert!(across.iter().any(|r| r.key == "lamp") && across.iter().all(|r| r.key != "heater"));
+    assert_eq!(replacements(&prj, 0, &[1]), replacements_for(&prj, &[(0, 1)]));
+    assert!(replacements_for(&prj, &[(0, 1), (0, 3)]).iter().any(|r| r.key == "heater"), "a mixed selection may take either symbol");
 }
 
 #[test]

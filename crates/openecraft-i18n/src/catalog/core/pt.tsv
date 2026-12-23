@@ -38,6 +38,7 @@ A let line is a variable, not an element	Uma linha let é uma variável, não um
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
 A level, a sort and an input of a view need a format	Um nível, uma ordenação e uma entrada de uma vista precisam de um formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Um limite do índice de ofuscamento fica entre 10 e 40; 0 adota o do uso
+A list of devices outside the pages shows a tag other than the name of its device	Uma lista de dispositivos fora das páginas mostra uma identificação diferente do nome do seu dispositivo
 A luminaire turns in steps of 90°	Uma luminária gira em passos de 90°
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
@@ -74,7 +75,7 @@ A value expected instead of {}	Um valor é esperado em vez de {}
 A variable needs a name	Uma variável precisa de um nome
 A view cannot list this kind of object yet	Uma vista ainda não pode listar este tipo de objeto
 A whole number expected instead of {}	Um número inteiro é esperado em vez de {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Um fio, símbolo de cabo, definição de conexão ou definição de cabo mostra um identificador diferente do nome do seu cabo
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Um fio, símbolo de cabo, definição de conexão, definição de cabo, conexão de barramento ou cabo de campo mostra um identificador diferente do nome do seu cabo
 A0 landscape	A0 paisagem
 A1 landscape	A1 paisagem
 A2 landscape	A2 paisagem
@@ -104,10 +105,6 @@ Alarm limit H	Limite de alarme H
 Alarm limit HH	Limite de alarme HH
 Alarm limit L	Limite de alarme L
 Alarm limit LL	Limite de alarme LL
-Align bottom	Alinhar abaixo
-Align left	Alinhar à esquerda
-Align right	Alinhar à direita
-Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
@@ -277,8 +274,6 @@ Capacitor, polarized	Capacitor, polarizado
 Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
-Centre horizontally	Centralizar horizontalmente
-Centre vertically	Centralizar verticalmente
 Centrifugal pump	Bomba centrífuga
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Alterado na pasta do projeto por outro programa e também no projeto aberto: {}{}. Salve o projeto com outro nome, ou abra-o novamente e repita as alterações
 Changed since mounted	Alterado desde a montagem
@@ -1090,6 +1085,7 @@ Line reactor	Reator de linha
 Linear motor 3-phase	Motor linear trifásico
 Lines of the type {} are drawn dashed.	Linhas do tipo {} são desenhadas tracejadas.
 List of values	Lista de valores
+Lists of devices outside the pages bound to the device of their tag	Listas de dispositivos fora das páginas vinculadas ao dispositivo de sua identificação
 Literal braces	Chaves literais
 Litre per minute	Litro por minuto
 Litre per second	Litro por segundo
@@ -1372,6 +1368,7 @@ Not in the single-line diagram	Fora do diagrama unifilar
 Not of the form the reader takes: {}	Não tem a forma que o leitor aceita: {}
 Not reached	Não atingido
 Not redone: {} changed {} since the undo	Não refeito: {} alterou {} desde que foi desfeito
+Not undone: the project no longer holds what this step left	Não desfeito: o projeto não contém mais o que esta etapa deixou
 Not undone: {} changed {} since this step	Não desfeito: {} alterou {} desde esta etapa
 Nothing required	Nada exigido
 Number of NC contacts	Número de contatos NF
@@ -2556,7 +2553,7 @@ Wire number {} is used for {} different potentials	O número de fio {} é usado 
 Wire refers to unknown connection class {}	A conexão refere-se à classe de conexão desconhecida {}
 Wire {} – {} changed after it was wired	O fio {} – {} foi alterado após a fiação
 Wires at connection points	Fios nos pontos de conexão
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Fios, símbolos de cabo, definições de conexão e definições de cabo vinculados ao cabo do seu identificador
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Fios, símbolos de cabo, definições de conexão, definições de cabo, conexões de barramento e cabos de campo vinculados ao cabo do seu identificador
 Wires, cables and tubes	Fios, cabos e tubos
 Wiring machine	Máquina de processamento de fios
 Wiring machine job list (CSV)	Lista de ordens para máquina de processamento de fios (CSV)
