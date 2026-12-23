@@ -1447,7 +1447,7 @@ pub fn id_key(id: u64) -> String {
 }
 
 /// The id of a text of [`id_key`].
-pub(crate) fn parse_id_key(key: &str) -> Option<u64> {
+pub fn parse_id_key(key: &str) -> Option<u64> {
     let (client, counter) = key.split_once('.')?;
     let (client, counter) = (client.parse::<u16>().ok()?, counter.parse::<u64>().ok()?);
     (counter <= objectid::COUNTER_MAX && id_key(objectid::make(client, counter)) == key).then(|| objectid::make(client, counter))
