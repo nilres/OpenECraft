@@ -53,7 +53,15 @@ pub fn pages(merged: &Project, ours: &Project, theirs: &Project) -> Vec<Clash> {
         by_number.entry(page_full_name(pg)).or_default().push(pg.id);
     }
     let clash = |(number, ids): (String, Vec<u64>)| {
-        let [ours, theirs] = apart(ids.iter().map(|id| (*id, sides.each_ref().map(|side| side.get(id) == Some(&number)))))?;
+        let named = |id: &u64| sides.each_ref().map(|side| side.get(id) == Some(&number));
+        let in_ours = ids.iter().any(|id| named(id)[0]);
+        // A level that one side renamed gives the number to a page of the other side only in the merge.
+        let on = |id: &u64| match (named(id), sides.each_ref().map(|side| side.contains_key(id))) {
+            ([false, false], [true, true]) => [!in_ours, in_ours],
+            ([false, false], has) => has,
+            (named, _) => named,
+        };
+        let [ours, theirs] = apart(ids.iter().map(|id| (*id, on(id))))?;
         Some(Clash { number, ours, theirs })
     };
     by_number.into_iter().filter_map(clash).collect()
@@ -63,18 +71,31 @@ pub fn pages(merged: &Project, ours: &Project, theirs: &Project) -> Vec<Clash> {
 type Connections = BTreeMap<usize, ([bool; 2], Vec<usize>)>;
 
 /// The numbers that the two sides give to different connections of `merged`. The sides of a feed-through terminal that
-/// passes its number on are one connection, and a number the settings give several connections on purpose is none.
+/// passes its number on are one connection, and a number the settings give several connections on purpose is no clash.
 pub fn wires(merged: &Project, ours: &Project, theirs: &Project) -> Vec<WireClash> {
     let (open, bridged) = (Netlist::build(merged, false), Netlist::build(merged, true));
     let units = wirenum::units(merged, &open);
     let points = Index::all(merged);
     let sides = [ours, theirs].map(|side| wirenum::wire_numbers(side, &Netlist::build(side, false), None));
     let joined: HashMap<usize, usize> = wirenum::through(merged, &units).iter().flat_map(|t| t.units.iter().map(|u| (*u, t.units[0]))).collect();
+    // A format without a counter gives all connections with the same text one number: the numbers it gives here.
+    let settings = &merged.wire_numbering;
+    let by_format = (settings.scheme == NumberScheme::Format && !settings.format.trim().is_empty() && !settings.format.contains("{n}")).then(|| {
+        let mut prj = merged.clone();
+        wirenum::renumber(&mut prj, &open, &bridged, true);
+        wirenum::wire_numbers(&prj, &open, None)
+    });
+    // Whether the settings give several connections the number on purpose; one typed by hand only when it is the same.
+    let shared = |unit: &Net, number: &String| match &by_format {
+        _ if unit.fluid => false,
+        Some(given) => !wirenum::fixed_in(merged, &points, unit) || unit.wires.iter().any(|w| given.get(&w.1) == Some(number)),
+        None => settings.scheme == NumberScheme::Potential && !unit.pins.is_empty() && wirenum::potential_of(merged, unit, &bridged).is_some_and(|p| p.named && p.name == *number),
+    };
     // The connections by number: the units of each with the sides that have the number on it.
     let mut by_number: BTreeMap<String, Connections> = BTreeMap::new();
     for (i, unit) in units.iter().enumerate() {
         let number = wirenum::number_in(merged, &points, unit);
-        if number.is_empty() || shared(merged, &bridged, unit, &number) {
+        if number.is_empty() || shared(unit, &number) {
             continue;
         }
         let on = sides.each_ref().map(|side| unit.wires.iter().any(|w| side.get(&w.1) == Some(&number)));
@@ -89,17 +110,6 @@ pub fn wires(merged: &Project, ours: &Project, theirs: &Project) -> Vec<WireClas
         Some(WireClash { clash: Clash { number, ours, theirs }, automatic })
     };
     by_number.into_iter().filter_map(clash).collect()
-}
-
-/// Whether the settings give several connections the number `number` on purpose ([`wirenum::renumber`]).
-fn shared(prj: &Project, bridged: &Netlist, net: &Net, number: &str) -> bool {
-    let settings = &prj.wire_numbering;
-    match settings.scheme {
-        _ if net.fluid => false,
-        NumberScheme::Potential => !net.pins.is_empty() && wirenum::potential_of(prj, net, bridged).is_some_and(|p| p.named && p.name == number),
-        NumberScheme::Format => !settings.format.trim().is_empty() && !settings.format.contains("{n}"),
-        _ => false,
-    }
 }
 
 /// The tags whose last holder in the history `side` got them automatically, by the lines `side` added to `base`

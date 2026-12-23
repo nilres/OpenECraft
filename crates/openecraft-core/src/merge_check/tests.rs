@@ -97,11 +97,21 @@ fn a_connection_both_sides_number_alike_and_numbers_shared_on_purpose_are_no_cla
     base.wire_numbering.scheme = NumberScheme::Format;
     base.wire_numbering.format = "W".into();
     let (mut ours, mut theirs) = (Project { client: 1, ..base.clone() }, Project { client: 2, ..base.clone() });
-    for (prj, page) in [(&mut ours, 0), (&mut theirs, 1)] {
+    let ids = [(&mut ours, 0), (&mut theirs, 1)].map(|(prj, page)| {
         let wire = connect(prj, page, 200.0);
-        type_number(prj, wire, "W");
-    }
+        number(prj);
+        wire
+    });
+    assert!(merged(&base, &ours, &theirs).pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.number == "W").count() >= 2);
     assert_eq!(wire_clashes(&base, &ours, &theirs), []);
+    // Typed by hand: the number of the format is shared too, another one is not.
+    for (typed, clashes) in [("W", 0), ("77", 1)] {
+        type_number(&mut ours, ids[0], typed);
+        type_number(&mut theirs, ids[1], typed);
+        let found = wire_clashes(&base, &ours, &theirs);
+        assert_eq!(found.len(), clashes, "{typed}: {found:?}");
+        assert!(found.iter().all(|c| c.clash == Clash { number: "77".into(), ours: vec![ids[0]], theirs: vec![ids[1]] } && c.automatic == [false, false]), "{found:?}");
+    }
 }
 
 #[test]
@@ -118,6 +128,31 @@ fn a_page_number_both_sides_give_to_a_new_page_is_a_clash() {
     // The same number in another function is another page number.
     theirs.pages.iter_mut().find(|pg| pg.id == ids[1]).unwrap().function = "A2".into();
     assert_eq!(pages(&merged(&base, &ours, &theirs), &ours, &theirs), []);
+}
+
+#[test]
+fn a_page_number_that_a_renamed_level_gives_only_in_the_merge_is_a_clash() {
+    use crate::structure::Aspect;
+    let (mut base, ..) = branches();
+    let add = |prj: &mut Project, name: &str, function: &str| {
+        let id = prj.new_id();
+        let mut page = Page::new(id, name, "", PageKind::Schematic);
+        page.function = function.into();
+        prj.pages.push(page);
+        prj.normalize();
+        id
+    };
+    let old = add(&mut base, "1", "A1");
+    let (mut ours, mut theirs) = (Project { client: 1, ..base.clone() }, Project { client: 2, ..base.clone() });
+    crate::ops::rename_level(&mut ours, Aspect::Function, "A1", "A2").unwrap();
+    let ids = [add(&mut ours, "7", "A2"), add(&mut theirs, "7", "A1")];
+    let clash = |number: &str, ours: u64, theirs: u64| Clash { number: number.into(), ours: vec![ours], theirs: vec![theirs] };
+    assert_eq!(pages(&merged(&base, &ours, &theirs), &ours, &theirs), [clash("=A2/7", ids[0], ids[1])]);
+    assert_eq!(pages(&merged(&base, &theirs, &ours), &theirs, &ours), [clash("=A2/7", ids[1], ids[0])]);
+    // A page both have, which gets the number by the level of one side and the page name of the other.
+    theirs.pages.retain(|pg| pg.id != ids[1]);
+    theirs.pages.iter_mut().find(|pg| pg.id == old).unwrap().name = "7".into();
+    assert_eq!(pages(&merged(&base, &ours, &theirs), &ours, &theirs), [clash("=A2/7", ids[0], old)]);
 }
 
 fn allocate(tag: &str) -> TypedOp {
