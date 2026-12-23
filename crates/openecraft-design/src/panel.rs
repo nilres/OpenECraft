@@ -675,6 +675,15 @@ pub fn duct_walls(it: &PanelItem) -> (f32, f32, f32) {
     ((it.d * 0.25).max(t), it.d - 2.5f32.min(it.d / 4.0), t)
 }
 
+/// The fingers of the walls of a slotted cable duct `len` mm long: their width and how far
+/// apart they begin, about every 12.5 mm with the slots between them, one at each end (0:
+/// there is one only).
+pub fn duct_fingers(len: f32) -> (f32, f32) {
+    let finger = 6.0f32.min(len);
+    let n = ((len - finger) / 12.5).floor().max(0.0) as usize + 1;
+    (finger, if n > 1 { (len - finger) / (n - 1) as f32 } else { 0.0 })
+}
+
 /// The parts of a slotted cable duct (enclosure coordinates, colour, whether it is a
 /// finger): the base, the side walls slotted into fingers above a closed rim, and the
 /// `cover` on top. Where another duct of the face joins it, its wall there is cut out
@@ -706,10 +715,8 @@ pub fn duct_boxes(e: &Enclosure, it: &PanelItem, cover: bool) -> Vec<((V3, V3), 
         joins.push((along.0 - a0, along.1 - a0, [across.0 - c0 <= t + 0.5, across.1 - c0 >= width - t - 0.5]));
     }
     add((0.0, len), (0.0, width), (0.0, t), wall, false);
-    // Fingers about every 12.5 mm with the slots between them, one at each end.
-    let finger = 6.0f32.min(len);
-    let n = ((len - finger) / 12.5).floor().max(0.0) as usize + 1;
-    let step = if n > 1 { (len - finger) / (n - 1) as f32 } else { 0.0 };
+    let (finger, step) = duct_fingers(len);
+    let n = if step > 0.0 { ((len - finger) / step).round() as usize + 1 } else { 1 };
     for (side, c) in [(0.0, t), (width - t, width)].into_iter().enumerate() {
         let cuts: Vec<(f32, f32)> = joins.iter().filter(|j| j.2[side]).map(|j| (j.0, j.1)).collect();
         // The closed rim, in pieces between the joins.
@@ -1930,6 +1937,7 @@ pub struct OpenWire {
 pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
     let mut wired = wire_connections(prj, conns);
     reroute_overfull(prj, &mut wired.routed, &wired.ends);
+    follow_ducts(prj, &mut wired.routed, &wired.ends);
     (wired.routed, wired.open)
 }
 
@@ -2091,6 +2099,36 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
         let area = areas[i];
         let r = route_weighted(e, from, to, &|duct, s, t| loads.cost(duct, s, t, area));
         loads.add(&r, area);
+        let w = &mut routed[i];
+        w.length += r.plate_length - w.route.plate_length;
+        w.route = r;
+    }
+}
+
+/// What a stretch of a cable duct costs a wire that follows another one through other ducts
+/// ([`follow_ducts`]).
+const OTHER_DUCT: f32 = 6.0;
+
+/// The wires that follow another one laid along the cable ducts of the plate
+/// (`RouteControl::follow`) take the ducts it takes, as far as they lead them on. A wire
+/// that follows one which follows another comes after it.
+pub fn follow_ducts(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
+    let layout = &prj.layout;
+    if layout.controls.iter().all(|c| c.follow.is_none()) {
+        return;
+    }
+    let keys: Vec<String> = routed.iter().map(crate::routing3d::wire_key).collect();
+    let hands = crate::routing3d::manual::hands(layout, &|k| keys.iter().any(|x| x == k));
+    let order = crate::routing3d::manual::order(&keys.iter().map(String::as_str).collect::<Vec<_>>(), &hands);
+    let on_plate = |w: &RoutedWire| !w.on_door() && w.legs.is_empty() && !crate::routing3d::wire_in_3d(layout, w);
+    for i in order {
+        let Some(l) = hands.get(&keys[i]).and_then(|h| h.leader.as_ref()).and_then(|l| keys.iter().position(|k| k == l)) else { continue };
+        if !on_plate(&routed[i]) || !on_plate(&routed[l]) || routed[i].enclosure != routed[l].enclosure {
+            continue;
+        }
+        let taken = routed[l].route.runs.clone();
+        let cost = |duct: u64, s: f32, t: f32| if taken.iter().any(|r| r.duct == duct && r.from < t + 1.0 && r.to > s - 1.0) { 1.0 } else { OTHER_DUCT };
+        let r = route_weighted(&layout.enclosures[routed[i].enclosure], ends[i].0, ends[i].1, &cost);
         let w = &mut routed[i];
         w.length += r.plate_length - w.route.plate_length;
         w.route = r;

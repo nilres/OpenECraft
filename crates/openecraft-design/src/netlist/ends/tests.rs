@@ -154,8 +154,8 @@ fn a_wire_finds_the_connection_that_ends_at_it() {
 fn exchange_turns_the_route_of_the_wire_round() {
     use crate::model::routing3d::{ControlPoint, FrozenRoute, RouteControl};
     let mut prj = two(["-K1", "-K2"], SourceBy::Placement);
-    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0] };
-    prj.layout.controls.push(RouteControl { key: "-K1:A1|-K2:A1".into(), points: vec![point(1.0), point(2.0)] });
+    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0], ..Default::default() };
+    prj.layout.controls.push(RouteControl { key: "-K1:A1|-K2:A1".into(), points: vec![point(1.0), point(2.0)], ..Default::default() });
     prj.layout.frozen.push(FrozenRoute { key: "-K1:A1|-K2:A1".into(), points: vec![[1.0, 0.0, 0.0], [2.0, 0.0, 0.0]], ..Default::default() });
     let before = prj.layout.clone();
     exchange(&mut prj, "-K1:A1", "-K2:A1").unwrap();
@@ -173,8 +173,8 @@ fn routed() -> Project {
     use crate::model::routing3d::{ControlPoint, FrozenRoute, Laying, RouteControl};
     let mut prj = two(["-K2", "-K1"], SourceBy::Placement);
     let key = "-K2:A1|-K1:A1".to_string();
-    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0] };
-    prj.layout.controls.push(RouteControl { key: key.as_str().into(), points: vec![point(1.0), point(2.0)] });
+    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0], ..Default::default() };
+    prj.layout.controls.push(RouteControl { key: key.as_str().into(), points: vec![point(1.0), point(2.0)], ..Default::default() });
     prj.layout.frozen.push(FrozenRoute { key: key.as_str().into(), points: vec![[1.0, 0.0, 0.0], [2.0, 0.0, 0.0]], ..Default::default() });
     prj.layout.laying.insert(key.into(), Laying::Wall);
     prj

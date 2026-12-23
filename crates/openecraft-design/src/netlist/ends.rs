@@ -129,7 +129,10 @@ fn turn_route(layout: &mut crate::model::Layout, before: &str, after: &str) {
     }
     for c in layout.controls.iter_mut().filter(|c| c.key == before) {
         c.key = after.into();
-        c.points.reverse();
+        crate::routing3d::manual::turn(c);
+    }
+    for c in layout.controls.iter_mut().filter(|c| c.follow.as_ref().is_some_and(|f| *f == before)) {
+        c.follow = Some(after.into());
     }
     if let Some(l) = layout.laying.remove(before) {
         layout.laying.insert(after.into(), l);

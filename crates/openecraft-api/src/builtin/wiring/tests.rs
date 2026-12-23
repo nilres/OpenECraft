@@ -453,8 +453,8 @@ fn the_source_rule_and_a_preset_turn_the_route_of_the_wire_round() {
     }
     let id = prj.new_id();
     prj.pages[0].wires.push(Wire { id, a: p(60.0, 66.0), b: p(140.0, 66.0), ..Default::default() });
-    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0] };
-    prj.layout.controls.push(RouteControl { key: "-K2:A1|-K1:A1".into(), points: vec![point(1.0), point(2.0)] });
+    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0], ..Default::default() };
+    prj.layout.controls.push(RouteControl { key: "-K2:A1|-K1:A1".into(), points: vec![point(1.0), point(2.0)], ..Default::default() });
     prj.layout.laying.insert("-K2:A1|-K1:A1".into(), Laying::Wall);
     let k1 = prj.pages[0].symbols[1].id;
     let mut s = with_project(prj);

@@ -214,15 +214,23 @@ pub struct FrozenLeg {
     pub points: Vec<V3>,
 }
 
-/// The control points a cable or tube is led through (added on its route and moved in
-/// the panel layout): it is routed from its start through them, in order, to its end,
-/// keeping its bend radius and clear of everything.
+/// How a wire, cable or tube is laid by hand; one without it is laid by the automatic
+/// routing. Either it is led through control points (added on its route or placed one
+/// after the other in the panel layout), in order from its start to its end, or it
+/// follows another route side by side. It keeps its bend radius and clear of everything.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RouteControl {
     /// Key of the route (`crate::routing3d::RoutedItem::key`), bound to its devices or cable by id in memory.
     pub key: super::device_ref::RouteText,
     pub points: Vec<ControlPoint>,
+    /// The stretch from the last control point to the end runs straight, at any angle.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub slant_end: bool,
+    /// Key of the route this one runs beside. Its own `points` lead it where that route
+    /// is gone and had no control points it could take over.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub follow: Option<super::device_ref::RouteText>,
 }
 
 /// A control point of a route (see [`RouteControl`]).
@@ -231,7 +239,26 @@ pub struct RouteControl {
 pub struct ControlPoint {
     /// Id of the enclosure (cabinet or room) the point is relative to.
     pub enclosure: u64,
+    /// Free in space: enclosure coordinates. On a surface (`on`): where it lies on it and
+    /// how far it is lifted off it (0: the route lies on the surface, over a device in
+    /// front of it).
     pub at: V3,
+    /// The surface it lies on; none: free in space.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on: Option<Surface>,
+    /// The stretch that leads to it runs straight, at any angle, not in right angles.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub slant: bool,
+}
+
+/// What a control point lies on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Surface {
+    /// A face of the enclosure: face x and y.
+    Face(super::panel::Face),
+    /// Side wall 0 or 1 of a cable duct (by item id), through whose slots the route passes
+    /// there: along the duct from its start and the height above its base.
+    Duct(u64, u8),
 }
 
 /// What is routed.

@@ -65,7 +65,7 @@ fn a_wire_to_the_door_cannot_take_control_points() {
     let w = an.wiring.iter().find(|w| w.door != (None, None)).expect("a wire to the door");
     let key = openecraft_core::routing3d::wire_key(w);
     assert!(!openecraft_core::routing3d::wire_in_3d(&prj.layout, w));
-    prj.layout.controls.push(RouteControl { key: key.as_str().into(), points: vec![ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 100.0, 100.0] }] });
+    prj.layout.controls.push(RouteControl { key: key.as_str().into(), points: vec![ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 100.0, 100.0], ..Default::default() }], ..Default::default() });
     let an = openecraft_analysis::checked_analysis(&prj);
     let errors: Vec<String> = an.issues.iter().filter(|i| i.severity == Severity::Error).map(|i| i.message()).collect();
     assert!(errors.iter().any(|m| m.contains("runs to the door: it cannot be led through its control points")), "{:?}", errors);
@@ -120,7 +120,7 @@ fn control_points_close_together_or_off_the_way_are_errors() {
     let other = openecraft_core::panel::new_enclosure(&mut prj, openecraft_core::panel::ENCLOSURE_PART, "+CAB9");
     let id = other.id;
     prj.layout.enclosures.push(other);
-    prj.layout.controls[0].points = vec![ControlPoint { enclosure: id, at: [100.0, 100.0, 100.0] }];
+    prj.layout.controls[0].points = vec![ControlPoint { enclosure: id, at: [100.0, 100.0, 100.0], ..Default::default() }];
     let an4 = openecraft_analysis::checked_analysis(&prj);
     assert!(control_errors(&an4).iter().any(|m| m.contains("Control point 1 of Cable -W1 lies off its way")), "{:?}", control_errors(&an4));
     assert!(an4.routing.item("-W1").unwrap().routed());

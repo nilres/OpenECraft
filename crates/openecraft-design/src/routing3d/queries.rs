@@ -131,6 +131,14 @@ pub fn components(prj: &Project, jobs: &[Job]) -> (Vec<u64>, Vec<u64>) {
         let e = ends(j);
         e.windows(2).for_each(|w| join(&mut parent, w[0], w[1]));
     }
+    // A route is laid with the one it follows.
+    for c in layout.controls.iter() {
+        let Some(f) = &c.follow else { continue };
+        let first = |key: &str| jobs.iter().find(|j| j.key == key).and_then(|j| ends(j).first().copied());
+        if let (Some(a), Some(b)) = (first(&c.key), first(f)) {
+            join(&mut parent, a, b);
+        }
+    }
     let of_job = jobs.iter().map(|j| ends(j).first().map_or(UNPLACED, |&e| find(&mut parent, e) as u64)).collect();
     let of_enclosure = (0..parent.len()).map(|e| find(&mut parent, e) as u64).collect();
     (of_job, of_enclosure)
@@ -157,7 +165,18 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
             e.items.clear();
         }
     }
-    v.layout.controls.retain(|c| keys.contains(c.key.as_str()));
+    // The control points of its routes, and of those they follow (one that is gone leaves
+    // them to its followers).
+    let mut led: BTreeSet<String> = keys.iter().map(|k| k.to_string()).collect();
+    loop {
+        let before = led.len();
+        let more: Vec<String> = prj.layout.controls.iter().filter(|c| led.contains(c.key.as_str())).filter_map(|c| c.follow.as_ref()).map(|f| f.to_string()).collect();
+        led.extend(more);
+        if led.len() == before {
+            break;
+        }
+    }
+    v.layout.controls.retain(|c| led.contains(c.key.as_str()));
     v.layout.frozen.retain(|f| keys.contains(f.key.as_str()));
     v
 }

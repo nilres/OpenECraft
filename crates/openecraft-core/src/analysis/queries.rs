@@ -161,6 +161,9 @@ fn wiring_of(db: &Db, k: u64) -> Result<Raw, Error> {
         *n = at[*n];
     }
     let overfull = panel::overfull(&prj, &wired.routed);
+    if !overfull {
+        panel::follow_ducts(&prj, &mut wired.routed, &wired.ends);
+    }
     Ok(Raw { wired, overfull })
 }
 
@@ -169,6 +172,7 @@ fn rerouted(db: &Db, k: u64) -> Result<Vec<RoutedWire>, Error> {
     let mut routed = raw.wired.routed.clone();
     if let Some((prj, ..)) = lineup_host(db, k)? {
         panel::reroute(&prj, &mut routed, &raw.wired.ends);
+        panel::follow_ducts(&prj, &mut routed, &raw.wired.ends);
     }
     Ok(routed)
 }
