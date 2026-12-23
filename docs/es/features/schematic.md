@@ -742,6 +742,12 @@ entrada del propio texto gana, después la que tiene menos marcadores. Una tradu
 nombra un marcador que su línea no tiene se rechaza. Estas entradas llegan al diccionario por
 CSV o con el comando `set_translation`.
 
+Los nombres de productos, las referencias y similares que quedan tal cual van a la lista
+*Textos que no se traducen* de la misma ventana (o clic derecho en una línea del diccionario
+y *No traducir*); `OEC-%0` representa cada número de una serie. Un texto de la lista queda sin
+cambios en todos los idiomas, aunque el diccionario tenga una traducción, no se señala como
+pendiente y no se envía a una traducción automática.
+
 ## Plantillas de proyecto
 
 **Plantillas de proyecto** (en el espíritu de los proyectos básicos de EPLAN):

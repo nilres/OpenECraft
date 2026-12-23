@@ -753,6 +753,12 @@ wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre
 hat, wird abgelehnt. Solche Einträge kommen über CSV oder den Befehl `set_translation` ins
 Wörterbuch.
 
+Produktnamen, Typnummern und Ähnliches, das bleibt, wie es ist, kommen auf die Liste *Texte,
+die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile des
+Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
+Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
+wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
+
 ## Projektvorlagen
 
 **Projektvorlagen** (im Sinne der Basisprojekte von EPLAN): *Datei › Neu › Neues Projekt

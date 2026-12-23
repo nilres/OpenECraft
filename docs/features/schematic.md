@@ -669,6 +669,12 @@ once. The entry of the text itself wins, then the one with the fewest placeholde
 translation that names a placeholder its line does not have is refused. Such entries come
 into the dictionary by CSV or the command `set_translation`.
 
+Product names, type numbers and the like that stay as they are go on the list *Texts that
+are not translated* of the same window (or right-click a line of the dictionary and choose
+*Do not translate*); `OEC-%0` stands for every number of a series. A listed text is left
+unchanged in every language, even if the dictionary has a translation for it, is not
+reported as missing and is not sent to a machine translation.
+
 ## Project templates
 
 **Project templates** (in the spirit of EPLAN's basic projects): *File › New › New project

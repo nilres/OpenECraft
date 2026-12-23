@@ -749,6 +749,12 @@ moins d'espaces réservés. Une traduction qui nomme un espace réservé que sa 
 refusée. Ces entrées arrivent dans le dictionnaire par CSV ou par la commande
 `set_translation`.
 
+Les noms de produits, références et autres textes qui restent tels quels vont dans la liste
+*Textes qui ne sont pas traduits* de la même fenêtre (ou clic droit sur une ligne du
+dictionnaire et *Ne pas traduire*) ; `OEC-%0` représente chaque numéro d'une série. Un texte
+de la liste reste inchangé dans chaque langue, même si le dictionnaire en a une traduction,
+n'est pas signalé comme manquant et n'est pas envoyé à une traduction automatique.
+
 ## Modèles de projet
 
 **Modèles de projet** (dans l'esprit des projets de base d'EPLAN) : *Fichier › Nouveau ›

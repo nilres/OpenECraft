@@ -186,3 +186,31 @@ fn a_placeholder_covers_the_numbered_texts_and_one_the_line_lacks_is_refused() {
     let words = run(&mut s, "missing_words", json!({ "language": "de" })).unwrap();
     assert!(!words[0]["words"].as_array().unwrap().iter().any(|w| w["text"] == "Motor 7"));
 }
+
+#[test]
+fn a_text_put_on_the_list_is_not_missing_nor_sent_to_a_translator_until_it_is_taken_off() {
+    let mut s = demo();
+    s.plugins.add(&Brackets, crate::Origin::External("brackets".into())).unwrap();
+    run(&mut s, "set_project_languages", json!({ "source": "en", "targets": "de" })).unwrap();
+    let text = "Power supply conveyor motor";
+    let missing = |s: &mut Session| run(s, "missing_words", json!({})).unwrap()[0]["words"].as_array().unwrap().iter().any(|w| w["text"] == text);
+    assert!(missing(&mut s));
+    assert_eq!(run(&mut s, "add_do_not_translate", json!({ "text": text })).unwrap()["added"], 1);
+    assert_eq!(run(&mut s, "list_do_not_translate", json!({})).unwrap(), json!([text]));
+    assert!(!missing(&mut s));
+    assert_eq!(run(&mut s, "machine_translate", json!({ "language": "de" })).unwrap()["targets"][0]["untranslated"], 0);
+    assert!(!s.project().unwrap().languages.dictionary.contains_key(text));
+    assert_eq!(run(&mut s, "remove_do_not_translate", json!({ "text": text })).unwrap()["removed"], 1);
+    assert!(missing(&mut s));
+    assert_eq!(run(&mut s, "remove_do_not_translate", json!({ "text": text })).unwrap()["removed"], 0);
+}
+
+#[test]
+fn adding_and_removing_a_text_that_is_not_translated_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "add_do_not_translate", json!({ "text": "OEC-%0" }), true, &[]);
+    assert!(prj.languages.keeps("OEC-7"));
+    let prj = step(&p, &prj, "remove_do_not_translate", json!({ "text": "OEC-%0" }), true, &[]);
+    assert!(prj.languages.keep.is_empty());
+}

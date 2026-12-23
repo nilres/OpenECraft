@@ -232,3 +232,39 @@ fn an_entry_with_a_placeholder_is_told_from_a_literal_one() {
         assert!(with(line), "{line}");
     }
 }
+
+#[test]
+fn a_text_that_is_not_translated_stays_as_it_is_and_is_nowhere_asked_for() {
+    let mut prj = texts("OEC-5\n  Siemens \nMotor");
+    set(&mut prj, "Siemens", "de", "Falsch");
+    assert_eq!(missing(&prj, "de"), ["Motor", "OEC-5"]);
+    assert_eq!(prj.languages.add_keep("OEC-%0\n Siemens \n\n"), 2);
+    assert_eq!(prj.languages.add_keep("Siemens"), 0, "it is on the list");
+    set(&mut prj, "OEC-%0", "fr", "Faux %0");
+    for lang in ["de", "fr"] {
+        assert_eq!(translated(&prj, lang).pages[0].symbols[0].function_text, "OEC-5\n  Siemens \nMotor", "the list beats the dictionary");
+        assert_eq!(missing(&prj, lang), ["Motor"]);
+        assert_eq!(missing_words(&prj, lang).len(), 1);
+    }
+    assert_eq!(fill(&mut prj, "de", &BTreeMap::from([("OEC-5".to_string(), "x".to_string())])), (0, 1), "a machine is not asked");
+    assert_eq!(collect(&mut prj), 1, "Motor");
+    assert_eq!(to_csv(&prj), "en;de;fr\nMotor;;\n", "a translator does not get them");
+    assert!(suggestions(&prj, "sie", 10).is_empty());
+    let system = dictionary_from_csv("en;de\nOEC-5;x\nMotor;Antrieb\n").unwrap();
+    with_system_dictionary(system, || assert_eq!(take_system(&mut prj.clone()), 1));
+    assert_eq!(remove_unused(&mut prj), 0, "their entries stay");
+    assert_eq!(prj.languages.remove_keep("OEC-5"), 0, "the entry is OEC-%0");
+    assert_eq!(prj.languages.remove_keep("Siemens\nOEC-%0"), 2);
+    assert_eq!(translated(&prj, "de").pages[0].symbols[0].function_text, "OEC-5\n  Falsch\nMotor", "the translation counts again");
+    assert_eq!(missing(&prj, "de"), ["Motor", "OEC-5"]);
+}
+
+#[test]
+fn the_list_of_texts_that_are_not_translated_is_left_out_of_the_file_when_empty() {
+    let mut langs = texts("Siemens").languages;
+    assert!(serde_json::to_value(&langs).unwrap().get("keep").is_none());
+    langs.add_keep("Siemens");
+    let json = serde_json::to_value(&langs).unwrap();
+    assert_eq!(json["keep"], serde_json::json!({ "Siemens": {} }));
+    assert_eq!(serde_json::from_value::<Languages>(json).unwrap(), langs);
+}
