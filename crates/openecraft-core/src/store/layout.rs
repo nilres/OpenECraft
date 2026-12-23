@@ -1708,7 +1708,7 @@ impl ProjectFolder {
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
         entries.extend([(".gitattributes".to_string(), ATTRIBUTES.as_bytes().to_vec()), (".gitignore".to_string(), IGNORE.as_bytes().to_vec())]);
-        entries.extend(beside.0.into_iter().filter(|(rel, _)| !opts.no_history || !rel.starts_with("history/")));
+        entries.extend(beside.0);
         let mut zip = ZipWriter::new(&opts.date);
         for (name, content) in &entries {
             zip.add(name, content);
