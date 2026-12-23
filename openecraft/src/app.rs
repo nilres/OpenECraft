@@ -1618,6 +1618,10 @@ impl App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
+        // A drawing of a page shown loads before the next frame, which draws it (the browser).
+        if self.session.drawings_wanted() {
+            ctx.request_repaint();
+        }
         if can_commit {
             self.watch_library(ctx);
         }
