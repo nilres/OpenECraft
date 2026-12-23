@@ -50,6 +50,7 @@ mod report_blocks;
 mod report_queries;
 mod routing3d;
 mod routing3d_controls;
+mod routing3d_manual;
 mod routing3d_room;
 mod routing;
 mod rules;

@@ -39,11 +39,16 @@ pub mod fit;
 pub mod floorplan;
 pub mod lightning;
 pub mod modules;
+pub mod network;
 pub mod order;
+pub mod constraints;
+pub mod pairs;
+pub mod poses;
 pub mod planes;
 pub mod plot;
 pub mod points;
 pub mod rack;
+pub mod route_rules;
 pub mod separation;
 pub mod roofs;
 pub mod solar;
@@ -54,16 +59,18 @@ pub mod thermal;
 pub mod weight;
 pub use assembly::{assembly, mounted, Assembly, Piece};
 pub use clipboard::{copy_items, paste_items, PanelClip};
-pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items};
+pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items, support};
 pub use checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
 pub use fastening::{fastening_material, Fastening};
-pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
+pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_layers, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, changed_with_placements, group_members, insert_macro, macro_from_items, placements, remove_macro, save_macro, update_placements, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
+pub use network::{Carried, Network, Networks};
+pub use route_rules::{Ruled, WireRules};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
+pub use points::{device_points, nearest_exit, nozzles, opening_depths, point_of, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -71,7 +78,7 @@ pub use rooms::{
     penetration_link, wall_links, WallLink, Via, MAX_WALL_THICKNESS, PENETRATION_SIZE, PENETRATION_TOP, is_outside, outside_building, through_wall,
 };
 pub use rooms::inner_footprint;
-pub use weight::{enclosure_weight, Weight};
+pub use weight::{enclosure_weight, pieces, Weight};
 pub use system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
 pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 
@@ -99,8 +106,12 @@ pub const ENCLOSURE_PART: &str = "GEN.ENC-600X800";
 pub const BUSBAR_PART: &str = "GEN.BB-3X12X5";
 /// Door frame: door devices keep this distance from the door edges.
 pub const DOOR_FRAME: f32 = 20.0;
-/// Wire loop across the door hinge.
+/// Wire loop across the door hinge where it is not worked out ([`RoutingRules::hinge_loop`]).
+///
+/// [`RoutingRules::hinge_loop`]: crate::model::routing3d::RoutingRules::hinge_loop
 pub const DOOR_LOOP: f32 = 150.0;
+/// How far from the hinge of a door its wires cross over to the cabinet.
+pub const HINGE_RADIUS: f32 = 32.0;
 
 /// Sheet thickness of enclosures without a system.
 pub const WALL: f32 = 2.0;
@@ -675,6 +686,15 @@ pub fn duct_walls(it: &PanelItem) -> (f32, f32, f32) {
     ((it.d * 0.25).max(t), it.d - 2.5f32.min(it.d / 4.0), t)
 }
 
+/// The fingers of the walls of a slotted cable duct `len` mm long: their width and how far
+/// apart they begin, about every 12.5 mm with the slots between them, one at each end (0:
+/// there is one only).
+pub fn duct_fingers(len: f32) -> (f32, f32) {
+    let finger = 6.0f32.min(len);
+    let n = ((len - finger) / 12.5).floor().max(0.0) as usize + 1;
+    (finger, if n > 1 { (len - finger) / (n - 1) as f32 } else { 0.0 })
+}
+
 /// The parts of a slotted cable duct (enclosure coordinates, colour, whether it is a
 /// finger): the base, the side walls slotted into fingers above a closed rim, and the
 /// `cover` on top. Where another duct of the face joins it, its wall there is cut out
@@ -706,10 +726,8 @@ pub fn duct_boxes(e: &Enclosure, it: &PanelItem, cover: bool) -> Vec<((V3, V3), 
         joins.push((along.0 - a0, along.1 - a0, [across.0 - c0 <= t + 0.5, across.1 - c0 >= width - t - 0.5]));
     }
     add((0.0, len), (0.0, width), (0.0, t), wall, false);
-    // Fingers about every 12.5 mm with the slots between them, one at each end.
-    let finger = 6.0f32.min(len);
-    let n = ((len - finger) / 12.5).floor().max(0.0) as usize + 1;
-    let step = if n > 1 { (len - finger) / (n - 1) as f32 } else { 0.0 };
+    let (finger, step) = duct_fingers(len);
+    let n = if step > 0.0 { ((len - finger) / step).round() as usize + 1 } else { 1 };
     for (side, c) in [(0.0, t), (width - t, width)].into_iter().enumerate() {
         let cuts: Vec<(f32, f32)> = joins.iter().filter(|j| j.2[side]).map(|j| (j.0, j.1)).collect();
         // The closed rim, in pieces between the joins.
@@ -1211,6 +1229,11 @@ pub fn place_accessory(prj: &mut Project, enc: usize, part: &str, face: Face, at
 /// Devices whose centre lies on a horizontal rail are centred on it and mounted on
 /// top of it; otherwise they sit directly on the plate (or a wall of a room).
 pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
+    seat_or_free(e, item);
+    pairs::drop_broken(e, item);
+}
+
+fn seat_or_free(e: &Enclosure, item: &mut PanelItem) {
     item.seated_on_rail = false;
     if let Some(rail)=e.item(item.mounted_on).filter(|i|i.kind==ItemKind::Rail) {item.mounted_on=rail.mounted_on;}
     if rack::snap_into_rack(e, item) {
@@ -1230,9 +1253,9 @@ pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
             r.kind == ItemKind::Rail
                 && r.face == item.face
                 && if r.horizontal() {
-                    let c=item.rail_anchor_for(false);(r.x..=r.x+r.w).contains(&c.x) && distance(r)<=item.h/2.
+                    let c=item.rail_anchor_for(false);r.spans(c.x) && distance(r)<=item.h/2.
                 } else {
-                    let c=item.rail_anchor_for(true);(r.y..=r.y+r.h).contains(&c.y) && distance(r)<=item.w/2.
+                    let c=item.rail_anchor_for(true);r.spans(c.y) && distance(r)<=item.w/2.
                 }
         })
         .min_by(|a,b|distance(a).total_cmp(&distance(b)));
@@ -1433,6 +1456,21 @@ pub struct Route {
     pub via_ducts: bool,
     /// Stretches of the ducts the wire runs through.
     pub runs: Vec<DuctRun>,
+    /// The path in space, with the height above the plate, of a wire that leaves the ducts
+    /// along a routing path; otherwise empty: it keeps one height.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub space: Vec<V3>,
+    /// On the door: it runs straight out of its connection points and in a loop round the
+    /// hinge ([`crate::model::routing3d::RoutingRules::hinge_loop`], or laid by hand).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub looped: bool,
+}
+
+impl Route {
+    /// The path with its heights above the plate, `height` where it keeps one.
+    pub fn in_space(&self, height: f32) -> Vec<V3> {
+        if self.space.is_empty() { self.points.iter().map(|q| [q.x, q.y, height]).collect() } else { self.space.clone() }
+    }
 }
 
 /// Stretch of a duct a wire runs through: from / to along the duct's axis (x of
@@ -1560,7 +1598,7 @@ fn direct_route(e: &Enclosure, from: WireEnd, to: WireEnd) -> Route {
     points.extend([b1, b]);
     points.dedup_by(|q, r| q.same(*r));
     let plate_length = points.windows(2).map(|s| manhattan(s[0], s[1])).sum();
-    Route { points, plate_length, via_ducts: false, runs: Vec::new() }
+    Route { points, plate_length, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false }
 }
 
 /// Routes a wire from `a` to `b` through the cable duct network (shortest path).
@@ -1582,167 +1620,68 @@ pub fn route_door(e: &Enclosure, from: P, to: P) -> Route {
     route_ends(&Enclosure { items: ducts, ..Default::default() }, WireEnd::at(from), WireEnd::at(to))
 }
 
-/// Like [`route_ends`], but the way along a duct counts `cost(duct id, from, to)`
-/// times its length (`from <= to` along the duct's axis), so that the shortest path
-/// avoids expensive stretches. The route's length stays the real length.
-pub fn route_weighted(e: &Enclosure, from: WireEnd, to: WireEnd, cost: &dyn Fn(u64, f32, f32) -> f32) -> Route {
-    let (a, b) = (from.pos, to.pos);
-    let direct = || direct_route(e, from, to);
-    let ducts: Vec<&PanelItem> = e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).collect();
-    if ducts.is_empty() {
-        return direct();
-    }
-    // Nodes: per duct, the points on its centre line that matter.
-    let mut nodes: Vec<P> = vec![a, b];
-    let mut on_duct: Vec<Vec<usize>> = vec![Vec::new(); ducts.len()];
-    let mut edges: Vec<(usize, usize, f32)> = Vec::new();
-    let add_node = |nodes: &mut Vec<P>, q: P| {
-        nodes.push(q);
-        nodes.len() - 1
-    };
-    for (di, d) in ducts.iter().enumerate() {
-        let (s, t) = d.center_line();
-        let ns = add_node(&mut nodes, s);
-        let nt = add_node(&mut nodes, t);
-        on_duct[di].extend([ns, nt]);
-    }
-    // Junctions between ducts (crossing, T or touching at the ends).
-    for i in 0..ducts.len() {
-        for j in i + 1..ducts.len() {
-            let (ra, rb) = (ducts[i].rect().expand(1.0), ducts[j].rect().expand(1.0));
-            let overlap = ra.min.x <= rb.max.x && rb.min.x <= ra.max.x && ra.min.y <= rb.max.y && rb.min.y <= ra.max.y;
-            if !overlap {
-                continue;
-            }
-            let (ai, aj) = (ducts[i].center_line(), ducts[j].center_line());
-            // Closest pair of points between the two centre lines (good enough for
-            // axis parallel ducts).
-            let candidates = [aj.0, aj.1, closest_on_segment(ai.0, aj.0, aj.1), closest_on_segment(ai.1, aj.0, aj.1)];
-            let mut best: Option<(P, P, f32)> = None;
-            for c in candidates {
-                let on_i = closest_on_segment(c, ai.0, ai.1);
-                let on_j = closest_on_segment(on_i, aj.0, aj.1);
-                let dist = manhattan(on_i, on_j);
-                if best.map(|bst| dist < bst.2).unwrap_or(true) {
-                    best = Some((on_i, on_j, dist));
-                }
-            }
-            if let Some((pi, pj, dist)) = best {
-                let ni = add_node(&mut nodes, pi);
-                let nj = add_node(&mut nodes, pj);
-                on_duct[i].push(ni);
-                on_duct[j].push(nj);
-                edges.push((ni, nj, dist));
-            }
+/// Route on the door (door coordinates) through the points it is led through by hand, each
+/// with whether the stretch to it runs straight at any angle: otherwise in right angles,
+/// first up or down where it leaves `from` like that (`upright`), then on as it came.
+pub fn route_door_through(e: &Enclosure, from: P, upright: bool, through: &[(P, bool)]) -> Route {
+    let mut points = vec![from];
+    let mut upright = upright;
+    for &(q, slant) in through {
+        let at = points[points.len() - 1];
+        let (dx, dy) = ((q.x - at.x).abs(), (q.y - at.y).abs());
+        if !slant && dx > 0.5 && dy > 0.5 {
+            points.push(if upright { p(at.x, q.y) } else { p(q.x, at.y) });
+            upright = !upright;
+        } else {
+            upright = dy > dx;
         }
-    }
-    // Entries: a wire leaves its device into the nearest duct in its direction (not
-    // across the plate to some farther duct).
-    for (end, w) in [(0usize, from), (1usize, to)] {
-        let q = w.pos;
-        let all: Vec<(usize, P, f32)> = ducts
-            .iter()
-            .enumerate()
-            .map(|(di, d)| {
-                let (s, t) = d.center_line();
-                let c = closest_on_segment(q, s, t);
-                (di, c, manhattan(q, c))
-            })
-            .collect();
-        let ahead: Vec<(usize, P, f32)> = all.iter().copied().filter(|e| w.ahead(e.1)).collect();
-        let entries = if ahead.is_empty() { all } else { ahead };
-        let nearest = entries.iter().map(|e| e.2).fold(f32::INFINITY, f32::min);
-        for (di, c, dist) in entries.into_iter().filter(|e| e.2 <= nearest + 1.0) {
-            let n = add_node(&mut nodes, c);
-            on_duct[di].push(n);
-            edges.push((end, n, dist));
-        }
-    }
-    // Along each duct: connect consecutive nodes.
-    let mut along: HashMap<(usize, usize), usize> = HashMap::new();
-    for (di, d) in ducts.iter().enumerate() {
-        let horizontal = d.horizontal();
-        let list = &mut on_duct[di];
-        list.sort_by(|&x, &y| {
-            let (px, py) = (nodes[x], nodes[y]);
-            if horizontal { px.x.total_cmp(&py.x) } else { px.y.total_cmp(&py.y) }
-        });
-        for w in list.windows(2) {
-            edges.push((w[0], w[1], nodes[w[0]].dist(nodes[w[1]])));
-            along.insert((w[0].min(w[1]), w[0].max(w[1])), di);
-        }
-    }
-    // Dijkstra (small graphs, simple O(n²)) on the weighted lengths; `real` keeps the
-    // real length of the path.
-    let axis = |di: usize, q: P| if ducts[di].horizontal() { q.x } else { q.y };
-    let n = nodes.len();
-    let mut adj: Vec<Vec<(usize, f32, f32)>> = vec![Vec::new(); n];
-    for &(x, y, len) in &edges {
-        let weight = match along.get(&(x.min(y), x.max(y))) {
-            Some(&di) => {
-                let (s, t) = (axis(di, nodes[x]), axis(di, nodes[y]));
-                len * cost(ducts[di].id, s.min(t), s.max(t)).max(1.0)
-            }
-            None => len,
-        };
-        adj[x].push((y, weight, len));
-        adj[y].push((x, weight, len));
-    }
-    let mut dist = vec![f32::INFINITY; n];
-    let mut real = vec![0.0f32; n];
-    let mut prev = vec![usize::MAX; n];
-    let mut done = vec![false; n];
-    dist[0] = 0.0;
-    for _ in 0..n {
-        let Some(u) = (0..n).filter(|&i| !done[i] && dist[i].is_finite()).min_by(|&x, &y| dist[x].total_cmp(&dist[y])) else {
-            break;
-        };
-        if u == 1 {
-            break;
-        }
-        done[u] = true;
-        for &(v, w, len) in &adj[u] {
-            if dist[u] + w < dist[v] {
-                dist[v] = dist[u] + w;
-                real[v] = real[u] + len;
-                prev[v] = u;
-            }
-        }
-    }
-    if !dist[1].is_finite() {
-        return direct();
-    }
-    let mut path = vec![1];
-    while *path.last().unwrap() != 0 {
-        path.push(prev[*path.last().unwrap()]);
-    }
-    path.reverse();
-    let mut runs: Vec<DuctRun> = Vec::new();
-    for w in path.windows(2) {
-        let Some(&di) = along.get(&(w[0].min(w[1]), w[0].max(w[1]))) else { continue };
-        let (s, t) = (axis(di, nodes[w[0]]), axis(di, nodes[w[1]]));
-        let run = DuctRun { duct: ducts[di].id, from: s.min(t), to: s.max(t) };
-        match runs.last_mut() {
-            Some(last) if last.duct == run.duct && (last.to - run.from).abs() < 0.01 => last.to = run.to,
-            Some(last) if last.duct == run.duct && (run.to - last.from).abs() < 0.01 => last.from = run.from,
-            _ => runs.push(run),
-        }
-    }
-    let mut points: Vec<P> = Vec::new();
-    for idx in path {
-        let q = nodes[idx];
-        if let Some(&last) = points.last() {
-            // Orthogonal legs for the way into / out of the duct.
-            let last: P = last;
-            if last.x != q.x && last.y != q.y {
-                points.push(p(q.x, last.y));
-            }
-        }
-        if points.last().map(|l: &P| !l.same(q)).unwrap_or(true) {
+        if dx.max(dy) > 1e-3 {
             points.push(q);
         }
     }
-    Route { points, plate_length: real[1], via_ducts: true, runs }
+    let mut runs = Vec::new();
+    for d in e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Door) {
+        let (r, along_x) = (d.rect(), d.w >= d.h);
+        for s in points.windows(2) {
+            let (a, b) = (s[0], s[1]);
+            let (across, level, lo, hi, from, to) = if along_x { (a.y, (a.y - b.y).abs() < 0.5, r.min.y, r.max.y, a.x.min(b.x).max(r.min.x), a.x.max(b.x).min(r.max.x)) } else { (a.x, (a.x - b.x).abs() < 0.5, r.min.x, r.max.x, a.y.min(b.y).max(r.min.y), a.y.max(b.y).min(r.max.y)) };
+            if level && across > lo && across < hi && to > from {
+                runs.push(DuctRun { duct: d.id, from, to });
+            }
+        }
+    }
+    let plate_length = points.windows(2).map(|s| (s[1].x - s[0].x).hypot(s[1].y - s[0].y)).sum();
+    Route { points, plate_length, via_ducts: !runs.is_empty(), runs, space: Vec::new(), looped: true }
+}
+
+/// The control point lies on the leaf of the door of `e` that has its hinge where the one
+/// at `x` has it: a wire of a device there can be led through it.
+pub fn on_leaf(e: &Enclosure, x: f32, c: &crate::model::routing3d::ControlPoint) -> bool {
+    c.on_door() && c.enclosure == e.id && (0.0..=e.width).contains(&c.at[0]) && (0.0..=e.height).contains(&c.at[1]) && doors::leaf_index(e, c.at[0]) == doors::leaf_index(e, x)
+}
+
+/// The points on the door of `e` the wire with this record is led through from its device
+/// at `x` on, each with whether the stretch to it runs straight at any angle; `last`: the
+/// device is at the second end of the wire.
+fn led_on_door(e: &Enclosure, x: f32, c: Option<&crate::model::routing3d::RouteControl>, last: bool) -> Vec<(P, bool)> {
+    let Some(c) = c else { return Vec::new() };
+    let on: Vec<_> = c.points.iter().filter(|q| on_leaf(e, x, q)).collect();
+    let mut v: Vec<(P, bool)> = on.iter().map(|q| (p(q.at[0], q.at[1]), q.slant)).collect();
+    if last {
+        // The other way round: a stretch belongs to the point it now leads to.
+        let slants: Vec<bool> = on.iter().skip(1).map(|q| q.slant).chain([c.slant_end]).collect();
+        v.iter_mut().zip(slants).for_each(|(q, s)| q.1 = s);
+        v.reverse();
+    }
+    v
+}
+
+/// Like [`route_ends`], but the way along a duct counts `cost(duct id, from, to)`
+/// times its length (`from <= to` along the duct's axis), so that the shortest path
+/// avoids expensive stretches. The route's length stays the real length. Routing paths
+/// are left out: they are taken with [`Network::route`] for what is [`Carried`].
+pub fn route_weighted(e: &Enclosure, from: WireEnd, to: WireEnd, cost: &dyn Fn(u64, f32, f32) -> f32) -> Route {
+    Network::new(e).route(from, to, None, cost)
 }
 
 /// A routed wire of the virtual wiring.
@@ -1787,6 +1726,9 @@ pub struct RoutedWire {
     /// contacts of a contactor).
     #[serde(default)]
     pub link: bool,
+    /// What the routing rules made of it.
+    #[serde(default, skip_serializing_if = "Ruled::is_empty")]
+    pub ruled: Ruled,
 }
 
 /// Where a routed wire end comes from.
@@ -1947,12 +1889,23 @@ pub struct Wired {
 
 /// First pass of [`virtual_wiring`]: every connection routed on its own, shortest way.
 pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
+    wire_with(prj, conns, None)
+}
+
+/// [`wire_connections`] for one connection, its wire led along the door by `control`.
+pub fn wire_led(prj: &Project, conn: &Connection, control: &crate::model::routing3d::RouteControl) -> Wired {
+    wire_with(prj, std::slice::from_ref(conn), Some(control))
+}
+
+fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::routing3d::RouteControl>) -> Wired {
     let mut routed = Vec::new();
     let mut ends = Vec::new();
     let mut open = Vec::new();
     let (mut routed_at, mut open_at) = (Vec::new(), Vec::new());
     let mut points: HashMap<u64, Vec<PlacedPoint>> = HashMap::new();
     let pos = positions(&prj.layout);
+    let networks = Networks::new(&prj.layout);
+    let rules = WireRules::new(&prj.layout.route_rules);
     // The links of one device made already (a schematic may run through one twice).
     let mut linked: HashSet<(String, String)> = HashSet::new();
     // Terminals joined by a jumper or the mounting rail take no wire.
@@ -1979,7 +1932,9 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
         if busbar_system(&prj.layout, &pos, ea, ia).is_some_and(|system| busbar_system(&prj.layout, &pos, eb, ib) == Some(system)) {
             continue; // connected by the bars of the busbar system both are mounted on
         }
-        let mut end = |ei: usize, it: &PanelItem, s, pin| {
+        let control = led.or_else(|| prj.layout.controls.iter().find(|c| c.key.strip_prefix(from.as_str()).and_then(|k| k.strip_prefix('|')) == Some(to.as_str())));
+        let looped = prj.layout.routing.hinge_loop || control.is_some_and(|c| !c.points.is_empty() || c.follow.is_some());
+        let mut end = |ei: usize, it: &PanelItem, s, pin, last: bool| {
             let e = &prj.layout.enclosures[ei];
             let placed = points.entry(it.id).or_insert_with(|| device_points(prj, it));
             let point = point_of(prj, placed, s, pin);
@@ -1988,45 +1943,64 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
                 Some(pt) if pt.exact => EndKind::Exact,
                 Some(_) => EndKind::Generated,
             };
-            let (w, extra, door_route) = wiring_end(e, it, point);
+            let hand = if it.face == Face::Door { led_on_door(e, it.center().x, control, last) } else { Vec::new() };
+            let (w, extra, door_route) = wiring_end_through(e, it, point, &hand, looped);
             let door = (it.face == Face::Door).then(|| door_point(e, it, point));
             let c = it.center();
             let at = point.map(|pt| pt.pos).unwrap_or([c.x, c.y, it.z + it.d]);
             let terminal = (it.face != Face::Door).then(|| face_point(e, it.face, at));
-            let axis = point.filter(|_| it.face != Face::Door).map(|pt| {
-                use crate::parts::vec3::{add, norm, sub};
-                norm(sub(face_point(e, it.face, add(pt.pos, exit_vector(pt.exit))), face_point(e, it.face, pt.pos)))
-            });
+            let axis = point.map(|pt| point_axis(e, it.face, pt));
             (w, extra, kind, door, door_route, (terminal, axis))
         };
-        let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin);
-        let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin);
+        let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin, false);
+        let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin, true);
         let e = &prj.layout.enclosures[ea];
+        let steps = rules.steps(&from, &to);
+        let usable = !steps.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
+        let carried = Some(Carried::laid(prj, &c.cable, &c.net));
+        let ruled;
         let (r, length, door_routes, legs) = match (da, db) {
             // Both ends on the door: along the door, not into the cabinet.
             (Some(a), Some(b)) if ea == eb => {
-                let on_door = route_door(e, p(a[0], a[1]), p(b[0], b[1]));
+                let [from, to] = [(a, xa), (b, xb)].map(|(q, axis)| door_way_out(q, axis).filter(|_| looped).unwrap_or(q));
+                let (from, to) = (p(from[0], from[1]), p(to[0], to[1]));
+                let mut through = led_on_door(e, a[0], control, false);
+                let on_door = if through.is_empty() {
+                    Route { looped, ..route_door(e, from, to) }
+                } else {
+                    through.push((to, control.is_some_and(|c| c.slant_end)));
+                    route_door_through(e, from, xa.is_some_and(|x| x[1].abs() > x[0].abs()), &through)
+                };
                 let bundle = door_bundle(e, on_door.via_ducts);
+                ruled = route_rules::follow(&steps, false, |_| None::<()>).1;
                 let length = (a[2] - bundle).abs() + on_door.plate_length + (b[2] - bundle).abs();
-                (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new() }, length, (Some(on_door), None), Vec::new())
+                (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false }, length, (Some(on_door), None), Vec::new())
             }
             _ if ea == eb => {
-                let r = route_ends(e, pa, pb);
+                let net = networks.of(ea);
+                let (led, by) = route_rules::follow(&steps, usable, |s| net.led(pa, pb, carried, &|_, _, _| 1.0, s));
+                ruled = by;
+                let r = led.unwrap_or_else(|| net.route(pa, pb, carried, &|_, _, _| 1.0));
                 let length = r.plate_length + la + lb;
                 (r, length, (ra, rb), Vec::new())
             }
             // Into another enclosure of the line-up through the cable passages.
-            _ => match route_across(&prj.layout, &pos, (ea, pa), (eb, pb)) {
-                Ok((r, legs)) => {
-                    let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
-                    (r, plate + la + lb, (ra, rb), legs)
+            _ => {
+                let through = |s: &network::Steps| lineup::route_through(&networks, &pos, (ea, pa), (eb, pb), carried, s);
+                let (led, by) = route_rules::follow(&steps, usable, |s| through(s).ok());
+                ruled = by;
+                match led.map_or_else(|| through(&network::Steps::default()), Ok) {
+                    Ok((r, legs)) => {
+                        let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
+                        (r, plate + la + lb, (ra, rb), legs)
+                    }
+                    Err(reason) => {
+                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+                        open_at.push(n);
+                        continue;
+                    }
                 }
-                Err(reason) => {
-                    open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
-                    open_at.push(n);
-                    continue;
-                }
-            },
+            }
         };
         ends.push((pa, pb));
         routed_at.push(n);
@@ -2051,6 +2025,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             axes: (xa, xb),
             legs,
             link: sa.tag == sb.tag && ia.id == ib.id,
+            ruled,
         });
     }
     Wired { routed, ends, routed_at, open, open_at }
@@ -2060,7 +2035,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
 /// are routed again one by one, thickest first, and keep out of stretches they would
 /// fill above the limit unless every other way is more than [`OVERFILL_COST`] times
 /// longer. Without overfull ducts the shortest routes stay.
-fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
+pub(crate) fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
     if overfull(prj, routed) {
         reroute(prj, routed, ends);
     }
@@ -2078,6 +2053,8 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
     let mut order: Vec<usize> = (0..routed.len()).collect();
     order.sort_by(|&a, &b| areas[b].total_cmp(&areas[a]));
     let mut loads = DuctLoads::new(prj);
+    let networks = Networks::new(&prj.layout);
+    let rules = WireRules::new(&prj.layout.route_rules);
     // Wires into other enclosures keep their routes and load the ducts first.
     for (w, area) in routed.iter().zip(&areas).filter(|(w, _)| !w.legs.is_empty()) {
         for (_, r) in w.stretches() {
@@ -2086,10 +2063,14 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
     }
     order.retain(|&i| !routed[i].on_door() && routed[i].legs.is_empty());
     for i in order {
-        let e = &prj.layout.enclosures[routed[i].enclosure];
         let (from, to) = ends[i];
         let area = areas[i];
-        let r = route_weighted(e, from, to, &|duct, s, t| loads.cost(duct, s, t, area));
+        let carried = Carried::laid(prj, &routed[i].cable, &routed[i].net);
+        let (net, cost) = (networks.of(routed[i].enclosure), |duct: u64, s: f32, t: f32| loads.cost(duct, s, t, area));
+        // The rules it follows are followed again: they come before the fill.
+        let steps = if routed[i].ruled.led { rules.steps(&routed[i].from, &routed[i].to) } else { Vec::new() };
+        let led = route_rules::follow(&steps, true, |s| net.led(from, to, Some(carried), &cost, s)).0;
+        let r = led.unwrap_or_else(|| net.route(from, to, Some(carried), &cost));
         loads.add(&r, area);
         let w = &mut routed[i];
         w.length += r.plate_length - w.route.plate_length;
@@ -2109,6 +2090,26 @@ pub fn door_point(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>) ->
     }
 }
 
+/// The direction the wire leaves a connection point on `face` in, in enclosure coordinates.
+fn point_axis(e: &Enclosure, face: Face, pt: &PlacedPoint) -> V3 {
+    use crate::parts::vec3::{add, norm, sub};
+    if face == Face::Door {
+        return [pt.dir[0], pt.dir[1], -pt.dir[2]];
+    }
+    norm(sub(face_point(e, face, add(pt.pos, pt.dir)), face_point(e, face, pt.pos)))
+}
+
+/// How far a wire runs straight out of a connection point of a door device that opens along
+/// the door: its ferrule and its bend.
+pub const DOOR_OUT: f32 = 25.0;
+
+/// Where the wire of a door device at the connection point `at` that opens along the door
+/// in the direction `axis` is straight out of it; none for one on the rear of its device.
+pub fn door_way_out(at: V3, axis: Option<V3>) -> Option<V3> {
+    use crate::parts::vec3::{add, scale};
+    axis.filter(|x| x[2].abs() < 0.9).map(|x| add(at, scale(x, DOOR_OUT)))
+}
+
 /// Depth of the wires on the door: in the middle of the door ducts they run through,
 /// otherwise a bundle just behind the door leaf.
 pub fn door_bundle(e: &Enclosure, via_ducts: bool) -> f32 {
@@ -2119,31 +2120,72 @@ pub fn door_bundle(e: &Enclosure, via_ducts: bool) -> f32 {
     }
 }
 
-/// 3D path of a wire between two door devices along its door route (all on the door).
-pub fn door_jumper_path(e: &Enclosure, a: V3, b: V3, route: &Route) -> Vec<V3> {
+/// 3D path of a wire between two door devices along its door route (all on the door);
+/// `axes`: the directions it leaves their connection points in.
+pub fn door_jumper_path(e: &Enclosure, a: V3, b: V3, axes: (Option<V3>, Option<V3>), route: &Route) -> Vec<V3> {
     let bundle = door_bundle(e, route.via_ducts);
     let mut v = vec![a];
+    v.extend(door_way_out(a, axes.0).filter(|_| route.looped));
     v.extend(route.points.iter().map(|q| [q.x, q.y, bundle]));
+    v.extend(door_way_out(b, axes.1).filter(|_| route.looped));
     v.push(b);
     v
 }
 
+/// The wires of a door cross over to the cabinet in a loop round its hinge: from `from` on
+/// the door (enclosure coordinates, door closed) as far from the axis of the hinge to as
+/// near to the side wall as they are to the door. Where it ends there.
+pub fn hinge_loop(e: &Enclosure, leaf: &DoorLeaf, from: V3) -> V3 {
+    let ((_, angle), (_, r)) = hinge_turn(e, leaf, from);
+    let inward = if leaf.hinge == DoorHinge::Right { -1.0 } else { 1.0 };
+    [leaf.hinge_x() + inward * r * angle.cos(), from[1], e.depth - r * angle.sin()]
+}
+
+/// Where the loop of a wire from the connection point `at` on the door, along the door on
+/// `route`, ends in the cabinet.
+pub fn loop_end(e: &Enclosure, at: V3, route: &Route) -> Option<V3> {
+    let hinge = route.points.last()?;
+    Some(hinge_loop(e, &doors::leaf_at(e, at[0]), [hinge.x, hinge.y, door_bundle(e, route.via_ducts)]))
+}
+
+/// Where the loop of [`hinge_loop`] starts and ends, seen along the axis of the hinge:
+/// the angles from the closed door towards the side wall, and how far from the axis.
+fn hinge_turn(e: &Enclosure, leaf: &DoorLeaf, from: V3) -> ((f32, f32), (f32, f32)) {
+    let (along, behind) = ((from[0] - leaf.hinge_x()).abs(), e.depth - from[2]);
+    let r = along.hypot(behind);
+    let start = behind.atan2(along);
+    ((start, (std::f32::consts::FRAC_PI_2 - start).max(start)), (r, r.min(e.depth - e.mounting_z())))
+}
+
+/// The length of the wire in the loop round the hinge: enough for the door turned right
+/// round (180°).
+pub fn hinge_loop_length(e: &Enclosure, leaf: &DoorLeaf, from: V3) -> f32 {
+    let (turn, r) = hinge_turn(e, leaf, from);
+    ((turn.1 - turn.0 + std::f32::consts::PI) * (r.0 + r.1) / 2.0).hypot(r.0 - r.1)
+}
+
 /// 3D path of a door wire end from its connection point to where it joins the wiring
 /// on the plate (`plate`, enclosure coordinates): back into the door ducts (or the
-/// bundle behind the door), along its door route to the hinge, over the hinge loop to
-/// the plate. The first `n` points lie on the door and swing with it.
-pub fn door_path(e: &Enclosure, at: V3, route: &Route, plate: V3) -> (Vec<V3>, usize) {
+/// bundle behind the door), along its door route to the hinge, in the loop round it
+/// ([`hinge_loop`]) to the plate; `axis`: the direction it leaves the connection point in.
+/// Each point with how far it turns with the door (1: on the door, 0: in the cabinet).
+/// Without the loop ([`Route::looped`]) from the hinge straight behind the door to the plate.
+pub fn door_path(e: &Enclosure, at: V3, axis: Option<V3>, route: &Route, plate: V3) -> Vec<(V3, f32)> {
     let bundle = door_bundle(e, route.via_ducts);
     let mut pts = vec![at];
+    pts.extend(door_way_out(at, axis).filter(|_| route.looped));
     pts.extend(route.points.iter().map(|q| [q.x, q.y, bundle]));
     let hinge = pts.last().copied().unwrap_or(at);
-    let n = pts.len();
+    let mut out: Vec<(V3, f32)> = pts.into_iter().map(|q| (q, 1.0)).collect();
+    if !route.looped {
+        out.extend([[hinge[0], plate[1], e.depth - 3.0 * DOOR_BUNDLE], [hinge[0], plate[1], plate[2]], plate].map(|q| (q, 0.0)));
+        return out;
+    }
+    let side = hinge_loop(e, &doors::leaf_at(e, at[0]), hinge);
     // Down beside the hinge, clear of the cable duct along the plate's edge, then
     // straight into the duct through its wall.
-    pts.push([hinge[0], plate[1], e.depth - 3.0 * DOOR_BUNDLE]);
-    pts.push([hinge[0], plate[1], plate[2]]);
-    pts.push(plate);
-    (pts, n)
+    out.extend([side, [side[0], plate[1], side[2]], [side[0], plate[1], plate[2]], plate].map(|q| (q, 0.0)));
+    out
 }
 
 /// Where a wire of a device joins the wiring on the plate, and the length from its
@@ -2151,8 +2193,15 @@ pub fn door_path(e: &Enclosure, at: V3, route: &Route, plate: V3) -> (Vec<V3>, u
 /// (through its cable ducts) to the hinge of its leaf ([`doors::leaf_at`]) and across the
 /// hinge loop, joining the plate at its edge on that side; door
 /// devices also return their route on the door. Without a connection point the wire
-/// starts at the device centre, at its front.
-pub fn wiring_end(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>) -> (WireEnd, f32, Option<Route>) {
+/// starts at the device centre, at its front. `looped`: with the length of the loop worked
+/// out ([`Route::looped`]).
+pub fn wiring_end(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>, looped: bool) -> (WireEnd, f32, Option<Route>) {
+    wiring_end_through(e, it, point, &[], looped)
+}
+
+/// Like [`wiring_end`], on the door led through these points by hand
+/// ([`route_door_through`]): it crosses to the cabinet at the height of the last one.
+fn wiring_end_through(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>, hand: &[(P, bool)], looped: bool) -> (WireEnd, f32, Option<Route>) {
     let (at, height) = match point {
         Some(pt) => (p(pt.pos[0], pt.pos[1]), pt.pos[2]),
         None => (it.center(), it.z + it.d),
@@ -2163,13 +2212,32 @@ pub fn wiring_end(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>) ->
             // Over the hinge of the leaf the device is on.
             let (pw, ph) = e.plate_size();
             let leaf = doors::leaf_at(e, at.x);
-            let right = leaf.hinge == DoorHinge::Right;
-            let x = leaf.hinge_x() + if right { -DOOR_FRAME / 2.0 } else { DOOR_FRAME / 2.0 };
-            let r = route_door(e, at, p(x, at.y));
-            let hinge = r.points.last().copied().unwrap_or(at);
-            let length = r.plate_length + height + DOOR_LOOP + (e.depth - e.mounting_z());
-            let plate_x = if leaf.hinge_x() > e.width / 2.0 { pw } else { 0.0 };
-            (WireEnd::at(p(plate_x, (hinge.y - e.face_offset(Face::Plate).y).clamp(0.0, ph))), length, Some(r))
+            let plate_end = |hinge: P| WireEnd::at(p(if leaf.hinge_x() > e.width / 2.0 { pw } else { 0.0 }, (hinge.y - e.face_offset(Face::Plate).y).clamp(0.0, ph)));
+            let inward = if leaf.hinge == DoorHinge::Right { -1.0 } else { 1.0 };
+            if !looped {
+                let r = route_door(e, at, p(leaf.hinge_x() + inward * DOOR_FRAME / 2.0, at.y));
+                let length = r.plate_length + height + DOOR_LOOP + (e.depth - e.mounting_z());
+                return (plate_end(r.points.last().copied().unwrap_or(at)), length, Some(r));
+            }
+            let axis = point.map(|pt| point_axis(e, it.face, pt));
+            let out = door_way_out(door_point(e, it, point), axis).filter(|_| point.is_some());
+            let from = out.map_or(at, |q| p(q[0], q[1]));
+            // As far from the axis of the hinge as its wires cross over, nearer where the
+            // wire is nearer already.
+            let last = hand.last().map_or(from, |h| h.0);
+            let near = HINGE_RADIUS.min((last.x - leaf.hinge_x()).abs());
+            let to = p(leaf.hinge_x() + inward * near, last.y);
+            let r = if hand.is_empty() {
+                Route { looped, ..route_door(e, from, to) }
+            } else {
+                let through: Vec<(P, bool)> = hand.iter().copied().chain([(to, false)]).collect();
+                route_door_through(e, from, axis.is_some_and(|x| x[1].abs() > x[0].abs()), &through)
+            };
+            let hinge = r.points.last().copied().unwrap_or(from);
+            let over = [hinge.x, hinge.y, door_bundle(e, r.via_ducts)];
+            let down = hinge_loop(e, &leaf, over)[2] - e.mounting_z();
+            let length = r.plate_length + out.map_or(0.0, |_| DOOR_OUT) + height + hinge_loop_length(e, &leaf, over) + down;
+            (plate_end(hinge), length, Some(r))
         }
         wall => {
             // Devices on the walls (fans, lights): straight to the nearest plate edge.

@@ -94,7 +94,7 @@ Until functions have connection points of their own, `replace_symbol` compares t
 
 - *Rejected:* at most one placement per (function, type) unless the type is `repeatable`.
 - *Rejected:* a placement's container kind equals the type's `surface`.
-- *Checked:* every device has exactly one main function and it has a placement of a type with `main_allowed` ([E-04-036](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/04-devices.md)).
+- *Checked:* every device has exactly one main function and it has a placement of a type with `main_allowed` ([E-04-036](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/04-devices.md)). The check `main_functions` lists a device whose main function is placed nowhere, `devices` one with contacts alone or with several main functions on schematic pages.
 - *Checked:* a function with no placement and no template slot (an orphan).
 
 ## Connection points
@@ -156,6 +156,8 @@ Resolves [AG-02](../roadmap/decisions.md#d-ag02): as in EPLAN, a connection is g
 **Queries.** `connections()`, `connection_key(from, to)`, `values_of(connection)` (with the source of each value), `definition_points_of(connection)`.
 
 **Invariants.** *Rejected:* `t` outside 0 to 1; a point on a line that does not exist. *Checked:* a point beside no line, two points setting the same property on one connection, a bundle point with no connection below it.
+
+**Drawn wires and classes** ([ADR 0009 amendment](../adr/0009-connections-on-definition-points.md#amendment-2026-12-19-drawn-wires-embed-their-point), [D-W1](../roadmap/decisions.md#d-w1); proposed, not built). On pages whose type has `autoconnect` the data stays on a placed definition point. A drawn wire carries the same data as an embedded point and is read and written through the same functions, so it never has a placed point as well. A connection class (colour, cross-section, optional part, line look, numbering group) is referenced from a point by ID; the order is project < potential < signal < net < the point's class < the point's own value. The place of the cable definition line in this order, and how a drawn wire is told from an autoconnected line, are open in the amendment.
 
 ## Compound devices
 

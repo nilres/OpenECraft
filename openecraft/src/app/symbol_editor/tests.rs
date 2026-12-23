@@ -131,6 +131,22 @@ fn the_fallback_image_goes_to_the_part_picture_chosen_when_the_dialog_opened() {
 }
 
 #[test]
+fn the_fallback_image_goes_to_a_part_picture_with_a_condition() {
+    let (ctx, mut app) = app_with_symbols();
+    let prim = app.session.prj.symbols[1].prims.len() - 1;
+    app.session.edit(openecraft_core::engine::Origin::Editor, "condition", |prj| {
+        let draw = Box::new(prj.symbols[1].prims[prim].clone());
+        prj.symbols[1].prims[prim] = Prim::When { when: "usb".into(), draw };
+    });
+    app.symed.picture_target = Some(("picture".into(), prim));
+    app.symbol_picture_loaded(&ctx, file());
+    let picture = &app.session.prj.symbols[1].prims[prim];
+    assert!(matches!(picture, Prim::When { when, .. } if when == "usb"));
+    let Prim::PartPicture { name, .. } = picture.plain() else { panic!("part picture") };
+    assert_eq!(name, "a.png");
+}
+
+#[test]
 fn a_part_picture_removed_while_the_dialog_was_open_is_refused() {
     let (ctx, mut app) = app_with_symbols();
     let prim = app.session.prj.symbols[1].prims.len() - 1;
@@ -265,7 +281,7 @@ fn an_edit_of_a_symbol_no_longer_there_is_refused_and_changes_nothing() {
 fn a_symbol_with_a_measure_that_is_not_a_number_is_drawn_without_writing() {
     let (ctx, mut app) = app_with_symbols();
     let mut prj = openecraft_core::model::Project::clone(&app.session.prj);
-    prj.symbols[0].prims.push(Prim::Line { a: p(f32::NAN, 0.0), b: p(1.0, 1.0), dashed: false });
+    prj.symbols[0].prims.push(Prim::Line { a: p(f32::NAN, 0.0), b: p(1.0, 1.0), dashed: false, color: None, width: 0.0 });
     app.replace_project(prj, None);
     app.session.commit(true);
     app.symed.sel = Some(app.session.prj.symbols[0].key.clone());
@@ -387,4 +403,116 @@ fn a_name_another_symbol_has_is_refused() {
     let mut same = app.session.prj.symbols[1].clone();
     same.letter = "E".into();
     open_symbol(&mut app.session, 1, same).unwrap();
+}
+
+/// The symbols of [`app_with_symbols`], the first with an input `usb` on which a text and a connection point depend.
+fn app_with_inputs() -> (egui::Context, App) {
+    use openecraft_core::symlib::{InputKind, SymbolInput};
+    let (ctx, mut app) = app_with_symbols();
+    let mut prj = openecraft_core::model::Project::clone(&app.session.prj);
+    let u = &mut prj.symbols[0];
+    u.inputs = vec![
+        SymbolInput { name: "usb".into(), default: Some("false".into()), ..Default::default() },
+        SymbolInput { name: "outlets".into(), kind: InputKind::Number, default: Some("1".into()), values: ["1", "2", "3"].map(String::from).into() },
+        SymbolInput { name: "text".into(), kind: InputKind::Text, ..Default::default() },
+    ];
+    u.prims.push(Prim::When { when: "usb".into(), draw: Box::new(Prim::Line { a: p(40.0, 40.0), b: p(48.0, 40.0), dashed: false, color: None, width: 0.0 }) });
+    u.pins.push(UserPin { pos: p(40.0, 48.0), label: "D".into(), when: "usb".into(), ..Default::default() });
+    let key = u.key.clone();
+    app.replace_project(prj, None);
+    app.session.commit(true);
+    app.symed.show_symbol(Some(key));
+    (ctx, app)
+}
+
+#[test]
+fn a_symbol_with_inputs_is_drawn_without_writing_and_fits_its_panel() {
+    use openecraft_core::symlib::Hit;
+    for width in [700.0, 1400.0] {
+        let (ctx, mut app) = app_with_inputs();
+        let (writes, rev) = (app.session.prj.writes(), app.session.history.rev);
+        let last = app.session.prj.symbols[0].prims.len() - 1;
+        for hit in [None, Some(Hit::Prim(last)), Some(Hit::Pin(app.session.prj.symbols[0].pins.len() - 1))] {
+            app.symed.hit = hit;
+            for preview in ["true", "false"] {
+                app.symed.preview.insert("usb".into(), preview.into());
+                for _ in 0..3 {
+                    ctx.run_ui(screen(width, 900.0), |ui| app.symbol_editor_pane(ui)).drop_without_applying_deltas();
+                }
+                assert!(app.symed.props.max.x <= width + 0.5, "{width}: {:?}", app.symed.props);
+            }
+        }
+        assert_eq!((app.session.prj.writes(), app.session.history.rev), (writes, rev));
+    }
+}
+
+#[test]
+fn a_hidden_element_can_still_be_selected_and_copied_with_its_condition() {
+    use openecraft_core::symlib::Hit;
+    let (_, mut app) = app_with_inputs();
+    let mut u = app.session.prj.symbols[0].clone();
+    let last = u.prims.len() - 1;
+    assert_eq!(symlib::hit(&u, p(44.0, 40.0), 0.5), Some(Hit::Prim(last)));
+    app.symed.group = vec![Hit::Prim(last), Hit::Pin(u.pins.len() - 1)];
+    duplicate_selection(&mut app.symed, &mut u);
+    assert!(matches!(u.prims.last(), Some(Prim::When { when, .. }) if when == "usb"), "{:?}", u.prims.last());
+    assert_eq!(u.pins.last().unwrap().when, "usb");
+    let text = clip_text(app.symed.clip.as_ref().unwrap());
+    assert_eq!(clip_from_text(&text).unwrap().pins[0].when, "usb");
+}
+
+#[test]
+fn conditions_and_inputs_are_one_undo_step_each_and_refused_with_a_reason() {
+    use openecraft_core::symbol_inputs::Definition;
+    let (ctx, mut app) = app_with_inputs();
+    let key = app.session.prj.symbols[0].key.clone();
+    let change = |pin: &str| Definition { pins: [(0, pin.to_string())].into(), ..Default::default() };
+    one_step(&mut app, "define_symbol_inputs", |app| app.symbol_step(&ctx, Step::Inputs { key: key.clone(), change: change("outlets >= 2") }));
+    assert_eq!(app.session.prj.symbols[0].pins[0].when, "outlets >= 2");
+    let (before, told) = (app.session.prj.clone(), app.messages.len());
+    app.symbol_step(&ctx, Step::Inputs { key, change: change("nothing_of_the_kind") });
+    assert_eq!((app.session.prj.clone(), app.messages.len()), (before, told + 1));
+}
+
+#[test]
+fn a_condition_is_taken_when_its_field_is_left() {
+    use openecraft_panes::app::symbol_inputs_ui::typed;
+    let ctx = egui::Context::default();
+    let id = egui::Id::unique("condition");
+    let mut taken = Vec::new();
+    ctx.memory_mut(|m| m.request_focus(id.with("field")));
+    let key = |key| egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    for events in [vec![], vec![egui::Event::Text("us".into())], vec![egui::Event::Text("b".into())], vec![key(egui::Key::Enter)], vec![]] {
+        let input = egui::RawInput { events, ..screen(400.0, 300.0) };
+        ctx.run_ui(input, |ui| taken.push(typed(ui, id, "", 100.0, ""))).drop_without_applying_deltas();
+    }
+    assert_eq!(taken.into_iter().flatten().collect::<Vec<_>>(), ["usb"]);
+}
+
+#[test]
+fn a_dxf_drawing_is_a_new_symbol_or_appended_in_one_step_and_refused_without_a_change() {
+    let (ctx, mut app) = app_with_inputs();
+    let mut prj = openecraft_core::model::Project::clone(&app.session.prj);
+    (prj.symbols[0].number, prj.symbols[0].sort_key) = ("100".into(), "5".into());
+    app.replace_project(prj, None);
+    app.session.commit(true);
+    let shown = app.session.prj.symbols[0].clone();
+    let dxf = openecraft_core::dxf::symbol_dxf(&shown);
+    app.symed.show_symbol(None);
+    one_step(&mut app, "import_dxf_symbol", |app| app.import_dxf_symbol(&ctx, "file", &dxf));
+    let new = app.session.prj.symbols.last().unwrap().clone();
+    assert_eq!(app.symed.sel.as_ref(), Some(&new.key));
+    assert_eq!((&new.inputs, new.pins.len(), new.prims.len()), (&shown.inputs, shown.pins.len(), shown.prims.len()));
+    assert!(new.name != shown.name && new.number.is_empty() && new.sort_key.is_empty(), "beside the exported symbol");
+    // With a symbol open that has objects, the pane asks first.
+    let rev = app.session.history.rev;
+    app.import_dxf_symbol(&ctx, "file", &dxf);
+    assert_eq!(app.session.history.rev, rev);
+    let (_, key, parts) = app.symed.dxf_ask.take().expect("asked");
+    one_step(&mut app, "import_dxf_symbol_append", |app| app.symbol_step(&ctx, Step::Append { key, parts }));
+    assert_eq!(app.session.prj.symbols.last().unwrap().pins.len(), 2 * shown.pins.len());
+    let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
+    app.import_dxf_symbol(&ctx, "file", "no drawing");
+    assert!(app.symed.dxf_ask.is_none());
+    assert_eq!((app.session.prj.clone(), app.session.history.rev), (before, rev));
 }

@@ -110,6 +110,7 @@ Clearance top	Afstand boven
 Clearances	Afstanden
 Client	Opdrachtgever
 Close	Sluiten
+Closed: nothing is routed along it	Afgesloten: er wordt niets langs gelegd
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vraagt om aanmelding: gebruik Aanmelden met Cloudflare Access
 Code	Code
 Coding: {}	Codering: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelbomen
 Heating	Verwarming
 Height	Hoogte
 Height above floor	Hoogte boven vloer
+Height above the mounting plate	Hoogte boven de montageplaat
 Highest short-circuit current	Hoogste kortsluitstroom
 History	Geschiedenis
 Hose no.	Slangnr.
@@ -357,6 +359,7 @@ Legal and privacy	Juridisch en privacy
 Legal notice	Colofon
 Legal notice of the operator, disclaimer and privacy notice	Colofon van de exploitant, disclaimer en privacyverklaring
 Length	Lengte
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Lengte in mm die telt voor draden en slangen tussen kabelgoten (0: zoals getekend)
 Letter-code class	Lettercodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
@@ -484,6 +487,7 @@ No report block {}	Geen rapportblok {}
 No revision {}	Geen revisie {}
 No room named {}	Geen ruimte met de naam {}
 No routed wire {} – {}	Geen gerouteerde draad {} – {}
+No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No rule {}	Geen regel {}
 No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
@@ -530,12 +534,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Object
 Off	Uit
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
+Opening	Opening
 Operating pressure	Werkdruk
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
@@ -733,6 +739,7 @@ Rotation	Draaiing
 Round	Rond
 Route	Routeren
 Routing	Routering
+Routing rules	Routeringsregels
 Rows of modules (east-west: rows of pairs)	Rijen modules (oost-west: rijen van paren)
 Rule	Regel
 Rule set	Regelset
@@ -806,6 +813,7 @@ State	Status
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Stap {} van de batch ({}) is mislukt, de batch is teruggedraaid: {}
 Stop	Stop
+Stored scripts	Opgeslagen scripts
 String	String
 Strip	Klemmenstrook
 Structure	Structuur
@@ -906,6 +914,7 @@ Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
 Unknown macro box	Onbekend macrokader
+Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown node: {}	Onbekend knooppunt: {}
 Unknown option {}	Onbekende optie {}
 Unknown parameter: {}	Onbekende parameter: {}
@@ -961,6 +970,7 @@ Working plane	Werkvlak
 X position in mm (window macros)	X-positie in mm (venstermacro's)
 Y position in mm, downwards (window macros)	Y-positie in mm, naar beneden (venstermacro's)
 Yes	Ja
+Yes / no	Ja / nee
 Zs max (Ω)	Zs max (Ω)
 access denied	toegang geweigerd
 approved	goedgekeurd
@@ -991,6 +1001,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} heeft al een montagevlak {}
 {} cannot be operated by hand	{} kan niet handmatig worden bediend
+{} changes of the operation journal were not in the files yet: they were replayed	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast
 {} circuits	{} stroomkringen
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al
@@ -1003,6 +1014,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, gelijkmatigheid {}
 {} mm	{} mm
 {} must not be negative	{} mag niet negatief zijn
+{} on page {}	{} op pagina {}
 {} parts	{} artikelen
 {} projects	{} projecten
 {} symbols	{} symbolen

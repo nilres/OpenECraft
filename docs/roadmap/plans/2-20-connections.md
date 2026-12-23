@@ -87,7 +87,9 @@ reconnected to another pin.
    nets is F06.5 (open question 1).
 7. **Value precedence**, strongest first: definition point, legacy wire field (until PR 4 removes the writers),
    cable definition line, connection class, potential, project setting. This prepends the point to
-   `potentials::net_values`. With several points on one connection the point nearer the source end `a` wins, the
+   `potentials::net_values`. *(Amendment proposed 2026-12-19, [D-W1](../decisions.md#d-w1): the class is a field of the
+   point, referenced by ID, just below the point's own value, and its place relative to the cable definition line is
+   [open](../../adr/0009-connections-on-definition-points.md#amendment-2026-12-19-drawn-wires-embed-their-point); see decision 13.)* With several points on one connection the point nearer the source end `a` wins, the
    lowest point ID on an untraced net, and `conflicting_definition_points` reports it.
 8. **One read funnel, proven equal before it flips.** All readers go through one function (`conndef::effective`,
    PR 3) that first still returns the wire value. An equality test over the demo and every `sample::EXAMPLES`
@@ -108,6 +110,15 @@ reconnected to another pin.
     `connection_sources`, `frozen` / `controls` / `laying`) move to `ConnectionKey` in the items that own them
     (2.27, 2.29, 2.42). Hose numbers stay on `Wire` (open question 5). Removing the number fields from `Wire` is a
     later format change.
+13. **Drawn wires embed their point** (proposed; ADR 0009 amendment, [D-W1](../decisions.md#d-w1),
+    [#643](https://github.com/nilres/OpenECraft/issues/643)). Autoconnect lines keep placed points. A drawn wire carries
+    the point data as an embedded `ConnDef` read by `connection::effective` and written by `conndef::set_values` (new;
+    PR 4 built `connection::set_number`, for the number only); it never also gets a placed point. Several segments of one
+    connection: the segment nearer the source wins, `conflicting_definition_points` reports differences. On load the
+    hidden points of file format 2026.12.20 (PR 4, #1014) on drawn wires are copied into their wire and removed; those
+    on autoconnect lines are open. The connection class and its overrides ride on the same point, by class ID.
+    Open before the class slice: colour, cross-section and class read from the point instead of copied onto the wires by
+    `conndef::apply` (#1059 settled the one read function, in #1231), open question 1, and numbering per class as a rule of F25.3 (#1062).
 
 ## Pull requests
 

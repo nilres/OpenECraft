@@ -65,16 +65,14 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     // areas: the list of `Project::visit_levels`.
     prj.visit_levels(&mut |held, aspect, s| f(if held == Held::Level { Kind::Level(aspect) } else { Kind::Pattern(aspect) }, s));
     prj.pages.iter_mut().for_each(|pg| page(pg, f));
-    for p in prj.model_options.options.iter_mut().flat_map(|o| o.parked.iter_mut()) {
-        match &mut p.item {
-            Item::Page(pg) => page(pg, f),
-            Item::Symbol(s) => symbol(s, f),
-            Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
-            Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
-            Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
-            Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
-        }
-    }
+    prj.each_switched_off_mut(&mut |item| match item {
+        Item::Page(pg) => page(pg, f),
+        Item::Symbol(s) => symbol(s, f),
+        Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
+        Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
+        Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
+        Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
+    });
     for c in &mut prj.cables {
         f(Kind::Cable, &mut c.tag);
         for key in ["cable.source", "cable.target"] {
@@ -139,6 +137,12 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     }
     for r in &mut prj.layout.controls {
         f(Kind::Route, r.key.parts_mut().0);
+        if let Some(t) = &mut r.follow {
+            f(Kind::Route, t.parts_mut().0);
+        }
+    }
+    for r in &mut prj.layout.route_rules {
+        f(Kind::Route, r.wire_mut().parts_mut().0);
     }
     rekey(&mut prj.layout.laying, Kind::Route, f, |_, _| {});
     prj.layout.plot.solar.iter_mut().for_each(|a| solar(a, f));
@@ -158,6 +162,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     }
     for s in &mut prj.plc.stations {
         f(Kind::Device, s.tag.parts_mut().0);
+    }
+    for p in &mut prj.plc.ports {
+        f(Kind::Device, p.device.parts_mut().0);
     }
     for crate::model::plc_hw::BusConnection { cable, .. } in &mut prj.plc.connections {
         cable_text(f, cable);

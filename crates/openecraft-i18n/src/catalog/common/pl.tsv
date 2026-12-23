@@ -110,6 +110,7 @@ Clearance top	Odstęp górny
 Clearances	Odstępy
 Client	Zleceniodawca
 Close	Zamknij
+Closed: nothing is routed along it	Zamknięta: nic nie jest nią prowadzone
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access wymaga zalogowania: użyj Zaloguj przez Cloudflare Access
 Code	Kod
 Coding: {}	Kodowanie: {}
@@ -299,6 +300,7 @@ Harnesses	Wiązki przewodów
 Heating	Ogrzewanie
 Height	Wysokość
 Height above floor	Wysokość nad podłogą
+Height above the mounting plate	Wysokość nad płytą montażową
 Highest short-circuit current	Największy prąd zwarciowy
 History	Historia
 Hose no.	Nr węża
@@ -361,6 +363,7 @@ Legal and privacy	Informacje prawne i prywatność
 Legal notice	Nota prawna
 Legal notice of the operator, disclaimer and privacy notice	Nota prawna operatora, wyłączenie odpowiedzialności i informacja o ochronie prywatności
 Length	Długość
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Długość w mm liczona dla przewodów i węży między korytkami kablowymi (0: jak narysowano)
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
@@ -488,6 +491,7 @@ No report block {}	Brak bloku raportu {}
 No revision {}	Brak rewizji {}
 No room named {}	Brak pomieszczenia o nazwie {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
+No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No rule {}	Brak reguły {}
 No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
@@ -534,12 +538,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Obiekt
 Off	Wył.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
+Opening	Otwór
 Operating pressure	Ciśnienie robocze
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
@@ -737,6 +743,7 @@ Rotation	Obrót
 Round	Okrągły
 Route	Prowadź
 Routing	Prowadzenie
+Routing rules	Reguły prowadzenia
 Rows of modules (east-west: rows of pairs)	Rzędy modułów (wschód-zachód: rzędy par)
 Rule	Reguła
 Rule set	Zestaw reguł
@@ -810,6 +817,7 @@ State	Stan
 Status	Stan
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} partii ({}) nie powiódł się, partia została cofnięta: {}
 Stop	Stop
+Stored scripts	Zapisane skrypty
 String	Łańcuch
 Strip	Listwa zaciskowa
 Structure	Struktura
@@ -911,6 +919,7 @@ Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
 Unknown macro box	Nieznana ramka makra
+Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown node: {}	Nieznany węzeł: {}
 Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
@@ -966,6 +975,7 @@ Working plane	Płaszczyzna robocza
 X position in mm (window macros)	Położenie X w mm (makra okien)
 Y position in mm, downwards (window macros)	Położenie Y w mm, w dół (makra okien)
 Yes	Tak
+Yes / no	Tak / nie
 Zs max (Ω)	Zs maks. (Ω)
 access denied	odmowa dostępu
 approved	zatwierdzona
@@ -996,6 +1006,7 @@ yes	tak
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
 {} cannot be operated by hand	{} nie można przełączyć ręcznie
+{} changes of the operation journal were not in the files yet: they were replayed	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie: {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje
@@ -1008,6 +1019,7 @@ yes	tak
 {} lx, uniformity {}	{} lx, równomierność {}
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
+{} on page {}	{} na stronie {}
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} symbols	Symbole: {}

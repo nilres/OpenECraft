@@ -73,23 +73,66 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   geändert hat) im Datenverzeichnis. Eine Speicherung schreibt nur die Dateien, die sich
   geändert haben. Projektdateien früherer Versionen (`<name>.oec`) werden beim ersten
   Start umgewandelt und als `<name>.oec.bak` aufbewahrt.
+- **Projekte eines älteren Dateiformats:** Der Server liest ein solches Projekt, wie es ist,
+  und schreibt es bei der ersten Speicherung, die es ändert, im aktuellen Format. Danach
+  können ältere Versionen von OpenECraft das Projekt nicht mehr öffnen, weder auf dem Server
+  noch auf einem der Computer. Unmittelbar vor dieser Speicherung bewahrt der Server das
+  Projekt einmal so auf, wie es war: in `.backups/<name>/format<N>/` im Datenverzeichnis
+  (`<N>` ist das alte Format; `format<N>.1`, wenn unter dem Namen schon ein anderer Stand
+  liegt); den Ort nennt er in seinem Protokoll. Lässt sich die Kopie nicht anlegen
+  (Datenträger voll, keine Rechte), wird die Speicherung abgelehnt und das Projekt bleibt,
+  wie es war. Die Kopien sind keine Projekte des Servers: Keine Liste, Seite oder Anfrage
+  zeigt sie, nur wer das Datenverzeichnis lesen kann, erreicht sie. Wird ein Projekt
+  gelöscht, werden auch seine Kopien gelöscht. Ein Administrator darf eine Kopie löschen,
+  sobald niemand sie mehr braucht.
+- **Eine solche Kopie wiederherstellen:** Halten Sie den Server an, verschieben Sie `<name>` und
+  `<name>.state.json` aus dem Datenverzeichnis, kopieren Sie den Ordner `<name>` und die
+  Datei `<name>.state.json` (falls vorhanden) aus `.backups/<name>/format<N>/` in das
+  Datenverzeichnis und starten Sie die Serverversion, die Sie vorher verwendet haben. Alle
+  Änderungen seit der Kopie fehlen dann. Auch die aktuelle Version öffnet das
+  wiederhergestellte Projekt und konvertiert es bei der nächsten Änderung erneut.
 - Mit `--token` (oder `OPENECRAFT_PROJECT_TOKEN`) braucht jede Anfrage
   `Authorization: Bearer <token>`; ohne Token, Benutzerkonten und Verzeichnisdienste
   kann jeder, der den Server erreicht, dessen Projekte ändern, aber nur Clients auf der
   eigenen Maschine des Servers dürfen Benutzer anlegen und die Zugriffseinstellungen
   ändern (damit niemand sonst den Server übernimmt, indem er den ersten Administrator
   anlegt).
-- Der Server spricht einfaches HTTP, sodass Token und Passwörter unverschlüsselt über
-  das Netzwerk gehen. Halten Sie ihn auf `127.0.0.1` hinter einem TLS-Reverse-Proxy,
-  wenn er von anderen Maschinen erreichbar ist, z. B. mit
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_PROJECT_TLS_CERT`,
+  `OPENECRAFT_PROJECT_TLS_KEY`, `tls_cert` / `tls_key` in der Konfigurationsdatei) liefert HTTPS mit
+  einem Zertifikat und seinem privaten Schlüssel (PEM, z. B. von Let's
+  Encrypt); er liest sie beim Start, starten Sie ihn also nach einer Erneuerung neu. `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
+  Start ein selbstsigniertes Zertifikat und behält es im Ordner `.tls` des Datenverzeichnisses; der Server
+  schreibt bei jedem Start seinen Fingerabdruck ins Log
+  (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`), damit die Benutzer ihn vergleichen.
+  Ohne TLS-Option spricht der Server einfaches HTTP, sodass Token und Passwörter
+  unverschlüsselt über das Netzwerk gehen: Halten Sie ihn dann auf `127.0.0.1` hinter
+  einem TLS-Reverse-Proxy, wenn er von anderen Maschinen erreichbar ist, z. B. mit
   [Caddy](https://caddyserver.com/), das das Zertifikat holt:
   `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`. Der Editor
   verwendet dann `https://projects.example.com`.
+- **Verschlüsselung erzwingen**: Der Editor, der Artikelmanager und die Kommandozeile
+  senden einfaches `http://` nur an diesen Computer (`localhost`, `127.0.0.1`, `::1`)
+  und lehnen es zu anderen Servern mit einer Meldung ab. Für Tests und geschlossene
+  Labornetze wird es in *Einstellungen › Server › Erweitert* ausgeschaltet
+  (Artikelmanager: *Erweitert* neben *Verbinden*; Kommandozeile:
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Desktop-Programme prüfen das Zertifikat
+  gegen die öffentlichen Zertifizierungsstellen: Weder einem selbstsignierten Zertifikat
+  noch einem der eigenen Zertifizierungsstelle eines Unternehmens vertrauen sie bisher.
+  Ein Browser vertraut dem, was sein Computer vertraut, und einem selbstsignierten
+  Zertifikat nach seiner Warnung. Auch der Webeditor folgt der Einstellung, selbst wenn er
+  über `http://` geöffnet ist.
 - Hinter einem Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare
   Tunnel mit `https://example.com/projects`, starten Sie den Server mit
   `--base-path /projects` (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in der
   Konfigurationsdatei): Er antwortet unter dem Pfad und weiterhin unter der Wurzel; der
   Editor verwendet dann `https://example.com/projects`.
+- Hinter einem Reverse-Proxy kommt jede Anfrage von der Adresse des Proxys: Nennen Sie
+  sie mit `--trusted-proxy 127.0.0.1` (`trusted_proxies` in der Konfigurationsdatei),
+  damit fehlgeschlagene Anmeldungen je Client gezählt werden. Der Client ist die letzte
+  Adresse von `X-Forwarded-For`, die nginx (mit
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy und ein Cloudflare
+  Tunnel anfügen; `--client-ip-header` (`client_ip_header`) nennt einen anderen Header, den
+  der Proxy selbst setzen muss ([Cloudflare](access-control.md#cloudflare-access-artikelserver)).
 - **Benutzerkonten** (`users.json` im Datenverzeichnis, Argon2-Passwort-Hashes):
   Betrachter öffnen Projekte schreibgeschützt, Prüfer speichern außerdem Kommentare,
   Markierungen und Freigaben, Bearbeiter sperren, ändern, speichern und legen Projekte

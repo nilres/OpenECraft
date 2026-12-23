@@ -245,7 +245,7 @@ impl App {
         egui::Modal::new(egui::Id::unique("confirm_upgrade")).show(ctx, |ui| {
             ui.set_width(380.0);
             ui.label(question);
-            ui.label(tr("Earlier versions of OpenECraft cannot open the upgraded project."));
+            ui.label(tr("Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project."));
             ui.add_space(8.0);
             ui.horizontal(|ui| {
                 if ui.button(tr("Upgrade")).clicked() {
@@ -276,7 +276,7 @@ impl App {
             ui.set_width(380.0);
             ui.label(question);
             ui.label(tr("The project now holds data the older file format cannot keep: connection numbers, planned connections, or further placements or auxiliary functions of a device."));
-            ui.label(tr("Earlier versions of OpenECraft cannot open the upgraded project."));
+            ui.label(tr("Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project."));
             ui.add_space(8.0);
             ui.horizontal(|ui| {
                 if ui.button(tr("Upgrade")).clicked() {
@@ -614,6 +614,7 @@ impl App {
         self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);
+        self.switched_off_windows(ctx);
         self.parts_import_window(ctx);
         self.bug_report_window(ctx);
         self.numbering_windows(ctx);

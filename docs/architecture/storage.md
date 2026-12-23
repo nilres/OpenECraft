@@ -273,12 +273,24 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   (`data/preplanning.json`, `definitions`). No earlier version knew them: the first save or commit of a folder of
   layout 23 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
   layout 24 by its layout and an archive of it by the archive version 17.
+- Tenth slice (folder layout 25): the stored scripts (`Project::scripts`, roadmap 2.44) are the kind `script`, keyed
+  by their name, taken out of the index (`scripts`). No earlier version knew them: the first save or commit of a folder
+  of layout 24 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
+  layout 25 by its layout and an archive of it by the archive version 18; a project with scripts is written in the
+  newest file format.
+- Keys by ID (split layout 9, folder layout 26, roadmap 2.2b PR 5d): no new kind. The rows of the tables by device
+  (`data/devices/`, `strips/`, `plugs/`, `plc_cards/`) are keyed by the ID of their device (`~17`) and their files named
+  by it, the layings of the routes and the fluid links by the IDs of their devices or cable (`~17:A1|~23:B2`, `~9`), so
+  that a rename changes the name row alone. The first save or commit of an older folder writes them and removes the files
+  named by tags. Older builds refuse a folder of layout 26 by its layout and an archive of it by its file format
+  (2026.12.22), so the archive version stays 18.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
-  fields and files (`library/general/`). A project whose standards hold items is written in file format 9
+  fields and files (`library/general/`). A project whose standards held items was written in file format 9
   (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 2026.12.20, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
-  items in their place; every other project is written in format 8 as before. Writing the items of the other
+  items in their place; every other project was written in format 8 (since format 2026.12.22 every project is written
+  in the newest format). Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
@@ -493,7 +505,8 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   `GraphicsSource::cells`) whose drawing the new folder's
   file holds (same hash, or read once and hashed) reads that file from now on, unloaded; one the new folder lacks
   (an undo step of a deleted page) is loaded, so the old folder may go. Drawings held in memory go on disk where the
-  new files hold them (`binder`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
+  new files hold them (`binder`). The drawn IDs of a file another program changes in the new folder reach the
+  ID counter of the project as those of the folder it was read from (`FolderGraphics::share_ids`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
   (`layout::hold_drawings`): the file holds them all; a project detached from its folder keeps them on disk. A read
   that keeps nothing (`with_graphics`, on a job) and the load of a cell before a save writes its file take a lock of
   the cell in turn: the job reads the file as it was. Equality of a page on disk not loaded and one in memory
@@ -503,11 +516,21 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   that of the released pages computed once per revision) and loads the drawings, for one call, only where they
   differ; the changes of the drawn lists are kept by the hashes of both sides (`revision::Drawn`), so a later
   refresh loads them again only when a side changed.
+- **In the browser (PR 12):** a folder of the browser's private file system is opened, saved and journaled on its
+  mirror (`fsys::mirror::MirrorFs`, plan [3.30](../roadmap/plans/3-30-opfs.md)), whose files carry the times the
+  worker read, so the stamps hold and the open cache serves a reopen there as on the desktop: no page or graphics
+  file is read. The session sets the drawings of a folder on a file system of its own deferred
+  (`FolderGraphics::defer_loads`, `GraphicsSource::deferred`): `graphics_ready()` of a page on disk not loaded then
+  asks for the load and gives none, the editor's canvas draws the page without its drawing (`render::Opts::drawing_ready`;
+  exports, SVG and print still load), and the session loads what was asked for at its next refresh
+  (`page_graphics::load_requested`), the editor drawing again while a load waits (`Session::drawings_wanted`). On the
+  desktop `graphics_ready()` loads at once. The mirror holds the files in memory, so a load reads memory between frames,
+  not the disk; commands, the hit test of a click and the whole-project readers still load at once.
 - **External plugins (PR 10):** an entry of an external plugin that declares `"graphics": false` (its own, or the
   plugin's in `plugin.json`) gets the project in the engineering form (`graphics_apart` around all of it: also the
-  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages parked by
+  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages switched off by
   model options), so nothing is loaded for it. The pages of a command's answer keep the drawing of the page sent
-  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and parked pages across both, the pages
+  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and switched-off pages across both, the pages
   of a revision or its project with those of the one sent it stands for, by name in order, a renamed one by place
   among those no name took, and those of a revision the command adds with the pages): one answered without a drawing
   in the engineering form, or with the drawing of the page's graphics file by its hash (`DiskCell::hash_of`), takes
@@ -583,6 +606,14 @@ counted as foreign) and a split project's save names it changed by both, as for 
 about part numbers of a project that differ only in case (3.10). `check_files`
 (`storage::file_check`) names a part in a file its number does not name (`wrong_file`). Not built yet: the parts
 database of the editor in the same files.
+
+**Tables by device (built, plan 2.2b PR 5d).** Since split layout 9 and folder layout 26 the rows of the tables by
+device (`devices`, `strips`, `plugs`, `plc_cards`: `storage::BY_DEVICE`, `Rule::Map`) are keyed by the ID of their
+device, `~17`, and their files are named by that key (`storage::file_stem`: `data/devices/<x>/_17~<hash>.json`); the layings of the routes
+(`layout.laying`) are keyed by `~17:A1|~23:B2` or, for a cable, `~9`, the fluid links by `~17`. Renaming a device
+changes its row of `names` and no record file. Layout 8 and before keyed them by tag; such a folder is read as it is,
+and its first save or commit backs it up (`backup.oecz`) and writes every file in the new layout; a save stopped
+halfway is finished when the folder is opened again. Older builds refuse the result by its index layout.
 
 **Search index of the parts (built, 3.10).** `store::parts_index`: `.cache/parts-index.json` holds, for every
 library file of a part, its stamp (`storage::stamps`), the number written in it and the
@@ -898,7 +929,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   refused by another program is tried again with a growing wait; the next open or commit finishes a step a crash
   stopped after its journal, and the fold counts on from that step). The save journal names the BLAKE3 hashes of the
   new files and of those they replace: a file another program changed after the crash (a `git pull`) stays as it is,
-  and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
+  and the folded number stays with it, so the lines do not count as folded. The same holds for a fold that
+  keeps a file another program changed: its lines stay until a fold that keeps none. Then the folded segments of the session go. The first fold after the folder was
   attached compares the whole project, as the commits before did. A journal that cannot be opened or written
   makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
   is tried again after 1 s, doubled up to 30 s, and at once after the next commit. The times are no settings of the
@@ -923,7 +955,7 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
   discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
   replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
-  never those of another client.
+  never those of another client, nor the steps of other programs the session had confirmed (PR 5).
   Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
   (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
   each line, in the order of their numbers; a line at or below the highest number of its segment is there already
@@ -940,6 +972,68 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   line waits. Limits: the newest segment of a branch is covered by the chain only once a later one follows it; a
   new segment reads the headers of all segments of its client; library revisions are no entries of their own yet,
   and nothing shows the history or its check yet (3.15).
+  Built (3.26 PR 5a): the editor's session hosts its project folder for the other programs of the computer
+  (`store::local`): it holds `.lock` (`FileSystem::try_hold`) and names a port on 127.0.0.1 and a key in
+  `.session/local.json`; a request is a line of JSON (`Request::Fold`, `Request::Apply` with a transaction) and so
+  is its answer, which the session gives on its own thread (`Session::serve_clients`, while no edit is open). A run
+  of the command line or MCP that opens the folder asks for the fold, reads the files, and sends each step instead
+  of writing them; the editor applies it as a step of its history from the run's origin, its line naming the
+  author of the run, and flushes its journal before it answers, so the folder has one journal and the run writes no history of its own. A step the editor
+  refuses makes the run read the project again; a host that does not answer leaves the run without writes, and a
+  request it does not take within a minute (`Reply::take`) is withdrawn and never done. A run whose host went
+  writes the folder alone from then on, one whose host opened the folder again joins it anew (another port and
+  key). The editor answers from `App::logic` too (also minimised) and for every session, those of the projects in
+  windows of their own included. The
+  pre-commit hook calls `fold_journal` (`local::fold_before_commit`), which refuses the commit while journal lines
+  wait unfolded. The session flushes and folds when the window loses the focus (`Session::window_focused`).
+  Built (3.26 PR 5b): a second editor that opens the folder follows the first as a guest
+  (`local::guest::Guest`, two threads, so its window never waits): it sends its transactions and takes those the
+  host publishes (`Host::publish`, on the disk before a guest sees them; `Request::Since`, answered by the
+  listener with a wait of up to a second) as changes no undo takes back (`History::rebase`); a refused one, or a
+  gap (another epoch, a change of whole fields, more than 4,096 behind), reads the files again after a fold.
+  When the host goes the guest takes over (`Session::take_over_host`): it hosts the folder and makes its
+  project of the files, the lines the old host left and what it heard from it (also the last edit the host
+  folded and the guest never heard of), numbers its lines after every number it saw (`Journal::go_on_after`)
+  and journals what the old host never confirmed and has no line of; a guest that closes after its host went does
+  so before it leaves; while a program holds the folder and does not say where it listens, the guest writes
+  no file and asks again, and one that closes then leaves its steps in a journal of its own for the next
+  open; a run of the command line whose host was killed replays those lines too before
+  it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
+  exclusive create, heartbeat, the fences `.save/<n>/`).
+  Built (3.26 PR 5c, staged saves): a folder written under a lease (`ProjectFolderStore::stage_under`,
+  `Session::host_under_lease`, `lease::Held`: the lease shared by the saves and the heartbeat) stages every commit
+  in the fence of its session (`fold::apply_staged`): the files are written into `.save/<n>/` as `w0`, `w1`, …,
+  the save journal is written there and renamed to `.save/staged.json` (naming the session and the BLAKE3 hashes of
+  every new file and of the file in its place before), the files are renamed into place from the fence, a file to remove is moved into the fence and
+  removed there, and the journal is moved back into the fence at the end. Every rename needs the fence, which the
+  host never makes again: a host that stalled while a new host moved its fence to `.save/stale/` changes no file
+  more and fails with the reason (`LeaseError::Lost`). A commit starts only while the last renewal is younger than
+  half the lease (`Held::may_save`); the session's folds renew it first when the heartbeat is due. A step stopped
+  by a crash is finished by its own host at its next commit, or by the new host from `.save/stale/<n>/` with the
+  files that still hold the journal's hashes (`fold::recover_as`) when it takes over (`lease::claim`), before it or
+  anyone reads the files; a file another program changed since the step, or whose staged bytes lost their hash,
+  stays as it is and is counted with the files another program changed (`Saved::foreign`), and the folded number
+  then stays too, so that the lines of the step are replayed. A whole save finishes such a step first as well. The repair needs the fence of the host that repairs as its own steps
+  do: a file to remove and the journal are moved into the fence and removed there, so a host that lost the lease in
+  the middle of a repair removes nothing of the host after it. A commit that finishes a step of its own host sees
+  the files the step put in place as they are now, and its record of hashes names them. The journal has another
+  name than `.save/fold.json`, which programs before staged saves finish as a step beside its places. A program that only reads
+  (`fold::recover`: every load, peek or page read, a guest, a tool, an old host that lost the lease) never
+  finishes a staged step, whether its fence is there or moved aside. The daily backup, the manifest (a raised
+  layout, a change of format) and the `.gitattributes` and `.gitignore` a commit writes are files of the staged
+  step too, so nothing of a commit is written outside the fence. After its first commit a host removes the session
+  files and the fences moved aside of the hosts before it (`Held::clean_once`; never while a save journal waits to
+  be finished, never fences of its own number or above). A takeover moves a fence that a stalled host still holds a
+  file open in (Windows, SMB) again after a growing wait (`fold::Retry`). On a local disk, under the lock of the
+  operating system, the steps stay beside their places: staging needs the session number of a lease and adds a
+  rename per removed file.
+  Limits: nothing claims a lease yet (that comes with the guests on a share, 5.11), the heartbeat runs only with
+  the folds, a whole save (`ProjectFolder::save`) checks the lease but is not staged, and a folder a staged step
+  needs is made before the step (a host that lost the lease meanwhile may leave an empty folder behind).
+  An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`),
+  but not while it works on a branch: `enter_branch` folds and lets go, `leave_branch` reads what changed and hosts or joins again.
+  Limits: a one-shot command line run joins and never hosts; the guests on
+  a network share, the hook installed for the user (3.29) and the browser's tabs come later.
 
 ## Speed of the storage layer
 
@@ -1257,3 +1351,47 @@ times faster than the files convert, before counting the 68,765 reads it saves o
 The MessagePack codec stays behind the feature `msgpack` of `openecraft-core`, off by default, to measure it again
 (`--features msgpack` on the command of `codecs_measured`): its copy of the project's serde code made core's tests
 compile minutes longer.
+
+### Open from the files and from the cache (plan 3.27 PR 6)
+
+The speed benchmark (`cargo bench -p openecraft-analysis --bench speed`, `-- 5000`) writes the benchmark plant as a
+project folder in the temporary folder and opens it as the published builds do (`folder_budgets`). Measured on
+Windows 11 (release, 24 threads, NTFS, 2026-12-14), the median of 3 runs at 1,000 pages and one run at 5,000 (Linux:
+below the table):
+
+| Step | 1,000 pages | 5,000 pages |
+| --- | --- | --- |
+| Open from the files, the cache written at once (`open folder, cache written`) | 8.4 s | 117 s |
+| Open from the files, the write handed to the writer (`open folder from its files`) | 8.1 s | 127 s |
+| Open from the cache, with the index of normalising (`open folder from its cache`) | 188 ms | 966 ms |
+| Open from the cache, one page shown (200 lines on every page, `open from cache, page shown`) | 186 ms | 1,046 ms |
+| Save whole, the cache written (`save folder, cache written`) | 11.9 s | 266 s |
+| Open project from the files / from the cache | 39.2 / 39.3 MB | 202.0 / 202.1 MB |
+| Open project with 200 lines on every page from the files / from the cache, one page shown | 39.2 / 41.8 MB | 202.0 / 214.2 MB |
+
+- The cache opens 43 times faster than the files at 1,000 pages and 130 times at 5,000. Most of the open of the files is
+  reading them from NTFS (68,765 files at 5,000 pages): the same open took about 0.65 s at 1,000 pages on the memory
+  file system ("The open in phases"), 8 s here. The second row is what the editor waits for (its writer runs the write
+  beside the window); at 5,000 pages one run each, so the two open rows differ by noise.
+- The open from the cache at 1,000 pages in phases: read and check the cache 16 ms, list 28 ms, check the stamps 8 ms,
+  decode 18 ms, resolve 23 ms, the index of normalising taken 10 ms (normalising was 58 ms), the store 159 ms; the
+  session then normalises once more (40 ms, 96 ms at 5,000 pages). At 5,000 pages the store took 831 ms (list
+  168 ms, cache 115 ms, decode 97 ms, resolve 97 ms, index 56 ms).
+- Memory is what dropping the open project frees (a counting allocator in the benchmark), without the stamps the
+  process keeps for the folder's saves: about 40 KB a page, the same from the files and from the cache, as both give
+  the same model with the drawings on disk. Of the drawn copy, the open from the cache with one
+  page shown holds 2.6 MB (1,000 pages) and 12 MB (5,000 pages) more than the open of the files: one drawing loaded
+  and what the open from the cache keeps of the drawings on disk; not yet broken down.
+- The CI limits of these steps on 2,000 and 5,000 pages are the time above at 5,000 plus half, times 4 for the four cores
+  of the Linux runners, rounded up (`speed.rs`; the 500 pages of every push have tighter ones, mostly from CI's own times); at 5,000 pages the limit with the cache written is below the one from the files because the two single
+  runs differ by noise. Not measured yet: a folder on a share (SMB).
+- On Linux (ext4, 16 cores, no other build running, 2026-12-23), 1,000 pages, the median of 3 runs of the benchmark: open
+  from the files with the cache written 499 ms, with the write handed on 462 ms, open from the cache 191 ms, one page
+  shown 203 ms, save 520 ms; open project 49.9 MB from the files, 50.1 MB from the cache. The files are the slow part on
+  NTFS only: the cache opens 2.4 times faster than they do here, against 43 times on Windows.
+- Run again on 2026-12-22 after the merge of master, the median of 3 runs at 1,000 pages on the same computer while four other
+  builds ran: from the cache 1.3 s, one page shown 1.7 s, the open project 49.3 MB from the files and 49.4 MB from the
+  cache (51.9 MB with one page shown); the open and save of the files took 586 s, 831 s and 126 s, the disk shared
+  with the builds, so those three are no measurement. An open from the files writes the cache without the index of
+  normalising since master's merge (only a save writes it): the open from the cache after one normalises again
+  (659 ms of the store's 3.3 s under that load) until a save writes the index.

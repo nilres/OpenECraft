@@ -44,6 +44,7 @@ openecraft-aml = { path = "../openecraft-aml" }
 openecraft-integration = { path = "../openecraft-integration" }
 openecraft-pdf = { path = "../openecraft-pdf" }
 openecraft-dwg = { path = "../openecraft-dwg" }
+openecraft-dxf = { path = "../openecraft-dxf" }
 openecraft-remote = { path = "../openecraft-remote" }
 
 [dev-dependencies]

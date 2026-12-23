@@ -110,6 +110,7 @@ Clearance top	Зазор сверху
 Clearances	Зазоры
 Client	Заказчик
 Close	Закрыть
+Closed: nothing is routed along it	Закрыт: по нему ничего не прокладывается
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
 Code	Код
 Coding: {}	Кодировка: {}
@@ -295,6 +296,7 @@ Harnesses	Жгуты
 Heating	Обогрев
 Height	Высота
 Height above floor	Высота над полом
+Height above the mounting plate	Высота над монтажной панелью
 Highest short-circuit current	Наибольший ток короткого замыкания
 History	История
 Hose no.	№ шланга
@@ -357,6 +359,7 @@ Legal and privacy	Правовая информация и конфиденци�
 Legal notice	Выходные данные
 Legal notice of the operator, disclaimer and privacy notice	Выходные данные оператора, отказ от ответственности и уведомление о конфиденциальности
 Length	Длина
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Длина в мм, учитываемая для проводов и шлангов между кабельными каналами (0: как начерчено)
 Letter-code class	Класс буквенного кода
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
@@ -484,6 +487,7 @@ No report block {}	Нет блока отчёта {}
 No revision {}	Нет ревизии {}
 No room named {}	Нет помещения с именем {}
 No routed wire {} – {}	Нет проложенного провода {} – {}
+No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No rule {}	Нет правила {}
 No scenario named {}	Нет сценария с именем {}
 No segment {}	Нет сегмента {}
@@ -530,12 +534,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Объект
 Off	Откл.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
+Opening	Проём
 Operating pressure	Рабочее давление
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
@@ -733,6 +739,7 @@ Rotation	Поворот
 Round	Круглый
 Route	Обход
 Routing	Прокладка
+Routing rules	Правила прокладки
 Rows of modules (east-west: rows of pairs)	Ряды модулей (восток-запад: ряды пар)
 Rule	Правило
 Rule set	Набор правил
@@ -806,6 +813,7 @@ State	Состояние
 Status	Состояние
 Step {} of the batch ({}) failed, the batch was taken back: {}	Шаг {} пакета ({}) не выполнен, пакет отменён: {}
 Stop	Стоп
+Stored scripts	Сохранённые скрипты
 String	Цепочка
 Strip	Клеммник
 Structure	Структура
@@ -907,6 +915,7 @@ Unknown kind of library item: {}	Неизвестный вид элемента 
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса
+Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown node: {}	Неизвестный узел: {}
 Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
@@ -962,6 +971,7 @@ Working plane	Рабочая плоскость
 X position in mm (window macros)	Положение по X в мм (макросы окон)
 Y position in mm, downwards (window macros)	Положение по Y в мм, вниз (макросы окон)
 Yes	Да
+Yes / no	Да / нет
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён
 approved	утверждено
@@ -992,6 +1002,7 @@ yes	да
 {} ({})	{} ({})
 {} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} cannot be operated by hand	{} нельзя привести в действие вручную
+{} changes of the operation journal were not in the files yet: they were replayed	Изменения журнала операций, которых ещё не было в файлах, применены повторно: {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
@@ -1004,6 +1015,7 @@ yes	да
 {} lx, uniformity {}	{} lx, равномерность {}
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
+{} on page {}	{} на листе {}
 {} parts	Изделий: {}
 {} projects	Проектов: {}
 {} symbols	Символов: {}

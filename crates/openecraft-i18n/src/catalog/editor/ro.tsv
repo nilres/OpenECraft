@@ -246,6 +246,7 @@ Another variant of an existing macro with this name (e.g. B), chosen when insert
 Answer the open question first, then drop the project again	Răspundeți mai întâi la întrebarea deschisă, apoi plasați din nou proiectul
 Any project file: its settings, forms, structure, potentials and pages start the new project	Orice fișier de proiect: setările, formularele, structura, potențialele și paginile sale stau la baza noului proiect
 Appearance	Aspect
+Append to the open symbol	Adaugă la simbolul deschis
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Se aplică tuturor conductoarelor acestei conexiuni; numerotarea automată păstrează numerele manuale
 Applies to report pages, the PDF and the print export.	Se aplică paginilor de raport, PDF-ului și exportului de tipărire.
 Apply conditions	Aplicare condiții
@@ -279,6 +280,7 @@ Ask again before this change	Întreabă din nou înaintea acestei modificări
 Ask or tell the assistant… # names a page or device, / a prompt	Întrebați asistentul sau dați-i o sarcină… # numește o pagină sau un dispozitiv, / un prompt
 Ask the AI assistant	Întreabă asistentul IA
 Ask the AI assistant about the selection	Întreabă asistentul IA despre selecție
+Asks before the two devices are joined	Întreabă înainte de a uni cele două dispozitive
 Aspects of the pages	Aspectele paginilor
 Aspects, identifiers and work areas as a file for other projects	Aspecte, identificatori și zone de lucru ca fișier pentru alte proiecte
 Assembly {}	Ansamblu {}
@@ -617,7 +619,7 @@ Consecutive addresses from the start byte, in schematic order	Adrese consecutive
 Contact image of coils and overload relays	Imaginea contactelor bobinelor și releelor termice
 Contact image placed by hand	Imaginea contactelor plasată manual
 Contacts with connection points	Contacte cu puncte de conexiune
-Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
+Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Conținutul unei opțiuni inactive nu este evaluat, raportat sau exportat. Pe pagina sa este desenat estompat sau ascuns (Vizualizare › Opțiuni dezactivate).
 Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
 Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fost mutat: se pozează din nou…
@@ -672,6 +674,7 @@ Create and open	Creare și deschidere
 Create bus cables	Creare cabluri de magistrală
 Create draft	Creare ciornă
 Create revision	Creare revizie
+Created	Creat
 Created on the server	Creat pe server
 Created {}	Creat la {}
 Created {} as a copy of {} and opened it	{} a fost creat ca o copie a {} și deschis
@@ -768,6 +771,7 @@ Delete the property and all its values	Ștergerea proprietății și a tuturor v
 Delete this workspace	Ștergerea acestui spațiu de lucru
 Delete variant	Ștergere variantă
 Delete zone	Ștergeți zona
+Deleted	Șters
 Deleted completely: {} items of the layout, {} functions on the pages	Șters complet: {} elemente ale dispunerii, {} funcții pe pagini
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Șters complet: {} elemente ale dispunerii, {} funcții pe pagini; {} funcții rămân pe pagini care nu pot fi editate
 Deletes the report blocks at and below this level with the pages they generated	Șterge blocurile de raport de pe acest nivel și de sub el, împreună cu paginile generate de ele
@@ -798,6 +802,7 @@ Device numbering…	Numerotare dispozitive…
 Device properties	Proprietăți dispozitiv
 Device selection	Selecție dispozitiv
 Device tags, separated by commas	Identificatori de dispozitiv, separați prin virgule
+Device {} exists: {} joins it with its functions, parts and places.	Dispozitivul {} există: {} se unește cu el cu funcțiile, articolele și locurile sale.
 Device, terminal, wire and cable markers for marking software	Marcaje de dispozitiv, bornă, conductor și cablu pentru software de marcare
 Devices ({})	Dispozitive ({})
 Devices are not copied: a device is placed once.	Dispozitivele nu se copiază: un dispozitiv se plasează o singură dată.
@@ -920,6 +925,7 @@ Draws the selected symbols, texts, pictures and shapes over the others of their 
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Desenează simbolurile, textele, imaginile și formele selectate sub celelalte de același fel
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Desenează șirul cu bornele și punțile sale, cablurile cu firele lor sau barele de cupru pentru atelier, în locul unui tabel; coloanele formularului nu sunt folosite
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Desenează simbolul mai mare sau mai mic; textele lui își păstrează mărimea, iar conductoarele conectate îl urmează
+Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed	Desenează estompat ce păstrează opțiunile dezactivate pe pagini, altfel este ascuns; nu se tipărește niciodată
 Drilling list (CSV)	Listă de găuri (CSV)
 Drilling list of this face (CSV)	Listă de găurire a acestei fețe (CSV)
 Drilling pattern of the face shown as DXF, DWG or CSV	Modelul de găurire al feței afișate ca DXF, DWG sau CSV
@@ -941,7 +947,6 @@ Each example builds on the one before and shows more of the features.	Fiecare ex
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
 Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
-Earlier versions of OpenECraft cannot open the upgraded project.	Versiunile anterioare ale OpenECraft nu pot deschide proiectul convertit.
 Earth electrodes	Prize de pământ
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Prizele de pământ ale unei clădiri (de fundație și inelare, electrozi verticali plasați cu clic în planul de situație) și protecția ei contra trăsnetului cu tijele de captare plasate cu clic pe acoperișuri
 Earth fault	Punere la pământ
@@ -1104,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pentru articole fără Stock length; profilele mai lungi trebuie îmbinate
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
 For the daylight at a moment; the daylight factor is calculated without them	Pentru lumina naturală la un moment dat; factorul de lumină naturală se calculează fără ele
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Pentru denumirile plasate automat: Stânga este deasupra și Dreapta dedesubtul unei linii orizontale. O pagină poate avea valori proprii printre proprietățile sale; o denumire plasată manual sau deplasată la simbolul ei rămâne pe loc.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pentru importul în administrarea articolelor EPLAN (atribute P_ARTICLE_*, texte în en_US)
 For the pages of all sections: . gives C.1, nothing C1	Pentru paginile tuturor secțiunilor: . dă C.1, nimic dă C1
 Form	Formă
@@ -1222,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Elemente de încă
 Height (mm)	Înălțime (mm)
 Height above sea level	Altitudine
 Height above the floor	Înălțime deasupra podelei
-Height above the mounting plate	Înălțime deasupra plăcii de montaj
 Height above the plate	Înălțime deasupra plăcii
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Înălțimea muchiei sale inferioare deasupra podelei: un raft pe perete, un dulap suspendat
 Height of the eyes	Înălțimea ochilor
@@ -1295,6 +1300,7 @@ Import GSDML / ESI…	Import GSDML / ESI…
 Import KiCad board as device…	Import placă KiCad ca dispozitiv…
 Import PDF comments…	Import comentarii PDF…
 Import a file of another system to see what it changes in the project.	Importați un fișier al unui alt sistem pentru a vedea ce modifică în proiect.
+Import as new symbol	Importă ca simbol nou
 Import changes	Modificări de import
 Import check scheme…	Import schemă de verificare…
 Import failed: {}	Importul nu a reușit: {}
@@ -1314,6 +1320,7 @@ Import workspaces…	Import spații de lucru…
 Imported	Importat
 Imported {}	{} importat
 Imported {} entries of the property library	{} intrări din biblioteca de proprietăți au fost importate
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} intrări din biblioteca de proprietăți au fost importate; s-au păstrat reviziile mai noi ale proiectului: {}
 Imported {} into the parts database	{} a fost importat în baza de date de articole
 Imported {} macros	S-au importat {} macro-uri
 Imported {} page templates	S-au importat {} șabloane de pagină
@@ -1593,6 +1600,7 @@ Measured	Măsurat
 Measures against common cause failure (at least 65 points)	Măsuri împotriva defectelor de cauză comună (cel puțin 65 de puncte)
 Median illuminance outside	Mediana iluminării exterioare
 Merge a symbol library file	Combinare cu un fișier de bibliotecă de simboluri
+Merge devices	Unește dispozitivele
 Merged with the parts already known: {}	Combinate cu articolele deja cunoscute: {}
 Messages ({})	Mesaje ({})
 Messages of this session	Mesajele acestei sesiuni
@@ -1844,6 +1852,8 @@ Not declared	Nedeclarată
 Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
 Not found: {}	Negăsit: {}
 Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
+Not imported, as the project has newer revisions of them: {}	Neimportate, deoarece proiectul are revizii mai noi ale lor: {}
+Not imported: {} objects	Neimportate: {} obiecte
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
 Not known until the project is checked again	Necunoscut până când proiectul este verificat din nou
 Not led through its control points: see the messages	Nu trece prin punctele sale de trecere: vedeți mesajele
@@ -1958,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} este actualizat
 Opened {}	S-a deschis {}
 Opened {} from Vault (version {})	{} a fost deschis din Vault (versiunea {})
 Opened {} from the project server	S-a deschis {} de pe serverul de proiecte
-Opening	Deschidere
 Opening angle of the door in the 3D view	Unghiul de deschidere a ușii în vizualizarea 3D
 Opening in the mounting plate / door: click two corners (round: in the properties)	Deschidere în placa de montaj / ușă: faceți clic pe două colțuri (rotundă: în proprietăți)
 Opening {}…	Se deschide {}…
@@ -2041,6 +2050,7 @@ Page templates (JSON) from another project	Șabloane de pagină (JSON) din alt p
 Page tree	Arborele paginilor
 Page {} (deleted)	Pagina {} (ștearsă)
 Page {} ({})	Pagina {} ({})
+Page {} belongs to option {}, which is switched off.	Pagina {} aparține opțiunii {}, care este dezactivată.
 Page {} cannot be told apart by its name, rename it first	Pagina {} nu poate fi deosebită după nume, redenumiți-o mai întâi
 Page {} is locked by {}: nothing can be copied onto it.	Pagina {} este blocată de {}: nu se poate copia nimic pe ea.
 Page {} is now page {}	Pagina {} este acum pagina {}
@@ -2055,6 +2065,7 @@ Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
 Pairs in schematic order (1-2, 3-4 …)	Perechi în ordinea schemei (1-2, 3-4 …)
 Pan the 3D view	Deplasarea vederii 3D
 Pan the page, the panel layout and the plans	Deplasarea paginii, a amplasării în tablou și a planurilor
+Pane in new window	Panou în fereastră nouă
 Pane menu	Meniul panoului
 Panel wiring report	Raport de cablare a tabloului
 Panes	Panouri
@@ -2477,7 +2488,6 @@ Routing around symbols	Ocolirea simbolurilor
 Routing path	Cale de pozare
 Routing path {} mm – double-click or Enter to finish	Cale de pozare {} mm – dublu clic sau Enter pentru a termina
 Routing paths	Căi de pozare
-Routing rules	Reguli de pozare
 Routing the cables and wires again… the routes shown are from before the last change	Cablurile și conductoarele sunt retrasate… traseele afișate sunt de dinainte de ultima modificare
 Row	Rând
 Row distance	Distanța dintre rânduri
@@ -2640,6 +2650,7 @@ Servers	Servere
 Service space in front	Spațiu de service în față
 Set base point	Setați punctul de bază
 Set by hand	Setare manuală
+Set length	Lungime impusă
 Set the cable lengths to the planned cut lengths	Setați lungimile cablurilor la lungimile de tăiere planificate
 Set value	Setare valoare
 Sets the aspects of the pages and adds the template's identifiers	Setează aspectele paginilor și adaugă identificatorii șablonului
@@ -2722,6 +2733,7 @@ Shows the observer in the lighting view	Afișează observatorul în vizualizarea
 Shows the page and the 3D view side by side in this workspace	Afișează pagina și vederea 3D una lângă alta în acest spațiu de lucru
 Shows the page as a second page in a window of its own, to move to another monitor	Afișează pagina ca a doua pagină într-o fereastră proprie, de mutat pe alt monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Afișează pagina într-o fereastră proprie cu panglica, de mutat pe alt monitor; modificările rămân în pas cu fereastra principală
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Afișează ultimul panou pe care s-a făcut clic (proprietăți, un navigator, un instrument, …) într-o fereastră proprie, de mutat pe alt monitor; tragerea filei sale în afara ferestrei face același lucru
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Afișează proprietățile salvate pe serverul de proiecte; le modificați aici dacă aveți dreptul și nimeni nu a blocat datele proiectului
 Shows the room in the lighting view	Afișează încăperea în vizualizarea iluminatului
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Afișează încăperile ziua, la momentul terenului, cu corpurile de iluminat stinse: iluminarea pe planurile lor utile sub soarele așa cum se află atunci și cerul acelei ore, cu petele de soare pe podele și pereți
@@ -2864,14 +2876,17 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Deschide sau închide ușa dulapului (aparatele de pe ușă și firele lor se mișcă odată cu ea); unghiul este în meniul clicului dreapta
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Rabatează cadrele rabatabile în afara dulapului deschis sau înapoi: ce este montat pe un cadru se rotește cu el, firele lui până la balama
 Switch off the check \"{}\"	Dezactivare verificare \"{}\"
+Switch the option on	Activează opțiunea
 Switched off for this installation ({})	Dezactivat pentru această instalare ({})
 Switched off on this computer ({})	Dezactivat pe acest computer ({})
+Switched-off option	Opțiune dezactivată
+Switched-off options	Opțiuni dezactivate
 Switches	Întrerupătoare
 Switches the options with a condition by the configurator options	Comută opțiunile cu condiție conform opțiunilor configuratorului
 Switches to this workspace with its panes at their default places	Comută la acest spațiu de lucru cu panourile la locurile lor implicite
 Switches, push buttons and room thermostats	Întrerupătoare, butoane și termostate de cameră
 Symbol editor	Editor de simboluri
-Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Bibliotecă de simboluri (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)	Bibliotecă de simboluri (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)
 Symbol table import failed: {}	Importul tabelului de simboluri nu a reușit: {}
 Symbol to replace	Simbolul de înlocuit
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Simbolurile și conductoarele de pe această pagină sunt desenate, dar nu sunt evaluate (fără dispozitive, conexiuni sau rapoarte).
@@ -2970,6 +2985,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Lumina naturală a încăperilor pe anul meteorologic al terenului: ponderea orelor de utilizare în care ea singură atinge iluminarea necesară, orele prea întunecate și prea luminoase, orele de soare și fiecare oră a anului pentru încăperea aleasă
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Zilele de la stânga la dreapta, orele fiecăreia de jos în sus, în culorile iluminării medii pe planul util; liniile marchează orele de utilizare
 The definition was changed meanwhile: Save replaces that version	Definiția s-a schimbat între timp: Salvare înlocuiește acea versiune
+The description and the values of the existing device stay; only missing ones are filled in.	Descrierea și valorile dispozitivului existent rămân; se completează doar cele lipsă.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Aparatul sau doza de derivație a circuitului de la care vine cablul următorului aparat: acolo circuitul se ramifică
 The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Dispozitivele simulării cu starea, tensiunea și curentul lor, precum și scenariile proiectului
@@ -3041,12 +3057,15 @@ The names of the pages follow	Numele paginilor se schimbă odată cu el
 The new features of every version of OpenECraft, one page per version	Funcțiile noi ale fiecărei versiuni OpenECraft, câte o pagină pe versiune
 The new symbol cuts {} wires	Noul simbol taie {} fire
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Următorul clic sau punct tastat devine punctul de bază al acestei pagini: bara de stare arată coordonatele față de el, iar x y tastate pornesc de la el; !x y tastează un punct al paginii
+The object belongs to option {}, which is switched off.	Obiectul aparține opțiunii {}, care este dezactivată.
 The object has changed in the meantime	Obiectul s-a schimbat între timp
 The open project already has your version	Proiectul deschis are deja versiunea dvs.
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Proiectul deschis are modificări care nu sunt încă salvate pe serverul de proiecte. Veți fi întrebat dacă să fie salvate mai întâi; numai modificările salvate fac parte din copie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Proiectul deschis este o copie locală de recuperare. Modificările sale nu sunt salvate pe serverul de proiecte; înainte ca proiectul partajat să se deschidă, decideți dacă le salvați local sau le renunțați.
 The open project keeps its own number of undo steps: {}	Proiectul deschis are propriul număr de pași de anulare: {}
+The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Simbolul deschis conține obiecte: importați desenul ca simbol nou sau îl adăugați la simbolul deschis?
+The page belongs to a switched-off option – read only	Pagina aparține unei opțiuni dezactivate – doar citire
 The page has changed	Pagina s-a schimbat
 The page keeps this grid size; the other pages use yours	Pagina păstrează această dimensiune a grilei; celelalte pagini o folosesc pe a dumneavoastră
 The page name gets the section number	Numele paginii primește numărul secțiunii
@@ -3122,6 +3141,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng
+The selected symbol as DXF drawing	Simbolul selectat ca desen DXF
 The service answered with an error ({}): {}	Serviciul a răspuns cu o eroare ({}): {}
 The service answered with an error: {}	Serviciul a răspuns cu o eroare: {}
 The service cannot be reached: {}	Serviciul nu poate fi accesat: {}
@@ -3613,6 +3633,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} at {}, {}	{} la {}, {}
 {} attached to {}	{} alăturată la {}
 {} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} aparține unui dosar de proiect. Alegeți acel dosar: browserul cere permisiunea de a-i citi fișierele, păstrează o copie a proiectului în propriul sistem de fișiere și o deschide acolo. Dosarul de pe computer rămâne așa cum este.
+{} belongs to option {}, which is switched off.	{} aparține opțiunii {}, care este dezactivată.
 {} bundles, {} branch points	{} mănunchiuri, {} puncte de ramificație
 {} bundles, {} branch points, {} cable ties	{} mănunchiuri, {} puncte de ramificație, {} coliere de cablu
 {} bus cables created	{} cabluri de magistrală create

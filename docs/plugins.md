@@ -153,7 +153,7 @@ Reports that depend on the project come from `reg.report_source(|prj, _steps| �
 
 A report definition can end in a code step (`ReportDef::code`): `reg.report_step(name, title, |prj, an, table| …)` gets the table of the definition and gives the table shown, for what formats cannot express (diagrams, calculations). The report source of `project_reports` gets the steps of all enabled plugins (`reg.report_source(|prj, steps| …)`), so a step of any plugin serves the definitions of every project; a definition that names a step no enabled plugin has, or whose step fails, gives a table that says so (`Table::failed`: its report blocks keep their pages), never the table without the step. A row with more values than there are columns is refused, a shorter one is filled up. `list_report_steps` lists the steps. An external plugin declares them with `report_steps` in its answer to `describe` and answers the request `report_step`.
 
-A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything.
+A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything.
 
 The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
 project and the language are as they were. A report added with `reg.report(…)` reads
@@ -161,7 +161,7 @@ everything, so its table is computed again for every analysis, as before. A repo
 declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
 (or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
 `Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
-(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing) and `field()` (the field plan) are what the
+(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout) and `open_wires()` (the connections it could not route) are what the
 analysis derived; its table is then kept while those areas, the language and the optional
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
@@ -248,7 +248,7 @@ check, each the object `issue:<key>` of its finding; names `issue.severity`, `is
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
 `comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
 Review pane show. A project keeps views of its own (`forms.view_defs`), which `define_view`
-stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
+stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
 it, each with its `path` and its number of objects, and the objects directly in it (from
@@ -327,14 +327,14 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"], "interval"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"], "interval", "edits", "own"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` optional; `page` alone points at the page, a page the project does not have at nothing. `objects` names further objects of the message and `discriminator` tells messages about the same objects apart: both make its key, by which an accepted message is found again (without `discriminator` the text tells them apart). `fix` offers a quick fix: the command `command` of the plugins with its `args`, offered as `title` in the Messages pane and given by the tool `check`. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – asked only of a plugin with `"report_source": true`: the reports it offers for this project, each run with `report` like a fixed one; a name a fixed report already has, or one that is not snake_case, is left out, and an error lists none |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – asked only of a plugin with `report_steps`: the table of a report definition that names the step, translated headers, `targets` one per row (`null`: none); the answer is the table shown, read like the answer to `report`; `widths` (relative column widths), `sum_rows` (how many of the last rows are totals, not data), `not_summed` (columns whose value there is no sum), `tag_columns` (columns of device tags) and `device_link_columns` (columns whose tags link to their devices) are optional: left out, those of the request stay when the headers are the same |
 | `{"method": "pane", "name", "project"}` | like `report`: the table the pane shows |
-| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"seq", "kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | any answer; an `error` is shown, the change stays |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"seq", "kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | `{"commands": [{"command", "args"}]}` of a plugin that `edits`, otherwise any answer; an `error` is shown, the change stays |
 | `{"method": "events", "event": "changed", "since", "events": [{"revision", "pages", "enclosures", "areas", "everything", "steps", "objects"}]}` | any answer; an `error` comes with the next event, and the events are sent again with the next request |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
@@ -408,6 +408,20 @@ the plugin was sent before. A request that fails is sent again with the next eve
 ends, what it gathered is sent at once. A host before it ignores `interval` and sends `event`
 requests.
 
+An `events` entry with `"edits": true` lets the plugin answer an `event` with changes: `{"commands":
+[{"command": "set_page", "args": {…}}]}`, the steps of `batch`, stored scripts included. They run after
+the change as one undo step with the origin `plugin`, on the project as it is by then; their `steps`
+name the `cause`: the `plugin` and the `seq` of the step it answered (of a
+step of a stored script the `plugin` is its command `script_<name>`, with the `seq` 0 when it was called). Without `edits` an answer has no
+effect. The commands do not run when the event has only undone or redone steps or the changes of another
+user or program (whose own plugin answers them), and not when something was undone in the meantime. The editor
+waits with them until a drag ends. They are held to the rights of the user and the limits of a stored script; one that
+fails takes back the whole answer and is shown. The plugin is not told of steps it made this way unless
+the entry says `"own": true`; after eight answers to one another the plugins are stopped with a
+message. `edits` and `interval` exclude each other. A built-in plugin adds such a handler with
+`reg.on_change_edit(name, Subscription::default(), |prj, event| Ok(vec![…]))`. A host before it ignores
+`edits` and `own`.
+
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it
 does not know it). `required` defaults to `true`. A parameter may also declare
@@ -432,6 +446,8 @@ A command that answers with an error leaves the project unchanged, also in the e
 and the MCP server.
 
 The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. `API_VERSION` stays the same.
+
+Devices and cables are named by their tags in the project a plugin gets: a symbol, wire, connection or cable definition, enclosure, panel item, harness end, cable accessory or side table holds the tag of its device or cable (a connection point `tag:pin`), and the tables `devices`, `strips`, `plugs` and `plc_cards`, the layings of routes and the fluid links are keyed by tag. The ID form in which project files store them since format 2026.12.22 (`{"id": 17}`, `~17`) never reaches a plugin; the hidden ids stay in `device_ids`. The host binds the texts of the project a command answers with to the devices and cables of those tags. `API_VERSION` stays the same.
 
 The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
 
@@ -495,11 +511,11 @@ or removing a revision (also with `start_revision`) needs `release`.
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
 in the engineering form, every page without these five fields, also the pages of `revisions` and of their `project` and
-those parked by `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
+the switched-off ones of `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
 reads none for it. `"graphics": false` in `plugin.json` is the default of every entry of the plugin,
 also of its panes, report steps and report source, which have no `graphics` of their own; without either,
 an entry gets the whole project, as before. A page of the project a command answers with keeps the drawing of the
-page sent with its `id` (parked or not); a page answered under a new `id` is a new page and keeps none, while the page
+page sent with its `id` (switched off or not); a page answered under a new `id` is a new page and keeps none, while the page
 of the old `id` is deleted with its drawing. A revision answered stands for the one sent with its `name`
 (in their order where names repeat), else, when renamed, for the next one sent that no name took; its pages and those of its `project` keep the
 drawings of that one's pages only. The pages of a revision the command adds keep those of the project.
@@ -510,6 +526,11 @@ page it adds; a command that draws on existing pages says `"graphics": true` or 
 page keeps the drawing sent where its drawing is that one, compared by the hash of its graphics file, and a drawing
 answered for a page replaces the one sent. A command that changes one field of a page of a project folder writes one
 page file. `API_VERSION` stays the same.
+
+The lists of a page (`symbols`, `wires`, …) and `pages` hold what is in effect. The items of a switched-off option of
+`model_options` are in `switched_off` of their page, each with its `index` in the full list and the `item`, and
+switched-off pages in `switched_off_pages` of `model_options`. A plugin that does not work on options answers both as it
+got them.
 
 Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
 description of the command): when the change would edit released pages, the host starts the next revision for exactly
@@ -597,6 +618,15 @@ side (`left`, `right`, `above`, `below`, in the symbol's own orientation) that t
 automatic placement tries first for the designation of that connection point; other
 sides follow where it is taken. `set_pin_designation_side` accepts `symbol`, `pin` and
 `side` (one of these or `auto`); the symbol editor exposes the same sides.
+User symbols can declare `inputs`, a list of parameters with `name`, `kind` (`bool`, `number` or
+`text`), `default` and `values` (the values they take; empty: all). A pin with `when` and a
+graphic wrapped as `{"When": {"when": "outlets >= 2", "draw": {…}}}` are there only while this
+condition of the format language holds for the values of the placed symbol, which are part of its
+key: `user:socket?outlets=3&usb=true`. A condition that cannot be decided shows its element.
+`set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) sets values of a placed symbol,
+`define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) the inputs and conditions of a user
+symbol; both refuse to take a connection point away that has a wire. The check `symbol_inputs`
+reports missing and wrong values and conditions that do not work.
 The page property `page.explicit_wire_junctions` makes endpoint-to-interior crossings
 nonconductive unless a junction connects them, and device ports connect only to
 authored wire endpoints. Internal rail attachments and junction ports retain side
@@ -783,13 +813,21 @@ Racks are rows of their station (`racks` of a station in `get_plc_hardware`: num
 
 Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
+A drive, valve terminal or converter on a bus that is no station has bus ports of its own (`bus_ports` in `get_plc_hardware`: device, port, kind, network, address). `set_bus_port` creates or changes one, `remove_bus_port` removes it with its connections. `connect_ports` and `disconnect_port` take a port as `station:port` or `device:port`; a port without bus system joins the one of its connection. `plc_hardware` checks these devices like stations: an address used twice, a device that is not connected, a port of another kind of bus. AutomationML files contain stations only.
+
 Station scheme conversion includes complete-module digital channels and their linked representations. It retains each configured address offset and signal name. Custom address text that is not a supported digital address remains unchanged.
 
 The `explicit_panel_mounts` feature supports `EnclosureKind::Assembly`, an open mounting canvas without implicit shell or plate geometry, and `ItemKind::MountingPlate`, an explicit item with authored position, size and thickness. Explicit plate items also suppress the default plate of a cabinet. Coordinates remain in the enclosure's common frame. `PanelItem.mounted_on` references another item in the same enclosure; `mounting_explicit:true` distinguishes an explicitly free item from legacy inferred rail placement. `rail_mount_override:true` retains the instance datum through native loading and part refresh. `rail_vertical:true` measures the cross-rail datum along x instead of y.
 
 Use `add_enclosure` / `set_enclosure` with `assembly:true`, `place_mounting_plate`, and `set_panel_item` with `mounted_on`, dimensions, `rail_offset`, `clip_on`, `rail_vertical` and `rail_mount_override`. Parent moves and depth changes carry descendants once, including nested supports. Explicitly detached items keep their position. Item lists expose the mounting fields. Portable and pattern copies remap internal mounting references; deleting a support detaches surviving children. Both horizontal and vertical rails support snapping and arrangement. Original project data without these optional fields retains legacy behavior.
 
-The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `get_panel_points` exposes generated or exact physical points through the shared API.
+`list_mounting_points` lists the mounting points of the rails (`line`, `start`, `center`, `end`) and the handles of the devices (`start`, `center`, `end`, at the clip) with their places on the face. `mount_panel_item` puts a `handle` on a `receiver` of a `rail` (the nearest one by default), or on its `line` at an `offset` in mm. The item keeps the pair (`handle`, `receiver`) while its rail moves and loses it when it is moved off the point itself; `holds` tells whether the two points still lie on each other.
+
+`add_constraint` states how points of two items of an enclosure lie to each other: `coincide`, `align`, `distance`, `offset`, `angle`, or `fix` for one item that stays where it is. A `point` is `origin` (the left top corner on the mounting surface) or `start`, `center` or `end` of a rail or a rail clip; an `axis` is a direction in the enclosure. Without a `value` the present one is taken. `list_constraints` gives what is measured now and the `state` (`satisfied`, `broken`). No item follows a constraint: the check `layout_constraints` warns of a broken one unless `driving` is false, and of one whose item was deleted. `edit_constraint` and `delete_constraint` change and remove it.
+
+A panel item of a device comes twice in `list_placements` (roadmap 2.26), as `panel_2d` and as `layout_3d`, both with the same `id`: it is one item, and an edit of it shows in both. The row `layout_3d` also has its `pose` in the enclosure, its `size` along its own axes, `support` with the `id` of the rail, plate or device it is mounted on and its pose against that, and `room` with the `name` of the room the enclosure stands in and its pose there; `support` and `room` are `null` without one. A pose is a place `at` in mm and a `rotation` as a quaternion `[x, y, z, w]`, in the coordinates of the 3D view: x to the right, y up from the bottom of the enclosure, z to the front. The item's own axes start at its left bottom rear corner; a rail has x along it. A client that counts items counts each `id` once.
+
+The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `place_panel_device` refuses a whole device or a terminal that is already placed; footprints with `single_part` or without a tag may repeat. `get_panel_points` exposes generated or exact physical points through the shared API.
 
 The `explicit_panel_geometry` feature retains `PanelItem.single_part`: the footprint represents only its own catalog part even with no terminal designation. Missing catalog dimensions can generate non-exact connection points using the instance footprint, without rewriting the catalog. Multiple physical views resolve by selected article only when unique. `Enclosure.no_implicit_plate` suppresses the default plate, while `mounting_origin: [x,y,z]` gives an explicit mounting-face datum in enclosure coordinates. Open assemblies default to the zero datum and full canvas extent; their routing spaces have no cabinet walls. The add/set enclosure commands expose `implicit_plate`, `mounting_origin` (object with x/y/z; empty resets) `mounting_size` (object with width/height for a plate that is not centred; empty resets) and `door_hinge` (`left` or `right`, the edge the door is hinged at seen from the front), and device placement/edit commands expose `single_part`. Explicit plates contribute their own part to the material list.
 
@@ -1052,7 +1090,11 @@ device whose only function moves to a free tag is renamed and keeps its id. Join
 device that exists is one undo step, and the checks report what does not fit (two main
 functions, auxiliary functions without main function). `rename_device` and
 `rename_symbol_device` rename the device: every function, part, panel item and cable
-end follows it.
+end follows it. `rename_device` with `merge` joins the device that already has the new tag:
+it keeps its id, main part, description and values, the other device fills what is missing. Two
+main functions are left to the checks. Two terminal strips, plugs, PLC cards or heads of PLC
+stations are not merged, nor two devices that both have results in the inspection and test
+report. Without `merge` a tag that exists is refused.
 
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages
@@ -1214,9 +1256,13 @@ Machine translation (roadmap 4.13): the command `fill_translations` of `language
 
 Translators (roadmap 4.13): `reg.translator(name, title, help, |lines, source, target| …)` adds a machine translation of the project texts that answers one translation per line (`None`: none); an external plugin lists it under `translators` of `describe` and answers the request `translate`. The command `machine_translate` of `languages` (`language`, optional `translator`: the first one when empty) sends the lines without a translation into that language to it and fills its answers like `fill_translations`, as one undo step (`filled`, `skipped`, `translator`). The Languages pane of the editor has a *Machine translation* button for each target language when a plugin offers a translator, and runs it beside the window. A translator gets only the lines and the language codes and runs only on such a command or click; a service it calls keeps its address and key in the settings of its plugin, never in the project. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+Placeholders in the dictionary (roadmap F22.1): `%0` to `%99` in a source line each stand for one whole run of the digits 0 to 9, and the translation puts them where it names them: `Motor %0` translates "Motor 1", and "1.3kw" is `%0.%1kw`. The same number twice stands for the same digits; `%05`, `%100` and a percent sign without digits are text. The entry of a line itself wins, then the one with the fewest placeholders, then the one with the fewest different ones. `set_translation`, `fill_translations`, `import_dictionary`, `import_system_dictionary` and `sync_library` refuse a new translation that names a placeholder its line does not have; `machine_translate` counts one as `skipped`. `missing_words` leaves out the lines such an entry translates, `collect_texts` those that are translated into every target language, `take_system_translations` copies the entry itself, and `suggest_translations` offers it for a typed text it fits. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 Suggestions while typing (roadmap 4.13): the command `suggest_translations` of `languages` (`text`, optional `limit`, 10 when not given) lists the lines of the project and system dictionaries that contain the text, case ignored, and have a translation into a target language: those that begin with it first. Each has `text`, `translations` (language code to translation, the project's winning over the system's) and `system` (true for a line only the system dictionary has). The function text, the page description and the free texts of the editor offer them in a popup under the field while it is typed; choosing one sets the text and copies the translations the project dictionary does not have into it, as one undo step. Only the dictionaries are read: nothing leaves the computer while typing. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 Placed property texts: the command `remove_placed_property` (`id`, `key`) of the built-in plugin `properties` removes the text of the key, every copy of it, and answers `removed` and `placed`; a key not placed at the symbol and a key another text of the symbol is docked to are refused. `get_page` lists the `placed_properties` of each symbol: `key`, `dx`, `dy`, `size`, `hidden` and `dock_to`. `place_property` and `remove_placed_property` ignore blanks around `key`. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+Local overrides of placement schemes: a text changed at a symbol that uses a scheme (`place_property`, or moved or formatted in the text mode of the editor) is marked as user defined, and placing the scheme again (`apply_property_scheme` without `ids`, `edit_property_schemes`) keeps it. `apply_property_scheme` with `ids` replaces every text. The command `reset_placed_property` (`id`, `key`) takes the scheme's text of the key again; a key the scheme does not place is removed as by `remove_placed_property`. It answers `scheme`, `placed` and `user_defined`. `get_page` gives every symbol of a scheme its `scheme` and `user_defined`, and every entry of `placed_properties` its `user_defined`. A project with such a text is written in format 2026.12.21. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 Further placements: a symbol that shows a function drawn elsewhere (roadmap 2.19) has `placement_of`, the item id of the symbol of that function, in `get_page`; its `label` and `function_text` are those of the function. `update_symbol` with `label` or `function_text` and the property commands change the function, and are refused where it is drawn on a released page.
 
@@ -1228,7 +1274,7 @@ Plug counterparts (roadmap 2.21): a row of `project.plugs` may have `mate`, the 
 
 ### Ordered standards
 
-Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards hold items is written in file format 9, one without in format 8. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
+Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.22 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
 `adopt_us_conventions` (plugin `standards`) takes up the US conventions in one step: the project property `project.units` becomes `in` (lengths, coordinates and new dimensions in inches), `nfpa` goes in front of the standards and `Tabloid ladder (NFPA)` becomes the default frame of the pages that choose none; it answers with `units`, `default_frame` and `standards`.
 
@@ -1238,12 +1284,16 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 
 The symbols and function definitions of the project keep an item number of their own (roadmap 3.7), by the numbering scheme of their kind (`list_numbering_schemes`): `number` of a symbol and of a function definition in the project file, left out when empty (a project that holds one is written in format 2026.12.21). `set_item_number` (plugin `numbering`; `kind` `symbol` or `function_definition`, `key`, `number`, empty takes it back) gives it in one undo step and refuses a number that does not fit the scheme, that another item of the kind has (for a function definition also a shipped one), or whose connection points segment (the fifth; `n` for any number) differs from the item's connection points; `list_item_numbers` (`kind`, optional) lists the items with their `number` (`null`: none). `list_function_definitions` and `define_function` show `number` (a shipped definition its derived one); a copy under another key (`from`) does not take the number of its base. The check `item_numbers` reports such numbers written into the files by hand. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
+
+The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 ### Library item hashes
 
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
@@ -1283,6 +1333,36 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Stored scripts
+
+A project keeps scripts: sequences of commands that run as one change with one undo step. `define_script` (`definition`) stores one after checking it, `list_scripts` lists them and `delete_script` (`name`) removes one. Each script is a command of its own, `script_<name>`, with the parameters it declares: the command line, the MCP server and `batch` offer it like any other command, and `batch` with `dry_run` shows what it would change. The editor lists them with the commands of the plugins (Plugins tab, command search), under Stored scripts; its assistant and AI agents call them as tools, and allowing a script allows the commands it calls, not its name. A script that changed since it was chosen does not run: a `batch` cannot define a script anew and call it.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- An argument is a literal or an expression of the format language, written as `{"=": "…"}`. Expressions read the parameters, the element of a `for_each` (`item`, or the name in `as`) and the answers kept by `result`; lists count from 1, and an object in a list is named by its position (`pages[1].name`), not by a filter. A field an answer does not have is empty.
+- A parameter with a `default` can be left out of a call.
+- `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands, goes through at most 100,000 elements of its lists and keeps at most 32 MB of answers.
+- A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
+- A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
+- With `on` a script runs by itself after a change of the project: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, the `areas`, `kinds` and `objects` of an `events` entry, `{}` for every change. Its parameters get what changed by their names: `created`, `changed`, `moved`, `deleted`, `objects` (all four), `pages` and `enclosures` the ids, `areas` the names, `everything` whether anything may have changed; any other needs a default. With an `on` that is not empty `pages`, `enclosures` and `areas` hold only what its `areas` name (`pages`, `layout`, …). It runs like the edit of an event handler: as an undo step of its own, not after an undo or the change of another user, not after its own change, and at most eight scripts and plugins after one another.
+- A script comes with the project, maybe from someone else. It runs by itself only where the user allows it: the command line and the MCP server take the names from the environment variable `OPENECRAFT_SCRIPT_TRIGGERS` (separated by commas, `*` for all). The editor asks the first time a script is to run, and remembers on this computer the script as it is: one that was changed is asked for again. Where it is not allowed, a message on the command line says once that it did not run. Called by its name it runs as before.
 
 ### Page types
 

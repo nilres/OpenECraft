@@ -162,7 +162,7 @@ fn a_page_change_leaves_the_files_of_other_pages_alone() {
     s.commit(true);
     assert_eq!(std::fs::read(&untouched).unwrap(), kept);
     assert!(!s.dirty());
-    assert_eq!(s.take_store_foreign(), 0);
+    assert!(s.foreign.is_none());
 }
 
 #[test]
@@ -194,7 +194,7 @@ fn files_of_another_program_are_kept_and_counted_by_a_commit() {
     s.prj.test_edit().pages[s.page].name.push_str(" (edited)");
     s.commit(true);
     assert_eq!(std::fs::read_to_string(&file).unwrap(), "{\"foreign\":true}");
-    assert_eq!(s.take_store_foreign(), 1);
+    assert_eq!(s.foreign.as_ref().map(|f| f.files), Some(1), "read again in the next frame");
 }
 
 #[test]
@@ -3443,11 +3443,13 @@ fn the_first_job_of_a_project_opened_says_so_once() {
 }
 
 /// Ends the session as a kill would: its journal has its lines on the disk, the files wait
-/// for a fold that never comes (no fold on close).
+/// for a fold that never comes (no fold on close), and it no longer hosts the folder: a
+/// program that ends closes its socket and its lock.
 fn kill(mut s: Session) {
     let journal = s.journal.as_mut().unwrap();
     journal.flush().unwrap();
     journal.release_live();
+    s.host = None;
     std::mem::forget(s);
 }
 
@@ -3507,6 +3509,67 @@ fn an_own_step_of_an_earlier_session_is_undone_after_reopening() {
     assert!(!s.can_undo(), "opening the folder is no step");
 }
 
+/// A pull brings the history of another working copy, which renamed the same page: undo stops there after the reopen.
+#[test]
+fn an_own_step_is_not_undone_over_what_a_merge_brought() {
+    use openecraft_core::fsys::{FileSystem, MemoryFs, Native};
+    use openecraft_core::store::journal_history;
+    let (_dir, manifest) = project_folder("merged");
+    let folder = manifest.parent().unwrap();
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let second = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 0, "Mine");
+    rename_page(&mut s, 1, "Also mine");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    drop(s);
+    // The line of the other working copy, written by git and not by a program of this folder.
+    let own = journal_history::read(&Native, folder);
+    let mut line = own[0].lines[0].clone();
+    (line.client, line.session, line.seq) = ("4040".into(), "c3d4".into(), 1);
+    let other = MemoryFs::default();
+    journal_history::keep(&other, folder, &[line]).unwrap();
+    let segment = journal_history::read(&other, folder).remove(0);
+    let path = folder.join(journal_history::DIR).join(segment.id());
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    std::fs::write(&path, other.read(&path).unwrap()).unwrap();
+    // The second page is undone, the first is not; opened once more it is the same.
+    for _ in 0..2 {
+        let mut s = open_folder_timed(&manifest);
+        if s.prj.pages[1].name != second {
+            s.undo();
+            assert!(s.refused.is_empty(), "{:?}", s.refused);
+            assert_eq!(s.prj.pages[1].name, second);
+        }
+        s.undo();
+        assert!(!s.refused.is_empty());
+        assert_eq!(s.prj.pages[0].name, "Mine");
+        s.commit(true);
+    }
+}
+
+/// The steps a clean-up removed cannot be taken back: undo says so once instead of doing nothing.
+#[test]
+fn an_undo_that_reaches_a_cleaned_history_says_why_it_ends() {
+    let (_dir, manifest) = project_folder("cleaned");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Renamed");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    drop(s);
+    let done = openecraft_core::store::journal_history::clean(&openecraft_core::fsys::Native, manifest.parent().unwrap(), "2999-01-01", false).unwrap();
+    assert_eq!(done.segments.len(), 1, "{done:?}");
+    let mut s = open_folder_timed(&manifest);
+    rename_page(&mut s, 0, "Again");
+    s.undo();
+    assert!(s.refused.is_empty() && s.can_undo(), "the step of this session is taken back");
+    s.undo();
+    assert!(s.refused.iter().any(|m| m.contains("2999-01-01")), "{:?}", s.refused);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.can_undo()), ("Renamed", false));
+}
+
 #[test]
 fn a_takeover_undoes_the_last_step_of_the_session_killed() {
     let (_dir, manifest) = project_folder("takeover");
@@ -3533,9 +3596,10 @@ fn a_kill_before_the_fold_of_a_replay_replays_the_same_again() {
     let _clock = test_clock(&mut s);
     rename_page(&mut s, 0, "Once");
     kill(s);
-    let s = open_folder_timed(&manifest);
+    let mut s = open_folder_timed(&manifest);
     let first = s.prj.clone();
     // Ended again before the fold of the replay.
+    s.host = None;
     std::mem::forget(s);
     let s = open_folder_timed(&manifest);
     assert!(s.prj.pages == first.pages && s.prj.pages[0].name == "Once");
@@ -3598,6 +3662,121 @@ fn a_second_session_leaves_the_lines_of_a_running_one_to_it() {
     kill(first);
     let s = open_folder_timed(&manifest);
     assert_eq!(s.prj.pages[0].name, "Running");
+}
+
+#[test]
+fn a_replay_conflict_that_no_longer_fits_keeps_the_list_and_changes_nothing() {
+    let (_dir, manifest) = project_folder("git-stale");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    rename_page(&mut s, 1, "Ours 1");
+    kill(s);
+    let dir = manifest.parent().unwrap();
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    theirs.pages[1].name = "Theirs 1".into();
+    let files = openecraft_core::storage::split(&theirs).unwrap();
+    let name = format!("pages/{}.json", theirs.pages[1].id);
+    std::fs::write(dir.join(&name), &files[&name]).unwrap();
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!(s.replay_conflicts().len(), 1);
+    // The page is renamed again before the user decides: the journal's value no longer fits.
+    rename_page(&mut s, 1, "Later");
+    assert!(s.take_replayed(&[0]).is_err());
+    assert_eq!((s.prj.pages[1].name.as_str(), s.replay_conflicts().len()), ("Later", 1));
+    // Keeping the files' values (none picked) empties the list.
+    s.take_replayed(&[]).unwrap();
+    assert!(s.replay_conflicts().is_empty());
+}
+
+/// Renames page 1 in two steps, ends without a fold, and puts a pull's rename of it into the files.
+fn renamed_twice_and_pulled(tag: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    let (dir, manifest) = project_folder(tag);
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    rename_page(&mut s, 1, "A");
+    rename_page(&mut s, 1, "B");
+    kill(s);
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    theirs.pages[1].name = "T".into();
+    let files = openecraft_core::storage::split(&theirs).unwrap();
+    let name = format!("pages/{}.json", theirs.pages[1].id);
+    std::fs::write(manifest.parent().unwrap().join(&name), &files[&name]).unwrap();
+    (dir, manifest)
+}
+
+#[test]
+fn two_journal_lines_of_one_property_are_one_conflict_that_takes_the_last_value() {
+    let (_dir, manifest) = renamed_twice_and_pulled("git-twice");
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[1].name, "T");
+    assert_eq!(s.replay_conflicts().len(), 1, "{:?}", s.replay_conflicts());
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.prj.pages[1].name, "B");
+}
+
+#[test]
+fn a_session_hosting_under_a_lease_stages_its_folds_and_writes_nothing_after_a_takeover() {
+    use openecraft_core::store::lease::{self, Claim, Held, SessionFile, Times};
+    let (_dir, manifest) = project_folder("leased");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let fs = openecraft_core::fsys::native();
+    let Claim::Host(held) = lease::claim(fs.clone(), &dir, SessionFile::default(), 0, Times::default()).unwrap() else { panic!("hosts") };
+    let clock = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(1_000));
+    let time = clock.clone();
+    let mut s = open_folder(&manifest);
+    s.host_under_lease(Some(Held::with_clock(held, move || time.load(std::sync::atomic::Ordering::Relaxed))));
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Staged".into());
+    assert_eq!(stored_name(&manifest), "Staged");
+    assert!(s.take_save_error().is_none());
+    let fence = lease::fence(&dir, 1);
+    assert!(fence.is_dir() && std::fs::read_dir(&fence).unwrap().next().is_none(), "staged in the fence, which stays");
+    // Past the heartbeat the fold renews the lease first.
+    clock.store(50_000, std::sync::atomic::Ordering::Relaxed);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Renewed".into());
+    assert_eq!(stored_name(&manifest), "Renewed");
+    assert_eq!(lease::current(&*fs, &dir).unwrap().and_then(|(_, f)| f).map(|f| f.heartbeat), Some(50_000));
+    // Another program takes over: this session writes nothing more and says why.
+    let Claim::Host(_) = lease::claim(fs.clone(), &dir, SessionFile::default(), 10 * 60_000, Times::default()).unwrap() else { panic!("takes over") };
+    clock.store(51_000, std::sync::atomic::Ordering::Relaxed);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Too late".into());
+    assert_eq!(stored_name(&manifest), "Renewed");
+    assert_eq!(s.take_save_error(), Some(lease::LeaseError::Lost { by: 2 }.to_string()));
+    assert!(s.lease_lost());
+}
+
+#[test]
+fn the_lease_of_a_folder_goes_with_it_when_another_is_opened() {
+    use openecraft_core::store::lease::{self, Claim, Held, SessionFile, Times};
+    let (_dir, leased) = project_folder("lease-before");
+    let (_other, manifest) = project_folder("lease-after");
+    let dir = leased.parent().unwrap().to_path_buf();
+    let Claim::Host(held) = lease::claim(openecraft_core::fsys::native(), &dir, SessionFile::default(), 0, Times::default()).unwrap() else { panic!("hosts") };
+    let mut s = open_folder(&leased);
+    s.host_under_lease(Some(Held::with_clock(held, || 1_000)));
+    // The same folder read again stays under its lease.
+    let again = ProjectFolder::open(&leased).unwrap().load().unwrap().project;
+    s.replace(again, Some(leased.display().to_string()), None);
+    assert!(s.lease.is_some());
+    let next = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    s.replace(next, Some(manifest.display().to_string()), None);
+    assert!(s.lease.is_none());
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "After".into());
+    assert!(s.take_save_error().is_none());
+    assert_eq!(stored_name(&manifest), "After");
+}
+
+#[test]
+fn a_fold_that_kept_a_file_of_another_program_does_not_count_for_the_lease() {
+    let (_dir, manifest) = project_folder("lease-foreign");
+    let mut s = open_folder(&manifest);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "First".into());
+    let folded = s.lease_folded;
+    assert!(folded > 0);
+    let page = s.page;
+    std::fs::write(manifest.parent().unwrap().join(format!("pages/{}.json", s.prj.pages[page].id)), "{\"foreign\":true}").unwrap();
+    s.edit(openecraft_core::engine::Origin::Editor, "rename_page", |p| p.pages[page].name = "Ours".into());
+    assert_eq!(s.foreign.as_ref().map(|f| f.files), Some(1));
+    assert_eq!(s.lease_folded, folded, "its line is not in the files");
 }
 
 #[test]
@@ -3800,6 +3979,48 @@ fn save_as_takes_over_the_drawings_only_the_history_holds() {
     s.attach_store();
     std::fs::remove_dir_all(dir.join("a")).unwrap();
     assert!(s.history.committed().pages.iter().all(|pg| pg.graphics().shapes().len() == 1), "the history keeps every drawing");
+}
+
+/// A project whose pages a folder holds without having been read from it (Save as from another
+/// folder or from a project file, restored with unsaved changes): the IDs of a drawing another
+/// program changed there are never given again once its page is shown.
+#[test]
+fn a_new_id_after_save_as_is_none_of_a_drawing_changed_in_the_new_folder() {
+    let (dir, manifest, saved_as) = drawn_folder("drawn-ids");
+    let json = saved_as.prj.to_json();
+    let last = saved_as.prj.pages.len() - 1;
+    let save_into = |mut s: Session, folder: &str| {
+        ProjectFolder::create(&dir.join(folder), &s.prj).unwrap();
+        let copy = manifest_in(&dir.join(folder));
+        s.file_name = Some(copy.display().to_string());
+        let next_id = s.prj.next_id;
+        s.attach_store();
+        assert_eq!(s.prj.next_id, next_id, "the project does not change");
+        (s, copy)
+    };
+    let from_folder = save_into(saved_as, "b");
+    let from_file = save_into(Session::new(Project::from_json(&json).unwrap(), None), "c");
+    let base = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let mut restored = Session::new(Project::from_json(&json).unwrap(), Some(manifest.display().to_string()));
+    restored.mark_unsaved();
+    restored.attach_store_to(base);
+    // The drawings not shown go on disk as the first page leaves the list.
+    show(&mut restored, 0..=openecraft_core::model::RecentPages::DESKTOP);
+    for (what, (mut s, manifest)) in [("from a folder", from_folder), ("from a project file", from_file), ("restored", (restored, manifest))] {
+        assert!(s.prj.pages[last].graphics_on_disk().is_some_and(|cell| !cell.is_loaded()), "{what}");
+        let counter = openecraft_core::objectid::counter_of(Project::clone(&s.prj).new_id()) + 1_000;
+        let id = openecraft_core::objectid::make(s.prj.client, counter);
+        let mut theirs = Page::default();
+        theirs.graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+        let file = manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(s.prj.pages[last].id));
+        std::fs::write(file, openecraft_core::storage::graphics_file(theirs.graphics()).unwrap()).unwrap();
+        show(&mut s, [last]);
+        assert_eq!(s.prj.pages[last].graphics().shapes()[0].id, id, "{what}: the page takes the file");
+        for prj in [&*s.prj, s.history.committed()] {
+            let new = prj.clone().new_id();
+            assert!(openecraft_core::objectid::counter_of(new) > counter, "{what}: {new} after {id}");
+        }
+    }
 }
 
 /// Review of PR 9: a project detached from its folder (an upgrade declined) loads no drawing:
@@ -4559,11 +4780,44 @@ fn the_drawings_an_export_loaded_go_again() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
-/// A project folder of the file format 8 whose project comes to need the newest one is not
-/// written before the user agrees; it stays unsaved, and an undo writes it again.
+/// Plan 3.27 PR 12: in a folder of the browser's file system the page shown is drawn without its
+/// drawing while it loads; the session loads it before the next frame, which draws it, and no
+/// other drawing.
 #[test]
-fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
-    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
+fn a_page_shown_in_a_folder_of_the_browser_loads_its_drawing_between_frames() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    use openecraft_core::model::Shape;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let manifest = std::path::PathBuf::from("/projects/drawn/plant.oecproj");
+    let mut prj = demo_project();
+    for i in 0..prj.pages.len() {
+        let id = prj.new_id();
+        prj.pages[i].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
+    }
+    ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    let loaded_pages = |s: &Session| s.prj.pages.iter().filter(|pg| pg.graphics_on_disk().is_some_and(|cell| cell.is_loaded())).count();
+    assert_eq!(loaded_pages(&s), 0);
+    let page = s.page;
+    assert!(s.prj.pages[page].graphics_ready().is_none(), "the frame never waits for the drawing");
+    assert!(s.drawings_wanted(), "the front end draws again");
+    let reads = mirror.reads();
+    s.refresh(&plugins, false);
+    assert!(!s.drawings_wanted());
+    assert_eq!(mirror.reads() - reads, 1, "one graphics file read");
+    assert_eq!(s.prj.pages[page].graphics_ready().map(|g| g.shapes().len()), Some(1), "drawn in the next frame");
+    assert_eq!(loaded_pages(&s), 1);
+}
+
+/// Every project is written in [`openecraft_core::model::FORMAT`] (roadmap 2.2b PR 5c): an edit of a
+/// project folder of that format raises nothing and is written without asking.
+#[test]
+fn a_folder_of_the_format_is_written_without_asking() {
+    use openecraft_core::model::{SymbolInst, FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-session-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let manifest = dir.join("plant").join("plant.oecproj");
@@ -4571,77 +4825,12 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     let on_disk = || layout::format_on_disk(&openecraft_core::fsys::Native, &manifest);
     assert_eq!(on_disk(), Some(FORMAT));
     let mut s = open_folder(&manifest);
-    // A main function keeps the other one auxiliary.
-    let raise = |s: &mut Session| {
-        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
-        s.commit(true);
-    };
-    raise(&mut s);
-    assert!(s.dirty() && s.take_raise());
-    assert_eq!((on_disk(), s.raised_from(), s.fold_due_in()), (Some(FORMAT), Some(FORMAT), None));
-    // After Cancel another edit does not ask again, Save does.
-    s.prj.test_edit().info.name = "Changed".into();
+    s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
     s.commit(true);
-    assert!(s.dirty() && !s.take_raise());
-    s.fold_now();
-    assert!(s.dirty() && s.take_raise());
-    // Without what needs the format the folder is written as before.
-    s.undo();
-    s.undo();
-    s.commit(true);
-    assert!(!s.dirty() && !s.take_raise());
-    assert_eq!(on_disk(), Some(FORMAT));
-    raise(&mut s);
-    assert!(s.dirty() && s.take_raise());
-    s.agree_raise();
+    assert!(!s.take_raise() && s.raised_from().is_none());
     s.fold_now();
     assert!(!s.dirty());
-    assert_eq!((on_disk(), s.raised_from()), (Some(DATED_FORMAT), None));
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// Changes that wait for the newest file format and were discarded are not replayed on the next
-/// open, nor those of an ended run of this client; those of another client are.
-#[test]
-fn discarded_changes_that_wait_for_the_newest_format_do_not_come_back() {
-    use openecraft_core::model::{SymbolInst, FORMAT};
-    let dir = std::env::temp_dir().join(format!("openecraft-session-discard-raise-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    let manifest = dir.join("plant").join("plant.oecproj");
-    ProjectFolderStore::create(&manifest, &Project::default()).unwrap();
-    let killed = || {
-        let mut s = open_folder(&manifest);
-        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
-        s.commit(true);
-        assert!(s.dirty() && s.raise.held);
-        kill(s);
-    };
-    let discarded = || {
-        let mut s = open_folder(&manifest);
-        assert_eq!(s.prj.pages[0].symbols.len(), 2, "replayed");
-        s.prj.test_edit().info.name = "Discarded".into();
-        s.commit(true);
-        assert!(s.dirty() && s.raise.held);
-        s.discard_unfolded();
-    };
-    killed();
-    discarded();
-    assert!(journaled(&manifest).is_empty());
-    let mut s = open_folder(&manifest);
-    s.commit(true);
-    assert!(s.prj.pages[0].symbols.is_empty() && s.prj.info.name != "Discarded" && !s.dirty());
-    assert_eq!(layout::format_on_disk(&openecraft_core::fsys::Native, &manifest), Some(FORMAT));
-    drop(s);
-    // The same lines of another client stay.
-    killed();
-    let journal = manifest.parent().unwrap().join("journal");
-    let segment = std::fs::read_dir(&journal).unwrap().flatten().map(|e| e.file_name().into_string().unwrap()).find(|n| n.ends_with(".jsonl")).unwrap();
-    std::fs::rename(journal.join(&segment), journal.join(format!("9-{}", segment.split_once('-').unwrap().1))).unwrap();
-    discarded();
-    assert_eq!(journaled(&manifest).len(), 1);
-    let s = open_folder(&manifest);
-    assert!(s.prj.pages[0].symbols.len() == 2 && s.prj.info.name != "Discarded");
-    drop(s);
+    assert_eq!(on_disk(), Some(FORMAT));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -4688,7 +4877,7 @@ fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
     let symbol = |labels: &[&str]| UserSymbol {
         key: "user:box".into(),
         name: "Box".into(),
-        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false }).collect(),
+        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     };
     let mut prj = Project::default();
@@ -4929,4 +5118,440 @@ fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_
         openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same("in German"));
         assert!(s.borrow().block_values_computed() > computed, "a change of the language computes the block properties again");
     }
+}
+
+/// Another program (a git pull, a text editor) changes the files of the pages `edit` changes, while
+/// this process has the folder open: read and written beside it, so that it does not know the files.
+fn elsewhere(manifest: &std::path::Path, edit: impl FnOnce(&mut Project)) {
+    let before = peeked(manifest);
+    let mut theirs = before.clone();
+    edit(&mut theirs);
+    let (old, new) = (openecraft_core::storage::split(&before).unwrap(), openecraft_core::storage::split(&theirs).unwrap());
+    for (name, content) in new.iter().filter(|(name, content)| name.starts_with("pages/") && old.get(*name) != Some(content)) {
+        std::fs::write(manifest.parent().unwrap().join(name), content).unwrap();
+    }
+}
+
+/// The project of the files, read as another program reads it: this process does not count them as seen.
+fn peeked(manifest: &std::path::Path) -> Project {
+    ProjectFolder::open(manifest).unwrap().peek().unwrap().project
+}
+
+/// A frame of the editor after `ms`: it commits, then answers the other programs.
+fn frame(s: &mut Session, clock: &std::sync::atomic::AtomicU64, ms: u64) {
+    advance(clock, ms);
+    s.commit(true);
+    s.serve_clients(true);
+}
+
+#[test]
+fn a_change_to_a_file_another_program_changed_is_made_again_on_it() {
+    let (_dir, manifest) = project_folder("redo-other");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[0].description = "Theirs".into());
+    frame(&mut s, &clock, 2_000);
+    // The next fold meets no file of another program.
+    rename_page(&mut s, 1, "Ours too");
+    frame(&mut s, &clock, 2_000);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[0].description.as_str(), files.pages[1].name.as_str()), ("Ours", "Theirs", "Ours too"));
+    assert!(journaled(&manifest).is_empty() && !s.dirty() && s.fold_due_in().is_none());
+    assert!(s.replay_conflicts().is_empty());
+    assert_eq!(s.prj.pages[0].description, "Theirs", "the window shows the other program's change");
+    // The steps made before stay undoable, without the other program's change.
+    s.undo();
+    s.undo();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[0].description.as_str()), (before.as_str(), "Theirs"));
+}
+
+#[test]
+fn a_value_another_program_changed_too_is_a_conflict_the_user_decides() {
+    let (_dir, manifest) = project_folder("redo-same");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    rename_page(&mut s, 1, "Ours too");
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs".into());
+    let list = s.replay_list();
+    frame(&mut s, &clock, 2_000);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[1].name.as_str()), ("Theirs", "Ours too"));
+    assert_eq!(peeked(&manifest).pages[0].name, "Theirs", "the files keep their value until the user decides");
+    assert_eq!((s.replay_conflicts().len(), s.replay_conflicts()[0].property.as_str()), (1, "PageName"));
+    assert_ne!(s.replay_list(), list, "the dialog opens for it");
+    assert_eq!(s.take_notes().len(), 2);
+    s.take_replayed(&[0]).unwrap();
+    frame(&mut s, &clock, 2_000);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[1].name.as_str()), ("Ours", "Ours too"));
+    drop(s);
+    let s = open_folder_timed(&manifest);
+    assert!(s.replay_conflicts().is_empty() && journaled(&manifest).is_empty());
+}
+
+#[test]
+fn a_waiting_conflict_can_be_taken_after_its_value_changed_elsewhere_again() {
+    let (_dir, manifest) = project_folder("redo-again");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs".into());
+    frame(&mut s, &clock, 2_000);
+    assert_eq!(s.replay_conflicts().len(), 1);
+    // The user edits something else of the page; the files get a third name.
+    s.edit(openecraft_core::engine::Origin::Editor, "describe", |p| p.pages[0].description = "Mine".into());
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs again".into());
+    frame(&mut s, &clock, 2_000);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[0].description.as_str(), s.replay_conflicts().len()), ("Theirs again", "Mine", 1));
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[0].description.as_str()), ("Ours", "Mine"));
+}
+
+#[test]
+fn a_conflict_not_decided_when_the_project_closes_is_asked_at_the_next_opening() {
+    let (_dir, manifest) = project_folder("redo-close");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    let before = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 0, "Ours");
+    rename_page(&mut s, 1, "First");
+    rename_page(&mut s, 1, "Second");
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs".into());
+    // Closed before the fold: the files are read and the conflict is found on closing.
+    drop(s);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[1].name.as_str()), ("Theirs", "Second"));
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!((s.replay_conflicts().len(), s.prj.pages[0].name.as_str()), (1, "Theirs"));
+    // The line of the conflict is no step to undo.
+    s.undo();
+    s.undo();
+    assert_eq!(s.prj.pages[1].name, before, "{:?}", s.refused);
+    s.take_replayed(&[0]).unwrap();
+    drop(s);
+    assert_eq!(peeked(&manifest).pages[0].name, "Ours");
+    assert!(open_folder_timed(&manifest).replay_conflicts().is_empty());
+}
+
+#[test]
+fn a_conflict_not_decided_waits_over_a_branch_and_an_end_on_it() {
+    let (_dir, manifest) = project_folder("redo-branch");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs".into());
+    frame(&mut s, &clock, 2_000);
+    let list = s.replay_list();
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    assert!(s.replay_conflicts().is_empty() && s.take_replayed(&[0]).is_err());
+    s.leave_branch().unwrap();
+    assert_eq!((s.replay_conflicts().len(), s.replay_list()), (1, list), "asked once, the dialog does not open again");
+    s.enter_branch("b").unwrap();
+    // The program ends on the branch.
+    drop(s);
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!((s.replay_conflicts().len(), s.prj.pages[0].name.as_str()), (1, "Theirs"));
+    s.take_replayed(&[0]).unwrap();
+    drop(s);
+    assert_eq!(peeked(&manifest).pages[0].name, "Ours");
+}
+
+#[test]
+fn files_that_cannot_be_read_keep_the_changes_in_the_journal_until_they_can() {
+    let (_dir, manifest) = project_folder("redo-unreadable");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let undone = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 0, "Ours");
+    rename_page(&mut s, 1, "Taken back");
+    let page = manifest.parent().unwrap().join(format!("pages/{}.json", s.prj.pages[0].id));
+    elsewhere(&manifest, |p| p.pages[0].description = "Theirs".into());
+    let whole = std::fs::read(&page).unwrap();
+    std::fs::write(&page, b"<<<<<<< half merged").unwrap();
+    frame(&mut s, &clock, 2_000);
+    assert!(s.take_save_error().is_some() && s.dirty() && s.folder_failed());
+    assert_eq!((std::fs::read(&page).unwrap().as_slice(), s.prj.pages[0].name.as_str()), (b"<<<<<<< half merged".as_slice(), "Ours"));
+    assert_eq!(journaled(&manifest), ["rename_page", "rename_page"], "no line goes");
+    // Edits go on, one taken back that a file has already.
+    s.undo();
+    rename_page(&mut s, 2, "Later");
+    frame(&mut s, &clock, 60_000);
+    assert_eq!(journaled(&manifest).len(), 4);
+    frame(&mut s, &clock, 60_000);
+    std::fs::write(&page, whole).unwrap();
+    frame(&mut s, &clock, 60_000);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[0].description.as_str()), ("Ours", "Theirs"));
+    assert_eq!((files.pages[1].name.as_str(), files.pages[2].name.as_str()), (undone.as_str(), "Later"));
+    assert!(!s.dirty() && !s.folder_failed() && s.replay_conflicts().is_empty() && journaled(&manifest).is_empty());
+}
+
+#[test]
+fn a_kill_between_the_line_and_the_fold_over_changed_files_loses_nothing() {
+    for read in [false, true] {
+        let (_dir, manifest) = project_folder(&format!("redo-kill-{read}"));
+        let mut s = open_folder_timed(&manifest);
+        let clock = test_clock(&mut s);
+        rename_page(&mut s, 0, "Ours");
+        // Twice: the fold below writes the last value without the number of its line.
+        rename_page(&mut s, 1, "First");
+        rename_page(&mut s, 1, "Ours too");
+        elsewhere(&manifest, |p| p.pages[0].description = "Theirs".into());
+        if read {
+            // Killed after the fold that kept the file, before its change is made again.
+            advance(&clock, 2_000);
+            s.commit(true);
+            assert_eq!(peeked(&manifest).pages[1].name, "Ours too");
+        }
+        kill(s);
+        assert_ne!(peeked(&manifest).pages[0].name, "Ours");
+        let s = open_folder_timed(&manifest);
+        assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[0].description.as_str(), s.prj.pages[1].name.as_str()), ("Ours", "Theirs", "Ours too"));
+        assert!(s.replay_conflicts().is_empty());
+        drop(s);
+        let files = peeked(&manifest);
+        assert_eq!((files.pages[0].name.as_str(), files.pages[0].description.as_str()), ("Ours", "Theirs"));
+    }
+}
+
+#[test]
+fn an_object_made_here_and_an_open_edit_stay_when_the_files_are_read_again() {
+    let (_dir, manifest) = project_folder("redo-open");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let client = s.prj.client;
+    let made = s.edit(openecraft_core::engine::Origin::Editor, "add_page", |p| {
+        let id = p.new_id();
+        let mut page = Page::default();
+        (page.id, page.name) = (id, "Made here".into());
+        p.pages.push(page);
+        id
+    });
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[0].description = "Theirs".into());
+    advance(&clock, 2_000);
+    s.commit(true);
+    // An edit begins before the files are read: they wait for its end.
+    s.prj.test_edit().pages[1].name = "Typing".into();
+    assert!(!s.serve_clients(true));
+    s.fold_committed();
+    assert_eq!((s.prj.pages[1].name.as_str(), s.prj.pages[0].description.as_str() == "Theirs"), ("Typing", false));
+    frame(&mut s, &clock, 0);
+    assert!(s.replay_conflicts().is_empty(), "{:?}", s.replay_conflicts());
+    assert_eq!((s.prj.client, s.prj.pages.last().unwrap().id), (client, made));
+    assert!(s.prj.test_edit().new_id() > made);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[0].description.as_str(), files.pages[1].name.as_str(), files.pages.last().unwrap().id), ("Ours", "Theirs", "Typing", made));
+}
+
+#[test]
+fn an_undo_before_the_files_are_read_again_has_its_line() {
+    let (_dir, manifest) = project_folder("redo-undo");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let before = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 1, "First");
+    rename_page(&mut s, 1, "Second");
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[2].description = "Theirs".into());
+    rename_page(&mut s, 2, "Taken back");
+    advance(&clock, 2_000);
+    s.commit(true);
+    // The window undoes and answers the other programs before it commits.
+    s.undo();
+    s.serve_clients(true);
+    drop(s);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[1].name.as_str(), files.pages[2].description.as_str()), ("Ours", "Second", "Theirs"));
+    assert_ne!(files.pages[2].name, "Taken back");
+    let mut s = open_folder_timed(&manifest);
+    s.undo();
+    s.undo();
+    s.undo();
+    assert_eq!(s.prj.pages[1].name, before, "{:?}", s.refused);
+}
+
+/// A page removed by another program: its file alone, or as a checkout of git leaves it, also from the page list.
+#[test]
+fn a_change_to_a_page_another_program_removed_brings_its_file_back() {
+    for listed in [true, false] {
+        let (_dir, manifest) = project_folder(&format!("redo-removed-{listed}"));
+        let dir = manifest.parent().unwrap();
+        let mut s = open_folder_timed(&manifest);
+        let clock = test_clock(&mut s);
+        let id = s.prj.pages[1].id;
+        if !listed {
+            let mut theirs = peeked(&manifest);
+            theirs.pages.remove(1);
+            let of = |bytes: &[u8]| serde_json::from_slice::<serde_json::Value>(bytes).unwrap();
+            let mut index = of(&std::fs::read(dir.join("project.json")).unwrap());
+            index["pages"] = of(&openecraft_core::storage::split(&theirs).unwrap()[openecraft_core::storage::INDEX])["pages"].clone();
+            std::fs::write(dir.join("project.json"), serde_json::to_string_pretty(&index).unwrap() + "\n").unwrap();
+        }
+        for file in [format!("pages/{id}.json"), format!("pages/{id}.graphics.json")] {
+            _ = std::fs::remove_file(dir.join(file));
+        }
+        rename_page(&mut s, 1, "Ours");
+        frame(&mut s, &clock, 2_000);
+        assert!(s.prj.pages.iter().any(|pg| pg.id == id && pg.name == "Ours"));
+        drop(s);
+        let files = peeked(&manifest);
+        assert!(files.pages.iter().any(|pg| pg.id == id && pg.name == "Ours"), "listed: {listed}, {:?}", files.pages.iter().map(|p| &p.name).collect::<Vec<_>>());
+    }
+}
+
+type Asked = std::sync::Arc<std::sync::Mutex<Vec<openecraft_api::ProjectEvent>>>;
+
+/// Describes the first page after every change, each time in other words; told of its own steps when `own`.
+struct Describer(Asked, bool);
+
+impl openecraft_api::Plugin for Describer {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "describer".into(), name: openecraft_api::Text::Borrowed("Describer"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let asked = self.0.clone();
+        reg.on_change_edit("describe", openecraft_api::Subscription { own: self.1, ..Default::default() }, move |prj, event| {
+            asked.lock().unwrap().push(event.clone());
+            let text = format!("After {} of {}", event.revision, prj.info.name);
+            Ok(vec![serde_json::json!({ "command": "set_page", "args": { "page": prj.pages[0].name, "description": text } })])
+        });
+        Ok(())
+    }
+}
+
+fn describer(own: bool) -> (Plugins, Asked) {
+    let asked = Asked::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Describer(asked.clone(), own), openecraft_api::Origin::BuiltIn).unwrap();
+    (plugins, asked)
+}
+
+#[test]
+fn an_edit_of_an_event_handler_is_a_step_of_its_own_with_its_cause() {
+    let (plugins, asked) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    let before = s.prj.pages[0].description.clone();
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    assert!(s.prj.pages[0].description.ends_with("of First"), "{}", s.prj.pages[0].description);
+    let entries = s.history.log().entries();
+    let (edit, answer) = (&entries[entries.len() - 2], &entries[entries.len() - 1]);
+    assert_eq!((answer.txn.origin, answer.txn.command.as_str()), (openecraft_core::engine::Origin::Plugin, "set_page"));
+    assert_eq!(answer.txn.cause, Some(openecraft_core::engine::Cause { plugin: "describer".into(), seq: edit.seq, depth: 1 }));
+    assert_eq!(edit.txn.cause, None);
+    s.refresh(&plugins, false);
+    assert_eq!(asked.lock().unwrap().len(), 1, "once per edit, and not of its own step");
+    // Its step undoes alone, and neither an undo nor a redo is answered: the redo steps stay.
+    s.undo();
+    s.refresh(&plugins, false);
+    assert_eq!((s.prj.pages[0].description.as_str(), s.prj.info.name.as_str()), (before.as_str(), "First"));
+    s.undo();
+    s.refresh(&plugins, false);
+    assert_ne!(s.prj.info.name, "First");
+    s.redo();
+    s.refresh(&plugins, false);
+    s.redo();
+    s.refresh(&plugins, false);
+    assert!(s.prj.info.name == "First" && s.prj.pages[0].description.ends_with("of First"));
+    assert!(s.take_notes().is_empty());
+}
+
+#[test]
+fn handlers_that_answer_their_own_edits_stop_after_eight() {
+    let (plugins, asked) = describer(true);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    let depths: Vec<u32> = s.history.log().entries().iter().filter_map(|e| e.txn.cause.as_ref()).map(|c| c.depth).collect();
+    assert_eq!(depths, (1..=openecraft_api::MAX_CHAIN).collect::<Vec<_>>());
+    assert_eq!(asked.lock().unwrap().len(), depths.len() + 1);
+    let notes = s.take_notes();
+    assert!(notes.len() == 1 && notes[0].contains("describer") && notes[0].contains('8'), "{notes:?}");
+    // The next edit starts anew.
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    assert!(s.prj.pages[0].description.ends_with("of Second"));
+}
+
+#[test]
+fn an_edit_of_an_event_handler_waits_for_the_user_and_is_dropped_after_an_undo() {
+    let (plugins, _) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    s.refresh(&plugins, true);
+    assert!(!s.prj.pages[0].description.ends_with("of First"), "a gesture is not interrupted");
+    // Another edit meanwhile: the answer runs on the project as it is now.
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    assert!(s.prj.info.name == "Second" && s.prj.pages[0].description.ends_with("of First"));
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert!(s.prj.pages[0].description.ends_with("of Second"));
+    // The edit answered is undone before the answer is there.
+    rename(&mut s, "Third");
+    s.refresh(&plugins, false);
+    s.undo();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert!(s.prj.info.name == "Second" && s.prj.pages[0].description.ends_with("of Second"), "{}", s.prj.pages[0].description);
+    // Another project opened meanwhile gets no edit.
+    rename(&mut s, "Fourth");
+    s.refresh(&plugins, false);
+    s.replace(demo_project(), None, None);
+    let steps = s.history.undo_steps();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(s.history.undo_steps(), steps);
+}
+
+/// An undo of a later edit leaves steps to redo, which an answer would drop.
+#[test]
+fn an_edit_of_an_event_handler_keeps_the_steps_to_redo() {
+    let (plugins, _) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    rename(&mut s, "Second");
+    s.undo();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(s.prj.info.name, "First");
+    s.redo();
+    assert_eq!(s.prj.info.name, "Second");
+}
+
+/// Every user of a shared project may have the plugin: only the one who edits lets it answer.
+#[test]
+fn an_edit_of_another_user_is_told_but_not_answered() {
+    let (plugins, asked) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    let before = s.prj.pages[0].description.clone();
+    s.rebase(|p| {
+        let mut p = p.clone();
+        p.info.name = "Theirs".into();
+        p
+    });
+    s.refresh(&plugins, false);
+    assert_eq!(asked.lock().unwrap().len(), 1);
+    assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].description.as_str()), ("Theirs", before.as_str()));
 }

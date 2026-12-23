@@ -13,7 +13,9 @@ use crate::session::Session;
 use openecraft_api::builtin::history::{self, QUERY};
 use openecraft_api::builtin::library::{FILES, HISTORY, SYNC};
 use openecraft_api::params::{optional, param, Kind};
+use openecraft_core::engine::journal::utc_time;
 use openecraft_core::parts::FnKind;
+use openecraft_core::store::journal_history;
 use openecraft_core::symbols::Category;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -23,6 +25,16 @@ pub static TOOLS: &[Tool] = &[
     Tool { name: SYNC.name, help: SYNC.help, params: SYNC.params, needs_project: true, run: sync_library },
     Tool { name: FILES.name, help: FILES.help, params: FILES.params, needs_project: true, run: apply_library_files },
     Tool { name: QUERY.name, help: QUERY.help, params: QUERY.params, needs_project: true, run: project_history },
+    Tool {
+        name: "clean_history",
+        help: tr_const!("Removes the operations of the days before a day from the history of the project folder, which keeps the hashes of what went, so that check accepts it; they can then no longer be queried or undone. Lists what would go unless dry_run is false. The revisions of the library items stay"),
+        params: &[
+            param("before", Kind::Str, tr_const!("The first day that stays (UTC, e.g. 2026-12-03)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list what would go (default true); false removes it")),
+        ],
+        needs_project: true,
+        run: clean_history,
+    },
     Tool {
         name: "export_symbol_file",
         help: tr_const!("Saves a symbol of the project as a shipped symbol file: the file a project folder writes for it, in the folder of its standard below the library folder of the shipped symbols (crates/openecraft-model/library of a checkout)"),
@@ -43,9 +55,25 @@ pub static TOOLS: &[Tool] = &[
 fn project_history(s: &mut Session, a: &Args) -> Result<Value, String> {
     s.project()?;
     let dir = s.folder().ok_or_else(|| tr("The project is not in a project folder and keeps no history of its operations."))?;
+    // The lines of a journal reach the history with a fold.
+    s.files_current(&dir)?;
     let mut answer = history::query(&openecraft_core::fsys::Native, &dir, a)?;
     answer["unsaved"] = json!(s.unsaved());
     Ok(answer)
+}
+
+fn clean_history(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.project()?;
+    let dir = s.folder().ok_or_else(|| tr("The project is not in a project folder and keeps no history of its operations."))?;
+    let before = a.req("before").trim();
+    if !journal_history::is_day(before) || before > &utc_time(openecraft_core::uuid::now_ms())[..10] {
+        return Err(tr_fmt!("{} is no day up to today (UTC, e.g. 2026-12-03)", before));
+    }
+    // The lines of a journal reach the history with a fold.
+    s.files_current(&dir)?;
+    let dry_run = a.value("dry_run").and_then(Value::as_bool).unwrap_or(true);
+    let done = journal_history::clean(&openecraft_core::fsys::Native, &dir, before, dry_run).map_err(|e| e.to_string())?;
+    Ok(json!({ "before": before, "dry_run": dry_run, "segments": done.segments, "lines": done.lines, "bytes": done.bytes, "waiting": done.waiting }))
 }
 
 fn export_symbol_file(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -80,6 +108,9 @@ fn apply_library_files(s: &mut Session, _: &Args) -> Result<Value, String> {
     use openecraft_core::store::library_watch;
     s.project()?;
     let manifest = s.path.clone().filter(|p| openecraft_core::store::layout::is_manifest(p) && p.is_file()).ok_or_else(|| tr("The project is not in a project folder and has no library files."))?;
+    if s.follows_host() {
+        return Err(tr("Another program has the project folder open: it reads the changed library files itself").to_string());
+    }
     let fs = openecraft_core::fsys::native();
     let changes = library_watch::Watch::default().scan_all(&fs, &manifest);
     let before = s.project()?.clone();
@@ -97,6 +128,9 @@ fn apply_library_files(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn library_history(s: &mut Session, a: &Args) -> Result<Value, String> {
+    if let Some(dir) = s.folder() {
+        s.files_current(&dir)?;
+    }
     openecraft_api::builtin::library::history(s.project()?, s.library_history().as_ref(), a)
 }
 

@@ -76,7 +76,7 @@ fn copies_of_a_symbol_get_names_of_their_own() {
 
 #[test]
 fn a_window_takes_what_it_encloses_and_a_crossing_one_what_it_touches() {
-    let line = |a: (f32, f32), b: (f32, f32)| Prim::Line { a: p(a.0, a.1), b: p(b.0, b.1), dashed: false };
+    let line = |a: (f32, f32), b: (f32, f32)| Prim::Line { a: p(a.0, a.1), b: p(b.0, b.1), dashed: false, color: None, width: 0.0 };
     let u = UserSymbol {
         prims: vec![line((0.0, 0.0), (2.0, 0.0)), line((4.0, 0.0), (9.0, 0.0))],
         pins: vec![UserPin { pos: p(1.0, 1.0), ..Default::default() }, UserPin { pos: p(20.0, 20.0), ..Default::default() }],
@@ -92,7 +92,7 @@ fn a_window_takes_what_it_encloses_and_a_crossing_one_what_it_touches() {
 
 #[test]
 fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
-    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false };
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0 };
     let at = |u: &UserSymbol, i: usize| hit_bounds(u, Hit::Prim(i)).expect("square");
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
 
@@ -110,7 +110,7 @@ fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
 
 #[test]
 fn centre_puts_the_others_on_the_middle_of_the_first_element_which_stays() {
-    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false };
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0 };
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
     let mut u = UserSymbol { prims: vec![square(0.0, 0.0), square(5.0, 9.0), square(20.0, 3.0)], ..Default::default() };
     align(&mut u, &group, Align::HCentre);
@@ -120,4 +120,65 @@ fn centre_puts_the_others_on_the_middle_of_the_first_element_which_stays() {
     align(&mut u, &group, Align::VCentre);
     assert_eq!(hit_bounds(&u, Hit::Prim(1)).map(|b| b.min.y), Some(0.0), "middle y of the first square is 1");
     assert_eq!(hit_bounds(&u, Hit::Prim(0)).map(|b| b.min.x), Some(0.0), "the reference does not move");
+}
+
+#[test]
+fn a_text_is_taken_by_a_window_and_by_select_all() {
+    let text = crate::symbols::Prim::Text { pos: crate::geom::p(5.0, 0.0), text: "Motor".into(), size: 2.0, anchor: crate::symbols::Anchor::Left, angle: None, color: None };
+    let u = UserSymbol { prims: vec![text], ..Default::default() };
+    let window = crate::geom::R::from_points(crate::geom::p(0.0, -5.0), crate::geom::p(20.0, 5.0));
+    assert_eq!(within(&u, window, false), vec![Hit::Prim(0)]);
+    assert_eq!(all(&u), vec![Hit::Prim(0)]);
+    assert!(hit_bounds(&u, Hit::Prim(0)).is_some());
+}
+
+#[test]
+fn a_property_block_is_taken_by_a_window() {
+    use crate::symbols::{Anchor, BlockAlign, BlockRow, PropertyBlock};
+    let block = PropertyBlock { rows: vec![BlockRow::Text("Motor".into())], pos: crate::geom::p(5.0, 0.0), step: crate::geom::p(0.0, -2.0), size: 2.0, anchor: Anchor::Left, angle: 0.0, align: BlockAlign::Start, color: None };
+    let u = UserSymbol { prims: vec![crate::symbols::Prim::PropertyBlock(block)], ..Default::default() };
+    let window = crate::geom::R::from_points(crate::geom::p(0.0, -5.0), crate::geom::p(20.0, 5.0));
+    assert_eq!(within(&u, window, false), vec![Hit::Prim(0)]);
+    assert_eq!(all(&u), vec![Hit::Prim(0)]);
+}
+
+#[test]
+fn a_turned_text_and_one_with_a_condition_are_taken_where_they_are() {
+    use crate::symbols::{Anchor, Prim};
+    let up = Prim::Text { pos: crate::geom::p(0.0, 0.0), text: "Motor".into(), size: 2.0, anchor: Anchor::Left, angle: Some(90.0), color: None };
+    let u = UserSymbol { prims: vec![Prim::When { when: "usb".into(), draw: Box::new(up) }], ..Default::default() };
+    let b = hit_bounds(&u, Hit::Prim(0)).expect("a box");
+    assert!(b.height() > b.width() && b.max.y < 0.1, "it runs upwards: {b:?}");
+}
+
+/// Projects keep the revision of an imported symbol: one of lines and polygons without a colour and
+/// width of their own has to stay what it was before these existed.
+#[test]
+fn a_colour_and_width_change_the_hash_only_where_they_are_set() {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let hash = |prim: &Prim| {
+        let mut h = DefaultHasher::new();
+        hash_prim(prim, &mut h);
+        h.finish()
+    };
+    let line = |color, width| Prim::Line { a: p(1.0, 2.0), b: p(3.0, 4.0), dashed: true, color, width };
+    let poly = |color, width| Prim::Poly { pts: vec![p(1.0, 2.0), p(3.0, 4.0)], closed: true, fill: false, color, width };
+    let mut before = DefaultHasher::new();
+    std::mem::discriminant(&line(None, 0.0)).hash(&mut before);
+    for v in [1.0f32, 2.0, 3.0, 4.0] {
+        v.to_bits().hash(&mut before);
+    }
+    true.hash(&mut before);
+    assert_eq!(hash(&line(None, 0.0)), before.finish());
+    let mut before = DefaultHasher::new();
+    std::mem::discriminant(&poly(None, 0.0)).hash(&mut before);
+    for v in [1.0f32, 2.0, 3.0, 4.0] {
+        v.to_bits().hash(&mut before);
+    }
+    (true, false).hash(&mut before);
+    assert_eq!(hash(&poly(None, 0.0)), before.finish());
+    let red = Some([255, 0, 0]);
+    for (plain, coloured, wide) in [(line(None, 0.0), line(red, 0.0), line(None, 0.5)), (poly(None, 0.0), poly(red, 0.0), poly(None, 0.5))] {
+        assert!(hash(&plain) != hash(&coloured) && hash(&plain) != hash(&wide) && hash(&coloured) != hash(&wide));
+    }
 }

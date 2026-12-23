@@ -159,6 +159,7 @@ fn every_page_field_has_a_side() {
         structure_boxes: "engineering",
         regions: "engineering",
         moved_lines: "engineering",
+        switched_off: "engineering",
         extra: "engineering",
         disk: "state",
     );
@@ -185,6 +186,8 @@ struct Counted {
     damaged: bool,
     /// The files were written with other drawings since.
     stale: bool,
+    /// Loads wait for the front end (the browser).
+    deferred: bool,
     /// It knows the hash of a drawing: "h" for that of `drawn()`.
     hashes: bool,
 }
@@ -200,6 +203,10 @@ impl GraphicsSource for Counted {
 
     fn holds(&self, _page: u64, _hash: &str) -> bool {
         !self.stale
+    }
+
+    fn deferred(&self) -> bool {
+        self.deferred
     }
 
     fn file_hash(&self, g: PageGraphics<'_>) -> Option<String> {
@@ -550,10 +557,11 @@ fn an_answered_project_keeps_the_drawings_of_pages_moved_into_parked_pages_and_r
     let sent = crate::model::Project { pages: vec![Page { id: 4, name: "4".into(), ..on_disk(&source) }], ..Default::default() };
     let bare = Page { id: 4, name: "4".into(), ..Page::default() };
     let mut answer = crate::model::Project::default();
-    answer.model_options.options.push(ModelOption { active: false, parked: vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(bare.clone())), order: Vec::new() }], ..Default::default() });
+    answer.model_options.options.push(ModelOption { active: false, ..Default::default() });
+    answer.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(bare.clone())), order: Vec::new() }]);
     answer.revisions.push(Revision { name: "A".into(), pages: Snapshot(Arc::new(vec![bare.clone()])), ..Default::default() });
     answer.keep_drawings_of(&sent, true).unwrap();
-    let Item::Page(parked) = &answer.model_options.options[0].parked[0].item else { panic!() };
+    let Item::Page(parked) = &answer.model_options.switched_off_pages[0].item else { panic!() };
     assert!(parked.same_drawing_on_disk(&sent.pages[0]));
     assert!(answer.revisions[0].pages.0[0].same_drawing_on_disk(&sent.pages[0]));
     assert_eq!(source.loads(), 0);
@@ -762,4 +770,34 @@ fn a_journal_line_with_a_page_whose_drawing_cannot_be_read_is_refused() {
     assert!(matches!(&op, TypedOp::Delete { object: Object::Page(_), .. }));
     let txn = Txn::new(ClientId(1), Origin::Cli, "delete_page", 0, vec![Op::Typed(op)]);
     assert!(Line::at(1, 1, "s", &txn, 0).encode().is_err_and(|e| e.contains("damaged")));
+}
+
+/// Plan 3.27 PR 12: in the browser a page shown is drawn without its drawing while it loads;
+/// the front end loads it between frames, once for every request and clone.
+#[test]
+fn a_deferred_source_loads_between_frames_what_drawing_asked_for() {
+    let source = Arc::new(Counted { deferred: true, ..Default::default() });
+    let pg = on_disk(&source);
+    let copy = pg.clone();
+    assert!(!loads_requested());
+    assert_eq!(pg.graphics_ready(), None, "the frame never waits for the load");
+    assert_eq!(copy.graphics_ready(), None);
+    assert_eq!(source.loads(), 0);
+    assert!(loads_requested(), "the front end draws again");
+    assert_eq!(load_requested(), 1, "one load for both clones");
+    assert!(!loads_requested());
+    assert_eq!(pg.graphics_ready(), Some(drawn().graphics()));
+    assert_eq!(copy.graphics_if_loaded(), Some(drawn().graphics()));
+    assert_eq!(source.loads(), 1);
+    // A page dropped before the load is not loaded.
+    let gone = on_disk(&source);
+    assert_eq!(gone.graphics_ready(), None);
+    drop(gone);
+    assert_eq!(load_requested(), 0);
+    assert_eq!(source.loads(), 1);
+    // A source that loads at once (the desktop) loads in `graphics_ready`.
+    let at_once = Arc::new(Counted::default());
+    assert_eq!(on_disk(&at_once).graphics_ready(), Some(drawn().graphics()));
+    assert_eq!(at_once.loads(), 1);
+    assert!(!loads_requested());
 }

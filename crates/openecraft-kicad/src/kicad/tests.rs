@@ -479,7 +479,7 @@ fn dashed_and_coloured_lines_keep_their_style() {
     assert!((r.scale - 4.0 / 1.27).abs() < 1e-4);
     let prims = &r.symbols[0].prims;
     assert!(prims.iter().any(|x| matches!(x, Prim::Poly { pts, closed: true, .. } if pts.len() == 4)));
-    assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, b, dashed: true } if a.y == 0.0 && b.y == 0.0)), "{prims:?}");
+    assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, b, dashed: true, .. } if a.y == 0.0 && b.y == 0.0)), "{prims:?}");
     assert!(prims.iter().any(|x| matches!(x, Prim::Path { pts, color: Some([255, 0, 0]), dashed: false, .. } if pts.len() == 2 && pts[0].x == 0.0)), "{prims:?}");
     // KiCad's default colour has no opacity: the line takes the colour of the symbol.
     assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, dashed: false, .. } if a.x < 0.0 && a.y > 0.0)), "{prims:?}");
@@ -512,4 +512,14 @@ fn line_styles_the_symbols_do_not_have_are_problems() {
     assert!(prims.iter().any(|x| matches!(x, Prim::Line { dashed: true, .. })), "{prims:?}");
     assert!(prims.iter().any(|x| matches!(x, Prim::Path { closed: true, fill: true, dashed: true, color: Some([0, 0, 255]), pts, .. } if pts.len() == 32)), "{prims:?}");
     assert!(prims.iter().any(|x| matches!(x, Prim::Text { color: Some([0, 128, 0]), .. })), "{prims:?}");
+}
+
+#[test]
+fn every_combination_of_a_symbol_with_inputs_is_a_symbol_of_the_library() {
+    let mut prj = Project::default();
+    for (id, sym) in [(1, "inst_socket_outlet?outlets=2"), (2, "inst_socket_outlet?outlets=3"), (3, "inst_socket_outlet?outlets=3")] {
+        prj.pages[0].symbols.push(crate::model::SymbolInst { id, sym: sym.into(), pins: vec!["1".into()], ..Default::default() });
+    }
+    let text = sym::export_project(&prj, false);
+    assert_eq!(crate::sexpr::parse(&text).unwrap().children("symbol").count(), 2, "{text}");
 }

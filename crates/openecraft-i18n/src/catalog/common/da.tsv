@@ -110,6 +110,7 @@ Clearance top	Afstand øverst
 Clearances	Afstande
 Client	Bygherre
 Close	Luk
+Closed: nothing is routed along it	Spærret: intet føres ad den
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access kræver login: brug Log ind med Cloudflare Access
 Code	Kode
 Coding: {}	Kodning: {}
@@ -295,6 +296,7 @@ Harnesses	Ledningsnet
 Heating	Opvarmning
 Height	Højde
 Height above floor	Højde over gulv
+Height above the mounting plate	Højde over monteringspladen
 Highest short-circuit current	Højeste kortslutningsstrøm
 History	Historik
 Hose no.	Slangenr.
@@ -357,6 +359,7 @@ Legal and privacy	Juridisk information og privatliv
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatørens juridiske information, ansvarsfraskrivelse og privatlivsmeddelelse
 Length	Længde
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Længde i mm, der regnes for ledninger og slanger mellem kabelkanaler (0: som tegnet)
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
@@ -484,6 +487,7 @@ No report block {}	Ingen rapportblok {}
 No revision {}	Ingen revision {}
 No room named {}	Intet rum med navnet {}
 No routed wire {} – {}	Ingen ført ledning {} – {}
+No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No rule {}	Ingen regel {}
 No scenario named {}	Intet scenarie med navnet {}
 No segment {}	Intet segment {}
@@ -530,12 +534,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Fra
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
+Opening	Åbning
 Operating pressure	Driftstryk
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
@@ -733,6 +739,7 @@ Rotation	Rotation
 Round	Rund
 Route	Før
 Routing	Føring
+Routing rules	Føringsregler
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
 Rule	Regel
 Rule set	Regelsæt
@@ -806,6 +813,7 @@ State	Tilstand
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Trin {} i batchen ({}) mislykkedes, batchen blev taget tilbage: {}
 Stop	Stop
+Stored scripts	Gemte scripts
 String	Streng
 Strip	Klemrække
 Structure	Struktur
@@ -906,6 +914,7 @@ Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks
+Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown node: {}	Ukendt knude: {}
 Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
@@ -961,6 +970,7 @@ Working plane	Arbejdsplan
 X position in mm (window macros)	X-position i mm (vinduesmakroer)
 Y position in mm, downwards (window macros)	Y-position i mm, nedad (vinduesmakroer)
 Yes	Ja
+Yes / no	Ja / nej
 Zs max (Ω)	Zs maks. (Ω)
 access denied	adgang nægtet
 approved	godkendt
@@ -991,6 +1001,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har allerede et monteringsplan {}
 {} cannot be operated by hand	{} kan ikke betjenes manuelt
+{} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede
@@ -1003,6 +1014,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, jævnhed {}
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
+{} on page {}	{} på side {}
 {} parts	{} artikler
 {} projects	{} projekter
 {} symbols	{} symboler

@@ -103,6 +103,11 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         Ok(Box::new(()))
     }
 
+    /// Like [`FileSystem::hold`] without waiting: none when another holder has the lock now.
+    fn try_hold(&self, path: &Path) -> io::Result<Option<Box<dyn Send>>> {
+        self.hold(path).map(Some)
+    }
+
     /// Whether another holder has the lock of the operating system on the file `path`
     /// ([`FileSystem::hold`]) now; false for a file that is missing. Asks without waiting
     /// and makes nothing; a file that cannot be opened counts as held. In memory there is
@@ -180,6 +185,25 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         self.write(&tmp, bytes)?;
         self.rename(&tmp, path)
     }
+}
+
+/// Writes `path` beside its place (`<path>.tmp`), flushes it, renames it into place and flushes its folder, made if
+/// missing: after a power cut the file has its old or its new content. A folder that cannot be flushed costs only the
+/// durability of the name.
+pub fn write_durable(fs: &dyn FileSystem, path: &Path, bytes: &[u8]) -> io::Result<()> {
+    if let Some(parent) = path.parent() {
+        fs.create_dir_all(parent)?;
+    }
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(".tmp");
+    let tmp = PathBuf::from(tmp);
+    fs.write(&tmp, bytes)?;
+    fs.flush(&tmp)?;
+    fs.rename(&tmp, path)?;
+    if let Some(parent) = path.parent() {
+        let _ = fs.flush(parent);
+    }
+    Ok(())
 }
 
 /// The file a write of `path` changes: the target of a link, followed through links, so
@@ -336,9 +360,19 @@ impl FileSystem for Native {
         Ok(Box::new(file))
     }
 
+    fn try_hold(&self, path: &Path) -> io::Result<Option<Box<dyn Send>>> {
+        let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
+        match file.try_lock() {
+            Ok(()) => Ok(Some(Box::new(file))),
+            Err(std::fs::TryLockError::WouldBlock) => Ok(None),
+            Err(std::fs::TryLockError::Error(e)) => Err(e),
+        }
+    }
+
+    /// Asks with a shared lock: two programs that ask at once do not take each other for the holder.
     fn is_held(&self, path: &Path) -> bool {
         match std::fs::File::open(path) {
-            Ok(file) => file.try_lock().is_err(),
+            Ok(file) => file.try_lock_shared().is_err(),
             Err(e) => e.kind() != ErrorKind::NotFound,
         }
     }

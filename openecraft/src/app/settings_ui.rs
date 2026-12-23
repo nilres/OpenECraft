@@ -143,6 +143,7 @@ impl App {
                 }
             }
         });
+        self.pin_label_settings(ui);
         ui_kit::card(ui, |ui| {
             ui.weak(tr("These settings are edited in their panes:"));
             let mut run_cmd = None;
@@ -167,11 +168,67 @@ impl App {
         });
     }
 
+    /// Side and shift of the connection point designations of the project (#1544); a change is
+    /// a command of the registry, one undo step.
+    fn pin_label_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, PIN_LABEL_OFFSET_X, PIN_LABEL_OFFSET_Y, PIN_LABEL_SIDE};
+        let mut write: Vec<(&str, String)> = Vec::new();
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("Connection point designations"));
+            egui::Grid::new("pin_label_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+                for key in [PIN_LABEL_SIDE, PIN_LABEL_OFFSET_X, PIN_LABEL_OFFSET_Y] {
+                    let Some(def) = settings::def(key) else { continue };
+                    let (value, level) = settings::resolve(&self.session.prj, key);
+                    ui.label(def.title());
+                    if key == PIN_LABEL_SIDE {
+                        let title = |v: &str| if v.is_empty() { tr("Automatic").to_string() } else { def.choice_title(v) };
+                        egui::ComboBox::from_id_salt(key).selected_text(title(&value)).show_ui(ui, |ui| {
+                            for v in std::iter::once("").chain(def.choices.iter().map(String::as_str)) {
+                                if ui.selectable_label(v == value, title(v)).clicked() && v != value {
+                                    write.push((key, v.to_string()));
+                                }
+                            }
+                        });
+                    } else {
+                        // Applied when the editing ends: one undo step for a drag.
+                        let stored = value.parse::<f32>().unwrap_or(0.0);
+                        let mut n = self.settings.shifting.filter(|(k, _)| *k == key).map_or(stored, |(_, n)| n);
+                        let r = ui.add(egui::DragValue::new(&mut n).range(-50.0..=50.0).clamp_existing_to_range(false).speed(0.1).max_decimals(2).suffix(" mm").update_while_editing(false));
+                        if r.changed() {
+                            self.settings.shifting = Some((key, n));
+                        }
+                        if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
+                            if let Some((k, n)) = self.settings.shifting.take_if(|(k, _)| *k == key) {
+                                write.push((k, ((n * 100.0).round() / 100.0).to_string()));
+                            }
+                        }
+                    }
+                    ui.weak(origin_text(level));
+                    if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                        write.push((key, String::new()));
+                    }
+                    ui.end_row();
+                }
+            });
+            ui.weak(tr("For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is."));
+        });
+        for (key, value) in write {
+            if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
+    }
+
     fn server_links(&mut self, ui: &mut egui::Ui) {
         ui_kit::card(ui, |ui| {
             ui_kit::card_header(ui, tr("Project server"));
             self.server_autosave_setting(ui);
             ui.weak(tr("The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server."));
+        });
+        ui_kit::card(ui, |ui| {
+            egui::CollapsingHeader::new(tr("Advanced")).id_salt("servers_advanced").default_open(!self.shell.require_encryption).show(ui, |ui| {
+                openecraft_ui::encryption::switch(ui, &mut self.shell.require_encryption);
+            });
         });
         ui_kit::card(ui, |ui| {
             ui.weak(tr("Addresses and sign-in of the servers are set in their panes:"));

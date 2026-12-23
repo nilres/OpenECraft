@@ -15,6 +15,12 @@ impl App {
             self.focus_pane = Some(Pane::Properties);
             return;
         }
+        // In a window of its own, on another monitor perhaps: that one comes to the front.
+        if self.shell.windows.find(Pane::Properties).is_some() {
+            self.show_pane(Pane::Properties);
+            self.focus_pane = Some(Pane::Properties);
+            return;
+        }
         if self.shell.hidden.contains(Pane::Properties) {
             self.show_pane(Pane::Properties);
             return;
@@ -35,7 +41,9 @@ impl App {
     /// when it was closed, without taking the keyboard from the page.
     pub(super) fn show_symbol_tool_properties(&mut self) {
         // Hidden to an edge it stays there: the user shows it from its tab.
-        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) || self.shell.hidden.contains(Pane::Properties) {
+        // In a window of its own it is shown there: the page keeps the front and the keys.
+        let shown = crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) || self.shell.windows.find(Pane::Properties).is_some();
+        if shown || self.shell.hidden.contains(Pane::Properties) {
             return;
         }
         let active = self.active_pane;
@@ -51,12 +59,20 @@ impl App {
         let idx = std::mem::take(&mut self.session.index);
         let (window, esc) = self.dialogs.window(ctx, tr("Properties"), "properties", Some(self.props_at));
         let mut open = !esc;
+        let mut own_window = false;
         let frame = ui_kit::floating_frame(&ctx.global_style());
         window.frame(frame).open(&mut open).default_size([380.0, 560.0]).min_width(320.0).show(ctx, |ui| {
+            if self.own_windows {
+                own_window = icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked();
+                ui.separator();
+            }
             egui::ScrollArea::vertical().id_salt("props_window").auto_shrink([false, false]).show(ui, |ui| self.properties(ui, &idx));
         });
         self.session.index = idx;
-        self.props_window = open;
+        self.props_window = open && !own_window;
+        if own_window {
+            self.open_in_window(Pane::Properties);
+        }
     }
 
     /// The tab bar of a symbol's properties; returns the tab shown.
@@ -594,7 +610,10 @@ impl App {
         };
         let (auto_at, auto_anchor) = prj.symbol(&s.sym).map(|def| {
             let (q, a, _) = openecraft_core::render::pin_label_at(&def, &SymbolInst { pin_label: None, ..s.clone() }, 0);
-            (q - s.pos, a)
+            // Where it stands now: a shift of the arrangement is added to the one placed by hand too.
+            let arranged = s.pin_text.as_ref().is_some_and(|t| t.offset != Default::default());
+            let [x, y] = if arranged { [0.0; 2] } else { openecraft_core::settings::pin_label_placing(prj, pi).offset };
+            (q - s.pos + openecraft_core::geom::p(x, y), a)
         }).unwrap_or((openecraft_core::geom::P::default(), Anchor::Left));
         let mut chosen = None;
         let mut label = s.pin_label;
@@ -698,7 +717,7 @@ impl App {
             self.open_replace_symbol_of(&ui.ctx().clone(), pi, &[s.id].into());
         }
         // Which symbol it is: the key tells a copy in the project (`user:…`) from the built-in one of the same name.
-        ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::scale_of(&s.sym).0));
+        ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::library_key(&s.sym)));
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
@@ -923,6 +942,14 @@ impl App {
                         }
                         ui.end_row();
                     }
+                    for (input, value) in openecraft_core::symbol_inputs::inputs_of(&self.session.prj, &s.sym) {
+                        ui.label(&input.name);
+                        let id = egui::Id::unique(("symbol_input_value", s.id, &input.name));
+                        if let Some(value) = openecraft_panes::app::symbol_inputs_ui::value_field(ui, id, &input, value.as_deref()) {
+                            out.steps.push(Step::SymbolInput { symbol: s.id, name: input.name.clone(), value });
+                        }
+                        ui.end_row();
+                    }
                 });
                 ui_kit::hairline(ui);
                 ui.horizontal_wrapped(|ui| {
@@ -996,8 +1023,10 @@ impl App {
                 let rename_id = ui.scope_id().with(("rename", &edited.tag));
                 let mut new_tag: String = ui.data_mut(|d| d.get_temp(rename_id)).unwrap_or_else(|| edited.tag.clone());
                 let problem = ops::symbol_rename_problem(&self.session.prj, edited.id, new_tag.trim());
+                let meets = openecraft_core::placement_ops::meets_device(&self.session.prj, &edited.tag, new_tag.trim());
                 let can_rename = self.plugins.command("rename_symbol_device").is_some();
                 let cable_rename = edited.values.get("function.cable") == Some(&edited.tag) && self.session.prj.cable(&edited.tag).is_some();
+                let mut merge = false;
                 ui_kit::card(ui, |ui| {
                     ui_kit::card_header_with(ui, &tr_fmt!("Device {}", edited.tag), |ui| {
                         if let Some(enc) = &enc_name {
@@ -1031,6 +1060,9 @@ impl App {
                             if button.clicked() {
                                 out.steps.push(Step::RenameDevice { symbol: edited.id, tag: new_tag.trim().to_string() });
                             }
+                            if meets && !cable_rename && can_rename {
+                                merge = ui.button(tr("Merge devices")).on_hover_text(tr("Asks before the two devices are joined")).clicked();
+                            }
                         });
                         ui.end_row();
                     });
@@ -1038,6 +1070,9 @@ impl App {
                         ui.colored_label(crate::style::error(), p);
                     }
                 });
+                if merge {
+                    self.rename_device = Some((edited.tag.clone(), new_tag.trim().to_string()));
+                }
                 ui.data_mut(|d| d.insert_temp(rename_id, new_tag));
                 if focus_panel {
                     self.focus_device(&edited.tag, false);

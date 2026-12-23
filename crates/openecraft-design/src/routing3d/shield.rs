@@ -88,8 +88,12 @@ pub fn analyse(prj: &Project, items: &[RoutedItem], bundles: &[Bundle]) -> (Vec<
         if bus && !c.shield_ends.is_both() {
             problems.push(Problem { level: Level::Warning, message: tr_fmt!("Shield of bus cable {} is not connected at both ends", c.tag), target: None });
         }
-        for e in &ends {
-            if let (true, Termination::Pigtail(_)) = (bus, &e.termination) {
+        for (k, e) in ends.iter().enumerate() {
+            // Where the sheath is stripped the shield ends with it: it has to be connected there.
+            let clamped = !matches!(e.termination, Termination::Pigtail(_)) && !matches!(e.termination, Termination::Clamp { distance, .. } if distance > prj.layout.routing.pigtail);
+            if it.stripped[k] > 0.0 && !clamped {
+                problems.push(Problem { level: Level::Warning, message: tr_fmt!("The sheath of the shielded cable {} is stripped by {} mm at {}: connect its shield with a clamp where the sheath ends", c.tag, format!("{:.0}", it.stripped[k]), e.tag), target: None });
+            } else if let (true, Termination::Pigtail(_)) = (bus, &e.termination) {
                 problems.push(Problem { level: Level::Warning, message: tr_fmt!("Shield of {} is connected with a pigtail at {}: use a shield clamp", c.tag, e.tag), target: None });
             }
         }

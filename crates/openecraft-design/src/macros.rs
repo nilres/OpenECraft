@@ -79,8 +79,8 @@ fn native_items(prims: &mut Vec<crate::symbols::Prim>) -> (Vec<Shape>, Vec<TextI
     };
     prims.retain(|prim| {
         match prim {
-            Prim::Line { a, b, dashed } => shapes.push(Shape { id: next(), kind: ShapeKind::Line, a: *a, b: *b, dashed: *dashed, ..Default::default() }),
-            Prim::Poly { pts, closed, fill } => shapes.push(poly(next(), pts, *closed, *fill, 0.0, None, false)),
+            Prim::Line { a, b, dashed, color, width } => shapes.push(Shape { id: next(), kind: ShapeKind::Line, a: *a, b: *b, dashed: *dashed, color: *color, width: *width, ..Default::default() }),
+            Prim::Poly { pts, closed, fill, color, width } => shapes.push(poly(next(), pts, *closed, *fill, *width, *color, false)),
             Prim::Path { pts, closed, fill, color, width, dashed } => shapes.push(poly(next(), pts, *closed, *fill, *width, *color, *dashed)),
             Prim::Circle { c, r, fill, color } => {
                 shapes.push(Shape { id: next(), kind: ShapeKind::Circle, a: *c, b: *c + crate::geom::p(*r, 0.0), fill: *fill, color: *color, ..Default::default() })
@@ -346,7 +346,7 @@ fn texts_mut(clip: &mut Clip) -> Vec<&mut String> {
         v.extend(definition.default_values.values_mut());
         v.extend(definition.pins.iter_mut().map(|pin|&mut pin.label));
         for primitive in &mut definition.prims {
-            match primitive {
+            match primitive.plain_mut() {
                 crate::symbols::Prim::Text {text,..}=>v.push(text),
                 crate::symbols::Prim::PropertyBlock(block)=>{
                     v.extend(block.rows.iter_mut().filter_map(|row|match row {
