@@ -41,9 +41,10 @@ Networks are stored already, and each kind has a search of its own.
   duct in one line-up lays the wires of all of them a second time (`rerouted`). Hoses (`fluid::hoses`) are no query.
 
 **The gaps.** Two groups of ducts that do not touch cannot be joined: a drawn path between them is not used by a wire
-that runs in ducts, and the wire goes straight across the plate instead. No path can be closed or given a length. `add_routing_path`
-and `remove_routing_object` make and delete a path, but no command changes one; only the editor does. A wire in the ducts
-cannot be told which duct to take. A path edited in one cabinet computes the 3D routes of every cabinet again.
+that runs in ducts, and the wire goes straight across the plate instead. No path can be closed or given a length.
+`add_routing_path` and `remove_routing_object` make and delete a path, but no command changes one; only the editor does.
+A wire in the ducts cannot be told which duct to take. A path edited in one cabinet computes the 3D routes of every
+cabinet again.
 
 ## Design decisions
 
