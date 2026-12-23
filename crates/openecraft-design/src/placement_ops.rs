@@ -244,7 +244,13 @@ fn has_strip_data(prj: &Project, tag: &str) -> bool {
     prj.strips.contains_key(tag) || prj.plugs.contains_key(tag) || prj.plc_cards.contains_key(tag)
 }
 
-/// Why the device `from` cannot join the device `into` ([`merge_device`]); none: it can.
+/// Whether `into` is a device of its own that a rename of `from` would meet.
+pub fn meets_device(prj: &Project, from: &str, into: &str) -> bool {
+    from != into && (prj.all_tags().iter().any(|t| t == into) || prj.unplaced_tags().any(|t| t == into))
+}
+
+/// Why the device `from` cannot join the device `into` ([`merge_device`]), whatever the revision; none: it can, once
+/// the pages of `from` are not released ([`ops::rename_released`]).
 pub fn merge_problem(prj: &Project, from: &str, into: &str) -> Option<String> {
     if let Some(tag) = [from, into].into_iter().find(|t| prj.cable(t).is_some() || prj.harnesses.iter().any(|h| h.tag == **t)) {
         return Some(tr_fmt!("{} is a cable or a harness and cannot be merged with a device", tag));
@@ -252,8 +258,7 @@ pub fn merge_problem(prj: &Project, from: &str, into: &str) -> Option<String> {
     if has_strip_data(prj, from) && has_strip_data(prj, into) {
         return Some(tr_fmt!("{} and {} are both a terminal strip, plug or PLC card and cannot be merged", from, into));
     }
-    let released = ops::rename_released(prj, from);
-    (!released.is_empty()).then(|| released.refuse())
+    None
 }
 
 /// Joins the device `from` with the device `into` (roadmap 2.17, step E of issue #1132): its functions, panel items and

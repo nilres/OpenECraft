@@ -626,11 +626,15 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if !prj.all_tags().iter().any(|t| t == old) && !prj.unplaced_tags().any(|t|t==old) {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", old)));
     }
-    let exists = new != old && (prj.all_tags().iter().any(|t| t == new) || prj.unplaced_tags().any(|t| t == new));
+    let exists = openecraft_core::placement_ops::meets_device(prj, old, new);
     let shared = prj.cable(new).is_some() || prj.harnesses.iter().any(|h| h.tag == *new);
     if new != old && a.flag("merge") && (exists || shared) {
         if let Some(problem) = openecraft_core::placement_ops::merge_problem(prj, old, new) {
             return Err(problem);
+        }
+        let released = ops::rename_released(prj, old);
+        if !released.is_empty() {
+            return Err(released.refuse());
         }
         openecraft_core::placement_ops::merge_device(prj, old, new);
         openecraft_core::netlist::ends::align_routes(prj);
