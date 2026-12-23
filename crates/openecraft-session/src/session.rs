@@ -893,6 +893,7 @@ impl Session {
         let Some(dir) = self.stored.as_ref().and(self.stored_at.as_deref()).and_then(std::path::Path::parent) else { return };
         let past = openecraft_core::store::journal_history::past(&*self.file_system(), dir, self.prj.client, self.history.client);
         self.history.resume(past);
+        self.history.set_cleaned(openecraft_core::store::journal_history::cleaned(&*self.file_system(), dir, self.prj.client));
     }
 
     /// The 3D routing of the project as it is now is searched elsewhere (the worker
@@ -1895,7 +1896,7 @@ impl Session {
 
     /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
     pub fn can_undo(&self) -> bool {
-        self.history.can_undo() || self.has_open_ops()
+        self.history.undo_answers() || self.has_open_ops()
     }
 
     /// Commits an edit still open, then applies the ops `build` makes from the committed project as one undo step named
@@ -3256,6 +3257,22 @@ impl Session {
             self.refused.extend(self.history.undo(&mut self.prj.project));
         }
         self.clamp_page();
+    }
+
+    /// Takes back what of the last step no other client changed since ([`History::undo_rest`], roadmap 3.15): the choice after
+    /// an undo refused for their changes.
+    pub fn undo_rest(&mut self) {
+        if !self.can_undo_rest() {
+            return;
+        }
+        self.prj.changed();
+        self.refused.extend(self.history.undo_rest(&mut self.prj.project));
+        self.clamp_page();
+    }
+
+    /// Whether [`Self::undo_rest`] has something to take back: no edit is open and others changed a part of the last step.
+    pub fn can_undo_rest(&self) -> bool {
+        !self.has_open_ops() && self.history.can_undo_rest()
     }
 
     /// Takes the newest step back for good, the redo steps as they were at `mark` ([`History::take_back_batch`]):
