@@ -654,4 +654,26 @@ fn a_record_change_is_replayed_by_the_merge_rules_of_its_fields() {
         }
         _ => panic!("no conflict"),
     }
+    // Beside a conflict the rule of another field still holds.
+    match replay_op(&mut prj, &set_record(&base, &[("b", 7), ("limit", 5)])) {
+        Outcome::Conflict(_, property, Some(op)) => {
+            assert_eq!(property, "b");
+            op.apply(&mut prj).unwrap();
+            assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 7, "limit": 9 }));
+        }
+        _ => panic!("no conflict"),
+    }
+}
+
+#[test]
+fn new_merge_rules_of_a_record_are_replayed() {
+    use crate::model::records::MergeRule;
+    let base = with_record();
+    let mut after = base.records[&500].clone();
+    after.merge.insert("a".into(), MergeRule::Min);
+    let op = TypedOp::Record { id: 500, before: Some(Box::new(base.records[&500].clone())), after: Some(Box::new(after.clone())) };
+    let mut prj = base.clone();
+    set_record(&base, &[("b", 3)]).apply(&mut prj).unwrap();
+    assert!(matches!(replay_op(&mut prj, &op), Outcome::Applied(_)));
+    assert_eq!((&prj.records[&500].merge, &prj.records[&500].fields["b"]), (&after.merge, &3.into()));
 }
