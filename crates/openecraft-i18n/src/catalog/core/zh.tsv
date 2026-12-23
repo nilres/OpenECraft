@@ -745,6 +745,8 @@ Full page name (=A1+CAB1&EFS/3)	完整页名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最满段 (mm)
 Function and location	功能和位置
 Function category	功能类别
+Function definition {} does not fit the symbol {}: it is for another kind of function	功能定义 {} 不适合符号 {}：它用于另一种功能
+Function definition {} has {} connection points, the symbol {} only {}	功能定义 {} 有 {} 个连接点，符号 {} 只有 {} 个
 Function of the page	页的功能
 Function text shown	显示的功能文本
 Function, installation site and location	功能、安装地点和位置
@@ -1560,6 +1562,7 @@ Power factor	功率因数
 Power factor cos phi	功率因数 cos phi
 Power factor meter	功率因数表
 Power loss (W)	功率损耗 (W)
+Power loss of the parts	部件的功率损耗
 Power module	电源模块
 Power per area (W/m²)	单位面积功率 (W/m²)
 Power supplies, transformers	电源、变压器
@@ -1786,6 +1789,8 @@ Routing list (3D)	布线列表 (3D)
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
+Rule check {}	规则检查 {}
+Rule checks	规则检查
 Rule set verification	规则集验证
 Rule {}: no macro {}	规则 {}：没有宏 {}
 Rule {}: {}	规则 {}：{}
@@ -1808,6 +1813,7 @@ Safety integrity level (SIL)	安全完整性等级 (SIL)
 Safety relay	安全继电器
 Safety relays need their performance level (ISO 13849-1, 6.3)	安全继电器需要其性能等级 (ISO 13849-1, 6.3)
 Safety relevant	安全相关
+Safety row {}	安全行 {}
 Safety-related parts of control systems: reliability data of the safety devices	控制系统的安全相关部件：安全设备的可靠性数据
 Sales area	销售区
 Salinity meter	盐度计
@@ -2574,7 +2580,9 @@ yellow	黄色
 {} (routed)	{}（已布线）
 {} (set on another wire of this connection)	{}（在此连接的另一条导线上设置）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} 和 {} 在检验和测试报告中都有结果；请先删除其中一个的结果
 {} and {} join more than one connection	{} 和 {} 连接了多个连接
 {} cannot be changed	{} 无法更改
 {} cannot be removed	{} 无法删除
@@ -2608,6 +2616,7 @@ yellow	黄色
 {} is a built-in property	{} 是内置属性
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
+{} is a cable or a harness and cannot be merged with a device	{} 是电缆或线束，不能与设备合并
 {} is a colour code of IEC 60757	{} 是 IEC 60757 的颜色代码
 {} is a further placement of a function with another device tag	{} 是具有其他设备标识的功能的附加放置
 {} is a further placement of a placement, not of a function	{} 是放置的附加放置, 而不是功能的附加放置

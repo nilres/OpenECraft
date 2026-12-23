@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Fuldt sidenavn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fyldeste strækning (mm)
 Function and location	Funktion og placering
 Function category	Funktionskategori
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinitionen {} passer ikke til symbolet {}: den er til en anden slags funktion
 Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har elementnummer {} fra den medfølgende definition {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinitionen {} har {} tilslutningspunkter, symbolet {} kun {}
 Function definitions {} and {} have the same item number {}	Funktionsdefinitionerne {} og {} har samme elementnummer {}
 Function of the page	Sidens funktion
 Function text shown	Vist funktionstekst
@@ -1646,6 +1648,7 @@ Power factor	Effektfaktor
 Power factor cos phi	Effektfaktor cos phi
 Power factor meter	Effektfaktormåler
 Power loss (W)	Effekttab (W)
+Power loss of the parts	Delenes effekttab
 Power module	Strømforsyningsmodul
 Power per area (W/m²)	Effekt pr. areal (W/m²)
 Power supplies, transformers	Strømforsyninger, transformere
@@ -1874,6 +1877,8 @@ Routing list (3D)	Føringsliste (3D)
 Row {} not found	Rækken {} blev ikke fundet
 Row {}: no job	Række {}: ingen ordre
 Row {}: unknown status {}	Række {}: ukendt status {}
+Rule check {}	Regelkontrol {}
+Rule checks	Regelkontroller
 Rule set verification	Verifikation af regelsæt
 Rule {}: no macro {}	Regel {}: ingen makro {}
 Rule {}: {}	Regel {}: {}
@@ -1896,6 +1901,7 @@ Safety integrity level (SIL)	Sikkerhedsintegritetsniveau (SIL)
 Safety relay	Sikkerhedsrelæ
 Safety relays need their performance level (ISO 13849-1, 6.3)	Sikkerhedsrelæer kræver deres Performance Level (ISO 13849-1, 6.3)
 Safety relevant	Sikkerhedsrelevant
+Safety row {}	Sikkerhedsrække {}
 Safety-related parts of control systems: reliability data of the safety devices	Sikkerhedsrelaterede dele af styresystemer: pålidelighedsdata for sikkerhedsenhederne
 Sales area	Salgsareal
 Salinity meter	Saltholdighedsmåler
@@ -2688,7 +2694,9 @@ yellow	gul
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
 {} busbar systems have no short-circuit withstand data	{} samleskinnesystemer har ingen data for kortslutningsstyrke
 {} cannot be changed	{} kan ikke ændres
@@ -2730,6 +2738,7 @@ yellow	gul
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a cable or a harness and cannot be merged with a device	{} er et kabel eller et ledningsnet og kan ikke lægges sammen med en enhed
 {} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
 {} is a further placement of a function with another device tag	{} er en yderligere placering af en funktion med en anden enhedsmærkning
 {} is a further placement of a placement, not of a function	{} er en yderligere placering af en placering, ikke af en funktion
