@@ -25,7 +25,7 @@ fn project(active: bool) -> Project {
     let ids: Vec<u64> = (0..3).map(|_| prj.new_id()).collect();
     let motor = |id, tag: &str, x| SymbolInst { id, sym: "motor3_6".into(), tag: tag.into(), pos: p(x, 100.0), ..Default::default() };
     let id = prj.new_id();
-    prj.pages[0].structure_boxes = vec![crate::model::StructureBox { id, a: p(10.0, 10.0), b: p(210.0, 210.0), structure: crate::structure::Dt::parse("=A1"), ..Default::default() }];
+    prj.pages[0].structure_boxes = vec![crate::model::structure::StructureBox { id, a: p(10.0, 10.0), b: p(210.0, 210.0), structure: crate::structure::Dt::parse("=A1"), ..Default::default() }];
     prj.pages[0].symbols = vec![motor(ids[0], "=A1-M1", 60.0), motor(ids[1], "=A1-M2", 120.0)];
     prj.pages[0].texts = vec![TextItem { id: ids[2], text: "Heating".into(), pos: p(20.0, 20.0), ..Default::default() }];
     options::define(&mut prj, "Heating", "", "").unwrap();
