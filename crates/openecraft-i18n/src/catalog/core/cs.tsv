@@ -55,6 +55,7 @@ A region has at most {} corners	Oblast má nejvýše {} rohů
 A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
+A save of the project was stopped: open the project once, which finishes it	Ukládání projektu bylo přerušeno: otevřete projekt jednou, tím se dokončí
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
 A section number consists of letters and digits and does not start with 0	Číslo oddílu se skládá z písmen a číslic a nezačíná číslicí 0
 A section number must not be empty or contain a dot	Číslo oddílu nesmí být prázdné ani obsahovat tečku
@@ -265,6 +266,7 @@ Cannot delete {}: {}	{} nelze odstranit: {}
 Cannot read the DWG file: {}	Soubor DWG nelze přečíst: {}
 Cannot read the position switch: {}	Polohový spínač nelze přečíst: {}
 Cannot read the simulation step: {}	Krok simulace nelze přečíst: {}
+Cannot run git: {}	Nelze spustit git: {}
 Canteen, break room	Jídelna, odpočinková místnost
 Capacitive sensor, 2-wire	Kapacitní senzor, 2vodičový
 Capacitive sensor, 3-wire	Kapacitní senzor, 3vodičový
@@ -1355,6 +1357,7 @@ Not a PDF file	Není soubor PDF
 Not a SolidCraft design (.sc)	Není návrh SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Nejde o soubor požadavků na změnu: chybí sloupec \"Number\"
 Not a change request file: {}	Nejde o soubor požadavků na změnu: {}
+Not a git revision: {}	Není revize gitu: {}
 Not a number: {}	Není číslo: {}
 Not a packed project	Není zabalený projekt
 Not a project database: {}	Není databáze projektů: {}

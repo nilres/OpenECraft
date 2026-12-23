@@ -977,6 +977,7 @@ access denied	hozzáférés megtagadva
 approved	jóváhagyva
 bonded	bekötve
 file or folder not found	a fájl vagy mappa nem található
+git {} failed: {}	A git {} sikertelen: {}
 landscape	fekvő
 left	balra
 missing	hiányzik

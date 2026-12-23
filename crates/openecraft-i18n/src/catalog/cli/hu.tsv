@@ -33,7 +33,6 @@ CSV or Excel file	CSV- vagy Excel-fájl
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- vagy JSON-fájl, KiCad hálózati lista (.net) vagy FreeCAD-dokumentum (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- vagy EDZ-fájl
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- vagy ZIP-fájl
-Cannot run git: {}	A git nem futtatható: {}
 Catalog data; without id it is derived from the name	Katalógusadatok; azonosító nélkül a névből képződik
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Egyszerre sok projektfájlban módosítja a projekttulajdonságokat (name, description, company, creator, date, revision mezők vagy projekttulajdonságok)
 Changes the number of a part on the parts server	Módosítja egy alkatrész számát az alkatrészszerveren
@@ -179,7 +178,6 @@ No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SE
 No role {} defined	Nincs definiálva {} szerepkör
 No simulation is running: simulation_step starts one	Nem fut szimuláció: a simulation_step indít egyet
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
-Not a git revision: {}	Nem git-revízió: {}
 Not a valid catalog: {}	Nem érvényes katalógus: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not connected to a vault: use vault_connect first	Nincs kapcsolat vaulttal: előbb használja a vault_connect parancsot
@@ -304,12 +302,14 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Cserélendő szöveg
 Text to search for	Keresendő szöveg
 The catalog needs a name	A katalógushoz név szükséges
+The changes are listed as files only: {}	A módosítások csak fájlokként szerepelnek: {}
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
 The part number must not be empty	A cikkszám nem lehet üres
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Az alkatrészek az OpenECraft közös alkatrészei közé készülnek: mindegyiknek kell licenc
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
+The project is in no commit yet	A projekt még egyetlen commitban sincs
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
 The project server has no project {} for this user	A projektkiszolgálón nincs {} projekt ennek a felhasználónak
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	A tároló sekély, így a feltöltött objektumok nem azonosíthatók: előbb töltse le az előzményeit (git fetch --unshallow)
@@ -358,7 +358,6 @@ Writes workspaces of a workspace file to another workspace file	Egy munkaterüle
 csv (default) or eplan_xml	csv (alapértelmezett) vagy eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad vagy freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad vagy exchange
-git {} failed: {}	A git {} sikertelen: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Az mcp --attach a szerkesztő címét és tokenjét igényli (MI-asszisztens beállításai): --attach <url> --token <token> vagy OPENECRAFT_EDITOR_URL és OPENECRAFT_EDITOR_TOKEN
 on page {}	a(z) {}. oldalon
 on_error is stop or continue, not {}	Az on_error értéke stop vagy continue, nem {}

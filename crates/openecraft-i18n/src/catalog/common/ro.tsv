@@ -974,6 +974,7 @@ access denied	acces refuzat
 approved	avizat
 bonded	legat
 file or folder not found	fișierul sau folderul nu a fost găsit
+git {} failed: {}	git {} a eșuat: {}
 landscape	vedere
 left	spre stânga
 missing	lipsește

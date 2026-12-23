@@ -33,7 +33,6 @@ CSV or Excel file	CSV veya Excel dosyası
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV veya JSON dosyası, KiCad net listesi (.net) veya FreeCAD belgesi (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV, JSON, BMEcat, EPLAN XML veya EDZ dosyası
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV, JSON, BMEcat, EPLAN XML, EDZ veya ZIP dosyası
-Cannot run git: {}	git çalıştırılamıyor: {}
 Catalog data; without id it is derived from the name	Katalog verileri; kimlik verilmezse addan türetilir
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Birçok proje dosyasındaki proje özelliklerini tek seferde değiştirir (name, description, company, creator, date, revision alanları veya proje özellikleri)
 Changes the number of a part on the parts server	Parça sunucusundaki bir parçanın numarasını değiştirir
@@ -178,7 +177,6 @@ No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SE
 No role {} defined	{} rolü tanımlanmamış
 No simulation is running: simulation_step starts one	Çalışan simülasyon yok: simulation_step bir tane başlatır
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Şablon klasörü yok: --templates <klasör> verin veya OPENECRAFT_TEMPLATES ayarlayın
-Not a git revision: {}	Bir git revizyonu değil: {}
 Not a valid catalog: {}	Geçerli bir katalog değil: {}
 Not a valid part: {}	Geçerli bir parça değil: {}
 Not connected to a vault: use vault_connect first	Bir kasaya bağlı değil: önce vault_connect kullanın
@@ -303,12 +301,14 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Değiştirilecek metin
 Text to search for	Aranacak metin
 The catalog needs a name	Katalog için bir ad gerekli
+The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}
 The open project has unsaved changes: save it first or pass discard	Açık projede kaydedilmemiş değişiklikler var: önce kaydedin veya discard verin
 The part number must not be empty	Parça numarası boş olamaz
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Parçalar OpenECraft'ın ortak parçaları içindir: her birinin lisansı gerekir
 The parts server has no form library yet	Parça sunucusunda henüz form kütüphanesi yok
 The project has no file yet: pass a path	Projenin henüz dosyası yok: bir yol verin
 The project has no title blocks, report schemes or plot frames of its own	Projenin kendi antetleri, rapor şemaları veya çizim çerçeveleri yok
+The project is in no commit yet	Proje henüz hiçbir commit içinde değil
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project server has no project {} for this user	Proje sunucusunda bu kullanıcı için {} projesi yok
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depo sığ olduğundan gönderilen nesneler ayırt edilemiyor: önce geçmişini getirin (git fetch --unshallow)
@@ -357,7 +357,6 @@ Writes workspaces of a workspace file to another workspace file	Bir çalışma a
 csv (default) or eplan_xml	csv (varsayılan) veya eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad veya freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad veya exchange
-git {} failed: {}	git {} başarısız oldu: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach, düzenleyicinin adresine ve belirtecine ihtiyaç duyar (yapay zeka asistanı ayarları): --attach <url> --token <token> veya OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN
 on page {}	{} sayfasında
 on_error is stop or continue, not {}	on_error stop veya continue olur, {} değil

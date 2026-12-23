@@ -474,6 +474,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   las ramas quedan como están. Mientras haya una fusión en curso en la carpeta, o tras un guardado interrumpido del
   proyecto, necesita `--ours`. Un archivo que no se puede leer en un lado aparece como `refused`, y entonces no se
   comparan números (`numbers_compared`).
+- **Estado del repositorio**: `openecraft-cli git_status --path plant` (también por MCP) muestra la rama, cuántos commits va
+  por delante (`ahead`) y por detrás (`behind`) de su rama upstream (según el último `git fetch`), lo que está en curso
+  (`under_way`: `merge`, `squash_merge`, `rebase`, `cherry_pick` o `revert`) y los cambios sin confirmar (`changes`):
+  páginas, dispositivos y otros objetos por su nombre, con sus propiedades cambiadas, como los lista `compare_projects`.
+  Con más de 1.000 cambios solo se dan sus cantidades (`changes_limited`). `files` lista lo que ningún objeto representa:
+  otros archivos de la carpeta, archivos que git dejó sin fusionar y, si el proyecto no se puede leer, cada archivo
+  cambiado. El comando solo lee.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos

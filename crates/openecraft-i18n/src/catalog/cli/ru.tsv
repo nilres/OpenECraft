@@ -33,7 +33,6 @@ CSV or Excel file	Файл CSV или Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Файл CSV или JSON, список цепей KiCad (.net) или документ FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Файл CSV, JSON, BMEcat, EPLAN XML или EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Файл CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP
-Cannot run git: {}	Не удаётся запустить git: {}
 Catalog data; without id it is derived from the name	Данные каталога; без ID он формируется из имени
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Изменяет свойства проекта сразу во многих файлах проектов (поля name, description, company, creator, date, revision или свойства проекта)
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
@@ -178,7 +177,6 @@ No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SE
 No role {} defined	Роль {} не определена
 No simulation is running: simulation_step starts one	Симуляция не запущена: simulation_step запускает её
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Нет папки шаблонов: укажите --templates <папка> или задайте OPENECRAFT_TEMPLATES
-Not a git revision: {}	Не ревизия git: {}
 Not a valid catalog: {}	Недопустимый каталог: {}
 Not a valid part: {}	Недопустимое изделие: {}
 Not connected to a vault: use vault_connect first	Нет подключения к хранилищу Vault: сначала используйте vault_connect
@@ -303,12 +301,14 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Заменяемый текст
 Text to search for	Искомый текст
 The catalog needs a name	Для каталога требуется имя
+The changes are listed as files only: {}	Изменения показаны только как файлы: {}
 The open project has unsaved changes: save it first or pass discard	В открытом проекте есть несохранённые изменения: сначала сохраните его или укажите discard
 The part number must not be empty	Номер изделия не может быть пустым
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Изделия предназначены для общих изделий OpenECraft: каждому нужна лицензия
 The parts server has no form library yet	На сервере изделий ещё нет библиотеки форм
 The project has no file yet: pass a path	У проекта ещё нет файла: укажите путь
 The project has no title blocks, report schemes or plot frames of its own	У проекта нет собственных основных надписей, схем отчётов или рамок
+The project is in no commit yet	Проекта ещё нет ни в одном коммите
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
 The project server has no project {} for this user	На сервере проектов нет проекта {} для этого пользователя
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторий неглубокий, поэтому отправленные объекты не распознать: сначала загрузите историю (git fetch --unshallow)
@@ -357,7 +357,6 @@ Writes workspaces of a workspace file to another workspace file	Записыва
 csv (default) or eplan_xml	csv (по умолчанию) или eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad или freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad или exchange
-git {} failed: {}	git {} завершился с ошибкой: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach нужны адрес и маркер редактора (настройки ИИ-помощника): --attach <url> --token <token> или OPENECRAFT_EDITOR_URL и OPENECRAFT_EDITOR_TOKEN
 on page {}	на листе {}
 on_error is stop or continue, not {}	on_error — это stop или continue, а не {}

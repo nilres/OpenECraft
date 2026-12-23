@@ -33,7 +33,6 @@ CSV or Excel file	Soubor CSV nebo Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Soubor CSV nebo JSON, seznam sítí KiCad (.net) nebo dokument FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Soubor CSV, JSON, BMEcat, EPLAN XML nebo EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Soubor CSV, JSON, BMEcat, EPLAN XML, EDZ nebo ZIP
-Cannot run git: {}	Nelze spustit git: {}
 Catalog data; without id it is derived from the name	Data katalogu; bez ID se odvodí z názvu
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Změní vlastnosti projektu v mnoha projektových souborech najednou (pole name, description, company, creator, date, revision nebo vlastnosti projektu)
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
@@ -178,7 +177,6 @@ No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SE
 No role {} defined	Není definována žádná role {}
 No simulation is running: simulation_step starts one	Žádná simulace neběží: simulation_step ji spustí
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Žádná složka šablon: zadejte --templates <složka> nebo nastavte OPENECRAFT_TEMPLATES
-Not a git revision: {}	Není revize gitu: {}
 Not a valid catalog: {}	Není platný katalog: {}
 Not a valid part: {}	Neplatný artikl: {}
 Not connected to a vault: use vault_connect first	Není připojeno k Vault: nejprve použijte vault_connect
@@ -303,12 +301,14 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text k nahrazení
 Text to search for	Hledaný text
 The catalog needs a name	Katalog potřebuje název
+The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}
 The open project has unsaved changes: save it first or pass discard	Otevřený projekt obsahuje neuložené změny: nejprve jej uložte nebo zadejte discard
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Díly jsou určeny pro sdílené díly OpenECraft: každý potřebuje svou licenci
 The parts server has no form library yet	Server dílů zatím nemá knihovnu formulářů
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
+The project is in no commit yet	Projekt zatím není v žádném commitu
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
 The project server has no project {} for this user	Projektový server nemá pro tohoto uživatele projekt {}
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Repozitář je mělký, takže odeslané objekty nelze rozpoznat: nejprve stáhněte jeho historii (git fetch --unshallow)
@@ -357,7 +357,6 @@ Writes workspaces of a workspace file to another workspace file	Zapíše pracovn
 csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad nebo exchange
-git {} failed: {}	git {} selhal: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach potřebuje adresu a token editoru (nastavení asistenta AI): --attach <url> --token <token> nebo OPENECRAFT_EDITOR_URL a OPENECRAFT_EDITOR_TOKEN
 on page {}	na stránce {}
 on_error is stop or continue, not {}	on_error je stop nebo continue, ne {}

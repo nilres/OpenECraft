@@ -33,7 +33,6 @@ CSV or Excel file	Fișier CSV sau Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Fișier CSV sau JSON, listă de conexiuni KiCad (.net) sau document FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Fișier CSV, JSON, BMEcat, XML EPLAN sau EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Fișier CSV, JSON, BMEcat, XML EPLAN, EDZ sau ZIP
-Cannot run git: {}	Nu se poate rula git: {}
 Catalog data; without id it is derived from the name	Date de catalog; fără ID, acesta este derivat din nume
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Modifică proprietățile de proiect în mai multe fișiere de proiect simultan (câmpurile name, description, company, creator, date, revision sau proprietăți de proiect)
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
@@ -178,7 +177,6 @@ No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SE
 No role {} defined	Nu este definit niciun rol {}
 No simulation is running: simulation_step starts one	Nu rulează nicio simulare: simulation_step pornește una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Niciun folder de șabloane: indicați --templates <folder> sau setați OPENECRAFT_TEMPLATES
-Not a git revision: {}	Nu este o revizie git: {}
 Not a valid catalog: {}	Nu este un catalog valid: {}
 Not a valid part: {}	Nu este un articol valid: {}
 Not connected to a vault: use vault_connect first	Nu există conexiune la un vault: folosiți mai întâi vault_connect
@@ -303,12 +301,14 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text de înlocuit
 Text to search for	Text de căutat
 The catalog needs a name	Catalogul necesită un nume
+The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Articolele sunt destinate articolelor comune ale OpenECraft: fiecare are nevoie de licența sa
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
+The project is in no commit yet	Proiectul nu este încă în niciun commit
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
 The project server has no project {} for this user	Serverul de proiecte nu are niciun proiect {} pentru acest utilizator
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depozitul este superficial, deci obiectele trimise nu pot fi deosebite: preluați mai întâi istoricul (git fetch --unshallow)
@@ -357,7 +357,6 @@ Writes workspaces of a workspace file to another workspace file	Scrie spații de
 csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad sau exchange
-git {} failed: {}	git {} a eșuat: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach are nevoie de adresa și tokenul editorului (setările asistentului IA): --attach <url> --token <token> sau OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN
 on page {}	pe pagina {}
 on_error is stop or continue, not {}	on_error este stop sau continue, nu {}

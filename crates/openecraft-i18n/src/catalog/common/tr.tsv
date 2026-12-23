@@ -974,6 +974,7 @@ access denied	erişim reddedildi
 approved	onaylandı
 bonded	kuşaklandı
 file or folder not found	dosya veya klasör bulunamadı
+git {} failed: {}	git {} başarısız oldu: {}
 landscape	yatay
 left	sola
 missing	eksik

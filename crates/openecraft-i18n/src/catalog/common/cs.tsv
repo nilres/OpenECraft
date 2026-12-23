@@ -974,6 +974,7 @@ access denied	přístup odepřen
 approved	schváleno
 bonded	pospojeno
 file or folder not found	soubor nebo složka nenalezeny
+git {} failed: {}	git {} selhal: {}
 landscape	na šířku
 left	doleva
 missing	chybí

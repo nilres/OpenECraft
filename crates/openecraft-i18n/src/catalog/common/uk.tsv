@@ -974,6 +974,7 @@ access denied	доступ заборонено
 approved	погоджено
 bonded	підключено
 file or folder not found	файл або папку не знайдено
+git {} failed: {}	git {} завершився з помилкою: {}
 landscape	альбомна
 left	ліворуч
 missing	відсутній

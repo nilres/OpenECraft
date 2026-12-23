@@ -4,6 +4,7 @@ use crate::testing::{relative_bytes, run, session, temp_dir};
 use openecraft_core::model::{Page, PageKind, Project};
 use openecraft_core::store::{ProjectFolder, ProjectFolderStore};
 use openecraft_core::working_copy::Computer;
+use std::path::PathBuf;
 
 /// A git repository with a project folder `P` in it, which has -K1 to -K4, committed on the branch `start`.
 struct Repo {

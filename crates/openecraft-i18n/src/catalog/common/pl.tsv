@@ -978,6 +978,7 @@ access denied	odmowa dostępu
 approved	zatwierdzona
 bonded	przyłączone
 file or folder not found	nie znaleziono pliku ani folderu
+git {} failed: {}	git {} nie powiódł się: {}
 landscape	poziomo
 left	w lewo
 missing	brak

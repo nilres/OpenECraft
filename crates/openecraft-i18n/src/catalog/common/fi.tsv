@@ -1072,6 +1072,7 @@ access denied	pääsy estetty
 approved	hyväksytty
 bonded	liitetty
 file or folder not found	tiedostoa tai kansiota ei löytynyt
+git {} failed: {}	git {} epäonnistui: {}
 k / c / d / x	k / c / d / x
 landscape	vaaka
 left	vasemmalle

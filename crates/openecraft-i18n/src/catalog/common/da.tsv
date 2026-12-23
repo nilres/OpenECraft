@@ -973,6 +973,7 @@ access denied	adgang nægtet
 approved	godkendt
 bonded	tilsluttet
 file or folder not found	filen eller mappen blev ikke fundet
+git {} failed: {}	git {} mislykkedes: {}
 landscape	liggende
 left	venstre
 missing	mangler

@@ -436,6 +436,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   index of git and the branches stay as they are. While a merge is under way in the folder, or after a save of the
   project that was stopped, it needs `--ours`. A file that cannot be read on one side is listed as `refused`, and no
   numbers are compared then (`numbers_compared`).
+- **State of the repository**: `openecraft-cli git_status --path plant` (also over MCP) shows the branch, how many commits
+  it is `ahead` of and `behind` its upstream branch (as of the last `git fetch`), what is `under_way` (`merge`,
+  `squash_merge`, `rebase`, `cherry_pick` or `revert`) and the `changes` not committed: pages, devices and other objects
+  by name with their changed properties, as `compare_projects` lists them. Above 1,000 changes only their counts are
+  given (`changes_limited`). `files` lists what no object stands for: other files in the folder, files git left unmerged
+  and, when the project cannot be read, every changed file. The command only reads.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
