@@ -65,6 +65,16 @@ identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función co
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
 
+Un símbolo puede tener **entradas**: parámetros como el número de tomas o USB, cada uno con un
+tipo (sí / no, número, texto), un valor predeterminado y los valores que admite. En el editor
+de símbolos, los puntos de conexión y los gráficos reciben una condición sobre ellas (`usb`,
+`outlets >= 2`): están presentes mientras se cumple, y una vista previa muestra cualquier
+combinación. Las propiedades de un símbolo colocado muestran sus entradas como campos (comando
+`set_symbol_inputs`). Un cambio conserva el identificador y los hilos; el que quitaría un punto
+de conexión con un hilo se rechaza y nombra el hilo. El símbolo de instalación *Toma de
+corriente, de 1 a 4 tomas* dibuja así de una a cuatro tomas, con y sin USB e IP44. La
+comprobación *Entradas de símbolos* enumera las entradas sin valor.
+
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`
 delante, cada borne se dibuja cuadrado; con `nfpa`, las bobinas, contactos, pulsadores,
@@ -112,6 +122,14 @@ izquierda, y hacia abajo, en la rejilla de 4 mm, cada uno con un nombre y un pun
 propios); su respuesta indica lo que aún le falta al símbolo. Las formas rellenas de un
 dibujo solo siguen rellenas si son negras o casi negras; las más claras se convierten en
 contornos. Un archivo de imagen puede ocupar hasta 4 MiB.
+**DXF:** *Exportar… › El símbolo seleccionado como dibujo DXF* escribe el símbolo entero:
+líneas, contornos, círculos y textos como tales, todo lo demás (rellenos, colores,
+condiciones, campos, imágenes) como bloques que lo contienen, los puntos de conexión como
+bloques `OEC_PIN` con campos y los puentes como líneas de la capa `OEC_BRIDGE`.
+*Importar…* vuelve a leer un dibujo así, también tras cambiarlo en un programa CAD, y el
+dibujo de cualquier otro programa como gráfico de un símbolo nuevo; si el símbolo abierto
+tiene objetos, el editor pregunta si se añade a él. Un dibujo puede tener hasta 5 MB y
+50.000 objetos.
 Un elemento seleccionado muestra **tiradores** como las formas de una página: las
 esquinas y los puntos medios de los bordes de los rectángulos, las esquinas de las
 imágenes (se conserva la relación de aspecto), los extremos y vértices de líneas y

@@ -800,6 +800,7 @@ State	状態
 Status	ステータス
 Step {} of the batch ({}) failed, the batch was taken back: {}	バッチの手順 {} ({}) が失敗したため、バッチ全体を取り消しました: {}
 Stop	停止
+Stored scripts	保存済みスクリプト
 String	ストリング
 Strip	被覆剥き
 Structure	構造
@@ -901,6 +902,7 @@ Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
 Unknown macro box	不明なマクロボックス
+Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown node: {}	不明なノード: {}
 Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
@@ -955,6 +957,7 @@ Working plane	作業面
 X position in mm (window macros)	X 位置 (mm、ウィンドウマクロ)
 Y position in mm, downwards (window macros)	Y 位置 (mm、下向き、ウィンドウマクロ)
 Yes	はい
+Yes / no	はい / いいえ
 Zs max (Ω)	Zs 最大 (Ω)
 access denied	アクセスが拒否されました
 approved	承認済み
@@ -995,6 +998,7 @@ yes	はい
 {} lx, uniformity {}	{} lx、均斉度 {}
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
+{} on page {}	ページ {1} 上の {0}
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} symbols	{} 個のシンボル

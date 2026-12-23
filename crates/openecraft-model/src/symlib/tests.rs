@@ -121,3 +121,32 @@ fn centre_puts_the_others_on_the_middle_of_the_first_element_which_stays() {
     assert_eq!(hit_bounds(&u, Hit::Prim(1)).map(|b| b.min.y), Some(0.0), "middle y of the first square is 1");
     assert_eq!(hit_bounds(&u, Hit::Prim(0)).map(|b| b.min.x), Some(0.0), "the reference does not move");
 }
+
+#[test]
+fn a_text_is_taken_by_a_window_and_by_select_all() {
+    let text = crate::symbols::Prim::Text { pos: crate::geom::p(5.0, 0.0), text: "Motor".into(), size: 2.0, anchor: crate::symbols::Anchor::Left, angle: None, color: None };
+    let u = UserSymbol { prims: vec![text], ..Default::default() };
+    let window = crate::geom::R::from_points(crate::geom::p(0.0, -5.0), crate::geom::p(20.0, 5.0));
+    assert_eq!(within(&u, window, false), vec![Hit::Prim(0)]);
+    assert_eq!(all(&u), vec![Hit::Prim(0)]);
+    assert!(hit_bounds(&u, Hit::Prim(0)).is_some());
+}
+
+#[test]
+fn a_property_block_is_taken_by_a_window() {
+    use crate::symbols::{Anchor, BlockAlign, BlockRow, PropertyBlock};
+    let block = PropertyBlock { rows: vec![BlockRow::Text("Motor".into())], pos: crate::geom::p(5.0, 0.0), step: crate::geom::p(0.0, -2.0), size: 2.0, anchor: Anchor::Left, angle: 0.0, align: BlockAlign::Start, color: None };
+    let u = UserSymbol { prims: vec![crate::symbols::Prim::PropertyBlock(block)], ..Default::default() };
+    let window = crate::geom::R::from_points(crate::geom::p(0.0, -5.0), crate::geom::p(20.0, 5.0));
+    assert_eq!(within(&u, window, false), vec![Hit::Prim(0)]);
+    assert_eq!(all(&u), vec![Hit::Prim(0)]);
+}
+
+#[test]
+fn a_turned_text_and_one_with_a_condition_are_taken_where_they_are() {
+    use crate::symbols::{Anchor, Prim};
+    let up = Prim::Text { pos: crate::geom::p(0.0, 0.0), text: "Motor".into(), size: 2.0, anchor: Anchor::Left, angle: Some(90.0), color: None };
+    let u = UserSymbol { prims: vec![Prim::When { when: "usb".into(), draw: Box::new(up) }], ..Default::default() };
+    let b = hit_bounds(&u, Hit::Prim(0)).expect("a box");
+    assert!(b.height() > b.width() && b.max.y < 0.1, "it runs upwards: {b:?}");
+}

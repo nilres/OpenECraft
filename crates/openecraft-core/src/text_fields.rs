@@ -171,7 +171,7 @@ fn symbol_fields(prj: &Project, idx: &Index, page_i: usize, s: &SymbolInst, def:
     }
     for l in render::pin_label_places(prj, idx, page_i, def, s) {
         let key = if def.pins.len() == 1 { FieldKey::OnlyPin } else { FieldKey::Pin(l.pin) };
-        let style = render::pin_text_style(s, l.anchor, l.v);
+        let style = render::pin_text_style(prj, s, l.anchor, l.v);
         // The letters as the exports draw them; an empty designation its estimated place.
         let corners = if l.text.is_empty() { rect_corners(l.bounds) } else { render::readability::text_corners(l.pos, &l.text, &style) };
         out.push(field(s.id, key, tr_fmt!("Connection point {}", l.text), l.text.clone(), corners, l.text.is_empty(), baseline_of(l.pos, &style)));
@@ -324,7 +324,10 @@ pub fn copy_settings(prj: &mut Project, page_i: usize, from: u64, to: &BTreeSet<
         s.contact_text = src.contact_text.clone();
         for (i, pp) in src.props.iter().enumerate() {
             if let Some(x) = s.props.iter_mut().find(|x| x.key == pp.key) {
-                *x = PlacedProp { offset: place(FieldKey::Prop(i), pp.offset), ..pp.clone() };
+                let offset = place(FieldKey::Prop(i), pp.offset);
+                // Marked where it is no longer the text the scheme of this symbol places.
+                let local = !s.scheme.is_empty() && (pp.local || s.scheme != src.scheme || offset != pp.offset);
+                *x = PlacedProp { offset, local, ..pp.clone() };
             }
         }
         taken += 1;
@@ -357,7 +360,7 @@ pub fn place(prj: &mut Project, idx: &Index, page_i: usize, owner: u64, key: Fie
                 *which.offset_mut(w) = Some(to);
             }
         }
-        FieldKey::Prop(i) => edit_prop(prj, page_i, owner, i, |pp| pp.offset = to),
+        FieldKey::Prop(i) => edit_local(prj, page_i, owner, i, |pp| pp.offset = to),
         FieldKey::Symbol(i) => {
             let Some(s) = prj.pages[page_i].symbols.iter().find(|s| s.id == owner) else { return };
             let to = from.offset + delta.untransform(s.rot, s.mirror);
@@ -399,6 +402,17 @@ pub fn edit_prop(prj: &mut Project, page_i: usize, owner: u64, i: usize, edit: i
     if let Some(pp) = prj.pages[page_i].symbols.iter_mut().find(|s| s.id == owner).and_then(|s| s.props.get_mut(i)) {
         edit(pp);
     }
+}
+
+/// [`edit_prop`] for a change made at the symbol (moved, turned, formatted): at a symbol of a
+/// scheme a text it changes is marked, so that placing the scheme again keeps it.
+fn edit_local(prj: &mut Project, page_i: usize, owner: u64, i: usize, edit: impl FnOnce(&mut PlacedProp)) {
+    let at_scheme = prj.pages[page_i].symbols.iter().any(|s| s.id == owner && !s.scheme.is_empty());
+    edit_prop(prj, page_i, owner, i, |pp| {
+        let before = pp.clone();
+        edit(pp);
+        pp.local |= at_scheme && *pp != before;
+    });
 }
 
 /// The settings of a field the project keeps.
@@ -453,7 +467,7 @@ pub fn format_of(prj: &Project, page_i: usize, owner: u64, key: FieldKey) -> For
                 italic: Some(t.text.italic),
                 anchor: Some(t.anchor.unwrap_or_else(|| render::usual_tag_anchor(s))),
                 angle: Some(t.angle),
-                layer: None,
+                layer: Some(t.text.layer.clone()),
                 width: Some(t.width),
             }
         }
@@ -505,7 +519,7 @@ pub fn set_format(prj: &mut Project, page_i: usize, owner: u64, key: FieldKey, f
                 l.width = f.width.map_or(l.width, |v| v.max(0.0));
             }
         }
-        FieldKey::Prop(i) => edit_prop(prj, page_i, owner, i, |pp| {
+        FieldKey::Prop(i) => edit_local(prj, page_i, owner, i, |pp| {
             set(&mut pp.text);
             pp.size = f.size.map_or(pp.size, |v| v.max(0.5));
             pp.anchor = f.anchor.unwrap_or(pp.anchor);
@@ -537,7 +551,6 @@ pub fn set_format(prj: &mut Project, page_i: usize, owner: u64, key: FieldKey, f
         }
         FieldKey::Tag => edit_tag_text(prj, page_i, owner, |t| {
             set(&mut t.text);
-            t.text.layer.clear();
             if let Some(v) = f.size {
                 t.size = v.max(0.5);
             }

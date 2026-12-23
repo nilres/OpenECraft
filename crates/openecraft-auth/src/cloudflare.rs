@@ -360,7 +360,7 @@ pub async fn check_token(State(verifier): State<Option<Arc<Verifier>>>, mut req:
 /// `X-Forwarded-Host` names the host the browser asked for.
 fn from_trusted_proxy(req: &Request) -> bool {
     let peer = req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip());
-    peer.is_some_and(|p| req.extensions().get::<TrustedProxies>().is_some_and(|t| t.0.contains(&p)))
+    peer.is_some_and(|p| req.extensions().get::<TrustedProxies>().is_some_and(|t| t.contains(p)))
 }
 
 /// A browser sent the request from a page of another origin: the cookie of Access
