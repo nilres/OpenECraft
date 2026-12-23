@@ -1636,7 +1636,6 @@ Heating elements, heating circuit manifolds and control boxes	Heizelemente, Heiz
 Height (mm)	Höhe (mm)	Hauteur (mm)	Altura (mm)
 Height above sea level	Höhe über dem Meeresspiegel	Altitude	Altura sobre el nivel del mar
 Height above the floor	Höhe über dem Boden	Hauteur au-dessus du sol	Altura sobre el suelo
-Height above the mounting plate	Höhe über der Montageplatte	Hauteur au-dessus de la plaque de montage	Altura sobre la placa de montaje
 Height above the plate	Höhe über der Platte	Hauteur au-dessus de la plaque	Altura sobre la placa
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höhe seiner Unterkante über dem Boden: ein Regal an einer Wand, ein Hängeschrank	Hauteur de son bord inférieur au-dessus du sol : une étagère murale, une armoire suspendue	Altura de su borde inferior sobre el suelo: una estantería en una pared, un armario colgado
 Height of the eyes	Augenhöhe	Hauteur des yeux	Altura de los ojos
@@ -3417,6 +3416,7 @@ Service space in front	Serviceraum davor	Espace de service devant	Espacio de ser
 Set base point	Basispunkt setzen	Définir le point de base	Fijar punto base
 Set by hand	Von Hand setzen	Régler à la main	Fijar a mano
 Set for the project	Für das Projekt gesetzt	Défini pour le projet	Fijado para el proyecto
+Set length	Vorgegebene Länge	Longueur imposée	Longitud fijada
 Set one by one	Einzeln festlegen	Définir un par un	Definir uno por uno
 Set scale	Maßstab setzen	Définir l'échelle	Fijar escala
 Set the cable lengths to the planned cut lengths	Kabellängen auf die geplanten Schnittlängen setzen	Régler les longueurs de câble sur les longueurs de coupe prévues	Fijar las longitudes de cable en las longitudes de corte planificadas

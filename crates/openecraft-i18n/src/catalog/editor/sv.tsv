@@ -1222,7 +1222,6 @@ Heating elements, heating circuit manifolds and control boxes	Värmeelement, gol
 Height (mm)	Höjd (mm)
 Height above sea level	Höjd över havet
 Height above the floor	Höjd över golvet
-Height above the mounting plate	Höjd över monteringsplåten
 Height above the plate	Höjd över plåten
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höjd på dess underkant över golvet: en hylla på en vägg, ett hängskåp
 Height of the eyes	Ögonhöjd
@@ -2640,6 +2639,7 @@ Servers	Servrar
 Service space in front	Serviceutrymme framför
 Set base point	Ange baspunkt
 Set by hand	Sätt manuellt
+Set length	Angiven längd
 Set the cable lengths to the planned cut lengths	Ställ in kabellängderna på de planerade kaplängderna
 Set value	Ange värde
 Sets the aspects of the pages and adds the template's identifiers	Anger sidornas aspekter och lägger till mallens beteckningar

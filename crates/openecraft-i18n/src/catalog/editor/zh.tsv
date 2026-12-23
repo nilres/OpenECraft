@@ -1189,7 +1189,6 @@ Heating elements, heating circuit manifolds and control boxes	加热元件、供
 Height (mm)	高度 (mm)
 Height above sea level	海拔高度
 Height above the floor	离地高度
-Height above the mounting plate	安装板以上高度
 Height above the plate	板以上高度
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	其下缘距地面的高度：墙上的搁板、悬挂的柜子
 Height of the eyes	眼睛高度
@@ -2557,6 +2556,7 @@ Servers	服务器
 Service space in front	前方维护空间
 Set base point	设置基点
 Set by hand	手动设置
+Set length	设定长度
 Set the cable lengths to the planned cut lengths	将电缆长度设置为规划的下料长度
 Set value	设置值
 Sets the aspects of the pages and adds the template's identifiers	设置页的方面并添加模板的标识符

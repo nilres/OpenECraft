@@ -1230,7 +1230,6 @@ Heating elements, heating circuit manifolds and control boxes	Isıtıcı elemanl
 Height (mm)	Yükseklik (mm)
 Height above sea level	Deniz seviyesinden yükseklik
 Height above the floor	Zeminden yükseklik
-Height above the mounting plate	Montaj plakası üzerindeki yükseklik
 Height above the plate	Plaka üzerindeki yükseklik
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Alt kenarının tabandan yüksekliği: duvardaki bir raf, asılı bir dolap
 Height of the eyes	Göz yüksekliği
@@ -2652,6 +2651,7 @@ Servers	Sunucular
 Service space in front	Öndeki servis alanı
 Set base point	Temel noktayı ayarla
 Set by hand	Elle ayarla
+Set length	Belirlenen uzunluk
 Set the cable lengths to the planned cut lengths	Kablo uzunluklarını planlanan kesim uzunluklarına ayarla
 Set value	Değer ayarla
 Sets the aspects of the pages and adds the template's identifiers	Sayfaların yönlerini ayarlar ve şablonun tanımlayıcılarını ekler
