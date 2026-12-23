@@ -104,7 +104,7 @@ const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
 /// Parameters that are ids of the vault, a format, the content of a file or a git revision, not files
 /// (tool, parameter).
-const NOT_PATHS: [(&str, &str); 6] = [("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
+const NOT_PATHS: [(&str, &str); 8] = [("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs"), ("merge_check", "ours"), ("merge_check", "theirs")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
