@@ -465,6 +465,7 @@ fn on_lanes(ways: &[Way], moves: &HashMap<(usize, usize), V3>, channels: &[Chann
         .collect();
     let half: Vec<f32> = ways.iter().map(|w| w.diameter / 2.0).collect();
     over_one_another(&mut laid, &half, channels);
+    let from_floor = channels.iter().any(|c| c.from_floor);
     laid.into_iter()
         .zip(ways)
         .map(|((points, radii, passages), way)| {
@@ -472,7 +473,10 @@ fn on_lanes(ways: &[Way], moves: &HashMap<(usize, usize), V3>, channels: &[Chann
                 return (points, radii);
             }
             let (mut points, radii) = in_ducts(points, radii, way.diameter / 2.0, channels, &passages);
-            // Over the wall of a channel it rises from its end, which stays.
+            // Over the wall of a channel filled from its floor it rises from its end, which stays.
+            if !from_floor {
+                return (points, radii);
+            }
             if let (Some(q), Some(end)) = (points.first_mut(), way.points.first().filter(|_| way.leave[0] != [0.0; 3])) {
                 *q = *end;
             }

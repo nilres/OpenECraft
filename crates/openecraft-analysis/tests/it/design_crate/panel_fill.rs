@@ -2,11 +2,8 @@
 use openecraft_core::panel::fill::*;
 // uses of the module
 use openecraft_core::panel::{DuctRun, ItemKind, PanelItem, Route, RoutedWire};
-
 use openecraft_core::model::Project;
-
 use std::collections::HashMap;
-
 use openecraft_core::model::panel::Stretch;
 use openecraft_core::panel::EndKind;
 use openecraft_core::panel::Enclosure;

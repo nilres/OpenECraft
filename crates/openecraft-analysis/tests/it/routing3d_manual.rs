@@ -403,3 +403,53 @@ fn a_wire_that_follows_leaves_the_other_one_through_the_cable_ducts() {
     let in_front: f32 = it.points.windows(2).filter(|s| s[0][2].min(s[1][2]) > 90.0).map(|s| dist(s[0], s[1])).sum();
     assert!(it.follows.is_some() && in_front < 100.0, "{in_front}: {:?}", it.points);
 }
+
+/// The wires of the demo and their lengths (mm) before routes could be laid by hand.
+const DEMO_BEFORE: [(&str, f32); 26] = [
+    ("-Q1:1|-F1:1", 768.8),
+    ("-X1:PE|-T1:PE", 1049.2),
+    ("-Q1:2|-K1:1", 340.5),
+    ("-Q1:4|-K1:3", 346.5),
+    ("-Q1:6|-K1:5", 352.5),
+    ("-K1:2|-X1:1", 326.0),
+    ("-K1:4|-X1:2", 329.8),
+    ("-K1:6|-X1:3", 333.6),
+    ("-F1:2|-T1:L", 1062.2),
+    ("-T1:L+|-S1:11", 1421.0),
+    ("-S1:11|-K1:53", 1412.1),
+    ("-K1:53|-K1:83", 516.8),
+    ("-K1:83|-S4:13", 1283.4),
+    ("-T1:M|-K1:A2", 775.2),
+    ("-K1:A2|-P1:X2", 1436.7),
+    ("-P1:X2|-P2:X2", 305.0),
+    ("-S1:12|-S2:11", 377.5),
+    ("-S2:12|-S3:13", 705.0),
+    ("-S3:13|-K1:13", 1147.7),
+    ("-S3:14|-Q1:21", 1250.8),
+    ("-Q1:21|-K1:14", 953.5),
+    ("-Q1:22|-K1:A1", 328.5),
+    ("-K1:54|-P1:X1", 1539.6),
+    ("-K1:84|-A1:I0.2", 494.8),
+    ("-S4:14|-A1:I0.1", 1498.6),
+    ("-A2:Q0.1|-P2:X1", 1678.6),
+];
+
+#[test]
+fn a_project_without_the_new_settings_keeps_its_routes_and_lengths() {
+    let mut prj = demo_project();
+    let rules = &prj.layout.routing;
+    assert!(!rules.fill_from_floor && !rules.hinge_loop, "off by default");
+    let lengths = |prj: &Project| -> Vec<(String, f32)> { Analysis::build(prj).wiring.iter().map(|w| (openecraft_core::routing3d::wire_key(w), w.length)).collect() };
+    let same = |now: &[(String, f32)]| now.len() == DEMO_BEFORE.len() && now.iter().zip(DEMO_BEFORE).all(|(a, b)| a.0 == b.0 && (a.1 - b.1).abs() < 0.1);
+    let before = lengths(&prj);
+    assert!(same(&before), "{before:?}");
+    // Filled from their floor the ducts carry the same wires as long as before.
+    prj.layout.routing.fill_from_floor = true;
+    assert_eq!(lengths(&prj), before);
+    // With the loop worked out only wires with an end on the door change.
+    prj.layout.routing.hinge_loop = true;
+    let on_door: Vec<bool> = Analysis::build(&prj).wiring.iter().map(|w| w.door != (None, None)).collect();
+    let looped = lengths(&prj);
+    assert!(looped.iter().zip(&before).zip(&on_door).all(|((a, b), door)| *door || a == b), "{looped:?}");
+    assert!(looped != before);
+}
