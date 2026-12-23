@@ -156,7 +156,7 @@ impl Branch {
         let (mut merged, _) = storage::join(&files).map_err(fail)?;
         merged.go_on_as(&main.working_copy());
         self.leave_ids(&mut merged);
-        check(main, &head, &merged).map_err(fail)?;
+        check(&self.base, main, &head, &merged).map_err(fail)?;
         Ok(merged)
     }
 
@@ -203,8 +203,9 @@ fn read_ops(name: &str, text: &str) -> Result<Vec<TypedOp>, String> {
     text.lines().filter(|l| !l.trim().is_empty()).map(|l| serde_json::from_str(l).map_err(|e| tr_fmt!("The branch {} cannot be read: {}", name, e))).collect()
 }
 
-/// Refuses a merged project whose data has a fault neither side has: an id used twice, two devices of one name.
-fn check(main: &Project, head: &Project, merged: &Project) -> Result<(), String> {
+/// Refuses a merged project whose data has a fault neither side has: an id used twice, two devices of one name, a device
+/// renamed on one side that the other side used further under its old name.
+fn check(base: &Project, main: &Project, head: &Project, merged: &Project) -> Result<(), String> {
     fn twice<T: Ord>(all: impl IntoIterator<Item = T>) -> BTreeSet<T> {
         let mut seen = BTreeSet::new();
         let mut twice = BTreeSet::new();
@@ -221,11 +222,26 @@ fn check(main: &Project, head: &Project, merged: &Project) -> Result<(), String>
     if let Some(id) = twice(merged.object_ids()).difference(&known).next() {
         return Err(tr_fmt!("Id {} is used more than once", id));
     }
-    // A name both sides gave to a device of their own: one of the two would take the data of the other.
+    // A name both sides gave to a device of their own: one of the two would take the data of the other. A device of the
+    // start that one side alone removed and made anew is no such case.
     for (tag, id) in main.names.iter() {
-        let theirs = head.names.get(tag);
-        if theirs.is_some_and(|t| t != id) {
+        let Some(theirs) = head.names.get(tag).filter(|t| *t != id) else { continue };
+        let start = base.names.get(tag);
+        let anew = (start == Some(id) && head.names.tag_of(*id).is_none()) || (start == Some(theirs) && main.names.tag_of(*theirs).is_none());
+        if !anew {
             return Err(tr_fmt!("The project and the branch each have a device {} of their own: rename one of them, then merge", tag));
+        }
+    }
+    // The files name a device by its tag: what one side added to a device under the name the other side changed would be
+    // a second device.
+    let used = merged.device_tags();
+    for (tag, id) in base.names.iter() {
+        for (renamed, other) in [(head, main), (main, head)] {
+            let Some(new) = renamed.names.tag_of(*id).filter(|new| *new != tag.as_str()) else { continue };
+            let kept = other.names.get(tag) == Some(id) && !renamed.names.contains_key(tag);
+            if kept && (used.contains(tag.as_str()) || merged.devices.contains_key(tag)) {
+                return Err(tr_fmt!("The device {} is called {} on one side and is still used by its old name on the other: rename it there too, then merge", tag, new));
+            }
         }
     }
     Ok(())
@@ -262,9 +278,10 @@ pub struct Stored {
     seen: Vec<u8>,
 }
 
-/// A name of a branch: letters, digits, `-` and `_`.
+/// A name of a branch: letters, digits, `-` and `_`, as a folder name every system allows (at most 64 characters, no
+/// device name of Windows).
 pub fn valid_name(name: &str) -> bool {
-    !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    crate::collab::valid_name(name) && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
 impl Branches {
@@ -275,13 +292,15 @@ impl Branches {
 
     /// The stored branches, by name.
     pub fn names(&self) -> Vec<String> {
-        let mut names: Vec<String> = self.fs.list(&self.dir).unwrap_or_default().into_iter().map(|e| e.name).filter(|n| self.exists(n)).collect();
+        let stored = |name: &String| valid_name(name) && self.fs.stat(&self.dir.join(name).join(BASE_FILE)).is_ok();
+        let mut names: Vec<String> = self.fs.list(&self.dir).unwrap_or_default().into_iter().map(|e| e.name).filter(stored).collect();
         names.sort();
         names
     }
 
+    /// Whether there is the branch `name`, in this letter case (not every file system tells it apart).
     pub fn exists(&self, name: &str) -> bool {
-        valid_name(name) && self.fs.stat(&self.dir.join(name).join(BASE_FILE)).is_ok()
+        self.names().iter().any(|n| n == name)
     }
 
     fn folder(&self, name: &str) -> Result<PathBuf, String> {
@@ -294,8 +313,9 @@ impl Branches {
     /// Makes the branch `name` of `main`, which leaves its ids free from then on.
     pub fn create(&self, name: &str, main: &mut Project) -> Result<(), String> {
         let folder = self.folder(name)?;
-        if self.exists(name) {
-            return Err(tr_fmt!("The branch {} exists already", name));
+        // Names that differ in letter case only are one folder on Windows and macOS.
+        if let Some(there) = self.names().into_iter().find(|n| n.eq_ignore_ascii_case(name)) {
+            return Err(tr_fmt!("The branch {} exists already", there));
         }
         // The ids of a branch that cannot be read may be in use: no branch is made beside it.
         let mut above = 0;
