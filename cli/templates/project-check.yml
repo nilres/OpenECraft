@@ -62,8 +62,9 @@ jobs:
         if: ${{ !cancelled() && steps.pictures.outcome == 'success' }}
         env:
           PICTURES: ${{ steps.pictures.outputs.artifact-url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
         run: |
-          printf '\n[Pictures of the pages](%s)\n' "$PICTURES" >> "$RUNNER_TEMP/changes/changes.md"
+          printf '\n[Pictures of the pages](%s) at commit %s\n' "$PICTURES" "$COMMIT" >> "$RUNNER_TEMP/changes/changes.md"
           cat "$RUNNER_TEMP/changes/changes.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.pictures.outcome == 'success' }}
@@ -83,7 +84,8 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: openecraft-changes
-      # One comment per pull request, written again by every run.
+      # One comment per pull request, written again by every run that drew the pages: it names
+      # their commit, as a run that fails before that leaves it as it is.
       - name: Comment
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,7 +93,9 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
         run: |
           { printf '%s\n' "$MARKER"; cat changes.md; } > comment.md
-          id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith(env.MARKER))) | .id' | head -n 1)"
+          # Not piped: a failed request would look like no comment, and a second one would follow.
+          ids="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith(env.MARKER))) | .id')"
+          id="$(printf '%s\n' "$ids" | head -n 1)"
           if [ -n "$id" ]; then
             gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" --field body=@comment.md
           else

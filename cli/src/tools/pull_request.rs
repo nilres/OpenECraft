@@ -135,18 +135,25 @@ fn changed_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (changed, pictures) = drawn(s, prj, |prj, an| {
         let (mut changed, mut pictures) = (Vec::new(), String::new());
         for (i, page) in prj.pages.iter().enumerate() {
-            if old.get(&page.id) == Some(&page_svg_with(prj, an, i)) {
+            // A document page draws only the name and size of its file.
+            let document = before.pages.iter().find(|p| p.id == page.id).and_then(|p| p.graphics().document());
+            if old.get(&page.id) == Some(&page_svg_with(prj, an, i)) && document == page.graphics().document() {
                 continue;
             }
             let name = page_full_name(page);
             if output.is_some() {
-                let png = page_image::png(prj, an, i, page_image::DEFAULT_WIDTH, OutputMode::Colour)?;
-                pictures.push_str(&format!("<h2>{0}</h2>\n<img alt=\"{0}\" src=\"data:image/png;base64,{1}\">\n", esc(&name), base64_encode(&png)));
+                let title = esc(&name);
+                // A page that cannot be drawn does not take the others with it.
+                let picture = match page_image::png(prj, an, i, page_image::DEFAULT_WIDTH, OutputMode::Colour) {
+                    Ok(png) => format!("<img alt=\"{title}\" src=\"data:image/png;base64,{}\">", base64_encode(&png)),
+                    Err(e) => format!("<p>{}</p>", esc(&e)),
+                };
+                pictures.push_str(&format!("<h2>{title}</h2>\n{picture}\n"));
             }
             changed.push(name);
         }
-        Ok::<_, String>((changed, pictures))
-    })?;
+        (changed, pictures)
+    });
     let removed: Vec<String> = before.pages.iter().filter(|p| !prj.pages.iter().any(|q| q.id == p.id)).map(page_full_name).collect();
     if let Some(folder) = output {
         let (lang, title) = (openecraft_i18n::lang().code(), esc(&changed_title(&changed)));

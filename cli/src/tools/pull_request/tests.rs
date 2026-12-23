@@ -29,6 +29,11 @@ fn the_workflow_is_yaml_with_the_least_rights() {
     // The job that may write takes nothing of the pull request but the list.
     let comment = yaml["jobs"]["comment"]["steps"].as_vec().unwrap();
     assert!(comment.iter().all(|s| !s["uses"].as_str().unwrap_or_default().starts_with("actions/checkout") && !s["run"].as_str().unwrap_or_default().contains("openecraft-cli")));
+    // The list names its commit, and a failed request for the comments ends the script (no pipe takes its status).
+    let scripts: Vec<String> = steps(&yaml).iter().filter_map(|s| s["run"].as_str().map(str::to_string)).collect();
+    assert!(scripts.iter().any(|s| s.contains("\"$COMMIT\"")));
+    let asks: Vec<&str> = scripts.iter().flat_map(|s| s.lines()).filter(|l| l.contains("$(gh ")).collect();
+    assert!(!asks.is_empty() && asks.iter().all(|l| l.starts_with("ids=\"$(gh api ") && l.ends_with("')\"")), "{asks:?}");
     let ci = include_str!("../../../../.github/workflows/ci.yml");
     for step in steps(&yaml) {
         if let Some(action) = step["uses"].as_str() {

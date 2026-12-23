@@ -879,7 +879,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
 - **Pull requests of a project repository:** built (3.17b, second half; not yet tried in a run on GitHub):
   `setup_git --workflow` writes the template
   `cli/templates/project-check.yml` as a GitHub workflow, which runs `check_files`, `check` and `changed_pages` on the
-  merge of a pull request. `changed_pages` compares each page as drawn (SVG) with the project at a git revision. The job
+  merge of a pull request. `changed_pages` compares each page as drawn (SVG), and the file
+  embedded in a document page, with the project at a git revision. The job
   that reads the files of the pull request has a token that only reads; a second one, which runs nothing of it, writes the
   comment. Limits: the comment links to the pictures, since GitHub shows none in a comment that are not published
   somewhere; one project per workflow file.

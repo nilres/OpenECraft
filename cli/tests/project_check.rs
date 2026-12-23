@@ -1,7 +1,8 @@
 //! What the GitHub workflow of a project repository runs (roadmap 3.17, `cli/templates/project-check.yml`), run by the
 //! built command line in a real git repository.
 
-use openecraft_core::model::Project;
+use openecraft_core::frame::{self, Paper, PlotFrame};
+use openecraft_core::model::{PageKind, Project};
 use openecraft_core::sample::demo_project;
 use openecraft_core::store::{layout, ProjectFolder};
 use serde_json::Value;
@@ -76,6 +77,33 @@ fn the_commands_of_the_workflow_find_changed_pages_and_broken_files() {
     assert!(pages.contains(&name(1).as_str()) && !pages.contains(&name(0).as_str()) && pages.len() < demo.pages.len(), "{out}");
     assert_eq!(pictures(), pages.len());
     assert!(std::fs::read_to_string(output.join("changes.md")).unwrap().contains(&format!("- `{}`", name(1))));
+
+    // Another file of the same name and size in a document page, which draws the same.
+    let embed = |bytes: &[u8]| {
+        let document = openecraft_core::document::Document::new("datasheet.pdf", bytes);
+        change(&manifest, |p| {
+            p.pages[0].kind = PageKind::Document;
+            *p.pages[0].graphics_mut().document_mut() = Some(document);
+        });
+        commit(&repo);
+    };
+    embed(b"one");
+    embed(b"two");
+    assert_eq!(changed("HEAD^1")["changed"], serde_json::json!([name(0)]));
+    assert_eq!(pictures(), 1);
+
+    // A page too tall for a picture is listed, and the others keep theirs.
+    change(&manifest, |p| {
+        frame::set(p, PlotFrame { name: "Tall".into(), paper: Paper::Custom, custom: [50.0, 5000.0], ..Default::default() }).unwrap();
+        p.pages[0].frame = "Tall".into();
+        p.pages[1].symbols[0].pos.x += 10.0;
+    });
+    commit(&repo);
+    let out = changed("HEAD^1");
+    let pages = out["changed"].as_array().unwrap();
+    assert!(pages.contains(&name(0).into()) && pages.contains(&name(1).into()), "{out}");
+    assert_eq!(pictures(), pages.len() - 1);
+    assert!(std::fs::read_to_string(output.join("pages.html")).unwrap().contains("too large"));
 
     // A page taken out.
     let last = demo.pages.len() - 1;
