@@ -609,7 +609,8 @@ async fn passwords_and_failed_sign_ins() {
 async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
     let app = router(state(Some(TOKEN)).with_trusted_proxies(openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }));
     sign_up(&app, "anna", "Reader", "").await;
-    let login = |spoofed: String, client: &'static str| async {
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
         let req = Request::builder()
             .method("POST")
             .uri("/api/v1/login")

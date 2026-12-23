@@ -487,7 +487,8 @@ async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
     let app = router(AppState { trusted_proxies: openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }, ..state(None, false) });
     let admin = UserUpdate { password: Some("root-password".into()), role: Some(ProjectRole::Admin), projects: vec![], groups: None };
     let _: ProjectUser = ok(&app, "PUT", "/api/v1/users/root", &admin).await;
-    let login = |spoofed: String, client: &'static str| async {
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
         let req = Request::builder()
             .method("POST")
             .uri("/api/v1/login")
