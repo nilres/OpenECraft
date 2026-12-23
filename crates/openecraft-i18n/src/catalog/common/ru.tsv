@@ -487,6 +487,7 @@ No report block {}	Нет блока отчёта {}
 No revision {}	Нет ревизии {}
 No room named {}	Нет помещения с именем {}
 No routed wire {} – {}	Нет проложенного провода {} – {}
+No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No rule {}	Нет правила {}
 No scenario named {}	Нет сценария с именем {}
 No segment {}	Нет сегмента {}
@@ -540,6 +541,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Ссылками �
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
+Opening	Проём
 Operating pressure	Рабочее давление
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
@@ -737,6 +739,7 @@ Rotation	Поворот
 Round	Круглый
 Route	Обход
 Routing	Прокладка
+Routing rules	Правила прокладки
 Rows of modules (east-west: rows of pairs)	Ряды модулей (восток-запад: ряды пар)
 Rule	Правило
 Rule set	Набор правил

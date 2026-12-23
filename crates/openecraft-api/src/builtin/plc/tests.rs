@@ -250,3 +250,51 @@ fn address_areas_are_a_typed_step_that_undoes() {
     let prj = step(&p, &prj, "configure_plc_hardware", json!({}), true, &[]);
     step(&p, &prj, "set_plc_card", json!({ "card": "-A1", "areas": "I4:16" }), true, &[]);
 }
+
+/// A project with the controller PLC1 on the PROFINET network PN and the drive -T1, which is no station.
+fn with_drive() -> Session {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: 123, sym: "motor".into(), tag: "-T1".into(), ..Default::default() });
+    let mut s = with_project(prj);
+    run(&mut s, "set_bus_system", json!({ "name": "PN" })).unwrap();
+    run(&mut s, "set_station", json!({ "name": "PLC1", "device": "GEN.CPU-PN", "network": "PN", "address": "192.168.0.1" })).unwrap();
+    s
+}
+
+#[test]
+fn a_drive_without_station_joins_a_bus_through_its_port() {
+    let mut s = with_drive();
+    let hw = run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "X150 P1", "network": "PN", "address": "192.168.0.7" })).unwrap();
+    assert_eq!(hw["bus_ports"], json!([{ "device": "-T1", "port": "X150 P1", "kind": "profinet", "network": "PN", "address": "192.168.0.7" }]));
+    assert_eq!(hw["problems"], json!([]));
+    let hw = run(&mut s, "connect_ports", json!({ "a": "PLC1:X1 P1", "b": "-T1:X150 P1", "create_cable": true })).unwrap();
+    assert_eq!((&hw["connections"][0]["network"], &hw["connections"][0]["b"]), (&json!("PN"), &json!("-T1:X150 P1")));
+    assert_eq!(hw["bus_cables"].as_array().unwrap().len(), 1);
+    assert_eq!(hw["problems"], json!([]));
+    // The connection refers to the ID: it follows a rename.
+    let hw = run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "X150 P1", "new_name": "X1" })).unwrap();
+    assert_eq!(hw["connections"][0]["b"], "-T1:X1");
+    let hw = run(&mut s, "remove_bus_port", json!({ "device": "-T1", "port": "X1" })).unwrap();
+    assert_eq!((&hw["bus_ports"], &hw["connections"]), (&json!([]), &json!([])));
+}
+
+#[test]
+fn a_device_on_a_bus_is_checked_like_a_station() {
+    let mut s = with_drive();
+    let problems = |hw: Value| hw["problems"].as_array().unwrap().iter().map(|p| p.as_str().unwrap().to_string()).collect::<Vec<_>>();
+    run(&mut s, "set_station", json!({ "name": "ET1", "kind": "io_device", "device": "GEN.IM-PN", "network": "PN", "controller": "PLC1" })).unwrap();
+    run(&mut s, "connect_ports", json!({ "a": "PLC1:X1 P1", "b": "ET1:X1 P1" })).unwrap();
+    // Two ports of a device share its address; the address of the controller is taken.
+    run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "P1", "network": "PN", "address": "192.168.0.1" })).unwrap();
+    let hw = run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "P2", "network": "PN", "address": "192.168.0.1" })).unwrap();
+    assert_eq!(problems(hw), ["Address 192.168.0.1 is used by PLC1 and -T1", "Device -T1 is not connected to bus PN"]);
+    run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "P2", "address": "192.168.0.9" })).unwrap();
+    run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "P1", "address": "192.168.0.9" })).unwrap();
+    let hw = run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "P1", "kind": "ethercat" })).unwrap();
+    assert_eq!(problems(hw), ["-T1: port P1 is not a PROFINET port", "Device -T1 is not connected to bus PN"]);
+    // Refused: no such device, the head of a station, a port the device lacks.
+    assert!(run(&mut s, "set_bus_port", json!({ "device": "-T9", "port": "P1" })).unwrap_err().contains("No device -T9"));
+    assert!(run(&mut s, "connect_ports", json!({ "a": "PLC1:X1 P1", "b": "-T1:P3" })).unwrap_err().contains("no bus port P3"));
+    run(&mut s, "set_station", json!({ "name": "ET1", "tag": "-T1" })).unwrap();
+    assert!(run(&mut s, "set_bus_port", json!({ "device": "-T1", "port": "P3" })).unwrap_err().contains("is the station ET1"));
+}

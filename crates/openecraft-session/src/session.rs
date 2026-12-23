@@ -316,6 +316,9 @@ pub struct Session {
     /// How many writes to the folder had succeeded when the drawings in memory were last
     /// compared with its files ([`Session::bind_drawings`]): only a write makes another match.
     bound_writes: Option<u64>,
+    /// The folder whose merges are to be noted before the first line this session writes to its journal
+    /// (`journal_history::arrivals`): a folder only shown is not written.
+    arrivals_due: Option<std::path::PathBuf>,
     /// The files of the folder were compared with `stored` since it was attached: they are of this
     /// layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the first
     /// write writes every file); until then the first write checks.
@@ -727,6 +730,7 @@ impl Session {
             store_writes: 0,
             bound_writes: None,
             raise: Raise::default(),
+            arrivals_due: None,
             stored_checked: false,
             save_error: None,
             lease: None,
@@ -1133,6 +1137,7 @@ impl Session {
             self.guest = Some(*joined);
             self.journal = None;
         }
+        self.arrivals_due = manifest.as_deref().and_then(|m| m.parent()).filter(|_| self.journal.is_some()).map(Into::into);
         if self.stored_at != manifest {
             // The lease is of the folder before: this one is hosted under one of its own, or none.
             self.lease = None;
@@ -1420,6 +1425,9 @@ impl Session {
             self.unfolded_since = Some(0);
         }
         let (mut recorded, mut refused) = (Vec::new(), false);
+        if let Some(dir) = self.arrivals_due.take().filter(|_| self.journal.is_some()) {
+            openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), &dir);
+        }
         if let Some(journal) = &mut self.journal {
             for (_, txn) in fresh {
                 match journal.record(&txn) {
