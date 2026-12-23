@@ -9,7 +9,8 @@ auch für das HTML-Druckdokument; *Datei › Drucken* bietet alle Seiten oder di
 Seite im Druckdialog des Systems an, im Browser in dessen Druckdialog) mit Lesezeichen je Seite, anklickbaren
 Querverweisen und Auswertungszeilen (Links auf ausgelassene Seiten entfallen); Texte jenseits von Latin-1 wie Polnisch, Tschechisch, Türkisch,
 Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift Ubuntu
-geschrieben, durchsuchbar und kopierbar, **DXF** und **DWG**
+geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
+`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
@@ -54,6 +55,17 @@ Zeichnung bringt ihre Elemente auf die Layer des Projekts zurück, von denen sie
 werden mit dem reinen Rust-Crate [acadrust](https://crates.io/crates/acadrust) gelesen
 (und geschrieben), auch im Browser. EDZ-Dateien des EPLAN Data Portal werden als Artikel gelesen (siehe [Artikelverwaltung](parts.md)); ihre 2D-Fenstermakros werden zu Symbolen und ihre 3D-Makros zu den
 3D-Modellen der Artikel.
+
+Eine Zeichnung, deren Blöcke ein Betriebsmittelkennzeichen als Attribut tragen (`TAG`,
+`NAME`, `DEVICE`, `DESIGNATION` oder `BMK`), öffnet sich zuerst in der Importvorschau. Die
+Vorschau listet die Seite, die Symbole und die Betriebsmittel, die der Import hinzufügen
+würde, die Betriebsmittel, die das Projekt schon hat (am Kennzeichen gefunden; sie behalten
+ihre Daten und bekommen nur die Artikel und Eigenschaften, die ihnen fehlen), und die
+Elemente, die er auslässt. Nichts ändert sich bis *Alles importieren*: Das importiert die
+Zeichnung als einen Rückgängig-Schritt und zeigt die neue Seite. Die Parameter über der Liste
+wandeln die Blöcke in Symbole um (anfangs angehakt), verkleinern eine große Zeichnung und
+ordnen die Attribute zu, z. B. `BMK=tag,PN=part`. Kommandozeile / MCP: `import_dxf` und
+`import_dwg` mit `symbols`, und `dry_run` für den Vorschlag.
 
 **Referenzzeichnungen** (*Einfügen › Referenzzeichnung…*; der Abschnitt
 *Referenzzeichnungen* der *Seiteneigenschaften* und, für eine Etage, der Registerkarte

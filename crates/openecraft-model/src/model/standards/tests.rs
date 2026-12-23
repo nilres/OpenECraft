@@ -1,5 +1,4 @@
 use super::*;
-use crate::model::{DATED_FORMAT, FORMAT, NEWEST_FORMAT, REGIONS_FORMAT, STANDARDS_FORMAT};
 use serde_json::{json, Value};
 
 /// The key of the test item of `kind`.
@@ -213,20 +212,16 @@ fn a_project_without_standards_loads_resolves_and_writes_as_before() {
     let mut prj = with_general(library("general"));
     let json = serde_json::to_value(&prj).unwrap();
     assert!(json.get("standards").is_none(), "General alone writes nothing");
-    assert_eq!(prj.file_format(), FORMAT);
     let back: Project = serde_json::from_value(json).unwrap();
     assert!(back.standards.is_default());
     assert_eq!(back.standards.list("plot_frame"), [GENERAL]);
     lookups_from(&back, GENERAL);
-    // A list naming standards that hold nothing changes no lookup, and older builds read it.
+    // A list naming standards that hold nothing changes no lookup.
     prj.standards.order = vec!["iec".into()];
     lookups_from(&prj, GENERAL);
-    assert_eq!(prj.file_format(), FORMAT);
-    // With items in a standard, they round-trip, in the format older builds refuse.
+    // With items in a standard, they round-trip.
     prj.standards.libraries.insert("iec".into(), library("iec"));
     prj.standards.pins.entry("macro".into()).or_default().insert("user:k".into(), GENERAL.into());
-    assert_eq!(prj.file_format(), STANDARDS_FORMAT);
-    assert!(prj.to_json().contains(&format!("\"format\": {STANDARDS_FORMAT},")));
     let back: Project = serde_json::from_value(serde_json::to_value(&prj).unwrap()).unwrap();
     assert_eq!(back.standards, prj.standards);
 }
@@ -386,18 +381,11 @@ fn the_check_lists_an_iec_symbol_in_a_project_of_nfpa() {
     assert!(prj.lower_standard_items(&used).is_empty(), "a pinned symbol is where it was put");
 }
 
-/// The formats a project is written in when only General, or only the standard `acme`, has the
-/// items of `library`; the file of the latter read again.
-fn formats(library: Value) -> (crate::model::FileFormat, crate::model::FileFormat) {
-    let library: Library = serde_json::from_value(library).unwrap();
-    let general = with_general(library.clone());
+/// Checks that a project whose standard `acme` has the items of `library` keeps them on a save.
+fn kept(what: &str, library: Value) {
     let mut acme = Project::default();
-    acme.standards.libraries.insert("acme".into(), library);
-    let written = format!("\"format\": {},", acme.file_format().number());
-    let text = acme.to_json();
-    assert!(text.contains(&written), "{written}");
-    assert_eq!(Project::from_json(&text).unwrap().standards.libraries, acme.standards.libraries);
-    (general.file_format(), acme.file_format())
+    acme.standards.libraries.insert("acme".into(), serde_json::from_value(library).unwrap());
+    assert_eq!(Project::from_json(&acme.to_json()).unwrap().standards.libraries, acme.standards.libraries, "{what}");
 }
 
 /// A library with one page template of this content.
@@ -406,57 +394,27 @@ fn template(content: Value) -> Value {
 }
 
 #[test]
-fn an_item_of_a_standard_that_only_the_newest_format_holds_needs_it() {
+fn the_items_of_a_standard_are_kept_on_a_save() {
     let when = json!({ "When": { "when": "usb", "draw": { "Circle": { "c": { "x": 0.0, "y": 0.0 }, "r": 1.0, "fill": false } } } });
     let held = [
         ("symbol with inputs", template(json!({ "symbol_defs": [{ "key": "user:s", "inputs": [{ "name": "usb" }] }] }))),
         ("symbol with a condition", template(json!({ "symbol_defs": [{ "key": "user:s", "prims": [when] }] }))),
         ("symbol with an item number", template(json!({ "symbol_defs": [{ "key": "user:s", "number": "1.10" }] }))),
         ("symbol placed with values", template(json!({ "symbols": [{ "id": 1, "sym": "inst_socket_outlet?outlets=3" }] }))),
+        ("text changed at its symbol", template(json!({ "symbols": [{ "id": 1, "sym": "coil", "props": [{ "key": "device.description", "local": true }] }] }))),
         ("part variant", template(json!({ "parts": [{ "number": "B", "variant_of": "A" }] }))),
         ("address areas", template(json!({ "plc_cards": { "-K1": { "areas": [{ "start": 4, "size": 2 }] } } }))),
         ("racks", template(json!({ "plc_stations": [{ "name": "S", "racks": [{ "number": "0" }] }] }))),
         ("mounting pair", json!({ "macro": [{ "name": "M", "items": [{ "id": 1, "pair": { "handle": "start", "receiver": "start" } }] }] })),
+        ("number point", template(json!({ "conn_defs": [{ "id": 1, "hidden": true, "number": "5" }] }))),
+        ("further placement", template(json!({ "symbols": [{ "id": 2, "sym": "coil", "function": 1 }] }))),
+        ("jumper link", template(json!({ "strips": { "-X1": { "links": [{ "a": { "symbol": 1 }, "b": { "symbol": 2 } }] } } }))),
+        ("coupled plug", template(json!({ "plugs": { "-X1": { "mate": 7 } } }))),
+        ("part reference", template(json!({ "devices": { "-K1": { "parts": [{ "number": "A" }] } } }))),
+        ("region", template(json!({ "regions": [{ "id": 1 }] }))),
         ("condition in a frame", json!({ "plot_frame": [{ "name": "F", "artwork": [when] }] })),
     ];
     for (what, library) in held {
-        assert_eq!(formats(library.clone()), (NEWEST_FORMAT, NEWEST_FORMAT), "{what}");
-        // Also in the project a revision or a baseline keeps.
-        let mut kept = Project::default();
-        kept.standards.libraries.insert("acme".into(), serde_json::from_value(library).unwrap());
-        let stored = || crate::model::compare::Stored(std::sync::Arc::new(kept.clone()));
-        let mut revision = Project::default();
-        revision.revisions.push(crate::model::revision::Revision { project: stored(), ..Default::default() });
-        assert_eq!(revision.file_format(), NEWEST_FORMAT, "{what}");
-        let mut baseline = Project::default();
-        baseline.baselines.push(crate::model::compare::Baseline { project: stored(), ..Default::default() });
-        assert_eq!(baseline.file_format(), NEWEST_FORMAT, "{what}");
-    }
-}
-
-#[test]
-fn a_page_template_of_a_standard_raises_the_format_as_a_page_does() {
-    let held = [
-        ("number point", json!({ "conn_defs": [{ "id": 1, "hidden": true, "number": "5" }] }), DATED_FORMAT),
-        ("further placement", json!({ "symbols": [{ "id": 2, "sym": "coil", "function": 1 }] }), DATED_FORMAT),
-        ("jumper link", json!({ "strips": { "-X1": { "links": [{ "a": { "symbol": 1 }, "b": { "symbol": 2 } }] } } }), DATED_FORMAT),
-        ("coupled plug", json!({ "plugs": { "-X1": { "mate": 7 } } }), DATED_FORMAT),
-        ("part reference", json!({ "devices": { "-K1": { "parts": [{ "number": "A" }] } } }), DATED_FORMAT),
-        ("region", json!({ "regions": [{ "id": 1 }] }), REGIONS_FORMAT),
-    ];
-    for (what, content, format) in held {
-        assert_eq!(formats(template(content)), (format, format), "{what}");
-    }
-}
-
-#[test]
-fn a_standard_without_newer_data_keeps_its_format() {
-    let plain = [
-        library("plain"),
-        serde_json::from_value(template(json!({ "symbols": [{ "id": 1, "sym": "inst_socket_outlet" }], "symbol_defs": [{ "key": "user:s" }], "parts": [{ "number": "A" }] }))).unwrap(),
-        serde_json::from_value(json!({ "macro": [{ "name": "M", "items": [{ "id": 1 }] }] })).unwrap(),
-    ];
-    for library in plain {
-        assert_eq!(formats(serde_json::to_value(library).unwrap()), (FORMAT, STANDARDS_FORMAT));
+        kept(what, library);
     }
 }

@@ -880,6 +880,22 @@ fn what_only_switched_off_content_uses_is_in_use() {
 }
 
 #[test]
+fn a_dictionary_entry_with_a_placeholder_that_only_switched_off_content_fits_is_in_use() {
+    use openecraft_core::{maintenance, translation};
+    let mut prj = used_while_off();
+    set_active(&mut prj, "Off", true).unwrap();
+    prj.pages[0].texts[0].text = "Only here 7".into();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!(prj.pages[0].texts.is_empty());
+    for line in ["Only here %0", "Spare %0"] {
+        prj.languages.dictionary.insert(line.into(), Default::default());
+    }
+    assert_eq!(maintenance::plan(&prj, &Default::default()).remove.translations, ["Spare %0"]);
+    assert_eq!(translation::remove_unused(&mut prj), 1);
+    assert!(prj.languages.dictionary.contains_key("Only here %0"));
+}
+
+#[test]
 fn a_deleted_device_keeps_the_data_its_switched_off_function_needs() {
     let mut prj = used_while_off();
     prj.devices.insert("-K9".into(), Default::default());

@@ -5,6 +5,7 @@
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
 use openecraft_core::exporters::{marked, output, page_index, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
 use openecraft_core::charset::{Changed, Charset};
+use openecraft_core::frame::Paper;
 use openecraft_core::ext::{Export, Exported, Exporter, Registry};
 use openecraft_core::params::{optional, optional_values, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
@@ -23,6 +24,8 @@ const WIDTH: Param = optional("width", Kind::Int, tr_const!("Width of the pictur
 const TYPE: Param = optional_values("type", tr_const!("File type of the pictures: png (default), jpg, bmp, gif or tiff"), &Format::KEYS);
 const DEPTH: Param = optional("depth", Kind::Int, tr_const!("Colour depth in bits: 24 (default; a GIF has up to 256 colours instead), 8 (grey) or 1 (black and white, not for JPG)"));
 const QUALITY: Param = optional("quality", Kind::Int, tr_const!("Quality of a JPG, 1 to 100 (default: 90)")).range(*QUALITIES.start(), *QUALITIES.end());
+const PAPER: Param = optional_values("paper", tr_const!("Paper format every page is scaled to (default: the format of its plot frame)"), &["A0", "A1", "A2", "A3", "A4", "Letter", "Legal", "Tabloid"]);
+const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the page in mm, with paper (default: 10)"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
 
@@ -69,6 +72,15 @@ fn picture(format: Format) -> impl Fn(&openecraft_core::model::Project, &openecr
         let style = picture_style(a, format)?;
         marked(prj, an, a, |prj, an| page_image::picture(prj, an, page, style).map(Export::Binary))
     }
+}
+
+/// The paper of the options `paper` and `margin`.
+fn on_paper(a: &Args) -> Result<Option<crate::pdf::OnPaper>, String> {
+    let Some(name) = a.str("paper").filter(|n| !n.trim().is_empty()) else {
+        return if a.num("margin").is_some() { Err(tr("The margin needs a paper format").into()) } else { Ok(None) };
+    };
+    let paper = Paper::ALL.into_iter().find(|p| p.size().is_some() && p.name().eq_ignore_ascii_case(name.trim())).ok_or_else(|| tr_fmt!("Unknown paper format {}", name))?;
+    crate::pdf::OnPaper::new(paper, a.num("margin").unwrap_or(10.0)).map(Some)
 }
 
 /// The entries of this crate with the entry of the core list each follows.
@@ -143,8 +155,8 @@ fn entries() -> Vec<Exporter> {
         let style = picture_style(a, format)?;
         marked(prj, an, a, |prj, an| page_image::pictures_zip(prj, an, &pages, style).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)? };
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
         let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
         marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))

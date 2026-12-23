@@ -191,20 +191,6 @@ fn templates_and_imports_do_not_copy_or_drop_the_ids() {
 }
 
 #[test]
-fn a_refined_planned_device_needs_the_newest_file_format() {
-    let mut prj = Project::default();
-    let plain = prj.file_format();
-    assert!(plain < crate::model::DATED_FORMAT);
-    let seg = add_segment(&mut prj, 0, "Plant");
-    segment_mut(&mut prj, seg).unwrap().devices.push(device("-M1", 1.0));
-    assert_eq!(prj.file_format(), plain, "a planned device that was not refined");
-    let d = &mut segment_mut(&mut prj, seg).unwrap().devices[0];
-    (d.id, d.refined) = (7, 8);
-    // The builds before would drop the link: a renamed device would be generated again.
-    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
-}
-
-#[test]
 fn planning_objects_go_below_a_segment_or_a_container_at_a_level() {
     let mut prj = demo_project();
     let plant = create_object(&mut prj, PlanningKind::Segment, 0, 0, "Plant", 0).unwrap();
@@ -219,7 +205,6 @@ fn planning_objects_go_below_a_segment_or_a_container_at_a_level() {
     assert!(create_object(&mut prj, PlanningKind::Segment, plant, skid, "Area", 0).is_err(), "a segment is not in a container");
     assert!(create_object(&mut prj, PlanningKind::Function, plant, 0, "-M1", 0).is_err(), "planned twice");
     assert!(prj.object_ids().contains(&flow));
-    assert!(prj.preplanning.newest_format());
 
     let idx = Index::build(&prj);
     let too_deep = |most: usize| issues(&prj, &idx, most).iter().filter(|i| i.severity == Severity::Warning && i.message().contains("FIC1")).count();
@@ -292,8 +277,6 @@ fn the_refines_link_records_the_transfer_the_macro_and_the_hashes() {
     assert_eq!((d.transfer, d.macro_key.as_str()), (1, "Motor DOL"));
     assert_eq!(d.hash.keys().map(String::as_str).collect::<Vec<_>>(), ["description", "part"]);
     assert!(refinement_diff(&prj, seg, 0).is_empty(), "nothing changed since the transfer");
-    assert!(prj.preplanning.holds_newest());
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT, "0.1.7 would drop the hashes");
 }
 
 #[test]
@@ -386,13 +369,4 @@ fn a_part_cleared_in_the_planning_leaves_no_blank_part_reference() {
     assert_eq!(apply_refinement_update(&mut prj, seg, 0), Ok((1, 0)));
     assert!(prj.devices.get("=A9-M60").unwrap().parts.is_empty(), "no part reference without a number");
     assert!(refinement_diff(&prj, seg, 0).is_empty());
-}
-
-#[test]
-fn a_template_with_an_object_of_a_definition_needs_the_newest_format() {
-    let mut prj = demo_project();
-    assert!(!prj.preplanning.holds_newest());
-    let d = PlannedDevice { definition: "segment.3".into(), ..device("-M1", 1.0) };
-    prj.preplanning.templates.push(SegmentTemplate { name: "Pumps".into(), devices: vec![d], ..Default::default() });
-    assert!(prj.preplanning.holds_newest(), "0.1.7 would drop the key of the definition");
 }

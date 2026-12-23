@@ -66,6 +66,7 @@ A link joins building entries of two different rooms	Eine Verbindung verbindet G
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
 A list of devices outside the pages shows a tag other than the name of its device	Eine Liste von Betriebsmitteln außerhalb der Seiten zeigt ein Kennzeichen, das nicht der Name ihres Betriebsmittels ist	Une liste d'appareils hors des pages affiche un repère autre que le nom de son appareil	Una lista de aparatos fuera de las páginas muestra una designación distinta del nombre de su aparato
 A luminaire turns in steps of 90°	Eine Leuchte dreht sich in Schritten von 90°	Un luminaire tourne par pas de 90°	Una luminaria gira en pasos de 90°
+A margin of {} mm leaves no room on {}	Ein Rand von {} mm lässt auf {} keinen Platz	Une marge de {} mm ne laisse pas de place sur {}	Un margen de {} mm no deja espacio en {}
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
 A numbering scheme of the revision index needs exactly one counter	Ein Nummernschema des Revisionsindex braucht genau einen Zähler	Un schéma de numérotation de l'indice de révision a besoin d'exactement un compteur	Un esquema de numeración del índice de revisión necesita exactamente un contador
@@ -689,6 +690,7 @@ Device only	Nur Gerät	Appareil seul	Solo el equipo
 Device tag {} must not contain blanks or the separators ; | , :	Betriebsmittelkennzeichen {} darf keine Leerzeichen und keine Trennzeichen ; | , : enthalten	Le repère {} ne doit contenir ni espaces ni les séparateurs ; | , :	La designación {} no debe contener espacios ni los separadores ; | , :
 Device tag {} must not contain the reserved character {}	Betriebsmittelkennzeichen {} darf das reservierte Zeichen {} nicht enthalten	Le repère {} ne doit pas contenir le caractère réservé {}	La designación {} no debe contener el carácter reservado {}
 Device tag {} must start with -, =, + or #	Betriebsmittelkennzeichen {} muss mit -, =, + oder # beginnen	Le repère {} doit commencer par -, =, + ou #	La designación {} debe empezar por -, =, + o #
+Device tags the project has already: {}. The symbols join these devices, which keep the data they have	Betriebsmittelkennzeichen, die das Projekt schon hat: {}. Die Symbole kommen zu diesen Betriebsmitteln, die ihre vorhandenen Daten behalten	Repères d'appareil que le projet a déjà : {}. Les symboles rejoignent ces appareils, qui conservent leurs données	Designaciones de dispositivo que el proyecto ya tiene: {}. Los símbolos se unen a estos dispositivos, que conservan los datos que tienen
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe
 Device {} is protected: its parts cannot be changed and its functions cannot be deleted	Betriebsmittel {} ist geschützt: Seine Artikel können nicht geändert und seine Funktionen nicht gelöscht werden	L'appareil {} est protégé : ses articles ne peuvent pas être modifiés ni ses fonctions supprimées	El equipo {} está protegido: sus artículos no se pueden cambiar ni sus funciones borrar
@@ -1448,6 +1450,7 @@ Manual switch NO, latching	Handschalter Schließer, rastend	Commutateur manuel N
 Manual work	Handarbeit	Travail manuel	Trabajo manual
 Manufacturer's table	Herstellertabelle	Tableau du fabricant	Tabla del fabricante
 Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	Ligne de fabrication (postes comme niveaux)	Línea de fabricación (estaciones como niveles)
+Margin around the page in mm, with paper (default: 10)	Rand um die Seite in mm, mit paper (Standard: 10)	Marge autour de la page en mm, avec paper (par défaut : 10)	Margen alrededor de la página en mm, con paper (por defecto: 10)
 Marker {}	Beschriftung {}	Repère {}	Marcador {}
 Marking (CSV)	Beschriftung (CSV)	Repérage (CSV)	Marcado (CSV)
 Marking (Excel)	Beschriftung (Excel)	Repérage (Excel)	Marcado (Excel)
@@ -1604,12 +1607,14 @@ Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Da
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
 Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Weder eine Excel-Arbeitsmappe (.xlsx) noch eine CSV-Datei in UTF-8	Ni un classeur Excel (.xlsx) ni un fichier CSV en UTF-8	Ni un libro de Excel (.xlsx) ni un archivo CSV en UTF-8
 Net {}	Netz {}	Réseau {}	Red {}
 Nets	Netze	Réseaux	Redes
 Network (m)	Netz (m)	Réseau (m)	Red (m)
 Neutral (N)	Neutralleiter (N)	Neutre (N)	Neutro (N)
 Neutral and protective conductors identified	Neutral- und Schutzleiter gekennzeichnet	Conducteurs neutre et de protection repérés	Conductores neutro y de protección identificados
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralleiter müssen hellblau sein (IEC 60204-1, 13.2.3)	Les conducteurs neutres doivent être bleu clair (IEC 60204-1, 13.2.3)	Los conductores neutros deben ser azul claro (IEC 60204-1, 13.2.3)
+New layers: {}	Neue Ebenen: {}	Nouveaux calques : {}	Capas nuevas: {}
 New own item of the visual inspection	Neuer eigener Punkt der Besichtigung	Nouveau point propre de l'examen visuel	Nuevo punto propio de la inspección visual
 Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page suivant dans la section	Número de página siguiente en la sección
 Nibbling	Nibbeln	Grignotage	Roedura
@@ -1935,6 +1940,7 @@ Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoir
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
 Panel legend	Schaltschranklegende	Légende de l'armoire	Leyenda del armario
+Paper format every page is scaled to (default: the format of its plot frame)	Papierformat, auf das jede Seite skaliert wird (Standard: das Format ihres Plotrahmens)	Format de papier auquel chaque page est mise à l'échelle (par défaut : le format de son cadre)	Formato de papel al que se escala cada página (por defecto: el formato de su marco)
 Paper format of the plot frame	Papierformat des Plotrahmens	Format de papier du cadre	Formato de papel del marco
 Paper format, orientation and size of the plot frame	Papierformat, Ausrichtung und Größe des Plotrahmens	Format de papier, orientation et taille du cadre	Formato de papel, orientación y tamaño del marco
 Paper size	Papierformat	Format de papier	Tamaño de papel
@@ -2854,6 +2860,7 @@ The lower limit {} is above the upper limit {}	Die untere Grenze {} liegt über 
 The luminaire can hang 0 to {} mm below the ceiling	Die Leuchte kann 0 bis {} mm unter der Decke hängen	Le luminaire peut être suspendu de 0 à {} mm sous le plafond	La luminaria puede colgar de 0 a {} mm por debajo del techo
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The maintenance factor is above 0 and at most 1	Der Wartungsfaktor liegt über 0 und höchstens bei 1	Le facteur de maintenance est supérieur à 0 et au plus égal à 1	El factor de mantenimiento es mayor que 0 y como máximo 1
+The margin needs a paper format	Der Rand braucht ein Papierformat	La marge demande un format de papier	El margen necesita un formato de papel
 The masters (stencils) of the Visio file expand to too many shapes	Die Master (Schablonen) der Visio-Datei ergeben zu viele Formen	Les modèles (gabarits) du fichier Visio produisent trop de formes	Los patrones (plantillas) del archivo de Visio generan demasiadas formas
 The median illuminance outside is 0 or above	Der Median der Beleuchtungsstärke im Freien liegt bei 0 oder darüber	La médiane de l'éclairement extérieur est de 0 ou plus	La mediana de la iluminancia exterior es 0 o superior
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
@@ -2887,6 +2894,7 @@ The page {} belongs in {}	Die Seite {} gehört in {}	La page {} va dans {}	La p�
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Die von Hand gezeichneten Seiten mit ihren Betriebsmitteln; keine Auswertungsseiten, Bohrbilder oder Modellansichten	Les pages dessinées à la main avec leurs appareils ; ni pages de rapport, ni plans de perçage, ni vues du modèle	Las páginas dibujadas a mano con sus dispositivos; sin páginas de informe, patrones de taladrado ni vistas de modelo
 The pages were changed after the submission; submit the revision again	Die Seiten wurden nach dem Einreichen geändert; reichen Sie die Revision erneut ein	Les pages ont été modifiées après la soumission ; soumettez à nouveau la révision	Las páginas se cambiaron tras el envío; envíe la revisión de nuevo
 The pairs the current passes through name connection point {}, which the definition does not have	Die Paare, durch die der Strom fließt, nennen den Anschlusspunkt {}, den die Definition nicht hat	Les paires que le courant traverse nomment le point de connexion {}, que la définition n'a pas	Los pares que atraviesa la corriente nombran el punto de conexión {}, que la definición no tiene
+The paper needs a format with a fixed size	Das Papier braucht ein Format mit fester Größe	Le papier demande un format de taille fixe	El papel necesita un formato de tamaño fijo
 The parent of a planning object must be a segment or a container	Das übergeordnete Objekt eines Planungsobjekts muss ein Abschnitt oder ein Container sein	Le parent d'un objet de planification doit être un tronçon ou un conteneur	El padre de un objeto de planificación debe ser un tramo o un contenedor
 The part numbers {} differ only in case	Die Artikelnummern {} unterscheiden sich nur in der Groß-/Kleinschreibung	Les numéros d'article {} ne diffèrent que par la casse	Los números de artículo {} solo difieren en mayúsculas y minúsculas
 The part {} belongs in {}	Der Artikel {} gehört in {}	L'article {} va dans {}	El artículo {} va en {}
@@ -2911,6 +2919,7 @@ The project does not open: {}	Das Projekt lässt sich nicht öffnen: {}	Le proje
 The project file {} is missing	Die Projektdatei {} fehlt	Le fichier de projet {} est manquant	Falta el archivo de proyecto {}
 The project folder holds a backup of {}: {}	Der Projektordner enthält eine Sicherung vom {}: {}	Le dossier du projet contient une sauvegarde du {} : {}	La carpeta del proyecto contiene una copia de seguridad del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Der Projektordner ist für die tägliche Sicherung zu groß (mehr als {} MB)	Le dossier du projet est trop volumineux pour la sauvegarde quotidienne (plus de {} Mo)	La carpeta del proyecto es demasiado grande para la copia de seguridad diaria (más de {} MB)
+The project has another symbol of this name: this one is added beside it	Das Projekt hat ein anderes Symbol dieses Namens: Dieses kommt daneben hinzu	Le projet a un autre symbole de ce nom : celui-ci est ajouté à côté	El proyecto tiene otro símbolo con este nombre: este se añade a su lado
 The project has no harnesses	Das Projekt hat keine Kabelbäume	Le projet n'a aucun faisceau	El proyecto no tiene mazos
 The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le projet n'a pas d'implantation d'armoire	El proyecto no tiene diseño de armario
 The project has no report blocks	Das Projekt hat keine Auswertungsblöcke	Le projet n'a aucun bloc de rapports	El proyecto no tiene bloques de informes
@@ -2977,6 +2986,7 @@ The table must be the name of a table or a list of pairs	Die Tabelle muss der Na
 The text is gone	Der Text ist nicht mehr da	Le texte n'existe plus	El texto ya no existe
 The time of day is 0 to 24 hours	Die Uhrzeit ist 0 bis 24 Stunden	L'heure du jour va de 0 à 24 heures	La hora del día va de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	Die Zeitzone ist -12 bis 14 Stunden von der UTC	Le fuseau horaire va de -12 à 14 heures par rapport à l'UTC	El huso horario va de -12 a 14 horas respecto al UTC
+The translation \"{}\" names the placeholder {}, which \"{}\" does not have	Die Übersetzung „{}“ nennt den Platzhalter {}, den „{}“ nicht hat	La traduction « {} » nomme l'espace réservé {}, que « {} » n'a pas	La traducción «{}» nombra el marcador {}, que «{}» no tiene
 The translator {} gave {} answers for {} lines	Der Übersetzer {} gab {} Antworten für {} Zeilen	Le traducteur {} a donné {} réponses pour {} lignes	El traductor {} dio {} respuestas para {} líneas
 The type of a connection point is derived from its symbol and cannot be set	Der Typ eines Anschlusspunkts ergibt sich aus seinem Symbol und kann nicht gesetzt werden	Le type d'un point de connexion découle de son symbole et ne peut pas être défini	El tipo de un punto de conexión se deriva de su símbolo y no se puede establecer
 The value at {} does not match the pattern {}	Der Wert bei {} passt nicht zum Muster {}	La valeur à {} ne correspond pas au motif {}	El valor en {} no coincide con el patrón {}
@@ -3144,10 +3154,10 @@ Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
 Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu : {}	Punto de montaje desconocido: {}
-Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} dans la formule	Nombre desconocido {} en la fórmula
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
+Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
 Unknown parameter: {} (known: {})	Unbekannter Parameter: {} (bekannt: {})	Paramètre inconnu : {} (connus : {})	Parámetro desconocido: {} (conocidos: {})
 Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
@@ -3456,6 +3466,7 @@ yellow	gelb	jaune	amarillo
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} und {} enthalten verschiedene Werte von {}: die Zusammenführung einer Seitendatei einer früheren Version. Entfernen Sie ihn aus einer der beiden Dateien und öffnen Sie das Projekt dann erneut	{} et {} contiennent des valeurs différentes de {} : la fusion d'un fichier de page d'une version antérieure. Retirez-la de l'un des deux fichiers, puis ouvrez de nouveau le projet	{} y {} contienen valores distintos de {}: la fusión de un archivo de página de una versión anterior. Quítelo de uno de los dos archivos y vuelva a abrir el proyecto
 {} and {} join more than one connection	{} und {} verbinden mehr als eine Verbindung	{} et {} relient plus d'une liaison	{} y {} unen más de una conexión
 {} belongs inside join	{} gehört in join	{} doit se trouver dans join	{} debe estar dentro de join
+{} blocks of the drawing have this device tag	{} Blöcke der Zeichnung haben dieses Betriebsmittelkennzeichen	{} blocs du dessin ont ce repère d'appareil	{} bloques del dibujo tienen esta designación de dispositivo
 {} busbar systems have no short-circuit withstand data	{} Sammelschienensysteme haben keine Angaben zur Kurzschlussfestigkeit	{} jeux de barres n'ont pas de données de tenue aux courts-circuits	{} sistemas de embarrado no tienen datos de resistencia al cortocircuito
 {} cables are defined by the cable definition lines; {} wires are their cores	{} Kabel werden durch die Kabeldefinitionslinien definiert; {} Leitungen sind ihre Adern	{} câbles sont définis par les lignes de définition de câble ; {} fils sont leurs conducteurs	{} cables están definidos por las líneas de definición de cable; {} hilos son sus conductores
 {} cannot be changed	{} kann nicht geändert werden	{} ne peut pas être modifié	{} no se puede modificar
@@ -3470,6 +3481,7 @@ yellow	gelb	jaune	amarillo
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} Änderungen ganzer Felder im Operationsjournal können nicht erneut angewendet werden: das Journal enthält ihre Werte nicht	{} modifications de champs entiers dans le journal des transactions ne peuvent pas être rejouées : le journal ne contient pas leurs valeurs	{} cambios de campos completos en el diario de operaciones no se pueden volver a aplicar: el diario no contiene sus valores
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} Verbindungsmarken, {} Platzhalter und {} Übergaben auf den Stromlaufplanseiten wurden ausgelassen	{} repères de connexion, {} espaces réservés et {} reports sur les pages de schéma ont été ignorés	{} marcas de conexión, {} marcadores de posición y {} transferencias en las páginas de esquema se omitieron
 {} custom property values moved to property rows	{} Werte benutzerdefinierter Eigenschaften wurden in Eigenschaftszeilen verschoben	{} valeurs de propriétés personnalisées déplacées vers des lignes de propriétés	{} valores de propiedades personalizadas movidos a filas de propiedades
+{} device and cable references saved as ids	{} Verweise auf Geräte und Kabel als IDs gespeichert	{} références d'appareils et de câbles enregistrées en ID	{} referencias a aparatos y cables guardadas como ID
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas
 {} devices or cables have the tag of a device or cable in another structure and were left without a tag	{} Geräte oder Kabel haben das Kennzeichen eines Geräts oder Kabels in einer anderen Struktur und blieben ohne Kennzeichen	{} appareils ou câbles ont le repère d'un appareil ou d'un câble d'une autre structure et sont restés sans repère	{} aparatos o cables tienen el identificador de un aparato o de un cable de otra estructura y quedaron sin identificador
 {} devices were linked to their parts	{} Geräte wurden mit ihren Artikeln verknüpft	{} appareils ont été liés à leurs articles	{} dispositivos se han vinculado a sus artículos
@@ -3479,6 +3491,7 @@ yellow	gelb	jaune	amarillo
 {} does not lead to a set of objects	{} führt nicht zu einer Menge von Objekten	{} ne mène pas à un ensemble d'objets	{} no lleva a un conjunto de objetos
 {} does not take these values	{} nimmt diese Werte nicht an	{} n'accepte pas ces valeurs	{} no admite estos valores
 {} does not take {} and {}	{} nimmt {} und {} nicht an	{} n'accepte pas {} et {}	{} no admite {} y {}
+{} drawing elements, {} texts and {} symbols on the page	{} Zeichnungselemente, {} Texte und {} Symbole auf der Seite	{} éléments de dessin, {} textes et {} symboles sur la page	{} elementos de dibujo, {} textos y {} símbolos en la página
 {} duplicate ids renumbered	{} doppelte IDs neu nummeriert	{} ID en double renumérotés	{} ID duplicados renumerados
 {} exists already: nothing was written over	{} existiert bereits: nichts wurde überschrieben	{} existe déjà : rien n'a été écrasé	{} ya existe: no se sobrescribió nada
 {} expected at the end of the program	Am Ende des Programms wird {} erwartet	{} est attendu à la fin du programme	Se espera {} al final del programa
@@ -3741,6 +3754,7 @@ yellow	gelb	jaune	amarillo
 {}: category 4 needs a high DCavg and MTTFd	{}: Kategorie 4 braucht einen hohen DCavg und eine hohe MTTFd	{} : la catégorie 4 exige un DCavg et un MTTFd élevés	{}: la categoría 4 necesita un DCavg y un MTTFd altos
 {}: category {} needs a DCavg of at least 60 %	{}: Kategorie {} braucht einen DCavg von mindestens 60 %	{} : la catégorie {} exige un DCavg d'au moins 60 %	{}: la categoría {} necesita un DCavg de al menos el 60 %
 {}: category {} needs measures against common cause failure	{}: Kategorie {} braucht Maßnahmen gegen Ausfälle gemeinsamer Ursache	{} : la catégorie {} exige des mesures contre les défaillances de cause commune	{}: la categoría {} necesita medidas contra fallos de causa común
+{}: column {} holds a formula without a value: {}	{}: Die Spalte {} enthält eine Formel ohne Wert: {}	{} : la colonne {} contient une formule sans valeur : {}	{}: la columna {} contiene una fórmula sin valor: {}
 {}: compression method not supported	{}: Kompressionsverfahren wird nicht unterstützt	{} : méthode de compression non prise en charge	{}: método de compresión no admitido
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: Anschlüsse {} des Symbols sind verbunden; nur eine Darstellung ohne Verbindungen kann ein Paarverweis sein	{} : les points de connexion {} du symbole sont câblés ; seul un dessin sans fils peut être une référence croisée de paire	{}: los puntos de conexión {} del símbolo están cableados; solo un dibujo sin cables puede ser una referencia cruzada de pareja
 {}: connection points {} used by {} functions (pages {})	{}: Anschlussbezeichnungen {} von {} Funktionen verwendet (Seiten {})	{} : points de connexion {} utilisés par {} fonctions (pages {})	{}: puntos de conexión {} usados por {} funciones (páginas {})
