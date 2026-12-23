@@ -302,6 +302,7 @@ Device tag, e.g. -K1; missing structure identifiers come from the page or a stru
 Device tag: the accessories that can still be added to its parts	機器記号: その部品にまだ追加できるアクセサリ
 Device tags (text)	デバイスタグ (テキスト)
 Device tags of the members in slot order, separated by commas or blanks	メンバーのデバイスタグ (位置順、カンマまたはスペース区切り)
+Device {} already exists; with merge, {} joins it	デバイス {} は既に存在します。merge を使うと {} を結合できます
 Devices with parts that are phased out or discontinued, and their change to the successors	生産終了予定または生産終了の部品を使用しているデバイスと、その後継品への切り替え
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	デバイス、電線、電位、ケーブル、端子台、PLC、盤、流体、電気計算、構造、翻訳
 Diameter in mm	直径 (mm)
@@ -553,6 +554,7 @@ Item numbers	項目番号
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	アイテム {} は盤レイアウトにあります: set_panel_item または place_panel_device で変更してください
 Items drawn selected, which centre_view shows (in the editor: default the selection)	選択状態で描画される要素。centre_view はこれを表示します（エディターでは既定で選択範囲）
 Its name	その名前
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	新しい名前のデバイスが存在する場合は結合します：機能、部品、データはそのデバイスに移ります（既定はオフ）
 Jumper number	ジャンパー番号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
@@ -1413,8 +1415,8 @@ The counting step must be at least 1	カウントの増分は 1 以上である�
 The cross references (default: shown)	相互参照（既定：表示）
 The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	名前 (snake_case) とタイトルを含む JSON の定義: root (device)、filter、levels (by: structure、type または {\"format\": \"…\"})、leaf (オブジェクトのタイトルの書式)、sorts (format, descending)、columns (header, format, width)、inputs (name, label, of: 検索する書式)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	名前 (snake_case) とタイトルを持つ JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip または strip_element), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total、code (list_report_steps のステップ)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip または strip_element), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	名前 (snake_case) とタイトルを持つ JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety または rule_check), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total、code (list_report_steps のステップ)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety または rule_check), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	デバイスがレール {} に収まりません
 The drawing as DXF text	DXF テキストとしての図面
 The end: from or to	端: from または to
@@ -1721,6 +1723,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is a built-in title block; give the title block a new name	{} は組み込みの表題欄です。表題欄に新しい名前を付けてください
 {} is a room already	{} は既に部屋です
 {} is a room: use mount_on_wall	{} は部屋です：mount_on_wall を使用してください
+{} is already placed in enclosure {}: change its position with set_panel_item	{} は既に盤 {} に配置されています: set_panel_item で位置を変更してください
 {} is ambiguous: use #id:pin	{} があいまいです: #id:pin を使用してください
 {} is an enclosure already	{} は既にエンクロージャーです
 {} is no EPLAN variant of part {} and no symbol of the project	{} は部品 {} の EPLAN バリアントでもプロジェクトのシンボルでもありません

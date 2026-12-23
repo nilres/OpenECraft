@@ -620,6 +620,16 @@ Ausrichtung des Symbols), die die automatische Platzierung für die Bezeichnung 
 Anschlusspunkts zuerst versucht; ist sie belegt, folgen die anderen Seiten.
 `set_pin_designation_side` nimmt `symbol`, `pin` und `side` an (eine davon oder `auto`);
 der Symboleditor stellt dieselben Seiten bereit.
+Benutzersymbole können `inputs` deklarieren, eine Liste von Parametern mit `name`, `kind` (`bool`,
+`number` oder `text`), `default` und `values` (die Werte, die sie nehmen; leer: alle). Ein Anschluss
+mit `when` und eine Grafik in der Form `{"When": {"when": "outlets >= 2", "draw": {…}}}` sind nur da,
+solange diese Bedingung der Formatsprache für die Werte des platzierten Symbols gilt, die Teil seines
+Schlüssels sind: `user:socket?outlets=3&usb=true`. Eine Bedingung, die sich nicht entscheiden lässt,
+zeigt ihr Element. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) setzt Werte
+eines platzierten Symbols, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) die Eingaben
+und Bedingungen eines Benutzersymbols; beide lehnen es ab, einen Anschluss mit einer Leitung
+wegzunehmen. Die Prüfung `symbol_inputs` meldet fehlende und falsche Werte und Bedingungen, die nicht
+funktionieren.
 Die Seiteneigenschaft `page.explicit_wire_junctions` macht Kreuzungen von Endpunkt zu
 Leiterinnerem nichtleitend, sofern kein Verbindungsknoten sie verbindet, und Anschlüsse
 von Betriebsmitteln verbinden nur mit gezeichneten Leiterendpunkten. Interne
@@ -831,7 +841,7 @@ Das Merkmal `explicit_panel_mounts` unterstützt `EnclosureKind::Assembly`, eine
 
 Verwenden Sie `add_enclosure` / `set_enclosure` mit `assembly:true`, `place_mounting_plate` und `set_panel_item` mit `mounted_on`, Abmessungen, `rail_offset`, `clip_on`, `rail_vertical` und `rail_mount_override`. Verschiebungen und Tiefenänderungen des Trägers nehmen Nachkommen einmal mit, einschließlich verschachtelter Träger. Explizit gelöste Elemente behalten ihre Position. Elementlisten geben die Montagefelder aus. Portable Kopien und Musterkopien ordnen interne Montageverweise neu zu; das Löschen eines Trägers löst überlebende Kinder. Sowohl waagerechte als auch senkrechte Schienen unterstützen Fangen und Anordnen. Ursprüngliche Projektdaten ohne diese optionalen Felder behalten das Verhalten alter Art.
 
-Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
+Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `place_panel_device` weist ein ganzes Betriebsmittel oder eine Klemme ab, die bereits platziert sind; Grundflächen mit `single_part` oder ohne Kennzeichen dürfen sich wiederholen. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
 
 Das Merkmal `explicit_panel_geometry` behält `PanelItem.single_part`: Die Grundfläche stellt nur ihren eigenen Katalogartikel dar, auch ohne Klemmenbezeichnung. Fehlende Katalogabmessungen können mit der Grundfläche der Instanz nicht exakte Anschlusspunkte erzeugen, ohne den Katalog umzuschreiben. Mehrere physische Ansichten werden nur dann über den gewählten Artikel aufgelöst, wenn er eindeutig ist. `Enclosure.no_implicit_plate` unterdrückt die Standardplatte, während `mounting_origin: [x,y,z]` einen expliziten Bezugspunkt der Montagefläche in Gehäusekoordinaten angibt. Offene Baugruppen haben standardmäßig den Bezugspunkt null und die volle Ausdehnung der Fläche; ihre Verlegeräume haben keine Schaltschrankwände. Die Befehle zum Hinzufügen/Setzen von Gehäusen stellen `implicit_plate`, `mounting_origin` (Objekt mit x/y/z; leer setzt zurück), `mounting_size` (Objekt mit width/height für eine Platte, die nicht zentriert ist; leer setzt zurück) und `door_hinge` (`left` oder `right`, die Kante, an der die Tür von vorn gesehen angeschlagen ist) bereit, und die Befehle zum Platzieren/Bearbeiten von Betriebsmitteln stellen `single_part` bereit. Explizite Platten tragen ihren eigenen Artikel zur Materialliste bei.
 
@@ -1131,7 +1141,12 @@ umbenannt und behält seine ID. Der Beitritt zu einem vorhandenen Betriebsmittel
 Rückgängig-Schritt, und die Prüfungen melden, was nicht passt (zwei Hauptfunktionen,
 Hilfsfunktionen ohne Hauptfunktion). `rename_device` und `rename_symbol_device` benennen
 das Betriebsmittel um: jede Funktion, jeder Artikel, jeder Platz im Aufbau und jedes
-Kabelende folgt ihm.
+Kabelende folgt ihm. `rename_device` mit `merge` führt es mit dem Betriebsmittel zusammen, das
+das neue Kennzeichen schon hat: dieses behält ID, Hauptartikel, Beschreibung und Werte, das andere
+füllt, was fehlt. Zwei Hauptfunktionen melden die Prüfungen. Zwei Klemmleisten, Stecker,
+SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso wenig zwei
+Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
+Kennzeichen abgelehnt.
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine

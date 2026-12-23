@@ -374,6 +374,27 @@ pub enum Prim {
     /// Instance property drawn at this position (stays horizontal when rotated).
     Field { kind: FieldKind, pos: P, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32> },
     PropertyBlock(PropertyBlock),
+    /// A graphic of a user symbol that is there on a condition over the inputs of the symbol
+    /// (roadmap 2.48). A [`SymbolDef`] has none: `symlib::inputs::resolve` leaves the graphics that show.
+    When { when: String, draw: Box<Prim> },
+}
+
+impl Prim {
+    /// The graphic without its conditions.
+    pub fn plain(&self) -> &Prim {
+        match self {
+            Prim::When { draw, .. } => draw.plain(),
+            prim => prim,
+        }
+    }
+
+    /// The graphic without its conditions, to change it.
+    pub fn plain_mut(&mut self) -> &mut Prim {
+        match self {
+            Prim::When { draw, .. } => draw.plain_mut(),
+            prim => prim,
+        }
+    }
 }
 
 fn is_empty_data(data: &openecraft_parts::Shared<String>) -> bool {
@@ -676,6 +697,7 @@ pub fn prim_bounds(prim: &Prim) -> R {
             bounds.extend(p(c.x + r, c.y + r));
         }
         Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => {}
+        Prim::When { draw, .. } => return prim_bounds(draw),
     }
     bounds
 }
