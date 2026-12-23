@@ -506,7 +506,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("placements", &["engine", "model", "representation", "symbols"]),
     ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
-    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
+    ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
+    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols", "symlib"]),
     ("engine", &["geom", "model", "objectid", "options"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
@@ -538,7 +539,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("schema", &["block_format", "model", "points", "properties", "units"]),
     ("props", &["draw", "frame", "geom", "graphics", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
     // 5 feature logic and page editing
-    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
+    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbol_inputs", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
     // panel, installation, electrical, inspection, loads, emc: the kind of a placed symbol by its
     // function definition (`functions::kind_of`, `functions::residual_release`, #1065)

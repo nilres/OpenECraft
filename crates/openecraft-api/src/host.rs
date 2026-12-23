@@ -291,7 +291,7 @@ impl Plugins {
         for s in &registry.symbols {
             let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
             // A key like `user:lamp@2` is the symbol `user:lamp` drawn larger.
-            let scaled = openecraft_core::symlib::scale_of(&s.key).0 != s.key;
+            let scaled = openecraft_core::symlib::library_key(&s.key) != s.key;
             if s.key.len() <= openecraft_core::symlib::PREFIX.len() || !s.key.starts_with(openecraft_core::symlib::PREFIX) || scaled || taken {
                 return Err(tr_fmt!("Plugin {}: the symbol key '{}' must start with user: and be its own", info.id, s.key));
             }
@@ -466,7 +466,7 @@ impl Plugins {
     /// also by a scaled key (`…@2`), which names the symbol it scales.
     fn symbols_named(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Vec<openecraft_core::model::symlib::UserSymbol> {
         match args.get("symbol").and_then(Value::as_str) {
-            Some(key) if command.effect == crate::Effect::Change => self.symbols_to_add(prj, Some(&[openecraft_core::symlib::scale_of(key).0])),
+            Some(key) if command.effect == crate::Effect::Change => self.symbols_to_add(prj, Some(&[openecraft_core::symlib::library_key(key)])),
             _ => Vec::new(),
         }
     }

@@ -243,7 +243,7 @@ pub fn apply_scheme(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: 
 
 /// Makes a scheme the default of a symbol variant (empty `scheme_name`: none).
 pub fn set_default(prj: &mut Project, symbol: &str, scheme_name: &str) -> Result<(), String> {
-    let symbol = crate::symlib::scale_of(symbol.trim()).0;
+    let symbol = crate::symlib::library_key(symbol.trim());
     if prj.symbol(symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol: {}", symbol));
     }

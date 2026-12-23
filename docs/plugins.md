@@ -602,6 +602,15 @@ side (`left`, `right`, `above`, `below`, in the symbol's own orientation) that t
 automatic placement tries first for the designation of that connection point; other
 sides follow where it is taken. `set_pin_designation_side` accepts `symbol`, `pin` and
 `side` (one of these or `auto`); the symbol editor exposes the same sides.
+User symbols can declare `inputs`, a list of parameters with `name`, `kind` (`bool`, `number` or
+`text`), `default` and `values` (the values they take; empty: all). A pin with `when` and a
+graphic wrapped as `{"When": {"when": "outlets >= 2", "draw": {…}}}` are there only while this
+condition of the format language holds for the values of the placed symbol, which are part of its
+key: `user:socket?outlets=3&usb=true`. A condition that cannot be decided shows its element.
+`set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) sets values of a placed symbol,
+`define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) the inputs and conditions of a user
+symbol; both refuse to take a connection point away that has a wire. The check `symbol_inputs`
+reports missing and wrong values and conditions that do not work.
 The page property `page.explicit_wire_junctions` makes endpoint-to-interior crossings
 nonconductive unless a junction connects them, and device ports connect only to
 authored wire endpoints. Internal rail attachments and junction ports retain side

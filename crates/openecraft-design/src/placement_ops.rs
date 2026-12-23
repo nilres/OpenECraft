@@ -43,7 +43,7 @@ pub fn drawn(prj: &Project, id: u64) -> Result<(usize, &SymbolInst, SymbolRef), 
 }
 
 /// Refuses an edit of released pages among `pages`.
-fn released(prj: &Project, pages: impl IntoIterator<Item = usize>) -> Result<(), String> {
+pub fn released(prj: &Project, pages: impl IntoIterator<Item = usize>) -> Result<(), String> {
     let refusal = Refusal::of(prj, pages.into_iter().map(|i| prj.pages[i].id));
     if refusal.is_empty() {
         Ok(())
@@ -430,6 +430,7 @@ pub fn set_main(prj: &mut Project, id: u64) -> Result<(u64, Vec<u64>), String> {
 /// Exchanges the symbol of the placement `id` for `key` ([`ops::replace_symbol`]), which has as many connection points.
 pub fn replace_symbol(prj: &mut Project, id: u64, key: &str) -> Result<(), String> {
     let (page, s, old) = drawn(prj, id)?;
+    let key = &crate::symlib::inputs::taken_over(prj, key, &s.sym);
     let new = prj.symbol(key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
     if old.pins.len() != new.pins.len() {
         return Err(tr_fmt!("{}: symbol {} has {} connection points, the symbol drawn has {}", s.tag, key, new.pins.len(), old.pins.len()));
