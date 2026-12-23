@@ -125,6 +125,9 @@ pub enum Item {
     ConnDef(ConnDef),
     CableDef(CableDef),
     Junction(Junction),
+    StructureBox(structure::StructureBox),
+    MacroBox(macro_box::MacroBox),
+    RefDrawing(Box<RefDrawing>),
 }
 
 impl Project {

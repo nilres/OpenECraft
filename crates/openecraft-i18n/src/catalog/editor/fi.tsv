@@ -2585,6 +2585,7 @@ Open…	Avaa…
 Operate	Käytä
 Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
+Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by Windows Credential Manager. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa Windowsin Credential Manager. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot

@@ -1013,6 +1013,7 @@ yes	tak
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
+{} is not a number	{} nie jest liczbą
 {} is not defined	{} nie jest zdefiniowany
 {} is used by: {}	{} jest używany przez: {}
 {} lx	{} lx

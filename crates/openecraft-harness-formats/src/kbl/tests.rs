@@ -391,3 +391,20 @@ mod plug_housing {
         assert!(occ.contains(&format!("<Part>{id}</Part>")), "{occ}");
     }
 }
+
+/// Plan 2.29, PR 3: a wire of a harness is a core of the cable whose row carries its connection,
+/// also where its wires name none (KBL reads the connections through `harness::wires`).
+#[test]
+fn a_core_carried_by_its_row_is_a_core_occurrence() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let ws = harness::wires(&prj, &an, "-WH1");
+    let w = ws.iter().find(|w| w.cable.is_empty() && an.connections.iter().filter(|c| c.key == w.key).count() == 1).unwrap();
+    let id = prj.new_id();
+    prj.cables.push(openecraft_core::model::Cable { id, tag: "-W90".into(), cores: "1 2".into(), ..Default::default() });
+    prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(w.key);
+    let x = export(&prj, &Analysis::build(&prj), None).unwrap();
+    assert!(x.contains("<Special_wire_id>-W90</Special_wire_id>"), "{x}");
+    assert!(x.contains("_C2</Part>"));
+    assert!(errors(&x).is_empty());
+}
