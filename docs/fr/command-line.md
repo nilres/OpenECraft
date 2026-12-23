@@ -409,6 +409,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (dans le dossier de projet, ou `--path <folder>`) règle les deux, ainsi que `core.longpaths`, pour vous.
+  Il enregistre aussi un hook git, `post-merge`, qui liste après chaque fusion ce que les deux côtés ont touché
+  (`check_merged`, voir plus bas). Un hook `post-merge` déjà présent est conservé, et si `core.hooksPath` désigne un
+  dossier hors de `.git`, rien n'y est écrit : `hook` dans la réponse donne alors la ligne à ajouter à ce hook.
 
   **Pull requests sur GitHub :** `openecraft-cli setup_git --workflow` dans le dossier de projet écrit aussi
   `.github/workflows/openecraft.yml` dans le dépôt ; validez ce fichier. À chaque pull request, le workflow
@@ -483,6 +486,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   restent tels quels. Pendant une fusion en cours dans le dossier, ou après un enregistrement interrompu du projet, elle a
   besoin de `--ours`. Un fichier illisible d'un côté est listé comme `refused`, et aucun numéro n'est alors comparé
   (`numbers_compared`).
+- **Contrôle après une fusion** : `openecraft-cli check_merged` (`--path` : un dossier de projet ou un dossier qui en
+  contient plusieurs ; aussi par MCP) liste la même chose sous forme de texte pour la fusion qui est le dernier commit,
+  entre ses deux parents, ou pour une fusion squash pas encore validée ; il n'affiche rien si le dernier commit n'est pas
+  une fusion. Le hook de `setup_git` l'exécute, aussi après une avance rapide (`git pull`) vers une fusion faite
+  ailleurs, et l'éditeur l'exécute quand il ouvre un dossier de projet ou un projet fractionné et montre la liste comme
+  message dans la barre d'état jusqu'au prochain commit (il lui faut `openecraft-cli` à côté de lui, comme le placent les
+  installateurs). git n'exécute aucun hook pour le commit qui termine une fusion avec conflits, ni après un rebase :
+  lancez vous-même la commande après la première, ou ouvrez le projet.
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de

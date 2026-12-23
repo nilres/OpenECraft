@@ -15,6 +15,7 @@ use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 use openecraft_api::builtin::management::{page_list};
 
+mod check_merged;
 mod merge_check;
 
 pub static TOOLS: &[Tool] = &[
@@ -138,7 +139,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "setup_git",
-        help: tr_const!("Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, and long paths on Windows"),
+        help: tr_const!("Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, long paths on Windows, and a git hook (post-merge) that runs check_merged after every merge; a hook already there is kept"),
         params: &[
             optional("path", Kind::Str, tr_const!("Folder in the git work tree (default: the folder of the open project, on the command line the current folder)")),
             optional("program", Kind::Str, tr_const!("The command line program git runs as the merge driver (default: this program)")),
@@ -155,6 +156,7 @@ pub static TOOLS: &[Tool] = &[
         run: resolve_client_clash,
     },
     merge_check::TOOL,
+    check_merged::TOOL,
     Tool {
         name: "extract_subproject",
         help: tr_const!("Takes pages out as a subproject file; they stay locked here until the subproject is inserted again"),
@@ -707,15 +709,20 @@ fn driver_program(exe: &Path, appimage: Option<&Path>, appdir: Option<&Path>) ->
     }
 }
 
-/// The settings `setup_git` gives the repository: the merge driver run as `program` (with `word` before the command),
-/// and long paths. git hands the driver to a shell, so the program is quoted for it.
-fn git_settings(program: &str, word: &str) -> [(&'static str, String); 3] {
+/// `program` quoted for the shell git runs drivers and hooks in.
+fn quoted(program: &str) -> String {
     let program = if cfg!(windows) { program.replace('\\', "/") } else { program.to_string() };
+    format!("'{}'", program.replace('\'', r"'\''"))
+}
+
+/// The settings `setup_git` gives the repository: the merge driver run as `program` (with `word` before the command),
+/// and long paths.
+fn git_settings(program: &str, word: &str) -> [(&'static str, String); 3] {
     // git replaces %-placeholders in the whole line, also in the path of the program.
-    let program = program.replace('%', "%%").replace('\'', r"'\''");
+    let program = quoted(program).replace('%', "%%");
     [
         ("merge.openecraft.name", "OpenECraft split project".to_string()),
-        ("merge.openecraft.driver", format!("'{program}' {word}merge_project_file --base %O --ours %A --theirs %B --name %P")),
+        ("merge.openecraft.driver", format!("{program} {word}merge_project_file --base %O --ours %A --theirs %B --name %P")),
         ("core.longpaths", "true".to_string()),
     ]
 }
@@ -798,7 +805,8 @@ fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
         set.insert(key.to_string(), value.into());
     }
-    let mut out = json!({ "folder": dir.display().to_string(), "set": set });
+    let hook = check_merged::register(&dir, &program, word)?;
+    let mut out = json!({ "folder": dir.display().to_string(), "set": set, "hook": hook });
     // What the user had set before, to put it back by hand.
     if !replaced.is_empty() {
         out["replaced"] = replaced.into();

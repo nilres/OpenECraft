@@ -371,6 +371,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (in the project folder, or `--path <folder>`) sets both, and `core.longpaths`, for you.
+  It also registers a git hook, `post-merge`, which lists after every merge what both sides touched (`check_merged`, see
+  below). A hook `post-merge` that is there already is kept, and with `core.hooksPath` set to a folder outside `.git`
+  nothing is written there: `hook` in the answer then has the line to add to that hook.
 
   **Pull requests on GitHub:** `openecraft-cli setup_git --workflow` in the project folder also writes
   `.github/workflows/openecraft.yml` into the repository; commit it. On every pull request it
@@ -436,6 +439,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   index of git and the branches stay as they are. While a merge is under way in the folder, or after a save of the
   project that was stopped, it needs `--ours`. A file that cannot be read on one side is listed as `refused`, and no
   numbers are compared then (`numbers_compared`).
+- **Check after a merge**: `openecraft-cli check_merged` (`--path`: a project folder or a folder with several; also over
+  MCP) lists the same as text for the merge that is the last commit, between its two parents, or for a squash merge not
+  committed yet; it prints nothing when the last commit is no merge. The hook of `setup_git` runs it, also after a
+  fast-forward (`git pull`) to a merge made elsewhere, and the editor runs it when it opens a project folder or split
+  project and shows the list as a message in the status bar until the next commit (it needs `openecraft-cli`
+  beside it, as the installers put it). git runs no hook for the commit that ends a merge with conflicts, nor after a
+  rebase: run the command yourself after the first, or open the project.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
