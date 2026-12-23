@@ -2557,6 +2557,16 @@ fn placement_commands_make_only_typed_ops() {
 }
 
 #[test]
+fn place_function_rounds_to_the_grid_unless_the_position_is_exact() {
+    let prj = placements_project();
+    let plugins = setup().0;
+    let at = |exact: bool| json!({"id": 100, "page": "3", "symbol": "cb3", "x": 61, "y": 62.5, "exact": exact});
+    let placed = |args: Value| step(&plugins, &prj, "place_function", args, true, &[]).pages[2].symbols[0].pos;
+    assert_eq!(placed(at(true)), openecraft_core::geom::p(61.0, 62.5));
+    assert_eq!(placed(at(false)), openecraft_core::geom::p(61.0, 62.5).snap(openecraft_core::geom::GRID));
+}
+
+#[test]
 fn place_function_refuses_what_the_type_does_not_allow() {
     use crate::builtin::step_testing::refused;
     let (p, _) = setup();

@@ -161,6 +161,12 @@ passen, werden wie in der Auswahl angeboten, und **N Symbole ersetzen** zeichnet
 angehakten Platzierungen in einem Rückgängig-Schritt mit dem gewählten; Platzierungen auf
 freigegebenen und generierten Seiten und auf von anderen Benutzern gesperrten Seiten werden
 gezählt und bleiben unverändert.
+**In anderer Darstellungsart platzieren** (Kontextmenü eines ausgewählten Symbols eines
+Betriebsmittels oder das Menüband neben **Symbol ersetzen…**) zeichnet seine
+Funktion ein weiteres Mal: Der nächste Klick auf eine Seite platziert das Einliniensymbol
+eines Mehrliniensymbols (oder umgekehrt), auf einer Übersichtsseite das eigene Symbol der
+Funktion. Das neue Symbol zeigt die Daten der Funktion (`place_function`); eine Ablehnung
+(eine schon gezeichnete Art, eine Seite, die sie nicht zulässt) wird gezeigt.
 Der Wert einer Zeile eines Attributblocks kann berechnet werden: Eine **Blockeigenschaft**
 des Projekts hat ein Format. **Format…** (in der Zeile des Attributblocks, in der
 **Eigenschaftsdatenbank** oder im Menüband) bearbeitet es als Text oder, auf der
