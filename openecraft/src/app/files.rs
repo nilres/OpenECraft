@@ -642,6 +642,7 @@ impl App {
         let mut open = !esc;
         let mut run = false;
         let mut cancel = false;
+        let mut section_chosen = false;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("export_params").num_columns(2).show(ui, |ui| {
                 for (p, t) in e.params.iter().zip(texts.iter_mut()).filter(|(p, _)| p.name != "file") {
@@ -653,7 +654,9 @@ impl App {
                     }
                     if p.name == "working_section" {
                         ui.label(tr("Working section")).on_hover_text(text(&p.help));
+                        let before = t.clone();
                         section_combo(ui, &self.session.prj, t);
+                        section_chosen |= *t != before && !t.is_empty();
                         ui.end_row();
                         continue;
                     }
@@ -676,6 +679,9 @@ impl App {
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
+        if section_chosen {
+            clear_page(&e, &mut texts);
+        }
         if run {
             match self.export_form_args(&e, lang.as_deref(), &texts) {
                 Ok((name, args)) => {
@@ -832,7 +838,8 @@ impl App {
     fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>, current_page: bool) -> (String, Map<String, serde_json::Value>) {
         let takes = |n: &str| e.params.iter().any(|p| p.name == n);
         let mut args = extra;
-        if current_page && takes("page") && !args.contains_key("page") {
+        let section = args.get("working_section").and_then(|v| v.as_str()).is_some_and(|s| !s.trim().is_empty());
+        if current_page && takes("page") && !args.contains_key("page") && !section {
             args.insert("page".into(), self.session.prj.pages[self.session.page].name.clone().into());
         }
         let base = openecraft_core::projects::file_stem(&self.session.prj.info.name);
@@ -1860,6 +1867,13 @@ fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec
         "style" if marks_revisions(e) => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
         "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
         _ => None,
+    }
+}
+
+/// Empties the page the export form starts with: a working section chosen there gives the pages.
+fn clear_page(e: &openecraft_api::Exporter, texts: &mut [String]) {
+    for (_, t) in e.params.iter().zip(texts).filter(|(p, _)| p.name == "page") {
+        t.clear();
     }
 }
 

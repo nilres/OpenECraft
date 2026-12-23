@@ -121,8 +121,10 @@ fn reports_hold_the_rows_of_the_section() {
 
     // The quantities are those of the section, not of the project.
     let bom = rows("bill_of_materials", "contactor").unwrap();
-    let named: Vec<&str> = bom.iter().filter_map(|r| r[7].as_str()).filter(|t| t.starts_with('-')).collect();
-    assert!(!named.is_empty() && named.iter().all(|t| *t == "-K1"), "{bom:?}");
+    let (sum, lines) = bom.split_last().unwrap();
+    // No line of the marking, the wiring or the panel; a component of an assembly is below its line.
+    assert!(!lines.is_empty() && lines.iter().all(|r| r[7] == "-K1" || r[0].as_str().unwrap().contains('.')), "{bom:?}");
+    assert_eq!(sum[6], "Sum");
     let whole = report(&p, &prj, json!({ "kind": "cable_totals" })).unwrap()["rows"].clone();
     assert_eq!(json!(rows("cable_totals", "wiring").unwrap()), whole);
     assert_eq!(rows("cable_totals", "contactor").unwrap(), Vec::<Value>::new());
@@ -133,11 +135,54 @@ fn reports_hold_the_rows_of_the_section() {
 }
 
 #[test]
+fn the_cable_reports_hold_the_cables_of_the_section() {
+    let (p, mut prj) = with_sections();
+    let cable = prj.cables[0].tag.clone();
+    // A second one that is not drawn: its rows lead nowhere.
+    prj.cables.push(openecraft_core::model::Cable { tag: "-W99".into(), ..prj.cables[0].clone() });
+    let prj = define(&p, &prj, json!({ "name": "one_cable", "objects": "cable", "filter": format!("cable.tag = \"{cable}\"") }));
+    for kind in ["cable_overview", "cable_diagram", "cable_connections", "cable_sizing"] {
+        let rows = |section: Option<&str>| report(&p, &prj, json!({ "kind": kind, "working_section": section })).map(|r| r["rows"].as_array().unwrap().clone());
+        let all = rows(None).unwrap();
+        assert_eq!(rows(Some("wiring")).unwrap(), all, "{kind}");
+        let own: Vec<Value> = all.iter().filter(|r| r[0] == cable.as_str()).cloned().collect();
+        // The sizing leaves out a cable without a connection.
+        assert!(!own.is_empty() && (own.len() < all.len() || kind == "cable_sizing"), "{kind}");
+        assert_eq!(rows(Some("one_cable")).unwrap(), own, "{kind}");
+        assert!(rows(Some("contactor")).unwrap_err().contains("contactor"), "{kind}");
+    }
+}
+
+#[test]
+fn the_connection_list_holds_the_connections_with_either_end_in_the_section() {
+    let (p, prj) = with_sections();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let tag = |pin: openecraft_core::netlist::PinRef| prj.pages[pin.page].symbols[pin.sym].tag.clone();
+    // A device that connections only lead to.
+    let target = an.connections.iter().map(|c| tag(c.b)).find(|t| !t.is_empty() && an.connections.iter().all(|c| tag(c.a) != *t)).unwrap();
+    let prj = define(&p, &prj, json!({ "name": "target", "objects": "device", "filter": format!("device.tag = \"{target}\"") }));
+    let count = |section: &str| report(&p, &prj, json!({ "kind": "connection_list", "working_section": section })).unwrap()["rows"].as_array().unwrap().len();
+    assert_eq!(count("target"), an.connections.iter().filter(|c| tag(c.b) == target).count());
+    assert_eq!(count("wiring"), an.connections.iter().filter(|c| !c.cable.is_empty()).count());
+    // A page holds the connections that come from another one too.
+    let page = an.connections.iter().find(|c| c.a.page != c.b.page).map(|c| c.b.page).unwrap();
+    let prj = define(&p, &prj, json!({ "name": "target_page", "filter": format!("page.name = \"{}\"", prj.pages[page].name) }));
+    let rows = report(&p, &prj, json!({ "kind": "connection_list", "working_section": "target_page" })).unwrap()["rows"].as_array().unwrap().len();
+    assert_eq!(rows, an.connections.iter().filter(|c| c.a.page == page || c.b.page == page).count());
+}
+
+#[test]
 fn a_report_that_gathers_objects_in_a_row_is_refused() {
     let (p, prj) = with_sections();
     let def = json!({ "name": "by_place", "root": "device", "groups": ["device.location"], "columns": [{ "header": "Count", "aggregate": "count" }] });
     let prj = step(&p, &prj, "define_report", json!({ "definition": def.to_string() }), false, &[]);
+    let nets = json!({ "name": "my_nets", "root": "net", "columns": [{ "header": "Net", "format": "net.name" }] });
+    let prj = step(&p, &prj, "define_report", json!({ "definition": nets.to_string() }), false, &[]);
     assert!(report(&p, &prj, json!({ "kind": "by_place", "working_section": "contactor" })).unwrap_err().contains("contactor"));
+    // They lead to one place of the net or the identifier, which is on more pages.
+    for kind in ["my_nets", "potential_list", "structure_overview"] {
+        assert!(report(&p, &prj, json!({ "kind": kind, "working_section": "first_page" })).unwrap_err().contains("first_page"), "{kind}");
+    }
 }
 
 #[test]

@@ -205,10 +205,13 @@ language (`page.location = "+CAB1"`; empty: all of them), and changes the values
 used. `list_working_sections` lists them with the number of their objects, their pages and the sections they overlap.
 The page exports (PDF, HTML, SVG, pictures, DXF, DWG, Visio) take one as `working_section`, on the command line, over MCP, in an export
 profile and in the window of *File › Export*: they write the pages of the section, or those its devices or cables are
-drawn on. The `report` tool takes one too, and the *Reports* window for its CSV and Excel files: the report keeps the
-rows that lead to a page, device or cable of the section, without its total rows. The bill of materials and the cable
+drawn on. A section chosen in that window empties the page of a DXF or DWG drawing; a page entered after it is written only if
+the section holds it. The `report` tool takes one too, and the *Reports* window for its CSV and Excel files: the report keeps the
+rows about a page, device or cable of the section, without its total rows; the connection list keeps the connections
+with either end in it, those of its cables for a section of cables. The bill of materials and the cable
 totals add up the devices and cables of the section alone, without the material of the panel layout, the field, the
-harnesses and the marking. A report whose rows do not each lead to such an object is refused. Working sections are not
+harnesses and the marking. A report whose rows are not each about one such object (the potential overview, the hose list)
+is refused. Working sections are not
 the numbered sections of the pages.
 **Graphical forms**: a report form of the terminal, cable or plug diagram or the PLC
 assignment can switch to its graphical form – the strip drawn with a box per terminal (levels marked), end

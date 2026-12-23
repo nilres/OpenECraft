@@ -241,12 +241,15 @@ vorhandenen; `delete_working_section` löscht einen. Er hält keine Liste seiner
 Verwendung ausgewertet. `list_working_sections` listet sie mit der Anzahl ihrer Objekte, ihren Seiten und den
 Abschnitten, mit denen sie sich überschneiden. Die Exporte von Seiten (PDF, HTML, SVG, Bilder, DXF, DWG, Visio) nehmen einen als
 `working_section`, auf der Kommandozeile, über MCP, in einem Exportprofil und im Fenster von *Datei › Export*: sie
-schreiben die Seiten des Abschnitts oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind. Auch das
+schreiben die Seiten des Abschnitts oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind. Ein in
+diesem Fenster gewählter Abschnitt leert die Seite einer DXF- oder DWG-Zeichnung; eine danach eingegebene Seite wird nur
+geschrieben, wenn der Abschnitt sie enthält. Auch das
 Werkzeug `report` nimmt einen, ebenso das Fenster *Berichte* für seine CSV- und Excel-Dateien: der Bericht behält die
-Zeilen, die zu einer Seite, einem Betriebsmittel oder einem Kabel des Abschnitts führen, ohne seine Summenzeilen. Die
+Zeilen über eine Seite, ein Betriebsmittel oder ein Kabel des Abschnitts, ohne seine Summenzeilen; die Verbindungsliste
+behält die Verbindungen, von denen ein Ende in ihm liegt, bei einem Abschnitt von Kabeln die seiner Kabel. Die
 Stückliste und die Kabelsummen zählen nur die Betriebsmittel und Kabel des Abschnitts zusammen, ohne das Material des
-Schaltschrankaufbaus, des Felds, der Kabelbäume und der Beschriftung. Ein Bericht, dessen Zeilen nicht alle zu einem
-solchen Objekt führen, wird abgelehnt. Arbeitsabschnitte sind nicht die nummerierten Abschnitte der Seiten.
+Schaltschrankaufbaus, des Felds, der Kabelbäume und der Beschriftung. Ein Bericht, dessen Zeilen nicht jeweils für ein
+solches Objekt stehen (die Potenzialübersicht, die Schlauchliste), wird abgelehnt. Arbeitsabschnitte sind nicht die nummerierten Abschnitte der Seiten.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern

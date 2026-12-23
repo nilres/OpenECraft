@@ -230,11 +230,15 @@ d'une section existante ; `delete_working_section` en supprime une. Elle ne gard
 évalué à chaque utilisation. `list_working_sections` les liste avec le nombre de leurs objets, leurs pages et les
 sections qu'elles recoupent. Les exports de pages (PDF, HTML, SVG, images, DXF, DWG, Visio) en acceptent une comme
 `working_section`, en ligne de commande, par MCP, dans un profil d'export et dans la fenêtre de *Fichier › Export* :
-ils écrivent les pages de la section, ou celles où ses appareils ou câbles sont dessinés. L'outil `report` en accepte
-une aussi, de même que la fenêtre *Rapports* pour ses fichiers CSV et Excel : le rapport garde les lignes qui mènent à
-une page, un appareil ou un câble de la section, sans ses lignes de total. La nomenclature et les totaux de câbles
+ils écrivent les pages de la section, ou celles où ses appareils ou câbles sont dessinés. Une section choisie
+dans cette fenêtre vide la page d'un dessin DXF ou DWG ; une page saisie ensuite n'est écrite que si la section la
+contient. L'outil `report` en accepte
+une aussi, de même que la fenêtre *Rapports* pour ses fichiers CSV et Excel : le rapport garde les lignes qui portent sur
+une page, un appareil ou un câble de la section, sans ses lignes de total ; la liste des liaisons garde celles dont
+une extrémité est dans la section, ou celles de ses câbles pour une section de câbles. La nomenclature et les totaux de câbles
 n'additionnent que les appareils et câbles de la section, sans le matériel de l'implantation d'armoire, du terrain,
-des faisceaux et du marquage. Un rapport dont les lignes ne mènent pas toutes à un tel objet est refusé. Les sections
+des faisceaux et du marquage. Un rapport dont les lignes ne portent pas chacune sur un seul objet de ce type
+(la vue d'ensemble des potentiels, la liste des flexibles) est refusé. Les sections
 de travail ne sont pas les sections numérotées des pages.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné

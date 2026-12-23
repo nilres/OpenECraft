@@ -9,6 +9,7 @@ use crate::ext::Report;
 use crate::format_lang::Value;
 use crate::forms::{ReportRoot, ViewDef};
 use crate::model::{Page, Project, ReportId, ReportKind};
+use crate::netlist::{Connection, PinRef};
 use crate::properties::{device_place, keep_device_symbols, Object};
 use crate::table::Table;
 use openecraft_i18n::{tr, tr_fmt};
@@ -114,6 +115,16 @@ impl Members {
         }
     }
 
+    /// Whether the section holds a connection: one of a cable it selects, or with an end at a device or on a page of it.
+    fn has_connection(&self, prj: &Project, c: &Connection) -> bool {
+        let end = |p: PinRef| match self {
+            Members::Pages(ids) => ids.contains(&prj.pages[p.page].id),
+            Members::Devices(tags) => tags.contains(&prj.pages[p.page].symbols[p.sym].tag),
+            Members::Cables(tags) => tags.contains(&c.cable),
+        };
+        end(c.a) || end(c.b)
+    }
+
     /// How many objects both sections hold. A section of pages holds the devices and cables placed on them.
     pub fn overlap(&self, prj: &Project, other: &Members) -> usize {
         match (self, other) {
@@ -142,18 +153,18 @@ fn cables_of(p: &Page) -> impl Iterator<Item = (u64, &str)> {
     defs.chain(p.wires.iter().map(|w| (w.id, w.cable.as_str()))).chain(p.conn_defs.iter().map(|d| (d.id, d.cable.as_str()))).filter(|(_, tag)| !tag.is_empty())
 }
 
-/// The table of report `id` limited to a section. Each row belongs to the page, device or cable it leads to
-/// and is that of the whole project; the total rows are left out. The bill of materials and the cable
-/// totals add up only the devices and cables of the section. A report whose rows cannot be told apart is refused.
+/// The table of report `id` limited to a section. Each row belongs to the page, device or cable it is about
+/// and is that of the whole project; the total rows are left out. A connection belongs to the sections of both
+/// its ends. The bill of materials and the cable totals add up only the devices and cables of the section. A
+/// report whose rows cannot be told apart is refused.
 pub fn limited_report(prj: &Project, an: &Analysis, reports: &[Report], id: ReportId, def: &ViewDef) -> Result<Table, String> {
     let members = members(prj, def)?;
-    let refused = || tr_fmt!("This report cannot be limited to the working section {}: not every row leads to an object of its kind", def.name);
-    let grouped = prj.forms.report_defs.iter().any(|d| d.name == id.as_str() && d.groups.iter().any(|g| !g.trim().is_empty()));
-    if grouped {
+    let refused = || tr_fmt!("This report cannot be limited to the working section {}: its rows are not each about one object of the kind it selects", def.name);
+    if gathers(prj, id) {
         return Err(refused());
     }
-    let material = id == ReportKind::BillOfMaterials.into() || id == ReportKind::CableTotals.into();
-    if material {
+    let kind = id.builtin();
+    if matches!(kind, Some(ReportKind::BillOfMaterials | ReportKind::CableTotals)) {
         let prj = material_of(prj, &members);
         let mut an = Analysis::build(&prj);
         an.set_reports(reports.to_vec());
@@ -164,7 +175,15 @@ pub fn limited_report(prj: &Project, an: &Analysis, reports: &[Report], id: Repo
         return Ok(table);
     }
     let rows = table.rows.len().saturating_sub(table.sum_rows);
-    let keep = (0..rows).map(|i| table.targets.get(i).copied().flatten().and_then(|at| members.holds(prj, at))).collect::<Option<Vec<bool>>>().ok_or_else(refused)?;
+    let keep = match kind {
+        Some(ReportKind::ConnectionList) if rows == an.connections.len() => an.connections.iter().map(|c| Some(members.has_connection(prj, c))).collect(),
+        // Their rows lead to an end of the cable, or nowhere: the cable is in the first column.
+        Some(ReportKind::CableOverview | ReportKind::CableDiagram | ReportKind::CableConnections | ReportKind::CableSizing) => {
+            table.rows[..rows].iter().map(|r| (!matches!(members, Members::Devices(_))).then(|| members.has_cable(prj, &r[0]))).collect()
+        }
+        _ => (0..rows).map(|i| table.targets.get(i).copied().flatten().and_then(|at| members.holds(prj, at))).collect::<Option<Vec<bool>>>(),
+    };
+    let keep = keep.ok_or_else(refused)?;
     let mut kept = keep.iter();
     table.rows.retain(|_| kept.next() == Some(&true));
     let mut kept = keep.iter();
@@ -174,6 +193,21 @@ pub fn limited_report(prj: &Project, an: &Analysis, reports: &[Report], id: Repo
     table.tree_column = None;
     table.depth.clear();
     Ok(table)
+}
+
+/// Whether the rows of a report each stand for several objects, though they lead to one of them: a net, a hose
+/// or a circuit is more than the place it is shown at.
+fn gathers(prj: &Project, id: ReportId) -> bool {
+    if let Some(d) = prj.forms.report_defs.iter().find(|d| d.name == id.as_str()) {
+        use ReportRoot as R;
+        let one = matches!(d.root, R::Page | R::Device | R::Function | R::Cable | R::PlcChannel | R::Terminal | R::PlugPin | R::ConnectionPoint | R::TerminalStrip | R::StripElement);
+        return !one || d.groups.iter().any(|g| !g.trim().is_empty());
+    }
+    use ReportKind as K;
+    matches!(
+        id.builtin(),
+        Some(K::StructureOverview | K::PotentialList | K::HoseList | K::HoseConfiguration | K::FluidNetlist | K::ElectroFluid | K::PctLoops | K::Selectivity | K::PowerSupplyBudget | K::LoadCalculation | K::Inspection | K::Verification)
+    )
 }
 
 /// The project with only what the devices and cables of a section are made of: the panel, the field, the
@@ -188,7 +222,11 @@ fn material_of(prj: &Project, members: &Members) -> Project {
     out.layout = Default::default();
     out.field = Default::default();
     out.harnesses.clear();
-    out.marking = Default::default();
+    // The default names materials.
+    let m = &mut out.marking;
+    for material in [&mut m.device_material, &mut m.door_material, &mut m.terminal_material, &mut m.wire_material, &mut m.cable_material] {
+        material.clear();
+    }
     out
 }
 

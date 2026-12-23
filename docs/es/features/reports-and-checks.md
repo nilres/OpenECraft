@@ -232,11 +232,13 @@ lenguaje de formatos (`filter`, `page.location = "+CAB1"`; vacío: todos), y cam
 `list_working_sections` las lista con el número de sus objetos, sus páginas y las secciones con las que se solapan. Las
 exportaciones de páginas (PDF, HTML, SVG, imágenes, DXF, DWG, Visio) aceptan una como `working_section`, en la línea de comandos, por
 MCP, en un perfil de exportación y en la ventana de *Archivo › Exportar*: escriben las páginas de la sección, o
-aquellas en las que están dibujados sus dispositivos o cables. La herramienta `report` también acepta una, igual que la
-ventana *Informes* para sus archivos CSV y Excel: el informe conserva las filas que llevan a una página, un dispositivo
-o un cable de la sección, sin sus filas de totales. La lista de materiales y los totales de cables suman solo los
+aquellas en las que están dibujados sus dispositivos o cables. Una sección elegida en esa ventana vacía la
+página de un dibujo DXF o DWG; una página escrita después solo se exporta si la sección la contiene. La herramienta `report` también acepta una, igual que la
+ventana *Informes* para sus archivos CSV y Excel: el informe conserva las filas sobre una página, un dispositivo
+o un cable de la sección, sin sus filas de totales; la lista de conexiones conserva las que tienen un extremo en ella, o
+las de sus cables si es una sección de cables. La lista de materiales y los totales de cables suman solo los
 dispositivos y cables de la sección, sin el material del armario, del campo, de los mazos y del marcado. Un informe
-cuyas filas no llevan todas a un objeto así se rechaza. Las secciones de trabajo no son las secciones numeradas de las
+cuyas filas no tratan cada una de un solo objeto así (el resumen de potenciales, la lista de mangueras) se rechaza. Las secciones de trabajo no son las secciones numeradas de las
 páginas.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta

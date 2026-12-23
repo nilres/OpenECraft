@@ -3044,7 +3044,7 @@ This format needs a page	Dieses Format braucht eine Seite	Ce format nécessite u
 This function runs only inside the evaluator	Diese Funktion läuft nur innerhalb der Auswertung	Cette fonction ne s'exécute que dans l'évaluateur	Esta función solo se ejecuta dentro del evaluador
 This is subproject {} of {}	Dies ist Teilprojekt {} von {}	Ceci est le sous-projet {} de {}	Este es el subproyecto {} de {}
 This project is not a subproject	Dieses Projekt ist kein Teilprojekt	Ce projet n'est pas un sous-projet	Este proyecto no es un subproyecto
-This report cannot be limited to the working section {}: not every row leads to an object of its kind	Dieser Bericht lässt sich nicht auf den Arbeitsabschnitt {} beschränken: nicht jede Zeile führt zu einem Objekt seiner Art	Ce rapport ne peut pas être limité à la section de travail {} : toutes les lignes ne mènent pas à un objet de son type	Este informe no se puede limitar a la sección de trabajo {}: no todas las filas llevan a un objeto de su tipo
+This report cannot be limited to the working section {}: its rows are not each about one object of the kind it selects	Dieser Bericht lässt sich nicht auf den Arbeitsabschnitt {} beschränken: seine Zeilen stehen nicht jeweils für ein Objekt der Art, die er auswählt	Ce rapport ne peut pas être limité à la section de travail {} : ses lignes ne portent pas chacune sur un seul objet du type qu'elle sélectionne	Este informe no se puede limitar a la sección de trabajo {}: sus filas no tratan cada una de un solo objeto del tipo que selecciona
 Thread	Gewinde	Filetage	Rosca
 Through hole	Durchgangsbohrung	Trou de passage	Agujero pasante
 Through hole with nut	Durchgangsbohrung mit Mutter	Trou de passage avec écrou	Agujero pasante con tuerca

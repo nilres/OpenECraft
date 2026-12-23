@@ -26,8 +26,9 @@ PR 1 gives the second half, PR 4 the first.
 - **Exports.** `exporters::pages` and `exporters::selected_pages` choose the pages of every page export and read the
   parameter `working_section`. A host that translates the project calls `exporters::fix_section` first, since the filter
   reads the texts as they are stored.
-- **Reports.** `working_sections::limited_report` keeps the rows of the report of the whole project that lead to an
-  object of the section, and refuses a report whose rows do not. The bill of materials and the cable totals are made
+- **Reports.** `working_sections::limited_report` keeps the rows of the report of the whole project that are about an
+  object of the section. A connection is in the sections of both its ends. A report whose rows gather several objects
+  (nets, hoses, circuits, structure identifiers) or lead to none is refused. The bill of materials and the cable totals are made
   from the devices and cables of the section.
 
 ## Later pull requests
@@ -43,7 +44,7 @@ report definitions with groups and total rows made from the objects of a section
 
 ## Risks
 
-- **Boundaries.** A connection between a section and the rest belongs to the page its row leads to. Rights (PR 2) need a
+- **Boundaries.** A connection between a section and the rest is listed in the sections of both its ends. Rights (PR 2) need a
   rule for such objects of their own.
 - **Cost.** A list evaluates every section and each pair of them. Rights ask per operation and need the results kept
   between operations.
