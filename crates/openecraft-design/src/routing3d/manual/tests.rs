@@ -75,8 +75,8 @@ fn a_point_lies_in_front_of_what_is_there() {
     let depth = |x: f32, y: f32| rest_depth(e, Face::Plate, x, y, 2.0, 5.0);
     assert_eq!(depth(300.0, 500.0), 3.0);
     assert_eq!(depth(120.0, 140.0), 97.5 + 5.0 + 3.0);
-    // In the middle of the cable duct.
-    assert_eq!(depth(200.0, 320.0), 30.0);
+    // On the floor of the cable duct (its base is 2 mm thick).
+    assert_eq!(depth(200.0, 320.0), 2.0 + 3.0);
 }
 
 #[test]
@@ -123,7 +123,8 @@ fn a_moved_point_stays_on_its_face_and_a_nudged_one_too() {
     assert_eq!(moved_to(&prj, &p, [at[0] + 10.0, at[1], at[2]], 2.0).at, [310.0, 500.0, 0.0]);
     let off = moved_to(&prj, &p, [at[0], at[1], at[2] + 40.0], 2.0);
     assert!((off.at[2] - 40.0).abs() < 1e-3 && off.on == p.on);
-    assert_eq!(nudged(&prj, &p, [-5.0, 0.0]).at, [295.0, 500.0, 0.0]);
+    // To the next line of the grid, which counts from the enclosure.
+    assert_eq!(nudged(&prj, &p, [-1.0, 0.0]).at, [299.0, 500.0, 0.0]);
     // In the wall of a cable duct: from slot to slot, not past its end.
     let wall = face_marker(&prj, 0, Face::Plate, [200.0, 300.0], 6.0);
     let (_, step) = panel::duct_fingers(400.0);
@@ -203,4 +204,33 @@ fn small_jogs_are_no_corners_of_a_route() {
     assert_eq!(main_corners(&line, 15.0), vec![line[0], line[1], line[6]]);
     assert_eq!(main_corners(&line, 0.01).len(), 7);
     assert!(main_corners(&[], 1.0).is_empty());
+}
+
+#[test]
+fn all_faces_of_an_enclosure_have_the_same_grid() {
+    let prj = cabinet();
+    let e = &prj.layout.enclosures[0];
+    let lines = |q: V3, k: usize| (q[k] / 2.0 - (q[k] / 2.0).round()).abs() < 1e-3;
+    for face in faces(e) {
+        let p = ControlPoint { on: Some(Surface::Face(face)), ..point_in(&prj, [101.3, 203.9, 7.0]) };
+        let on = on_grid(&prj, p, [true; 2]);
+        let q = panel::face_point(e, face, [on.at[0], on.at[1], 0.0]);
+        assert!((0..3).filter(|k| lines(q, *k)).count() >= 2, "{face:?} {q:?}");
+        assert!((on.at[0] - 101.3).abs() <= 1.01 && (on.at[1] - 203.9).abs() <= 1.01 && on.at[2] == 7.0);
+        // On a ray only along it.
+        assert_eq!(on_grid(&prj, p, [true, false]).at[1], 203.9);
+    }
+    // Beside the grid the first step goes to the next line (`x`: from the edge of the
+    // enclosure, where the lines start).
+    let edge = panel::face_point(e, Face::Plate, [0.0; 3])[0];
+    let off = point_in(&prj, [321.0 - edge, 500.0, 0.0]);
+    let x = |prj: &Project, by: f32| nudged(prj, &off, [by, 0.0]).at[0] + edge;
+    let laid = |prj: &Project| on_grid(prj, off, [true; 2]).at[0] + edge;
+    assert_eq!((x(&prj, 1.0), x(&prj, -1.0), x(&prj, 5.0)), (322.0, 320.0, 330.0));
+    // Another grid holds for all routes at once; none leaves the points where they are.
+    let mut prj = prj;
+    prj.layout.routing.point_grid = 10.0;
+    assert_eq!((laid(&prj), x(&prj, 1.0), x(&prj, -1.0)), (320.0, 330.0, 320.0));
+    prj.layout.routing.point_grid = 0.0;
+    assert_eq!((laid(&prj), x(&prj, 1.0)), (321.0, 322.0));
 }

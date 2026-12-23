@@ -26,9 +26,11 @@ const CATCH_FROM: f32 = 14.0;
 const RAY: f32 = 4000.0;
 /// Colours of the rays along x, y and z.
 const AXES: [Color32; 3] = [Color32::from_rgb(214, 70, 60), Color32::from_rgb(60, 160, 70), Color32::from_rgb(60, 110, 225)];
-/// How far (mm) an arrow key moves a control point, and with Shift.
-const STEP: f32 = panel::SNAP;
-const JUMP: f32 = 5.0 * panel::SNAP;
+/// How many steps of the grid an arrow key moves a control point, and with Shift.
+const STEP: f32 = 1.0;
+const JUMP: f32 = 5.0;
+/// How near (mm) to the wall of a cable duct a point on a ray lies in it.
+const DUCT_REACH: f32 = 5.0;
 
 /// What the ribbon asked for, done where the project can be changed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -116,7 +118,7 @@ impl Space3d<'_> {
         if along < 1e-3 {
             return None;
         }
-        let t = panel::snap((b * dot(self.toward, w) - dot(u, w)) / along);
+        let t = (b * dot(self.toward, w) - dot(u, w)) / along;
         let mut at = from;
         at[axis] += t;
         Some((axis, at))
@@ -153,6 +155,12 @@ fn caught_2d(from: Pos2, ptr: Pos2) -> Option<usize> {
     } else {
         None
     }
+}
+
+/// The axes of a face in which a control point goes onto the grid: along the ray it is on,
+/// otherwise both.
+fn grid_axes(ray: Option<usize>) -> [bool; 2] {
+    [ray != Some(1), ray != Some(0)]
 }
 
 /// The front view as the tools need it.
@@ -394,11 +402,10 @@ impl PanelUi {
 
     // ------------------------------------------------------------------ front view
 
-    /// The place on the face shown the pointer points at: on a ray of `from` that catches
-    /// it, otherwise on the grid.
+    /// The place on the face shown the pointer points at: on a ray of `from` where one
+    /// catches it.
     fn aimed_2d(&self, f: &Front, from: Option<P>, ptr: Pos2) -> (P, Option<usize>) {
         let q = (f.to_plate)(ptr);
-        let q = p(panel::snap(q.x), panel::snap(q.y));
         let axis = from.and_then(|o| caught_2d((f.to_screen)(o), ptr));
         match (axis, from) {
             (Some(0), Some(o)) => (p(q.x, o.y), axis),
@@ -407,22 +414,30 @@ impl PanelUi {
         }
     }
 
+    /// The control point at the place `q` aimed at ([`Self::aimed_2d`]), on the grid; on a ray
+    /// (`axis`) it stays in line with the one the ray comes from.
+    fn marker_2d(&self, prj: &Project, f: &Front, q: P, axis: Option<usize>) -> ControlPoint {
+        let reach = if axis.is_some() { DUCT_REACH } else { 6.0 / self.zoom };
+        manual::on_grid(prj, manual::face_marker(prj, f.ei, self.face, [q.x, q.y], reach), grid_axes(axis))
+    }
+
     /// The control point dragged on the face shown follows the pointer.
     pub(super) fn drag_marker_2d(&mut self, prj: &Project, an: &Analysis, f: &Front, ptr: Pos2) {
         let Some(mut d) = self.control_drag.take() else { return };
         let pos = panel::positions(&prj.layout);
         let from = routing_ui::face_xy(prj, &pos, f.ei, self.face, d.from);
-        let (q, _) = self.aimed_2d(f, Some(from), ptr);
+        let (q, axis) = self.aimed_2d(f, Some(from), ptr);
+        let [x, y] = manual::face_grid(&prj.layout.enclosures[f.ei], self.face, [q.x, q.y], prj.layout.routing.point_grid, grid_axes(axis));
         let half = an.routing.item(&d.key).map_or(0.0, |i| i.diameter / 2.0);
         let old = manual::control(&prj.layout, &d.key).and_then(|c| c.points.get(d.index)).copied();
-        d.at = routing_ui::moved_on_face(prj, &pos, f.ei, self.face, d.from, q);
+        d.at = routing_ui::moved_on_face(prj, &pos, f.ei, self.face, d.from, p(x, y));
         // One on the face shown (or in a cable duct on it) moves on it.
         let here = |on: Surface| match on {
             Surface::Face(face) => face == self.face,
             Surface::Duct(id, _) => prj.layout.enclosures[f.ei].item(id).is_some_and(|i| i.face == self.face),
         };
         d.point = old.filter(|o| o.on.is_some_and(here)).map(|o| {
-            let new = manual::face_marker(prj, f.ei, self.face, [q.x, q.y], 6.0 / self.zoom);
+            let new = self.marker_2d(prj, f, q, axis);
             match (o.on, new.on) {
                 (Some(Surface::Face(_)), Some(Surface::Face(_))) => ControlPoint { at: [new.at[0], new.at[1], o.at[2]], ..new },
                 _ => new,
@@ -463,7 +478,7 @@ impl PanelUi {
         let pos = panel::positions(&prj.layout);
         let from = self.ray_origin(prj, an).map(|h| routing_ui::face_xy(prj, &pos, f.ei, self.face, h.at));
         let (q, axis) = self.aimed_2d(f, from, ptr);
-        let point = manual::face_marker(prj, f.ei, self.face, [q.x, q.y], if axis.is_some() { 0.6 * panel::SNAP } else { tol });
+        let point = self.marker_2d(prj, f, q, axis);
         self.set_marker(prj.write(), an, &key, point);
     }
 
@@ -500,8 +515,10 @@ impl PanelUi {
                 draw_ray(painter, [o - by, o + by], AXES[axis], aim.as_ref().is_some_and(|a| a.1 == Some(axis)));
             }
         }
-        if let Some((q, _)) = aim.filter(|_| laying && self.control_drag.is_none()) {
-            painter.circle_stroke((f.to_screen)(q), 5.0, Stroke::new(1.5, super::wire_highlight()));
+        let half = self.control_key(an).and_then(|k| an.routing.item(&k)).map_or(0.0, |i| i.diameter / 2.0);
+        let next = aim.filter(|_| laying && self.control_drag.is_none()).and_then(|(q, axis)| manual::shown_at(prj, &self.marker_2d(prj, f, q, axis), half));
+        if let Some(at) = next {
+            painter.circle_stroke(flat(&at), 5.0, Stroke::new(1.5, super::wire_highlight()));
         }
     }
 
@@ -520,11 +537,13 @@ impl PanelUi {
         let old = manual::control(&prj.layout, &d.key).and_then(|c| c.points.get(d.index)).copied();
         if let (Some(it), Some(old)) = (an.routing.item(&d.key), old) {
             let half = it.diameter / 2.0;
-            let on_ray = space.caught(d.from, ptr).map(|c| c.1);
+            let k = prj.layout.enclosures.iter().position(|e| e.id == old.enclosure).unwrap_or(0);
+            let on_ray = space.caught(d.from, ptr).map(|(axis, at)| manual::axis_grid(prj, k, at, axis));
             d.point = None;
             match (on_ray, old.on, under, level) {
                 (Some(at), Some(_), ..) => (d.at, d.point) = (at, Some(manual::moved_to(prj, &old, at, half))),
-                (Some(at), None, ..) | (None, None, _, Some(at)) => d.at = at,
+                (Some(at), None, ..) => d.at = at,
+                (None, None, _, Some(at)) => d.at = (0..3).fold(at, |q, axis| manual::axis_grid(prj, k, q, axis)),
                 (None, Some(_), Some(v), _) => d.point = Some(manual::surface_point(prj, it, space.to_layout(v))),
                 _ => {}
             }
@@ -542,9 +561,9 @@ impl PanelUi {
     pub(super) fn aimed_3d(&self, prj: &Project, an: &Analysis, space: &Space3d, ptr: Pos2, under: Option<V3>) -> Option<(ControlPoint, V3)> {
         let it = self.control_key(an).and_then(|k| an.routing.item(&k)).filter(|i| i.routed())?;
         let half = it.diameter / 2.0;
-        let on_ray = self.ray_origin(prj, an).and_then(|h| space.caught(h.at, ptr).map(|c| (h, c.1)));
+        let on_ray = self.ray_origin(prj, an).and_then(|h| space.caught(h.at, ptr).map(|(axis, at)| (manual::axis_grid(prj, h.enclosure, at, axis), h)));
         let point = match on_ray {
-            Some((h, at)) => manual::point_at(prj, h.enclosure, at, half, 0.5),
+            Some((at, h)) => manual::point_at(prj, h.enclosure, at, half, manual::ON_SURFACE),
             None => manual::surface_point(prj, it, space.to_layout(under?)),
         };
         Some((point, manual::shown_at(prj, &point, half)?))

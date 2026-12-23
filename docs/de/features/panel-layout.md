@@ -1619,9 +1619,11 @@ oder Schlauch auswählen (oder zuerst anklicken), dann die Flächen anklicken, �
 Weg geht.
 
 - **Auf einer Fläche:** Ein Stützpunkt liegt auf einer Fläche des Gehäuses, auf einer
-  Montageebene oder in einem Schlitz der Wand eines Kabelkanals und geht mit, wenn die
-  Ebene oder der Kanal verschoben wird. Über der Wand eines Kanals rastet er im nächsten
-  Schlitz ein.
+  Montageebene, auf dem Boden eines Kabelkanals oder in einem Schlitz seiner Wand und geht
+  mit, wenn die Ebene oder der Kanal verschoben wird. Über der Wand eines Kanals rastet er
+  im nächsten Schlitz ein. Die 3D-Ansicht zeichnet den Weg dort, wo seine Stützpunkte
+  liegen; die vom Programm verlegten Wege weichen ihm aus. Seitlich aus einem Kanal heraus
+  steigt er über den geschlossenen Rand der Wand.
 - **Zwischen zwei Stützpunkten** läuft der Weg rechtwinklig mit höchstens zwei Bögen,
   hält seinen Biegeradius ein und bleibt frei von den Geräten. Mit *Layoutbereich ›
   Verlegung › Schräg* (oder *Schräges Teilstück* im Kontextmenü) läuft ein Teilstück
@@ -1632,8 +1634,13 @@ Weg geht.
 - **Strahlen:** Vom gewählten Stützpunkt gehen Strahlen entlang der Achsen des Gehäuses
   aus. In ihrer Nähe wird der Zeiger gefangen, und der Punkt bewegt sich genau entlang
   dieser Achse, in der 3D-Ansicht auch von der Fläche weg.
-- **Tasten:** Die Pfeiltasten verschieben den gewählten Stützpunkt um 5 mm in der Ebene
-  seiner Fläche, mit Umschalt um 25 mm, in der Wand eines Kanals von Schlitz zu Schlitz.
+- **Raster:** Stützpunkte rasten auf einem Raster ein, das alle Flächen eines Gehäuses und
+  beide Ansichten gemeinsam haben; so lassen sich Wege parallel zueinander verlegen. Seine
+  Weite gilt für alle Verlegungen des Projekts: 2 mm oder wie unter *Verlegeregeln ›
+  Raster der Stützpunkte* eingestellt (0: keins). In der Wand eines Kabelkanals gelten stattdessen die Schlitze; auf einem
+  Strahl bleibt der Punkt in einer Linie mit dem, von dem der Strahl ausgeht.
+- **Tasten:** Die Pfeiltasten verschieben den gewählten Stützpunkt um einen Rasterschritt
+  in der Ebene seiner Fläche, mit Umschalt um fünf, in der Wand eines Kanals von Schlitz zu Schlitz.
   Entf entfernt ihn. Beim Verlegen nimmt die Rücktaste den letzten zurück, Eingabe oder
   Esc beendet das Werkzeug.
 - **Zurück zur automatischen Verlegung:** *Layoutbereich › Verlegung › Automatisch
@@ -1653,8 +1660,13 @@ behält sie ihren Weg als Stützpunkte und folgt nicht mehr.
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
 der Punkt von ihr abgehoben ist) oder `duct` und `side`, `before` und `slant`;
 `set_route_slant` ändert ein Teilstück, `follow_route` legt eine Verlegung neben ihren
-`leader` und löst sie ohne ihn. `list_routing` zeigt `follows`, die Fläche oder den Kanal
-jedes Punkts und die `automatic_stretches`.
+`leader` und löst sie ohne ihn. `show_route` zeigt Ecke für Ecke, wie eine Verlegung
+läuft, dazu die Flächen und Kabelkanäle, auf denen ihre Punkte liegen können;
+`lay_route` verlegt sie in einem Schritt durch eine Liste von `points`, mit `followers`
+daneben, auf dem Raster der Stützpunkte, außer mit `exact`. Jeder dieser Befehle
+antwortet mit der `route`, die entstanden ist: Länge und Weg, `missed_points`,
+`automatic_stretches` und `problem`. `list_routing` mit `by_hand` listet nur von Hand
+verlegte Wege und solche, die einem anderen folgen.
 
 **Unterputz in Räumen.** Jedes Kabel, jeder Draht und jeder Schlauch wird in Räumen
 *Aufputz* (wie oben), *Unterputz in der Wand* oder *Unterputz im Fußboden* verlegt: wie

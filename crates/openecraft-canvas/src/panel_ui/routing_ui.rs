@@ -64,6 +64,9 @@ pub(super) struct RouteLine {
     /// its ends and it is known (view coordinates, as long as the cells of the routing
     /// there are wide; none: zero).
     pub leave: [[f32; 3]; 2],
+    /// How far it goes on past its first and last point into the openings of the connection
+    /// points there, once it is laid beside the others, mm.
+    pub into: [f32; 2],
     /// How a wire or core looks at its first and last point where it is connected there.
     pub ends: [super::scene3d::EndLook; 2],
 }
@@ -100,6 +103,21 @@ fn tied_on(prj: &Project, it: &openecraft_core::routing3d::RoutedItem, leg: Opti
 fn core_diameter(it: &openecraft_core::routing3d::RoutedItem, diameter: f32) -> f32 {
     let cores_at = it.ends.iter().map(|e| e.cores.len()).max().unwrap_or(0).max(2) as f32;
     ((diameter - 2.0) / (1.2 * (1.0 + 0.5 * cores_at).sqrt())).clamp(0.2 * diameter, 0.5 * diameter)
+}
+
+/// The directions a route leaves its ends `at` in, `cell` long, seen through `view`; zero
+/// where it has no end, or its cores part there.
+fn ways_out(it: &openecraft_core::routing3d::RoutedItem, at: [Option<&[f32; 3]>; 2], cell: f32, view: &dyn Fn([f32; 3]) -> [f32; 3]) -> [[f32; 3]; 2] {
+    [0, 1].map(|end| match (at[end], it.ends[end].leave.filter(|_| it.ends[end].cores.is_empty())) {
+        (Some(q), Some(d)) => sub(view(add(*q, openecraft_core::parts::vec3::scale(d, cell))), view(*q)),
+        _ => [0.0; 3],
+    })
+}
+
+/// The keys of the routes laid by hand, drawn where their control points lie.
+fn laid_by_hand(prj: &Project, an: &Analysis) -> std::collections::HashSet<String> {
+    let hands = routing3d::manual::hands(&prj.layout, &|k| an.routing.item(k).is_some());
+    routing3d::manual::by_hand(&hands).map(|(k, _)| k.clone()).collect()
 }
 
 /// What [`fan_out`] tells: the points of the cable's way it keeps, those it goes on with
@@ -890,7 +908,7 @@ impl PanelUi {
             for path in &e.paths {
                 let selected = self.selected_object == Some(path.id);
                 let color = if path.face.is_some() { PIPE_COLOR } else { PATH_COLOR };
-                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, leave: [[0.0; 3]; 2], ends: Default::default() });
+                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
             }
             for r in &e.reservations {
                 let color = match r.mode {
@@ -914,13 +932,14 @@ impl PanelUi {
                     ((0, 1, 0), (0, 1, 1)),
                     ((1, 1, 0), (1, 1, 1)),
                 ] {
-                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, leave: [[0.0; 3]; 2], ends: Default::default() });
+                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
                 }
             }
         }
         // Where lines pass a cable gland or wall penetration: line and point (the one
         // before it, the next one behind it).
         let mut through: Vec<(usize, usize)> = Vec::new();
+        let by_hand = laid_by_hand(prj, an);
         for it in an.routing.items.iter().filter(|i| i.routed() && i.enclosures.iter().any(|k| shown.contains(k))) {
             // Wires routed in 3D as wires; cables and tubes in the colour of their class,
             // as thick as they are.
@@ -969,18 +988,14 @@ impl PanelUi {
                 };
                 let tied = tied_on(prj, it, leg, diameter);
                 // The way out of the ends of the route (not where the cores part there).
-                let mut leave = [[0.0; 3]; 2];
-                for (end, q) in [(0, points.first().filter(|_| s == 0)), (1, points.last().filter(|_| s == last))] {
-                    if let (Some(q), Some(d)) = (q, it.ends[end].leave.filter(|_| it.ends[end].cores.is_empty())) {
-                        let cell = prj.layout.routing.grid.max(if in_room { openecraft_core::routing3d::room::ROOM_GRID } else { 5.0 });
-                        leave[end] = sub(to_view(leg, add(*q, openecraft_core::parts::vec3::scale(d, cell))), to_view(leg, *q));
-                    }
-                }
+                let cell = prj.layout.routing.grid.max(if in_room { openecraft_core::routing3d::room::ROOM_GRID } else { 5.0 });
+                let leave = ways_out(it, [points.first().filter(|_| s == 0), points.last().filter(|_| s == last)], cell, &|q| to_view(leg, q));
                 // A wire's ends at the ends of the route (not into an enclosure not shown).
                 let ends = [(0, s == 0), (1, s == last)].map(|(k, at_end)| if at_end && it.wire.is_some() && it.ends[k].item.is_some() && it.ends[k].cores.is_empty() { route_end(prj, an, it, k) } else { Default::default() });
                 let mut points: Vec<[f32; 3]> = points.iter().map(|q| to_view(leg, *q)).collect();
                 let mut bends = bends.to_vec();
                 bends.resize(points.len(), 0.0);
+                let into = [0, 1].map(|k| if it.wire.is_some() && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
                 // The cores part a little before the devices at the ends of the first and the
                 // last stretch, each into its connection point.
                 let (mut cores, mut core_pins): (Vec<Vec<[f32; 3]>>, Vec<String>) = Default::default();
@@ -1012,7 +1027,7 @@ impl PanelUi {
                 }
                 for (c, pin) in cores.into_iter().zip(core_pins) {
                     let looks = super::scene3d::Looks { least: looks.least.map(|w| w * 0.5), ..looks };
-                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe: None, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, leave: [[0.0; 3]; 2], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
+                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe: None, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
                 }
                 let index = match joined {
                     Some((prev, index)) if prev + 1 == s => {
@@ -1040,11 +1055,11 @@ impl PanelUi {
                             line.rest = rest;
                         }
                         (line.tied, line.below) = (line.tied || tied, line.below.min(below));
-                        (line.leave[1], line.ends[1]) = (leave[1], ends[1].clone());
+                        (line.leave[1], line.into[1], line.ends[1]) = (leave[1], into[1], ends[1].clone());
                         index
                     }
                     _ => {
-                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: false, tied, leave, ends: ends.clone() });
+                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand.contains(&it.key), tied, leave, into, ends: ends.clone() });
                         out.len() - 1
                     }
                 };
@@ -1477,6 +1492,7 @@ fn rules(ui: &mut egui::Ui, prj: &mut Project) {
                 ui.end_row();
             };
             row(ui, tr("Grid"), &mut r.grid, 5.0..=200.0, " mm", tr("Edge length of the routing grid: smaller is finer and slower"));
+            row(ui, tr("Control point grid"), &mut r.point_grid, 0.0..=100.0, " mm", tr("The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none"));
             row(ui, tr("Clearance"), &mut r.clearance, 0.0..=100.0, " mm", tr("Distance from devices, rails and busbars"));
             row(ui, tr("Free air factor"), &mut r.free_factor, 1.0..=20.0, "", tr("A way through free air costs this many times the way in a duct or routing path"));
             row(ui, tr("Segregation"), &mut r.segregation, 0.0..=1000.0, " mm", tr("Distance of signals and fluids from power"));

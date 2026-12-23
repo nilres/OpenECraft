@@ -236,14 +236,14 @@ pub fn wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<Open
 // ---------------------------------------------------------------------- where a point lies
 
 /// How far (mm) the middle of a route of half thickness `half` lies in front of the face
-/// at the face point `x`, `y`: on the surface, in the middle of a cable duct there, in
+/// at the face point `x`, `y`: on the surface, on the floor of a cable duct there, in
 /// front of a device or a rail there.
 pub fn rest_depth(e: &Enclosure, face: Face, x: f32, y: f32, half: f32, clearance: f32) -> f32 {
     let over = |i: &&panel::PanelItem, by: f32| i.face == face && x > i.x - by && x < i.x + i.w + by && y > i.y - by && y < i.y + i.h + by;
     if e.routes_in_ducts_of(face) {
         if let Some(d) = e.items.iter().filter(|i| i.kind == ItemKind::Duct).find(|i| over(i, 0.0)) {
             let (_, top, base) = panel::duct_walls(d);
-            return d.z + (d.d / 2.0).min(top - half).max(base + half);
+            return d.z + (base + half + LAID_GAP).min(top - half).max(base + half);
         }
     }
     let by = half + clearance;
@@ -328,6 +328,8 @@ pub fn on_surface(e: &Enclosure, q: V3) -> ControlPoint {
     }
 }
 
+/// How near (mm) to where it would lie on its surface a control point moved lies on it.
+pub const ON_SURFACE: f32 = 2.5;
 /// How near (mm) to the wall of a cable duct a point lies on it.
 const DUCT_WALL: f32 = 4.0;
 
@@ -1077,7 +1079,7 @@ pub fn point_at(prj: &Project, k: usize, q: V3, half: f32, snap: f32) -> Control
     if let Some(Surface::Face(face)) = p.on {
         let v = panel::point_on_face(e, face, q);
         let lift = v[2] - rest_depth(e, face, v[0], v[1], half, prj.layout.routing.clearance.max(0.0));
-        p.at[2] = if lift.abs() <= snap { 0.0 } else { lift };
+        p.at[2] = if lift <= snap { 0.0 } else { lift };
     }
     p
 }
@@ -1178,6 +1180,30 @@ pub fn insert(prj: &mut Project, routing: &Routing, key: &str, index: usize, poi
     Ok(index)
 }
 
+/// Lays the route `key` through `points` alone, in this order; those it had go and it
+/// follows no other route.
+pub fn lay(prj: &mut Project, routing: &Routing, key: &str, points: Vec<ControlPoint>, slant_end: bool) -> Result<(), String> {
+    routed(routing, key)?;
+    let c = record(prj, key);
+    (c.points, c.slant_end, c.follow) = (points, slant_end, None);
+    prj.layout.frozen.retain(|f| f.key != key);
+    Ok(())
+}
+
+/// The corners of the route `it` from end to end, each as the control point that lies there
+/// and where it is in the enclosure of it.
+pub fn way(prj: &Project, it: &RoutedItem) -> Vec<(ControlPoint, V3)> {
+    let pos = panel::positions(&prj.layout);
+    let first = it.enclosures.first().copied().unwrap_or(0);
+    let corners = it.stretches().into_iter().flat_map(|(leg, points)| points.iter().map(move |q| (leg.unwrap_or(first), *q)));
+    corners
+        .map(|(k, q)| {
+            let k = if prj.layout.enclosures[k].is_room() { k } else { super::controls::enclosure_at(prj, &pos, k, q) };
+            (point_at(prj, k, q, it.diameter / 2.0, ON_SURFACE), sub(q, pos[k]))
+        })
+        .collect()
+}
+
 /// Adds a control point where the route `key` runs nearest to `at` (layout coordinates), on
 /// the surface there. Returns its number.
 pub fn insert_near(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> Result<usize, String> {
@@ -1185,8 +1211,21 @@ pub fn insert_near(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> R
     settle(prj, routing, key);
     let place = super::controls::place_on(prj, it, at)?;
     // Beside the route it followed it stays where it is, not down on the surface.
-    let snap = if it.follows.is_some() { 0.0 } else { prj.layout.routing.grid };
-    let point = point_at(prj, place.enclosure, place.at, it.diameter / 2.0, snap);
+    let snap = if it.follows.is_some() { 0.0 } else { f32::INFINITY };
+    let half = it.diameter / 2.0;
+    let mut point = point_at(prj, place.enclosure, place.at, half, snap);
+    if it.follows.is_none() {
+        // On the grid, but in line with the points beside it: no jog between them.
+        let points = control(&prj.layout, key).map_or(&[][..], |c| &c.points);
+        let beside = |n: Option<usize>, end: Option<&V3>| n.and_then(|n| points.get(n)).map_or(end.copied(), |p| shown_at(prj, p, half));
+        let near = [beside(place.index.checked_sub(1), it.points.first()), beside(Some(place.index), it.points.last())];
+        let (e, pos) = (&prj.layout.enclosures[place.enclosure], panel::positions(&prj.layout)[place.enclosure]);
+        if let Some(Surface::Face(face)) = point.on {
+            let near = near.map(|q| q.map(|q| panel::point_on_face(e, face, sub(q, pos))));
+            let axes = [0, 1].map(|k| near.iter().flatten().all(|v| (v[k] - point.at[k]).abs() > (prj.layout.routing.point_grid / 2.0).max(0.5)));
+            point = on_grid(prj, point, axes);
+        }
+    }
     insert(prj, routing, key, place.index, point)
 }
 
@@ -1259,6 +1298,58 @@ pub fn follow(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire], key: 
 
 // ---------------------------------------------------------------------- markers in the views
 
+/// Where the coordinate along `axis` of a face with origin `o` starts on the grid of control
+/// points: lines every [`RoutingRules::point_grid`] mm of the enclosure, the same for all of its faces. An
+/// axis at an angle to the enclosure has its own lines, from the origin of the face.
+fn grid_origin(o: V3, axis: V3) -> f32 {
+    if axis.iter().any(|a| a.abs() > 0.9999) { dot(o, axis) } else { 0.0 }
+}
+
+fn snap(v: f32, grid: f32) -> f32 {
+    if grid > 0.0 { (v / grid).round() * grid } else { v }
+}
+
+/// The face point `at` on the grid (its lines `grid` mm apart) of the enclosure, in the face
+/// axes asked for.
+pub fn face_grid(e: &Enclosure, face: Face, at: [f32; 2], grid: f32, axes: [bool; 2]) -> [f32; 2] {
+    let [o, u, w, _] = panel::face_frame(e, face);
+    let on = |v: f32, axis: V3, ask: bool| {
+        let from = grid_origin(o, axis);
+        if ask { snap(v + from, grid) - from } else { v }
+    };
+    [on(at[0], u, axes[0]), on(at[1], w, axes[1])]
+}
+
+/// The control point on the grid of its enclosure, in the axes of its face asked for; one in
+/// the wall of a cable duct stays in its slot, at a depth on the grid.
+pub fn on_grid(prj: &Project, p: ControlPoint, axes: [bool; 2]) -> ControlPoint {
+    let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == p.enclosure) else { return p };
+    let grid = prj.layout.routing.point_grid;
+    let at = match p.on {
+        None => p.at.map(|v| snap(v, grid)),
+        Some(Surface::Face(face)) => {
+            let [x, y] = face_grid(e, face, [p.at[0], p.at[1]], grid, axes);
+            [x, y, p.at[2]]
+        }
+        Some(Surface::Duct(id, _)) => match e.item(id) {
+            Some(d) => {
+                let [o, _, _, n] = panel::face_frame(e, d.face);
+                let from = grid_origin(o, n) + d.z;
+                [p.at[0], snap(p.at[1] + from, grid) - from, p.at[2]]
+            }
+            None => p.at,
+        },
+    };
+    ControlPoint { at, ..p }
+}
+
+/// `q` (layout coordinates) moved along `axis` onto the grid of the enclosure `k`.
+pub fn axis_grid(prj: &Project, k: usize, mut q: V3, axis: usize) -> V3 {
+    let from = panel::positions(&prj.layout)[k][axis];
+    q[axis] = snap(q[axis] - from, prj.layout.routing.point_grid) + from;
+    q
+}
+
 /// Where the control point lies (layout coordinates) for a route `half` thick; `None` where
 /// its enclosure or what it lies on is gone.
 pub fn shown_at(prj: &Project, p: &ControlPoint, half: f32) -> Option<V3> {
@@ -1267,11 +1358,11 @@ pub fn shown_at(prj: &Project, p: &ControlPoint, half: f32) -> Option<V3> {
     Some(add(q, panel::positions(&prj.layout)[k]))
 }
 
-/// The control point of the route `it` on the surface at `q` (layout coordinates): not
-/// lifted off it.
+/// The control point of the route `it` on the surface at `q` (layout coordinates), on the
+/// grid: not lifted off it.
 pub fn surface_point(prj: &Project, it: &RoutedItem, q: V3) -> ControlPoint {
     let k = super::controls::enclosure_at(prj, &panel::positions(&prj.layout), it.enclosures.first().copied().unwrap_or(0), q);
-    point_at(prj, k, q, it.diameter / 2.0, f32::INFINITY)
+    on_grid(prj, point_at(prj, k, q, it.diameter / 2.0, f32::INFINITY), [true; 2])
 }
 
 /// The control point at `x`, `y` of the face shown of the enclosure `k` or of its
@@ -1310,16 +1401,19 @@ pub fn moved_to(prj: &Project, p: &ControlPoint, q: V3, half: f32) -> ControlPoi
         Some(Surface::Face(face)) => {
             let v = panel::point_on_face(e, face, local);
             let lift = v[2] - rest_depth(e, face, v[0], v[1], half, prj.layout.routing.clearance.max(0.0));
-            ControlPoint { at: [v[0], v[1], if lift.abs() < 0.5 { 0.0 } else { lift }], ..*p }
+            ControlPoint { at: [v[0], v[1], if lift < ON_SURFACE { 0.0 } else { lift }], ..*p }
         }
         Some(Surface::Duct(..)) => ControlPoint { slant: p.slant, ..point_at(prj, k, q, half, 0.5) },
     }
 }
 
-/// The control point `p` a step (`by` mm to the right and down, along its face) on; in the
-/// wall of a cable duct to the next slot, across the duct to its other wall.
-pub fn nudged(prj: &Project, p: &ControlPoint, by: [f32; 2]) -> ControlPoint {
+/// The control point `p` as many `steps` of the grid (of 1 mm without one) to the right and
+/// down on its face: one beside the grid goes to the next line first. In the wall of a cable
+/// duct to the next slot, across the duct to its other wall.
+pub fn nudged(prj: &Project, p: &ControlPoint, steps: [f32; 2]) -> ControlPoint {
     let mut p = *p;
+    let grid = prj.layout.routing.point_grid;
+    let by = steps.map(|s| s * if grid > 0.0 { grid } else { 1.0 });
     let duct = match p.on {
         Some(Surface::Duct(id, side)) => prj.layout.enclosures.iter().find(|e| e.id == p.enclosure).and_then(|e| e.item(id)).map(|d| (d.w, d.h, side)),
         _ => None,
@@ -1336,7 +1430,23 @@ pub fn nudged(prj: &Project, p: &ControlPoint, by: [f32; 2]) -> ControlPoint {
                 *s = side;
             }
         }
-        None => (p.at[0], p.at[1]) = (p.at[0] + by[0], p.at[1] + by[1]),
+        None => {
+            let e = prj.layout.enclosures.iter().find(|e| e.id == p.enclosure);
+            let frame = match (p.on, e) {
+                (Some(Surface::Face(face)), Some(e)) => panel::face_frame(e, face),
+                _ => [[0.0; 3], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+            };
+            for k in (0..2).filter(|k| by[*k] != 0.0) {
+                if grid <= 0.0 {
+                    p.at[k] += by[k];
+                    continue;
+                }
+                let from = grid_origin(frame[0], frame[k + 1]);
+                let lines = (p.at[k] + from + by[k]) / grid;
+                let line = if by[k] > 0.0 { (lines + 1e-2).floor() } else { (lines - 1e-2).ceil() };
+                p.at[k] = line * grid - from;
+            }
+        }
     }
     p
 }

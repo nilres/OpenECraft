@@ -1662,9 +1662,11 @@ dans la vue de face et dans la vue 3D : sélectionnez le fil, câble ou tube (ou
 d'abord dessus), puis cliquez sur les surfaces où il passe.
 
 - **Sur une surface :** un point de passage est sur une face de l'enveloppe, sur un plan
-  de montage ou dans une fente de la paroi d'une goulotte, et suit quand le plan ou la
-  goulotte est déplacé. Au-dessus de la paroi d'une goulotte, il s'accroche à la fente la
-  plus proche.
+  de montage, sur le fond d'une goulotte ou dans une fente de sa paroi, et suit quand le
+  plan ou la goulotte est déplacé. Au-dessus de la paroi d'une goulotte, il s'accroche à la
+  fente la plus proche. La vue 3D dessine le parcours là où sont ses points de passage ; les
+  parcours posés par le programme lui font place. En sortant par le côté d'une goulotte, il
+  passe au-dessus du bord fermé de la paroi.
 - **Entre deux points de passage**, le parcours va à angle droit avec deux courbures au
   plus, garde son rayon de courbure et reste à l'écart des appareils. Avec *Espace de
   montage › Cheminement › En biais* (ou *Tronçon en biais* dans le menu contextuel), un
@@ -1675,8 +1677,14 @@ d'abord dessus), puis cliquez sur les surfaces où il passe.
 - **Rayons :** du point de passage sélectionné partent des rayons le long des axes de
   l'enveloppe. Près de l'un d'eux, le pointeur est capté et le point se déplace
   exactement le long de cet axe, dans la vue 3D aussi en s'éloignant de la surface.
-- **Touches :** les flèches déplacent le point de passage sélectionné de 5 mm dans le
-  plan de sa face, avec Maj de 25 mm, dans la paroi d'une goulotte de fente en fente.
+- **Grille :** les points de passage s'accrochent à une grille commune à toutes les
+  faces d'une enveloppe et aux deux vues ; on pose ainsi des parcours parallèles. Son pas
+  vaut pour tous les parcours du projet : 2 mm, ou celui de *Règles de routage › Grille des
+  points de passage* (0 : aucune). Dans
+  la paroi d'une goulotte, ce sont les fentes qui comptent ; sur un rayon, le point reste
+  aligné sur celui dont le rayon part.
+- **Touches :** les flèches déplacent le point de passage sélectionné d'un pas de la grille
+  dans le plan de sa face, avec Maj de cinq, dans la paroi d'une goulotte de fente en fente.
   Suppr le supprime. Pendant la pose, Retour arrière annule le dernier, Entrée ou Échap
   termine l'outil.
 - **Retour au routage automatique :** *Espace de montage › Cheminement › Router
@@ -1696,8 +1704,13 @@ chemin sous forme de points de passage et ne suit plus.
 Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
 combien le point en est écarté) ou `duct` et `side`, `before` et `slant` ;
 `set_route_slant` change un tronçon, `follow_route` pose un parcours à côté de son
-`leader` et, sans lui, l'en détache. `list_routing` montre `follows`, la face ou la
-goulotte de chaque point et les `automatic_stretches`.
+`leader` et, sans lui, l'en détache. `show_route` montre coin par coin comment passe un
+parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`
+le pose en une étape par une liste de `points`, avec des `followers` à côté, sur la grille
+des points de passage sauf avec `exact`. Chacune de ces commandes répond avec la `route`
+obtenue : longueur et chemin, `missed_points`, `automatic_stretches` et `problem`.
+`list_routing` avec `by_hand` ne liste que les parcours posés à la main et ceux qui en
+suivent un autre.
 
 **Encastré dans les salles.** Chaque câble, fil et tube est posé dans les salles *en
 saillie* (comme ci-dessus), *encastré dans le mur* ou *encastré dans le sol* : comme

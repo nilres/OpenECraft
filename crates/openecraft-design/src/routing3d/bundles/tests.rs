@@ -747,3 +747,27 @@ fn a_way_comes_onto_its_lane_in_a_bundle_on_a_slanting_piece() {
     let (laid, _) = lay(&short, &radii, &[[0.0; 3]; 3], &[false, true, false], leave, [12.0, 0.0]);
     assert!(laid.iter().all(|q| q[0] >= 9.99), "{laid:?}");
 }
+
+#[test]
+fn a_way_laid_by_hand_goes_over_the_walls_of_a_duct_only() {
+    // A duct along x, 40 mm wide, closed up to 15 mm above its floor.
+    let c = Channel { inside: ([0.0, 0.0, 2.0], [400.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0 };
+    let over = 2.0 + 15.0 + 3.0 + 1.0;
+    // In at its open end along the floor, out through a side wall.
+    let way = [[-100.0, 20.0, 6.0], [300.0, 20.0, 6.0], [300.0, 200.0, 6.0]];
+    let (points, radii) = over_walls(&way, &[10.0; 3], 3.0, &[c]);
+    assert_eq!(points.len(), radii.len());
+    assert_eq!((points[0], points[points.len() - 1]), (way[0], way[2]));
+    let height = |x: f32, y: f32| {
+        let s = points.windows(2).find(|s| (0..2).all(|k| [x, y][k] >= s[0][k].min(s[1][k]) - 0.01 && [x, y][k] <= s[0][k].max(s[1][k]) + 0.01)).unwrap();
+        let (t, l) = (dist([x, y, 0.0], [s[0][0], s[0][1], 0.0]), dist([s[0][0], s[0][1], 0.0], [s[1][0], s[1][1], 0.0]));
+        s[0][2] + (s[1][2] - s[0][2]) * t / l.max(1e-3)
+    };
+    assert_eq!((height(0.0, 20.0), height(200.0, 20.0)), (6.0, 6.0));
+    assert!((height(300.0, 40.0) - over).abs() < 0.01 && (height(300.0, 42.0) - over).abs() < 0.01);
+    // Across it from wall to wall, and above its rim as it is.
+    let (across, _) = over_walls(&[[100.0, -100.0, 6.0], [100.0, 150.0, 6.0]], &[0.0; 2], 3.0, &[c]);
+    assert!(across.len() == 4 && (across[1][2] - over).abs() < 0.01 && (across[2][2] - over).abs() < 0.01, "{across:?}");
+    let high = [[100.0, 20.0, 30.0], [100.0, 150.0, 30.0]];
+    assert_eq!(over_walls(&high, &[0.0; 2], 3.0, &[c]).0, high);
+}

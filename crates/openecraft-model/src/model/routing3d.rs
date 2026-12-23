@@ -57,6 +57,8 @@ pub enum Class {
 pub struct RoutingRules {
     /// Edge length of the routing grid, mm.
     pub grid: f32,
+    /// Distance of the lines the control points of all routes snap to, mm; 0: none.
+    pub point_grid: f32,
     /// Distance routes keep from devices, rails and busbars, mm.
     pub clearance: f32,
     /// A way through free air costs this many times the way in a duct or path.
@@ -274,6 +276,7 @@ impl Default for RoutingRules {
     fn default() -> Self {
         RoutingRules {
             grid: 25.0,
+            point_grid: 2.0,
             clearance: 5.0,
             free_factor: 2.0,
             segregation: 100.0,

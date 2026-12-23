@@ -180,6 +180,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("move_control_point", json!({ "key": "-W1", "index": 2, "enclosure": "+CAB1", "face": "plate", "x": 280, "y": 690 }));
     c.step("set_route_slant", json!({ "key": "-W1", "index": 2 }));
     c.step("remove_control_point", json!({ "key": "-W1" }));
+    c.step("lay_route", json!({ "key": "-Q1:2|-K1:1", "points": [{ "x": 300, "y": 460 }] }));
+    c.step("remove_control_point", json!({ "key": "-Q1:2|-K1:1" }));
     c.step("follow_route", json!({ "key": "-Q1:4|-K1:3", "leader": "-Q1:2|-K1:1" }));
     c.step("remove_control_point", json!({ "key": "-Q1:4|-K1:3" }));
     c.step("set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "first", "diameter": 11.5 }));
@@ -319,4 +321,41 @@ fn control_points_on_surfaces_and_following_routes_by_command() {
     assert!(!out["control_points"].as_array().unwrap().is_empty() && out["follows"].is_null());
     run(&mut s, "remove_control_point", json!({ "key": f })).unwrap();
     assert!(s.project().unwrap().layout.controls.iter().all(|c| c.key != f));
+}
+
+#[test]
+fn a_route_is_laid_in_one_step_and_tells_how_it_came_out() {
+    let mut s = demo();
+    let (l, f) = ("-K1:2|-X1:1", "-K1:4|-X1:2");
+    let shown = run(&mut s, "show_route", json!({ "key": l })).unwrap();
+    assert!(shown["way"].as_array().unwrap().len() > 1 && shown["control_points"] == json!([]));
+    assert!(shown["surfaces"][0]["faces"].as_array().unwrap().iter().any(|f| f["face"] == json!("plate")));
+    assert!(!shown["surfaces"][0]["ducts"].as_array().unwrap().is_empty());
+    // On the grid of 2 mm, on the mounting plate where no face is named.
+    let points = json!([{ "x": 300.7, "y": 460 }, { "face": "plate", "x": 300, "y": 560 }]);
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points, "followers": [f] })).unwrap();
+    assert_eq!(out["control_points"][0], json!({ "enclosure": "+CAB1", "face": "plate", "at": [301.0, 461.0, 0.0] }));
+    let route = &out["route"];
+    assert_eq!((&route["missed_points"], &route["automatic_stretches"], &route["problem"]), (&json!([]), &json!([]), &Value::Null), "{route}");
+    assert_eq!((&route["followers"], &out["not_beside"]), (&json!([f]), &json!([])));
+    // What it answers with can be given back.
+    let again = run(&mut s, "lay_route", json!({ "key": l, "points": out["control_points"] })).unwrap();
+    assert_eq!((&again["control_points"], &again["route"]["length_mm"]), (&out["control_points"], &route["length_mm"]));
+    let exact = run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": 300.5, "y": 460 }], "exact": true })).unwrap();
+    assert_eq!(exact["control_points"][0]["at"], json!([300.5, 460.0, 0.0]));
+    let by_hand = run(&mut s, "list_routing", json!({ "by_hand": true })).unwrap();
+    assert_eq!(by_hand["items"].as_array().unwrap().len(), 2);
+    // Nothing changes where something is wrong.
+    let before = s.project().unwrap().layout.controls.clone();
+    for (args, says) in [
+        (json!({ "key": l, "points": [] }), "at least one point"),
+        (json!({ "key": l, "points": [{ "x": 1 }] }), "Point 1"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1 }, { "x": 1, "y": 1, "colour": 3 }] }), "Point 2"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1 }], "followers": ["-X9:9|-X9:8"] }), "-X9"),
+        (json!({ "key": "nothing", "points": [{ "x": 1, "y": 1 }] }), "nothing"),
+    ] {
+        let e = run(&mut s, "lay_route", args).unwrap_err();
+        assert!(e.contains(says), "{e}");
+    }
+    assert_eq!(s.project().unwrap().layout.controls, before);
 }

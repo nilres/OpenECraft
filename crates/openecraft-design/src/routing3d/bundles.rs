@@ -685,6 +685,82 @@ fn in_ducts(points: Vec<V3>, radii: Vec<f32>, half: f32, channels: &[Channel]) -
     out.into_iter().unzip()
 }
 
+/// A way laid by hand, which stays where its control points lead it, over the closed rim of
+/// the side walls of the channels it goes through: it rises (within [`RAMP`] times the height)
+/// to the corner inside before the wall, runs across at that height and down again behind it.
+pub fn over_walls(points: &[V3], radii: &[f32], half: f32, channels: &[Channel]) -> (Vec<V3>, Vec<f32>) {
+    let inside = |c: &Channel, x: V3| (0..3).all(|k| x[k] >= c.inside.0[k] - 0.01 && x[k] <= c.inside.1[k] + 0.01);
+    let height = |c: &Channel, x: V3| {
+        let (up, sign, base) = floor_of(c);
+        (x[up] - base) * sign
+    };
+    let at = |c: &Channel, x: V3, h: f32| add(x, scale(c.floor, h - height(c, x)));
+    let over = |c: &Channel| {
+        let (up, ..) = floor_of(c);
+        (c.rim + half + 1.0).min(c.inside.1[up] - c.inside.0[up] - half - 1.0)
+    };
+    // Where the stretch goes through a side wall of the channel below its rim (not through
+    // its open ends): from and to there, along the stretch.
+    let through = |c: &Channel, p: V3, q: V3| -> Option<[Option<f32>; 2]> {
+        let (t0, t1) = segment_in_box(p, q, c.inside).filter(|(a, b)| b - a > 1e-3)?;
+        let (up, ..) = floor_of(c);
+        let size = sub(c.inside.1, c.inside.0);
+        let across = (0..3).filter(|&k| k != up).min_by(|&a, &b| size[a].total_cmp(&size[b]))?;
+        let low = |t: f32, own: bool| {
+            let x = add(p, scale(sub(q, p), t));
+            let side = (x[across] - c.inside.0[across]).abs().min((x[across] - c.inside.1[across]).abs());
+            (!own && side < 0.05 && height(c, x) < over(c) - 0.01).then_some(t)
+        };
+        let ways = [low(t0, inside(c, p)), low(t1, inside(c, q))];
+        ways.iter().any(Option::is_some).then_some(ways)
+    };
+    let n = points.len();
+    let rimmed: Vec<&Channel> = channels.iter().filter(|c| c.rim > 0.0).collect();
+    // The corners inside lifted, with the channel.
+    let mut lifted: Vec<Option<&Channel>> = vec![None; n];
+    for i in 1..n {
+        for c in &rimmed {
+            let Some([into, out]) = through(c, points[i - 1], points[i]) else { continue };
+            if into.is_some() && inside(c, points[i]) && i + 1 < n {
+                lifted[i] = Some(c);
+            }
+            if out.is_some() && inside(c, points[i - 1]) && i > 1 {
+                lifted[i - 1] = Some(c);
+            }
+        }
+    }
+    let radius = |i: usize| radii.get(i).copied().unwrap_or(0.0);
+    let mut out: Vec<(V3, f32)> = Vec::with_capacity(n + 4);
+    for i in 0..n {
+        if i > 0 {
+            let (p, q) = (points[i - 1], points[i]);
+            let len = dist(p, q).max(1e-3);
+            let on = |t: f32| add(p, scale(sub(q, p), t.clamp(0.0, 1.0)));
+            let ramp = |c: &Channel, x: V3| (RAMP * (over(c) - height(c, x)) / len).min(0.5);
+            if let Some(c) = lifted[i - 1].filter(|c| lifted[i].is_none() && through(c, p, q).is_none()) {
+                out.push((on(ramp(c, p)), radius(i - 1)));
+            }
+            let mut walls: Vec<(f32, V3)> = Vec::new();
+            for c in &rimmed {
+                let Some([into, back]) = through(c, p, q) else { continue };
+                let past = (half + 1.0 + c.wall) / len;
+                walls.extend(into.map(|t| (t - past, at(c, on(t - past), over(c)))));
+                walls.extend(back.map(|t| (t + past, at(c, on(t + past), over(c)))));
+            }
+            walls.sort_by(|a, b| a.0.total_cmp(&b.0));
+            out.extend(walls.into_iter().filter(|w| w.0 > 0.0 && w.0 < 1.0).map(|w| (w.1, radius(i))));
+            if let Some(c) = lifted[i].filter(|c| lifted[i - 1].is_none() && through(c, p, q).is_none()) {
+                out.push((on(1.0 - ramp(c, q)), radius(i)));
+            }
+        }
+        out.push((lifted[i].map_or(points[i], |c| at(c, points[i], over(c))), radius(i)));
+    }
+    out.into_iter().unzip()
+}
+
+/// How far a way rises before a wall, times the height it rises by ([`over_walls`]).
+const RAMP: f32 = 3.0;
+
 /// Least distance between two segments (for the tests).
 #[cfg(test)]
 pub(super) fn segment_gap_for_test(a: V3, b: V3, c: V3, d: V3) -> f32 {

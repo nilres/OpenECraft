@@ -95,15 +95,16 @@ fn a_route_is_laid_click_by_click_on_the_plate() {
     // Near the ray along x of the last point: caught by it.
     b.click(b.plate(302.0, 465.0));
     let p = b.points(LEAD);
-    assert_eq!((p.len(), p[1].at), (2, [300.0, 460.0, 0.0]));
+    assert_eq!((p.len(), p[1].at), (2, [303.0, 461.0, 0.0]));
     b.click(b.plate(300.0, 560.0));
     assert_eq!(b.points(LEAD).len(), 3);
     let it = b.an.routing.item(LEAD).unwrap();
     assert!(it.controls.len() == 3 && it.automatic.is_empty() && it.missed.is_empty(), "{:?}", it.control_error);
     // The arrow keys move the last one, with Shift farther; Backspace takes it back.
+    let from = b.points(LEAD)[2].at;
     b.key(Key::ArrowRight, false);
     b.key(Key::ArrowDown, true);
-    assert_eq!(b.points(LEAD)[2].at, [305.0, 585.0, 0.0]);
+    assert_eq!(b.points(LEAD)[2].at, [from[0] + 2.0, from[1] + 10.0, 0.0]);
     b.key(Key::Backspace, false);
     assert_eq!((b.points(LEAD).len(), b.ui.hand.marker), (2, Some(1)));
     // The next stretch slanted.
@@ -128,7 +129,7 @@ fn a_route_is_laid_from_its_end_too() {
     b.click(b.plate(80.0, 570.0));
     b.click(b.plate(300.0, 570.0));
     let p = b.points(LEAD);
-    assert_eq!((p[0].at[0], p[1].at[0], b.ui.hand.marker), (300.0, 80.0, Some(0)));
+    assert_eq!((p[0].at[0], p[1].at[0], b.ui.hand.marker), (301.0, 81.0, Some(0)));
 }
 
 #[test]
@@ -160,9 +161,9 @@ fn a_control_point_is_dragged_along_a_ray_and_off_it() {
     b.key(Key::Escape, false);
     assert_eq!(b.ui.tool, Tool::Select);
     b.drag(b.plate(300.0, 450.0), b.plate(360.0, 454.0));
-    assert_eq!(b.points(LEAD)[0].at, [360.0, 450.0, 0.0]);
-    b.drag(b.plate(360.0, 450.0), b.plate(400.0, 330.0));
-    assert_eq!(b.points(LEAD)[0].at, [400.0, 330.0, 0.0]);
+    assert_eq!(b.points(LEAD)[0].at, [361.0, 451.0, 0.0]);
+    b.drag(b.plate(361.0, 451.0), b.plate(401.0, 331.0));
+    assert_eq!(b.points(LEAD)[0].at, [401.0, 331.0, 0.0]);
     // Deleted with the key.
     b.key(Key::Delete, false);
     assert!(b.points(LEAD).is_empty());
@@ -212,6 +213,12 @@ fn control_points_are_set_on_surfaces_in_the_3d_view() {
     b.frame(vec![egui::Event::PointerMoved(pos2(500.0, 520.0))]);
     let it = b.an.routing.item(CABLE).unwrap();
     assert!(it.routed() && it.controls.len() == 2, "{:?}", it.control_error);
+    // On the grid of the enclosure, whatever pixel was clicked.
+    for q in b.points(CABLE) {
+        let at = panel::face_point(&b.prj.layout.enclosures[0], Face::Plate, q.at);
+        assert_eq!(q.on, Some(Surface::Face(Face::Plate)));
+        assert!((0..2).all(|k| (at[k] / 2.0 - (at[k] / 2.0).round()).abs() < 1e-2), "{at:?}");
+    }
 }
 
 #[test]
@@ -221,7 +228,7 @@ fn a_ray_catches_the_pointer_near_it() {
     let screen = |v: V3| Some((pos2(v[0], v[1]), 1000.0 - v[2]));
     let space = |x: f32, y: f32| Space3d { to_view: &to_view, screen: &screen, eye: [x, y, 1000.0], toward: [0.0, 0.0, -1.0] };
     let from = [100.0, 100.0, 20.0];
-    assert_eq!(space(203.0, 105.0).caught(from, pos2(203.0, 105.0)), Some((0, [205.0, 100.0, 20.0])));
+    assert_eq!(space(203.0, 105.0).caught(from, pos2(203.0, 105.0)), Some((0, [203.0, 100.0, 20.0])));
     assert_eq!(space(96.0, 300.0).caught(from, pos2(96.0, 300.0)), Some((1, [100.0, 300.0, 20.0])));
     assert_eq!(space(200.0, 200.0).caught(from, pos2(200.0, 200.0)), None);
     // At the control point itself none is chosen yet.

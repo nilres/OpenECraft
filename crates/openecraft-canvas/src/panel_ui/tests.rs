@@ -808,22 +808,23 @@ fn wires_go_into_the_openings_of_generated_connection_points() {
     let mut checked = 0;
     for (wi, w) in an.wiring.iter().enumerate().filter(|(_, w)| w.enclosure == 0 && w.door == (None, None) && !w.links_one_device()) {
         let segs: Vec<([f32; 3], [f32; 3])> = scene.picks.iter().filter(|p| matches!(p.2, routing_ui::RouteRef::Wire(i) if i == wi)).map(|p| (p.0, p.1)).collect();
-        for (t, axis, kind) in [(w.terminals.0, w.axes.0, w.ends.0), (w.terminals.1, w.axes.1, w.ends.1)] {
+        for (t, axis, kind, from, to) in [(w.terminals.0, w.axes.0, w.ends.0, &w.from, &w.to), (w.terminals.1, w.axes.1, w.ends.1, &w.to, &w.from)] {
             let Some(t) = t.filter(|_| kind == panel::EndKind::Generated) else { continue };
             let (t, axis) = ([t[0], e.height - t[1], t[2]], axis.map(|x| [x[0], -x[1], x[2]]).expect("the axis of a connection point"));
             assert!(axis[1].abs() > 0.99, "{} – {}: generated points open up or down, not {axis:?}", w.from, w.to);
-            let hole = sub(t, scale(axis, scene3d::INSERTED));
+            let inserted = scene3d::wire_end(&prj, &an.ends, from, to, &w.cross_section).inserted();
+            let hole = sub(t, scale(axis, inserted));
             assert!(segs.iter().any(|s| dist(s.0, hole) < 0.01 || dist(s.1, hole) < 0.01), "{} – {}: the drawn wire does not start in the opening below {t:?}", w.from, w.to);
             // Along the drawn wire from the opening to 4 mm out of the device.
             let mut at = hole;
             let mut used = vec![false; segs.len()];
-            while dist(at, hole) < scene3d::INSERTED + 4.0 {
+            while dist(at, hole) < inserted + 4.0 {
                 let Some(k) = (0..segs.len()).find(|&k| !used[k] && (dist(segs[k].0, at) < 0.01 || dist(segs[k].1, at) < 0.01)) else { break };
                 used[k] = true;
                 at = if dist(segs[k].0, at) < 0.01 { segs[k].1 } else { segs[k].0 };
             }
             let d = sub(at, hole);
-            assert!(dist(at, hole) >= scene3d::INSERTED + 4.0 && dot(d, axis) > 0.9 * dist(at, hole), "{} – {}: out of the opening at {t:?} towards {d:?}", w.from, w.to);
+            assert!(dist(at, hole) >= inserted + 4.0 && dot(d, axis) > 0.9 * dist(at, hole), "{} – {}: out of the opening at {t:?} towards {d:?}", w.from, w.to);
             checked += 1;
         }
     }
@@ -2294,6 +2295,86 @@ fn bent_terminations(prj: &Project) -> (usize, Vec<(f32, String)>) {
 }
 
 #[test]
+fn cores_and_wires_laid_by_hand_end_in_the_openings_of_their_terminals() {
+    // As a wire along the cable ducts: the tip of the ferrule in the opening, not before it.
+    let mut prj = openecraft_core::sample::demo_project();
+    let key = "-K1:2|-X1:1";
+    lay_on_plate(&mut prj, key, &[[300.0, 460.0], [300.0, 560.0]]);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let ctx = egui::Context::default();
+    let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    while s.waiting.is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    }
+    let pos = panel::positions(&prj.layout);
+    let tips: Vec<[f32; 3]> = s.tube_paths.iter().flat_map(|(p, ..)| [p[0], p[p.len() - 1]]).collect();
+    // Drawn into the opening at `at`, which its wire leaves in the direction `out`.
+    let ends_in = |at: [f32; 3], out: [f32; 3], by: f32| {
+        let tip = scene3d::layout_to_view(&prj, &shown, &pos, 0, None, vec3::sub(at, vec3::scale(vec3::norm(out), by)));
+        tips.iter().any(|t| vec3::dist(*t, tip) < 0.5)
+    };
+    let mut cores = 0;
+    for it in an.routing.items.iter().filter(|i| i.routed() && !i.points.is_empty()) {
+        for ((q, out), pin) in it.ends.iter().filter(|e| e.enclosure == Some(0)).flat_map(|e| e.cores.iter().zip(&e.exits).zip(&e.pins)) {
+            assert!(ends_in(*q, *out, routing_ui::core_end(&prj, &an, &it.key, pin).inserted()), "{} core at {q:?}", it.key);
+            cores += 1;
+        }
+    }
+    assert!(cores > 2, "{cores}");
+    let w = &an.wiring[an.routing.item(key).unwrap().wire.unwrap()];
+    for (at, axis, from, to) in [(w.terminals.0, w.axes.0, &w.from, &w.to), (w.terminals.1, w.axes.1, &w.to, &w.from)] {
+        assert!(ends_in(vec3::add(at.unwrap(), pos[0]), axis.unwrap(), scene3d::wire_end(&prj, &an.ends, from, to, &w.cross_section).inserted()), "{from}");
+    }
+}
+
+/// The route `key` laid by hand over points of the mounting plate.
+fn lay_on_plate(prj: &mut Project, key: &str, points: &[[f32; 2]]) {
+    use openecraft_core::routing3d::manual;
+    let an = Analysis::build(prj);
+    let points = points.iter().map(|at| manual::face_marker(prj, 0, panel::Face::Plate, *at, 0.0)).collect();
+    manual::lay(prj, &an.routing, key, points, false).unwrap();
+}
+
+#[test]
+fn a_route_laid_by_hand_is_drawn_on_the_floor_of_the_duct_where_its_points_lie() {
+    // Through the cable duct below -K1, in which other wires lie: not on top of them.
+    let mut prj = openecraft_core::sample::demo_project();
+    let key = "-K1:2|-X1:1";
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Duct && i.face == panel::Face::Plate && i.w > i.h && i.y == 480.0).unwrap().clone();
+    let y = duct.y + duct.h / 2.0;
+    lay_on_plate(&mut prj, key, &[[160.0, y], [360.0, y]]);
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.missed.is_empty() && it.controls.len() == 2, "{:?}", it.control_error);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let s = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    let (path, half, _) = s.tube_paths.iter().find(|t| matches!(t.2, routing_ui::RouteRef::Wire(wi) if Some(wi) == it.wire)).unwrap();
+    let base = panel::duct_walls(&duct).2;
+    let floor = scene3d::layout_to_view(&prj, &shown, &panel::positions(&prj.layout), 0, None, vec3::add(panel::face_point(&prj.layout.enclosures[0], panel::Face::Plate, [260.0, y, duct.z + base]), panel::positions(&prj.layout)[0]));
+    // Between its points, where it does not rise over a wall.
+    let off = path.windows(2).filter(|p| (p[0][0] - floor[0]) * (p[1][0] - floor[0]) <= 0.0).map(|p| p[0][2].min(p[1][2]) - floor[2]).fold(f32::INFINITY, f32::min);
+    assert!((off - half - openecraft_core::routing3d::manual::LAID_GAP).abs() < 0.1, "{off} above the floor, {half} thick");
+}
+
+#[test]
+fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_is_long() {
+    use openecraft_core::production::{self, Termination};
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.cable.is_empty()).unwrap();
+    let (from, to, device) = (w.from.clone(), w.to.clone(), w.from.rsplit_once(':').unwrap().0.to_string());
+    let into = |prj: &Project, cs: &str| scene3d::wire_end(prj, &Analysis::build(prj).ends, &from, &to, cs).inserted();
+    production::set_termination(&mut prj, &device, "", Some(Termination::Ferrule));
+    assert_eq!(["1.5", "4", "6", "25"].map(|cs| into(&prj, cs)), [8.0, 10.0, 12.0, 16.0]);
+    production::set_termination(&mut prj, &device, "", Some(Termination::Ring));
+    assert_eq!(into(&prj, "1.5"), 0.0);
+}
+
+#[test]
 fn ferrules_and_terminals_are_not_bent() {
     // A ferrule or crimped terminal does not bend: wires and cores run straight out of
     // their connection points as far as it reaches, along the cable ducts (demo, example
@@ -2749,6 +2830,8 @@ fn a_control_point_goes_on_the_wire_chosen_in_a_duct_and_its_error_is_told() {
     let t1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
     let (lo, hi) = panel::item_box(&prj.layout.enclosures[0], &t1);
     let inside = std::array::from_fn(|k| (lo[k] + hi[k]) / 2.0 + panel::positions(&prj.layout)[0][k]);
+    // (A point free in space: one on a surface would lie in front of the device.)
+    prj.layout.controls[0].points[0].on = None;
     ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     ui.control_feedback(&an);

@@ -1433,9 +1433,11 @@ rooms. *Layout space › Routing › Route by hand* sets the control points one 
 other, in the front view and in the 3D view: select the wire, cable or tube (or click it
 first), then click the surfaces it passes.
 
-- **On a surface:** a control point lies on a face of the enclosure, on a mounting plane
-  or in a slot of the wall of a cable duct, and goes along when the plane or the duct is
-  moved. Over the wall of a duct it snaps into the slot nearest.
+- **On a surface:** a control point lies on a face of the enclosure, on a mounting plane,
+  on the floor of a cable duct or in a slot of its wall, and goes along when the plane or
+  the duct is moved. Over the wall of a duct it snaps into the slot nearest. The 3D view
+  draws the route where its control points lie; the routes laid by the program make way
+  for it. Out through the side of a duct it rises over the closed rim of the wall.
 - **Between two control points** the route runs in right angles with two bends at most,
   keeps its bend radius and stays clear of the devices. With *Layout space › Routing ›
   Slanted* (or *Slanted stretch* in the context menu) a stretch runs straight at any
@@ -1445,8 +1447,12 @@ first), then click the surfaces it passes.
 - **Rays:** from the control point selected rays go out along the axes of the enclosure.
   Near one of them the pointer is caught and the point moves exactly along this axis, in
   the 3D view also away from the surface.
-- **Keys:** the arrow keys move the control point selected by 5 mm in the plane of its
-  face, with Shift by 25 mm, in the wall of a duct from slot to slot. Delete removes it.
+- **Grid:** control points snap to a grid that all faces of an enclosure and both views
+  share, so routes can be laid parallel to each other. Its distance holds for all routes of
+  the project: 2 mm, or as set under *Routing rules › Control point grid* (0: none). In the wall of a cable duct
+  the slots take its place; along a ray the point stays in line with the one it comes from.
+- **Keys:** the arrow keys move the control point selected by one step of the grid in the
+  plane of its face, with Shift by five, in the wall of a duct from slot to slot. Delete removes it.
   While laying, Backspace takes the last one back, Enter or Esc ends the tool.
 - **Back to the automatic routing:** *Layout space › Routing › Route automatically*
   removes the control points and what the route follows.
@@ -1464,8 +1470,12 @@ and follows no longer.
 Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
 point is lifted off it) or `duct` and `side`, `before` and `slant`; `set_route_slant`
 changes a stretch, `follow_route` lays a route beside its `leader` and without one stops
-it. `list_routing` shows `follows`, the face or duct of each point and the
-`automatic_stretches`.
+it. `show_route` tells how one route runs, corner by corner, with the faces and cable
+ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,
+with `followers` beside it, on the control point grid unless `exact`. Each of these
+commands answers with the `route` that came out: its length and way, `missed_points`,
+`automatic_stretches` and the `problem`. `list_routing` with `by_hand` lists only the
+routes laid by hand and those that follow another one.
 
 **Flush-mounted in rooms.** Every cable, wire and tube is laid in rooms *surface-mounted*
 (as above), *flush-mounted in the wall* or *flush-mounted in the floor*: as the routing

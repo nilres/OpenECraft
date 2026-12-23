@@ -1624,9 +1624,11 @@ paso uno tras otro, en la vista frontal y en la vista 3D: seleccione el hilo, ca
 tubo (o haga clic primero en él) y luego haga clic en las superficies por las que pasa.
 
 - **Sobre una superficie:** un punto de paso está sobre una cara de la envolvente, sobre
-  un plano de montaje o en una ranura de la pared de una canaleta, y la acompaña cuando el
-  plano o la canaleta se mueve. Sobre la pared de una canaleta se ajusta a la ranura más
-  cercana.
+  un plano de montaje, sobre el fondo de una canaleta o en una ranura de su pared, y la
+  acompaña cuando el plano o la canaleta se mueve. Sobre la pared de una canaleta se ajusta a
+  la ranura más cercana. La vista 3D dibuja el recorrido donde están sus puntos de paso; los
+  recorridos tendidos por el programa le dejan sitio. Al salir por el lado de una canaleta
+  sube por encima del borde cerrado de la pared.
 - **Entre dos puntos de paso** el recorrido va en ángulos rectos con dos curvas como
   máximo, mantiene su radio de curvatura y queda libre de los aparatos. Con *Espacio de
   montaje › Tendido › Inclinado* (o *Tramo inclinado* en el menú contextual) un tramo va
@@ -1637,8 +1639,14 @@ tubo (o haga clic primero en él) y luego haga clic en las superficies por las q
 - **Rayos:** del punto de paso seleccionado salen rayos a lo largo de los ejes de la
   envolvente. Cerca de uno de ellos el puntero queda atrapado y el punto se mueve
   exactamente a lo largo de ese eje, en la vista 3D también alejándose de la superficie.
-- **Teclas:** las flechas mueven el punto de paso seleccionado 5 mm en el plano de su
-  cara, con Mayús 25 mm, en la pared de una canaleta de ranura en ranura. Supr lo elimina.
+- **Cuadrícula:** los puntos de paso se ajustan a una cuadrícula común a todas las
+  caras de una envolvente y a las dos vistas; así se tienden recorridos paralelos. Su paso
+  vale para todos los recorridos del proyecto: 2 mm, o el de *Reglas de tendido ›
+  Cuadrícula de los puntos de paso* (0: ninguna). En
+  la pared de una canaleta cuentan en su lugar las ranuras; sobre un rayo el punto queda
+  alineado con aquel del que sale el rayo.
+- **Teclas:** las flechas mueven el punto de paso seleccionado un paso de la cuadrícula en
+  el plano de su cara, con Mayús cinco, en la pared de una canaleta de ranura en ranura. Supr lo elimina.
   Mientras se tiende, Retroceso quita el último, Intro o Esc termina la herramienta.
 - **De vuelta al enrutado automático:** *Espacio de montaje › Tendido › Enrutar
   automáticamente* elimina los puntos de paso y lo que sigue el recorrido.
@@ -1656,8 +1664,12 @@ y recibe un punto de paso propio conserva su camino como puntos de paso y deja d
 Comandos: `add_control_point` y `move_control_point` admiten `face` (y `z`, cuánto está
 separado el punto de ella) o `duct` y `side`, `before` y `slant`; `set_route_slant`
 cambia un tramo, `follow_route` tiende un recorrido junto a su `leader` y sin él lo
-suelta. `list_routing` muestra `follows`, la cara o la canaleta de cada punto y los
-`automatic_stretches`.
+suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
+canaletas en las que pueden estar sus puntos; `lay_route` lo tiende en un paso por una
+lista de `points`, con `followers` a su lado, en la cuadrícula de los puntos de paso salvo
+con `exact`. Cada una de estas órdenes responde con la `route` resultante: longitud y
+camino, `missed_points`, `automatic_stretches` y `problem`. `list_routing` con `by_hand`
+lista solo los recorridos tendidos a mano y los que siguen a otro.
 
 **Empotrado en las salas.** Cada cable, hilo y tubo se tiende en las salas *en
 superficie* (como arriba), *empotrado en la pared* o *empotrado en el suelo*: como dicen

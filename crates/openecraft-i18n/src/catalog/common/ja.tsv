@@ -479,6 +479,7 @@ No report block {}	レポートブロック {} はありません
 No revision {}	リビジョン {} はありません
 No room named {}	{} という名前の部屋はありません
 No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
+No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No rule {}	ルール {} はありません
 No scenario named {}	{} という名前のシナリオはありません
 No segment {}	セグメント {} がありません
