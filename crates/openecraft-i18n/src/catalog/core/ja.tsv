@@ -83,7 +83,6 @@ Accumulator	アキュムレーター
 Accuracy	精度
 Accuracy class	精度等級
 Activate option {} first: it hides content of these pages	先にオプション {} を有効にしてください。このオプションはこれらのページの内容を非表示にします
-Activate option {} in the subproject first	先にサブプロジェクトでオプション {} を有効にしてください
 Activate option {} in the target project first	先にコピー先のプロジェクトでオプション {} を有効にしてください
 Active representation types	有効な表現タイプ
 Actuated by	操作元
@@ -1268,6 +1267,7 @@ No light	光なし
 No luminaire of the room shines	部屋の照明器具は点灯していません
 No luminaire {}	照明器具 {} はありません
 No luminaires	照明器具なし
+No option content is kept without a page under the id {}	id {} には、ページなしで保持されているオプションの内容がありません
 No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No pin {} on plug {}	プラグ {1} にピン {0} がありません
@@ -1363,6 +1363,8 @@ Operating hours	運転時間
 Operating range of the coil	コイルの動作範囲
 Operator desk	操作卓
 Operator panel	操作パネル
+Option content {} is kept without a page: its page {} no longer exists	オプションの内容 {} はページなしで保持されています：そのページ {} はもう存在しません
+Option content {} is kept without a page: the project holds another state of it	オプションの内容 {} はページなしで保持されています：プロジェクトには別の状態があります
 Option {} is inactive: its content is hidden	オプション {} は無効です。その内容は非表示になっています
 Option {}: {}	オプション {}: {}
 Option {}: {} assigned objects no longer exist	オプション {}: 割り当てられたオブジェクト {} 件が存在しなくなりました
@@ -1459,6 +1461,7 @@ Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page types	ページタイプ
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
+Page {} is no schematic, overview or graphics page: it takes no objects	ページ {} は回路図、概要、グラフィックのいずれのページでもないため、オブジェクトを配置できません
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
 Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください

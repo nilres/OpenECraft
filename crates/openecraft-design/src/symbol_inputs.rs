@@ -115,6 +115,7 @@ pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -
         return Err(problem);
     }
     // Placed symbols keep the values of the inputs there are.
+    let names: Vec<String> = new.inputs.iter().map(|i| i.name.clone()).collect();
     let kept = |sym: &str| {
         let mut values = inputs::values_of(sym);
         if let Some((from, to)) = &change.rename {
@@ -122,11 +123,18 @@ pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -
                 values.insert(to.clone(), value);
             }
         }
-        values.retain(|name, _| new.inputs.iter().any(|i| i.name == *name));
+        values.retain(|name, _| names.contains(name));
         inputs::with_values(sym, &values)
     };
     let placed = prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().filter(|s| s.library_key() == key).map(move |s| (page, s.id, &s.sym))).map(|(page, id, sym)| (page, id, kept(sym))).collect();
-    redraw(prj, placed, &old, new).map(|_| ())
+    redraw(prj, placed, &old, new)?;
+    // Those of inactive options too, which nothing is connected to: a value under the old name would be lost.
+    prj.each_symbol_mut(&mut |s| {
+        if s.library_key() == key {
+            s.sym = kept(&s.sym);
+        }
+    });
+    Ok(())
 }
 
 /// Gives a graphic the condition `when`; none when it is empty.

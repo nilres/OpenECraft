@@ -88,7 +88,6 @@ Accumulator	Hydraulische accumulator
 Accuracy	Nauwkeurigheid
 Accuracy class	Nauwkeurigheidsklasse
 Activate option {} first: it hides content of these pages	Activeer eerst optie {}: deze verbergt inhoud van deze pagina's
-Activate option {} in the subproject first	Activeer eerst optie {} in het deelproject
 Activate option {} in the target project first	Activeer eerst optie {} in het doelproject
 Active representation types	Actieve weergavetypen
 Actuated by	Bediend door
@@ -1318,6 +1317,7 @@ No light	Geen licht
 No luminaire of the room shines	Geen armatuur van de ruimte brandt
 No luminaire {}	Geen armatuur {}
 No luminaires	Geen armaturen
+No option content is kept without a page under the id {}	Onder id {} is geen optie-inhoud zonder pagina bewaard
 No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No pin {} on plug {}	Geen pin {} op stekker {}
@@ -1423,6 +1423,8 @@ Operating hours	Bedrijfsuren
 Operating range of the coil	Werkbereik van de spoel
 Operator desk	Bedieningspaneel
 Operator panel	Bedieningspaneel
+Option content {} is kept without a page: its page {} no longer exists	Optie-inhoud {} blijft zonder pagina bewaard: de pagina {} bestaat niet meer
+Option content {} is kept without a page: the project holds another state of it	Optie-inhoud {} blijft zonder pagina bewaard: het project bevat een andere toestand ervan
 Option {} is inactive: its content is hidden	Optie {} is inactief: de inhoud ervan is verborgen
 Option {}: {}	Optie {}: {}
 Option {}: {} assigned objects no longer exist	Optie {}: {} toegewezen objecten bestaan niet meer
@@ -1521,6 +1523,7 @@ Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page types	Paginatypen
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} is locked	Pagina {} is vergrendeld
+Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} is geen schema-, overzichts- of grafische pagina: er kunnen geen objecten op
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen

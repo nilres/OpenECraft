@@ -88,7 +88,6 @@ Accumulator	Гидроаккумулятор
 Accuracy	Точность
 Accuracy class	Класс точности
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
-Activate option {} in the subproject first	Сначала активируйте опцию {} в подпроекте
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
 Active representation types	Активные типы представления
 Actuated by	Приводится в действие
@@ -1318,6 +1317,7 @@ No light	Нет света
 No luminaire of the room shines	Ни один светильник помещения не светит
 No luminaire {}	Нет светильника {}
 No luminaires	Нет светильников
+No option content is kept without a page under the id {}	Под id {} нет содержимого опций, сохранённого без листа
 No option {}	Нет опции {}
 No page or page item with id {}	Нет листа или элемента листа с идентификатором {}
 No pin {} on plug {}	Нет контакта {} на штекере {}
@@ -1421,6 +1421,8 @@ Operating hours	Наработка в часах
 Operating range of the coil	Рабочий диапазон катушки
 Operator desk	Пульт оператора
 Operator panel	Пульт оператора
+Option content {} is kept without a page: its page {} no longer exists	Содержимое опции {} сохранено без страницы: его страница {} больше не существует
+Option content {} is kept without a page: the project holds another state of it	Содержимое опции {} сохранено без страницы: в проекте есть другое его состояние
 Option {} is inactive: its content is hidden	Опция {} неактивна: её содержимое скрыто
 Option {}: {}	Опция {}: {}
 Option {}: {} assigned objects no longer exist	Опция {}: назначенных объектов больше не существует: {}
@@ -1519,6 +1521,7 @@ Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page types	Типы листов
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
+Page {} is no schematic, overview or graphics page: it takes no objects	Лист {} не является листом схемы, обзора или графики: на нём нельзя размещать объекты
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
 Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства

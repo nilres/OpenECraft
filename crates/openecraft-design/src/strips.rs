@@ -1407,9 +1407,9 @@ pub fn link_problems(prj: &Project, strip: &str) -> Vec<LinkProblem> {
     let Some(data) = prj.strips.get(strip).filter(|d| !d.links.is_empty()) else { return Vec::new() };
     let list = terminals(prj, strip);
     let find = |id: u64| list.iter().find(|t| t.id == id);
-    // An end parked in a model option is away for now, not loose.
-    let parked = crate::model::jumper_links::parked_ids(prj);
-    let loose = |id: u64| find(id).is_none() && !parked.contains(&id);
+    // An end in an inactive model option is away for now, not loose.
+    let off = crate::model::jumper_links::switched_off_ids(prj);
+    let loose = |id: u64| find(id).is_none() && !off.contains(&id);
     let mut out = Vec::new();
     for l in &data.links {
         let (a, b) = (find(l.a.symbol), find(l.b.symbol));

@@ -127,7 +127,6 @@ Accumulator	Paineakku
 Accuracy	Tarkkuus
 Accuracy class	Tarkkuusluokka
 Activate option {} first: it hides content of these pages	Aktivoi ensin vaihtoehto {}: se piilottaa näiden sivujen sisältöä
-Activate option {} in the subproject first	Aktivoi ensin vaihtoehto {} aliprojektissa
 Activate option {} in the target project first	Aktivoi ensin vaihtoehto {} kohdeprojektissa
 Active representation types	Käytössä olevat esitystyypit
 Actuated by	Ohjaa
@@ -1566,6 +1565,7 @@ No luminaire {}	Ei valaisinta {}
 No luminaires	Ei valaisimia
 No meter cabinet fits the plan	Mikään mittarikeskus ei sovi suunnitelmaan
 No national rules are known for the country {}	Maalle {} ei tunneta kansallisia sääntöjä
+No option content is kept without a page under the id {}	Id:llä {} ei ole säilytetty vaihtoehtojen sisältöä ilman sivua
 No option {}	Vaihtoehtoa {} ei ole
 No page or page item with id {}	Sivua tai sivun kohdetta tunnuksella {} ei ole
 No part found: {}	Osaa ei löytynyt: {}
@@ -1704,6 +1704,8 @@ Operating range of the coil	Kelan toiminta-alue
 Operation	Työstö
 Operator desk	Ohjauspöytä
 Operator panel	Ohjauspaneeli
+Option content {} is kept without a page: its page {} no longer exists	Option sisältö {} säilytetään ilman sivua: sen sivua {} ei enää ole
+Option content {} is kept without a page: the project holds another state of it	Option sisältö {} säilytetään ilman sivua: projektissa on siitä toinen tila
 Option {} is inactive: its content is hidden	Vaihtoehto {} ei ole aktiivinen: sen sisältö on piilotettu
 Option {}: {}	Vaihtoehto {}: {}
 Option {}: {} assigned objects no longer exist	Vaihtoehto {}: {} määritettyä objektia ei enää ole
@@ -1819,6 +1821,7 @@ Page types	Sivutyypit
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
 Page {} has two PDM document links, the older one by its name is kept apart	Sivulla {} on kaksi PDM-dokumenttilinkkiä, vanhempi nimen mukainen säilytetään erillään
 Page {} is locked	Sivu {} on lukittu
+Page {} is no schematic, overview or graphics page: it takes no objects	Sivu {} ei ole piirikaavio-, yleiskuva- eikä grafiikkasivu: sille ei voi sijoittaa kohteita
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Page {} is protected: remove its protection to change or delete it	Sivu {} on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
 Page {} is released: it cannot be changed	Sivu {} on vapautettu: sitä ei voi muuttaa

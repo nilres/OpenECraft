@@ -498,11 +498,11 @@ Revision zu beginnen, freizugeben oder zu entfernen (auch mit `start_revision`) 
 `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exports oder eines Prompts von `describe` ist `false`
 für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `images` und `ref_drawings` einer Seite):
 seine Anfragen erhalten `project` dann in der Engineering-Form, jede Seite ohne diese fünf Felder, auch die Seiten von
-`revisions` und ihres `project` und die von `model_options` geparkten, sodass ein Projektordner, der die Zeichnung einer
+`revisions` und ihres `project` und die abgeschalteten von `model_options`, sodass ein Projektordner, der die Zeichnung einer
 Seite erst liest, wenn sie gebraucht wird, für ihn keine liest. `"graphics": false` in `plugin.json` ist die Vorgabe
 jedes Eintrags des Plugins, auch seiner Bereiche, Berichtsschritte und Berichtsquelle, die kein eigenes `graphics`
 haben; ohne beides erhält ein Eintrag wie bisher das ganze Projekt. Eine Seite des Projekts, mit
-dem ein Befehl antwortet, behält die Zeichnung der mit ihrer `id` gesendeten Seite (geparkt oder nicht); eine unter
+dem ein Befehl antwortet, behält die Zeichnung der mit ihrer `id` gesendeten Seite (abgeschaltet oder nicht); eine unter
 einer neuen `id` geantwortete Seite ist eine neue Seite und behält keine, während die Seite der alten `id` mit ihrer
 Zeichnung gelöscht wird. Eine geantwortete Revision steht für die mit ihrem `name` gesendete (in ihrer
 Reihenfolge, wo Namen sich wiederholen), sonst, wenn umbenannt, für die nächste gesendete, die kein Name genommen hat;
@@ -515,6 +515,11 @@ hinzufügt; ein Befehl, der auf vorhandene Seiten zeichnet, sagt `"graphics": tr
 behält eine Seite die gesendete Zeichnung, wo ihre Zeichnung diese ist, verglichen über den Hash ihrer Grafikdatei,
 und eine für eine Seite geantwortete Zeichnung ersetzt die gesendete. Ein Befehl, der ein Feld einer Seite eines
 Projektordners ändert, schreibt eine Seitendatei. `API_VERSION` bleibt gleich.
+
+Die Listen einer Seite (`symbols`, `wires`, …) und `pages` enthalten, was gilt. Die Elemente einer abgeschalteten Option
+von `model_options` stehen in `switched_off` ihrer Seite, jedes mit seinem `index` in der vollen Liste und dem `item`, und
+abgeschaltete Seiten in `switched_off_pages` von `model_options`. Ein Plugin, das nicht mit Optionen arbeitet, gibt
+beides so zurück, wie es sie bekommen hat.
 
 Jeder eingebaute Befehl mit der Wirkung `change` hat den Parameter `start_revision` (`openecraft_api::START_REVISION`, in der
 Beschreibung des Befehls): Würde die Änderung freigegebene Seiten bearbeiten, startet der Host die nächste Revision genau
