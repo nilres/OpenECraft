@@ -454,7 +454,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   cliente sin su archivo en `data/clients/` (`client_without_file`), registros en otro
   archivo que el que nombra su clave o su ID (`wrong_file`) y valores que el esquema de su
   tipo de archivo no permite, con su lugar en el archivo como puntero JSON (`schema`, los
-  esquemas de `file_schemas` con las definiciones de propiedades propias del proyecto). Falla si hay alguno, con los problemas como
+  esquemas de `file_schemas` con las definiciones de propiedades propias del proyecto; lo que
+  aprendieron de los proyectos de ejemplo solo cuenta en un proyecto que no se abre, pues el
+  lector acepta más formas). Falla si hay alguno, con los problemas como
   JSON en la última línea (`file`, `line`, `problem`, `message`), y, como `fmt`, solo
   toma los archivos de un proyecto de esta versión; un manifiesto o un índice que no es
   JSON válido se nombra antes de leer su versión. Los artículos y símbolos de la

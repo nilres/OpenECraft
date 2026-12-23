@@ -978,6 +978,7 @@ Furniture is at least 10 mm wide, deep and high	Möbel sind mindestens 10 mm bre
 Furniture stands between the floor and the ceiling at {} mm	Möbel stehen zwischen dem Boden und der Decke in {} mm Höhe	Un meuble se trouve entre le sol et le plafond à {} mm	Un mueble está entre el suelo y el techo a {} mm
 Further placement of	Weitere Platzierung von	Placement supplémentaire de	Colocación adicional de
 Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
+Further values that do not fit the schema of the file: {}	Weitere Werte, die nicht zum Schema der Datei passen: {}	Autres valeurs qui ne correspondent pas au schéma du fichier : {}	Otros valores que no se ajustan al esquema del archivo: {}
 Fuse (NFPA)	Sicherung (NFPA)	Fusible (NFPA)	Fusible (NFPA)
 Fuse (single-line)	Sicherung (einpolig dargestellt)	Fusible (unifilaire)	Fusible (unifilar)
 Fuse 2-pole	Sicherung 2-polig	Fusible 2 pôles	Fusible 2 polos

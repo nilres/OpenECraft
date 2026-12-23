@@ -114,7 +114,9 @@ pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &
     values(files, defs)?.into_iter().map(|(kind, schema)| Ok((kind, serde_json::to_string_pretty(&schema).map_err(|e| e.to_string())? + "\n"))).collect()
 }
 
-/// The schemas of [`schemas`] as values, as `file_check::schema_findings` matches files against them.
+/// The schemas of [`schemas`] as values, as `file_check::schema_findings` matches files against
+/// them. Without `files` they hold the frames and the values of the property rows only, no type
+/// learnt from samples.
 pub fn values<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &Project) -> Result<BTreeMap<String, Value>, String> {
     let mut shapes: BTreeMap<String, Shape> = kinds().into_iter().map(|kind| (kind, Shape::default())).collect();
     for (name, content) in files {
@@ -173,8 +175,7 @@ fn schema(kind: &str, shape: Shape, defs: &Project) -> Value {
     if kind == format!("data.{}", super::ROWS) {
         // The values once in `$defs`: the three forms of a group file share them.
         if let Some(members) = record.as_object_mut().and_then(|m| m.entry("properties").or_insert_with(|| json!({})).as_object_mut()) {
-            let learnt = members.remove("values").and_then(|v| v.get("additionalProperties").cloned()).unwrap_or_else(|| json!({}));
-            shared.insert("values".into(), row_values(defs, learnt));
+            shared.insert("values".into(), row_values(defs));
             shared.insert("value".into(), any_value());
             members.insert("values".into(), json!({ "$ref": "#/$defs/values" }));
         }
@@ -222,9 +223,8 @@ fn schema(kind: &str, shape: Shape, defs: &Project) -> Value {
 
 /// The values of an object in its record of the property rows: one property per definition of
 /// `defs` kept in rows (`properties::rows_backed`) by its ID, `<id>[<index>]` for one with
-/// indices; a value of another ID (a definition the registry lacks) as the files held them,
-/// `other`.
-fn row_values(defs: &Project, other: Value) -> Value {
+/// indices; a value of another ID (a definition the registry lacks) in any form of a row.
+fn row_values(defs: &Project) -> Value {
     let mut properties = Map::new();
     let mut patterns = Map::new();
     for d in crate::schema::Schema::of(defs).iter().filter(|d| crate::properties::rows_backed(d)) {
@@ -235,7 +235,7 @@ fn row_values(defs: &Project, other: Value) -> Value {
             properties.insert(id, value_schema(d));
         }
     }
-    json!({ "type": "object", "properties": properties, "patternProperties": patterns, "additionalProperties": other })
+    json!({ "type": "object", "properties": properties, "patternProperties": patterns, "additionalProperties": { "$ref": "#/$defs/value" } })
 }
 
 /// A value of a row with the one tag `tag` (`prop_rows::encode`).

@@ -247,10 +247,24 @@ fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
         // Opened from the files read, never through the store: opening a split project finishes a
         // save that was stopped, which writes into the folder.
         let opened = if manifest_read.is_none() { storage::join(&files).map(|(prj, _)| prj) } else { on.open() };
-        // Every file against the schema of its kind, with the project's own property definitions.
+        // Every file against the frame of its kind and the property values against their
+        // definitions, the project's own too.
         let none = Project::default();
-        let kinds = schema::values(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), opened.as_ref().unwrap_or(&none))?;
-        found.extend(file_check::schema_findings(&files, &kinds));
+        let defs = opened.as_ref().unwrap_or(&none);
+        found.extend(file_check::schema_findings(&files, &schema::values([], defs)?));
+        // The records only when the project does not open: their schemas are learnt from samples,
+        // which do not show every form the reader takes. Nor a file that reads as its model type.
+        if opened.is_err() {
+            let kinds = schema::values(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)?;
+            let named: BTreeSet<String> = found.iter().map(|f| f.file.clone()).collect();
+            let mut read: HashMap<String, bool> = HashMap::new();
+            for finding in file_check::schema_findings(&files, &kinds) {
+                let taken = named.contains(&finding.file) || *read.entry(finding.file.clone()).or_insert_with(|| files.get(&finding.file).is_some_and(|content| merge::reads(&finding.file, content)));
+                if !taken {
+                    found.push(finding);
+                }
+            }
+        }
         found.extend(file_check::check(&files, || Some(opened)));
         found.sort();
     } else {

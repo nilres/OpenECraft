@@ -890,22 +890,43 @@ fn at_path<'a>(node: &'a Node, path: &[&str], f: &mut impl FnMut(&'a Node)) {
 
 /// The findings of the files matched against the schema of their kind (roadmap 3.21, PR 4):
 /// `schemas` by kind as [`super::schema::kinds`] names them; a file without a kind, without a
-/// schema or that does not parse is skipped ([`check`] names the last).
+/// schema or that does not parse is skipped ([`check`] names the last). Of a file at most
+/// [`MOST`] are named, then how many more there are.
 pub fn schema_findings(files: &Files, schemas: &BTreeMap<String, serde_json::Value>) -> Vec<Finding> {
     let mut out = Vec::new();
     for (name, content) in files {
         let Some(schema) = super::schema::kind_of(name).and_then(|kind| schemas.get(&kind)) else { continue };
+        // A record no sample showed: nothing to match.
+        if schema.as_object().is_some_and(|m| m.keys().all(|key| key == "$schema" || key == "title")) {
+            continue;
+        }
         if parse_problem(name, content).is_some() {
             continue;
         }
         let Ok(tree) = Reader::read(content) else { continue };
         let mut errors = Vec::new();
         Match { root: schema }.node(&tree, schema, "", &mut errors);
-        out.extend(errors.into_iter().map(|(line, message)| Finding { file: name.clone(), line, problem: Problem::Schema, message }));
+        errors.sort_by(|a, b| (a.line, &a.message).cmp(&(b.line, &b.message)));
+        errors.dedup_by(|a, b| a.line == b.line && a.message == b.message);
+        let finding = |line: usize, message: String| Finding { file: name.clone(), line, problem: Problem::Schema, message };
+        if let Some(next) = errors.get(MOST) {
+            out.push(finding(next.line, tr_fmt!("Further values that do not fit the schema of the file: {}", errors.len() - MOST)));
+        }
+        out.extend(errors.into_iter().take(MOST).map(|e| finding(e.line, e.message)));
     }
     out.sort();
-    out.dedup();
     out
+}
+
+/// The most findings [`schema_findings`] names of a file.
+const MOST: usize = 100;
+
+/// A value that does not fit its schema.
+struct Unfit {
+    /// The place of the value (a JSON pointer), of the object for a key of it.
+    place: String,
+    line: usize,
+    message: String,
 }
 
 /// A match of a tree against a schema: the keywords `storage::schema` writes (`type`,
@@ -925,14 +946,14 @@ impl<'a> Match<'a> {
     }
 
     /// The errors of `node` at `place` (a JSON pointer) against `schema`, each with its line.
-    fn node(&self, node: &Node, schema: &'a serde_json::Value, place: &str, out: &mut Vec<(usize, String)>) {
+    fn node(&self, node: &Node, schema: &'a serde_json::Value, place: &str, out: &mut Vec<Unfit>) {
         let schema = self.resolved(schema);
         let shown = || quoted(if place.is_empty() { "/" } else { place });
         if let Some(branches) = schema.get("anyOf").and_then(serde_json::Value::as_array) {
             self.any_of(node, branches, place, out);
         }
         if !self.fits(node, schema) {
-            out.push((node.line, tr_fmt!("The value at {} is {}; the schema of the file allows {}", shown(), kind_name(node), expected(schema))));
+            out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The value at {} is {}; the schema of the file allows {}", shown(), kind_name(node), expected(schema)) });
             return;
         }
         let values: Vec<&serde_json::Value> = match (schema.get("const"), schema.get("enum").and_then(serde_json::Value::as_array)) {
@@ -941,20 +962,20 @@ impl<'a> Match<'a> {
             _ => Vec::new(),
         };
         if !values.is_empty() && !values.iter().any(|v| equals(node, v)) {
-            out.push((node.line, tr_fmt!("The value at {} is none of the values the schema of the file allows: {}", shown(), expected(schema))));
+            out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The value at {} is none of the values the schema of the file allows: {}", shown(), expected(schema)) });
         }
         match &node.value {
             Value::Number(number) => {
                 if let (Some(min), Ok(n)) = (schema.get("minimum").and_then(serde_json::Value::as_f64), number.parse::<f64>()) {
                     if n < min {
-                        out.push((node.line, tr_fmt!("The value at {} is less than {}", shown(), min)));
+                        out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The value at {} is less than {}", shown(), min) });
                     }
                 }
             }
             Value::String(text) => {
                 if let Some(pattern) = schema.get("pattern").and_then(serde_json::Value::as_str) {
                     if !matches(pattern, text) {
-                        out.push((node.line, tr_fmt!("The value at {} does not match the pattern {}", shown(), pattern)));
+                        out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The value at {} does not match the pattern {}", shown(), pattern) });
                     }
                 }
             }
@@ -970,16 +991,16 @@ impl<'a> Match<'a> {
         }
     }
 
-    fn object(&self, node: &Node, members: &[(String, usize, Node)], schema: &'a serde_json::Value, place: &str, out: &mut Vec<(usize, String)>) {
+    fn object(&self, node: &Node, members: &[(String, usize, Node)], schema: &'a serde_json::Value, place: &str, out: &mut Vec<Unfit>) {
         let shown = || quoted(if place.is_empty() { "/" } else { place });
         for key in schema.get("required").and_then(serde_json::Value::as_array).into_iter().flatten().filter_map(serde_json::Value::as_str) {
             if node.get(key).is_none() {
-                out.push((node.line, tr_fmt!("The object at {} lacks the key {}", shown(), quoted(key))));
+                out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The object at {} lacks the key {}", shown(), quoted(key)) });
             }
         }
         if let Some(min) = schema.get("minProperties").and_then(serde_json::Value::as_u64) {
             if (members.len() as u64) < min {
-                out.push((node.line, tr_fmt!("The object at {} has fewer than {} keys", shown(), min)));
+                out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The object at {} has fewer than {} keys", shown(), min) });
             }
         }
         let names = schema.get("propertyNames").and_then(|s| s.get("pattern")).and_then(serde_json::Value::as_str);
@@ -987,7 +1008,7 @@ impl<'a> Match<'a> {
         let patterns = schema.get("patternProperties").and_then(serde_json::Value::as_object);
         for (key, line, value) in members {
             if let Some(pattern) = names.filter(|p| !matches(p, key)) {
-                out.push((*line, tr_fmt!("The key {} at {} does not match the pattern {}", quoted(key), shown(), pattern)));
+                out.push(Unfit { place: place.into(), line: *line, message: tr_fmt!("The key {} at {} does not match the pattern {}", quoted(key), shown(), pattern) });
                 continue;
             }
             let inner = format!("{place}/{}", key.replace('~', "~0").replace('/', "~1"));
@@ -1001,7 +1022,7 @@ impl<'a> Match<'a> {
                 self.node(value, each, &inner, out);
             }
             match schema.get("additionalProperties") {
-                Some(serde_json::Value::Bool(false)) if !described => out.push((*line, tr_fmt!("The object at {} has the key {}, which the schema of the file does not allow", shown(), quoted(key)))),
+                Some(serde_json::Value::Bool(false)) if !described => out.push(Unfit { place: place.into(), line: *line, message: tr_fmt!("The object at {} has the key {}, which the schema of the file does not allow", shown(), quoted(key)) }),
                 Some(other @ serde_json::Value::Object(_)) if !described => self.node(value, other, &inner, out),
                 _ => {}
             }
@@ -1009,24 +1030,31 @@ impl<'a> Match<'a> {
     }
 
     /// `anyOf`: none of the errors when a branch matches; else those of the branch whose type
-    /// fits with the fewest of them, or one error naming every form when no type fits.
-    fn any_of(&self, node: &Node, branches: &'a [serde_json::Value], place: &str, out: &mut Vec<(usize, String)>) {
-        let mut best: Option<Vec<(usize, String)>> = None;
+    /// fits with the fewest at the value itself (another form lacks its keys), then the fewest of
+    /// all, or one error naming every form when no type fits.
+    fn any_of(&self, node: &Node, branches: &'a [serde_json::Value], place: &str, out: &mut Vec<Unfit>) {
+        let rank = |errors: &[Unfit]| (errors.iter().filter(|e| e.place == place).count(), errors.len());
+        let mut best: Option<Vec<Unfit>> = None;
         for branch in branches {
             let mut errors = Vec::new();
             self.node(node, branch, place, &mut errors);
             if errors.is_empty() {
                 return;
             }
-            if self.fits(node, self.resolved(branch)) && best.as_ref().is_none_or(|b| errors.len() < b.len()) {
+            if self.fits(node, self.resolved(branch)) && best.as_ref().is_none_or(|b| rank(&errors) < rank(b)) {
                 best = Some(errors);
             }
         }
         match best {
             Some(errors) => out.extend(errors),
             None => {
-                let forms: Vec<String> = branches.iter().map(|b| expected(self.resolved(b))).collect();
-                out.push((node.line, tr_fmt!("The value at {} is {}; the schema of the file allows {}", quoted(if place.is_empty() { "/" } else { place }), kind_name(node), forms.join(", "))));
+                let mut forms: Vec<String> = Vec::new();
+                for form in branches.iter().map(|b| expected(self.resolved(b))) {
+                    if !forms.contains(&form) {
+                        forms.push(form);
+                    }
+                }
+                out.push(Unfit { place: place.into(), line: node.line, message: tr_fmt!("The value at {} is {}; the schema of the file allows {}", quoted(if place.is_empty() { "/" } else { place }), kind_name(node), forms.join(", ")) });
             }
         }
     }
@@ -1085,7 +1113,31 @@ fn equals(node: &Node, value: &serde_json::Value) -> bool {
 /// Whether `text` holds a match of `pattern` (a JSON Schema pattern is not anchored); a pattern
 /// that is no regular expression matches nothing.
 fn matches(pattern: &str, text: &str) -> bool {
-    crate::format_lang::matches_whole(&format!("(?s:.*)(?:{pattern})(?s:.*)"), text).unwrap_or(false)
+    text.starts_with(literal_start(pattern).as_str()) && crate::format_lang::matches_whole(&format!("(?s:.*)(?:{pattern})(?s:.*)"), text).unwrap_or(false)
+}
+
+/// The text every match of an anchored `pattern` starts with (empty: none known): compared before
+/// the regular expression, as a key of the property values is matched against every pattern.
+fn literal_start(pattern: &str) -> String {
+    let mut out = String::new();
+    let Some(rest) = pattern.strip_prefix('^').filter(|p| !p.contains('|')) else { return out };
+    let mut chars = rest.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '\\' => match chars.next().filter(|c| ".[]".contains(*c)) {
+                Some(c) => out.push(c),
+                None => break,
+            },
+            // The character before may be missing.
+            '*' | '+' | '?' | '{' => {
+                out.pop();
+                break;
+            }
+            c if c.is_alphanumeric() => out.push(c),
+            _ => break,
+        }
+    }
+    out
 }
 
 #[cfg(test)]

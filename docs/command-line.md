@@ -418,7 +418,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`client_without_file`), records in another file than the one their key or ID
   names (`wrong_file`) and values the schema of their kind of file does not allow, with
   their place in the file as a JSON pointer (`schema`, the schemas of `file_schemas` with
-  the project's own property definitions). It fails if there are any, with the findings as JSON on the last
+  the project's own property definitions; what they learnt from the example projects
+  counts only in a project that does not open, for the reader takes more forms). It fails if there are any, with the findings as JSON on the last
   line (`file`, `line`, `problem`, `message`), and, like `fmt`, takes the files of a
   project of this version; a manifest or an index that does not parse is named before
   its version is read. The parts and symbols of a project folder's library are only

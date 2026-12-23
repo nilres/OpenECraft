@@ -589,3 +589,71 @@ fn values_the_schema_of_their_kind_does_not_allow_are_named_at_their_line() {
     write(&mut broken, &name, &v);
     assert!(schema_findings(&broken, &learnt).iter().any(|f| f.file == name && f.message.contains("\"/id\"")), "{:?}", schema_findings(&broken, &learnt));
 }
+
+/// The findings of one file against the schemas learnt from `samples`.
+fn matched(samples: &[(&str, &str)], name: &str, text: &str) -> Vec<Finding> {
+    let schemas = crate::storage::schema::values(samples.iter().map(|(name, text)| (*name, text.as_bytes())), &Project::default()).unwrap();
+    schema_findings(&Files::from([(name.to_string(), text.as_bytes().to_vec())]), &schemas)
+}
+
+#[test]
+fn a_group_file_is_named_by_its_wrong_values_not_as_another_form() {
+    let sample = ("data/cables/0.0-15.json", r#"{"0.3": {"id": 3, "name": "W1", "length": 2}}"#);
+    let found = matched(&[sample], sample.0, r#"{"0.3": {"id": 3, "name": 1, "length": "x"}}"#);
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found.iter().any(|f| f.message.contains("\"/0.3/name\"")) && found.iter().any(|f| f.message.contains("\"/0.3/length\"")), "{found:?}");
+}
+
+#[test]
+fn property_values_are_matched_without_samples() {
+    let name = "data/property_rows/0.0-255.json";
+    let row = |value: &str| format!(r#"{{"0.3": {{"id": 3, "values": {{"0.99999": {value}}}}}}}"#);
+    // A property the registry lacks: any form of a row, also a number that is not finite.
+    for value in [r#"{"text": "x"}"#, r#"{"int": 5}"#, r#"{"group": "power", "quantity": "NaN"}"#] {
+        assert_eq!(matched(&[], name, &row(value)), vec![], "{value}");
+    }
+    let found = matched(&[], name, &row(r#"{"txt": "x"}"#));
+    assert!(found.iter().any(|f| f.message.contains("\"txt\"")), "{found:?}");
+}
+
+#[test]
+fn a_file_of_many_wrong_values_names_the_first_and_how_many_more() {
+    let list: Vec<usize> = (0..150).collect();
+    let found = matched(&[], "data/cables/order.json", &serde_json::to_string(&list).unwrap());
+    assert_eq!(found.len(), MOST + 1);
+    assert!(found.iter().any(|f| f.message.ends_with(": 50")), "{found:?}");
+}
+
+#[test]
+fn the_literal_start_of_a_pattern_is_that_of_every_match() {
+    for (pattern, start) in [("^0\\.346\\[[0-9]+\\]$", "0.346["), ("^[0-9]+$", ""), ("^ab?c", "a"), ("^ab|c", ""), ("ab", ""), ("^a\\d", "a")] {
+        assert_eq!(literal_start(pattern), start, "{pattern}");
+    }
+    assert!(matches("^0\\.346\\[[0-9]+\\]$", "0.346[12]") && !matches("^0\\.346\\[[0-9]+\\]$", "0.3461[12]"));
+}
+
+#[test]
+fn the_matcher_knows_every_keyword_of_the_schemas() {
+    fn keywords(schema: &Value, out: &mut BTreeSet<String>) {
+        for (key, value) in schema.as_object().into_iter().flatten() {
+            out.insert(key.clone());
+            match key.as_str() {
+                "properties" | "patternProperties" | "$defs" => value.as_object().unwrap().values().for_each(|s| keywords(s, out)),
+                "items" | "additionalProperties" | "propertyNames" => keywords(value, out),
+                "anyOf" => value.as_array().unwrap().iter().for_each(|s| keywords(s, out)),
+                _ => {}
+            }
+        }
+    }
+    let demo = split(&demo_project()).unwrap();
+    let schemas = crate::storage::schema::values(demo.iter().map(|(n, c)| (n.as_str(), c.as_slice())), &demo_project()).unwrap();
+    let mut used = BTreeSet::new();
+    schemas.values().for_each(|schema| keywords(schema, &mut used));
+    // Annotations, then what `Match` matches: a new keyword is added there first.
+    let known = [
+        "$schema", "$defs", "title", "description", "deprecated",
+        "$ref", "additionalProperties", "anyOf", "const", "enum", "items", "minProperties", "minimum", "pattern", "patternProperties", "properties", "propertyNames", "required", "type",
+    ];
+    let unknown: Vec<&String> = used.iter().filter(|key| !known.contains(&key.as_str())).collect();
+    assert!(unknown.is_empty(), "{unknown:?}");
+}
