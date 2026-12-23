@@ -634,7 +634,7 @@ into the page) to place it with tag, address and designations. Command:
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,
-`single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), its position and
+`single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), its position and
 whether its connection points are evaluated (`analysed`); a device placed nowhere has an
 empty list.
 

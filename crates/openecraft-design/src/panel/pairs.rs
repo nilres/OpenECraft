@@ -4,7 +4,7 @@
 //! mounted by ([`PanelItem::pair`]). Every mount leaves the device clipped onto its rail
 //! ([`PanelItem::seated_on`]), so all that reads rail devices sees it like any other.
 
-use super::{can_mount, carry_mounts, Enclosure, ItemKind, PanelItem};
+use super::{can_mount, carry_mounts, mounting::carried_by, Enclosure, ItemKind, PanelItem};
 use crate::model::panel::MountPair;
 use openecraft_i18n::{tr, tr_fmt};
 
@@ -109,7 +109,7 @@ pub fn nearest_rail(e: &Enclosure, item: &PanelItem) -> Option<u64> {
 /// handle goes `offset` mm from the start of the rail, or the device to the place on the rail
 /// nearest to where it is, and no pair is kept: it can be moved along the rail.
 pub fn mount(e: &mut Enclosure, id: u64, rail: Option<u64>, handle: &str, receiver: &str, offset: Option<f32>) -> Result<(), String> {
-    let mut item = e.item(id).cloned().ok_or_else(|| tr_fmt!("No item {}", id))?;
+    let item = e.item(id).cloned().ok_or_else(|| tr_fmt!("No item {}", id))?;
     if item.kind != ItemKind::Device {
         return Err(tr("Only devices are mounted on a rail").into());
     }
@@ -118,9 +118,25 @@ pub fn mount(e: &mut Enclosure, id: u64, rail: Option<u64>, handle: &str, receiv
         None => nearest_rail(e, &item).and_then(|r| e.item(r)).ok_or_else(|| tr("There is no mounting rail on the face of the device").to_string())?,
     }
     .clone();
-    if rail.kind != ItemKind::Rail || !can_mount(e, id, rail.id) || !(e.is_plate_face(rail.face) || e.is_room()) {
+    if rail.kind != ItemKind::Rail || !can_mount(e, id, rail.id) || !takes_rails(e, &rail) {
         return Err(tr("Invalid mounting parent").into());
     }
+    let item = clipped(item, &rail, handle, receiver, offset)?;
+    let before = e.items.clone();
+    if let Some(it) = e.items.iter_mut().find(|i| i.id == id) {
+        *it = item;
+    }
+    carry_mounts(e, &before, &[id]);
+    Ok(())
+}
+
+/// Whether the face of a rail is one devices are clipped on.
+fn takes_rails(e: &Enclosure, rail: &PanelItem) -> bool {
+    e.is_plate_face(rail.face) || e.is_room()
+}
+
+/// The device as [`mount`] leaves it on the rail.
+fn clipped(mut item: PanelItem, rail: &PanelItem, handle: &str, receiver: &str, offset: Option<f32>) -> Result<PanelItem, String> {
     let vertical = !rail.horizontal();
     let (size, start) = if vertical { (item.h, rail.y) } else { (item.w, rail.x) };
     let held = along(handle, size).ok_or_else(|| tr_fmt!("Unknown handle: {}", handle))?;
@@ -143,16 +159,64 @@ pub fn mount(e: &mut Enclosure, id: u64, rail: Option<u64>, handle: &str, receiv
         None => return Err(tr_fmt!("Unknown mounting point: {}", receiver)),
     };
     *(if vertical { &mut item.y } else { &mut item.x }) = place;
-    item.seat_on(&rail);
-    if !item.seated_on(&rail) {
+    item.seat_on(rail);
+    if !item.seated_on(rail) {
         return Err(tr("The middle of the device would not be on the rail").into());
     }
-    let before = e.items.clone();
-    if let Some(it) = e.items.iter_mut().find(|i| i.id == id) {
-        *it = item;
+    Ok(item)
+}
+
+/// A mounting point a handle can be put on ([`candidate_receivers`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Candidate {
+    pub rail: u64,
+    pub receiver: &'static str,
+    /// The place on the `line`, mm from the start of the rail, as [`mount`] takes it.
+    pub offset: Option<f32>,
+    /// Where the handle comes to lie, as in [`MountPoint`].
+    pub at: [f32; 3],
+    /// How far that is from the position asked for, on the face, mm.
+    pub distance: f32,
+    /// `x`, `y` and `z` the device gets.
+    pub place: [f32; 3],
+}
+
+/// The mounting points on the device's face within `reach` mm of the position `at` (x, y on
+/// the face) that its `handle` can be put on: each is one [`mount`] accepts. First the points,
+/// then the places on lines, which are never farther than the points of their rail; each
+/// nearest first. The device needs not be in the enclosure yet.
+pub fn candidate_receivers(e: &Enclosure, item: &PanelItem, handle: &str, at: [f32; 2], reach: f32) -> Vec<Candidate> {
+    let mut found = Vec::new();
+    if item.kind != ItemKind::Device {
+        return found;
     }
-    carry_mounts(e, &before, &[id]);
-    Ok(())
+    for rail in e.items.iter().filter(|r| r.kind == ItemKind::Rail && r.face == item.face && takes_rails(e, r)) {
+        let vertical = !rail.horizontal();
+        let (a, len) = (rail.center_line().0, rail.length());
+        // The position along the rail from its start, and how far beside it.
+        let (t, beside) = if vertical { (at[1] - a.y, at[0] - a.x) } else { (at[0] - a.x, at[1] - a.y) };
+        if beside.hypot(t - t.clamp(0.0, len)) > reach || carried_by(e, rail.id, item.id) {
+            continue;
+        }
+        let size = if vertical { item.h } else { item.w };
+        let Some(held) = along(handle, size) else { return found };
+        // On the line the middle of the device stays on the rail, and so does the handle.
+        let (lo, hi) = ((held - size / 2.0).max(0.0), (len + held - size / 2.0).min(len));
+        let line = (lo <= hi).then(|| (LINE, t.clamp(lo, hi)));
+        for (receiver, to) in HANDLES.into_iter().filter_map(|key| Some((key, along(key, len)?))).chain(line) {
+            let distance = beside.hypot(t - to);
+            let offset = (receiver == LINE).then_some(to);
+            if distance > reach {
+                continue;
+            }
+            let Ok(placed) = clipped(item.clone(), rail, handle, receiver, offset) else { continue };
+            let z = rail.z + rail.d;
+            let at = if vertical { [a.x, a.y + to, z] } else { [a.x + to, a.y, z] };
+            found.push(Candidate { rail: rail.id, receiver, offset, at, distance, place: [placed.x, placed.y, placed.z] });
+        }
+    }
+    found.sort_by(|a, b| a.offset.is_some().cmp(&b.offset.is_some()).then(a.distance.total_cmp(&b.distance)));
+    found
 }
 
 #[cfg(test)]

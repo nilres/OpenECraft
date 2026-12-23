@@ -619,7 +619,7 @@ analysis refreshed from the cache, a page drawn to the `Draw` trait (counting ba
 all built-in checks and the device view of roadmap 2.41 on the same project with structure in its tags
 (`sample::structured_bench_project`): opened (index, rows and tree), after the edit of one symbol
 (`Session::view`: the index patched, the rows of the devices of that page evaluated, which it asserts) and on a
-keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Apart from the benchmark project it imports a device list of 100,000 rows again by the foreign keys of its system, as `import_into` applies it, and writes the list with those keys (3.22 follow-ups PR 4: each key found by the index by object of `ForeignKeys`). Each result has a *target*, the budget above, which is only reported,
+keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Apart from the benchmark project it imports a device list of 100,000 rows again by the foreign keys of its system, as `import_into` applies it, and writes the list with those keys (3.22 follow-ups PR 4: each key found by the index by object of `ForeignKeys`), and it searches the mounting points in reach of a dragged device in an enclosure of 2,000 items (roadmap 2.26; alone with `-- layout`). Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the
 targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
 machines; they are lowered towards the targets as the architecture lands, and a limit never

@@ -714,7 +714,7 @@ und Bezeichnungen zu platzieren. Befehl:
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), ihrer
 Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
 Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
 

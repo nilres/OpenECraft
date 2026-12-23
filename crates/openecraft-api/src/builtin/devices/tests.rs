@@ -328,6 +328,36 @@ fn list_placements_names_the_representation_type_of_every_place_of_a_device() {
 }
 
 #[test]
+fn a_panel_item_is_a_2d_and_a_3d_placement_with_its_poses() {
+    use openecraft_core::panel::{self, Enclosure, ItemKind, PanelItem, SitePlace};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let room = panel::new_room(prj, "+R1", 5000.0, 4000.0, 2500.0);
+    let rail = PanelItem { id: 9001, kind: ItemKind::Rail, x: 50.0, y: 100.0, w: 400.0, h: 35.0, d: 7.5, ..Default::default() };
+    let device = |id, tag: &str| PanelItem { id, kind: ItemKind::Device, tag: tag.into(), x: 200.0, y: 300.0, w: 40.0, h: 90.0, d: 60.0, ..Default::default() };
+    let cabinet = Enclosure { id: 9000, name: "+C1".into(), room: room.id, site: Some(SitePlace { x: 1000.0, z: 500.0, angle: 90.0 }), items: vec![rail, device(9002, "-K1"), device(9003, "-K2")], ..Default::default() };
+    prj.layout.enclosures = vec![room, cabinet];
+    run(&mut s, "mount_panel_item", json!({ "enclosure": "+C1", "id": 9002, "handle": "start", "receiver": "start" })).unwrap();
+    let rows = run(&mut s, "list_placements", json!({ "tag": "-K1" })).unwrap();
+    let [flat, solid] = rows.as_array().unwrap().as_slice() else { panic!("{rows}") };
+    assert_eq!((&flat["type"], &solid["type"]), (&json!("panel_2d"), &json!("layout_3d")));
+    // One item: the same place, function and ID in both.
+    for key in ["id", "enclosure", "x", "y", "function", "main"] {
+        assert_eq!(flat[key], solid[key], "{key}");
+    }
+    assert!(flat.get("pose").is_none());
+    // Over the plate (25 / 25 / 20 in a cabinet 800 high), unturned.
+    assert_eq!(solid["pose"], json!({ "at": [75.0, 612.5, 27.5], "rotation": [0.0, 0.0, 0.0, 1.0] }));
+    assert_eq!(solid["size"], json!([40.0, 90.0, 60.0]));
+    assert_eq!(solid["support"], json!({ "id": 9001, "at": [0.0, -27.5, 7.5], "rotation": [0.0, 0.0, 0.0, 1.0] }));
+    assert_eq!(solid["room"], json!({ "name": "+R1", "at": [1027.5, 612.5, 425.0], "rotation": [0.0, 0.7071, 0.0, 0.7071] }));
+    // On the plate itself, outside a room.
+    s.project_mut().unwrap().layout.enclosures[1].room = 0;
+    let rows = run(&mut s, "list_placements", json!({ "tag": "-K2" })).unwrap();
+    assert!(rows[1]["pose"].is_object() && rows[1]["support"].is_null() && rows[1]["room"].is_null());
+}
+
+#[test]
 fn new_devices_take_their_tags_by_the_format_of_the_project() {
     let mut s = new_session();
     let by_place = "letter & pad_digits(page, 2) & \".\" & column & row";

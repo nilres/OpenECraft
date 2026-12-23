@@ -41,7 +41,7 @@ pub fn point(e: &Enclosure, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
 }
 
 /// How an item is turned on its face, degrees; a rail, duct or busbar that runs down is turned by 90.
-fn turned(prj: &Project, item: &PanelItem) -> f32 {
+pub(super) fn turned(prj: &Project, item: &PanelItem) -> f32 {
     if item.rotation.is_none() && matches!(item.kind, ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar) {
         return if item.horizontal() { 0.0 } else { 90.0 };
     }

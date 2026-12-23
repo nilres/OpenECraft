@@ -3,12 +3,20 @@ use super::{Enclosure,ItemKind,PanelItem};
 use std::collections::{BTreeMap,BTreeSet,VecDeque};
 
 fn parents(items:&[PanelItem])->BTreeMap<u64,u64> {
-    items.iter().filter_map(|item| {
-        if item.mounted_on!=0 {return Some((item.id,item.mounted_on));}
-        if item.mounting_explicit {return None;}
-        let rails:Vec<_>=items.iter().filter(|rail|item.seated_on(rail)).collect();
-        (rails.len()==1).then(||(item.id,rails[0].id))
-    }).collect()
+    items.iter().filter_map(|item|Some((item.id,parent(items,item)?))).collect()
+}
+
+fn parent(items:&[PanelItem],item:&PanelItem)->Option<u64> {
+    if item.mounted_on!=0 {return Some(item.mounted_on);}
+    if item.mounting_explicit {return None;}
+    let rails:Vec<_>=items.iter().filter(|rail|item.seated_on(rail)).collect();
+    (rails.len()==1).then(||rails[0].id)
+}
+
+/// What the item is mounted on, also a legacy device geometrically seated on its rail;
+/// `None` for one on its face.
+pub fn support<'a>(e:&'a Enclosure,item:&PanelItem)->Option<&'a PanelItem> {
+    parent(&e.items,item).and_then(|id|e.item(id))
 }
 
 pub fn can_mount(e:&Enclosure,id:u64,parent:u64)->bool {
@@ -16,12 +24,17 @@ pub fn can_mount(e:&Enclosure,id:u64,parent:u64)->bool {
     if parent==0 {return true;}
     let (Some(item),Some(support))=(e.item(id),e.item(parent)) else {return false;};
     if item.face!=support.face || support.kind==ItemKind::Cutout {return false;}
+    !carried_by(e,parent,id)
+}
+
+/// Whether `id` is `parent` or carries it (or the supports of `parent` run in a loop).
+pub(super) fn carried_by(e:&Enclosure,parent:u64,id:u64)->bool {
     let mut seen=BTreeSet::new();let mut at=parent;
     while at!=0 {
-        if at==id || !seen.insert(at) {return false;}
+        if at==id || !seen.insert(at) {return true;}
         at=e.item(at).map(|i|i.mounted_on).unwrap_or(0);
     }
-    true
+    false
 }
 
 /// Height above the actual support. An explicitly unconfigured support is unknown.
