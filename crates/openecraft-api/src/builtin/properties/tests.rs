@@ -960,4 +960,14 @@ fn a_function_definition_that_does_not_fit_the_symbol_is_refused() {
     run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.coil" })).unwrap();
     assert_eq!(s.project().unwrap().pages[0].symbols[0].function_def, "user.coil");
     run(&mut s, "assign_function_definition", json!({ "id": 900, "function": own.key })).unwrap();
+    // The connection points of a device box are symbols of their own.
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "devbox".into(), tag: "-A1".into(), ..Default::default() });
+    let own = openecraft_core::functions::default_for_symbol(&prj, "devbox").clone();
+    prj.property_db.functions.push(FunctionDef { key: "user.unit".into(), name: "Unit".into(), pins: "L N PE".into(), builtin: false, ..own });
+    prj.next_id = 1000;
+    prj.normalize();
+    let mut s = with_project(prj);
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.unit" })).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].symbols[0].function_def, "user.unit");
 }
