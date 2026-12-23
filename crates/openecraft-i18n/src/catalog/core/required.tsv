@@ -962,7 +962,9 @@ Fullest stretch (mm)	Vollster Abschnitt (mm)	Tronçon le plus rempli (mm)	Tramo 
 Function and device	Funktion und Gerät	Fonction et appareil	Función y equipo
 Function and location	Funktion und Ort	Fonction et emplacement	Función y ubicación
 Function category	Funktionskategorie	Catégorie de fonction	Categoría de función
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinition {} passt nicht zum Symbol {}: sie ist für eine andere Art von Funktion	La définition de fonction {} ne convient pas au symbole {} : elle est destinée à un autre type de fonction	La definición de función {} no es adecuada para el símbolo {}: es para otro tipo de función
 Function definition {} has the item number {} of the built-in definition {}	Die Funktionsdefinition {} hat die Elementnummer {} der mitgelieferten Definition {}	La définition de fonction {} a le numéro d'élément {} de la définition intégrée {}	La definición de función {} tiene el número de elemento {} de la definición integrada {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinition {} hat {} Anschlüsse, das Symbol {} nur {}	La définition de fonction {} a {} points de connexion, le symbole {} seulement {}	La definición de función {} tiene {} puntos de conexión, el símbolo {} solo {}
 Function definitions {} and {} have the same item number {}	Die Funktionsdefinitionen {} und {} haben dieselbe Elementnummer {}	Les définitions de fonction {} et {} ont le même numéro d'élément {}	Las definiciones de función {} y {} tienen el mismo número de elemento {}
 Function designation	Funktionskennzeichen	Désignation de fonction	Designación de función
 Function of the page	Funktion der Seite	Fonction de la page	Función de la página

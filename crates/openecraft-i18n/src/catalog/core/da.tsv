@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Fuldt sidenavn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fyldeste strækning (mm)
 Function and location	Funktion og placering
 Function category	Funktionskategori
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinitionen {} passer ikke til symbolet {}: den er til en anden slags funktion
 Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har elementnummer {} fra den medfølgende definition {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinitionen {} har {} tilslutningspunkter, symbolet {} kun {}
 Function definitions {} and {} have the same item number {}	Funktionsdefinitionerne {} og {} har samme elementnummer {}
 Function of the page	Sidens funktion
 Function text shown	Vist funktionstekst

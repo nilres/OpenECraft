@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Fullständigt sidnamn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinitionen {} passar inte symbolen {}: den är för ett annat slags funktion
 Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har objektnummer {} från den medföljande definitionen {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinitionen {} har {} anslutningspunkter, symbolen {} bara {}
 Function definitions {} and {} have the same item number {}	Funktionsdefinitionerna {} och {} har samma objektnummer {}
 Function of the page	Sidans funktion
 Function text shown	Visad funktionstext

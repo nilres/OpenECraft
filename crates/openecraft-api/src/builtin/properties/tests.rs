@@ -939,3 +939,25 @@ fn function_definitions_say_whether_a_circuit_breaker_has_a_residual_current_rel
     // Only a circuit breaker has one of its own.
     assert!(run(&mut s, "define_function", json!({ "key": "user.motor", "from": "fn.motor3", "residual_release": true })).is_err());
 }
+
+/// A definition of another kind of function or with more connection points than the symbol is refused (roadmap 2.17).
+#[test]
+fn a_function_definition_that_does_not_fit_the_symbol_is_refused() {
+    use openecraft_core::model::{functions::FunctionDef, SymbolInst};
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "coil".into(), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    let own = openecraft_core::functions::default_for_symbol(&prj, "coil").clone();
+    for (key, pins) in [("user.coil", "1 2"), ("user.wide", "1 2 3")] {
+        prj.property_db.functions.push(FunctionDef { key: key.into(), name: key.into(), pins: pins.into(), builtin: false, ..own.clone() });
+    }
+    prj.next_id = 1000;
+    prj.normalize();
+    let mut s = with_project(prj.clone());
+    for wrong in ["fn.terminal", "user.wide"] {
+        assert!(run(&mut s, "assign_function_definition", json!({ "id": 900, "function": wrong })).is_err(), "{wrong}");
+        assert_eq!(s.project().unwrap().to_json(), prj.to_json(), "{wrong}");
+    }
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.coil" })).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].symbols[0].function_def, "user.coil");
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": own.key })).unwrap();
+}

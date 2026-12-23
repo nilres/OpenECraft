@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Nome completo della pagina (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Tratto più pieno (mm)
 Function and location	Funzione e luogo
 Function category	Categoria di funzione
+Function definition {} does not fit the symbol {}: it is for another kind of function	La definizione di funzione {} non è adatta al simbolo {}: è per un altro tipo di funzione
 Function definition {} has the item number {} of the built-in definition {}	La definizione di funzione {} ha il numero di elemento {} della definizione integrata {}
+Function definition {} has {} connection points, the symbol {} only {}	La definizione di funzione {} ha {} punti di connessione, il simbolo {} solo {}
 Function definitions {} and {} have the same item number {}	Le definizioni di funzione {} e {} hanno lo stesso numero di elemento {}
 Function of the page	Funzione della pagina
 Function text shown	Testo funzione mostrato

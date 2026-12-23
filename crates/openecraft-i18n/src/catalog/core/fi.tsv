@@ -929,7 +929,9 @@ Fullest stretch (mm)	Eniten täytetty osuus (mm)
 Function and device	Toiminto ja laite
 Function and location	Toiminto ja sijainti
 Function category	Toimintoluokka
+Function definition {} does not fit the symbol {}: it is for another kind of function	Toimintomääritys {} ei sovi symboliin {}: se on toisenlaiselle toiminnolle
 Function definition {} has the item number {} of the built-in definition {}	Toimintomäärityksellä {0} on toimitetun määrityksen {2} nimikenumero {1}
+Function definition {} has {} connection points, the symbol {} only {}	Toimintomäärityksessä {} on {} liitäntäpistettä, symbolissa {} vain {}
 Function definitions {} and {} have the same item number {}	Toimintomäärityksillä {} ja {} on sama nimikenumero {}
 Function designation	Toimintotunnus
 Function of the page	Sivun toiminto

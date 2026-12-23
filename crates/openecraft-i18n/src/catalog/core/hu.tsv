@@ -777,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Teljes oldalnév (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Legtelibb szakasz (mm)
 Function and location	Funkció és szerelési hely
 Function category	Funkciókategória
+Function definition {} does not fit the symbol {}: it is for another kind of function	A(z) {} funkciódefiníció nem illik a(z) {} szimbólumhoz: másfajta funkcióhoz való
 Function definition {} has the item number {} of the built-in definition {}	A(z) {} funkciódefiníció tételszáma {}, a(z) {} beépített definícióé
+Function definition {} has {} connection points, the symbol {} only {}	A(z) {} funkciódefiníciónak {} csatlakozási pontja van, a(z) {} szimbólumnak csak {}
 Function definitions {} and {} have the same item number {}	A(z) {} és {} funkciódefiníciónak azonos a tételszáma: {}
 Function of the page	Az oldal funkciója
 Function text shown	Megjelenített funkciószöveg

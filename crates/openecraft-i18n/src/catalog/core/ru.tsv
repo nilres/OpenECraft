@@ -777,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Полное имя листа (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Наиболее заполненный участок (мм)
 Function and location	Функциональное назначение и место установки
 Function category	Категория функции
+Function definition {} does not fit the symbol {}: it is for another kind of function	Определение функции {} не подходит к символу {}: оно для другого вида функции
 Function definition {} has the item number {} of the built-in definition {}	Определение функции {} имеет номер элемента {} поставляемого определения {}
+Function definition {} has {} connection points, the symbol {} only {}	Определение функции {} имеет {} точек подключения, символ {} — только {}
 Function definitions {} and {} have the same item number {}	Определения функций {} и {} имеют одинаковый номер элемента {}
 Function of the page	Функциональное назначение листа
 Function text shown	Отображаемый текст функции

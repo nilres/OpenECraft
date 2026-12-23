@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Úplný název stránky (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Nejplnější úsek (mm)
 Function and location	Funkce a umístění
 Function category	Kategorie funkce
+Function definition {} does not fit the symbol {}: it is for another kind of function	Definice funkce {} se nehodí k symbolu {}: je pro jiný druh funkce
 Function definition {} has the item number {} of the built-in definition {}	Definice funkce {} má číslo položky {} dodávané definice {}
+Function definition {} has {} connection points, the symbol {} only {}	Definice funkce {} má {} připojovacích bodů, symbol {} jen {}
 Function definitions {} and {} have the same item number {}	Definice funkcí {} a {} mají stejné číslo položky {}
 Function of the page	Funkce stránky
 Function text shown	Zobrazený text funkce

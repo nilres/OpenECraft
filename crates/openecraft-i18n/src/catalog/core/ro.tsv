@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Nume complet al paginii (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Porțiunea cea mai plină (mm)
 Function and location	Funcție și loc de montare
 Function category	Categorie de funcție
+Function definition {} does not fit the symbol {}: it is for another kind of function	Definiția de funcție {} nu se potrivește simbolului {}: este pentru alt tip de funcție
 Function definition {} has the item number {} of the built-in definition {}	Definiția de funcție {} are numărul de element {} al definiției livrate {}
+Function definition {} has {} connection points, the symbol {} only {}	Definiția de funcție {} are {} puncte de conexiune, simbolul {} doar {}
 Function definitions {} and {} have the same item number {}	Definițiile de funcție {} și {} au același număr de element {}
 Function of the page	Funcția paginii
 Function text shown	Text de funcție afișat

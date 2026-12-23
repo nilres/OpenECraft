@@ -730,6 +730,20 @@ pub fn remove(prj: &mut Project, key: &str) -> usize {
     n
 }
 
+/// Why the definition `key` cannot be assigned to the symbol `symbol_id` (roadmap 2.17): it is of another kind of
+/// function ([`fitting`]) or has more connection points than the symbol. None also for an unknown one, which [`assign`]
+/// refuses.
+pub fn assign_problem(prj: &Project, symbol_id: u64, key: &str) -> Option<String> {
+    let d = get(prj, key)?;
+    let (_, s) = crate::properties::find_symbol(prj, symbol_id)?;
+    if !fitting(prj, s).iter().any(|f| f.key == d.key) {
+        return Some(tr_fmt!("Function definition {} does not fit the symbol {}: it is for another kind of function", d.key, s.sym));
+    }
+    let (points, has) = (d.pin_list().len(), s.pins.len());
+    // The connection points of a further placement are those of its own symbol.
+    (points > has && !s.is_placement()).then(|| tr_fmt!("Function definition {} has {} connection points, the symbol {} only {}", d.key, points, s.sym, has))
+}
+
 /// Assigns a definition to a placed symbol: pin designations and placement scheme
 /// are taken over when the definition has them. The symbol's built-in definition
 /// is stored as "none". At a further placement the definition goes to its function and the

@@ -748,6 +748,8 @@ Full page name (=A1+CAB1&EFS/3)	전체 페이지 이름(=A1+CAB1&EFS/3)
 Fullest stretch (mm)	가장 많이 찬 구간(mm)
 Function and location	기능 및 위치
 Function category	기능 범주
+Function definition {} does not fit the symbol {}: it is for another kind of function	기능 정의 {}은(는) 심벌 {}에 맞지 않습니다: 다른 종류의 기능용입니다
+Function definition {} has {} connection points, the symbol {} only {}	기능 정의 {}의 연결점은 {}개이지만 심벌 {}은(는) {}개뿐입니다
 Function of the page	페이지 기능
 Function text shown	표시되는 기능 텍스트
 Function, installation site and location	기능, 설치 장소 및 위치

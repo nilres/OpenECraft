@@ -750,6 +750,8 @@ Full page name (=A1+CAB1&EFS/3)	完全なページ名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最大充填区間 (mm)
 Function and location	機能と取付場所
 Function category	機能カテゴリ
+Function definition {} does not fit the symbol {}: it is for another kind of function	機能定義 {} はシンボル {} に適合しません：別の種類の機能用です
+Function definition {} has {} connection points, the symbol {} only {}	機能定義 {} の接続点は {} 個ですが、シンボル {} は {} 個だけです
 Function of the page	ページの機能
 Function text shown	表示される機能テキスト
 Function, installation site and location	機能、設置場所、取付場所

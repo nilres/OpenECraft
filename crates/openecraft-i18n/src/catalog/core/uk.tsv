@@ -777,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Повна назва сторінки (=A1+CAB1
 Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
+Function definition {} does not fit the symbol {}: it is for another kind of function	Визначення функції {} не підходить до символу {}: воно для іншого виду функції
 Function definition {} has the item number {} of the built-in definition {}	Визначення функції {} має номер елемента {} постачуваного визначення {}
+Function definition {} has {} connection points, the symbol {} only {}	Визначення функції {} має {} точок підключення, символ {} — лише {}
 Function definitions {} and {} have the same item number {}	Визначення функцій {} і {} мають однаковий номер елемента {}
 Function of the page	Функція сторінки
 Function text shown	Показаний текст функції
