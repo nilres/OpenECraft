@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merge, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Cause, Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -747,14 +747,19 @@ impl Plugins {
         self.mergers().find(|m| m.name == name)
     }
 
-    /// The merger that reads files with this name.
+    /// The merger that reads files with this name when none is chosen: the first that reads
+    /// records, else the only one. None when several others read it: which one fits the file
+    /// is not guessed ([`Plugins::mergers_for`] names them).
     pub fn merger_for(&self, file: &str) -> Option<&Merger> {
-        self.mergers().find(|m| m.reads(file))
+        let all = self.mergers_for(file);
+        all.first().copied().filter(|m| all.len() == 1 || matches!(m.run, Merge::Records(_)))
     }
 
-    /// All mergers that read files with this name, the one of `merger_for` first.
+    /// All mergers that read files with this name, those that read records first.
     pub fn mergers_for(&self, file: &str) -> Vec<&Merger> {
-        self.mergers().filter(|m| m.reads(file)).collect()
+        let mut all: Vec<&Merger> = self.mergers().filter(|m| m.reads(file)).collect();
+        all.sort_by_key(|m| !matches!(m.run, Merge::Records(_)));
+        all
     }
 
     /// The schemes of letter codes the plugins offer (the built-in ones first).
@@ -811,11 +816,12 @@ impl Plugins {
         }
     }
 
-    /// The machine translations of the project texts, the built-in ones first.
+    /// The checks asked before objects are deleted.
     pub fn removal_checks(&self) -> impl Iterator<Item = &crate::RemovalCheck> {
         self.enabled().flat_map(|r| &r.removal_checks)
     }
 
+    /// The machine translations of the project texts, the built-in ones first.
     pub fn translators(&self) -> impl Iterator<Item = &Translator> {
         self.enabled().flat_map(|r| &r.translators)
     }

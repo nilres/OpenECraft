@@ -262,8 +262,12 @@ impl Section {
                 let here = std::mem::take(&mut to.records);
                 let used: BTreeSet<u64> = to.object_ids().into_iter().collect();
                 for (id, record) in &from.records {
-                    let id = if here.contains_key(id) || !used.contains(id) { *id } else { to.new_id() };
-                    to.records.insert(id, record.clone());
+                    let mut new = *id;
+                    // A new ID may be that of another record of `from`, which would take this one's place.
+                    while used.contains(&new) && !here.contains_key(&new) || new != *id && from.records.contains_key(&new) {
+                        new = to.new_id();
+                    }
+                    to.records.insert(new, record.clone());
                 }
             }
             Section::Layers => {

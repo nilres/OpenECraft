@@ -47,6 +47,7 @@ fn a_value_that_does_not_fit_its_field_is_refused() {
     assert!(run(&mut s, "set_record", json!({ "kind": "probe.none", "fields": {} })).unwrap_err().contains("probe.none"));
     assert!(run(&mut s, "set_record", json!({ "fields": {} })).is_err());
     assert!(run(&mut s, "set_record", json!({ "id": 999_999, "fields": {} })).is_err());
+    assert!(run(&mut s, "set_record", json!({ "id": -1, "kind": "probe.point", "fields": {} })).is_err(), "no new record for a wrong ID");
     let prj = s.project().unwrap();
     assert!(prj.records.is_empty() && prj.record_kinds.is_empty());
 }

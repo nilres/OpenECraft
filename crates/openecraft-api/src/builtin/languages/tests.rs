@@ -186,3 +186,72 @@ fn a_placeholder_covers_the_numbered_texts_and_one_the_line_lacks_is_refused() {
     let words = run(&mut s, "missing_words", json!({ "language": "de" })).unwrap();
     assert!(!words[0]["words"].as_array().unwrap().iter().any(|w| w["text"] == "Motor 7"));
 }
+
+#[test]
+fn a_text_put_on_the_list_is_not_missing_nor_sent_to_a_translator_until_it_is_taken_off() {
+    let mut s = demo();
+    s.plugins.add(&Brackets, crate::Origin::External("brackets".into())).unwrap();
+    run(&mut s, "set_project_languages", json!({ "source": "en", "targets": "de" })).unwrap();
+    let text = "Power supply conveyor motor";
+    let missing = |s: &mut Session| run(s, "missing_words", json!({})).unwrap()[0]["words"].as_array().unwrap().iter().any(|w| w["text"] == text);
+    assert!(missing(&mut s));
+    assert_eq!(run(&mut s, "add_do_not_translate", json!({ "text": text })).unwrap()["added"], 1);
+    assert_eq!(run(&mut s, "list_do_not_translate", json!({})).unwrap(), json!([text]));
+    assert!(!missing(&mut s));
+    assert_eq!(run(&mut s, "machine_translate", json!({ "language": "de" })).unwrap()["targets"][0]["untranslated"], 0);
+    assert!(!s.project().unwrap().languages.dictionary.contains_key(text));
+    assert_eq!(run(&mut s, "remove_do_not_translate", json!({ "text": text })).unwrap()["removed"], 1);
+    assert!(missing(&mut s));
+    assert_eq!(run(&mut s, "remove_do_not_translate", json!({ "text": text })).unwrap()["removed"], 0);
+}
+
+#[test]
+fn adding_and_removing_a_text_that_is_not_translated_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "add_do_not_translate", json!({ "text": "OEC-%0" }), true, &[]);
+    assert!(prj.languages.keeps("OEC-7"));
+    let prj = step(&p, &prj, "remove_do_not_translate", json!({ "text": "OEC-%0" }), true, &[]);
+    assert!(prj.languages.keep.is_empty());
+}
+
+/// The demo project with forty devices described "Crusher 1" to "Crusher 40".
+fn crushers(mut prj: Project) -> Project {
+    prj.languages.targets = vec!["de".into()];
+    for n in 1..=40 {
+        prj.devices.entry(format!("-M9{n:02}")).or_default().description = format!("Crusher {n}");
+    }
+    prj
+}
+
+#[test]
+fn forty_numbered_texts_are_one_missing_word_and_one_translation_empties_the_list() {
+    let mut s = demo();
+    let prj = crushers(s.project().unwrap().clone());
+    *s.project_mut().unwrap() = prj;
+    let words = |s: &mut Session| run(s, "missing_words", json!({ "language": "de" })).unwrap()[0]["words"].as_array().unwrap().clone();
+    let all = words(&mut s);
+    assert_eq!(run(&mut s, "list_project_languages", json!({})).unwrap()["targets"][0]["untranslated"], all.len());
+    let crusher: Vec<&Value> = all.iter().filter(|w| w["text"].as_str().unwrap().starts_with("Crusher")).collect();
+    assert_eq!((crusher.len(), crusher[0]["text"].as_str(), crusher[0]["places"].as_array().unwrap().len()), (1, Some("Crusher %0"), 40));
+    let v = run(&mut s, "set_translation", json!({ "text": "Crusher %0", "language": "de", "translation": "Antrieb %0" })).unwrap();
+    assert_eq!(v["targets"][0]["untranslated"], all.len() - 1);
+    assert_eq!(s.project().unwrap().languages.lookup("Crusher 40", "de").as_deref(), Some("Antrieb 40"));
+}
+
+#[test]
+fn a_translation_of_numbered_texts_is_one_typed_step_of_each_command() {
+    use crate::builtin::step_testing::{setup, step};
+    let (mut p, prj) = setup();
+    p.add(&Brackets, crate::Origin::External("brackets".into())).unwrap();
+    let prj = crushers(prj);
+    for (command, args, of_7) in [
+        ("set_translation", json!({ "text": "Crusher %0", "language": "de", "translation": "Antrieb %0" }), "Antrieb 7"),
+        ("fill_translations", json!({ "language": "de", "translations": { "Crusher %0": "Antrieb %0" } }), "Antrieb 7"),
+        ("machine_translate", json!({ "language": "de" }), "[de] Crusher 7"),
+    ] {
+        let after = step(&p, &prj, command, args, true, &[]);
+        assert_eq!(after.languages.lookup("Crusher 7", "de").as_deref(), Some(of_7), "{command}");
+        assert_eq!(after.languages.dictionary.keys().filter(|l| l.starts_with("Crusher")).collect::<Vec<_>>(), ["Crusher %0"], "{command}");
+    }
+}

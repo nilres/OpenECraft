@@ -94,7 +94,7 @@ fn a_language_added_or_removed_meanwhile_is_refused_and_keeps_the_field() {
 fn collecting_and_cleaning_the_dictionary_are_one_step_each_with_their_counts() {
     let mut session = session_with_dictionary();
     let mut st = LanguagesUi::default();
-    let n = translation::source_lines(&session.prj).len();
+    let n = translation::missing(&session.prj, "de").len();
     let new = one_step(&mut session, |s| languages_step(s, &mut st, Step::Collect)).unwrap();
     assert_eq!(new, Some(tr_fmt!("{} new texts in the dictionary", n)));
     assert!(n > 0 && session.prj.languages.dictionary.contains_key("Unused line"));

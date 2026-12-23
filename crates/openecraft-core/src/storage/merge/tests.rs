@@ -1499,3 +1499,21 @@ fn a_device_removed_on_one_branch_and_placed_again_on_the_other_keeps_its_tag() 
         assert_eq!((tag_of(&merged, added), merged.names.get("-K990")), ("-K990", base.names.get("-K990")));
     }
 }
+
+#[test]
+fn texts_that_are_not_translated_survive_the_folder_and_two_branches_that_add_some_merge() {
+    let mut base = demo_project();
+    base.languages.targets = vec!["de".into()];
+    base.languages.add_keep("Siemens");
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.languages.add_keep("OEC-%0");
+    ours.languages.remove_keep("Siemens");
+    theirs.languages.add_keep("Phoenix");
+    assert_eq!(join_folder(&folder_files(&ours)).languages, ours.languages);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(join_folder(&out).languages.keep.keys().collect::<Vec<_>>(), ["OEC-%0", "Phoenix"]);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.languages.keep.keys().collect::<Vec<_>>(), ["OEC-%0", "Phoenix"]);
+}
