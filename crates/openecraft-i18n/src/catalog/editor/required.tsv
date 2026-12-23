@@ -5065,6 +5065,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}: {} is on	{}: {} ist an	{} : {} est actif	{}: {} está activo
 {}: {} jumpers renumbered	{}: {} Brücken neu nummeriert	{} : {} ponts renumérotés	{}: {} puentes renumerados
 {}: {} slots, ports {}	{}: {} Steckplätze, Ports {}	{} : {} emplacements, ports {}	{}: {} slots, puertos {}
+{}: {} stays, the file has {} (changed on both sides since the last export)	{}: {} bleibt, die Datei hat {} (seit dem letzten Export auf beiden Seiten geändert)	{} : {} reste, le fichier contient {} (modifié des deux côtés depuis le dernier export)	{}: {} se mantiene, el archivo tiene {} (cambiado en ambos lados desde la última exportación)
 {}: {} terminals renumbered	{}: {} Klemmen neu nummeriert	{} : {} bornes renumérotées	{}: {} bornes renumerados
 {}: {} wires, {} m wire in total	{}: {} Leitungen, insgesamt {} m Leitung	{} : {} fils, {} m de fil au total	{}: {} hilos, {} m de hilo en total
 {}: {} °C, limit {} °C	{}: {} °C, Grenze {} °C	{} : {} °C, limite {} °C	{}: {} °C, límite {} °C

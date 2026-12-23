@@ -5,6 +5,13 @@ fn device_list() -> Merger {
     openecraft_formats::importers::mergers().into_iter().find(|m| m.name == "device_list").unwrap()
 }
 
+fn read_list(bytes: &[u8], a: &Args) -> Result<Incoming, String> {
+    match device_list().run {
+        Merge::Records(read) => read(bytes, a),
+        Merge::Own { .. } => panic!("the device list reads records"),
+    }
+}
+
 fn preview(session: &Session, csv: &str) -> ImportPreviewUi {
     let mut st = ImportPreviewUi::default();
     st.set_file(device_list(), "devices.csv", csv.as_bytes().to_vec());
@@ -73,7 +80,7 @@ fn the_file_is_read_again_only_for_other_parameters() {
     let mut reg = openecraft_api::Registry::default();
     reg.merger("counted_list", "Counted list", &["csv"], device_list().params, move |bytes, a| {
         counted.fetch_add(1, Ordering::SeqCst);
-        (device_list().run)(bytes, a)
+        read_list(bytes, a)
     });
     let mut session = Session::new(Project::default(), None);
     let mut st = ImportPreviewUi::default();
@@ -111,7 +118,7 @@ fn another_import_of_the_extension_reads_the_file_again() {
         let text = String::from_utf8_lossy(bytes).replacen("tag;id", "id;tag", 1);
         let mut args = a.0.clone();
         args.insert("system".into(), "swapped".into());
-        (device_list().run)(text.as_bytes(), &Args(&args))
+        read_list(text.as_bytes(), &Args(&args))
     });
     let session = Session::new(Project::default(), None);
     let mut st = ImportPreviewUi::default();
@@ -324,4 +331,50 @@ fn the_parameters_of_a_drawing_change_what_is_proposed() {
     // Without symbols a page of graphics, whatever the mapping says.
     let p = read_with(["false", "true", "PART=tag"]).unwrap();
     assert_eq!(p.rows.iter().map(|r| r.kind).collect::<Vec<_>>(), [Kind::Document]);
+}
+
+#[test]
+fn a_file_of_an_erp_system_is_shown_and_applied_as_one_step_without_its_conflicts() {
+    use openecraft_integration::integration;
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    integration::export(&mut prj, &an, integration::connector("erp").unwrap(), "");
+    let mut parts = integration::bom(&prj, &an).into_iter().map(|l| l.part).filter(|n| prj.parts.iter().any(|p| p.number == *n));
+    let (a, b) = (parts.next().unwrap(), parts.next().unwrap());
+    // The price of both changed here since the export.
+    prj.parts.iter_mut().filter(|p| p.number == a || p.number == b).for_each(|p| p.price = 77.0);
+    let mut session = Session::new(prj, None);
+    let file = format!("part_number;erp_number;price\n{a};100;88\n{b};;99\nNOT-HERE;1;1\n");
+
+    let mergers: Vec<Merger> = plugins.mergers_for("items.csv").into_iter().cloned().collect();
+    let mut st = ImportPreviewUi::default();
+    st.set_file_of(mergers, "items.csv", file.into_bytes());
+    assert_eq!(st.merger_name(), Some("device_list"), "a list of devices first, as before");
+    st.choose_merger("erp");
+    assert_eq!(st.texts, [String::new(), openecraft_ui::io::today()], "no profile, today in the log");
+    st.refresh(&session);
+    assert!(st.proposal.is_none(), "it waits for the analysis of the project");
+    session.analysis_now(&plugins);
+    st.refresh(&session);
+    let p = st.proposal.as_ref().unwrap().as_ref().unwrap();
+    assert_eq!(p.rows.iter().map(|r| (r.kind, r.action, r.changes.len())).collect::<Vec<_>>(), [(Kind::Part, Action::Change, 2), (Kind::Part, Action::Change, 1), (Kind::Part, Action::Ambiguous, 0)]);
+    assert_eq!(st.checked, BTreeSet::from([a.clone()]), "a row with nothing but a conflict cannot be ticked");
+
+    let before = session.prj.clone();
+    let rev = session.history.rev;
+    st.apply(&mut session).unwrap();
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(session.history.log().entries().last().unwrap().txn.command, "import_into");
+    assert_eq!(session.prj.integration.items[&a].erp_number, "100");
+    assert!(session.prj.parts.iter().filter(|p| p.number == a || p.number == b).all(|p| p.price == 77.0), "conflicts are left out");
+    assert_eq!(session.prj.integration.log.last().unwrap().date, openecraft_ui::io::today());
+    session.undo();
+    assert!(session.prj == before);
+
+    // An import scheme reads records of devices.
+    st.choose_scheme("ERP");
+    session.analysis_now(&plugins);
+    st.refresh(&session);
+    assert!(matches!(&st.proposal, Some(Err(e)) if e.contains("no import scheme")));
 }

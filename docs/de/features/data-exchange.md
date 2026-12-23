@@ -118,6 +118,10 @@ das Austauschprotokoll wird im Projekt geführt. Betriebsmittel, ihre Plätze im
 Schaltschrankaufbau und Seiten tragen die GUID des Objekts (`guid`), sodass ein Import ein seit
 dem Export umbenanntes Betriebsmittel oder eine umbenannte Seite daran wiederfindet.
 
+Dieselben Dateien liest *Datei › Import › In offenes Projekt importieren* (Kommandozeile und
+MCP: `import_into`, z. B. `--merger plm --options profile=Name`): die Importvorschau zeigt, was
+sie ändern, und wendet es als einen Rückgängig-Schritt an; Konflikte bleiben, wie sie im Projekt sind.
+
 ## KiCad und FreeCAD
 
 OpenECraft tauscht Daten mit den freien Werkzeugen für den Leiterplattenentwurf, [KiCad](https://www.kicad.org),
