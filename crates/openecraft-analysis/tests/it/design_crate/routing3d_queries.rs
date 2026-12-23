@@ -130,6 +130,23 @@ fn several_components_route_as_the_router_does() {
 }
 
 #[test]
+fn a_routing_path_and_a_reservation_route_their_component_only() {
+    let mut prj = split(&openecraft_core::sample::example("industrial_main_distribution").unwrap());
+    let mut q = RouteQueries::default();
+    both(&prj, &mut q);
+    let runs = q.recomputed("routing_component");
+    let id = prj.new_id();
+    let e = prj.layout.enclosures.last_mut().unwrap();
+    e.paths.push(openecraft_core::routing3d::RoutingPath { id, points: vec![[100.0, 100.0, 150.0], [100.0, 500.0, 150.0]], width: 40.0, ..Default::default() });
+    let (new, old) = both(&prj, &mut q);
+    assert_eq!(q.recomputed("routing_component"), runs + 1);
+    assert!(new.1 == old.1 && new.0.items == old.0.items);
+    prj.layout.enclosures.last_mut().unwrap().reservations.push(openecraft_core::routing3d::Reservation { id: id + 1, max: [50.0; 3], ..Default::default() });
+    both(&prj, &mut q);
+    assert_eq!(q.recomputed("routing_component"), runs + 2);
+}
+
+#[test]
 fn moving_a_part_routes_its_component_only() {
     let prj = split(&openecraft_core::sample::example("industrial_main_distribution").unwrap());
     let mut q = RouteQueries::default();

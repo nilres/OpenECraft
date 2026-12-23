@@ -130,3 +130,30 @@ fn a_command_started_from_the_plugin_commands_pane_takes_the_page_and_the_select
     app.start_plugin_command(command);
     assert_eq!(filled(&app), Some((String::new(), String::new())));
 }
+
+/// The scripts of the open project are found where the commands of the plugins are, and run as one undo step.
+#[test]
+fn the_stored_scripts_of_the_project_are_commands_of_the_editor() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages[0].name.clone();
+    let step = json!({ "command": "set_page", "args": { "page": page, "description": { "=": "text" } } });
+    let def = json!({ "name": "tidy", "help": "Tidies up", "params": [{ "name": "text", "kind": "str", "help": "" }], "steps": [step] });
+    prj.scripts.push(serde_json::from_value(def).unwrap());
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    let find = |app: &App| app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.name == "script_tidy");
+    let command = find(&app).expect("listed with the commands of the plugins");
+    assert!(app.plugin_command_enabled(&command));
+    app.start_plugin_command(command.clone());
+    assert!(app.plugins_ui.command.is_some() && app.plugins_ui.result.is_none(), "its parameters are asked for");
+    app.run_plugin_command(&command, &["Power".into()]);
+    assert!(matches!(app.plugins_ui.result, Some(Ok(_))), "{:?}", app.plugins_ui.result);
+    assert_eq!(app.session.prj.pages[0].description, "Power");
+    app.session.undo();
+    assert_ne!(app.session.prj.pages[0].description, "Power");
+    // Without the plugin of the scripts there are none.
+    app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, false);
+    assert!(find(&app).is_none());
+}
