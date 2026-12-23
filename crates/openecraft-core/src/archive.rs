@@ -61,6 +61,8 @@ pub struct ArchiveOptions {
     pub pdf: Option<PdfWriter>,
     /// Leaves out the checkpoints, the projects the releases keep and the wiring marks.
     pub compact: bool,
+    /// Leaves out the `history/` of a project folder (who changed what and when).
+    pub no_history: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
