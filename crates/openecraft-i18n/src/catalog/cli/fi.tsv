@@ -190,7 +190,7 @@ Name of a built-in template (list_structure_templates)	Sisäisen mallin nimi (li
 Name of a template (list_project_templates) or a template file	Mallin nimi (list_project_templates) tai mallitiedosto
 Name of the check scheme (default: the one the project uses)	Tarkistusskeeman nimi (oletus: projektin käyttämä skeema)
 Name of the copy and its file (one project only), without the characters file systems refuse	Kopion ja sen tiedoston nimi (vain yksi projekti) ilman merkkejä, joita tiedostojärjestelmät eivät hyväksy
-Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors read the file)	Tuonnin nimi: device_list tai liitin, esim. erp, pdm, plm, ecad tai mcad (oletus: valitaan tiedostopäätteen mukaan, pakollinen, kun useampi liitin lukee tiedoston)
+Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)	Tuonnin nimi: device_list tai liitin, esim. erp, pdm, plm, ecad tai mcad (oletus: valitaan tiedostopäätteen mukaan, pakollinen, kun useampi liitin käyttää samaa päätettä)
 Name of the importer (default: chosen by the extension)	Tuojan nimi (oletus: valitaan tiedostopäätteen mukaan)
 Name of the knowledge vault (default Vault)	Vaultin nimi (oletus Vault)
 Name of the pane	Ruudun nimi

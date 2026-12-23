@@ -333,6 +333,16 @@ fn the_parameters_of_a_drawing_change_what_is_proposed() {
     assert_eq!(p.rows.iter().map(|r| r.kind).collect::<Vec<_>>(), [Kind::Document]);
 }
 
+/// The frames of the window until the analysis is that of the project.
+fn analysed(session: &mut Session, plugins: &openecraft_api::Plugins) {
+    let start = std::time::Instant::now();
+    while !session.analysis_current() {
+        assert!(start.elapsed().as_secs() < 120, "no analysis");
+        session.refresh(plugins, false);
+        std::thread::yield_now();
+    }
+}
+
 #[test]
 fn a_file_of_an_erp_system_is_shown_and_applied_as_one_step_without_its_conflicts() {
     use openecraft_integration::integration;
@@ -355,7 +365,7 @@ fn a_file_of_an_erp_system_is_shown_and_applied_as_one_step_without_its_conflict
     assert_eq!(st.texts, [String::new(), openecraft_ui::io::today()], "no profile, today in the log");
     st.refresh(&session);
     assert!(st.proposal.is_none(), "it waits for the analysis of the project");
-    session.analysis_now(&plugins);
+    analysed(&mut session, &plugins);
     st.refresh(&session);
     let p = st.proposal.as_ref().unwrap().as_ref().unwrap();
     assert_eq!(p.rows.iter().map(|r| (r.kind, r.action, r.changes.len())).collect::<Vec<_>>(), [(Kind::Part, Action::Change, 2), (Kind::Part, Action::Change, 1), (Kind::Part, Action::Ambiguous, 0)]);
@@ -374,7 +384,7 @@ fn a_file_of_an_erp_system_is_shown_and_applied_as_one_step_without_its_conflict
 
     // An import scheme reads records of devices.
     st.choose_scheme("ERP");
-    session.analysis_now(&plugins);
+    analysed(&mut session, &plugins);
     st.refresh(&session);
     assert!(matches!(&st.proposal, Some(Err(e)) if e.contains("no import scheme")));
 }

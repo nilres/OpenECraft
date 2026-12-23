@@ -71,7 +71,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Imports a file of another system into the open project, e.g. a device list: matches its records to the objects by their foreign key, else by device tag, and lists what would be added and changed; with dry_run false it makes the change as one undo step and records the foreign keys of the new devices"),
         params: &[
             param("path", Kind::Str, tr_const!("File of the other system, e.g. a device list (.csv)")),
-            optional("merger", Kind::Str, tr_const!("Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors read the file)")),
+            optional("merger", Kind::Str, tr_const!("Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)")),
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
             optional("overwrite", Kind::Bool, tr_const!("Also take over values changed on both sides since the last export")),
