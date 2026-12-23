@@ -2275,7 +2275,7 @@ impl Session {
         let event = plugins.change_event(&self.history, self.told);
         self.told = Told::at(&self.history);
         let Some(event) = event else { return };
-        let handlers = plugins.event_handlers();
+        let handlers = plugins.event_handlers(self.history.committed());
         // The committed project: the open one may hold a drag.
         let Some(runner) = self.runner.clone() else {
             let heard = openecraft_api::tell(&handlers, self.history.committed(), &event);
@@ -2323,7 +2323,7 @@ impl Session {
                     _ => self.run_batch(plugins, &batch, origin).map(|_| ()),
                 };
                 self.history.cause = None;
-                ran.map_err(|e| openecraft_i18n::tr_fmt!("Plugin {}: {}", answer.cause.plugin, e))
+                ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
             });
             self.refused.extend(ran.err());
         }

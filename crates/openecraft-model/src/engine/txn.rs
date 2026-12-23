@@ -21,15 +21,15 @@ pub enum Origin {
     Import,
 }
 
-/// What made an event handler of a plugin edit the project: the step it answered.
+/// What made a step that is no direct edit: an event handler of a plugin that answered another step, or a stored script.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Cause {
-    /// The plugin whose handler answered.
+    /// The plugin whose handler answered, or the command of the script (`script_<name>`).
     pub plugin: String,
-    /// The last step of the event it answered, by its number in the log.
+    /// The last step of the event it answered, by its number in the log; 0 for a script that was called.
     pub seq: u64,
-    /// How many answers led here one after another, this one included.
+    /// How many answers led here one after another, this one included; 0 for a script that was called.
     pub depth: u32,
 }
 
@@ -42,7 +42,7 @@ pub struct Txn {
     pub command: String,
     /// Supplied by the caller: the core has no clock on wasm.
     pub time_ms: u64,
-    /// Set for an edit of an event handler.
+    /// Set for an edit of an event handler and of a stored script.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cause: Option<Cause>,
     pub ops: Vec<Op>,

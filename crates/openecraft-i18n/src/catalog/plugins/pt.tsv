@@ -1072,6 +1072,7 @@ Plugin {}: the ribbon button {} starts the command {}, which the plugin does not
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plug-in {}: a chave de símbolo '{}' deve começar com user: e ser própria
 Plugin {}: unknown event {}	Plug-in {}: evento desconhecido {}
 Plugin {}: unknown kind of change or object {}	Plug-in {}: tipo de alteração ou de objeto desconhecido {}
+Plugin {}: {}	Plug-in {}: {}
 Plugs and their pins	Plugues e seus pinos
 Points in between: [[x, y], …]	Pontos intermediários: [[x, y], …]
 Points in mm: [[x, y], …]	Pontos em mm: [[x, y], …]

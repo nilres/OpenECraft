@@ -95,6 +95,14 @@ impl Heard {
     }
 }
 
+/// The error `e` of the event handler of `id`: a plugin, or a stored script by its command.
+pub fn handler_error(id: &str, e: impl std::fmt::Display) -> String {
+    match id.strip_prefix(COMMAND_PREFIX) {
+        Some(script) => tr_fmt!("Script {}: {}", script, e),
+        None => tr_fmt!("Plugin {}: {}", id, e),
+    }
+}
+
 /// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to
 /// ([`crate::ProjectEvent::only`]), on the thread of the caller. A plugin is not told of a change its handlers made
 /// alone, unless it asks for it.
@@ -104,15 +112,16 @@ pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::P
     let seq = event.steps.last().map_or(0, |s| s.seq);
     let depth = 1 + event.steps.iter().filter_map(|s| s.cause.as_ref()).map(|c| c.depth).max().unwrap_or(0);
     for (id, h) in handlers {
+        // Also the script called by hand is not run again after its own change.
         let own = |s: &crate::EventStep| s.cause.as_ref().is_some_and(|c| c.plugin == *id);
         if !h.of.own && !event.steps.is_empty() && event.steps.iter().all(own) {
             continue;
         }
         let Some(part) = event.only(&h.of) else { continue };
         match (h.run)(prj, &part) {
-            Err(e) => heard.errors.push(tr_fmt!("Plugin {}: {}", id, e)),
+            Err(e) => heard.errors.push(handler_error(id, e)),
             Ok(steps) if steps.is_empty() || !made_here => {}
-            Ok(_) if depth > MAX_CHAIN => heard.errors.push(tr_fmt!("Plugin {}: its edits were stopped, {} event handlers answered one another", id, MAX_CHAIN)),
+            Ok(_) if depth > MAX_CHAIN => heard.errors.push(handler_error(id, tr_fmt!("its edits were stopped, {} event handlers answered one another", MAX_CHAIN))),
             Ok(steps) => heard.answers.push(Answer { steps, cause: Cause { plugin: id.clone(), seq, depth } }),
         }
     }
@@ -280,6 +289,10 @@ pub struct Plugins {
     /// The limits a front end sets each command of a stored script (roadmap 2.44): what a script calls is only known while it
     /// runs, so the front end cannot look at it before. May change the arguments or refuse the command.
     pub step_guard: Option<StepGuard>,
+    /// The stored scripts that may run by themselves ([`Plugins::allow_triggers`]).
+    triggers: Vec<String>,
+    /// Those the user was told of that they may not, once each as they are defined.
+    held_back: std::sync::Arc<std::sync::Mutex<Vec<Script>>>,
 }
 
 impl Plugins {
@@ -536,15 +549,49 @@ impl Plugins {
         }
     }
 
-    /// The event handlers of the enabled plugins, with the id of their plugin.
-    pub fn event_handlers(&self) -> Vec<(String, EventHandler)> {
-        self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.events.iter().map(|h| (l.info.id.clone(), h.clone()))).collect()
+    /// The event handlers of the enabled plugins, with the id of their plugin, then the stored scripts of `prj` that run
+    /// after changes, with their command.
+    pub fn event_handlers(&self, prj: &Project) -> Vec<(String, EventHandler)> {
+        let plugins = self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.events.iter().map(|h| (l.info.id.clone(), h.clone())));
+        plugins.chain(self.script_commands(prj).filter_map(|c| Some((c.name.clone(), self.trigger(c.script?)?)))).collect()
+    }
+
+    /// Lets these stored scripts (`*`: all) run by themselves after the changes their `on` names. A script comes with
+    /// the project, maybe from someone else, so that none does unless the user of this computer allows it.
+    pub fn allow_triggers(&mut self, names: &[&str]) {
+        self.triggers = names.iter().map(|n| n.to_string()).collect();
+    }
+
+    fn trigger_allowed(&self, script: &Script) -> bool {
+        self.triggers.iter().any(|t| t == "*" || *t == script.name)
+    }
+
+    /// The event handler of a script with a trigger: it answers its own command. One that is not allowed says so once.
+    fn trigger(&self, script: std::sync::Arc<Script>) -> Option<EventHandler> {
+        let on = script.on.as_ref()?;
+        let of = crate::Subscription { areas: on.areas.clone(), kinds: on.kinds.clone(), objects: on.objects.clone(), own: false };
+        let (allowed, held_back) = (self.trigger_allowed(&script), self.held_back.clone());
+        let run = move |_: &Project, event: &crate::ProjectEvent| {
+            if !event.steps.iter().any(|s| s.made_here) {
+                return Ok(Vec::new());
+            }
+            if !allowed {
+                let mut told = held_back.lock().unwrap_or_else(|e| e.into_inner());
+                if told.contains(&script) {
+                    return Ok(Vec::new());
+                }
+                told.push((*script).clone());
+                return Err(openecraft_i18n::tr("it is to run by itself after this change, which is not allowed here (OPENECRAFT_SCRIPT_TRIGGERS of the command line)").to_string());
+            }
+            Ok(vec![serde_json::json!({ "command": script.command(), "args": crate::scripts::event_args(&script, event) })])
+        };
+        Some(EventHandler { name: "trigger".into(), of, run: std::sync::Arc::new(run) })
     }
 
     /// The event of what changed since `told`; none when no enabled plugin listens, and when nothing changed in the
     /// end: an edit that was refused or taken back raises the revision, but the history is at the state before.
     pub fn change_event(&self, history: &History, told: Told) -> Option<crate::ProjectEvent> {
-        if history.rev == told.rev || history.state() == told.state || !self.enabled().any(|r| !r.events.is_empty()) {
+        if history.rev == told.rev || history.state() == told.state || !(self.enabled().any(|r| !r.events.is_empty()) || history.committed().scripts.iter().any(|s| s.on.is_some())) {
             return None;
         }
         let changes = history.changes_since(told.rev);
@@ -554,7 +601,7 @@ impl Plugins {
     /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
     /// for them. Their errors never take the change back; the caller runs the edits they ask for ([`Plugins::answered`]).
     pub fn project_changed(&self, prj: &Project, history: &History, told: Told) -> Heard {
-        self.change_event(history, told).map_or_else(Heard::default, |event| tell(&self.event_handlers(), prj, &event))
+        self.change_event(history, told).map_or_else(Heard::default, |event| tell(&self.event_handlers(prj), prj, &event))
     }
 
     /// The commands of `answer` for the project as it is now, to be run with the origin `Plugin` and `History::cause` set.
@@ -565,10 +612,16 @@ impl Plugins {
         // An undo takes back a step made since (a batch that failed) or, without one, the edit answered.
         let since = history.log().entries().iter().filter(|e| e.seq > seq);
         let kept = since.map(|e| e.kind == openecraft_core::engine::Kind::Undo).try_fold(0usize, |made, undo| if undo { made.checked_sub(1) } else { Some(made + 1) });
-        if last_seq(history) < seq || kept.is_none() || !self.loaded.iter().any(|l| l.enabled && l.info.id == answer.cause.plugin) {
+        let id = &answer.cause.plugin;
+        // The script as it is now: one defined anew meanwhile runs only when it is allowed as well.
+        let on = || match id.starts_with(COMMAND_PREFIX) {
+            true => self.command_of(prj, id).and_then(|c| c.script).is_some_and(|s| s.on.is_some() && self.trigger_allowed(&s)),
+            false => self.loaded.iter().any(|l| l.enabled && l.info.id == *id),
+        };
+        if last_seq(history) < seq || kept.is_none() || !on() {
             return Ok(None);
         }
-        let named = |e: String| error_kind::coded(error_kind::kind_of(&e), tr_fmt!("Plugin {}: {}", answer.cause.plugin, e));
+        let named = |e: String| error_kind::coded(error_kind::kind_of(&e), handler_error(id, e));
         let mut batch = self.batch_of(Some(prj), &answer.steps).map_err(named)?;
         for (command, args) in &mut batch {
             if crate::scripts::refused(self, &command.name, args) {
@@ -851,6 +904,11 @@ impl Plugins {
                 return Err(tr_fmt!("The script {} was changed meanwhile: call it again", script.name));
             }
             history.nest(true);
+            // The log names the commands of its steps: this tells that they are the script's.
+            let called = history.cause.is_none();
+            if called {
+                history.cause = Some(Cause { plugin: command.name.clone(), ..Default::default() });
+            }
             let mut batch = DynamicBatch::begin(history, prj, origin, sync_ids, false);
             let ran = match crate::scripts::run(self, &script, &mut batch, &args) {
                 Ok(value) => Ok((value, batch.commit(&command.name))),
@@ -860,6 +918,9 @@ impl Plugins {
                 }
             };
             history.nest(false);
+            if called {
+                history.cause = None;
+            }
             return ran;
         }
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.

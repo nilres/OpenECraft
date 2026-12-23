@@ -602,7 +602,7 @@ pub struct EventStep {
     pub origin: crate::engine::Origin,
     /// The command that made it; empty for a direct edit.
     pub command: String,
-    /// Set for a step an event handler made.
+    /// Set for a step an event handler or a stored script made.
     pub cause: Option<crate::engine::Cause>,
     /// Done here: not undone or redone, and not taken over from another program or user of the project.
     pub made_here: bool,

@@ -243,3 +243,129 @@ fn a_filter_and_an_object_as_a_value_are_refused() {
     call(&p, &mut prj, &mut h, "script_pick", json!({ "name": "12" })).unwrap();
     assert_eq!(prj.pages[1].description, prj.pages.len().to_string());
 }
+
+/// What a front end does after a change: tells the handlers and runs what they answer, until none does.
+fn follow(p: &Plugins, prj: &mut Project, h: &mut History, mut told: crate::Told) -> Vec<String> {
+    let mut errors = Vec::new();
+    loop {
+        let heard = p.project_changed(prj, h, told);
+        told = crate::Told::at(h);
+        errors.extend(heard.errors);
+        if heard.answers.is_empty() {
+            return errors;
+        }
+        for answer in heard.answers {
+            let Some(batch) = p.answered(&answer, h, prj).unwrap() else { continue };
+            h.cause = Some(answer.cause.clone());
+            for (command, args) in &batch {
+                errors.extend(p.run_txn(command, h, prj, Origin::Plugin, true, args).err());
+            }
+            h.cause = None;
+        }
+    }
+}
+
+/// Marks every symbol placed with a text beside it, once per symbol.
+fn marking() -> Value {
+    json!({
+        "name": "mark", "on": { "kinds": ["created"], "objects": ["symbol"] },
+        "params": [{ "name": "created", "kind": "ids", "required": true, "help": "" }],
+        "steps": [{ "command": "set_page", "for_each": "created", "args": { "page": "11", "description": { "=": "\"Symbol \" & item" } } }]
+    })
+}
+
+fn place(p: &Plugins, prj: &mut Project, h: &mut History) -> u64 {
+    let args = json!({ "page": "11", "symbol": "coil", "x": 40, "y": 40 });
+    p.run_txn(p.command("place_symbol").unwrap(), h, prj, Origin::Cli, true, args.as_object().unwrap()).unwrap().0["id"].as_u64().unwrap()
+}
+
+#[test]
+fn a_script_runs_after_the_changes_it_names_with_their_ids() {
+    let (mut p, mut prj, mut h) = setup(marking());
+    p.allow_triggers(&["mark"]);
+    let told = crate::Told::at(&h);
+    let id = place(&p, &mut prj, &mut h);
+    assert_eq!(follow(&p, &mut prj, &mut h, told), Vec::<String>::new());
+    assert_eq!(prj.pages[1].description, format!("Symbol {id}"));
+    let last = h.log().entries().last().unwrap().txn.clone();
+    assert_eq!((last.origin, last.command.as_str(), last.cause.unwrap().plugin.as_str()), (Origin::Plugin, "set_page", "script_mark"));
+    // Its step undoes alone, and the undo runs nothing.
+    let told = crate::Told::at(&h);
+    h.undo(&mut prj);
+    let steps = h.log().entries().len();
+    assert!(follow(&p, &mut prj, &mut h, told).is_empty() && !prj.pages[1].description.starts_with("Symbol"));
+    assert_eq!(h.log().entries().len(), steps);
+    // Another change is none of its own.
+    let told = crate::Told::at(&h);
+    let args = json!({ "page": "12", "description": "By hand" });
+    p.run_txn(p.command("set_page").unwrap(), &mut h, &mut prj, Origin::Cli, true, args.as_object().unwrap()).unwrap();
+    assert!(follow(&p, &mut prj, &mut h, told).is_empty() && !prj.pages[1].description.starts_with("Symbol"));
+}
+
+/// A script comes with the project: opening one from someone else and editing it must not run what it holds.
+#[test]
+fn a_script_runs_by_itself_only_where_the_user_allows_it() {
+    let (mut p, mut prj, mut h) = setup(marking());
+    let told = crate::Told::at(&h);
+    place(&p, &mut prj, &mut h);
+    let errors = follow(&p, &mut prj, &mut h, told);
+    assert!(errors.len() == 1 && errors[0].contains("mark") && errors[0].contains("OPENECRAFT_SCRIPT_TRIGGERS"), "{errors:?}");
+    assert!(!prj.pages[1].description.starts_with("Symbol"));
+    let told = crate::Told::at(&h);
+    place(&p, &mut prj, &mut h);
+    assert!(follow(&p, &mut prj, &mut h, told).is_empty(), "told once");
+    p.allow_triggers(&["another"]);
+    let told = crate::Told::at(&h);
+    place(&p, &mut prj, &mut h);
+    follow(&p, &mut prj, &mut h, told);
+    assert!(!prj.pages[1].description.starts_with("Symbol"));
+    // Called by its name it runs without that, and not once more after its own change.
+    p.allow_triggers(&["*"]);
+    let mut all = script(marking());
+    all.on = Some(Default::default());
+    prj.scripts[0] = all;
+    let mut h = History::new(&prj);
+    let told = crate::Told::at(&h);
+    call(&p, &mut prj, &mut h, "script_mark", json!({ "created": [7] })).unwrap();
+    assert!(follow(&p, &mut prj, &mut h, told).is_empty());
+    assert_eq!((prj.pages[1].description.as_str(), h.undo_steps()), ("Symbol 7", 1));
+}
+
+#[test]
+fn scripts_that_set_each_other_off_are_stopped() {
+    // Each run writes something new.
+    let other = |name: &str| json!({ "name": name, "on": {}, "steps": [{ "command": "place_symbol", "args": { "page": "11", "symbol": "coil", "x": 40, "y": 40 } }] });
+    let (mut p, mut prj, _) = setup(other("one"));
+    prj.scripts.push(script(other("two")));
+    let mut h = History::new(&prj);
+    p.allow_triggers(&["*"]);
+    let told = crate::Told::at(&h);
+    place(&p, &mut prj, &mut h);
+    let errors = follow(&p, &mut prj, &mut h, told);
+    assert!(!errors.is_empty() && errors.iter().all(|e| e.contains("stopped") && e.starts_with("Script ")), "{errors:?}");
+    let deepest = h.log().entries().iter().filter_map(|e| e.txn.cause.as_ref()).map(|c| c.depth).max();
+    assert_eq!(deepest, Some(crate::MAX_CHAIN));
+}
+
+#[test]
+fn a_trigger_is_checked_when_the_script_is_stored() {
+    let (p, mut prj, mut h) = setup(describe());
+    let mut define = |change: &dyn Fn(&mut Value)| {
+        let mut def = marking();
+        change(&mut def);
+        call(&p, &mut prj, &mut h, "define_script", json!({ "definition": def }))
+    };
+    assert!(define(&|d| d["on"]["objects"] = json!(["symbols"])).unwrap_err().contains("symbols"));
+    assert!(define(&|d| d["on"]["kinds"] = json!(["renamed"])).unwrap_err().contains("renamed"));
+    let asks = |d: &mut Value| d["params"].as_array_mut().unwrap().push(json!({ "name": "prefix", "kind": "str", "required": true, "help": "" }));
+    assert!(define(&asks).unwrap_err().contains("prefix"), "nobody is there to give it");
+    define(&|d| {
+        asks(d);
+        d["params"][1]["default"] = json!("S");
+    })
+    .unwrap();
+    // It is kept in the files as it was given; a script without a trigger has none there.
+    let stored = serde_json::to_value(prj.scripts.iter().find(|s| s.name == "mark").unwrap()).unwrap();
+    assert_eq!(stored["on"], marking()["on"]);
+    assert!(serde_json::to_value(script(describe())).unwrap().get("on").is_none());
+}

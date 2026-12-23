@@ -1741,6 +1741,7 @@ Plugin {}: the ribbon button {} starts the command {}, which the plugin does not
 Plugin {}: the symbol key '{}' must start with user: and be its own	Laajennus {}: symboliavaimen '{}' on alettava user: ja oltava oma
 Plugin {}: unknown event {}	Laajennus {}: tuntematon tapahtuma {}
 Plugin {}: unknown kind of change or object {}	Laajennus {}: tuntematon muutoksen tai objektin laji {}
+Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat
 Points in between: [[x, y], …]	Välipisteet: [[x, y], …]
 Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more	Pisteet millimetreinä, [[x, y], …], ruudukkoon tartutettuna: viiva, suorakulmio ja ellipsi kaksi pääte- tai kulmapistettä; ympyrä, kaari ja sektori keskipiste ja kehäpiste (kaaren alkupiste); murtoviiva vähintään kaksi, monikulmio vähintään kolme

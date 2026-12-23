@@ -76,6 +76,10 @@ front end runs them after the handlers, on the project as it is then: not rebase
 undone. Only an event with a step made here is answered, so that in a shared project the plugin of the user who edits
 answers and not that of everyone. The cause is in the log of the session; the history of a project folder does not keep it.
 
+PR 6 is split. 6a has a script's `on`, its arguments from the event and its runs through PR 4. A script comes with the
+project, so it runs by itself only where the user allows it (open question 2): on the command line and in MCP by
+`OPENECRAFT_SCRIPT_TRIGGERS`. 6b lets the editor ask, and keeps the answer on the computer for the script as it is.
+
 ## Order
 
 1, then 2 and 5 in parallel, then 3 and 4, then 6. PR 1 is small and changes no stored data. PR 5 adds a library kind and a storage layout number; it needs no events. PR 6 needs 4 and 5.

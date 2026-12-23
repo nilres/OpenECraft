@@ -78,6 +78,10 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     } else {
         settle(&mut session, &inv.options)?;
     }
+    // A stored script comes with the project: only the ones named here run by themselves after a change.
+    if let Ok(names) = std::env::var("OPENECRAFT_SCRIPT_TRIGGERS") {
+        session.plugins.allow_triggers(&names.split(',').map(str::trim).filter(|n| !n.is_empty()).collect::<Vec<_>>());
+    }
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),

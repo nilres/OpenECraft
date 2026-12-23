@@ -37,7 +37,7 @@ pub struct History {
     /// Recorded with the next steps in the log; the front end sets them.
     pub client: ClientId,
     pub origin: Origin,
-    /// Set while the commands an event handler answered run.
+    /// Set while the commands an event handler answered, or those of a stored script, run.
     pub cause: Option<crate::engine::Cause>,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,

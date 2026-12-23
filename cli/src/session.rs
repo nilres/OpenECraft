@@ -1571,7 +1571,7 @@ impl Session {
         if let Some(h) = &mut self.history {
             h.cause = None;
         }
-        ran.map_err(|e| tr_fmt!("Plugin {}: {}", answer.cause.plugin, e))
+        ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
     }
 
     /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`):

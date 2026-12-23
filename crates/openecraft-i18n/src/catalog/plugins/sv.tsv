@@ -1072,6 +1072,7 @@ Plugin {}: the ribbon button {} starts the command {}, which the plugin does not
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: symbolnyckeln '{}' måste börja med user: och vara egen
 Plugin {}: unknown event {}	Plugin {}: okänd händelse {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: okänd typ av ändring eller objekt {}
+Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Kontaktdon och deras stift
 Points in between: [[x, y], …]	Mellanliggande punkter: [[x, y], …]
 Points in mm: [[x, y], …]	Punkter i mm: [[x, y], …]
