@@ -121,6 +121,11 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   (Registerkarte *Anschlusspunkte*: Tabelle, in die Frontansicht klicken, um einen zu
   platzieren); der Schaltschrankaufbau
   verdrahtet zu ihnen; CSV-Spalte `Connection points`: `A1:22.5/0/55/up|A2:…`.
+  Ein schräger Anschluss ist in der Frontansicht aus seiner Richtung *Gedreht* und nach
+  vorn *Gekippt*, in Grad; so geht der Draht in der 3D-Ansicht ab, auch an der Tür.
+  *Öffnung* ist, wie tief der Leiter hineingeht: Danach richtet sich die Länge der
+  Aderendhülsen. In der CSV-Spalte stehen sie hinter den Grenzen der Drähte:
+  `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
 
 ## Grafik und 3D-Modelle
 

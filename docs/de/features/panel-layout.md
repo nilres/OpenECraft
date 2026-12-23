@@ -120,7 +120,13 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   14 AWG und 2,08 mm² die für 2,5 mm², 18 AWG die für 0,75 mm². Die Prüfung
   *Aderendhülsengrößen* nennt die Drahtenden, auf die keine Aderendhülse passt (über
   50 mm², Zwillingsaderendhülsen über 16 mm²); bewusst blank abgeschlossen
-  (*Blanker Leiter*), wird ein solches Ende nicht mehr gemeldet; sie fehlen in der Stückliste. Eine
+  (*Blanker Leiter*), wird ein solches Ende nicht mehr gemeldet; sie fehlen in der Stückliste.
+  Ihre Länge ist die längste genormte, die in den Schacht des Anschlusspunkts passt, so
+  tief, wie der Artikel ihn angibt (8 mm, wenn er nichts angibt); eine längere schaut in
+  der 3D-Ansicht heraus. *Länge der Aderendhülse*, im Kontextmenü einer Aderendhülse in
+  der 3D-Ansicht und bei den Leitungsenden der Eigenschaften, wählt eine andere Länge,
+  *Aderendhülse kürzen* schneidet sie auf die Tiefe des Schachts ab
+  (`set_ferrule_length`). Eine
   Aderendhülse oder ein gecrimpter Kabelschuh biegt sich nicht: Der Draht oder die Ader
   läuft gerade aus dem Anschlusspunkt heraus, so weit die Hülse reicht (mit Kragen oder
   Isolierhülse), und biegt erst dahinter. Die 3D-Verlegung plant diesen geraden Weg

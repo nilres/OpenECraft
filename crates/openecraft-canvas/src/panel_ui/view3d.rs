@@ -467,7 +467,7 @@ impl PanelUi {
         // A right click selects what is under the pointer for the context menu: a control
         // point of the selected wire, cable or tube, or a wire, cable or tube to add one to.
         if let Some(ptr) = resp.interact_pointer_pos().filter(|_| menu_pick && placing.is_none()) {
-            self.route_menu = None;
+            (self.route_menu, self.ferrule_clicked) = (None, None);
             let shown: Vec<(Pos2, super::routing_ui::Handle)> = self.handles_3d.iter().map(|(s, h, ..)| (*s, h.clone())).collect();
             let near = super::routing_ui::handle_near(&shown, ptr);
             match (near, self.control_key(an)) {
@@ -491,6 +491,7 @@ impl PanelUi {
                     if !(self.control_key(an).is_some() && drawn_here(self)) {
                         self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);
                     }
+                    self.ferrule_clicked = self.ferrule_near(an, &scene.ferrules, |v| project_view(v).map(|s| p(s.0.x, s.0.y)), p(ptr.x, ptr.y));
                     if let Some(key) = self.control_key(an).filter(|_| drawn_here(self)) {
                         // Onto the route where it runs nearest to the pointer on the screen.
                         let flat = |leg: Option<usize>, v: V3| project_view(to_view(leg, v)).map(|s| p(s.0.x, s.0.y));
@@ -596,6 +597,7 @@ impl PanelUi {
 
     /// The context menu of the 3D view: what was right-clicked.
     fn menu_3d(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
+        self.ferrule_menu(ui, prj, an);
         self.control_menu(ui, prj, an);
         // A room has no door to swing.
         if !self.in_room && !self.whole_site() {

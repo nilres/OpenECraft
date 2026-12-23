@@ -148,6 +148,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_termination,
     },
     CtxSpec {
+        name: "set_ferrule_length",
+        help: tr_const!("Chooses the length of the ferrule at a wire end, or shortens it; by default the longest one is taken that fits the opening of the connection point (8 mm deep where the part does not tell it)"),
+        params: &[
+            param("at", Kind::Str, tr_const!("Connection point, e.g. -K1:13")),
+            param("to", Kind::Str, tr_const!("Other end of the wire, e.g. -X1:3")),
+            optional("length", Kind::Num, tr_const!("Length of the metal sleeve as sold in mm (0 or left out: the one that fits)")),
+            optional("shorten_to", Kind::Num, tr_const!("Shortened to this length in mm (0 or left out: not shortened)")),
+        ],
+        run: set_ferrule_length,
+    },
+    CtxSpec {
         name: "exchange_connection_ends",
         help: tr_const!("Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point"),
         params: &[
@@ -517,6 +528,8 @@ fn end_json(at: &str, e: Option<EndTreatment>, twin: Option<&Twin>) -> Value {
         "at": at,
         "termination": e.map(|e| e.kind.key()),
         "strip_mm": e.map(|e| e.strip),
+        "ferrule_mm": e.and_then(|e| e.ferrule).map(|f| f.whole),
+        "shortened_to_mm": e.and_then(|e| e.ferrule).filter(|f| f.cut()).map(|f| f.length),
         "part": e.filter(|e| !e.shared).map(|e| e.part()).filter(|p| !p.is_empty()),
         "description": e.map(|e| e.describe()),
         "missing": e.is_some_and(|e| e.missing()),
@@ -583,8 +596,26 @@ fn set_termination(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_ferrule_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (at, to) = (a.req("at").trim().to_string(), a.req("to").trim().to_string());
+        let ends = Analysis::build(prj).ends;
+        let Some(cs) = ends.wires_at(&at).iter().find(|(other, _)| *other == to).map(|(_, cs)| cs.clone()) else {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire from {} to {}", at, to)));
+        };
+        let [length, cut] = ["length", "shorten_to"].map(|k| a.num(k).unwrap_or(0.0) as f32);
+        production::set_sleeve(prj, &ends, &at, &to, &cs, length, cut)?;
+        let e = ends.end(prj, &at, &to, &cs);
+        let depth = ends.depth(&at);
+        let mut v = end_json(&at, e, ends.twin(prj, &at, &to).as_ref());
+        v["opening_mm"] = json!((depth > 0.0).then_some(depth));
+        v["looks_out_mm"] = json!(e.map(|e| e.looks_out(depth)));
+        Ok(v)
+    })
+}
+
 fn terminations(prj: &Project, _: &Args) -> Result<Value, String> {
-    let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key() })).collect();
+    let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key(), "ferrule_mm": (t.sleeve > 0.0).then_some(t.sleeve), "shortened_to_mm": (t.cut > 0.0).then_some(t.cut) })).collect();
     let kinds: Vec<Value> = Termination::ALL.iter().map(|k| json!({ "key": k.key(), "name": k.title() })).collect();
     let codes: Vec<Value> = FerruleCode::ALL.iter().map(|c| json!({ "key": c.key(), "name": c.title() })).collect();
     Ok(json!({ "ferrules": prj.layout.ferrules, "twin_ferrules": prj.layout.twin_ferrules, "color_code": prj.layout.ferrule_code.key(), "chosen": chosen, "kinds": kinds, "color_codes": codes }))

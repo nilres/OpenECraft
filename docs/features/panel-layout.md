@@ -102,7 +102,12 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   of 2.5 mm², 18 AWG the one of 0.75 mm². The check *Ferrule sizes* names the wire ends
   no ferrule fits (above 50 mm², twin ferrules above 16 mm²); terminated bare
   on purpose (*Bare conductor*), such an end is no longer reported; they are not in the bill
-  of materials. A ferrule or crimped terminal does not bend: the wire or core runs
+  of materials. Its length is the longest standard one that goes into the opening of the
+  connection point, as deep as the part tells it (8 mm where it does not); a longer one
+  looks out of it in the 3D view. *Ferrule length*, in the context menu of a ferrule in
+  the 3D view and at the wire ends of the properties, chooses another length, *Shorten
+  ferrule* cuts it to the depth of the opening (`set_ferrule_length`).
+  A ferrule or crimped terminal does not bend: the wire or core runs
   straight out of its connection point as far as it reaches (with its collar or
   insulated sleeve) and bends only behind it. The 3D routing plans that straight way
   out where the space in front of the connection point is free; where it is not (a

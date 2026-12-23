@@ -116,7 +116,12 @@ los muestran.
   la de 2,5 mm², 18 AWG la de 0,75 mm². La comprobación *Tamaños de punteras* nombra
   los extremos de hilo a los que no les sirve ninguna puntera (por encima de 50 mm², las
   punteras dobles por encima de 16 mm²); terminado desnudo a propósito (*Conductor
-  desnudo*), un extremo así ya no se notifica; faltan en la lista de materiales. Una puntera
+  desnudo*), un extremo así ya no se notifica; faltan en la lista de materiales.
+  Su longitud es la normalizada más larga que cabe en el alojamiento del punto de
+  conexión, tan profundo como lo indica el artículo (8 mm si no lo indica); una más larga
+  sobresale en la vista 3D. *Longitud de la puntera*, en el menú contextual de una puntera
+  de la vista 3D y en los extremos de hilo de las propiedades, elige otra longitud,
+  *Acortar la puntera* la corta a la profundidad del alojamiento (`set_ferrule_length`). Una puntera
   o un terminal engastado no se dobla: el hilo o
   el conductor sale recto de su punto de conexión hasta donde llega (con su collar o su
   manguito aislado) y solo se curva detrás. El tendido 3D planifica esa salida recta

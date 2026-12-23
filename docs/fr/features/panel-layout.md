@@ -117,7 +117,13 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   celui de 2,5 mm², 18 AWG celui de 0,75 mm². Le contrôle *Tailles d'embouts* nomme
   les extrémités de fil auxquelles aucun embout ne convient (au-delà de 50 mm², des
   embouts doubles au-delà de 16 mm²) ; terminée volontairement nue (*Conducteur dénudé*),
-  une telle extrémité n'est plus signalée ; elles manquent dans la nomenclature. Un embout
+  une telle extrémité n'est plus signalée ; elles manquent dans la nomenclature.
+  Sa longueur est la plus grande longueur normalisée qui entre dans le logement du point
+  de connexion, aussi profond que l'article l'indique (8 mm s'il ne l'indique pas) ; un
+  embout plus long en dépasse dans la vue 3D. *Longueur de l'embout*, dans le menu
+  contextuel d'un embout de la vue 3D et aux extrémités de fil des propriétés, choisit une
+  autre longueur, *Raccourcir l'embout* le coupe à la profondeur du logement
+  (`set_ferrule_length`). Un embout
   ou une cosse sertie ne se courbe pas : le fil ou le conducteur
   sort tout droit de son point de connexion sur toute sa longueur (avec sa collerette
   ou son manchon isolé) et ne se courbe que derrière. Le routage 3D prévoit cette

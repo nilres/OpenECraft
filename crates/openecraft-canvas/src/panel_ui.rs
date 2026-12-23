@@ -799,6 +799,8 @@ pub struct PanelUi {
     /// The cable or tube right-clicked, for the entries of its control points in the
     /// context menu.
     route_menu: Option<routing_ui::RouteMenu>,
+    /// The wire end whose ferrule was right-clicked in the 3D view, for the context menu.
+    ferrule_clicked: Option<terminations::EndOf>,
     /// The route whose control point was added or moved and the analysis then: the
     /// status tells why it is laid without them once it is routed again.
     control_watch: Option<(String, u64)>,
@@ -1044,6 +1046,7 @@ impl Default for PanelUi {
             control_drag: None,
             hand: Default::default(),
             route_menu: None,
+            ferrule_clicked: None,
             control_watch: None,
             handles_3d: Vec::new(),
             selected_plane: None,
@@ -4901,13 +4904,7 @@ impl PanelUi {
                 let ink = ui.visuals().text_color();
                 for pt in panel::device_points(prj, it) {
                     let c = to_screen(p(pt.pos[0], pt.pos[1]));
-                    let dir = match pt.exit {
-                        openecraft_core::parts::Exit::Up => vec2(0.0, -1.0),
-                        openecraft_core::parts::Exit::Down => vec2(0.0, 1.0),
-                        openecraft_core::parts::Exit::Left => vec2(-1.0, 0.0),
-                        openecraft_core::parts::Exit::Right => vec2(1.0, 0.0),
-                        openecraft_core::parts::Exit::Front => vec2(0.0, 0.0),
-                    };
+                    let dir = vec2(pt.dir[0], pt.dir[1]);
                     painter.line_segment([c, c + dir * 9.0], Stroke::new(1.5, WIRE_COLOR));
                     if pt.exact {
                         painter.circle_filled(c, 3.0, WIRE_COLOR);

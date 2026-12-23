@@ -99,7 +99,7 @@ fn wire_ends_are_cut_off_the_way() {
     let (red, grey) = (Color32::RED, Color32::GRAY);
     let round = |length: f32, diameter: f32, c: Color32| (EndPiece { length, diameter, color: [0; 3], shape: EndShape::Round }, c);
     // A ferrule (sleeve and collar) at the first end, the bare conductor at the last.
-    let ends = [EndLook { pieces: vec![round(8.0, 1.8, grey), round(6.0, 3.8, red)], straight: 14.0 }, EndLook { pieces: vec![round(8.0, 1.6, Color32::BROWN)], straight: 0.0 }];
+    let ends = [EndLook { pieces: vec![round(8.0, 1.8, grey), round(6.0, 3.8, red)], straight: 14.0, ..Default::default() }, EndLook { pieces: vec![round(8.0, 1.6, Color32::BROWN)], straight: 0.0, ..Default::default() }];
     let up = [0.0, 0.0, 1.0];
     let pieces = with_ends(&way, 3.0, Color32::BLUE, None, &ends, up);
     let looks: Vec<(f32, f32, Color32)> = pieces.iter().map(|p| (vec3::path_length(&p.path), p.diameter, p.color)).collect();

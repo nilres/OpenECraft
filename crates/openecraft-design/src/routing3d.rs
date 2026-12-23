@@ -581,7 +581,7 @@ pub fn device_end(prj: &Project, pos: &[V3], tag: &str, pins: &[PinRef]) -> End 
                 // The upper levels of a multi-level block share the point of the block
                 // (see `panel::point_of`).
                 if let Some(p)=panel::point_of(prj,&placed,symbol,pin.pin) {
-                    if !at.iter().any(|a|a.0==p.pos) {at.push((p.pos,panel::exit_vector(p.exit)));designations.push(crate::netlist::pin_designation(prj,*pin));}
+                    if !at.iter().any(|a|a.0==p.pos) {at.push((p.pos,p.dir));designations.push(crate::netlist::pin_designation(prj,*pin));}
                 }
             }
             let q = match at.len() {
@@ -596,6 +596,8 @@ pub fn device_end(prj: &Project, pos: &[V3], tag: &str, pins: &[PinRef]) -> End 
             // along the strip like the other cores.
             let along = at.iter().filter(|p| p.1[2].abs() < 0.5).fold([0.0; 3], |s, p| add(s, p.1));
             let out = if at.len() > 1 && dist(along, [0.0; 3]) >= 0.5 { along } else { at.iter().fold([0.0; 3], |s, p| add(s, p.1)) };
+            // (A cable comes along an axis to cores that leave at an angle.)
+            let out = if at.len() > 1 && dist(out, [0.0; 3]) >= 0.5 { panel::nearest_exit(out).vector() } else { out };
             let leave = if at.is_empty() || dist(out, [0.0; 3]) < 0.5 { direction([0.0, 0.0, 1.0]) } else { direction(out) };
             // The terminals of a strip across the bars the points lie on: the route may
             // pass through those, not through the strip's other terminals.
@@ -672,6 +674,18 @@ fn at_nozzle(prj: &Project, pos: &[V3], end: &mut End, pin: PinRef, out: f32, tu
     end.nozzle = Some(tip);
     end.point = Some(add(tip, scale(dir, out)));
     end.leave = Some(norm(dir));
+}
+
+/// A wire at the end `end` whose connection point it leaves at an angle comes straight out of
+/// it for `out` mm, as a tube out of its nozzle; true for such an end.
+fn at_slant(end: &mut End, out: f32) -> bool {
+    let (Some(tip), Some(dir)) = (end.point, end.leave) else { return false };
+    if end.nozzle.is_some() || end.item.is_none() || !end.cores.is_empty() || grid::Space::axis_of(dir).is_some() {
+        return false;
+    }
+    end.nozzle = Some(tip);
+    end.point = Some(add(tip, scale(dir, out)));
+    true
 }
 
 /// The schematic connection points of `cores` at the device `tag`.
@@ -1115,7 +1129,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         // connection point (there is no plate, or no duct on it, to come down to).
         let direct = free && from_door.is_none() && (between_points(&prj.layout, w) || has_controls(&prj.layout, w));
         let device = |p: &PinRef| device_end(prj, &pos, &prj.pages[p.page].symbols[p.sym].tag, std::slice::from_ref(p));
-        let ends = match (from_door, direct, conn) {
+        let mut ends = match (from_door, direct, conn) {
             (Some(c), ..) => {
                 let (door, on_plate) = match w.door.0 {
                     Some(_) => (w.items.0, end(&w.from, w.enclosure, w.items.0, w.route.points.first())),
@@ -1131,13 +1145,20 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         let fixed = (!free).then(|| wire_points(&prj.layout, &pos, w));
         // Straight out of its connection points as far as its ferrules or terminals go.
         let diameter = crate::harness::outer_diameter(&w.cross_section);
-        let straight = match (direct, conn) {
+        let mut straight = match (direct, conn) {
             (true, Some(c)) => [(c.a, c.b), (c.b, c.a)].map(|(at, other)| {
                 let (at, other) = (crate::netlist::pin_designation(prj, at), crate::netlist::pin_designation(prj, other));
                 wire_ends.end(prj, &at, &other, &w.cross_section).map_or(0.0, |e| e.straight(&w.cross_section, diameter))
             }),
             _ => [0.0; 2],
         };
+        if direct {
+            for (end, straight) in ends.iter_mut().zip(&mut straight) {
+                if at_slant(end, *straight + prj.layout.routing.bend_radius(RouteKind::Wire, diameter)) {
+                    *straight = 0.0;
+                }
+            }
+        }
         jobs.push(Job {
             kind: RouteKind::Wire,
             key: wire_key(w),

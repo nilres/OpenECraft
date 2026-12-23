@@ -2492,7 +2492,6 @@ Opened the project again on the project server: a new session	Projekti avattiin 
 Opened {}	Avattu {}
 Opened {} from Vault (version {})	{} avattiin Vaultista (versio {})
 Opened {} from the project server	{} avattu projektipalvelimelta
-Opening	Aukko
 Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control.	Projektien avaaminen ja tallentaminen alkaa projektikansiosta; projekti-, sivu- ja rakennemallit sekä nimiöt mallikansiosta; osat, makrot, symbolit, sääntökokoelmat ja ominaisuuskirjastot kirjastokansiosta. Luokkapuu nimeää pääryhmät, valmistajat, toimittajat, tuoteryhmät tai alaryhmät: osaselain näyttää ne ensin tässä järjestyksessä. Varmuuskopio säilyttää projektitiedoston nimellä <tiedosto>.bak ennen ylikirjoittamista; projektikansiot ja jaetut projektit hallitaan versionhallinnalla.
 Opening angle of the door in the 3D view	Oven avautumiskulma 3D-näkymässä
 Opening in the mounting plate / door: click two corners (round: in the properties)	Aukko asennuslevyyn / oveen: napsauta kahta kulmaa (pyöreä: ominaisuuksissa)

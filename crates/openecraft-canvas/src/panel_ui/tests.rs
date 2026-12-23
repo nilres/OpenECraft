@@ -2361,7 +2361,7 @@ fn a_route_laid_by_hand_is_drawn_on_the_floor_of_the_duct_where_its_points_lie()
 }
 
 #[test]
-fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_is_long() {
+fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_and_the_opening_allow() {
     use openecraft_core::production::{self, Termination};
     let mut prj = openecraft_core::sample::demo_project();
     let an = Analysis::build(&prj);
@@ -2369,7 +2369,8 @@ fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_is_long() {
     let (from, to, device) = (w.from.clone(), w.to.clone(), w.from.rsplit_once(':').unwrap().0.to_string());
     let into = |prj: &Project, cs: &str| scene3d::wire_end(prj, &Analysis::build(prj).ends, &from, &to, cs).inserted();
     production::set_termination(&mut prj, &device, "", Some(Termination::Ferrule));
-    assert_eq!(["1.5", "4", "6", "25"].map(|cs| into(&prj, cs)), [8.0, 10.0, 12.0, 16.0]);
+    // 8 mm deep where the part does not tell it: the longer ones look out.
+    assert_eq!(["0.5", "1.5", "4", "25"].map(|cs| into(&prj, cs)), [8.0; 4]);
     production::set_termination(&mut prj, &device, "", Some(Termination::Ring));
     assert_eq!(into(&prj, "1.5"), 0.0);
 }
@@ -3790,4 +3791,45 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
     assert!(!green.is_empty() && green.iter().all(|c| c.g() > c.r() && c.g() > c.b()), "{green:?}");
     // Not in another enclosure than the one shown.
     assert!(ui.tints_3d(&scene, 1, &scene3d::Highlight::default()).iter().all(Option::is_none));
+}
+
+#[test]
+fn the_ferrule_of_a_slanted_terminal_in_the_door_is_drawn_along_it_and_found_by_a_click() {
+    use openecraft_core::parts::Exit;
+    let mut prj = openecraft_core::sample::demo_project();
+    let number = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-S3").unwrap().part.clone();
+    let mut part = panel::part_by_number(&prj, &number).unwrap().into_owned();
+    part.connection_points = openecraft_core::parts::default_connection_points(&part);
+    part.connection_points.iter_mut().for_each(|c| (c.exit, c.turn, c.depth) = (Exit::Up, -30.0, 10.0));
+    prj.parts.retain(|p| p.number != number);
+    prj.parts.push(part);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, door_open: false, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let ctx = egui::Context::default();
+    let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    while s.waiting.is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    }
+    let ends: Vec<_> = s.ferrules.iter().filter(|(e, ..)| e.at.starts_with("-S3:")).collect();
+    assert!(!ends.is_empty());
+    for (end, [tip, back], target) in &ends {
+        let d = vec3::norm(vec3::sub(*back, *tip));
+        assert!(vec3::dist(d, [-0.5, 0.866, 0.0]) < 0.02, "{}: {d:?}", end.at);
+        let w = match target {
+            routing_ui::RouteRef::Wire(wi) => &an.wiring[*wi],
+            _ => continue,
+        };
+        let at = if w.from == end.at { w.door.0 } else { w.door.1 }.unwrap();
+        let e = &prj.layout.enclosures[0];
+        assert!((vec3::dist(*tip, [at[0], e.height - at[1], at[2]]) - scene3d::wire_end(&prj, &an.ends, &end.at, &end.to, &end.cross_section).inserted()).abs() < 0.1, "{}", end.at);
+        // Seen from the front, clicked in its middle: only with its wire selected.
+        let on_screen = |v: [f32; 3]| Some(p(v[0], -v[1]));
+        let middle = p((tip[0] + back[0]) / 2.0, -(tip[1] + back[1]) / 2.0);
+        ui.deselect();
+        assert_eq!(ui.ferrule_near(&an, &s.ferrules, on_screen, middle), None);
+        ui.select_wire(w.key());
+        assert_eq!(ui.ferrule_near(&an, &s.ferrules, on_screen, middle).as_ref(), Some(end));
+    }
 }

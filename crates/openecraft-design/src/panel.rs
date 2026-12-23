@@ -63,7 +63,7 @@ pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, line
 pub use macros::{all_macros, builtin_macros, changed_with_placements, group_members, insert_macro, macro_from_items, placements, remove_macro, save_macro, update_placements, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
+pub use points::{device_points, nearest_exit, nozzles, opening_depths, point_of, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -2000,10 +2000,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             let c = it.center();
             let at = point.map(|pt| pt.pos).unwrap_or([c.x, c.y, it.z + it.d]);
             let terminal = (it.face != Face::Door).then(|| face_point(e, it.face, at));
-            let axis = point.filter(|_| it.face != Face::Door).map(|pt| {
-                use crate::parts::vec3::{add, norm, sub};
-                norm(sub(face_point(e, it.face, add(pt.pos, exit_vector(pt.exit))), face_point(e, it.face, pt.pos)))
-            });
+            let axis = point.map(|pt| point_axis(e, it.face, pt));
             (w, extra, kind, door, door_route, (terminal, axis))
         };
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin);
@@ -2012,7 +2009,8 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
         let (r, length, door_routes, legs) = match (da, db) {
             // Both ends on the door: along the door, not into the cabinet.
             (Some(a), Some(b)) if ea == eb => {
-                let on_door = route_door(e, p(a[0], a[1]), p(b[0], b[1]));
+                let [from, to] = [(a, xa), (b, xb)].map(|(q, axis)| door_way_out(q, axis).unwrap_or(q));
+                let on_door = route_door(e, p(from[0], from[1]), p(to[0], to[1]));
                 let bundle = door_bundle(e, on_door.via_ducts);
                 let length = (a[2] - bundle).abs() + on_door.plate_length + (b[2] - bundle).abs();
                 (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new() }, length, (Some(on_door), None), Vec::new())
@@ -2116,6 +2114,26 @@ pub fn door_point(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>) ->
     }
 }
 
+/// The direction the wire leaves a connection point on `face` in, in enclosure coordinates.
+fn point_axis(e: &Enclosure, face: Face, pt: &PlacedPoint) -> V3 {
+    use crate::parts::vec3::{add, norm, sub};
+    if face == Face::Door {
+        return [pt.dir[0], pt.dir[1], -pt.dir[2]];
+    }
+    norm(sub(face_point(e, face, add(pt.pos, pt.dir)), face_point(e, face, pt.pos)))
+}
+
+/// How far a wire runs straight out of a connection point of a door device that opens along
+/// the door: its ferrule and its bend.
+pub const DOOR_OUT: f32 = 25.0;
+
+/// Where the wire of a door device at the connection point `at` that opens along the door
+/// in the direction `axis` is straight out of it; none for one on the rear of its device.
+pub fn door_way_out(at: V3, axis: Option<V3>) -> Option<V3> {
+    use crate::parts::vec3::{add, scale};
+    axis.filter(|x| x[2].abs() < 0.9).map(|x| add(at, scale(x, DOOR_OUT)))
+}
+
 /// Depth of the wires on the door: in the middle of the door ducts they run through,
 /// otherwise a bundle just behind the door leaf.
 pub fn door_bundle(e: &Enclosure, via_ducts: bool) -> f32 {
@@ -2126,11 +2144,14 @@ pub fn door_bundle(e: &Enclosure, via_ducts: bool) -> f32 {
     }
 }
 
-/// 3D path of a wire between two door devices along its door route (all on the door).
-pub fn door_jumper_path(e: &Enclosure, a: V3, b: V3, route: &Route) -> Vec<V3> {
+/// 3D path of a wire between two door devices along its door route (all on the door);
+/// `axes`: the directions it leaves their connection points in.
+pub fn door_jumper_path(e: &Enclosure, a: V3, b: V3, axes: (Option<V3>, Option<V3>), route: &Route) -> Vec<V3> {
     let bundle = door_bundle(e, route.via_ducts);
     let mut v = vec![a];
+    v.extend(door_way_out(a, axes.0));
     v.extend(route.points.iter().map(|q| [q.x, q.y, bundle]));
+    v.extend(door_way_out(b, axes.1));
     v.push(b);
     v
 }
@@ -2138,10 +2159,12 @@ pub fn door_jumper_path(e: &Enclosure, a: V3, b: V3, route: &Route) -> Vec<V3> {
 /// 3D path of a door wire end from its connection point to where it joins the wiring
 /// on the plate (`plate`, enclosure coordinates): back into the door ducts (or the
 /// bundle behind the door), along its door route to the hinge, over the hinge loop to
-/// the plate. The first `n` points lie on the door and swing with it.
-pub fn door_path(e: &Enclosure, at: V3, route: &Route, plate: V3) -> (Vec<V3>, usize) {
+/// the plate; `axis`: the direction it leaves the connection point in. The first `n` points
+/// lie on the door and swing with it.
+pub fn door_path(e: &Enclosure, at: V3, axis: Option<V3>, route: &Route, plate: V3) -> (Vec<V3>, usize) {
     let bundle = door_bundle(e, route.via_ducts);
     let mut pts = vec![at];
+    pts.extend(door_way_out(at, axis));
     pts.extend(route.points.iter().map(|q| [q.x, q.y, bundle]));
     let hinge = pts.last().copied().unwrap_or(at);
     let n = pts.len();
@@ -2172,9 +2195,11 @@ pub fn wiring_end(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>) ->
             let leaf = doors::leaf_at(e, at.x);
             let right = leaf.hinge == DoorHinge::Right;
             let x = leaf.hinge_x() + if right { -DOOR_FRAME / 2.0 } else { DOOR_FRAME / 2.0 };
-            let r = route_door(e, at, p(x, at.y));
-            let hinge = r.points.last().copied().unwrap_or(at);
-            let length = r.plate_length + height + DOOR_LOOP + (e.depth - e.mounting_z());
+            let out = point.and_then(|pt| door_way_out(door_point(e, it, point), Some(point_axis(e, it.face, pt))));
+            let from = out.map_or(at, |q| p(q[0], q[1]));
+            let r = route_door(e, from, p(x, from.y));
+            let hinge = r.points.last().copied().unwrap_or(from);
+            let length = r.plate_length + out.map_or(0.0, |_| DOOR_OUT) + height + DOOR_LOOP + (e.depth - e.mounting_z());
             let plate_x = if leaf.hinge_x() > e.width / 2.0 { pw } else { 0.0 };
             (WireEnd::at(p(plate_x, (hinge.y - e.face_offset(Face::Plate).y).clamp(0.0, ph))), length, Some(r))
         }

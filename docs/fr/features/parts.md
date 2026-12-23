@@ -125,6 +125,11 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   dans l'éditeur d'articles (onglet *Points de connexion* : tableau, cliquer dans la vue
   de face pour en placer un) ; l'implantation d'armoire câble jusqu'à eux ; colonne CSV
   `Connection points` : `A1:22.5/0/55/up|A2:…`.
+  Pour une borne en biais, *Tourné* donne l'angle par rapport à sa direction dans la vue
+  de face et *Incliné* celui vers l'avant, en degrés ; le fil en part ainsi dans la vue 3D, sur la porte
+  aussi. *Ouverture* est la profondeur où entre le conducteur : la longueur des embouts la
+  suit. Dans la colonne CSV, ces valeurs sont derrière les limites des fils :
+  `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
 
 ## Graphiques et modèles 3D
 

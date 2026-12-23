@@ -1415,6 +1415,9 @@ Fault	Fehler	Défaut	Defecto
 Favorite	Favorit	Favori	Favorito
 Favorites (JSON)	Favoriten (JSON)	Favoris (JSON)	Favoritos (JSON)
 Ferrule colour code	Farbcode der Aderendhülsen	Code couleur des embouts	Código de colores de las punteras
+Ferrule in full length	Aderendhülse in voller Länge	Embout en pleine longueur	Puntera en toda su longitud
+Ferrule length	Länge der Aderendhülse	Longueur de l'embout	Longitud de la puntera
+Ferrule {} mm	Aderendhülse {} mm	Embout {} mm	Puntera {} mm
 Field	Feld	Champ	Campo
 Field (name, description, company, creator, date, revision) or project property	Feld (name, description, company, creator, date, revision) oder Projekteigenschaft	Champ (name, description, company, creator, date, revision) ou propriété de projet	Campo (name, description, company, creator, date, revision) o propiedad de proyecto
 Field length	Feldlänge	Longueur sur site	Longitud en campo
@@ -1464,6 +1467,7 @@ Fits {}	Passt zu {}	Compatible avec {}	Compatible con {}
 Fitted	Angebracht	Montée	Montada
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In das Rechteck eingepasst, Seitenverhältnis bleibt erhalten (PNG, JPEG)	Ajustée au rectangle en conservant ses proportions (PNG, JPEG)	Ajustada al rectángulo manteniendo su relación de aspecto (PNG, JPEG)
 Fitted to the text	An den Text angepasst	Ajustée au texte	Ajustado al texto
+Fitting the terminal ({} mm)	Passend zur Klemme ({} mm)	Adapté à la borne ({} mm)	Adecuada para la borna ({} mm)
 Fixed page output from another project	Feste Seite aus einem anderen Projekt	Page figée issue d'un autre projet	Página fija de otro proyecto
 Fixing	Befestigung	Fixation	Fijación
 Float	Abdocken	Détacher	Desacoplar
@@ -2574,7 +2578,6 @@ Opened the project again on the project server: a new session	Projekt auf dem Pr
 Opened {}	{} geöffnet	{} ouvert	{} abierto
 Opened {} from Vault (version {})	{} aus Vault geöffnet (Version {})	{} ouvert depuis Vault (version {})	{} abierto desde Vault (versión {})
 Opened {} from the project server	{} vom Projektserver geöffnet	{} ouvert depuis le serveur de projets	{} abierto desde el servidor de proyectos
-Opening	Öffnung	Ouverture	Abertura
 Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control.	Öffnen und Speichern von Projekten beginnt im Ordner der Projekte; Projekt-, Seiten- und Strukturvorlagen sowie Schriftfelder im Ordner der Vorlagen; Artikel, Makros, Symbole, Regelsätze und Eigenschaftsbibliotheken im Ordner der Bibliotheken. Der Kategoriebaum nennt Hauptgruppen, Hersteller, Lieferanten, Produktgruppen oder Untergruppen: Die Artikelauswahl zeigt sie zuerst, in dieser Reihenfolge. Die Sicherung behält eine Projektdatei als <Datei>.bak, bevor sie überschrieben wird; Projektordner und geteilte Projekte bewahrt die Versionsverwaltung.	L'ouverture et l'enregistrement des projets commencent dans le dossier des projets ; les modèles de projet, de page et de structure et les cartouches dans le dossier des modèles ; les articles, macros, symboles, jeux de règles et bibliothèques de propriétés dans le dossier des bibliothèques. L'arborescence des catégories nomme des groupes principaux, fabricants, fournisseurs, groupes de produits ou sous-groupes : l'explorateur d'articles les montre en premier, dans cet ordre. La sauvegarde conserve un fichier de projet sous <fichier>.bak avant qu'il soit écrasé ; les dossiers de projet et les projets fractionnés sont conservés par le contrôle de version.	Abrir y guardar proyectos empieza en la carpeta de los proyectos; las plantillas de proyecto, de página y de estructura y los cajetines en la carpeta de las plantillas; los artículos, macros, símbolos, conjuntos de reglas y bibliotecas de propiedades en la carpeta de las bibliotecas. El árbol de categorías nombra grupos principales, fabricantes, proveedores, grupos de productos o subgrupos: el explorador de artículos los muestra primero, en este orden. La copia de seguridad guarda un archivo de proyecto como <archivo>.bak antes de sobrescribirlo; las carpetas de proyecto y los proyectos divididos los conserva el control de versiones.
 Opening angle of the door in the 3D view	Öffnungswinkel der Tür in der 3D-Ansicht	Angle d'ouverture de la porte dans la vue 3D	Ángulo de apertura de la puerta en la vista 3D
 Opening in the mounting plate / door: click two corners (round: in the properties)	Öffnung in Montageplatte / Tür: Zwei Ecken anklicken (rund: in den Eigenschaften)	Ouverture dans la plaque de montage / la porte : cliquez sur deux coins (rond : dans les propriétés)	Abertura en la placa de montaje / puerta: haz clic en dos esquinas (redonda: en las propiedades)
@@ -3472,6 +3475,7 @@ Short circuit and selectivity	Kurzschluss und Selektivität	Court-circuit et sé
 Short circuit, selectivity, loads, EMC, functional safety and verification against rule sets	Kurzschluss, Selektivität, Lasten, EMV, funktionale Sicherheit und Prüfung gegen Regelwerke	Court-circuit, sélectivité, charges, CEM, sécurité fonctionnelle et vérification par rapport aux jeux de règles	Cortocircuito, selectividad, cargas, CEM, seguridad funcional y verificación frente a conjuntos de reglas
 Short-circuit currents	Kurzschlussströme	Courants de court-circuit	Corrientes de cortocircuito
 Short-circuit power of the network	Kurzschlussleistung des Netzes	Puissance de court-circuit du réseau	Potencia de cortocircuito de la red
+Shorten ferrule to {} mm	Aderendhülse auf {} mm kürzen	Raccourcir l'embout à {} mm	Acortar la puntera a {} mm
 Shortest profile	Kürzestes Profil	Profilé le plus court	Perfil más corto
 Show	Anzeigen	Afficher	Mostrar
 Show a row of buttons for the view settings at the top of the 3D view	Eine Reihe von Schaltflächen für die Ansichtseinstellungen oben in der 3D-Ansicht zeigen	Afficher une rangée de boutons pour les réglages d'affichage en haut de la vue 3D	Mostrar una fila de botones para los ajustes de vista en la parte superior de la vista 3D
@@ -3969,6 +3973,7 @@ The master library could not be read: {}	Die Stammbibliothek konnte nicht gelese
 The master library has newer library items: check them before you synchronize	Die Stammbibliothek hat neuere Bibliothekselemente: Prüfen Sie sie, bevor Sie abgleichen	La bibliothèque maître a des éléments de bibliothèque plus récents : vérifiez-les avant de synchroniser	La biblioteca maestra tiene elementos de biblioteca más recientes: revíselos antes de sincronizar
 The messages are those of an earlier state: check the project again before exporting them	Die Meldungen sind die eines früheren Stands: Prüfen Sie das Projekt erneut, bevor Sie sie exportieren	Les messages sont ceux d'un état antérieur : vérifiez à nouveau le projet avant de les exporter	Los mensajes son los de un estado anterior: compruebe de nuevo el proyecto antes de exportarlos
 The messages of the project check go along with the request	Die Meldungen der Projektprüfung gehen mit der Anfrage mit	Les messages du contrôle du projet accompagnent la requête	Los mensajes de la comprobación del proyecto acompañan a la solicitud
+The metal sleeve is longer than the opening of the connection point is deep (8 mm where the part does not tell it): cuts it to that depth, and the wire is stripped as long	Die Metallhülse ist länger, als der Schacht des Anschlusses tief ist (8 mm, wenn der Artikel nichts angibt): kürzt sie auf diese Tiefe, die Leitung wird ebenso lang abisoliert	Le tube métallique est plus long que la profondeur du logement (8 mm si l'article ne l'indique pas) : le coupe à cette profondeur, le fil est dénudé d'autant	El casquillo metálico es más largo que la profundidad del alojamiento (8 mm si el artículo no la indica): lo corta a esa profundidad y el hilo se pela igual de largo
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Die Mitte der Ansicht auf der Seite in mm von der linken oberen Ecke des Zeichnungsbereichs; sonst neben den anderen Ansichten	Le milieu de la vue sur la page en mm depuis le coin supérieur gauche de la zone de dessin ; sinon à côté des autres vues	El centro de la vista en la página en mm desde la esquina superior izquierda del área de dibujo; si no, junto a las demás vistas
 The model declined the request.	Das Modell hat die Anfrage abgelehnt.	Le modèle a refusé la requête.	El modelo rechazó la solicitud.
 The model gave no answer.	Das Modell hat nicht geantwortet.	Le modèle n'a pas répondu.	El modelo no dio ninguna respuesta.
@@ -4848,8 +4853,10 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} mm (cut {} mm)	{} mm (abgelängt {} mm)	{} mm (coupe {} mm)	{} mm (corte {} mm)
 {} mm on the plate + {} mm reserve; the rest is the way from the connection points to the plate.	{} mm auf der Platte + {} mm Reserve; der Rest ist der Weg von den Anschlüssen zur Platte.	{} mm sur la plaque + {} mm de réserve ; le reste est le chemin des points de connexion à la plaque.	{} mm en la placa + {} mm de reserva; el resto es el recorrido desde los puntos de conexión hasta la placa.
 {} mm per pixel	{} mm pro Pixel	{} mm par pixel	{} mm por píxel
+{} mm, looks out {} mm	{} mm, schaut {} mm heraus	{} mm, dépasse de {} mm	{} mm, sobresale {} mm
 {} mm, now {} mm	{} mm, jetzt {} mm	{} mm, maintenant {} mm	{} mm, ahora {} mm
 {} mm, removed	{} mm, entfernt	{} mm, supprimé	{} mm, eliminado
+{} mm, shortened to {} mm	{} mm, gekürzt auf {} mm	{} mm, raccourci à {} mm	{} mm, acortada a {} mm
 {} modules	{} Module	{} modules	{} módulos
 {} modules, {} kWp	{} Module, {} kWp	{} modules, {} kWc	{} módulos, {} kWp
 {} mounted in the rack	{} im Rack montiert	{} monté dans la baie	{} montado en el rack

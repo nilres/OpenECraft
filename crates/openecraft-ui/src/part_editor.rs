@@ -1108,14 +1108,17 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
     if own {
         let mut remove = None;
         egui::ScrollArea::horizontal().id_salt("pcp_h").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("pcp").num_columns(10).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pcp").num_columns(14).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
                 ui.label("");
                 for h in [tr("Designation"), "X", "Y", "Z", tr("Wire leaves")] {
                     ui.label(RichText::new(h).strong());
                 }
+                ui.label(RichText::new(tr("Turned")).strong()).on_hover_text(tr("A terminal entered at an angle: how far the wire is turned from this direction, clockwise seen from the front (from up for one to the front)"));
+                ui.label(RichText::new(tr("Tilted")).strong()).on_hover_text(tr("How far the wire is tilted to the front (one to the front: to the side it is turned to); negative: to the mounting surface"));
                 ui.label(RichText::new(tr("Min. mm²")).strong()).on_hover_text(tr("Smallest conductor the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Max. mm²")).strong()).on_hover_text(tr("Largest conductor the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Wires")).strong()).on_hover_text(tr("Most wires the clamp takes (0: not known)"));
+                ui.label(RichText::new(tr("Opening")).strong()).on_hover_text(tr("How deep the opening for the conductor is from the connection point: a longer ferrule looks out of it (0: not known, taken as 8 mm)"));
                 ui.label("");
                 ui.end_row();
                 for (i, c) in part.connection_points.iter_mut().enumerate() {
@@ -1131,9 +1134,13 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                             ui.selectable_value(&mut c.exit, e, exit_title(e));
                         }
                     });
+                    for (angle, most) in [(&mut c.turn, 180.0), (&mut c.tilt, 90.0)] {
+                        ui.add(egui::DragValue::new(angle).speed(1.0).range(-most..=most).clamp_existing_to_range(false).max_decimals(1).suffix("°"));
+                    }
                     ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
+                    ui.add(egui::DragValue::new(&mut c.depth).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -1180,16 +1187,11 @@ fn connection_preview(ui: &mut egui::Ui, part: &Part, front: Option<&Model2d>, p
     for (i, c) in points.iter().enumerate() {
         let color = if Some(i) == selected { highlight } else { accent };
         let at = map([c.pos[0], c.pos[1]]);
-        let dir = match c.exit {
-            Exit::Up => vec2(0.0, -1.0),
-            Exit::Down => vec2(0.0, 1.0),
-            Exit::Left => vec2(-1.0, 0.0),
-            Exit::Right => vec2(1.0, 0.0),
-            Exit::Front => vec2(0.0, 0.0),
-        };
+        let [x, y, _] = c.direction();
+        let dir = vec2(x, y);
         painter.line_segment([at, at + dir * 10.0], Stroke::new(1.5, color));
         painter.circle_filled(at, if Some(i) == selected { 4.5 } else { 3.0 }, color);
-        let label_at = if c.exit == Exit::Front { at + vec2(0.0, -9.0) } else { at - dir * 9.0 };
+        let label_at = if dir.length() < 0.5 { at + vec2(0.0, -9.0) } else { at - dir * 9.0 };
         painter.text(label_at, egui::Align2::CENTER_CENTER, &c.pin, egui::FontId::monospace(10.0), ink);
     }
     let pos = resp.interact_pointer_pos().filter(|_| resp.clicked())?;

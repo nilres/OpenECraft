@@ -106,6 +106,11 @@ used, so a large database opens quickly.
   models draw their terminals at the connection points. Edited in the part editor (tab
   *Connection points*: table, click into the front view to place one); the panel layout
   wires to them; CSV column `Connection points`: `A1:22.5/0/55/up|A2:…`.
+  A terminal entered at an angle is *Turned* from its direction in the front view and
+  *Tilted* to the front, in degrees; the wire leaves it that way in the 3D view, on the
+  door too. *Opening* is how deep the conductor goes in: the length of the ferrules
+  follows it. In the CSV column they stand behind the wire limits:
+  `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
 
 ## Graphics and 3D models
 

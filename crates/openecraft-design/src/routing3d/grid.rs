@@ -1652,7 +1652,7 @@ impl Space {
     }
 
     /// The axis a direction runs along and which way (±1); `None` for one along no axis.
-    fn axis_of(leave: V3) -> Option<(usize, f32)> {
+    pub fn axis_of(leave: V3) -> Option<(usize, f32)> {
         let axis = (0..3).max_by(|&i, &j| leave[i].abs().total_cmp(&leave[j].abs()))?;
         let along = leave[axis].abs();
         (along >= 1e-3 && along >= 0.9 * dist(leave, [0.0; 3])).then(|| (axis, leave[axis].signum()))

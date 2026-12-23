@@ -20,7 +20,7 @@ use openecraft_core::panel::lineup::{add_facing_cutout, add_passage, bay_left_of
 use openecraft_core::panel::macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
 use openecraft_core::panel::placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
 use openecraft_core::panel::planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-use openecraft_core::panel::points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
+use openecraft_core::panel::points::{device_points, nozzles, point_of, PlacedPoint};
 use openecraft_core::panel::rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 use openecraft_core::panel::rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -576,7 +576,7 @@ fn door_wires_run_over_the_hinge() {
     assert!(route.runs.iter().all(|r| door_ducts.contains(&r.duct)) && !route.runs.is_empty());
     // The 3D path: back into the door duct, along the door, over the hinge to the plate.
     let plate = [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z + 30.0];
-    let (path, on_door) = door_path(e, at, &route, plate);
+    let (path, on_door) = door_path(e, at, None, &route, plate);
     assert_eq!((path[0], *path.last().unwrap(), on_door), (at, plate, route.points.len() + 1));
     let duct_z = e.depth - 15.0;
     assert!(path[1..on_door].iter().all(|q| (q[2] - duct_z).abs() < 0.01), "{path:?}");
@@ -1273,4 +1273,59 @@ fn a_variant_inheriting_its_dimensions_gets_the_size_of_its_base() {
     let id = place_device(&mut prj, 0, "-K1", p(100., 100.)).unwrap();
     let placed = prj.layout.enclosures[0].item(id).unwrap();
     assert_eq!((placed.part.as_str(), placed.w, placed.h, placed.d), ("VAR.24V", 45., 90., 70.));
+}
+
+/// The demo project with the part of the device `tag` entered at `exit`, turned by `turn`, in
+/// openings `depth` mm deep.
+fn with_slanted_terminals(tag: &str, exit: openecraft_core::parts::Exit, turn: f32, depth: f32) -> openecraft_core::model::Project {
+    let mut prj = demo_project();
+    let number = prj.layout.enclosures[0].items.iter().find(|i| i.tag == tag).unwrap().part.clone();
+    let mut part = openecraft_core::panel::part_by_number(&prj, &number).unwrap().into_owned();
+    part.connection_points = openecraft_core::parts::default_connection_points(&part);
+    for c in &mut part.connection_points {
+        (c.exit, c.turn, c.depth) = (exit, turn, depth);
+    }
+    prj.parts.retain(|p| p.number != number);
+    prj.parts.push(part);
+    prj
+}
+
+#[test]
+fn a_door_wire_leaves_a_slanted_terminal_along_it() {
+    use openecraft_core::parts::vec3::{dist, norm, sub};
+    let prj = with_slanted_terminals("-S3", openecraft_core::parts::Exit::Up, -30.0, 0.0);
+    let an = Analysis::build(&prj);
+    let e = &prj.layout.enclosures[0];
+    let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap().id;
+    let w = an.wiring.iter().find(|w| (w.items.0 == s3) != (w.items.1 == s3) && !w.on_door()).unwrap();
+    let (at, axis, route) = if w.items.0 == s3 { (w.door.0, w.axes.0, &w.door_routes.0) } else { (w.door.1, w.axes.1, &w.door_routes.1) };
+    let (at, axis, route) = (at.unwrap(), axis.unwrap(), route.as_ref().unwrap());
+    let near = |a: [f32; 3], b: [f32; 3]| dist(a, b) < 0.01;
+    assert!(near(axis, [-0.5, -0.866, 0.0]), "{axis:?}");
+    let (path, _) = door_path(e, at, Some(axis), route, [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z]);
+    assert!(near(norm(sub(path[1], path[0])), axis), "{path:?}");
+    // On along the door from there, not back past the terminal.
+    assert!((path[2][0] - path[1][0]).abs() < 0.01 && (path[2][1] - path[1][1]).abs() < 0.01, "{path:?}");
+}
+
+#[test]
+fn a_wire_in_space_leaves_a_slanted_terminal_along_it() {
+    use openecraft_core::parts::vec3::{dist, norm, sub};
+    let mut prj = with_slanted_terminals("-K1", openecraft_core::parts::Exit::Down, 30.0, 0.0);
+    let key = "-K1:2|-X1:1";
+    let an = Analysis::build(&prj);
+    let points = [[140.0, 460.0], [300.0, 460.0], [300.0, 560.0]].iter().map(|at| openecraft_core::routing3d::manual::face_marker(&prj, 0, Face::Plate, *at, 0.0)).collect();
+    openecraft_core::routing3d::manual::lay(&mut prj, &an.routing, key, points, false).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.routed() && it.missed.is_empty(), "{it:?}");
+    let w = &an.wiring[it.wire.unwrap()];
+    let (axis, k) = if w.from.starts_with("-K1") { (w.axes.0, 0) } else { (w.axes.1, 1) };
+    let axis = axis.unwrap();
+    assert!(dist(axis, [-0.5, 0.866, 0.0]) < 0.01, "{axis:?}");
+    let end = it.ends.iter().find(|e| e.tag == "-K1").unwrap();
+    let tip = end.nozzle.expect("straight out of the terminal");
+    let points = &it.points;
+    let (a, b) = if dist(points[0], tip) < 0.01 { (points[0], points[1]) } else { (points[points.len() - 1], points[points.len() - 2]) };
+    assert!(dist(a, tip) < 0.01 && dist(norm(sub(b, a)), axis) < 0.05, "end {k}: {points:?}");
 }
