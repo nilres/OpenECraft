@@ -1107,7 +1107,8 @@ fn the_identifiers_of_a_switched_off_structure_box_follow_the_structure() {
     assert!(level(&lost, "A1.P2") && Project::from_json(&lost.to_json()).unwrap() == lost);
     let row = lost.structures.segments.iter().find(|s| s.identifier == "A1").unwrap().id;
     lost.rename_level(row, "A1", "B1").unwrap();
-    assert_eq!(restore_lost(&mut lost, lost.pages[0].id, &[101]).unwrap(), 1);
+    let first = lost.pages[0].id;
+    assert_eq!(restore_lost(&mut lost, first, &[101]).unwrap(), 1);
     set_active(&mut lost, "Off", true).unwrap();
     assert_eq!(lost.pages[0].structure_boxes[0].structure.function, "B1.P2");
 }
