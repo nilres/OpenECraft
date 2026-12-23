@@ -3509,6 +3509,46 @@ fn an_own_step_of_an_earlier_session_is_undone_after_reopening() {
     assert!(!s.can_undo(), "opening the folder is no step");
 }
 
+/// A pull brings the history of another working copy, which renamed the same page: undo stops there after the reopen.
+#[test]
+fn an_own_step_is_not_undone_over_what_a_merge_brought() {
+    use openecraft_core::fsys::{FileSystem, MemoryFs, Native};
+    use openecraft_core::store::journal_history;
+    let (_dir, manifest) = project_folder("merged");
+    let folder = manifest.parent().unwrap();
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let second = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 0, "Mine");
+    rename_page(&mut s, 1, "Also mine");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    drop(s);
+    // The line of the other working copy, written by git and not by a program of this folder.
+    let own = journal_history::read(&Native, folder);
+    let mut line = own[0].lines[0].clone();
+    (line.client, line.session, line.seq) = ("4040".into(), "c3d4".into(), 1);
+    let other = MemoryFs::default();
+    journal_history::keep(&other, folder, &[line]).unwrap();
+    let segment = journal_history::read(&other, folder).remove(0);
+    let path = folder.join(journal_history::DIR).join(segment.id());
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    std::fs::write(&path, other.read(&path).unwrap()).unwrap();
+    // The second page is undone, the first is not; opened once more it is the same.
+    for _ in 0..2 {
+        let mut s = open_folder_timed(&manifest);
+        if s.prj.pages[1].name != second {
+            s.undo();
+            assert!(s.refused.is_empty(), "{:?}", s.refused);
+            assert_eq!(s.prj.pages[1].name, second);
+        }
+        s.undo();
+        assert!(!s.refused.is_empty());
+        assert_eq!(s.prj.pages[0].name, "Mine");
+        s.commit(true);
+    }
+}
+
 /// The steps a clean-up removed cannot be taken back: undo says so once instead of doing nothing.
 #[test]
 fn an_undo_that_reaches_a_cleaned_history_says_why_it_ends() {
