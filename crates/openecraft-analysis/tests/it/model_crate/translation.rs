@@ -68,8 +68,8 @@ fn csv_round_trip_for_translators() {
     let n = from_csv(&mut other, &text).unwrap();
     assert_eq!(n, 2);
     assert_eq!(other.languages.targets, ["de", "fr"]);
-    assert_eq!(other.languages.lookup("Power supply conveyor motor", "de"), Some("Einspeisung; Motor"));
-    assert_eq!(other.languages.lookup("Power supply conveyor motor", "fr"), Some("Alimentation moteur"));
+    assert_eq!(other.languages.lookup("Power supply conveyor motor", "de").as_deref(), Some("Einspeisung; Motor"));
+    assert_eq!(other.languages.lookup("Power supply conveyor motor", "fr").as_deref(), Some("Alimentation moteur"));
     assert!(from_csv(&mut other, "en;Deutsch\n").unwrap_err().contains("Deutsch"));
     assert!(from_csv(&mut other, "").is_err());
 }
@@ -91,6 +91,6 @@ fn texts_with_tabs_survive_the_csv() {
     set(&mut prj, "Motor\tleft", "fr", "Moteur gauche");
     let mut other = Project::default();
     from_csv(&mut other, &to_csv(&prj)).unwrap();
-    assert_eq!(other.languages.lookup("Motor\tleft", "de"), Some("Motor links"));
-    assert_eq!(other.languages.lookup("Motor\tleft", "fr"), Some("Moteur gauche"));
+    assert_eq!(other.languages.lookup("Motor\tleft", "de").as_deref(), Some("Motor links"));
+    assert_eq!(other.languages.lookup("Motor\tleft", "fr").as_deref(), Some("Moteur gauche"));
 }

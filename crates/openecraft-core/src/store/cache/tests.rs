@@ -431,13 +431,14 @@ fn an_open_changes_no_file_git_tracks_and_the_cache_ignores_itself() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     let ignore = dir().join(".gitignore");
-    fs.write(&ignore, b"/journal/\n/backup.oecz\n").unwrap();
+    fs.write(&ignore, b"/journal/\n/branches/\n/backup.oecz\n").unwrap();
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
-    assert_eq!(fs.read(&ignore).unwrap(), b"/journal/\n/backup.oecz\n");
+    assert_eq!(fs.read(&ignore).unwrap(), b"/journal/\n/branches/\n/backup.oecz\n");
     assert_eq!(fs.read(&dir().join(DIR).join(".gitignore")).unwrap(), b"*\n");
     // A save adds no line for it either: `.cache/` ignores itself.
     folder.save(&demo_project()).unwrap();
     assert_eq!(fs.read(&ignore).unwrap(), b"/journal/
+/branches/
 /backup.oecz
 ");
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
@@ -1493,9 +1494,9 @@ fn a_save_followed_by_an_open_reads_no_file() {
     let project_files: Vec<String> = reads
         .iter()
         .map(|path| path.strip_prefix(dir()).unwrap_or(path).to_string_lossy().replace('\\', "/"))
-        // The cache only: no page, drawing or other file of the project, nor the journal of a
+        // The cache only: no page, drawing or other file of the project, nor the journals of a
         // fold a crash stopped.
-        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/") && rel != crate::store::fold::JOURNAL)
+        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/") && rel != crate::store::fold::JOURNAL && rel != crate::store::fold::STAGED)
         .collect();
     assert!(project_files.is_empty(), "files read: {project_files:?}");
     assert!(writer.take_held().is_empty(), "nothing to write again");

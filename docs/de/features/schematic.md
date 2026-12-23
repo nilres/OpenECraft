@@ -276,6 +276,8 @@ gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsle
 beiden. Befehle:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Neben dem Unterbrechungspunkt mit offenem Pfeil hat die Bibliothek einen kompakten (*Unterbrechungspunkt, kompakt*, `intr_compact`): ein kurzer Stiel mit einem kleinen gefüllten Pfeil und dem Namen neben der Spitze, für dichte Verteilerzeichnungen. Er verhält sich in allem wie der andere: Richtung, Ketten und Querverweise kommen aus seiner Funktion, nicht aus seiner Zeichnung, und das Ersetzen des einen durch den anderen behält sie.
+
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein
 ankommender Punkt (Pfeil nach links oder oben) nur auf die abgehenden Punkte der vorigen
@@ -479,7 +481,9 @@ vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). 
 fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
 DXF- / DWG-Export je Ebene. *Nach oben* und *Nach unten* ändern die Reihenfolge der Liste (Befehl
 `move_layer`; Umbenennen und Löschen sind `rename_layer` und `remove_layer`); die Reihenfolge dient
-nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
+nur der Anzeige und ändert nicht, was obenauf gezeichnet wird. Die Texte von Symbolen und Verbindungen
+(Betriebsmittelkennzeichen, platzierte Eigenschaften, Anschlussbezeichnungen, Kontaktspiegel, Verbindungsbeschriftungen)
+lassen sich im Textmodus auf eine Ebene legen und übernehmen deren Farbe, Textstil, Transparenz und Sichtbarkeit.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 
@@ -627,18 +631,18 @@ Eigenschaften) eingestellt.
 
 *Bearbeiten › Textmodus* (Umschalt + T) zeigt jeden Text der gewählten Symbole und
 Verbindungen in einem gestrichelten Rahmen: den Kennzeichenblock, die platzierten Eigenschaften, die Anschlussbezeichnungen,
-die Texte von Unterbrechungspunkten, den Kontaktspiegel, die platzierten
+die Texte von Unterbrechungspunkten, den Kontaktspiegel, die Texte, die das Symbol selbst aus seinem Betriebsmittel schreibt (Nummer und Leistenkennzeichen einer Klemme, Bezeichnung; nur was geändert wird, bleibt benutzerdefiniert an diesem Symbol, der Rest folgt dem Symbol), die platzierten
 Verbindungsbeschriftungen (Nummer, Farbe, Querschnitt, Ader, Kabel) und die Adertexte. Ein
 Feld ohne Wert hat ebenfalls einen Rahmen und zeigt seinen Namen in Grau darüber; ein Klick hinein
 schreibt seinen Wert an Ort und Stelle, ein Doppelklick tut das bei jedem Feld mit einem
-eigenen Wert. Ein Klick gibt einem Feld einen Griff: ziehen verschiebt es im Raster (Alt:
-frei), der Drehgriff dreht es (wie der Griff eines Symbols: in Schritten von 15°, mit Alt um 1°), die
+eigenen Wert. Ein Klick gibt einem Feld einen Griff: beim Ziehen rastet die Grundlinie seiner ersten Zeile auf das Raster der Seite (Alt:
+frei; bei einem schrägen Text dreht sich das Raster mit, so dass Texte mit demselben Winkel fluchten), der Drehgriff dreht es (wie der Griff eines Symbols: in Schritten von 15°, mit Alt um 1°), die
 seitlichen Griffe machen seinen Kasten schmaler oder breiter, und der Text bricht am
 Kasten um. Die Leiste darunter stellt Texthöhe, fett und kursiv, Ausrichtung, Winkel,
 Ebene und Kastenbreite ein, soweit der Text sie hat, und *Zurücksetzen* bringt ihn an
 seinen automatischen Platz zurück. Strg + Klick auf ein weiteres Symbol oder eine weitere Verbindung zeigt auch deren Texte. Strg + Klick oder ein Rahmen gibt mehreren Feldern einen
 Griff, die dann zusammen verschoben und formatiert werden; die Pfeiltasten verschieben sie so,
-dass die Grundlinie der ersten Zeile auf der nächsten Rasterlinie liegt, Alt + Pfeil um 0,1 mm; Tab und Umschalt + Tab geben den
+dass die Grundlinie der ersten Zeile auf der nächsten Rasterlinie liegt, Alt + Pfeil um 0,1 mm; Strg + A gibt allen gezeigten Texten mit einem Wert einen Griff, und wo man die Gruppe auch anfasst, rastet der erste Text des zuerst gewählten Objekts auf das Raster; *Auf Auswahl übertragen* in der Leiste gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte des zuerst gewählten Objekts; Tab und Umschalt + Tab geben den
 Griff dem nächsten und dem vorigen Text in Leserichtung. Während Texte gezogen werden, führt
 eine dünne Linie von jedem zu seinem Symbol oder seiner Verbindung: eine platzierte
 Verbindungsbeschriftung kommt an die Mitte der geraden Verbindung ihrer Verbindung, die dem
@@ -649,8 +653,9 @@ Auswahl und bleibt an, bis Esc oder *Bearbeiten › Textmodus* ihn beendet (auch
 Werkzeug beendet ihn). Die Plätze werden mit dem Projekt
 gespeichert, so dass jeder Druck und jeder Export sie zeigt.
 
-Mehrere Felder mit Griff werden zusammen verschoben, gedreht (jedes um seinen eigenen Platz,
-um denselben Winkel), auf dieselbe Kastenbreite gebracht und von der Leiste gleich
+Mehrere Felder mit Griff haben einen gemeinsamen Rahmen. Sie werden zusammen verschoben, der
+gegriffene Text rastet dabei auf das Raster; der Drehgriff an diesem Rahmen dreht sie als Gruppe um
+dessen Mitte, der Winkel in der Leiste dreht jedes um seinen eigenen Platz. Sie werden zusammen auf dieselbe Kastenbreite gebracht und von der Leiste gleich
 eingestellt; ein Klick auf eines von ihnen behält die anderen und setzt die Griffe darauf.
 Der Kennzeichenblock hat eine eigene Texthöhe (die übrigen Zeilen im Verhältnis), fett und
 kursiv, Ausrichtung, Winkel und Kastenbreite, und jeder Export zeichnet ihn so.
@@ -711,7 +716,7 @@ und Bezeichnungen zu platzieren. Befehl:
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), ihrer
 Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
 Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
 
@@ -738,6 +743,15 @@ und einer Prüfung auf unübersetzte Texte. *Projektdaten › Als PDF in Sprache
 Projekttexte aus dem Wörterbuch, Berichte und Schriftfelder in dieser Sprache (Englisch,
 Deutsch, Französisch, Spanisch; andere Sprachen erhalten englische
 Berichtsüberschriften).
+
+Ein Eintrag deckt alle Texte ab, die sich nur in ihren Zahlen unterscheiden: In der
+Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolge. `Motor %0`
+übersetzt „Motor 1“ und „Motor 40“, und „1.3kw“ ist `%0.%1kw`, denn eine Dezimalzahl sind
+zwei; der deutsche Text kann so `%0,%1 kW` sein. Die Übersetzung darf sie in anderer
+Reihenfolge oder mehrmals nennen. Der Eintrag des Textes selbst gewinnt, dann der mit den
+wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre Zeile nicht
+hat, wird abgelehnt. Solche Einträge kommen über CSV oder den Befehl `set_translation` ins
+Wörterbuch.
 
 ## Projektvorlagen
 

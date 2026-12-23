@@ -64,6 +64,34 @@ fn files_that_are_no_dwg_are_refused() {
     assert_eq!(prj.pages.len(), 1);
 }
 
+/// The file header of a drawing of AutoCAD 2004 at `at`, decrypted.
+fn file_header(dwg: &[u8], at: usize) -> Vec<u8> {
+    dwg[at..at + FILE_HEADER].iter().zip(magic_sequence()).map(|(b, m)| b ^ m).collect()
+}
+
+#[test]
+fn the_second_file_header_follows_an_empty_page_header() {
+    // #1421: nanoCAD repaired the drawings, the empty page header in front of the copy was missing.
+    let demo = demo_project();
+    let dwg = pages_dwg(&demo, &[k1_page(&demo)]).unwrap();
+    let at = dwg.len() - FILE_HEADER;
+    assert_eq!(dwg[at - EMPTY_PAGE.len()..at], EMPTY_PAGE);
+    assert_eq!(dwg[at..], dwg[0x80..0x80 + FILE_HEADER]);
+    let mut header = file_header(&dwg, 0x80);
+    assert!(header.starts_with(b"AcFssFcAJMB\0"));
+    assert_eq!(header[0x34..0x3C], (at as u64).to_le_bytes());
+    let crc = header[0x68..].to_vec();
+    header[0x68..].fill(0);
+    assert_eq!(crc, crc32(&header).to_le_bytes());
+    assert_eq!(with_second_header(dwg.clone()), dwg);
+    assert!(to_dxf(&dwg).unwrap().contains("\nOEC_WIRES\n"));
+    for dwg in [nc_dwg(&demo, 0, Face::Plate).unwrap(), sheets_dwg(&demo, &openecraft_analysis::builtin_analysis(&demo), &[k1_page(&demo)], true).unwrap()] {
+        assert_eq!(dwg[dwg.len() - FILE_HEADER - EMPTY_PAGE.len()..dwg.len() - FILE_HEADER], EMPTY_PAGE);
+    }
+    // Other bytes are left as they are.
+    assert_eq!(with_second_header(b"AC1015 drawing".to_vec()), b"AC1015 drawing");
+}
+
 /// A DWG drawing with one text, its texts written in the code page `code_page`.
 fn dwg_with_text(text: &str, code_page: &str) -> Vec<u8> {
     let dxf = format!("0\nSECTION\n2\nENTITIES\n0\nTEXT\n8\n0\n10\n10\n20\n10\n40\n2.5\n1\n{text}\n0\nENDSEC\n0\nEOF\n");
@@ -283,4 +311,24 @@ fn junction_dots_stay_filled_in_a_dwg() {
     let circles: Vec<(P, f32)> = geometry(&dxf).unwrap().0.into_iter().filter_map(|g| if let Geo::Circle(c, r, _) = g.1 { Some((c, r)) } else { None }).collect();
     assert_eq!(circles.len(), 2, "{circles:?}");
     assert!(circles[0].0.same(circles[1].0) && (circles[0].1 - circles[1].1).abs() < 1e-3, "{circles:?}");
+}
+
+/// A drawing with a block whose reference has the device tag -M1.
+const TAGGED: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n8\n0\n2\nMOTOR\n70\n2\n10\n0\n20\n0\n3\nMOTOR\n0\nCIRCLE\n8\n0\n10\n0\n20\n0\n40\n5\n0\nENDBLK\n8\n0\n0\nENDSEC\n\
+0\nSECTION\n2\nENTITIES\n0\nINSERT\n8\n0\n66\n1\n2\nMOTOR\n10\n50\n20\n50\n0\nATTRIB\n8\n0\n10\n60\n20\n50\n40\n2.5\n1\n-M1\n2\nTAG\n70\n0\n0\nSEQEND\n8\n0\n0\nENDSEC\n0\nEOF\n";
+
+#[test]
+fn a_dwg_is_proposed_like_its_dxf() {
+    let dwg = from_dxf(TAGGED).unwrap();
+    assert!(is_dwg(&dwg) && dxf_import::tagged_blocks(&drawing_dxf(&dwg).unwrap()));
+    let opts = || DxfOptions { symbols: Some(Default::default()), ..Default::default() };
+    let mut prj = Project::default();
+    let p = propose_drawing(&prj, &dwg, "Old drawing", 0, opts()).unwrap();
+    assert_eq!(prj, Project::default());
+    let keys: Vec<&str> = p.rows.iter().map(|r| r.key.as_str()).collect();
+    assert_eq!(keys, ["2", "MOTOR", "-M1"]);
+    assert_eq!(p, propose_drawing(&prj, TAGGED.as_bytes(), "Old drawing", 0, opts()).unwrap());
+    let r = import_drawing(&mut prj, &dwg, "Old drawing", 0, opts()).unwrap();
+    assert_eq!((prj.pages[r.page].name.as_str(), prj.symbols[0].name.as_str(), prj.pages[r.page].symbols[0].tag.as_str()), ("2", "MOTOR", "-M1"));
+    assert!(propose_drawing(&prj, b"AC1018 damaged", "x", 0, opts()).unwrap_err().contains("DWG"));
 }

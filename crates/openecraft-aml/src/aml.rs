@@ -114,7 +114,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
             w.open("InternalElement", &[("ID", &guid(&format!("{}/{rack_name}", st.name))), ("Name", &rack_name)]);
             attribute(&mut w, "PositionNumber", "xs:int", &rack.to_string());
             if rack == 0 {
-                let head = if st.tag.is_empty() { desc.as_ref().map(|d| d.title()).unwrap_or_else(|| st.name.clone()) } else { st.tag.clone() };
+                let head = if st.tag.is_empty() { desc.as_ref().map(|d| d.title()).unwrap_or_else(|| st.name.clone()) } else { st.tag.to_string() };
                 w.open("InternalElement", &[("ID", &guid(&format!("{}/head", st.name))), ("Name", &head)]);
                 attribute(&mut w, "PositionNumber", "xs:int", &plc_hw::head_slot(st).to_string());
                 if let Some(t) = type_identifier(desc.as_ref()) {
@@ -199,7 +199,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
         }
         for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).enumerate() {
             let side = |p: &PortRef| hw.station_by_id(p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
-            let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.clone() };
+            let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.to_string() };
             w.empty("InternalLink", &[("Name", &name), ("RefPartnerSideA", &side(&c.a)), ("RefPartnerSideB", &side(&c.b))]);
         }
         role(&mut w, "Subnet");
@@ -367,7 +367,7 @@ impl Parsed {
                 self.modules.push(ParsedModule { id: item.attr("ID").unwrap_or("").to_string(), tag, station: st.name.clone(), rack: rack.unwrap_or(0), slot: pos.unwrap_or(0), order: order_number(item), ranges });
             } else if let Some(order) = order_number(item).filter(|_| !self.heads.contains_key(&st.name)) {
                 if let Some(t) = value(item, "DeviceTag") {
-                    st.tag = t;
+                    st.tag.set(t);
                 }
                 self.heads.insert(st.name.clone(), (Some(order), Vec::new()));
                 let mut own = Vec::new();
@@ -600,6 +600,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         let from_parts = plc_hw::description_of(prj, tag).map(|d| d.order_number);
         let station = prj.plc.station_id(station);
         let c = prj.plc_cards.entry(tag.clone()).or_default();
+        let old = c.clone();
         c.station = station;
         c.station_name.clear();
         c.rack = 0;
@@ -616,6 +617,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             }
             (None, None) => {}
         }
+        // Stored address areas move with the start bytes the file gives.
+        c.follow_starts(&old);
         if let Some(d) = device {
             if from_parts.as_deref() != Some(d.order_number.as_str()) {
                 c.device = d.id;

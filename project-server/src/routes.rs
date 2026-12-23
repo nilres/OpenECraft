@@ -401,6 +401,22 @@ fn owner(headers: &HeaderMap, caller: &Caller) -> Option<String> {
 }
 
 impl Server {
+    /// A save that writes `project` in a newer file format than the files of `name` have on disk (a
+    /// folder of an older format is read as it is, `store::Entry::format`) is taken only while no
+    /// session other than `session` (empty: none) has the project open: a session of an older build
+    /// would go on with it without a word.
+    fn may_raise_format(&self, name: &str, session: &str, project: &Project) -> Result<()> {
+        let stored = self.store.get(name).ok_or_else(|| not_found(name))?.format;
+        let others = self.sessions.others(name, session);
+        if project.file_format() > stored && others > 0 {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                format!("not saved: the project would change to file format {}, which older versions cannot read; the {others} other open sessions of it must close first", project.file_format()),
+            ));
+        }
+        Ok(())
+    }
+
     fn snapshot(&self, name: &str, own: Option<&str>) -> Result<Snapshot> {
         let entry = self.store.get(name).ok_or_else(|| not_found(name))?;
         Ok(Snapshot { revision: entry.revision, project: entry.project.clone(), locks: redact(self.sessions.locks(name), own), ignored: Vec::new() })
@@ -633,6 +649,7 @@ async fn save_properties(State(state): State<AppState>, headers: HeaderMap, Path
     }
     let mut project = entry.project.clone();
     project.info = req.info;
+    server.may_raise_format(&name, "", &project)?;
     let revision = server.store.save(&name, project, &user, openecraft_auth::unix_now())?;
     log::info!("{user} changed the properties of {name} (revision {revision})");
     Ok(Json(server.properties(&name, &caller)?))
@@ -774,15 +791,7 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         caller.need(&name, ProjectRight::EditPages)?;
     }
     let merged = merge(&stored, &req.project, &owned);
-    // A newer file format (standards that now hold items, regions, the first connection numbers) is taken only while no other session has
-    // the project open: a session of an older build would go on with it without a word.
-    let others = server.sessions.others(&name, &req.session.session);
-    if merged.file_format() > stored.file_format() && others > 0 {
-        return Err(AppError::new(
-            StatusCode::CONFLICT,
-            format!("not saved: the project would change to file format {}, which older versions cannot read; the {others} other open sessions of it must close first", merged.file_format()),
-        ));
-    }
+    server.may_raise_format(&name, &req.session.session, &merged)?;
     // The signed-in user, otherwise the user the session was opened as (not the one sent).
     let user = caller.user.clone().or_else(|| server.sessions.user(&req.session.session).map(String::from)).unwrap_or_default();
     let revision = server.store.save(&name, merged, &user, openecraft_auth::unix_now())?;
@@ -1021,6 +1030,7 @@ async fn save_inspection(
             }
         }
         if project.inspection != entry.project.inspection {
+            server.may_raise_format(&name, "", &project)?;
             let revision = server.store.save(&name, project, &user, openecraft_auth::unix_now())?;
             log::info!("{user} entered {what} of the inspection in {name} (revision {revision})");
         }
@@ -1090,7 +1100,7 @@ async fn login(State(state): State<AppState>, ClientIp(client): ClientIp, Json(r
     }
     let refused = || {
         lock_server(&state).throttle.failed(&req.user, client, Instant::now());
-        log::warn!("failed sign-in of '{}'", req.user.trim());
+        log::warn!("failed sign-in of '{}'", openecraft_auth::log_text(&req.user));
         AppError::new(StatusCode::UNAUTHORIZED, "wrong user name or password".into())
     };
     let (local, directories) = {

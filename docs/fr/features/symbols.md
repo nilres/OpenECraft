@@ -66,6 +66,17 @@ que fonction principale, contact, borne, point API), ou se copient à partir d'u
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
 
+Un symbole peut avoir des **entrées** : des paramètres comme le nombre de prises ou l'USB,
+chacun avec un type (oui / non, nombre, texte), une valeur par défaut et les valeurs
+possibles. Dans l'éditeur de symboles, les points de connexion et les graphiques reçoivent
+une condition sur celles-ci (`usb`, `outlets >= 2`) : ils sont présents tant qu'elle est
+vraie, et un aperçu montre chaque combinaison. Les propriétés d'un symbole placé montrent ses
+entrées sous forme de champs (commande `set_symbol_inputs`). Une modification conserve le
+repère et les fils ; celle qui supprimerait un point de connexion avec un fil est refusée et
+nomme le fil. Le symbole d'installation *Prise, 1 à 4 postes* dessine ainsi de une à quatre
+prises, avec et sans USB et IP44. Le contrôle *Entrées des symboles* liste les entrées sans
+valeur.
+
 La liste des normes du projet décide de la façon dont les symboles livrés sont dessinés
 (commande `set_standards`, aussi pour les seuls symboles avec `--kind symbol`) : avec `ch`
 en tête, chaque borne est dessinée carrée ; avec `nfpa`, les bobines, contacts,
@@ -114,6 +125,14 @@ vers le bas, sur la grille de 4 mm, chacun avec un nom et un point qui lui sont 
 sa réponse indique ce qui manque encore au symbole. Les formes remplies d'un dessin ne
 restent remplies que si elles sont noires ou presque ; les plus claires deviennent des
 contours. Un fichier d'image peut peser jusqu'à 4 Mio.
+**DXF :** *Exporter… › Le symbole sélectionné en dessin DXF* écrit le symbole entier :
+lignes, contours, cercles et textes comme tels, tout le reste (remplissages, couleurs,
+conditions, champs, images) en blocs qui le contiennent, les points de connexion en blocs
+`OEC_PIN` avec des champs et les pontages en lignes du calque `OEC_BRIDGE`. *Importer…*
+relit un tel dessin, même modifié dans un programme de CAO, et le dessin de tout autre
+programme comme graphique d'un nouveau symbole ; si le symbole ouvert contient des objets,
+l'éditeur demande s'il faut y ajouter le dessin. Un dessin peut avoir jusqu'à 5 Mo et
+50 000 objets.
 Un élément sélectionné montre des **poignées** comme les formes d'une page : les coins et
 milieux des bords des rectangles, les coins des images (le rapport d'aspect est
 conservé), les extrémités et sommets des lignes et polylignes, quatre points d'un cercle
@@ -157,6 +176,22 @@ placements de ce type de symbole dans le projet (un facteur d'échelle est ignor
 chacun gardant son échelle, en une seule étape d'annulation (`replace_symbol_for_all`) ; les placements sur les
 pages libérées et sur les pages verrouillées par d'autres utilisateurs restent
 inchangés.
+Sans rien sélectionner sur les pages, le panneau **Remplacer des symboles en masse**
+(ruban **Données de base**, groupe **Symboles**, ou **Affichage › Panneaux**) liste chaque
+symbole placé dans le projet avec le nombre de ses placements (`list_symbol_types`). En
+choisir un liste ses placements par page avec leurs repères et leurs textes de fonction,
+tous cochés : **Aucun**, **Tous**, **Page actuelle seulement** et la case d'une page le
+changent, **Afficher** mène à un placement. Les symboles qui conviennent à tous sont
+proposés comme dans le sélecteur, et **Remplacer N symboles** dessine les placements cochés
+avec celui choisi en une seule étape d'annulation ; les placements sur les pages libérées et
+générées et sur les pages verrouillées par d'autres utilisateurs sont comptés et restent
+inchangés.
+**Placer dans une autre représentation** (menu contextuel d'un symbole sélectionné d'un
+appareil, ou le ruban à côté de **Remplacer le symbole…**) dessine sa fonction une fois de
+plus : le clic suivant sur une page place le symbole unifilaire d'un symbole multifilaire
+(ou l'inverse), sur une page de vue d'ensemble le propre symbole de la fonction. Le nouveau
+symbole affiche les données de la fonction (`place_function`) ; un refus (un type déjà
+dessiné, une page qui ne l'admet pas) est affiché.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,

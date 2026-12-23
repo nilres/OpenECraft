@@ -65,6 +65,16 @@ identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función co
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
 
+Un símbolo puede tener **entradas**: parámetros como el número de tomas o USB, cada uno con un
+tipo (sí / no, número, texto), un valor predeterminado y los valores que admite. En el editor
+de símbolos, los puntos de conexión y los gráficos reciben una condición sobre ellas (`usb`,
+`outlets >= 2`): están presentes mientras se cumple, y una vista previa muestra cualquier
+combinación. Las propiedades de un símbolo colocado muestran sus entradas como campos (comando
+`set_symbol_inputs`). Un cambio conserva el identificador y los hilos; el que quitaría un punto
+de conexión con un hilo se rechaza y nombra el hilo. El símbolo de instalación *Toma de
+corriente, de 1 a 4 tomas* dibuja así de una a cuatro tomas, con y sin USB e IP44. La
+comprobación *Entradas de símbolos* enumera las entradas sin valor.
+
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`
 delante, cada borne se dibuja cuadrado; con `nfpa`, las bobinas, contactos, pulsadores,
@@ -112,6 +122,14 @@ izquierda, y hacia abajo, en la rejilla de 4 mm, cada uno con un nombre y un pun
 propios); su respuesta indica lo que aún le falta al símbolo. Las formas rellenas de un
 dibujo solo siguen rellenas si son negras o casi negras; las más claras se convierten en
 contornos. Un archivo de imagen puede ocupar hasta 4 MiB.
+**DXF:** *Exportar… › El símbolo seleccionado como dibujo DXF* escribe el símbolo entero:
+líneas, contornos, círculos y textos como tales, todo lo demás (rellenos, colores,
+condiciones, campos, imágenes) como bloques que lo contienen, los puntos de conexión como
+bloques `OEC_PIN` con campos y los puentes como líneas de la capa `OEC_BRIDGE`.
+*Importar…* vuelve a leer un dibujo así, también tras cambiarlo en un programa CAD, y el
+dibujo de cualquier otro programa como gráfico de un símbolo nuevo; si el símbolo abierto
+tiene objetos, el editor pregunta si se añade a él. Un dibujo puede tener hasta 5 MB y
+50.000 objetos.
 Un elemento seleccionado muestra **tiradores** como las formas de una página: las
 esquinas y los puntos medios de los bordes de los rectángulos, las esquinas de las
 imágenes (se conserva la relación de aspecto), los extremos y vértices de líneas y
@@ -155,6 +173,21 @@ falta no se intercambian.
 colocaciones de ese tipo de símbolo en el proyecto (se ignora el factor de escala),
 cada una conserva su escala, en un solo paso de deshacer (`replace_symbol_for_all`); las colocaciones en páginas
 liberadas y en páginas bloqueadas por otros usuarios permanecen como estaban.
+Sin seleccionar nada en las páginas, el panel **Reemplazar símbolos en bloque** (cinta
+**Datos maestros**, grupo **Símbolos**, o **Ver › Paneles**) enumera cada símbolo colocado
+en el proyecto con el número de sus colocaciones (`list_symbol_types`). Al elegir uno se
+enumeran sus colocaciones por página con sus identificaciones y textos de función, todas
+marcadas: **Ninguno**, **Todos**, **Solo la página actual** y la casilla de una página lo
+cambian, **Mostrar** lleva a una colocación. Los símbolos que se ajustan a todas se ofrecen
+como en el selector, y **Reemplazar N símbolos** dibuja las colocaciones marcadas con el
+elegido en un solo paso de deshacer; las colocaciones en páginas liberadas y generadas y en
+páginas bloqueadas por otros usuarios se cuentan y permanecen como estaban.
+**Colocar en otra representación** (menú contextual de un símbolo seleccionado de un
+equipo, o la cinta junto a **Reemplazar símbolo…**) dibuja su función una vez más: el
+siguiente clic en una página coloca el símbolo unifilar de uno multifilar (o al revés), en
+una página de vista general el propio símbolo de la función. El nuevo símbolo muestra los
+datos de la función (`place_function`); un rechazo (un tipo ya dibujado, una página que no
+lo admite) se muestra.
 El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
 en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña

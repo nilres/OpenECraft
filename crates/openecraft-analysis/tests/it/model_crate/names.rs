@@ -208,7 +208,11 @@ fn a_device_name_of_a_merge_that_lost_its_row_keeps_its_id_and_values() {
     let (back, _) = openecraft_core::storage::join(&files).unwrap();
     let old = prj.structures.segments.iter().find(|s| s.identifier == "B1").unwrap().id;
     assert!(back.structures.segments.iter().all(|s| s.id != old), "the row is lost");
-    assert_eq!(back.names.get("=B1-K1"), Some(&id), "the one device of that name takes the id");
+    // The files name the device by its id alone (its row of the table by device too, layout 9): it keeps the
+    // id and its row under the stand-in text of the missing row, which `verify` lists.
+    let tag = back.names.tag_of(id).expect("the device keeps its id").to_string();
+    assert!(tag.ends_with("-K1") && tag.contains(&openecraft_core::model::structure_refs::missing_row_text(old)), "{tag}");
+    assert_eq!(back.devices.id_of(tag.as_str()), Some(id), "its row stays with the id");
     assert_eq!(back.names["=B2-K1"], prj.names["=B2-K1"]);
     assert_eq!(back.property_rows.len(), prj.property_rows.len(), "the values stay with the id");
 }

@@ -178,7 +178,9 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
         page_origin: p(area.0, area.1), skipped: skipped.into_iter().collect() })
 }
 
+mod propose;
 mod symbols;
+pub use propose::{propose, tagged_blocks};
 pub use symbols::{AttMap, AttTarget};
 
 #[cfg(test)]

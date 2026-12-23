@@ -253,7 +253,7 @@ fn a_card_put_into_a_rockwell_station_with_a_new_slot_is_readdressed_as_set_card
     let mut station = hw.stations[0].clone();
     station.id = app.session.prj.peek_id().0;
     station.name = "RW".into();
-    station.tag.clear();
+    station.tag.set("");
     station.scheme = Scheme::Rockwell;
     hw.stations.push(station);
     app.plc_open_edit(hw);

@@ -1155,7 +1155,7 @@ fn an_old_files_strip_and_plug_keep_their_order_after_opening_and_after_saving()
     let opened = Project::from_json(&old).unwrap();
     assert_eq!((labels(&opened), pins(&opened)), (["3", "1", "2", "PE"].map(String::from).to_vec(), ["2", "3", "1"].map(String::from).to_vec()));
     assert!(opened.strips.values().all(|d| d.order.is_empty()) && opened.plugs.values().all(|d| d.order.is_empty()));
-    assert_eq!(opened.file_format(), DATED_FORMAT);
+    assert_eq!(opened.file_format(), FORMAT);
     let saved = opened.to_json();
     assert!(!saved.contains("\"order\"") && saved.contains("\"sort_key\""));
     let reloaded = Project::from_json(&saved).unwrap();
@@ -1522,4 +1522,19 @@ fn saddle_jumpers_busbars_and_the_pe_rail_take_no_wire() {
     assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", ""), ("-X1:2", "-X1:3", "")]));
     prj.strips.entry("-X1".into()).or_default().pe_rail = true;
     assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", "rail"), ("-X1:2", "-X1:3", "rail")]));
+}
+
+#[test]
+fn kept_strips_are_read_as_from_the_pages() {
+    let prj = demo_project();
+    let read = |prj: &Project| (is_strip(prj, "-X1"), terminals(prj, "-X1"), strip_layout(prj, "-X1"), is_strip(prj, "-K1"), terminals(prj, "-K1"));
+    let before = read(&prj);
+    assert!(before.0 && before.1.len() == 4 && !before.3 && before.4.is_empty());
+    let other = Project::default();
+    {
+        let _kept = keep_strips(&prj, &["-X1", "-K1"].into());
+        assert_eq!(read(&prj), before);
+        assert!(!is_strip(&other, "-X1") && terminals(&other, "-X1").is_empty(), "of another project nothing is kept");
+    }
+    assert_eq!(read(&prj), before);
 }

@@ -29,6 +29,10 @@ Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
+Align bottom	Aliniere jos
+Align left	Aliniere la stânga
+Align right	Aliniere la dreapta
+Align top	Aliniere sus
 Aluminium	Aluminiu
 Ambient temperature	Temperatură ambiantă
 Angle	Unghi
@@ -81,7 +85,9 @@ Catalog id	ID catalog
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
 Centimetre	Centimetru
+Centre horizontally	Centrare pe orizontală
 Centre point	Centru
+Centre vertically	Centrare pe verticală
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
@@ -800,6 +806,7 @@ State	Stare
 Status	Stare
 Step {} of the batch ({}) failed, the batch was taken back: {}	Pasul {} al lotului ({}) a eșuat, lotul a fost anulat: {}
 Stop	Oprire
+Stored scripts	Scripturi salvate
 String	Șir
 Strip	Șir de cleme
 Structure	Structură
@@ -901,6 +908,7 @@ Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută
+Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown node: {}	Nod necunoscut: {}
 Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}
@@ -956,6 +964,7 @@ Working plane	Plan util
 X position in mm (window macros)	Poziția X în mm (macro-uri de fereastră)
 Y position in mm, downwards (window macros)	Poziția Y în mm, în jos (macro-uri de fereastră)
 Yes	Da
+Yes / no	Da / nu
 Zs max (Ω)	Zs max (Ω)
 access denied	acces refuzat
 approved	avizat
@@ -986,6 +995,7 @@ yes	da
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} are deja un plan de montaj {}
 {} cannot be operated by hand	{} nu poate fi acționat manual
+{} changes of the operation journal were not in the files yet: they were replayed	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou
 {} circuits	{} circuite
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
 {} exists already	{} există deja
@@ -998,6 +1008,7 @@ yes	da
 {} lx, uniformity {}	{} lx, uniformitate {}
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
+{} on page {}	{} pe pagina {}
 {} parts	{} articole
 {} projects	{} proiecte
 {} symbols	Simboluri: {}

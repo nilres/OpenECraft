@@ -20,7 +20,7 @@ const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "cod
 /// The crates of the project model: core, the crates it is split into and those built on it
 /// that hold its checks, reports and formats.
 const CORE_CRATES: &[&str] = &[
-    "core", "analysis", "base", "formats", "view", "scan", "model", "design", "epr", "epj", "dxf", "dwg", "pdf", "kicad", "aml", "freecad", "harness-formats", "integration",
+    "core", "analysis", "base", "formats", "view", "scan", "model", "design", "epr", "epj", "dxf", "dwg", "pdf", "visio", "kicad", "aml", "freecad", "harness-formats", "integration",
 ];
 
 /// The crates of the parts database and its servers, and the small crates they and the
@@ -96,7 +96,7 @@ fn json_files(dir: &Path, out: &mut Vec<PathBuf>) {
 }
 
 /// The values of every `"name"` property of a JSON text: the names of the shipped symbols
-/// and of the aliases, which the program translates where it shows them.
+/// and of the aliases, which the program translates where it shows them (not of their inputs).
 pub fn names_in_json(src: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut at = 0;
@@ -124,7 +124,10 @@ pub fn names_in_json(src: &str) -> Vec<String> {
                 c => text.push(c),
             }
         }
-        out.push(text);
+        // The name of an input of a symbol is what its conditions read, not a text to show.
+        if !chars.as_str().trim_start().strip_prefix(',').is_some_and(|rest| rest.trim_start().starts_with("\"kind\"")) {
+            out.push(text);
+        }
     }
     out
 }
