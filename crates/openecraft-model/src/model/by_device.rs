@@ -437,11 +437,15 @@ impl<'a, T> Entry<'a, T> {
     }
 }
 
+/// The store form keys a row by the id of its device (`~17`, roadmap 2.2b PR 5d), in the order of
+/// the keys, so that a rename changes no row; the exchange form by its tag.
 impl<T: Serialize> Serialize for ByDevice<T> {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let mut map = s.serialize_map(Some(self.len()))?;
-        for (tag, row) in self.iter() {
-            map.serialize_entry(tag, row)?;
+        let mut rows: Vec<(std::borrow::Cow<str>, &T)> = self.iter().map(|(tag, row)| (super::device_ref::device_key(tag, self.id_of(tag.as_str()).filter(|id| !is_pending(*id))), row)).collect();
+        rows.sort_by(|a, b| a.0.cmp(&b.0));
+        let mut map = s.serialize_map(Some(rows.len()))?;
+        for (key, row) in rows {
+            map.serialize_entry(&key, row)?;
         }
         map.end()
     }

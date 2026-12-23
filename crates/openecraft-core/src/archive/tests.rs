@@ -381,10 +381,12 @@ fn unknown_fields_survive_the_conversion_of_an_old_file() {
     let (prj, conv) = convert(&old.to_string()).unwrap();
     assert_eq!(conv.from, 3);
     let saved = json_of(&prj);
+    // The row of the device is kept under its id (layout 9).
+    let device = format!("/devices/~{}/x_device", prj.names.get("-M1").unwrap());
     for (path, value) in [
         ("/x_project", old["x_project"].clone()),
         ("/pages/0/x_page", old["pages"][0]["x_page"].clone()),
-        ("/devices/-M1/x_device", old["devices"]["-M1"]["x_device"].clone()),
+        (device.as_str(), old["devices"]["-M1"]["x_device"].clone()),
         ("/property_db/properties/0/x_definition", true.into()),
     ] {
         assert_eq!(saved.pointer(path), Some(&value), "{path}");

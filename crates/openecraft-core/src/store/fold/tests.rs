@@ -290,3 +290,74 @@ fn a_page_changed_again_after_a_stopped_step_is_no_file_of_another_program() {
     let read = ProjectFolderStore::open_in(&plain, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.pages[1].name, "Second");
 }
+
+/// A project folder of split layout 8 (folder layout 23) on a memory file system, with its project.
+fn folder_of_layout_8() -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
+    let mem = MemoryFs::shared();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let plain: Fs = mem.clone();
+    let prj = crate::storage::with_keyed_maps();
+    ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
+    (mem, manifest, prj)
+}
+
+/// The tables by device, the layings and the fluid links of a project as the exchange form writes them.
+fn keyed(prj: &crate::model::Project) -> serde_json::Value {
+    serde_json::json!([prj.devices, prj.strips, prj.plugs, prj.plc_cards, prj.layout.laying, prj.fluid.links])
+}
+
+#[test]
+fn an_upgrade_killed_before_its_journal_leaves_the_folder_of_the_older_layout() {
+    let (mem, manifest, prj) = folder_of_layout_8();
+    // The files of the project: not the journal, the lock, the cache or the backup of the session.
+    // The manifest names the new layout before any file is written (`ProjectFolder::stamp`).
+    let own = |p: &PathBuf| ["project.json", "/data/", "/pages/"].iter().any(|part| p.to_string_lossy().replace('\\', "/").contains(part));
+    let before = mem.files().into_iter().filter(own).map(|p| (p.clone(), mem.read(&p).unwrap())).collect::<Vec<_>>();
+    let faulty = Arc::new(Faulty::new(&mem));
+    let fs: Fs = faulty.clone();
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(store.pages_stale(&base).unwrap());
+    *faulty.writes_fail_from.lock().unwrap() = Some(3);
+    let set = store.changes(Some(&base), &base, true).unwrap();
+    assert!(!store.commit_folded(&set, None, &quick(), None).unwrap_err().journaled);
+    // Every file is as it was: reopened, the project of the older layout, still to be upgraded.
+    let plain: Fs = mem.clone();
+    let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+    let read = store.load().unwrap().project;
+    assert_eq!(keyed(&read), keyed(&prj));
+    assert!(store.pages_stale(&read).unwrap());
+    let changed: Vec<_> = before.iter().filter(|(p, content)| mem.read(p).ok().as_ref() != Some(content)).map(|(p, _)| p).collect();
+    assert!(changed.is_empty() && mem.files().into_iter().filter(own).count() == before.len(), "{changed:?}");
+}
+
+#[test]
+fn an_upgrade_killed_at_any_step_reopens_with_the_same_project() {
+    let (mut journaled, mut before) = (0, 0);
+    for killed_after in 1.. {
+        let (mem, manifest, prj) = folder_of_layout_8();
+        let faulty = Arc::new(Faulty::new(&mem));
+        let fs: Fs = faulty.clone();
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        let base = store.load().unwrap().project;
+        *faulty.fail_after.lock().unwrap() = Some(killed_after);
+        let set = store.changes(Some(&base), &base, true).unwrap();
+        let Err(stopped) = store.commit_folded(&set, None, &quick(), None) else { break };
+        // Reopened: the same project; after the journal the next open finishes the step, before it the folder is still to be upgraded.
+        let plain: Fs = mem.clone();
+        let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+        let read = store.load().unwrap().project;
+        assert_eq!(keyed(&read), keyed(&prj), "{killed_after}");
+        assert_eq!(store.pages_stale(&read).unwrap(), !stopped.journaled, "{killed_after}");
+        assert!(!mem.exists(&manifest.parent().unwrap().join(JOURNAL)), "{killed_after}");
+        if stopped.journaled {
+            journaled += 1;
+            let devices: Vec<String> = mem.files().into_iter().map(|p| p.to_string_lossy().replace('\\', "/")).filter(|p| p.contains("/data/devices/")).collect();
+            assert!(!devices.is_empty() && devices.iter().all(|p| p.rsplit('/').next().unwrap().starts_with('_')), "{killed_after}: {devices:?}");
+        } else {
+            before += 1;
+        }
+    }
+    assert!(journaled > 0 && before > 0, "{journaled} {before}");
+}

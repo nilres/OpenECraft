@@ -73,9 +73,11 @@ fn pages_and_records_are_canonical_files() {
 
     // One file per device and part, a part in the folder of its prefix; the order of the parts is a file of its own.
     assert_eq!(records(&files, "data/devices").count(), prj.devices.len());
+    // A row is named by the id of its device (layout 9).
     let tag = prj.devices.keys().next().unwrap();
-    let device = text(&files, &record_path("data/devices", &file_stem(tag), true));
-    assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(tag).unwrap())), "{device}");
+    let key = crate::model::device_ref::id_key(prj.complete().names.get(tag).copied().unwrap(), None);
+    let device = text(&files, &record_path("data/devices", &file_stem(&key), true));
+    assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(&key).unwrap())), "{device}");
     assert_eq!(records(&files, "data/parts").count(), prj.parts.len());
     let order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
     assert_eq!(order, prj.parts.iter().map(|p| part_file::stem(&p.number)).collect::<Vec<_>>());
@@ -388,6 +390,13 @@ fn the_rules_belong_to_the_layout() {
              import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
              property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // The rules of 8; the maps keyed by device or route by the ids of the devices and cables.
+        (
+            9,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
+             import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
+             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -582,8 +591,10 @@ fn default_objects_write_only_their_keys() {
     }
     let symbol = page.symbols[0].id;
     assert!(text(&files, &format!("pages/{}.json", page.id)).contains(&format!("  \"symbols\": [\n    {{\n      \"id\": {symbol}\n    }}\n  ],\n")));
+    let names = prj.complete().names.clone();
     for (folder, tag) in [("devices", "-K1"), ("strips", "-X1"), ("plugs", "-XS1"), ("plc_cards", "-A1")] {
-        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(tag), true)), format!("{{\n  \"{tag}\": {{}}\n}}\n"));
+        let key = names.get(tag).map_or(tag.to_string(), |id| crate::model::device_ref::id_key(*id, None));
+        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(&key), true)), format!("{{\n  \"{key}\": {{}}\n}}\n"));
     }
     for (folder, id, tag) in [("cables", prj.cables[0].id, "-W1"), ("harnesses", prj.harnesses[0].id, "-WH1")] {
         let key = id_key(id);
@@ -1256,4 +1267,47 @@ fn the_files_of_holders_are_written_again_when_an_id_they_name_is_gone() {
     let name = format!("{PAGES}/{page}.json");
     assert!(!kept.covers(&name) && !kept.fields.contains(&"layout"));
     assert!(text(&files, &name).contains("\"id\": 999999"), "{}", text(&files, &name));
+}
+
+/// The files of the tables by device: their names by field.
+fn by_device_files(files: &Files) -> Vec<&String> {
+    files.keys().filter(|name| BY_DEVICE.iter().any(|f| name.starts_with(&format!("data/{f}/")))).collect()
+}
+
+#[test]
+fn the_files_of_layout_8_are_read_as_before_and_written_with_the_maps_by_id() {
+    let prj = with_keyed_maps();
+    let old = layout_8_files(&prj);
+    assert_eq!(is_current(&old[INDEX]), Ok(false));
+    assert!(older(Some(&old[INDEX])) && form_only(Some(&old[INDEX]), old.get("data/structures.json").map(Vec::as_slice), &prj));
+    let (read, conv) = join(&old).unwrap();
+    assert!(!conv.converted());
+    assert!(read.devices == prj.devices && read.strips == prj.strips && read.plugs == prj.plugs && read.plc_cards == prj.plc_cards);
+    assert!(read.layout.laying == prj.layout.laying && read.fluid.links == prj.fluid.links);
+    assert!(read.layout.laying.keys().all(|k| k.id().is_some()) && read.fluid.links.keys().all(|k| k.id().is_some()));
+    // Written again: every table by device in files named by the ids, none left under a tag.
+    let new = split(&read).unwrap();
+    assert!(new == split(&prj).unwrap());
+    let (before, after) = (by_device_files(&old), by_device_files(&new));
+    assert!(!after.is_empty() && after.iter().all(|name| !before.contains(name)), "{after:?}");
+    assert!(after.iter().all(|name| name.rsplit('/').next().unwrap().starts_with('_')), "{after:?}");
+    // Read as they are, the files of layout 8 are another form of those written now.
+    assert!(only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&old[INDEX]), "data/layout.json"));
+}
+
+#[test]
+fn a_device_whose_id_changed_gets_its_row_written_again() {
+    let prj = with_keyed_maps();
+    let tag = prj.devices.iter().map(|(t, _)| t.clone()).find(|t| prj.names.get(t).is_some()).unwrap();
+    // Deleted and made again with the same tag and row: another id, the rows equal by tag.
+    let mut again = prj.clone();
+    let id = again.names.remove(&tag).unwrap();
+    let new_id = again.new_id();
+    assert_ne!(id, new_id);
+    again.names.insert(tag.clone(), new_id);
+    again.sync_device_ids();
+    assert!(again.devices == prj.devices);
+    let (files, _) = split_since(&again, Some(&prj)).unwrap();
+    let key = format!("~{new_id}");
+    assert!(files.iter().any(|(name, content)| name.starts_with("data/devices/") && String::from_utf8_lossy(content).contains(&key)), "the row of {tag} is written under its new id");
 }

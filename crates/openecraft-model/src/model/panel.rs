@@ -57,7 +57,7 @@ pub struct Layout {
     pub controls: Vec<super::routing3d::RouteControl>,
     /// How single cables, wires and tubes are laid in rooms (by the key of their route),
     /// where not as the routing rules say ([`super::routing3d::RoutingRules::laying`]).
-    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty", serialize_with = "super::device_ref::keyed_by_id")]
     pub laying: std::collections::BTreeMap<super::device_ref::RouteText, super::routing3d::Laying>,
     /// Cell temperatures the strings of the PV arrays are designed for.
     #[serde(skip_serializing_if = "PvDesign::is_default")]

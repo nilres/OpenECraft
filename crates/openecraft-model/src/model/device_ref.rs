@@ -67,8 +67,14 @@ pub trait Reference: Copy + Default {
     fn of_key(key: &str) -> Option<(String, Self)>;
 
     /// The id and pin the store form writes for the text `text` bound to `self`
-    /// ([`super::structure_refs::stored_ref`]); none: the text. A route key stays a text (roadmap 2.2b PR 5d).
+    /// ([`super::structure_refs::stored_ref`]); none: the text, or the key of [`Reference::stored_key`].
     fn stored(self, _text: &str) -> Option<(u64, Option<&str>)> {
+        None
+    }
+
+    /// The key the store form writes for the text `text` bound to `self` where [`Reference::stored`]
+    /// has no id: a route key by the ids of its devices or its cable (roadmap 2.2b PR 5d); none: the text.
+    fn stored_key(self, _text: &str) -> Option<String> {
         None
     }
 }
@@ -189,6 +195,20 @@ impl Reference for RouteRef {
         let ((ta, ra), (tb, rb)) = (end(a), end(b));
         (ra.id().is_some() || rb.id().is_some()).then(|| (format!("{hose}{ta}|{tb}"), RouteRef { ends: [ra, rb], cable: CableRef::default() }))
     }
+
+    /// The key [`RouteRef::of_key`] reads: each end the project names by id (`~17:A1`), the others as
+    /// their text; a cable route by the id of its cable (`~9`).
+    fn stored_key(self, text: &str) -> Option<String> {
+        let (hose, rest) = text.strip_prefix("hose:").map_or(("", text), |rest| ("hose:", rest));
+        let Some((a, b)) = rest.split_once('|') else {
+            return self.cable.stored(text).map(|(id, _)| id_key(id, None));
+        };
+        let end = |t: &str, r: DeviceRef| r.stored(t).map(|(id, pin)| id_key(id, pin));
+        match (end(a, self.ends[0]), end(b, self.ends[1])) {
+            (None, None) => None,
+            (ka, kb) => Some(format!("{hose}{}|{}", ka.as_deref().unwrap_or(a), kb.as_deref().unwrap_or(b))),
+        }
+    }
 }
 
 /// The key of a route (frozen routes, control points, layings; `routing3d::RoutedItem::key`): its
@@ -244,6 +264,15 @@ impl<R: Reference> RefText<R> {
         }
     }
 
+    /// The key of a map keyed by it as the store form writes it: by the ids ([`Reference::stored`],
+    /// [`Reference::stored_key`]: `~17`, `~17:A1`, `~17:A1|~23:B2`), else its text.
+    pub fn key(&self) -> std::borrow::Cow<'_, str> {
+        match self.reference.stored(&self.text) {
+            Some((id, pin)) => id_key(id, pin).into(),
+            None => self.reference.stored_key(&self.text).map_or(std::borrow::Cow::Borrowed(self.text.as_str()), std::borrow::Cow::Owned),
+        }
+    }
+
     /// The text and the reference, for the walks that bind, refresh and rename them.
     pub(crate) fn parts_mut(&mut self) -> (&mut String, &mut R) {
         (&mut self.text, &mut self.reference)
@@ -254,7 +283,10 @@ impl<R: Reference> serde::Serialize for RefText<R> {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         match self.reference.stored(&self.text) {
             Some((id, pin)) => IdForm { id, pin }.serialize(s),
-            None => s.serialize_str(&self.text),
+            None => match self.reference.stored_key(&self.text) {
+                Some(key) => s.serialize_str(&key),
+                None => s.serialize_str(&self.text),
+            },
         }
     }
 }
@@ -267,10 +299,22 @@ struct IdForm<'a> {
     pin: Option<&'a str>,
 }
 
-/// Writes a map whose keys are references as texts: keys by id are roadmap 2.2b PR 5d
-/// (`#[serde(serialize_with = "...::keyed_by_text")]`).
-pub fn keyed_by_text<T: serde::Serialize, S: serde::Serializer>(map: &T, s: S) -> Result<S::Ok, S::Error> {
-    super::structure_refs::nested(|| map.serialize(s))
+/// `serialize_with` of a map keyed by references: the store form writes each key by its ids
+/// ([`RefText::key`], roadmap 2.2b PR 5d) in the order of the keys written, so that a rename changes
+/// no entry; the exchange form by its text.
+pub fn keyed_by_id<R: Reference, V: serde::Serialize, S: serde::Serializer>(map: &std::collections::BTreeMap<RefText<R>, V>, s: S) -> Result<S::Ok, S::Error> {
+    let mut entries: Vec<_> = map.iter().map(|(key, value)| (key.key(), value)).collect();
+    entries.sort_by(|a, b| a.0.cmp(&b.0));
+    s.collect_map(entries)
+}
+
+/// The key of a row of a table by device tag (`ByDevice`) as the store form writes it: `~17` for a
+/// device the project names by id ([`super::structure_refs::stored_ref`]; bound to `id`), else the tag.
+pub fn device_key(tag: &str, id: Option<u64>) -> std::borrow::Cow<'_, str> {
+    match super::structure_refs::holders_scope(|| super::structure_refs::stored_ref(false, id, tag)) {
+        Some((id, None)) => id_key(id, None).into(),
+        _ => tag.into(),
+    }
 }
 
 impl<'de, R: Reference> serde::Deserialize<'de> for RefText<R> {
