@@ -71,7 +71,8 @@ pub mod role {
 /// Flags of a vertex: the point of a vertical (`SNAP_X`) or horizontal (`SNAP_Y`) line
 /// rounded to pixels, at the end with the lower coordinate along it (`LOW`); the outer edges
 /// at the start or end of an open line extended by a pixel (`CAP_START`, `CAP_END`); a circle
-/// filled (`FILLED`); a dashed line, its distance from the start in `radius` (`DASHED`).
+/// filled (`FILLED`); a dashed line, its distance from the start in `radius` (`DASHED`), rounded
+/// to pixels only across it.
 pub mod flag {
     pub const SNAP_X: u16 = 1;
     pub const SNAP_Y: u16 = 2;
@@ -551,9 +552,7 @@ impl Tess {
     /// A line from `a` to `b`: its flags at both ends where egui rounds it to pixels.
     fn segment(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
         let (a, b) = (pos2(a.x, a.y), pos2(b.x, b.y));
-        let axis = if dashed {
-            0
-        } else if a.x == b.x {
+        let axis = if a.x == b.x {
             flag::SNAP_X
         } else if a.y == b.y {
             flag::SNAP_Y
@@ -561,13 +560,13 @@ impl Tess {
             0
         };
         let a_low = if axis == flag::SNAP_X { a.y < b.y } else { a.x < b.x };
-        let low = |is: bool| if axis != 0 && is { flag::LOW } else { 0 };
+        let low = |is: bool| if axis != 0 && is && !dashed { flag::LOW } else { 0 };
         let start = self.g.vertices.len() as u32;
         self.stroke(&open_normals(&[a, b]), width, ink, Some([axis | low(a_low), axis | low(!a_low)]), None);
         // Each end knows where the other lies along the line: rounded onto the same pixel, egui
         // draws nothing of it.
         let along = |q: Pos2| if axis == flag::SNAP_X { q.y } else { q.x };
-        if axis != 0 {
+        if axis != 0 && !dashed {
             for (k, v) in self.g.vertices[start as usize..].iter_mut().enumerate() {
                 v.radius = along(if k < 4 { b } else { a });
             }

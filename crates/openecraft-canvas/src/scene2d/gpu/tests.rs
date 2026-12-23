@@ -3,7 +3,7 @@ use crate::editor::Palette;
 use crate::scene2d::{Owner, SceneBuilder};
 use egui::Color32;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::geom::p;
+use openecraft_core::geom::{p, P};
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
 use openecraft_core::render::{self, Draw, Ink, Opts};
@@ -127,6 +127,21 @@ fn vertices_are_sent_as_the_shader_reads_them() {
     assert_eq!(b.len(), 2 * size_of::<Vertex>());
     assert_eq!(&b[16..20], &0.5f32.to_le_bytes());
     assert_eq!(u32::from_le_bytes(b[32..36].try_into().unwrap()), u32::from(role::OUT_L) | u32::from(flag::DASHED) << 16);
+}
+
+/// Seen on a real card: unrounded, a horizontal or vertical dashed line was two pixels wide and half as dark.
+#[test]
+fn a_dashed_line_along_an_axis_is_rounded_to_pixels_across_it() {
+    let flags = |b: P| {
+        let mut s = SceneBuilder::default();
+        s.line(p(1.0, 2.0), b, 0.25, Ink::Line, true);
+        let mut v: Vec<u16> = s.finish(None).chunks[0].geometry.vertices.iter().map(|v| v.flags & !(flag::CAP_START | flag::CAP_END)).collect();
+        v.dedup();
+        v
+    };
+    assert_eq!(flags(p(30.0, 2.0)), [flag::DASHED | flag::SNAP_Y]);
+    assert_eq!(flags(p(1.0, 30.0)), [flag::DASHED | flag::SNAP_X]);
+    assert_eq!(flags(p(30.0, 30.0)), [flag::DASHED]);
 }
 
 fn ink_code_of(ink: Ink) -> u32 {

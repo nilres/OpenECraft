@@ -344,9 +344,11 @@ void main() {
         bool middle = w <= f || odd > 0.5;
         float across = vertical ? c.x : c.y;
         across = middle ? center(across) : pixels(across);
-        float along = center((vertical ? c.y : c.x) + (low ? q : -q));
+        bool dashed = (flags & 64u) != 0u;
+        float at = vertical ? c.y : c.x;
+        float along = dashed ? at : center(at + (low ? q : -q));
         float other = center((vertical ? u_origin.y : u_origin.x) + radius * u_zoom + (low ? -q : q));
-        collapsed = along == other;
+        collapsed = !dashed && along == other;
         c = vertical ? vec2(across, along) : vec2(along, across);
     }
     vec2 n = collapsed ? vec2(0.0) : a_normal;
