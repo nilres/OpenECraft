@@ -547,11 +547,11 @@ const RECENT_LINES: usize = 2 * crate::engine::MAX_STEPS;
 /// before it: a property both sides changed is not undone across the merge.
 /// shortcut: reads the lines of the newest days; the index of the open cache (3.27) when long days are seen
 pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> Vec<Past> {
+    let arrived = arrivals::look(fs, project_dir, own);
     let own = own.to_string();
     let (segments, cut) = recent(fs, project_dir, &own, RECENT_LINES);
     let places = order(&segments);
-    let kept: Vec<&Line> = places.iter().map(|&(i, n)| &segments[i].lines[n]).collect();
-    let arrived = arrivals::read(fs, project_dir);
+    let kept: Vec<&Line> = places.iter().map(|&(i, n)| &segments[i].lines[n]).collect();
     let came: Vec<Option<u64>> = places.iter().map(|&(i, n)| arrived.before(&segments[i].id(), segments[i].ends[n])).collect();
     let seen: HashSet<(&str, &str, u64)> = kept.iter().map(|l| (l.client.as_str(), l.session.as_str(), l.seq)).collect();
     // A journal line older than the lines read may be one of them left out (a segment the fold kept but did not remove).

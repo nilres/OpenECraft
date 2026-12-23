@@ -5,7 +5,8 @@
 //! segments of the other clients as it knows them, and for what appeared beyond that without this
 //! folder's programs writing it, the number of the last line made here before.
 //!
-//! [`note`] looks when the folder is opened, [`written_here`] follows the writer. A step made after a
+//! [`look`] compares when the folder is opened, [`note`] writes it down once a program writes the folder,
+//! [`written_here`] follows the writer. A step made after a
 //! merge while the folder stayed open counts as made before it: its undo is then refused where the
 //! merge changed the same property, never done over the other's change. Without the file (a new
 //! clone, a folder of an earlier version) what is there counts as known.
@@ -65,13 +66,21 @@ fn save(fs: &dyn FileSystem, project_dir: &Path, arrivals: &Arrivals) {
     }
 }
 
-/// Notes what merges brought since the last look, for the client `own` that opens the folder.
+/// Writes down what merges brought since the last look ([`look`]), for the client `own` that starts writing the folder.
 pub fn note(fs: &dyn FileSystem, project_dir: &Path, own: u16) {
+    let next = look(fs, project_dir, own);
+    if load(fs, project_dir).as_ref() != Some(&next) {
+        save(fs, project_dir, &next);
+    }
+}
+
+/// What merges brought into the folder of the client `own` up to now. Writes nothing: a folder may be opened only to be shown.
+pub fn look(fs: &dyn FileSystem, project_dir: &Path, own: u16) -> Arrivals {
     let found = lengths(fs, project_dir, own);
     let old = load(fs, project_dir).filter(|a| a.own == own);
     let mut next = Arrivals { own, known: found, came: BTreeMap::new() };
     if let Some(old) = &old {
-        let Ok(seq) = journal::last_seq(fs, project_dir) else { return };
+        let Ok(seq) = journal::last_seq(fs, project_dir) else { return old.clone() };
         next.came = old.came.clone();
         // A segment gone (a clean-up, another branch) or cut takes its note along.
         next.came.retain(|name, came| next.known.get(name).is_some_and(|len| came.iter().all(|c| c.to <= *len)));
@@ -82,9 +91,7 @@ pub fn note(fs: &dyn FileSystem, project_dir: &Path, own: u16) {
             }
         }
     }
-    if old.as_ref() != Some(&next) {
-        save(fs, project_dir, &next);
-    }
+    next
 }
 
 /// The segment `rel` (path in the project folder) was written by a program of this folder: no merge brought that.

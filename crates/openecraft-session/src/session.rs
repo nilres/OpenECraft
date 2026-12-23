@@ -891,7 +891,6 @@ impl Session {
     /// the journal there (roadmap 3.15, D-R4): undo goes on across a reopen or a takeover.
     fn resume_history(&mut self) {
         let Some(dir) = self.stored.as_ref().and(self.stored_at.as_deref()).and_then(std::path::Path::parent) else { return };
-        openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), dir, self.prj.client);
         let past = openecraft_core::store::journal_history::past(&*self.file_system(), dir, self.prj.client, self.history.client);
         self.history.resume(past);
         self.history.set_cleaned(openecraft_core::store::journal_history::cleaned(&*self.file_system(), dir, self.prj.client));
@@ -1113,6 +1112,10 @@ impl Session {
         if let Some(local::Found::Joined(joined)) = manifest.as_deref().filter(|_| self.fs.is_none()).map(|m| self.host_or_join(m, Vec::new(), local::ANNOUNCE_TRIES)) {
             self.guest = Some(*joined);
             self.journal = None;
+        }
+        // Only the program that writes the folder notes what a merge brought.
+        if let Some(dir) = manifest.as_deref().and_then(|m| m.parent()).filter(|_| self.journal.is_some()) {
+            openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), dir, self.prj.client);
         }
         if self.stored_at != manifest {
             // The lease is of the folder before: this one is hosted under one of its own, or none.
