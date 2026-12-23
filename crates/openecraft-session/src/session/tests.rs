@@ -4303,6 +4303,51 @@ fn a_batch_is_one_undo_step_written_once_and_a_failing_one_changes_nothing() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+/// The session's own fold of device edits leaves the project files a whole save writes.
+#[test]
+fn a_fold_of_device_edits_writes_the_files_a_whole_save_writes() {
+    use openecraft_core::{engine::Origin, storage::device_path};
+    /// The project files of a folder; those of the app (the lock, the journal, the cache) are not read.
+    fn files(root: &std::path::Path) -> std::collections::BTreeMap<String, Vec<u8>> {
+        let mut out = std::collections::BTreeMap::new();
+        let mut paths = ["data", "pages", "project.json"].map(|name| root.join(name)).to_vec();
+        while let Some(path) = paths.pop() {
+            if path.is_dir() {
+                paths.extend(std::fs::read_dir(&path).unwrap().flatten().map(|e| e.path()));
+            } else {
+                out.insert(path.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/"), std::fs::read(&path).unwrap());
+            }
+        }
+        out
+    }
+    let (dir, manifest) = project_folder("fold-devices");
+    let folder = manifest.parent().unwrap();
+    let mut s = open_folder_timed(&manifest);
+    // The first fold after opening compares the whole project; the next one what the operations touched.
+    s.edit(Origin::Editor, "rename", |p| p.info.name.push_str(" (edited)"));
+    s.fold_now();
+    let before = files(folder);
+    let tags: Vec<String> = s.prj.devices.keys().take(3).cloned().collect();
+    s.edit(Origin::Editor, "macro", |p| {
+        p.devices.get_mut(&tags[0]).unwrap().description.push_str(" (macro)");
+        p.devices.insert("-M1".into(), Default::default());
+        p.devices.get_mut("-M1").unwrap().description = "Macro".into();
+    });
+    s.edit(Origin::Editor, "rename_device", |p| openecraft_core::ops::rename_device(p, &tags[1], "-M2"));
+    s.fold_now();
+    assert!(!s.dirty() && s.take_save_error().is_none());
+    let folded = files(folder);
+    let whole = dir.join("whole").join(manifest.file_name().unwrap());
+    openecraft_core::store::ProjectFolderStore::create(&whole, &s.prj.project).unwrap();
+    let saved = files(whole.parent().unwrap());
+    let differ: Vec<&String> = folded.keys().chain(saved.keys()).filter(|name| folded.get(*name) != saved.get(*name)).collect();
+    assert!(differ.is_empty(), "the same files with the same bytes, not {differ:?}");
+    let written: std::collections::BTreeSet<String> = folded.keys().chain(before.keys()).filter(|name| name.starts_with("data/devices/") && before.get(*name) != folded.get(*name)).cloned().collect();
+    // The rows are filed by the id of the device: the one renamed stays as it is.
+    assert_eq!(written, [tags[0].as_str(), "-M1"].map(|tag| device_path(s.prj.names[tag])).into(), "the rows changed");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// -K1 (id 100) with its further placements 200 and 300 on two other pages.
 fn placed_thrice() -> Session {
     use openecraft_core::model::{Page, PageKind, SymbolInst};

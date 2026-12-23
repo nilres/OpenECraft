@@ -1201,7 +1201,7 @@ impl ProjectFolder {
     /// did not change is not written (nor read) again.
     fn record(&self, seen: &Seen) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        let json = integrity::hashes_json(seen.folded());
         let hash = stamps::hash(json.as_bytes());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
@@ -1221,7 +1221,7 @@ impl ProjectFolder {
     /// none when this process last wrote or found the same record ([`ProjectFolder::record`]).
     fn record_change(&self, seen: &Seen) -> Option<(Key, String)> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        let json = integrity::hashes_json(seen.folded());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&stamps::hash(json.as_bytes())) {

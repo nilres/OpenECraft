@@ -1250,6 +1250,24 @@ fn property_values_are_written_per_object_in_group_files() {
     assert_eq!(joined.get(a, custom, 2), Some(&PropValue::Int(7)));
 }
 
+#[test]
+fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let prj = prj.complete().into_owned();
+        let whole = split(&prj).unwrap();
+        let (gone, other) = (u64::MAX >> 1, u64::MAX >> 2);
+        let ids = prj.devices.keys().map(|tag| prj.names[tag.as_str()]).chain([gone]).collect();
+        let scope = Scope { devices: Some(ids), ..Default::default() };
+        for last in [None, Some(&prj)] {
+            let (files, kept) = split_scope(&prj, last, &scope, &nothing_present).unwrap();
+            let of = |files: &Files| files.iter().filter(|(name, _)| name.starts_with("data/devices")).map(|(name, content)| (name.clone(), content.clone())).collect::<Files>();
+            assert!(of(&files) == of(&whole), "{}", prj.info.name);
+            assert_eq!(files.keys().filter(|name| name.starts_with("data/") || name.starts_with("pages/")).count(), prj.devices.len(), "nothing beside the rows");
+            assert!(!kept.covers(&device_path(gone)) && kept.covers(&device_path(other)) && kept.covers("data/layout.json"));
+        }
+    }
+}
+
 /// The store form names the device of a holder by its id (roadmap 2.2b PR 5c): a tag that took
 /// another id (the device deleted and made again) leaves no page or field of holders as the save
 /// before wrote it, whose id is gone; a save without that keeps them.

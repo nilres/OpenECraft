@@ -36,7 +36,7 @@ fn changed_files_are_those_that_differ_from_the_record() {
     assert!(changed(Some(&recorded), &recorded).is_empty());
     // Without a record nothing is known.
     assert!(changed(None, &read).is_empty());
-    let json = hashes_json(&read);
+    let json = hashes_json(read.clone());
     assert!(!json.contains("documents/") && json.contains("pages/3.json"));
     let back = serde_json::from_str::<Folded>(&json).unwrap();
     assert_eq!((back.hashes.len(), back.blake3.len()), (3, 3));
@@ -57,7 +57,7 @@ fn a_record_of_a_build_before_blake3_is_compared_by_sha256() {
     struct Before {
         hashes: BTreeMap<String, String>,
     }
-    let before: Before = serde_json::from_str(&hashes_json(&read)).unwrap();
+    let before: Before = serde_json::from_str(&hashes_json(read.clone())).unwrap();
     assert_eq!(before.hashes, read.hashes);
 }
 

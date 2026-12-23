@@ -416,9 +416,16 @@ files (1 for a symbol, 23 for a macro, 212 for ten), a line costs 0.1 to 0.3 ms 
 7 ms. Run on master at 500 pages on 2026-12-23 (loaded machine): a macro still names 6,414 files to the write. On the
 branch of 2026-12-15 (commit 872bc35c7, all three sizes) the fold of a macro grew with the project: 4.2 s at 500 pages, 15.5 s at
 2,000, 106 s at 5,000. An operation on a device hands every device file to the write, which compares each with the
-disk, and the changeset compares every field beside the pages. Done-when 3 is not met by this pull request; the next
-steps named there (only the touched records of a field, only the named fields compared, the record of the hashes
-without every file) come first.
+disk, and the changeset compares every field beside the pages. Done-when 3 is not met by this pull request.
+
+Follow-up of PR 6: a fold splits and names only the device rows its operations changed, known by the ID of the device
+(`ChangeSet::records`), and the table whole where the rows are not certain. After operations on
+what pages hold alone it compares only their pages; after any other step every page, field and device row is still
+compared in memory, since the end of a step settles texts no operation names. Tests compare a folded folder with one
+saved whole, byte for byte, for every operation on a device, its undo and its redo. At 500 pages on 2026-12-23 (loaded
+machine) the fold of a macro took 0.25 s and named the 23 files it wrote, against 7.3 s for the whole save in the same run
+([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-follow-up-of-pr-6)). Done-when 3 stays open: 2,000
+and 5,000 pages are not run on this code, and the costs per fold that follow the size of the project are listed there.
 
 ## Order and parallelism
 

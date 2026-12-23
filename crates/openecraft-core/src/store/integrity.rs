@@ -42,9 +42,9 @@ pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<Folded> {
 
 /// The JSON of [`HASHES`] for the files `seen` (files known by name only, without a hash,
 /// left out).
-pub fn hashes_json(seen: &Folded) -> String {
-    let known = |hashes: &BTreeMap<String, String>| hashes.iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.clone(), h.clone())).collect();
-    serde_json::to_string_pretty(&Folded { hashes: known(&seen.hashes), blake3: known(&seen.blake3) }).unwrap_or_default() + "\n"
+pub fn hashes_json(mut seen: Folded) -> String {
+    [&mut seen.hashes, &mut seen.blake3].into_iter().for_each(|hashes| hashes.retain(|_, h| !h.is_empty()));
+    serde_json::to_string_pretty(&seen).unwrap_or_default() + "\n"
 }
 
 /// The files of `read` whose hash is not the recorded one, and recorded files that are
