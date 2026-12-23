@@ -99,6 +99,54 @@ fn a_pair_follows_its_rail_and_ends_when_the_device_is_moved_off_the_point() {
 }
 
 #[test]
+fn a_middle_on_an_end_of_the_rail_does_not_hang_on_the_last_digit() {
+    let on = |w: f32| Enclosure { id: 9, items: vec![rail(1, 3.7, 100.0, 400.0, 35.0), PanelItem { w, ..device(3, 200.0, 300.0) }], ..Default::default() };
+    // The middle comes out at 3.6999998.
+    let mut e = on(17.0);
+    mount(&mut e, 3, Some(1), CENTER, START, None).unwrap();
+    assert_eq!(holds(&e, &e.items[1]), Some(true));
+    // The rail ends at 500, the middle of the device moved with it at 500.00003.
+    let mut e = on(40.3);
+    mount(&mut e, 3, Some(1), CENTER, END, None).unwrap();
+    let before = e.items.clone();
+    e.items[0].x = 100.0;
+    carry_mounts(&mut e, &before, &[1]);
+    assert_eq!(holds(&e, &e.items[1]), Some(true));
+    let mut item = e.items[1].clone();
+    crate::panel::snap_to_rail(&e, &mut item);
+    assert_eq!((item.mounted_on, item.seated_on_rail, item.pair.is_empty()), (1, true, false));
+    // Clearly beyond the end it is off the rail.
+    item.x += 0.5;
+    crate::panel::snap_to_rail(&e, &mut item);
+    assert_eq!((item.mounted_on, item.pair.is_empty()), (0, true));
+}
+
+#[test]
+fn items_written_directly_are_released_from_the_point_they_left() {
+    let mut e = plate();
+    mount(&mut e, 3, Some(1), START, START, None).unwrap();
+    release_moved(&mut e, &[1, 3]);
+    assert!(!e.items[2].pair.is_empty());
+    e.items[2].x += 5.0;
+    release_moved(&mut e, &[1]);
+    assert!(!e.items[2].pair.is_empty(), "not among the moved ones");
+    release_moved(&mut e, &[3]);
+    assert!(e.items[2].pair.is_empty());
+}
+
+#[test]
+fn a_device_of_a_macro_that_becomes_an_accessory_has_no_pair() {
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(plate());
+    mount(&mut prj.layout.enclosures[0], 3, Some(1), START, START, None).unwrap();
+    let m = crate::panel::macro_from_items(&prj.layout.enclosures[0], &[1, 3], "Rail").unwrap();
+    crate::panel::insert_macro(&mut prj, 0, &m, Face::Plate, crate::geom::p(50.0, 400.0));
+    let placed = &prj.layout.enclosures[0].items[3..];
+    assert_eq!((placed.len(), placed[1].kind), (2, ItemKind::Accessory));
+    assert!(placed[1].pair.is_empty());
+}
+
+#[test]
 fn what_cannot_be_mounted_is_refused_and_changes_nothing() {
     let mut e = plate();
     e.items.push(PanelItem { face: Face::Door, ..rail(4, 0.0, 0.0, 100.0, 35.0) });

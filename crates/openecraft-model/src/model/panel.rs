@@ -1986,9 +1986,16 @@ impl PanelItem {
     pub fn seated_on(&self, rail: &PanelItem) -> bool {
         let anchor = self.rail_anchor();
         self.kind == ItemKind::Device && rail.kind == ItemKind::Rail && self.rail_vertical!=rail.horizontal()
-            && self.face == rail.face && if rail.horizontal() {(rail.x..=rail.x+rail.w).contains(&anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
-            else {(rail.y..=rail.y+rail.h).contains(&anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
+            && self.face == rail.face && if rail.horizontal() {rail.spans(anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
+            else {rail.spans(anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
             && (self.z + self.rail_mount.clip_on - rail.z - rail.d).abs() < 0.01
+    }
+
+    /// Rails: whether the place `at` (x, or y on a rail that runs down) lies on its length. The ends
+    /// have a tolerance: a device mounted on one or moved with its rail is off by the last digits.
+    pub fn spans(&self, at: f32) -> bool {
+        let start = if self.horizontal() { self.x } else { self.y };
+        (start - 0.01..=start + self.length() + 0.01).contains(&at)
     }
 
     /// Forgets the mounting pair of an item without a support.

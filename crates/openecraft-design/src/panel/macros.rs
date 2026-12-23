@@ -199,6 +199,8 @@ fn fill(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, at: P, group:
                 }
                 None => {
                     it.kind = ItemKind::Accessory;
+                    // Only a device is held by a pair.
+                    it.pair = Default::default();
                     it.set_tag("");
                 }
             }

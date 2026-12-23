@@ -1238,9 +1238,9 @@ fn seat_or_free(e: &Enclosure, item: &mut PanelItem) {
             r.kind == ItemKind::Rail
                 && r.face == item.face
                 && if r.horizontal() {
-                    let c=item.rail_anchor_for(false);(r.x..=r.x+r.w).contains(&c.x) && distance(r)<=item.h/2.
+                    let c=item.rail_anchor_for(false);r.spans(c.x) && distance(r)<=item.h/2.
                 } else {
-                    let c=item.rail_anchor_for(true);(r.y..=r.y+r.h).contains(&c.y) && distance(r)<=item.w/2.
+                    let c=item.rail_anchor_for(true);r.spans(c.y) && distance(r)<=item.w/2.
                 }
         })
         .min_by(|a,b|distance(a).total_cmp(&distance(b)));

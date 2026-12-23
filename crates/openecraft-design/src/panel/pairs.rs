@@ -89,6 +89,15 @@ pub fn drop_broken(e: &Enclosure, item: &mut PanelItem) {
     }
 }
 
+/// [`drop_broken`] for the items `ids` of the enclosure, after they were moved.
+pub fn release_moved(e: &mut Enclosure, ids: &[u64]) {
+    for i in 0..e.items.len() {
+        if ids.contains(&e.items[i].id) && holds(e, &e.items[i]) == Some(false) {
+            e.items[i].pair = MountPair::default();
+        }
+    }
+}
+
 /// The rail of the item's face nearest to the middle of the item's clip.
 pub fn nearest_rail(e: &Enclosure, item: &PanelItem) -> Option<u64> {
     let distance = |rail: &PanelItem| {
