@@ -191,6 +191,11 @@ pub struct Check {
     /// check scheme that keeps other trades only ([`CheckScheme::trades`](crate::model::checks::CheckScheme::trades))
     /// does not run it.
     pub trade: String,
+    /// The findings may be kept in the project folder and taken at the next open of the same
+    /// project (roadmap 2.11, `store::results`). Only for a check known to read nothing but the
+    /// project, its analysis, the settings and the dictionary of this computer and the language:
+    /// a built-in one. Never that of an external plugin, whose code may change or read anything.
+    pub stored: bool,
 }
 
 /// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
@@ -328,6 +333,7 @@ impl Check {
             pages: None,
             explanation: None,
             trade: String::new(),
+            stored: false,
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -344,6 +350,7 @@ impl Check {
             pages: None,
             explanation: None,
             trade: String::new(),
+            stored: false,
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
@@ -812,7 +819,7 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None, trade: String::new() });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None, trade: String::new(), stored: false });
         self
     }
 
@@ -838,6 +845,15 @@ impl Registry {
     pub fn check_trade(&mut self, trade: &str) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
             c.trade = trade.into();
+        }
+        self
+    }
+
+    /// Lets the findings of the check added last be kept in the project folder: only for a built-in
+    /// check that keeps to [`Check::stored`].
+    pub fn check_stored(&mut self) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.stored = true;
         }
         self
     }

@@ -33,6 +33,7 @@ impl Plugin for PanelChecks {
             Ok(prj.layout.enclosures.iter().flat_map(|e| panel::validate(prj, e)).map(|f| Issue::plain(f.severity, f.message, None)).collect())
         })
         .check_trade("mechanical")
+        .check_stored()
         .command_ctx(
             "check_panel",
             tr_const!("Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability"),

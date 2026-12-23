@@ -2891,6 +2891,9 @@ impl Session {
         let prj = self.prj.clone();
         let drawn = plugin_reports_drawn(&self.prj, self.page, &[]);
         let mut cache = std::mem::take(&mut self.cache);
+        // The results kept in the project folder (roadmap 2.11), read and written by the job.
+        let place = self.stored_at.as_deref().and_then(|m| self.folder(m).ok()).and_then(|folder| folder.results());
+        let writer = self.cache_writer.clone();
         self.cache_rev = None;
         self.checking.cancel(&());
         self.rebuilding.cancel(&());
@@ -2905,7 +2908,11 @@ impl Session {
                 };
                 let built = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                     openecraft_i18n::with_lang(lang, || {
+                        let kept = place.and_then(|place| crate::results::adopt(place, &prj, &mut cache));
                         let mut an = analyse(&prj, &mut cache, None, reports.of(&prj), |p, a, q| openecraft_api::run_checks_in(q, &checks, p, a), &progress);
+                        if let Some(write) = kept.and_then(|kept| kept.keep(&mut cache)) {
+                            cache::submit_to(writer.as_ref(), write);
+                        }
                         make_tables(&mut an, &prj, &drawn, || false);
                         (an, cache)
                     })

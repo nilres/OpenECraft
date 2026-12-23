@@ -3938,6 +3938,47 @@ fn commits_write_the_open_cache_at_most_once_a_minute_and_the_close_the_last() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Roadmap 2.11: a project folder opened again takes the page scans and the findings of the built-in
+/// checks from its results cache; one with a page changed since scans that page alone.
+#[test]
+fn a_reopened_folder_shows_the_results_kept_in_it() {
+    use openecraft_core::store::cache::Context;
+    let (dir, manifest) = project_folder("results-cache");
+    let plugins = Plugins::new(Vec::<String>::new());
+    let open = || {
+        let mut s = open_folder(&manifest);
+        s.wait_opened(&plugins);
+        s
+    };
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut first = open();
+        assert!(dir.join("plant/.cache/results").is_dir() && first.cache.scanned() > 2);
+        assert!(first.cache.checks_mut().recomputed() > 0 && !first.analysis.issues.is_empty());
+        let mut again = open();
+        // Those of the built-in plugins beside the built-in list are not stored: they run.
+        let unstored = plugins.checks().filter(|c| !c.stored && c.runs(&again.prj) && matches!(c.reads, openecraft_core::ext::Reads::Declared(_))).count();
+        assert_eq!((again.cache.recomputed("page_scan"), again.cache.checks_mut().recomputed()), (0, unstored));
+        assert_eq!(again.analysis.issues, first.analysis.issues);
+        assert!(again.analysis.netlist == first.analysis.netlist);
+        let page = again.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+        again.prj.test_edit().pages[page].wires.pop();
+        again.commit(true);
+        let changed = open();
+        assert_eq!(changed.cache.recomputed("page_scan"), 2, "the changed page, for both netlists");
+        assert_eq!(changed.analysis.issues, {
+            let mut whole = Session::new(changed.prj.clone(), None);
+            whole.wait_opened(&plugins);
+            whole.analysis.issues.clone()
+        });
+    });
+    // Without a build ID nothing is taken and nothing is written.
+    std::fs::remove_dir_all(dir.join("plant/.cache")).unwrap();
+    let mut without = open();
+    assert!(without.cache.scanned() > 2 && without.cache.checks_mut().recomputed() > 0);
+    assert!(!dir.join("plant/.cache/results").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn a_session_without_a_commit_writes_no_cache_at_the_close() {
     let (dir, manifest) = project_folder("no-commit-cache");
