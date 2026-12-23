@@ -469,10 +469,10 @@ fn ifc_devices_rails_and_enclosures_have_their_part_data() {
     let e = &mut prj.layout.enclosures[0];
     e.items = vec![
         item(0, ItemKind::Device, "-K1Ω", "X.FULL"),
-        item(1, ItemKind::Rail, "", "X.HEAVY"),
+        PanelItem { w: 500.0, ..item(1, ItemKind::Rail, "", "X.HEAVY") },
         item(2, ItemKind::Duct, "", ""),
         item(3, ItemKind::Device, "-K2", "NOT.THERE"),
-        item(4, ItemKind::Busbar, "", "X.HEAVY"),
+        PanelItem { w: 250.0, ..item(4, ItemKind::Busbar, "", "X.HEAVY") },
         item(5, ItemKind::Device, "-K9", ""),
     ];
     (e.part, e.device_tag) = ("X.HEAVY".into(), "-U1".into());
@@ -494,14 +494,15 @@ fn ifc_devices_rails_and_enclosures_have_their_part_data() {
             ("Weight", "IFCMASSMEASURE(0.35),kg"),
         ])
     );
-    let heavy = set(&[("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", "IFCMASSMEASURE(12.),kg")]);
-    assert_eq!(of(ids[1]), heavy);
+    // 12 kg a metre: a rail and a busbar weigh what their cut length does.
+    let heavy = |weight: &str| set(&[("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", weight)]);
+    assert_eq!(of(ids[1]), heavy("IFCMASSMEASURE(6.),kg"));
     assert_eq!(of(ids[2]), [], "a duct without a part");
     assert_eq!(of(ids[3]), set(&[("DeviceTag", "IFCIDENTIFIER('-K2'),$"), ("PartNumber", "IFCIDENTIFIER('NOT.THERE'),$")]));
     assert_eq!(of(ids[5]), set(&[("DeviceTag", "IFCIDENTIFIER('-K9'),$")]));
     assert_eq!(of(board), set(&[("DeviceTag", "IFCIDENTIFIER('-U1'),$"), ("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", "IFCMASSMEASURE(12.),kg")]));
     // The bars of the busbar have its data, its holders not: the weight counts once.
-    assert_eq!(of(ids[4]), heavy);
+    assert_eq!(of(ids[4]), heavy("IFCMASSMEASURE(3.),kg"));
     assert_eq!(text.matches("'Weight',").count(), 4);
 }
 

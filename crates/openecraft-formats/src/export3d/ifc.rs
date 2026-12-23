@@ -7,7 +7,7 @@
 
 use super::*;
 use openecraft_core::export3d::scene_sources;
-use openecraft_core::panel::PanelItem;
+use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts::{catalog, variant, Part};
 
 const GUID_CHARS: &[u8; 64] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$";
@@ -137,8 +137,9 @@ impl<'a> PartData<'a> {
     }
 
     /// The properties of what has this device tag and part number, without those the
-    /// project has no value of.
-    fn values(&self, tag: &str, number: &str) -> Vec<(&'static str, String)> {
+    /// project has no value of; `item`: the panel item it is, whose cut length its weight
+    /// follows (`None`: an enclosure).
+    fn values(&self, tag: &str, number: &str, item: Option<&PanelItem>) -> Vec<(&'static str, String)> {
         // A device placed without a part has the first one of the device.
         let number = if number.trim().is_empty() { self.prj.devices.get(tag).and_then(|d| d.parts.first()).map_or("", |r| r.number.as_str()) } else { number };
         let part = self.parts.get(number).map(|p| variant::resolve(p, &|n| self.parts.get(n).copied()));
@@ -155,7 +156,7 @@ impl<'a> PartData<'a> {
         .filter(|(_, _, v)| !v.trim().is_empty())
         .map(|(name, kind, v)| (name, format!("{kind}({})", text(v.trim()))))
         .collect();
-        if let Some(w) = part.map(|p| p.weight).filter(|w| w.is_finite() && *w >= 0.0001) {
+        if let Some(w) = part.map(|p| p.weight * item.map_or(1.0, |it| panel::pieces(part, it))).filter(|w| w.is_finite() && *w >= 0.0001) {
             values.push(("Weight", format!("IFCMASSMEASURE({})", real(w))));
         }
         values
@@ -207,14 +208,14 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
     }
     let mut styles: HashMap<([u8; 3], bool), usize> = HashMap::new();
     let mut boards = Vec::new();
-    // What has part data: the element, its object, device tag and part number.
-    let mut described: Vec<(usize, u64, &str, &str)> = Vec::new();
+    // What has part data: the element, its object, device tag, part number and panel item.
+    let mut described: Vec<(usize, u64, &str, &str, Option<&PanelItem>)> = Vec::new();
     for ((es, from), e) in scene_sources(prj).into_iter().zip(&prj.layout.enclosures) {
         let board_placement = f.add(&format!("IFCLOCALPLACEMENT(#{placement},#{world})"));
         let guid = f.guid_of(e.id, "");
         let board = f.add(&format!("IFCELECTRICDISTRIBUTIONBOARD('{guid}',$,{},$,$,#{board_placement},$,$,.DISTRIBUTIONBOARD.)", text(&es.name)));
         boards.push(board);
-        described.push((board, e.id, &e.device_tag, &e.part));
+        described.push((board, e.id, &e.device_tag, &e.part, None));
         let mut items: HashMap<u64, &PanelItem> = e.items.iter().map(|i| (i.id, i)).collect();
         let mut parts = Vec::new();
         for (solid, from) in es.solids.iter().zip(&from).filter(|(s, _)| !s.triangles.is_empty()) {
@@ -257,7 +258,7 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
             parts.push(f.add(&format!("IFCBUILDINGELEMENTPROXY('{guid}',$,{name},$,$,#{part_placement},#{shape},{name},.NOTDEFINED.)")));
             // Once per item, so that its weight counts once: not at the holders of a busbar.
             if let Some(it) = from.item.and_then(|id| items.remove(&id)) {
-                described.extend(parts.last().map(|&element| (element, it.id, it.tag.as_str(), it.part.as_str())));
+                described.extend(parts.last().map(|&element| (element, it.id, it.tag.as_str(), it.part.as_str(), Some(it))));
             }
         }
         if !parts.is_empty() {
@@ -274,9 +275,9 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
     // At the end: the entities before keep their numbers, which name them in a project without an ID.
     let data = PartData::of(prj);
     let mut kg = None;
-    for (element, object, tag, part) in described {
+    for (element, object, tag, part, item) in described {
         let mut set = Vec::new();
-        for (name, value) in data.values(tag, part) {
+        for (name, value) in data.values(tag, part, item) {
             let unit = (name == "Weight").then(|| *kg.get_or_insert_with(|| f.add("IFCSIUNIT(*,.MASSUNIT.,.KILO.,.GRAM.)")));
             set.push(f.property(name, &value, unit));
         }

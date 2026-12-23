@@ -35,7 +35,7 @@ with planar faces, open shells for non-closed meshes, colours and names), **IFC4
 elements; the GlobalId of an enclosure and of each item is the GUID of the object, so a
 BIM program finds it in the next export although it was moved or renamed; the property set `OpenECraft_Part` of an enclosure and
 of each item has the device tag, part number, manufacturer, type number, description and
-weight in kg of its part, as far as the project knows them), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
+weight in kg of its part (of a rail, duct or busbar for its cut length), as far as the project knows them), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
 **Parasolid XT** (MCAD such as SolidWorks, NX, Solid Edge, Onshape; transmit text of
 schema V13 in metres, every closed part a faceted solid body whose coplanar
 triangles are merged into planar faces, open meshes a sheet body) and **SolidCraft**

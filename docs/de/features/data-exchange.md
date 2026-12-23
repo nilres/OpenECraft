@@ -38,7 +38,7 @@ triangulierte Elemente; die GlobalId eines Gehäuses und jedes Elements ist die 
 Objekts, ein BIM-Programm findet es daher im nächsten Export wieder, auch wenn es verschoben
 oder umbenannt wurde; der Eigenschaftssatz `OpenECraft_Part` eines Gehäuses und jedes
 Elements enthält Betriebsmittelkennzeichen, Artikelnummer, Hersteller, Typnummer,
-Beschreibung und Gewicht in kg seines Artikels, soweit das Projekt sie kennt), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
+Beschreibung und Gewicht in kg seines Artikels (bei Tragschiene, Kanal oder Sammelschiene für die Schnittlänge), soweit das Projekt sie kennt), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
 JT 8.1), **Parasolid XT** (MCAD wie SolidWorks, NX, Solid Edge, Onshape;
 Transmit-Text des Schemas V13 in Metern, jedes geschlossene Teil ein facettierter
 Volumenkörper, dessen koplanare Dreiecke zu ebenen Flächen zusammengefasst sind, offene

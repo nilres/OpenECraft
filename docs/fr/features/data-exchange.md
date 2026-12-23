@@ -42,7 +42,7 @@ avec ses composants sous forme d'éléments triangulés ; le GlobalId d'une armo
 chaque élément est le GUID de l'objet : un logiciel BIM le retrouve dans l'export suivant,
 même déplacé ou renommé ; le jeu de propriétés `OpenECraft_Part` d'une armoire et de chaque
 élément contient le repère d'appareil, le numéro d'article, le fabricant, le numéro
-de type, la description et le poids en kg de son article, dans la mesure où le projet les
+de type, la description et le poids en kg de son article (pour un rail, une goulotte ou un jeu de barres, selon la longueur coupée), dans la mesure où le projet les
 connaît), **JT** (visionneuses PLM ;
 maillages en bandes de triangles par élément, structure JT 8.1),
 **Parasolid XT** (MCAD tels que SolidWorks, NX, Solid Edge, Onshape ; texte de
