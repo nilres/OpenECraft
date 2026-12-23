@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Una definizione cavo richiede un punto iniziale e un punto finale
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Una schermatura solare comune: screen, roller_blind, blackout, venetian_25 o louvres_80
 A connection needs two different connection points	Un collegamento richiede due punti di connessione diversi
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Un vincolo dice come sono posti due elementi di un armadio l'uno rispetto all'altro. Gli elementi si possono spostare: nulla li segue da solo. Rimedio: riportare gli elementi al loro posto, cambiare il valore del vincolo o eliminarlo.
 A copper bar needs at least one segment	Una barra di rame richiede almeno un tratto
 A mounting plane cannot be parallel to {}	Un piano di montaggio non può essere parallelo a {}
 A new formula {} needs its formula	Una nuova formula {} richiede la sua formula
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID del connettore (obbligatorio tranne che per la rimozione)
 Connects two connection points with wires routed around symbols and other wires	Collega due punti di connessione con conduttori instradati attorno ai simboli e agli altri conduttori
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Collega due porte di stazioni con un cavo di rete; i collegamenti già presenti su queste porte vengono sostituiti
+Constraints of the panel layout	Vincoli della disposizione del quadro
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copia un elemento di libreria in una norma diversa da General, come il progetto lo risolve ora o da un'altra norma
 Copies function texts between the single-line diagram and the schematic where one side is empty	Copia i testi di funzione tra lo schema unifilare e lo schema dove un lato è vuoto
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Copia elementi più volte a una distanza fissa con i dati dei loro dispositivi (articoli, cavi, morsettiere, schede PLC); i dispositivi ricevono nuove sigle, i morsetti nuovi numeri
@@ -472,6 +474,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Dimensione della griglia della pagina in mm, una delle dimensioni della griglia dell'editor (Visualizza › Dimensione della griglia), a cui l'editor si aggancia su di essa (solo pagine di schema, di panoramica e grafiche); 0: nessuna propria, vale la dimensione della griglia dell'utente
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Raggruppa gli elementi in un assieme che viene selezionato e spostato insieme; senza nome gli elementi escono dai loro assiemi
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Gruppi da generare, caratteri jolly consentiti (-X*, -W1); vuoto: tutti
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Punto di presa del dispositivo: start (bordo sinistro o superiore), center (predefinito) o end (bordo destro o inferiore)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Consegna i programmi di un armadio alla produzione come commessa: manifest e programmi di tutte le sue facce e barre di rame
 Has a divider between power and signal cables	Ha un setto separatore tra cavi di potenza e di segnale
 Height above the floor in metres	Altezza dal pavimento in metri
@@ -658,6 +661,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Elenca gli elementi di libreria del progetto con tipo, chiave, ID e hash del contenuto; l'hash cambia a ogni modifica dell'elemento, ridenominazione compresa dove l'elemento contiene il proprio nome
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Elenca le righe dei testi del progetto senza traduzione, per ogni lingua di destinazione, con i punti in cui compaiono
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Elenca i piani di montaggio degli armadi con le loro facce, lamiere e distanziali
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Elenca i punti di montaggio delle guide di un armadio e i punti di presa dei suoi dispositivi, con la loro posizione sulla faccia, e la coppia con cui è montato ogni dispositivo
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Elenca gli schemi di numerazione degli elementi di libreria: tipo, segmenti e livelli dell'albero
 Lists the page templates (built-in and the project's own)	Elenca i modelli di pagina (integrati e quelli del progetto)
 Lists the page types: the built-in ones and those of the project, with their flags	Elenca i tipi di pagina: quelli predefiniti e quelli del progetto, con i loro indicatori
@@ -753,7 +757,9 @@ Motions of the simulation	Movimenti della simulazione
 Mounting height above the floor in mm (default: that of the part)	Altezza di montaggio dal pavimento in mm (predefinita: quella dell'articolo)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Piano di montaggio: il suo nome o il suo numero nell'armadio (1 è il primo)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensioni della piastra di montaggio come larghezza e altezza; un oggetto vuoto ripristina la piastra centrata
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Punto di montaggio della guida: line (in qualsiasi posizione, predefinito), start (estremità sinistra o superiore), center o end (estremità destra o inferiore)
 Mounting size must contain a positive width and height	Le dimensioni di montaggio devono contenere larghezza e altezza positive
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Monta un dispositivo su una guida con una coppia di punti: il suo punto di presa va sul punto di montaggio della guida (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Sposta una colonna di uno schema di marcatura prima di un'altra colonna; la marcatura esportata segue questo ordine
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Sposta un punto di passaggio del percorso di un conduttore, cavo o tubo; l'instradamento segnala un errore dove il percorso non può passarvi
 Moves a core of a cable before another core; wires keep their cores	Sposta un'anima di un cavo prima di un'altra anima; i fili mantengono le loro anime
@@ -1020,6 +1026,7 @@ Pin designation	Designazione del pin
 Pin designation to put it before; without it: at the end	Designazione del pin prima del quale inserirlo; senza: alla fine
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fissa un elemento di libreria alla revisione del progetto: una sincronizzazione della libreria lo elenca come fissato e non lo sostituisce né lo rimuove, anche quando l'origine è più recente, finché non viene sbloccato
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fissa un elemento di libreria a una norma dell'elenco del suo tipo, così che la sua chiave sia risolta da lì qualunque cosa stia davanti
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Posizione del punto di presa sulla linea in mm dall'inizio della guida; per impostazione predefinita la posizione più vicina al dispositivo
 Placed by hand: X offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento X del primo contatto dal punto di inserimento in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento Y del primo contatto dal punto di inserimento in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori dei segnaposto KEY=valore; KEY2=valore (può usare {OPTION})
@@ -1115,6 +1122,7 @@ Quantity per end (default 1)	Quantità per estremità (predefinito 1)
 R/X ratio of the supply impedance	Rapporto R/X dell'impedenza di rete
 Rack number	Numero rack
 Rail id (action rail)	ID guida (azione rail)
+Rail id; the nearest rail on the face of the device by default	ID della guida; per impostazione predefinita la guida più vicina sulla faccia del dispositivo
 Rapid traverse, mm/min	Avanzamento rapido, mm/min
 Rated current of the supply in A (0: not limited)	Corrente nominale dell'alimentazione in A (0: illimitata)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Potenza nominale del trasformatore che alimenta la rete in kVA (0: nessuno, le correnti di cortocircuito sono indicate)

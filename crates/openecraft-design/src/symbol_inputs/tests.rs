@@ -134,6 +134,20 @@ fn a_changed_definition_reaches_every_placement() {
 }
 
 #[test]
+fn a_renamed_input_keeps_its_conditions_and_values() {
+    let mut prj = project();
+    set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", Some("true"))])).unwrap();
+    define_symbol_inputs(&mut prj, "user:socket", &Definition { rename: Some(("usb".into(), "charger".into())), ..Default::default() }).unwrap();
+    let u = &prj.symbols[0];
+    assert_eq!((u.inputs[1].name.as_str(), u.pins[2].when.as_str(), condition(&u.prims[1]).as_str()), ("charger", "not charger", "charger"));
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:socket?charger=true");
+    assert_eq!(prj.pages[0].symbols[0].pins, ["L", "D", "N", "PE"]);
+    for name in ["outlets", "Two words", ""] {
+        assert!(define_symbol_inputs(&mut prj, "user:socket", &Definition { rename: Some(("charger".into(), name.into())), ..Default::default() }).is_err(), "{name}");
+    }
+}
+
+#[test]
 fn a_scaled_and_turned_symbol_keeps_its_wires() {
     let mut prj = project();
     prj.pages[0].wires.clear();
@@ -189,4 +203,22 @@ fn the_check_reports_what_is_wrong_with_values_and_conditions() {
     assert!(found.iter().all(|i| i.target == Some((0, 2))));
     prj.symbols[0].pins[1].when = "colour".into();
     assert_eq!(messages(&prj).len(), 3);
+}
+
+#[test]
+fn a_placed_shipped_socket_outlet_becomes_a_triple_with_usb_and_keeps_tag_and_wire() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "inst_socket_outlet".into(), tag: "-X1".into(), pos: p(60.0, 180.0), pins: vec!["1".into()], ..Default::default() });
+    prj.pages[0].wires.push(crate::model::Wire { id: 2, a: p(60.0, 100.0), b: p(60.0, 176.0), ..Default::default() });
+    prj.fix_next_id();
+    let wires = prj.pages[0].wires.clone();
+    assert_eq!(inputs_of(&prj, "inst_socket_outlet").iter().map(|(i, _)| i.name.as_str()).collect::<Vec<_>>(), ["outlets", "usb", "ip44"]);
+    set_symbol_inputs(&mut prj, 0, 1, &set(&[("outlets", Some("3")), ("usb", Some("true"))])).unwrap();
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!((s.sym.as_str(), s.tag.as_str(), s.pins[0].as_str()), ("inst_socket_outlet?outlets=3&usb=true", "-X1", "1"));
+    assert_eq!(prj.pages[0].wires, wires);
+    assert!(prj.symbols.is_empty() && problems(&prj).is_empty());
+    assert!(set_symbol_inputs(&mut prj, 0, 1, &set(&[("outlets", Some("5"))])).is_err());
+    prj.pages[0].symbols[0].sym = "inst_socket_outlet?outlets=5".into();
+    assert_eq!(problems(&prj).len(), 1);
 }

@@ -1685,7 +1685,9 @@ One schematic page, the potentials of IEC 60204-1	Yksi piirikaaviosivu, IEC 6020
 One-way flow control valve	Yksisuuntainen virtauksensäätöventtiili
 Only a luminaire on the ceiling hangs below it	Vain katon valaisin riippuu sen alla
 Only a luminaire on the ceiling is moved on the floor plan	Vain katon valaisinta siirretään pohjapiirroksessa
+Only a place on the line of the rail takes an offset	Vain paikalla kiskon viivalla on etäisyys
 Only another enclosure can be bayed there	Siihen voidaan liittää vain toinen kotelo
+Only devices are mounted on a rail	Kiskoon asennetaan vain laitteita
 Only revisions that are not released can be submitted	Vain vapauttamattomia revisioita voi lähettää
 Only symbols of the symbol library can be scaled	Vain symbolikirjaston symboleja voi skaalata
 Only the command {} changes what is protected	Vain komento {} muuttaa suojattua sisältöä
@@ -2395,6 +2397,7 @@ Socket outlet	Pistorasia
 Socket outlet three-phase	Pistorasia kolmivaiheinen
 Socket outlet with PE	Maadoitettu pistorasia
 Socket outlet with switch	Kytkimellä varustettu pistorasia
+Socket outlet, 1 to 4 outlets	Pistorasia, 1–4-osainen
 Socket outlet, splash-proof	Roiskesuojattu pistorasia (IP44)
 Socket outlets and power	Pistorasiat ja voima
 Socket outlets office	Toimiston pistorasiat
@@ -2720,6 +2723,7 @@ The masters (stencils) of the Visio file expand to too many shapes	Visio-tiedost
 The median illuminance outside is 0 or above	Ulkoinen mediaanivalaistusvoimakkuus on 0 tai suurempi
 The meter cabinet has no connection point zone (APZ) ({})	Mittarikeskuksessa ei ole liitäntäpistealuetta (APZ) ({})
 The meter cabinet has no field for control devices ({})	Mittarikeskuksessa ei ole kenttää ohjauslaitteille ({})
+The middle of the device would not be on the rail	Laitteen keskikohta ei olisi kiskolla
 The middle of the furniture has to lie in the floor plan of {}	Kalusteen keskikohdan on oltava tilan {} pohjapiirroksessa
 The middle of the task area has to lie in the floor plan of {}	Tehtäväalueen keskikohdan on oltava tilan {} pohjapiirroksessa
 The name of a replacement table must not be empty or start or end with a blank	Korvaustaulukon nimi ei saa olla tyhjä eikä alkaa tai päättyä välilyöntiin
@@ -2828,6 +2832,7 @@ The year of weather does not hold the 8760 hours of a year	Säävuodessa ei ole 
 There is no device box at this point: give the device tag	Tässä pisteessä ei ole laitelaatikkoa: anna laitetunnus
 There is no element at place {}	Kohdassa {} ei ole elementtiä
 There is no free place for another connection point on the outline of this box	Tämän laatikon kehällä ei ole vapaata tilaa uudelle liitäntäpisteelle
+There is no mounting rail on the face of the device	Laitteen pinnalla ei ole asennuskiskoa
 Thermal overload relay	Lämpörele
 Thermal overload relay 1-pole	Terminen ylikuormarele, 1-napainen
 Thermal overload relay 2-pole	Terminen ylikuormarele, 2-napainen
@@ -2963,10 +2968,12 @@ Unknown field {} in the format	Tuntematon kenttä {} muotoilussa
 Unknown flag {} of a regular expression (use i, m, s or x)	Tuntematon säännöllisen lausekkeen valitsin {} (käytä i, m, s tai x)
 Unknown function {}	Tuntematon funktio {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
+Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown job {}	Tuntematon työ {}
 Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
+Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
@@ -3107,7 +3114,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Väärä määrä arvoja kohteelle {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Valmistusvuosi
-Yes / no	Kyllä / ei
 Zener diode	Zener-diodi
 a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
 above	ylhäällä
@@ -3683,6 +3689,8 @@ yellow	keltainen
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: kiskojärjestelmä, jossa on {} kiskoa, yhdistää {} johdinta ({}): oikosulku
 {}: the busbar {} of earth electrode {} does not exist	{0}: maadoituselektrodin {2} kiskoa {1} ei ole
 {}: the class {} has the letter code {} in {}	{}: luokan {} kirjaintunnus on {} skeemassa {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: ehto {} ({}) viittaa osaan tai pisteeseen, jota ei ole
+{}: the constraint {} ({}) of {} is off by {}	{}: ehto {} ({}), {}: poikkeama {}
 {}: the counterpart plug no longer exists	{}: vastapistoketta ei enää ole
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: kohteen {} aukko ulottuu ovilehtien välisen raon yli ja leikataan käsin
 {}: the device has its main function at symbol {}; place that function instead	{}: laitteen päätoiminto on symbolissa {}; sijoita sen sijaan se toiminto

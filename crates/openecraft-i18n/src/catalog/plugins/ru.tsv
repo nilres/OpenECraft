@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Определению кабеля нужны начальная и конечная точки
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Типовые жалюзи: screen, roller_blind, blackout, venetian_25 или louvres_80
 A connection needs two different connection points	Соединению нужны две разные точки подключения
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Зависимость задаёт, как два элемента шкафа расположены друг относительно друга. Элементы можно сдвинуть: сами они за ней не следуют. Решение: верните элементы на место, измените значение зависимости или удалите её.
 A copper bar needs at least one segment	Для медной шины требуется хотя бы один участок
 A mounting plane cannot be parallel to {}	Монтажная плоскость не может быть параллельна {}
 A new formula {} needs its formula	Новой формуле {} нужно выражение
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Соединяет два порта станций сетевым кабелем; существующие соединения на этих портах заменяются
+Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом вместе с данными их устройств (изделия, кабели, клеммники, платы ПЛК); устройства получают новые обозначения, клеммы – новые номера
@@ -472,6 +474,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор привязывает на нём (только листы схем, обзорные и графические листы); 0: собственного нет, действует шаг сетки пользователя
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Точка захвата устройства: start (левый или верхний край), center (по умолчанию) или end (правый или нижний край)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Передаёт программы корпуса в производство как задание: манифест и программы всех его поверхностей и медных шин
 Has a divider between power and signal cables	Есть разделительная перегородка между силовыми и сигнальными кабелями
 Height above the floor in metres	Высота над полом в метрах
@@ -658,6 +661,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование, если элемент содержит своё имя
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Выводит строки текстов проекта без перевода для каждого целевого языка с местами, где они встречаются
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Показывает точки монтажа реек шкафа и точки захвата его устройств с их местом на поверхности, а также пару, которой смонтировано каждое устройство
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Выводит схемы нумерации элементов библиотеки: вид, сегменты и уровни дерева
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the page types: the built-in ones and those of the project, with their flags	Выводит типы листов: встроенные и типы проекта, с их признаками
@@ -753,7 +757,9 @@ Motions of the simulation	Движения симуляции
 Mounting height above the floor in mm (default: that of the part)	Высота монтажа над полом в mm (по умолчанию: из изделия)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Точка монтажа рейки: line (любое место, по умолчанию), start (левый или верхний конец), center или end (правый или нижний конец)
 Mounting size must contain a positive width and height	Монтажный размер должен содержать положительные ширину и высоту
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Монтирует устройство на рейку парой точек: его точка захвата ложится на точку монтажа рейки (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Перемещает столбец схемы маркировки перед другим столбцом; экспорт маркировки следует этому порядку
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Перемещает опорную точку трассы провода, кабеля или трубки; прокладка сообщает об ошибке, если трассу нельзя провести через неё
 Moves a core of a cable before another core; wires keep their cores	Перемещает жилу кабеля перед другой жилой; провода сохраняют свои жилы
@@ -1020,6 +1026,7 @@ Pin designation	Обозначение контакта
 Pin designation to put it before; without it: at the end	Обозначение контакта, перед которым его поставить; без него: в конец
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Закрепляет элемент библиотеки на ревизии проекта: синхронизация библиотеки показывает его как закреплённый и не заменяет и не удаляет его, даже если источник новее, пока его не открепят
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Закрепляет элемент библиотеки за стандартом из списка его вида, чтобы его ключ находился там независимо от того, что стоит перед ним
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Место точки захвата на линии в мм от начала рейки; по умолчанию ближайшее к устройству
 Placed by hand: X offset of its first contact from the insertion point in mm	Размещено вручную: смещение X первого контакта от точки вставки в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Размещено вручную: смещение Y первого контакта от точки вставки в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значения заполнителей KEY=значение; KEY2=значение (можно использовать {OPTION})
@@ -1115,6 +1122,7 @@ Quantity per end (default 1)	Количество на конец (по умол
 R/X ratio of the supply impedance	Отношение R/X полного сопротивления сети
 Rack number	Номер стойки
 Rail id (action rail)	ID рейки (действие rail)
+Rail id; the nearest rail on the face of the device by default	ID рейки; по умолчанию ближайшая рейка на поверхности устройства
 Rapid traverse, mm/min	Ускоренный ход, мм/мин
 Rated current of the supply in A (0: not limited)	Номинальный ток питания в A (0: без ограничения)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Номинальная мощность трансформатора, питающего сеть, в kVA (0: нет, токи короткого замыкания заданы)

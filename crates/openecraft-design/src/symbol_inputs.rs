@@ -5,25 +5,20 @@
 
 use crate::geom::P;
 use crate::issue;
+use openecraft_base::format_lang;
 use crate::issue::{Issue, Severity};
 use crate::model::{Project, SymbolInst};
 use crate::netlist::{pin_designation, Netlist, PinRef};
 use crate::symbols::Prim;
 use crate::symlib::inputs::{self, Values};
-use crate::symlib::{library_key, scale_of, SymbolInput, UserSymbol, PREFIX};
+use crate::symlib::{library_symbol, scale_of, SymbolInput, UserSymbol, PREFIX};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, HashSet};
-
-/// The library symbol a placed key names.
-fn library<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol> {
-    let key = library_key(key);
-    prj.symbols.iter().find(|u| u.key == key)
-}
 
 /// The inputs of the symbol a placed key names, with the value the key gives each.
 pub fn inputs_of(prj: &Project, key: &str) -> Vec<(SymbolInput, Option<String>)> {
     let mut values = inputs::values_of(key);
-    library(prj, key).map(|u| u.inputs.iter().map(|i| (i.clone(), values.remove(&i.name))).collect()).unwrap_or_default()
+    library_symbol(prj, key).map(|u| u.inputs.iter().map(|i| (i.clone(), values.remove(&i.name))).collect()).unwrap_or_default()
 }
 
 /// Sets values of inputs of the placed symbol `id` of page `page`; `None` goes back to the
@@ -32,7 +27,7 @@ pub fn inputs_of(prj: &Project, key: &str) -> Vec<(SymbolInput, Option<String>)>
 pub fn set_symbol_inputs(prj: &mut Project, page: usize, id: u64, set: &BTreeMap<String, Option<String>>) -> Result<(), String> {
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    let u = library(prj, &s.sym).filter(|u| !u.inputs.is_empty()).ok_or_else(|| tr("The symbol has no inputs").to_string())?;
+    let u = library_symbol(prj, &s.sym).filter(|u| !u.inputs.is_empty()).ok_or_else(|| tr("The symbol has no inputs").to_string())?;
     let mut values = inputs::values_of(&s.sym);
     values.retain(|name, _| u.inputs.iter().any(|i| i.name == *name));
     let given: Values = set.iter().filter_map(|(name, value)| Some((name.clone(), value.clone()?))).collect();
@@ -57,7 +52,7 @@ pub fn set_symbol_inputs(prj: &mut Project, page: usize, id: u64, set: &BTreeMap
 pub(crate) fn redraw_as(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<Vec<(u32, String)>, String> {
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    let u = library(prj, key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
+    let u = library_symbol(prj, key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
     let values = inputs::checked(&u.inputs, &inputs::values_of(key))?;
     keeps_points(s, u, &values)?;
     let u = u.clone();
@@ -76,6 +71,8 @@ fn keeps_points(s: &SymbolInst, u: &UserSymbol, values: &Values) -> Result<(), S
 #[derive(Clone, Debug, Default)]
 pub struct Definition {
     pub inputs: Option<Vec<SymbolInput>>,
+    /// The input of the first name gets the second, also in the conditions and for the placed symbols.
+    pub rename: Option<(String, String)>,
     /// Conditions of connection points by their place in the symbol; empty: always there.
     pub pins: BTreeMap<usize, String>,
     /// Conditions of graphics by their place in the symbol; empty: always there.
@@ -91,6 +88,18 @@ pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -
     if let Some(inputs) = &change.inputs {
         new.inputs.clone_from(inputs);
     }
+    if let Some((from, to)) = &change.rename {
+        new.inputs.iter_mut().find(|i| i.name == *from).ok_or_else(|| tr_fmt!("{} is no input of the symbol", from))?.name.clone_from(to);
+        for pin in &mut new.pins {
+            pin.when = format_lang::renamed(&pin.when, from, to);
+        }
+        for mut prim in &mut new.prims {
+            while let Prim::When { when, draw } = prim {
+                *when = format_lang::renamed(when, from, to);
+                prim = draw;
+            }
+        }
+    }
     for (&i, when) in &change.pins {
         new.pins.get_mut(i).ok_or_else(|| tr_fmt!("Connection point index {} is out of range", i))?.when = when.trim().to_string();
     }
@@ -105,7 +114,18 @@ pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -
     if let Some(problem) = inputs::problems(&new).into_iter().find(|p| !had.contains(p)) {
         return Err(problem);
     }
-    let placed = prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().filter(|s| s.library_key() == key).map(move |s| (page, s.id, s.sym.clone()))).collect();
+    // Placed symbols keep the values of the inputs there are.
+    let kept = |sym: &str| {
+        let mut values = inputs::values_of(sym);
+        if let Some((from, to)) = &change.rename {
+            if let Some(value) = values.remove(from) {
+                values.insert(to.clone(), value);
+            }
+        }
+        values.retain(|name, _| new.inputs.iter().any(|i| i.name == *name));
+        inputs::with_values(sym, &values)
+    };
+    let placed = prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().filter(|s| s.library_key() == key).map(move |s| (page, s.id, &s.sym))).map(|(page, id, sym)| (page, id, kept(sym))).collect();
     redraw(prj, placed, &old, new).map(|_| ())
 }
 
@@ -232,7 +252,9 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         out.extend(inputs::problems(u).into_iter().map(|e| issue!(Severity::Error, None, "Symbol {}: {}", name(u), e)));
     }
     for (page, s) in prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().map(move |s| (page, s))) {
-        let Some(u) = s.sym.starts_with(PREFIX).then(|| symbols.get(s.library_key())).flatten() else { continue };
+        // A shipped symbol without values draws with its defaults: nothing to say.
+        let u = if s.sym.starts_with(PREFIX) { symbols.get(s.library_key()).copied() } else { s.sym.contains('?').then(|| library_symbol(prj, &s.sym)).flatten() };
+        let Some(u) = u else { continue };
         let values = inputs::values_of(&s.sym);
         if u.inputs.is_empty() && values.is_empty() {
             continue;

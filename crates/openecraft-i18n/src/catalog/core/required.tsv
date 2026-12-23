@@ -1682,6 +1682,7 @@ Not a change request file: {}	Keine Änderungsantragsdatei: {}	Pas un fichier de
 Not a comparison: {}	Kein Vergleich: {}	Pas une comparaison : {}	No es una comparación: {}
 Not a connection point: {}	Kein Anschlusspunkt: {}	Pas un point de connexion : {}	No es un punto de conexión: {}
 Not a current in A: {}	Kein Strom in A: {}	Pas un courant en A : {}	No es una corriente en A: {}
+Not a name of a branch: {}	Kein Name eines Zweigs: {}	Pas un nom de branche : {}	No es un nombre de rama: {}
 Not a number	Keine Zahl	Pas un nombre	No es un número
 Not a number: {}	Keine Zahl: {}	Pas un nombre : {}	No es un número: {}
 Not a packed project	Kein gepacktes Projekt	Pas un projet compressé	No es un proyecto comprimido
@@ -1752,7 +1753,9 @@ One schematic page, the potentials of IEC 60204-1	Eine Schaltplanseite, die Pote
 One-way flow control valve	Drosselrückschlagventil	Réducteur de débit unidirectionnel	Válvula reguladora de caudal unidireccional
 Only a luminaire on the ceiling hangs below it	Nur eine Leuchte an der Decke kann abgehängt werden	Seul un luminaire au plafond peut être suspendu	Solo una luminaria en el techo puede suspenderse
 Only a luminaire on the ceiling is moved on the floor plan	Nur eine Leuchte an der Decke wird im Grundriss verschoben	Seul un luminaire au plafond se déplace sur le plan	Solo una luminaria en el techo se mueve en la planta
+Only a place on the line of the rail takes an offset	Nur eine Stelle auf der Linie der Schiene nimmt einen Abstand an	Seule une position sur la ligne du rail accepte un décalage	Solo un lugar en la línea del carril admite un desplazamiento
 Only another enclosure can be bayed there	Dort kann nur ein anderes Gehäuse angereiht werden	Seule une autre enveloppe peut y être juxtaposée	Solo se puede alinear allí otra envolvente
+Only devices are mounted on a rail	Nur Betriebsmittel werden auf einer Schiene montiert	Seuls les appareils se montent sur un rail	Solo los dispositivos se montan en un carril
 Only revisions that are not released can be submitted	Nur nicht freigegebene Revisionen können eingereicht werden	Seules les révisions non diffusées peuvent être soumises	Solo se pueden enviar revisiones no liberadas
 Only symbols of the symbol library can be scaled	Nur Symbole der Symbolbibliothek können skaliert werden	Seuls les symboles de la bibliothèque de symboles peuvent être mis à l'échelle	Solo se pueden escalar los símbolos de la biblioteca de símbolos
 Only the command {} changes what is protected	Nur der Befehl {} ändert, was geschützt ist	Seule la commande {} modifie ce qui est protégé	Solo el comando {} cambia lo que está protegido
@@ -2487,6 +2490,7 @@ Socket outlet	Steckdose	Prise de courant	Toma de corriente
 Socket outlet three-phase	Steckdose dreiphasig	Prise de courant triphasée	Toma de corriente trifásica
 Socket outlet with PE	Steckdose mit Schutzkontakt	Prise avec terre	Toma con tierra
 Socket outlet with switch	Steckdose mit Schalter	Prise avec interrupteur	Toma con interruptor
+Socket outlet, 1 to 4 outlets	Steckdose, 1- bis 4-fach	Prise, 1 à 4 postes	Toma de corriente, de 1 a 4 tomas
 Socket outlet, splash-proof	Steckdose, spritzwassergeschützt	Prise étanche aux projections	Toma protegida contra salpicaduras
 Socket outlets and power	Steckdosen und Kraft	Prises de courant et force	Tomas de corriente y fuerza
 Socket outlets office	Steckdosen Büro	Prises de courant bureau	Tomas de corriente oficina
@@ -2721,6 +2725,9 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Der Hersteller der Sc
 The bit of {} is outside the bits {} to {}	Das Bit von {} liegt außerhalb der Bits {} bis {}	Le bit de {} est en dehors des bits {} à {}	El bit de {} está fuera de los bits {} a {}
 The bits of an address must start at 0 or above and be at least 1	Die Bits einer Adresse müssen bei 0 oder höher beginnen und mindestens 1 umfassen	Les bits d'une adresse doivent commencer à 0 ou plus et être au moins 1	Los bits de una dirección deben empezar en 0 o más y ser al menos 1
 The board has no outline on the layer Edge.Cuts	Die Platine hat keinen Umriss auf der Lage Edge.Cuts	La carte n'a pas de contour sur la couche Edge.Cuts	La placa no tiene contorno en la capa Edge.Cuts
+The branch {} cannot be read: {}	Der Zweig {} kann nicht gelesen werden: {}	La branche {} ne peut pas être lue : {}	La rama {} no se puede leer: {}
+The branch {} cannot be written: {}	Der Zweig {} kann nicht geschrieben werden: {}	La branche {} ne peut pas être écrite : {}	La rama {} no se puede escribir: {}
+The branch {} exists already	Der Zweig {} existiert bereits	La branche {} existe déjà	La rama {} ya existe
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Die Schrankanreihung in ihrem Raum: L-förmiger Grundriss, Innenwand, Tür und Fenster, die Anreihung an ihrem Platz, eine Tragschiene mit Steckdose an einer Wand, eine wandmontierte Notleuchte und eine Kabelrinne unter der Decke.	Les armoires juxtaposées dans leur local : plan en L, cloison, porte et fenêtre, les armoires à leur place, un rail avec une prise murale, un éclairage de secours fixé au mur et un chemin de câbles sous le plafond.	La batería de armarios en su sala: planta en L, tabique, puerta y ventana, la batería en su lugar, un carril con una toma de corriente en una pared, una luz de emergencia montada en la pared y una bandeja de cables bajo el techo.
 The cable of {} needs at least {} cores	Das Kabel von {} braucht mindestens {} Adern	Le câble de {} doit avoir au moins {} conducteurs	El cable de {} necesita al menos {} conductores
 The cable tag {} cannot be built from its structure and name; it is kept as written	Das Kabelkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère de câble {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de cable {} no se puede construir con su estructura y nombre; se conserva tal como está escrita
@@ -2750,6 +2757,7 @@ The device tag {} cannot be built from its structure and name; it is kept as wri
 The device with the ID {} was deleted in the project	Das Betriebsmittel mit der ID {} wurde im Projekt gelöscht	L'appareil avec l'ID {} a été supprimé dans le projet	El dispositivo con el ID {} se eliminó en el proyecto
 The device {} has no connection point {}	Das Betriebsmittel {} hat keinen Anschlusspunkt {}	L'appareil {} n'a pas de point de connexion {}	El dispositivo {} no tiene el punto de conexión {}
 The device {} has the ID {} of this system already	Das Betriebsmittel {} hat bereits die ID {} dieses Systems	L'appareil {} a déjà l'ID {} de ce système	El dispositivo {} ya tiene el ID {} de este sistema
+The device {} is called {} on one side and is still used by its old name on the other: rename it there too, then merge	Das Betriebsmittel {} heißt auf einer Seite {} und wird auf der anderen noch unter dem alten Namen verwendet: auch dort umbenennen, dann zusammenführen	L'appareil {} s'appelle {} d'un côté et est encore utilisé sous son ancien nom de l'autre : renommez-le là aussi, puis fusionnez	El aparato {} se llama {} en un lado y en el otro todavía se usa con su nombre antiguo: cámbielo también allí y fusione después
 The distribution cabinet of an apartment building with an 88 kWp PV system, built from Hager univers parts: busbars with surge arrester and connection point zone, consumption and generation metering with NH1 fuse switch disconnectors on component modules, current transformers, voltage paths and meter cabinets with test terminal blocks, heat pump and inverter feeders, grid and system protection with voltage and frequency relay, buffered 24 V supply, fire brigade switch and a coupling switch with motor operator, undervoltage release and auxiliary switch built in; the cabinet comes with its plinth and lifting eyes.	Der Verteilerschrank eines Mehrfamilienhauses mit einer PV-Anlage von 88 kWp, aufgebaut aus Hager-univers-Teilen: Sammelschienen mit Überspannungsableiter und Abschlusspunkt Zählerplatz (APZ), Bezugs- und Erzeugungsmessung mit NH1-Sicherungslasttrennschaltern auf Bausteinen, Stromwandlern, Spannungspfaden und Zählerschränken mit Prüfklemmen, Abgänge für Wärmepumpen und Wechselrichter, NA-Schutz mit Spannungs- und Frequenzrelais, gepufferter 24-V-Versorgung, Feuerwehrschalter und einem Kuppelschalter mit eingebautem Motorantrieb, Unterspannungsauslöser und Hilfsschalter; der Schrank kommt mit Sockel und Kranösen.	L'armoire de distribution d'un immeuble collectif avec une installation PV de 88 kWc, construite avec des pièces Hager univers : jeux de barres avec parafoudre et zone du point de raccordement, comptage de consommation et de production avec interrupteurs-sectionneurs à fusibles NH1 sur modules de montage, transformateurs de courant, circuits de tension et armoires de comptage avec borniers d'essai, départs des pompes à chaleur et des onduleurs, protection de découplage avec relais de tension et de fréquence, alimentation 24 V secourue, interrupteur pompiers et un disjoncteur de couplage avec commande motorisée, déclencheur à minimum de tension et contact auxiliaire intégrés ; l'armoire est livrée avec son socle et ses anneaux de levage.	El cuadro de distribución de un edificio de viviendas con una instalación FV de 88 kWp, construido con piezas Hager univers: embarrados con descargador de sobretensiones y zona del punto de conexión, medida de consumo y de generación con seccionadores fusibles NH1 sobre módulos de montaje, transformadores de corriente, circuitos de tensión y armarios de contador con regletas de prueba, salidas para bombas de calor e inversores, protección de red e instalación con relé de tensión y frecuencia, alimentación de 24 V con respaldo, interruptor de bomberos y un interruptor de acoplamiento con accionamiento motorizado, bobina de mínima tensión y contacto auxiliar integrados; el armario incluye su zócalo y sus cáncamos.
 The drawing has no block named {}	Die Zeichnung hat keinen Block namens {}	Le dessin n'a pas de bloc nommé {}	El dibujo no tiene ningún bloque llamado {}
 The drawing has nothing in the area of the title block	Die Zeichnung hat nichts im Bereich des Schriftfelds	Le dessin n'a rien dans la zone du cartouche	El dibujo no tiene nada en el área del cajetín
@@ -2831,6 +2839,7 @@ The masters (stencils) of the Visio file expand to too many shapes	Die Master (S
 The median illuminance outside is 0 or above	Der Median der Beleuchtungsstärke im Freien liegt bei 0 oder darüber	La médiane de l'éclairement extérieur est de 0 ou plus	La mediana de la iluminancia exterior es 0 o superior
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
 The meter cabinet has no field for control devices ({})	Der Zählerschrank hat kein Feld für Steuergeräte ({})	L'armoire de comptage n'a pas de champ pour les appareils de commande ({})	El armario de contadores no tiene campo para aparatos de control ({})
+The middle of the device would not be on the rail	Die Mitte des Betriebsmittels läge nicht auf der Schiene	Le milieu de l'appareil ne serait pas sur le rail	El centro del dispositivo no quedaría sobre el carril
 The middle of the furniture has to lie in the floor plan of {}	Die Mitte des Möbelstücks muss im Grundriss von {} liegen	Le centre du meuble doit se trouver dans le plan de {}	El centro del mueble debe estar en la planta de {}
 The middle of the task area has to lie in the floor plan of {}	Die Mitte des Bereichs der Sehaufgabe muss im Grundriss von {} liegen	Le centre de la zone de travail doit se trouver dans le plan de {}	El centro del área de tarea debe estar en la planta de {}
 The name of a replacement table must not be empty or start or end with a blank	Der Name einer Ersetzungstabelle darf nicht leer sein und nicht mit einem Leerzeichen beginnen oder enden	Le nom d'une table de remplacement ne doit pas être vide ni commencer ou finir par un espace	El nombre de una tabla de sustitución no debe estar vacío ni empezar o terminar con un espacio
@@ -2872,6 +2881,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Die Plotstiltabelle kommt aus der Norm {}: Um die des Projekts zu ändern, entfernen Sie sie aus der Norm oder nehmen Sie die Norm aus der Liste	La table de styles de tracé vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La tabla de estilos de trazado viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista
 The prefix of {} must be 1 to 4 characters long	Das Präfix von {} muss 1 bis 4 Zeichen lang sein	Le préfixe de {} doit comporter de 1 à 4 caractères	El prefijo de {} debe tener de 1 a 4 caracteres
 The profile {} has no id or no country	Das Profil {} hat keine ID oder kein Land	Le profil {} n'a pas d'identifiant ou pas de pays	El perfil {} no tiene id o no tiene país
+The project and the branch each have a device {} of their own: rename one of them, then merge	Das Projekt und der Zweig haben je ein eigenes Betriebsmittel {}: eines umbenennen, dann zusammenführen	Le projet et la branche ont chacun leur propre appareil {} : renommez l'un des deux, puis fusionnez	El proyecto y la rama tienen cada uno un aparato {} propio: cambie el nombre de uno de ellos y fusione después
 The project cannot be written as files: {}	Das Projekt kann nicht als Dateien geschrieben werden: {}	Le projet ne peut pas être écrit sous forme de fichiers : {}	El proyecto no se puede escribir como archivos: {}
 The project does not open: {}	Das Projekt lässt sich nicht öffnen: {}	Le projet ne s'ouvre pas : {}	El proyecto no se abre: {}
 The project file {} is missing	Die Projektdatei {} fehlt	Le fichier de projet {} est manquant	Falta el archivo de proyecto {}
@@ -2956,9 +2966,11 @@ The workbook has no sheet	Die Arbeitsmappe hat kein Blatt	Le classeur n'a pas de
 The working plane has to lie between the floor and the ceiling at {} mm	Die Nutzebene muss zwischen dem Boden und der Decke auf {} mm liegen	Le plan utile doit se trouver entre le sol et le plafond à {} mm	El plano de trabajo debe estar entre el suelo y el techo a {} mm
 The year of weather does not hold the 8760 hours of a year	Das Wetterjahr enthält nicht die 8760 Stunden eines Jahres	L'année météorologique ne contient pas les 8760 heures d'une année	El año meteorológico no contiene las 8760 horas de un año
 There is a page template {} already	Es gibt bereits eine Seitenvorlage {}	Il existe déjà un modèle de page {}	Ya existe una plantilla de página {}
+There is no branch {}	Es gibt keinen Zweig {}	Il n'y a pas de branche {}	No hay ninguna rama {}
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja
+There is no mounting rail on the face of the device	Auf der Fläche des Betriebsmittels gibt es keine Tragschiene	Il n'y a pas de rail de montage sur la face de l'appareil	No hay ningún carril de montaje en la cara del dispositivo
 Thermal overload relay	Thermisches Überlastrelais	Relais thermique	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Thermisches Überlastrelais 1-polig	Relais thermique 1 pôle	Relé térmico de sobrecarga 1 polo
 Thermal overload relay 2-pole	Thermisches Überlastrelais 2-polig	Relais thermique 2 pôles	Relé térmico de sobrecarga 2 polos
@@ -3098,10 +3110,12 @@ Unknown field {} in the format	Unbekanntes Feld {} im Format	Champ inconnu {} da
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
+Unknown handle: {}	Unbekannter Anfasspunkt: {}	Point d'accroche inconnu : {}	Punto de agarre desconocido: {}
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
 Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble inconnu : {}	Tipo de mueble desconocido: {}
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
+Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu : {}	Punto de montaje desconocido: {}
 Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} dans la formule	Nombre desconocido {} en la fórmula
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
@@ -3244,7 +3258,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Falsche Anzahl Werte für {}	Mauvais nombre de valeurs pour {}	Número de valores incorrecto para {}
 XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Baujahr	Année de construction	Año de fabricación
-Yes / no	Ja / nein	Oui / non	Sí / no
 Zener diode	Z-Diode	Diode Zener	Diodo Zener
 a part file with variants belongs in a parts folder, not in a project	eine Artikeldatei mit Varianten gehört in einen Artikelordner, nicht in ein Projekt	un fichier d'article avec variantes appartient à un dossier d'articles, pas à un projet	un archivo de artículo con variantes pertenece a una carpeta de artículos, no a un proyecto
 above	oben	en haut	arriba
@@ -3252,6 +3265,7 @@ accepted	angenommen	acceptée	aceptada
 added	hinzugefügt	ajouté	añadido
 and {} more parts	und {} weitere Artikel	et {} autres articles	y {} artículos más
 and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
+another program changed it	ein anderes Programm hat ihn geändert	un autre programme l'a modifiée	otro programa la ha modificado
 auto: {} (cable {})	auto: {} (Kabel {})	auto : {} (câble {})	auto: {} (cable {})
 auto: {} (connection class {})	auto: {} (Verbindungsklasse {})	auto : {} (classe de liaison {})	auto: {} (clase de conexión {})
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
@@ -3838,6 +3852,8 @@ yellow	gelb	jaune	amarillo
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: Das Sammelschienensystem mit {} Schienen verbindet {} Leiter ({}): Kurzschluss	{} : le système de jeu de barres à {} barres relie {} conducteurs ({}) : court-circuit	{}: el sistema de embarrado con {} barras une {} conductores ({}): cortocircuito
 {}: the busbar {} of earth electrode {} does not exist	{}: die Schiene {} des Erders {} existiert nicht	{} : la barrette {} de la prise de terre {} n'existe pas	{}: la barra {} del electrodo de tierra {} no existe
 {}: the class {} has the letter code {} in {}	{}: Die Klasse {} hat den Kennbuchstaben {} in {}	{} : la classe {} a le code lettre {} dans {}	{}: la clase {} tiene el código de letras {} en {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: Die Bedingung {} ({}) nennt ein Element oder einen Punkt, den es nicht gibt	{} : la contrainte {} ({}) nomme un élément ou un point qui n'existe pas	{}: la restricción {} ({}) nombra un elemento o un punto que no existe
+{}: the constraint {} ({}) of {} is off by {}	{}: Die Bedingung {} ({}) von {} ist um {} verfehlt	{} : la contrainte {} ({}) de {} présente un écart de {}	{}: la restricción {} ({}) de {} se desvía {}
 {}: the counterpart plug no longer exists	{}: der Gegenstecker existiert nicht mehr	{} : le contre-connecteur n'existe plus	{}: el conector complementario ya no existe
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: Der Ausschnitt für {} reicht über die Fuge zwischen den Türflügeln und wird von Hand geschnitten	{} : la découpe pour {} passe par-dessus le joint entre les vantaux de la porte et est faite à la main	{}: el recorte para {} sobrepasa la junta entre las hojas de la puerta y se hace a mano
 {}: the device has its main function at symbol {}; place that function instead	{}: Die Hauptfunktion des Betriebsmittels liegt bei Symbol {}; stattdessen diese Funktion platzieren	{} : la fonction principale de l'appareil est au symbole {} ; placez plutôt cette fonction	{}: la función principal del dispositivo está en el símbolo {}; coloque esa función en su lugar

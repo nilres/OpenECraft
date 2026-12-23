@@ -148,7 +148,7 @@ Constraints are stored from the start and are inert until a solver exists. They 
 | `layout_space_id` | ID | The space |
 | `kind` | enum | `coincide` (a point on a point, a face on a face), `align` (axes or edges parallel or on one line), `distance` (between two references), `offset` (a fixed offset from a reference), `angle`, `fix` ([E-16-194](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md): fix and free rotation exist as mate types too) |
 | `refs` | ordered list of (placement ID, feature ID or face) | The references; arity by kind (two for most, one for `fix`) |
-| `parameters` | JSON | `value` in mm or degrees, `axis`, `flip` |
+| `parameters` | typed columns | `value` in mm (signed for `offset`) or degrees, `axis`, and `at`, the place of a `fix` |
 | `driving` | bool | A driving constraint is to be satisfied; a non-driving one only measures (a dimension) |
 | `state` | enum | `satisfied`, `broken`; a **derived** value given by the query `constraint_state`, never in a file |
 

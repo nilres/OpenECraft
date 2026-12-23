@@ -1327,7 +1327,9 @@ One schematic page, the potentials of IEC 60204-1	一个原理图页，IEC 60204
 One-way flow control valve	单向节流阀
 Only a luminaire on the ceiling hangs below it	只有天花板上的灯具才能悬吊在其下方
 Only a luminaire on the ceiling is moved on the floor plan	只有天花板上的灯具才能在平面图上移动
+Only a place on the line of the rail takes an offset	只有导轨线上的位置可以有距离
 Only another enclosure can be bayed there	那里只能并接另一个机柜
+Only devices are mounted on a rail	只有设备可以安装在导轨上
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
 Only {}	仅 {}
@@ -2167,6 +2169,7 @@ The luminaire can hang 0 to {} mm below the ceiling	灯具可悬吊在天花板�
 The macro box has no items left	宏边框中已没有元素
 The maintenance factor is above 0 and at most 1	维护系数大于 0 且至多为 1
 The median illuminance outside is 0 or above	室外照度中位数为 0 或更大
+The middle of the device would not be on the rail	设备的中心将不在导轨上
 The middle of the furniture has to lie in the floor plan of {}	家具的中心必须位于 {} 的平面图内
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The next free id is already in use	下一个空闲 ID 已被占用
@@ -2234,6 +2237,7 @@ The workbook has no sheet	工作簿中没有工作表
 The working plane has to lie between the floor and the ceiling at {} mm	工作面必须位于地面与天花板之间，高度为 {} mm
 The year of weather does not hold the 8760 hours of a year	气象年不含一年的 8760 小时
 There is no element at place {}	位置 {} 没有元素
+There is no mounting rail on the face of the device	设备所在面上没有安装导轨
 Thermal overload relay	热过载继电器
 Thermal overload relay 1-pole	热过载继电器，1 极
 Thermal overload relay 2-pole	热过载继电器，2 极
@@ -2351,10 +2355,12 @@ Unknown cable {}	未知电缆 {}
 Unknown copy scope {}: give full, without_reports, header or interactive	未知的复制范围 {}：请指定 full、without_reports、header 或 interactive
 Unknown function {}	未知功能 {}
 Unknown function {} in the formula	公式中有未知运算 {}
+Unknown handle: {}	未知的固定点：{}
 Unknown job {}	未知作业 {}
 Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown macro	未知宏
+Unknown mounting point: {}	未知的安装点：{}
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown object: {}	未知对象：{}
 Unknown representation type: {}	未知表示类型：{}
@@ -2466,7 +2472,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
-Yes / no	是 / 否
 Zener diode	齐纳二极管
 above	上方
 accepted	已接受
@@ -2838,6 +2843,8 @@ yellow	黄色
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
+{}: the constraint {} ({}) names an item or a point that does not exist	{}：约束 {}（{}）指向不存在的元件或点
+{}: the constraint {} ({}) of {} is off by {}	{}：约束 {}（{}），{}：偏差 {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}：{} 的开孔跨过了门扇之间的连接处，需手工加工
 {}: the device has its main function at symbol {}; place that function instead	{}：设备的主功能在符号 {} 上；请放置该功能
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}：该设备没有可放置到安装板布局中的主功能；请使用 place_panel_device
