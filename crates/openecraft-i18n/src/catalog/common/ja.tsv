@@ -29,6 +29,10 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+Align bottom	下揃え
+Align left	左揃え
+Align right	右揃え
+Align top	上揃え
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
 Angle	角度
@@ -79,7 +83,9 @@ Catalog id	カタログ ID
 Category	カテゴリ
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centimetre	センチメートル
+Centre horizontally	左右中央揃え
 Centre point	中心
+Centre vertically	上下中央揃え
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -949,6 +955,7 @@ Working plane	作業面
 X position in mm (window macros)	X 位置 (mm、ウィンドウマクロ)
 Y position in mm, downwards (window macros)	Y 位置 (mm、下向き、ウィンドウマクロ)
 Yes	はい
+Yes / no	はい / いいえ
 Zs max (Ω)	Zs 最大 (Ω)
 access denied	アクセスが拒否されました
 approved	承認済み
@@ -989,6 +996,7 @@ yes	はい
 {} lx, uniformity {}	{} lx、均斉度 {}
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
+{} on page {}	ページ {1} 上の {0}
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} symbols	{} 個のシンボル

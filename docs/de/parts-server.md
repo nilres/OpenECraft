@@ -105,7 +105,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   DN140B, Panel RC132V, Feuchtraumleuchte WT120C, Wandleuchte WL120V), `spelsberg` (Abzweigdosen
   Abox 025-L bis 350-L, als Gehäuse des Raums platziert), `striebel_john` (Wandschränke ComfortLine A mit 5 bis 9 Reihen
   und 1 bis 5 Feldbreiten mit den Zähler-, Verteiler- und Mediafeldern ihrer Höhe, Türen, Verschlüssen,
-  Flanschen und weiterem Zubehör), `victron` (MultiPlus-II Wechselrichter /
+  Flanschen und weiterem Zubehör), `jung` und `theben` (KNX-Spannungsversorgungen, IP-Router, Schalt-, Dimm-, Jalousie- und Heizungsaktoren und Binäreingänge für die Hutschiene; auch `abb`, `gira`, `hager`, `schneider_electric` und `siemens` enthalten solche KNX-Geräte), `victron` (MultiPlus-II Wechselrichter /
   Ladegerät, Inverter RS Smart Solar, SmartSolar MPPT, Orion-Tr, Cerbo GX, SmartShunt, BMV-712, Lynx
   Distributor; überwiegend Artikel für die direkte Wandmontage), `wago` (Verbindungsklemmen 221 und
   2273 für Abzweigdosen) und `weidmueller` (Klemmen,
@@ -349,17 +349,42 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   › Artikelverwaltung › 🌐 Artikelserver* lädt alle Artikel herunter oder lädt Artikel
   hoch. Die Projektprüfung warnt vor Betriebsmitteln mit abgekündigten Artikeln;
   `use_successor_parts` stellt sie um.
-- Der Server spricht einfaches HTTP, sodass Token und Passwörter unverschlüsselt über
-  das Netzwerk gehen. Halten Sie ihn auf `127.0.0.1` hinter einem TLS-Reverse-Proxy,
-  wenn er von anderen Maschinen erreichbar ist, z. B. mit
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_TLS_CERT`,
+  `OPENECRAFT_TLS_KEY`, `tls_cert` / `tls_key` in der Konfigurationsdatei) liefert HTTPS mit
+  einem Zertifikat und seinem privaten Schlüssel (PEM, z. B. von Let's
+  Encrypt); er liest sie beim Start, starten Sie ihn also nach einer Erneuerung neu. `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
+  Start ein selbstsigniertes Zertifikat und behält es im Ordner `<data>.tls` neben der Datenbank; der Server
+  schreibt bei jedem Start seinen Fingerabdruck ins Log
+  (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`), damit die Benutzer ihn vergleichen.
+  Ohne TLS-Option spricht der Server einfaches HTTP, sodass Token und Passwörter
+  unverschlüsselt über das Netzwerk gehen: Halten Sie ihn dann auf `127.0.0.1` hinter
+  einem TLS-Reverse-Proxy, wenn er von anderen Maschinen erreichbar ist, z. B. mit
   [Caddy](https://caddyserver.com/), das das Zertifikat holt:
   `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- **Verschlüsselung erzwingen**: Der Editor, der Artikelmanager und die Kommandozeile
+  senden einfaches `http://` nur an diesen Computer (`localhost`, `127.0.0.1`, `::1`)
+  und lehnen es zu anderen Servern mit einer Meldung ab. Für Tests und geschlossene
+  Labornetze wird es in *Einstellungen › Server › Erweitert* ausgeschaltet
+  (Artikelmanager: *Erweitert* neben *Verbinden*; Kommandozeile:
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Desktop-Programme prüfen das Zertifikat
+  gegen die öffentlichen Zertifizierungsstellen: Weder einem selbstsignierten Zertifikat
+  noch einem der eigenen Zertifizierungsstelle eines Unternehmens vertrauen sie bisher.
+  Ein Browser vertraut dem, was sein Computer vertraut, und einem selbstsignierten
+  Zertifikat nach seiner Warnung. Auch der Webeditor folgt der Einstellung, selbst wenn er
+  über `http://` geöffnet ist.
 - Hinter einem Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare
   Tunnel mit `https://example.com/parts`, starten Sie den Server mit `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` in der Konfigurationsdatei): Er antwortet unter
   dem Pfad und weiterhin unter der Wurzel, für Clients im Netzwerk; die Clients
   verwenden `https://example.com/parts`. So trägt ein Hostname den Artikelserver, den
   Projektserver (`/projects`) und den Web-Editor (`/editor/`).
+- Hinter einem Reverse-Proxy kommt jede Anfrage von der Adresse des Proxys: Nennen Sie
+  sie mit `--trusted-proxy 127.0.0.1` (`trusted_proxies` in der Konfigurationsdatei),
+  damit fehlgeschlagene Anmeldungen je Client gezählt werden. Der Client ist die letzte
+  Adresse von `X-Forwarded-For`, die nginx (mit
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy und ein Cloudflare
+  Tunnel anfügen; `--client-ip-header` (`client_ip_header`) nennt einen anderen Header, den
+  der Proxy selbst setzen muss ([Cloudflare](access-control.md#cloudflare-access-artikelserver)).
 
 ## Öffentlicher Artikelserver
 

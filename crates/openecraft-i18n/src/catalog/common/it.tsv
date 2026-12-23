@@ -29,6 +29,10 @@ Add link	Aggiungi link
 Add to favorites	Aggiungi ai preferiti
 Address	Indirizzo
 Administrator	Amministratore
+Align bottom	Allinea in basso
+Align left	Allinea a sinistra
+Align right	Allinea a destra
+Align top	Allinea in alto
 Aluminium	Alluminio
 Ambient temperature	Temperatura ambiente
 Angle	Angolo
@@ -81,7 +85,9 @@ Catalog id	ID catalogo
 Category	Categoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa i suoi livelli, ad es. Motori / Stella-triangolo
 Centimetre	Centimetro
+Centre horizontally	Centra orizzontalmente
 Centre point	Centro
+Centre vertically	Centra verticalmente
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
@@ -956,6 +962,7 @@ Working plane	Piano di lavoro
 X position in mm (window macros)	Posizione X in mm (macro finestra)
 Y position in mm, downwards (window macros)	Posizione Y in mm, verso il basso (macro finestra)
 Yes	Sì
+Yes / no	Sì / no
 Zs max (Ω)	Zs max (Ω)
 access denied	accesso negato
 approved	approvato
@@ -986,6 +993,7 @@ yes	sì
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano
+{} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
 {} exists already	{} esiste già
@@ -998,6 +1006,7 @@ yes	sì
 {} lx, uniformity {}	{} lx, uniformità {}
 {} mm	{} mm
 {} must not be negative	{} non deve essere negativo
+{} on page {}	{} nella pagina {}
 {} parts	{} articoli
 {} projects	{} progetti
 {} symbols	{} simboli

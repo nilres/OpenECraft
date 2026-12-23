@@ -29,6 +29,10 @@ Add link	Lägg till länk
 Add to favorites	Lägg till i favoriter
 Address	Adress
 Administrator	Administratör
+Align bottom	Justera nederkant
+Align left	Vänsterjustera
+Align right	Högerjustera
+Align top	Justera överkant
 Aluminium	Aluminium
 Ambient temperature	Omgivningstemperatur
 Angle	Vinkel
@@ -81,7 +85,9 @@ Catalog id	Katalog-ID
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" skiljer dess nivåer åt, t.ex. Motorer / Stjärna-triangel
 Centimetre	Centimeter
+Centre horizontally	Centrera horisontellt
 Centre point	Centrum
+Centre vertically	Centrera vertikalt
 Centred	Centrerad
 Certificates	Certifikat
 Change	Ändring
@@ -956,6 +962,7 @@ Working plane	Arbetsplan
 X position in mm (window macros)	X-position i mm (fönstermakron)
 Y position in mm, downwards (window macros)	Y-position i mm, nedåt (fönstermakron)
 Yes	Ja
+Yes / no	Ja / nej
 Zs max (Ω)	Zs max (Ω)
 access denied	åtkomst nekad
 approved	godkänd
@@ -986,6 +993,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} cannot be operated by hand	{} kan inte manövreras manuellt
+{} changes of the operation journal were not in the files yet: they were replayed	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen
 {} circuits	{} kretsar
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan
@@ -998,6 +1006,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, jämnhet {}
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
+{} on page {}	{} på sida {}
 {} parts	{} artiklar
 {} projects	{} projekt
 {} symbols	{} symboler

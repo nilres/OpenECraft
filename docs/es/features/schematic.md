@@ -276,6 +276,8 @@ los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un 
 conmutado en ambas. Comandos:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Además del punto de interrupción con flecha abierta, la biblioteca tiene uno compacto (*Punto de interrupción, compacto*, `intr_compact`): un vástago corto con una pequeña flecha rellena y su nombre junto a la punta, para esquemas de distribución densos. Se comporta en todo como el otro: la dirección, las cadenas y las referencias cruzadas vienen de su función, no de su dibujo, y sustituir uno por otro las conserva.
+
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y
 un punto entrante (flecha a la izquierda o hacia arriba) solo a los puntos salientes de
@@ -474,7 +476,9 @@ verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación P
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
 predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* cambian el orden de la lista (comando
 `move_layer`; renombrar y eliminar son `rename_layer` y `remove_layer`); el orden solo sirve para
-mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
+mostrarlas y no cambia lo que se dibuja encima. Los textos de símbolos y
+conexiones (designación de dispositivo, propiedades colocadas, designaciones de los puntos de conexión, imagen de contactos, etiquetas de las conexiones) se pueden
+poner en una capa en el modo de texto y toman su color, estilo de texto, transparencia y visibilidad. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
 **Extremos en flecha:** las líneas, arcos, polilíneas y splines abiertos llevan una punta
@@ -618,18 +622,18 @@ como el de los demás símbolos.
 
 *Edición › Modo de texto* (Mayús + T) muestra cada texto de los símbolos y conexiones
 seleccionados en un marco discontinuo: el bloque de identificación, las propiedades colocadas, las designaciones de
-los puntos de conexión, los textos de los puntos de interrupción, la imagen de contactos,
+los puntos de conexión, los textos de los puntos de interrupción, la imagen de contactos, los textos que el propio símbolo escribe de su aparato (número e identificador de regleta de un borne, designación; solo lo que se cambia queda definido por el usuario en este símbolo, el resto sigue al símbolo),
 las etiquetas colocadas de las conexiones (número, color, sección, núcleo, cable) y los
 textos de los núcleos. Un campo sin valor también tiene marco y muestra su nombre en gris encima;
 un clic en él escribe su valor en el sitio, un doble clic lo hace en cualquier campo con un
-valor propio. Un clic da a un campo un asa: arrástrelo en la rejilla (Alt: libremente),
+valor propio. Un clic da a un campo un asa: al arrastrarlo, la línea base de su primera línea cae en la rejilla de la página (Alt: libremente; con un texto inclinado la rejilla gira con él, de modo que los textos con el mismo ángulo quedan alineados),
 gírelo con su asa de giro (como el asa de un símbolo: pasos de 15°, 1° con Alt pulsada), estreche o ensanche su
 cuadro con las asas laterales, y el texto se ajusta al cuadro. La barra inferior fija la
 altura del texto, negrita y cursiva, la alineación, el ángulo, la capa y el ancho del
 cuadro, en la medida en que el texto los tenga, y *Restablecer* lo devuelve a su posición
 automática. Ctrl + clic en otro símbolo o conexión muestra también sus textos. Ctrl + clic o un marco da un asa a varios campos, que se mueven y se formatean
 juntos; las flechas los mueven para que la línea base de la primera línea caiga en la
-siguiente línea de la rejilla, Alt + flecha en 0,1 mm; Tab y Mayús + Tab pasan el asa al texto siguiente y al anterior en orden de
+siguiente línea de la rejilla, Alt + flecha en 0,1 mm; Ctrl + A da un asa a todos los textos mostrados que tienen un valor y, se agarre donde se agarre el grupo, el primer texto del objeto seleccionado primero es el que cae en la rejilla; *Aplicar a la selección* en la barra da a cada objeto seleccionado con el mismo símbolo los lugares y ajustes de todos los textos del objeto seleccionado primero; Tab y Mayús + Tab pasan el asa al texto siguiente y al anterior en orden de
 lectura. Mientras se arrastran textos, una línea fina lleva de cada uno a su símbolo o
 conexión: una etiqueta colocada de una conexión va al centro de la conexión recta de su
 conexión más cercana al punto donde se suelta, también a otra conexión de la misma conexión.
@@ -639,7 +643,9 @@ selección y sigue activo hasta que Esc o *Edición › Modo de texto* lo termin
 herramienta también lo termina). Las posiciones se guardan con
 el proyecto, así que toda impresión y toda exportación las muestran.
 
-Varios campos con asa se mueven, giran (cada uno sobre su propio sitio, el mismo ángulo),
+Varios campos con asa tienen un marco común. Se mueven juntos y el texto agarrado cae en la
+rejilla; el asa de giro de ese marco los gira como grupo alrededor de su centro, mientras que el
+ángulo de la barra gira cada uno sobre su propio sitio;
 reciben el mismo ancho de cuadro y el mismo ajuste de la barra juntos; un clic en uno de
 ellos conserva los demás y le pone las asas. El bloque de identificación tiene su propia
 altura de texto (las demás líneas en proporción), negrita y cursiva, alineación, ángulo y
@@ -701,7 +707,7 @@ identificador, dirección y designaciones. Comando:
 
 El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
 páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), su
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), su
 posición y si se evalúan sus puntos de conexión (`analysed`); un dispositivo que no está
 colocado en ninguna parte tiene una lista vacía.
 

@@ -30,6 +30,10 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+Align bottom	Igazítás alulra
+Align left	Igazítás balra
+Align right	Igazítás jobbra
+Align top	Igazítás felülre
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
 Angle	Szög
@@ -82,7 +86,9 @@ Catalog id	Katalógusazonosító
 Category	Kategória
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centimetre	Centiméter
+Centre horizontally	Vízszintes középre igazítás
 Centre point	Középpont
+Centre vertically	Függőleges középre igazítás
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
@@ -959,6 +965,7 @@ Working plane	Munkasík
 X position in mm (window macros)	X pozíció mm-ben (ablakmakrók)
 Y position in mm, downwards (window macros)	Y pozíció mm-ben, lefelé (ablakmakrók)
 Yes	Igen
+Yes / no	Igen / nem
 Zs max (Ω)	Zs max. (Ω)
 access denied	hozzáférés megtagadva
 approved	jóváhagyva
@@ -989,6 +996,7 @@ yes	igen
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel
+{} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik
@@ -1001,6 +1009,7 @@ yes	igen
 {} lx, uniformity {}	{} lx, egyenletesség {}
 {} mm	{} mm
 {} must not be negative	A(z) {} nem lehet negatív
+{} on page {}	{}, a(z) {}. oldalon
 {} parts	{} alkatrész
 {} projects	{} projekt
 {} symbols	Szimbólumok: {}
