@@ -13,6 +13,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::time::Duration;
 
 /// End of the name of a record, after the id of the plugin.
 const RECORD: &str = ".install.json";
@@ -85,6 +86,20 @@ fn failed(path: &Path) -> impl Fn(std::io::Error) -> String + '_ {
 
 fn unread(path: &Path) -> impl Fn(std::io::Error) -> String + '_ {
     |e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))
+}
+
+/// Moves a file or folder; one another program holds for a moment (on Windows a virus scanner reading new files) is tried
+/// again for about three seconds.
+fn rename(from: &Path, to: &Path) -> std::io::Result<()> {
+    let mut wait = Duration::from_millis(25);
+    loop {
+        match std::fs::rename(from, to) {
+            Err(e) if cfg!(windows) && matches!(e.kind(), std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::ResourceBusy) && wait < Duration::from_secs(2) => std::thread::sleep(wait),
+            Err(e) if cfg!(windows) && matches!(e.raw_os_error(), Some(32 | 33)) && wait < Duration::from_secs(2) => std::thread::sleep(wait),
+            done => return done,
+        }
+        wait *= 2;
+    }
 }
 
 fn refused(message: String) -> String {
@@ -190,7 +205,7 @@ impl<'a> Installer<'a> {
         let (staging, dir, path) = (self.staging()?, self.plugin_dir(id), self.record_path(id));
         // Moved away first: a plugin whose program runs stays whole when Windows refuses to move it.
         if dir.symlink_metadata().is_ok() {
-            std::fs::rename(&dir, staging.0.join("old")).map_err(failed(&dir))?;
+            rename(&dir, &staging.0.join("old")).map_err(failed(&dir))?;
         }
         std::fs::remove_file(&path).map_err(failed(&path))?;
         Ok(record)
@@ -253,16 +268,16 @@ impl<'a> Installer<'a> {
         std::fs::write(&written, serde_json::to_string_pretty(record).unwrap_or_default()).map_err(failed(&written))?;
         let replaces = dir.symlink_metadata().is_ok();
         if replaces {
-            std::fs::rename(&dir, &old).map_err(failed(&dir))?;
+            rename(&dir, &old).map_err(failed(&dir))?;
         }
-        let placed = std::fs::rename(staging.0.join("new"), &dir).map_err(failed(&dir)).and_then(|()| {
-            std::fs::rename(&written, &path).map_err(|e| {
-                let _ = std::fs::rename(&dir, staging.0.join("new"));
+        let placed = rename(&staging.0.join("new"), &dir).map_err(failed(&dir)).and_then(|()| {
+            rename(&written, &path).map_err(|e| {
+                let _ = rename(&dir, &staging.0.join("new"));
                 failed(&path)(e)
             })
         });
         if placed.is_err() && replaces {
-            let _ = std::fs::rename(&old, &dir);
+            let _ = rename(&old, &dir);
         }
         placed
     }

@@ -218,6 +218,23 @@ fn a_folder_is_copied_and_updates_when_its_version_changes_but_never_to_another_
     assert_eq!(kind_of(&installer.install(&tmp.0.display().to_string(), "", None).unwrap_err()), ErrorKind::Refused);
 }
 
+/// A virus scanner reads new files: Windows moves no folder with an open file in it.
+#[test]
+fn a_file_another_program_holds_for_a_moment_does_not_stop_an_update() {
+    let tmp = Temp::new("held");
+    let (from, installer) = (tmp.0.join("source"), tmp.installer());
+    write(&from, "notes", "1", "");
+    installer.install(&from.display().to_string(), "", None).unwrap();
+    write(&from, "notes", "2", "");
+    let held = std::fs::File::open(installer.plugin_dir("notes").join("main.txt")).unwrap();
+    let scanner = std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(300));
+        drop(held);
+    });
+    assert_eq!(installer.update("notes", None).unwrap().unwrap().version, "2");
+    scanner.join().unwrap();
+}
+
 #[test]
 fn a_symbolic_link_in_a_plugin_is_refused() {
     let tmp = Temp::new("link");
