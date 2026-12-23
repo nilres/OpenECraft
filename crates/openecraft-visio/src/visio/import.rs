@@ -707,6 +707,7 @@ fn collect_shape(el: &Element, at: Place, walk: &mut Walk) -> Result<(), String>
         }
 
         let mut pts: Vec<(f64, f64)> = Vec::new();
+        let mut cur_local: Option<(f64, f64)> = None;
         for row in merged_rows(own_sec, master_sec) {
             match row.kind() {
                 "MoveTo" => {
@@ -714,6 +715,7 @@ fn collect_shape(el: &Element, at: Place, walk: &mut Walk) -> Result<(), String>
                     let lx = row.value("X", scale_x).unwrap_or(0.0);
                     let ly = row.value("Y", scale_y).unwrap_or(0.0);
                     pts.push(tf.apply(lx, ly));
+                    cur_local = Some((lx, ly));
                     parsed_any_geom = true;
                 }
                 "RelMoveTo" => {
@@ -721,18 +723,21 @@ fn collect_shape(el: &Element, at: Place, walk: &mut Walk) -> Result<(), String>
                     let lx = row.value("X", 1.0).unwrap_or(0.0) * w;
                     let ly = row.value("Y", 1.0).unwrap_or(0.0) * h;
                     pts.push(tf.apply(lx, ly));
+                    cur_local = Some((lx, ly));
                     parsed_any_geom = true;
                 }
                 "LineTo" => {
                     let lx = row.value("X", scale_x).unwrap_or(0.0);
                     let ly = row.value("Y", scale_y).unwrap_or(0.0);
                     pts.push(tf.apply(lx, ly));
+                    cur_local = Some((lx, ly));
                     parsed_any_geom = true;
                 }
                 "RelLineTo" => {
                     let lx = row.value("X", 1.0).unwrap_or(0.0) * w;
                     let ly = row.value("Y", 1.0).unwrap_or(0.0) * h;
                     pts.push(tf.apply(lx, ly));
+                    cur_local = Some((lx, ly));
                     parsed_any_geom = true;
                 }
                 "Ellipse" => {
@@ -763,9 +768,112 @@ fn collect_shape(el: &Element, at: Place, walk: &mut Walk) -> Result<(), String>
                         parsed_any_geom = true;
                     }
                 }
-                "ArcTo" | "EllipticalArcTo" | "NURBSTo" | "SplineStart" | "SplineKnot" | "PolyLineTo" => {
+                "ArcTo" => {
+                    if let (Some(x1), Some(y1)) = (row.value("X", scale_x), row.value("Y", scale_y)) {
+                        if let Some((x0, y0)) = cur_local {
+                            let dx = x1 - x0;
+                            let dy = y1 - y0;
+                            let chord = dx.hypot(dy);
+                            let bow_scale = if chord > 1e-9 {
+                                let (nx, ny) = (-dy / chord, dx / chord);
+                                (nx * scale_x).hypot(ny * scale_y)
+                            } else {
+                                1.0
+                            };
+                            let bow = row.value("A", bow_scale).unwrap_or(0.0);
+                            push_arc_to((x0, y0), (x1, y1), bow, &tf, &mut pts);
+                        } else {
+                            pts.push(tf.apply(x1, y1));
+                        }
+                        cur_local = Some((x1, y1));
+                        parsed_any_geom = true;
+                    }
+                }
+                "EllipticalArcTo" | "RelEllipticalArcTo" => {
+                    let rel = row.kind() == "RelEllipticalArcTo";
+                    let (sx, sy) = if rel { (w, h) } else { (scale_x, scale_y) };
+                    let read_xy = |nx: &str, ny: &str| -> Option<(f64, f64)> {
+                        if rel {
+                            Some((row.value(nx, 1.0)? * w, row.value(ny, 1.0)? * h))
+                        } else {
+                            Some((row.value(nx, sx)?, row.value(ny, sy)?))
+                        }
+                    };
+                    if let Some((x1, y1)) = read_xy("X", "Y") {
+                        if let (Some((x0, y0)), Some((mx, my))) = (cur_local, read_xy("A", "B")) {
+                            let angle_c = row.value("C", 1.0).unwrap_or(0.0);
+                            let d_scale = if !rel && (scale_x - scale_y).abs() > 1e-6 {
+                                let (cc, sc) = (angle_c.cos(), angle_c.sin());
+                                let s_maj = (cc * scale_x).hypot(sc * scale_y);
+                                let s_min = (-sc * scale_x).hypot(cc * scale_y);
+                                if s_min > 1e-6 && (s_maj / s_min).is_finite() { s_maj / s_min } else { 1.0 }
+                            } else {
+                                1.0
+                            };
+                            let ratio_d = row.value("D", d_scale).unwrap_or(1.0);
+                            push_elliptical_arc_to((x0, y0), (mx, my), (x1, y1), angle_c, ratio_d, &tf, &mut pts);
+                        } else {
+                            pts.push(tf.apply(x1, y1));
+                        }
+                        cur_local = Some((x1, y1));
+                        parsed_any_geom = true;
+                    }
+                }
+                "RelCubBezTo" => {
+                    if let (Some(x1), Some(y1)) = (row.value("X", 1.0), row.value("Y", 1.0)) {
+                        let p3 = (x1 * w, y1 * h);
+                        if let (Some(p0), Some(a), Some(b), Some(c), Some(d)) = (
+                            cur_local,
+                            row.value("A", 1.0),
+                            row.value("B", 1.0),
+                            row.value("C", 1.0),
+                            row.value("D", 1.0),
+                        ) {
+                            push_cubic_bezier(p0, (a * w, b * h), (c * w, d * h), p3, &tf, &mut pts);
+                        } else {
+                            pts.push(tf.apply(p3.0, p3.1));
+                        }
+                        cur_local = Some(p3);
+                        parsed_any_geom = true;
+                    }
+                }
+                "RelQuadBezTo" => {
+                    if let (Some(x1), Some(y1)) = (row.value("X", 1.0), row.value("Y", 1.0)) {
+                        let p2 = (x1 * w, y1 * h);
+                        if let (Some(p0), Some(a), Some(b)) = (cur_local, row.value("A", 1.0), row.value("B", 1.0)) {
+                            push_quad_bezier(p0, (a * w, b * h), p2, &tf, &mut pts);
+                        } else {
+                            pts.push(tf.apply(p2.0, p2.1));
+                        }
+                        cur_local = Some(p2);
+                        parsed_any_geom = true;
+                    }
+                }
+                "PolyLineTo" => {
+                    let mut last_added: Option<(f64, f64)> = None;
+                    if let Some((e_str, from_master)) = row.formula_or_text("E") {
+                        let (esx, esy) = if from_master { (scale_x, scale_y) } else { (1.0, 1.0) };
+                        for (lx, ly) in parse_polyline_formula(e_str, w, h, esx, esy) {
+                            pts.push(tf.apply(lx, ly));
+                            last_added = Some((lx, ly));
+                            parsed_any_geom = true;
+                        }
+                    }
+                    if let (Some(lx), Some(ly)) = (row.value("X", scale_x), row.value("Y", scale_y)) {
+                        let same = last_added.is_some_and(|(px, py)| (px - lx).abs() + (py - ly).abs() < 1e-6);
+                        if !same {
+                            pts.push(tf.apply(lx, ly));
+                        }
+                        cur_local = Some((lx, ly));
+                        parsed_any_geom = true;
+                    } else if let Some(last) = last_added {
+                        cur_local = Some(last);
+                    }
+                }
+                "NURBSTo" | "SplineStart" | "SplineKnot" => {
                     if let (Some(lx), Some(ly)) = (row.value("X", scale_x), row.value("Y", scale_y)) {
                         pts.push(tf.apply(lx, ly));
+                        cur_local = Some((lx, ly));
                         parsed_any_geom = true;
                     }
                 }
@@ -992,6 +1100,14 @@ impl<'a> GeomRow<'a> {
     fn value(&self, name: &str, scale: f64) -> Option<f64> {
         self.own.and_then(|r| row_f64(r, name)).or_else(|| self.master.and_then(|r| row_f64(r, name)).map(|v| v * scale))
     }
+
+    /// Raw formula (`F`) or value (`V` / element text) of a cell, plus whether it came from the master.
+    fn formula_or_text(&self, name: &str) -> Option<(&'a str, bool)> {
+        self.own
+            .and_then(|r| row_formula_or_str(r, name))
+            .map(|s| (s, false))
+            .or_else(|| self.master.and_then(|r| row_formula_or_str(r, name)).map(|s| (s, true)))
+    }
 }
 
 /// What a row draws: `T` of a `.vsdx` row, the name of a `.vdx` one.
@@ -1102,8 +1218,183 @@ fn flush_poly(
     });
 }
 
+/// Tessellates a Visio `ArcTo` circular arc from `p0` to `p1` with sagitta `bow`
+/// (positive bows to the left of `p0 -> p1`, negative to the right).
+fn push_arc_to(p0: (f64, f64), p1: (f64, f64), bow: f64, tf: &Transform, pts: &mut Vec<(f64, f64)>) {
+    let dx = p1.0 - p0.0;
+    let dy = p1.1 - p0.1;
+    let chord = dx.hypot(dy);
+    if chord < 1e-9 || bow.abs() < 1e-7 {
+        pts.push(tf.apply(p1.0, p1.1));
+        return;
+    }
+    let abs_b = bow.abs();
+    let r = (chord * chord) / (8.0 * abs_b) + abs_b * 0.5;
+    if !r.is_finite() || r > MAX_INCHES {
+        pts.push(tf.apply(p1.0, p1.1));
+        return;
+    }
+    let (mx, my) = ((p0.0 + p1.0) * 0.5, (p0.1 + p1.1) * 0.5);
+    let (nx, ny) = (-dy / chord, dx / chord);
+    let center_offset = bow - bow.signum() * r;
+    let cx = mx + nx * center_offset;
+    let cy = my + ny * center_offset;
+    let a0 = (p0.1 - cy).atan2(p0.0 - cx);
+    let a1 = (p1.1 - cy).atan2(p1.0 - cx);
+    let mut sweep = a1 - a0;
+    if bow > 0.0 {
+        while sweep >= 0.0 {
+            sweep -= std::f64::consts::TAU;
+        }
+    } else {
+        while sweep <= 0.0 {
+            sweep += std::f64::consts::TAU;
+        }
+    }
+    let raw_steps = ((sweep.abs() / (std::f64::consts::PI / 12.0)).ceil() as usize).clamp(4, 32);
+    let steps = (raw_steps + (raw_steps & 1)).min(32);
+    for i in 1..steps {
+        let ang = a0 + sweep * (i as f64 / steps as f64);
+        pts.push(tf.apply(cx + r * ang.cos(), cy + r * ang.sin()));
+    }
+    pts.push(tf.apply(p1.0, p1.1));
+}
+
+/// Tessellates a Visio `EllipticalArcTo` / `RelEllipticalArcTo` passing through `p0 -> pm -> p1`
+/// with major-axis angle `angle_c` (radians) and major/minor axis ratio `ratio_d`.
+fn push_elliptical_arc_to(
+    p0: (f64, f64),
+    pm: (f64, f64),
+    p1: (f64, f64),
+    angle_c: f64,
+    ratio_d: f64,
+    tf: &Transform,
+    pts: &mut Vec<(f64, f64)>,
+) {
+    if !ratio_d.is_finite() || ratio_d <= 1e-4 || ratio_d > 1e4 {
+        pts.push(tf.apply(p1.0, p1.1));
+        return;
+    }
+    let (cos_c, sin_c) = (angle_c.cos(), angle_c.sin());
+    // Rotate by -angle_c into axis-aligned space and scale Y by ratio_d to turn the ellipse into a circle.
+    let to_circle = |(x, y): (f64, f64)| -> (f64, f64) {
+        let rx = cos_c * x + sin_c * y;
+        let ry = -sin_c * x + cos_c * y;
+        (rx, ry * ratio_d)
+    };
+    let q0 = to_circle(p0);
+    let qm = to_circle(pm);
+    let q1 = to_circle(p1);
+
+    let ax = qm.0 - q0.0;
+    let ay = qm.1 - q0.1;
+    let bx = q1.0 - q0.0;
+    let by = q1.1 - q0.1;
+    let det = 2.0 * (ax * by - ay * bx);
+    if det.abs() < 1e-9 {
+        pts.push(tf.apply(p1.0, p1.1));
+        return;
+    }
+    let a2 = ax * ax + ay * ay;
+    let b2 = bx * bx + by * by;
+    let cx = q0.0 + (by * a2 - ay * b2) / det;
+    let cy = q0.1 + (ax * b2 - bx * a2) / det;
+    let r = (q0.0 - cx).hypot(q0.1 - cy);
+    if !r.is_finite() || r < 1e-9 || r > MAX_INCHES {
+        pts.push(tf.apply(p1.0, p1.1));
+        return;
+    }
+
+    let a0 = (q0.1 - cy).atan2(q0.0 - cx);
+    let am = (qm.1 - cy).atan2(qm.0 - cx);
+    let a1 = (q1.1 - cy).atan2(q1.0 - cx);
+    let ccw_m = (am - a0).rem_euclid(std::f64::consts::TAU);
+    let ccw_1 = (a1 - a0).rem_euclid(std::f64::consts::TAU);
+    let sweep = if ccw_m <= ccw_1 { ccw_1 } else { ccw_1 - std::f64::consts::TAU };
+
+    let raw_steps = ((sweep.abs() / (std::f64::consts::PI / 12.0)).ceil() as usize).clamp(4, 32);
+    let steps = (raw_steps + (raw_steps & 1)).min(32);
+    for i in 1..steps {
+        let ang = a0 + sweep * (i as f64 / steps as f64);
+        let qx = cx + r * ang.cos();
+        let qy = (cy + r * ang.sin()) / ratio_d;
+        let lx = cos_c * qx - sin_c * qy;
+        let ly = sin_c * qx + cos_c * qy;
+        pts.push(tf.apply(lx, ly));
+    }
+    pts.push(tf.apply(p1.0, p1.1));
+}
+
+fn push_cubic_bezier(p0: (f64, f64), p1: (f64, f64), p2: (f64, f64), p3: (f64, f64), tf: &Transform, pts: &mut Vec<(f64, f64)>) {
+    const STEPS: usize = 12;
+    for i in 1..STEPS {
+        let t = i as f64 / STEPS as f64;
+        let u = 1.0 - t;
+        let lx = u * u * u * p0.0 + 3.0 * u * u * t * p1.0 + 3.0 * u * t * t * p2.0 + t * t * t * p3.0;
+        let ly = u * u * u * p0.1 + 3.0 * u * u * t * p1.1 + 3.0 * u * t * t * p2.1 + t * t * t * p3.1;
+        pts.push(tf.apply(lx, ly));
+    }
+    pts.push(tf.apply(p3.0, p3.1));
+}
+
+fn push_quad_bezier(p0: (f64, f64), p1: (f64, f64), p2: (f64, f64), tf: &Transform, pts: &mut Vec<(f64, f64)>) {
+    const STEPS: usize = 10;
+    for i in 1..STEPS {
+        let t = i as f64 / STEPS as f64;
+        let u = 1.0 - t;
+        let lx = u * u * p0.0 + 2.0 * u * t * p1.0 + t * t * p2.0;
+        let ly = u * u * p0.1 + 2.0 * u * t * p1.1 + t * t * p2.1;
+        pts.push(tf.apply(lx, ly));
+    }
+    pts.push(tf.apply(p2.0, p2.1));
+}
+
+/// Parses a Visio `POLYLINE(xType, yType, x1, y1, ...)` formula (capped at 256 vertices).
+fn parse_polyline_formula(raw: &str, w: f64, h: f64, scale_x: f64, scale_y: f64) -> Vec<(f64, f64)> {
+    const MAX_POLYLINE_PTS: usize = 256;
+    let s = raw.trim();
+    let Some(open) = s.find('(') else { return Vec::new() };
+    let head = s[..open].trim();
+    if !head.eq_ignore_ascii_case("POLYLINE") {
+        return Vec::new();
+    }
+    let Some(inner) = s[open + 1..].strip_suffix(')') else { return Vec::new() };
+    let mut nums = inner.split(',').map(number);
+    let (Some(Some(x_type)), Some(Some(y_type))) = (nums.next(), nums.next()) else {
+        return Vec::new();
+    };
+    let rel_x = x_type == 0.0;
+    let rel_y = y_type == 0.0;
+    let mut out = Vec::new();
+    while out.len() < MAX_POLYLINE_PTS {
+        let (Some(Some(x)), Some(Some(y))) = (nums.next(), nums.next()) else { break };
+        let lx = if rel_x { x * w } else { x * scale_x };
+        let ly = if rel_y { y * h } else { y * scale_y };
+        if lx.is_finite() && ly.is_finite() {
+            out.push((lx, ly));
+        }
+    }
+    out
+}
+
 fn is_vdx_geom_row(name: &str) -> bool {
-    matches!(name, "MoveTo" | "LineTo" | "RelMoveTo" | "RelLineTo" | "Ellipse" | "ArcTo" | "EllipticalArcTo" | "PolyLineTo" | "NURBSTo" | "SplineStart" | "SplineKnot")
+    matches!(
+        name,
+        "MoveTo"
+            | "LineTo"
+            | "RelMoveTo"
+            | "RelLineTo"
+            | "Ellipse"
+            | "ArcTo"
+            | "EllipticalArcTo"
+            | "RelEllipticalArcTo"
+            | "RelCubBezTo"
+            | "RelQuadBezTo"
+            | "PolyLineTo"
+            | "NURBSTo"
+            | "SplineStart"
+            | "SplineKnot"
+    )
 }
 
 fn collect_all_text(el: &Element) -> String {
@@ -1153,6 +1444,27 @@ fn shape_f64(el: &Element, name: &str) -> Option<f64> {
 
 fn row_f64(row: &Element, name: &str) -> Option<f64> {
     cell_f64(row, name).or_else(|| row.child(name).and_then(|c| number(&c.text)))
+}
+
+fn row_formula_or_str<'a>(row: &'a Element, name: &str) -> Option<&'a str> {
+    if let Some(cell) = row.children("Cell").find(|c| c.attr("N") == Some(name)) {
+        if let Some(f) = cell.attr("F").filter(|s| !s.trim().is_empty()) {
+            return Some(f);
+        }
+        if let Some(v) = cell.attr("V").filter(|s| !s.trim().is_empty()) {
+            return Some(v);
+        }
+    }
+    if let Some(child) = row.child(name) {
+        if let Some(f) = child.attr("F").filter(|s| !s.trim().is_empty()) {
+            return Some(f);
+        }
+        let t = child.text.trim();
+        if !t.is_empty() {
+            return Some(t);
+        }
+    }
+    None
 }
 
 fn section_row_str<'a>(el: &'a Element, section: &str, cell: &str) -> Option<&'a str> {

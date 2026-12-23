@@ -527,3 +527,108 @@ fn masters_of_several_shapes_are_groups_and_missing_ones_are_named_in_groups() {
     assert_eq!(imported.project.pages[0].texts.len(), 1);
     assert_eq!(imported.left_out.len(), 1);
 }
+
+#[test]
+fn tessellates_arc_to_elliptical_arc_bezier_and_polyline_rows() {
+    let shapes = r#"
+<Shape ID="1" Type="Shape">
+  <XForm><PinX>3</PinX><PinY>6</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <ArcTo IX="2"><X>2</X><Y>0</Y><A>1</A></ArcTo>
+  </Geom>
+</Shape>
+<Shape ID="2" Type="Shape">
+  <XForm><PinX>6</PinX><PinY>6</PinY><Width>2</Width><Height>1</Height><LocPinX>1</LocPinX><LocPinY>0.5</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <EllipticalArcTo IX="2"><X>2</X><Y>0</Y><A>1</A><B>0.5</B><C>0</C><D>2</D></EllipticalArcTo>
+  </Geom>
+</Shape>
+<Shape ID="3" Type="Shape">
+  <XForm><PinX>3</PinX><PinY>3</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <RelMoveTo IX="1"><X>0</X><Y>0</Y></RelMoveTo>
+    <RelCubBezTo IX="2"><X>1</X><Y>0</Y><A>0</A><B>1</B><C>1</C><D>1</D></RelCubBezTo>
+  </Geom>
+</Shape>
+<Shape ID="4" Type="Shape">
+  <XForm><PinX>6</PinX><PinY>3</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <RelMoveTo IX="1"><X>0</X><Y>0</Y></RelMoveTo>
+    <RelQuadBezTo IX="2"><X>1</X><Y>0</Y><A>0.5</A><B>1</B></RelQuadBezTo>
+  </Geom>
+</Shape>
+<Shape ID="5" Type="Shape">
+  <XForm><PinX>8</PinX><PinY>3</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <PolyLineTo IX="2"><X>2</X><Y>0</Y><E F="POLYLINE(0, 0, 0.25, 0.5, 0.75, 0.5)"></E></PolyLineTo>
+  </Geom>
+</Shape>"#;
+    let imported = import_with(vdx_page(shapes).as_bytes(), Options { fit: false }).expect("import");
+    assert!(imported.left_out.is_empty(), "all curve rows should be supported: {:?}", imported.left_out);
+    let items = imported.project.pages[0].graphics().shapes();
+    assert_eq!(items.len(), 5);
+
+    // 1. Semicircle ArcTo (0,0)->(2,0) with bow=+1 bows upward (+y in Visio -> smaller y in mm)
+    let arc = &items[0];
+    assert!(arc.pts.len() >= 10, "ArcTo should tessellate into smooth polyline: {} pts", arc.pts.len());
+    let start_y = arc.pts[0].y;
+    let apex_y = arc.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(start_y - apex_y, 25.4), "semicircle bow should rise 1 in (25.4 mm), got {}", start_y - apex_y);
+
+    // 2. EllipticalArcTo through (0,0)->(1,0.5)->(2,0) with ratio D=2 rises 0.5 in (12.7 mm)
+    let earc = &items[1];
+    assert!(earc.pts.len() >= 10, "EllipticalArcTo should tessellate: {} pts", earc.pts.len());
+    let e_start_y = earc.pts[0].y;
+    let e_apex_y = earc.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(e_start_y - e_apex_y, 12.7), "elliptical arc should rise 0.5 in (12.7 mm), got {}", e_start_y - e_apex_y);
+
+    // 3. RelCubBezTo (0,0)->(1,0) with controls at y=1 peaks at y = 0.75*Height = 1.5 in (38.1 mm)
+    let cub = &items[2];
+    assert!(cub.pts.len() >= 10);
+    let c_start_y = cub.pts[0].y;
+    let c_apex_y = cub.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(c_start_y - c_apex_y, 38.1), "cubic bezier should peak at 1.5 in (38.1 mm), got {}", c_start_y - c_apex_y);
+
+    // 4. RelQuadBezTo (0,0)->(1,0) with control at (0.5, 1) peaks at y = 0.5*Height = 1.0 in (25.4 mm)
+    let quad = &items[3];
+    assert!(quad.pts.len() >= 9);
+    let q_start_y = quad.pts[0].y;
+    let q_apex_y = quad.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(q_start_y - q_apex_y, 25.4), "quad bezier should peak at 1.0 in (25.4 mm), got {}", q_start_y - q_apex_y);
+
+    // 5. PolyLineTo with 2 intermediate POLYLINE vertices produces 4 vertices total
+    let poly = &items[4];
+    assert_eq!(poly.pts.len(), 4, "PolyLineTo should keep intermediate vertices: {:?}", poly.pts);
+}
+
+#[test]
+fn degenerate_and_negative_bow_arcs_stay_finite() {
+    let shapes = r#"
+<Shape ID="1" Type="Shape">
+  <XForm><PinX>3</PinX><PinY>5</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <ArcTo IX="2"><X>2</X><Y>0</Y><A>-0.5</A></ArcTo>
+  </Geom>
+</Shape>
+<Shape ID="2" Type="Shape">
+  <XForm><PinX>6</PinX><PinY>5</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <EllipticalArcTo IX="2"><X>2</X><Y>0</Y><A>1</A><B>0</B><C>0</C><D>0</D></EllipticalArcTo>
+  </Geom>
+</Shape>"#;
+    let imported = import_with(vdx_page(shapes).as_bytes(), Options { fit: false }).expect("import");
+    let items = imported.project.pages[0].graphics().shapes();
+    assert_eq!(items.len(), 2);
+    // Negative bow bows downward (-y in Visio -> larger y in mm)
+    let neg = &items[0];
+    let start_y = neg.pts[0].y;
+    let lowest_y = neg.pts.iter().map(|q| q.y).fold(f32::MIN, f32::max);
+    assert!(near(lowest_y - start_y, 12.7), "negative bow=-0.5 should dip 0.5 in (12.7 mm), got {}", lowest_y - start_y);
+    // Degenerate collinear elliptical arc with D=0 falls back cleanly to a straight line
+    assert_eq!(items[1].kind, openecraft_core::model::ShapeKind::Line);
+}
