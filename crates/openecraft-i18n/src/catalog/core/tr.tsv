@@ -777,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Tam sayfa adı (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	En dolu bölüm (mm)
 Function and location	Fonksiyon ve konum
 Function category	Fonksiyon kategorisi
+Function definition {} does not fit the symbol {}: it is for another kind of function	{} fonksiyon tanımı {} sembolüne uymuyor: başka bir fonksiyon türü içindir
 Function definition {} has the item number {} of the built-in definition {}	{0} fonksiyon tanımı, birlikte gelen {2} tanımının {1} öğe numarasına sahip
+Function definition {} has {} connection points, the symbol {} only {}	{} fonksiyon tanımının {} bağlantı noktası var, {} sembolünün yalnızca {}
 Function definitions {} and {} have the same item number {}	{} ve {} fonksiyon tanımları aynı {} öğe numarasına sahip
 Function of the page	Sayfanın fonksiyonu
 Function text shown	Gösterilen işlev metni
@@ -1873,6 +1875,8 @@ Routing list (3D)	Yönlendirme listesi (3D)
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}
+Rule check {}	Kural denetimi {}
+Rule checks	Kural denetimleri
 Rule set verification	Kural seti doğrulaması
 Rule {}: no macro {}	Kural {}: {} makrosu yok
 Rule {}: {}	Kural {}: {}
@@ -1895,6 +1899,7 @@ Safety integrity level (SIL)	Güvenlik bütünlük seviyesi (SIL)
 Safety relay	Güvenlik rölesi
 Safety relays need their performance level (ISO 13849-1, 6.3)	Güvenlik rölelerinin performans seviyesi belirtilmelidir (ISO 13849-1, 6.3)
 Safety relevant	Güvenlikle ilgili
+Safety row {}	Güvenlik satırı {}
 Safety-related parts of control systems: reliability data of the safety devices	Kumanda sistemlerinin güvenlikle ilgili parçaları: güvenlik cihazlarının güvenilirlik verileri
 Sales area	Satış alanı
 Salinity meter	Tuzluluk ölçer
