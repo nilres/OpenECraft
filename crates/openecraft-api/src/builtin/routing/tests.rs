@@ -387,3 +387,23 @@ fn routes_are_stacked_in_the_cable_ducts() {
     }
     assert!(s.project().unwrap().layout.controls.is_empty());
 }
+
+#[test]
+fn a_wire_to_the_door_is_laid_through_points_on_the_door_and_the_plate() {
+    let mut s = demo();
+    let an = Analysis::build(s.project().unwrap());
+    let w = an.wiring.iter().find(|w| w.door.0.is_some() != w.door.1.is_some() && w.legs.is_empty()).unwrap();
+    let (key, first) = (routing3d::wire_key(w), w.door.0.is_some());
+    let mut points = vec![json!({ "face": "door", "x": 250, "y": 640 }), json!({ "face": "door", "x": 90, "y": 600 }), json!({ "face": "plate", "x": 60, "y": 560 })];
+    if !first {
+        points.reverse();
+    }
+    let out = run(&mut s, "lay_route", json!({ "key": key, "points": points, "enclosure": "+CAB1" })).unwrap();
+    let route = &out["route"];
+    assert_eq!((route["missed_points"].clone(), route["problem"].clone()), (json!([]), Value::Null), "{route}");
+    // Along the door to the hinge at the height of the last point there.
+    let way = route["on_door"][0]["way"].as_array().unwrap();
+    assert_eq!(way.last().unwrap(), &json!([panel::HINGE_RADIUS, 600.0]), "{way:?}");
+    let shown = run(&mut s, "show_route", json!({ "key": key })).unwrap();
+    assert!(shown["surfaces"][0]["faces"].as_array().unwrap().iter().any(|f| f["face"] == json!("door")));
+}

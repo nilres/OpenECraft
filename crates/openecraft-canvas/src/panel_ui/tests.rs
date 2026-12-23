@@ -3804,7 +3804,7 @@ fn the_ferrule_of_a_slanted_terminal_in_the_door_is_drawn_along_it_and_found_by_
     prj.parts.retain(|p| p.number != number);
     prj.parts.push(part);
     let an = Analysis::build(&prj);
-    let mut ui = PanelUi { enclosure: 0, show_wires: true, door_open: false, ..Default::default() };
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, door_open: false, door_angle: 0.0, ..Default::default() };
     let shown = ui.shown_3d(&prj, 0);
     let ctx = egui::Context::default();
     let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);

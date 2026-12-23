@@ -1596,8 +1596,11 @@ derecho mantiene el hilo, cable o tubo seleccionado donde pasa por ahí: en una 
 donde los hilos se superponen, haga clic primero en el hilo (otra vez para el siguiente)
 y luego clic derecho. Un hilo con puntos de paso se tiende en 3D de punto de conexión a
 punto de conexión como un cable (uno en las canaletas sale de ellas), sin ellos vuelve a
-las canaletas; un hilo a la puerta no admite ninguno (el enrutado informa de un error
-para él). Arrastre un punto de paso para moverlo: en la vista frontal sobre la cara
+las canaletas. El hilo de un aparato de la puerta se lleva por la puerta con los puntos de
+paso que hay en ella, y por el armario con los del armario: entre ellos hace un bucle
+alrededor de la bisagra, a la altura del último punto de la puerta, suficiente para la
+puerta girada del todo. Los puntos en el armario no son posibles si sigue a otra envolvente
+(el enrutado informa de un error para él). Arrastre un punto de paso para moverlo: en la vista frontal sobre la cara
 mostrada (mantiene su distancia a la cara), en la vista 3D sobre las superficies bajo el
 puntero. Un punto de paso libre en el espacio (dado por un comando sin cara, o de un
 proyecto anterior) se mueve paralelo a la pantalla, y un recorrido solo con tales puntos

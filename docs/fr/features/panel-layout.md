@@ -1632,8 +1632,12 @@ de celui-ci. Un clic droit garde le fil, le câble ou le tube sélectionné là 
 dans une goulotte, où les fils se superposent, cliquez d'abord sur le fil (encore pour
 le suivant), puis faites un clic droit. Un fil avec des points de passage est routé en
 3D d'un point de connexion à l'autre comme un câble (un fil dans les goulottes les
-quitte), sans eux il revient dans les goulottes ; un fil vers la porte n'en prend aucun
-(le routage signale une erreur pour lui). Faites glisser un point de passage pour le
+quitte), sans eux il revient dans les goulottes. Le fil d'un appareil
+de la porte est conduit sur la porte par les points de passage qui y sont, et dans
+l'armoire par ceux de l'armoire : entre eux, il fait une boucle autour de la charnière, à la
+hauteur du dernier point de la porte, assez longue pour la porte entièrement retournée. Les
+points dans l'armoire ne sont pas possibles s'il continue dans une autre enveloppe (le
+routage signale une erreur pour lui). Faites glisser un point de passage pour le
 déplacer : dans la vue de face sur la face affichée (il garde sa distance à la face),
 dans la vue 3D sur les surfaces sous le pointeur. Un point de passage libre dans
 l'espace (donné par une commande sans face, ou d'un projet antérieur) se déplace

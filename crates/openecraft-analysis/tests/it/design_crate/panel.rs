@@ -563,12 +563,15 @@ fn door_wires_run_over_the_hinge() {
     let w = an.wiring.iter().find(|w| (w.items.0 == s3.id) != (w.items.1 == s3.id) && !w.on_door()).expect("door device is wired into the cabinet");
     let (start, extra, door_route) = wiring_end(e, s3, None);
     assert_eq!(start.pos.x, 0.0);
-    assert!(extra > DOOR_LOOP + e.depth - PLATE_Z);
+    let leaf = doors::leaf_at(e, s3.center().x);
+    let hinge = *door_route.as_ref().unwrap().points.last().unwrap();
+    let from = [hinge.x, hinge.y, door_bundle(e, true)];
+    assert!(extra > hinge_loop_length(e, &leaf, from));
     assert!(w.length > extra);
     // On the door the wire runs through the door ducts to the hinge side.
     let door_route = door_route.expect("route on the door");
     assert!(door_route.via_ducts);
-    assert!(door_route.points.last().unwrap().x < DOOR_FRAME);
+    assert_eq!(door_route.points.last().unwrap().x, HINGE_RADIUS);
     let at = if w.items.0 == s3.id { w.door.0 } else { w.door.1 }.expect("door end");
     assert!(at[2] < e.depth && at[2] > e.depth - s3.d - 1.0);
     let route = if w.items.0 == s3.id { &w.door_routes.0 } else { &w.door_routes.1 }.clone().expect("door route");
@@ -576,10 +579,17 @@ fn door_wires_run_over_the_hinge() {
     assert!(route.runs.iter().all(|r| door_ducts.contains(&r.duct)) && !route.runs.is_empty());
     // The 3D path: back into the door duct, along the door, over the hinge to the plate.
     let plate = [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z + 30.0];
-    let (path, on_door) = door_path(e, at, None, &route, plate);
-    assert_eq!((path[0], *path.last().unwrap(), on_door), (at, plate, route.points.len() + 1));
+    let path = door_path(e, at, None, &route, plate);
+    let on_door = path.iter().filter(|q| q.1 == 1.0).count();
+    assert_eq!((path[0].0, path.last().unwrap().0, on_door), (at, plate, route.points.len() + 1));
     let duct_z = e.depth - 15.0;
-    assert!(path[1..on_door].iter().all(|q| (q[2] - duct_z).abs() < 0.01), "{path:?}");
+    assert!(path[1..on_door].iter().all(|(q, _)| (q[2] - duct_z).abs() < 0.01), "{path:?}");
+    // Round the hinge as far from its axis all the way, turning less and less with the door.
+    let round = hinge_loop(e, &leaf, path[on_door - 1].0);
+    let r = |q: [f32; 3]| (q[0] - leaf.hinge_x()).hypot(e.depth - q[2]);
+    assert!(round.iter().all(|(q, _)| (r(*q) - r(round[0].0)).abs() < 0.01), "{round:?}");
+    assert!(round.windows(2).all(|s| s[1].1 < s[0].1 && s[1].0[2] < s[0].0[2]));
+    assert!((round[0].1, round.last().unwrap().1) == (1.0, 0.0));
     // The door ducts get fill levels; the 2D door view finds the wire on the door.
     assert!(an.duct_fill.iter().any(|f| door_ducts.contains(&f.duct) && f.total_wires > 0));
     let mid = route.points[route.points.len() / 2];
@@ -1114,12 +1124,12 @@ fn door_wires_run_over_the_hinge_side() {
     let lamp = PanelItem { id: 1, face: Face::Door, x: 290.0, y: 100.0, w: 22.0, h: 22.0, d: 40.0, ..Default::default() };
     let (end, _, route) = wiring_end(&e, &lamp, None);
     assert_eq!(end.pos.x, 0.0, "the plate's left edge");
-    assert!((route.unwrap().points.last().unwrap().x - DOOR_FRAME / 2.0).abs() < 1e-3);
+    assert!((route.unwrap().points.last().unwrap().x - HINGE_RADIUS).abs() < 1e-3);
     // Hinged on the right: over the right frame to the plate's right edge.
     e.door_hinge = DoorHinge::Right;
     let (end, _, route) = wiring_end(&e, &lamp, None);
     assert_eq!(end.pos.x, e.plate_size().0);
-    assert!((route.unwrap().points.last().unwrap().x - (600.0 - DOOR_FRAME / 2.0)).abs() < 1e-3);
+    assert!((route.unwrap().points.last().unwrap().x - (600.0 - HINGE_RADIUS)).abs() < 1e-3);
     // From the part data of a maker's enclosure, and as a key.
     let mut prj = Project::default();
     prj.parts.push(openecraft_core::parts::Part { number: "RIT.1".into(), width: 600.0, height: 600.0, depth: 350.0, tech_data: "Door hinge: right".into(), ..Default::default() });
@@ -1302,7 +1312,7 @@ fn a_door_wire_leaves_a_slanted_terminal_along_it() {
     let (at, axis, route) = (at.unwrap(), axis.unwrap(), route.as_ref().unwrap());
     let near = |a: [f32; 3], b: [f32; 3]| dist(a, b) < 0.01;
     assert!(near(axis, [-0.5, -0.866, 0.0]), "{axis:?}");
-    let (path, _) = door_path(e, at, Some(axis), route, [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z]);
+    let path: Vec<[f32; 3]> = door_path(e, at, Some(axis), route, [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z]).into_iter().map(|q| q.0).collect();
     assert!(near(norm(sub(path[1], path[0])), axis), "{path:?}");
     // On along the door from there, not back past the terminal.
     assert!((path[2][0] - path[1][0]).abs() < 0.01 && (path[2][1] - path[1][1]).abs() < 0.01, "{path:?}");

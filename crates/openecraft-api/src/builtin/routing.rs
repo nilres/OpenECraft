@@ -351,7 +351,7 @@ const ROUTE_KEY: &str = tr_const!("Key of the routed item: the cable tag, hose:f
 const CONTROL_X: &str = tr_const!("X of the point in mm from the left of the enclosure");
 const CONTROL_Y: &str = tr_const!("Y of the point in mm from the top of the enclosure");
 const CONTROL_Z: &str = tr_const!("Z of the point in mm from the rear wall of the enclosure; on a face: how far it is lifted off it (0 if missing)");
-const CONTROL_FACE: &str = tr_const!("Face of the enclosure the point lies on (plate, left, right, roof, bottom, …): x and y are from the left and the top of this face");
+const CONTROL_FACE: &str = tr_const!("Face of the enclosure the point lies on (plate, left, right, roof, bottom, door, …): x and y are from the left and the top of this face; points on the door lead a wire of a device there along it, the one nearest the hinge says at which height it crosses to the cabinet");
 const CONTROL_DUCT: &str = tr_const!("Id of the cable duct through whose wall the route passes: x is along the duct from its start, y the height above its base");
 const CONTROL_SIDE: &str = tr_const!("Wall of the cable duct: 1 left or upper (if missing), 2 right or lower");
 const CONTROL_SLANT: &str = tr_const!("The stretch to the point runs straight at any angle, not in right angles");
@@ -647,7 +647,16 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "automatic_stretches": numbers(&it.automatic),
         "problem": it.control_error,
         "way": way.collect::<Vec<_>>(),
+        "on_door": it.wire.and_then(|wi| an.wiring.get(wi)).map(|w| door_way(prj, w)).unwrap_or_default(),
     })
+}
+
+/// The ways of the wire along the doors, from its device there to the hinge.
+fn door_way(prj: &Project, w: &panel::RoutedWire) -> Vec<Value> {
+    [(w.enclosure, &w.door_routes.0), (w.last_enclosure(), &w.door_routes.1)]
+        .into_iter()
+        .filter_map(|(k, r)| r.as_ref().map(|r| json!({ "enclosure": prj.layout.enclosures[k].name, "way": r.points.iter().map(|q| [rounded(q.x), rounded(q.y)]).collect::<Vec<_>>() })))
+        .collect()
 }
 
 /// Changes how the route `key` is laid with `f` and answers with what it returns and the way

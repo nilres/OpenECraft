@@ -36,6 +36,7 @@ pub(super) fn of_routes(prj: &Project, pos: &[V3], lineup_of: &dyn Fn(usize) -> 
         let points = c
             .points
             .iter()
+            .filter(|p| !p.on_door())
             .filter_map(|p| {
                 let k = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)?;
                 Some((lineup_of(k)?, add(p.at, pos[k])))

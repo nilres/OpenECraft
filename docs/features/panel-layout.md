@@ -1407,8 +1407,11 @@ it. A right click keeps the wire, cable or tube selected where it runs there: in
 duct, where wires lie on top of each other, click the wire first (again for the next
 one), then right-click it. A wire with control points is routed in 3D from connection
 point to connection point like a cable (one laid in the cable ducts leaves them),
-without them it goes back to the ducts; a wire to the door takes none (the routing
-reports an error for it). Drag a control point to move it: in the front view on the face
+without them it goes back to the ducts. The wire of a device on the door is led along the
+door by control points there, and through the cabinet by those in it: between them it runs
+in a loop round the hinge, at the height of the last point on the door, long enough for
+the door turned right round. Points in the cabinet are not possible where it runs on into
+another enclosure (the routing reports an error for it). Drag a control point to move it: in the front view on the face
 shown (it keeps its distance from the face), in the 3D view over the surfaces under the
 pointer. A control point free in space (given by a command without a face, or in a
 project from before) moves parallel to the screen, and a route with such points only is

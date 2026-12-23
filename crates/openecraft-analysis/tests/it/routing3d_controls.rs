@@ -5,7 +5,7 @@ use openecraft_core::sample::demo_project;
 
 use openecraft_core::routing3d::grid::{self};
 use openecraft_core::routing3d::RouteKind;
-use openecraft_core::model::routing3d::{ControlPoint, RouteControl};
+use openecraft_core::model::routing3d::ControlPoint;
 use openecraft_core::model::Project;
 use openecraft_core::parts::vec3::{dist, V3};
 
@@ -59,16 +59,58 @@ fn a_control_point_in_a_device_or_outside_is_an_error() {
 }
 
 #[test]
-fn a_wire_to_the_door_cannot_take_control_points() {
+fn a_wire_to_the_door_is_led_through_points_on_the_door_and_in_the_cabinet() {
+    use openecraft_core::panel::{Face, HINGE_RADIUS};
+    use openecraft_core::routing3d::{door_to_plane, manual, wire_key};
     let mut prj = demo_project();
     let an = openecraft_analysis::checked_analysis(&prj);
-    let w = an.wiring.iter().find(|w| w.door != (None, None)).expect("a wire to the door");
-    let key = openecraft_core::routing3d::wire_key(w);
-    assert!(!openecraft_core::routing3d::wire_in_3d(&prj.layout, w));
-    prj.layout.controls.push(RouteControl { key: key.as_str().into(), points: vec![ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 100.0, 100.0], ..Default::default() }], ..Default::default() });
+    let w = an.wiring.iter().find(|w| w.door.0.is_some() != w.door.1.is_some() && w.legs.is_empty()).expect("a wire to the door");
+    let (key, ei, from_door) = (wire_key(w), w.enclosure, w.door.0.is_some());
+    let on = |face: Face, x: f32, y: f32| manual::face_marker(&prj, ei, face, [x, y], 0.0);
+    let (door, plate) = ([on(Face::Door, 250.0, 640.0), on(Face::Door, 90.0, 600.0)], on(Face::Plate, 60.0, 560.0));
+    let wire = |an: &Analysis| an.wiring.iter().find(|w| wire_key(w) == key).unwrap().clone();
+    let errors = |an: &Analysis| an.issues.iter().filter(|i| i.severity == Severity::Error).map(|i| i.message()).filter(|m| m.contains("ontrol point")).collect::<Vec<_>>();
+    let in_order = |mut points: Vec<ControlPoint>| {
+        if !from_door {
+            points.reverse();
+        }
+        points
+    };
+    let runs_through = |an: &Analysis, count: usize| {
+        let (w, it) = (wire(an), an.routing.item(&key).unwrap().clone());
+        assert!(it.routed() && it.missed.is_empty() && it.controls.len() == count, "{it:?}");
+        assert!(errors(an).is_empty(), "{:?}", errors(an));
+        let route = if from_door { &w.door_routes.0 } else { &w.door_routes.1 }.clone().unwrap();
+        for p in &door {
+            assert!(route.points.iter().any(|q| (q.x - p.at[0]).abs() < 0.1 && (q.y - p.at[1]).abs() < 0.1), "{route:?}");
+        }
+        // In right angles, and over the hinge at the height of the last point.
+        assert!(route.points.windows(2).all(|s| (s[0].x - s[1].x).abs() < 0.1 || (s[0].y - s[1].y).abs() < 0.1), "{route:?}");
+        let last = route.points.last().unwrap();
+        assert_eq!((last.x, last.y), (HINGE_RADIUS, door[1].at[1]));
+        (w, it)
+    };
+    // On the door only: in the cabinet it stays in the cable ducts.
+    let routing = an.routing.clone();
+    manual::lay(&mut prj, &routing, &key, in_order(door.to_vec()), false).unwrap();
     let an = openecraft_analysis::checked_analysis(&prj);
-    let errors: Vec<String> = an.issues.iter().filter(|i| i.severity == Severity::Error).map(|i| i.message()).collect();
-    assert!(errors.iter().any(|m| m.contains("runs to the door: it cannot be led through its control points")), "{:?}", errors);
+    let (w, _) = runs_through(&an, 2);
+    assert!(!door_to_plane(&prj.layout, &w) && w.route.via_ducts);
+    // With one on the mounting plate too: through it, from the hinge to its device.
+    manual::lay(&mut prj, &routing, &key, in_order(vec![door[0], door[1], plate]), false).unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let (w, it) = runs_through(&an, 3);
+    assert!(door_to_plane(&prj.layout, &w));
+    let at = manual::shown_at(&prj, &plate, it.diameter / 2.0).unwrap();
+    assert!(it.points.windows(2).any(|s| grid::dist_to_segment(at, s[0], s[1]) < it.bend_radius), "{at:?} {:?}", it.points);
+    let hinge_end = if from_door { it.points[0] } else { *it.points.last().unwrap() };
+    let pos = openecraft_core::panel::positions(&prj.layout)[ei];
+    assert!((hinge_end[1] - pos[1] - door[1].at[1]).abs() < 1.0, "{hinge_end:?}");
+    // A point on the door is none for a wire that stays in the cabinet.
+    let (inside, _) = duct_wire(&an);
+    manual::lay(&mut prj, &an.routing, &inside, vec![door[0]], false).unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert_eq!(an.routing.item(&inside).unwrap().missed, [0]);
 }
 
 #[test]

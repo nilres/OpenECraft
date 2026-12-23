@@ -1590,8 +1590,12 @@ Rechtsklick behält die gewählte Leitung, das Kabel oder den Schlauch, wo sie d
 verlaufen: In einem Kabelkanal, wo Leitungen übereinander liegen, zuerst die Leitung
 anklicken (nochmals für die nächste), dann rechts klicken. Eine Leitung mit Stützpunkten
 wird wie ein Kabel in 3D von Anschlusspunkt zu Anschlusspunkt verlegt (eine in den
-Kabelkanälen verlässt sie), ohne sie kehrt sie in die Kanäle zurück; eine Leitung zur
-Tür nimmt keine (die Verlegung meldet dafür einen Fehler). Einen Stützpunkt ziehen, um
+Kabelkanälen verlässt sie), ohne sie kehrt sie in die Kanäle zurück. Die Leitung
+eines Betriebsmittels auf der Tür wird von Stützpunkten dort über die Tür geführt und von
+denen im Schrank durch ihn: Dazwischen läuft sie in einer Schlaufe um das Scharnier, in der
+Höhe des letzten Punkts auf der Tür und lang genug für die ganz herumgedrehte Tür. Punkte
+im Schrank sind nicht möglich, wo sie in ein weiteres Gehäuse läuft (die Verlegung meldet
+dafür einen Fehler). Einen Stützpunkt ziehen, um
 ihn zu verschieben: in der Vorderansicht auf der gezeigten Fläche (er behält seinen
 Abstand von ihr), in der 3D-Ansicht über die Flächen unter dem Zeiger. Ein Stützpunkt
 frei im Raum (von einem Befehl ohne Fläche oder aus einem früheren Projekt) bewegt sich

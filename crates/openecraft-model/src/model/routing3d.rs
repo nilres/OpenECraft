@@ -257,6 +257,13 @@ pub struct ControlPoint {
     pub slant: bool,
 }
 
+impl ControlPoint {
+    /// It lies on the door and turns with it.
+    pub fn on_door(&self) -> bool {
+        self.on == Some(Surface::Face(super::panel::Face::Door))
+    }
+}
+
 /// What a control point lies on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Surface {

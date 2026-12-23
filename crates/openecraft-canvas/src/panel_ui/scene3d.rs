@@ -2276,13 +2276,12 @@ impl PanelUi {
                 // door swings with it (and how far each point turns with the door).
                 let door_end = |at: V3, axis: Option<V3>, look: &EndLook, route: &Option<panel::Route>, plate: Option<&openecraft_core::geom::P>, z: f32| -> (Vec<V3>, Vec<(f32, usize)>) {
                     let (Some(q), Some(route)) = (plate, route) else { return (Vec::new(), Vec::new()) };
-                    let (mut path, mut n) = panel::door_path(e, at, axis, route, e.plate_point(*q, z));
+                    let mut path = panel::door_path(e, at, axis, route, e.plate_point(*q, z));
                     if let Some(tip) = in_door_terminal(at, axis, look) {
-                        path.insert(0, tip);
-                        n += 1;
+                        path.insert(0, (tip, 1.0));
                     }
                     let leaf = leaf_at(at[0]);
-                    path.into_iter().enumerate().map(|(i, v)| if i < n { (open(leaf, up(v)), (1.0, leaf)) } else { (up(v), (0.0, leaf)) }).unzip()
+                    path.into_iter().map(|(v, share)| (door_swing(e, &leaves[leaf], DOOR_OPEN_ANGLE * share, up(v)), (share, leaf))).unzip()
                 };
                 // Cable passages (line-up coordinates) in this enclosure's view: through
                 // one straight on, for the bend radius on this side of its wall.
@@ -2332,7 +2331,7 @@ impl PanelUi {
                                 match (a, b) {
                                     (Some(_), _) => v.extend(space.iter().skip(1).copied()),
                                     (None, Some(b)) => {
-                                        v.extend(space.iter().skip(1).rev().copied());
+                                        v.extend(space.iter().take(space.len() - 1).copied());
                                         let (end, end_shares) = door_end(b, wire.axes.1, &end[1], &wire.door_routes.1, route.points.last(), 5.0);
                                         shares.resize(v.len(), (0.0, 0));
                                         v.extend(end.into_iter().rev());

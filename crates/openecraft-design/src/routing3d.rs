@@ -346,9 +346,10 @@ pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
 /// A wire from a device on the door to one on a mounting plane of the same cabinet: it
 /// runs along the door and over its hinge like every wire of the door, and from where
 /// it comes onto the mounting plate through the space to the plane, like the other
-/// wires of the plane ([`on_plane`]). Its route in the routing is that second part.
+/// wires of the plane ([`on_plane`]); one with control points in the cabinet likewise
+/// through them. Its route in the routing is that second part.
 pub fn door_to_plane(layout: &Layout, w: &RoutedWire) -> bool {
-    w.legs.is_empty() && (w.door.0.is_some() != w.door.1.is_some()) && on_plane(layout, w)
+    w.legs.is_empty() && (w.door.0.is_some() != w.door.1.is_some()) && (on_plane(layout, w) || has_controls(layout, w))
 }
 
 /// What a wire from the door to a mounting plane ([`door_to_plane`]) is longer than its
@@ -1136,7 +1137,8 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
                     None => (w.items.1, end(&w.to, w.last_enclosure(), w.items.1, last.points.last())),
                 };
                 let [a, b] = [c.a, c.b].map(|p| device(&p));
-                [on_plate, if a.item == Some(door) { b } else { a }]
+                let inside = if a.item == Some(door) { b } else { a };
+                if w.door.0.is_some() { [on_plate, inside] } else { [inside, on_plate] }
             }
             (None, true, Some(c)) => [c.a, c.b].map(|p| device(&p)),
             _ => [end(&w.from, w.enclosure, w.items.0, w.route.points.first()), end(&w.to, w.last_enclosure(), w.items.1, last.points.last())],
@@ -1150,9 +1152,16 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
                 let (at, other) = (crate::netlist::pin_designation(prj, at), crate::netlist::pin_designation(prj, other));
                 wire_ends.end(prj, &at, &other, &w.cross_section).map_or(0.0, |e| e.straight(&w.cross_section, diameter))
             }),
+            (false, Some(c)) if from_door.is_some() => {
+                let [a, b] = [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
+                [(&w.from, w.door.0), (&w.to, w.door.1)].map(|(at, door)| {
+                    let other = if *at == a { &b } else { &a };
+                    wire_ends.end(prj, at, other, &w.cross_section).filter(|_| door.is_none()).map_or(0.0, |e| e.straight(&w.cross_section, diameter))
+                })
+            }
             _ => [0.0; 2],
         };
-        if direct {
+        if direct || from_door.is_some() {
             for (end, straight) in ends.iter_mut().zip(&mut straight) {
                 if at_slant(end, *straight + prj.layout.routing.bend_radius(RouteKind::Wire, diameter)) {
                     *straight = 0.0;
@@ -1622,12 +1631,24 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         let hand = hand_of(job);
         let mut stops: Vec<(usize, manual::Stop)> = Vec::new();
         if let Some(h) = hand {
-            for (number, p) in h.points.iter().enumerate() {
+            for (number, p) in h.points.iter().enumerate().filter(|(_, p)| !p.on_door()) {
                 let Some(k) = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure) else { continue };
                 match (manual::place(&prj.layout.enclosures[k], p, job.diameter / 2.0, rules.clearance.max(0.0)), lineup_of(k)) {
                     (Some(q), Some(lu)) => stops.push((lu, manual::Stop { number, at: add(q, pos[k]), slant: p.slant })),
                     _ => item.missed.push(number),
                 }
+            }
+        }
+        // Those on the door lead the wire along it ([`panel::wire_connections`]).
+        let mut on_door: Vec<(usize, V3)> = Vec::new();
+        for (number, p) in hands.get(&job.key).into_iter().flat_map(|h| h.points.iter().enumerate()).filter(|(_, p)| p.on_door()) {
+            let led = job.wire.and_then(|wi| wiring.get(wi)).is_some_and(|w| {
+                let ends = [(w.enclosure, w.door.0), (w.last_enclosure(), w.door.1)];
+                ends.iter().any(|(k, at)| at.is_some_and(|at| panel::on_leaf(&prj.layout.enclosures[*k], at[0], p)))
+            });
+            match manual::shown_at(prj, p, job.diameter / 2.0).filter(|_| led) {
+                Some(q) => on_door.push((number, q)),
+                None => item.missed.push(number),
             }
         }
         let mut slant_end = hand.is_some_and(|h| h.slant_end);
@@ -1768,7 +1789,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         // Control points in no line-up or room the route is searched through; a wire to
         // the door keeps its way along the door.
         let count = if hand.is_some() { stops.len() } else if controlled(job) { controls[job.key.as_str()].len() } else { 0 };
-        if let Some(h) = hand {
+        if let Some(h) = hand.or_else(|| hands.get(&job.key).filter(|_| !item.missed.is_empty())) {
             item.missed.sort_unstable();
             item.missed.dedup();
             let mut told: Vec<String> = item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)).collect();
@@ -1780,7 +1801,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             item.control_error = told.first().cloned();
             problems.extend(told.into_iter().map(|message| Problem { level: Level::Warning, message, target: job.target }));
         }
-        if known && controls.contains_key(job.key.as_str()) {
+        if known && controls.get(job.key.as_str()).is_some_and(|c| !c.is_empty()) {
             let message = tr_fmt!("{} {} runs to the door: it cannot be led through its control points. Remove them.", job.kind.title(), job.label);
             item.control_error.get_or_insert_with(|| message.clone());
             problems.push(Problem { level: Level::Error, message, target: job.target });
@@ -1790,7 +1811,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             item.control_error.get_or_insert_with(|| message.clone());
             problems.push(Problem { level: Level::Error, message, target: job.target });
         }
-        if count > 0 && passed.len() == count {
+        if passed.len() == count && count + on_door.len() > 0 {
+            passed.extend(on_door);
             passed.sort_by_key(|p| p.0);
             item.controls = passed.into_iter().map(|p| p.1).collect();
         }

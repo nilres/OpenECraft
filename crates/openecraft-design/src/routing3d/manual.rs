@@ -83,14 +83,14 @@ pub fn control<'a>(layout: &'a Layout, key: &str) -> Option<&'a RouteControl> {
     layout.controls.iter().find(|c| c.key == key)
 }
 
-/// The route `key` is led through the space by control points: its own, or those of the
-/// routes it follows (one that follows a wire laid along the cable ducts takes the same
+/// The route `key` is led through the space by control points (those on a door lead it
+/// along the door only): its own, or those of the routes it follows (one that follows a wire laid along the cable ducts takes the same
 /// ducts, [`follow_ducts`]).
 pub fn in_space(layout: &Layout, key: &str) -> bool {
     let mut seen: Vec<&str> = Vec::new();
     let mut at = control(layout, key);
     while let Some(c) = at.filter(|c| !seen.contains(&c.key.as_str())) {
-        if !c.points.is_empty() {
+        if c.points.iter().any(|p| !p.on_door()) {
             return true;
         }
         seen.push(c.key.as_str());
@@ -239,6 +239,10 @@ pub fn wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<Open
 /// at the face point `x`, `y`: on the surface, on the floor of a cable duct there, in
 /// front of a device or a rail there.
 pub fn rest_depth(e: &Enclosure, face: Face, x: f32, y: f32, half: f32, clearance: f32) -> f32 {
+    if face == Face::Door {
+        let in_duct = e.items.iter().any(|i| i.kind == ItemKind::Duct && i.face == face && x > i.x && x < i.x + i.w && y > i.y && y < i.y + i.h);
+        return e.depth - panel::door_bundle(e, in_duct);
+    }
     let over = |i: &&panel::PanelItem, by: f32| i.face == face && x > i.x - by && x < i.x + i.w + by && y > i.y - by && y < i.y + i.h + by;
     if e.routes_in_ducts_of(face) {
         if let Some(d) = e.items.iter().filter(|i| i.kind == ItemKind::Duct).find(|i| over(i, 0.0)) {
@@ -265,7 +269,7 @@ fn has_face(e: &Enclosure, face: Face) -> bool {
     match face {
         Face::Plane(..) => panel::plane_of(e, face).is_some(),
         Face::Wall(_) | Face::Inner(..) | Face::Outside(_) | Face::RoofTop => e.is_room(),
-        Face::Door => false,
+        Face::Door => !e.is_room(),
         _ => true,
     }
 }
@@ -294,7 +298,7 @@ pub fn faces(e: &Enclosure) -> Vec<Face> {
         return panel::room_faces(e).into_iter().filter(|f| !panel::rooms::is_outside(*f)).collect();
     }
     let own = if e.no_implicit_plate { Face::Rear } else { Face::Plate };
-    [own, Face::Left, Face::Right, Face::Roof, Face::Bottom].into_iter().chain(panel::plane_faces(e)).collect()
+    [own, Face::Left, Face::Right, Face::Roof, Face::Bottom].into_iter().chain(panel::plane_faces(e)).chain([Face::Door]).collect()
 }
 
 /// The control point on the surface of the enclosure `e` nearest to `q` (enclosure
@@ -321,7 +325,7 @@ pub fn on_surface(e: &Enclosure, q: V3) -> ControlPoint {
     if let Some((_, p)) = best {
         return p;
     }
-    let near = faces(e).into_iter().map(|f| (f, panel::point_on_face(e, f, q))).filter(|(f, v)| v[2] > -1.0 && on_sheet(e, *f, *v)).min_by(|a, b| in_front(e, a).total_cmp(&in_front(e, b)));
+    let near = faces(e).into_iter().filter(|f| *f != Face::Door).map(|f| (f, panel::point_on_face(e, f, q))).filter(|(f, v)| v[2] > -1.0 && on_sheet(e, *f, *v)).min_by(|a, b| in_front(e, a).total_cmp(&in_front(e, b)));
     match near {
         Some((f, v)) => ControlPoint { enclosure: e.id, at: [v[0], v[1], 0.0], on: Some(Surface::Face(f)), slant: false },
         None => ControlPoint { enclosure: e.id, at: q, ..Default::default() },
