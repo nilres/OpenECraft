@@ -967,7 +967,9 @@ Fullest stretch (mm)	Vollster Abschnitt (mm)	Tronçon le plus rempli (mm)	Tramo 
 Function and device	Funktion und Gerät	Fonction et appareil	Función y equipo
 Function and location	Funktion und Ort	Fonction et emplacement	Función y ubicación
 Function category	Funktionskategorie	Catégorie de fonction	Categoría de función
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinition {} passt nicht zum Symbol {}: sie ist für eine andere Art von Funktion	La définition de fonction {} ne convient pas au symbole {} : elle est destinée à un autre type de fonction	La definición de función {} no es adecuada para el símbolo {}: es para otro tipo de función
 Function definition {} has the item number {} of the built-in definition {}	Die Funktionsdefinition {} hat die Elementnummer {} der mitgelieferten Definition {}	La définition de fonction {} a le numéro d'élément {} de la définition intégrée {}	La definición de función {} tiene el número de elemento {} de la definición integrada {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinition {} hat {} Anschlüsse, das Symbol {} nur {}	La définition de fonction {} a {} points de connexion, le symbole {} seulement {}	La definición de función {} tiene {} puntos de conexión, el símbolo {} solo {}
 Function definitions {} and {} have the same item number {}	Die Funktionsdefinitionen {} und {} haben dieselbe Elementnummer {}	Les définitions de fonction {} et {} ont le même numéro d'élément {}	Las definiciones de función {} y {} tienen el mismo número de elemento {}
 Function designation	Funktionskennzeichen	Désignation de fonction	Designación de función
 Function of the page	Funktion der Seite	Fonction de la page	Función de la página
@@ -981,6 +983,7 @@ Furniture is at least 10 mm wide, deep and high	Möbel sind mindestens 10 mm bre
 Furniture stands between the floor and the ceiling at {} mm	Möbel stehen zwischen dem Boden und der Decke in {} mm Höhe	Un meuble se trouve entre le sol et le plafond à {} mm	Un mueble está entre el suelo y el techo a {} mm
 Further placement of	Weitere Platzierung von	Placement supplémentaire de	Colocación adicional de
 Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
+Further values that do not fit the schema of the file: {}	Weitere Werte, die nicht zum Schema der Datei passen: {}	Autres valeurs qui ne correspondent pas au schéma du fichier : {}	Otros valores que no se ajustan al esquema del archivo: {}
 Fuse (NFPA)	Sicherung (NFPA)	Fusible (NFPA)	Fusible (NFPA)
 Fuse (single-line)	Sicherung (einpolig dargestellt)	Fusible (unifilaire)	Fusible (unifilar)
 Fuse 2-pole	Sicherung 2-polig	Fusible 2 pôles	Fusible 2 polos
@@ -2050,6 +2053,7 @@ Power factor cos phi	Leistungsfaktor cos phi	Facteur de puissance cos phi	Factor
 Power factor meter	Leistungsfaktormesser	Phasemètre (cos φ)	Medidor de factor de potencia
 Power loss (W)	Verlustleistung (W)	Puissance dissipée (W)	Potencia disipada (W)
 Power loss at 80 % (W)	Verlustleistung bei 80 % (W)	Puissance dissipée à 80 % (W)	Pérdidas al 80 % (W)
+Power loss of the parts	Verlustleistung der Artikel	Puissance dissipée des articles	Potencia disipada de los artículos
 Power module	Powermodul	Module d'alimentation	Módulo de potencia
 Power per area (W/m²)	Leistung je Fläche (W/m²)	Puissance par surface (W/m²)	Potencia por superficie (W/m²)
 Power supplies, transformers	Netzteile, Transformatoren	Alimentations, transformateurs	Fuentes de alimentación, transformadores
@@ -2308,6 +2312,8 @@ Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}
 Rows of the device tables are not kept under the ids of their device names	Zeilen der Betriebsmitteltabellen liegen nicht unter den IDs ihrer Betriebsmittelnamen	Des lignes des tables d'appareils ne sont pas rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos no están bajo los ids de sus nombres de aparato
 Rows of the device tables moved under the ids of their device names	Zeilen der Betriebsmitteltabellen unter die IDs ihrer Betriebsmittelnamen verschoben	Lignes des tables d'appareils rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos movidas bajo los ids de sus nombres de aparato
+Rule check {}	Regelprüfung {}	Contrôle de règle {}	Comprobación de regla {}
+Rule checks	Regelprüfungen	Contrôles de règles	Comprobaciones de reglas
 Rule set verification	Prüfung gegen Regelwerke	Vérification des règles	Verificación de reglas
 Rule {}: no macro {}	Regel {}: kein Makro {}	Règle {} : aucune macro {}	Regla {}: no hay macro {}
 Rule {}: {}	Regel {}: {}	Règle {} : {}	Regla {}: {}
@@ -2330,6 +2336,7 @@ Safety integrity level (SIL)	Sicherheits-Integritätslevel (SIL)	Niveau d'intég
 Safety relay	Sicherheitsrelais	Relais de sécurité	Relé de seguridad
 Safety relays need their performance level (ISO 13849-1, 6.3)	Sicherheitsrelais brauchen ihren Performance Level (ISO 13849-1, 6.3)	Les relais de sécurité ont besoin de leur niveau de performance (ISO 13849-1, 6.3)	Los relés de seguridad necesitan su nivel de prestaciones (ISO 13849-1, 6.3)
 Safety relevant	Sicherheitsrelevant	Relatif à la sécurité	Relevante para la seguridad
+Safety row {}	Sicherheitszeile {}	Ligne de sécurité {}	Fila de seguridad {}
 Safety-related parts of control systems: reliability data of the safety devices	Sicherheitsbezogene Teile von Steuerungen: Zuverlässigkeitsdaten der Sicherheitsgeräte	Parties des systèmes de commande relatives à la sécurité : données de fiabilité des appareils de sécurité	Partes de los sistemas de mando relativas a la seguridad: datos de fiabilidad de los dispositivos de seguridad
 Sales area	Verkaufsfläche	Surface de vente	Zona de ventas
 Salinity meter	Salzgehaltmesser	Salinomètre	Salinómetro
@@ -2798,6 +2805,7 @@ The inputs of a view need names of their own	Die Eingaben einer Ansicht brauchen
 The installation page of {} is full	Die Installationsseite von {} ist voll	La page d'installation de {} est pleine	La página de instalación de {} está llena
 The item is no frame in an opening of a side wall	Das Element ist kein Rahmen in einer Öffnung einer Seitenwand	L'élément n'est pas un cadre dans une ouverture d'une paroi latérale	El elemento no es un marco en una abertura de una pared lateral
 The key of a library item needs its kind	Der Schlüssel eines Bibliothekselements braucht seine Art	La clé d'un élément de bibliothèque a besoin de son type	La clave de un elemento de biblioteca necesita su tipo
+The key {} at {} does not match the pattern {}	Der Schlüssel {} bei {} passt nicht zum Muster {}	La clé {} à {} ne correspond pas au motif {}	La clave {} en {} no coincide con el patrón {}
 The key {} is no ID of the form client.counter	Der Schlüssel {} ist keine ID der Form client.counter	La clé {} n'est pas un ID de la forme client.counter	La clave {} no es un ID de la forma client.counter
 The key {} is written more than once	Der Schlüssel {} ist mehrmals geschrieben	La clé {} est écrite plusieurs fois	La clave {} está escrita más de una vez
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Die Art der in Grundrissen als {} gezeichneten Geräte: sie stehen in ihren Räumen als Geräteanschlussdosen	Le type des appareils dessinés comme {} dans les plans : ils figurent dans leurs salles comme boîtes de raccordement d'appareil	El tipo de los aparatos dibujados como {} en los planos: figuran en sus salas como cajas de conexión de aparato
@@ -2828,6 +2836,9 @@ The name of a replacement table must not be empty or start or end with a blank	D
 The netlist has no component {} with connected pins	Die Netzliste hat kein Bauteil {} mit angeschlossenen Pins	La liste d'équipotentielles n'a pas de composant {} avec des broches connectées	La lista de redes no tiene ningún componente {} con pines conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Die Netzliste hat keine Steckverbinder (Referenzen J, P, X, CN, TB): die Bauteile angeben, deren Pins die Anschlüsse der Platine sind	La liste d'équipotentielles n'a pas de connecteurs (références J, P, X, CN, TB) : indiquez les composants dont les broches sont les connexions de la carte	La lista de redes no tiene conectores (referencias J, P, X, CN, TB): indique los componentes cuyos pines son las conexiones de la placa
 The next free id is already in use	Die nächste freie ID ist bereits vergeben	Le prochain ID libre est déjà utilisé	El siguiente ID libre ya está en uso
+The object at {} has fewer than {} keys	Das Objekt bei {} hat weniger als {} Schlüssel	L'objet à {} a moins de {} clés	El objeto en {} tiene menos de {} claves
+The object at {} has the key {}, which the schema of the file does not allow	Das Objekt bei {} hat den Schlüssel {}, den das Schema der Datei nicht erlaubt	L'objet à {} a la clé {}, que le schéma du fichier n'autorise pas	El objeto en {} tiene la clave {}, que el esquema del archivo no permite
+The object at {} lacks the key {}	Dem Objekt bei {} fehlt der Schlüssel {}	Il manque à l'objet à {} la clé {}	Al objeto en {} le falta la clave {}
 The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it	Das Objekt mit der ID {} von {} wurde gelöscht; entfernen Sie den Fremdschlüssel, wenn das andere System es vergessen soll	L'objet avec l'ID {} de {} a été supprimé ; supprimez la clé étrangère si l'autre système doit l'oublier	Se eliminó el objeto con el ID {} de {}; elimine la clave externa si el otro sistema debe olvidarlo
 The office building of level 16 on installation plan pages: one page per level with the walls, doors and windows, the rooms with their identifier and description, the devices with their plan symbols from the symbol library turned towards their walls; the ground level fitted onto the page, the attic at 1:50 with larger room names, smaller symbols and the legend at the bottom.	Das Bürogebäude der Stufe 16 auf Installationsplan-Seiten: je Ebene eine Seite mit Wänden, Türen und Fenstern, den Räumen mit Kennzeichen und Bezeichnung, den Betriebsmitteln mit ihren zur Wand gedrehten Plansymbolen aus der Symbolbibliothek; das Erdgeschoss auf die Seite eingepasst, das Dachgeschoss in 1:50 mit größeren Raumnamen, kleineren Symbolen und der Legende unten.	L'immeuble de bureaux du niveau 16 sur des pages de plan d'installation : une page par niveau avec les murs, portes et fenêtres, les pièces avec leur repère et leur désignation, les appareils avec leurs symboles de plan de la bibliothèque tournés vers leur mur ; le rez-de-chaussée ajusté à la page, les combles au 1:50 avec des noms de pièces plus grands, des symboles plus petits et la légende en bas.	El edificio de oficinas del nivel 16 en páginas de plano de instalación: una página por nivel con muros, puertas y ventanas, las salas con su identificador y descripción, los equipos con sus símbolos de plano de la biblioteca girados hacia su muro; la planta baja ajustada a la página, el ático a 1:50 con nombres de sala más grandes, símbolos más pequeños y la leyenda abajo.
 The operation journal cannot be written ({}): {}	Das Operationsjournal kann nicht geschrieben werden ({}): {}	Le journal des transactions ne peut pas être écrit ({}) : {}	No se puede escribir el diario de operaciones ({}): {}
@@ -2929,6 +2940,10 @@ The time of day is 0 to 24 hours	Die Uhrzeit ist 0 bis 24 Stunden	L'heure du jou
 The time zone is -12 to 14 hours from UTC	Die Zeitzone ist -12 bis 14 Stunden von der UTC	Le fuseau horaire va de -12 à 14 heures par rapport à l'UTC	El huso horario va de -12 a 14 horas respecto al UTC
 The translator {} gave {} answers for {} lines	Der Übersetzer {} gab {} Antworten für {} Zeilen	Le traducteur {} a donné {} réponses pour {} lignes	El traductor {} dio {} respuestas para {} líneas
 The type of a connection point is derived from its symbol and cannot be set	Der Typ eines Anschlusspunkts ergibt sich aus seinem Symbol und kann nicht gesetzt werden	Le type d'un point de connexion découle de son symbole et ne peut pas être défini	El tipo de un punto de conexión se deriva de su símbolo y no se puede establecer
+The value at {} does not match the pattern {}	Der Wert bei {} passt nicht zum Muster {}	La valeur à {} ne correspond pas au motif {}	El valor en {} no coincide con el patrón {}
+The value at {} is less than {}	Der Wert bei {} ist kleiner als {}	La valeur à {} est inférieure à {}	El valor en {} es menor que {}
+The value at {} is none of the values the schema of the file allows: {}	Der Wert bei {} ist keiner der Werte, die das Schema der Datei erlaubt: {}	La valeur à {} n'est aucune des valeurs que le schéma du fichier autorise : {}	El valor en {} no es ninguno de los valores que permite el esquema del archivo: {}
+The value at {} is {}; the schema of the file allows {}	Der Wert bei {} ist {}; das Schema der Datei erlaubt {}	La valeur à {} est {} ; le schéma du fichier autorise {}	El valor en {} es {}; el esquema del archivo permite {}
 The value is longer than {} characters	Der Wert ist länger als {} Zeichen	La valeur est plus longue que {} caractères	El valor es más largo que {} caracteres
 The value {} is in the replacement table {} twice	Der Wert {} steht zweimal in der Ersetzungstabelle {}	La valeur {} figure deux fois dans la table de remplacement {}	El valor {} aparece dos veces en la tabla de sustitución {}
 The view {} has no input named {}	Die Ansicht {} hat keine Eingabe namens {}	La vue {} n'a pas d'entrée nommée {}	La vista {} no tiene ninguna entrada llamada {}
@@ -3389,7 +3404,9 @@ yellow	gelb	jaune	amarillo
 {} Visio geometry rows of an unknown kind were left out	{} Visio-Geometriezeilen unbekannter Art wurden ausgelassen	{} lignes de géométrie Visio d'un type inconnu ont été ignorées	Se omitieron {} filas de geometría de Visio de un tipo desconocido
 {} already has a value that wins over its format	{} hat schon einen Wert, der Vorrang vor seinem Format hat	{} a déjà une valeur qui l'emporte sur son format	{} ya tiene un valor que prevalece sobre su formato
 {} already has values	{} hat bereits Werte	{} a déjà des valeurs	{} ya tiene valores
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} und {} sind beide eine Klemmleiste, ein Stecker oder eine SPS-Karte und können nicht zusammengeführt werden	{} et {} sont tous deux un bornier, un connecteur ou une carte API et ne peuvent pas être fusionnés	{} y {} son ambos un regletero, un conector o una tarjeta PLC y no se pueden unir
 {} and {} are not selective	{} und {} sind nicht selektiv	{} et {} ne sont pas sélectifs	{} y {} no son selectivos
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} und {} haben beide Ergebnisse im Prüfprotokoll; löschen Sie zuerst die eines der beiden	{} et {} ont tous deux des résultats dans le rapport de vérification ; effacez d'abord ceux de l'un des deux	{} y {} tienen ambos resultados en el informe de inspección y ensayo; borre primero los de uno de los dos
 {} and {} have the same prefix {}: {} would read as either	{} und {} haben dasselbe Präfix {}: {} wäre beides	{} et {} ont le même préfixe {} : {} se lirait comme l'un ou l'autre	{} y {} tienen el mismo prefijo {}: {} se leería como cualquiera de los dos
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} und {} enthalten verschiedene Werte von {}: die Zusammenführung einer Seitendatei einer früheren Version. Entfernen Sie ihn aus einer der beiden Dateien und öffnen Sie das Projekt dann erneut	{} et {} contiennent des valeurs différentes de {} : la fusion d'un fichier de page d'une version antérieure. Retirez-la de l'un des deux fichiers, puis ouvrez de nouveau le projet	{} y {} contienen valores distintos de {}: la fusión de un archivo de página de una versión anterior. Quítelo de uno de los dos archivos y vuelva a abrir el proyecto
 {} and {} join more than one connection	{} und {} verbinden mehr als eine Verbindung	{} et {} relient plus d'une liaison	{} y {} unen más de una conexión
@@ -3461,6 +3478,7 @@ yellow	gelb	jaune	amarillo
 {} is a built-in property	{} ist eine eingebaute Eigenschaft	{} est une propriété intégrée	{} es una propiedad integrada
 {} is a built-in scheme	{} ist ein eingebautes Schema	{} est un schéma intégré	{} es un esquema integrado
 {} is a busbar machine and makes no sheets	{} ist eine Schienenbearbeitungsmaschine und fertigt keine Bleche	{} est une machine à barres et ne fabrique pas de tôles	{} es una máquina de pletinas y no fabrica chapas
+{} is a cable or a harness and cannot be merged with a device	{} ist ein Kabel oder Kabelbaum und kann nicht mit einem Betriebsmittel zusammengeführt werden	{} est un câble ou un faisceau et ne peut pas être fusionné avec un appareil	{} es un cable o un mazo de cables y no se puede unir con un equipo
 {} is a colour code of IEC 60757	{} ist ein Farbcode nach IEC 60757	{} est un code de couleur de l'IEC 60757	{} es un código de color de IEC 60757
 {} is a further placement of a function with another device tag	{} ist eine weitere Platzierung einer Funktion mit anderem Betriebsmittelkennzeichen	{} est un placement supplémentaire d'une fonction ayant un autre repère d'appareil	{} es una colocación adicional de una función con otra designación de dispositivo
 {} is a further placement of a placement, not of a function	{} ist eine weitere Platzierung einer Platzierung, nicht einer Funktion	{} est un placement supplémentaire d'un placement, pas d'une fonction	{} es una colocación adicional de una colocación, no de una función
