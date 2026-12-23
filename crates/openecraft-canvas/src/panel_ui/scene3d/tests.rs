@@ -99,7 +99,7 @@ fn wire_ends_are_cut_off_the_way() {
     let (red, grey) = (Color32::RED, Color32::GRAY);
     let round = |length: f32, diameter: f32, c: Color32| (EndPiece { length, diameter, color: [0; 3], shape: EndShape::Round }, c);
     // A ferrule (sleeve and collar) at the first end, the bare conductor at the last.
-    let ends = [EndLook { pieces: vec![round(8.0, 1.8, grey), round(6.0, 3.8, red)], straight: 14.0 }, EndLook { pieces: vec![round(8.0, 1.6, Color32::BROWN)], straight: 0.0 }];
+    let ends = [EndLook { pieces: vec![round(8.0, 1.8, grey), round(6.0, 3.8, red)], straight: 14.0, ..Default::default() }, EndLook { pieces: vec![round(8.0, 1.6, Color32::BROWN)], straight: 0.0, ..Default::default() }];
     let up = [0.0, 0.0, 1.0];
     let pieces = with_ends(&way, 3.0, Color32::BLUE, None, &ends, up);
     let looks: Vec<(f32, f32, Color32)> = pieces.iter().map(|p| (vec3::path_length(&p.path), p.diameter, p.color)).collect();
@@ -155,14 +155,28 @@ fn ways_to_the_door_turn_with_it_and_bend_over_the_hinge() {
     let right = panel::DoorLeaf { hinge: panel::DoorHinge::Right, ..left };
     let open = |q: V3| door_swing_dir(&left, DOOR_OPEN_ANGLE, q);
     let at = [open([300.0, 500.0, -15.0]), open([20.0, 500.0, -15.0]), [20.0, 400.0, -45.0], [60.0, 400.0, -200.0]];
-    let door: Vec<DoorPoint> = at.iter().zip([1.0, 1.0, 0.0, 0.0]).map(|(&at, share)| DoorPoint { at, share, hinge: [0.0; 3], axis: [0.0, -1.0, 0.0] }).collect();
+    let door: Vec<DoorPoint> = at.iter().zip([1.0, 1.0, 0.0, 0.0]).map(|(&at, share)| DoorPoint { at, share, hinge: [0.0; 3], axis: [0.0, -1.0, 0.0], looped: true }).collect();
     // Closed: the part on the door where the closed door has it, the part inside stays.
     let closed = with_door(&at, &door, -DOOR_OPEN_ANGLE);
-    for (q, want) in closed.iter().zip([[300.0, 500.0, -15.0], [20.0, 500.0, -15.0], at[2], at[3]]) {
+    let n = closed.len();
+    for (q, want) in [closed[0], closed[1], closed[n - 2], closed[n - 1]].iter().zip([[300.0, 500.0, -15.0], [20.0, 500.0, -15.0], at[2], at[3]]) {
         assert!(vec3::dist(*q, want) < 1e-3, "{q:?} {want:?}");
+    }
+    // Round the hinge between them, however far the door is open: not much nearer to its axis
+    // than its ends are, and in front of the cabinet, not through its side.
+    for open in [0.0, DOOR_OPEN_ANGLE, std::f32::consts::PI] {
+        let round = with_door(&at, &door, open - DOOR_OPEN_ANGLE);
+        let round = &round[1..round.len() - 1];
+        assert!(round.iter().all(|q| q[0].hypot(q[2]) > 20.0 && q[0].hypot(q[2]) < 49.3), "{round:?}");
+        assert!(round.iter().all(|q| q[0] > 0.0 || q[2] > 0.0), "{round:?}");
     }
     // Over the hinge loop it turns part of the way.
     let mid = vec3::scale(vec3::add(at[1], at[2]), 0.5);
+    let bent = with_door(&[mid], &door, -DOOR_OPEN_ANGLE)[0];
+    assert!((bent[0].hypot(bent[2]) - (25.0 + 2425.0_f32.sqrt()) / 2.0).abs() < 1e-2 && (bent[1] - 450.0).abs() < 1e-3, "{bent:?}");
+    // Without the loop only the points it has: between door and cabinet straight.
+    let door: Vec<DoorPoint> = door.iter().map(|d| DoorPoint { looped: false, ..*d }).collect();
+    assert_eq!((with_door(&at, &door, 0.0), with_door(&at, &door, -DOOR_OPEN_ANGLE).len()), (at.to_vec(), at.len()));
     let bent = with_door(&[mid], &door, -DOOR_OPEN_ANGLE)[0];
     let half = door_swing_dir(&left, -DOOR_OPEN_ANGLE / 2.0, mid);
     assert!(vec3::dist(bent, half) < 1e-3, "{bent:?} {half:?}");
@@ -419,4 +433,25 @@ fn an_earthing_line_selected_takes_the_selection_colour_without_a_new_scene() {
     assert!(lines.iter().all(|l| scene.look(l, &h) == Some((selected, None, l.least + 1.5))));
     // The others as they are.
     assert!(scene.wires.iter().map(|w| &w.line).filter(|l| !lines.iter().any(|m| std::ptr::eq(*m, *l))).all(|l| scene.look(l, &h) == Some((l.color, l.stripe, l.least))));
+}
+
+#[test]
+fn the_cores_of_a_stripped_cable_come_out_of_its_sheath() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let mark = openecraft_core::model::routing3d::ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 755.0, 40.0], on: None, slant: false, joint: None };
+    openecraft_core::routing3d::manual::strip(&mut prj, &an.routing, "-W1", 0, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { show_wires: true, ..Default::default() };
+    let (scene, _) = scene_of(&mut ui, &prj, &an, 0);
+    let tube = |key: &str| scene.tube_paths.iter().find(|(_, _, t)| matches!(t, RouteRef::Item(k) if k == key)).unwrap();
+    let (sheath, thick, _) = tube("-W1");
+    let mut starts: Vec<V3> = Vec::new();
+    for it in an.routing.items.iter().filter(|i| i.core.is_some()) {
+        let (way, r, _) = tube(&it.key);
+        assert!(vec3::dist(way[0], sheath[0]) + r <= thick + 0.1, "{}: {:?} {:?}", it.key, way[0], sheath[0]);
+        assert!(starts.iter().all(|q| vec3::dist(*q, way[0]) > 2.0 * r - 0.1), "{}: beside the others", it.key);
+        starts.push(way[0]);
+    }
+    assert_eq!(starts.len(), 4);
 }

@@ -1649,7 +1649,6 @@ No revision style {}	Ei revisiotyyliä {}
 No room has luminaires or asks for light	Yhdelläkään tilalla ei ole valaisimia eikä se vaadi valoa
 No rooms found in the floor plan	Pohjapiirroksesta ei löytynyt tiloja
 No rooms on this level	Tässä kerroksessa ei ole tiloja
-No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
 No subproject {}	Aliprojektia {} ei ole
 No such inner wall	Tällaista väliseinää ei ole
@@ -3542,7 +3541,6 @@ yellow	keltainen
 {} is not a connection point, e.g. -K1:13	{} ei ole liitäntäpiste, esim. -K1:13
 {} is not a date	{} ei ole päivämäärä
 {} is not a name	{} ei ole nimi
-{} is not a number	{} ei ole luku
 {} is not a picture or PDF file: {}	{} ei ole kuva- tai PDF-tiedosto: {}
 {} is not a position	{} ei ole sijainti
 {} is not a position in {}	{} ei ole sijainti kohteessa {}

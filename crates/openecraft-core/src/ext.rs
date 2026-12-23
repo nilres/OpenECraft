@@ -10,6 +10,7 @@ use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::charset::{Changed, Charset};
+use crate::interchange::Proposal;
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
@@ -19,7 +20,7 @@ use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::any::Any;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync;
@@ -50,6 +51,10 @@ pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
 pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
 /// Reads a file into records to import into the open project ([`Merger`]).
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
+/// What importing a file would change, compared by the merger itself ([`Merge::Own`]).
+pub type MergeProposeFn = dyn Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync;
+/// Makes the change of the rows chosen from a proposal of the same merger ([`Merge::Own`]).
+pub type MergeApplyFn = dyn Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 /// Translates lines of the project texts from the source language into a target language ([`Translator`]):
@@ -169,6 +174,19 @@ pub struct Command {
     /// The stored script the command runs (`openecraft_api::Plugins::script_commands`); its `run` only says that it needs the
     /// plugins.
     pub script: Option<Arc<crate::model::scripts::Script>>,
+    /// Set for an operation kind ([`Registry::operation_kind`]).
+    pub operation: Option<OperationKind>,
+}
+
+/// What makes a command an operation kind of its plugin (roadmap 2.47): its steps carry the kind and the parameters
+/// (`crate::engine::Operation`) and change nothing but what it declares.
+#[derive(Clone)]
+pub struct OperationKind {
+    /// `<plugin>.<name>`, set when the plugin is added.
+    pub key: String,
+    pub title: Text,
+    /// Record kinds of the plugin by their name, and fields of the project (`pages`, `layout`, `devices`, …).
+    pub changes: Vec<String>,
 }
 
 /// Adds its issues to the project check.
@@ -483,10 +501,9 @@ impl Importer {
     }
 }
 
-/// Reads a file of another system into records that are imported into the open project
-/// (command line and MCP: `import_into`): it never writes; the records are matched to the
-/// objects of the project by foreign key, then by key, and shown as a proposal before they
-/// are applied (`crate::interchange`).
+/// Reads a file of another system that is imported into the open project (command line and
+/// MCP: `import_into`): what it would change is shown as a proposal (`crate::interchange`)
+/// before it is applied as one step.
 #[derive(Clone)]
 pub struct Merger {
     pub name: String,
@@ -494,7 +511,19 @@ pub struct Merger {
     /// File extensions without the dot, in lower case.
     pub extensions: Vec<String>,
     pub params: Vec<Param>,
-    pub run: Arc<MergeFn>,
+    pub run: Merge,
+}
+
+/// Who compares the file of a [`Merger`] with the project.
+#[derive(Clone)]
+pub enum Merge {
+    /// The merger only reads records; the host matches them to the devices of the project by
+    /// foreign key, then by key.
+    Records(Arc<MergeFn>),
+    /// The merger makes the proposal and applies the rows chosen from it, for objects other
+    /// than devices. A value marked as a conflict ([`crate::interchange::FieldChange`]) stays
+    /// as it is in the project; the host takes the mark away to overwrite it.
+    Own { propose: Arc<MergeProposeFn>, apply: Arc<MergeApplyFn> },
 }
 
 impl Merger {
@@ -604,6 +633,8 @@ pub struct EventStep {
     pub command: String,
     /// Set for a step an event handler or a stored script made.
     pub cause: Option<crate::engine::Cause>,
+    /// The operation kind of a plugin it is of, with its parameters.
+    pub operation: Option<crate::engine::Operation>,
     /// Done here: not undone or redone, and not taken over from another program or user of the project.
     pub made_here: bool,
 }
@@ -689,6 +720,20 @@ impl Translator {
     }
 }
 
+/// Why the objects (by kind, [`crate::changes::OBJECT_KINDS`]) must not be deleted from the project given, which still has
+/// them; none: they may. An error refuses nothing and is shown.
+pub type RemovalFn = dyn Fn(&Project, &BTreeMap<&'static str, BTreeSet<u64>>) -> Result<Option<String>, String> + Send + Sync;
+
+/// A check of a plugin asked once for a step that deletes objects, before it is made ([`Registry::before_removal`]).
+#[derive(Clone)]
+pub struct RemovalCheck {
+    pub name: String,
+    pub title: Text,
+    /// The kinds of object it is asked about; empty: all.
+    pub kinds: Vec<String>,
+    pub run: Arc<RemovalFn>,
+}
+
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RibbonButton {
@@ -769,11 +814,15 @@ pub struct Registry {
     pub events: Vec<EventHandler>,
     /// Machine translations of the project texts.
     pub translators: Vec<Translator>,
+    /// Kinds of records the plugin keeps in the project, by name (key in the project: `<plugin>.<name>`).
+    pub record_kinds: Vec<(String, crate::model::records::RecordKind)>,
+    /// Checks asked before objects are deleted.
+    pub removal_checks: Vec<RemovalCheck>,
 }
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None, operation: None });
         self
     }
 
@@ -793,7 +842,18 @@ impl Registry {
             needs_project: true,
             right: None,
             script: None,
+            operation: None,
         });
+        self
+    }
+
+    /// A kind of operation: a command whose steps name the kind and its parameters in the history and the events. A run
+    /// that changes something not in `changes` ([`OperationKind::changes`]) fails.
+    pub fn operation_kind(&mut self, name: impl Into<String>, (title, help): (impl Into<Text>, impl Into<Text>), params: Vec<Param>, changes: &[&str], run: impl Fn(&mut Ctx, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
+        self.command_ctx(name, help, params, run);
+        if let Some(c) = self.commands.last_mut() {
+            c.operation = Some(OperationKind { key: c.name.clone(), title: title.into(), changes: changes.iter().map(|x| x.to_string()).collect() });
+        }
         self
     }
 
@@ -1067,7 +1127,42 @@ impl Registry {
         run: impl Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
-        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Records(Arc::new(run)) });
+        self
+    }
+
+    /// A merger that compares the file with the project itself ([`Merge::Own`]).
+    pub fn own_merger(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        propose: impl Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync + 'static,
+        apply: impl Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Own { propose: Arc::new(propose), apply: Arc::new(apply) } });
+        self
+    }
+
+    /// A kind of records kept in the project and written with `set_record`: undone field by field and merged by the
+    /// rule of each field, also where the plugin is missing.
+    pub fn record_kind(&mut self, name: impl Into<String>, kind: crate::model::records::RecordKind) -> &mut Self {
+        self.record_kinds.push((name.into(), kind));
+        self
+    }
+
+    /// A check asked before objects of `kinds` ([`crate::changes::OBJECT_KINDS`], empty: all) are deleted ([`RemovalFn`]).
+    /// It runs while the user waits.
+    pub fn before_removal(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        kinds: &[&str],
+        run: impl Fn(&Project, &BTreeMap<&'static str, BTreeSet<u64>>) -> Result<Option<String>, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.removal_checks.push(RemovalCheck { name: name.into(), title: title.into(), kinds: kinds.iter().map(|k| k.to_string()).collect(), run: Arc::new(run) });
         self
     }
 
@@ -1099,7 +1194,8 @@ impl Registry {
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
         let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
         let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b)
+        let d = self.removal_checks.iter().map(|x| ("removal_check", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b).chain(d)
     }
 }
 

@@ -401,19 +401,70 @@ fn with_a_supply_that_is_too_small(prj: &mut Project) {
     prj.electrical.supply.rated_current = 0.1;
 }
 
+/// Every assembly rated 1 A: more flows in than it is rated for.
+fn with_assemblies_rated_1_a(prj: &mut Project) {
+    prj.layout.enclosures.iter_mut().for_each(|e| e.ratings.current = 1.0);
+}
+
+/// The busbar systems of the project's parts without their short-circuit withstand data.
+fn with_busbars_without_withstand_data(prj: &mut Project) {
+    for p in prj.parts.iter_mut().filter(|p| p.number.starts_with("GEN.BB-")) {
+        p.tech_data = p.tech_data.lines().filter(|l| !l.contains("withstand")).collect::<Vec<_>>().join("\n");
+    }
+}
+
+/// An active customer rule set that wants a surge protective device and a part no device has.
+fn with_a_strict_rule_set(prj: &mut Project) {
+    use openecraft_core::rules::{Check, Level, LimitOverrides, Op, RuleSet, Scope};
+    prj.electrical.rule_sets.push(RuleSet {
+        id: "zz".into(),
+        name: "ZZ".into(),
+        active: true,
+        limits: LimitOverrides { surge_protection: Some(true), ..Default::default() },
+        checks: vec![Check::new(Scope::Device, &[("tag", Op::NotEmpty, "")], ("part", Op::Equals, "ZZ.NONE"), Level::Info, "Devices must have the part ZZ.NONE")],
+        ..Default::default()
+    });
+}
+
+/// A connection point of a device's part that takes no wire thinner than 100 mm².
+fn with_a_clamp_for_thick_wires(prj: &mut Project) {
+    let an = Analysis::build(prj);
+    let (tag, pin) = an
+        .connections
+        .iter()
+        .flat_map(|c| [c.a, c.b])
+        .find_map(|e| {
+            let s = &prj.pages[e.page].symbols[e.sym];
+            let pin = s.pins.get(e.pin).filter(|p| !p.is_empty())?;
+            let device = prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag() && !matches!(d.func, Func::Terminal | Func::Potential | Func::Interruption));
+            (device && !openecraft_core::parts::device_parts(prj, None, &s.tag).is_empty()).then(|| (s.tag.clone(), pin.clone()))
+        })
+        .expect("a device end with a part");
+    let mut part = openecraft_core::parts::device_parts(prj, None, &tag)[0].clone().into_owned();
+    part.connection_points = vec![openecraft_parts::ConnectionPoint { pin, min_cross_section: 100.0, ..Default::default() }];
+    prj.parts.retain(|p| p.number != part.number);
+    prj.parts.push(part);
+}
+
 fn with_a_potential_defined_twice(prj: &mut Project) {
     let def = openecraft_core::model::potentials::PotentialDef { name: "ZZ".into(), ..Default::default() };
     prj.potentials.extend([def.clone(), def]);
 }
 
 /// Examples with what none has for the checks of the busbars, the separation, the temperature rise, the plugs, the
-/// connectors and the accessories.
+/// connectors, the accessories, the assembly ratings and the busbar ratings.
 fn with_what_the_checks_of_the_layout_and_the_plugs_find() -> Vec<(String, Project)> {
     let mut cabinets = openecraft_core::sample::example("building_services").unwrap();
     [with_busbars_apart, with_separated_cabinets, with_partitioned_cabinets].iter().for_each(|edit| edit(&mut cabinets));
+    let mut distribution = openecraft_core::sample::example("industrial_main_distribution").unwrap();
+    [with_assemblies_rated_1_a, with_busbars_without_withstand_data].iter().for_each(|edit| edit(&mut distribution));
     let mut plugs = openecraft_core::sample::example("connector_handling").unwrap();
     [with_a_pin_placed_twice, with_a_pin_the_part_lacks, with_a_loose_accessory].iter().for_each(|edit| edit(&mut plugs));
-    vec![("building services with busbars apart and separated, partitioned cabinets".into(), cabinets), ("connector handling with a pin twice, a pin the part lacks and a loose accessory".into(), plugs)]
+    vec![
+        ("building services with busbars apart and separated, partitioned cabinets".into(), cabinets),
+        ("connector handling with a pin twice, a pin the part lacks and a loose accessory".into(), plugs),
+        ("industrial main distribution with assemblies rated 1 A and busbars without withstand data".into(), distribution),
+    ]
 }
 
 #[test]
@@ -471,10 +522,19 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
         "potentials" => check_potentials(prj, &an.netlist, &an.open),
         "plugs" => openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect(),
-        "connectors" => openecraft_core::pinout::problems(prj),
+        "connectors" => openecraft_core::pinout::problems(prj, &an.connections),
         "temperature_rise" => openecraft_core::climate::rise::problems(prj),
         "separation" => openecraft_core::panel::separation::problems(prj, &an.netlist),
         "loads" => openecraft_core::loads::problems(prj, &an.netlist),
+        "cable_sizing" => openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections),
+        "short_circuit" => openecraft_core::shortcircuit::problems(prj, &an.netlist, &an.connections),
+        "terminal_clamps" => check_terminal_clamps(prj, &an.connections, &an.ends),
+        "installation" => openecraft_core::installation::problems(prj, &an.netlist, &an.connections, Some(&|k: &str| an.routing.routed_length(k))),
+        "assembly_ratings" => openecraft_core::assembly::problems(prj, &an.netlist, &an.connections),
+        "busbar_ratings" => openecraft_core::shortcircuit::busbar_problems(prj, &an.netlist, &an.connections, &openecraft_core::shortcircuit::busbar_systems(prj, &an.netlist)),
+        "emc" => openecraft_core::emc::problems(prj, &an.netlist, &an.connections),
+        "rule_sets" => openecraft_core::rules::problems(prj, &an.netlist, &an.connections),
+        "clamp_wires" => check_clamp_wires(prj, &an.connections),
         "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
         "open_wire_ends" => check_open_wire_ends(prj),
@@ -487,7 +547,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
             v.extend(openecraft_core::structure_boxes::problems(prj));
             v
         }
-        "wires" => check_wires(prj, &an.netlist, &an.open),
+        "wires" => check_wires(prj, &an.netlist, &an.open, &an.connections),
         "terminal_strips_and_plc" => check_strips_and_plc(prj, &an.netlist),
         "letter_codes" => openecraft_core::letter_codes::problems(prj),
         "plc_hardware" => openecraft_core::plc_hw::problems(prj),
@@ -495,6 +555,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "page_numbers" => check_page_numbers(prj),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
+        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
         _ => unreachable!("{name}"),
     }
@@ -505,12 +566,15 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
 /// wire that ends open in the middle of a page whose frame is of the project, two notes on each other, a cable defined twice and a core of it that carries a connection not drawn, a jumper on a
 /// terminal that is not placed, a device of a letter-code class that does not exist and a PLC station on a bus system
 /// that does not exist (so the PLC cards on the pages are not assigned to a station), a page with the name of
-/// another and interruption points running from page to page, the first of them set to incoming.
+/// another and interruption points running from page to page, the first of them set to incoming, and a routing rule
+/// for a wire that does not exist.
 fn odd_demo() -> Project {
     let mut odd = demo_project();
     let an = Analysis::build(&odd);
     let at = an.ends.points().find(|p| an.ends.wires_at(p).len() == 2).expect("a point with two wires").to_string();
     odd.layout.ferrules = true;
+    let applies_to = openecraft_core::routing3d::RuleTarget::Wire("-K99:1|-K99:2".into());
+    odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, steps: Vec::new() });
     let to = an.ends.wires_at(&at)[0].0.clone();
     openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
     odd.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "0.5 mm²".into());
@@ -564,6 +628,8 @@ fn odd_demo() -> Project {
     let id = odd.new_id();
     odd.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "user:odd".into(), pos: openecraft_core::geom::P { x: 180.0, y: 200.0 }, ..Default::default() });
     with_a_missing_required_accessory(&mut odd);
+    with_a_strict_rule_set(&mut odd);
+    with_a_clamp_for_thick_wires(&mut odd);
     odd
 }
 
@@ -599,7 +665,8 @@ fn the_core_rows_of_the_samples_equal_the_cores_of_their_wires() {
     }
 }
 
-/// Plan 2.29, PR 3: on every sample the connections read from the core rows are those read from the wires.
+/// Plan 2.29, PR 3: on every sample the connections read from the core rows are those read from the wires,
+/// and so is the wires check (PR 3b).
 #[test]
 fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
     let mut carried = 0;
@@ -607,8 +674,23 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
         openecraft_core::line::sync(&mut prj);
         let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
         let wires = openecraft_core::netlist::connections_of(&prj, &nl, &open, |_| true);
-        assert_eq!(openecraft_core::netlist::connections(&prj, &nl, &open), wires, "{key}");
+        let connections = openecraft_core::netlist::connections(&prj, &nl, &open);
+        assert_eq!(connections, wires, "{key}");
         carried += openecraft_core::model::line::carried(&prj.cables, |_, _, _| true).len();
+        // PR 3b: the readers of the cores of the wires read them through the connections, the
+        // cored ones enough; without any they read the wires' own.
+        let cored = openecraft_core::netlist::cored(&prj, &nl, &open);
+        assert_eq!(openecraft_core::netlist::wire_cores(&cored), openecraft_core::netlist::wire_cores(&connections), "{key}");
+        assert_eq!(check_wires(&prj, &nl, &open, &connections), check_wires(&prj, &nl, &open, &[]), "{key}");
+        assert_eq!(openecraft_core::pinout::problems(&prj, &cored), openecraft_core::pinout::problems(&prj, &[]), "{key}");
+        // A pin-out shows the core of the wire at the pin, and now that of its connection where a
+        // plain wire runs from the pin to the core.
+        for plug in openecraft_core::plugs::plug_tags(&prj) {
+            let [read, own] = [&cored[..], &[]].map(|c| openecraft_core::pinout::pinout(&prj, &plug, &nl, &open, c));
+            for (r, o) in read.pins.iter().zip(&own.pins).flat_map(|(r, o)| [(&r.pin, &o.pin), (&r.socket, &o.socket)]) {
+                assert!(o.core.is_empty() || o.core == r.core, "{key}: {plug} {} {}", o.core, r.core);
+            }
+        }
     }
     assert!(carried > 0);
 }
@@ -617,7 +699,7 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "symbol_inputs"] {
+    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "symbol_inputs"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -633,9 +715,8 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
         assert!(queries.undeclared().is_empty(), "{key}: {:?}", queries.undeclared());
     }
     // Equal because both found nothing would prove nothing.
-    for c in &declared {
-        assert!(found[&c.name] > 0, "{} finds something in one of the projects", c.name);
-    }
+    let none: Vec<&str> = declared.iter().filter(|c| found[&c.name] == 0).map(|c| c.name.as_str()).collect();
+    assert!(none.is_empty(), "these find nothing in any of the projects: {none:?}");
 }
 
 /// An edit of a project.
@@ -1263,6 +1344,26 @@ fn an_assembly_that_contains_itself_is_reported() {
     assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
 }
 
+#[test]
+fn the_connection_checks_are_kept_by_an_edit_of_what_they_do_not_read() {
+    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires"] {
+        let check = builtin().into_iter().find(|c| c.name == name).unwrap();
+        let mut prj = demo_project();
+        let mut cache = openecraft_core::analysis::QueryDb::default();
+        let first = ask(&mut cache, &check, &prj);
+        let ran = cache.checks_mut().recomputed();
+        // The project info (but by the rule sets), the revisions, the report blocks and the counter of ids are not read.
+        if name != "rule_sets" {
+            prj.info.name.push('x');
+        }
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        assert_eq!(ask(&mut cache, &check, &prj), first, "{name}");
+        assert_eq!(cache.checks_mut().recomputed(), ran, "{name}: nothing it reads changed");
+    }
+}
+
 /// Roadmap 2.22: a variant contains the components of its base.
 #[test]
 fn an_assembly_that_contains_itself_through_the_base_of_a_variant_is_reported() {
@@ -1355,4 +1456,37 @@ fn the_standards_name_a_symbol_once_for_all_values_it_is_placed_with() {
     }
     let symbols: Vec<String> = used_library_keys(&prj).into_iter().filter(|(kind, _)| *kind == "symbol").map(|(_, key)| key).collect();
     assert_eq!(symbols, ["inst_socket_outlet"]);
+}
+
+/// Plan 2.29, PR 3b: a wire of a cable takes the core of the row that carries its connection.
+#[test]
+fn a_wire_whose_connection_a_core_row_carries_has_a_core() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let alone = |c: &openecraft_core::netlist::Connection| an.connections.iter().filter(|o| o.wires.iter().any(|w| c.wires.contains(w))).count() == 1;
+    let c = an.connections.iter().find(|c| c.cable.is_empty() && !c.wires.is_empty() && alone(c)).unwrap();
+    let ((page, wire), key) = (c.wires[0], c.key);
+    let id = prj.new_id();
+    prj.cables.push(openecraft_core::model::Cable { id, tag: "-W90".into(), cores: "1 2".into(), ..Default::default() });
+    prj.pages[page].wires.iter_mut().find(|w| w.id == wire).unwrap().set_cable("-W90");
+    let without = |prj: &Project| {
+        let an = Analysis::build(prj);
+        check_wires(prj, &an.netlist, &an.open, &an.connections).iter().filter(|i| i.message() == "-W90: wire without core designation").count()
+    };
+    assert_eq!(without(&prj), 1);
+    prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(key);
+    assert_eq!(without(&prj), 0);
+}
+
+#[test]
+fn a_record_that_names_a_deleted_object_is_reported() {
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    prj.record_kinds.insert("probe.point".into(), serde_json::from_value(serde_json::json!({ "title": "Measuring point", "fields": { "page": { "type": "object" }, "count": { "type": "number" } } })).unwrap());
+    prj.records.insert(77, serde_json::from_value(serde_json::json!({ "kind": "probe.point", "fields": { "page": page, "count": 987_654 } })).unwrap());
+    assert!(records_without_object(&prj).is_empty());
+    prj.pages.remove(0);
+    let issues = check_record_references(&records_without_object(&prj));
+    assert_eq!(issues.len(), 1);
+    assert!(issues[0].message().contains("Measuring point"), "{}", issues[0].message());
 }

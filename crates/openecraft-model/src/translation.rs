@@ -14,13 +14,13 @@ use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::RwLock;
-pub use crate::model::translation::Languages;
+pub use crate::model::translation::{Kept, Languages};
 
 pub mod placeholders;
 
 impl Default for Languages {
     fn default() -> Self {
-        Languages { source: "en".into(), targets: Vec::new(), dictionary: BTreeMap::new(), machine: BTreeMap::new() }
+        Languages { source: "en".into(), targets: Vec::new(), dictionary: BTreeMap::new(), machine: BTreeMap::new(), keep: BTreeMap::new() }
     }
 }
 
@@ -50,8 +50,29 @@ impl Languages {
         }
     }
 
-    /// The translation of `line` into `lang`, from its own entry or one with placeholders ([`placeholders::find`]).
-    pub fn lookup(&self, line: &str, lang: &str) -> Option<Cow<'_, str>> {
+    /// Whether `line` is a text that is not translated ([`Languages::keep`]).
+    pub fn keeps(&self, line: &str) -> bool {
+        !self.keep.is_empty() && !placeholders::entries(&self.keep, line.trim()).is_empty()
+    }
+
+    /// Puts the lines of `text` on the list of texts that are not translated. Returns how many are new.
+    pub fn add_keep(&mut self, text: &str) -> usize {
+        let before = self.keep.len();
+        self.keep.extend(text.lines().map(str::trim).filter(|l| !l.is_empty()).map(|l| (l.to_string(), Kept {})));
+        self.keep.len() - before
+    }
+
+    /// Takes the lines of `text` off the list of texts that are not translated. Returns how many were on it.
+    pub fn remove_keep(&mut self, text: &str) -> usize {
+        text.lines().filter(|l| self.keep.remove(l.trim()).is_some()).count()
+    }
+
+    /// The translation of `line` into `lang`: the line itself if it is not translated ([`Languages::keeps`]), whatever
+    /// the dictionary has, else from its own entry or one with placeholders ([`placeholders::find`]).
+    pub fn lookup<'a>(&'a self, line: &'a str, lang: &str) -> Option<Cow<'a, str>> {
+        if self.keeps(line) {
+            return Some(Cow::Borrowed(line.trim()));
+        }
         Some(placeholders::find(&self.dictionary, line, |_, tr| tr.get(lang).map(String::as_str).filter(|t| !t.trim().is_empty()))?.text)
     }
 
@@ -72,11 +93,11 @@ impl Languages {
         }
         text.split('\n')
             .map(|line| match self.lookup(line, lang) {
-                Some(t) => {
+                Some(t) if !self.keeps(line) => {
                     let indent = &line[..line.len() - line.trim_start().len()];
                     format!("{indent}{t}")
                 }
-                None => line.to_string(),
+                _ => line.to_string(),
             })
             .collect::<Vec<_>>()
             .join("\n")
@@ -216,8 +237,33 @@ pub fn source_lines(prj: &Project) -> BTreeSet<String> {
     out
 }
 
-/// A line of the project texts without a translation into a language, with the places it is used
-/// and the translation the system dictionary has for it.
+/// What stands for a line of the project texts where they are to be translated: the lines that differ only in their
+/// numbers are one, their entry with placeholders ([`placeholders::form`]). A line no other shares its form with stays
+/// as it is, so that "24 V DC" is no pattern.
+struct Forms(BTreeSet<String>);
+
+impl Forms {
+    /// The forms of at least two different lines of `lines`, which are all lines of the project texts, translated or not:
+    /// a line is thus the same in every language. The texts that are not translated do not count.
+    fn of<'a>(langs: &Languages, lines: impl IntoIterator<Item = &'a String>) -> Forms {
+        let (mut seen, mut shared) = (BTreeSet::new(), BTreeSet::new());
+        for form in lines.into_iter().filter(|l| !langs.keeps(l)).filter_map(|l| placeholders::form(l)) {
+            if seen.contains(&form) {
+                shared.insert(form);
+            } else {
+                seen.insert(form);
+            }
+        }
+        Forms(shared)
+    }
+
+    fn word(&self, line: &str) -> String {
+        placeholders::form(line).filter(|f| self.0.contains(f)).unwrap_or_else(|| line.to_string())
+    }
+}
+
+/// A line of the project texts without a translation into a language, or an entry with placeholders for all that differ
+/// only in their numbers, with the places it is used and the translation the system dictionary has for it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct MissingWord {
     pub text: String,
@@ -226,17 +272,18 @@ pub struct MissingWord {
 }
 
 /// The missing-word query: the distinct lines of the project texts that have no translation into `lang`,
-/// sorted, each with its places. Nothing for the source language.
+/// sorted, each with its places; those that differ only in their numbers are one. Nothing for the source language.
 pub fn missing_words(prj: &Project, lang: &str) -> Vec<MissingWord> {
     if lang == prj.languages.source {
         return Vec::new();
     }
+    let mut used: BTreeMap<String, Vec<Place>> = BTreeMap::new();
+    visit(&mut prj.clone(), &mut |t, at| lines(t).for_each(|l| used.entry(l.to_string()).or_default().push(at.clone())));
+    let forms = Forms::of(&prj.languages, used.keys());
     let mut out: BTreeMap<String, Vec<Place>> = BTreeMap::new();
-    visit(&mut prj.clone(), &mut |t, at| {
-        for l in lines(t).filter(|l| prj.languages.lookup(l, lang).is_none()) {
-            out.entry(l.to_string()).or_default().push(at.clone());
-        }
-    });
+    for (line, places) in used.into_iter().filter(|(l, _)| prj.languages.lookup(l, lang).is_none()) {
+        out.entry(forms.word(&line)).or_default().extend(places);
+    }
     with_system(|dict| out.into_iter().map(|(text, places)| MissingWord { system: suggestion(dict, &text, &prj.languages.source, lang), text, places }).collect())
 }
 
@@ -260,12 +307,24 @@ pub fn with_language<R>(prj: &Project, lang: &str, f: impl FnOnce(&Project) -> R
     }
 }
 
-/// Source lines without a translation into `lang`.
+/// The lines of `lines` without a translation into `lang`; none for the source language.
+fn open<'l>(langs: &'l Languages, lines: &'l BTreeSet<String>, lang: &'l str) -> impl Iterator<Item = &'l String> {
+    lines.iter().filter(move |l| lang != langs.source && langs.lookup(l, lang).is_none())
+}
+
+/// The texts of [`missing_words`].
 pub fn missing(prj: &Project, lang: &str) -> Vec<String> {
-    if lang == prj.languages.source {
-        return Vec::new();
-    }
-    source_lines(prj).into_iter().filter(|l| prj.languages.lookup(l, lang).is_none()).collect()
+    let lines = source_lines(prj);
+    let forms = Forms::of(&prj.languages, &lines);
+    open(&prj.languages, &lines, lang).map(|l| forms.word(l)).collect::<BTreeSet<_>>().into_iter().collect()
+}
+
+/// How many [`missing_words`] each target language has.
+pub fn missing_counts(prj: &Project) -> Vec<(String, usize)> {
+    let lines = source_lines(prj);
+    let forms = Forms::of(&prj.languages, &lines);
+    let count = |lang: &String| open(&prj.languages, &lines, lang).map(|l| forms.word(l)).collect::<BTreeSet<_>>().len();
+    prj.languages.targets.iter().map(|l| (l.clone(), count(l))).collect()
 }
 
 /// Source line → language code → translation.
@@ -337,7 +396,7 @@ pub struct Suggestion {
 /// The lines of the project and system dictionaries that match `typed` (case ignored) and have a translation into a
 /// target language: those that begin with it first, then those that contain it, each sorted. At most `limit`. A
 /// line both have gets the translations of both, the project's winning. An entry with placeholders is no text for a
-/// project: it is offered as the typed text itself once it fits.
+/// project: it is offered as the typed text itself once it fits. A text that is not translated is not offered.
 pub fn suggestions(prj: &Project, typed: &str, limit: usize) -> Vec<Suggestion> {
     suggestions_within(prj, typed, limit, None).0
 }
@@ -360,7 +419,7 @@ pub fn suggestions_within(prj: &Project, typed: &str, limit: usize, within: Opti
         };
         lines.sort();
         lines.dedup();
-        let texts: BTreeSet<&str> = lines.iter().map(|l| l.trim()).chain([text]).collect();
+        let texts: BTreeSet<&str> = lines.iter().map(|l| l.trim()).chain([text]).filter(|l| !langs.keeps(l)).collect();
         let found = texts.into_iter().filter_map(|line| {
             let mut translations: BTreeMap<String, String> = langs.targets.iter().filter_map(|t| Some((t.clone(), langs.lookup(line, t)?.into_owned()))).collect();
             let system = translations.is_empty();
@@ -398,9 +457,10 @@ pub fn take(langs: &mut Languages, s: &Suggestion) -> usize {
 /// into a target language into the project dictionary. Returns how many translations.
 pub fn take_system(prj: &mut Project) -> usize {
     let mut found = BTreeMap::new();
+    let lines = source_lines(prj);
     for lang in &prj.languages.targets {
-        let missing = missing(prj, lang);
-        with_system(|dict| found.extend(missing.iter().filter_map(|line| {
+        // Each line alone: the system dictionary may have some of the numbers only.
+        with_system(|dict| found.extend(open(&prj.languages, &lines, lang).filter_map(|line| {
             let f = shared(dict, line, &prj.languages.source, lang)?;
             Some(((f.entry.to_string(), lang.clone()), f.translation.to_string()))
         })));
@@ -459,16 +519,26 @@ pub fn dictionary_to_csv(dict: &Dictionary, source: &str) -> String {
     to_csv(&prj)
 }
 
-/// Adds the lines of the project texts to the dictionary, but those that entries with placeholders translate into every
-/// target language. Returns how many are new.
+/// Adds the lines of the project texts to the dictionary, but those that are not translated and those that entries with
+/// placeholders translate into every target language. The lines that differ only in their numbers are one entry with
+/// placeholders, which takes the place of their own entries without any translation. Returns how many are new.
 pub fn collect(prj: &mut Project) -> usize {
     let mut n = 0;
-    for line in source_lines(prj) {
+    let lines = source_lines(prj);
+    let forms = Forms::of(&prj.languages, &lines);
+    for line in lines {
+        if prj.languages.keeps(&line) {
+            continue;
+        }
+        let word = forms.word(&line);
+        if word != line && prj.languages.dictionary.get(&line).is_some_and(BTreeMap::is_empty) {
+            prj.languages.dictionary.remove(&line);
+        }
         let mut targets = prj.languages.targets.iter().filter(|l| **l != prj.languages.source).peekable();
         if targets.peek().is_some() && targets.all(|l| prj.languages.lookup(&line, l).is_some()) {
             continue;
         }
-        if let std::collections::btree_map::Entry::Vacant(e) = prj.languages.dictionary.entry(line) {
+        if let std::collections::btree_map::Entry::Vacant(e) = prj.languages.dictionary.entry(word) {
             e.insert(BTreeMap::new());
             n += 1;
         }
@@ -476,7 +546,8 @@ pub fn collect(prj: &mut Project) -> usize {
     n
 }
 
-/// The entries of the dictionary that fit one of `lines`.
+/// The entries of the dictionary that fit one of `lines`, also of a line that is not translated: taken off that list it
+/// has its translation again.
 pub fn used_entries(dict: &Dictionary, lines: &BTreeSet<String>) -> BTreeSet<String> {
     lines.iter().flat_map(|l| placeholders::entries(dict, l)).map(String::from).collect()
 }
@@ -507,12 +578,12 @@ pub fn unmark(machine: &mut BTreeMap<String, BTreeSet<String>>, line: &str, lang
 }
 
 /// Fills the lines without a translation into `lang` with the translations of a machine (source line → translation)
-/// and marks them machine-made. A line that has a translation already, or an empty one, or one that names a placeholder
-/// the line lacks, is skipped. Returns how many were filled and how many skipped.
+/// and marks them machine-made. A line that has a translation already, or an empty one, or one whose placeholders are not
+/// those of the line, is skipped. Returns how many were filled and how many skipped.
 pub fn fill(prj: &mut Project, lang: &str, translations: &BTreeMap<String, String>) -> (usize, usize) {
     let mut filled = 0;
     for (line, t) in translations {
-        if t.trim().is_empty() || line.trim().is_empty() || placeholders::check(line, t).is_err() || prj.languages.lookup(line, lang).is_some() {
+        if t.trim().is_empty() || line.trim().is_empty() || placeholders::check(line, t).is_err() || !placeholders::keeps_all(line, t) || prj.languages.lookup(line, lang).is_some() {
             continue;
         }
         set(prj, line, lang, t);
@@ -522,14 +593,14 @@ pub fn fill(prj: &mut Project, lang: &str, translations: &BTreeMap<String, Strin
     (filled, translations.len() - filled)
 }
 
-/// Dictionary as CSV for translators: one column per language, source first.
+/// Dictionary as CSV for translators: one column per language, source first; without the texts that are not translated.
 pub fn to_csv(prj: &Project) -> String {
     let langs = &prj.languages;
     // Tabs separate columns on reading too.
     let esc = |s: &str| if s.contains([';', '\t', '"', '\n']) { format!("\"{}\"", s.replace('"', "\"\"")) } else { s.to_string() };
     let mut out = langs.all().join(";");
     out.push('\n');
-    for (line, tr) in &langs.dictionary {
+    for (line, tr) in langs.dictionary.iter().filter(|(line, _)| !langs.keeps(line)) {
         let mut row = vec![esc(line)];
         row.extend(langs.targets.iter().map(|l| esc(tr.get(l).map(String::as_str).unwrap_or(""))));
         out.push_str(&row.join(";"));
