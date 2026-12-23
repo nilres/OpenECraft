@@ -560,17 +560,21 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
 /// exchanged with symbols of their own kind (their designation names nets); device
 /// boxes are drawn to their size and are not exchanged. The connection points keep their
 /// stable numbers and logic attributes with their designations (`openecraft_model::points`); returns
-/// the numbers and designations of the points the new symbol lacks.
+/// the numbers and designations of the points the new symbol lacks. For the same symbol with other
+/// values the points are matched as [`crate::symbol_inputs::set_symbol_inputs`] does, and one with a
+/// wire is not taken away.
 pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<Vec<(u32, String)>, String> {
     let symbols = prj.symbol_table();
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    let key = match crate::symlib::scale_of(key) {
-        (base, _) if base != key => key.to_string(),
-        _ => crate::symlib::scaled_key(&crate::symlib::inputs::taken_over(prj, key, &s.sym), crate::symlib::scale_of(&s.sym).1),
-    };
+    let scaled = crate::symlib::scale_of(key).0 != key;
+    let key = crate::symlib::inputs::taken_over(prj, key, &s.sym);
+    let key = if scaled { key } else { crate::symlib::scaled_key(&key, crate::symlib::scale_of(&s.sym).1) };
     if s.sym == key {
         return Ok(Vec::new());
+    }
+    if crate::symlib::library_key(&key) == s.library_key() && crate::symlib::inputs::values_of(&key) != crate::symlib::inputs::values_of(&s.sym) {
+        return crate::symbol_inputs::redraw_as(prj, page, id, &key);
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
     let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
@@ -842,7 +846,9 @@ fn copy_and_draw(prj: &mut Project, key: &str, placed: &[(usize, u64)], name: Op
     let new = copy.key.clone();
     prj.symbols.push(copy);
     for (page, id) in placed {
-        replace_symbol(prj, *page, *id, &new)?;
+        // The values go along as they are, also one its input does not take: the copy draws what the symbol did.
+        let sym = prj.pages.get(*page).and_then(|pg| pg.symbols.iter().find(|s| s.id == *id)).map(|s| s.sym.clone()).unwrap_or_default();
+        replace_symbol(prj, *page, *id, &crate::symlib::inputs::placed_as(&new, &sym))?;
     }
     for (id, d) in own {
         crate::functions::assign(prj, id, &d)?;

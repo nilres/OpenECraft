@@ -1285,5 +1285,6 @@ fn every_built_in_check_has_its_trade_and_fluid_power_is_no_electrical_check() {
     let trade = |name: &str| checks.iter().find(|c| c.name == name).expect("registered").trade.as_str();
     assert_eq!((trade("devices"), trade("fluid_and_process"), trade("installation"), trade("duct_fill"), trade("page_numbers")), ("electrical", "fluid", "installation", "mechanical", ""));
     assert_eq!(trade("plot_frame_areas"), "", "plot frames are shared by all trades");
+    assert_eq!(trade("symbol_inputs"), "", "symbols of every trade can have inputs");
     assert!(checks.iter().all(|c| c.trade == trade_of(&c.name)));
 }

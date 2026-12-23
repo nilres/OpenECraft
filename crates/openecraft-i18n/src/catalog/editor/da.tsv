@@ -488,6 +488,7 @@ Click in a room to place {}	Klik i et rum for at placere {}
 Click in the panel layout: a single item of an assembly	Klik i tavlelayoutet: et enkelt element i en samling
 Click into the page to place the image	Klik på siden for at placere billedet
 Click into the page to place {}	Klik på siden for at placere {}
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klik på en side for at tegne funktionen en gang til, f.eks. på en enstreget side eller en oversigtsside · {} rotér · {} spejl · Esc eller højreklik annullerer
 Click on a roof of building {}	Klik på et tag på bygning {}
 Click on a wall	Klik på en væg
 Click on a wire to place the connection definition point	Klik på en ledning for at placere forbindelsesdefinitionspunktet
@@ -914,6 +915,7 @@ Drawing as new page	Tegning som ny side
 Drawn as a connection dot; the routing stays	Tegnes som et forbindelsespunkt; føringen bevares
 Drawn form	Tegnet formular
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Tegner valgte placeringer af et symbol i hele projektet med et andet symbol i ét fortryd-trin uden at markere dem på siderne
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Tegner det valgte symbols funktion en gang til, f.eks. på en enstreget side eller en oversigtsside: det nye symbol viser funktionens data
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Tegner de markerede symboler, tekster, billeder og figurer over de andre af samme slags
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Tegner de markerede symboler, tekster, billeder og figurer under de andre af samme slags
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Tegner klemrækken med dens klemmer og broer, kablerne med deres ledere eller kobberskinnerne til værkstedet i stedet for en tabel; formularens kolonner bruges ikke
@@ -1312,6 +1314,7 @@ Import workspaces…	Importér arbejdsområder…
 Imported	Importeret
 Imported {}	{} importeret
 Imported {} entries of the property library	{} poster i egenskabsbiblioteket er importeret
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} poster i egenskabsbiblioteket er importeret; projektets nyere revisioner er beholdt: {}
 Imported {} into the parts database	{} importeret til artikeldatabasen
 Imported {} macros	{} makroer importeret
 Imported {} page templates	{} sideskabeloner importeret
@@ -1842,6 +1845,7 @@ Not declared	Ikke angivet
 Not every setting of the settings files of this computer could be read	Ikke alle indstillinger i denne computers indstillingsfiler kunne læses
 Not found: {}	Ikke fundet: {}
 Not imported, as a standard of the project has them: {}	Ikke importeret, da en standard i projektet har dem: {}
+Not imported, as the project has newer revisions of them: {}	Ikke importeret, da projektet har nyere revisioner af dem: {}
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not known until the project is checked again	Ikke kendt, før projektet kontrolleres igen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
@@ -2115,6 +2119,7 @@ Place an enclosure, device or machine location at this node	Placer en kapsling, 
 Place connection definition point	Placer forbindelsesdefinitionspunkt
 Place connection points	Placer tilslutningspunkter
 Place functions of this device	Placer funktioner for denne enhed
+Place in another representation	Placer i en anden repræsentation
 Place in schematic	Placer i diagrammet
 Place in the building	Placering i bygningen
 Place in the plant	Placering i anlægget
@@ -3036,6 +3041,7 @@ The name {} is used twice: rename one of them	Navnet {} bruges to gange: omdøb 
 The names of its pages follow	Navnene på dets sider følger med
 The names of the pages follow	Sidernes navne følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
+The new symbol cuts {} wires	Det nye symbol afbryder {} ledninger
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Det næste klik eller indtastede punkt bliver basispunkt for denne side: statuslinjen viser koordinaterne i forhold til det, og indtastede x y regnes fra det; !x y angiver et punkt på siden
 The object has changed in the meantime	Objektet er ændret i mellemtiden
 The open project already has your version	Det åbne projekt har allerede din version
