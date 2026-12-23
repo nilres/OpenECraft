@@ -1192,7 +1192,7 @@ the order of magnitude of the times from it:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 500 | 6,890 | 96 s | 441 ms / 746 ms / 70 s (0 / 1 / 24 files) | 0.19 ms | 5.1 ms | 305 ms (38 + 230 + 38), 1 file of 2 named | 27.6 s (109 + 27,431 + 17), 23 files of 6,414 named | 9.3 s, 212 files of 6,523 named |
 
-2,000 and 5,000 pages were not run on this code.
+On Linux it was run at [all three sizes, before and after](#all-three-sizes-before-and-after-2026-12-23).
 
 **Older run, all three sizes:** on 2026-12-15 (500 and 2,000 pages in one run, 5,000 alone), Windows 11 on NTFS with
 Defender on, 24 threads, release build, on the branch of the journal of that day (commit 872bc35c7), not on
@@ -1247,8 +1247,7 @@ measure to compare with:
 | --- | --- | --- | --- | --- |
 | 500 | 197 ms / 7.3 s (1 / 24 files) | 153 ms (53 + 88 + 11), 1 file of 2 named | 251 ms (64 + 169 + 17), 23 files of 23 named | 1.1 s, 212 files of 212 named |
 
-The fold of a macro names the 23 files it writes, not 6,414. That it no longer grows with the project is **not shown**:
-2,000 and 5,000 pages were not run on this code, and these costs still follow the size of the project: the comparisons
+The fold of a macro names the 23 files it writes, not 6,414. It still grows with the project ([all three sizes, before and after](#all-three-sizes-before-and-after-2026-12-23)): these costs follow the size of the project: the comparisons
 above, `Project::device_ids_current`, the index with the name of every device, the stamps of every file copied at every
 commit (`SEEN`; no longer, see the next section) and the record of the hashes of every file (`journal/folded.json`,
 1.5 MB at 500 pages). They are the next steps for done-when 3.
@@ -1278,9 +1277,9 @@ highest of the runs:
 | Before | 44–53 / 86–87 / 143–149 ms | 56–63 / 200–227 / 271–309 ms | 1.1–1.2 s |
 | After | 49–57 / 49–57 / 109–123 ms | 52–68 / 128–193 / 193–279 ms | 0.9–1.3 s |
 
-The write of one symbol takes about 35 ms less. For ten macros and for the changeset the runs show no difference. 2,000
-and 5,000 pages were not run on this code, so it is **not shown** that a fold stays flat, and done-when 3 stays open.
-These costs still follow the size of the project:
+The write of one symbol takes about 35 ms less. For ten macros and for the changeset the runs show no difference. A
+fold does not stay flat yet ([all three sizes, before and after](#all-three-sizes-before-and-after-2026-12-23)), so done-when 3
+stays open. These costs still follow the size of the project:
 
 - the changeset: the comparisons in memory, `Project::device_ids_current` and the index with the name of every device;
 - the parses of the index: the one on disk, the new one for its library items and for the manifest;
@@ -1290,6 +1289,20 @@ An earlier form of this change was measured on 2026-12-15 on another base (commi
 the folder layout of that time, nothing else running): the fold of a macro took 133, 235 and 408 ms at 500, 2,000 and
 5,000 pages and that of one symbol 46, 158 and 290 ms. It grew more slowly than the project, but it grew, mostly in the
 changeset (17, 71 and 194 ms for a macro).
+
+#### All three sizes, before and after (2026-12-23)
+
+Linux, 16 threads, nothing else running, one run per size. Before is the program with the benchmark alone (PR 6), after has the
+fold by the touched rows and the smaller fixed cost (PR 7). Whole fold, with the files named in brackets:
+
+| Pages | Files | One symbol: before / after | Macro: before / after | 10 macros: before / after |
+| --- | --- | --- | --- | --- |
+| 500 | 6,890 | 83 / 65 ms | 201 ms (6,414) / 79 ms (23) | 292 / 217 ms |
+| 2,000 | 27,513 | 297 / 205 ms | 740 ms (25,515) / 253 ms (23) | 839 / 352 ms |
+| 5,000 | 68,769 | 783 / 557 ms | 1,880 ms (63,686) / 648 ms (23) | 1,906 / 772 ms |
+
+A macro at 5,000 pages folds in about a third of the time and names the 23 files it writes. The fold still **grows with the
+project**: at 5,000 pages the changeset takes 398 of the 557 ms of one symbol, the write 152 ms. Done-when 3 stays open.
 
 ### The open cache (plan 3.27 PR 2 to 4)
 

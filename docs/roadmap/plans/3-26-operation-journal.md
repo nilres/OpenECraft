@@ -424,17 +424,18 @@ what pages hold alone it compares only their pages; after any other step every p
 compared in memory, since the end of a step settles texts no operation names. Tests compare a folded folder with one
 saved whole, byte for byte, for every operation on a device, its undo and its redo. At 500 pages on 2026-12-23 (loaded
 machine) the fold of a macro took 0.25 s and named the 23 files it wrote, against 7.3 s for the whole save in the same run
-([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-follow-up-of-pr-6)). Done-when 3 stays open: 2,000
-and 5,000 pages are not run on this code, and the costs per fold that follow the size of the project are listed there.
+([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-follow-up-of-pr-6)). Done-when 3 stays open:
+the costs per fold that follow the size of the project are listed there.
 
 PR 7: the fixed cost of a fold made smaller without a change of what it writes. A commit keeps its changes of the stamps
 beside those held instead of copying them all, and a step that fails drops them; the write looks up only the library files
 of the kinds written, parses the index of the changeset once and reads `project.json` once for its checks; the store's
 side of the changeset is split without the index. At 500 pages on 2026-12-23 (loaded machine, before and after run in
 turn) the write of one symbol went from about 86 to about 52 ms; the changeset shows no difference
-([storage.md](../../architecture/storage.md#the-fixed-cost-of-a-fold-made-smaller-plan-326-pr-7)). Done-when 3 stays open:
-2,000 and 5,000 pages are not run on this code, and the changeset, the parses of the index and the record of the hashes
-still follow the size of the project.
+([storage.md](../../architecture/storage.md#the-fixed-cost-of-a-fold-made-smaller-plan-326-pr-7)). On Linux the
+fold of a macro takes 79, 253 and 648 ms at 500, 2,000 and 5,000 pages, against 201, 740 and 1,880 ms before both changes
+([storage.md](../../architecture/storage.md#all-three-sizes-before-and-after-2026-12-23)). Done-when 3 stays open: the changeset, the
+parses of the index and the record of the hashes still follow the size of the project.
 
 ## Order and parallelism
 
