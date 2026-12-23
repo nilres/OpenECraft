@@ -76,6 +76,27 @@ pub struct Clip {
 }
 
 impl Clip {
+    /// Whether it holds what only [`super::NEWEST_FORMAT`] has: a symbol with inputs, conditions or an
+    /// item number or one placed with values, a part variant, a card with address areas or a
+    /// station with racks (`Project::holds_newest`).
+    pub fn holds_newest(&self) -> bool {
+        self.symbol_defs.iter().any(super::symlib::UserSymbol::holds_newest)
+            || self.symbols.iter().any(SymbolInst::has_input_values)
+            || self.parts.iter().any(|p| !p.variant_of.is_empty())
+            || self.plc_cards.values().any(|c| !c.areas.is_empty())
+            || self.plc_stations.iter().any(|s| !s.racks.is_empty())
+    }
+
+    /// Whether it holds what the builds of the file formats before [`super::DATED_FORMAT`] would
+    /// read wrongly or drop ([`super::Project::file_format`]).
+    pub fn newest_format(&self) -> bool {
+        self.conn_defs.iter().any(ConnDef::newest_format)
+            || self.symbols.iter().any(SymbolInst::newest_format)
+            || self.strips.values().any(|d| !d.links.is_empty())
+            || self.plugs.values().any(|p| p.mate.is_some())
+            || self.devices.values().any(|d| !d.parts.is_empty())
+    }
+
     /// Turns the content by `rot` quarter turns clockwise around its origin after
     /// mirroring it at the vertical axis through the origin (as [`P::transform`]); the
     /// turns of symbols and connection symbols add to their own.
