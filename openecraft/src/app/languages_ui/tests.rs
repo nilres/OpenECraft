@@ -94,7 +94,7 @@ fn a_language_added_or_removed_meanwhile_is_refused_and_keeps_the_field() {
 fn collecting_and_cleaning_the_dictionary_are_one_step_each_with_their_counts() {
     let mut session = session_with_dictionary();
     let mut st = LanguagesUi::default();
-    let n = translation::source_lines(&session.prj).len();
+    let n = translation::missing(&session.prj, "de").len();
     let new = one_step(&mut session, |s| languages_step(s, &mut st, Step::Collect)).unwrap();
     assert_eq!(new, Some(tr_fmt!("{} new texts in the dictionary", n)));
     assert!(n > 0 && session.prj.languages.dictionary.contains_key("Unused line"));
@@ -198,7 +198,7 @@ fn a_machine_translation_fills_only_the_open_lines_of_the_languages_it_was_asked
     assert!(machine_fill(&mut session, "de", "xx", &made).is_err(), "asked in another source language");
     assert_eq!(project(&session), before);
     machine_fill(&mut session, "de", &source, &made).unwrap();
-    assert_eq!(session.prj.languages.lookup(&line, "de"), Some("[de] Zeile"));
+    assert_eq!(session.prj.languages.lookup(&line, "de").as_deref(), Some("[de] Zeile"));
     assert!(!session.prj.languages.dictionary.contains_key("A line of another project"), "not a line of this project");
 }
 
@@ -225,4 +225,34 @@ fn a_machine_translation_asked_by_the_command_is_checked_by_the_pane() {
         assert!(errors.iter().any(|e| e.contains(error)), "{errors:?}");
         assert!(st.asked.is_none() && st.machine.is_none());
     }
+}
+
+#[test]
+fn a_placeholder_is_typed_digit_by_digit_and_one_the_line_lacks_is_refused_when_the_field_is_left() {
+    let mut prj = openecraft_core::model::Project::default();
+    prj.languages.targets.push("de".into());
+    prj.languages.dictionary.insert("Motor %12".into(), Default::default());
+    let mut session = Session::new(prj, None);
+    let mut st = LanguagesUi::default();
+    let ctx = egui::Context::default();
+    let id = egui::Id::unique(("dictionary_edit", &"Motor %12".to_string(), &"de".to_string()));
+    let mut frame = |text: &str| {
+        let events = if text.is_empty() { Vec::new() } else { vec![egui::Event::Text(text.into())] };
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), events, ..Default::default() };
+        let mut errors = Vec::new();
+        ctx.run_ui(input, |ui| errors = languages_pane(&mut session, &mut st, &[], ui).errors).drop_without_applying_deltas();
+        (session.prj.languages.dictionary["Motor %12"].get("de").cloned(), errors)
+    };
+    frame("");
+    ctx.memory_mut(|m| m.request_focus(id));
+    frame("");
+    assert_eq!(frame("M %"), (Some("M %".into()), vec![]));
+    assert_eq!(frame("1"), (Some("M %".into()), vec![]), "%1 is not of the line, but the field keeps it");
+    assert_eq!(frame("2"), (Some("M %12".into()), vec![]));
+    assert_eq!(frame(" %3").0, Some("M %12".into()));
+    ctx.memory_mut(|m| m.surrender_focus(id));
+    let (kept, errors) = frame("");
+    assert_eq!(kept, Some("M %12".into()));
+    assert!(errors.len() == 1 && errors[0].contains("%3"), "{errors:?}");
+    assert_eq!(frame("").1, Vec::<String>::new(), "told once");
 }

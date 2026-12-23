@@ -131,6 +131,25 @@ pub fn components(prj: &Project, jobs: &[Job]) -> (Vec<u64>, Vec<u64>) {
         let e = ends(j);
         e.windows(2).for_each(|w| join(&mut parent, w[0], w[1]));
     }
+    // A route is laid with the one it follows.
+    for c in layout.controls.iter() {
+        let Some(f) = &c.follow else { continue };
+        let first = |key: &str| jobs.iter().find(|j| j.key == key).and_then(|j| ends(j).first().copied());
+        if let (Some(a), Some(b)) = (first(&c.key), first(f)) {
+            join(&mut parent, a, b);
+        }
+    }
+    // One that follows a route that is gone may follow another one in its place.
+    if layout.controls.iter().any(|c| c.follow.is_some()) {
+        let first: HashMap<&str, usize> = jobs.iter().filter_map(|j| Some((j.key.as_str(), ends(j).first().copied()?))).collect();
+        let known: BTreeSet<&str> = jobs.iter().map(|j| j.key.as_str()).collect();
+        for (key, hand) in super::manual::hands(layout, &|k| known.contains(k)) {
+            let leader = hand.leader.as_deref().and_then(|l| first.get(l));
+            if let (Some(&a), Some(&b)) = (first.get(key.as_str()), leader) {
+                join(&mut parent, a, b);
+            }
+        }
+    }
     let of_job = jobs.iter().map(|j| ends(j).first().map_or(UNPLACED, |&e| find(&mut parent, e) as u64)).collect();
     let of_enclosure = (0..parent.len()).map(|e| find(&mut parent, e) as u64).collect();
     (of_job, of_enclosure)
@@ -155,9 +174,25 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
     for (e, &c) in v.layout.enclosures.iter_mut().zip(of_enclosure) {
         if c != k {
             e.items.clear();
+            e.paths.clear();
+            e.reservations.clear();
         }
     }
-    v.layout.controls.retain(|c| keys.contains(c.key.as_str()));
+    v.layout.route_rules.clear(); // followed by the wiring already
+    // The control points of its routes, and of those they follow (one that is gone leaves
+    // them to its followers).
+    let mut led: BTreeSet<String> = keys.iter().map(|k| k.to_string()).collect();
+    loop {
+        let before = led.len();
+        let more: Vec<String> = prj.layout.controls.iter().filter(|c| led.contains(c.key.as_str())).filter_map(|c| c.follow.as_ref()).map(|f| f.to_string()).collect();
+        led.extend(more);
+        if led.len() == before {
+            break;
+        }
+    }
+    // (How they are stacked in the ducts changes no way.)
+    v.layout.controls.iter_mut().for_each(|c| c.layer = 0);
+    v.layout.controls.retain(|c| led.contains(c.key.as_str()) && c.leads());
     v.layout.frozen.retain(|f| keys.contains(f.key.as_str()));
     v
 }

@@ -12,6 +12,7 @@ A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
 A new page type needs the built-in type it is based on: {}	Een nieuw paginatype heeft het ingebouwde type nodig waarop het gebaseerd is: {}
 A page type key is lower case letters, digits and _: {}	Een sleutel van een paginatype bestaat uit kleine letters, cijfers en _: {}
 A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
+A pipe run keeps its corners: remove it and add it anew	Een leidingtracé behoudt zijn hoeken: verwijder het en voeg het opnieuw toe
 A report definition named {} exists already	Er bestaat al een rapportdefinitie met de naam {}
 A segment cannot be moved below itself	Een segment kan niet onder zichzelf worden verplaatst
 A segment needs two different nodes	Een segment heeft twee verschillende knooppunten nodig
@@ -32,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Voegt een kabelwartel van zijn maat toe voor elke kabel die een kast verlaat en geen vrije wartel vindt: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Voegt een kabeldoorvoer naar de rechterbuur toe: ronde uitsparingen tegenover elkaar in beide zijwanden; draden tussen de behuizingen lopen erdoorheen
 Adds a configurator rule: insert a page macro when the condition holds	Voegt een configuratorregel toe: een paginamacro invoegen als aan de voorwaarde is voldaan
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Voegt een steunpunt toe aan de route van een draad, kabel of buis waar die het dichtst bij het opgegeven punt loopt: de route loopt via zijn steunpunten, houdt zijn buigradius en blijft vrij van alles
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Voegt een montagevlak toe aan een kast: een plaat op afstandsbouten, een scheidingswand, een afscherming of een zwenkframe dat aan beide zijden apparaten, rails en kabelgoten draagt (vlakken plane1a, plane1b, ...); scheidingswanden en afschermingen delen haar in compartimenten
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
 Adds a page	Voegt een pagina toe
@@ -67,6 +67,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punten van de hartlijn in de plattegrond van het gebouw (x, z in mm), van het begin tot de uitgang
 Allow renaming onto an identifier in use: both become one	Hernoemen naar een gebruikte aanduiding toestaan: beide worden één
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Toegestane klassen, gescheiden door komma's: power, control, signal, fluid (standaard alle)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Toegestane klassen, gescheiden door komma's: power, control, signal, fluid (leeg: alle)
 Allowed values separated by commas (empty: any value)	Toegestane waarden, gescheiden door komma's (leeg: elke waarde)
 Also create a bus cable for every connection without cable	Ook een buskabel maken voor elke verbinding zonder kabel
 Also give the daylight autonomy and the hours of sun at every point of the grid	Geef ook de daglichtautonomie en de zonuren in elk punt van het raster
@@ -146,6 +147,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Wijzigt een geplaatst symbool; als het wordt verplaatst, volgen aangesloten draadeinden
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Wijzigt een referentietekening: naam, gekoppeld bestand, plaatsing (oorsprong, schaal, hoek), hoe vaag hij wordt getekend en welke van zijn lagen worden getoond en afgedrukt
 Changes a region (only the given properties); the devices in it follow	Wijzigt een gebied (alleen de opgegeven eigenschappen); de apparaten erin volgen
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Wijzigt een routeringspad: de hoekpunten, hoogte, breedte, soort, klassen, reserve en naam; sluit het af of geeft het een ingestelde lengte
 Changes a text (only the given properties)	Wijzigt een tekst (alleen de opgegeven eigenschappen)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Wijzigt een aardelektrode van een gebouw: plaats, lengte, afstand tot de muren, diepte, maas, artikel of rail; hernoemt of verwijdert hem
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	Wijzigt een vluchtroute: zijn naam, zijn breedte, alle punten, of één punt dat wordt verplaatst, toegevoegd of verwijderd
@@ -202,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Aansluitbenamingen, g
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Aansluitpunt, bijv. -K1:13, of een apparaat, bijv. -K1 (al zijn aansluitpunten)
 Connector id (required unless removing)	Connector-ID (vereist, behalve bij verwijderen)
 Connects two connection points with wires routed around symbols and other wires	Verbindt twee aansluitpunten met draden die om symbolen en andere draden heen worden gerouteerd
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Verbindt twee poorten van stations met een netwerkkabel; bestaande verbindingen op deze poorten worden vervangen
 Constraints of the panel layout	Voorwaarden van de kastindeling
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopieert een bibliotheekitem naar een andere norm dan General, zoals het project het nu oplost of uit een andere norm
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopieert functieteksten tussen het eenlijnschema en het schema waar één kant leeg is
@@ -403,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Eerste byte van de uitgan
 First counter value (default 1)	Eerste tellerwaarde (standaard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Geef eerst de apparaten waarvan de letters niet bij de lettercodes van het project passen de code van hun klasse (-K3 naar -QA3, met al hun functies)
 First page number (default 1)	Eerste paginanummer (standaard 1)
-First port as station:port, e.g. PLC1:X1 P2	Eerste poort als station:poort, bijv. PLC1:X1 P2
 First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af
 Fix the errors	Fouten verhelpen
@@ -509,6 +509,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hoe ver het onder het plafond hangt in mm (0: op het plafond)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hoe ver het is neergelaten vanaf de bovenkant van het raam, 0 (omhoog) tot 1 (helemaal omlaag)
 Hyperlink (URL)	Hyperlink (URL)
+ID of the routing path	ID van het routeringspad
 IP address or bus address	IP-adres of busadres
 IT system with distributed neutral	IT-stelsel met meegevoerde neutrale geleider
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Id van een meubel waarop het taakgebied ligt: het neemt zijn plaats, zijn grootte en zijn bovenkant over
@@ -875,6 +876,7 @@ No region with id {}	Geen gebied met id {}
 No report definition named {}	Geen rapportdefinitie met de naam {}
 No routed item {}	Geen gerouteerd element {}
 No routing path or reservation {}	Geen routeringspad of reservering {}
+No routing path {}	Geen routeringspad {}
 No rule for {} and {}	Geen regel voor {} en {}
 No rule library or rule set {}	Geen regelbibliotheek of regelset {}
 No safety function {}	Geen veiligheidsfunctie {}
@@ -1076,7 +1078,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stekkers en hun pinnen
 Points in between: [[x, y], …]	Tussenliggende punten: [[x, y], …]
 Points in mm: [[x, y], …]	Punten in mm: [[x, y], …]
-Port as station:port	Poort als station:poort
 Port must be given as station:port: {}	Poort moet worden opgegeven als station:poort: {}
 Port {} is not connected	Poort {} is niet verbonden
 Position down in metres	Positie naar beneden in meter
@@ -1155,7 +1156,6 @@ Remove the scheme from the project	Het schema uit het project verwijderen
 Remove the type: its pages take the built-in type of their kind	Het type verwijderen: de pagina's krijgen het ingebouwde type van hun soort
 Remove unused definitions (default: false)	Ongebruikte definities verwijderen (standaard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Verwijdert een verbindingsklasse; de draden en verbindingsdefinitiepunten ervan verliezen de klasse en nemen hun waarden weer over van de potentiaal of de projectstandaard
-Removes a control point of the route of a wire, cable or tube, or all of them	Verwijdert een steunpunt van de route van een draad, kabel of buis, of alle
 Removes a copper bar	Verwijdert een koperrail
 Removes a layer; its items move to the default layer	Verwijdert een laag; de elementen ervan gaan naar de standaardlaag
 Removes a library item from a standard other than General	Verwijdert een bibliotheekitem uit een andere norm dan General
@@ -1235,7 +1235,6 @@ Saves the planned devices of a segment as a template	Slaat de geplande apparaten
 Saves the properties placed at a symbol as a placement scheme	Slaat de bij een symbool geplaatste eigenschappen op als plaatsingsschema
 Saw cut	Zaagsnede
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Schaal 1 : n: millimeter van de tekening per millimeter van de pagina (1 onder een niveau)
-Second port as station:port	Tweede poort als station:poort
 Seconds for the whole way (default: 1)	Seconden voor de hele weg (standaard: 1)
 Segment path, e.g. Plant/Area 1	Segmentpad, bijv. Plant/Area 1
 Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden door komma's
@@ -1243,6 +1242,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selectief tot de
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectiviteit en back-upbeveiliging van apparaatparen uit de tabellen van de fabrikanten, op artikelnummer; voegt een item toe, vervangt of verwijdert het
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Stuurt symbolen, teksten, afbeeldingen en vormen naar achteren, achter de andere van hun soort
 Separator: semicolon, comma or tab	Scheidingsteken: semicolon, comma of tab
+Sequences of commands kept in the project, each a command of its own	Reeksen opdrachten die in het project worden bewaard, elk een eigen opdracht
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Stelt een instelling voor het project in; het projectniveau gaat voor gebruiker, werkplek en bedrijf (behalve instellingen van deze computer zoals project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Stelt in hoe kruisverwijzingen worden weergegeven (alleen de opgegeven instellingen) en toont de instellingen
 Sets how the terminals of a jumper are bridged	Stelt in hoe de klemmen van een brug worden doorverbonden
@@ -1676,13 +1676,12 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Werkbereik in x, mm
 Working area in y, mm	Werkbereik in y, mm
 Wrap width in mm (0: no wrapping)	Afbreekbreedte in mm (0: geen tekstterugloop)
-Write the table as CSV to this file	De tabel als CSV naar dit bestand schrijven
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	De tabel naar dit bestand schrijven: een Excel-werkmap als de naam op .xlsx eindigt, anders CSV
 Writes the text of a prompt of list_prompts for the project	Schrijft de tekst van een prompt van list_prompts voor het project
 X of the point in mm from the left of the enclosure	X van het punt in mm vanaf links in de behuizing
 X position in mm	X-positie in mm
 Y of the point in mm from the top of the enclosure	Y van het punt in mm vanaf boven in de behuizing
 Y position in mm (downwards)	Y-positie in mm (naar beneden)
-Z of the point in mm from the rear wall of the enclosure	Z van het punt in mm vanaf de achterwand van de behuizing
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)

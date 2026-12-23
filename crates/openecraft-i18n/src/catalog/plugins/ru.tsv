@@ -12,6 +12,7 @@ A new formula {} needs its formula	Новой формуле {} нужно вы�
 A new page type needs the built-in type it is based on: {}	Новому типу листа нужен встроенный тип, на котором он основан: {}
 A page type key is lower case letters, digits and _: {}	Ключ типа листа состоит из строчных букв, цифр и _: {}
 A page type that connects automatically must be analysed	Тип листа с автоматическим соединением должен анализироваться
+A pipe run keeps its corners: remove it and add it anew	Трасса трубопровода сохраняет свои углы: удалите её и добавьте заново
 A report definition named {} exists already	Определение отчёта с именем {} уже существует
 A segment cannot be moved below itself	Сегмент нельзя переместить под самого себя
 A segment needs two different nodes	Для участка требуются два разных узла
@@ -32,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Добавляет кабельный ввод нужного размера для каждого кабеля, выходящего из шкафа и не находящего свободного ввода: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Добавляет кабельный проход к соседу справа: круглые вырезы друг напротив друга в обеих боковых стенках; провода между шкафами проходят через него
 Adds a configurator rule: insert a page macro when the condition holds	Добавляет правило конфигуратора: вставить макрос листа, если условие выполнено
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Добавляет опорную точку к трассе провода, кабеля или трубки там, где она проходит ближе всего к заданной точке: трасса проходит через опорные точки, сохраняет радиус изгиба и обходит всё
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Добавляет в шкаф монтажную плоскость: панель на стойках, перегородку, ограждение или поворотную раму, несущую с обеих сторон устройства, рейки и кабельные каналы (поверхности plane1a, plane1b, ...); перегородки и ограждения делят его на отсеки
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Добавляет узел сети трасс (ответвление, проход, точка подхода к корпусу или устройству)
 Adds a page	Добавляет лист
@@ -67,6 +67,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Все точки его осевой линии в плане здания (x, z в mm), от начала до выхода
 Allow renaming onto an identifier in use: both become one	Разрешить переименование в используемый идентификатор: оба станут одним
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Разрешённые классы через запятую: power, control, signal, fluid (по умолчанию все)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Разрешённые классы через запятую: power, control, signal, fluid (пусто: все)
 Allowed values separated by commas (empty: any value)	Допустимые значения через запятую (пусто: любое значение)
 Also create a bus cable for every connection without cable	Также создать шинный кабель для каждого соединения без кабеля
 Also give the daylight autonomy and the hours of sun at every point of the grid	Также выдать автономность дневного освещения и часы солнца в каждой точке сетки
@@ -146,6 +147,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Изменяет размещённый символ; при его перемещении подключённые концы проводов следуют за ним
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Изменяет опорный чертёж: имя, связанный файл, размещение (начало координат, масштаб, угол), степень блёклости отображения и то, какие его слои показываются и печатаются
 Changes a region (only the given properties); the devices in it follow	Изменяет область (только указанные свойства); устройства в ней следуют за изменением
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Изменяет путь прокладки: его угловые точки, высоту, ширину, вид, классы, резерв и имя; закрывает его или задаёт ему длину
 Changes a text (only the given properties)	Изменяет текст (только указанные свойства)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Изменяет заземлитель здания: место, длину, расстояние от стен, глубину, ячейку, изделие или шину; переименовывает или удаляет его
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	Изменяет эвакуационный путь: его имя, ширину, все его точки или одну точку, которая перемещается, добавляется или удаляется
@@ -202,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Обозначени�
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка подключения, напр. -K1:13, или устройство, напр. -K1 (все его точки подключения)
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Соединяет два порта станций сетевым кабелем; существующие соединения на этих портах заменяются
 Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
@@ -403,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Первый байт в�
 First counter value (default 1)	Первое значение счётчика (по умолчанию 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Сначала дать устройствам, буквы которых не соответствуют буквенным кодам проекта, код их класса (-K3 в -QA3, со всеми их функциями)
 First page number (default 1)	Номер первого листа (по умолчанию 1)
-First port as station:port, e.g. PLC1:X1 P2	Первый порт в виде станция:порт, например PLC1:X1 P2
 First row with the column names	Первая строка с именами столбцов
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Устанавливает пластиковые крышки всех полей сетки полей шкафа или каждого шкафа либо снимает их все
 Fix the errors	Исправить ошибки
@@ -509,6 +509,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	Насколько он свисает ниже потолка в mm (0: на потолке)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Насколько опущены от верхнего края окна, от 0 (вверх) до 1 (полностью вниз)
 Hyperlink (URL)	Гиперссылка (URL)
+ID of the routing path	ID пути прокладки
 IP address or bus address	IP-адрес или адрес на шине
 IT system with distributed neutral	Система IT с распределённой нейтралью
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Id предмета мебели, на котором лежит рабочая зона: она берёт его место, размер и верхнюю поверхность
@@ -875,6 +876,7 @@ No region with id {}	Нет области с id {}
 No report definition named {}	Нет определения отчёта с именем {}
 No routed item {}	Нет проложенного элемента {}
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
+No routing path {}	Нет пути прокладки {}
 No rule for {} and {}	Нет правила для {} и {}
 No rule library or rule set {}	Нет библиотеки правил или набора правил {}
 No safety function {}	Нет функции безопасности {}
@@ -1076,7 +1078,6 @@ Plugin {}: {}	Плагин {}: {}
 Plugs and their pins	Штекеры и их контакты
 Points in between: [[x, y], …]	Промежуточные точки: [[x, y], …]
 Points in mm: [[x, y], …]	Точки в мм: [[x, y], …]
-Port as station:port	Порт в виде станция:порт
 Port must be given as station:port: {}	Порт должен быть указан в виде станция:порт: {}
 Port {} is not connected	Порт {} не подключён
 Position down in metres	Положение вниз в метрах
@@ -1155,7 +1156,6 @@ Remove the scheme from the project	Удалить схему из проекта
 Remove the type: its pages take the built-in type of their kind	Удалить тип: его листы получат встроенный тип своего вида
 Remove unused definitions (default: false)	Удалить неиспользуемые определения (по умолчанию: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Удаляет класс соединения; его провода и точки определения соединения теряют класс и снова получают значения от потенциала или значения проекта по умолчанию
-Removes a control point of the route of a wire, cable or tube, or all of them	Удаляет опорную точку трассы провода, кабеля или трубки или все
 Removes a copper bar	Удаляет медную шину
 Removes a layer; its items move to the default layer	Удаляет слой; его объекты переносятся на слой по умолчанию
 Removes a library item from a standard other than General	Удаляет элемент библиотеки из стандарта, отличного от General
@@ -1235,7 +1235,6 @@ Saves the planned devices of a segment as a template	Сохраняет запл
 Saves the properties placed at a symbol as a placement scheme	Сохраняет свойства, размещённые у символа, как схему размещения
 Saw cut	Пропил
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Масштаб 1 : n: миллиметры чертежа на миллиметр страницы (1 под уровнем)
-Second port as station:port	Второй порт в виде станция:порт
 Seconds for the whole way (default: 1)	Секунд на весь путь (по умолчанию: 1)
 Segment path, e.g. Plant/Area 1	Путь сегмента, например Plant/Area 1
 Segments not to use, comma separated	Участки, которые нельзя использовать, через запятую
@@ -1243,6 +1242,7 @@ Selective up to this short-circuit current in kA (0: not given)	Селектив
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективность и резервная защита пар устройств по таблицам производителей, по номеру изделия; добавляет, заменяет или удаляет запись
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Перемещает символы, тексты, изображения и фигуры на задний план относительно других того же вида
 Separator: semicolon, comma or tab	Разделитель: semicolon, comma или tab
+Sequences of commands kept in the project, each a command of its own	Последовательности команд, хранящиеся в проекте, каждая — отдельная команда
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Задаёт настройку для проекта; уровень проекта важнее уровней пользователя, рабочего места и компании (кроме настроек этого компьютера, например project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Задаёт способ отображения перекрёстных ссылок (только указанные настройки) и показывает настройки
 Sets how the terminals of a jumper are bridged	Задаёт способ соединения клемм перемычки
@@ -1676,13 +1676,12 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Рабочая зона по x, мм
 Working area in y, mm	Рабочая зона по y, мм
 Wrap width in mm (0: no wrapping)	Ширина переноса в мм (0: без переноса)
-Write the table as CSV to this file	Записать таблицу в этот файл в формате CSV
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Записать таблицу в этот файл: книга Excel, если имя заканчивается на .xlsx, иначе CSV
 Writes the text of a prompt of list_prompts for the project	Записывает текст промпта из list_prompts для проекта
 X of the point in mm from the left of the enclosure	X точки в мм от левого края корпуса
 X position in mm	Положение по X в мм
 Y of the point in mm from the top of the enclosure	Y точки в мм от верхнего края корпуса
 Y position in mm (downwards)	Положение по Y в мм (вниз)
-Z of the point in mm from the rear wall of the enclosure	Z точки в мм от задней стенки корпуса
 along needs the side auto	along требует сторону auto
 any, wires, cables or tubes	any, wires, cables или tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) или document (&)

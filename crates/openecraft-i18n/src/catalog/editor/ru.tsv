@@ -946,7 +946,6 @@ Each example builds on the one before and shows more of the features.	Кажды
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
-Earlier versions of OpenECraft cannot open the upgraded project.	Более ранние версии OpenECraft не могут открыть преобразованный проект.
 Earth electrodes	Заземлители
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлители здания (фундаментный и кольцевой, вертикальные заземлители щелчком на ситуационном плане) и его молниезащита с молниеприёмными стержнями, установленными щелчком на крышах
 Earth fault	Замыкание на землю
@@ -1109,6 +1108,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
 For the daylight at a moment; the daylight factor is calculated without them	Для дневного света в момент времени; коэффициент естественной освещённости рассчитывается без них
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Для обозначений, размещённых автоматически: Слева — над, а Справа — под горизонтальным выводом. Лист может иметь собственные значения среди своих свойств; обозначение, размещённое вручную или сдвинутое у своего символа, остаётся на месте.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для импорта в управление изделиями EPLAN (атрибуты P_ARTICLE_*, тексты на en_US)
 For the pages of all sections: . gives C.1, nothing C1	Для листов всех разделов: . даёт C.1, ничего даёт C1
 Form	Форма
@@ -1227,7 +1227,6 @@ Heating elements, heating circuit manifolds and control boxes	Нагревате
 Height (mm)	Высота (мм)
 Height above sea level	Высота над уровнем моря
 Height above the floor	Высота над полом
-Height above the mounting plate	Высота над монтажной панелью
 Height above the plate	Высота над панелью
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Высота его нижнего края над полом: полка на стене, подвесной шкаф
 Height of the eyes	Высота глаз
@@ -1968,7 +1967,6 @@ OpenECraft {} is up to date	Установлена актуальная верс
 Opened {}	Открыто: {}
 Opened {} from Vault (version {})	{} открыт из Vault (версия {})
 Opened {} from the project server	{} открыт с сервера проектов
-Opening	Проём
 Opening angle of the door in the 3D view	Угол открывания двери в 3D-виде
 Opening in the mounting plate / door: click two corners (round: in the properties)	Проём в монтажной панели / двери: щёлкните два угла (круглый – в свойствах)
 Opening {}…	Открытие {}…
@@ -2066,6 +2064,7 @@ Pages, panel layout and plans	Страницы, компоновка шкафа 
 Pairs in schematic order (1-2, 3-4 …)	Пары в порядке схемы (1-2, 3-4 …)
 Pan the 3D view	Сдвигать 3D-вид
 Pan the page, the panel layout and the plans	Сдвигать страницу, компоновку шкафа и планы
+Pane in new window	Панель в новом окне
 Pane menu	Меню панели
 Panel wiring report	Отчёт о монтаже проводов шкафа
 Panes	Панели
@@ -2488,7 +2487,6 @@ Routing around symbols	Обход символов
 Routing path	Путь прокладки
 Routing path {} mm – double-click or Enter to finish	Путь прокладки {} мм – двойной щелчок или Enter – завершить
 Routing paths	Пути прокладки
-Routing rules	Правила прокладки
 Routing the cables and wires again… the routes shown are from before the last change	Кабели и провода прокладываются заново… показаны трассы до последнего изменения
 Row	Строка
 Row distance	Расстояние между рядами
@@ -2651,6 +2649,7 @@ Servers	Серверы
 Service space in front	Зона обслуживания спереди
 Set base point	Задать базовую точку
 Set by hand	Задать вручную
+Set length	Заданная длина
 Set the cable lengths to the planned cut lengths	Установить длины кабелей равными запланированным длинам отрезков
 Set value	Задать значение
 Sets the aspects of the pages and adds the template's identifiers	Задаёт аспекты листов и добавляет идентификаторы шаблона
@@ -2733,6 +2732,7 @@ Shows the observer in the lighting view	Показывает наблюдате�
 Shows the page and the 3D view side by side in this workspace	Показывает страницу и 3D-вид рядом в этой рабочей области
 Shows the page as a second page in a window of its own, to move to another monitor	Показывает лист как второй лист в отдельном окне, которое можно перенести на другой монитор
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показывает лист в отдельном окне с лентой, которое можно перенести на другой монитор; изменения остаются согласованными с главным окном
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Показывает последнюю выбранную щелчком панель (свойства, навигатор, инструмент, …) в отдельном окне, которое можно перенести на другой монитор; перетаскивание её вкладки за пределы окна делает то же самое
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показывает свойства, сохранённые на сервере проектов; вы изменяете их здесь, если имеете право и никто не заблокировал данные проекта
 Shows the room in the lighting view	Показывает помещение на виде освещения
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Показывает помещения днём в момент времени участка, светильники выключены: освещённость на их рабочих плоскостях при солнце там, где оно стоит в этот момент, и небе этого часа, с пятнами солнечного света на полах и стенах

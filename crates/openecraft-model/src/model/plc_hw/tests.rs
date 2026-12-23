@@ -33,11 +33,46 @@ fn stored_areas_set_and_follow_the_start_bytes() {
     assert_eq!((card.start_byte, card.output_byte), (6, None));
 }
 
+/// A station and a device with a port on the bus system PN, connected.
+fn with_bus_port() -> Hardware {
+    let mut hw = Hardware {
+        networks: vec![BusSystem { id: 1, name: "PN".into(), ..Default::default() }],
+        stations: vec![Station { id: 2, name: "PLC1".into(), bus: 1, ..Default::default() }],
+        ports: vec![BusPort { id: 3, device: "-T1".into(), name: "P1".into(), ..Default::default() }],
+        ..Default::default()
+    };
+    hw.connect(PortRef::new(2, "X1 P1"), PortRef::of_device(3), "-W1").unwrap();
+    hw
+}
+
 #[test]
-fn a_card_with_address_areas_is_written_in_the_newest_format() {
-    let mut prj = crate::model::Project::default();
-    prj.plc_cards.insert("-A1".into(), PlcCard { start_byte: 4, ..Default::default() });
-    assert!(prj.file_format() < crate::model::NEWEST_FORMAT, "0.1.7 reads the start bytes as they are");
-    prj.plc_cards.get_mut("-A1").unwrap().set_areas(vec![AddressArea::new(true, 4, 16)]);
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT, "0.1.7 would drop the areas on a save");
+fn a_port_without_bus_system_joins_the_one_of_its_connection() {
+    let mut hw = with_bus_port();
+    assert_eq!((hw.ports[0].bus, hw.connections[0].bus), (1, 1));
+    assert!(hw.connect(PortRef::new(2, "X1 P1"), PortRef::of_device(9), "").is_err());
+    hw.remove_network("PN");
+    assert_eq!((hw.ports[0].bus, hw.connections.len()), (0, 0));
+}
+
+#[test]
+fn bus_ports_go_to_another_project_by_name() {
+    let mut hw = with_bus_port().by_name();
+    assert_eq!(hw.port_text(&hw.connections[0].b), "-T1:P1");
+    (hw.networks[0].id, hw.stations[0].id, hw.ports[0].id) = (11, 12, 13);
+    hw.resolve_own_names();
+    assert_eq!((hw.ports[0].bus, hw.connections[0].bus), (11, 11));
+    assert_eq!((&hw.connections[0].a, &hw.connections[0].b), (&PortRef::new(12, "X1 P1"), &PortRef::of_device(13)));
+    // A file of an older version reads and writes its connections as before.
+    let old = r#"{"station_id":12,"port":"X1 P1"}"#;
+    assert_eq!(serde_json::to_string(&serde_json::from_str::<PortRef>(old).unwrap()).unwrap(), old);
+}
+
+#[test]
+fn a_port_that_joins_a_bus_system_takes_its_kind() {
+    let mut hw = with_bus_port();
+    hw.remove_network("PN");
+    hw.networks.push(BusSystem { id: 4, name: "EC".into(), kind: BusKind::EtherCat, ..Default::default() });
+    hw.stations[0].bus = 4;
+    hw.connect(PortRef::new(2, "X1 P1"), PortRef::of_device(3), "").unwrap();
+    assert_eq!((hw.ports[0].bus, hw.ports[0].kind), (4, BusKind::EtherCat));
 }

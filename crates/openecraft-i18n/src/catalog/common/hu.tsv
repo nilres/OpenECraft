@@ -111,6 +111,7 @@ Clearance top	Szabad tér felül
 Clearances	Szabad terek
 Client	Megrendelő
 Close	Bezárás
+Closed: nothing is routed along it	Lezárva: semmi sem halad rajta
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Code	Kód
 Coding: {}	Kódolás: {}
@@ -297,6 +298,7 @@ Harnesses	Kábelkötegek
 Heating	Fűtés
 Height	Magasság
 Height above floor	Padló feletti magasság
+Height above the mounting plate	Magasság a szerelőlap fölött
 Highest short-circuit current	Legnagyobb zárlati áram
 History	Előzmények
 Hose no.	Tömlőszám
@@ -359,6 +361,7 @@ Legal and privacy	Jogi információk és adatvédelem
 Legal notice	Impresszum
 Legal notice of the operator, disclaimer and privacy notice	Az üzemeltető impresszuma, felelősségkizárás és adatvédelmi tájékoztató
 Length	Hossz
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	A kábelcsatornák közötti vezetékeknél és tömlőknél számított hossz mm-ben (0: a rajz szerint)
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
@@ -486,6 +489,7 @@ No report block {}	Nincs {} kimutatásblokk
 No revision {}	Nincs {} revízió
 No room named {}	Nincs {} nevű helyiség
 No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
+No routed wire, cable or tube {}	Nincs fektetett vezeték, kábel vagy cső: {}
 No rule {}	Nincs {} szabály
 No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
@@ -532,12 +536,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objektum
 Off	Ki
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
+Opening	Nyílás
 Operating pressure	Üzemi nyomás
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
@@ -735,6 +741,7 @@ Rotation	Elforgatás
 Round	Kerek
 Route	Elvezetés
 Routing	Nyomvonalvezetés
+Routing rules	Nyomvonalvezetési szabályok
 Rows of modules (east-west: rows of pairs)	Modulsorok (kelet-nyugat: párok sorai)
 Rule	Szabály
 Rule set	Szabálykészlet
@@ -809,6 +816,7 @@ State	Állapot
 Status	Állapot
 Step {} of the batch ({}) failed, the batch was taken back: {}	A köteg {}. lépése ({}) sikertelen, a köteg vissza lett vonva: {}
 Stop	Leállítás
+Stored scripts	Tárolt szkriptek
 String	String
 Strip	Sorkapocs
 Structure	Struktúra
@@ -910,6 +918,7 @@ Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
 Unknown macro box	Ismeretlen makródoboz
+Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown node: {}	Ismeretlen csomópont: {}
 Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}

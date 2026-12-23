@@ -550,6 +550,7 @@ Door leaf {}	门扇 {}
 Door leaf {} (front view)	门扇 {}（正视图）
 Double socket outlet with PE	带 PE 的双联插座
 Downstream	下级
+Downward shift of the connection point designations	连接点标识向下偏移
 Drag chain	拖链
 Drawing number	图号
 Drill	钻头
@@ -1067,6 +1068,7 @@ Main contacts 4-pole	主触点 4 极
 Main distribution board	总配电箱
 Main function	主功能
 Main function with contact image	带触点映像的主功能
+Main functions	主功能
 Main switch	主开关
 Main switch 1-pole	主开关，1 极
 Main switch 2-pole	主开关，2 极
@@ -1224,6 +1226,7 @@ Names section {}, which the files do not have	引用了文件中不存在的分�
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
 Needs the right {}	需要权限 {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	既不是 Excel 工作簿 (.xlsx)，也不是 UTF-8 的 CSV 文件
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)
@@ -1255,7 +1258,6 @@ No report block at or below {}	{} 及其下层没有报表块
 No revision style with the ID {}	没有 ID 为 {} 的修订样式
 No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
-No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板
 No subproject {}	子项目 {} 不存在
 No such page or level	没有这样的页或楼层
@@ -1753,6 +1755,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	右门扇
 Right door leaf (front view)	右门扇（正视图）
 Right side panel	右侧板
+Rightward shift of the connection point designations	连接点标识向右偏移
 Ring earth electrode	环形接地极
 Ring terminal	环形端子
 Rivet nut	拉铆螺母
@@ -1900,6 +1903,7 @@ Short circuit between potentials {}	电位 {} 之间短路
 Short circuit between {} and {}	{} 与 {} 之间短路
 Short circuit between {} and {} through {}	{} 与 {} 之间经 {} 短路
 Shut-off valve	截止阀
+Side of the connection point designations	连接点标识的位置侧
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
 Signal and operating devices	信号和操作设备
@@ -2362,7 +2366,6 @@ Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown macro	未知宏
 Unknown mounting point: {}	未知的安装点：{}
-Unknown name {} in the formula	公式中有未知名称 {}
 Unknown object: {}	未知对象：{}
 Unknown representation type: {}	未知表示类型：{}
 Unknown revision	未知修订
@@ -2747,6 +2750,7 @@ yellow	黄色
 {}: category 4 needs a high DCavg and MTTFd	{}：类别 4 需要高 DCavg 和高 MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}：类别 {} 需要至少 60 % 的 DCavg
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
+{}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
 {}: compression method not supported	{}：不支持该压缩方法
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
 {}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）
@@ -2784,6 +2788,7 @@ yellow	黄色
 {}: linked to several fluid devices ({})	{}：关联到多个流体设备（{}）
 {}: load {} A above the usable {} A	{}：负载 {} A 超过可用的 {} A
 {}: load {} A above the usable {} A of the power supply	{}：负载 {} A 超过电源装置可用的 {} A
+{}: main function not placed	{}：主功能未放置
 {}: main function placed {} times	{}：主功能放置了 {} 次
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}：接通能力 {} kA 低于峰值短路电流 {} kA
 {}: member of several device groups ({})	{}：属于多个设备组（{}）

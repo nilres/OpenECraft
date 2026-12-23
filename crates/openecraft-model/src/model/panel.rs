@@ -44,7 +44,7 @@ pub struct Layout {
     #[serde(skip_serializing_if = "is_on")]
     pub auto_glands: bool,
     /// 3D macros of the project (groups of items to insert again).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "super::device_ref::by_text")]
     pub macros: Vec<PanelMacro>,
     /// Rules of the 3D routing.
     #[serde(skip_serializing_if = "super::routing3d::RoutingRules::is_default")]
@@ -55,9 +55,12 @@ pub struct Layout {
     /// Control points cables and tubes are led through, by the key of their route.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub controls: Vec<super::routing3d::RouteControl>,
+    /// The routing rules, the first with the highest priority.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub route_rules: Vec<super::routing3d::RouteRule>,
     /// How single cables, wires and tubes are laid in rooms (by the key of their route),
     /// where not as the routing rules say ([`super::routing3d::RoutingRules::laying`]).
-    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty", serialize_with = "super::device_ref::keyed_by_id")]
     pub laying: std::collections::BTreeMap<super::device_ref::RouteText, super::routing3d::Laying>,
     /// Cell temperatures the strings of the PV arrays are designed for.
     #[serde(skip_serializing_if = "PvDesign::is_default")]
@@ -147,6 +150,17 @@ pub struct WireTermination {
     #[serde(default, skip_serializing_if = "str::is_empty")]
     pub to: super::device_ref::DeviceText,
     pub kind: Termination,
+    /// Length of the metal sleeve of its ferrule as sold, mm (0: the one that fits the opening
+    /// of the connection point).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub sleeve: f32,
+    /// The ferrule is shortened: what is left of the metal sleeve, mm (0: all of it).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub cut: f32,
+}
+
+fn not_set(v: &f32) -> bool {
+    *v == 0.0
 }
 
 /// The source and the target of a connection, set by exchanging its ends: connection
@@ -817,17 +831,17 @@ pub struct SiteLink {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct Enclosure {
     pub id: u64,
     /// Location designation, e.g. "+CAB1".
     pub name: String,
     pub part: String,
     /// Device whose primary article is represented by this enclosure body.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub device_tag: String,
     /// Device accounting for this body as an additional article, not its mounting parent.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::second", deserialize_with = "super::device_ref::pair::read_second")]
     pub owner_device: String,
     /// The device of `device_tag` by id, in memory only (set the text with [`Enclosure::set_device_tag`]).
     #[serde(skip)]
@@ -949,6 +963,19 @@ pub struct Enclosure {
     pub separation: Option<Separation>,
 }
 
+super::device_ref::ref_pairs!(
+    Enclosure,
+    |e| [super::device_ref::pair::device(e.device, &e.device_tag), super::device_ref::pair::device(e.owner, &e.owner_device)],
+    |e, [device, owner]| {
+        if device != 0 {
+            e.device = super::device_ref::DeviceRef(device);
+        }
+        if owner != 0 {
+            e.owner = super::device_ref::DeviceRef(owner);
+        }
+    }
+);
+
 /// The ratings of a power switchgear and controlgear assembly (IEC 61439-1, 5;
 /// IEC 61439-2), as its manufacturer declares them. 0 or empty: not declared.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -1037,11 +1064,12 @@ pub struct SitePlace {
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct PanelItem {
     pub id: u64,
     pub kind: ItemKind,
-    /// Device tag (devices only).
+    /// Device tag (devices only); the store form writes the id of the device.
+    #[serde(serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub tag: String,
     /// One separately placed terminal of the strip; empty for the whole device.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -1050,7 +1078,7 @@ pub struct PanelItem {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub single_part: bool,
     /// Material ownership, independent of the physical mounting relationship.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::second", deserialize_with = "super::device_ref::pair::read_second")]
     pub owner_device: String,
     /// The device of `tag` by id, in memory only (set the text with [`PanelItem::set_tag`]).
     #[serde(skip)]
@@ -1204,6 +1232,19 @@ impl ItemLabel {
             && self.width.is_finite()
     }
 }
+
+super::device_ref::ref_pairs!(
+    PanelItem,
+    |it| [super::device_ref::pair::device(it.device, &it.tag), super::device_ref::pair::device(it.owner, &it.owner_device)],
+    |it, [device, owner]| {
+        if device != 0 {
+            it.device = super::device_ref::DeviceRef(device);
+        }
+        if owner != 0 {
+            it.owner = super::device_ref::DeviceRef(owner);
+        }
+    }
+);
 
 impl PanelItem {
     /// Sets the device tag. The item is unbound until [`crate::Project::bind_devices`] (which every
@@ -1843,6 +1884,7 @@ impl Default for Layout {
             routing: Default::default(),
             frozen: Vec::new(),
             controls: Vec::new(),
+            route_rules: Vec::new(),
             laying: Default::default(),
             pv_design: Default::default(),
             checks: PanelRules::default(),
@@ -2686,7 +2728,7 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
         list(enclosures, &other.enclosures, one)
             && one(wire_reserve, &other.wire_reserve)
             && *ferrules == other.ferrules
@@ -2701,6 +2743,7 @@ impl Layout {
             && one(routing, &other.routing)
             && list(frozen, &other.frozen, one)
             && list(controls, &other.controls, one)
+            && route_rules == &other.route_rules
             && one(laying, &other.laying)
             && one(pv_design, &other.pv_design)
             && one(checks, &other.checks)

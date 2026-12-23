@@ -947,7 +947,6 @@ Each example builds on the one before and shows more of the features.	Každý p�
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
-Earlier versions of OpenECraft cannot open the upgraded project.	Starší verze OpenECraft nemohou převedený projekt otevřít.
 Earth electrodes	Zemniče
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Zemniče budovy (základový a obvodový, tyčové zemniče klikané do situačního plánu) a její ochrana před bleskem s jímacími tyčemi klikanými na střechy
 Earth fault	Zemní spojení
@@ -1110,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
 For the daylight at a moment; the daylight factor is calculated without them	Pro denní světlo v určitém okamžiku; činitel denní osvětlenosti se počítá bez nich
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Pro automaticky umístěná označení: Vlevo je nad a Vpravo pod vodorovným přívodem. Stránka může mít vlastní hodnoty mezi svými vlastnostmi; označení umístěné ručně nebo posunuté u svého symbolu zůstane na místě.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pro import do správy artiklů EPLAN (atributy P_ARTICLE_*, texty v en_US)
 For the pages of all sections: . gives C.1, nothing C1	Pro stránky všech oddílů: . dá C.1, nic dá C1
 Form	Forma
@@ -1228,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Topná tělesa, ro
 Height (mm)	Výška (mm)
 Height above sea level	Nadmořská výška
 Height above the floor	Výška nad podlahou
-Height above the mounting plate	Výška nad montážní deskou
 Height above the plate	Výška nad deskou
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Výška jeho dolní hrany nad podlahou: police na stěně, závěsná skříňka
 Height of the eyes	Výška očí
@@ -1969,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} je aktuální
 Opened {}	Otevřeno: {}
 Opened {} from Vault (version {})	{} otevřeno z Vault (verze {})
 Opened {} from the project server	{} otevřen z projektového serveru
-Opening	Otvor
 Opening angle of the door in the 3D view	Úhel otevření dveří ve 3D pohledu
 Opening in the mounting plate / door: click two corners (round: in the properties)	Otvor v montážní desce / dveřích: klikněte na dva rohy (kruhový: ve vlastnostech)
 Opening {}…	Otevírání {}…
@@ -2067,6 +2065,7 @@ Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
 Pairs in schematic order (1-2, 3-4 …)	Dvojice v pořadí schématu (1-2, 3-4 …)
 Pan the 3D view	Posouvat 3D pohled
 Pan the page, the panel layout and the plans	Posouvat stránku, rozvržení rozváděče a plány
+Pane in new window	Panel v novém okně
 Pane menu	Nabídka panelu
 Panel wiring report	Výkaz zapojení rozváděče
 Panes	Panely
@@ -2489,7 +2488,6 @@ Routing around symbols	Vedení kolem symbolů
 Routing path	Trasa vedení
 Routing path {} mm – double-click or Enter to finish	Trasa vedení {} mm – poklikáním nebo Enter ukončíte
 Routing paths	Trasy vedení
-Routing rules	Pravidla vedení
 Routing the cables and wires again… the routes shown are from before the last change	Kabely a vodiče se znovu trasují… zobrazené trasy jsou z doby před poslední změnou
 Row	Řádek
 Row distance	Vzdálenost řad
@@ -2652,6 +2650,7 @@ Servers	Servery
 Service space in front	Servisní prostor vpředu
 Set base point	Nastavit základní bod
 Set by hand	Nastavit ručně
+Set length	Zadaná délka
 Set the cable lengths to the planned cut lengths	Nastavit délky kabelů na plánované délky řezu
 Set value	Nastavit hodnotu
 Sets the aspects of the pages and adds the template's identifiers	Nastaví aspekty stránek a přidá identifikátory šablony
@@ -2734,6 +2733,7 @@ Shows the observer in the lighting view	Zobrazí pozorovatele v zobrazení osvě
 Shows the page and the 3D view side by side in this workspace	Zobrazí stránku a 3D pohled vedle sebe v tomto pracovním prostoru
 Shows the page as a second page in a window of its own, to move to another monitor	Zobrazí stránku jako druhou stránku ve vlastním okně, které lze přesunout na jiný monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Zobrazí stránku ve vlastním okně s pásem karet, které lze přesunout na jiný monitor; úpravy zůstávají v souladu s hlavním oknem
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Zobrazí naposledy kliknutý panel (vlastnosti, navigátor, nástroj, …) ve vlastním okně, které lze přesunout na jiný monitor; přetažení jeho karty z okna udělá totéž
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zobrazí vlastnosti uložené na projektovém serveru; změníte je zde, pokud smíte a nikdo nezamkl data projektu
 Shows the room in the lighting view	Zobrazí místnost v zobrazení osvětlení
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Zobrazí místnosti ve dne v okamžiku pozemku, svítidla vypnutá: osvětlenost na jejich pracovních rovinách pod sluncem tam, kde pak stojí, a oblohou dané hodiny, se slunečními skvrnami na podlahách a stěnách

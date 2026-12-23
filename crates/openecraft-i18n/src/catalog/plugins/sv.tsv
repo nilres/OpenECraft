@@ -12,6 +12,7 @@ A new formula {} needs its formula	En ny formel {} behöver sin formel
 A new page type needs the built-in type it is based on: {}	En ny sidtyp behöver den inbyggda typ den bygger på: {}
 A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består av gemener, siffror och _: {}
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
+A pipe run keeps its corners: remove it and add it anew	En rörgata behåller sina hörn: ta bort den och lägg till den på nytt
 A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}
 A segment cannot be moved below itself	Ett segment kan inte flyttas under sig självt
 A segment needs two different nodes	Ett avsnitt behöver två olika noder
@@ -32,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Lägger till en kabelförskruvning i rätt storlek för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Lägger till en kabelgenomföring till grannen till höger: runda urtag mitt emot varandra i båda sidoväggarna; ledningar mellan kapslingarna går genom den
 Adds a configurator rule: insert a page macro when the condition holds	Lägger till en konfiguratorregel: infoga ett sidmakro när villkoret är uppfyllt
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Lägger till en stödpunkt i dragningen av en ledning, kabel eller ett rör där den går närmast den angivna punkten: dragningen går genom sina stödpunkter, behåller sin böjradie och hålls fri från allt
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Lägger till ett monteringsplan i ett skåp: en plåt på distanser, en skiljevägg, en avskärmning eller en svängram som bär apparater, skenor och kabelkanaler på båda sidor (ytor plane1a, plane1b, ...); skiljeväggar och avskärmningar delar det i fack
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Lägger till en nod i kabelvägsnätet (förgrening, genomföring, där en kapsling eller apparat nås)
 Adds a page	Lägger till en sida
@@ -67,6 +67,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alla punkter på dess mittlinje i byggnadens planritning (x, z i mm), från start till utgång
 Allow renaming onto an identifier in use: both become one	Tillåt namnbyte till en beteckning som används: båda blir en
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Tillåtna klasser, kommaseparerade: power, control, signal, fluid (standard alla)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Tillåtna klasser, kommaseparerade: power, control, signal, fluid (tomt: alla)
 Allowed values separated by commas (empty: any value)	Tillåtna värden åtskilda med kommatecken (tomt: valfritt värde)
 Also create a bus cable for every connection without cable	Skapa även en busskabel för varje anslutning utan kabel
 Also give the daylight autonomy and the hours of sun at every point of the grid	Ge även dagsljusautonomin och soltimmarna i varje punkt i rutnätet
@@ -146,6 +147,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Ändrar en placerad symbol; när den flyttas följer anslutna ledningsändar med
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Ändrar en referensritning: namn, länkad fil, placering (ursprung, skala, vinkel), hur blekt den ritas och vilka av dess lager som visas och skrivs ut
 Changes a region (only the given properties); the devices in it follow	Ändrar ett område (bara de angivna egenskaperna); apparaterna i det följer med
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Ändrar en dragningsväg: dess hörnpunkter, höjd, bredd, slag, klasser, reserv och namn; spärrar den eller ger den en angiven längd
 Changes a text (only the given properties)	Ändrar en text (endast de angivna egenskaperna)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Ändrar ett jordtag i en byggnad: plats, längd, avstånd från väggarna, djup, maska, artikel eller skena; byter namn på det eller tar bort det
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	Ändrar en utrymningsväg: dess namn, dess bredd, alla dess punkter, eller en punkt som flyttas, läggs till eller tas bort
@@ -202,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Anslutningspunktsbete
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Anslutningspunkt, t.ex. -K1:13, eller en enhet, t.ex. -K1 (alla dess anslutningspunkter)
 Connector id (required unless removing)	Anslutnings-ID (krävs utom vid borttagning)
 Connects two connection points with wires routed around symbols and other wires	Ansluter två anslutningspunkter med ledningar som dras runt symboler och andra ledningar
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Ansluter två portar på stationer med en nätverkskabel; befintliga anslutningar på de här portarna ersätts
 Constraints of the panel layout	Villkor för skåplayouten
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierar ett biblioteksobjekt till en annan standard än General, som projektet löser det nu eller från en annan standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierar funktionstexter mellan enlinjeschemat och kretsschemat där den ena sidan är tom
@@ -403,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Första byte för utgång
 First counter value (default 1)	Första räknarvärde (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Ge först komponenterna vars bokstäver inte passar projektets bokstavskoder koden för deras klass (-K3 till -QA3, med alla deras funktioner)
 First page number (default 1)	Första sidnummer (standard 1)
-First port as station:port, e.g. PLC1:X1 P2	Första port som station:port, t.ex. PLC1:X1 P2
 First row with the column names	Första raden med kolumnnamnen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterar plastkåporna på alla fält i fältrastret i en kapsling, eller i varje kapsling, eller tar av dem alla
 Fix the errors	Åtgärda felen
@@ -509,6 +509,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hur långt den hänger under taket i mm (0: i taket)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hur långt det är neddraget från fönstrets överkant, 0 (uppe) till 1 (helt nere)
 Hyperlink (URL)	Hyperlänk (URL)
+ID of the routing path	Dragningsvägens ID
 IP address or bus address	IP-adress eller bussadress
 IT system with distributed neutral	IT-system med distribuerad neutralledare
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Id för en möbel som synuppgiftsområdet ligger på: det tar dess plats, dess storlek och dess överkant
@@ -875,6 +876,7 @@ No region with id {}	Inget område med id {}
 No report definition named {}	Ingen rapportdefinition med namnet {}
 No routed item {}	Inget draget objekt {}
 No routing path or reservation {}	Ingen dragningsväg eller reservation {}
+No routing path {}	Ingen dragningsväg {}
 No rule for {} and {}	Ingen regel för {} och {}
 No rule library or rule set {}	Inget regelbibliotek eller regelverk {}
 No safety function {}	Ingen säkerhetsfunktion {}
@@ -1076,7 +1078,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Kontaktdon och deras stift
 Points in between: [[x, y], …]	Mellanliggande punkter: [[x, y], …]
 Points in mm: [[x, y], …]	Punkter i mm: [[x, y], …]
-Port as station:port	Port som station:port
 Port must be given as station:port: {}	Port måste anges som station:port: {}
 Port {} is not connected	Port {} är inte ansluten
 Position down in metres	Position nedåt i meter
@@ -1155,7 +1156,6 @@ Remove the scheme from the project	Ta bort schemat från projektet
 Remove the type: its pages take the built-in type of their kind	Ta bort typen: dess sidor får den inbyggda typen för sitt slag
 Remove unused definitions (default: false)	Ta bort oanvända definitioner (standard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Tar bort en förbindelseklass; dess ledningar och förbindelsedefinitionspunkter förlorar klassen och får åter sina värden från potentialen eller projektets standard
-Removes a control point of the route of a wire, cable or tube, or all of them	Tar bort en stödpunkt i dragningen av en ledning, kabel eller ett rör, eller alla
 Removes a copper bar	Tar bort en kopparskena
 Removes a layer; its items move to the default layer	Tar bort ett lager; dess objekt flyttas till standardlagret
 Removes a library item from a standard other than General	Tar bort ett biblioteksobjekt från en annan standard än General
@@ -1235,7 +1235,6 @@ Saves the planned devices of a segment as a template	Sparar de planerade apparat
 Saves the properties placed at a symbol as a placement scheme	Sparar de egenskaper som placerats på en symbol som ett placeringsschema
 Saw cut	Sågsnitt
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter av ritningen per millimeter av sidan (1 under en våning)
-Second port as station:port	Andra port som station:port
 Seconds for the whole way (default: 1)	Sekunder för hela sträckan (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsökväg, t.ex. Plant/Area 1
 Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgränsade
@@ -1243,6 +1242,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selektiv upp til
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet och back-up-skydd för apparatpar från tillverkarnas tabeller, efter artikelnummer; lägger till, ersätter eller tar bort en post
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Flyttar symboler, texter, bilder och former bakom de andra av samma slag
 Separator: semicolon, comma or tab	Avgränsare: semicolon, comma eller tab
+Sequences of commands kept in the project, each a command of its own	Sekvenser av kommandon som sparas i projektet, var och en ett eget kommando
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Anger en inställning för projektet; projektnivån går före användare, arbetsstation och företag (utom inställningar för den här datorn som project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Anger hur korsreferenser visas (endast de angivna inställningarna) och visar inställningarna
 Sets how the terminals of a jumper are bridged	Anger hur plintarna i en bygel byglas
@@ -1676,13 +1676,12 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Arbetsområde i x, mm
 Working area in y, mm	Arbetsområde i y, mm
 Wrap width in mm (0: no wrapping)	Radbrytningsbredd i mm (0: ingen radbrytning)
-Write the table as CSV to this file	Skriv tabellen som CSV till den här filen
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Skriv tabellen till den här filen: en Excel-arbetsbok när namnet slutar på .xlsx, annars CSV
 Writes the text of a prompt of list_prompts for the project	Skriver texten för en prompt från list_prompts för projektet
 X of the point in mm from the left of the enclosure	Punktens X i mm från kapslingens vänstra sida
 X position in mm	X-position i mm
 Y of the point in mm from the top of the enclosure	Punktens Y i mm från kapslingens överkant
 Y position in mm (downwards)	Y-position i mm (nedåt)
-Z of the point in mm from the rear wall of the enclosure	Punktens Z i mm från kapslingens bakvägg
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)

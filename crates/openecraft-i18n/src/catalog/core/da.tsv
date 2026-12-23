@@ -579,6 +579,7 @@ Door leaf {}	Dørfløj {}
 Door leaf {} (front view)	Dørfløj {} (frontvisning)
 Double socket outlet with PE	Dobbelt stikkontakt med jord
 Downstream	Efterfølgende
+Downward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne nedad
 Drag chain	Slæbekæde
 Drawing number	Tegningsnummer
 Drill	Bor
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Hovedkontakter 4-polet
 Main distribution board	Hovedtavle
 Main function	Hovedfunktion
 Main function with contact image	Hovedfunktion med kontaktbillede
+Main functions	Hovedfunktioner
 Main switch	Hovedafbryder
 Main switch 1-pole	Hovedafbryder 1-polet
 Main switch 2-pole	Hovedafbryder 2-polet
@@ -1296,6 +1298,7 @@ Names snapshot {}, which the files do not have	Nævner snapshottet {}, som filer
 Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
 Needs the right {}	Kræver rettigheden {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Hverken en Excel-projektmappe (.xlsx) eller en CSV-fil i UTF-8
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)
@@ -1328,7 +1331,6 @@ No report block at or below {}	Ingen rapportblok på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
 No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Intet rum har armaturer eller kræver lys
-No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
 No subproject {}	Intet delprojekt {}
 No such page or level	Ingen sådan side eller etage
@@ -1841,6 +1843,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Højre dørfløj
 Right door leaf (front view)	Højre dørfløj (frontvisning)
 Right side panel	Højre sideplade
+Rightward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne til højre
 Ring earth electrode	Ringjord
 Ring terminal	Ringkabelsko
 Rivet nut	Nittemøtrik
@@ -1989,6 +1992,7 @@ Short circuit between potentials {}	Kortslutning mellem potentialerne {}
 Short circuit between {} and {}	Kortslutning mellem {} og {}
 Short circuit between {} and {} through {}	Kortslutning mellem {} og {} via {}
 Shut-off valve	Afspærringsventil
+Side of the connection point designations	Side for tilslutningsbetegnelserne
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- og betjeningsenheder
@@ -2482,7 +2486,6 @@ Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
-Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
 Unknown representation type: {}	Ukendt repræsentationstype: {}
 Unknown revision	Ukendt revision
@@ -2883,6 +2886,7 @@ yellow	gul
 {}: category 4 needs a high DCavg and MTTFd	{}: Kategori 4 kræver høj DCavg og MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: Kategori {} kræver en DCavg på mindst 60 %
 {}: category {} needs measures against common cause failure	{}: Kategori {} kræver foranstaltninger mod fejl af fælles årsag
+{}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
 {}: connection points {} used by {} functions (pages {})	{}: tilslutningspunkter {} bruges af {} funktioner (sider {})
@@ -2920,6 +2924,7 @@ yellow	gul
 {}: linked to several fluid devices ({})	{}: tilknyttet flere fluidenheder ({})
 {}: load {} A above the usable {} A	{}: Belastningen {} A er over de anvendelige {} A
 {}: load {} A above the usable {} A of the power supply	{}: Belastningen {} A er over strømforsyningens anvendelige {} A
+{}: main function not placed	{}: hovedfunktion ikke placeret
 {}: main function placed {} times	{}: hovedfunktion placeret {} gange
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: indkoblingsevne {} kA under stødkortslutningsstrømmen {} kA
 {}: member of several device groups ({})	{}: medlem af flere enhedsgrupper ({})

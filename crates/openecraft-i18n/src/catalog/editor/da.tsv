@@ -947,7 +947,6 @@ Each example builds on the one before and shows more of the features.	Hvert ekse
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
-Earlier versions of OpenECraft cannot open the upgraded project.	Tidligere versioner af OpenECraft kan ikke åbne det konverterede projekt.
 Earth electrodes	Jordelektroder
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En bygnings jordelektroder (fundament- og ringjord, jordspyd klikket ind i situationsplanen) og dens lynbeskyttelse med fangstængerne klikket på tagene
 Earth fault	Jordslutning
@@ -1110,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	For artikler uden Stock length; længere profiler skal samles
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	For artikler uden temperaturdata (Max temperature, Operating temperature); 0: kontrolleres ikke
 For the daylight at a moment; the daylight factor is calculated without them	Til dagslyset på et tidspunkt; dagslysfaktoren beregnes uden dem
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	For de automatisk placerede betegnelser: Venstre er over og Højre under en vandret leder. En side kan have egne værdier blandt sine egenskaber; en betegnelse placeret i hånden eller forskudt ved sit symbol bliver, hvor den er.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Til import i EPLAN-artikelstyringen (P_ARTICLE_*-attributter, tekster i en_US)
 For the pages of all sections: . gives C.1, nothing C1	For siderne i alle afsnit: . giver C.1, intet giver C1
 Form	Form
@@ -1228,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Varmelegemer, gulv
 Height (mm)	Højde (mm)
 Height above sea level	Højde over havet
 Height above the floor	Højde over gulvet
-Height above the mounting plate	Højde over monteringspladen
 Height above the plate	Højde over pladen
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Højde af dets underkant over gulvet: en hylde på en væg, et hængeskab
 Height of the eyes	Øjenhøjde
@@ -1969,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} er opdateret
 Opened {}	{} er åbnet
 Opened {} from Vault (version {})	{} er åbnet fra Vault (version {})
 Opened {} from the project server	{} er åbnet fra projektserveren
-Opening	Åbning
 Opening angle of the door in the 3D view	Dørens åbningsvinkel i 3D-visningen
 Opening in the mounting plate / door: click two corners (round: in the properties)	Åbning i monteringsplade / dør: Klik på to hjørner (rund: i egenskaberne)
 Opening {}…	Åbner {}…
@@ -2067,6 +2065,7 @@ Pages, panel layout and plans	Sider, tavlelayout og planer
 Pairs in schematic order (1-2, 3-4 …)	Par i diagramrækkefølge (1-2, 3-4 …)
 Pan the 3D view	Panorer 3D-visningen
 Pan the page, the panel layout and the plans	Panorer siden, tavlelayoutet og planerne
+Pane in new window	Panel i nyt vindue
 Pane menu	Panelmenu
 Panel wiring report	Rapport over tavleledningsføring
 Panes	Paneler
@@ -2489,7 +2488,6 @@ Routing around symbols	Føring uden om symboler
 Routing path	Føringsvej
 Routing path {} mm – double-click or Enter to finish	Føringsvej {} mm – dobbeltklik eller tryk på Enter for at afslutte
 Routing paths	Føringsveje
-Routing rules	Føringsregler
 Routing the cables and wires again… the routes shown are from before the last change	Kabler og ledninger føres igen… de viste føringer er fra før den seneste ændring
 Row	Række
 Row distance	Rækkeafstand
@@ -2652,6 +2650,7 @@ Servers	Servere
 Service space in front	Serviceområde foran
 Set base point	Angiv basispunkt
 Set by hand	Sæt manuelt
+Set length	Angivet længde
 Set the cable lengths to the planned cut lengths	Sæt kabellængderne til de planlagte afkortningslængder
 Set value	Angiv værdi
 Sets the aspects of the pages and adds the template's identifiers	Angiver sidernes aspekter og tilføjer skabelonens betegnelser
@@ -2734,6 +2733,7 @@ Shows the observer in the lighting view	Viser observatøren i belysningsvisninge
 Shows the page and the 3D view side by side in this workspace	Viser siden og 3D-visningen side om side i dette arbejdsområde
 Shows the page as a second page in a window of its own, to move to another monitor	Viser siden som anden side i sit eget vindue, der kan flyttes til en anden skærm
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Viser siden i sit eget vindue med båndet, der kan flyttes til en anden skærm; ændringer holdes i takt med hovedvinduet
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Viser det panel, der sidst blev klikket på (egenskaber, en navigator, et værktøj, …), i sit eget vindue, der kan flyttes til en anden skærm; at trække dets fane ud af vinduet gør det samme
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Viser de egenskaber, der er gemt på projektserveren; du ændrer dem her, hvis du må, og ingen har låst projektdata
 Shows the room in the lighting view	Viser rummet i belysningsvisningen
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Viser rummene om dagen på grundens tidspunkt, med armaturerne slukket: belysningsstyrken på deres arbejdsplaner under solen, hvor den da står, og himlen den time, med solpletterne på gulve og vægge

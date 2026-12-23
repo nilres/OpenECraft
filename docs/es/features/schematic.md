@@ -580,6 +580,15 @@ con el símbolo y nunca mueve el punto de conexión. Comando:
 `place_pin_label`. La designación de un símbolo con un único punto de conexión (como un
 punto de conexión del dispositivo) se arrastra libremente y conserva su alineación.
 
+*Archivo › Ajustes › Más ajustes del proyecto › Designaciones de conexión* mueve las
+designaciones colocadas automáticamente de todo el proyecto: el *Lado* las prueba primero a
+la izquierda de los trazos (encima de los horizontales) o a la derecha (debajo de los
+horizontales), y los dos desplazamientos las mueven en mm hacia la derecha y hacia abajo
+(negativo: hacia la izquierda y hacia arriba). Una página toma valores propios entre sus
+propiedades (`page.pin_label_side`, `page.pin_label_offset_x`, `page.pin_label_offset_y`).
+Una designación colocada a mano, o cuyo símbolo tiene un desplazamiento propio para ellas,
+se queda donde está.
+
 Un símbolo propio puede indicar el lado en que se prueba primero cada designación:
 seleccione un punto de conexión en el editor de símbolos y elija *Lado de la designación*.
 Dé el mismo lado a los puntos de conexión superiores de un interruptor tetrapolar, y 1, 3, 5
@@ -733,6 +742,22 @@ como PDF en idioma* (línea de comandos: `export` con `language`) emite la docum
 por idioma – los textos del proyecto a partir del diccionario, los informes y los
 cajetines en ese idioma (inglés, alemán, francés, español; los demás idiomas reciben
 los encabezados de informe en inglés).
+
+Una entrada cubre todos los textos que solo difieren en sus números: en la línea de origen
+y su traducción, `%0` a `%99` representan cada uno una serie de dígitos. `Motor %0` traduce
+«Motor 1» y «Motor 40», y «1.3kw» es `%0.%1kw`, pues un número decimal son dos; así el texto
+alemán puede ser `%0,%1 kW`. La traducción puede nombrarlos en otro orden o varias veces. La
+entrada del propio texto gana, después la que tiene menos marcadores. Una traducción que
+nombra un marcador que su línea no tiene se rechaza. Los textos del proyecto que solo
+se diferencian en sus números son una sola línea por traducir, `Motor %0`, en *Recopilar los
+textos del proyecto*, las palabras que faltan y la comprobación; un texto cuya forma no tiene
+ningún otro queda tal cual.
+
+Los nombres de productos, las referencias y similares que quedan tal cual van a la lista
+*Textos que no se traducen* de la misma ventana (o clic derecho en una línea del diccionario
+y *No traducir*); `OEC-%0` representa cada número de una serie. Un texto de la lista queda sin
+cambios en todos los idiomas, aunque el diccionario tenga una traducción, no se señala como
+pendiente y no se envía a una traducción automática.
 
 ## Plantillas de proyecto
 

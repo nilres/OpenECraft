@@ -1159,7 +1159,7 @@ fn get_panel_points(prj:&Project,a:&Args)->Result<Value,String> {
     for (_,e) in prj.layout.enclosures.iter().enumerate().filter(|(ei,_)|selected.is_none_or(|i|i==*ei)) {
         for it in e.items.iter().filter(|it|id.is_none_or(|id|it.id==id)) {
             out.push(json!({"enclosure":e.name,"id":it.id,"tag":it.tag,"terminal":it.terminal,"single_part":it.single_part,
-                "points":panel::device_points(prj,it).into_iter().map(|p|json!({"pin":p.pin,"terminal":p.terminal,"pos":p.pos,"exit":p.exit,"exact":p.exact})).collect::<Vec<_>>()}));
+                "points":panel::device_points(prj,it).into_iter().map(|p|json!({"pin":p.pin,"terminal":p.terminal,"pos":p.pos,"exit":p.exit,"direction":p.dir,"depth":(p.depth>0.0).then_some(p.depth),"exact":p.exact})).collect::<Vec<_>>()}));
         }
     }
     Ok(json!(out))

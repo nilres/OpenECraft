@@ -373,7 +373,7 @@ fn a_project_folder_of_an_older_format_is_read_freely_and_written_only_with_upgr
     let backup = dir.join(format!("plant.format{}.bak", FORMAT - 1));
     let mut s = session();
     let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
-    assert_eq!(out["format"].as_u64(), Some(u64::from(FORMAT - 1)));
+    assert_eq!(out["format"], (FORMAT - 1).shown());
     // A change is not written into the folder without consent, and the answer says so.
     let out = run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
     assert!(out["warning"].as_str().unwrap().contains("upgrade"), "{out}");
@@ -758,4 +758,66 @@ fn a_dry_run_batch_answers_with_the_changes_and_changes_nothing() {
     // The same steps without dry_run make exactly these changes.
     run(&mut s, "batch", json!({ "steps": steps })).unwrap();
     assert_eq!(openecraft_api::output::changes_json(&before, s.project().unwrap()), out["changes"]);
+}
+
+#[test]
+fn a_file_of_a_plm_system_is_imported_into_the_open_project_as_one_step() {
+    let dir = temp_dir("project-import-plm");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Demo", "demo": true })).unwrap();
+    run(&mut s, "integration_export", json!({ "connector": "plm" })).unwrap();
+    let part = s.project().unwrap().parts[0].number.clone();
+    let write = |name: &str, content: &str| {
+        let file = dir.join(name);
+        std::fs::write(&file, content).unwrap();
+        file.to_str().unwrap().to_string()
+    };
+    let path = write("bom.json", &json!([{ "part_number": part, "item_id": "ITEM-1", "revision": "B" }, { "part_number": "NOT-HERE", "item_id": "ITEM-2" }]).to_string());
+
+    // Several connectors read JSON: none is guessed, all are named.
+    let e = refused(&mut s, "import_into", json!({ "path": path }));
+    assert!(e.contains("plm") && e.contains("pdm") && !e.contains("device_list"), "{e}");
+    let tool = run(&mut s, "integration_import", json!({ "connector": "plm", "path": path })).unwrap();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps().len());
+    let dry = run(&mut s, "import_into", json!({ "path": path, "merger": "plm" })).unwrap();
+    assert_eq!(dry["rows"], tool["rows"], "the changes of the import tool");
+    assert_eq!((&dry["changed"], &dry["ambiguous"], &dry["applied"]), (&json!(1), &json!(1), &json!(false)));
+    assert!(*s.project().unwrap() == before && s.steps().len() == steps, "a dry run changes nothing, the baseline neither");
+    let args = json!({ "path": path, "merger": "plm", "options": "date=2026-12-23", "dry_run": false });
+    let done = one_step(&mut s, "import_into", args.clone(), "import_into");
+    assert_eq!(done["applied"], true);
+    let integ = &s.project().unwrap().integration;
+    assert_eq!((integ.items[&part].item_id.as_str(), integ.items[&part].revision.as_str()), ("ITEM-1", "B"));
+    assert_eq!((integ.log.last().unwrap().connector.as_str(), integ.log.last().unwrap().date.as_str(), integ.log.last().unwrap().count), ("plm", "2026-12-23", 2));
+    assert_eq!(run(&mut s, "import_into", args.clone()).unwrap()["applied"], false, "imported again it changes nothing");
+
+    // Changed here since: the value stays unless it is overwritten.
+    let newer = write("newer.json", &json!([{ "part_number": part, "revision": "D" }]).to_string());
+    run(&mut s, "integration_export", json!({ "connector": "plm" })).unwrap();
+    let mine = write("mine.csv", &format!("part_number;revision\n{part};C\n"));
+    crate::tools::edit_copy(&mut s, "test", |prj| {
+        prj.integration.items.get_mut(&part).unwrap().revision = "C".into();
+        Ok(())
+    })
+    .unwrap();
+    let steps = s.steps().len();
+    let kept = run(&mut s, "import_into", json!({ "path": newer, "merger": "plm", "dry_run": false })).unwrap();
+    assert_eq!((&kept["conflicts"], &kept["applied"]), (&json!(1), &json!(false)));
+    assert_eq!(s.steps().len(), steps);
+    let taken = one_step(&mut s, "import_into", json!({ "path": newer, "merger": "plm", "overwrite": true, "dry_run": false }), "import_into");
+    assert_eq!(taken["applied"], true);
+    assert_eq!(s.project().unwrap().integration.items[&part].revision, "D");
+
+    // A CSV file is a device list unless an import is named.
+    assert!(refused(&mut s, "import_into", json!({ "path": mine })).contains("tag"));
+    assert_eq!(run(&mut s, "import_into", json!({ "path": mine, "merger": "plm" })).unwrap()["changed"], 1);
+    assert!(refused(&mut s, "import_into", json!({ "path": mine, "merger": "plm", "scheme": "ERP" })).contains("no import scheme"));
+    // Damaged files say so, a plugin switched off imports nothing.
+    let damaged = write("damaged.json", "[{ \"part_number\": ");
+    refused(&mut s, "import_into", json!({ "path": damaged, "merger": "plm" }));
+    let document = write("broken.FCStd", "PK Document.xml");
+    refused(&mut s, "import_into", json!({ "path": document }));
+    s.plugins.set_enabled("integration", false);
+    assert!(refused(&mut s, "import_into", json!({ "path": path, "merger": "plm" })).contains("plm"));
+    std::fs::remove_dir_all(dir).ok();
 }

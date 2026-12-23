@@ -71,7 +71,8 @@ impl App {
         let (ctx, rect) = (ui.ctx().clone(), ui.max_rect());
         // The active view takes its keys (Delete, Rotate) wherever the pointer is.
         let keys = self.panel_ui.keys_active && ctx.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Key { .. })));
-        let may_edit = keys || super::view_may_edit(&ctx, rect);
+        // What the ribbon asked for is done as the view is drawn, with the pointer over the ribbon.
+        let may_edit = keys || self.panel_ui.hand_asks() || super::view_may_edit(&ctx, rect);
         self.layout_view_as(may_edit, |v, prj, an, db| v.canvas(ui, prj, an, db));
     }
 

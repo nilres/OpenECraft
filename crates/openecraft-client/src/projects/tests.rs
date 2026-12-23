@@ -69,14 +69,13 @@ fn bodies_are_json() {
     let body: CreateRequest = serde_json::from_slice(&create.body).unwrap();
     assert_eq!((body.name.as_str(), body.user.as_str()), ("p", "anna"));
 
-    // A project whose standards hold items goes in the format that needs, whatever it was
-    // stamped with: a server of an older version refuses it instead of losing them.
+    // Every project goes in the format.
     let mut prj = Project::default();
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
     assert_eq!(prj.format, openecraft_core::model::FORMAT);
     let save: SaveRequest = serde_json::from_slice(&e.save("p", &session(), &prj, Vec::new(), 7).body).unwrap();
     let create: CreateRequest = serde_json::from_slice(&e.create("p", "anna", &prj).body).unwrap();
-    assert_eq!((save.project.format, create.project.format), (openecraft_core::model::STANDARDS_FORMAT, openecraft_core::model::STANDARDS_FORMAT));
+    assert_eq!((save.project.format, create.project.format), (openecraft_core::model::FORMAT, openecraft_core::model::FORMAT));
 }
 
 #[test]

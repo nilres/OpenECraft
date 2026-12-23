@@ -579,6 +579,7 @@ Door leaf {}	Folha da porta {}
 Door leaf {} (front view)	Folha da porta {} (vista frontal)
 Double socket outlet with PE	Tomada dupla com PE
 Downstream	A jusante
+Downward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
 Drill	Broca
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Contatos principais 4 polos
 Main distribution board	Quadro de distribuição principal
 Main function	Função principal
 Main function with contact image	Função principal com imagem de contatos
+Main functions	Funções principais
 Main switch	Chave geral
 Main switch 1-pole	Chave geral unipolar
 Main switch 2-pole	Chave geral bipolar
@@ -1296,6 +1298,7 @@ Names snapshot {}, which the files do not have	Nomeia o snapshot {}, que os arqu
 Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
 Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
 Needs the right {}	Requer o direito {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Não é uma pasta de trabalho do Excel (.xlsx) nem um arquivo CSV em UTF-8
 Net {}	Rede {}
 Nets	Redes
 Network (m)	Rede (m)
@@ -1328,7 +1331,6 @@ No report block at or below {}	Nenhum bloco de relatório em ou abaixo de {}
 No revision style with the ID {}	Nenhum estilo de revisão com o ID {}
 No revision style {}	Nenhum estilo de revisão {}
 No room has luminaires or asks for light	Nenhuma sala tem luminárias ou exige luz
-No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No segment template named {}	Nenhum modelo de segmento com o nome {}
 No subproject {}	Nenhum subprojeto {}
 No such page or level	Página ou nível inexistente
@@ -1842,6 +1844,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Folha direita da porta
 Right door leaf (front view)	Folha direita da porta (vista frontal)
 Right side panel	Painel lateral direito
+Rightward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para a direita
 Ring earth electrode	Anel de aterramento
 Ring terminal	Terminal olhal
 Rivet nut	Porca rebite
@@ -1990,6 +1993,7 @@ Short circuit between potentials {}	Curto-circuito entre os potenciais {}
 Short circuit between {} and {}	Curto-circuito entre {} e {}
 Short circuit between {} and {} through {}	Curto-circuito entre {} e {} através de {}
 Shut-off valve	Válvula de bloqueio
+Side of the connection point designations	Lado das designações dos pontos de conexão
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sinal
 Signal and operating devices	Dispositivos de sinalização e comando
@@ -2484,7 +2488,6 @@ Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown macro	Macro desconhecida
 Unknown mounting point: {}	Ponto de montagem desconhecido: {}
-Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
 Unknown representation type: {}	Tipo de representação desconhecido: {}
 Unknown revision	Revisão desconhecida
@@ -2885,6 +2888,7 @@ yellow	amarelo
 {}: category 4 needs a high DCavg and MTTFd	{}: a categoria 4 requer DCavg e MTTFd altos
 {}: category {} needs a DCavg of at least 60 %	{}: a categoria {} requer um DCavg de pelo menos 60 %
 {}: category {} needs measures against common cause failure	{}: a categoria {} requer medidas contra falhas de causa comum
+{}: column {} holds a formula without a value: {}	{}: a coluna {} contém uma fórmula sem valor: {}
 {}: compression method not supported	{}: método de compactação sem suporte
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: os pontos de conexão {} do símbolo estão ligados; só um desenho sem fios pode ser uma referência cruzada de par
 {}: connection points {} used by {} functions (pages {})	{}: pontos de conexão {} usados por {} funções (páginas {})
@@ -2922,6 +2926,7 @@ yellow	amarelo
 {}: linked to several fluid devices ({})	{}: vinculado a vários dispositivos de fluido ({})
 {}: load {} A above the usable {} A	{}: carga {} A acima dos {} A utilizáveis
 {}: load {} A above the usable {} A of the power supply	{}: carga {} A acima dos {} A utilizáveis da fonte de alimentação
+{}: main function not placed	{}: função principal não posicionada
 {}: main function placed {} times	{}: função principal posicionada {} vezes
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: capacidade de estabelecimento {} kA abaixo da corrente de curto-circuito de pico {} kA
 {}: member of several device groups ({})	{}: membro de vários grupos de dispositivos ({})

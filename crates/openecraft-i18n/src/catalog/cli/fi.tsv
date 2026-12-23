@@ -13,15 +13,15 @@ Address of the Vault server, e.g. https://vault.example.com	Vault-palvelimen oso
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) or its grid operator profiles to the project	Lisää projektiin yrityksen lomakekirjaston osapalvelimelta (nimiöt, raporttimallit, piirustuskehykset) tai sen verkkoyhtiöprofiilit
 Adds the definitions and schemes of a property library file to the project	Lisää ominaisuuskirjastotiedoston määrittelyt ja skeemat projektiin
 Adds the workspaces of another workspace file to a workspace file (created if missing)	Lisää toisen työtilatiedoston työtilat työtilatiedostoon (luodaan, jos puuttuu)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Hyväksy, että vanhemman tiedostomuodon projekti korvataan nykyisessä muodossa; alkuperäinen säilyy sen vieressä
-Agree to write over a project of an older file format at path; the original is kept beside it	Hyväksy, että sijainnin path vanhemman tiedostomuodon projekti korvataan; alkuperäinen säilyy sen vieressä
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Hyväksy, että vanhemman tiedostomuodon projekti korvataan nykyisessä muodossa; alkuperäinen säilyy sen vieressä; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Hyväksy, että sijainnin path vanhemman tiedostomuodon projekti korvataan; alkuperäinen säilyy sen vieressä; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
 All project files of a folder	Kansion kaikki projektitiedostot
 Also list the code of every object class	Luettele myös jokaisen objektiluokan tunnus
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Palauta myös fasetit: ryhmien, valmistajien, luetteloiden, elinkaaren ja teknisten tietojen arvot lukumäärineen
 Also save the project in this local file	Tallenna projekti myös tähän paikalliseen tiedostoon
 Also take over values changed on both sides since the last export	Ota käyttöön myös arvot, joita on muutettu molemmilla puolilla edellisen viennin jälkeen
 Also verify each project (slower)	Validoi myös jokainen projekti (hitaampi)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Ottaa käyttöön table_get-komennolla viedyn (ja taulukkolaskennassa muutetun) CSV:n: muutetut solut asetetaan
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Ottaa käyttöön table_get-komennolla viedyn (ja taulukkolaskennassa muutetun) CSV- tai Excel-tiedoston (.xlsx): muutetut solut asetetaan
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Käyttää rakennemallia: sivujen aspektit, sen tunnukset ja sen sivuaspektien koodit (dokumenttilajit)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Hyväksyy osapalvelimelle rekisteröityneen käyttäjän, jotta hän voi kirjautua (vain järjestelmänvalvojat)
 Archive file (.oecz)	Arkistotiedosto (.oecz)
@@ -53,7 +53,7 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Konnektorivienti sen sijaan: erp, pdm, plm, ecad, mcad, procurement, wiring_machine tai exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Muodostaa yhteyden Autodesk Vaultiin (Vault Data API, Vault Professional 2025.2 tai uudempi): kirjautuu Vault-tilillä tai käyttää käyttöoikeustokenia ja näyttää yhteyden
 Convert the archive with convert_project first	Muunna arkisto ensin komennolla convert_project
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Muuntaa projektin nykyiseen tiedostomuotoon tai toiseen tallennustapaan: projektitiedosto, jaettu projekti (kansio versionhallintaa varten) tai arkisto
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Muuntaa projektin nykyiseen tiedostomuotoon tai toiseen tallennustapaan: projektitiedosto, jaettu projekti (kansio versionhallintaa varten) tai arkisto; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
 Copies a workspace of a workspace file under a new name	Kopioi työtilatiedoston työtilan uudella nimellä
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopioi toisen projektitiedoston sivuja tähän projektiin uusin tunnistein ja piirtää ne tämän projektin standardin mukaan: samannimiset symbolit, osat, piirtokehykset, nimiöt, raporttimallit ja tasot jäävät tämän projektin omiksi; vain puuttuvat kopioidaan. Rakenteen mukaan valitut kaappiasennuksen ja rakennusten sivut ohitetaan
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopioi projektit kansioon, koko projektin tai sen osan (scope); ilman files-parametria kopioidaan avoin projekti
@@ -144,7 +144,7 @@ Imports a file of another system into the open project, e.g. a device list: matc
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Tuo osatiedoston osapalvelimeen; EDZ-tiedoston kuvat ja makrot tallennetaan osiensa yhteyteen
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Tuo laitekuvauksia GSDML- (PROFINET) tai ESI-tiedostosta (EtherCAT) projektiin
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ei tuo mitään: kertoo, mitä ennen tuontia on hyvä tietää (esim. kuinka moni lehti ei mahdu sivulleen) ja mitä parametreja tuojalla on
-Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)	Tuo vain näiden pilkuilla erotettujen laitetunnusten tietueet (oletus: kaikki paitsi poistot; laite poistetaan vain, jos sen tunnus on mainittu tässä)
+Imports only the rows of these keys (device tags, part numbers, pages), separated by commas (default: all but deletions; a device is deleted only when its tag is named here)	Tuo vain näiden pilkuilla erotettujen avainten (laitetunnukset, osanumerot, sivut) rivit (oletus: kaikki paitsi poistot; laite poistetaan vain, jos sen tunnus on mainittu tässä)
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Tuo esisuunnittelun segmentit ja suunnitellut laitteet CSV- tai Excel-tiedostosta (sarakkeet Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Tuo tarkastajan projektin PDF-vientiin tekemät kommentit (huomautukset, tekstiruudut, korostukset, muodot, vastaukset) tarkastustasolle; aiemmin tuodut kommentit ohitetaan
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Lisää makron makrokirjastotiedostosta: ikkunamakron sivulle makrolaatikkona, sivumakron uutena sivuna sen jälkeen
@@ -190,7 +190,7 @@ Name of a built-in template (list_structure_templates)	Sisäisen mallin nimi (li
 Name of a template (list_project_templates) or a template file	Mallin nimi (list_project_templates) tai mallitiedosto
 Name of the check scheme (default: the one the project uses)	Tarkistusskeeman nimi (oletus: projektin käyttämä skeema)
 Name of the copy and its file (one project only), without the characters file systems refuse	Kopion ja sen tiedoston nimi (vain yksi projekti) ilman merkkejä, joita tiedostojärjestelmät eivät hyväksy
-Name of the import (default: chosen by the extension)	Tuonnin nimi (oletus: valitaan tiedostopäätteen mukaan)
+Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)	Tuonnin nimi: device_list tai liitin, esim. erp, pdm, plm, ecad tai mcad (oletus: valitaan tiedostopäätteen mukaan, pakollinen, kun useampi liitin käyttää samaa päätettä)
 Name of the importer (default: chosen by the extension)	Tuojan nimi (oletus: valitaan tiedostopäätteen mukaan)
 Name of the knowledge vault (default Vault)	Vaultin nimi (oletus Vault)
 Name of the pane	Ruudun nimi
@@ -380,7 +380,6 @@ The file has {} pages	Tiedostossa on {} sivua
 The file name {} cannot name the files of the steps	Tiedostonimeä {} ei voi käyttää vaiheiden tiedostojen nimeämiseen
 The folder has no EPLAN window macros	Kansiossa ei ole EPLAN-ikkunamakroja
 The history of the project folder cannot be written: {}	Projektikansion historiaa ei voi kirjoittaa: {}
-The history segment {} fails its hash chain or cannot be read; project_history lists the details	Historiaosuus {} rikkoo tiivisteketjunsa tai sitä ei voida lukea; project_history näyttää yksityiskohdat
 The open project has unsaved changes: save it first or pass discard	Avoimessa projektissa on tallentamattomia muutoksia: tallenna se ensin tai anna discard
 The part number must not be empty	Osanumero ei saa olla tyhjä
 The parts are meant for the shared parts of OpenECraft: each needs its licence	Osat on tarkoitettu OpenECraftin yhteisiin osiin: jokainen tarvitsee lisenssinsä
@@ -421,7 +420,7 @@ Unknown role: {}	Tuntematon rooli: {}
 Unknown structure template: {}	Tuntematon rakennemalli: {}
 Unknown template {}: give a built-in one ({}) or a project file	Tuntematon malli {}: anna sisäänrakennettu malli ({}) tai projektitiedosto
 Unknown {}: {} (possible: {})	Tuntematon {}: {} (mahdolliset: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Päivitä vanhemman tiedostomuodon projekti nykyiseen muotoon; alkuperäinen säilyy nimellä <file>.format<N>.bak
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Päivitä vanhemman tiedostomuodon projekti nykyiseen muotoon; alkuperäinen säilyy nimellä <file>.format<N>.bak; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Käyttö: openecraft-cli [--project <tiedosto>] [--server <url>] [--token <tokeni>] [--lang <koodi>] [--plugins <kansio>] <komento> [--<parametri> <arvo>]…\n\nopenecraft-cli mcp        käynnistää Model Context Protocol -palvelimen (stdin / stdout)\nopenecraft-cli <komento> --help   näyttää komennon parametrit\n\nKomennot:\n
 User name to sign in with	Kirjautumisessa käytettävä käyttäjänimi
 User or group name (wildcards; directory groups as directory:group)	Käyttäjän tai ryhmän nimi (yleismerkit; hakemistopalvelun ryhmät muodossa hakemisto:ryhmä)

@@ -4,37 +4,74 @@
 //! parameters of the import; when the project changes only the matching is made again,
 //! so the preview never shows an older state.
 
-use super::edit_copy;
+use super::{edit_copy, edit_step};
 use crate::session::Session;
 use egui::{Color32, RichText};
-use openecraft_api::params::text;
-use openecraft_api::{Args, Merger};
+use openecraft_api::params::{optional, text, Kind as ParamKind, Param};
+use openecraft_api::{Args, Merge, Merger};
 use openecraft_core::interchange::{self, Action, Incoming, Kind, Proposal, Row, Status};
-use openecraft_core::model::integration::{ColumnMap, FieldMap, ImportScheme, Missing};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_core::model::integration::{ColumnMap, Field, FieldMap, ImportScheme, Missing};
+use openecraft_core::model::Project;
+use openecraft_dxf::dxf_import::{self, AttMap, DxfOptions};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use std::collections::BTreeSet;
 
 /// How a file is read.
 pub enum Reader {
-    /// An import of the registry: the records of the file, matched with the devices.
+    /// An import of the registry: the records of the file matched with the devices, or the
+    /// proposal the import makes itself ([`Merge`]).
     Merger(Merger),
     /// The PLC hardware of an AutomationML file, imported as a whole (`openecraft_aml::aml`).
     AutomationMl,
+    /// A drawing with device tags at its blocks, imported as a whole on a new page
+    /// (`openecraft_dxf::dxf_import`).
+    Drawing {
+        /// It came from a DWG file: names the undo step.
+        dwg: bool,
+        /// The ID of the page the new one follows: the user may turn pages meanwhile.
+        after: u64,
+    },
+}
+
+/// How a drawing is imported.
+static DRAWING_PARAMS: [Param; 3] = [
+    optional("symbols", ParamKind::Bool, tr_const!("Turn blocks into symbols and their attributes into device tag and properties")),
+    optional("fit", ParamKind::Bool, tr_const!("Scale the drawing down if it does not fit on the page")),
+    optional("attributes", ParamKind::Str, tr_const!("Attribute mapping, e.g. NAME=tag,DESC=function_text,PN=part,RATING=device.technical (empty: TAG/NAME to the tag, DESC to the function text, …)")),
+];
+
+/// The options of a drawing as typed for [`DRAWING_PARAMS`]; without symbols the mapping is not used.
+fn drawing_options(texts: &[String]) -> Result<DxfOptions, String> {
+    let args = super::plugins_ui::form_args(&DRAWING_PARAMS, texts)?;
+    let a = Args(&args);
+    let symbols = match (a.flag("symbols"), a.str("attributes")) {
+        (false, _) => None,
+        (true, None) => Some(AttMap::default()),
+        (true, Some(map)) => Some(AttMap::parse(map)?),
+    };
+    Ok(DxfOptions { fit: a.flag("fit"), symbols })
+}
+
+/// The position of the page of the ID; of the last page when it was deleted.
+fn page_position(prj: &Project, id: u64) -> usize {
+    prj.pages.iter().position(|p| p.id == id).unwrap_or(prj.pages.len().saturating_sub(1))
 }
 
 /// The file being imported and the import that reads it.
 pub struct Source {
     pub reader: Reader,
     pub name: String,
+    /// The content; of a drawing its DXF text, also of a DWG file.
     pub bytes: Vec<u8>,
 }
 
 impl Source {
-    fn params(&self) -> &[openecraft_api::params::Param] {
+    fn params(&self) -> &[Param] {
         match &self.reader {
             Reader::Merger(m) => &m.params,
             Reader::AutomationMl => &[],
+            Reader::Drawing { .. } => &DRAWING_PARAMS,
         }
     }
 
@@ -42,7 +79,24 @@ impl Source {
         match &self.reader {
             Reader::Merger(m) => text(&m.title).to_string(),
             Reader::AutomationMl => tr("AutomationML (PLC hardware)").to_string(),
+            Reader::Drawing { .. } => tr("Drawing (DXF, DWG)").to_string(),
         }
+    }
+
+    /// The import makes the proposal itself ([`Merge::Own`]).
+    fn own(&self) -> bool {
+        matches!(&self.reader, Reader::Merger(m) if matches!(m.run, Merge::Own { .. }))
+    }
+
+    /// The values the parameters start with: none, but today for the exchange log of an import
+    /// that applies its own proposal.
+    fn first_texts(&self) -> Vec<String> {
+        self.params().iter().map(|p| if self.own() && p.name == "date" { openecraft_ui::io::today() } else { String::new() }).collect()
+    }
+
+    /// The name without its extension, the description of the page of a drawing.
+    fn stem(&self) -> &str {
+        self.name.rsplit_once('.').map_or(&self.name, |x| x.0)
     }
 
     fn text(&self) -> String {
@@ -66,6 +120,8 @@ pub struct ImportPreviewUi {
     pub proposal: Option<Result<Proposal, String>>,
     /// History revision the proposal was made at.
     pub rev: u64,
+    /// The analysis an import that makes its own proposal read.
+    pub analysis: u64,
     /// A parameter was committed (ticked, or its field left) since the file was read.
     pub dirty: bool,
     /// The proposal is the first of the file: its rows are ticked as proposed.
@@ -84,7 +140,7 @@ pub struct ImportPreviewUi {
 
 /// Whether a row can be ticked: it adds, changes or deletes something.
 pub fn selectable(r: &Row) -> bool {
-    matches!(r.action, Action::Add | Action::Change | Action::Delete) || (r.records_key && matches!(r.action, Action::Unchanged))
+    r.changes_anything()
 }
 
 /// Whether a row is ticked when the file is shown: all that can be, but a deletion.
@@ -103,13 +159,13 @@ pub fn action_title(a: Action) -> &'static str {
     }
 }
 
-pub fn field_title(f: &str) -> &str {
+pub fn field_title(f: &str) -> String {
     match f {
-        "description" => tr("Description"),
-        "part" => tr("Part"),
-        "tag" => tr("Device tag"),
-        "id" => tr("ID of the other system"),
-        f => f,
+        "description" => tr("Description").into(),
+        "part" => tr("Part").into(),
+        "tag" => tr("Device tag").into(),
+        "id" => tr("ID of the other system").into(),
+        f => openecraft_core::schema::builtin_by_name(f).map(|d| d.title()).or_else(|| Field::from_code(f).map(|f| f.title().to_string())).unwrap_or_else(|| f.to_string()),
     }
 }
 
@@ -121,6 +177,7 @@ pub fn kind_title(k: Kind) -> &'static str {
         Kind::Placement => tr("Placement"),
         Kind::Wire => tr("Wire"),
         Kind::Document => tr("Document"),
+        Kind::Symbol => tr("Symbol"),
         Kind::Project => tr("Project"),
         Kind::PlcStation => tr("Station"),
         Kind::PlcNetwork => tr("Bus system"),
@@ -177,6 +234,14 @@ impl ImportPreviewUi {
         self.set_source(Source { reader: Reader::AutomationMl, name: name.to_string(), bytes });
     }
 
+    /// Shows what importing a drawing, given as its DXF text, after the page of the ID `after`
+    /// would add: at first with its blocks as symbols, and with the devices the project has.
+    pub fn set_drawing(&mut self, name: &str, dxf: String, dwg: bool, after: u64) {
+        self.set_source(Source { reader: Reader::Drawing { dwg, after }, name: name.to_string(), bytes: dxf.into_bytes() });
+        self.texts = vec!["true".into(), "true".into(), String::new()];
+        self.show_unchanged = true;
+    }
+
     /// Reads the file again with the import of the name among those that read it; the
     /// parameters start empty and the rows are ticked as proposed again.
     pub fn choose_merger(&mut self, name: &str) {
@@ -186,7 +251,7 @@ impl ImportPreviewUi {
             return;
         }
         src.reader = Reader::Merger(merger);
-        self.texts = src.params().iter().map(|_| String::new()).collect();
+        self.texts = src.first_texts();
         self.draft = None;
         self.read = None;
         self.proposal = None;
@@ -199,12 +264,12 @@ impl ImportPreviewUi {
     pub fn merger_name(&self) -> Option<&str> {
         match &self.source.as_ref()?.reader {
             Reader::Merger(m) => Some(&m.name),
-            Reader::AutomationMl => None,
+            Reader::AutomationMl | Reader::Drawing { .. } => None,
         }
     }
 
     fn set_source(&mut self, src: Source) {
-        self.texts = src.params().iter().map(|_| String::new()).collect();
+        self.texts = src.first_texts();
         self.scheme.clear();
         self.draft = None;
         self.mergers.clear();
@@ -228,22 +293,40 @@ impl ImportPreviewUi {
         let Some(src) = &self.source else { return };
         if self.read.is_none() || (self.dirty && self.texts != self.read_with) {
             self.read = Some(match &src.reader {
-                Reader::Merger(m) => super::plugins_ui::form_args(&m.params, &self.texts).and_then(|args| (m.run)(&src.bytes, &Args(&args))),
-                Reader::AutomationMl => Ok(Incoming::default()),
+                Reader::Merger(m) => match &m.run {
+                    Merge::Records(read) => super::plugins_ui::form_args(&m.params, &self.texts).and_then(|args| read(&src.bytes, &Args(&args))),
+                    Merge::Own { .. } => Ok(Incoming::default()),
+                },
+                Reader::AutomationMl | Reader::Drawing { .. } => Ok(Incoming::default()),
             });
             self.read_with = self.texts.clone();
             self.proposal = None;
         }
         self.dirty = false;
-        if self.rev == session.history.rev && self.proposal.is_some() {
+        // It reads the wiring of the project as it is now: made when that is there.
+        if src.own() && !session.analysis_current() {
             return;
         }
-        let proposal = match &self.read {
-            Some(Ok(_)) if matches!(src.reader, Reader::AutomationMl) => openecraft_aml::aml::propose(&session.prj, &src.text()),
-            Some(Ok(incoming)) if self.scheme.is_empty() => interchange::propose(&session.prj, incoming),
-            Some(Ok(incoming)) => interchange::scheme(&session.prj, &self.scheme).and_then(|s| interchange::propose_with(&session.prj, incoming, Some(s))),
-            Some(Err(e)) => Err(e.clone()),
-            None => return,
+        let same_analysis = !src.own() || self.analysis == session.analysis.id;
+        if self.rev == session.history.rev && self.proposal.is_some() && same_analysis {
+            return;
+        }
+        let proposal = match (&self.read, &src.reader) {
+            (None, _) => return,
+            (Some(Err(e)), _) => Err(e.clone()),
+            (Some(Ok(_)), Reader::AutomationMl) => openecraft_aml::aml::propose(&session.prj, &src.text()),
+            (Some(Ok(_)), Reader::Drawing { after, .. }) => {
+                drawing_options(&self.read_with).and_then(|opts| dxf_import::propose(&session.prj, &src.text(), src.stem(), page_position(&session.prj, *after), opts))
+            }
+            (Some(Ok(_)), Reader::Merger(Merger { name, params, run: Merge::Own { propose, .. }, .. })) => {
+                if self.scheme.is_empty() {
+                    super::plugins_ui::form_args(params, &self.read_with).and_then(|args| propose(&session.prj, &session.analysis, &src.bytes, &Args(&args)))
+                } else {
+                    Err(tr_fmt!("The import {} takes no import scheme", name))
+                }
+            }
+            (Some(Ok(incoming)), Reader::Merger(_)) if self.scheme.is_empty() => interchange::propose(&session.prj, incoming),
+            (Some(Ok(incoming)), Reader::Merger(_)) => interchange::scheme(&session.prj, &self.scheme).and_then(|s| interchange::propose_with(&session.prj, incoming, Some(s))),
         };
         if let Ok(p) = &proposal {
             if p.whole {
@@ -258,6 +341,7 @@ impl ImportPreviewUi {
         }
         self.proposal = Some(proposal);
         self.rev = session.history.rev;
+        self.analysis = session.analysis.id;
     }
 
     /// Reads the file with the import scheme of the name (empty: none); the rows are ticked
@@ -317,12 +401,13 @@ impl ImportPreviewUi {
 
     /// The file is imported as a whole (no ticks, no import scheme).
     pub fn whole(&self) -> bool {
-        self.source.as_ref().is_some_and(|s| matches!(s.reader, Reader::AutomationMl))
+        self.source.as_ref().is_some_and(|s| !matches!(s.reader, Reader::Merger(_)))
     }
 
     /// Applies the ticked rows as one undo step named `import_into` (a file imported as a
-    /// whole: all of it as one step named after its import); gives the message.
-    pub fn apply(&mut self, session: &mut Session) -> Result<String, String> {
+    /// whole: all of it as one step named after its import). A drawing closes the preview: read
+    /// again it would add its page once more.
+    pub fn apply(&mut self, session: &mut Session) -> Result<Applied, String> {
         let (Some(src), Some(Ok(p))) = (&self.source, &self.proposal) else { return Err(tr("There is nothing to import").to_string()) };
         if self.dirty || self.texts != self.read_with || self.rev != session.history.rev {
             return Err(tr("The project changed meanwhile; check the preview again").to_string());
@@ -331,23 +416,58 @@ impl ImportPreviewUi {
             if !p.changes_anything() {
                 return Err(tr("The file changes nothing").to_string());
             }
+            if let Reader::Drawing { dwg, after } = src.reader {
+                let (text, opts) = (src.text(), drawing_options(&self.read_with)?);
+                let command = if dwg { "import_dwg" } else { "import_dxf" };
+                let r = edit_step(session, command, |prj| dxf_import::import_page(prj, &text, src.stem(), page_position(prj, after), opts))?;
+                let message = tr_fmt!("{} imported as page {}: {} symbols, {} drawing elements, {} texts", src.name, session.prj.pages[r.page].name, r.symbols, r.shapes, r.texts);
+                self.discard();
+                return Ok(Applied { message, page: Some(r.page) });
+            }
             let text = src.text();
             let name = src.name.clone();
             edit_copy(session, "import_automationml", |prj| openecraft_aml::aml::import(prj, &text).map(|_| ()))?;
             self.checked.clear();
-            return Ok(tr_fmt!("PLC hardware of {} imported", name));
+            return Ok(tr_fmt!("PLC hardware of {} imported", name).into());
         }
         let chosen = p.only(&self.checked);
         if !chosen.changes_anything() {
             return Err(tr("Tick the rows to import").to_string());
         }
-        edit_copy(session, "import_into", |prj| {
-            interchange::apply(prj, &chosen);
-            Ok(())
-        })?;
+        match &src.reader {
+            Reader::Merger(Merger { params, run: Merge::Own { apply, .. }, .. }) => {
+                if self.analysis != session.analysis.id || !session.analysis_current() {
+                    return Err(tr("The project changed meanwhile; check the preview again").to_string());
+                }
+                let args = super::plugins_ui::form_args(params, &self.read_with)?;
+                // Moved out of the session while the step runs.
+                let analysis = std::mem::take(&mut session.analysis);
+                let done = edit_copy(session, "import_into", |prj| apply(prj, &analysis, &chosen, &Args(&args)));
+                session.analysis = analysis;
+                done?;
+            }
+            _ => edit_copy(session, "import_into", |prj| {
+                interchange::apply(prj, &chosen);
+                Ok(())
+            })?,
+        }
         let msg = tr_fmt!("{} of {} records of {} imported", chosen.rows.len(), p.rows.len(), src.name);
         self.checked.clear();
-        Ok(msg)
+        Ok(msg.into())
+    }
+}
+
+/// What applying a preview did.
+#[derive(Debug, PartialEq)]
+pub struct Applied {
+    pub message: String,
+    /// The page the import added, to show it.
+    pub page: Option<usize>,
+}
+
+impl From<String> for Applied {
+    fn from(message: String) -> Applied {
+        Applied { message, page: None }
     }
 }
 
@@ -357,6 +477,8 @@ pub struct ImportPreviewOut {
     pub notice: Option<String>,
     /// Ask for a file to import.
     pub open_file: bool,
+    /// Show this page, which the import added.
+    pub page: Option<usize>,
     pub errors: Vec<String>,
 }
 
@@ -411,7 +533,11 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
         ui.add_space(4.0);
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                let n = st.checked.len();
+                // Rows of a file imported as a whole may share a key: a page and a symbol named alike.
+                let n = match &st.proposal {
+                    Some(Ok(p)) if whole => p.rows.iter().filter(|r| selectable(r)).count(),
+                    _ => st.checked.len(),
+                };
                 apply = if whole {
                     ui.add_enabled(n > 0, egui::Button::new(tr_fmt!("Import all ({})", n))).on_hover_text(tr("Imports the file into the open project as one step that can be undone")).clicked()
                 } else {
@@ -495,7 +621,7 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
                         }
                         ui.end_row();
                         for r in rows {
-                            let mut on = st.checked.contains(&r.key);
+                            let mut on = if p.whole { selectable(r) } else { st.checked.contains(&r.key) };
                             if ui.add_enabled(selectable(r) && !p.whole, egui::Checkbox::without_text(&mut on)).changed() {
                                 if on {
                                     st.checked.insert(r.key.clone());
@@ -504,12 +630,18 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
                                 }
                             }
                             ui.label(RichText::new(action_title(r.action)).color(action_color(r.action)));
-                            let key = if p.whole { format!("{} {}", kind_title(r.kind), r.key) } else { r.key.clone() };
+                            // The two ends of a wire are its key.
+                            let key = if r.kind == Kind::Wire { r.key.replace('|', " – ") } else { r.key.clone() };
+                            let key = if p.whole || r.kind != Kind::Device { format!("{} {}", kind_title(r.kind), key) } else { key };
                             ui.label(key).on_hover_text(if r.foreign.is_empty() { String::new() } else { tr_fmt!("ID {}", r.foreign) });
                             ui.vertical(|ui| {
                                 for c in &r.changes {
                                     let old = if c.old.is_empty() { "-" } else { c.old.as_str() };
-                                    ui.label(tr_fmt!("{}: {} becomes {}", field_title(&c.field), old, c.new));
+                                    if c.conflict {
+                                        ui.colored_label(crate::style::warning(), tr_fmt!("{}: {} stays, the file has {} (changed on both sides since the last export)", field_title(&c.field), old, c.new));
+                                    } else {
+                                        ui.label(tr_fmt!("{}: {} becomes {}", field_title(&c.field), old, c.new));
+                                    }
                                 }
                                 if !r.reason.is_empty() {
                                     ui.weak(&r.reason);
@@ -526,7 +658,10 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
     });
     if apply {
         match st.apply(session) {
-            Ok(msg) => out.notice = Some(msg),
+            Ok(done) => {
+                out.notice = Some(done.message);
+                out.page = done.page;
+            }
             Err(e) => out.errors.push(e),
         }
     }
@@ -654,10 +789,10 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut ImportScheme, columns: &[String], st
             ui.label(tr("System"));
             ui.add(egui::TextEdit::singleline(&mut s.system).hint_text(tr("e.g. erp; empty: as the import says")).desired_width(160.0));
             ui.end_row();
-            column_row(ui, "tag", field_title("tag"), &mut s.key, columns);
-            column_row(ui, "id", field_title("id"), &mut s.id, columns);
+            column_row(ui, "tag", &field_title("tag"), &mut s.key, columns);
+            column_row(ui, "id", &field_title("id"), &mut s.id, columns);
             for f in &mut s.fields {
-                let title = field_title(&f.field).to_string();
+                let title = field_title(&f.field);
                 column_row(ui, &f.field.clone(), &title, &mut f.from, columns);
             }
             ui.label(tr("Device of the system not in the file"));

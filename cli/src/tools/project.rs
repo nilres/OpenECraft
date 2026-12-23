@@ -9,7 +9,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 const DISCARD: Param = optional("discard", Kind::Bool, tr_const!("Discard unsaved changes of the open project"));
-pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak"));
+pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"));
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -71,10 +71,11 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Imports a file of another system into the open project, e.g. a device list: matches its records to the objects by their foreign key, else by device tag, and lists what would be added and changed; with dry_run false it makes the change as one undo step and records the foreign keys of the new devices"),
         params: &[
             param("path", Kind::Str, tr_const!("File of the other system, e.g. a device list (.csv)")),
-            optional("merger", Kind::Str, tr_const!("Name of the import (default: chosen by the extension)")),
+            optional("merger", Kind::Str, tr_const!("Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)")),
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
-            optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
+            optional("overwrite", Kind::Bool, tr_const!("Also take over values changed on both sides since the last export")),
+            optional("only", Kind::Str, tr_const!("Imports only the rows of these keys (device tags, part numbers, pages), separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
             optional("scheme", Kind::Str, tr_const!("Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
@@ -83,7 +84,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "save_project",
         help: tr_const!("Saves the project to its file or to a new path"),
-        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it"))],
+        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"))],
         needs_project: true,
         run: save_project,
     },
@@ -302,12 +303,21 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
+    use openecraft_api::Merge;
+    use openecraft_core::analysis::Analysis;
     use openecraft_core::interchange::{self, Action};
     let path = a.req("path");
     let known = || s.plugins.mergers().map(|m| format!("{} (.{})", m.name, m.extensions.join(", ."))).collect::<Vec<_>>().join("; ");
     let merger = match a.str("merger") {
         Some(name) => s.plugins.merger(name).ok_or_else(|| tr_fmt!("No import named {} (imports: {})", name, known()))?,
-        None => s.plugins.merger_for(path).ok_or_else(|| tr_fmt!("No import reads {} (imports: {})", path, known()))?,
+        None => s.plugins.merger_for(path).ok_or_else(|| {
+            let several: Vec<&str> = s.plugins.mergers_for(path).iter().map(|m| m.name.as_str()).collect();
+            if several.is_empty() {
+                tr_fmt!("No import reads {} (imports: {})", path, known())
+            } else {
+                tr_fmt!("Several imports read {}: name one as merger ({})", path, several.join(", "))
+            }
+        })?,
     }
     .clone();
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, e))?;
@@ -317,25 +327,44 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         let value = p.kind.parse(&v).ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", k))?;
         options.insert(k, value);
     }
-    let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
+    let options = openecraft_api::Args(&options);
+    let scheme = a.str("scheme").map(str::trim).filter(|n| !n.is_empty());
+    // Only a merger that compares the file itself reads the analysis.
+    let an = match merger.run {
+        Merge::Records(_) => Analysis::default(),
+        Merge::Own { .. } => s.analysis()?,
+    };
     let prj = s.project()?;
-    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n.trim())).transpose()?;
-    let mut proposal = interchange::propose_with(prj, &incoming, scheme.as_ref())?;
+    let mut proposal = match &merger.run {
+        Merge::Records(read) => {
+            let incoming = read(&bytes, &options)?;
+            let scheme = scheme.map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n)).transpose()?;
+            interchange::propose_with(prj, &incoming, scheme.as_ref())?
+        }
+        Merge::Own { .. } if scheme.is_some() => return Err(tr_fmt!("The import {} takes no import scheme", merger.name)),
+        Merge::Own { propose, .. } => propose(prj, &an, &bytes, &options)?,
+    };
     // A deletion only when its tag is named.
     let chosen = match a.str("only") {
         Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),
         None => proposal.rows.iter().filter(|r| r.action != Action::Delete).map(|r| r.key.clone()).collect(),
     };
-    let apply = proposal.only(&chosen);
+    let mut apply = proposal.only(&chosen);
     if a.str("only").is_some() {
         proposal = apply.clone();
+    }
+    if a.flag("overwrite") {
+        apply.overwrite_conflicts();
     }
     let dry_run = a.value("dry_run").and_then(Value::as_bool).unwrap_or(true);
     let applied = !dry_run && apply.changes_anything();
     if applied {
-        edit_copy(s, "import_into", |prj| {
-            interchange::apply(prj, &apply);
-            Ok(())
+        edit_copy(s, "import_into", |prj| match &merger.run {
+            Merge::Records(_) => {
+                interchange::apply(prj, &apply);
+                Ok(())
+            }
+            Merge::Own { apply: run, .. } => run(prj, &an, &apply, &options),
         })?;
     }
     Ok(json!({
@@ -346,6 +375,7 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         "changed": proposal.count(Action::Change),
         "unchanged": proposal.count(Action::Unchanged),
         "ambiguous": proposal.count(Action::Ambiguous),
+        "conflicts": proposal.conflicts(),
         "not_in_file": proposal.count(Action::Missing),
         "to_delete": proposal.count(Action::Delete),
         "deleted": if applied { apply.count(Action::Delete) } else { 0 },
@@ -354,6 +384,7 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         "rows": proposal.rows,
         "ignored_fields": proposal.ignored,
         "not_imported": proposal.left_out,
+        "notes": proposal.notes,
     }))
 }
 
@@ -422,8 +453,8 @@ fn take_replayed(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(json!({ "taken": picked.len(), "kept": all - picked.len() }))
 }
 
-fn undo(s: &mut Session, _: &Args) -> Result<Value, String> {
-    let done = s.undo()?;
+fn undo(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let done = if a.flag("rest") { s.undo_rest()? } else { s.undo()? };
     Ok(json!({ "undone": done, "can_undo": s.can_undo(), "can_redo": s.can_redo() }))
 }
 
@@ -433,7 +464,7 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
+    let batch = openecraft_api::output::batch_steps(&s.plugins, s.project().ok(), a.0)?;
     if a.flag("dry_run") {
         return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
     }

@@ -954,7 +954,6 @@ Each example builds on the one before and shows more of the features.	Her örnek
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
 Each request can still be taken back with one undo or Restore	Her istek yine de tek bir geri alma veya Geri yükle ile geri alınabilir
 Earlier in the order of the pages	Sayfa sırasında daha önce
-Earlier versions of OpenECraft cannot open the upgraded project.	OpenECraft'ın önceki sürümleri dönüştürülen projeyi açamaz.
 Earth electrodes	Topraklama elektrotları
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Bir binanın topraklama elektrotları (temel ve halka topraklama, vaziyet planına tıklanan kazıklar) ve çatılarına tıklanarak yerleştirilen paratoner çubuklarıyla yıldırımdan korunması
 Earth fault	Toprak arızası
@@ -1118,6 +1117,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length değeri olmayan parçalar için; daha uzun profillerin eklenmesi gerekir
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Sıcaklık verisi olmayan parçalar için (Max temperature, Operating temperature); 0: kontrol edilmez
 For the daylight at a moment; the daylight factor is calculated without them	Bir andaki gün ışığı için; gün ışığı faktörü onlarsız hesaplanır
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Otomatik yerleştirilen tanımlar için: yatay bir hatta Sol üstte, Sağ alttadır. Bir sayfanın özellikleri arasında kendi değerleri olabilir; elle yerleştirilen veya sembolünde kaydırılan bir tanım olduğu yerde kalır.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN parça yönetimine içe aktarma için (P_ARTICLE_* öznitelikleri, en_US metinler)
 For the pages of all sections: . gives C.1, nothing C1	Tüm bölümlerin sayfaları için: . C.1 verir, hiçbir şey C1 verir
 Form	Biçim
@@ -1236,7 +1236,6 @@ Heating elements, heating circuit manifolds and control boxes	Isıtıcı elemanl
 Height (mm)	Yükseklik (mm)
 Height above sea level	Deniz seviyesinden yükseklik
 Height above the floor	Zeminden yükseklik
-Height above the mounting plate	Montaj plakası üzerindeki yükseklik
 Height above the plate	Plaka üzerindeki yükseklik
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Alt kenarının tabandan yüksekliği: duvardaki bir raf, asılı bir dolap
 Height of the eyes	Göz yüksekliği
@@ -1979,7 +1978,6 @@ OpenECraft {} is up to date	OpenECraft {} güncel
 Opened {}	{} açıldı
 Opened {} from Vault (version {})	{} Vault'tan açıldı (sürüm {})
 Opened {} from the project server	{} proje sunucusundan açıldı
-Opening	Açıklık
 Opening angle of the door in the 3D view	3B görünümde kapının açılma açısı
 Opening in the mounting plate / door: click two corners (round: in the properties)	Montaj plakasında / kapıda açıklık: iki köşeye tıklayın (yuvarlak: özelliklerde)
 Opening {}…	{} açılıyor…
@@ -2077,6 +2075,7 @@ Pages, panel layout and plans	Sayfalar, pano yerleşimi ve planlar
 Pairs in schematic order (1-2, 3-4 …)	Şema sırasına göre çiftler (1-2, 3-4 …)
 Pan the 3D view	3B görünümü kaydır
 Pan the page, the panel layout and the plans	Sayfayı, pano yerleşimini ve planları kaydır
+Pane in new window	Yeni pencerede panel
 Pane menu	Panel menüsü
 Panel wiring report	Pano kablolama raporu
 Panes	Paneller
@@ -2500,7 +2499,6 @@ Routing around symbols	Sembollerin etrafından yönlendirme
 Routing path	Yönlendirme yolu
 Routing path {} mm – double-click or Enter to finish	Yönlendirme yolu {} mm – bitirmek için çift tıklayın veya Enter'a basın
 Routing paths	Yönlendirme yolları
-Routing rules	Yönlendirme kuralları
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
 Row distance	Sıra aralığı
@@ -2664,6 +2662,7 @@ Servers	Sunucular
 Service space in front	Öndeki servis alanı
 Set base point	Temel noktayı ayarla
 Set by hand	Elle ayarla
+Set length	Belirlenen uzunluk
 Set the cable lengths to the planned cut lengths	Kablo uzunluklarını planlanan kesim uzunluklarına ayarla
 Set value	Değer ayarla
 Sets the aspects of the pages and adds the template's identifiers	Sayfaların yönlerini ayarlar ve şablonun tanımlayıcılarını ekler
@@ -2746,6 +2745,7 @@ Shows the observer in the lighting view	Gözlemciyi aydınlatma görünümünde 
 Shows the page and the 3D view side by side in this workspace	Bu çalışma alanında sayfayı ve 3B görünümü yan yana gösterir
 Shows the page as a second page in a window of its own, to move to another monitor	Sayfayı başka bir monitöre taşınabilen ayrı bir pencerede ikinci sayfa olarak gösterir
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Sayfayı şeritle birlikte ayrı bir pencerede gösterir, başka bir monitöre taşınabilir; düzenlemeler ana pencereyle uyumlu kalır
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Son tıklanan paneli (özellikler, bir gezgin, bir araç, …) başka bir monitöre taşınabilen ayrı bir pencerede gösterir; sekmesini pencerenin dışına sürüklemek de aynısını yapar
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Proje sunucusunda kayıtlı özellikleri gösterir; yetkiniz varsa ve kimse proje verilerini kilitlememişse bunları burada değiştirirsiniz
 Shows the room in the lighting view	Odayı aydınlatma görünümünde gösterir
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Odaları arsanın anında gündüz gösterir, armatürler kapalı: güneşin o anda bulunduğu yerdeki ve o saatin gökyüzü altında çalışma düzlemlerindeki aydınlık şiddeti, tabanlardaki ve duvarlardaki güneş lekeleriyle

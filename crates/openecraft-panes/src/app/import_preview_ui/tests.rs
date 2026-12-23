@@ -5,6 +5,13 @@ fn device_list() -> Merger {
     openecraft_formats::importers::mergers().into_iter().find(|m| m.name == "device_list").unwrap()
 }
 
+fn read_list(bytes: &[u8], a: &Args) -> Result<Incoming, String> {
+    match device_list().run {
+        Merge::Records(read) => read(bytes, a),
+        Merge::Own { .. } => panic!("the device list reads records"),
+    }
+}
+
 fn preview(session: &Session, csv: &str) -> ImportPreviewUi {
     let mut st = ImportPreviewUi::default();
     st.set_file(device_list(), "devices.csv", csv.as_bytes().to_vec());
@@ -23,7 +30,7 @@ fn new_and_changed_rows_are_ticked_and_applied_as_one_step() {
     assert_eq!(st.checked, BTreeSet::from(["-F1".to_string(), "-K1".to_string()]));
     st.checked.remove("-F1");
     let rev = session.history.rev;
-    let msg = st.apply(&mut session).unwrap();
+    let msg = st.apply(&mut session).unwrap().message;
     assert!(msg.contains("1 of 2"), "{msg}");
     assert_eq!(session.history.rev, rev + 1, "one undo step");
     assert_eq!(session.history.log().entries().last().unwrap().txn.command, "import_into");
@@ -73,7 +80,7 @@ fn the_file_is_read_again_only_for_other_parameters() {
     let mut reg = openecraft_api::Registry::default();
     reg.merger("counted_list", "Counted list", &["csv"], device_list().params, move |bytes, a| {
         counted.fetch_add(1, Ordering::SeqCst);
-        (device_list().run)(bytes, a)
+        read_list(bytes, a)
     });
     let mut session = Session::new(Project::default(), None);
     let mut st = ImportPreviewUi::default();
@@ -111,7 +118,7 @@ fn another_import_of_the_extension_reads_the_file_again() {
         let text = String::from_utf8_lossy(bytes).replacen("tag;id", "id;tag", 1);
         let mut args = a.0.clone();
         args.insert("system".into(), "swapped".into());
-        (device_list().run)(text.as_bytes(), &Args(&args))
+        read_list(text.as_bytes(), &Args(&args))
     });
     let session = Session::new(Project::default(), None);
     let mut st = ImportPreviewUi::default();
@@ -217,4 +224,167 @@ fn an_automationml_file_is_shown_first_and_imported_as_one_step() {
     assert_eq!(session.prj.plc.stations.len(), 1);
     session.undo();
     assert!(session.prj.plc.stations.is_empty());
+}
+
+/// A drawing with a block whose references have the device tags -M1 and -M2; -M1 has a part.
+fn drawing() -> String {
+    let insert = |x: i32, tag: &str, more: &str| format!("0\nINSERT\n8\n0\n66\n1\n2\nMOTOR\n10\n{x}\n20\n50\n0\nATTRIB\n8\n0\n10\n60\n20\n50\n40\n2.5\n1\n{tag}\n2\nTAG\n{more}0\nSEQEND\n8\n0\n");
+    let part = "0\nATTRIB\n8\n0\n10\n60\n20\n55\n40\n2.5\n1\nABC-1\n2\nPART\n";
+    format!(
+        "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n8\n0\n2\nMOTOR\n10\n0\n20\n0\n0\nCIRCLE\n8\n0\n10\n0\n20\n0\n40\n5\n0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n{}{}0\nENDSEC\n0\nEOF\n",
+        insert(50, "-M1", part),
+        insert(900, "-M2", "")
+    )
+}
+
+fn actions(st: &ImportPreviewUi) -> Vec<(Kind, String, Action)> {
+    st.proposal.as_ref().unwrap().as_ref().unwrap().rows.iter().map(|r| (r.kind, r.key.clone(), r.action)).collect()
+}
+
+#[test]
+fn a_drawing_is_shown_first_and_imported_as_one_step() {
+    let demo = openecraft_core::sample::demo_project();
+    for (dwg, command) in [(false, "import_dxf"), (true, "import_dwg")] {
+        let mut session = Session::new(demo.clone(), None);
+        let before = session.prj.clone();
+        let after = before.pages[1].id;
+        let mut st = ImportPreviewUi::default();
+        st.set_drawing("old drawing.dxf", drawing(), dwg, after);
+        st.refresh(&session);
+        assert!(st.whole() && st.merger_name().is_none());
+        let name = |key: &str| key.to_string();
+        let page = actions(&st)[0].1.clone();
+        assert_eq!(actions(&st)[1..], [(Kind::Symbol, name("MOTOR"), Action::Add), (Kind::Device, name("-M1"), Action::Change), (Kind::Device, name("-M2"), Action::Add)]);
+        assert!(session.prj == before, "shown, not imported");
+
+        // The project of an import at once, made the same way.
+        let mut other = Session::new(demo.clone(), None);
+        let opts = DxfOptions { fit: true, symbols: Some(AttMap::default()) };
+        edit_copy(&mut other, command, |prj| openecraft_dwg::dwg::import_drawing(prj, drawing().as_bytes(), "old drawing", 1, opts).map(|_| ())).unwrap();
+
+        let rev = session.history.rev;
+        let done = st.apply(&mut session).unwrap();
+        // The new symbol gets a new random ID in every import.
+        let mut same = Project::clone(&other.prj);
+        same.library_ids.clone_from(&session.prj.library_ids);
+        assert!(same == *session.prj, "the import as today");
+        assert_eq!(session.history.rev, rev + 1, "one undo step");
+        assert_eq!(session.history.log().entries().last().unwrap().txn.command, command);
+        assert_eq!(done.page, Some(2));
+        assert_eq!(openecraft_core::structure::page_full_name(&session.prj.pages[2]), page, "the page as proposed");
+        assert!(done.message.contains("old drawing.dxf") && done.message.contains("2 symbols"), "{}", done.message);
+        assert!(!st.open && st.source.is_none(), "applied once: the preview is closed");
+        assert!(st.apply(&mut session).is_err());
+
+        // Again: the devices are found, nothing is proposed twice but the page.
+        st.set_drawing("old drawing.dxf", drawing(), dwg, after);
+        st.refresh(&session);
+        assert_eq!(actions(&st)[1..], [(Kind::Symbol, name("MOTOR"), Action::Unchanged), (Kind::Device, name("-M1"), Action::Unchanged), (Kind::Device, name("-M2"), Action::Unchanged)]);
+        assert!(st.show_unchanged, "the devices found are shown");
+        session.undo();
+        assert!(session.prj == before, "undone in one step");
+    }
+}
+
+#[test]
+fn the_page_of_a_drawing_follows_the_page_it_was_opened_on() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let after = session.prj.pages[1].id;
+    let mut st = ImportPreviewUi::default();
+    st.set_drawing("a.dxf", drawing(), false, after);
+    st.refresh(&session);
+    // A page put before it meanwhile, and another page shown.
+    edit_copy(&mut session, "add_page", |prj| {
+        openecraft_core::ops::add_page(prj, openecraft_core::model::PageKind::Schematic, 0);
+        Ok(())
+    })
+    .unwrap();
+    session.page = 0;
+    st.refresh(&session);
+    assert_eq!(st.apply(&mut session).unwrap().page, Some(3));
+    assert_eq!(session.prj.pages[2].id, after);
+    // The page was deleted meanwhile: at the end.
+    let last = session.prj.pages.len();
+    st.set_drawing("a.dxf", drawing(), false, u64::MAX);
+    st.refresh(&session);
+    assert_eq!(st.apply(&mut session).unwrap().page, Some(last));
+}
+
+#[test]
+fn the_parameters_of_a_drawing_change_what_is_proposed() {
+    let session = Session::new(openecraft_core::model::Project::default(), None);
+    let mut st = ImportPreviewUi::default();
+    st.set_drawing("a.dxf", drawing(), false, 0);
+    st.refresh(&session);
+    assert_eq!(actions(&st).len(), 4);
+    let mut read_with = |texts: [&str; 3]| {
+        st.texts = texts.map(String::from).to_vec();
+        st.dirty = true;
+        st.refresh(&session);
+        st.proposal.clone().unwrap()
+    };
+    // Another mapping: the tag is read from another attribute, -M2 has none.
+    let p = read_with(["true", "true", "PART=tag"]).unwrap();
+    assert_eq!(p.rows.iter().filter(|r| r.kind == Kind::Device).map(|r| r.key.as_str()).collect::<Vec<_>>(), ["ABC-1"]);
+    let e = read_with(["true", "true", "PART=nothing"]).unwrap_err();
+    assert!(e.contains("nothing"), "{e}");
+    // Without symbols a page of graphics, whatever the mapping says.
+    let p = read_with(["false", "true", "PART=tag"]).unwrap();
+    assert_eq!(p.rows.iter().map(|r| r.kind).collect::<Vec<_>>(), [Kind::Document]);
+}
+
+/// The frames of the window until the analysis is that of the project.
+fn analysed(session: &mut Session, plugins: &openecraft_api::Plugins) {
+    let start = std::time::Instant::now();
+    while !session.analysis_current() {
+        assert!(start.elapsed().as_secs() < 120, "no analysis");
+        session.refresh(plugins, false);
+        std::thread::yield_now();
+    }
+}
+
+#[test]
+fn a_file_of_an_erp_system_is_shown_and_applied_as_one_step_without_its_conflicts() {
+    use openecraft_integration::integration;
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    integration::export(&mut prj, &an, integration::connector("erp").unwrap(), "");
+    let mut parts = integration::bom(&prj, &an).into_iter().map(|l| l.part).filter(|n| prj.parts.iter().any(|p| p.number == *n));
+    let (a, b) = (parts.next().unwrap(), parts.next().unwrap());
+    // The price of both changed here since the export.
+    prj.parts.iter_mut().filter(|p| p.number == a || p.number == b).for_each(|p| p.price = 77.0);
+    let mut session = Session::new(prj, None);
+    let file = format!("part_number;erp_number;price\n{a};100;88\n{b};;99\nNOT-HERE;1;1\n");
+
+    let mergers: Vec<Merger> = plugins.mergers_for("items.csv").into_iter().cloned().collect();
+    let mut st = ImportPreviewUi::default();
+    st.set_file_of(mergers, "items.csv", file.into_bytes());
+    assert_eq!(st.merger_name(), Some("device_list"), "a list of devices first, as before");
+    st.choose_merger("erp");
+    assert_eq!(st.texts, [String::new(), openecraft_ui::io::today()], "no profile, today in the log");
+    st.refresh(&session);
+    assert!(st.proposal.is_none(), "it waits for the analysis of the project");
+    analysed(&mut session, &plugins);
+    st.refresh(&session);
+    let p = st.proposal.as_ref().unwrap().as_ref().unwrap();
+    assert_eq!(p.rows.iter().map(|r| (r.kind, r.action, r.changes.len())).collect::<Vec<_>>(), [(Kind::Part, Action::Change, 2), (Kind::Part, Action::Change, 1), (Kind::Part, Action::Ambiguous, 0)]);
+    assert_eq!(st.checked, BTreeSet::from([a.clone()]), "a row with nothing but a conflict cannot be ticked");
+
+    let before = session.prj.clone();
+    let rev = session.history.rev;
+    st.apply(&mut session).unwrap();
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(session.history.log().entries().last().unwrap().txn.command, "import_into");
+    assert_eq!(session.prj.integration.items[&a].erp_number, "100");
+    assert!(session.prj.parts.iter().filter(|p| p.number == a || p.number == b).all(|p| p.price == 77.0), "conflicts are left out");
+    assert_eq!(session.prj.integration.log.last().unwrap().date, openecraft_ui::io::today());
+    session.undo();
+    assert!(session.prj == before);
+
+    // An import scheme reads records of devices.
+    st.choose_scheme("ERP");
+    analysed(&mut session, &plugins);
+    st.refresh(&session);
+    assert!(matches!(&st.proposal, Some(Err(e)) if e.contains("no import scheme")));
 }

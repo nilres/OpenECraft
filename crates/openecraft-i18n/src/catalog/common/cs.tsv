@@ -110,6 +110,7 @@ Clearance top	Odstup nahoře
 Clearances	Odstupy
 Client	Objednatel
 Close	Zavřít
+Closed: nothing is routed along it	Uzavřena: nic se po ní nevede
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
 Coding: {}	Kódování: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelové svazky
 Heating	Topení
 Height	Výška
 Height above floor	Výška nad podlahou
+Height above the mounting plate	Výška nad montážní deskou
 Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
@@ -357,6 +359,7 @@ Legal and privacy	Právní informace a ochrana osobních údajů
 Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Délka v mm počítaná pro vodiče a hadice mezi kabelovými kanály (0: jak je nakresleno)
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
@@ -484,6 +487,7 @@ No report block {}	Žádný blok výkazů {}
 No revision {}	Žádná revize {}
 No room named {}	Žádná místnost s názvem {}
 No routed wire {} – {}	Žádný vedený vodič {} – {}
+No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No rule {}	Žádné pravidlo {}
 No scenario named {}	Žádný scénář s názvem {}
 No segment {}	Žádný segment {}
@@ -530,12 +534,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Vypnuto
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
+Opening	Otvor
 Operating pressure	Provozní tlak
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
@@ -733,6 +739,7 @@ Rotation	Otočení
 Round	Kruhový
 Route	Vést
 Routing	Vedení
+Routing rules	Pravidla vedení
 Rows of modules (east-west: rows of pairs)	Řady modulů (východ-západ: řady dvojic)
 Rule	Pravidlo
 Rule set	Sada pravidel
@@ -806,6 +813,7 @@ State	Stav
 Status	Stav
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} dávky ({}) selhal, dávka byla vrácena zpět: {}
 Stop	Stop
+Stored scripts	Uložené skripty
 String	String
 Strip	Svorkovnice
 Structure	Struktura
@@ -907,6 +915,7 @@ Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
 Unknown macro box	Neznámý rámeček makra
+Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown node: {}	Neznámý uzel: {}
 Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}

@@ -11,6 +11,7 @@ use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
 use crate::model::{Page, Project, SymbolInst};
 use crate::model::options::Item;
+use crate::model::page_types::DeviceScope;
 use crate::model::panel::{ItemKind, PanelItem};
 use crate::representation;
 use crate::symbols::{Category, Func, SymbolDef};
@@ -25,20 +26,6 @@ impl SymbolInst {
     /// Whether the symbol is a further placement of a function drawn elsewhere.
     pub fn is_placement(&self) -> bool {
         self.function != 0
-    }
-
-    /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
-    /// wrongly: a further placement, an auxiliary function, or a terminal or plug pin with a key of
-    /// its place (roadmap 2.21, which those builds would sort by designation), or a function that
-    /// keeps its function template (roadmap 2.22).
-    pub fn newest_format(&self) -> bool {
-        self.is_placement() || self.auxiliary || !self.sort_key.is_empty() || self.block != 0 || self.template != 0
-    }
-
-    /// Whether it is placed with values of its symbol's inputs (`key?input=value`): 0.1.7 knows
-    /// no such key.
-    pub fn has_input_values(&self) -> bool {
-        self.sym.contains('?') && self.library_key() != self.sym
     }
 
     /// What the symbol is in the evaluation: the function of its definition, an overview
@@ -270,9 +257,10 @@ pub fn draws_main(prj: &Project, s: &SymbolInst) -> bool {
 
 /// The functions of the device `tag` that carry or could carry its main role, in page order: the symbols of
 /// a main function on analysed pages, without one the auxiliary ones among them, then the functions drawn in
-/// single-line and the like.
+/// single-line and the like, those also on a page that is not analysed ([`Project::device_scope`]).
 pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
-    let mine = || prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let on = |counts: fn(&Project, &Page) -> bool| prj.pages.iter().enumerate().filter(move |(_, p)| counts(prj, p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let mine = || on(|prj, p| prj.analysed(p));
     let func = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| s.func(&d));
     let mains: Vec<u64> = mine().filter(|(_, s)| matches!(func(s), Some(Func::Main { .. }))).map(|(_, s)| s.id).collect();
     if !mains.is_empty() {
@@ -282,7 +270,7 @@ pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
     if !auxiliary.is_empty() {
         return auxiliary;
     }
-    mine().filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
+    on(|prj, p| prj.device_scope(p) != DeviceScope::Nothing).filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
 }
 
 /// The function a panel item shows: an item of a whole device is the panel placement of its main function. None for a

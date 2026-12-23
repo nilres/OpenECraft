@@ -92,6 +92,7 @@ pub static TOOLS: &[Tool] = &[
             optional("comment", Kind::Str, tr_const!("Comment stored in the archive")),
             optional("pdf", Kind::Bool, tr_const!("Add a PDF of all pages")),
             optional("compact", Kind::Bool, tr_const!("Leave out checkpoints, release projects and wiring marks")),
+            optional("no_history", Kind::Bool, tr_const!("Leave out the history of the project folder (who changed what and when)")),
         ],
         needs_project: true,
         run: archive_project,
@@ -105,7 +106,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "convert_project",
-        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive"),
+        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"),
         params: &[
             param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")),
             optional("output", Kind::Str, tr_const!("Project file to write (default: the file itself; archives: next to it as .oec)")),
@@ -291,7 +292,11 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
                 // A file of an older format is not rewritten: say how to upgrade it here.
                 let entry = Entry::load(&name, None);
                 if entry.error.is_empty() && entry.format < openecraft_core::model::FORMAT {
-                    item["upgrade"] = json!(if entry.archive { tr("Convert the archive with convert_project first") } else { tr("Open it with upgrade and save it, or convert it with convert_project") });
+                    item["upgrade"] = if entry.archive {
+                        json!(tr("Convert the archive with convert_project first"))
+                    } else {
+                        json!(format!("{}. {}", tr("Open it with upgrade and save it, or convert it with convert_project"), crate::session::older_versions()))
+                    };
                 }
                 out.push(item);
             }
@@ -336,8 +341,17 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         if name == "save_project" && a.flag("dry_run") {
             return Err(tr_fmt!("Step {}: a dry run writes no project, not with save_project either", i));
         }
-        let entry = super::lookup(s, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)))?;
+        let entry = super::lookup(s, name);
+        // A stored script is one of the project the step runs on, which is not open yet: looked up and checked there.
+        let stored = name.starts_with(openecraft_core::model::scripts::COMMAND_PREFIX) && (entry.is_none() || super::is_script(s, name));
+        if entry.is_none() && !stored {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)));
+        }
         crate::mcp::check_step(s, name, &args).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
+        let Some(entry) = entry.filter(|_| !stored) else {
+            out.push((name.to_string(), args));
+            continue;
+        };
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         // The steps name their files as they would alone; the scheme of `check` when the project it may name is open.
         if let Some(root) = s.mcp_root.as_ref().filter(|_| name != "check") {
@@ -444,15 +458,15 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
         }
         for (i, (name, step_args)) in steps.iter().enumerate() {
             step = json!(i);
-            let entry = super::lookup(run, name).ok_or_else(|| tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name))?;
+            let entry = super::lookup(run, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name)))?;
             let mut args: Map<String, Value> = step_args.iter().map(|(k, v)| (k.clone(), with_project(v, &project))).collect();
             // A file name of dots would lead out of the folder a path names.
             if &args != step_args && (project.contains(['/', '\\']) || project.chars().all(|c| c == '.')) {
                 return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("The file name {} cannot name the files of the steps", project)));
             }
-            // The files named after the project stay in the folder of the MCP server too.
+            // The files named after the project and those of the steps of a batch stay in the folder of the MCP server too.
             if let Some(root) = run.mcp_root.clone() {
-                crate::mcp::confine_call(&root, run.project().ok(), name, &mut args)?;
+                crate::mcp::confine_files(run, &root, name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);
             log.push(format!("{name}: ok"));
@@ -546,7 +560,7 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact") };
+    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history") };
     let prj = s.project()?;
     let reports = s.plugins.reports_of(prj);
     // A project folder is archived as the files of the folder.
@@ -555,6 +569,7 @@ fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => archive::archive_with(prj, &opts, reports)?,
     };
     let path = Path::new(a.req("path"));
+    s.may_replace(path)?;
     write(path, &bytes)?;
     let m = archive::manifest(&bytes)?;
     Ok(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }))
@@ -935,6 +950,7 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut edited = prj.clone();
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
+    s.may_replace(path)?;
     let json = sub.checked_json()?;
     // The step first: a refused one (a protected page) writes no file. A file that cannot be written fails the tool,
     // which takes the step back (`tools::call`).

@@ -52,11 +52,19 @@ fn app(token: Option<&str>) -> Router {
 }
 
 fn app_with(token: Option<&str>, web: bool) -> Router {
-    router(state(token, web))
+    app_of(Store::in_memory(), token, web)
+}
+
+fn app_of(store: Store, token: Option<&str>, web: bool) -> Router {
+    router(state_of(store, token, web))
 }
 
 fn state(token: Option<&str>, web: bool) -> AppState {
-    let server = Server { store: Store::in_memory(), sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
+    state_of(Store::in_memory(), token, web)
+}
+
+fn state_of(store: Store, token: Option<&str>, web: bool) -> AppState {
+    let server = Server { store, sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
     AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()), cloudflare: None, trusted_proxies: Default::default() }
 }
 
@@ -1368,26 +1376,106 @@ async fn a_save_is_refused_before_its_body_is_sent() {
 
 #[tokio::test]
 async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open() {
-    let app = app(None);
-    let anna = create(&app, "anna").await;
+    use openecraft_core::model::{FileFormat, ProjectInfo, FORMAT};
+    // The files on disk are of the format before the ID form, read as they are.
+    let older = FileFormat::dated(2026, 12, 21);
+    let mut store = Store::in_memory();
+    store.create("Plant 1", two_pages(), "admin", 1, None).unwrap();
+    store.projects.get_mut("Plant 1").unwrap().format = older;
+    let app = app_of(store, None, false);
+    let anna = open(&app, "anna").await;
     let ben = open(&app, "ben").await;
     let path = "/api/v1/projects/Plant%201";
+    // Not by the properties of the project either.
+    let loaded = properties(&app, "Plant%201").await;
+    let update = PropertiesUpdate { user: "carl".into(), revision: loaded.revision, info: ProjectInfo { description: "Raised".into(), ..loaded.info.clone() } };
+    let (code, msg) = error(&app, "PUT", &format!("{path}/properties"), &update).await;
+    assert_eq!(code, StatusCode::CONFLICT);
+    assert!(msg.contains("2 other open sessions"), "{msg}");
     let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: anna.session.clone(), targets: vec![Target::Project] }).await;
     let mut a = anna.snapshot.project.clone();
-    a.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
-    a.standards.order = vec!["iec".into()];
+    a.info.description = "Raised".into();
     let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
     let (code, msg) = error(&app, "PUT", path, &req).await;
     assert_eq!(code, StatusCode::CONFLICT);
     assert!(msg.contains("file format") && msg.contains("1 other open sessions"), "{msg}");
     let snap: Snapshot = ok(&app, "GET", path, &()).await;
-    assert!(snap.project.standards.libraries.is_empty() && snap.project.format == openecraft_core::model::FORMAT);
-    // Ben closes: the save goes through in the newer format.
+    assert!(snap.project.info.description.is_empty());
+    // Ben closes: the save goes through and writes the newer format.
     let (code, _) = call(&app, "POST", &format!("{path}/close"), None, serde_json::to_string(&ben.session).unwrap()).await;
     assert!(code.is_success());
     let saved: Snapshot = ok(&app, "PUT", path, &req).await;
-    assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
-    assert!(!saved.project.standards.libraries.is_empty());
+    assert_eq!((saved.project.info.description.as_str(), saved.project.format), ("Raised", FORMAT));
+    // Written in it, the project is saved while others have it open again.
+    let ben = open(&app, "ben").await;
+    let mut a = saved.project.clone();
+    a.info.description = "Again".into();
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: saved.revision, ..Default::default() };
+    let again: Snapshot = ok(&app, "PUT", path, &req).await;
+    assert_eq!(again.project.info.description, "Again");
+    drop(ben);
+}
+
+/// Every request that can write a project in a newer format: without a copy of it as it was
+/// the project is not written, and the copy is no project for anyone.
+#[tokio::test]
+async fn every_save_that_raises_the_file_format_keeps_a_copy_first() {
+    let path = "/api/v1/projects/Demo";
+    for way in ["save", "properties", "inspection"] {
+        let dir = std::env::temp_dir().join(format!("openecraft-project-server-raise-{way}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut store = Store::open(&dir).unwrap();
+        store.create("Demo", openecraft_core::sample::demo_project(), "admin", 1, None).unwrap();
+        let index = dir.join("Demo").join("Demo.oecp");
+        // The index names the format before.
+        let (format, older) = [openecraft_core::model::FORMAT, openecraft_core::model::FileFormat::dated(2026, 12, 21)].map(|f| format!("\"format\": {}", f.number())).into();
+        let text = std::fs::read_to_string(&index).unwrap();
+        assert!(text.contains(&format));
+        std::fs::write(&index, text.replacen(&format, &older, 1)).unwrap();
+        let app = app_of(Store::open(&dir).unwrap(), None, true);
+        let before = std::fs::read(&index).unwrap();
+        let (uri, body) = match way {
+            "save" => {
+                let opened: Opened = ok(&app, "POST", &format!("{path}/open"), &OpenRequest { user: "anna".into() }).await;
+                let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: opened.session.clone(), targets: vec![Target::Project] }).await;
+                let mut project = opened.snapshot.project.clone();
+                project.info.description = "Raised".into();
+                (path.to_string(), serde_json::to_string(&SaveRequest { session: opened.session.clone(), project, base_revision: opened.snapshot.revision, ..Default::default() }).unwrap())
+            }
+            "properties" => {
+                let loaded = properties(&app, "Demo").await;
+                let info = openecraft_core::model::ProjectInfo { description: "Raised".into(), ..loaded.info.clone() };
+                (format!("{path}/properties"), serde_json::to_string(&PropertiesUpdate { user: "anna".into(), revision: loaded.revision, info }).unwrap())
+            }
+            _ => {
+                let values = [("function".to_string(), "ok".to_string())].into_iter().collect();
+                (format!("{path}/inspection"), serde_json::to_string(&InspectionUpdate { user: "anna".into(), circuit: "-F1".into(), values, ..Default::default() }).unwrap())
+            }
+        };
+        let backups = dir.join(crate::backup::DIR);
+        assert!(!backups.exists(), "{way}: nothing was written yet");
+        std::fs::write(&backups, "").unwrap();
+        let (code, text) = call(&app, "PUT", &uri, None, body.clone()).await;
+        assert_eq!(code, StatusCode::INTERNAL_SERVER_ERROR, "{way}: {text}");
+        assert!(text.contains("could not keep a copy"), "{way}: {text}");
+        assert_eq!(std::fs::read(&index).unwrap(), before, "{way}");
+        std::fs::remove_file(&backups).unwrap();
+        let (code, text) = call(&app, "PUT", &uri, None, body).await;
+        assert!(code.is_success(), "{way}: {code} {text}");
+        assert_ne!(std::fs::read(&index).unwrap(), before, "{way}");
+        let kept: Vec<_> = std::fs::read_dir(backups.join("Demo")).unwrap().map(|e| e.unwrap().path()).collect();
+        assert_eq!(kept.len(), 1, "{way}: {kept:?}");
+        assert_eq!(std::fs::read(kept[0].join("Demo").join("Demo.oecp")).unwrap(), before, "{way}");
+        // Also after a start: neither listed nor opened.
+        for app in [app, app_of(Store::open(&dir).unwrap(), None, true)] {
+            let list: Vec<ProjectSummary> = ok(&app, "GET", "/api/v1/projects", &()).await;
+            assert_eq!(list.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Demo"], "{way}");
+            for name in [".backups", ".backups%2FDemo", "..%2F.backups"] {
+                assert_eq!(call(&app, "GET", &format!("/api/v1/projects/{name}"), None, String::new()).await.0, StatusCode::NOT_FOUND, "{way}: {name}");
+            }
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
 
 #[tokio::test]

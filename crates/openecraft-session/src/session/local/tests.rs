@@ -75,6 +75,21 @@ fn a_transaction_of_another_program_is_a_step_and_a_line_of_the_hosts_journal() 
     assert_eq!(s.prj.pages[0].name, name);
 }
 
+/// The program that made it has the plugins too, and answers it.
+#[test]
+fn a_transaction_of_another_program_is_not_for_the_handlers_of_the_host_to_answer() {
+    let (_dir, manifest) = project_folder("told-only");
+    let mut s = open_folder(&manifest);
+    let cause = openecraft_core::engine::Cause { plugin: "describer".into(), seq: 1, depth: 1 };
+    let txn = Txn { cause: Some(cause.clone()), ..rename_page(&s.prj, &s.prj.pages[0].name, "From the command line") };
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    let last = &s.history.log().entries().last().unwrap().txn;
+    assert_eq!((last.told_only, last.cause.as_ref()), (true, Some(&cause)));
+    s.edit(Origin::Editor, "rename", |p| p.info.name = "Here".into());
+    let last = &s.history.log().entries().last().unwrap().txn;
+    assert_eq!((last.told_only, last.cause.as_ref()), (false, None));
+}
+
 /// Lines of the host and of a run share the journal and the client number: an undo of the run
 /// takes back the run's step after a reopen too, not the last one of the host.
 #[test]
@@ -704,34 +719,6 @@ fn named_page(id: u64, name: &str) -> openecraft_core::model::Page {
     page
 }
 
-/// A project folder of the file format 8 whose open project came to need the newest one: its
-/// fold waits for the user's answer, after Cancel in the question.
-fn held_folder(tag: &str) -> (PathBuf, Session) {
-    use openecraft_core::model::SymbolInst;
-    let dir = std::env::temp_dir().join(format!("openecraft-session-local-{tag}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    ProjectFolder::create(&dir.join("plant"), &Project::default()).unwrap();
-    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
-    let mut s = open_folder(&manifest);
-    s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
-    s.commit(true);
-    s.fold_committed();
-    assert!(s.take_raise() && s.raise.held && s.is_host());
-    (manifest, s)
-}
-
-#[test]
-fn a_fold_that_waits_for_the_answer_about_the_format_is_refused_to_another_program_and_asks_nothing() {
-    let (_manifest, mut s) = held_folder("held");
-    let Answer::Refused(_) = ask(&mut s, Request::Fold) else { panic!("the files lack the edit") };
-    assert!(!s.take_raise(), "asked once, not by the request of another program");
-    s.window_focused(true);
-    s.window_focused(false);
-    assert!(!s.take_raise() && s.raise.held, "nor when the window loses the focus");
-    s.fold_now();
-    assert!(s.take_raise(), "Save asks again");
-}
-
 /// The folder read beside the window for File > Open of the open project, while a step of
 /// another program came and was folded.
 #[test]
@@ -751,13 +738,18 @@ fn the_same_folder_opened_again_has_the_steps_folded_while_it_was_read() {
 
 #[test]
 fn discarded_changes_go_but_the_steps_of_other_programs_stay() {
-    let (manifest, mut s) = held_folder("discard");
+    use openecraft_core::model::SymbolInst;
+    let dir = std::env::temp_dir().join(format!("openecraft-session-local-discard-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &Project::default()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = open_folder(&manifest);
+    s.prj.test_edit().pages[0].symbols.push(SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    s.commit(true);
     let name = s.prj.pages[0].name.clone();
     let txn = rename_page(&s.prj, &name, "From the command line");
     let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
     s.edit(Origin::Editor, "rename", |p| p.info.name = "Discarded".into());
-    s.fold_committed();
-    assert!(s.raise.held);
     s.discard_unfolded();
     let Answer::Refused(_) = ask(&mut s, Request::Fold) else { panic!("the files lack the changes") };
     drop(s);

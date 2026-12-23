@@ -1,6 +1,7 @@
 //! Editing in tables: devices, connections, terminals, cables, plug pins, PLC points,
 //! pages, the project parts and the results of the inspection as rows with editable columns, for changing many at once (filter, fill, find and replace) and for the
-//! round trip through a spreadsheet (CSV with the row key in the first column).
+//! round trip through a spreadsheet (CSV or an Excel workbook with the row key in the first
+//! column).
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::index::Index;
@@ -8,6 +9,8 @@ use crate::model::*;
 use crate::netlist::{pin_designation, Connection, Net, Netlist};
 use crate::parts::PartRef;
 use crate::symbols::Func;
+use crate::xlsx::{self, Cell};
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum TableKind {
@@ -836,28 +839,61 @@ pub fn set_cell(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, c
     set(prj, open, kind, key, column, value)
 }
 
-/// The table as CSV: `Key` and the English column names, `;` separated; a property
-/// column is headed by its key (names are free and may repeat).
+/// A cell as a file has it: a line break as `\n`, without the characters a workbook cannot hold.
+fn exported(cell: &str) -> String {
+    cell.chars().filter(|c| matches!(c, '\n' | '\t') || *c >= ' ').collect::<String>().replace('\n', "\\n")
+}
+
+/// The table as a file has it: `Key` and the English column names, then the rows; a
+/// property column is headed by its key (names are free and may repeat).
+fn exported_rows(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<Vec<String>> {
+    let columns = kind.columns().iter().map(|c| c.name.to_string());
+    let header = std::iter::once("Key".to_string()).chain(columns).chain(property_columns(prj, kind, &ViewUnits::new()).into_iter().map(|c| c.key)).collect();
+    std::iter::once(header).chain(rows.iter().map(|r| std::iter::once(&r.key).chain(&r.cells).map(|c| exported(c)).collect())).collect()
+}
+
+/// The table as CSV, `;` separated.
 pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
-    let mut out = String::from("Key");
-    for c in kind.columns() {
-        out.push(';');
-        out.push_str(&crate::parts::csv_escape(c.name));
+    let line = |r: &Vec<String>| r.iter().map(|c| crate::parts::csv_escape(c)).collect::<Vec<_>>().join(";") + "\n";
+    exported_rows(prj, kind, rows).iter().map(line).collect()
+}
+
+/// The table as an Excel workbook of one sheet.
+pub fn to_xlsx(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<u8> {
+    xlsx::write_exact(&[(kind.title().to_string(), exported_rows(prj, kind, rows))])
+}
+
+/// Applies a file written by [`to_csv`] or [`to_xlsx`] (and changed in a spreadsheet), told
+/// apart by its content, as [`apply_csv`] does.
+pub fn apply_file(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, bytes: &[u8]) -> Result<(usize, Vec<String>), String> {
+    if bytes.starts_with(b"PK") {
+        let rows = table_sheet(prj, kind, xlsx::read_cells(bytes)?)?;
+        return apply_rows(prj, nl, open, kind, &rows, true);
     }
-    for c in property_columns(prj, kind, &ViewUnits::new()) {
-        out.push(';');
-        out.push_str(&crate::parts::csv_escape(&c.key));
+    let text = std::str::from_utf8(bytes).map_err(|_| tr("Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8").to_string())?;
+    apply_csv(prj, nl, open, kind, text)
+}
+
+fn is_key(cell: Option<&Cell>) -> bool {
+    matches!(cell, Some(Cell::Text(h)) if h.trim().eq_ignore_ascii_case("Key"))
+}
+
+/// The rows of the sheet that holds the table `kind`, whichever place it has in the workbook:
+/// it starts with the key column and has the most columns of the table.
+fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -> Result<Vec<Vec<Cell>>, String> {
+    if sheets.is_empty() {
+        return Err(tr("The workbook has no sheet").to_string());
     }
-    out.push('\n');
-    for r in rows {
-        out.push_str(&r.key);
-        for cell in &r.cells {
-            out.push(';');
-            out.push_str(&crate::parts::csv_escape(&cell.replace('\n', "\\n")));
+    let mut best: Option<(usize, Vec<Vec<Cell>>)> = None;
+    for (_, mut rows) in sheets {
+        rows.retain(|r| r.iter().any(|c| *c != Cell::Text(String::new())));
+        let Some(header) = rows.first().filter(|h| is_key(h.first())) else { continue };
+        let known = header.iter().filter(|c| matches!(c, Cell::Text(h) if column_index(prj, kind, h).is_some())).count();
+        if best.as_ref().is_none_or(|(most, _)| known > *most) {
+            best = Some((known, rows));
         }
-        out.push('\n');
     }
-    out
+    best.map(|(_, rows)| rows).ok_or_else(|| tr("The first column must be Key").to_string())
 }
 
 /// Applies a CSV written by [`to_csv`] (and changed in a spreadsheet): every editable
@@ -865,30 +901,51 @@ pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
 /// changed cells and the problems of single rows.
 pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, text: &str) -> Result<(usize, Vec<String>), String> {
     let records = crate::parts::parse_csv(text.trim_start_matches('\u{feff}'));
+    let records: Vec<Vec<Cell>> = records.into_iter().map(|r| r.into_iter().map(Cell::Text).collect()).collect();
+    apply_rows(prj, nl, open, kind, &records, false)
+}
+
+/// `cleared`: the cells a row ends before are empty (a workbook leaves them out), not missing.
+fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, records: &[Vec<Cell>], cleared: bool) -> Result<(usize, Vec<String>), String> {
     let Some((header, data)) = records.split_first() else { return Err(tr("The file is empty").to_string()) };
-    if !header.first().is_some_and(|h| h.trim().eq_ignore_ascii_case("Key")) {
+    if !is_key(header.first()) {
         return Err(tr("The first column must be Key").to_string());
     }
-    let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| column_index(prj, kind, h)).collect();
+    let shown = |c: &Cell| match c {
+        Cell::Text(v) | Cell::Error(v) | Cell::Formula(v) => v.trim().to_string(),
+    };
+    let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| column_index(prj, kind, &shown(h))).collect();
     let current = rows_in(prj, nl, open, kind, &ViewUnits::new());
+    // Of two rows with one key the first is the one found.
+    let by_key: HashMap<&str, &Row> = current.iter().rev().map(|x| (x.key.trim(), x)).collect();
+    let empty = Cell::Text(String::new());
     let built_in = kind.columns().len();
     let (mut changed, mut problems) = (0, Vec::new());
     // Device renames last, so that the other cells still find the device by its key.
     let mut renames = Vec::new();
-    for r in data.iter().filter(|r| r.first().is_some_and(|k| !k.trim().is_empty())) {
-        let key = r[0].trim();
-        let Some(row) = current.iter().find(|x| x.key == key) else {
+    for r in data {
+        let Some(key) = r.first().map(shown).filter(|k| !k.is_empty()) else { continue };
+        let Some(row) = by_key.get(key.as_str()).copied() else {
             problems.push(tr_fmt!("Row {} not found", key));
             continue;
         };
+        let key = &row.key;
         for (i, c) in columns.iter().enumerate() {
-            let (Some(c), Some(value)) = (c, r.get(i + 1)) else { continue };
-            let value = value.trim();
-            if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| *cell == value.replace("\\n", "\n")) {
+            let (Some(c), Some(entered)) = (c, r.get(i + 1).or(cleared.then_some(&empty))) else { continue };
+            let value = &shown(entered);
+            // As exported: a text with a space at its end or a `\n` of its own is no change.
+            if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| exported(cell).trim() == exported(value).trim()) {
+                continue;
+            }
+            if c.checked_sub(built_in).is_some_and(|c| registry::shows_property(prj, kind, key, c, value)) {
+                continue;
+            }
+            if !matches!(entered, Cell::Text(_)) {
+                problems.push(tr_fmt!("{}: column {} holds a formula without a value: {}", key, shown(&header[i + 1]), value));
                 continue;
             }
             if kind == TableKind::Devices && *c == 0 {
-                renames.push((key.to_string(), value.to_string()));
+                renames.push((key.clone(), value.clone()));
                 continue;
             }
             match set_cell(prj, open, kind, key, *c, value, &ViewUnits::new()) {

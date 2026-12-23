@@ -10,6 +10,7 @@ use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::charset::{Changed, Charset};
+use crate::interchange::Proposal;
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
@@ -50,6 +51,10 @@ pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
 pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
 /// Reads a file into records to import into the open project ([`Merger`]).
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
+/// What importing a file would change, compared by the merger itself ([`Merge::Own`]).
+pub type MergeProposeFn = dyn Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync;
+/// Makes the change of the rows chosen from a proposal of the same merger ([`Merge::Own`]).
+pub type MergeApplyFn = dyn Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 /// Translates lines of the project texts from the source language into a target language ([`Translator`]):
@@ -166,6 +171,9 @@ pub struct Command {
     /// name of an `openecraft_core::collab::FunctionRight` (`edit_library`, `edit_parts`, `generate`, `release`,
     /// `export`); `None`: none.
     pub right: Option<String>,
+    /// The stored script the command runs (`openecraft_api::Plugins::script_commands`); its `run` only says that it needs the
+    /// plugins.
+    pub script: Option<Arc<crate::model::scripts::Script>>,
 }
 
 /// Adds its issues to the project check.
@@ -480,10 +488,9 @@ impl Importer {
     }
 }
 
-/// Reads a file of another system into records that are imported into the open project
-/// (command line and MCP: `import_into`): it never writes; the records are matched to the
-/// objects of the project by foreign key, then by key, and shown as a proposal before they
-/// are applied (`crate::interchange`).
+/// Reads a file of another system that is imported into the open project (command line and
+/// MCP: `import_into`): what it would change is shown as a proposal (`crate::interchange`)
+/// before it is applied as one step.
 #[derive(Clone)]
 pub struct Merger {
     pub name: String,
@@ -491,7 +498,19 @@ pub struct Merger {
     /// File extensions without the dot, in lower case.
     pub extensions: Vec<String>,
     pub params: Vec<Param>,
-    pub run: Arc<MergeFn>,
+    pub run: Merge,
+}
+
+/// Who compares the file of a [`Merger`] with the project.
+#[derive(Clone)]
+pub enum Merge {
+    /// The merger only reads records; the host matches them to the devices of the project by
+    /// foreign key, then by key.
+    Records(Arc<MergeFn>),
+    /// The merger makes the proposal and applies the rows chosen from it, for objects other
+    /// than devices. A value marked as a conflict ([`crate::interchange::FieldChange`]) stays
+    /// as it is in the project; the host takes the mark away to overwrite it.
+    Own { propose: Arc<MergeProposeFn>, apply: Arc<MergeApplyFn> },
 }
 
 impl Merger {
@@ -569,6 +588,8 @@ pub struct Subscription {
     pub kinds: Vec<String>,
     /// Kinds of objects ([`crate::changes::OBJECT_KINDS`]).
     pub objects: Vec<String>,
+    /// Also the steps the handlers of the same plugin made ([`Registry::on_change_edit`]), which it is not told of otherwise.
+    pub own: bool,
 }
 
 impl Subscription {
@@ -597,6 +618,10 @@ pub struct EventStep {
     pub origin: crate::engine::Origin,
     /// The command that made it; empty for a direct edit.
     pub command: String,
+    /// Set for a step an event handler or a stored script made.
+    pub cause: Option<crate::engine::Cause>,
+    /// Done here: not undone or redone, and not taken over from another program or user of the project.
+    pub made_here: bool,
 }
 
 impl ProjectEvent {
@@ -633,9 +658,11 @@ impl ProjectEvent {
     }
 }
 
-pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
+/// Answers the commands to run on the project, each as a step of `batch` (`{"command": name, "args": {…}}`).
+pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<Vec<serde_json::Value>, String> + Send + Sync;
 
-/// A handler of a plugin called after the project changed: it reads the project and cannot change it.
+/// A handler of a plugin called after the project changed: it reads the project and changes it only by the commands
+/// it answers.
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
@@ -762,7 +789,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None });
         self
     }
 
@@ -781,6 +808,7 @@ impl Registry {
             ctx: Some(run),
             needs_project: true,
             right: None,
+            script: None,
         });
         self
     }
@@ -1015,6 +1043,14 @@ impl Registry {
     /// [`Registry::on_change`] for the changes `of` only ([`ProjectEvent::only`]): the handler is called with
     /// that part of an event, and not at all for an event without it.
     pub fn on_change_of(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.on_change_edit(name, of, move |prj, event| run(prj, event).map(|()| Vec::new()))
+    }
+
+    /// [`Registry::on_change_of`] for a handler that edits: the commands it answers (as the steps of `batch`) run
+    /// after it as one undo step with the origin `Plugin`. They do not run when the event has no step made here (an undo,
+    /// a change of another user), or when something was undone meanwhile. The handler is not told of its own steps unless
+    /// `of.own` is set.
+    pub fn on_change_edit(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<Vec<serde_json::Value>, String> + Send + Sync + 'static) -> &mut Self {
         self.events.push(EventHandler { name: name.into(), of, run: Arc::new(run) });
         self
     }
@@ -1047,7 +1083,22 @@ impl Registry {
         run: impl Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
-        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Records(Arc::new(run)) });
+        self
+    }
+
+    /// A merger that compares the file with the project itself ([`Merge::Own`]).
+    pub fn own_merger(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        propose: impl Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync + 'static,
+        apply: impl Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Own { propose: Arc::new(propose), apply: Arc::new(apply) } });
         self
     }
 

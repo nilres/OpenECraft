@@ -78,13 +78,14 @@ pub enum Section {
     Structures,
     PageTemplates,
     PageTypes,
+    Scripts,
     Layers,
     Workflow,
     Standards,
 }
 
 impl Section {
-    const ALL: [Section; 19] = [
+    const ALL: [Section; 20] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -101,6 +102,7 @@ impl Section {
         Section::Structures,
         Section::PageTemplates,
         Section::PageTypes,
+        Section::Scripts,
         Section::Layers,
         Section::Workflow,
         Section::Standards,
@@ -124,6 +126,7 @@ impl Section {
             Section::Structures => tr("Structure identifiers"),
             Section::PageTemplates => tr("Page templates"),
             Section::PageTypes => tr("Page types"),
+            Section::Scripts => tr("Stored scripts"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
             Section::Standards => tr("Standards"),
@@ -149,6 +152,7 @@ impl Section {
             Section::Structures => a.structures.same_content(&b.structures),
             Section::PageTemplates => a.page_templates == b.page_templates,
             Section::PageTypes => a.page_types == b.page_types,
+            Section::Scripts => a.scripts == b.scripts,
             Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
             Section::Standards => a.standards == b.standards,
@@ -198,6 +202,12 @@ impl Section {
                         id => id,
                     };
                 }
+                for p in &mut hw.ports {
+                    p.id = match to.plc.port_of(&p.device, &p.name) {
+                        Some(old) => old.id,
+                        None => to.new_id(),
+                    };
+                }
                 hw.resolve_own_names();
                 // The cards of `to` stay on the stations of their names.
                 to.plc_cards = to.plc.cards_named(&to.plc_cards);
@@ -241,6 +251,7 @@ impl Section {
             }
             Section::PageTemplates => to.page_templates = from.page_templates.clone(),
             Section::PageTypes => to.page_types = from.page_types.clone(),
+            Section::Scripts => to.scripts = from.scripts.clone(),
             Section::Layers => {
                 to.layers = from.layers.clone();
                 to.line_types = from.line_types.clone();

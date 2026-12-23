@@ -579,6 +579,7 @@ Door leaf {}	Deurvleugel {}
 Door leaf {} (front view)	Deurvleugel {} (vooraanzicht)
 Double socket outlet with PE	Dubbele wandcontactdoos met randaarde
 Downstream	Nageschakeld
+Downward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
 Drill	Boor
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Hoofdcontacten 4-polig
 Main distribution board	Hoofdverdeelinrichting
 Main function	Hoofdfunctie
 Main function with contact image	Hoofdfunctie met contactbeeld
+Main functions	Hoofdfuncties
 Main switch	Hoofdschakelaar
 Main switch 1-pole	Hoofdschakelaar 1-polig
 Main switch 2-pole	Hoofdschakelaar 2-polig
@@ -1295,6 +1297,7 @@ Names snapshot {}, which the files do not have	Noemt snapshot {}, die de bestand
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
 Needs the right {}	Vereist het recht {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Geen Excel-werkmap (.xlsx) en ook geen CSV-bestand in UTF-8
 Net {}	Net {}
 Nets	Netten
 Network (m)	Net (m)
@@ -1327,7 +1330,6 @@ No report block at or below {}	Geen rapportblok op of onder {}
 No revision style with the ID {}	Geen revisiestijl met ID {}
 No revision style {}	Geen revisiestijl {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
-No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
 No such page or level	Geen zodanige pagina of dergelijk niveau
@@ -1843,6 +1845,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Rechterdeurvleugel
 Right door leaf (front view)	Rechterdeurvleugel (vooraanzicht)
 Right side panel	Rechterzijwand
+Rightward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar rechts
 Ring earth electrode	Ringaarde
 Ring terminal	Ringkabelschoen
 Rivet nut	Blindklinkmoer
@@ -1991,6 +1994,7 @@ Short circuit between potentials {}	Kortsluiting tussen de potentialen {}
 Short circuit between {} and {}	Kortsluiting tussen {} en {}
 Short circuit between {} and {} through {}	Kortsluiting tussen {} en {} via {}
 Shut-off valve	Afsluiter
+Side of the connection point designations	Zijde van de aansluitbenamingen
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaal
 Signal and operating devices	Meld- en bedieningsapparaten
@@ -2485,7 +2489,6 @@ Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown macro	Onbekende macro
 Unknown mounting point: {}	Onbekend montagepunt: {}
-Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown object: {}	Onbekend object: {}
 Unknown representation type: {}	Onbekend weergavetype: {}
 Unknown revision	Onbekende revisie
@@ -2886,6 +2889,7 @@ yellow	geel
 {}: category 4 needs a high DCavg and MTTFd	{}: categorie 4 vereist een hoge DCavg en MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: categorie {} vereist een DCavg van minstens 60 %
 {}: category {} needs measures against common cause failure	{}: categorie {} vereist maatregelen tegen uitval door een gemeenschappelijke oorzaak
+{}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
 {}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
@@ -2923,6 +2927,7 @@ yellow	geel
 {}: linked to several fluid devices ({})	{}: gekoppeld aan meerdere vloeistoftechnische apparaten ({})
 {}: load {} A above the usable {} A	{}: belasting {} A boven de bruikbare {} A
 {}: load {} A above the usable {} A of the power supply	{}: belasting {} A boven de bruikbare {} A van de voeding
+{}: main function not placed	{}: hoofdfunctie niet geplaatst
 {}: main function placed {} times	{}: hoofdfunctie {} keer geplaatst
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inschakelvermogen {} kA onder de piekkortsluitstroom {} kA
 {}: member of several device groups ({})	{}: lid van meerdere apparaatgroepen ({})

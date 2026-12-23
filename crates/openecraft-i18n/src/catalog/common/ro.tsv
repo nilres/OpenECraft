@@ -110,6 +110,7 @@ Clearance top	Distanță sus
 Clearances	Distanțe
 Client	Beneficiar
 Close	Închidere
+Closed: nothing is routed along it	Închisă: nimic nu se pozează pe ea
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access cere autentificarea: folosiți Autentificare cu Cloudflare Access
 Code	Cod
 Coding: {}	Codificare: {}
@@ -295,6 +296,7 @@ Harnesses	Cablaje
 Heating	Încălzire
 Height	Înălțime
 Height above floor	Înălțime deasupra podelei
+Height above the mounting plate	Înălțime deasupra plăcii de montaj
 Highest short-circuit current	Cel mai mare curent de scurtcircuit
 History	Istoric
 Hose no.	Nr. furtun
@@ -357,6 +359,7 @@ Legal and privacy	Informații legale și confidențialitate
 Legal notice	Informații legale
 Legal notice of the operator, disclaimer and privacy notice	Informații legale ale operatorului, declinarea răspunderii și notificarea de confidențialitate
 Length	Lungime
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Lungime în mm socotită pentru fire și furtunuri între canalele de cablu (0: ca în desen)
 Letter-code class	Clasa codului de litere
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litere de la A la Z, alte coduri acceptate după | (QA|FC); gol: literele simbolurilor
 Level	Nivel
@@ -484,6 +487,7 @@ No report block {}	Niciun bloc de raport {}
 No revision {}	Nicio revizie {}
 No room named {}	Nicio încăpere cu numele {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
+No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No rule {}	Nicio regulă {}
 No scenario named {}	Niciun scenariu cu numele {}
 No segment {}	Nu există segmentul {}
@@ -530,12 +534,14 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Obiect
 Off	Dezactivat
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit.
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
+Opening	Deschidere
 Operating pressure	Presiune de lucru
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
@@ -733,6 +739,7 @@ Rotation	Rotire
 Round	Rotund
 Route	Traseu
 Routing	Pozare
+Routing rules	Reguli de pozare
 Rows of modules (east-west: rows of pairs)	Rânduri de module (est-vest: rânduri de perechi)
 Rule	Regulă
 Rule set	Set de reguli
@@ -806,6 +813,7 @@ State	Stare
 Status	Stare
 Step {} of the batch ({}) failed, the batch was taken back: {}	Pasul {} al lotului ({}) a eșuat, lotul a fost anulat: {}
 Stop	Oprire
+Stored scripts	Scripturi salvate
 String	Șir
 Strip	Șir de cleme
 Structure	Structură
@@ -907,6 +915,7 @@ Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută
+Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown node: {}	Nod necunoscut: {}
 Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}

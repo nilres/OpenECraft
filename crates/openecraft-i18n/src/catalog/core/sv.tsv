@@ -579,6 +579,7 @@ Door leaf {}	Dörrblad {}
 Door leaf {} (front view)	Dörrblad {} (frontvy)
 Double socket outlet with PE	Dubbelt vägguttag med skyddsjord
 Downstream	Efter
+Downward shift of the connection point designations	Förskjutning av anslutningspunktsbeteckningarna nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
 Drill	Borr
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Huvudkontakter 4-poliga
 Main distribution board	Huvudcentral
 Main function	Huvudfunktion
 Main function with contact image	Huvudfunktion med kontaktbild
+Main functions	Huvudfunktioner
 Main switch	Huvudbrytare
 Main switch 1-pole	Huvudbrytare 1-polig
 Main switch 2-pole	Huvudbrytare 2-polig
@@ -1296,6 +1298,7 @@ Names snapshot {}, which the files do not have	Nämner ögonblicksbilden {}, som
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
 Needs the right {}	Kräver rättigheten {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Varken en Excel-arbetsbok (.xlsx) eller en CSV-fil i UTF-8
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)
@@ -1328,7 +1331,6 @@ No report block at or below {}	Inget rapportblock på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
 No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Inget rum har armaturer eller kräver ljus
-No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No segment template named {}	Ingen segmentmall med namnet {}
 No subproject {}	Inget delprojekt {}
 No such page or level	Ingen sådan sida eller våning
@@ -1841,6 +1843,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Höger dörrblad
 Right door leaf (front view)	Höger dörrblad (frontvy)
 Right side panel	Höger sidovägg
+Rightward shift of the connection point designations	Förskjutning av anslutningspunktsbeteckningarna åt höger
 Ring earth electrode	Ringjordtag
 Ring terminal	Ringkabelsko
 Rivet nut	Nitmutter
@@ -1989,6 +1992,7 @@ Short circuit between potentials {}	Kortslutning mellan potentialer {}
 Short circuit between {} and {}	Kortslutning mellan {} och {}
 Short circuit between {} and {} through {}	Kortslutning mellan {} och {} via {}
 Shut-off valve	Avstängningsventil
+Side of the connection point designations	Sida för anslutningspunktsbeteckningarna
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- och manöverdon
@@ -2483,7 +2487,6 @@ Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown macro	Okänt makro
 Unknown mounting point: {}	Okänd monteringspunkt: {}
-Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown object: {}	Okänt objekt: {}
 Unknown representation type: {}	Okänd representationstyp: {}
 Unknown revision	Okänd revision
@@ -2884,6 +2887,7 @@ yellow	gul
 {}: category 4 needs a high DCavg and MTTFd	{}: kategori 4 kräver hög DCavg och MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} kräver en DCavg på minst 60 %
 {}: category {} needs measures against common cause failure	{}: kategori {} kräver åtgärder mot fel med gemensam orsak
+{}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
@@ -2921,6 +2925,7 @@ yellow	gul
 {}: linked to several fluid devices ({})	{}: länkad till flera fluidapparater ({})
 {}: load {} A above the usable {} A	{}: last {} A över de användbara {} A
 {}: load {} A above the usable {} A of the power supply	{}: last {} A över nätaggregatets användbara {} A
+{}: main function not placed	{}: huvudfunktion inte placerad
 {}: main function placed {} times	{}: huvudfunktion placerad {} gånger
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inkopplingsförmågan {} kA ligger under stötkortslutningsströmmen {} kA
 {}: member of several device groups ({})	{}: medlem i flera apparatgrupper ({})

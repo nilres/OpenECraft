@@ -921,7 +921,6 @@ Each example builds on the one before and shows more of the features.	每个示�
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
 Each request can still be taken back with one undo or Restore	每个请求仍可通过一次撤销或“恢复”撤回
 Earlier in the order of the pages	在页顺序中前移
-Earlier versions of OpenECraft cannot open the upgraded project.	较早版本的 OpenECraft 无法打开转换后的项目。
 Earth electrodes	接地极
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建筑物的接地极（基础接地极和环形接地极，在总平面图中单击放置的垂直接地极）及其防雷，包括在屋顶上单击放置的接闪杆
 Earth fault	接地故障
@@ -1077,6 +1076,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	适用于无 Stock length 的部件；更长的型材必须拼接
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
 For the daylight at a moment; the daylight factor is calculated without them	用于某一时刻的日光；计算采光系数时不含这些
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	适用于自动放置的标识：对于水平线，左为上方，右为下方。页面可以在其属性中有自己的值；手动放置或在符号处偏移的标识保持不变。
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	用于导入 EPLAN 部件管理（P_ARTICLE_* 属性，文本为 en_US）
 For the pages of all sections: . gives C.1, nothing C1	对所有分节的页：. 得到 C.1，无得到 C1
 Form	形式
@@ -1194,7 +1194,6 @@ Heating elements, heating circuit manifolds and control boxes	加热元件、供
 Height (mm)	高度 (mm)
 Height above sea level	海拔高度
 Height above the floor	离地高度
-Height above the mounting plate	安装板以上高度
 Height above the plate	板以上高度
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	其下缘距地面的高度：墙上的搁板、悬挂的柜子
 Height of the eyes	眼睛高度
@@ -1907,7 +1906,6 @@ OpenECraft {} is up to date	OpenECraft {} 已是最新版本
 Opened {}	已打开 {}
 Opened {} from Vault (version {})	已从 Vault 打开 {}（版本 {}）
 Opened {} from the project server	已从项目服务器打开 {}
-Opening	开口
 Opening angle of the door in the 3D view	3D 视图中门的打开角度
 Opening in the mounting plate / door: click two corners (round: in the properties)	安装板 / 柜门中的开口：单击两个角点（圆形：在属性中设置）
 Opening {}…	正在打开 {}…
@@ -2004,6 +2002,7 @@ Pages, panel layout and plans	页面、安装板布局和平面图
 Pairs in schematic order (1-2, 3-4 …)	按原理图顺序成对（1-2、3-4 …）
 Pan the 3D view	平移 3D 视图
 Pan the page, the panel layout and the plans	平移页面、安装板布局和平面图
+Pane in new window	在新窗口中显示面板
 Pane menu	窗格菜单
 Panel wiring report	机柜接线报表
 Panes	窗格
@@ -2409,7 +2408,6 @@ Routing around symbols	绕开符号布线
 Routing path	布线路径
 Routing path {} mm – double-click or Enter to finish	布线路径 {} mm – 双击或按 Enter 完成
 Routing paths	布线路径
-Routing rules	布线规则
 Routing the cables and wires again… the routes shown are from before the last change	正在重新布置电缆和导线…显示的路径是上次更改之前的
 Row	行
 Row distance	行距
@@ -2566,6 +2564,7 @@ Servers	服务器
 Service space in front	前方维护空间
 Set base point	设置基点
 Set by hand	手动设置
+Set length	设定长度
 Set the cable lengths to the planned cut lengths	将电缆长度设置为规划的下料长度
 Set value	设置值
 Sets the aspects of the pages and adds the template's identifiers	设置页的方面并添加模板的标识符
@@ -2647,6 +2646,7 @@ Shows the observer in the lighting view	在照明视图中显示该观察者
 Shows the page and the 3D view side by side in this workspace	在此工作区中并排显示页面和 3D 视图
 Shows the page as a second page in a window of its own, to move to another monitor	将该页作为第二页显示在单独的窗口中，可移到另一台显示器
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	在单独的窗口中显示页面及功能区，可移到另一台显示器；编辑与主窗口保持同步
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	在单独的窗口中显示最后点击的面板（属性、导航器、工具等），可移到另一台显示器；将其标签拖出窗口效果相同
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	显示项目服务器上保存的属性；如果您有权限且没有人锁定项目数据，可在此处更改
 Shows the room in the lighting view	在照明视图中显示该房间
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	显示场地所定时刻白天的房间，灯具关闭：工作面上的照度，取决于太阳此时所在位置和该小时的天空，含地面和墙上的阳光斑

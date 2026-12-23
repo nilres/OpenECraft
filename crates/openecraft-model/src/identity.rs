@@ -38,7 +38,7 @@ impl Project {
             ids.extend(b.levels.iter().map(|l| l.id).chain(b.shafts.iter().map(|s| s.id)));
             ids.extend(b.levels.iter().flat_map(|l| l.escape_routes.iter().map(|r| r.id)));
         }
-        ids.extend(self.layout.site_links.iter().map(|l| l.id));
+        ids.extend(self.layout.site_links.iter().map(|l| l.id).chain(self.layout.route_rules.iter().map(|r| r.id)));
         ids.extend(self.cables.iter().map(|c| c.id));
         ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
@@ -52,7 +52,8 @@ impl Project {
         ids.extend(self.preplanning.ids());
         // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
         ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
-        // Their racks (PR 3).
+        // The bus ports of other devices (PR 5) and the racks (PR 3).
+        ids.extend(self.plc.ports.iter().map(|p| p.id).filter(|id| *id != 0));
         ids.extend(self.plc.stations.iter().flat_map(|s| &s.racks).map(|r| r.id).filter(|id| *id != 0));
         ids
     }
@@ -182,8 +183,8 @@ impl Project {
     /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
     /// labeling scheme, a report definition, a check scheme, a view definition, a revision style, an
     /// import scheme, an export profile and a numbering scheme of the revision index by its name; a
-    /// segment definition by its key.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 26] {
+    /// segment definition by its key, a stored script by its name.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 27] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -215,6 +216,7 @@ impl Project {
             ("export_profile", names(&self.integration.export_profiles, |p| &p.name)),
             ("revision_index_scheme", names(&self.revision_marking.index_schemes, |s| &s.name)),
             ("segment_definition", names(&self.preplanning.definitions, |d| &d.key)),
+            ("script", names(&self.scripts, |s| &s.name)),
         ]
     }
 
@@ -359,7 +361,8 @@ impl Project {
             l.connection_sources.iter_mut().flat_map(|c| [&mut c.source, &mut c.target]).for_each(&mut point);
             let mut route = |t: &mut crate::model::device_ref::RouteText| route_ref(t, &mut held, &mut |text, r| cable(&cables, text, r));
             l.frozen.iter_mut().for_each(|f| route(&mut f.key));
-            l.controls.iter_mut().for_each(|c| route(&mut c.key));
+            l.controls.iter_mut().flat_map(|c| std::iter::once(&mut c.key).chain(&mut c.follow)).for_each(&mut route);
+            l.route_rules.iter_mut().for_each(|r| route(r.wire_mut()));
             rebuild(&mut l.laying, |k| route(k), |_, _| {});
         }
         if walks("fluid") {
@@ -438,7 +441,7 @@ impl Project {
         list("review", &mut self.review.requests.iter_mut().flat_map(|r| &mut r.devices));
         list("inspection", &mut self.inspection.results.iter_mut().map(|r| &mut r.circuit).chain(self.inspection.sources.iter_mut().map(|crate::model::inspection::SourceResult { device, .. }| device)));
         list("fluid", &mut self.fluid.groups.iter_mut().flat_map(|crate::model::electrofluid::DeviceGroup { tag, members, .. }| std::iter::once(tag).chain(members)).chain(self.fluid.links.values_mut().flatten()));
-        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag));
+        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag).chain(self.plc.ports.iter_mut().map(|crate::model::plc_hw::BusPort { device, .. }| device)));
         let sim = &mut self.simulation;
         list("simulation", &mut sim.motions.iter_mut().flat_map(|m| m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|crate::model::simulation::Cam { device, .. }| device))).chain(sim.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut)));
         if walks("model_options") {
@@ -590,15 +593,64 @@ impl Project {
     }
 
     /// Names what a file named by id (the store form of roadmap 2.2b PR 5) by the tags of the ids:
-    /// the rows of the four device tables and every holder ([`Project::refresh_device_tags`]).
-    pub(crate) fn resolve_device_keys(&mut self) {
+    /// the rows of the four device tables and every holder ([`Project::refresh_device_tags`]). An id
+    /// of `rowless` stands for the device or cable of its tag; a device without a row gets its id back.
+    pub(crate) fn resolve_device_keys(&mut self, rowless: &crate::model::names::Rowless) {
+        if !rowless.is_empty() {
+            self.name_rowless(rowless);
+        }
         let names = &self.names;
-        let tag_of = |id| names.tag_of(id);
-        self.devices.resolve_keys(tag_of);
-        self.strips.resolve_keys(tag_of);
-        self.plugs.resolve_keys(tag_of);
-        self.plc_cards.resolve_keys(tag_of);
+        let mut resolve = |tag_of: &dyn Fn(u64) -> Option<String>| {
+            self.devices.resolve_keys(tag_of);
+            self.strips.resolve_keys(tag_of);
+            self.plugs.resolve_keys(tag_of);
+            self.plc_cards.resolve_keys(tag_of);
+        };
+        // The row of the id that has the name first: one of a joined id takes only a tag that is free.
+        resolve(&|id| names.tag_of(id).map(String::from));
+        resolve(&|id| rowless.devices.get(&id).cloned());
         self.refresh_device_tags();
+    }
+
+    /// Names every holder of an id of `rowless` by its tag and binds it to what has the tag now.
+    fn name_rowless(&mut self, rowless: &crate::model::names::Rowless) {
+        use crate::model::device_ref::{CableRef, DeviceRef};
+        let waiting = |t: &String| t.strip_prefix('?').and_then(|id| id.parse::<u64>().ok());
+        let tables = self.devices.keys().chain(self.strips.keys()).chain(self.plugs.keys()).chain(self.plc_cards.keys());
+        let named = std::cell::RefCell::new(tables.filter_map(waiting).collect::<BTreeSet<u64>>());
+        self.each_ref_mut(
+            None,
+            |_, _, s| named.borrow_mut().extend(s.device.id()),
+            |_, _, _| {},
+            |_, _, r| named.borrow_mut().extend(r.id()),
+        );
+        for id in named.into_inner() {
+            let Some(tag) = rowless.devices.get(&id) else { continue };
+            if self.names.tag_of(id).is_none() && !self.names.contains_key(tag.as_str()) {
+                self.names.insert(tag.clone(), id);
+            }
+        }
+        self.each_ref_mut(
+            None,
+            |names, _, crate::model::SymbolInst { tag: text, device, .. }| {
+                if let Some(tag) = device.id().filter(|id| names.tag_of(*id).is_none()).and_then(|id| rowless.devices.get(&id)) {
+                    *text = tag.clone();
+                    *device = DeviceRef(names.get(tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+            |cables, text, r| {
+                if let Some(tag) = r.id().filter(|id| cables.tag_of(*id).is_none()).and_then(|id| rowless.cables.get(&id)) {
+                    *text = tag.clone();
+                    *r = CableRef(cables.id_of(tag));
+                }
+            },
+            |names, text, r| {
+                if let Some(tag) = r.id().filter(|id| names.tag_of(*id).is_none()).and_then(|id| rowless.devices.get(&id)) {
+                    *text = tag.clone();
+                    *r = DeviceRef(names.get(tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+        );
     }
 
     /// Makes the text of every bound holder the tag of its device or cable: after the row of a
@@ -733,7 +785,7 @@ impl Project {
             && self.review.requests.iter().flat_map(|r| &r.devices).all(held)
             && self.inspection.results.iter().map(|r| &r.circuit).chain(self.inspection.sources.iter().map(|s| &s.device)).all(held)
             && self.fluid.groups.iter().flat_map(|g| std::iter::once(&g.tag).chain(&g.members)).chain(self.fluid.links.values().flatten()).all(held)
-            && self.plc.stations.iter().map(|s| &s.tag).all(held)
+            && self.plc.stations.iter().map(|s| &s.tag).chain(self.plc.ports.iter().map(|p| &p.device)).all(held)
             && self.layout.manufacturing.bars.iter().filter_map(|b| b.place.as_ref()).flat_map(|pl| [&pl.start_joint, &pl.end_joint]).all(held)
             && self.layout.plot.solar.iter().chain(self.layout.buildings.iter().flat_map(|b| b.roofs.iter().flat_map(|r| &r.solar))).all(|a| [&a.device, &a.earthing, &a.combiner].into_iter().chain(a.strings.iter().map(|s| &s.inverter)).all(held))
             && self.layout.buildings.iter().flat_map(|b| &b.electrodes).all(|e| held(&e.busbar))
@@ -741,10 +793,10 @@ impl Project {
             && self.simulation.scenarios.iter().flat_map(|s| &s.steps).filter_map(crate::model::simulation::Step::device).all(held)
     }
 
-    /// The keys of the frozen routes, the control points and the layings with their references.
+    /// The keys of the frozen routes, the control points, the routing rules and the layings with their references.
     fn route_keys(&self) -> impl Iterator<Item = (&str, crate::model::device_ref::RouteRef)> {
         let l = &self.layout;
-        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().map(|c| &c.key)).chain(l.laying.keys());
+        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().flat_map(|c| std::iter::once(&c.key).chain(&c.follow))).chain(l.route_rules.iter().map(|r| r.wire())).chain(l.laying.keys());
         keys.map(|k| (k.as_str(), k.reference()))
     }
 
@@ -775,6 +827,20 @@ impl Project {
         self.devices.ids_agree(id) && self.strips.ids_agree(id) && self.plugs.ids_agree(id) && self.plc_cards.ids_agree(id)
     }
 
+    /// The tags of the devices and cables the store form of `last` names by another id than that of
+    /// this project (the device is gone, or the tag is that of another one now): what shows such a tag is
+    /// written again, also where its text stays.
+    pub fn refs_moved_from<'a>(&self, last: &'a Project) -> MovedRefs<'a> {
+        let cables = crate::model::structure_refs::cable_ids(&self.cables);
+        MovedRefs {
+            devices: last.names.iter().filter(|(tag, id)| self.names.get(tag.as_str()) != Some(*id)).map(|(tag, _)| tag.as_str()).collect(),
+            cables: crate::model::structure_refs::cable_ids(&last.cables).into_iter().filter(|(tag, id)| cables.get(tag) != Some(id)).map(|(tag, _)| tag).collect(),
+        }
+    }
+
+    /// The fields of a project whose holders name devices or cables ([`Project::bind_devices`]).
+    pub const REF_FIELDS: [&'static str; 13] = REF_FIELDS;
+
     /// The project as it is written: with the ids of all its devices.
     pub fn complete(&self) -> std::borrow::Cow<'_, Project> {
         if self.device_ids_current() {
@@ -798,6 +864,41 @@ impl Project {
         let number = self.clients.join(name)?;
         self.use_client(number);
         Ok(number)
+    }
+}
+
+/// The tags whose id is another now ([`Project::refs_moved_from`]).
+#[derive(Debug, Default)]
+pub struct MovedRefs<'a> {
+    devices: std::collections::HashSet<&'a str>,
+    cables: std::collections::HashSet<&'a str>,
+}
+
+impl MovedRefs<'_> {
+    pub fn is_empty(&self) -> bool {
+        self.devices.is_empty() && self.cables.is_empty()
+    }
+
+    /// Whether a holder of the page `pg` shows one of the tags.
+    pub fn on(&self, pg: &crate::model::Page) -> bool {
+        use crate::model::options::Item;
+        if self.is_empty() {
+            return false;
+        }
+        let sym = |s: &crate::model::SymbolInst| self.devices.contains(s.tag.as_str());
+        let cab = |tag: &str| self.cables.contains(tag);
+        pg.symbols.iter().any(sym)
+            || pg.wires.iter().any(|w| cab(&w.cable))
+            || pg.conn_defs.iter().any(|c| cab(&c.cable))
+            || pg.cable_defs.iter().any(|c| cab(&c.cable))
+            || pg.switched_off.iter().any(|s| match &s.item {
+                Item::Symbol(s) => sym(s),
+                Item::Page(pg) => self.on(pg),
+                Item::Wire(w) => cab(&w.cable),
+                Item::ConnDef(c) => cab(&c.cable),
+                Item::CableDef(c) => cab(&c.cable),
+                _ => false,
+            })
     }
 }
 
