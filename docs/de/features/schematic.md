@@ -758,8 +758,16 @@ Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolg
 zwei; der deutsche Text kann so `%0,%1 kW` sein. Die Übersetzung darf sie in anderer
 Reihenfolge oder mehrmals nennen. Der Eintrag des Textes selbst gewinnt, dann der mit den
 wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre Zeile nicht
-hat, wird abgelehnt. Solche Einträge kommen über CSV oder den Befehl `set_translation` ins
-Wörterbuch.
+hat, wird abgelehnt. Projekttexte, die sich nur in
+ihren Zahlen unterscheiden, führen *Texte aus dem Projekt sammeln*, die fehlenden Wörter und
+die Prüfung als eine zu übersetzende Zeile, `Motor %0`; ein Text, dessen Form kein anderer
+hat, bleibt, wie er ist.
+
+Produktnamen, Typnummern und Ähnliches, das bleibt, wie es ist, kommen auf die Liste *Texte,
+die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile des
+Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
+Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
+wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
 
 ## Projektvorlagen
 
