@@ -2,6 +2,7 @@
 //! variables) win over the configuration file (`--config`, TOML with the option names as
 //! keys, see `project-server.example.toml`), the file over the defaults.
 
+use axum::http::HeaderName;
 use clap::Parser;
 use openecraft_auth::{server_config, tls};
 use openecraft_core::collab::DEFAULT_PORT;
@@ -42,11 +43,15 @@ pub struct Args {
     /// e.g. `/projects` for `https://example.com/projects`; the root keeps working.
     #[arg(long, env = "OPENECRAFT_PROJECT_BASE_PATH")]
     base_path: Option<String>,
-    /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
-    /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
-    /// machine; repeatable.
+    /// Reverse proxy whose `--client-ip-header` names the client (counted for failed
+    /// sign-ins), e.g. `127.0.0.1` for nginx or cloudflared on this machine; repeatable.
     #[arg(long = "trusted-proxy", value_delimiter = ',')]
     trusted_proxies: Vec<IpAddr>,
+    /// Header a trusted proxy names the client in, as its last address; it has to set
+    /// or remove what the client sent in it. `CF-Connecting-IP` only if every request
+    /// comes through Cloudflare [default: X-Forwarded-For].
+    #[arg(long)]
+    client_ip_header: Option<String>,
     /// Certificate chain (PEM) for HTTPS, with `--tls-key`; without a TLS option the
     /// server speaks plain HTTP (behind a reverse proxy that encrypts).
     #[arg(long, env = "OPENECRAFT_PROJECT_TLS_CERT")]
@@ -77,6 +82,7 @@ struct File {
     web: Option<bool>,
     base_path: Option<String>,
     trusted_proxies: Vec<IpAddr>,
+    client_ip_header: Option<String>,
     tls_cert: Option<PathBuf>,
     tls_key: Option<PathBuf>,
     tls_self_signed: Option<bool>,
@@ -100,6 +106,8 @@ pub struct Settings {
     pub base_path: Option<String>,
     /// Reverse proxies whose headers name the client.
     pub trusted_proxies: Vec<IpAddr>,
+    /// The header they name it in.
+    pub client_ip_header: HeaderName,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
     /// The certificate of HTTPS; `None`: plain HTTP.
@@ -121,6 +129,7 @@ impl Settings {
     /// [`Settings::merge`] with the settings that can be wrong checked.
     fn checked(args: Args, file: File) -> Result<Settings, String> {
         let base_path = openecraft_web::base_path::parse(args.base_path.as_deref().or(file.base_path.as_deref()).unwrap_or(""))?;
+        let client_ip_header = openecraft_auth::client_ip_header(args.client_ip_header.as_deref().or(file.client_ip_header.as_deref()))?;
         let in_file = |p: PathBuf| match &args.config {
             Some(config) => server_config::relative_to(config, p),
             None => p,
@@ -130,7 +139,7 @@ impl Settings {
         let self_signed = args.tls_self_signed.or(file.tls_self_signed).unwrap_or(false);
         let settings = Settings::merge(args, file);
         let tls = tls::Source::from_options(cert, key, self_signed, settings.data.join(TLS_FOLDER))?;
-        Ok(Settings { base_path, tls, ..settings })
+        Ok(Settings { base_path, client_ip_header, tls, ..settings })
     }
 
     fn merge(args: Args, file: File) -> Settings {
@@ -147,6 +156,7 @@ impl Settings {
             web: args.web.or(file.web).unwrap_or(false),
             base_path: None,
             trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
+            client_ip_header: openecraft_auth::DEFAULT_CLIENT_IP_HEADER,
             legal: file.legal,
             tls: None,
             data,

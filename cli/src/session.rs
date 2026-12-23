@@ -11,7 +11,7 @@ use openecraft_api::params::Args;
 use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::collab::{ProjectRole, Rights};
-use openecraft_core::engine::{self, Op};
+use openecraft_core::engine::{self, replay::Conflict, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
@@ -23,6 +23,8 @@ use openecraft_parts::api::{PartQuery, SearchResult};
 use openecraft_session::copies::{self, CopyNotice};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
+
+mod hosting;
 
 /// Whether a project of an older file format may be written over in the current format.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -87,6 +89,9 @@ pub struct Session {
     /// The segments of the journal of the project folder replayed on opening and the highest
     /// number replayed: they go once the folder holds the replayed changes.
     replayed: Option<(Vec<String>, u64)>,
+    /// The changes of the journal replayed on opening that conflict with changes of the files
+    /// meanwhile: the project kept the files' values ([`Session::take_replayed`]).
+    replay_conflicts: Vec<Conflict>,
     /// The program that hosts the project folder on this computer, which this run joined
     /// (`store::local`): it folds before the run reads the files, and takes the run's steps
     /// instead of the files; an error: it does not answer, and the folder is not written.
@@ -95,6 +100,16 @@ pub struct Session {
     sent: u64,
     /// Why the host refused the last steps, for the answer of the tool ([`Session::commit`]).
     refused: Option<String>,
+    /// Whether this run hosts a project folder no other program hosts ([`hosting`]): the MCP
+    /// server, which stays; a one-shot command line run writes the folder alone instead.
+    pub hosts: bool,
+    /// The project folder this run hosts ([`hosting`]).
+    hosting: Option<hosting::Hosting>,
+    /// Wakes the loop of the MCP server for a request of another program ([`Session::set_wake`]).
+    wake: Option<local::Wake>,
+    /// When the folder this run hosts is folded: after the first without a step, after at
+    /// most the second of steps that keep coming.
+    fold_times: (std::time::Duration, std::time::Duration),
     pub server: Server,
     pub vault: Vault,
     /// The project server the user named, if any ([`Session::open_shared`]).
@@ -164,6 +179,7 @@ struct Main {
     older: Option<Older>,
     raise: Option<Upgrade>,
     replayed: Option<(Vec<String>, u64)>,
+    replay_conflicts: Vec<Conflict>,
     /// The host of the folder: it gets the steps of the project, never those of a branch.
     host: Option<Result<local::Client, String>>,
 }
@@ -197,9 +213,14 @@ impl Session {
             changed: Vec::new(),
             warnings: Vec::new(),
             replayed: None,
+            replay_conflicts: Vec::new(),
             host: None,
             sent: 0,
             refused: None,
+            hosts: false,
+            hosting: None,
+            wake: None,
+            fold_times: hosting::FOLD_TIMES,
             server,
             vault,
             project_server: None,
@@ -241,10 +262,11 @@ impl Session {
     }
 
     /// Takes back what [`Session::lend`] lent `run`.
-    pub fn give_back(&mut self, run: Session) {
-        self.server = run.server;
-        self.vault = run.vault;
-        self.plugins = run.plugins;
+    pub fn give_back(&mut self, mut run: Session) {
+        // Swapped, not moved: `run` lets its folder go when it is dropped.
+        std::mem::swap(&mut self.server, &mut run.server);
+        std::mem::swap(&mut self.vault, &mut run.vault);
+        std::mem::swap(&mut self.plugins, &mut run.plugins);
         self.follow_rights();
     }
 
@@ -351,6 +373,39 @@ impl Session {
         Ok(r)
     }
 
+    /// The changes of the journal replayed on opening the project folder that conflict with
+    /// changes of its files meanwhile: the project kept the files' values.
+    pub fn replay_conflicts(&self) -> &[Conflict] {
+        &self.replay_conflicts
+    }
+
+    /// Takes the journal's values of the replay conflicts `picked` (indices of
+    /// [`Session::replay_conflicts`], each once) as one undo step named `replay_conflicts`
+    /// ([`openecraft_session::conflicts::take_ops`]); the others keep the files' values, and the
+    /// list is empty afterwards. When that leaves the project as its files are, the replayed
+    /// segments of the journal go now (no write follows that drops them), so that the next
+    /// opening does not bring the conflicts back. An error, changing nothing, for an index that
+    /// is not there, a conflict whose value cannot be taken or one that no longer fits.
+    pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), String> {
+        let ops = openecraft_session::conflicts::take_ops(self.project()?, &self.replay_conflicts, picked)?;
+        if !ops.is_empty() {
+            self.edit_typed("replay_conflicts", |prj| {
+                let mut next = prj.clone();
+                for op in &ops {
+                    op.apply(&mut next).map_err(|e| tr_fmt!("The values of the operation journal could not be taken: {}", e))?;
+                }
+                Ok((next, ()))
+            })?;
+        }
+        self.replay_conflicts.clear();
+        if self.project.is_some() && self.project == self.saved {
+            if let (Some((segments, seq)), Some(dir)) = (self.replayed.take(), self.path.as_deref().and_then(Path::parent)) {
+                drop_replayed(dir, &segments, seq);
+            }
+        }
+        Ok(())
+    }
+
     /// The steps done in the log of the history (not their undo and redo), oldest first: where each came from and its name.
     #[cfg(test)]
     pub fn steps(&self) -> Vec<(engine::Origin, String)> {
@@ -388,6 +443,8 @@ impl Session {
 
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
+        // The folder this run hosts takes what it lacks before the project goes.
+        self.leave_hosting();
         prj.normalize();
         // Files before the core rows of the cables (plan 2.29, PR 2) get them from their wires, as in the editor's session.
         openecraft_core::line::migrate(&mut prj);
@@ -395,6 +452,7 @@ impl Session {
         self.rows_checked = false;
         self.older = None;
         self.replayed = None;
+        self.replay_conflicts.clear();
         self.host = None;
         self.refused = None;
         self.branch = None;
@@ -446,6 +504,21 @@ impl Session {
     /// fold left ([`replay_journal`]): the next write puts them into the files. The lines of
     /// a program that has the folder open now are its own to fold and stay as they are.
     pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
+        // The folder this run hosts is let go first when it is opened again: the run must not
+        // ask itself to fold. Another project is read before it goes ([`Session::replace_tracked`]).
+        if self.hosts_path(Path::new(path)) {
+            self.leave_hosting();
+        }
+        let opened = self.open_read(path, upgrade);
+        // Not opened: the run keeps its project and hosts its folder again, or joins the program
+        // that took it meanwhile, so that it never writes the files beside a host.
+        if opened.is_err() {
+            self.host_folder(self.last_step());
+        }
+        opened
+    }
+
+    fn open_read(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
         let file = PathBuf::from(path);
         let (conv, is_archive) = if folder::is_index(&file) {
@@ -473,6 +546,7 @@ impl Session {
                     self.saved = base;
                 }
                 self.warnings.extend(replayed.notes());
+                self.replay_conflicts = replayed.report.conflicts;
                 self.replayed = Some((replayed.segments, replayed.seq));
             }
             (conv, false)
@@ -492,6 +566,8 @@ impl Session {
         if conv.converted() && !is_archive {
             self.older = Some(Older { path: file, conv: conv.clone(), upgrade });
         }
+        // An MCP server hosts a folder no other program has open.
+        self.host_folder(self.last_step());
         Ok(conv)
     }
 
@@ -582,7 +658,11 @@ impl Session {
     }
 
     /// The branches start from the project as its folder has it: what is not written yet would be lost with a merge.
-    fn folder_written(&self) -> Result<(), String> {
+    /// The folder this run hosts is folded first: its steps are safe in the journal, but its files lag behind.
+    fn folder_written(&mut self) -> Result<(), String> {
+        if self.hosting.is_some() {
+            self.fold_now()?;
+        }
         if self.branch.is_none() && self.unsaved() {
             return Err(self.not_written().unwrap_or_else(|| tr("Save the project first: its folder does not have the last changes").into()));
         }
@@ -598,12 +678,14 @@ impl Session {
     }
 
     /// Works on `branch` from now on: its project replaces the open one, which waits with its files. A failure changes
-    /// nothing.
+    /// nothing. A folder this run hosts is folded and let go: the journal takes no step of a branch, and the other
+    /// programs get no answer from its project; one of them may host the folder meanwhile.
     pub fn enter_branch(&mut self, branch: openecraft_core::branch::Stored) -> Result<(), String> {
         self.folder_written()?;
         let manifest = self.branch_manifest().ok_or_else(|| tr("Branches need a project folder").to_string())?;
         let head = branch.branch.head(self.main()?)?;
-        self.leave_branch()?;
+        self.back_to_project()?;
+        self.leave_hosting();
         let project = self.project.replace(head).ok_or_else(no_project)?;
         let mut history = History::new(self.project.as_ref().unwrap());
         history.limit_by(openecraft_core::settings::undo_steps);
@@ -619,6 +701,7 @@ impl Session {
             older: self.older.take(),
             raise: self.raise.take(),
             replayed: self.replayed.take(),
+            replay_conflicts: std::mem::take(&mut self.replay_conflicts),
             host: self.host.take(),
         };
         self.path = None;
@@ -629,8 +712,18 @@ impl Session {
     }
 
     /// Back on the project the branch left, with its history. Stays on a branch that cannot be written: its last changes
-    /// would be lost. Returns the branch's name.
+    /// would be lost. Returns the branch's name. An MCP server hosts the folder again, read anew when another program
+    /// changed it meanwhile, or joins the program that has it open now.
     pub fn leave_branch(&mut self) -> Result<Option<String>, String> {
+        let left = self.back_to_project()?;
+        if left.is_some() {
+            self.host_again();
+        }
+        Ok(left)
+    }
+
+    /// [`Session::leave_branch`] without a look at the folder.
+    fn back_to_project(&mut self) -> Result<Option<String>, String> {
         self.write_branch()?;
         let Some(OnBranch { branch, manifest, main }) = self.branch.take() else { return Ok(None) };
         self.project = Some(main.project);
@@ -644,6 +737,7 @@ impl Session {
         self.older = main.older;
         self.raise = main.raise;
         self.replayed = main.replayed;
+        self.replay_conflicts = main.replay_conflicts;
         self.host = main.host;
         self.path = Some(manifest);
         self.simulation = None;
@@ -670,6 +764,24 @@ impl Session {
         if let Some(on) = &self.branch {
             return Err(tr_fmt!("The branch {} is saved by itself; switch back to the project to save it", on.branch.branch.name));
         }
+        if let Some(branch) = &self.mcp_branch {
+            if path.map(Path::new).or(self.path.as_deref()).is_some_and(Path::exists) {
+                return Err(crate::mcp::only_branch(branch));
+            }
+        }
+        let saved = self.save_as(path);
+        // Not saved elsewhere: the folder this run let go for it is hosted again (or joined).
+        if saved.is_err() {
+            self.host_folder(self.last_step());
+        }
+        saved
+    }
+
+    fn save_as(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
+        // Files written beside the program that has the other folder open would be another program's to it.
+        if let Some(other) = path.filter(|p| self.hosted_by_another(Path::new(p))) {
+            return Err(tr_fmt!("{} is open in another program: close it there or choose another place", other));
+        }
         self.forget_parts_index();
         if self.host.is_some() {
             let own = self.path.clone().ok_or_else(no_project)?;
@@ -685,6 +797,16 @@ impl Session {
                 self.host = None;
             }
         }
+        if self.hosting.is_some() {
+            let own = self.path.clone().ok_or_else(no_project)?;
+            // The folder this run hosts: its journal is folded into the files.
+            if path.is_none_or(|p| same_file(Path::new(p), &own)) {
+                self.fold_now()?;
+                return Ok(own);
+            }
+            // Saved elsewhere: this folder gets what it lacks first.
+            self.leave_hosting();
+        }
         // Devices placed in any way get their hidden id in the file: on a copy, which becomes the project once it is
         // written. A project whose devices all have their ids is written as it is.
         let synced = match self.project()?.complete() {
@@ -696,9 +818,6 @@ impl Session {
             None => tr("The project has no file yet: pass a path").to_string(),
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
-        if let Some(branch) = self.mcp_branch.as_ref().filter(|_| path.exists()) {
-            return Err(crate::mcp::only_branch(branch));
-        }
         self.keep_original(&path)?;
         // Another file than the one it was read from: the project is this session's there.
         let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
@@ -770,6 +889,8 @@ impl Session {
                 self.path = Some(path.clone());
                 self.work_on_copy();
             }
+            // An MCP server hosts the folder it saved to.
+            self.host_folder(self.last_step());
             return Ok(path);
         }
         if !folder::is_index(&path) {
@@ -830,6 +951,16 @@ impl Session {
                 return;
             }
         }
+        // The folder this run hosts: a line of its journal now, the files in a fold.
+        if self.hosting.is_some() {
+            self.journal_steps();
+            if self.fold_due_in() == Some(std::time::Duration::ZERO) {
+                if let Err(e) = self.fold() {
+                    self.warnings.push(e);
+                }
+            }
+            return;
+        }
         let (Some(path), Some(prj), Some(saved)) = (self.path.as_ref().filter(|p| layout::is_manifest(p) && p.is_file()), &self.project, &self.saved) else { return };
         if prj == saved {
             return;
@@ -881,7 +1012,14 @@ impl Session {
             if let Some((_, registered)) = &mut self.working {
                 *registered = false;
             }
+            // An MCP server that took the folder over from a host that went hosts it from now on.
+            self.host_folder(self.last_step());
         }
+    }
+
+    /// Whether another program hosts the project folder: it writes its files.
+    pub fn follows_host(&self) -> bool {
+        self.host.is_some()
     }
 
     /// Sends the steps the host of the project folder does not have yet (undo and redo as
@@ -951,6 +1089,9 @@ impl Session {
             Ok(local::Join::Alone) => {
                 self.host = None;
                 self.historied = self.sent;
+                // The run writes the folder alone first: a step the host journaled before it went
+                // without an answer is in its journal and in the project, and a journal of this
+                // run must not hold it a second time. An MCP server hosts the folder after that write.
                 self.take_over_folder();
                 Ok(())
             }
@@ -1162,6 +1303,7 @@ impl Session {
     /// `--author` names one: after a write of a settings file.
     pub fn follow_author(&mut self) {
         self.writer.author = self.author_name();
+        self.follow_journal_author();
     }
 
     /// The history of the library items of the open project folder, read now; none for a
@@ -1231,7 +1373,9 @@ impl Session {
 
     /// The project has changes that are not in its file.
     pub fn unsaved(&self) -> bool {
-        self.project.is_some() && self.saved != self.project
+        // The folder this run hosts has every step in its journal: the files follow in a fold.
+        let journaled = self.hosting_unsafe() == Some(false);
+        self.project.is_some() && self.saved != self.project && !journaled
     }
 
     /// The command line has no session: changes are written back to the project file
@@ -1440,6 +1584,13 @@ impl Session {
         let refused = h.redo(prj);
         self.write_folder();
         refused.map_or(Ok(can), Err).and_then(|can| self.host_refused().map(|()| can))
+    }
+}
+
+impl Drop for Session {
+    /// The folder this run hosts gets what it lacks, and a guest takes it over.
+    fn drop(&mut self) {
+        self.leave_hosting();
     }
 }
 

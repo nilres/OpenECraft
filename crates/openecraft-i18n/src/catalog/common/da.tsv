@@ -806,6 +806,7 @@ State	Tilstand
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Trin {} i batchen ({}) mislykkedes, batchen blev taget tilbage: {}
 Stop	Stop
+Stored scripts	Gemte scripts
 String	Streng
 Strip	Klemrække
 Structure	Struktur
@@ -906,6 +907,7 @@ Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks
+Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown node: {}	Ukendt knude: {}
 Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
@@ -1005,6 +1007,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, jævnhed {}
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
+{} on page {}	{} på side {}
 {} parts	{} artikler
 {} projects	{} projekter
 {} symbols	{} symboler

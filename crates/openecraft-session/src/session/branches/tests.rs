@@ -214,3 +214,62 @@ fn a_host_that_shows_a_branch_takes_no_request_for_the_project_until_it_is_back(
     s.leave_branch().unwrap();
     assert!(s.is_host());
 }
+
+/// [`folder`] whose journal holds, from a program that ended before its fold, renames of pages 0 and 1 from names the
+/// files do not have: opening it leaves two conflicts.
+fn folder_with_conflicts(tag: &str) -> Session {
+    use openecraft_core::engine::{journal::Line, ClientId, Op, Origin, PropRef, Txn, TypedOp, Value, PROJECT};
+    use openecraft_core::store::journal;
+    let s = folder(tag);
+    let manifest = s.branches_manifest().unwrap();
+    let rename = |object: u64, after: &str| TypedOp::SetProp { object, page: PROJECT, prop: PropRef::PageName, before: Value::Text("Before".into()), after: Value::Text(after.into()) };
+    let ops = vec![rename(s.prj.pages[0].id, "Ours 0"), rename(s.prj.pages[1].id, "Ours 1")];
+    drop(s);
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, ops.into_iter().map(Op::Typed).collect());
+    let dir = manifest.parent().unwrap().join(journal::DIR);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("1-2026-12-03-dead.jsonl"), Line::at(5, 1, "dead", &txn, 0).to_json()).unwrap();
+    let mut s = Session::new(Project::default(), None);
+    let loaded = ProjectFolder::open(&manifest).unwrap().load().unwrap();
+    s.replace(loaded.project, Some(manifest.display().to_string()), None);
+    assert_eq!(s.replay_conflicts().len(), 2);
+    s
+}
+
+#[test]
+fn undecided_conflicts_of_the_journal_wait_with_the_project_a_branch_left() {
+    let mut s = folder_with_conflicts("undecided");
+    let (list, waiting) = (s.replay_list(), s.replay_conflicts().to_vec());
+    s.create_branch("a").unwrap();
+    s.create_branch("b").unwrap();
+    s.enter_branch("a").unwrap();
+    assert!(s.replay_conflicts().is_empty(), "they are not the branch's");
+    let shown = s.prj.pages[0].name.clone();
+    assert!(s.take_replayed(&[0]).is_err() && s.take_replayed(&[]).is_err());
+    assert_eq!(s.prj.pages[0].name, shown);
+    // Over another branch and back.
+    s.enter_branch("b").unwrap();
+    assert!(s.replay_conflicts().is_empty());
+    s.leave_branch().unwrap();
+    assert_eq!(s.replay_conflicts(), waiting);
+    assert_eq!(s.replay_list(), list, "the dialog does not open again");
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.prj.pages[0].name, "Ours 0");
+}
+
+#[test]
+fn a_value_of_the_journal_taken_is_not_undone_or_redone_on_a_branch() {
+    let mut s = folder_with_conflicts("undo-taken");
+    let files = s.prj.pages[0].name.clone();
+    s.create_branch("b").unwrap();
+    s.take_replayed(&[0]).unwrap();
+    s.enter_branch("b").unwrap();
+    assert_eq!(s.prj.pages[0].name, files, "the branch started before");
+    assert!(!s.can_undo() && !s.history.can_redo());
+    s.leave_branch().unwrap();
+    assert_eq!(s.prj.pages[0].name, "Ours 0");
+    assert!(s.replay_conflicts().is_empty(), "decided");
+    s.undo();
+    s.enter_branch("b").unwrap();
+    assert!(!s.can_undo() && !s.history.can_redo());
+}

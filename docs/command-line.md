@@ -464,7 +464,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   writes nothing. When the editor closes, the run writes the files alone from then on; when
   it opens the folder again, the run joins it. When the editor was ended before it wrote
   its journal into the files (a crash, a lost power), the run first replays what the
-  journal holds. A second editor that opens the folder joins the first in the same way
+  journal holds. Where the files changed meanwhile (a git pull) and hold another value of a property the
+  journal changed too, the project keeps the files' value: `open_project` counts these
+  conflicts in `replay_conflicts`, the tool `replay_conflicts` lists them per object and
+  property with both values, and `take_replayed --take 0,2` takes the journal's values of
+  the ones named as one step (without `--take` all keep the files' values); the editor asks
+  the same in *File › Project information › Conflicts of the operation journal*. The conflicts wait only while
+  the project is open: once the files are written (the editor writes them soon after opening),
+  the files' values stay. A second editor that opens the folder joins the first in the same way
   and shows its changes; when the first closes, the second takes over the folder and its
   journal. `fold_journal` is for the pre-commit hook of git: it asks the editor to
   write its journal into the files and fails while changes of the journal are not in the
@@ -475,6 +482,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   #!/bin/sh
   exec openecraft-cli fold_journal --path plant
   ```
+
+- **An MCP server as the host.** An MCP server (`openecraft-cli mcp`) that opens a project
+  folder no other program has open is its host, as the editor is: each step of a tool is
+  a line of its own operation journal at once, on the disk before the tool answers, and the files follow after 2 s without a
+  step, after at most 10 s of steps that keep coming, when another program asks, on
+  `save_project` and when the server ends. While the agent thinks, the server answers the
+  other programs: a command line run or a second MCP server that opens the folder joins
+  it, an editor that opens it follows it and shows the agent's changes at once, and the
+  pre-commit hook's `fold_journal` reaches it. A request that arrives during a tool call
+  is answered after it. When the server ends it writes the files, and an editor that
+  follows it takes over the folder; when it is killed, the editor or the next program
+  replays its journal, so nothing is lost. A one-shot run of the command line never hosts:
+  it writes the files before it ends. An `open_project` or a `save_project` elsewhere that fails keeps the folder hosted. A `save_project` onto a project folder another program has open is refused. The tools that read or write the files of the folder it
+  hosts (`show_file`, `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
+  `reorganize_project`, `file_schemas`, `project_history`, `library_history`) write them first. Files another program changed meanwhile (a hand
+  edit, a checkout of git) are kept: the server reads the project again with them, makes its
+  own changes on it again (where both changed one value, the file keeps its value) and says
+  so in the answer of the tool or on stderr. A request that waits longer than 60 s for the
+  end of a tool call is withdrawn: the command line run that sent it does not write its
+  changes and the pre-commit hook refuses the commit; run them again after the call.
+  While its tools work on a branch of the project (`branch_switch`) the server is not the host: it writes the
+  files before, and hosts or joins the folder again when it goes back to the project.
 
 - **Ids of new objects.** Every computer that edits a split project or project folder
   creates its objects under a client number of its own, so two people who add objects

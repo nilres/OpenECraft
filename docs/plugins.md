@@ -1244,6 +1244,8 @@ Suggestions while typing (roadmap 4.13): the command `suggest_translations` of `
 
 Placed property texts: the command `remove_placed_property` (`id`, `key`) of the built-in plugin `properties` removes the text of the key, every copy of it, and answers `removed` and `placed`; a key not placed at the symbol and a key another text of the symbol is docked to are refused. `get_page` lists the `placed_properties` of each symbol: `key`, `dx`, `dy`, `size`, `hidden` and `dock_to`. `place_property` and `remove_placed_property` ignore blanks around `key`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+Local overrides of placement schemes: a text changed at a symbol that uses a scheme (`place_property`, or moved or formatted in the text mode of the editor) is marked as user defined, and placing the scheme again (`apply_property_scheme` without `ids`, `edit_property_schemes`) keeps it. `apply_property_scheme` with `ids` replaces every text. The command `reset_placed_property` (`id`, `key`) takes the scheme's text of the key again; a key the scheme does not place is removed as by `remove_placed_property`. It answers `scheme`, `placed` and `user_defined`. `get_page` gives every symbol of a scheme its `scheme` and `user_defined`, and every entry of `placed_properties` its `user_defined`. A project with such a text is written in format 2026.12.21. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 Further placements: a symbol that shows a function drawn elsewhere (roadmap 2.19) has `placement_of`, the item id of the symbol of that function, in `get_page`; its `label` and `function_text` are those of the function. `update_symbol` with `label` or `function_text` and the property commands change the function, and are refused where it is drawn on a released page.
 
 Placement operations (roadmap 2.19): the built-in plugin `drawing` has five commands for the symbols of a device. `id` is the item id of a symbol; `list_placements` gives for each symbol also `function`, the id of the symbol that holds its function, and `main`, whether that function is the main function of the device or could be it. `place_function` (`id`, `page`, `symbol`, `x`, `y`, optional `rotation`, `mirror` and `exact`) draws the function of `id`, a function or one of its placements, once more. `x` and `y` are rounded to 4 mm; with `exact` they stay as given. The new symbol is a further placement and has to be a single-line or overview symbol; on an overview page any symbol but a P&ID one will do. A function drawn only in single-line takes its multi-line symbol on a schematic page: the new symbol is the function then and the old one its placement, and the answer says so in `function_moved` (`from`, `to`). It refuses this where another symbol has the main function of the device (an auxiliary function stays auxiliary beside it), where the only main function would become a contact, and for a P&ID symbol. `move_placement` (`id`, `x`, `y`, optional `page`) moves a symbol, also to another page; it keeps its id, its tag and its links, and the wires of the page it leaves stay there. Both refuse a graphics page, a representation type that is not active and a second placement of a type other than `overview`; `move_placement` also keeps the function itself off an overview page, unless its symbol is an overview symbol, and the only main function of a device, drawn in single-line. `replace_symbol` (`id`, `symbol`) exchanges the symbol for one with the same number of connection points and refuses another number, which `update_symbol` takes; a further placement stays one with both. An exchange that changes the representation type is checked like a move and refused where it would leave the device without a main function. These three answer with the symbol, its `page` and its representation type (`type`), the first two also with `wires_cut` when the symbol was put into wires. `remove_placement` (`id`) removes a symbol and answers with `removed`, `tag` and `function`, the symbol that holds the function now, or `null` when the function is gone with its only symbol. It refuses the only placement of the main function; an overview or an item of the panel layout does not count as another one. `set_main_function` (`id`) makes the function the main function of its device: its other symbols of a main function become auxiliary functions. It answers with `tag`, `main` and `auxiliary` (their ids), and refuses a function that is in no representation that can hold the main function and, beside other functions, a symbol that draws no main function, such as a contact. A device left with auxiliary functions alone (its main function deleted or given another tag, a copy) gets the first of them as its main function. All five refuse a symbol that belongs to no device, a rail, a duct or another panel item that is no device and a change on a released page. The representation type follows from the page and the symbol. The project setting `project.active_representation_types` lists the active types, their keys separated by commas (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, …; empty: all), and refuses an unknown key; the check `representation_types` warns of symbols of devices drawn in another type. When a function passes to another symbol, by `remove_placement`, `place_function` or the deletion of its symbol, that symbol with its own item id is the function from then on: read the id from the answer or from `list_placements` again. The additions are backwards compatible; `API_VERSION` is unchanged. `link_placement` (`id`, `function`) makes the symbol `id` a further placement of the function `function` of its device drawn elsewhere: a single-line or overview symbol, or a drawing in multi-line on a schematic page with the same kind of function and the same connection point designations, which becomes its pair cross-reference (type `pair_cross_reference`, as in EPLAN). A pair cross-reference has no wires: `link_placement` refuses a drawing with wires and names its wired connection points. The wired function and its pair cross-reference refer to each other, and the main function of the device no longer lists that function. With `function` 0 the symbol is a function of its own again. It answers with `id`, `function` and the representation type (`type`). The project check reports connection point designations of a device used by two of its functions drawn the same way and offers `link_placement` as the quick fix.
@@ -1269,7 +1271,7 @@ The symbols and function definitions of the project keep an item number of their
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
@@ -1309,6 +1311,34 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Stored scripts
+
+A project keeps scripts: sequences of commands that run as one change with one undo step. `define_script` (`definition`) stores one after checking it, `list_scripts` lists them and `delete_script` (`name`) removes one. Each script is a command of its own, `script_<name>`, with the parameters it declares: the command line, the MCP server and `batch` offer it like any other command, and `batch` with `dry_run` shows what it would change. The editor keeps the scripts of a project but does not offer them yet.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- An argument is a literal or an expression of the format language, written as `{"=": "…"}`. Expressions read the parameters, the element of a `for_each` (`item`, or the name in `as`) and the answers kept by `result`; lists count from 1, and an object in a list is named by its position (`pages[1].name`), not by a filter. A field an answer does not have is empty.
+- A parameter with a `default` can be left out of a call.
+- `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands, goes through at most 100,000 elements of its lists and keeps at most 32 MB of answers.
+- A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
+- A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
 
 ### Page types
 

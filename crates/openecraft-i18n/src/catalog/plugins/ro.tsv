@@ -1243,6 +1243,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selectiv până 
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectivitatea și protecția de rezervă a perechilor de dispozitive din tabelele producătorilor, după numărul de articol; adaugă, înlocuiește sau elimină o intrare
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Trimite simbolurile, textele, imaginile și formele în spatele celorlalte de același fel
 Separator: semicolon, comma or tab	Separator: semicolon, comma sau tab
+Sequences of commands kept in the project, each a command of its own	Secvențe de comenzi păstrate în proiect, fiecare o comandă proprie
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Stabilește o setare pentru proiect; nivelul proiectului are prioritate față de utilizator, stație de lucru și companie (cu excepția setărilor acestui computer, precum project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Setează modul de afișare a referințelor încrucișate (numai setările indicate) și afișează setările
 Sets how the terminals of a jumper are bridged	Setează modul în care sunt puntate bornele unei punți

@@ -507,6 +507,20 @@ fn the_journal_of_an_older_version_is_replayed() {
     replay(&mut prj, &show, &mut report);
     assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
     assert!(prj == on);
+    // The files changed the option otherwise meanwhile: they keep it, with its content once, and the line's can be taken.
+    prj.model_options.options[0].description = "Theirs".into();
+    let mut report = Report::default();
+    replay(&mut prj, &hide, &mut report);
+    report.settle(&prj);
+    assert_eq!(report.conflicts.len(), 1, "{:?}", report.conflicts);
+    let c = &report.conflicts[0];
+    assert_eq!(c.property, "/model_options/options");
+    assert_eq!(prj.model_options.options[0].description, "Theirs");
+    assert_eq!(page_of(&prj, id).symbols.iter().filter(|s| member.contains(&s.id)).count(), 1);
+    assert!(prj.switched_off().next().is_none());
+    assert!(c.fits(&mut prj.clone()) && c.values(&prj).0 != c.values(&prj).1);
+    c.ours.as_ref().unwrap().apply(&mut prj).unwrap();
+    assert!(prj.model_options.options == off.model_options.options);
 }
 
 #[test]
@@ -701,11 +715,11 @@ fn a_kept_page_comes_back_after_the_page_named() {
 fn another_state_of_switched_off_content_comes_back_switched_off() {
     let (mut prj, id) = mixed();
     set_active(&mut prj, "Off", false).unwrap();
-    let symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
+    let mut symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
         Item::Symbol(s) => Some(s.clone()),
         _ => None,
     });
-    let mut symbol = symbols.last().unwrap();
+    let mut symbol = symbols.next_back().unwrap();
     symbol.function_text = "Another state".into();
     prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Symbol(symbol), order: Vec::new() }]);
     settle(&mut prj);

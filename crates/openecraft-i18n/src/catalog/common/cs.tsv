@@ -806,6 +806,7 @@ State	Stav
 Status	Stav
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} dávky ({}) selhal, dávka byla vrácena zpět: {}
 Stop	Stop
+Stored scripts	Uložené skripty
 String	String
 Strip	Svorkovnice
 Structure	Struktura
@@ -907,6 +908,7 @@ Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
 Unknown macro box	Neznámý rámeček makra
+Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown node: {}	Neznámý uzel: {}
 Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
@@ -1006,6 +1008,7 @@ yes	ano
 {} lx, uniformity {}	{} lx, rovnoměrnost {}
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
+{} on page {}	{} na stránce {}
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} symbols	Symboly: {}
