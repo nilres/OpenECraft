@@ -639,7 +639,7 @@ fn a_new_project_writes_no_database() {
     assert!(all.contains(&"project.json".to_string()) && all.iter().any(|f| f.starts_with("pages/")) && all.iter().any(|f| f.starts_with("data/")));
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
     let ignored: Vec<&str> = ignore.lines().filter(|l| !l.starts_with('#')).collect();
-    for entry in ["/journal/", "/.cache/", "/.session/", "/.save/", ".lock", "/output/", "/backup.oecz", "*.tmp"] {
+    for entry in ["/journal/", "/branches/", "/.cache/", "/.session/", "/.save/", ".lock", "/output/", "/backup.oecz", "*.tmp"] {
         assert!(ignored.contains(&entry), "{entry} is ignored");
     }
     assert!(ignored.iter().all(|l| !l.contains("history")), "history/ is committed");
@@ -1024,11 +1024,11 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
     edited.pages[0].name.push_str(" (edited)");
     folder.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
-    assert_eq!(ignore, ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n/journal/\n/backup.oecz\n");
+    assert_eq!(ignore, ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n/journal/\n/branches/\n/backup.oecz\n");
     // Lines without the leading slash count as well; nothing is added twice.
-    std::fs::write(dir.join(".gitignore"), "journal/\nbackup.oecz\n").unwrap();
+    std::fs::write(dir.join(".gitignore"), "journal/\nbranches/\nbackup.oecz\n").unwrap();
     folder.save(&edited).unwrap();
-    assert_eq!(std::fs::read_to_string(dir.join(".gitignore")).unwrap(), "journal/\nbackup.oecz\n");
+    assert_eq!(std::fs::read_to_string(dir.join(".gitignore")).unwrap(), "journal/\nbranches/\nbackup.oecz\n");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -3300,6 +3300,20 @@ fn a_commit_that_finishes_a_step_of_its_own_records_the_files_the_step_put_in_pl
     let project = reopened.load().unwrap().project;
     assert_eq!((project.pages[0].name.as_str(), project.pages[1].name.as_str()), ("Crashed", "Next"));
     assert_eq!(reopened.changed_since_fold(), Some(Vec::new()), "the record holds the files as they are");
+}
+
+#[test]
+fn a_whole_save_finishes_a_staged_step_of_its_own_before_it_writes() {
+    let (fs, dir, mut store, loaded) = crashed_commit("own-repair-save");
+    let mut saved = loaded.clone();
+    saved.pages[0].name = "Saved".into();
+    assert_eq!(store.save_with(&saved, None).unwrap().foreign, 0, "the files of its own step are no other program's");
+    assert!(!fs.exists(&dir.join(fold::STAGED)));
+    // The next commit finds no older step to put over the save.
+    let mut edited = saved.clone();
+    edited.pages[1].name = "Next".into();
+    store.commit_folded(&Changeset::between(Some(&saved), &edited).unwrap(), Some(8), &fold::Retry::default(), None).unwrap();
+    assert_eq!(first_page_name(&fs, &dir), "Saved");
 }
 
 /// Review of PR 9: an archive written beside the window takes the files beside the project as

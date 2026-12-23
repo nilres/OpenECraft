@@ -102,6 +102,17 @@ fn a_held_lease_renews_when_due_and_gives_its_number_to_a_save_while_fresh() {
     assert_eq!(held.renew_if_due(4), Err(LeaseError::Lost { by: 2 }));
 }
 
+#[test]
+fn a_held_lease_takes_the_time_of_the_share_not_that_of_the_computer() {
+    // The clock of the memory file system starts in 1970, far from that of this computer.
+    let fs: Fs = MemoryFs::shared();
+    let dir = plant(&fs);
+    let Claim::Host(lease) = claim(fs.clone(), &dir, me("pc-1"), 0, Times::default()).unwrap() else { panic!("hosts") };
+    let held = Held::new(lease);
+    assert_eq!(held.may_save(), Ok(1));
+    assert!(!fs.exists(&dir.join(SAVE_DIR).join(crate::storage::stamps::CLOCK)), "the file the time was taken with is gone");
+}
+
 /// A memory file system on which the first renames of a folder fail as held by another
 /// program (a file of a host still open in its fence on Windows or SMB).
 #[derive(Debug)]

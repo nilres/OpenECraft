@@ -448,6 +448,224 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
 }
 
 #[test]
+fn a_change_of_whole_fields_is_made_again_with_its_values() {
+    let before = openecraft_core::sample::demo_project();
+    let page = before.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    // Two symbols with one id cannot be told apart: the pages are set whole.
+    let mut after = before.clone();
+    let twin = after.pages[page].symbols[0].clone();
+    after.pages[page].symbols.push(twin);
+    let ops = engine::diff(&before, &after);
+    assert!(ops.iter().any(TypedOp::is_whole_objects));
+    let mut theirs = before.clone();
+    theirs.info.name = "Theirs".into();
+    let mut report = replay_line::Report::default();
+    replay_line::replay(&mut theirs, &line_of(ops.clone()), &mut report);
+    assert_eq!((report.lost, report.conflicts.len()), (0, 0));
+    assert_eq!((theirs.info.name.as_str(), theirs.pages[page].symbols.len()), ("Theirs", after.pages[page].symbols.len()));
+    // The other program changed the pages too: left out, and counted for the warning.
+    let mut theirs = before.clone();
+    theirs.pages[page].name = "Theirs".into();
+    let mut report = replay_line::Report::default();
+    replay_line::replay(&mut theirs, &line_of(ops), &mut report);
+    assert_eq!((report.lost, report.conflicts.len()), (0, 1));
+}
+
+#[test]
+fn files_of_another_program_leave_the_consent_to_the_newest_format() {
+    let dir = temp_dir("hosting-foreign-raise");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    s.raise = Some(crate::session::Upgrade::Agreed);
+    let index = dir.join("plant").join("project.json");
+    let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"description\": \"", "\"description\": \"Theirs ", 1);
+    std::fs::write(&index, &theirs).unwrap();
+    rename_in_run(&mut s, "Ours").unwrap();
+    s.fold_now().unwrap();
+    assert!(s.project().unwrap().info.description.starts_with("Theirs "), "read again");
+    assert!(s.raise == Some(crate::session::Upgrade::Agreed));
+}
+
+#[test]
+fn a_save_onto_a_folder_another_program_has_open_is_refused() {
+    let file = demo_folder(&temp_dir("hosting-save-onto"));
+    let theirs = demo_folder(&temp_dir("hosting-save-onto-other"));
+    let mut s = mcp_on(&file);
+    let mut other = mcp_on(&theirs);
+    rename_in_run(&mut s, "Ours").unwrap();
+    let name = stored(&theirs).info.name;
+    let refused = s.save(Some(theirs.to_str().unwrap())).unwrap_err();
+    assert!(refused.contains("is open in another program"), "{refused}");
+    assert_eq!(stored(&theirs).info.name, name, "nothing written beside its host");
+    assert!(s.is_host() && s.hosts_path(&file), "the server keeps its folder");
+    // Its own folder is saved as before, and the other one once it is let go.
+    s.save(Some(file.to_str().unwrap())).unwrap();
+    assert_eq!(stored(&file).info.name, "Ours");
+    other.close_folder();
+    s.save(Some(theirs.to_str().unwrap())).unwrap();
+    assert_eq!(stored(&theirs).info.name, "Ours");
+}
+
+fn branch_name(plant: &Path, branch: &str) -> String {
+    openecraft_core::branch::Branches::new(fsys::native(), plant).open(branch).unwrap().branch.project().unwrap().info.name
+}
+
+#[test]
+fn a_host_folds_and_lets_go_of_the_folder_while_it_works_on_a_branch() {
+    let dir = temp_dir("hosting-branch");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = mcp_on(&file);
+    rename_in_run(&mut s, "Main").unwrap();
+    assert_ne!(stored(&file).info.name, "Main", "only in the journal");
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    assert_eq!(stored(&file).info.name, "Main", "folded before the branch");
+    assert_eq!(branch_name(&plant, "agent"), "Main", "the branch starts from the last step");
+    assert!(!s.is_host() && !local::is_hosted(&Native, &plant), "another program may host the folder");
+    let lines = all_lines(&plant).len();
+    rename_in_run(&mut s, "On the branch").unwrap();
+    assert!(!s.unsaved(), "the branch has the step");
+    assert!(!s.serve_clients() && s.between_calls().is_empty() && s.fold_due_in().is_none());
+    s.host_folder(0);
+    assert!(!s.is_host(), "never the host with the project of a branch");
+    assert!(s.save(None).is_err(), "a branch is saved by itself");
+    assert!(!s.is_host() && s.branch.is_some());
+    assert_eq!(all_lines(&plant).len(), lines, "no line of the branch in the journal of the project");
+    // Back: the host again, with the history of the project.
+    s.leave_branch().unwrap();
+    assert!(s.is_host() && s.can_undo());
+    assert_eq!(s.project().unwrap().info.name, "Main");
+    rename_in_run(&mut s, "Main again").unwrap();
+    assert_eq!(all_lines(&plant).len(), lines + 1);
+    s.fold_now().unwrap();
+    assert_eq!((stored(&file).info.name, branch_name(&plant, "agent")), ("Main again".to_string(), "On the branch".to_string()));
+}
+
+#[test]
+fn a_host_back_from_a_branch_reads_what_another_program_wrote_meanwhile() {
+    let dir = temp_dir("hosting-branch-changed");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    let mut other = mcp_on(&file);
+    assert!(other.is_host());
+    rename_in_run(&mut other, "Theirs").unwrap();
+    drop(other);
+    s.leave_branch().unwrap();
+    assert!(s.is_host());
+    assert_eq!(s.project().unwrap().info.name, "Theirs");
+    assert!(s.take_warnings().iter().any(|w| w.contains("while the tools worked on a branch")));
+    s.edit("rename_page", |p| p.pages[0].name = "Ours".into()).unwrap();
+    s.commit();
+    s.fold_now().unwrap();
+    let both = stored(&file);
+    assert_eq!((both.info.name.as_str(), both.pages[0].name.as_str()), ("Theirs", "Ours"));
+}
+
+/// The journal of the folder of `manifest` gets, from a program that ended before its fold, a rename of page 0 from a
+/// name the files do not have: opening the folder leaves a conflict.
+fn conflicting_rename(manifest: &Path) {
+    let rename = TypedOp::SetProp { object: stored(manifest).pages[0].id, page: PROJECT, prop: PropRef::PageName, before: Value::Text("Before".into()), after: Value::Text("Ours".into()) };
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, vec![Op::Typed(rename)]);
+    let dir = manifest.parent().unwrap().join(journal::DIR);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("1-2026-12-03-dead.jsonl"), Line::at(5, 1, "dead", &txn, 0).to_json()).unwrap();
+}
+
+#[test]
+fn a_host_back_from_a_branch_has_the_conflicts_that_waited() {
+    let dir = temp_dir("hosting-branch-conflicts");
+    let file = demo_folder(&dir);
+    conflicting_rename(&file);
+    let mut s = mcp_on(&file);
+    assert!(s.is_host() && s.replay_conflicts().len() == 1);
+    s.take_warnings();
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    assert!(s.replay_conflicts().is_empty());
+    s.leave_branch().unwrap();
+    assert!(s.is_host());
+    assert!(!s.take_warnings().iter().any(|w| w.contains("while the tools worked on a branch")), "nobody changed the project meanwhile");
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Ours");
+}
+
+#[test]
+fn a_host_that_reads_the_folder_again_after_a_branch_keeps_the_conflicts_that_waited() {
+    let dir = temp_dir("hosting-branch-conflicts-changed");
+    let file = demo_folder(&dir);
+    conflicting_rename(&file);
+    let mut s = mcp_on(&file);
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    let mut other = mcp_on(&file);
+    rename_in_run(&mut other, "Theirs").unwrap();
+    drop(other);
+    s.leave_branch().unwrap();
+    assert_eq!(s.project().unwrap().info.name, "Theirs");
+    assert_eq!(s.replay_conflicts().len(), 1);
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Ours");
+}
+
+#[test]
+fn a_host_back_from_a_branch_joins_the_program_that_has_the_folder_open_now() {
+    let dir = temp_dir("hosting-branch-join");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    let done = Arc::new(AtomicBool::new(false));
+    let (ready, hosted) = channel();
+    let other = std::thread::spawn({
+        let (file, done) = (file.clone(), done.clone());
+        move || {
+            let mut other = mcp_on(&file);
+            assert!(other.is_host());
+            rename_in_run(&mut other, "Theirs").unwrap();
+            ready.send(()).unwrap();
+            while !done.load(Ordering::Relaxed) {
+                other.serve_clients();
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            other.project().unwrap().info.name.clone()
+        }
+    });
+    hosted.recv().unwrap();
+    s.leave_branch().unwrap();
+    assert!(!s.is_host() && s.follows_host());
+    assert_eq!(s.project().unwrap().info.name, "Theirs", "read after its fold");
+    rename_in_run(&mut s, "From the guest").unwrap();
+    done.store(true, Ordering::Relaxed);
+    assert_eq!(other.join().unwrap(), "From the guest");
+}
+
+#[test]
+fn an_mcp_server_kept_on_a_branch_does_not_host_the_folder_while_it_works() {
+    let dir = temp_dir("hosting-branch-kept");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let name = stored(&file).info.name;
+    let mut s = session();
+    s.mcp_branch = Some("agent".into());
+    let input = [call(1, "open_project", serde_json::json!({ "path": file.to_str().unwrap() })), call(2, "set_project_info", serde_json::json!({ "name": "By the agent" }))].join("\n");
+    crate::mcp::serve(&mut s, std::io::Cursor::new(input.into_bytes()), Output::default()).unwrap();
+    assert!(!s.is_host() && s.branch.is_some());
+    assert_eq!((stored(&file).info.name, branch_name(&plant, "agent")), (name, "By the agent".to_string()));
+}
+
+#[test]
+fn an_author_set_while_hosting_names_the_next_lines_of_the_journal() {
+    let dir = temp_dir("hosting-author");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    s.set_author(Some("Ann".into()));
+    rename_in_run(&mut s, "By Ann").unwrap();
+    s.set_author(Some("Bob".into()));
+    rename_in_run(&mut s, "By Bob").unwrap();
+    s.fold_now().unwrap();
+    let authors: Vec<String> = all_lines(&dir.join("plant")).into_iter().map(|l| l.author).collect();
+    assert_eq!(authors, ["Ann", "Bob"]);
+}
+
+#[test]
 fn a_tool_on_the_files_of_the_hosted_folder_finds_the_steps_of_the_journal() {
     let dir = temp_dir("hosting-files");
     let file = demo_folder(&dir);

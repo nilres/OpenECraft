@@ -357,6 +357,10 @@ step is `.save/staged.json`: a program before staged saves finishes `.save/fold.
 and would remove the files of a staged step and its journal. Tests: a host stalled in a repair removes nothing of
 the next host, a staged journal never at `.save/fold.json`, a takeover finishes the step before the open, a commit
 that finishes its own step records its files.
+Amended after the third review of PR 5c: the journal of a staged step names the hashes of the files in place before
+it too, as that of a step beside its places does, so that the repair keeps a file another program changed since the
+crash, and it leaves the folded number where it was when a file stays (`fold::left_to_do`, one rule for both). A
+whole save finishes a staged step of its own host first. The lease ends with its folder in a session.
 Amended with the dialog per property (after PR 5c, left for later by PR 3, 5b and 5c): a conflict keeps the op of the
 line beside the op that takes its value (`Conflict::line`), so `Conflict::values` gives the files' value and the
 journal's of the property (the values at the JSON paths that differ), also where no op can take it; the rows
@@ -390,6 +394,9 @@ the line changed others too, those others are put and only the one is asked for 
 them unsaid). A conflict goes when a later line sets the value the files hold, or when the lines take their change
 back; the counter of the ids never goes back. The lists of conflicts are numbered across the sessions of the program,
 since one dialog serves the projects of all windows.
+Amended with the branches of a project (roadmap 3.12): the conflicts are the project's and wait with it while a branch
+is worked on. There the list is empty and `take_replayed` is refused; back on the project they are asked for again, over
+the files as they are then (`conflicts::join`), under the same number when nothing changed.
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.

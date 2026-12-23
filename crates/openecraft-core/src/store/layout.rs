@@ -59,13 +59,13 @@ const LATER_ATTRIBUTES: [(u32, &str); 4] = [
     (16, "revisions/** -text"),
 ];
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
-const NON_PROJECT_DIRS: [&str; 5] = ["journal", CACHE, ".session", ".save", "output"];
+const NON_PROJECT_DIRS: [&str; 6] = ["journal", "branches", CACHE, ".session", ".save", "output"];
 /// The folder of the caches (open cache, search indexes), which can always be deleted and rebuilt.
 pub const CACHE: &str = cache::DIR;
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
 /// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
 const DB_LAYOUT: u32 = 3;
-const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
+const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/branches/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
 
 /// The files of a folder as they were when its project was read or last saved, by path in
 /// the folder: their stamps (`storage::stamps`; `documents/` files by their name: no hash)
@@ -135,7 +135,7 @@ static RECORDED: Mutex<BTreeMap<Key, String>> = Mutex::new(BTreeMap::new());
 /// project, added to a `.gitignore` an older version wrote (also found without the `/`):
 /// the record and the daily backup. Not the open cache: `.cache/` ignores itself, so a
 /// `.gitignore` git tracks is not changed for it.
-const OWN_FILES: [&str; 2] = ["/journal/", "/backup.oecz"];
+const OWN_FILES: [&str; 3] = ["/journal/", "/branches/", "/backup.oecz"];
 
 /// The content of `Name.oecproj`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -1258,12 +1258,12 @@ impl ProjectFolder {
     }
 
     fn save_touching(&self, prj: &Project, touched: &mut Touched) -> Result<Saved, String> {
-        if let Some(lease) = &self.lease {
-            lease.may_save().map_err(|e| e.to_string())?;
-        }
-        // A step a crash or a refused rename stopped is finished first: later it would take its
-        // files over those of this save.
-        let theirs = self.finish_step(&fold::Retry::default())?;
+        let under = self.lease.as_ref().map(lease::Held::may_save).transpose().map_err(|e| e.to_string())?;
+        // A step a crash or a refused rename stopped is finished first, also a staged one of this
+        // host: later it would take its files over those of this save.
+        let repaired = fold::recover_as(&*self.fs, self.dir(), under, &fold::Retry::default())?;
+        self.step_finished();
+        let theirs = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -1292,6 +1292,10 @@ impl ProjectFolder {
         let items: Vec<String> = walk(fs, &dir.join(LIBRARY)).iter().map(|path| rel_path(dir, path)).collect();
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        // The files of the step finished are no other program's.
+        if let Some(done) = &repaired {
+            see_again(fs, dir, &mut seen, &done.changed);
+        }
         let mut saved = Saved { foreign: theirs, ..Saved::default() };
         let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
         files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
