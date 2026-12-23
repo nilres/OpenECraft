@@ -655,14 +655,16 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
             }
         }
         TypedOp::Allocate { group, scope, value, before, after } => replay_allocate(p, op, (group, scope, value), *before, *after),
-        TypedOp::SwitchOption { option, after, .. } => {
-            let target = target_of(op);
-            match p.model_options.get(option).map(|o| o.active) {
-                None => Outcome::Conflict(target, "active".into(), None),
-                Some(now) if now == *after => Outcome::Already,
-                Some(_) => put(p, op, &target),
-            }
-        }
+        TypedOp::SwitchOption { option, after, .. } => replay_switch(p, op, option, *after),
+    }
+}
+
+/// [`replay_op`] of a [`TypedOp::SwitchOption`] of `option`.
+fn replay_switch(p: &mut Project, op: &TypedOp, option: &str, after: bool) -> Outcome {
+    match p.model_options.get(option).map(|o| o.active) {
+        None => Outcome::Conflict(target_of(op), property_of(op), None),
+        Some(now) if now == after => Outcome::Already,
+        Some(_) => put(p, op, &target_of(op)),
     }
 }
 
