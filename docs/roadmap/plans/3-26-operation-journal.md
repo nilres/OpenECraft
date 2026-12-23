@@ -388,6 +388,11 @@ conflict over the project with the ones before it taken, so a move onto a page a
 with it. Left for later: the undecided conflicts are not kept on disk. The first fold of the editor writes the
 replayed project and drops the segments, so they wait only while the project stays open (Later says so), and undo
 of Apply does not offer them again.
+Amended after the third review: where a line and the files changed one property of an object to different values and
+the line changed others too, those others are put and only the one is asked for (before, keeping the files' value lost
+them unsaid). A conflict goes when a later line sets the value the files hold, or when the lines take their change
+back; the counter of the ids never goes back. The lists of conflicts are numbered across the sessions of the program,
+since one dialog serves the projects of all windows.
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.

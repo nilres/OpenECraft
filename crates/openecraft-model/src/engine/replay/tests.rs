@@ -142,7 +142,8 @@ fn the_same_property_of_an_object_is_a_conflict_with_the_line_value_to_take() {
     let mut p = before.clone();
     p.pages[0].texts[0].text = "Valve".into();
     let report = replay_all(&mut p, &[line]);
-    assert_eq!(p.pages[0].texts[0], text(17, "Valve", 3.5), "nothing of a conflicting op is put");
+    assert_eq!(p.pages[0].texts[0], text(17, "Valve", 4.0), "the size only the line changed is put");
+    assert_eq!((report.merged, report.conflicts.len()), (1, 1));
     assert_eq!(report.conflicts[0].property, "/text/text", "the kind of the object, then the property");
     report.conflicts[0].ours.as_ref().unwrap().apply(&mut p).unwrap();
     assert_eq!(p.pages[0].texts[0], text(17, "Pump 2", 4.0));
@@ -528,4 +529,66 @@ fn a_conflict_of_a_device_renamed_since_follows_its_id() {
     assert_eq!(conflict.values(&p), (Some("Valve".into()), Some("Fan".into())));
     assert!(matches!(conflict.take(&mut p), Retaken::Put(_)));
     assert_eq!((p.devices.get("-K2").map(|d| d.description.as_str()), p.devices.get("-K1")), (Some("Fan"), None));
+}
+
+/// A conflict a later line settles is none: the files hold the last value already, or the change was taken back.
+#[test]
+fn a_conflict_the_later_lines_settle_is_dropped() {
+    let rename = |before: &str, after: &str| TypedOp::SetProp { object: PAGE, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before.into()), after: Value::Text(after.into()) };
+    // A fold wrote the page but not the folded number: the files hold the value of the last line.
+    let mut p = project();
+    p.pages[0].name = "B".into();
+    let mut report = replay_all(&mut p, &[line(1, vec![rename("", "A")]), line(2, vec![rename("A", "B")])]);
+    report.settle(&p);
+    assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
+    assert_eq!(p.pages[0].name, "B");
+    // Renamed and undone, while a pull renamed the page: the journal changed nothing.
+    let mut p = project();
+    p.pages[0].name = "T".into();
+    let mut report = replay_all(&mut p, &[line(1, vec![rename("1", "A")]), line(2, vec![rename("A", "1")])]);
+    report.settle(&p);
+    assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
+    // A later change of another property settles nothing.
+    let before = project();
+    let mut first = before.clone();
+    first.pages[0].texts[0].text = "A".into();
+    let mut second = first.clone();
+    second.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    let mut report = replay_all(&mut p, &[line_between(1, &before, &first), line_between(2, &first, &second)]);
+    report.settle(&p);
+    assert_eq!((report.conflicts.len(), p.pages[0].texts[0].size), (1, 4.0));
+}
+
+#[test]
+fn a_conflict_of_a_key_with_a_slash_or_a_comma_gives_its_values() {
+    use serde_json::json;
+    let ids = |id: &str| FieldValue::library_ids([("symbol".to_string(), [("Pump 1/2, ~left".to_string(), id.to_string())].into())].into());
+    let mut p = project();
+    TypedOp::set_field(FieldValue::library_ids(Default::default()), ids("theirs")).apply(&mut p).unwrap();
+    let report = replay_all(&mut p, &[line(1, vec![TypedOp::set_field(ids("before"), ids("ours"))])]);
+    assert_eq!(report.conflicts.len(), 1);
+    assert_eq!(report.conflicts[0].values(&p), (Some(json!("theirs")), Some(json!("ours"))));
+    assert_eq!(path_text(&report.conflicts[0].property), "/library_ids/symbol/Pump 1/2, ~left");
+}
+
+#[test]
+fn the_values_of_a_conflict_never_show_the_mark_of_a_device_id() {
+    let tag = |id: u64| Value::Text(format!("{}{id}", crate::model::structure_refs::PENDING_MARK));
+    let mut p = project();
+    let op = TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolTag, before: Value::Text(String::new()), after: tag(77) };
+    let report = replay_all(&mut p, &[line(1, vec![op])]);
+    assert_eq!(report.conflicts.len(), 1);
+    assert_eq!(report.conflicts[0].values(&p).1, Some("?77".into()));
+    assert!(matches!(report.conflicts[0].take(&mut p), Retaken::Not));
+}
+
+#[test]
+fn the_counter_of_the_ids_never_goes_back() {
+    let count = |before, after| TypedOp::set_field(FieldValue::next_id(before), FieldValue::next_id(after));
+    let mut p = project();
+    p.next_id = 20;
+    let report = replay_all(&mut p, &[line(1, vec![count(10, 11)])]);
+    assert_eq!((p.next_id, report.already, report.conflicts.len()), (20, 1, 0));
 }

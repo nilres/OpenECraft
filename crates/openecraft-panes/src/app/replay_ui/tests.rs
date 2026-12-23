@@ -184,3 +184,16 @@ fn later_says_the_conflicts_wait_only_while_the_project_stays_open() {
     // The first fold writes the replayed project and drops the journal's segments: the undecided conflicts live in memory.
     assert!(LATER.contains("while the project stays open"), "{LATER}");
 }
+
+#[test]
+fn the_conflicts_of_two_open_projects_are_told_once_each_and_not_mixed_up() {
+    let (_a, a) = opened_with_conflicts("window-a");
+    let (_b, b) = opened_with_conflicts("window-b");
+    let mut st = ReplayUi::default();
+    assert!(st.notice(&a));
+    st.rows(&a);
+    assert!(st.notice(&b), "the other project has conflicts of its own");
+    st.rows(&b);
+    assert_eq!(st.builds, 2, "the rows of the other project are not shown");
+    assert!(!st.notice(&a) && !st.notice(&b), "the project in front changes: neither asks again");
+}

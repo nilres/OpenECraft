@@ -640,7 +640,7 @@ impl Session {
             self.replay_notes.push(replay::conflicts_note(report.conflicts.len()));
             self.replay_conflicts.retain(|old| !report.conflicts.iter().any(|c| c.target == old.target && c.property == old.property));
             self.replay_conflicts.extend(report.conflicts);
-            self.replay_list += 1;
+            self.replay_list = super::next_list();
             self.undecided = true;
         }
         true

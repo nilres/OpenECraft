@@ -61,6 +61,12 @@ const DRAWINGS_PAUSE_MS: u64 = 60_000;
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
+/// The next number of a list of replay conflicts ([`Session::replay_list`]).
+fn next_list() -> u64 {
+    static LISTS: AtomicU64 = AtomicU64::new(1);
+    LISTS.fetch_add(1, Ordering::Relaxed)
+}
+
 /// The reports beyond the built-in ones (a plugin's, a definition of the project) the window asks for by itself once
 /// an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
 fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
@@ -334,7 +340,7 @@ pub struct Session {
     /// The changes of the replay the project kept its own values for, with the ops that take
     /// the journal's ([`Session::take_replayed`]).
     replay_conflicts: Vec<Conflict>,
-    /// Counts the changes of `replay_conflicts` ([`Session::replay_list`]).
+    /// The number of the list in `replay_conflicts` ([`Session::replay_list`]).
     replay_list: u64,
     /// What the replay did, to show once ([`Session::take_notes`]).
     replay_notes: Vec<String>,
@@ -696,7 +702,7 @@ impl Session {
             confirmed: BTreeSet::new(),
             discarded: false,
             replay_conflicts: Vec::new(),
-            replay_list: 0,
+            replay_list: next_list(),
             replay_notes: Vec::new(),
             unfolded_since: None,
             last_edit: 0,
@@ -824,7 +830,7 @@ impl Session {
         self.mark_saved();
         self.replay_conflicts.clear();
         self.undecided = false;
-        self.replay_list += 1;
+        self.replay_list = next_list();
         if let Some((base, replayed)) = replayed.filter(|_| self.stored.is_some()) {
             // The files lack the replayed changes: the next fold writes them and drops the segments.
             if let Some(base) = base {
@@ -1542,7 +1548,8 @@ impl Session {
         &self.replay_conflicts
     }
 
-    /// A number that changes whenever [`Session::replay_conflicts`] is set or emptied.
+    /// A number that changes whenever [`Session::replay_conflicts`] is set or emptied; no two
+    /// sessions of the program share one (the projects in windows of their own).
     pub fn replay_list(&self) -> u64 {
         self.replay_list
     }
@@ -1559,7 +1566,7 @@ impl Session {
         }
         self.replay_conflicts.clear();
         self.undecided = false;
-        self.replay_list += 1;
+        self.replay_list = next_list();
         Ok(())
     }
 

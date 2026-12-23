@@ -5,7 +5,7 @@
 //! picked ones. Translated when they are made.
 
 use openecraft_core::engine::object::{find, Object, ObjectKind, Place, TypedOp};
-use openecraft_core::engine::replay::{Conflict, Retaken};
+use openecraft_core::engine::replay::{path_text, Conflict, Retaken};
 use openecraft_core::model::Project;
 use openecraft_core::structure::page_full_name;
 use openecraft_i18n::{tr, tr_fmt};
@@ -119,7 +119,7 @@ fn property_title(c: &Conflict) -> String {
             TypedOp::Create { .. } => tr("Created").to_string(),
             _ => tr("All properties").to_string(),
         },
-        other => other.to_string(),
+        other => path_text(other),
     }
 }
 
