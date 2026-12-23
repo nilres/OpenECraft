@@ -1072,7 +1072,6 @@ Plugin {}: the ribbon button {} starts the command {}, which the plugin does not
 Plugin {}: the symbol key '{}' must start with user: and be its own	{0} bővítmény: a(z) '{1}' szimbólumkulcsnak user: előtaggal kell kezdődnie és sajátnak kell lennie
 Plugin {}: unknown event {}	{} bővítmény: ismeretlen esemény: {}
 Plugin {}: unknown kind of change or object {}	{} bővítmény: ismeretlen változás- vagy objektumfajta: {}
-Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
 Points in mm: [[x, y], …]	Pontok mm-ben: [[x, y], …]

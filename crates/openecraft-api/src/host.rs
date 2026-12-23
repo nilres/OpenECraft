@@ -3,7 +3,7 @@
 use crate::params::{self, Args};
 use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
-use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
+use openecraft_core::engine::{Cause, Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::forms::ViewDef;
 use openecraft_core::history::{BatchMark, History};
@@ -68,14 +68,55 @@ fn last_seq(history: &History) -> u64 {
 fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
     let from = if last_seq(history) < told.seq { 0 } else { told.seq };
     let entries = history.log().entries().iter().filter(|e| e.seq > from);
-    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone() }).collect()
+    let made_here = |e: &openecraft_core::engine::Entry| e.kind == openecraft_core::engine::Kind::Do && e.txn.client == history.client && !e.txn.ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Rebase(_)));
+    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), made_here: made_here(e) }).collect()
+}
+
+/// The most answers of event handlers one after another, each to the step of the one before.
+pub const MAX_CHAIN: u32 = 8;
+
+/// The commands an event handler answered, to be run after it ([`Plugins::answered`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Answer {
+    pub steps: Vec<Value>,
+    pub cause: Cause,
+}
+
+/// What the event handlers gave: their errors, one per handler, and the edits they ask for, in their order.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Heard {
+    pub errors: Vec<String>,
+    pub answers: Vec<Answer>,
+}
+
+impl Heard {
+    pub fn is_empty(&self) -> bool {
+        self.errors.is_empty() && self.answers.is_empty()
+    }
 }
 
 /// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to
-/// ([`crate::ProjectEvent::only`]), on the thread of the caller. Answers their errors, one per handler.
-pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
-    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.of).map(|e| (id, h, e)));
-    told.filter_map(|(id, h, e)| (h.run)(prj, &e).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
+/// ([`crate::ProjectEvent::only`]), on the thread of the caller. A plugin is not told of a change its handlers made
+/// alone, unless it asks for it.
+pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Heard {
+    let mut heard = Heard::default();
+    let made_here = event.steps.iter().any(|s| s.made_here);
+    let seq = event.steps.last().map_or(0, |s| s.seq);
+    let depth = 1 + event.steps.iter().filter_map(|s| s.cause.as_ref()).map(|c| c.depth).max().unwrap_or(0);
+    for (id, h) in handlers {
+        let own = |s: &crate::EventStep| s.cause.as_ref().is_some_and(|c| c.plugin == *id);
+        if !h.of.own && !event.steps.is_empty() && event.steps.iter().all(own) {
+            continue;
+        }
+        let Some(part) = event.only(&h.of) else { continue };
+        match (h.run)(prj, &part) {
+            Err(e) => heard.errors.push(tr_fmt!("Plugin {}: {}", id, e)),
+            Ok(steps) if steps.is_empty() || !made_here => {}
+            Ok(_) if depth > MAX_CHAIN => heard.errors.push(tr_fmt!("Plugin {}: its edits were stopped, {} event handlers answered one another", id, MAX_CHAIN)),
+            Ok(steps) => heard.answers.push(Answer { steps, cause: Cause { plugin: id.clone(), seq, depth } }),
+        }
+    }
+    heard
 }
 
 /// The reports of the enabled plugins ([`Plugins::report_list`]): a job asks them for those of its project
@@ -511,9 +552,33 @@ impl Plugins {
     }
 
     /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
-    /// for them. Answers the errors of the handlers, which never take the change back.
-    pub fn project_changed(&self, prj: &Project, history: &History, told: Told) -> Vec<String> {
-        self.change_event(history, told).map_or_else(Vec::new, |event| tell(&self.event_handlers(), prj, &event))
+    /// for them. Their errors never take the change back; the caller runs the edits they ask for ([`Plugins::answered`]).
+    pub fn project_changed(&self, prj: &Project, history: &History, told: Told) -> Heard {
+        self.change_event(history, told).map_or_else(Heard::default, |event| tell(&self.event_handlers(), prj, &event))
+    }
+
+    /// The commands of `answer` for the project as it is now, to be run with the origin `Plugin` and `History::cause` set.
+    /// None when its plugin is off by now or something was undone, redone or opened since the event: the edit answered
+    /// may be gone. They are held to the limits of a stored script, and can be stored scripts.
+    pub fn answered(&self, answer: &Answer, history: &History, prj: &Project) -> Result<Option<Batch>, String> {
+        let seq = answer.cause.seq;
+        // An undo takes back a step made since (a batch that failed) or, without one, the edit answered.
+        let since = history.log().entries().iter().filter(|e| e.seq > seq);
+        let kept = since.map(|e| e.kind == openecraft_core::engine::Kind::Undo).try_fold(0usize, |made, undo| if undo { made.checked_sub(1) } else { Some(made + 1) });
+        if last_seq(history) < seq || kept.is_none() || !self.loaded.iter().any(|l| l.enabled && l.info.id == answer.cause.plugin) {
+            return Ok(None);
+        }
+        let named = |e: String| error_kind::coded(error_kind::kind_of(&e), tr_fmt!("Plugin {}: {}", answer.cause.plugin, e));
+        let mut batch = self.batch_of(Some(prj), &answer.steps).map_err(named)?;
+        for (command, args) in &mut batch {
+            if crate::scripts::refused(self, &command.name, args) {
+                return Err(named(tr_fmt!("An event handler cannot call the command {} like this", command.name)));
+            }
+            if let Some(guard) = self.step_guard.as_ref().filter(|_| command.script.is_none()) {
+                guard(prj, &command.name, args).map_err(named)?;
+            }
+        }
+        Ok(Some(batch))
     }
 
     /// The symbols of the enabled plugins.

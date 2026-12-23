@@ -1075,7 +1075,6 @@ Plugin {}: the ribbon button {} starts the command {}, which the plugin does not
 Plugin {}: the symbol key '{}' must start with user: and be its own	Eklenti {0}: sembol anahtarı '{1}' user: ile başlamalı ve kendine ait olmalıdır
 Plugin {}: unknown event {}	Eklenti {}: bilinmeyen olay {}
 Plugin {}: unknown kind of change or object {}	Eklenti {}: bilinmeyen değişiklik veya nesne türü {}
-Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
 Points in between: [[x, y], …]	Aradaki noktalar: [[x, y], …]
 Points in mm: [[x, y], …]	mm cinsinden noktalar: [[x, y], …]

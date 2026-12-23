@@ -1072,7 +1072,6 @@ Plugin {}: the ribbon button {} starts the command {}, which the plugin does not
 Plugin {}: the symbol key '{}' must start with user: and be its own	Плагін {}: ключ символу '{}' має починатися з user: і бути власним
 Plugin {}: unknown event {}	Плагін {}: невідома подія {}
 Plugin {}: unknown kind of change or object {}	Плагін {}: невідомий вид зміни або об’єкта {}
-Plugin {}: {}	Плагін {}: {}
 Plugs and their pins	Штекери та їхні контакти
 Points in between: [[x, y], …]	Проміжні точки: [[x, y], …]
 Points in mm: [[x, y], …]	Точки в мм: [[x, y], …]

@@ -27,6 +27,16 @@ const REFUSED: [&str; 3] = [crate::builtin::languages::MACHINE_TRANSLATE, "defin
 /// The command that can run a PLC outside the simulation (its parameter `plc`).
 const SIMULATE: &str = "simulate";
 
+/// Whether `command` is kept from a caller nobody watches: a stored script and an event handler.
+pub(crate) fn refused(plugins: &Plugins, command: &str, args: &Map<String, Value>) -> bool {
+    REFUSED.contains(&command) || outside_plc(plugins, command, args).is_some()
+}
+
+/// The PLC outside the simulation that `command` would run.
+fn outside_plc<'a>(plugins: &Plugins, command: &str, args: &'a Map<String, Value>) -> Option<&'a str> {
+    args.get("plc").and_then(Value::as_str).filter(|n| command == SIMULATE && plugins.plc_backend(n).is_some_and(|b| b.is_link()))
+}
+
 /// The expression an argument is (`{"=": "…"}`).
 fn expression(v: &Value) -> Option<&str> {
     v.as_object().filter(|o| o.len() == 1)?.get(EXPRESSION)?.as_str()
@@ -329,7 +339,7 @@ fn run_step(plugins: &Plugins, step: &Step, batch: &mut DynamicBatch, scope: &mu
     }
     // Who runs a script does not see which PLC it names: it never reaches a machine outside the simulation, also where the
     // caller could (the command line allows every PLC, since there the user names it).
-    if let Some(plc) = args.get("plc").and_then(Value::as_str).filter(|n| step.command == SIMULATE && plugins.plc_backend(n).is_some_and(|b| b.is_link())) {
+    if let Some(plc) = outside_plc(plugins, &step.command, &args) {
         return Err(coded(ErrorKind::Refused, tr_fmt!("A script does not run the PLC {}: it is outside the simulation", plc)));
     }
     batch.step_command(plugins, command, &args).map(Some)

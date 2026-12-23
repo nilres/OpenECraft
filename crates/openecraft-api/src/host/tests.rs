@@ -1297,7 +1297,7 @@ fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
     let since = Told::at(&h);
     p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
     let after = prj.clone();
-    let errors = p.project_changed(&prj, &h, since);
+    let errors = p.project_changed(&prj, &h, since).errors;
     assert!(errors.len() == 1 && errors[0].contains("everything") && errors[0].contains("full"), "{errors:?}");
     assert!(prj == after && h.can_undo(), "the change stays");
 }
@@ -1346,7 +1346,7 @@ fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
     assert_eq!(names(&events), ["pages", "all"]);
     let (_, e) = &events[0];
     assert!(!e.pages.is_empty() && e.enclosures.is_empty() && e.areas.iter().all(|a| a == "pages"), "{e:?}");
-    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into() }]);
+    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into(), cause: None, made_here: true }]);
     // Nothing changed since: no event.
     assert!(tell(&h, &prj).is_empty());
     // An enclosure: the layout handler, not the page handler.
@@ -2099,4 +2099,55 @@ fn dynamic_batch_joins_1000_steps_rolls_back_and_supports_dry_run_diff() {
     assert_eq!(history.undo_steps(), 1, "1001 dynamic steps collapse into one undo step");
     assert_eq!(history.undo(&mut prj), None, "single undo reverts all 1001 steps");
     assert!(!prj.strips.contains_key("-X1"));
+}
+
+/// A handler that answers with `steps`.
+struct Answering(&'static str, Value);
+
+impl Plugin for Answering {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed(self.0), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let steps = self.1.as_array().unwrap().clone();
+        reg.on_change_edit(self.0, crate::Subscription::default(), move |_, _| Ok(steps.clone()));
+        Ok(())
+    }
+}
+
+#[test]
+fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages[0].name.clone();
+    let describe = json!({ "command": "set_page", "args": { "page": page, "description": "Answered" } });
+    p.add(&Answering("fails", json!([describe, { "command": "set_page", "args": { "page": "no such page" } }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("defines", json!([{ "command": "define_script", "args": { "definition": {} } }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("unknown", json!([{ "command": "no_such_command" }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("works", json!([describe])), Origin::BuiltIn).unwrap();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let heard = p.project_changed(&prj, &h, told);
+    assert!(heard.errors.is_empty() && heard.answers.len() == 4, "{heard:?}");
+    // The first one fails at its second step and is taken back, which undoes nothing the others answered.
+    let before = prj.clone();
+    let batch = p.answered(&heard.answers[0], &h, &prj).unwrap().unwrap();
+    p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Plugin, false, false).unwrap_err();
+    assert!(prj == before);
+    for (i, name) in [(1, "define_script"), (2, "no_such_command")] {
+        let e = p.answered(&heard.answers[i], &h, &prj).err().unwrap();
+        assert!(e.contains(name) && e.contains(heard.answers[i].cause.plugin.as_str()), "{e}");
+    }
+    assert!(p.answered(&heard.answers[3], &h, &prj).unwrap().is_some());
+    p.step_guard = Some(std::sync::Arc::new(|_, name, _| Err(format!("{name} is not offered"))));
+    assert!(p.answered(&heard.answers[3], &h, &prj).err().unwrap().contains("set_page is not offered"));
+    p.step_guard = None;
+    // Not for a plugin switched off meanwhile, nor once the edit is undone.
+    p.set_enabled("works", false);
+    assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
+    p.set_enabled("works", true);
+    h.undo(&mut prj);
+    assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
 }

@@ -37,6 +37,8 @@ pub struct History {
     /// Recorded with the next steps in the log; the front end sets them.
     pub client: ClientId,
     pub origin: Origin,
+    /// Set while the commands an event handler answered run.
+    pub cause: Option<crate::engine::Cause>,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
@@ -66,6 +68,7 @@ impl History {
             seen: 0,
             client: ClientId::default(),
             origin: Origin::default(),
+            cause: None,
             time_ms: 0,
             known: false,
             limit: MAX_STEPS,
@@ -151,7 +154,7 @@ impl History {
     pub fn try_track_ops(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> Result<bool, crate::engine::EngineError> {
         let known = std::mem::take(&mut self.known);
         let pages = known.then(|| ChangeSet::of_ops_in(&ops, prj).only_pages()).flatten();
-        let txn = Txn::new(self.client, self.origin, command, self.time_ms, ops);
+        let txn = Txn { cause: self.cause.clone(), ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
         Ok(self.stepped(done))
     }

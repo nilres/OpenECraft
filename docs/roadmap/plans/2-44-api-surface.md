@@ -71,6 +71,11 @@ not call them yet. The command is `script_<name>`, not `script.<key>`: command n
 them as `oec.<command>()`, and AI services refuse a dot in a tool name. `for_each` runs over a list a command or a
 parameter gives, not over an object set of its own.
 
+PR 4: a handler added with `Registry::on_change_edit` (an external one with `"edits": true`) answers steps of `batch`. The
+front end runs them after the handlers, on the project as it is then: not rebased, and dropped when the edit answered was
+undone. Only an event with a step made here is answered, so that in a shared project the plugin of the user who edits
+answers and not that of everyone. The cause is in the log of the session; the history of a project folder does not keep it.
+
 ## Order
 
 1, then 2 and 5 in parallel, then 3 and 4, then 6. PR 1 is small and changes no stored data. PR 5 adds a library kind and a storage layout number; it needs no events. PR 6 needs 4 and 5.
