@@ -350,7 +350,8 @@ fn a_panel_item_is_a_2d_and_a_3d_placement_with_its_poses() {
     assert_eq!(solid["pose"], json!({ "at": [75.0, 612.5, 27.5], "rotation": [0.0, 0.0, 0.0, 1.0] }));
     assert_eq!(solid["size"], json!([40.0, 90.0, 60.0]));
     assert_eq!(solid["support"], json!({ "id": 9001, "at": [0.0, -27.5, 7.5], "rotation": [0.0, 0.0, 0.0, 1.0] }));
-    assert_eq!(solid["room"], json!({ "name": "+R1", "at": [1027.5, 612.5, 425.0], "rotation": [0.0, 0.7071, 0.0, 0.7071] }));
+    let quarter = (std::f64::consts::FRAC_1_SQRT_2 * 1e4).round() / 1e4;
+    assert_eq!(solid["room"], json!({ "name": "+R1", "at": [1027.5, 612.5, 425.0], "rotation": [0.0, quarter, 0.0, quarter] }));
     // On the plate itself, outside a room.
     s.project_mut().unwrap().layout.enclosures[1].room = 0;
     let rows = run(&mut s, "list_placements", json!({ "tag": "-K2" })).unwrap();
