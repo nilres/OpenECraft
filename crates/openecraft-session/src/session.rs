@@ -560,10 +560,13 @@ const STARTED: Progress = Progress { step: Step::Netlists, done: 0, total: 0 };
 /// Milliseconds between two writes of the open cache of a project folder after commits.
 const CACHE_EVERY: u64 = 60_000;
 
+/// A finished analysis with its queries, and what the checks read besides the project
+/// (`results::around`; none when it changed meanwhile).
+type Analysed = (Analysis, QueryDb, Option<String>);
+
 struct Built {
     progress: Progress,
-    /// With what the checks read besides the project (`results::around`); none when it changed meanwhile.
-    result: Option<Result<(Analysis, QueryDb, Option<String>), ()>>,
+    result: Option<Result<Analysed, ()>>,
 }
 
 /// For a split project: its files as they are now. (A project folder keeps what it
