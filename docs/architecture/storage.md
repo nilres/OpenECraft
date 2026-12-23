@@ -1313,8 +1313,8 @@ below the table):
   the same model with the drawings on disk. Of the drawn copy, the open from the cache with one
   page shown holds 2.6 MB (1,000 pages) and 12 MB (5,000 pages) more than the open of the files: one drawing loaded
   and what the open from the cache keeps of the drawings on disk; not yet broken down.
-- The CI limits of these steps are the time above plus half, times 4 for the four cores of the Linux runners, rounded
-  up (`speed.rs`); at 5,000 pages the limit with the cache written is below the one from the files because the two single
+- The CI limits of these steps on 2,000 and 5,000 pages are the time above at 5,000 plus half, times 4 for the four cores
+  of the Linux runners, rounded up (`speed.rs`; the 500 pages of every push have tighter ones, mostly from CI's own times); at 5,000 pages the limit with the cache written is below the one from the files because the two single
   runs differ by noise. Not measured yet: a folder on a share (SMB).
 - On Linux (ext4, 16 cores, no other build running, 2026-12-23), 1,000 pages, the median of 3 runs of the benchmark: open
   from the files with the cache written 499 ms, with the write handed on 462 ms, open from the cache 191 ms, one page

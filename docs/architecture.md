@@ -658,8 +658,8 @@ of memory (more than 12 GB at the time of writing, never measured to completion 
 nightly runs of 2026-12-07 to 12-10 lost their runner before it; a runner with less memory needs a
 larger one).
 
-Deliberate deviation from "CI fails a pull request over a budget": the limits of `speed.rs` are 2
-to 40 times the targets, because the editor is not at the targets yet (open and edit cost about as
+Deliberate deviation from "CI fails a pull request over a budget": many limits of `speed.rs` are above
+the targets (open on 500 pages 8.5 times, more on the larger projects), because the editor is not at the targets yet (open and edit cost about as
 much as a full analysis; the incremental queries of the architecture change that). A pull
 request that makes a measured step noticeably slower still fails once it crosses a limit, and
 each limit is lowered towards its target as the architecture lands. The 2,000- and 5,000-page projects

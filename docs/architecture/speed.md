@@ -19,9 +19,10 @@ cost, the most expensive first; until then they run as a background job after an
 
 **How the budgets are held.** The 500-page benchmark runs on every push (`bench` in `ci.yml`) and in the merge
 train's gates; the 2,000- and 5,000-page ones run nightly (`bench.yml`) and report their times against the budgets
-above in the summary of the run. Its limits (`limit_ms` in `crates/openecraft-analysis/benches/speed.rs`) start at
-the time measured on CI plus half and are lowered as work lands (a ratchet), never raised to make a change pass; the edit benchmark goes through the operations and their change sets and includes the checks, as an
-edit in the editor does. Memory is measured beside time: on tablets and phones memory, not time, is the limit, and
+above in the summary of the run. The limits (`limit_ms` in `crates/openecraft-analysis/benches/speed.rs`) start at the
+time measured on CI plus half (a case not timed there yet keeps a wide margin) and are lowered as work lands (a
+ratchet), never raised to make a change pass; the edit benchmark goes through the operations and their change sets and
+includes the checks, as an edit in the editor does. Memory is measured beside time: on tablets and phones memory, not time, is the limit, and
 pages on demand (3.3, 3.27) keep only the engineering content and the shown pages in memory.
 
 How the canvas meets them, as in a CAD program:
