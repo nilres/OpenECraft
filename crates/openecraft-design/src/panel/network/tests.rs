@@ -98,8 +98,24 @@ fn a_path_along_a_duct_is_left_at_either_end() {
     // Down, then along the lower duct inside it.
     e.paths.push(path(&e, 9, &[(500.0, 120.0), (500.0, 520.0), (50.0, 520.0)], 50.0));
     let r = way(&e, Some(WIRE));
-    assert!(r.runs.iter().any(|x| x.duct == 2) || r.points.contains(&p(100.0, 520.0)), "{r:?}");
+    assert_eq!(r.runs, vec![DuctRun { duct: 1, from: 100.0, to: 500.0 }, DuctRun { duct: 2, from: 100.0, to: 500.0 }]);
     assert!((r.plate_length - (40.0 + 400.0 + 400.0 + 400.0 + 40.0)).abs() < 0.01, "{}", r.plate_length);
+}
+
+/// What lies on a path inside a duct lies in the duct: it counts for its fill, whichever way the path was drawn
+/// and also when the duct is full, which must not be passed by on the path in it.
+#[test]
+fn a_wire_on_a_path_in_a_duct_fills_the_duct() {
+    let mut corners = [(50.0, 520.0), (500.0, 520.0), (500.0, 120.0)];
+    for _ in 0..2 {
+        let mut e = apart();
+        e.paths.push(path(&e, 9, &corners, 50.0));
+        for full in [1.0, 10.0] {
+            let r = Network::new(&e).route(WireEnd::at(p(20.0, 560.0)), WireEnd::at(p(100.0, 80.0)), Some(WIRE), &|duct, _, _| if duct == 2 { full } else { 1.0 });
+            assert_eq!(r.runs, vec![DuctRun { duct: 2, from: 20.0, to: 500.0 }, DuctRun { duct: 1, from: 100.0, to: 500.0 }], "{corners:?}, {full}");
+        }
+        corners.reverse();
+    }
 }
 
 #[test]

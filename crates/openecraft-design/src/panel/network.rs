@@ -54,7 +54,8 @@ enum Way {
     /// Over the plate: into a duct, from one duct or path to another.
     Across,
     Duct(usize),
-    Path(usize),
+    /// A path, and the duct this stretch of it runs along inside: it fills that duct.
+    Path(usize, Option<usize>),
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -80,6 +81,14 @@ pub struct Network<'a> {
 
 fn axis(duct: &PanelItem, q: P) -> f32 {
     if duct.horizontal() { q.x } else { q.y }
+}
+
+/// The stretch of `duct` from `a` to `b` along its axis, the lower end first.
+fn stretch(duct: &PanelItem, a: P, b: P) -> (f32, f32) {
+    let (s, t) = duct.center_line();
+    let (s, t) = (axis(duct, s), axis(duct, t));
+    let (a, b) = (axis(duct, a), axis(duct, b));
+    (a.min(b).max(s.min(t)), a.max(b).min(s.max(t)))
 }
 
 impl<'a> Network<'a> {
@@ -159,6 +168,8 @@ impl<'a> Network<'a> {
     fn join_paths(&mut self) {
         let e = self.enclosure;
         let boxes: Vec<(V3, V3)> = self.ducts.iter().map(|d| item_box(e, d)).map(|(lo, hi)| (lo.map(|v| v - JOIN), hi.map(|v| v + JOIN))).collect();
+        // Of each path the stretches that run along a duct inside it, by their way along the path.
+        let mut inside: Vec<Vec<(f32, f32, usize)>> = vec![Vec::new(); self.paths.len()];
         // Of each path its nodes with their way along it.
         let mut stops: Vec<Vec<(f32, usize)>> = vec![Vec::new(); self.paths.len()];
         let starts: Vec<Vec<f32>> = self.paths.iter().map(|x| x.points.windows(2).scan(0.0, |at, s| { let start = *at; *at += dist(s[0], s[1]); Some(start) }).collect()).collect();
@@ -188,6 +199,10 @@ impl<'a> Network<'a> {
                         stops[pi].push((starts[pi][k] + t * len, np));
                         self.edge(np, nd, manhattan(self.nodes[np], on_duct), Way::Across);
                     }
+                    let on = |t: f32| closest_on_segment(e.over_plate(add(a, scale(d, t))).0, c0, c1);
+                    if let Some((t0, t1)) = segment_in_box(s[0], s[1], item_box(e, self.ducts[di])).filter(|&(t0, t1)| !on(t0).same(on(t1))) {
+                        inside[pi].push((starts[pi][k] + t0 * len, starts[pi][k] + t1 * len, di));
+                    }
                 }
                 for pj in 0..pi {
                     for (l, o) in self.paths[pj].points.windows(2).enumerate() {
@@ -212,7 +227,9 @@ impl<'a> Network<'a> {
             let factor = if self.paths[pi].length > 0.0 && drawn > 0.0 { self.paths[pi].length / drawn } else { 1.0 };
             list.sort_by(|x, y| x.0.total_cmp(&y.0));
             for w in list.windows(2) {
-                self.edge(w[0].1, w[1].1, (w[1].0 - w[0].0) * factor, Way::Path(pi));
+                let middle = (w[0].0 + w[1].0) / 2.0;
+                let duct = inside[pi].iter().find(|x| x.0 <= middle && middle <= x.1).map(|x| x.2);
+                self.edge(w[0].1, w[1].1, (w[1].0 - w[0].0) * factor, Way::Path(pi, duct));
             }
         }
     }
@@ -285,7 +302,7 @@ impl<'a> Network<'a> {
         let open = |way: Way| match way {
             Way::Across => true,
             Way::Duct(di) => !chains.iter().any(|c| c.0 == di),
-            Way::Path(pi) => carried.is_some_and(|c| c.may_use(self.paths[pi])),
+            Way::Path(pi, _) => carried.is_some_and(|c| c.may_use(self.paths[pi])),
         };
         // Dijkstra on the weighted lengths, the first node among equals; `real` keeps the
         // real length of the path.
@@ -306,9 +323,9 @@ impl<'a> Network<'a> {
             let fixed = self.edges.get(u).into_iter().flatten().filter(|e| open(e.way));
             for e in fixed.chain(own.get(&u).into_iter().flatten()) {
                 let weight = match e.way {
-                    Way::Duct(di) => {
-                        let (s, t) = (axis(self.ducts[di], pos(u)), axis(self.ducts[di], pos(e.to)));
-                        e.len * cost(self.ducts[di].id, s.min(t), s.max(t)).max(1.0)
+                    Way::Duct(di) | Way::Path(_, Some(di)) => {
+                        let (from, to) = stretch(self.ducts[di], pos(u), pos(e.to));
+                        e.len * cost(self.ducts[di].id, from, to).max(1.0)
                     }
                     _ => e.len,
                 };
@@ -334,9 +351,9 @@ impl<'a> Network<'a> {
         path.reverse();
         let mut runs: Vec<DuctRun> = Vec::new();
         for w in path.windows(2) {
-            let Way::Duct(di) = w[1].1 else { continue };
-            let (s, t) = (axis(self.ducts[di], pos(w[0].0)), axis(self.ducts[di], pos(w[1].0)));
-            let run = DuctRun { duct: self.ducts[di].id, from: s.min(t), to: s.max(t) };
+            let (Way::Duct(di) | Way::Path(_, Some(di))) = w[1].1 else { continue };
+            let (from, to) = stretch(self.ducts[di], pos(w[0].0), pos(w[1].0));
+            let run = DuctRun { duct: self.ducts[di].id, from, to };
             match runs.last_mut() {
                 Some(last) if last.duct == run.duct && (last.to - run.from).abs() < 0.01 => last.to = run.to,
                 Some(last) if last.duct == run.duct && (run.to - last.from).abs() < 0.01 => last.from = run.from,
@@ -350,7 +367,7 @@ impl<'a> Network<'a> {
             let height = self.heights.get(i).copied().flatten().unwrap_or(DUCT_PROFILE.1 / 2.0);
             if let (Some(&last), Some(&low)) = (points.last(), space.last()) {
                 // Orthogonal legs for the way into / out of the duct.
-                if !matches!(way, Way::Path(_)) && last.x != q.x && last.y != q.y {
+                if !matches!(way, Way::Path(..)) && last.x != q.x && last.y != q.y {
                     points.push(p(q.x, last.y));
                     space.push([q.x, last.y, low[2]]);
                 }
@@ -362,7 +379,7 @@ impl<'a> Network<'a> {
                 space.push([q.x, q.y, height]);
             }
         }
-        if !path.iter().any(|s| matches!(s.1, Way::Path(_))) {
+        if !path.iter().any(|s| matches!(s.1, Way::Path(..))) {
             space.clear();
         }
         Some(Route { points, plate_length: real[1], via_ducts: true, runs, space })
