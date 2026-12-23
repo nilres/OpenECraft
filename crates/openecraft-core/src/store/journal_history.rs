@@ -627,6 +627,8 @@ pub fn query(fs: &dyn FileSystem, project_dir: &Path, q: &Query) -> serde_json::
     let mut ids = HashMap::new();
     let matched: Vec<(&Line, Vec<Option<u64>>)> = ordered(&segments)
         .into_iter()
+        // Conflicts kept for the user, no change of the project.
+        .filter(|l| l.command != super::replay::UNDECIDED)
         .filter_map(|l| {
             let devices = device_ids(l, &mut ids);
             q.matches(l, &devices).then_some((l, devices))

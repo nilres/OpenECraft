@@ -584,6 +584,10 @@ impl Session {
     /// the front end. Returns whether the project changed.
     pub(super) fn settle_foreign(&mut self) -> bool {
         let rev = self.history.rev;
+        if self.foreign.is_some() && !self.has_open_ops() {
+            // An undo since the last commit has no line yet.
+            self.feed_journal();
+        }
         for _ in 0..FOREIGN_TRIES {
             if self.foreign.is_none() || self.has_open_ops() || self.discarded || self.lost {
                 break;

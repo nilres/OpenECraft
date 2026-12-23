@@ -5197,6 +5197,33 @@ fn an_object_made_here_and_an_open_edit_stay_when_the_files_are_read_again() {
     assert_eq!((files.pages[0].name.as_str(), files.pages[0].description.as_str(), files.pages[1].name.as_str(), files.pages.last().unwrap().id), ("Ours", "Theirs", "Typing", made));
 }
 
+#[test]
+fn an_undo_before_the_files_are_read_again_has_its_line() {
+    let (_dir, manifest) = project_folder("redo-undo");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let before = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 1, "First");
+    rename_page(&mut s, 1, "Second");
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[2].description = "Theirs".into());
+    rename_page(&mut s, 2, "Taken back");
+    advance(&clock, 2_000);
+    s.commit(true);
+    // The window undoes and answers the other programs before it commits.
+    s.undo();
+    s.serve_clients(true);
+    drop(s);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[1].name.as_str(), files.pages[2].description.as_str()), ("Ours", "Second", "Theirs"));
+    assert_ne!(files.pages[2].name, "Taken back");
+    let mut s = open_folder_timed(&manifest);
+    s.undo();
+    s.undo();
+    s.undo();
+    assert_eq!(s.prj.pages[1].name, before, "{:?}", s.refused);
+}
+
 /// A page removed by another program: its file alone, or as a checkout of git leaves it, also from the page list.
 #[test]
 fn a_change_to_a_page_another_program_removed_brings_its_file_back() {
