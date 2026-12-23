@@ -2030,7 +2030,7 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of each system in a file of their own (split layout 8, 3.22 follow-ups PR 4); 24 the library files
 /// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
 /// (roadmap 2.44 PR 5); 26 the maps keyed by device or route by the ids of the devices and cables
-/// (split layout 9, roadmap 2.2b PR 5d); 27 the rows of the tables by device in group files by the
+/// (split layout 9, roadmap 2.2b PR 5d), and the records of plugins (roadmap 2.47); 27 the rows of the tables by device in group files by the
 /// ids of their devices (split layout 10, plan 3.25 PR 5). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.

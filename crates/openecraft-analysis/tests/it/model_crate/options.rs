@@ -905,3 +905,226 @@ fn a_deleted_device_keeps_the_data_its_switched_off_function_needs() {
     openecraft_core::cross_select::delete_device(&mut prj, "-K9");
     assert!(!prj.devices.contains_key("-K9") && prj.pages[0].symbols.is_empty());
 }
+
+/// The step that switches the option *Off* to `active`.
+fn switch(active: bool) -> openecraft_core::engine::TypedOp {
+    openecraft_core::engine::TypedOp::SwitchOption { option: "Off".into(), before: !active, after: active }
+}
+
+#[test]
+fn a_switch_as_an_op_gives_the_project_and_the_changes_of_the_same_edit() {
+    use openecraft_core::analysis::{Analysis, QueryDb};
+    use openecraft_core::changes::{ChangeSet, Input, Objects};
+    use openecraft_core::engine::{diff, Op};
+    let (mut prj, id) = mixed();
+    let page = prj.pages[1].id;
+    let mut db = QueryDb::default();
+    db.analyse(&prj);
+    for active in [false, true, false] {
+        let before = prj.clone();
+        let mut edited = prj.clone();
+        set_active(&mut edited, "Off", active).unwrap();
+        let ops = [Op::Typed(switch(active))];
+        prj.apply_step(&ops).unwrap();
+        assert!(prj == edited, "active {active}");
+        let set = ChangeSet::of_ops_in(&ops, &prj);
+        assert_eq!(set.0, [Input::Page(page), Input::Page(id), Input::Pages, Input::Area("model_options")].into(), "active {active}");
+        // The objects that came or went, as the edit names them.
+        let as_edit: Vec<Op> = diff(&before, &prj).into_iter().map(Op::Typed).collect();
+        assert_eq!(Objects::of_ops_in(&ops, &prj), Objects::of_ops_in(&as_edit, &prj), "active {active}");
+        db.set_changes(set);
+        let (kept, fresh) = (db.analyse(&prj), Analysis::build(&prj));
+        assert!(kept.netlist == fresh.netlist && kept.index == fresh.index && kept.connections == fresh.connections && kept.wiring == fresh.wiring && kept.routing == fresh.routing, "active {active}");
+        let mut back = prj.clone();
+        back.apply_step(&[ops[0].inverse()]).unwrap();
+        assert!(back == before, "undo, active {active}");
+    }
+    // Not what the op expects, and an option that is not there: nothing changes.
+    let held = prj.clone();
+    assert!(switch(false).apply(&mut prj).is_err());
+    assert!(openecraft_core::engine::TypedOp::SwitchOption { option: "None".into(), before: true, after: false }.apply(&mut prj).is_err());
+    assert!(prj == held);
+    // Beside another op of the options what belonged to the option is not known: every page may differ.
+    let other = Op::Typed(openecraft_core::engine::TypedOp::set_field(
+        openecraft_core::engine::FieldValue::model_options(Default::default()),
+        openecraft_core::engine::FieldValue::model_options(prj.model_options.clone()),
+    ));
+    let ops = [Op::Typed(switch(false)), other];
+    assert!(ChangeSet::of_ops_in(&ops, &prj).contains(Input::Pages) && Objects::of_ops_in(&ops, &prj).partial);
+}
+
+#[test]
+fn a_switch_in_the_journal_is_replayed_also_after_lines_of_the_builds_before_it() {
+    use openecraft_core::engine::replay::{replay, Report};
+    use openecraft_core::engine::{diff, journal, journal::Line, ClientId, Op, Origin, Txn, TypedOp};
+    let (on, _) = mixed();
+    let mut off = on.clone();
+    set_active(&mut off, "Off", false).unwrap();
+    let line = |seq, ops: Vec<TypedOp>| Line::at(seq, 1, "a1b2", &Txn::new(ClientId(1), Origin::Editor, "set_model_option", 0, ops.into_iter().map(Op::Typed).collect()), 0);
+    // The builds before wrote the pages and the options, this one the option alone.
+    let segment: String = [line(1, diff(&on, &off)), line(2, vec![switch(true)]), line(3, vec![switch(false)])].iter().map(|l| l.encode().unwrap()).collect();
+    assert!(segment.lines().nth(1).unwrap().contains(r#"{"typed":{"switch_option":{"option":"Off","before":false,"after":true}}}"#), "{segment}");
+    let read = journal::lines(segment.as_bytes());
+    assert!(read.error.is_none() && read.lines.len() == 3);
+    let run = |prj: &mut Project, lines: &[Line]| {
+        let mut report = Report::default();
+        lines.iter().for_each(|l| replay(prj, l, &mut report));
+        report
+    };
+    let mut prj = on.clone();
+    for (n, want) in [(1, &off), (2, &on), (3, &off)] {
+        let mut prj = on.clone();
+        let report = run(&mut prj, &read.lines[..n]);
+        assert!(report.conflicts.is_empty() && prj == *want, "{n} lines: {:?}", report.conflicts);
+    }
+    // Twice, as after a kill before the fold.
+    for _ in 0..2 {
+        assert!(run(&mut prj, &read.lines).conflicts.is_empty());
+        assert!(prj == off);
+    }
+    // Over files changed meanwhile: a page more, an item of the option gone, the option switched already.
+    let mut other = on.clone();
+    let id = other.new_id();
+    other.pages.push(Page::new(id, "99", "", PageKind::Schematic));
+    other.pages.iter_mut().for_each(|pg| pg.texts.retain(|t| t.text != "Off"));
+    let last = &read.lines[2..];
+    let report = run(&mut other, last);
+    assert!(report.conflicts.is_empty() && report.applied == 1);
+    assert!(!other.model_options.get("Off").unwrap().active && other.pages.iter().any(|pg| pg.id == id));
+    assert_eq!(run(&mut other, last).already, 1);
+    // Without the option: a conflict that names it, and no op.
+    other.model_options.options.clear();
+    settle(&mut other);
+    let held = other.clone();
+    let report = run(&mut other, last);
+    assert_eq!(report.conflicts.iter().map(|c| (c.target.as_str(), c.ours.is_none())).collect::<Vec<_>>(), [("option:Off", true)]);
+    assert!(other == held);
+}
+
+/// The second page with an area: a structure box, a region, a reference drawing and what a macro placed, all but the region
+/// in the option *Off*; a text and the box of a second macro, half of it in the option, stay. Gives the id of the page.
+fn with_area() -> (Project, u64) {
+    let mut prj = with_pages(3);
+    prj.next_id = 1000;
+    let pg = &mut prj.pages[1];
+    pg.structure_boxes = [(100, "Stays"), (101, "A1.P2")].map(|(id, function)| structure::StructureBox { id, structure: structure::Dt { function: function.into(), ..Default::default() }, ..Default::default() }).into();
+    pg.regions.push(region::Region { id: 102, polygon: [(0.0, 0.0), (50.0, 0.0), (50.0, 50.0)].map(|(x, y)| openecraft_core::geom::p(x, y)).to_vec(), ..Default::default() });
+    pg.texts = [103, 104, 105].map(|id| TextItem { id, text: format!("Text {id}"), ..Default::default() }).into();
+    *pg.graphics_mut().ref_drawings_mut() = [106, 107].map(|id| RefDrawing { id, name: format!("Plan {id}"), ..Default::default() }).into();
+    // The first macro placed the text 104, the region and an object deleted since, the second one 103 and 105.
+    pg.macro_boxes = [(108, vec![104, 102, 999]), (109, vec![103, 105])].map(|(id, items)| macro_box::MacroBox { id, name: format!("Macro {id}"), items, ..Default::default() }).into();
+    prj.normalize();
+    define(&mut prj, "Off", "", "").unwrap();
+    // As a selection of the area with all it holds: the region is left out, the box of a macro is no object to select.
+    assert_eq!(assign(&mut prj, "Off", &[101, 102, 104, 105, 106]).unwrap(), 4);
+    prj.normalize();
+    let id = prj.pages[1].id;
+    (prj, id)
+}
+
+#[test]
+fn an_area_switched_off_with_all_it_holds_is_gone_except_for_its_regions() {
+    use openecraft_core::changes::{ChangeSet, Input, Objects};
+    use openecraft_core::engine::{diff, Op};
+    let (on, id) = with_area();
+    let mut off = on.clone();
+    assert_eq!(set_active(&mut off, "Off", false).unwrap(), 4);
+    let ids = |v: &[u64]| v.to_vec();
+    let pg = page_of(&off, id);
+    assert_eq!(pg.structure_boxes.iter().map(|x| x.id).collect::<Vec<_>>(), ids(&[100]));
+    assert_eq!(pg.regions.len(), 1);
+    assert_eq!(pg.texts.iter().map(|x| x.id).collect::<Vec<_>>(), ids(&[103]));
+    assert_eq!(pg.graphics().ref_drawings().iter().map(|x| x.id).collect::<Vec<_>>(), ids(&[107]));
+    assert_eq!(pg.macro_boxes.iter().map(|x| x.id).collect::<Vec<_>>(), ids(&[109]), "the macro with something in effect stays");
+    assert_eq!(pg.switched_off_items().iter().map(|s| (s.item.kind(), s.item.id())).collect::<Vec<_>>(), [("text", 104), ("text", 105), ("structure_box", 101), ("macro_box", 108), ("ref_drawing", 106)]);
+    assert!([101, 104, 106, 108].iter().all(|x| off.switched_off_by(*x).is_some_and(|o| o.name == "Off")));
+    // Beside the page and to search in, they are on it.
+    assert_eq!((pg.switched_off_alone().structure_boxes.len(), pg.switched_off_alone().macro_boxes.len(), pg.switched_off_alone().graphics().ref_drawings().len()), (1, 1, 1));
+    let held = off.clone();
+    assert_eq!(settle(&mut off), 0);
+    assert!(off == held, "a second run changes nothing");
+    off.normalize();
+    assert!(Project::from_json(&off.to_json()).unwrap() == off);
+    let mut back = off.clone();
+    assert_eq!(set_active(&mut back, "Off", true).unwrap(), 4);
+    back.normalize();
+    assert!(back == on);
+    // The op names what the edit changed, and is undone exactly.
+    let mut prj = on.clone();
+    for active in [false, true] {
+        let before = prj.clone();
+        let ops = [Op::Typed(switch(active))];
+        prj.apply_step(&ops).unwrap();
+        assert_eq!(ChangeSet::of_ops_in(&ops, &prj).0, [Input::Page(id), Input::Area("model_options")].into());
+        let as_edit: Vec<Op> = diff(&before, &prj).into_iter().map(Op::Typed).collect();
+        assert_eq!(Objects::of_ops_in(&ops, &prj), Objects::of_ops_in(&as_edit, &prj), "active {active}");
+        let mut undone = prj.clone();
+        undone.apply_step(&[ops[0].inverse()]).unwrap();
+        assert!(undone == before);
+    }
+    // Taken out of the option, all is in effect again.
+    assert_eq!(unassign(&mut off, &[101, 104, 105, 106]), 4);
+    assert!(page_of(&off, id).switched_off_items().is_empty() && page_of(&off, id).macro_boxes.len() == 2);
+}
+
+#[test]
+fn a_copied_page_takes_a_switched_off_macro_box_along_with_what_the_macro_placed() {
+    let (mut prj, id) = with_area();
+    set_active(&mut prj, "Off", false).unwrap();
+    let at = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let copy = openecraft_core::transfer::duplicate_pages(&mut prj, &[at], None).unwrap().pages[0];
+    let kinds = |pg: &Page| pg.switched_off_items().iter().map(|s| s.item.kind()).collect::<Vec<_>>();
+    assert_eq!(kinds(page_of(&prj, copy)), kinds(page_of(&prj, id)));
+    assert_eq!(page_of(&prj, copy).macro_boxes.len(), 1);
+    set_active(&mut prj, "Off", true).unwrap();
+    let pg = page_of(&prj, copy);
+    let (texts, boxes): (BTreeSet<u64>, Vec<u64>) = (pg.texts.iter().map(|t| t.id).collect(), pg.macro_boxes.iter().map(|b| b.id).collect());
+    assert_eq!((texts.len(), pg.structure_boxes.len(), pg.graphics().ref_drawings().len(), boxes.len()), (3, 2, 2, 2));
+    assert!(pg.macro_boxes.iter().all(|b| b.items.iter().any(|i| texts.contains(i))), "each box names the copies");
+    assert!(!page_of(&prj, id).macro_boxes.iter().any(|b| boxes.contains(&b.id)));
+}
+
+#[test]
+fn the_identifiers_of_a_switched_off_structure_box_follow_the_structure() {
+    let (mut prj, id) = with_area();
+    set_active(&mut prj, "Off", false).unwrap();
+    prj.normalize();
+    let level = |prj: &Project, text: &str| prj.structures.segments.iter().any(|s| s.identifier == text);
+    assert!(level(&prj, "A1.P2"), "its row stays while it is switched off");
+    // The file names the row, and reading gives the text back.
+    assert!(Project::from_json(&prj.to_json()).unwrap() == prj);
+    let row = prj.structures.segments.iter().find(|s| s.identifier == "A1").unwrap().id;
+    let mut lost = prj.clone();
+    prj.rename_level(row, "A1", "B1").unwrap();
+    set_active(&mut prj, "Off", true).unwrap();
+    assert_eq!(page_of(&prj, id).structure_boxes[1].structure.function, "B1.P2");
+    // Also one that is kept without a page.
+    let page = lost.pages.iter().position(|pg| pg.id == id).unwrap();
+    let item = lost.pages[page].switched_off_items().iter().find(|s| s.item.id() == 101).unwrap().item.clone();
+    lost.pages.remove(page);
+    lost.model_options.hold(vec![Parked { page: id, index: 0, item, order: Vec::new() }]);
+    lost.normalize();
+    assert!(level(&lost, "A1.P2") && Project::from_json(&lost.to_json()).unwrap() == lost);
+    let row = lost.structures.segments.iter().find(|s| s.identifier == "A1").unwrap().id;
+    lost.rename_level(row, "A1", "B1").unwrap();
+    let first = lost.pages[0].id;
+    assert_eq!(restore_lost(&mut lost, first, &[101]).unwrap(), 1);
+    set_active(&mut lost, "Off", true).unwrap();
+    assert_eq!(lost.pages[0].structure_boxes[0].structure.function, "B1.P2");
+}
+
+#[test]
+fn a_lost_macro_box_comes_back_with_what_the_macro_placed_and_is_not_counted() {
+    let (mut prj, id) = with_area();
+    set_active(&mut prj, "Off", false).unwrap();
+    let page = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let held = prj.pages[page].switched_off_items().iter().filter(|s| [104, 108].contains(&s.item.id()));
+    let lost: Vec<Parked> = held.map(|s| Parked { page: id, index: s.index, item: s.item.clone(), order: Vec::new() }).collect();
+    assert_eq!(lost.len(), 2);
+    prj.pages.remove(page);
+    prj.model_options.hold(lost);
+    let first = prj.pages[0].id;
+    assert_eq!(restore_lost(&mut prj, first, &[104]).unwrap(), 1);
+    assert_eq!(prj.pages[0].switched_off_items().iter().map(|s| s.item.id()).collect::<Vec<_>>(), [104, 108]);
+    assert_eq!(prj.lost_content().count(), 0);
+}

@@ -394,7 +394,7 @@ fn the_rules_belong_to_the_layout() {
             9,
             "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
              import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
-             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+             property_db:Whole property_rows:Group record_kinds:Whole records:Map report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
         // The rows of the tables by device in group files by the ids of their devices.
         (
@@ -1447,4 +1447,41 @@ fn the_device_files_of_a_benchmark_project_are_one_per_16_devices() {
     let groups = files.keys().filter(|name| name.starts_with("data/devices/") && range_file(name)).count();
     assert!(devices > 1000 && row_files(&files).is_empty(), "{devices}");
     assert!(groups <= devices.div_ceil(GROUP as usize) * 5 / 4, "{devices} devices in {groups} group files");
+/// Two branches of a project with a record of a plugin, which neither has the plugin for.
+#[test]
+fn records_of_a_plugin_are_stored_and_merged_field_by_field() {
+    use crate::model::records::{MergeRule, Record, RecordKind};
+    let mut base = demo_project();
+    let id = base.new_id();
+    base.record_kinds.insert("probe.point".into(), RecordKind { title: "Measuring point".into(), ..Default::default() });
+    base.records.insert(id, Record {
+        kind: "probe.point".into(),
+        fields: [("name", serde_json::json!("P1")), ("limit", 5.into()), ("tags", serde_json::json!(["a"]))].map(|(k, v)| (k.to_string(), v)).into(),
+        merge: [("limit".to_string(), MergeRule::Max), ("tags".to_string(), MergeRule::Union)].into(),
+    });
+    let files = split(&base).unwrap();
+    assert_eq!(join(&files).unwrap().0.records, base.records);
+    let side = |values: &[(&str, serde_json::Value)]| {
+        let mut prj = base.clone();
+        values.iter().for_each(|(field, v)| prj.records.get_mut(&id).unwrap().put(field, Some(v)));
+        split(&prj).unwrap()
+    };
+    let path = files.keys().find(|p| p.starts_with("data/records/")).unwrap();
+    let merged = |ours: &Files, theirs: &Files| merge::merge_file(path, &files[path], &ours[path], &theirs[path]).unwrap();
+    // Different fields, a number by its rule and a list with what both added.
+    let (ours, theirs) = (side(&[("name", "P2".into()), ("limit", 7.into()), ("tags", serde_json::json!(["a", "b"]))]), side(&[("limit", 9.into()), ("tags", serde_json::json!(["a", "c"]))]));
+    let m = merged(&ours, &theirs);
+    assert!(m.conflicts.is_empty(), "{:?}", m.conflicts);
+    let mut all = files.clone();
+    all.insert(path.clone(), m.content);
+    let record = join(&all).unwrap().0.records.remove(&id).unwrap();
+    assert_eq!(serde_json::to_value(&record.fields).unwrap(), serde_json::json!({ "name": "P2", "limit": 9, "tags": ["a", "b", "c"] }));
+    // The definition of the higher version; the same version with other content is a conflict.
+    let kinds = |title: &str, version: u32| serde_json::to_vec(&std::collections::BTreeMap::from([("probe.point", RecordKind { title: title.into(), version, ..Default::default() })])).unwrap();
+    let defined = |ours: &[u8], theirs: &[u8]| merge::merge_file("data/record_kinds.json", &kinds("A", 0), ours, theirs).unwrap();
+    let m = defined(&kinds("B", 1), &kinds("C", 2));
+    assert!(m.conflicts.is_empty() && String::from_utf8(m.content).unwrap().contains("\"C\""));
+    assert_eq!(defined(&kinds("B", 1), &kinds("C", 1)).conflicts.len(), 1);
+    // The same field without a rule.
+    assert_eq!(merged(&ours, &side(&[("name", "P3".into())])).conflicts.len(), 1);
 }

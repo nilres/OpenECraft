@@ -5098,7 +5098,7 @@ fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_
             }
             let (nl, open) = (&s.analysis.netlist, &s.analysis.open);
             for kind in [TableKind::Devices, TableKind::Cables] {
-                assert_eq!(tables::rows_with(&s.prj, &|o, k| values.get(o, k), nl, open, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
+                assert_eq!(tables::rows_with(&s.prj, &|o, k| values.get(o, k), nl, open, &s.analysis.connections, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
             }
         };
         same("opened");
@@ -5118,6 +5118,58 @@ fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_
         openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same("in German"));
         assert!(s.borrow().block_values_computed() > computed, "a change of the language computes the block properties again");
     }
+}
+
+#[test]
+fn a_switched_option_is_one_op_of_the_journal_that_a_kill_keeps_and_the_next_session_undoes() {
+    use openecraft_core::engine::{journal, Origin};
+    use openecraft_core::options;
+    let (_dir, manifest) = project_folder("switch-option");
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    let page = s.prj.pages.iter().position(|pg| pg.symbols.len() > 1).unwrap();
+    let (id, symbol) = (s.prj.pages[page].id, s.prj.pages[page].symbols[0].id);
+    let run = |s: &mut Session, name: &str, args: serde_json::Value| s.run_command(&plugins, plugins.command(name).unwrap(), Origin::Editor, args.as_object().unwrap()).unwrap();
+    run(&mut s, "define_model_option", serde_json::json!({ "name": "Heating" }));
+    run(&mut s, "assign_model_option", serde_json::json!({ "name": "Heating", "ids": [symbol] }));
+    let on = s.prj.clone();
+    run(&mut s, "set_model_option", serde_json::json!({ "name": "Heating", "active": false }));
+    let off = s.prj.clone();
+    s.undo();
+    assert!(s.prj.pages == on.pages && s.prj.model_options == on.model_options);
+    s.redo();
+    assert!(s.prj.pages == off.pages && s.prj.model_options == off.model_options);
+    s.fold_when_due();
+    s.journal.as_mut().unwrap().flush().unwrap();
+    let folder = manifest.parent().unwrap().join("journal");
+    let segments = std::fs::read_dir(folder).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "jsonl"));
+    let lines: Vec<journal::Line> = segments.flat_map(|e| journal::lines(&std::fs::read(e.path()).unwrap()).lines).collect();
+    let of_switch: Vec<String> = lines.iter().map(|l| l.encode().unwrap()).filter(|l| l.contains("switch_option")).collect();
+    assert_eq!(of_switch.len(), 3, "done, undone and redone");
+    assert!(of_switch.iter().all(|l| l.len() < 1000 && !l.contains("symbols")), "{of_switch:?}");
+    kill(s);
+    let mut s = open_folder_timed(&manifest);
+    assert!(s.replay_conflicts().is_empty());
+    assert!(s.prj.pages == off.pages && s.prj.model_options == off.model_options, "replayed");
+    s.undo();
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+    assert!(s.prj.pages == on.pages && s.prj.model_options == on.model_options);
+    s.undo();
+    assert!(s.refused.is_empty() && s.prj.model_options.get("Heating").unwrap().members.is_empty());
+    s.redo();
+    s.redo();
+    assert!(s.prj.pages == off.pages && s.prj.model_options == off.model_options);
+    // Switched-off content needs the newest file format: the files wait for the user's answer.
+    s.agree_raise();
+    s.fold_now();
+    assert!(!s.dirty());
+    drop(s);
+    let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(stored.switched_off_by(symbol).map(|o| o.name.as_str()), Some("Heating"));
+    let mut back = stored;
+    options::set_active(&mut back, "Heating", true).unwrap();
+    assert!(back.pages.iter().any(|pg| pg.id == id && pg.symbols[0].id == symbol));
 }
 
 /// Another program (a git pull, a text editor) changes the files of the pages `edit` changes, while
@@ -5554,4 +5606,46 @@ fn an_edit_of_another_user_is_told_but_not_answered() {
     s.refresh(&plugins, false);
     assert_eq!(asked.lock().unwrap().len(), 1);
     assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].description.as_str()), ("Theirs", before.as_str()));
+}
+
+/// A plugin with a check that lets no symbol be deleted (`refuse`) or that fails.
+struct Keeper(bool);
+
+impl openecraft_api::Plugin for Keeper {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "keeper".into(), name: "Keeper".into(), version: "1".into(), description: "".into() }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let refuse = self.0;
+        reg.before_removal("keep_symbols", "Symbol keeper", &["symbol"], move |_, _| if refuse { Ok(Some("in use".into())) } else { Err("broken".into()) });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_plugin_refuses_a_deletion_in_the_editor_but_not_its_redo() {
+    for refuse in [true, false] {
+        let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+        let mut plugins = Plugins::new(Vec::<String>::new());
+        plugins.add(&Keeper(refuse), openecraft_api::Origin::BuiltIn).unwrap();
+        s.refresh(&plugins, false);
+        s.take_notes();
+        let (page, id) = s.prj.pages.iter().find_map(|p| p.symbols.first().map(|x| (p.id, x.id))).unwrap();
+        let symbols = |s: &Session| s.prj.pages.iter().find(|p| p.id == page).unwrap().symbols.iter().any(|x| x.id == id);
+        let mut next = s.prj.project.clone();
+        next.pages.iter_mut().find(|p| p.id == page).unwrap().symbols.retain(|x| x.id != id);
+        let ops = openecraft_core::engine::diff(&s.prj, &next);
+        s.apply_typed(ops).unwrap();
+        s.commit(true);
+        let notes = s.take_notes().join("\n");
+        assert_eq!(symbols(&s), refuse, "{notes}");
+        assert!(notes.contains(if refuse { "in use" } else { "broken" }), "{notes}");
+        if !refuse {
+            s.undo();
+            assert!(symbols(&s));
+            s.redo();
+            assert!(!symbols(&s) && s.take_notes().is_empty(), "a redo asks nobody");
+        }
+    }
 }

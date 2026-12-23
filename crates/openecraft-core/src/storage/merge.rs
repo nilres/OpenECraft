@@ -87,6 +87,7 @@ fn through_of(path: &str) -> Option<Through> {
         "cables" => through::<Cable>,
         "harnesses" => through::<Harness>,
         "parts" => through::<Part>,
+        "records" => through::<BTreeMap<String, crate::model::records::Record>>,
         _ => return None,
     })
 }
@@ -188,6 +189,12 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    if let (Some(base), true) = (&base, record_file(path)) {
+        merge_record_fields(base, &mut ours, &mut theirs);
+    }
+    if path.ends_with("record_kinds.json") {
+        newer_kinds(&mut ours, &mut theirs);
+    }
     let mut merged = match (&ours, &theirs) {
         // The id counter: both sides counted on from the same value.
         (Node::Value(Value::Number(a)), Node::Value(Value::Number(b))) if name == "next_id.json" => Node::Value(a.as_u64().max(b.as_u64()).into()),
@@ -255,6 +262,52 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     Ok(Merged { content: rewritten(through, typed, merged), conflicts: m.conflicts })
+}
+
+/// Whether `path` is a file of a record of a plugin, `data/records/<x>/<id>.json`.
+fn record_file(path: &str) -> bool {
+    path.replace('\\', "/").split('/').collect::<Vec<_>>().windows(2).any(|w| w == ["data", "records"])
+}
+
+/// Gives both sides the definition of the higher version of every kind of records they define differently.
+fn newer_kinds(ours: &mut Node, theirs: &mut Node) {
+    let (Node::Map(a), Node::Map(b)) = (ours, theirs) else { return };
+    for (key, mine) in a {
+        let Some((_, other)) = b.iter_mut().find(|(k, _)| k == key) else { continue };
+        match number(mine, "version").cmp(&number(other, "version")) {
+            std::cmp::Ordering::Less => mine.clone_from(other),
+            std::cmp::Ordering::Greater => other.clone_from(mine),
+            std::cmp::Ordering::Equal => {}
+        }
+    }
+}
+
+/// Gives both sides the merged value of every field of a record both changed whose merge rule has one
+/// ([`crate::model::records::MergeRule`]).
+fn merge_record_fields(base: &Node, ours: &mut Node, theirs: &mut Node) {
+    use crate::model::records::Record;
+    type Records = BTreeMap<String, Record>;
+    let read = |side: &Node| serde_json::to_string(side).ok().and_then(|text| serde_json::from_str::<Records>(&text).ok());
+    let (Some(old), Some(mut a), Some(mut b)) = (read(base), read(ours), read(theirs)) else { return };
+    let mut changed = false;
+    for (id, mine) in &mut a {
+        let (Some(old), Some(other)) = (old.get(id), b.get_mut(id)) else { continue };
+        for (field, rule) in mine.merge.clone() {
+            let (was, here, there) = (old.fields.get(&field), mine.fields.get(&field), other.fields.get(&field));
+            if here == there || here == was || there == was {
+                continue;
+            }
+            if let Some(value) = rule.merge(was, here, there) {
+                mine.put(&field, Some(&value));
+                other.put(&field, Some(&value));
+                changed = true;
+            }
+        }
+    }
+    let node = |side: &Records| serde_json::to_string(side).ok().and_then(|text| serde_json::from_str::<Node>(&text).ok());
+    if let (true, Some(a), Some(b)) = (changed, node(&a), node(&b)) {
+        (*ours, *theirs) = (a, b);
+    }
 }
 
 /// The rows of the names of the project an index holds.

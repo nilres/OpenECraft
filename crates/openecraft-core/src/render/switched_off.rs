@@ -10,6 +10,8 @@ use crate::netlist::Netlist;
 pub struct SwitchedOff {
     /// A project with the page alone, the items in its lists.
     prj: Project,
+    /// The number of structure boxes of the page in effect, before the switched-off ones.
+    boxes: usize,
 }
 
 impl SwitchedOff {
@@ -18,11 +20,11 @@ impl SwitchedOff {
         let page = prj.pages.get(page_i).filter(|pg| !pg.switched_off_items().is_empty())?;
         let mut alone = page.switched_off_alone();
         // They shorten the tags of what lies in them; drawn once more, they are below those of the page.
-        alone.structure_boxes.clone_from(&page.structure_boxes);
+        alone.structure_boxes.splice(0..0, page.structure_boxes.iter().cloned());
         alone.regions.clone_from(&page.regions);
         let mut out = prj.without_pages();
         out.pages.push(alone);
-        Some(SwitchedOff { prj: out })
+        Some(SwitchedOff { prj: out, boxes: page.structure_boxes.len() })
     }
 
     /// The project that holds them on its only page, to look for the item at a point.
@@ -33,7 +35,7 @@ impl SwitchedOff {
     /// Whether `id`, found on that page, is one of them, not a box or region that shortens the tags.
     pub fn holds(&self, id: u64) -> bool {
         let page = &self.prj.pages[0];
-        !page.structure_boxes.iter().any(|b| b.id == id) && !page.regions.iter().any(|r| r.id == id)
+        !page.structure_boxes[..self.boxes].iter().any(|b| b.id == id) && !page.regions.iter().any(|r| r.id == id)
     }
 
     pub fn images(&self) -> &[ImageItem] {
