@@ -63,7 +63,7 @@ fn an_item_file_edited_elsewhere_changes_the_project_as_one_undo_step() {
     assert_eq!(name(&s).as_deref(), Some("X"));
     assert!(String::from_utf8_lossy(&fs.read(&path).unwrap()).contains("\"X\""));
     assert_eq!(s.poll_library(), None);
-    assert_eq!(s.take_store_foreign(), 0);
+    assert!(s.foreign.is_none());
 }
 
 #[test]

@@ -7,6 +7,7 @@ use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::forms::ViewDef;
 use openecraft_core::history::{BatchMark, History};
+use openecraft_core::model::scripts::{Script, COMMAND_PREFIX};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::collab::{self, FunctionRight, ProjectRight, Right, Rights};
@@ -36,6 +37,9 @@ pub struct Loaded {
     pub enabled: bool,
     pub registry: Registry,
 }
+
+/// Looks at a command of a stored script and its arguments before it runs ([`Plugins::step_guard`]).
+pub type StepGuard = std::sync::Arc<dyn Fn(&Project, &str, &mut Map<String, Value>) -> Result<(), String> + Send + Sync>;
 
 /// Commands with their arguments, run as one ([`Plugins::run_batch`]).
 pub type Batch = Vec<(Command, Map<String, Value>)>;
@@ -230,13 +234,18 @@ pub struct Plugins {
     rights: Rights,
     /// The translators of the enabled plugins, for the built-in `machine_translate`.
     translators: crate::builtin::languages::Translators,
+    /// The commands of the enabled plugins, for the built-in `define_script`.
+    known: crate::builtin::scripts::Commands,
+    /// The limits a front end sets each command of a stored script (roadmap 2.44): what a script calls is only known while it
+    /// runs, so the front end cannot look at it before. May change the arguments or refuse the command.
+    pub step_guard: Option<StepGuard>,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -291,7 +300,7 @@ impl Plugins {
         for s in &registry.symbols {
             let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
             // A key like `user:lamp@2` is the symbol `user:lamp` drawn larger.
-            let scaled = openecraft_core::symlib::scale_of(&s.key).0 != s.key;
+            let scaled = openecraft_core::symlib::library_key(&s.key) != s.key;
             if s.key.len() <= openecraft_core::symlib::PREFIX.len() || !s.key.starts_with(openecraft_core::symlib::PREFIX) || scaled || taken {
                 return Err(tr_fmt!("Plugin {}: the symbol key '{}' must start with user: and be its own", info.id, s.key));
             }
@@ -310,6 +319,9 @@ impl Plugins {
         for e in &mut registry.exporters {
             let run = e.run.clone();
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
+        }
+        if let Ok(mut known) = self.known.write() {
+            known.extend(registry.commands.iter().map(|c| (c.name.clone(), c.params.clone())));
         }
         self.loaded.push(Loaded { info, origin, enabled: true, registry });
         self.share();
@@ -372,6 +384,9 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
+        if let Ok(mut known) = self.known.write() {
+            *known = self.commands().map(|c| (c.name.clone(), c.params.clone())).collect();
+        }
         self.share();
     }
 
@@ -390,6 +405,42 @@ impl Plugins {
 
     pub fn command(&self, name: &str) -> Option<&Command> {
         self.commands().find(|c| c.name == name)
+    }
+
+    /// The stored scripts of `prj` as commands (`script_<name>`, roadmap 2.44), beside those of [`Plugins::commands`],
+    /// whose names win. A script reads when all its commands read.
+    pub fn script_commands<'a>(&'a self, prj: &'a Project) -> impl Iterator<Item = Command> + 'a {
+        let on = self.loaded.iter().any(|l| l.enabled && l.info.id == crate::builtin::scripts::ID);
+        let named = |s: &Script| is_snake_case(&s.name) && s.name.len() <= crate::scripts::MAX_NAME && self.command(&s.command()).is_none();
+        prj.scripts.iter().enumerate().filter(move |(i, s)| on && named(s) && !prj.scripts[..*i].iter().any(|o| o.name == s.name)).map(|(_, s)| {
+            let reads = s.steps.iter().all(|step| self.command(&step.command).is_some_and(|c| c.effect == crate::Effect::Read));
+            Command {
+                name: s.command(),
+                help: s.help.clone().into(),
+                // A parameter with a default can be left out.
+                params: s.params.iter().map(|p| params::Param { required: p.required && p.default.is_none(), ..p.clone() }).collect(),
+                effect: if reads { crate::Effect::Read } else { crate::Effect::Change },
+                run: std::sync::Arc::new(|_, _| Err(openecraft_i18n::tr("A stored script runs only with the plugins of the program").to_string())),
+                ctx: None,
+                needs_project: true,
+                right: None,
+                script: Some(std::sync::Arc::new(s.clone())),
+            }
+        })
+    }
+
+    /// The command `name` of the plugins or of the stored scripts of `prj`.
+    pub fn command_of(&self, prj: &Project, name: &str) -> Option<Command> {
+        self.command(name).cloned().or_else(|| name.starts_with(COMMAND_PREFIX).then(|| self.script_commands(prj).find(|c| c.name == name)).flatten())
+    }
+
+    /// Whether `command` runs the program of an external plugin, itself or in a step of its script.
+    pub fn runs_external(&self, command: &Command) -> bool {
+        let external = |name: &str| self.loaded.iter().any(|l| l.origin != Origin::BuiltIn && l.registry.commands.iter().any(|c| c.name == name));
+        match &command.script {
+            Some(s) => s.steps.iter().any(|step| external(&step.command)),
+            None => external(&command.name),
+        }
     }
 
     pub fn checks(&self) -> impl Iterator<Item = &Check> {
@@ -466,7 +517,7 @@ impl Plugins {
     /// also by a scaled key (`…@2`), which names the symbol it scales.
     fn symbols_named(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Vec<openecraft_core::model::symlib::UserSymbol> {
         match args.get("symbol").and_then(Value::as_str) {
-            Some(key) if command.effect == crate::Effect::Change => self.symbols_to_add(prj, Some(&[openecraft_core::symlib::scale_of(key).0])),
+            Some(key) if command.effect == crate::Effect::Change => self.symbols_to_add(prj, Some(&[openecraft_core::symlib::library_key(key)])),
             _ => Vec::new(),
         }
     }
@@ -666,6 +717,9 @@ impl Plugins {
     /// runs the command. A command that fails leaves the project as it was. The change
     /// is not recorded anywhere: front ends with a history use [`Plugins::run_txn`].
     pub fn run(&self, command: &Command, prj: &mut Project, args: &Map<String, Value>) -> Result<Value, String> {
+        if command.script.is_some() {
+            return self.run_txn(command, &mut History::new(prj), prj, EngineOrigin::default(), false, args).map(|(value, _)| value);
+        }
         let args = crate::builtin::current_names(&command.name, args);
         error_kind::clear();
         params::check(&command.params, &args)?;
@@ -687,6 +741,9 @@ impl Plugins {
     /// Like [`Plugins::run`] for a command that only reads: it runs on one copy of `prj`,
     /// which stays as it is whatever the command does.
     pub fn run_read(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Result<Value, String> {
+        if command.script.is_some() {
+            return self.run(command, &mut prj.clone(), args);
+        }
         let args = crate::builtin::current_names(&command.name, args);
         error_kind::clear();
         params::check(&command.params, &args)?;
@@ -707,6 +764,24 @@ impl Plugins {
         error_kind::clear();
         params::check(&command.params, &args)?;
         self.allowed(command)?;
+        // The commands of a stored script are steps of one transaction, each run as if it were called alone.
+        if command.script.is_some() {
+            // As the project has it now: an earlier step of a batch may have replaced or deleted it.
+            let now = self.command_of(prj, &command.name);
+            let (params, script) = now.and_then(|c| Some((c.params, c.script?))).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Unknown command: {}", command.name)))?;
+            params::check(&params, &args)?;
+            history.nest(true);
+            let mut batch = DynamicBatch::begin(history, prj, origin, sync_ids, false);
+            let ran = match crate::scripts::run(self, &script, &mut batch, &args) {
+                Ok(value) => Ok((value, batch.commit(&command.name))),
+                Err(e) => {
+                    batch.rollback();
+                    Err(e)
+                }
+            };
+            history.nest(false);
+            return ran;
+        }
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
         let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
         // A symbol of a plugin that the command names goes into the project's library in the same step.
@@ -811,19 +886,24 @@ impl Plugins {
     /// The commands of a batch as the `steps` of the tool `batch` name them (`[{"command": name, "args": {…}}]`), their
     /// arguments checked before any runs; an error names the step, counted from 0.
     pub fn batch(&self, steps: &[Value]) -> Result<Batch, String> {
+        self.batch_of(None, steps)
+    }
+
+    /// Like [`Plugins::batch`]; the stored scripts of `prj` can be steps too.
+    pub fn batch_of(&self, prj: Option<&Project>, steps: &[Value]) -> Result<Batch, String> {
         steps
             .iter()
             .enumerate()
             .map(|(i, step)| {
                 let name = step.get("command").and_then(Value::as_str).ok_or_else(|| tr_fmt!("Step {} of the batch names no command", i))?;
-                let command = self.command(name).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Step {} of the batch: unknown command {}", i, name)))?;
+                let command = prj.map_or_else(|| self.command(name).cloned(), |prj| self.command_of(prj, name)).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Step {} of the batch: unknown command {}", i, name)))?;
                 let args = match step.get("args") {
                     None | Some(Value::Null) => Map::new(),
                     Some(Value::Object(args)) => crate::builtin::current_names(name, args),
                     Some(_) => return Err(tr_fmt!("Step {} of the batch: its args must be a JSON object", i)),
                 };
                 params::check(&command.params, &args).map_err(|e| error_kind::coded(error_kind::kind_of(&e), tr_fmt!("Step {} of the batch ({}): {}", i, name, e)))?;
-                Ok((command.clone(), args))
+                Ok((command, args))
             })
             .collect()
     }
@@ -1158,7 +1238,7 @@ fn event_of(changes: &openecraft_core::changes::ChangeSet, objects: &openecraft_
             Input::Layout => e.areas.push("layout".into()),
             Input::Area(name) => e.areas.push((*name).into()),
             // Beside `Area("devices")`, which the event names.
-            Input::Device(_) => {}
+            Input::Device(_) | Input::Record(..) => {}
             Input::All => e.everything = true,
         }
     }

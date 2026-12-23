@@ -350,16 +350,40 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   🌐 Servidor de artículos* descarga todos los artículos o sube artículos. La comprobación
   del proyecto avisa de los dispositivos con artículos descatalogados; `use_successor_parts`
   los cambia por sus sucesores.
-- El servidor habla HTTP sin cifrar, de modo que los tokens y las contraseñas cruzan la red
-  sin cifrar. Manténgalo en `127.0.0.1` detrás de un proxy inverso con TLS cuando sea
-  accesible desde otras máquinas, p. ej. con [Caddy](https://caddyserver.com/), que obtiene
-  el certificado: `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_TLS_CERT`,
+  `OPENECRAFT_TLS_KEY`, `tls_cert` / `tls_key` en el archivo de configuración) sirve HTTPS con
+  un certificado y su clave privada (PEM, p. ej. de Let's Encrypt); los lee al iniciar, así que
+  reinícielo después de renovarlos. `--tls-self-signed` (`tls_self_signed = true`) crea en el primer inicio un
+  certificado autofirmado y lo guarda en la carpeta `<data>.tls` junto a la base de datos; el servidor escribe su
+  huella en el registro en cada inicio (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`)
+  para que los usuarios la comparen. Sin opción TLS el servidor habla HTTP sin cifrar,
+  de modo que los tokens y las contraseñas cruzan la red sin cifrar: manténgalo entonces
+  en `127.0.0.1` detrás de un proxy inverso con TLS cuando sea accesible desde otras
+  máquinas, p. ej. con [Caddy](https://caddyserver.com/), que obtiene el certificado:
+  `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- **Exigir cifrado**: el editor, el gestor de artículos y la línea de comandos envían
+  `http://` sin cifrar solo a este equipo (`localhost`, `127.0.0.1`, `::1`) y lo rechazan
+  hacia otros servidores con un mensaje. Se desactiva para pruebas y redes de laboratorio
+  cerradas en *Ajustes › Servidores › Avanzado* (gestor de artículos: *Avanzado* junto a
+  *Conectar*; línea de comandos: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Los programas
+  de escritorio comprueban el certificado frente a las autoridades de certificación
+  públicas: todavía no confían ni en un certificado autofirmado ni en el de la autoridad
+  propia de una empresa. Un navegador confía en lo que confía su equipo, y en un
+  certificado autofirmado tras su aviso. El editor web también sigue el ajuste, aunque él
+  mismo se abra por `http://`.
 - Detrás de un proxy inverso que pasa la dirección entera, como un Cloudflare Tunnel con
   `https://example.com/parts`, inicie el servidor con `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` en el archivo de configuración): responde bajo la
   ruta y también en la raíz, para los clientes de la red; los clientes usan
   `https://example.com/parts`. Así un nombre de host puede llevar el servidor de
   artículos, el servidor de proyectos (`/projects`) y el editor web (`/editor/`).
+- Detrás de un proxy inverso todas las peticiones proceden de la dirección del proxy:
+  indíquela con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de
+  configuración), para que los inicios de sesión fallidos se cuenten por cliente. El cliente
+  es la última dirección de `X-Forwarded-For`, que añaden nginx (con
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy y un Cloudflare
+  Tunnel; `--client-ip-header` (`client_ip_header`) indica otra cabecera, que el proxy tiene
+  que definir por sí mismo ([Cloudflare](access-control.md#cloudflare-access-servidor-de-artículos)).
 
 ## Servidor de artículos público
 
