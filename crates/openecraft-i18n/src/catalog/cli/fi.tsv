@@ -1,4 +1,4 @@
-# English<TAB>Suomi – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy	
+# English<TAB>Suomi – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(vain MCP-palvelin)
 A dry run writes no project	Koeajo ei kirjoita projektia
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Yhdistäminen, rebase tai cherry-pick on kesken: keskeytä se ensin (git merge --abort, git rebase --abort tai git cherry-pick --abort) ja suorita sitten resolve_client_clash
@@ -38,7 +38,7 @@ CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- tai ED
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- tai ZIP-tiedosto
 Cannot run git: {}	gitiä ei voi suorittaa: {}
 Catalog data; without id it is derived from the name	Luettelon tiedot; ilman ID:tä se muodostetaan nimestä
-Category of the Insert center, e.g. coils, contacts, loads or fluid (default: that of the symbol)	Lisäyskeskuksen kategoria, esim. coils, contacts, loads tai fluid (oletus: symbolin oma)
+Category of the Insert center, e.g. coils, contacts, loads or fluid (default: that of the symbol)	Lisäyskeskuksen luokka, esim. coils, contacts, loads tai fluid (oletus: symbolin oma)
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Muuttaa projektin ominaisuuksia monessa projektitiedostossa kerralla (kentät name, description, company, creator, date, revision tai projektiominaisuudet)
 Changes the number of a part on the parts server	Muuttaa osan numeron osapalvelimella
 Check scheme file (JSON)	Tarkistusskeematiedosto (JSON)
@@ -115,7 +115,7 @@ Folder the copies go into	Kansio, johon kopiot tulevat
 Folder to write the schemas into	Kansio, johon skeemat kirjoitetaan
 Folder with project files	Projektitiedostojen kansio
 Folder with project files (instead of a database; default: the current folder)	Projektitiedostojen kansio (tietokannan sijaan; oletus: nykyinen kansio)
-Function kind for parts and function templates, e.g. Coil, No or Motor3 (default: that of the symbol or of the built-in symbol it copies)	Toimintotyyppi komponenteille ja toimintomalleille, esim. Coil, No tai Motor3 (oletus: symbolin tai sen kopioiman sisäänrakennetun symbolin tyyppi)
+Function kind for parts and function templates, e.g. Coil, No or Motor3 (default: that of the symbol or of the built-in symbol it copies)	Toimintolaji komponenteille ja toimintomalleille, esim. Coil, No tai Motor3 (oletus: symbolin tai sen kopioiman sisäänrakennetun symbolin laji)
 Further parameters of the export as name=value, separated by commas	Viennin muut parametrit muodossa nimi=arvo pilkuilla erotettuina
 GSDML or ESI file	GSDML- tai ESI-tiedosto
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Luo piirikaaviosivun jokaiselle suunnitellulle laitteelle, jolla on sivumakro ja joka ei vielä ole piirikaaviossa
@@ -407,12 +407,12 @@ This project folder looks like a copy of {}: new_project_id gives it a project I
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Tämä projekti on ajalta ennen kuin tekstikoot olivat versaalikorkeuksia (ISO 3098): sen tekstit tulostuvat noin 11 % suurempina. upgrade_text_heights --mode scale säilyttää niiden tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lyhentää osapalvelimen kaikkien osien historiaa, poistaa tiedostot, joita mikään ei enää käytä, ja tiivistää tietokannan (vain järjestelmänvalvojat)
 Turn blocks into symbols and their attributes into device tag and properties (default: false)	Muunna lohkot symboleiksi ja niiden attribuutit laitetunnukseksi ja ominaisuuksiksi (oletus: false)
-Unknown category {} (categories: {})	Tuntematon kategoria {} (kategoriat: {})
+Unknown category {} (categories: {})	Tuntematon luokka {} (luokat: {})
 Unknown command: {}. Run openecraft-cli help for a list.	Tuntematon komento: {}. Saat luettelon komennolla openecraft-cli help.
 Unknown example {}: see list_examples	Tuntematon esimerkki {}: katso list_examples
 Unknown format {}: give oec, oecp or oecz	Tuntematon muoto {}: anna oec, oecp tai oecz
 Unknown format {}: give oec, oecproj, oecp or oecz	Tuntematon muoto {}: anna oec, oecproj, oecp tai oecz
-Unknown function kind {} (kinds: {})	Tuntematon toimintotyyppi {} (tyypit: {})
+Unknown function kind {} (kinds: {})	Tuntematon toimintolaji {} (lajit: {})
 Unknown letter code scheme: {}	Tuntematon kirjaintunnusskeema: {}
 Unknown library: {}	Tuntematon kirjasto: {}
 Unknown pane: {}	Tuntematon ruutu: {}

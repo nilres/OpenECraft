@@ -1,4 +1,4 @@
-# English<TAB>Suomi – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy	
+# English<TAB>Suomi – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (by its kind)	(lajin mukaan)
 (no manufacturer)	(ei valmistajaa)
 (no product group)	(ei tuoteryhmää)

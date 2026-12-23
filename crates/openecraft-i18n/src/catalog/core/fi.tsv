@@ -1,4 +1,4 @@
-# English<TAB>Suomi – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy	
+# English<TAB>Suomi – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(mikä tahansa)
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
@@ -1354,7 +1354,7 @@ Living room	Olohuone
 Load calculation	Kuormituslaskenta
 Load tag '{}': letters and digits, not SUP or PLC	Kuorman tunnus '{}': vain kirjaimia ja numeroita, ei SUP tai PLC
 Load tag {} is used twice	Kuorman tunnus {} esiintyy kahdesti
-Load {}: power {} kW is not above 0 and up to {} kW	Kuorma {}: teho {} kW ei ole välillä yli 0 ja enintään {} kW
+Load {}: power {} kW is not above 0 and up to {} kW	Kuorma {}: tehon {} kW on oltava yli 0 ja enintään {} kW
 Loads and power supplies	Kuormat ja virtalähteet
 Loads behind it: {}	Sen jälkeiset kuormat: {}
 Local page number	Paikallinen sivunumero
@@ -2620,7 +2620,7 @@ Switches, pushbuttons	Kytkimet, painikkeet
 Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
 Symbol {} belongs to no device: it is no placement of a function	Symboli {} ei kuulu mihinkään laitteeseen: se ei ole toiminnon sijoitus
-Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symboli {} piirretään standardin {} mukaisesti, joka on symboliluettelossa kohteen {} jälkeen tai ei ole siinä lainkaan
+Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symboli {} piirretään standardin {} mukaisesti, joka on symboliluettelossa standardin {} jälkeen tai ei ole siinä lainkaan
 Symbolic address {} used by {} points: {}	Symbolista osoitetta {} käyttää {} pistettä: {}
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolit erillisinä viivoina ja teksteinä lohkojen sijaan, joissa laitetunnukset ja liitäntäpisteet ovat attribuutteja
 Symbols bound to the device of their tag	Symbolit sidottu tunnuksensa mukaiseen laitteeseen
@@ -3400,7 +3400,7 @@ yellow	keltainen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ja {} ovat molemmat riviliitinryhmä, pistoke tai PLC-kortti eikä niitä voi yhdistää
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
 {} and {} both have results in the inspection and test report; clear those of one of them first	Sekä {} että {} sisältävät tuloksia tarkastus- ja testauspöytäkirjassa; tyhjennä ensin toisen tulokset
-{} and {} have the same prefix {}: {} would read as either	Kohteilla {} ja {} on sama etuliite {}: {} tulkittaisiin molemmiksi
+{} and {} have the same prefix {}: {} would read as either	Kohteilla {} ja {} on sama etuliite {}: {} voitaisiin tulkita kummaksi tahansa
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle
@@ -3492,7 +3492,7 @@ yellow	keltainen
 {} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti
 {} is device {} already	{} on jo laite {}
-{} is drawn in {} already: General holds the symbols no other standard draws	{} piirretään jo kohteessa {}: Yleinen sisältää symbolit, joita mikään muu standardi ei piirrä
+{} is drawn in {} already: General holds the symbols no other standard draws	{} piirretään jo standardissa {}: General sisältää symbolit, joita mikään muu standardi ei piirrä
 {} is inside the region {} but has another structure	{} on alueen {} sisällä, mutta sillä on eri rakenne
 {} is inside the structure box {} but has another structure	{} on rakennelaatikon {} sisällä, mutta sillä on eri rakenne
 {} is larger than {} MiB	{} on suurempi kuin {} MiB

@@ -1,4 +1,4 @@
-# English<TAB>Suomi – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy	
+# English<TAB>Suomi – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 -K1 picks up and closes its contact 13/14, which lies in parallel to the start button.	-K1 vetää ja sulkee koskettimensa 13/14, joka on rinnan käynnistyspainikkeen kanssa.
 10 and 20 times the rated current	10- ja 20-kertaisen nimellisvirran välillä
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 kieltä, vaihdettavissa kesken työn: valikot, luodut raportit ja tarkistusten ilmoitukset vaihtuvat heti.
