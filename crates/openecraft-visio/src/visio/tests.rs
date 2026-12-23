@@ -527,3 +527,148 @@ fn masters_of_several_shapes_are_groups_and_missing_ones_are_named_in_groups() {
     assert_eq!(imported.project.pages[0].texts.len(), 1);
     assert_eq!(imported.left_out.len(), 1);
 }
+
+#[test]
+fn tessellates_arc_to_elliptical_arc_bezier_and_polyline_rows() {
+    let shapes = r#"
+<Shape ID="1" Type="Shape">
+  <XForm><PinX>3</PinX><PinY>6</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <ArcTo IX="2"><X>2</X><Y>0</Y><A>-1</A></ArcTo>
+  </Geom>
+</Shape>
+<Shape ID="2" Type="Shape">
+  <XForm><PinX>6</PinX><PinY>6</PinY><Width>2</Width><Height>1</Height><LocPinX>1</LocPinX><LocPinY>0.5</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <EllipticalArcTo IX="2"><X>2</X><Y>0</Y><A>1</A><B>0.5</B><C>0</C><D>2</D></EllipticalArcTo>
+  </Geom>
+</Shape>
+<Shape ID="3" Type="Shape">
+  <XForm><PinX>3</PinX><PinY>3</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <RelMoveTo IX="1"><X>0</X><Y>0</Y></RelMoveTo>
+    <RelCubBezTo IX="2"><X>1</X><Y>0</Y><A>0</A><B>1</B><C>1</C><D>1</D></RelCubBezTo>
+  </Geom>
+</Shape>
+<Shape ID="4" Type="Shape">
+  <XForm><PinX>6</PinX><PinY>3</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <RelMoveTo IX="1"><X>0</X><Y>0</Y></RelMoveTo>
+    <RelQuadBezTo IX="2"><X>1</X><Y>0</Y><A>0.5</A><B>1</B></RelQuadBezTo>
+  </Geom>
+</Shape>
+<Shape ID="5" Type="Shape">
+  <XForm><PinX>8</PinX><PinY>3</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <PolylineTo IX="2"><X>2</X><Y>0</Y><A F="POLYLINE(0, 0, 0.25, 0.5, 0.75, 0.5)">0</A></PolylineTo>
+  </Geom>
+</Shape>"#;
+    let imported = import_with(vdx_page(shapes).as_bytes(), Options { fit: false }).expect("import");
+    assert!(imported.left_out.is_empty(), "all curve rows should be supported: {:?}", imported.left_out);
+    let items = imported.project.pages[0].graphics().shapes();
+    assert_eq!(items.len(), 5);
+
+    // 1. Semicircle ArcTo (0,0)->(2,0) drawn clockwise (bow -1) bows upward (+y in Visio -> smaller y in mm)
+    let arc = &items[0];
+    assert!(arc.pts.len() >= 10, "ArcTo should tessellate into smooth polyline: {} pts", arc.pts.len());
+    let start_y = arc.pts[0].y;
+    let apex_y = arc.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(start_y - apex_y, 25.4), "semicircle bow should rise 1 in (25.4 mm), got {}", start_y - apex_y);
+
+    // 2. EllipticalArcTo through (0,0)->(1,0.5)->(2,0) with ratio D=2 rises 0.5 in (12.7 mm)
+    let earc = &items[1];
+    assert!(earc.pts.len() >= 10, "EllipticalArcTo should tessellate: {} pts", earc.pts.len());
+    let e_start_y = earc.pts[0].y;
+    let e_apex_y = earc.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(e_start_y - e_apex_y, 12.7), "elliptical arc should rise 0.5 in (12.7 mm), got {}", e_start_y - e_apex_y);
+
+    // 3. RelCubBezTo (0,0)->(1,0) with controls at y=1 peaks at y = 0.75*Height = 1.5 in (38.1 mm)
+    let cub = &items[2];
+    assert!(cub.pts.len() >= 10);
+    let c_start_y = cub.pts[0].y;
+    let c_apex_y = cub.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(c_start_y - c_apex_y, 38.1), "cubic bezier should peak at 1.5 in (38.1 mm), got {}", c_start_y - c_apex_y);
+
+    // 4. RelQuadBezTo (0,0)->(1,0) with control at (0.5, 1) peaks at y = 0.5*Height = 1.0 in (25.4 mm)
+    let quad = &items[3];
+    assert!(quad.pts.len() >= 9);
+    let q_start_y = quad.pts[0].y;
+    let q_apex_y = quad.pts.iter().map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(near(q_start_y - q_apex_y, 25.4), "quad bezier should peak at 1.0 in (25.4 mm), got {}", q_start_y - q_apex_y);
+
+    // 5. PolylineTo with 2 intermediate POLYLINE vertices produces 4 vertices total
+    let poly = &items[4];
+    assert_eq!(poly.pts.len(), 4, "PolylineTo should keep intermediate vertices: {:?}", poly.pts);
+}
+
+#[test]
+fn degenerate_and_counterclockwise_arcs_stay_finite() {
+    let shapes = r#"
+<Shape ID="1" Type="Shape">
+  <XForm><PinX>3</PinX><PinY>5</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <ArcTo IX="2"><X>2</X><Y>0</Y><A>0.5</A></ArcTo>
+  </Geom>
+</Shape>
+<Shape ID="2" Type="Shape">
+  <XForm><PinX>6</PinX><PinY>5</PinY><Width>2</Width><Height>2</Height><LocPinX>1</LocPinX><LocPinY>1</LocPinY></XForm>
+  <Geom IX="0">
+    <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+    <EllipticalArcTo IX="2"><X>2</X><Y>0</Y><A>1</A><B>0</B><C>0</C><D>0</D></EllipticalArcTo>
+  </Geom>
+</Shape>"#;
+    let imported = import_with(vdx_page(shapes).as_bytes(), Options { fit: false }).expect("import");
+    let items = imported.project.pages[0].graphics().shapes();
+    assert_eq!(items.len(), 2);
+    // A positive bow is drawn counterclockwise: from left to right it hangs down (larger y in mm)
+    let ccw = &items[0];
+    let start_y = ccw.pts[0].y;
+    let lowest_y = ccw.pts.iter().map(|q| q.y).fold(f32::MIN, f32::max);
+    assert!(near(lowest_y - start_y, 12.7), "bow 0.5 should dip 0.5 in (12.7 mm), got {}", lowest_y - start_y);
+    // Degenerate collinear elliptical arc with D=0 falls back cleanly to a straight line
+    assert_eq!(items[1].kind, openecraft_core::model::ShapeKind::Line);
+}
+
+#[test]
+fn an_arc_of_a_stretched_master_is_stretched_with_it() {
+    // A semicircle whose ratio is measured along an axis of 0.6 rad, placed twice as wide.
+    let master = r#"<Master ID="1"><Shapes><Shape ID="5" Type="Shape">
+<Cell N="Width" V="1"/><Cell N="Height" V="1"/><Cell N="LocPinX" V="0.5"/><Cell N="LocPinY" V="0.5"/>
+<Section N="Geometry" IX="0"><Row T="MoveTo" IX="1"><Cell N="X" V="0"/><Cell N="Y" V="0"/></Row>
+<Row T="EllipticalArcTo" IX="2"><Cell N="X" V="1"/><Cell N="Y" V="0"/><Cell N="A" V="0.5"/><Cell N="B" V="0.5"/><Cell N="C" V="0.6"/><Cell N="D" V="1"/></Row>
+</Section></Shape></Shapes></Master>"#;
+    let shape = r#"<Shape ID="1" Master="1"><Cell N="PinX" V="4"/><Cell N="PinY" V="5"/><Cell N="Width" V="2"/><Cell N="Height" V="1"/></Shape>"#;
+    let imported = import_with(vdx_masters(master, shape).as_bytes(), Options { fit: false }).expect("import");
+    let arc = &imported.project.pages[0].graphics().shapes()[0];
+    let (w, h) = extent(arc);
+    assert!(near(w, 50.8) && near(h, 12.7), "{w} x {h}");
+}
+
+#[test]
+fn polylines_keep_all_points_and_unreadable_ones_are_reported() {
+    let row = |cell: &str| {
+        format!(
+            r#"<Shape ID="1"><Cell N="PinX" V="4"/><Cell N="PinY" V="5"/><Cell N="Width" V="2"/><Cell N="Height" V="2"/>
+<Section N="Geometry" IX="0"><Row T="MoveTo" IX="1"><Cell N="X" V="0"/><Cell N="Y" V="0"/></Row>
+<Row T="PolylineTo" IX="2"><Cell N="X" V="2"/><Cell N="Y" V="0"/>{cell}</Row></Section></Shape>"#
+        )
+    };
+    let read = |cell: &str| import_with(vdx_page(&row(cell)).as_bytes(), Options { fit: false }).expect("import");
+
+    // 400 points in local coordinates in the value; the formula only says that it is inherited.
+    let points: String = (0..400).map(|i| format!(",{},{}", 0.005 * (i as f64 + 0.5), 1 + i % 2)).collect();
+    let imported = read(&format!(r#"<Cell N="A" V="POLYLINE(1,1{points})" F="Inh"/>"#));
+    assert!(imported.left_out.is_empty(), "{:?}", imported.left_out);
+    let line = &imported.project.pages[0].graphics().shapes()[0];
+    assert_eq!(line.pts.len(), 402);
+    assert!(near(extent(line).1, 50.8));
+
+    // A formula with something that is no number is drawn as a line and named.
+    let imported = read(r#"<Cell N="A" F="POLYLINE(0,0,0.5,User.Top)"/>"#);
+    assert_eq!(imported.project.pages[0].graphics().shapes().len(), 1);
+    assert_eq!(imported.left_out.len(), 1);
+}

@@ -88,7 +88,6 @@ Accumulator	Гідроакумулятор
 Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
-Activate option {} in the subproject first	Спочатку активуйте опцію {} у підпроєкті
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
 Active representation types	Активні типи подання
 Actuated by	Приводиться в дію
@@ -1318,6 +1317,7 @@ No light	Немає світла
 No luminaire of the room shines	Жоден світильник приміщення не світить
 No luminaire {}	Немає світильника {}
 No luminaires	Немає світильників
+No option content is kept without a page under the id {}	Під id {} немає вмісту опцій, збереженого без сторінки
 No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No pin {} on plug {}	Немає контакту {} на штекері {}
@@ -1405,7 +1405,9 @@ One schematic page, the potentials of IEC 60204-1	Одна сторінка сх
 One-way flow control valve	Дросель зі зворотним клапаном
 Only a luminaire on the ceiling hangs below it	Лише світильник на стелі можна підвісити під нею
 Only a luminaire on the ceiling is moved on the floor plan	Лише світильник на стелі переміщується на плані
+Only a place on the line of the rail takes an offset	Зміщення має лише місце на лінії рейки
 Only another enclosure can be bayed there	Туди можна прибудувати лише іншу шафу
+Only devices are mounted on a rail	На рейку монтуються лише пристрої
 Only revisions that are not released can be submitted	Подавати можна лише незатверджені ревізії
 Only symbols of the symbol library can be scaled	Масштабувати можна лише символи з бібліотеки символів
 Only {}	Лише {}
@@ -1418,6 +1420,8 @@ Operating hours	Години роботи
 Operating range of the coil	Робочий діапазон котушки
 Operator desk	Пульт оператора
 Operator panel	Пульт оператора
+Option content {} is kept without a page: its page {} no longer exists	Вміст опції {} збережено без сторінки: його сторінка {} більше не існує
+Option content {} is kept without a page: the project holds another state of it	Вміст опції {} збережено без сторінки: у проєкті є інший його стан
 Option {} is inactive: its content is hidden	Опція {} неактивна: її вміст приховано
 Option {}: {}	Опція {}: {}
 Option {}: {} assigned objects no longer exist	Опція {}: призначених об’єктів, яких більше не існує: {}
@@ -1516,6 +1520,7 @@ Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page types	Типи сторінок
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
 Page {} is locked	Сторінку {} заблоковано
+Page {} is no schematic, overview or graphics page: it takes no objects	Сторінка {} не є сторінкою схеми, огляду чи графіки: на ній не можна розміщувати об'єкти
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
@@ -2270,6 +2275,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Світильник мож�
 The macro box has no items left	У рамці макросу не залишилося елементів
 The maintenance factor is above 0 and at most 1	Коефіцієнт обслуговування більший за 0 і не більший за 1
 The median illuminance outside is 0 or above	Медіана зовнішньої освітленості дорівнює 0 або більша
+The middle of the device would not be on the rail	Середина пристрою опинилася б поза рейкою
 The middle of the furniture has to lie in the floor plan of {}	Середина меблів має лежати на плані {}
 The middle of the task area has to lie in the floor plan of {}	Середина зони зорової задачі має лежати на плані {}
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
@@ -2343,6 +2349,7 @@ The workbook has no sheet	Книга не містить аркушів
 The working plane has to lie between the floor and the ceiling at {} mm	Робоча площина має лежати між підлогою та стелею на {} mm
 The year of weather does not hold the 8760 hours of a year	Рік погоди не містить 8760 годин року
 There is no element at place {}	На позиції {} немає елемента
+There is no mounting rail on the face of the device	На поверхні пристрою немає монтажної рейки
 Thermal overload relay	Теплове реле перевантаження
 Thermal overload relay 1-pole	Теплове реле перевантаження, 1-полюсне
 Thermal overload relay 2-pole	Теплове реле перевантаження, 2-полюсне
@@ -2464,10 +2471,12 @@ Unknown cable {}	Невідомий кабель {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Невідомий обсяг копіювання {}: вкажіть full, without_reports, header або interactive
 Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
+Unknown handle: {}	Невідома точка захоплення: {}
 Unknown job {}	Невідоме завдання {}
 Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown macro	Невідомий макрос
+Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
 Unknown representation type: {}	Невідомий тип подання: {}
@@ -2706,7 +2715,6 @@ yellow	жовтий
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Зміни журналу операцій, що суперечать змінам, внесеним тим часом у файли: {}; файли зберігають свої значення
-{} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно до файлів, які тим часом змінила інша програма: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Зміни цілих полів у журналі операцій не можна застосувати повторно, журнал не містить їхніх значень: {}
 {} differences taken over	Перенесено відмінностей: {}
@@ -2971,6 +2979,8 @@ yellow	жовтий
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система збірних шин з {} шинами з'єднує {} провідники ({}): коротке замикання
 {}: the busbar {} of earth electrode {} does not exist	{}: шини {} заземлювача {} не існує
 {}: the class {} has the letter code {} in {}	{}: клас {} має літерний код {} у {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: залежність {} ({}) вказує елемент або точку, яких немає
+{}: the constraint {} ({}) of {} is off by {}	{}: залежність {} ({}) для {} порушено на {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: виріз для {} виходить за стик між стулками дверей і виконується вручну
 {}: the device has its main function at symbol {}; place that function instead	{}: головна функція пристрою знаходиться біля символу {}; розмістіть натомість її
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: пристрій не має головної функції для розміщення в компонуванні шафи; використовуйте place_panel_device

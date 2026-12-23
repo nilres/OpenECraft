@@ -712,7 +712,7 @@ repère, adresse et désignations. Commande :
 
 La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
 ses éléments dans l'implantation d'armoire, chacun avec son type de représentation
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), sa
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), sa
 position et si ses points de connexion sont évalués (`analysed`) ; un appareil placé nulle
 part a une liste vide.
 

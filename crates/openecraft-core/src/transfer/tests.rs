@@ -532,7 +532,7 @@ fn a_plc_card_joins_no_other_station_of_the_same_name() {
 }
 
 #[test]
-fn content_of_options_is_refused_while_hidden_and_keeps_its_option_otherwise() {
+fn content_of_options_keeps_its_option_and_is_refused_where_that_is_switched_the_other_way() {
     use crate::options;
     let (mut src, pages) = across_pages();
     let coil = src.pages[0].symbols[0].id;
@@ -553,9 +553,16 @@ fn content_of_options_is_refused_while_hidden_and_keeps_its_option_otherwise() {
     assert!(copy_pages(&src, &pages[..1], &mut to, 1).is_err());
     assert_eq!(to, before);
 
-    // Switched off in the source: the coil is parked, so the page is refused.
+    // Switched off in the source: the coil comes along switched off.
     options::set_active(&mut src, "Heater", false).unwrap();
     let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let copy = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (src.pages[0].symbols.len(), 1));
+    assert!(!to.model_options.get("Heater").unwrap().active);
+    // The target shows the option: the hidden coil would come into effect there.
+    let mut to = Project::new_default();
+    options::define(&mut to, "Heater", "", "").unwrap();
     let before = to.clone();
     let e = copy_pages(&src, &pages[..1], &mut to, 1).unwrap_err();
     assert!(e.contains("Heater"), "{e}");

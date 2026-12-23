@@ -236,7 +236,8 @@ comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.s
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) son lo que muestran el panel
 Mensajes y la lista del panel Comentarios. Un proyecto guarda vistas
-propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
+propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
+renombrar una propiedad reescribe sus formatos que la leen.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
 `list_views` las lista y `run_view` muestra un grupo de una vista: los grupos que contiene,
@@ -496,12 +497,12 @@ eliminar una revisión (también con `start_revision`) necesita `release`.
 `graphics` de un comando, una comprobación, un informe, una exportación o un prompt de `describe` es `false` para uno
 que no lee ningún dibujo (`document`, `shapes`, `dimensions`, `images` y `ref_drawings` de una página): sus
 peticiones reciben entonces `project` en la forma de ingeniería, cada página sin estos cinco campos, también las
-páginas de `revisions` y de su `project` y las aparcadas por `model_options`, de modo que una carpeta de proyecto, que lee
+páginas de `revisions` y de su `project` y las desactivadas de `model_options`, de modo que una carpeta de proyecto, que lee
 el dibujo de una página solo cuando hace falta, no lee ninguno para él. `"graphics": false` en `plugin.json` es el
 valor por defecto de cada entrada del plugin, también de sus paneles, pasos de informe y fuente de informes,
 que no tienen `graphics` propio; sin ninguno de los dos, una entrada recibe el proyecto entero, como
 antes. Una página del proyecto con el que responde un comando conserva el dibujo de la página enviada con su `id`
-(aparcada o no); una página respondida con un `id` nuevo es una página nueva y no conserva ninguno, mientras que la
+(desactivada o no); una página respondida con un `id` nuevo es una página nueva y no conserva ninguno, mientras que la
 página del `id` anterior se borra con su dibujo. Una revisión respondida representa a la enviada con su
 `name` (en su orden donde los nombres se repiten), si no, cuando se renombró, a la siguiente enviada que ningún nombre
 tomó; sus páginas y las de su `project` conservan solo los dibujos de las páginas de esa. Las páginas de una revisión que el
@@ -513,6 +514,11 @@ existentes dice `"graphics": true` u omite el campo. Si no, una página conserva
 ese, comparado por el hash de su archivo gráfico, y un dibujo respondido para una página sustituye al enviado. Un
 comando que cambia un campo de una página de una carpeta de proyecto escribe un archivo de página. `API_VERSION` sigue
 igual.
+
+Las listas de una página (`symbols`, `wires`, …) y `pages` contienen lo que está vigente. Los elementos de una opción
+desactivada de `model_options` están en `switched_off` de su página, cada uno con su `index` en la lista completa y el
+`item`, y las páginas desactivadas en `switched_off_pages` de `model_options`. Un plugin que no trabaja con opciones
+devuelve ambos tal como los recibió.
 
 Cada comando integrado con el efecto `change` toma el parámetro `start_revision` (`openecraft_api::START_REVISION`, en la
 descripción del comando): cuando el cambio editaría páginas liberadas, el host inicia la revisión siguiente justo para
@@ -834,6 +840,12 @@ La conversión del esquema de estación incluye los canales digitales de los mó
 La característica `explicit_panel_mounts` admite `EnclosureKind::Assembly`, un lienzo de montaje abierto sin geometría implícita de carcasa ni de placa, e `ItemKind::MountingPlate`, un elemento explícito con posición, tamaño y grosor definidos. Los elementos de placa explícitos suprimen además la placa por defecto de un armario. Las coordenadas siguen en el sistema de referencia común de la envolvente. `PanelItem.mounted_on` hace referencia a otro elemento de la misma envolvente; `mounting_explicit:true` distingue un elemento explícitamente libre de la colocación en carril inferida heredada. `rail_mount_override:true` conserva la referencia de la instancia durante la carga nativa y la actualización de artículos. `rail_vertical:true` mide la referencia transversal al carril a lo largo de x en lugar de y.
 
 Use `add_enclosure` / `set_enclosure` con `assembly:true`, `place_mounting_plate` y `set_panel_item` con `mounted_on`, las dimensiones, `rail_offset`, `clip_on`, `rail_vertical` y `rail_mount_override`. Los desplazamientos y los cambios de profundidad del elemento padre arrastran a los descendientes una vez, incluidos los soportes anidados. Los elementos separados explícitamente mantienen su posición. Las listas de elementos exponen los campos de montaje. Las copias portables y las copias en patrón reasignan las referencias de montaje internas; eliminar un soporte separa a los hijos que quedan. Tanto los carriles horizontales como los verticales admiten el ajuste y la disposición. Los datos de proyecto originales sin estos campos opcionales conservan el comportamiento heredado.
+
+`list_mounting_points` lista los puntos de montaje de los carriles (`line`, `start`, `center`, `end`) y los puntos de agarre de los dispositivos (`start`, `center`, `end`, en el clip) con su lugar en la cara. `mount_panel_item` pone un punto de agarre (`handle`) sobre un punto de montaje (`receiver`) de un carril (`rail`, por defecto el más cercano) o sobre su línea (`line`) a una distancia `offset` en mm. El elemento conserva el par (`handle`, `receiver`) cuando se mueve su carril y lo pierde cuando se le aparta del punto; `holds` indica si los dos puntos siguen coincidiendo.
+
+`add_constraint` indica cómo están situados entre sí puntos de dos elementos de un armario: `coincide`, `align`, `distance`, `offset`, `angle`, o `fix` para un elemento que se queda donde está. Un `point` es `origin` (la esquina superior izquierda en la superficie de montaje) o `start`, `center` o `end` de un carril o de un clip de carril; un `axis` es una dirección en el armario. Sin `value` se toma el valor actual. `list_constraints` da el valor medido y el estado `state` (`satisfied`, `broken`). Ningún elemento sigue una restricción: la comprobación `layout_constraints` avisa de una que no se cumple, salvo que `driving` sea false, y de una cuyo elemento se eliminó. `edit_constraint` y `delete_constraint` la cambian y la eliminan.
+
+Un elemento de un dispositivo en el diseño del armario aparece dos veces en `list_placements` (hoja de ruta 2.26), como `panel_2d` y como `layout_3d`, ambos con el mismo `id`: es un solo elemento, y un cambio se ve en los dos. La fila `layout_3d` tiene además su posición `pose` en el armario, su tamaño `size` a lo largo de sus propios ejes, `support` con el `id` del carril, la placa o el dispositivo sobre el que está montado y su posición respecto a él, y `room` con el nombre `name` de la sala donde está el armario y su posición en ella; si no, `support` y `room` son `null`. Una posición es un lugar `at` en mm y un giro `rotation` como cuaternión `[x, y, z, w]`, en las coordenadas de la vista 3D: x hacia la derecha, y hacia arriba desde el fondo del armario, z hacia el frente. Los ejes propios parten de la esquina trasera inferior izquierda; en un carril, x va a lo largo de él. Un cliente que cuenta elementos cuenta cada `id` una vez.
 
 La característica `individual_panel_terminals` añade `PanelItem.terminal`: una designación no vacía liga una huella y su propio artículo a un borne de una regleta. Vacío conserva la disposición de la regleta completa. Los puntos físicos, las mallas, el cableado virtual y los extremos de cable 3D resuelven cada borne por separado; las colocaciones repetidas ambiguas no seleccionan un elemento arbitrario. Los artículos seleccionados específicos de cada función dirigen también la disposición de las regletas de bornes. `place_panel_device` crea un dispositivo o un borne con dimensiones explícitas; `set_panel_item` puede editar su designación de borne. `place_panel_device` rechaza un dispositivo entero o un borne ya colocados; las huellas con `single_part` o sin identificador pueden repetirse. `get_panel_points` expone los puntos físicos generados o exactos mediante la API compartida.
 

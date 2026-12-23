@@ -88,7 +88,6 @@ Accumulator	Acumulador
 Accuracy	Exatidão
 Accuracy class	Classe de exatidão
 Activate option {} first: it hides content of these pages	Ative primeiro a opção {}: ela oculta conteúdo destas páginas
-Activate option {} in the subproject first	Ative primeiro a opção {} no subprojeto
 Activate option {} in the target project first	Ative primeiro a opção {} no projeto de destino
 Active representation types	Tipos de representação ativos
 Actuated by	Acionado por
@@ -1319,6 +1318,7 @@ No light	Sem luz
 No luminaire of the room shines	Nenhuma luminária da sala brilha
 No luminaire {}	Nenhuma luminária {}
 No luminaires	Sem luminárias
+No option content is kept without a page under the id {}	Nenhum conteúdo de opções é mantido sem página com o id {}
 No option {}	Nenhuma opção {}
 No page or page item with id {}	Nenhuma página ou item de página com o ID {}
 No pin {} on plug {}	Nenhum pino {} no plugue {}
@@ -1407,7 +1407,9 @@ One schematic page, the potentials of IEC 60204-1	Uma página de esquema elétri
 One-way flow control valve	Válvula reguladora de fluxo unidirecional
 Only a luminaire on the ceiling hangs below it	Somente uma luminária no teto fica suspensa abaixo dele
 Only a luminaire on the ceiling is moved on the floor plan	Somente uma luminária no teto é movida na planta baixa
+Only a place on the line of the rail takes an offset	Somente uma posição na linha do trilho aceita um deslocamento
 Only another enclosure can be bayed there	Só outro gabinete pode ser acoplado ali
+Only devices are mounted on a rail	Somente dispositivos são montados em um trilho
 Only revisions that are not released can be submitted	Somente revisões não liberadas podem ser enviadas
 Only symbols of the symbol library can be scaled	Somente símbolos da biblioteca de símbolos podem ser dimensionados
 Only {}	Somente {}
@@ -1420,6 +1422,8 @@ Operating hours	Horas de operação
 Operating range of the coil	Faixa de operação da bobina
 Operator desk	Mesa de comando
 Operator panel	Painel de operação
+Option content {} is kept without a page: its page {} no longer exists	O conteúdo de opção {} é mantido sem página: a sua página {} não existe mais
+Option content {} is kept without a page: the project holds another state of it	O conteúdo de opção {} é mantido sem página: o projeto contém outro estado dele
 Option {} is inactive: its content is hidden	A opção {} está inativa: seu conteúdo está oculto
 Option {}: {}	Opção {}: {}
 Option {}: {} assigned objects no longer exist	Opção {}: {} objetos atribuídos não existem mais
@@ -1518,6 +1522,7 @@ Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page types	Tipos de página
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
 Page {} is locked	A página {} está bloqueada
+Page {} is no schematic, overview or graphics page: it takes no objects	A página {} não é uma página de esquema elétrico, de visão geral ou de gráficos: não aceita objetos
 Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
 Page {} is released: it cannot be changed	A página {} está liberada: não pode ser alterada
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos
@@ -2273,6 +2278,7 @@ The luminaire can hang 0 to {} mm below the ceiling	A luminária pode ficar susp
 The macro box has no items left	A caixa de macro não tem mais itens
 The maintenance factor is above 0 and at most 1	O fator de manutenção é maior que 0 e no máximo 1
 The median illuminance outside is 0 or above	A iluminância externa mediana é 0 ou maior
+The middle of the device would not be on the rail	O meio do dispositivo não ficaria sobre o trilho
 The middle of the furniture has to lie in the floor plan of {}	O centro da mobília precisa ficar na planta baixa de {}
 The middle of the task area has to lie in the floor plan of {}	O centro da área de tarefa precisa ficar na planta baixa de {}
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
@@ -2346,6 +2352,7 @@ The workbook has no sheet	A pasta de trabalho não tem planilha
 The working plane has to lie between the floor and the ceiling at {} mm	O plano de trabalho precisa ficar entre o piso e o teto, a {} mm
 The year of weather does not hold the 8760 hours of a year	O ano de clima não contém as 8760 horas de um ano
 There is no element at place {}	Não há elemento na posição {}
+There is no mounting rail on the face of the device	Não há trilho de montagem na face do dispositivo
 Thermal overload relay	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Relé de sobrecarga térmico unipolar
 Thermal overload relay 2-pole	Relé de sobrecarga térmico bipolar
@@ -2467,10 +2474,12 @@ Unknown cable {}	Cabo desconhecido {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Escopo de cópia {} desconhecido: informe full, without_reports, header ou interactive
 Unknown function {}	Função desconhecida {}
 Unknown function {} in the formula	Função desconhecida {} na fórmula
+Unknown handle: {}	Ponto de fixação desconhecido: {}
 Unknown job {}	Ordem desconhecida {}
 Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown macro	Macro desconhecida
+Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
 Unknown representation type: {}	Tipo de representação desconhecido: {}
@@ -2709,7 +2718,6 @@ yellow	amarelo
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} alterações do diário de operações entram em conflito com alterações feitas entretanto aos ficheiros: os ficheiros mantêm os seus valores
-{} changes of the operation journal were not in the files yet: they were replayed	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo sobre os ficheiros que outro programa alterou entretanto
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} alterações de campos inteiros no diário de operações não podem ser aplicadas de novo: o diário não guarda os seus valores
 {} differences taken over	{} diferenças aplicadas
@@ -2974,6 +2982,8 @@ yellow	amarelo
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: o sistema de barramentos com {} barras une {} condutores ({}): curto-circuito
 {}: the busbar {} of earth electrode {} does not exist	{}: o barramento {} do eletrodo de aterramento {} não existe
 {}: the class {} has the letter code {} in {}	{}: a classe {} tem o código de letras {} em {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: a restrição {} ({}) cita um elemento ou um ponto que não existe
+{}: the constraint {} ({}) of {} is off by {}	{}: a restrição {} ({}) de {} tem um desvio de {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: o recorte para {} ultrapassa a junta entre as folhas da porta e é feito à mão
 {}: the device has its main function at symbol {}; place that function instead	{}: a função principal do dispositivo está no símbolo {}; posicione essa função
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: o dispositivo não tem função principal para posicionar no layout do painel; use place_panel_device

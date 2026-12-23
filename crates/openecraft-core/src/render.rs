@@ -89,6 +89,7 @@ pub mod readability;
 pub mod symbol_fields;
 mod report_graphics;
 pub mod revision_marks;
+pub mod switched_off;
 
 pub use interruption::{interruption_places, interruption_text_bounds, interruption_text_style, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, pin_label_stacks, stack_head, PinLabelPlace};

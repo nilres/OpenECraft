@@ -2825,9 +2825,9 @@ fn the_tag_block_follows_its_layer() {
     // A symbol a switched-off option holds follows too.
     let held = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().clone();
     let parked = crate::model::options::Parked { item: crate::model::options::Item::Symbol(Box::new(held)), page: 0, index: 0, order: Vec::new() };
-    prj.model_options.options.push(crate::model::options::ModelOption { parked: vec![parked], ..Default::default() });
+    prj.model_options.hold(vec![parked]);
     crate::graphics::rename_layer(&mut prj, "Tags", "Marks");
-    let crate::model::options::Item::Symbol(held) = &prj.model_options.options[0].parked[0].item else { panic!() };
+    let Some(crate::model::options::Item::Symbol(held)) = prj.switched_off().next() else { panic!() };
     assert_eq!(held.tag_text.as_ref().unwrap().text.layer, "Marks");
     assert_eq!(format_of(&prj, 0, id, FieldKey::Tag).layer.as_deref(), Some("Marks"));
     crate::graphics::remove_layer(&mut prj, "Marks");

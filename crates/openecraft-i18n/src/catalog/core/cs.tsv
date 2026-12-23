@@ -88,7 +88,6 @@ Accumulator	Hydraulický akumulátor
 Accuracy	Přesnost
 Accuracy class	Třída přesnosti
 Activate option {} first: it hides content of these pages	Nejprve aktivujte volbu {}: skrývá obsah těchto stránek
-Activate option {} in the subproject first	Nejprve aktivujte volbu {} v podprojektu
 Activate option {} in the target project first	Nejprve aktivujte volbu {} v cílovém projektu
 Active representation types	Aktivní typy zobrazení
 Actuated by	Ovládáno
@@ -1319,6 +1318,7 @@ No light	Žádné světlo
 No luminaire of the room shines	Žádné svítidlo místnosti nesvítí
 No luminaire {}	Žádné svítidlo {}
 No luminaires	Žádná svítidla
+No option content is kept without a page under the id {}	Pod id {} není uchován žádný obsah voleb bez stránky
 No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No pin {} on plug {}	Žádný pin {} na konektoru {}
@@ -1406,7 +1406,9 @@ One schematic page, the potentials of IEC 60204-1	Jedna stránka schématu, pote
 One-way flow control valve	Jednosměrný škrticí ventil
 Only a luminaire on the ceiling hangs below it	Pouze svítidlo na stropě může viset pod ním
 Only a luminaire on the ceiling is moved on the floor plan	Pouze svítidlo na stropě se přesouvá v půdorysu
+Only a place on the line of the rail takes an offset	Odsazení má pouze místo na přímce lišty
 Only another enclosure can be bayed there	Připojit se tam dá jen jiná skříň
+Only devices are mounted on a rail	Na lištu se montují pouze přístroje
 Only revisions that are not released can be submitted	Předložit lze jen revize, které nejsou uvolněny
 Only symbols of the symbol library can be scaled	Měnit měřítko lze jen u symbolů z knihovny symbolů
 Only {}	Jen {}
@@ -1419,6 +1421,8 @@ Operating hours	Provozní hodiny
 Operating range of the coil	Pracovní rozsah cívky
 Operator desk	Ovládací pult
 Operator panel	Ovládací panel
+Option content {} is kept without a page: its page {} no longer exists	Obsah varianty {} je zachován bez stránky: jeho stránka {} již neexistuje
+Option content {} is kept without a page: the project holds another state of it	Obsah varianty {} je zachován bez stránky: projekt obsahuje jeho jiný stav
 Option {} is inactive: its content is hidden	Volba {} je neaktivní: její obsah je skrytý
 Option {}: {}	Volba {}: {}
 Option {}: {} assigned objects no longer exist	Volba {}: {} přiřazených objektů již neexistuje
@@ -1517,6 +1521,7 @@ Page structure (=A1+CAB1)	Struktura stránky (=A1+CAB1)
 Page types	Typy stránek
 Page {} has no single-line symbols	Stránka {} nemá žádné jednopólové symboly
 Page {} is locked	Stránka {} je uzamčena
+Page {} is no schematic, overview or graphics page: it takes no objects	Stránka {} není stránkou schématu, přehledu ani grafiky: nepřijímá žádné objekty
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
 Page {} is released: it cannot be changed	Stránka {} je uvolněna: nelze ji změnit
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
@@ -2272,6 +2277,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Svítidlo může viset 0 až
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The maintenance factor is above 0 and at most 1	Udržovací činitel je nad 0 a nanejvýš 1
 The median illuminance outside is 0 or above	Medián venkovní osvětlenosti je 0 nebo vyšší
+The middle of the device would not be on the rail	Střed přístroje by neležel na liště
 The middle of the furniture has to lie in the floor plan of {}	Střed nábytku musí ležet v půdorysu místnosti {}
 The middle of the task area has to lie in the floor plan of {}	Střed oblasti zrakového úkolu musí ležet v půdorysu místnosti {}
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
@@ -2345,6 +2351,7 @@ The workbook has no sheet	Sešit nemá žádný list
 The working plane has to lie between the floor and the ceiling at {} mm	Pracovní rovina musí ležet mezi podlahou a stropem ve výšce {} mm
 The year of weather does not hold the 8760 hours of a year	Meteorologický rok neobsahuje 8760 hodin roku
 There is no element at place {}	Na pozici {} není žádný prvek
+There is no mounting rail on the face of the device	Na ploše přístroje není žádná montážní lišta
 Thermal overload relay	Tepelné nadproudové relé
 Thermal overload relay 1-pole	Tepelné nadproudové relé 1pólové
 Thermal overload relay 2-pole	Tepelné nadproudové relé 2pólové
@@ -2466,10 +2473,12 @@ Unknown cable {}	Neznámý kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Neznámý rozsah kopie {}: zadejte full, without_reports, header nebo interactive
 Unknown function {}	Neznámá funkce {}
 Unknown function {} in the formula	Neznámá funkce {} ve vzorci
+Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown job {}	Neznámá zakázka {}
 Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown macro	Neznámé makro
+Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
 Unknown representation type: {}	Neznámý typ zobrazení: {}
@@ -2708,7 +2717,6 @@ yellow	žlutá
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Změny deníku operací v rozporu se změnami provedenými mezitím v souborech: {}; soubory si ponechávají své hodnoty
-{} changes of the operation journal were not in the files yet: they were replayed	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity: {}
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity na soubory, které mezitím změnil jiný program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Změny celých polí v deníku operací nelze znovu použít, deník neobsahuje jejich hodnoty: {}
 {} differences taken over	Převzato rozdílů: {}
@@ -2973,6 +2981,8 @@ yellow	žlutá
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: přípojnicový systém s {} přípojnicemi spojuje {} vodiče ({}): zkrat
 {}: the busbar {} of earth electrode {} does not exist	{}: přípojnice {} zemniče {} neexistuje
 {}: the class {} has the letter code {} in {}	{}: třída {} má písmenný kód {} v {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: vazba {} ({}) uvádí prvek nebo bod, který neexistuje
+{}: the constraint {} ({}) of {} is off by {}	{}: vazba {} ({}) prvků {} se odchyluje o {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: výřez pro {} přesahuje spáru mezi křídly dveří a vyřezává se ručně
 {}: the device has its main function at symbol {}; place that function instead	{}: hlavní funkce přístroje je u symbolu {}; umístěte místo toho tuto funkci
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: přístroj nemá hlavní funkci k umístění do rozvržení rozváděče; použijte place_panel_device

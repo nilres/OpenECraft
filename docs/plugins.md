@@ -248,7 +248,7 @@ check, each the object `issue:<key>` of its finding; names `issue.severity`, `is
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
 `comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
 Review pane show. A project keeps views of its own (`forms.view_defs`), which `define_view`
-stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
+stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
 it, each with its `path` and its number of objects, and the objects directly in it (from
@@ -495,11 +495,11 @@ or removing a revision (also with `start_revision`) needs `release`.
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
 in the engineering form, every page without these five fields, also the pages of `revisions` and of their `project` and
-those parked by `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
+the switched-off ones of `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
 reads none for it. `"graphics": false` in `plugin.json` is the default of every entry of the plugin,
 also of its panes, report steps and report source, which have no `graphics` of their own; without either,
 an entry gets the whole project, as before. A page of the project a command answers with keeps the drawing of the
-page sent with its `id` (parked or not); a page answered under a new `id` is a new page and keeps none, while the page
+page sent with its `id` (switched off or not); a page answered under a new `id` is a new page and keeps none, while the page
 of the old `id` is deleted with its drawing. A revision answered stands for the one sent with its `name`
 (in their order where names repeat), else, when renamed, for the next one sent that no name took; its pages and those of its `project` keep the
 drawings of that one's pages only. The pages of a revision the command adds keep those of the project.
@@ -510,6 +510,11 @@ page it adds; a command that draws on existing pages says `"graphics": true` or 
 page keeps the drawing sent where its drawing is that one, compared by the hash of its graphics file, and a drawing
 answered for a page replaces the one sent. A command that changes one field of a page of a project folder writes one
 page file. `API_VERSION` stays the same.
+
+The lists of a page (`symbols`, `wires`, …) and `pages` hold what is in effect. The items of a switched-off option of
+`model_options` are in `switched_off` of their page, each with its `index` in the full list and the `item`, and
+switched-off pages in `switched_off_pages` of `model_options`. A plugin that does not work on options answers both as it
+got them.
 
 Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
 description of the command): when the change would edit released pages, the host starts the next revision for exactly
@@ -797,6 +802,12 @@ Station scheme conversion includes complete-module digital channels and their li
 The `explicit_panel_mounts` feature supports `EnclosureKind::Assembly`, an open mounting canvas without implicit shell or plate geometry, and `ItemKind::MountingPlate`, an explicit item with authored position, size and thickness. Explicit plate items also suppress the default plate of a cabinet. Coordinates remain in the enclosure's common frame. `PanelItem.mounted_on` references another item in the same enclosure; `mounting_explicit:true` distinguishes an explicitly free item from legacy inferred rail placement. `rail_mount_override:true` retains the instance datum through native loading and part refresh. `rail_vertical:true` measures the cross-rail datum along x instead of y.
 
 Use `add_enclosure` / `set_enclosure` with `assembly:true`, `place_mounting_plate`, and `set_panel_item` with `mounted_on`, dimensions, `rail_offset`, `clip_on`, `rail_vertical` and `rail_mount_override`. Parent moves and depth changes carry descendants once, including nested supports. Explicitly detached items keep their position. Item lists expose the mounting fields. Portable and pattern copies remap internal mounting references; deleting a support detaches surviving children. Both horizontal and vertical rails support snapping and arrangement. Original project data without these optional fields retains legacy behavior.
+
+`list_mounting_points` lists the mounting points of the rails (`line`, `start`, `center`, `end`) and the handles of the devices (`start`, `center`, `end`, at the clip) with their places on the face. `mount_panel_item` puts a `handle` on a `receiver` of a `rail` (the nearest one by default), or on its `line` at an `offset` in mm. The item keeps the pair (`handle`, `receiver`) while its rail moves and loses it when it is moved off the point itself; `holds` tells whether the two points still lie on each other.
+
+`add_constraint` states how points of two items of an enclosure lie to each other: `coincide`, `align`, `distance`, `offset`, `angle`, or `fix` for one item that stays where it is. A `point` is `origin` (the left top corner on the mounting surface) or `start`, `center` or `end` of a rail or a rail clip; an `axis` is a direction in the enclosure. Without a `value` the present one is taken. `list_constraints` gives what is measured now and the `state` (`satisfied`, `broken`). No item follows a constraint: the check `layout_constraints` warns of a broken one unless `driving` is false, and of one whose item was deleted. `edit_constraint` and `delete_constraint` change and remove it.
+
+A panel item of a device comes twice in `list_placements` (roadmap 2.26), as `panel_2d` and as `layout_3d`, both with the same `id`: it is one item, and an edit of it shows in both. The row `layout_3d` also has its `pose` in the enclosure, its `size` along its own axes, `support` with the `id` of the rail, plate or device it is mounted on and its pose against that, and `room` with the `name` of the room the enclosure stands in and its pose there; `support` and `room` are `null` without one. A pose is a place `at` in mm and a `rotation` as a quaternion `[x, y, z, w]`, in the coordinates of the 3D view: x to the right, y up from the bottom of the enclosure, z to the front. The item's own axes start at its left bottom rear corner; a rail has x along it. A client that counts items counts each `id` once.
 
 The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `place_panel_device` refuses a whole device or a terminal that is already placed; footprints with `single_part` or without a tag may repeat. `get_panel_points` exposes generated or exact physical points through the shared API.
 
