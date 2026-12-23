@@ -898,11 +898,16 @@ fn merge_bases(dir: &Path, ours: &str, theirs: &str) -> Result<Vec<String>, Stri
     }
 }
 
+/// The names of what the folder `dir` holds at the revision `rev`.
+fn names_at(dir: &Path, rev: &str) -> Result<Vec<String>, String> {
+    Ok(String::from_utf8_lossy(&git(dir, &["ls-tree", "-z", "--name-only", rev, "--", "."], None)?).split('\0').map(str::to_string).collect())
+}
+
 /// The files of the project of the manifest or index `name` in `dir` as the revision `rev` holds them, its own files
 /// only and those of the folders `more`, the entry under `name` however git keeps its case; none when it has no such project.
 /// `whole`: with the content of its documents and models, which are listed empty else.
 fn files_at(dir: &Path, rev: &str, name: &str, more: &[&str], whole: bool) -> Result<Option<std::collections::BTreeMap<String, Vec<u8>>>, String> {
-    let names = String::from_utf8_lossy(&git(dir, &["ls-tree", "-z", "--name-only", rev, "--", "."], None)?).split('\0').map(str::to_string).collect::<Vec<_>>();
+    let names = names_at(dir, rev)?;
     let entry = entry_in(&names, name);
     if !names.contains(&entry) {
         return Ok(None);

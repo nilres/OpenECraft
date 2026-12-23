@@ -440,12 +440,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   project that was stopped, it needs `--ours`. A file that cannot be read on one side is listed as `refused`, and no
   numbers are compared then (`numbers_compared`).
 - **Check after a merge**: `openecraft-cli check_merged` (`--path`: a project folder or a folder with several; also over
-  MCP) lists the same as text for the merge that is the last commit, between its two parents, or for a squash merge not
+  MCP) lists the same as text for the merge that is the last commit, between its parents, or for a squash merge not
   committed yet; it prints nothing when the last commit is no merge. The hook of `setup_git` runs it, also after a
   fast-forward (`git pull`) to a merge made elsewhere, and the editor runs it when it opens a project folder or split
   project and shows the list as a message in the status bar until the next commit (it needs `openecraft-cli`
   beside it, as the installers put it). git runs no hook for the commit that ends a merge with conflicts, nor after a
-  rebase: run the command yourself after the first, or open the project.
+  rebase: run the command yourself after the first, or open the project. For the editor git fetches nothing: in a
+  partial clone it says that the project could not be checked when objects are missing, and the command fetches them.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the

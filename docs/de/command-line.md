@@ -490,13 +490,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   oder nach einem abgebrochenen Speichern des Projekts braucht er `--ours`. Eine Datei, die auf einer Seite nicht gelesen
   werden kann, steht als `refused` in der Liste, und dann werden keine Nummern verglichen (`numbers_compared`).
 - **Prüfung nach einem Merge**: `openecraft-cli check_merged` (`--path`: ein Projektordner oder ein Ordner mit mehreren;
-  auch über MCP) listet dasselbe als Text für den Merge, der der letzte Commit ist, zwischen dessen beiden Eltern, oder
+  auch über MCP) listet dasselbe als Text für den Merge, der der letzte Commit ist, zwischen dessen Eltern, oder
   für einen Squash-Merge, der noch nicht committet ist; ist der letzte Commit kein Merge, gibt es nichts aus. Der Hook
   von `setup_git` führt es aus, auch nach einem Fast-Forward (`git pull`) auf einen anderswo gemachten Merge, und der
   Editor führt es aus, wenn er einen Projektordner oder ein geteiltes Projekt öffnet, und zeigt die Liste bis zum
   nächsten Commit als Meldung in der Statusleiste (er braucht dafür `openecraft-cli` neben sich, wie die
   Installationsprogramme es ablegen). Für den Commit, der einen Merge mit Konflikten beendet, und nach einem Rebase führt
-  git keinen Hook aus: Rufen Sie den Befehl nach dem ersten selbst auf oder öffnen Sie das Projekt.
+  git keinen Hook aus: Rufen Sie den Befehl nach dem ersten selbst auf oder öffnen Sie das Projekt. Für den Editor holt
+  git nichts nach: In einem Teilklon meldet er, dass das Projekt nicht geprüft werden konnte, wenn Objekte fehlen, und
+  der Befehl holt sie.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

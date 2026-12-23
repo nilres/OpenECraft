@@ -478,13 +478,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   proyecto, necesita `--ours`. Un archivo que no se puede leer en un lado aparece como `refused`, y entonces no se
   comparan números (`numbers_compared`).
 - **Comprobación después de una fusión**: `openecraft-cli check_merged` (`--path`: una carpeta de proyecto o una carpeta
-  con varias; también por MCP) lista lo mismo como texto para la fusión que es el último commit, entre sus dos padres, o
+  con varias; también por MCP) lista lo mismo como texto para la fusión que es el último commit, entre sus padres, o
   para una fusión squash aún sin confirmar; no muestra nada si el último commit no es una fusión. El hook de `setup_git`
   lo ejecuta, también después de un avance rápido (`git pull`) a una fusión hecha en otro lugar, y el editor lo ejecuta
   al abrir una carpeta de proyecto o un proyecto dividido y muestra la lista como mensaje en la barra de estado hasta el
   siguiente commit (necesita `openecraft-cli` a su lado, como lo colocan los instaladores). git no ejecuta ningún hook
   para el commit que termina una fusión con conflictos, ni después de un rebase: ejecute usted mismo el comando tras la
-  primera, o abra el proyecto.
+  primera, o abra el proyecto. Para el editor git no descarga nada: en un clon parcial indica que el proyecto no se pudo
+  comprobar cuando faltan objetos, y el comando los descarga.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos

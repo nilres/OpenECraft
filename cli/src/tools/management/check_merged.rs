@@ -1,7 +1,7 @@
 //! The check after a git merge (`check_merged`, roadmap 3.31 PR 4): `merge_check` between the two sides of the last
 //! merge, as text for a terminal and for the messages of the editor, and the git hook `setup_git` registers to run it.
 
-use super::{commit_of, git, git_path, in_work_tree, merge_bases, merge_check, quoted, repository_git};
+use super::{commit_of, entry_in, git, git_path, git_status, in_work_tree, merge_bases, merge_check, names_at, quoted, repository_git};
 use crate::mcp::resolve;
 use crate::session::Session;
 use crate::tools::{optional, Args, Kind, Tool};
@@ -33,43 +33,82 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let named = layout::is_manifest(&path) || is_split_index(&path);
     let dir = if named { path.parent().unwrap_or(&path) } else { &path };
     in_work_tree(dir)?;
-    let Some((ours, theirs)) = sides(dir)? else { return Ok("".into()) };
-    let base = merge_bases(dir, &ours, &theirs)?.into_iter().next();
+    let sides = sides(dir)?;
+    if sides.len() < 2 {
+        return Ok("".into());
+    }
+    let projects = if named { vec![path.clone()] } else { projects(dir)? };
     let mut out = Vec::new();
-    for project in if named { vec![path.clone()] } else { projects(dir)? } {
-        let Some(folder) = project.parent().filter(|folder| folder.is_dir()) else { continue };
-        // The folder of the project as a revision holds it: a project that one side alone has or changed is as that side left it.
-        let tree = |rev: &str| commit_tree(folder, rev);
-        let (our_tree, their_tree) = (tree(&ours)?, tree(&theirs)?);
-        let base_tree = base.as_deref().map(tree).transpose()?.flatten();
-        if our_tree.is_none() || their_tree.is_none() || our_tree == their_tree || base_tree == our_tree || base_tree == their_tree {
-            continue;
-        }
-        let shown = fsys::display_path(project.strip_prefix(dir).unwrap_or(&project));
-        let args = json!({ "path": project.display().to_string(), "ours": ours, "theirs": theirs });
-        match (merge_check::TOOL.run)(s, &Args(args.as_object().unwrap_or(&serde_json::Map::new()))) {
-            Ok(found) => out.extend(listed(&shown, &found, &ours, &theirs)),
-            // The others are checked all the same.
-            Err(e) => out.push(tr_fmt!("{} could not be checked after the merge: {}", shown, e)),
+    // A merge of several branches at once has more than two sides: each is compared with each.
+    for (i, ours) in sides.iter().enumerate() {
+        for (j, theirs) in sides.iter().enumerate().skip(i + 1) {
+            let base = merge_bases(dir, ours, theirs)?.into_iter().next();
+            for project in &projects {
+                if !on_both(project, ours, theirs, base.as_deref())? {
+                    continue;
+                }
+                let mut shown = fsys::display_path(project.strip_prefix(dir).unwrap_or(project));
+                if sides.len() > 2 {
+                    shown.push_str(&format!(" ({}/{})", i + 1, j + 1));
+                }
+                let args = json!({ "path": project.display().to_string(), "ours": ours, "theirs": theirs });
+                match (merge_check::TOOL.run)(s, &Args(args.as_object().unwrap_or(&serde_json::Map::new()))) {
+                    Ok(found) => out.extend(listed(&shown, &found, ours, theirs)),
+                    // The others are checked all the same.
+                    Err(e) => out.push(tr_fmt!("{} could not be checked after the merge: {}", shown, e)),
+                }
+            }
         }
     }
     Ok(out.join("\n").into())
 }
 
-/// The commits of our side and the other side of the last merge in the work tree of `dir`. None when the last commit is
-/// no merge (a fast-forward to one that is none too), or when another merge is under way.
-fn sides(dir: &Path) -> Result<Option<(String, String)>, String> {
-    // A squash merge makes no commit: git keeps the ones it took, the newest first, for the message of the next.
+/// Whether both sides have the project of the manifest or index `project` and changed its folder since `base`: a project
+/// that one side alone has or changed is as that side left it.
+fn on_both(project: &Path, ours: &str, theirs: &str, base: Option<&str>) -> Result<bool, String> {
+    let Some(folder) = project.parent().filter(|folder| folder.is_dir()) else { return Ok(false) };
+    let tree = |rev: &str| commit_tree(folder, rev);
+    let (our_tree, their_tree) = (tree(ours)?, tree(theirs)?);
+    let base_tree = base.map(tree).transpose()?.flatten();
+    if our_tree.is_none() || their_tree.is_none() || our_tree == their_tree || base_tree == our_tree || base_tree == their_tree {
+        return Ok(false);
+    }
+    // The folder can be there without the project, as the top of the repository is.
+    let name = project.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let (our_names, their_names) = (names_at(folder, ours)?, names_at(folder, theirs)?);
+    let has = |names: &[String]| names.contains(&entry_in(names, &name));
+    let (lacking, having) = match (has(&our_names), has(&their_names)) {
+        (true, true) => return Ok(true),
+        (false, _) => (our_names, their_names),
+        (true, false) => (their_names, our_names),
+    };
+    // Unless the project was there under this name, or is there under another one: then merge_check says that it is missing.
+    let there_before = base.map(|base| names_at(folder, base)).transpose()?.is_some_and(|names| has(&names));
+    let is_project = |file: &str| layout::is_manifest(Path::new(file)) || is_split_index(Path::new(file));
+    Ok(there_before || lacking.iter().any(|other| is_project(other) && !having.contains(other)))
+}
+
+/// The commits the last merge in the work tree of `dir` joined, ours first. Fewer than two when the last commit is no
+/// merge (a fast-forward to one that is none too), or when another merge is under way.
+fn sides(dir: &Path) -> Result<Vec<String>, String> {
+    let lines = |out: &[u8]| String::from_utf8_lossy(out).lines().map(str::to_string).collect::<Vec<_>>();
+    // A squash merge makes no commit: git keeps the ones it took for the message of the next.
     if let Ok(message) = std::fs::read_to_string(git_path(dir, "SQUASH_MSG")?) {
-        let theirs = message.lines().find_map(|line| line.strip_prefix("commit ")).and_then(|commit| commit_of(dir, commit).ok());
-        return Ok(commit_of(dir, "HEAD").ok().zip(theirs));
+        let taken: Vec<&str> = message.lines().filter_map(|line| line.strip_prefix("commit ")).collect();
+        let (Ok(head), false) = (commit_of(dir, "HEAD"), taken.is_empty()) else { return Ok(Vec::new()) };
+        // The last one of each branch is the parent of no other.
+        let listed = lines(&git(dir, &["rev-list", "--no-walk", "--parents", "--stdin"], Some((taken.join("\n") + "\n").into_bytes()))?);
+        let parents: BTreeSet<&str> = listed.iter().flat_map(|line| line.split(' ').skip(1)).collect();
+        let tips = listed.iter().filter_map(|line| line.split(' ').next()).filter(|commit| !parents.contains(commit));
+        return Ok(std::iter::once(head).chain(tips.map(str::to_string)).collect());
     }
-    let Ok(theirs) = commit_of(dir, "HEAD^2") else { return Ok(None) };
+    let (0, out, _) = git_status(dir, &["rev-parse", "HEAD^@"])? else { return Ok(Vec::new()) };
+    let parents = lines(&out);
     // git removes MERGE_HEAD only after the hook ran.
-    if commit_of(dir, "MERGE_HEAD").is_ok_and(|merging| merging != theirs) {
-        return Ok(None);
+    if commit_of(dir, "MERGE_HEAD").is_ok_and(|merging| !parents.contains(&merging)) {
+        return Ok(Vec::new());
     }
-    Ok(Some((commit_of(dir, "HEAD^1")?, theirs)))
+    Ok(parents)
 }
 
 /// The manifests and indexes of the projects git keeps in `dir` and below.

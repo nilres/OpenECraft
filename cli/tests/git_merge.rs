@@ -208,3 +208,127 @@ fn squash_and_conflicted_merges_are_checked_against_the_right_sides() {
     assert!(found.starts_with(FOUND) && found.contains("description"), "{found}");
     let _ = std::fs::remove_dir_all(&root);
 }
+
+#[test]
+fn a_project_only_one_side_has_at_the_top_of_the_repository_is_no_failed_check() {
+    let Some((root, _)) = repository("top") else { return };
+    let top = root.join("top");
+    std::fs::create_dir_all(&top).unwrap();
+    done(&top, &["init", "-q"]);
+    for (key, value) in [("user.name", "Test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.hooksPath", "no-hooks"), ("core.autocrlf", "false")] {
+        done(&top, &["config", key, value]);
+    }
+    let commit = |name: &str| {
+        done(&top, &["add", "-A"]);
+        done(&top, &["commit", "-q", "-m", name]);
+    };
+    let readme = |text: &str| std::fs::write(top.join("README.md"), text).unwrap();
+    done(&top, &["checkout", "-q", "-b", "start"]);
+    readme("one");
+    commit("start");
+    done(&top, &["checkout", "-q", "-b", "a"]);
+    let made = root.join("made");
+    ProjectFolder::create(&made, &demo_project()).unwrap();
+    for entry in std::fs::read_dir(&made).unwrap().flatten() {
+        std::fs::rename(entry.path(), top.join(entry.file_name())).unwrap();
+    }
+    commit("a");
+    done(&top, &["checkout", "-q", "-b", "b", "start"]);
+    readme("two");
+    commit("b");
+    // From either side.
+    merge(&top, &["a"]);
+    assert_eq!((merged(&top), merged(&manifest(&top))), (String::new(), String::new()));
+    done(&top, &["checkout", "-q", "-b", "other-way", "a"]);
+    merge(&top, &["b^1"]);
+    assert_eq!(merged(&top), "");
+
+    // Renamed on one side and changed on the other: the two are not compared, which is told.
+    let old = manifest(&top);
+    done(&top, &["checkout", "-q", "-b", "renamed", "a"]);
+    let new = top.join("renamed.oecproj");
+    std::fs::rename(&old, &new).unwrap();
+    commit("renamed");
+    change(&top, "a", "changed", |p| p.pages[1].symbols[0].pos.x += 10.0);
+    done(&top, &["merge", "-q", "--no-edit", "renamed"]);
+    assert!(merged(&top).contains("could not be checked"), "{}", merged(&top));
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn every_side_of_a_merge_of_several_branches_is_compared() {
+    let Some((root, dir)) = repository("octopus") else { return };
+    change(&dir, "start", "b", |p| p.pages[2].description = "from b".into());
+    change(&dir, "start", "c", |p| p.pages[1].description = "from c".into());
+    // The third parent and ours, which git merges as text: the merge is made by hand, as its strategy may refuse it.
+    change(&dir, "start", "ours", |p| p.pages[1].symbols[0].pos.x += 10.0);
+    change(&dir, "start", "theirs", |p| p.pages[1].symbols[0].label = "from theirs".into());
+    let octopus = |parents: [&str; 3]| {
+        done(&dir, &["checkout", "-q", "--detach", parents[0]]);
+        let (ok, commit) = git(&dir, &["commit-tree", "HEAD^{tree}", "-p", parents[0], "-p", parents[1], "-p", parents[2], "-m", "octopus"]);
+        assert!(ok, "{commit}");
+        done(&dir, &["checkout", "-q", "--detach", commit.trim()]);
+        merged(&dir)
+    };
+    let found = octopus(["ours", "b", "theirs"]);
+    assert!(found.starts_with(FOUND) && found.contains("(1/3)") && found.contains("different properties"), "{found}");
+    let found = octopus(["b", "ours", "theirs"]);
+    assert!(found.starts_with(FOUND) && found.contains("(2/3)") && found.contains("different properties"), "{found}");
+
+    // By git itself, whose MERGE_HEAD names several while the hook runs, and as a squash merge.
+    done(&dir, &["checkout", "-q", "-B", "all", "start"]);
+    done(&dir, &["commit", "-q", "--allow-empty", "-m", "all"]);
+    let said = merge(&dir, &["b", "c"]);
+    assert!(!said.contains(FOUND) && !said.contains("could not be checked"), "{said}");
+    done(&dir, &["checkout", "-q", "-B", "squashed", "ours"]);
+    let git_dir = dir.parent().unwrap().join(".git");
+    let id = |rev: &str| git(&dir, &["rev-parse", rev]).1.trim().to_string();
+    std::fs::write(git_dir.join("SQUASH_MSG"), format!("Squashed commit of the following:\n\ncommit {}\n\n    b\n\ncommit {}\n\n    theirs\n", id("b"), id("theirs"))).unwrap();
+    let found = merged(&dir);
+    assert!(found.starts_with(FOUND) && found.contains("different properties"), "{found}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// Opening a folder in the editor runs the check, and the folder may come from anyone.
+#[test]
+fn a_prepared_repository_runs_no_program_when_the_editor_asks() {
+    let Some((root, dir)) = repository("prepared") else { return };
+    change(&dir, "start", "a", |p| p.pages[1].symbols[0].pos.x += 10.0);
+    change(&dir, "start", "b", |p| p.pages[1].symbols[0].label = "from b".into());
+    merge(&dir, &["a"]);
+    let ran = root.join("ran");
+    let program = format!("echo ran >> '{}'; false", ran.display().to_string().replace('\\', "/"));
+    let far = root.join("far").display().to_string();
+    for (key, value) in [
+        ("core.repositoryformatversion", "1"),
+        ("extensions.partialClone", "far"),
+        ("remote.far.promisor", "true"),
+        ("remote.far.url", far.as_str()),
+        ("remote.far.uploadpack", program.as_str()),
+        ("protocol.allow", "always"),
+        ("protocol.file.allow", "always"),
+        ("core.fsmonitor", program.as_str()),
+        ("core.pager", program.as_str()),
+    ] {
+        done(&dir, &["config", key, value]);
+    }
+    std::fs::create_dir_all(&far).unwrap();
+    // An object the check reads is missing.
+    let top = dir.parent().unwrap();
+    let page = git(top, &["diff", "--name-only", "start", "a", "--", "plant/pages"]).1;
+    let object = git(top, &["rev-parse", &format!("a:{}", page.lines().next().unwrap())]).1.trim().to_string();
+    let file = top.join(".git/objects").join(&object[..2]).join(&object[2..]);
+    // git marks it read only, which Windows does not delete.
+    std::fs::rename(&file, root.join("object")).unwrap();
+    let _ = std::fs::remove_file(&ran);
+    let ask = |envs: &[(&str, &str)]| {
+        let out = Command::new(env!("CARGO_BIN_EXE_openecraft-cli")).args(["--lang", "en", "check_merged", "--path"]).arg(manifest(&dir)).envs(envs.iter().copied()).output().unwrap();
+        assert!(String::from_utf8_lossy(&out.stdout).contains("could not be checked"), "{out:?}");
+        std::fs::read_to_string(&ran).unwrap_or_default()
+    };
+    // The variables of `openecraft_panes::io::last_merge`: together, and the one that git before 2.45 knows alone.
+    assert_eq!(ask(&[("GIT_NO_LAZY_FETCH", "1"), ("GIT_ALLOW_PROTOCOL", "")]), "");
+    assert_eq!(ask(&[("GIT_ALLOW_PROTOCOL", "")]), "");
+    assert!(!ask(&[]).is_empty(), "without them git runs it: the test proves something");
+    let _ = std::fs::remove_dir_all(&root);
+}

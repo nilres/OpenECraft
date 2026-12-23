@@ -488,12 +488,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`numbers_compared`).
 - **Contrôle après une fusion** : `openecraft-cli check_merged` (`--path` : un dossier de projet ou un dossier qui en
   contient plusieurs ; aussi par MCP) liste la même chose sous forme de texte pour la fusion qui est le dernier commit,
-  entre ses deux parents, ou pour une fusion squash pas encore validée ; il n'affiche rien si le dernier commit n'est pas
+  entre ses parents, ou pour une fusion squash pas encore validée ; il n'affiche rien si le dernier commit n'est pas
   une fusion. Le hook de `setup_git` l'exécute, aussi après une avance rapide (`git pull`) vers une fusion faite
   ailleurs, et l'éditeur l'exécute quand il ouvre un dossier de projet ou un projet fractionné et montre la liste comme
   message dans la barre d'état jusqu'au prochain commit (il lui faut `openecraft-cli` à côté de lui, comme le placent les
   installateurs). git n'exécute aucun hook pour le commit qui termine une fusion avec conflits, ni après un rebase :
-  lancez vous-même la commande après la première, ou ouvrez le projet.
+  lancez vous-même la commande après la première, ou ouvrez le projet. Pour l'éditeur, git ne télécharge rien : dans un
+  clone partiel, il indique que le projet n'a pas pu être contrôlé quand des objets manquent, et la commande les
+  télécharge.
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de

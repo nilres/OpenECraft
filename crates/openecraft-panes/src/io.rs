@@ -348,16 +348,7 @@ pub fn command_line() -> Option<std::path::PathBuf> {
 /// `check_merged` of the command line `program` lists it in the language `lang`; empty when there is nothing to tell, also for a
 /// folder outside git.
 pub fn last_merge(program: &std::path::Path, path: &str, lang: &str) -> String {
-    let mut command = std::process::Command::new(program);
-    command.args(["--lang", lang, "check_merged", "--path", path]).stdin(std::process::Stdio::null());
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        // No console window for the program.
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        command.creation_flags(CREATE_NO_WINDOW);
-    }
-    match command.output() {
+    match last_merge_command(program, path, lang).output() {
         Ok(out) if out.status.success() => String::from_utf8_lossy(&out.stdout).trim().to_string(),
         Ok(out) => {
             log::info!("the last merge of {path} was not checked: {}", String::from_utf8_lossy(&out.stderr).trim());
@@ -368,6 +359,22 @@ pub fn last_merge(program: &std::path::Path, path: &str, lang: &str) -> String {
             String::new()
         }
     }
+}
+
+fn last_merge_command(program: &std::path::Path, path: &str, lang: &str) -> std::process::Command {
+    let mut command = std::process::Command::new(program);
+    command.args(["--lang", lang, "check_merged", "--path", path]).stdin(std::process::Stdio::null());
+    // The folder may come from anyone, and git fetches a missing object of a partial clone with the program its
+    // configuration names: opening a project fetches nothing. The second is for git before 2.45.
+    command.env("GIT_NO_LAZY_FETCH", "1").env("GIT_ALLOW_PROTOCOL", "");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // No console window for the program.
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    command
 }
 
 /// The project of a folder picked in the browser: the split project of the index
