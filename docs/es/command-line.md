@@ -394,6 +394,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   `openecraft-cli setup_git` (en la carpeta del proyecto, o `--path <folder>`) configura ambos, y `core.longpaths`, por usted.
 
+  **Pull requests en GitHub:** `openecraft-cli setup_git --workflow` en la carpeta del proyecto escribe también
+  `.github/workflows/openecraft.yml` en el repositorio; confirme ese archivo. En cada pull request, el flujo de
+  trabajo comprueba los archivos fusionados (`check_files`: un archivo dañado o fusionado a medias lo hace fallar)
+  y el proyecto (`check --fail_on error`), y dibuja las páginas que se ven distintas. El resumen de la ejecución y
+  un comentario en la pull request enumeran esas páginas y enlazan a sus imágenes, una página para el navegador que se
+  conserva con la ejecución mientras existan sus artefactos; una pull request de un fork o de Dependabot, cuyo
+  token solo lee, recibe el resumen sin el comentario. GitHub no inicia ninguna ejecución mientras la pull request
+  esté en conflicto con su base. El flujo de trabajo descarga la versión de OpenECraft que lo escribió (`VERSION`
+  en el archivo; auméntela cuando edite el proyecto con una más reciente, e indique una que exista si el archivo lo
+  escribió un programa compilado desde el código fuente). Comprueba un solo proyecto (`PROJECT`): para un segundo en el
+  repositorio, copie el archivo con otro nombre de archivo y otro `name`. Un flujo de trabajo ya existente nunca se
+  reemplaza.
+  Las páginas vienen de `openecraft-cli --project P.oecproj changed_pages --since origin/main`, que compara cada
+  página tal como se dibuja, de modo que también cuenta un dispositivo o un cajetín modificado;
+  `--output <folder>` escribe `pages.html` con las imágenes y `changes.md` con la lista.
+
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
   proyecto, ponga lo que sea correcto y haga `git add` del archivo. Las primeras líneas
