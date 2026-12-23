@@ -447,7 +447,7 @@ hashed as the project would hold them, and gives kind and key; it reads the fold
 a folder leaves nothing out). The filters of both front ends are `openecraft_api::builtin::library`'s
 `forms_without_older` and `properties_without_older`, which drop the older entries of the library (title blocks, report
 schemes, report definitions, plot frames; property and function definitions, property schemes, replacement tables) and name them
-`<kind>:<key>`: the tools answer them as `older`, the editor names them in a message. Subprojects, macros and
+(only those the library holds; a property the project renamed is matched by its id) `<kind>:<key>`: the tools answer them as `older`, the editor names them in a message. Subprojects, macros and
 `transfer` are unchanged.
 
 **Every PR** adds a `changelog.d/<branch-key>.md` fragment (each is user-visible: a command, history lines in the

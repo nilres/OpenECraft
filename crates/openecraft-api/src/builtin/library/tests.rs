@@ -151,3 +151,53 @@ fn a_property_library_with_an_older_revision_of_a_definition_keeps_the_projects(
     assert_eq!(properties::merge_library(&mut merged, lib), 1);
     assert_eq!(merged.property_db.properties.iter().find(|d| d.key == "user.zone").unwrap().name, "Zone 3");
 }
+
+#[test]
+fn an_older_revision_of_a_renamed_property_keeps_the_projects_definition_and_key() {
+    let mut prj = demo_project();
+    let before = prj.clone();
+    properties::merge_library(&mut prj, zone("Zone"));
+    // Added in an edit: a library ID of its own, not the one derived from the key.
+    prj.follow_library_ids(&before);
+    let first = prj.property_db.properties.iter().find(|d| d.key == "user.zone").unwrap().clone();
+    assert!(!first.id.is_none());
+    let (fs, dir, prj) = folder_with("renamed", prj, &[&|p| {
+        let before = p.clone();
+        let d = p.property_db.properties.iter_mut().find(|d| d.key == "user.zone").unwrap();
+        d.key = "user.area".into();
+        d.name = "Area".into();
+        p.follow_library_ids(&before);
+    }]);
+    let library = |d: PropDef| properties::Library { properties: vec![d], ..Default::default() };
+    // The import finds the property by its id and would give it its old key and name back.
+    let mut merged = prj.clone();
+    properties::merge_library(&mut merged, library(first.clone()));
+    assert!(!merged.property_db.properties.iter().any(|d| d.key == "user.area"));
+    let mut lib = library(first.clone());
+    assert_eq!(properties_without_older(&*fs, Some(&dir), &prj, &mut lib).unwrap(), vec!["property:user.zone".to_string()]);
+    assert!(lib.properties.is_empty());
+    // A revision the project does not know is taken, under the old key too.
+    let mut lib = library(PropDef { name: "Zone 3".into(), ..first });
+    assert!(properties_without_older(&*fs, Some(&dir), &prj, &mut lib).unwrap().is_empty());
+    assert_eq!(lib.properties.len(), 1);
+}
+
+#[test]
+fn only_items_of_the_library_are_named_as_older() {
+    let mut prj = demo_project();
+    prj.forms.title_blocks.extend([block("A", 0.1), block("B", 0.1)]);
+    let (fs, dir, prj) = folder_with("named", prj, &[&|p| {
+        for f in p.forms.title_blocks.iter_mut().filter(|f| ["A", "B"].contains(&f.name.as_str())) {
+            f.items = block("", 0.2).items;
+        }
+    }]);
+    // A merge that turns B back beside A, the only item of the library.
+    let merge = |p: &mut Project, lib: FormLibrary| {
+        forms::merge(p, lib);
+        p.forms.title_blocks.iter_mut().find(|f| f.name == "B").unwrap().items = block("", 0.1).items;
+    };
+    let mut lib = FormLibrary { title_blocks: vec![block("A", 0.1)], ..Default::default() };
+    let older = without_older(&*fs, Some(&dir), &prj, &mut lib, merge, |lib, older| lib.title_blocks.retain(|f| !older("title_block", &f.name))).unwrap();
+    assert_eq!(older, vec!["title_block:A".to_string()]);
+    assert!(lib.title_blocks.is_empty());
+}

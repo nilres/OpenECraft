@@ -1280,6 +1280,7 @@ Import workspaces…	ワークスペースのインポート…
 Imported	インポート済み
 Imported {}	{} をインポートしました
 Imported {} entries of the property library	プロパティライブラリのエントリを {} 件インポートしました
+Imported {} entries of the property library; kept the project's newer revisions of {}	プロパティライブラリのエントリを {} 件インポートしました。プロジェクトの新しいリビジョンを保持: {}
 Imported {} into the parts database	{} を部品データベースにインポートしました
 Imported {} macros	{} 個のマクロをインポートしました
 Imported {} page templates	{} 個のページテンプレートをインポートしました
@@ -1791,6 +1792,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not every setting of the settings files of this computer could be read	このコンピューターの設定ファイルの設定をすべて読み込むことはできませんでした
 Not found: {}	見つかりません: {}
 Not imported, as a standard of the project has them: {}	プロジェクトの規格にあるため、インポートしませんでした: {}
+Not imported, as the project has newer revisions of them: {}	プロジェクトに新しいリビジョンがあるため、インポートしませんでした: {}
 Not in the project parts – synchronize in parts management	プロジェクト部品にありません – 部品管理で同期してください
 Not known until the project is checked again	プロジェクトを再度チェックするまで不明
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください

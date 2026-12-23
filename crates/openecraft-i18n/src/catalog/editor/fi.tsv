@@ -1706,6 +1706,7 @@ Import workspaces…	Tuo työtiloja…
 Imported	Tuotu
 Imported {}	{} tuotu
 Imported {} entries of the property library	Ominaisuuskirjastosta tuotiin {} merkintää
+Imported {} entries of the property library; kept the project's newer revisions of {}	Ominaisuuskirjastosta tuotiin {} merkintää; projektin uudemmat revisiot säilytettiin: {}
 Imported {} into the parts database	{} tuotu osatietokantaan
 Imported {} macros	Tuotu {} makroa
 Imported {} page templates	Tuotu {} sivumallia
@@ -2345,6 +2346,7 @@ Not declared	Ei ilmoitettu
 Not every setting of the settings files of this computer could be read	Kaikkia tämän tietokoneen asetustiedostojen asetuksia ei voitu lukea
 Not found: {}	Ei löytynyt: {}
 Not imported, as a standard of the project has them: {}	Ei tuotu, koska projektin standardissa on ne: {}
+Not imported, as the project has newer revisions of them: {}	Ei tuotu, koska projektissa on niistä uudemmat revisiot: {}
 Not imported: {}	Ei tuotu: {}
 Not in the EPLAN master data: {}	Ei EPLAN-perustiedoissa: {}
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa

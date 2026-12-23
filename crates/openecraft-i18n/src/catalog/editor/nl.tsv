@@ -1308,6 +1308,7 @@ Import workspaces…	Werkruimten importeren…
 Imported	Geïmporteerd
 Imported {}	{} geïmporteerd
 Imported {} entries of the property library	{} items van de eigenschappenbibliotheek geïmporteerd
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} items van de eigenschappenbibliotheek geïmporteerd; nieuwere revisies van het project behouden: {}
 Imported {} into the parts database	{} in de artikeldatabase geïmporteerd
 Imported {} macros	{} macro's geïmporteerd
 Imported {} page templates	{} paginasjablonen geïmporteerd
@@ -1834,6 +1835,7 @@ Not declared	Niet opgegeven
 Not every setting of the settings files of this computer could be read	Niet elke instelling van de instellingenbestanden van deze computer kon worden gelezen
 Not found: {}	Niet gevonden: {}
 Not imported, as a standard of the project has them: {}	Niet geïmporteerd, omdat een norm van het project ze heeft: {}
+Not imported, as the project has newer revisions of them: {}	Niet geïmporteerd, omdat het project er nieuwere revisies van heeft: {}
 Not in the project parts – synchronize in parts management	Niet in de projectartikelen – synchroniseer in het artikelbeheer
 Not known until the project is checked again	Onbekend tot het project opnieuw wordt gecontroleerd
 Not led through its control points: see the messages	Niet via zijn steunpunten gelegd: zie de meldingen

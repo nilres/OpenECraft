@@ -1277,6 +1277,7 @@ Import workspaces…	导入工作区…
 Imported	已导入
 Imported {}	已导入 {}
 Imported {} entries of the property library	已导入属性库的 {} 个条目
+Imported {} entries of the property library; kept the project's newer revisions of {}	已导入属性库的 {} 个条目；保留了项目中较新的修订：{}
 Imported {} into the parts database	已将 {} 导入部件数据库
 Imported {} macros	已导入 {} 个宏
 Imported {} page templates	已导入 {} 个页模板
@@ -1787,6 +1788,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not every setting of the settings files of this computer could be read	这台计算机的设置文件中并非所有设置都能读取
 Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
+Not imported, as the project has newer revisions of them: {}	未导入，因为项目中已有较新的修订：{}
 Not in the project parts – synchronize in parts management	不在项目部件中 – 请在部件管理中同步
 Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
