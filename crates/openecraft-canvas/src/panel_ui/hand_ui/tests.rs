@@ -280,3 +280,19 @@ fn the_control_point_selected_is_not_carried_over_to_another_route() {
     b.ui.select_route(&b.an, "-W2");
     assert_eq!(b.ui.hand.marker, None);
 }
+
+#[test]
+fn a_tool_that_cannot_lay_a_route_says_so() {
+    let mut b = Bench::new(View::Front);
+    b.ui.face = Face::Door;
+    b.ui.choose_tool(Tool::RouteByHand);
+    assert!(b.ui.tool == Tool::Select && b.ui.status.contains("mounting plate"), "{}", b.ui.status);
+    b.ui.face = Face::Plate;
+    b.ui.choose_tool(Tool::RouteByHand);
+    assert!(b.ui.tool == Tool::RouteByHand);
+    let (door, plate) = (|w: &&openecraft_core::panel::RoutedWire| w.door != (None, None), |w: &&openecraft_core::panel::RoutedWire| w.door == (None, None));
+    b.ui.select_wire(b.an.wiring.iter().find(door).unwrap().key());
+    assert!(b.ui.hand_help(&b.an).contains("lay_route"));
+    b.ui.select_wire(b.an.wiring.iter().find(plate).unwrap().key());
+    assert!(!b.ui.hand_help(&b.an).contains("lay_route"));
+}

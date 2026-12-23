@@ -3395,6 +3395,8 @@ impl PanelUi {
         }
         if self.tool_allowed(&tool) {
             self.set_tool(tool);
+        } else if matches!(tool, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
+            self.status = tr("Routes are laid by hand on the mounting plate and in the 3D view").to_string();
         }
     }
 
