@@ -604,6 +604,64 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
 
 // ------------------------------------------------------------------ checks
 
+/// The bus ports of devices without station.
+fn device_port_problems(prj: &Project, v: &mut Vec<Issue>) {
+    let hw = &prj.plc;
+    let known: BTreeSet<String> = if hw.ports.is_empty() { BTreeSet::new() } else { prj.all_tags().into_iter().chain(prj.unplaced_tags().map(Into::into)).collect() };
+    for (i, p) in hw.ports.iter().enumerate() {
+        if !known.contains(p.device.as_str()) {
+            v.push(crate::issue!(Severity::Error, None, "Bus port {}: the device does not exist", p.text()));
+        } else if hw.stations.iter().any(|s| s.tag == p.device) {
+            v.push(crate::issue!(Severity::Warning, None, "Bus port {}: the device is a station, which has ports of its own", p.text()));
+        }
+        if hw.ports[..i].iter().any(|o| o.device == p.device && o.name == p.name) {
+            v.push(crate::issue!(Severity::Error, None, "Bus port {} exists more than once", p.text()));
+        }
+        if !p.network_name.is_empty() {
+            v.push(crate::issue!(Severity::Error, None, "Bus port {}: bus system {} does not exist", p.text(), p.network_name));
+        } else if let Some(net) = hw.bus(p.bus) {
+            if net.kind != p.kind {
+                v.push(crate::issue!(Severity::Warning, None, "{}: port {} is not a {} port", p.device, p.name, net.kind.title()));
+            }
+        } else if p.bus != 0 {
+            v.push(crate::issue!(Severity::Error, None, "Bus port {}: its bus system was deleted", p.text()));
+        }
+    }
+}
+
+/// The addresses on each bus system and what is not connected to it.
+fn network_problems(hw: &Hardware, v: &mut Vec<Issue>) {
+    for net in &hw.networks {
+        let members: Vec<&Station> = hw.stations.iter().filter(|s| s.bus == net.id).collect();
+        // The ports of a device may share its address.
+        let on_net: Vec<&BusPort> = hw.ports.iter().filter(|p| p.bus == net.id).collect();
+        let mut used: Vec<(&str, &str)> = members.iter().map(|s| (s.address.as_str(), s.name.as_str())).collect();
+        for p in &on_net {
+            let own = (p.address.as_str(), p.device.as_str());
+            if !used[members.len()..].contains(&own) {
+                used.push(own);
+            }
+        }
+        for (i, a) in used.iter().enumerate() {
+            if let Some(b) = used[i + 1..].iter().find(|b| !a.0.is_empty() && b.0 == a.0) {
+                v.push(crate::issue!(Severity::Error, None, "Address {} is used by {} and {}", a.0, a.1, b.1));
+            }
+        }
+        let linked = hw.connections.iter().any(|c| c.bus == net.id);
+        for st in &members {
+            if linked && !hw.connections.iter().any(|c| c.a.station == st.id || c.b.station == st.id) {
+                v.push(crate::issue!(Severity::Warning, None, "Station {} is not connected to bus {}", st.name, net.name));
+            }
+        }
+        // A device is connected with one of its ports.
+        let connected: BTreeSet<&str> = hw.connections.iter().flat_map(|c| [&c.a, &c.b]).filter_map(|p| hw.device_port(p)).filter(|p| p.bus == net.id).map(|p| p.device.as_str()).collect();
+        let devices: BTreeSet<&str> = on_net.iter().map(|p| p.device.as_str()).collect();
+        for tag in devices.difference(&connected).filter(|_| linked) {
+            v.push(crate::issue!(Severity::Warning, None, "Device {} is not connected to bus {}", tag, net.name));
+        }
+    }
+}
+
 /// Consistency of the hardware configuration.
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let hw = &prj.plc;
@@ -688,57 +746,8 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             }
         }
     }
-    // Bus ports of devices without station.
-    let known: BTreeSet<String> = if hw.ports.is_empty() { BTreeSet::new() } else { prj.all_tags().into_iter().chain(prj.unplaced_tags().map(Into::into)).collect() };
-    for (i, p) in hw.ports.iter().enumerate() {
-        if !known.contains(p.device.as_str()) {
-            v.push(crate::issue!(Severity::Error, None, "Bus port {}: the device does not exist", p.text()));
-        } else if hw.stations.iter().any(|s| s.tag == p.device) {
-            v.push(crate::issue!(Severity::Warning, None, "Bus port {}: the device is a station, which has ports of its own", p.text()));
-        }
-        if hw.ports[..i].iter().any(|o| o.device == p.device && o.name == p.name) {
-            v.push(crate::issue!(Severity::Error, None, "Bus port {} exists more than once", p.text()));
-        }
-        if !p.network_name.is_empty() {
-            v.push(crate::issue!(Severity::Error, None, "Bus port {}: bus system {} does not exist", p.text(), p.network_name));
-        } else if let Some(net) = hw.bus(p.bus) {
-            if net.kind != p.kind {
-                v.push(crate::issue!(Severity::Warning, None, "{}: port {} is not a {} port", p.device, p.name, net.kind.title()));
-            }
-        } else if p.bus != 0 {
-            v.push(crate::issue!(Severity::Error, None, "Bus port {}: its bus system was deleted", p.text()));
-        }
-    }
-    // Bus: addresses, ports, connections.
-    for net in &hw.networks {
-        let members: Vec<&Station> = hw.stations.iter().filter(|s| s.bus == net.id).collect();
-        // The ports of a device may share its address.
-        let on_net: Vec<&BusPort> = hw.ports.iter().filter(|p| p.bus == net.id).collect();
-        let mut used: Vec<(&str, &str)> = members.iter().map(|s| (s.address.as_str(), s.name.as_str())).collect();
-        for p in &on_net {
-            let own = (p.address.as_str(), p.device.as_str());
-            if !used[members.len()..].contains(&own) {
-                used.push(own);
-            }
-        }
-        for (i, a) in used.iter().enumerate() {
-            if let Some(b) = used[i + 1..].iter().find(|b| !a.0.is_empty() && b.0 == a.0) {
-                v.push(crate::issue!(Severity::Error, None, "Address {} is used by {} and {}", a.0, a.1, b.1));
-            }
-        }
-        let linked = hw.connections.iter().any(|c| c.bus == net.id);
-        for st in &members {
-            if linked && !hw.connections.iter().any(|c| c.a.station == st.id || c.b.station == st.id) {
-                v.push(crate::issue!(Severity::Warning, None, "Station {} is not connected to bus {}", st.name, net.name));
-            }
-        }
-        // A device is connected with one of its ports.
-        let connected: BTreeSet<&str> = hw.connections.iter().flat_map(|c| [&c.a, &c.b]).filter_map(|p| hw.device_port(p)).filter(|p| p.bus == net.id).map(|p| p.device.as_str()).collect();
-        let devices: BTreeSet<&str> = on_net.iter().map(|p| p.device.as_str()).collect();
-        for tag in devices.difference(&connected).filter(|_| linked) {
-            v.push(crate::issue!(Severity::Warning, None, "Device {} is not connected to bus {}", tag, net.name));
-        }
-    }
+    device_port_problems(prj, &mut v);
+    network_problems(hw, &mut v);
     // Port -> cables on it, cables the port takes.
     let mut seen: HashMap<&PortRef, (usize, usize)> = HashMap::new();
     let mut cable_use: BTreeMap<&str, usize> = BTreeMap::new();
