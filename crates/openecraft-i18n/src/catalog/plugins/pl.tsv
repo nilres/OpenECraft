@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Dodaje dławnicę odpowiedniego rozmiaru dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Dodaje przepust kablowy do prawego sąsiada: okrągłe wycięcia naprzeciw siebie w obu ścianach bocznych; przewody między obudowami przechodzą przez niego
 Adds a configurator rule: insert a page macro when the condition holds	Dodaje regułę konfiguratora: wstaw makro strony, gdy warunek jest spełniony
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Dodaje punkt pośredni do trasy przewodu, kabla lub węża tam, gdzie przebiega ona najbliżej podanego punktu: trasa przechodzi przez punkty pośrednie, zachowuje promień gięcia i omija wszystko
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Dodaje do szafy płaszczyznę montażową: płytę na kołkach dystansowych, przegrodę, osłonę lub ramę uchylną, która po obu stronach niesie urządzenia, szyny i korytka kablowe (powierzchnie plane1a, plane1b, ...); przegrody i osłony dzielą ją na przedziały
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Dodaje węzeł sieci tras (rozgałęzienie, przepust, miejsce dojścia do obudowy lub urządzenia)
 Adds a page	Dodaje stronę
@@ -1161,7 +1160,6 @@ Remove the scheme from the project	Usuń schemat z projektu
 Remove the type: its pages take the built-in type of their kind	Usuń typ: jego strony otrzymują wbudowany typ swojego rodzaju
 Remove unused definitions (default: false)	Usuń nieużywane definicje (domyślnie: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Usuwa klasę połączenia; jej przewody i punkty definicji połączenia tracą klasę i ponownie przejmują wartości z potencjału lub z wartości domyślnej projektu
-Removes a control point of the route of a wire, cable or tube, or all of them	Usuwa punkt pośredni trasy przewodu, kabla lub węża albo wszystkie
 Removes a copper bar	Usuwa szynę miedzianą
 Removes a layer; its items move to the default layer	Usuwa warstwę; jej elementy zostaną przeniesione na warstwę domyślną
 Removes a library item from a standard other than General	Usuwa element biblioteki z normy innej niż General
@@ -1691,7 +1689,6 @@ X of the point in mm from the left of the enclosure	X punktu w mm od lewej stron
 X position in mm	Położenie X w mm
 Y of the point in mm from the top of the enclosure	Y punktu w mm od góry obudowy
 Y position in mm (downwards)	Położenie Y w mm (w dół)
-Z of the point in mm from the rear wall of the enclosure	Z punktu w mm od tylnej ściany obudowy
 along needs the side auto	along wymaga strony auto
 any, wires, cables or tubes	any, wires, cables lub tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) lub document (&)

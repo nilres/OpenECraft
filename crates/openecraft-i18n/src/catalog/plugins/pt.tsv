@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Adiciona um prensa-cabo do seu tamanho para cada cabo que sai de um invólucro e não encontra prensa-cabo livre: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Adiciona uma passagem de cabos para o vizinho à direita: recortes redondos frente a frente nas duas paredes laterais; os fios entre os gabinetes passam por ela
 Adds a configurator rule: insert a page macro when the condition holds	Adiciona uma regra do configurador: inserir uma macro de página quando a condição for atendida
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Adiciona um ponto de passagem à rota de um fio, cabo ou tubo onde ela passa mais perto do ponto dado: a rota passa pelos seus pontos de passagem, mantendo o seu raio de curvatura e livre de tudo
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Adiciona um plano de montagem a um armário: uma placa sobre espaçadores, uma divisória, uma barreira ou um quadro basculante que leva dispositivos, trilhos e canaletas dos dois lados (faces plane1a, plane1b, ...); divisórias e barreiras o dividem em compartimentos
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Adiciona um nó da rede de rotas de campo (derivação, passagem, ponto onde um gabinete ou dispositivo é alcançado)
 Adds a page	Adiciona uma página
@@ -1160,7 +1159,6 @@ Remove the scheme from the project	Remover o esquema do projeto
 Remove the type: its pages take the built-in type of their kind	Remover o tipo: as suas páginas recebem o tipo integrado do seu tipo
 Remove unused definitions (default: false)	Remover definições não usadas (padrão: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Remove uma classe de conexão; seus fios e pontos de definição de conexão perdem a classe e voltam a receber seus valores do potencial ou do padrão do projeto
-Removes a control point of the route of a wire, cable or tube, or all of them	Remove um ponto de passagem da rota de um fio, cabo ou tubo, ou todos
 Removes a copper bar	Remove uma barra de cobre
 Removes a layer; its items move to the default layer	Remove uma camada; seus itens passam para a camada padrão
 Removes a library item from a standard other than General	Remove um item de biblioteca de uma norma diferente de General
@@ -1688,7 +1686,6 @@ X of the point in mm from the left of the enclosure	X do ponto em mm a partir da
 X position in mm	Posição X em mm
 Y of the point in mm from the top of the enclosure	Y do ponto em mm a partir do topo do gabinete
 Y position in mm (downwards)	Posição Y em mm (para baixo)
-Z of the point in mm from the rear wall of the enclosure	Z do ponto em mm a partir da parede traseira do gabinete
 along needs the side auto	along exige o lado auto
 any, wires, cables or tubes	any, wires, cables ou tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) ou document (&)

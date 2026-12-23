@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Додає кабельний ввід потрібного розміру для кожного кабелю, що виходить із шафи й не знаходить вільного вводу: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Додає кабельний прохід до сусіда праворуч: круглі вирізи один навпроти одного в обох бічних стінках; проводи між корпусами проходять крізь нього
 Adds a configurator rule: insert a page macro when the condition holds	Додає правило конфігуратора: вставити макрос сторінки, коли умова виконується
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Додає опорну точку до траси проводу, кабелю або трубки там, де вона проходить найближче до заданої точки: траса проходить через опорні точки, зберігає радіус згину й оминає все
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Додає до шафи монтажну площину: панель на стійках, перегородку, огородження або поворотну раму, що несе з обох боків пристрої, рейки та кабельні канали (поверхні plane1a, plane1b, ...); перегородки та огородження ділять її на відсіки
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Додає вузол мережі трас (відгалуження, прохід, точка підходу до шафи чи пристрою)
 Adds a page	Додає сторінку
@@ -1160,7 +1159,6 @@ Remove the scheme from the project	Вилучити схему з проєкту
 Remove the type: its pages take the built-in type of their kind	Вилучити тип: його сторінки отримають вбудований тип свого виду
 Remove unused definitions (default: false)	Вилучити невикористані визначення (за замовчуванням: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Видаляє клас з’єднання; його проводи й точки визначення з’єднання втрачають клас і знову беруть значення від потенціалу або значення проєкту за замовчуванням
-Removes a control point of the route of a wire, cable or tube, or all of them	Видаляє опорну точку траси проводу, кабелю або трубки або всі
 Removes a copper bar	Вилучає мідну шину
 Removes a layer; its items move to the default layer	Видаляє шар; його об’єкти переміщуються на стандартний шар
 Removes a library item from a standard other than General	Вилучає елемент бібліотеки зі стандарту, відмінного від General
@@ -1688,7 +1686,6 @@ X of the point in mm from the left of the enclosure	X точки в мм від 
 X position in mm	Положення X у мм
 Y of the point in mm from the top of the enclosure	Y точки в мм від верхнього краю корпусу
 Y position in mm (downwards)	Положення Y у мм (донизу)
-Z of the point in mm from the rear wall of the enclosure	Z точки в мм від задньої стінки корпусу
 along needs the side auto	along потребує сторони auto
 any, wires, cables or tubes	any, wires, cables або tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) або document (&)
