@@ -552,6 +552,9 @@ impl Twins {
         let (a, b) = (project_files(&self.fs, Path::new("/folded")), project_files(&self.fs, Path::new("/saved")));
         let differ: Vec<&String> = a.keys().chain(b.keys()).filter(|name| a.get(*name) != b.get(*name)).collect();
         assert!(differ.is_empty(), "{label}: the same files with the same bytes, not {differ:?}");
+        let record = |dir: &str| self.fs.read(&Path::new(dir).join(integrity::HASHES)).unwrap();
+        assert!(record("/folded") == record("/saved"), "{label}: the same record of the hashes");
+        assert_eq!(self.folded.changed_since_fold(), Some(Vec::new()), "{label}: the files seen are those recorded");
         assert!(self.folded.load().unwrap().project == committed, "{label}: read back");
         (self.base, self.rev) = (committed, self.history.rev);
         device_files(&changes).len()

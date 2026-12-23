@@ -427,6 +427,15 @@ machine) the fold of a macro took 0.25 s and named the 23 files it wrote, agains
 ([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-follow-up-of-pr-6)). Done-when 3 stays open: 2,000
 and 5,000 pages are not run on this code, and the costs per fold that follow the size of the project are listed there.
 
+PR 7: the fixed cost of a fold made smaller without a change of what it writes. A commit keeps its changes of the stamps
+beside those held instead of copying them all, and a step that fails drops them; the write looks up only the library files
+of the kinds written, parses the index of the changeset once and reads `project.json` once for its checks; the store's
+side of the changeset is split without the index. At 500 pages on 2026-12-23 (loaded machine, before and after run in
+turn) the write of one symbol went from about 86 to about 52 ms; the changeset shows no difference
+([storage.md](../../architecture/storage.md#the-fixed-cost-of-a-fold-made-smaller-plan-326-pr-7)). Done-when 3 stays open:
+2,000 and 5,000 pages are not run on this code, and the changeset, the parses of the index and the record of the hashes
+still follow the size of the project.
+
 ## Order and parallelism
 
 - After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25

@@ -28,6 +28,25 @@ fn folded(entries: &[(&str, &str)]) -> Folded {
     Folded { hashes: map(&sha.iter().map(|(p, h)| (*p, h.as_str())).collect::<Vec<_>>()), blake3: map(entries) }
 }
 
+/// [`hashes_json`] of `seen`.
+fn json_of(seen: &Folded) -> String {
+    let of = |hashes: &BTreeMap<String, String>| hashes.iter().map(|(p, h)| (p.clone(), h.clone())).collect::<Vec<_>>();
+    let (hashes, blake3) = (of(&seen.hashes), of(&seen.blake3));
+    fn borrowed(hashes: &[(String, String)]) -> BTreeMap<&str, &str> {
+        hashes.iter().map(|(p, h)| (p.as_str(), h.as_str())).collect()
+    }
+    hashes_json(borrowed(&hashes), borrowed(&blake3))
+}
+
+#[test]
+fn the_record_of_borrowed_hashes_has_the_bytes_of_the_record() {
+    let none = Folded::default();
+    let sha256_only = Folded { blake3: BTreeMap::new(), ..folded(&[("pages/\"1\".json", "a"), ("library/ü.json", "b")]) };
+    for seen in [none, sha256_only, folded(&[("project.json", "a"), ("pages/1.json", "b")])] {
+        assert_eq!(json_of(&seen), serde_json::to_string_pretty(&seen).unwrap() + "\n");
+    }
+}
+
 #[test]
 fn changed_files_are_those_that_differ_from_the_record() {
     let recorded = folded(&[("project.json", "a"), ("pages/1.json", "b"), ("pages/2.json", "c")]);
@@ -36,7 +55,7 @@ fn changed_files_are_those_that_differ_from_the_record() {
     assert!(changed(Some(&recorded), &recorded).is_empty());
     // Without a record nothing is known.
     assert!(changed(None, &read).is_empty());
-    let json = hashes_json(read.clone());
+    let json = json_of(&read);
     assert!(!json.contains("documents/") && json.contains("pages/3.json"));
     let back = serde_json::from_str::<Folded>(&json).unwrap();
     assert_eq!((back.hashes.len(), back.blake3.len()), (3, 3));
@@ -57,7 +76,7 @@ fn a_record_of_a_build_before_blake3_is_compared_by_sha256() {
     struct Before {
         hashes: BTreeMap<String, String>,
     }
-    let before: Before = serde_json::from_str(&hashes_json(read.clone())).unwrap();
+    let before: Before = serde_json::from_str(&json_of(&read)).unwrap();
     assert_eq!(before.hashes, read.hashes);
 }
 

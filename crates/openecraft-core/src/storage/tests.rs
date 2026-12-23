@@ -1268,6 +1268,30 @@ fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
     }
 }
 
+#[test]
+fn what_a_store_held_of_a_scope_is_the_whole_split_without_the_index() {
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let prj = prj.complete().into_owned();
+        let whole = split(&prj).unwrap();
+        let scope = Scope { pages: prj.pages.iter().map(|pg| pg.id).collect(), fields: RULES.iter().map(|(field, _)| *field).collect(), devices: None };
+        let (files, _) = split_scope(&prj, None, &scope, &nothing_present).unwrap();
+        assert!(!files.contains_key(INDEX));
+        assert!(files.iter().all(|(name, content)| whole.get(name) == Some(content)), "{}: the same bytes", prj.info.name);
+        // Embedded files only the index names are never removed (`Kept::embedded`).
+        assert!(whole.keys().all(|name| name == INDEX || name.starts_with(EMBEDDED) || files.contains_key(name)), "{}: every file", prj.info.name);
+    }
+}
+
+#[test]
+fn the_group_files_of_a_kind_go_with_its_order_only() {
+    let held = ["data/cables/0.0-15.json", "data/cables/order.json", "data/harnesses/0.0-15.json"].map(String::from);
+    let order = BTreeSet::from([held[1].clone()]);
+    assert_eq!(groups_of_emptied_kinds(&held, &order, &Files::new()), BTreeSet::from([held[0].clone()]));
+    // The order written again, or none removed.
+    assert!(groups_of_emptied_kinds(&held, &order, &Files::from([(held[1].clone(), Vec::new())])).is_empty());
+    assert!(groups_of_emptied_kinds(&held, &BTreeSet::from([held[0].clone()]), &Files::new()).is_empty());
+}
+
 /// The store form names the device of a holder by its id (roadmap 2.2b PR 5c): a tag that took
 /// another id (the device deleted and made again) leaves no page or field of holders as the save
 /// before wrote it, whose id is gone; a save without that keeps them.

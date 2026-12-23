@@ -279,7 +279,7 @@ impl FolderGraphics {
     /// Notes what the folder now holds of `rel` (read by a load): the save takes it as read.
     fn seen(&self, rel: &str, content: Option<&[u8]>) {
         let Ok(mut all) = SEEN.lock() else { return };
-        let Some(seen) = all.get_mut(&self.key) else { return };
+        let Some(seen) = all.get_mut(&self.key).map(Arc::make_mut) else { return };
         match content {
             Some(content) => {
                 let path = self.dir.join(rel);
@@ -311,7 +311,7 @@ impl GraphicsSource for FolderGraphics {
                     let name = &named[EMBEDDED.len()..];
                     if let Ok(bytes) = self.fs.read(&self.dir.join(DOCUMENTS).join(name)) {
                         embedded.insert(named.clone(), bytes);
-                        if let Some(seen) = SEEN.lock().ok().as_mut().and_then(|all| all.get_mut(&self.key)) {
+                        if let Some(seen) = SEEN.lock().ok().as_mut().and_then(|all| all.get_mut(&self.key).map(Arc::make_mut)) {
                             seen.name(format!("{DOCUMENTS}/{name}"));
                         }
                     }

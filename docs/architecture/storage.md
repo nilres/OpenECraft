@@ -1236,8 +1236,46 @@ measure to compare with:
 The fold of a macro names the 23 files it writes, not 6,414. That it no longer grows with the project is **not shown**:
 2,000 and 5,000 pages were not run on this code, and these costs still follow the size of the project: the comparisons
 above, `Project::device_ids_current`, the index with the name of every device, the stamps of every file copied at every
-commit (`SEEN`) and the record of the hashes of every file (`journal/folded.json`, 1.5 MB at 500 pages). They are the
-next steps for done-when 3.
+commit (`SEEN`; no longer, see the next section) and the record of the hashes of every file (`journal/folded.json`,
+1.5 MB at 500 pages). They are the next steps for done-when 3.
+
+#### The fixed cost of a fold made smaller (plan 3.26 PR 7)
+
+These changes write the same bytes; the tests that compare a fold with a whole save compare the record of the hashes too:
+
+- **Stamps.** A commit no longer copies the stamps of every file. It shares those held (`SEEN`) and keeps the files it
+  changes beside them (`layout::Step`); when its files are in place, the changes go into the stamps held. A step that
+  fails or panics before its journal is written drops its changes, so there is nothing to take back.
+- **Library scan.** `library::stale` looks up only the files of the kinds written, by the range of their paths, and
+  `storage::groups_of_emptied_kinds` looks at no file unless the order of a kind goes.
+- **Index.** `library::extract_with` parses the index of the changeset once and writes it once. `project.json` on disk is
+  read once for the check of a newer format and the version of its library files (and once more just before it is written,
+  to find a change of another program).
+- **Store's side of the changeset.** `storage::split_scope` of the project before does not make the index, which every
+  changeset writes from the new project.
+- **Record of the hashes.** It is written from the hashes held, without a copy of them, but still whole.
+
+Measured at 500 pages on 2026-12-23 (on master 6b56b7b61, Windows 11 on NTFS with Defender, 24 threads). The machine was
+loaded with other builds, so the programs before and after this change ran in turn, two and three times; lowest and
+highest of the runs:
+
+| 500 pages | One symbol: changes / write / total | Macro: changes / write / total | 10 macros: total |
+| --- | --- | --- | --- |
+| Before | 44–53 / 86–87 / 143–149 ms | 56–63 / 200–227 / 271–309 ms | 1.1–1.2 s |
+| After | 49–57 / 49–57 / 109–123 ms | 52–68 / 128–193 / 193–279 ms | 0.9–1.3 s |
+
+The write of one symbol takes about 35 ms less. For ten macros and for the changeset the runs show no difference. 2,000
+and 5,000 pages were not run on this code, so it is **not shown** that a fold stays flat, and done-when 3 stays open.
+These costs still follow the size of the project:
+
+- the changeset: the comparisons in memory, `Project::device_ids_current` and the index with the name of every device;
+- the parses of the index: the one on disk, the new one for its library items and for the manifest;
+- the record of the hashes, written whole whenever a file changed (its form is question 8 of plan 3.27).
+
+An earlier form of this change was measured on 2026-12-15 on another base (commit aad823457, an earlier journal branch,
+the folder layout of that time, nothing else running): the fold of a macro took 133, 235 and 408 ms at 500, 2,000 and
+5,000 pages and that of one symbol 46, 158 and 290 ms. It grew more slowly than the project, but it grew, mostly in the
+changeset (17, 71 and 194 ms for a macro).
 
 ### The open cache (plan 3.27 PR 2 to 4)
 

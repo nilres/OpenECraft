@@ -244,43 +244,18 @@ struct Index {
 /// The keys of the items of a kind held as library files, by kind.
 pub(crate) type Filed = BTreeMap<String, BTreeSet<String>>;
 
-/// Calls `f` with the fields of the project that the index `content` holds and returns
-/// the index with them as `f` left them (`storage::library`: the ids and the layers of
-/// the library items).
-pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String, Raw>) -> Result<T, String>) -> Result<(Vec<u8>, T), String> {
-    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    let out = f(&mut index.project)?;
-    Ok((canonical(&index)?, out))
-}
-
 fn is_zero(n: &u32) -> bool {
     *n == 0
 }
 
-/// What the index of a project folder names of its library files.
-#[derive(Default, Deserialize)]
-#[serde(default)]
-struct Named {
-    library: u32,
-    filed: Filed,
-}
-
 /// The version of the library files the index `content` names (none: 0).
 pub(crate) fn index_library(content: &[u8]) -> Result<u32, String> {
-    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
-}
-
-/// The index `content` naming the version `library` of the library files and the items `filed`,
-/// if it names others.
-pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> Result<Option<Vec<u8>>, String> {
-    let named: Named = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    if named.library == library && named.filed == filed {
-        return Ok(None);
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Named {
+        library: u32,
     }
-    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    index.library = library;
-    index.filed = filed;
-    canonical(&index).map(Some)
+    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
 }
 
 /// The index `content` with the version `library` of the library files the folder had before (0: none):
@@ -290,11 +265,6 @@ pub(crate) fn index_unmarked(content: &[u8], library: u32) -> Result<Vec<u8>, St
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
     index.library = library;
     canonical(&index)
-}
-
-/// The fields of the project that the index `content` holds, read without writing it again.
-pub(crate) fn index_fields(content: &[u8]) -> Result<BTreeMap<String, Raw>, String> {
-    serde_json::from_slice::<Index>(content).map(|index| index.project).map_err(|e| e.to_string())
 }
 
 /// The files [`split_since`] left out: they are as the project before has them.
@@ -541,11 +511,11 @@ pub fn device_path(id: u64) -> String {
     record_path("data/devices", &file_stem(&crate::model::device_ref::id_key(id, None)), true)
 }
 
-/// The files of what `scope` names of the project and the index, as [`split`] writes them, and which were left out:
-/// with `last` the changes of a project that differs from it only there (of the pages named, the sides that differ),
-/// so that the cost follows what the operations since `last` touched; without it what a store held of them, to find
-/// the files those changes remove. The rows of the structures must be those of `last` (otherwise every page may name
-/// others).
+/// The files of what `scope` names of the project, as [`split`] writes them, and which were left out: with `last` the
+/// changes of a project that differs from it only there (of the pages named, the sides that differ) and the index, so
+/// that the cost follows what the operations since `last` touched; without it what a store held of them, to find the
+/// files those changes remove, without the index, which every change writes and none removes. The rows of the
+/// structures must be those of `last` (otherwise every page may name others).
 pub fn split_scope(prj: &Project, last: Option<&Project>, scope: &Scope, present: Present) -> Result<(Files, Kept), String> {
     crate::model::split_form(|| split_files(prj, last, present, Some(&scope.fields), Some(scope)))
 }
@@ -761,7 +731,7 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
 }
 
 /// With `only` the pages and the records of the fields not in `only` are left out, but for the pages and the
-/// device rows `scope` names ([`split_scope`]).
+/// device rows `scope` names ([`split_scope`]); with `scope` and no `last` the index is left out.
 fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>, scope: Option<&Scope>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
@@ -778,7 +748,8 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     }
     // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
     // texts with other rows are another file, for the report blocks and pre-planning as for a page.
-    let rows = Rows::of_project(prj);
+    let with_index = scope.is_none() || last.is_some();
+    let rows = if with_index { Rows::of_project(prj) } else { Rows::of_holders(prj) };
     let last_rows = last.filter(|last| last.structures.segments != prj.structures.segments).map(|last| Rows::of(&last.structures));
     if last_rows.as_ref().is_some_and(|last| !rows.agree_blocks(last, prj)) {
         kept.fields.retain(|field| !matches!(*field, "report_blocks" | "preplanning"));
@@ -834,7 +805,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                     files.insert(device_path(*id), canonical(&BTreeMap::from([(crate::model::device_ref::id_key(*id, None), row)]))?);
                 }
             }
-            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field) || (device_rows.is_some() && field == "devices");
+            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field) || (device_rows.is_some() && field == "devices") || (!with_index && !RULES.iter().any(|(rule, _)| *rule == field));
             prj.serialize(Capture { skip: &skip }).map_err(unwritable)
         })
     })?;
@@ -894,8 +865,10 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
             }
         }
     }
-    index.project = project;
-    files.insert(INDEX.into(), canonical(&index)?);
+    if with_index {
+        index.project = project;
+        files.insert(INDEX.into(), canonical(&index)?);
+    }
     files.append(&mut embedded.borrow_mut());
     Ok((files, kept))
 }
@@ -1777,8 +1750,11 @@ pub fn emptied_groups<'a>(held: impl IntoIterator<Item = &'a String>, files: &Fi
 /// The group files the store has (`held`) of a kind whose order a commit removes (`removed`)
 /// and does not write (`written`), beside those `removed` names: the kind has no records left
 /// in group files, so the group files kept empty ([`emptied_groups`]), which no split names,
-/// go too.
+/// go too. `held` is not walked when no such order goes.
 pub fn groups_of_emptied_kinds<'a>(held: impl IntoIterator<Item = &'a String>, removed: &BTreeSet<String>, written: &Files) -> BTreeSet<String> {
+    if !removed.iter().any(|name| group_kind(name).is_some_and(|kind| *name == format!("data/{kind}/{ORDER}.json")) && !written.contains_key(name)) {
+        return BTreeSet::new();
+    }
     held.into_iter()
         .filter(|name| {
             range_file(name)
