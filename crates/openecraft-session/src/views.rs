@@ -5,8 +5,10 @@
 //! the rows of the device table the history names ([`ChangeSet::devices`]). A view of devices
 //! whose rows read only their own devices as their formats ran ([`ViewRows::own_reads`]) evaluates
 //! again those and the rows of the devices on the pages that changed, as long as nothing beyond
-//! the pages and the device table changed; any other view evaluates all its rows once after a
-//! change. A view of the analysis (the numbering units,
+//! the pages and the device table changed and no page counts its columns on from those before it
+//! (the place of a device); any other view evaluates all its rows once after a
+//! change, and so does every view that is not local after a change of the language. A view of the
+//! analysis (the numbering units,
 //! [`openecraft_view::needs_analysis`]) is built once per analysis, whatever changed; a view of the
 //! messages again when the messages, the project or the language changed, since a check run of a
 //! part of the project changes the messages of the same analysis.
@@ -35,6 +37,8 @@ struct Kept {
     open: ChangeSet,
     /// The id of the analysis of the update ([`Analysis::id`]).
     analysis: u64,
+    /// The language the rows were evaluated in.
+    lang: openecraft_i18n::Lang,
     /// The messages of a view of messages and the language they were read in.
     issues: Option<(Vec<Issue>, openecraft_i18n::Lang)>,
     /// The tags on each page by its id, kept for a view whose rows read only their own devices: a
@@ -68,6 +72,7 @@ impl Views {
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn rows(&mut self, prj: &Project, idx: &Index, an: &Analysis, checks: impl FnOnce() -> HashMap<String, String>, def: ViewDef, rev: u64, since: impl FnOnce(u64) -> ChangeSet, open: ChangeSet) -> Result<&ViewRows, String> {
         let name = def.name.clone();
+        let lang = openecraft_i18n::lang();
         let read = (def.root == ReportRoot::Issue).then(openecraft_i18n::lang);
         let tags = match self.kept.get_mut(&name).filter(|k| k.def == def) {
             Some(k) if def.root == ReportRoot::Issue => k.issues.as_ref().filter(|(issues, lang)| k.rev == rev && k.open == open && *issues == an.issues && Some(*lang) == read).map(|_| BTreeSet::new()),
@@ -78,8 +83,11 @@ impl Views {
                 changed.extend(&open);
                 (k.rev, k.open) = (rev, open.clone());
                 let stale = k.stale.replace(BTreeSet::new());
+                let translated = std::mem::replace(&mut k.lang, lang) != lang;
                 if is_local(&def) {
                     local_tags(idx, stale, &changed)
+                } else if translated {
+                    None
                 } else if updates_by_device(&def, &k.rows) {
                     page_tags(prj, idx, stale, &changed, &mut k.on_pages)
                 } else {
@@ -107,7 +115,7 @@ impl Views {
                 };
                 let issues = read.map(|lang| (an.issues.clone(), lang));
                 let on_pages = if !is_local(&def) && updates_by_device(&def, &rows) { prj.pages.iter().map(|p| (p.id, tags_on(p))).collect() } else { HashMap::new() };
-                self.kept.insert(name.clone(), Kept { def, rows, rev, stale: Some(BTreeSet::new()), open, analysis: an.id, issues, on_pages });
+                self.kept.insert(name.clone(), Kept { def, rows, rev, stale: Some(BTreeSet::new()), open, analysis: an.id, lang, issues, on_pages });
             }
         }
         Ok(&self.kept[&name].rows)
@@ -143,13 +151,18 @@ fn tags_on(page: &openecraft_core::model::Page) -> BTreeSet<String> {
 /// The tags whose rows a view of rows that read only their own devices evaluates again: those of
 /// [`local_tags`] and the tags on the pages that changed, before (`on_pages`, brought up to date)
 /// and after; `None`: all, when anything beyond the pages and the device table changed (the list of
-/// pages, the library, the parts, the side tables).
+/// pages, the library, the parts, the side tables), or a page while the columns of the pages count
+/// on, since the place of a device then depends on the pages before its own.
 fn page_tags(prj: &Project, idx: &Index, stale: Option<BTreeSet<String>>, changed: &ChangeSet, on_pages: &mut HashMap<u64, BTreeSet<String>>) -> Option<BTreeSet<String>> {
     if changed.iter().any(|i| !matches!(i, Input::Page(_) | Input::Device(_) | Input::Area("devices" | "names"))) {
         return None;
     }
     let mut tags = local_tags(idx, stale, changed)?;
-    for id in changed.iter().filter_map(|i| if let Input::Page(id) = i { Some(id) } else { None }) {
+    let pages: Vec<u64> = changed.iter().filter_map(|i| if let Input::Page(id) = i { Some(id) } else { None }).collect();
+    if !pages.is_empty() && openecraft_core::frame::columns_count_on(prj) {
+        return None;
+    }
+    for id in pages {
         let now = prj.pages.iter().find(|p| p.id == id).map(tags_on).unwrap_or_default();
         tags.extend(on_pages.remove(&id).into_iter().flatten().chain(now.iter().cloned()));
         on_pages.insert(id, now);

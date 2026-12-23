@@ -2283,7 +2283,6 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
-/// A part of the project by its number, a variant with the fields of its base (roadmap 2.22).
 /// The part of the project with this number, found in the parts kept ([`keep_device_symbols`]).
 fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
     match kept_symbols(prj, |k| k.parts.get(number).copied()) {
@@ -2292,6 +2291,7 @@ fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
     }
 }
 
+/// A part of the project by its number, a variant with the fields of its base (roadmap 2.22).
 fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
     let part = find_part(prj, number)?;
     Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))

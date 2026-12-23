@@ -414,9 +414,10 @@ pub fn is_local(def: &ViewDef) -> bool {
 
 /// Whether an update of the rows evaluates only those of the devices that changed ([`update_rows`]):
 /// the view is local, or it lists devices in the order of their tags and every row read only its own
-/// device ([`ViewRows::own_reads`]).
+/// device ([`ViewRows::own_reads`]). Not while a format failed: the message goes with its cause only
+/// when all rows are evaluated.
 pub fn updates_by_device(def: &ViewDef, rows: &ViewRows) -> bool {
-    is_local(def) || (def.root == ReportRoot::Device && def.sorts.is_empty() && rows.own_reads)
+    is_local(def) || (def.root == ReportRoot::Device && def.sorts.is_empty() && rows.own_reads && rows.error.is_none())
 }
 
 /// The order of the rows of a view that sorts by nothing: that of [`Index::sorted_tags`].

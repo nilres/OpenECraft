@@ -229,6 +229,53 @@ fn a_view_whose_formats_read_only_the_device_evaluates_only_the_devices_of_the_p
     assert_eq!(s.views_evaluated() - before, all);
 }
 
+/// A session on `prj` with a view of its devices grouped by `format`.
+fn grouped_by(mut prj: Project, format: &str) -> (Session, Plugins) {
+    let levels = vec![ViewLevel { by: LevelKey::Format(format.into()) }];
+    prj.forms.view_defs.push(ViewDef { name: "grouped".into(), root: ReportRoot::Device, levels, ..Default::default() });
+    (Session::new(prj, None), Plugins::new(Vec::<String>::new()))
+}
+
+/// The rows of that view as kept, which equal those evaluated anew.
+fn grouped(s: &mut Session, plugins: &Plugins) -> ViewRows {
+    let rows = s.view(plugins, "grouped", &ViewParams::default()).unwrap().1.clone();
+    let def = plugins.view_of(&s.prj, "grouped").unwrap();
+    assert_eq!(rows, openecraft_view::rows(&s.prj, &s.index, &def).unwrap());
+    rows
+}
+
+#[test]
+fn the_place_of_a_device_follows_the_pages_before_its_own_where_the_columns_count_on() {
+    use openecraft_core::frame::{self, ColumnNumbering, PlotFrame};
+    let mut prj = structured_bench_project(12, 1);
+    frame::set(&mut prj, PlotFrame { name: "Paths".into(), column_numbering: ColumnNumbering::Project, ..Default::default() }).unwrap();
+    prj.pages.iter_mut().for_each(|p| p.frame = "Paths".into());
+    let (mut s, plugins) = grouped_by(prj, "device.main_position");
+    let before = grouped(&mut s, &plugins);
+    assert!(before.own_reads);
+    s.edit(Origin::default(), "frame", |p| p.pages[1].frame = "A4 landscape".into());
+    assert_ne!(grouped(&mut s, &plugins), before);
+}
+
+#[test]
+fn the_message_of_a_failed_format_goes_with_its_cause() {
+    let (mut s, plugins) = grouped_by(structured_bench_project(12, 1), "if device.function_text = \"Bad\" { 1 / 0 } else { \"good\" }");
+    assert_eq!(grouped(&mut s, &plugins).error, None);
+    for (text, failed) in [("Bad", true), ("Good", false)] {
+        s.edit(Origin::default(), "text", |p| p.pages[1].symbols.iter_mut().for_each(|x| x.function_text = text.into()));
+        assert_eq!(grouped(&mut s, &plugins).error.is_some(), failed, "{text}");
+    }
+}
+
+#[test]
+fn a_view_of_translated_values_follows_the_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let (mut s, plugins) = grouped_by(structured_bench_project(12, 1), "device.main_function");
+    let english = with_lang(Lang::En, || grouped(&mut s, &plugins));
+    assert!(english.own_reads);
+    assert_ne!(with_lang(Lang::De, || grouped(&mut s, &plugins)), english);
+}
+
 #[test]
 fn an_unknown_view_is_an_error() {
     let plugins = Plugins::new(Vec::<String>::new());
