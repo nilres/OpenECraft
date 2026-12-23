@@ -1052,6 +1052,23 @@ fn an_area_switched_off_with_all_it_holds_is_gone_except_for_its_regions() {
 }
 
 #[test]
+fn a_copied_page_takes_a_switched_off_macro_box_along_with_what_the_macro_placed() {
+    let (mut prj, id) = with_area();
+    set_active(&mut prj, "Off", false).unwrap();
+    let at = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let copy = openecraft_core::transfer::duplicate_pages(&mut prj, &[at], None).unwrap().pages[0];
+    let kinds = |pg: &Page| pg.switched_off_items().iter().map(|s| s.item.kind()).collect::<Vec<_>>();
+    assert_eq!(kinds(page_of(&prj, copy)), kinds(page_of(&prj, id)));
+    assert_eq!(page_of(&prj, copy).macro_boxes.len(), 1);
+    set_active(&mut prj, "Off", true).unwrap();
+    let pg = page_of(&prj, copy);
+    let (texts, boxes): (BTreeSet<u64>, Vec<u64>) = (pg.texts.iter().map(|t| t.id).collect(), pg.macro_boxes.iter().map(|b| b.id).collect());
+    assert_eq!((texts.len(), pg.structure_boxes.len(), pg.graphics().ref_drawings().len(), boxes.len()), (3, 2, 2, 2));
+    assert!(pg.macro_boxes.iter().all(|b| b.items.iter().any(|i| texts.contains(i))), "each box names the copies");
+    assert!(!page_of(&prj, id).macro_boxes.iter().any(|b| boxes.contains(&b.id)));
+}
+
+#[test]
 fn the_identifiers_of_a_switched_off_structure_box_follow_the_structure() {
     let (mut prj, id) = with_area();
     set_active(&mut prj, "Off", false).unwrap();
