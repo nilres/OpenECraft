@@ -34,7 +34,7 @@ pub struct Incoming {
     pub left_out: Vec<String>,
 }
 
-/// One object of the file. Only devices for now: `key` is the device tag.
+/// One object of the file. Only devices are matched ([`propose`]): `key` is the device tag.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Record {
     #[serde(default)]
@@ -130,6 +130,18 @@ pub struct Row {
     pub records_key: bool,
 }
 
+impl Row {
+    /// Whether applying the row changes the project; a value that is a conflict stays.
+    pub fn changes_anything(&self) -> bool {
+        self.records_key
+            || match self.action {
+                Action::Add | Action::Delete => true,
+                Action::Change => self.changes.is_empty() || self.changes.iter().any(|c| !c.conflict),
+                Action::Unchanged | Action::Ambiguous | Action::Missing => false,
+            }
+    }
+}
+
 /// What an import would change, row by row; [`apply`] makes it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Proposal {
@@ -187,7 +199,19 @@ impl Proposal {
 
     /// Whether applying it changes the project.
     pub fn changes_anything(&self) -> bool {
-        self.rows.iter().any(|r| matches!(r.action, Action::Add | Action::Change | Action::Delete) || r.records_key)
+        self.rows.iter().any(Row::changes_anything)
+    }
+
+    /// The number of values changed on both sides since the last exchange.
+    pub fn conflicts(&self) -> usize {
+        self.rows.iter().flat_map(|r| &r.changes).filter(|c| c.conflict).count()
+    }
+
+    /// The values changed on both sides are taken from the file too.
+    pub fn overwrite_conflicts(&mut self) {
+        for c in self.rows.iter_mut().flat_map(|r| &mut r.changes) {
+            c.conflict = false;
+        }
     }
 
     /// The proposal with only the rows of the given device tags, the user's choice in a
@@ -577,7 +601,9 @@ fn propose_records(prj: &Project, incoming: &Incoming) -> Result<Proposal, Strin
     let tag_of: std::collections::HashMap<u64, &str> = prj.names.iter().map(|(t, id)| (*id, t.as_str())).collect();
     for r in &incoming.records {
         let (key, foreign) = (r.key.trim(), r.foreign.trim());
-        out.ignored.extend(r.fields.keys().filter(|f| !DEVICE_FIELDS.contains(&f.as_str())).cloned());
+        if r.kind == Kind::Device {
+            out.ignored.extend(r.fields.keys().filter(|f| !DEVICE_FIELDS.contains(&f.as_str())).cloned());
+        }
         let mut row = Row { kind: r.kind, key: key.to_string(), foreign: foreign.to_string(), action: Action::Ambiguous, object: None, matched: None, changes: Vec::new(), reason: String::new(), records_key: false };
         // OpenECraft's own IDs (an export of this project edited elsewhere) name the object itself.
         let by_foreign = match foreign {
@@ -591,7 +617,9 @@ fn propose_records(prj: &Project, incoming: &Incoming) -> Result<Proposal, Strin
             row.object = None;
             row.action = Action::Ambiguous;
         };
-        if key.is_empty() {
+        if r.kind != Kind::Device {
+            ambiguous(&mut row, openecraft_i18n::tr("The record is no device: this import only takes devices").to_string());
+        } else if key.is_empty() {
             ambiguous(&mut row, openecraft_i18n::tr("The record names no device tag").to_string());
         } else if !tags.insert(key) {
             ambiguous(&mut row, openecraft_i18n::tr_fmt!("The file names the device {} more than once", key));

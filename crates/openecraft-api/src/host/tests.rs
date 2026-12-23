@@ -128,9 +128,25 @@ fn every_merger_of_an_extension_is_found_the_first_one_first() {
     let mut p = Plugins::new(Vec::<String>::new());
     p.add(&CsvMerger, Origin::BuiltIn).unwrap();
     let names: Vec<&str> = p.mergers_for("devices.Csv").iter().map(|m| m.name.as_str()).collect();
-    assert_eq!(names, ["device_list", "other_list"]);
+    // Those that read records come before the connectors of the integration.
+    assert_eq!(names[..2], ["device_list", "other_list"]);
+    assert!(names.contains(&"erp") && names.contains(&"mcad"));
     assert_eq!(p.merger_for("devices.csv").unwrap().name, names[0]);
     assert!(p.mergers_for("plant.oec").is_empty());
+}
+
+#[test]
+fn a_merger_is_not_guessed_among_several_connectors() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let names = |p: &Plugins, file: &str| p.mergers_for(file).iter().map(|m| m.name.clone()).collect::<Vec<_>>();
+    assert_eq!(p.merger_for("panel.FCStd").unwrap().name, "freecad");
+    assert_eq!(p.merger_for("board.net").unwrap().name, "kicad");
+    assert!(p.merger_for("bom.json").is_none() && names(&p, "bom.json").len() > 1);
+    // Without the device list only connectors are left.
+    p.set_enabled("project_imports", false);
+    assert!(p.merger_for("devices.csv").is_none() && names(&p, "devices.csv").len() > 1);
+    p.set_enabled("integration", false);
+    assert!(names(&p, "bom.json").is_empty() && p.merger("plm").is_none());
 }
 
 /// Roadmap 2.6 done-when: a custom property with a unit is added, stored, queried and shown
@@ -2165,7 +2181,7 @@ fn a_handler_answers_the_steps_made_here_that_are_not_its_own() {
     let prj = demo_project();
     let depths = |steps: Vec<crate::EventStep>| {
         let event = crate::ProjectEvent { everything: true, steps, ..Default::default() };
-        let heard = tell(&p.event_handlers(), &prj, &event);
+        let heard = tell(&p.event_handlers(&prj), &prj, &event);
         (heard.answers.iter().map(|a| a.cause.depth).collect::<Vec<_>>(), heard.errors.len())
     };
     assert_eq!(depths(vec![event_step(1, true, None)]), (vec![1], 0));

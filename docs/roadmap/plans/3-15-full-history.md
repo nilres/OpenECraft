@@ -60,12 +60,18 @@ history queries answer on CLI and MCP, and an export carries no history.
      drops the stack. The groups are found by replaying undo and redo, not by a mark on the line. Amended with 3.26
      PR 5a: an undo line takes back the steps its ops are the inverse of, not always the newest, since the programs
      that share a host write lines of one client.
-   - **3b**: the merge barrier, "undo the rest" in the editor and on the command line, the command line's own
-     runs resumed, `Writers` only as the cache of the session.
+   - **3b**: "undo the rest" in the editor and as `rest` of the tool `undo`.
+   - **3c**: the merge barrier. Built: the working copy notes in `journal/arrivals.json` which lines of other clients
+     came with a merge or pull and after which own line; `past` places them behind the own steps before them.
+   - Not built: the steps of earlier runs are not resumed on the command line and the MCP server. The command line
+     refuses `undo`, and an agent of the MCP server would take back what the user did in the editor before, which the
+     editor's own agents may not either. `Writers` is seeded from the history on opening and serves the session from there.
 4. **Clean-up command** `clean_history`: drops the segments before a date into a new base segment that names the
    hash of what it replaced, as one step that `check` accepts; undo before the cut is refused with that reason;
    `--dry_run` lists what would go. *Done when:* a cleaned history passes `check`, is smaller, and its queries still
    answer the lines after the cut, in tests.
+   Built: whole days go (a segment is a day), `--dry_run` is the default as in `compress_project`, a history that fails
+   `check` is refused, and the segments of the library items stay (their revisions are a chain of their own).
 5. **Exports without history.** `ArchiveOptions::history` (default true) and `archive_project --no_history`, a check
    box in the editor's archive dialog; `.oecz` archives carry `history/` by default. *Done when:* an archive made
    without history holds no `history/` file and opens, and one made by default holds all of it, in tests.
