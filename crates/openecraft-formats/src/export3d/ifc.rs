@@ -2,10 +2,13 @@
 //! board per enclosure that aggregates a building element proxy per solid
 //! (triangulated face set with a surface style); millimetres, z up. The GlobalIds are those of
 //! the objects of the project: an element is a panel item, not its device, which can be placed
-//! more than once.
+//! more than once. What has a device tag or a part gets the property set
+//! `OpenECraft_Part`.
 
 use super::*;
 use openecraft_core::export3d::scene_sources;
+use openecraft_core::panel::PanelItem;
+use openecraft_core::parts::{catalog, variant, Part};
 
 const GUID_CHARS: &[u8; 64] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$";
 
@@ -19,7 +22,8 @@ pub(super) fn guid(value: u128) -> String {
     s
 }
 
-/// IFC string literal: `'` doubled, `\` escaped, non-ASCII as `\X2\…\X0\`.
+/// IFC string literal: `'` doubled, `\` escaped, non-ASCII as `\X2\…\X0\`, beyond
+/// 16 bits as `\X4\…\X0\`.
 pub(super) fn text(s: &str) -> String {
     let mut out = String::from("'");
     for c in s.chars() {
@@ -27,12 +31,11 @@ pub(super) fn text(s: &str) -> String {
             '\'' => out.push_str("''"),
             '\\' => out.push_str("\\\\"),
             c if c.is_ascii() && !c.is_ascii_control() => out.push(c),
+            c if u32::from(c) <= 0xffff => {
+                let _ = write!(out, "\\X2\\{:04X}\\X0\\", u32::from(c));
+            }
             c => {
-                out.push_str("\\X2\\");
-                for unit in c.encode_utf16(&mut [0; 2]) {
-                    let _ = write!(out, "{unit:04X}");
-                }
-                out.push_str("\\X0\\");
+                let _ = write!(out, "\\X4\\{:08X}\\X0\\", u32::from(c));
             }
         }
     }
@@ -95,6 +98,68 @@ impl<'a> Ifc<'a> {
         let name = if *times == 1 { format!("{own}/{role}") } else { format!("{own}/{role}/{times}") };
         guid(spread(name.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3))))
     }
+
+    /// A property with one value as written; `unit`: its unit where the project has none of
+    /// the kind.
+    pub(super) fn property(&mut self, name: &str, value: &str, unit: Option<usize>) -> usize {
+        let unit = unit.map_or_else(|| "$".to_string(), |u| format!("#{u}"));
+        self.add(&format!("IFCPROPERTYSINGLEVALUE('{name}',$,{value},{unit})"))
+    }
+
+    /// A property set of `object` ([`Ifc::guid_of`]); `history`: the owner history or `$`.
+    pub(super) fn property_set(&mut self, object: u64, history: &str, name: &str, properties: &[usize]) -> usize {
+        let list = properties.iter().map(|p| format!("#{p}")).collect::<Vec<_>>().join(",");
+        let guid = self.guid_of(object, name);
+        self.add(&format!("IFCPROPERTYSET('{guid}',{history},'{name}',$,({list}))"))
+    }
+
+    /// Gives the property set `set` to `element`, both of `object`.
+    pub(super) fn define(&mut self, object: u64, history: &str, element: usize, set: usize) {
+        let guid = self.guid_of(object, "properties");
+        self.add(&format!("IFCRELDEFINESBYPROPERTIES('{guid}',{history},$,$,(#{element}),#{set})"));
+    }
+}
+
+/// The part data written for what is mounted: the parts of the project and the catalog
+/// by number, so that an item does not search them.
+struct PartData<'a> {
+    prj: &'a Project,
+    parts: HashMap<&'a str, &'a Part>,
+}
+
+impl<'a> PartData<'a> {
+    fn of(prj: &'a Project) -> Self {
+        let mut parts = HashMap::new();
+        for p in prj.parts.iter().chain(catalog()) {
+            parts.entry(p.number.as_str()).or_insert(p);
+        }
+        PartData { prj, parts }
+    }
+
+    /// The properties of what has this device tag and part number, without those the
+    /// project has no value of.
+    fn values(&self, tag: &str, number: &str) -> Vec<(&'static str, String)> {
+        // A device placed without a part has the first one of the device.
+        let number = if number.trim().is_empty() { self.prj.devices.get(tag).and_then(|d| d.parts.first()).map_or("", |r| r.number.as_str()) } else { number };
+        let part = self.parts.get(number).map(|p| variant::resolve(p, &|n| self.parts.get(n).copied()));
+        let part = part.as_deref();
+        let of = |field: fn(&Part) -> &String| part.map_or("", |p| field(p).as_str());
+        let mut values: Vec<(&str, String)> = [
+            ("DeviceTag", "IFCIDENTIFIER", tag),
+            ("PartNumber", "IFCIDENTIFIER", number),
+            ("Manufacturer", "IFCLABEL", of(|p| &p.manufacturer)),
+            ("TypeNumber", "IFCLABEL", of(|p| &p.type_number)),
+            ("Description", "IFCTEXT", of(|p| &p.description)),
+        ]
+        .into_iter()
+        .filter(|(_, _, v)| !v.trim().is_empty())
+        .map(|(name, kind, v)| (name, format!("{kind}({})", text(v.trim()))))
+        .collect();
+        if let Some(w) = part.map(|p| p.weight).filter(|w| w.is_finite() && *w >= 0.0001) {
+            values.push(("Weight", format!("IFCMASSMEASURE({})", real(w))));
+        }
+        values
+    }
 }
 
 /// An angle in degrees as an IFC compound plane angle: degrees, minutes, seconds and
@@ -142,11 +207,15 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
     }
     let mut styles: HashMap<([u8; 3], bool), usize> = HashMap::new();
     let mut boards = Vec::new();
+    // What has part data: the element, its object, device tag and part number.
+    let mut described: Vec<(usize, u64, &str, &str)> = Vec::new();
     for ((es, from), e) in scene_sources(prj).into_iter().zip(&prj.layout.enclosures) {
         let board_placement = f.add(&format!("IFCLOCALPLACEMENT(#{placement},#{world})"));
         let guid = f.guid_of(e.id, "");
         let board = f.add(&format!("IFCELECTRICDISTRIBUTIONBOARD('{guid}',$,{},$,$,#{board_placement},$,$,.DISTRIBUTIONBOARD.)", text(&es.name)));
         boards.push(board);
+        described.push((board, e.id, &e.device_tag, &e.part));
+        let mut items: HashMap<u64, &PanelItem> = e.items.iter().map(|i| (i.id, i)).collect();
         let mut parts = Vec::new();
         for (solid, from) in es.solids.iter().zip(&from).filter(|(s, _)| !s.triangles.is_empty()) {
             let mut index: HashMap<[i64; 3], usize> = HashMap::new();
@@ -186,6 +255,10 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
             let part_placement = f.add(&format!("IFCLOCALPLACEMENT(#{board_placement},#{world})"));
             let (guid, name) = (f.guid_of(from.object, &from.role), text(&solid.name));
             parts.push(f.add(&format!("IFCBUILDINGELEMENTPROXY('{guid}',$,{name},$,$,#{part_placement},#{shape},{name},.NOTDEFINED.)")));
+            // Once per item, so that its weight counts once: not at the holders of a busbar.
+            if let Some(it) = from.item.and_then(|id| items.remove(&id)) {
+                described.extend(parts.last().map(|&element| (element, it.id, it.tag.as_str(), it.part.as_str())));
+            }
         }
         if !parts.is_empty() {
             let list = parts.iter().map(|p| format!("#{p}")).collect::<Vec<_>>().join(",");
@@ -197,6 +270,20 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
         let list = boards.iter().map(|p| format!("#{p}")).collect::<Vec<_>>().join(",");
         let guid = f.guid_of(0, "storey content");
         f.add(&format!("IFCRELCONTAINEDINSPATIALSTRUCTURE('{guid}',$,$,$,({list}),#{storey})"));
+    }
+    // At the end: the entities before keep their numbers, which name them in a project without an ID.
+    let data = PartData::of(prj);
+    let mut kg = None;
+    for (element, object, tag, part) in described {
+        let mut set = Vec::new();
+        for (name, value) in data.values(tag, part) {
+            let unit = (name == "Weight").then(|| *kg.get_or_insert_with(|| f.add("IFCSIUNIT(*,.MASSUNIT.,.KILO.,.GRAM.)")));
+            set.push(f.property(name, &value, unit));
+        }
+        if !set.is_empty() {
+            let set = f.property_set(object, "$", "OpenECraft_Part", &set);
+            f.define(object, "$", element, set);
+        }
     }
     let mut out = String::from("ISO-10303-21;\nHEADER;\n");
     out.push_str("FILE_DESCRIPTION(('ViewDefinition [ReferenceView_V1.2]'),'2;1');\n");

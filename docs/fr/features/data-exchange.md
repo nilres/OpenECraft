@@ -38,7 +38,10 @@ données CN des plaques de montage, l'**implantation d'armoire en 3D** en **glTF
 non fermés, couleurs et noms), **IFC4** (BIM ; un tableau de distribution par armoire
 avec ses composants sous forme d'éléments triangulés ; le GlobalId d'une armoire et de
 chaque élément est le GUID de l'objet : un logiciel BIM le retrouve dans l'export suivant,
-même déplacé ou renommé), **JT** (visionneuses PLM ;
+même déplacé ou renommé ; le jeu de propriétés `OpenECraft_Part` d'une armoire et de chaque
+élément contient le repère d'appareil, le numéro d'article, le fabricant, le numéro
+de type, la description et le poids en kg de son article, dans la mesure où le projet les
+connaît), **JT** (visionneuses PLM ;
 maillages en bandes de triangles par élément, structure JT 8.1),
 **Parasolid XT** (MCAD tels que SolidWorks, NX, Solid Edge, Onshape ; texte de
 transmission du schéma V13 en mètres, chaque pièce fermée étant un corps solide

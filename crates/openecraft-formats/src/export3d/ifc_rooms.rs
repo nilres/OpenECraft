@@ -81,9 +81,8 @@ impl File<'_> {
 
     /// A property set of single values (name, value as written).
     fn properties(&mut self, name: &str, values: &[(&str, String)]) -> usize {
-        let ids: Vec<String> = values.iter().map(|(n, v)| format!("#{}", self.f.add(&format!("IFCPROPERTYSINGLEVALUE('{n}',$,{v},$)")))).collect();
-        let guid = self.f.guid();
-        self.f.add(&format!("IFCPROPERTYSET('{guid}',#{},'{name}',$,({}))", self.history, ids.join(",")))
+        let ids: Vec<usize> = values.iter().map(|(n, v)| self.f.property(n, v, None)).collect();
+        self.f.property_set(0, &format!("#{}", self.history), name, &ids)
     }
 
     /// The space of room `ri` on a storey whose floor is at `floor` (placement
@@ -103,8 +102,7 @@ impl File<'_> {
         let space = self.f.add(&format!("IFCSPACE('{guid}',#{},{},$,$,#{placement},#{shape},{},.ELEMENT.,.INTERNAL.,$)", self.history, text(&e.name), optional(description)));
         if let Some(target) = lighting::target(&e.lighting) {
             let set = self.properties("Pset_SpaceLightingRequirements", &[("ArtificialLighting", "IFCBOOLEAN(.T.)".to_string()), ("Illuminance", format!("IFCILLUMINANCEMEASURE({})", real(target.lux)))]);
-            let guid = self.f.guid();
-            self.f.add(&format!("IFCRELDEFINESBYPROPERTIES('{guid}',#{},$,$,(#{space}),#{set})", self.history));
+            self.f.define(0, &format!("#{}", self.history), space, set);
         }
         let mut inside = Vec::new();
         for l in lighting::luminaires(prj, ri) {

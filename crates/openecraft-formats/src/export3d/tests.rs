@@ -102,6 +102,7 @@ fn ifc_strings_and_guids() {
     assert_eq!(ifc::guid(u128::MAX), "3$$$$$$$$$$$$$$$$$$$$$");
     assert_eq!(ifc::text("It's -K1"), "'It''s -K1'");
     assert_eq!(ifc::text("Größe"), "'Gr\\X2\\00F6\\X0\\\\X2\\00DF\\X0\\e'");
+    assert_eq!(ifc::text("𠮷"), "'\\X4\\00020BB7\\X0\\'");
 }
 
 /// Directory entry: type, form, parameter pointer.
@@ -443,4 +444,78 @@ fn ifc_ids_of_another_project_differ_and_a_project_without_an_id_keeps_its_own()
     for line in ["#8=IFCPROJECT('02UZ1pwOrza1p_v$LZgjTO',$,", "#19=IFCELECTRICDISTRIBUTIONBOARD('1r_kbwyrqdVFgQ_N7V2CX6',$,", "#170=IFCBUILDINGELEMENTPROXY('17AMCKTKUt0fjANTjmyZ9h',$,'-K1',"] {
         assert!(text.contains(line), "{line}");
     }
+}
+
+/// The properties of the element or board with the GlobalId `id`: name, value and unit as written.
+fn properties(text: &str, id: &str) -> Vec<(String, String)> {
+    let entities: HashMap<&str, &str> = text.lines().filter_map(|l| l.split_once('=')).collect();
+    let (element, _) = entities.iter().find(|(_, e)| e.contains(&format!("('{id}',"))).unwrap();
+    let sets: Vec<&str> = entities.values().filter(|e| e.starts_with("IFCRELDEFINESBYPROPERTIES(") && e.contains(&format!(",({element}),"))).filter_map(|e| e.trim_end_matches(");").rsplit(',').next()).collect();
+    assert!(sets.len() <= 1, "one set an element: {sets:?}");
+    let Some(set) = sets.first() else { return Vec::new() };
+    let list = entities[set].split_once(",'OpenECraft_Part',$,(").unwrap().1.trim_end_matches("));");
+    list.split(',').map(|p| entities[p].trim_start_matches("IFCPROPERTYSINGLEVALUE('").trim_end_matches(");").split_once("',$,").unwrap()).map(|(name, value)| (name.to_string(), value.to_string())).collect()
+}
+
+#[test]
+fn ifc_devices_rails_and_enclosures_have_their_part_data() {
+    use openecraft_core::panel::PanelItem;
+    let mut prj = demo_with_id();
+    let part = |number: &str| openecraft_core::parts::Part { number: number.into(), ..Default::default() };
+    prj.parts.push(openecraft_core::parts::Part { manufacturer: "Müller & Söhne".into(), type_number: "T'1".into(), description: "Schütz 4 kW".into(), weight: 0.35, ..part("X.FULL") });
+    prj.parts.push(openecraft_core::parts::Part { weight: 12.0, ..part("X.HEAVY") });
+    let ids: Vec<u64> = (0..6).map(|_| prj.new_id()).collect();
+    let item = |k: usize, kind, tag: &str, part: &str| PanelItem { id: ids[k], kind, tag: tag.into(), part: part.into(), x: 50.0, y: 50.0, w: 40.0, h: 60.0, d: 40.0, ..Default::default() };
+    let e = &mut prj.layout.enclosures[0];
+    e.items = vec![
+        item(0, ItemKind::Device, "-K1Ω", "X.FULL"),
+        item(1, ItemKind::Rail, "", "X.HEAVY"),
+        item(2, ItemKind::Duct, "", ""),
+        item(3, ItemKind::Device, "-K2", "NOT.THERE"),
+        item(4, ItemKind::Busbar, "", "X.HEAVY"),
+        item(5, ItemKind::Device, "-K9", ""),
+    ];
+    (e.part, e.device_tag) = ("X.HEAVY".into(), "-U1".into());
+    let board = e.id;
+    let text = ifc(&prj, "x.ifc");
+    assert_references_defined(&text);
+    global_ids(&text);
+    let kg = text.lines().find(|l| l.contains("IFCSIUNIT(*,.MASSUNIT.,.KILO.,.GRAM.)")).unwrap().split('=').next().unwrap();
+    let of = |id: u64| properties(&text, &global_id(&prj, id));
+    let set = |values: &[(&str, &str)]| values.iter().map(|(n, v)| (n.to_string(), v.replace("kg", kg))).collect::<Vec<_>>();
+    assert_eq!(
+        of(ids[0]),
+        set(&[
+            ("DeviceTag", "IFCIDENTIFIER('-K1\\X2\\03A9\\X0\\'),$"),
+            ("PartNumber", "IFCIDENTIFIER('X.FULL'),$"),
+            ("Manufacturer", "IFCLABEL('M\\X2\\00FC\\X0\\ller & S\\X2\\00F6\\X0\\hne'),$"),
+            ("TypeNumber", "IFCLABEL('T''1'),$"),
+            ("Description", "IFCTEXT('Sch\\X2\\00FC\\X0\\tz 4 kW'),$"),
+            ("Weight", "IFCMASSMEASURE(0.35),kg"),
+        ])
+    );
+    let heavy = set(&[("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", "IFCMASSMEASURE(12.),kg")]);
+    assert_eq!(of(ids[1]), heavy);
+    assert_eq!(of(ids[2]), [], "a duct without a part");
+    assert_eq!(of(ids[3]), set(&[("DeviceTag", "IFCIDENTIFIER('-K2'),$"), ("PartNumber", "IFCIDENTIFIER('NOT.THERE'),$")]));
+    assert_eq!(of(ids[5]), set(&[("DeviceTag", "IFCIDENTIFIER('-K9'),$")]));
+    assert_eq!(of(board), set(&[("DeviceTag", "IFCIDENTIFIER('-U1'),$"), ("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", "IFCMASSMEASURE(12.),kg")]));
+    // The bars of the busbar have its data, its holders not: the weight counts once.
+    assert_eq!(of(ids[4]), heavy);
+    assert_eq!(text.matches("'Weight',").count(), 4);
+}
+
+#[test]
+fn ifc_part_data_of_variants_and_of_devices_placed_without_a_part() {
+    let mut prj = demo_with_id();
+    let base = openecraft_core::parts::Part { number: "X.BASE".into(), manufacturer: "Maker".into(), type_number: "B".into(), weight: 0.5, ..Default::default() };
+    let variant = openecraft_core::parts::Part { number: "X.BASE.24V".into(), variant_of: "X.BASE".into(), type_number: "B24".into(), ..Default::default() };
+    prj.parts.extend([base, variant]);
+    let (id, tag) = { let it = prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap(); it.part.clear(); (it.id, it.tag.clone()) };
+    prj.devices.get_mut(&tag).unwrap().parts[0].number = "X.BASE.24V".into();
+    let text = ifc(&prj, "x.ifc");
+    let found = properties(&text, &global_id(&prj, id));
+    let value = |name: &str| found.iter().find(|(n, _)| n == name).map(|(_, v)| v.as_str());
+    assert_eq!([value("PartNumber"), value("Manufacturer"), value("TypeNumber")], [Some("IFCIDENTIFIER('X.BASE.24V'),$"), Some("IFCLABEL('Maker'),$"), Some("IFCLABEL('B24'),$")]);
+    assert!(value("Weight").is_some_and(|w| w.starts_with("IFCMASSMEASURE(0.5),#")), "{found:?}");
 }
