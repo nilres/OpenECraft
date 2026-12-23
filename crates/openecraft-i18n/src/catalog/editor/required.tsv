@@ -708,6 +708,8 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Punkte klicken, durch die die Kurve läuft · Doppelklick, {} oder Rechtsklick schließt den Spline ab · Esc beendet	Cliquer les points par lesquels passe la courbe · double-clic, {} ou clic droit achève la spline · Échap pour terminer	Haga clic en los puntos por los que pasa la curva · doble clic, {} o clic derecho completa la spline · Esc para terminar
 Click the route it is laid beside: it goes along when that one changes	Die Verlegung anklicken, neben der sie liegen soll: Sie geht mit, wenn sich diese ändert	Cliquer sur le parcours à côté duquel il est posé : il suit quand celui-ci change	Clic en el recorrido junto al que se tiende: lo acompaña cuando este cambia
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Die beiden zu bemaßenden Punkte klicken, dann die Lage der Maßlinie · Esc oder Rechtsklick beendet	Cliquer les deux points à coter, puis la position de la ligne de cote · Échap ou clic droit pour terminer	Haga clic en los dos puntos a acotar y luego en la posición de la línea de cota · Esc o clic derecho para terminar
+Click the wire, cable or tube it is to lie under	Leitung, Kabel oder Schlauch anklicken, unter dem es liegen soll	Cliquer sur le fil, câble ou tube sous lequel il doit se trouver	Hacer clic en el hilo, cable o tubo debajo del cual debe quedar
+Click the wire, cable or tube it is to lie under in the cable duct · Esc: stop	Leitung, Kabel oder Schlauch anklicken, unter dem es im Kabelkanal liegen soll · Esc: beenden	Cliquer sur le fil, câble ou tube sous lequel il doit se trouver dans la goulotte · Échap : arrêter	Hacer clic en el hilo, cable o tubo debajo del cual debe quedar en la canaleta · Esc: terminar
 Click the wire, cable or tube it runs beside · Esc: stop	Leitung, Kabel oder Schlauch anklicken, neben dem sie verläuft · Esc: beenden	Cliquer sur le fil, câble ou tube à côté duquel il passe · Échap : arrêter	Clic en el hilo, cable o tubo junto al que pasa · Esc: terminar
 Click the wire, cable or tube that is to follow another one · Esc: stop	Leitung, Kabel oder Schlauch anklicken, der einer anderen Verlegung folgen soll · Esc: beenden	Cliquer sur le fil, câble ou tube qui doit en suivre un autre · Échap : arrêter	Clic en el hilo, cable o tubo que debe seguir a otro · Esc: terminar
 Click the wire, cable or tube to lay by hand · Esc: stop	Leitung, Kabel oder Schlauch anklicken, der von Hand verlegt werden soll · Esc: beenden	Cliquer sur le fil, câble ou tube à poser à la main · Échap : arrêter	Clic en el hilo, cable o tubo que se tiende a mano · Esc: terminar
@@ -1933,6 +1935,7 @@ Latitude, longitude	Breite, Länge	Latitude, longitude	Latitud, longitud
 Lay a wire, cable, hose or pipe beside another one: select it (or click it first), then click the one it follows. It goes along when that one changes	Eine Leitung, ein Kabel, einen Schlauch oder ein Rohr neben eine andere Verlegung legen: auswählen (oder zuerst anklicken), dann die Verlegung anklicken, der sie folgt. Sie geht mit, wenn sich diese ändert	Poser un fil, câble, flexible ou tuyau à côté d'un autre : le sélectionner (ou cliquer d'abord dessus), puis cliquer sur celui qu'il suit. Il l'accompagne quand celui-ci change	Tender un hilo, cable, manguera o tubería junto a otro: selecciónelo (o haga clic primero en él) y luego haga clic en el que sigue. Lo acompaña cuando este cambia
 Lay a wire, cable, hose or pipe by hand: select it (or click it first), then click the surfaces it passes, one after the other. From one control point to the next it runs with two bends at most, keeping its bend radius and clear of everything	Eine Leitung, ein Kabel, einen Schlauch oder ein Rohr von Hand verlegen: auswählen (oder zuerst anklicken), dann nacheinander die Flächen anklicken, über die die Verlegung geht. Von einem Stützpunkt zum nächsten läuft sie mit höchstens zwei Bögen, hält ihren Biegeradius ein und bleibt frei von allem	Poser un fil, câble, flexible ou tuyau à la main : le sélectionner (ou cliquer d'abord dessus), puis cliquer l'une après l'autre sur les surfaces où il passe. D'un point de passage au suivant il a deux courbures au plus, garde son rayon de courbure et reste libre de tout	Tender un hilo, cable, manguera o tubería a mano: selecciónelo (o haga clic primero en él) y luego haga clic una tras otra en las superficies por las que pasa. De un punto de paso al siguiente va con dos curvas como máximo, mantiene su radio de curvatura y queda libre de todo
 Lay it beside this route: it goes along when that one changes	Neben diese Verlegung legen: Sie geht mit, wenn sich diese ändert	Le poser à côté de ce parcours : il l'accompagne quand celui-ci change	Tenderlo junto a este recorrido: lo acompaña cuando este cambia
+Layer in the cable duct	Lage im Kabelkanal	Couche dans la goulotte	Capa en la canaleta
 Layer {}	Ebene {}	Calque {}	Capa {}
 Layer: {}	Ebene: {}	Calque : {}	Capa: {}
 Layers ({})	Ebenen ({})	Calques ({})	Capas ({})
@@ -2630,6 +2633,7 @@ Output to project…	In Projekt ausgeben…	Sortir dans un projet…	Emitir al p
 Outputs	Ausgänge	Sorties	Salidas
 Outside the curves of IEC/TR 60890: their last value is taken	Außerhalb der Kurven von IEC/TR 60890: ihr letzter Wert wird genommen	En dehors des courbes de l'IEC/TR 60890 : leur dernière valeur est prise	Fuera de las curvas de IEC/TR 60890: se toma su último valor
 Outside the plot boundary: {}	Außerhalb der Grundstücksgrenze: {}	Hors de la limite du terrain : {}	Fuera del límite de la parcela: {}
+Over all other wires and cables	Über alle anderen Leitungen und Kabel	Au-dessus de tous les autres fils et câbles	Encima de todos los demás hilos y cables
 Over the rooms of the building with its eaves on top of the highest level	Über den Räumen des Gebäudes mit der Traufe auf der obersten Ebene	Au-dessus des salles du bâtiment, l'égout sur le niveau le plus haut	Sobre las salas del edificio con el alero sobre el nivel más alto
 Overall dimensions	Gesamtmaße	Cotes hors tout	Dimensiones totales
 Overhang	Überstand	Débord	Vuelo
@@ -4221,6 +4225,8 @@ Title blocks, plot frames and page templates	Schriftfelder, Plotrahmen und Seite
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Schriftfelder, Auswertungsschemata und Zeichnungsrahmen, die alle Projekte auf dem Artikelserver teilen (Artikel › Artikelserver)	Cartouches, schémas d'évaluation et cadres de dessin partagés par tous les projets sur le serveur d'articles (Articles › Serveur d'articles)	Cajetines, esquemas de informe y marcos de dibujo compartidos por todos los proyectos en el servidor de artículos (Artículos › Servidor de artículos)
 Title or standard, e.g. VDE 0100-600	Titel oder Norm, z. B. VDE 0100-600	Titre ou norme, p. ex. VDE 0100-600	Título o norma, p. ej. VDE 0100-600
 To do	Offen	À faire	Pendiente
+To the bottom	Ganz nach unten	Tout en bas	Abajo del todo
+To the top	Ganz nach oben	Tout en haut	Arriba del todo
 Today	Heute	Aujourd'hui	Hoy
 Toggle corner direction while drawing wires	Eckrichtung beim Zeichnen von Leitungen umschalten	Changer le sens du coin pendant le tracé des fils	Cambiar la dirección de la esquina al dibujar hilos
 Toggle routing around symbols (wire tool)	Führung um Symbole ein / aus (Verbindungswerkzeug)	Activer / désactiver le contournement des symboles (outil fil)	Activar / desactivar el trazado alrededor de símbolos (herramienta de cable)
@@ -4274,6 +4280,8 @@ US: inches, NFPA symbols and ladder rungs	US: Zoll, NFPA-Symbole und Leiterspros
 UTC {} h	UTC {} h	UTC {} h	UTC {} h
 Unchanged	Unverändert	Inchangé	Sin cambios
 Uncheck all	Alle Haken entfernen	Tout décocher	Desmarcar todo
+Under all other wires and cables, on the floor of the duct	Unter alle anderen Leitungen und Kabel, auf den Boden des Kanals	Sous tous les autres fils et câbles, au fond de la goulotte	Debajo de todos los demás hilos y cables, en el fondo de la canaleta
+Under another one…	Unter eine andere…	Sous un autre…	Debajo de otro…
 Understood	Verstanden	Compris	Entendido
 Undo brings it back.	Rückgängig holt es zurück.	Annuler le rétablit.	Deshacer lo recupera.
 Undo brings the page back.	Rückgängig holt die Seite zurück.	Annuler rétablit la page.	Deshacer recupera la página.
@@ -4480,6 +4488,7 @@ With daylight	Mit Tageslicht	Avec lumière du jour	Con luz diurna
 With everything below it	Mit allem darunter	Avec tout ce qui se trouve en dessous	Con todo lo que hay debajo
 With its middle where the roof was clicked in the 3D view	Mit ihrer Mitte dort, wo in der 3D-Ansicht auf das Dach geklickt wurde	Avec son milieu là où le toit a été cliqué dans la vue 3D	Con su centro donde se hizo clic en la cubierta en la vista 3D
 With the current pages; the approvals so far become void	Mit den aktuellen Seiten; die bisherigen Genehmigungen verfallen	Avec les pages actuelles ; les approbations précédentes deviennent caduques	Con las páginas actuales; las aprobaciones anteriores quedan anuladas
+With the wires and cables nothing is set for	Zu den Leitungen und Kabeln, für die nichts eingestellt ist	Avec les fils et câbles pour lesquels rien n'est défini	Con los hilos y cables para los que no se ha fijado nada
 With values only	Nur mit Werten	Uniquement avec valeurs	Solo con valores
 Withdraw	Zurückziehen	Retirer	Retirar
 Without a reference point the plant is measured from its origin, north towards the rear.	Ohne Bezugspunkt wird die Anlage von ihrem Ursprung aus gemessen, Norden nach hinten.	Sans point de référence, l'installation est mesurée depuis son origine, le nord vers l'arrière.	Sin punto de referencia, la instalación se mide desde su origen, con el norte hacia atrás.
@@ -4832,6 +4841,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is not made for wall mounting: place it on a mounting rail	{} ist nicht für Wandmontage vorgesehen: auf eine Tragschiene setzen	{} n'est pas prévu pour le montage mural : placez-le sur un rail	{} no está previsto para montaje mural: colóquelo sobre un carril
 {} is set off by hand; the next click lets it go	{} ist von Hand ausgeschaltet; der nächste Klick gibt es wieder frei	{} est désactivé à la main ; le prochain clic le libère	{} está desactivado a mano; el siguiente clic lo libera
 {} is set on by hand; the next click lets it go	{} ist von Hand eingeschaltet; der nächste Klick gibt es wieder frei	{} est activé à la main ; le prochain clic le libère	{} está activado a mano; el siguiente clic lo libera
+{} is stacked automatically in the cable ducts	{} liegt in den Kabelkanälen wieder in der automatischen Lage	{} est de nouveau dans la couche automatique des goulottes	{} vuelve a la capa automática de las canaletas
 {} items copied	{} Elemente kopiert	{} éléments copiés	{} elementos copiados
 {} items deleted	{} Elemente gelöscht	{} éléments supprimés	{} elementos eliminados
 {} items selected	{} Elemente ausgewählt	{} éléments sélectionnés	{} elementos seleccionados
@@ -4839,6 +4849,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} library items are the same on both sides.	{} Bibliothekselemente sind auf beiden Seiten gleich.	{} éléments de bibliothèque sont identiques des deux côtés.	{} elementos de biblioteca son iguales en ambos lados.
 {} library items synchronized	{} Bibliothekselemente abgeglichen	{} éléments de bibliothèque synchronisés	{} elementos de biblioteca sincronizados
 {} library items taken from the master library the project follows	{} Bibliothekselemente aus der Stammbibliothek übernommen, der das Projekt folgt	{} éléments de bibliothèque repris de la bibliothèque maître que suit le projet	{} elementos de biblioteca tomados de la biblioteca maestra que sigue el proyecto
+{} lies in layer {} of the cable ducts	{} liegt in Lage {} der Kabelkanäle	{} se trouve dans la couche {} des goulottes	{} está en la capa {} de las canaletas
 {} links created, {} function texts copied	{} Verknüpfungen erstellt, {} Funktionstexte übernommen	{} liens créés, {} textes de fonction copiés	{} vínculos creados, {} textos de función copiados
 {} lm	{} lm	{} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, eine Notleuchte: dunkel, solange das Netz da ist	{} lm, un bloc de secours : éteint tant que le secteur est présent	{} lm, una luminaria de emergencia: apagada mientras hay red

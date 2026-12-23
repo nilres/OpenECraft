@@ -1718,6 +1718,16 @@ obtenue : longueur et chemin, `missed_points`, `automatic_stretches` et `problem
 `list_routing` avec `by_hand` ne liste que les parcours posés à la main et ceux qui en
 suivent un autre.
 
+**Couches dans les goulottes.** Le routage remplit une goulotte à partir de son fond,
+rangée sur rangée ; là où un parcours traverse une paroi de la goulotte, il monte au-dessus du bord
+fermé. *Couche dans la goulotte* dans le menu contextuel d'un fil, câble ou tube le met
+*Tout en bas*, *Tout en haut* ou, avec *Sous un autre…*, sous celui sur lequel on clique
+ensuite ; *Automatique* l'annule. Chaque couche commence une rangée à elle tant que la
+goulotte est assez profonde pour toutes ; dans une goulotte plus remplie, seul l'ordre reste. La couche
+vaut dans toutes les goulottes que prend le parcours et reste quand il est posé autrement.
+Les parcours avec des points de passage se trouvent là où sont ceux-ci et n'ont pas de couche.
+Commande : `stack_route` avec `place` (`bottom`, `top`, `under` ou `over` avec `other`, `automatic`).
+
 **Encastré dans les salles.** Chaque câble, fil et tube est posé dans les salles *en
 saillie* (comme ci-dessus), *encastré dans le mur* ou *encastré dans le sol* : comme
 le disent les règles de routage (*Pose dans les salles*, commande `routing_rules` avec

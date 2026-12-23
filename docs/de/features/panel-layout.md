@@ -1674,6 +1674,16 @@ antwortet mit der `route`, die entstanden ist: Länge und Weg, `missed_points`,
 `automatic_stretches` und `problem`. `list_routing` mit `by_hand` listet nur von Hand
 verlegte Wege und solche, die einem anderen folgen.
 
+**Lagen in den Kabelkanälen.** Die Verlegung füllt einen Kabelkanal von seinem Boden aus,
+Reihe auf Reihe; wo ein Weg durch eine Wand des Kanals geht, steigt er dort über den geschlossenen Rand.
+*Lage im Kabelkanal* im Kontextmenü einer Leitung, eines Kabels oder Schlauchs legt sie
+*Ganz nach unten*, *Ganz nach oben* oder mit *Unter eine andere…* unter die als Nächstes
+angeklickte; *Automatisch* nimmt das zurück. Jede Lage beginnt eine eigene Reihe, solange
+der Kanal für alle tief genug ist; in einem volleren Kanal bleibt nur die Reihenfolge. Die
+Lage gilt in allen Kanälen, durch die der Weg geht, und bleibt, wenn er anders verlegt
+wird. Wege mit Stützpunkten liegen dort, wo diese sind, und haben keine Lage. Befehl:
+`stack_route` mit `place` (`bottom`, `top`, `under` oder `over` mit `other`, `automatic`).
+
 **Unterputz in Räumen.** Jedes Kabel, jeder Draht und jeder Schlauch wird in Räumen
 *Aufputz* (wie oben), *Unterputz in der Wand* oder *Unterputz im Fußboden* verlegt: wie
 es die Verlegeregeln sagen (*Verlegeart in Räumen*, Befehl `routing_rules` mit

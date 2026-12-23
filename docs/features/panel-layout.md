@@ -1482,6 +1482,15 @@ commands answers with the `route` that came out: its length and way, `missed_poi
 `automatic_stretches` and the `problem`. `list_routing` with `by_hand` lists only the
 routes laid by hand and those that follow another one.
 
+**Layers in the cable ducts.** The routing fills a cable duct from its floor up, row on
+row; where a route goes through a wall of the duct, it rises over the closed rim there. *Layer in
+the cable duct* in the context menu of a wire, cable or tube puts it *To the bottom*, *To the top*
+or, *Under another one…*, under the one clicked next; *Automatic* takes that back. Every
+layer begins a row of its own as long as the duct is deep enough for all of them; in a fuller duct
+only the order stays. The layer applies in all ducts the route goes through and stays when it is
+laid another way. Routes with control points lie where those are and have no layer. Command: `stack_route` with
+`place` (`bottom`, `top`, `under` or `over` with `other`, `automatic`).
+
 **Flush-mounted in rooms.** Every cable, wire and tube is laid in rooms *surface-mounted*
 (as above), *flush-mounted in the wall* or *flush-mounted in the floor*: as the routing
 rules say (*Laying in rooms*, command `routing_rules` with `laying`) or as set for it

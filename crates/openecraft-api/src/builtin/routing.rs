@@ -229,6 +229,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: follow_route,
     },
     CtxSpec {
+        name: "stack_route",
+        help: tr_const!("Puts a wire or cable under or over others in the cable ducts, which are filled from their floor up. Answers with its layer: lower ones lie under higher ones, 0 is that of all routes nothing is set for"),
+        params: &[
+            param("key", Kind::Str, ROUTE_KEY),
+            param("place", Kind::Str, tr_const!("bottom, top, under, over (with other) or automatic")),
+            optional("other", Kind::Str, tr_const!("Key of the route it is to lie under or over")),
+        ],
+        run: stack_route,
+    },
+    CtxSpec {
         name: "remove_control_point",
         help: tr_const!("Removes a control point of the route of a wire, cable or tube, or all of them: the automatic routing lays it again and it follows no other route"),
         params: &[
@@ -525,7 +535,7 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
         .iter()
         .enumerate()
         .filter(|(_, i)| kind.as_deref().is_none_or(|k| i.kind.key() == k))
-        .filter(|(_, i)| !a.flag("by_hand") || prj.layout.controls.iter().any(|c| c.key == i.key))
+        .filter(|(_, i)| !a.flag("by_hand") || prj.layout.controls.iter().any(|c| c.key == i.key && (!c.points.is_empty() || c.follow.is_some())))
         .map(|(idx, i)| {
             json!({
                 "key": i.key,
@@ -546,6 +556,7 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
                 "control_points": control_list(prj, &i.key),
                 "through_control_points": !i.controls.is_empty(),
                 "follows": prj.layout.controls.iter().find(|c| c.key == i.key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string()),
+                "layer": routing3d::manual::layer(&prj.layout, &i.key),
                 "automatic_stretches": i.automatic.iter().map(|n| n + 1).collect::<Vec<_>>(),
                 "missed_points": i.missed.iter().map(|n| n + 1).collect::<Vec<_>>(),
                 "problem": i.control_error,
@@ -630,6 +641,7 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "bend_radius_mm": rounded(it.bend_radius),
         "control_points": control_list(prj, key),
         "follows": it.follows,
+        "layer": routing3d::manual::layer(&prj.layout, key),
         "followers": an.routing.items.iter().filter(|i| i.follows.as_deref() == Some(key)).map(|i| i.key.clone()).collect::<Vec<_>>(),
         "missed_points": numbers(&it.missed),
         "automatic_stretches": numbers(&it.automatic),
@@ -842,6 +854,20 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         Ok(json!({ "follows": a.str("leader") }))
     })
+}
+
+fn stack_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use routing3d::manual::Place;
+    let other = || a.str("other").map(str::to_string).ok_or_else(|| tr("Name the other route it is to lie under or over").to_string());
+    let place = match a.req("place") {
+        "bottom" => Place::Bottom,
+        "top" => Place::Top,
+        "under" => Place::Under(other()?),
+        "over" => Place::Over(other()?),
+        "automatic" => Place::Automatic,
+        p => return Err(tr_fmt!("Unknown place in the cable duct: {}", p)),
+    };
+    relay(ctx, a, |prj, an, key| Ok(json!({ "layer": routing3d::manual::stack(prj, &an.routing, key, &place)? })))
 }
 
 fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

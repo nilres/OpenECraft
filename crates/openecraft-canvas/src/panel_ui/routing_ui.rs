@@ -60,6 +60,8 @@ pub(super) struct RouteLine {
     /// Tied into bundles with the lines it runs together with: a wire or cable where
     /// there is no cable duct to lay it in ([`routing3d::ties_in`]).
     pub tied: bool,
+    /// Its layer in the cable ducts ([`routing3d::manual::layer`]).
+    pub layer: i32,
     /// The direction the route leaves the first and the last point in, where they are
     /// its ends and it is known (view coordinates, as long as the cells of the routing
     /// there are wide; none: zero).
@@ -908,7 +910,7 @@ impl PanelUi {
             for path in &e.paths {
                 let selected = self.selected_object == Some(path.id);
                 let color = if path.face.is_some() { PIPE_COLOR } else { PATH_COLOR };
-                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
+                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
             }
             for r in &e.reservations {
                 let color = match r.mode {
@@ -932,7 +934,7 @@ impl PanelUi {
                     ((0, 1, 0), (0, 1, 1)),
                     ((1, 1, 0), (1, 1, 1)),
                 ] {
-                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
+                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
                 }
             }
         }
@@ -1027,7 +1029,7 @@ impl PanelUi {
                 }
                 for (c, pin) in cores.into_iter().zip(core_pins) {
                     let looks = super::scene3d::Looks { least: looks.least.map(|w| w * 0.5), ..looks };
-                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe: None, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
+                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe: None, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
                 }
                 let index = match joined {
                     Some((prev, index)) if prev + 1 == s => {
@@ -1059,7 +1061,7 @@ impl PanelUi {
                         index
                     }
                     _ => {
-                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand.contains(&it.key), tied, leave, into, ends: ends.clone() });
+                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand.contains(&it.key), tied, layer: routing3d::manual::layer(&prj.layout, &it.key), leave, into, ends: ends.clone() });
                         out.len() - 1
                     }
                 };

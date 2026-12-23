@@ -174,7 +174,7 @@ pub(super) struct Front<'a> {
 impl PanelUi {
     /// One of the tools that lay routes by hand is chosen.
     pub(super) fn hand_tool(&self) -> bool {
-        matches!(self.tool, Tool::RouteByHand | Tool::FollowRoute)
+        matches!(self.tool, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder)
     }
 
     /// The 3D view needs what is under the pointer for a control point.
@@ -227,6 +227,7 @@ impl PanelUi {
     /// What the tool chosen waits for.
     pub(super) fn hand_help(&self, an: &Analysis) -> &'static str {
         match (&self.tool, self.control_key(an).is_some()) {
+            (Tool::LayUnder, _) => tr("Click the wire, cable or tube it is to lie under in the cable duct · Esc: stop"),
             (Tool::FollowRoute, _) if self.hand.follower.is_none() => tr("Click the wire, cable or tube that is to follow another one · Esc: stop"),
             (Tool::FollowRoute, _) => tr("Click the wire, cable or tube it runs beside · Esc: stop"),
             (_, false) => tr("Click the wire, cable or tube to lay by hand · Esc: stop"),
@@ -299,6 +300,10 @@ impl PanelUi {
 
     /// The route `key` runs beside `leader` from now on.
     pub(super) fn follow(&mut self, prj: &mut Project, an: &Analysis, key: &str, leader: &str) {
+        if self.tool == Tool::LayUnder {
+            self.stack(prj, an, key, &manual::Place::Under(leader.to_string()));
+            return;
+        }
         self.status = match manual::follow(prj, &an.routing, &an.wiring, key, leader) {
             Ok(()) => {
                 self.control_watch = Some((key.to_string(), an.id));
@@ -308,6 +313,46 @@ impl PanelUi {
             }
             Err(e) => e,
         };
+    }
+
+    /// Puts the route `key` under or over others in the cable ducts.
+    fn stack(&mut self, prj: &mut Project, an: &Analysis, key: &str, place: &manual::Place) {
+        self.status = match manual::stack(prj, &an.routing, key, place) {
+            Ok(0) => tr_fmt!("{} is stacked automatically in the cable ducts", key),
+            Ok(n) => tr_fmt!("{} lies in layer {} of the cable ducts", key, n),
+            Err(e) => e,
+        };
+    }
+
+    /// The menu entries that put the route right-clicked under or over the others in the
+    /// cable ducts; one led through control points lies where those are.
+    fn stack_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis, key: &str) {
+        use manual::Place;
+        let layer = manual::layer(&prj.layout, key);
+        if manual::in_space(&prj.layout, key) {
+            return;
+        }
+        ui.menu_button(tr("Layer in the cable duct"), |ui| {
+            let entry = |ui: &mut egui::Ui, on: bool, text: &str, hint: &str| ui.add_enabled(on, egui::Button::new(text)).on_hover_text(hint).clicked();
+            let place = if entry(ui, true, tr("To the bottom"), tr("Under all other wires and cables, on the floor of the duct")) {
+                Some(Place::Bottom)
+            } else if entry(ui, true, tr("To the top"), tr("Over all other wires and cables")) {
+                Some(Place::Top)
+            } else if entry(ui, layer != 0, tr("Automatic"), tr("With the wires and cables nothing is set for")) {
+                Some(Place::Automatic)
+            } else {
+                None
+            };
+            if let Some(place) = place {
+                self.stack(prj.write(), an, key, &place);
+                ui.close();
+            }
+            if entry(ui, true, tr("Under another one…"), tr("Click the wire, cable or tube it is to lie under")) {
+                self.set_tool(Tool::LayUnder);
+                self.hand.follower = Some(key.to_string());
+                ui.close();
+            }
+        });
     }
 
     /// Sets the next control point of the route `key`: beside the one selected.
@@ -455,7 +500,7 @@ impl PanelUi {
     pub(super) fn hand_2d(&mut self, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, an: &Analysis, f: &Front) {
         let Some(ptr) = resp.interact_pointer_pos().filter(|_| resp.clicked_by(egui::PointerButton::Primary)) else { return };
         let (q, tol) = ((f.to_plate)(ptr), 6.0 / self.zoom);
-        if self.tool == Tool::FollowRoute {
+        if matches!(self.tool, Tool::FollowRoute | Tool::LayUnder) {
             if self.hand.follower.is_none() {
                 self.hand.follower = self.control_key(an);
             }
@@ -678,6 +723,7 @@ impl PanelUi {
             }
             ui.close();
         }
+        self.stack_menu(ui, prj, an, &menu.key);
         let any = !points.is_empty() || follows.is_some();
         if ui.add_enabled(any, egui::Button::new(tr("Route automatically"))).on_hover_text(tr("Remove its control points and what it follows: the automatic routing lays it again")).clicked() {
             self.lay_automatically(prj.write(), an, &menu.key);
