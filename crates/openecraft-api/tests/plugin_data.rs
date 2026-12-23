@@ -54,8 +54,9 @@ fn whole_life(plugin: &dyn Plugin) {
     assert_eq!(a.points(), [("MP1".to_string(), Some(5.0))]);
     let none = Plugins::new([] as [&str; 0]);
     assert!(none.command("add_measuring_point").is_none());
-    assert!(a.history.undo(&mut a.prj).is_some() && a.prj.records.is_empty());
-    assert!(a.history.redo(&mut a.prj).is_some());
+    assert_eq!(a.history.undo(&mut a.prj), None);
+    assert!(a.prj.records.is_empty());
+    assert_eq!(a.history.redo(&mut a.prj), None);
     assert_eq!(a.points().len(), 1);
 
     // Journalled with its kind, and replayed over the project as it was.
