@@ -17,6 +17,7 @@
 
 use super::grid::{self, Request, Space, Way, PASSED};
 use super::{RoutedItem, RouteKind, Routing, RoutingRules};
+use crate::issue::Issue;
 use crate::model::routing3d::{ControlPoint, Joint, RouteControl, Surface};
 use crate::model::{Layout, Project};
 use crate::netlist::Connection;
@@ -111,9 +112,14 @@ pub(super) fn in_cabinet(layout: &Layout, key: &str, door: [bool; 2]) -> bool {
 
 /// What is set by hand for the wire leads it in the cabinet or along its cable ducts, not on the
 /// door only: routing rules that lead it take the place of that.
-pub(crate) fn leads_inside(layout: &Layout, w: &RoutedWire) -> bool {
+fn leads_inside(layout: &Layout, w: &RoutedWire) -> bool {
     let (key, door) = (super::wire_key(w), [w.door.0.is_some(), w.door.1.is_some()]);
     in_cabinet(layout, &key, door) || control(layout, &key).is_some_and(|c| c.follow.is_some() && follows_inside(&c.points, door))
+}
+
+/// The problems of the routing rules ([`panel::route_rules::problems`]).
+pub fn rule_problems(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
+    panel::route_rules::problems(prj, wiring, &|w| leads_inside(&prj.layout, w))
 }
 
 /// A wire that starts or ends (`door`) at a device on the door and follows another route
