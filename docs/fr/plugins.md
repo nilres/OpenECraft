@@ -1378,6 +1378,8 @@ Les symboles et définitions de fonction du projet gardent un numéro d'élémen
 
 La commande `edit_routing_path` (plugin `routing` ; `enclosure`, `id` et, en option, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) modifie un chemin de routage en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, des `classes` vides les autorisent toutes. `closed` et `length` sont de nouveaux champs d'un chemin dans le fichier de projet, omis quand ils ne disent rien (ils demandent le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
+Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+
 ### Empreintes des éléments de bibliothèque
 
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque

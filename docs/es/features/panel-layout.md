@@ -1434,6 +1434,28 @@ Siguen saliendo de sus dispositivos hacia una canaleta, no hacia una ruta. Una r
 cuenta para los hilos y las mangueras en lugar de la dibujada; los cables tendidos en 3D
 conservan la longitud dibujada. El comando `edit_routing_path` cambia una ruta.
 
+**Reglas de tendido para un hilo.** Una regla guía un hilo por canaletas y rutas de tendido
+elegidas de la placa de montaje, o hace que las evite. Las reglas son una lista ordenada en
+el proyecto (hoja de ruta 2.27):
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  wire -K1:4 -> -X1:2    avoid duct A, through path "P1"
+```
+
+El hilo pasa por las canaletas y rutas de su regla en su orden, y el tendido pone lo que hay
+entre ellas; allí cuenta en el llenado de las canaletas. El orden de la lista es la
+prioridad: las reglas que no se contradicen se aplican todas, y donde dos se contradicen gana
+la más alta. Las rutas bloqueadas y las clases que una ruta rechaza valen para todo hilo, diga
+lo que diga una regla. Una regla nombra canaletas y rutas por su ID y sigue a un dispositivo
+renombrado. Un paso cuya canaleta se ha eliminado, o por el que no pasa ningún camino del
+hilo, se omite: los demás pasos siguen valiendo y la comprobación *Reglas de tendido* nombra
+el paso y el motivo. Un hilo guiado por una regla se queda en las canaletas cuando los hilos
+se tienden en 3D, y sus puntos de paso no se usan. Los conductores de un cable, los hilos
+solo en la puerta y los hilos de un armario sin canaletas no se guían. Los comandos
+`add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` y
+`list_route_rules` escriben y listan las reglas.
+
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un
 armario sin canaletas, y en una sala, no hay nada donde alojarlos: cada hilo se tiende en

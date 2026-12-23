@@ -1382,6 +1382,8 @@ Los símbolos y definiciones de función del proyecto guardan un número de elem
 
 El comando `edit_routing_path` (plugin `routing`; `enclosure`, `id` y, opcionalmente, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) cambia una ruta de tendido en un solo paso de deshacer (hoja de ruta 2.27); lo que no se indica se queda, unas `classes` vacías las permiten todas. `closed` y `length` son campos nuevos de una ruta en el archivo del proyecto, omitidos cuando no dicen nada (necesitan el formato 2026.12.22, en el que se escribe todo proyecto). Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
+Los comandos `add_route_rule` (plugin `routing`; `wire` como `from|to`, `through` y `avoid` con ID de canaletas y rutas de tendido, opcionalmente `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) y `remove_route_rule` (`id`) cambian la lista ordenada de reglas de tendido, un paso de deshacer cada uno; `list_route_rules` da las reglas con sus pasos y problemas (hoja de ruta 2.27). La primera regla tiene la prioridad más alta. La comprobación `route_rules` notifica cada paso omitido. `route_rules` es un campo nuevo de la disposición en el archivo del proyecto, omitido cuando está vacío (necesita el formato 2026.12.22, en el que se escribe todo proyecto): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
 ### Hashes de los elementos de biblioteca
 
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del

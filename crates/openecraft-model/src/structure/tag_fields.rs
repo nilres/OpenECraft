@@ -138,6 +138,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     for r in &mut prj.layout.controls {
         f(Kind::Route, r.key.parts_mut().0);
     }
+    for r in &mut prj.layout.route_rules {
+        f(Kind::Route, r.wire_mut().parts_mut().0);
+    }
     rekey(&mut prj.layout.laying, Kind::Route, f, |_, _| {});
     prj.layout.plot.solar.iter_mut().for_each(|a| solar(a, f));
     for b in &mut prj.layout.buildings {

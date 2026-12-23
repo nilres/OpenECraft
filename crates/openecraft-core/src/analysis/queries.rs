@@ -15,6 +15,8 @@
 //!   cross enclosures through the passages of a line-up only. It reads the enclosures of
 //!   the line-up and those the wires reach, so a move in another line-up does not run it.
 //!   `rerouted(k)` is its second pass, only run while a duct is overfull anywhere.
+//! - `rules_of(k)`: the routing rules for the wires of line-up `k`, so that a rule wires its
+//!   line-up only.
 //! - `wiring`: the line-ups joined in the order of the connections ([`virtual_wiring`]).
 //! - `ends`, `field_plan`, `pending(revision)`: [`Ends::new`], [`field::plan`] and
 //!   [`revision::pending_since`]; the last two read nothing else without a field network or
@@ -32,9 +34,10 @@ use crate::field::{self, Field, Plan};
 use crate::model::panel::{Enclosure, ItemKind, PanelItem};
 use crate::model::{Page, Project, SymbolInst};
 use crate::netlist::Connection;
-use crate::panel::{self, DuctContent, DuctFill, DuctRuns, OpenWire, RoutedWire, Weight, Wired};
+use crate::panel::{self, DuctContent, DuctFill, DuctRuns, OpenWire, RoutedWire, Weight, WireRules, Wired};
 use crate::production::Ends;
 use crate::revision::{PageChanges, Revision};
+use crate::routing3d::RouteRule;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -47,6 +50,7 @@ type Host = Option<(Project, Vec<usize>, Vec<Connection>)>;
 const STUB: Query<u64, Enclosure> = Query { name: "enclosure_stub", run: stub };
 const PLACED: Query<(), Placed> = Query { name: "placed", run: placed };
 const LINEUPS: Query<(), Vec<Vec<usize>>> = Query { name: "lineups", run: lineups };
+const RULES_OF: Query<u64, Vec<RouteRule>> = Query { name: "rules_of", run: rules_of };
 const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), (Vec<RoutedWire>, Vec<OpenWire>)> = Query { name: "wiring", run: wiring };
@@ -71,6 +75,7 @@ type Held = Arc<Enclosure>;
 fn bare(prj: &Project) -> Project {
     let mut rest = prj.without_pages();
     rest.layout.enclosures.clear();
+    rest.layout.route_rules.clear();
     rest.revisions.clear();
     rest.field = Default::default();
     rest.next_id = 0; // no query reads it, and every new object bumps it
@@ -132,13 +137,36 @@ fn group(lineups: &[Vec<usize>], first: Option<usize>) -> usize {
     first.and_then(|e| lineups.iter().position(|l| l.contains(&e))).unwrap_or(lineups.len())
 }
 
+/// The connections of line-up `k`, by their indices.
+fn conns_of(db: &Db, k: usize) -> Result<Vec<usize>, Error> {
+    let (lineups, placed) = (db.get(&LINEUPS, ())?, db.get(&PLACED, ())?);
+    Ok((0..placed.len()).filter(|&n| group(&lineups, placed[n].0) == k).collect())
+}
+
+fn rules_of(db: &Db, k: u64) -> Result<Vec<RouteRule>, Error> {
+    let rules = db.input::<(), Vec<RouteRule>>("route_rules", &())?;
+    if rules.is_empty() {
+        return Ok(Vec::new());
+    }
+    let conns = db.input::<(), Vec<Connection>>("conns", &())?;
+    let sub: Vec<Connection> = conns_of(db, k as usize)?.into_iter().map(|n| conns[n].clone()).collect();
+    let prj = project(db, &pages_of(&sub), None)?;
+    let end = |p| crate::netlist::pin_designation(&prj, p);
+    let wires: Vec<(String, String)> = sub.iter().map(|c| (end(c.a), end(c.b))).collect();
+    Ok(rules.iter().filter(|r| {
+        let one = WireRules::new(std::slice::from_ref(r));
+        wires.iter().any(|(a, b)| one.applies(a, b))
+    }).cloned().collect())
+}
+
 /// The project as the wiring of line-up `k` reads it and the connections of the line-up
 /// (their indices); none without connections.
 fn lineup_host(db: &Db, k: u64) -> Result<Host, Error> {
     let (lineups, placed) = (db.get(&LINEUPS, ())?, db.get(&PLACED, ())?);
     let conns = db.input::<(), Vec<Connection>>("conns", &())?;
+    let rules = db.get(&RULES_OF, k)?;
     let k = k as usize;
-    let at: Vec<usize> = (0..conns.len()).filter(|&n| group(&lineups, placed[n].0) == k).collect();
+    let at = conns_of(db, k)?;
     if at.is_empty() {
         return Ok(None);
     }
@@ -148,7 +176,8 @@ fn lineup_host(db: &Db, k: u64) -> Result<Host, Error> {
     if k < lineups.len() {
         real.extend(at.iter().flat_map(|&n| [placed[n].0, placed[n].1]).flatten());
     }
-    let prj = project(db, &pages_of(&sub), Some(&|ei| real.contains(&ei)))?;
+    let mut prj = project(db, &pages_of(&sub), Some(&|ei| real.contains(&ei)))?;
+    prj.layout.route_rules = (*rules).clone();
     Ok(Some((prj, at, sub)))
 }
 
@@ -264,6 +293,7 @@ impl PanelQueries {
         self.db.set_input("conns", &(), conns.to_vec(), low);
         if beyond {
             self.db.set_input("rest", &(), bare(prj), low);
+            self.db.set_input("route_rules", &(), prj.layout.route_rules.clone(), low);
             self.db.set_input("field", &(), prj.field.clone(), low);
             self.db.set_input("revisions", &(), prj.revisions.clone(), low);
         }

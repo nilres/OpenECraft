@@ -1426,6 +1426,29 @@ keine Kabel in 3D. Eine *vorgegebene Länge* zählt für die Drähte und Schläu
 gezeichneten; in 3D verlegte Kabel behalten die gezeichnete Länge. Der Befehl
 `edit_routing_path` ändert einen Weg.
 
+**Verlegeregeln für einen Draht.** Eine Regel führt einen Draht durch gewählte Kabelkanäle
+und Verlegewege der Montageplatte oder um sie herum. Die Regeln sind eine geordnete Liste im
+Projekt (Roadmap 2.27):
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  wire -K1:4 -> -X1:2    avoid duct A, through path "P1"
+```
+
+Der Draht läuft durch die Kanäle und Wege seiner Regel in deren Reihenfolge, und die
+Verlegung ergänzt, was dazwischen liegt; er zählt dort in der Kanalfüllung. Die Reihenfolge
+der Liste ist der Vorrang: Regeln, die sich nicht widersprechen, gelten alle, und wo zwei
+sich widersprechen, gilt die obere. Gesperrte Wege und die Klassen, die ein Weg nicht
+zulässt, gelten für jeden Draht, was eine Regel auch sagt. Eine Regel nennt Kanäle und Wege
+mit ihrer ID und folgt einem umbenannten Betriebsmittel. Ein Schritt, dessen Kanal gelöscht
+ist oder an dem kein Weg des Drahts vorbeiführt, wird übersprungen: Die anderen Schritte
+gelten weiter, und die Prüfung *Verlegeregeln* nennt den Schritt und den Grund. Ein von einer
+Regel geführter Draht bleibt in den Kanälen, wenn Drähte in 3D verlegt werden, und seine
+Stützpunkte werden nicht verwendet. Adern eines Kabels, Drähte nur auf der Tür und Drähte
+eines Schranks ohne Kabelkanäle werden nicht geführt. Die Befehle `add_route_rule`,
+`edit_route_rule`, `move_route_rule`, `remove_route_rule` und `list_route_rules` schreiben
+und listen die Regeln.
+
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie
 Kabel). In einem Schrank ohne Kabelkanäle und in einem Raum gibt es nichts, worin sie

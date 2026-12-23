@@ -38,7 +38,7 @@ impl Project {
             ids.extend(b.levels.iter().map(|l| l.id).chain(b.shafts.iter().map(|s| s.id)));
             ids.extend(b.levels.iter().flat_map(|l| l.escape_routes.iter().map(|r| r.id)));
         }
-        ids.extend(self.layout.site_links.iter().map(|l| l.id));
+        ids.extend(self.layout.site_links.iter().map(|l| l.id).chain(self.layout.route_rules.iter().map(|r| r.id)));
         ids.extend(self.cables.iter().map(|c| c.id));
         ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
@@ -361,6 +361,7 @@ impl Project {
             let mut route = |t: &mut crate::model::device_ref::RouteText| route_ref(t, &mut held, &mut |text, r| cable(&cables, text, r));
             l.frozen.iter_mut().for_each(|f| route(&mut f.key));
             l.controls.iter_mut().for_each(|c| route(&mut c.key));
+            l.route_rules.iter_mut().for_each(|r| route(r.wire_mut()));
             rebuild(&mut l.laying, |k| route(k), |_, _| {});
         }
         if walks("fluid") {
@@ -791,10 +792,10 @@ impl Project {
             && self.simulation.scenarios.iter().flat_map(|s| &s.steps).filter_map(crate::model::simulation::Step::device).all(held)
     }
 
-    /// The keys of the frozen routes, the control points and the layings with their references.
+    /// The keys of the frozen routes, the control points, the routing rules and the layings with their references.
     fn route_keys(&self) -> impl Iterator<Item = (&str, crate::model::device_ref::RouteRef)> {
         let l = &self.layout;
-        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().map(|c| &c.key)).chain(l.laying.keys());
+        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().map(|c| &c.key)).chain(l.route_rules.iter().map(|r| r.wire())).chain(l.laying.keys());
         keys.map(|k| (k.as_str(), k.reference()))
     }
 

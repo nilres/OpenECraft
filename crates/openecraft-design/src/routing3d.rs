@@ -37,7 +37,7 @@ pub use controls::{add_control, control_points, move_control, remove_control};
 pub use shield::{is_shielded, ShieldEnd, ShieldInfo, Termination};
 pub use crate::model::routing3d::ShieldEnds;
 pub use crate::panel::network::class_of_net;
-pub use crate::model::routing3d::{Class, ControlPoint, FrozenLeg, FrozenRoute, InstallationZone, Laying, PathKind, Reservation, ReserveMode, RouteControl, RouteKind, RoutingPath, RoutingRules, ZoneKind};
+pub use crate::model::routing3d::{Class, ControlPoint, FrozenLeg, FrozenRoute, InstallationZone, Laying, PathKind, Reservation, ReserveMode, RouteControl, RouteKind, RouteRule, RouteStep, RuleTarget, Take, RoutingPath, RoutingRules, ZoneKind};
 pub use crate::model::routing3d::german_zones;
 
 // ---------------------------------------------------------------------- rules
@@ -284,9 +284,10 @@ pub fn wire_key(w: &RoutedWire) -> String {
 /// The wire is routed in 3D (instead of along the cable ducts of the mounting plate):
 /// every wire with [`RoutingRules::wires_3d`], the wires of a room and of a cabinet
 /// without cable ducts always ([`between_points`]) and a wire with control points
-/// (it is led through them), never a wire to the door.
+/// (it is led through them), never a wire to the door. A wire led by routing rules keeps to
+/// the ducts and paths they name.
 pub fn wire_in_3d(layout: &Layout, w: &RoutedWire) -> bool {
-    (layout.routing.wires_3d || between_points(layout, w) || has_controls(layout, w)) && w.door == (None, None) && !w.links_one_device()
+    (between_points(layout, w) || !w.ruled.led && (layout.routing.wires_3d || has_controls(layout, w))) && w.door == (None, None) && !w.links_one_device()
 }
 
 /// Where a route with these ends crosses the hinge of a swing frame: one of its ends
@@ -328,8 +329,13 @@ pub fn has_controls(layout: &Layout, w: &RoutedWire) -> bool {
 /// cable ducts on its mounting plate (at either end of the wire): without ducts to lay
 /// them in, wires laid along the plate would run through the devices and each other.
 pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
+    runs_between_points(layout, (w.enclosure, w.last_enclosure()), w.items)
+}
+
+/// [`between_points`] for a wire between these enclosures and items.
+pub fn runs_between_points(layout: &Layout, enclosures: (usize, usize), items: (u64, u64)) -> bool {
     let open = |k: usize| layout.enclosures.get(k).is_some_and(|e| e.is_room() || !e.items.iter().any(|i| i.kind == ItemKind::Duct && i.face == Face::Plate));
-    open(w.enclosure) || open(w.last_enclosure()) || on_plane(layout, w)
+    open(enclosures.0) || open(enclosures.1) || any_on_plane(layout, items)
 }
 
 /// A wire from a device on the door to one on a mounting plane of the same cabinet: it
@@ -354,8 +360,12 @@ fn door_side(prj: &Project, w: &RoutedWire) -> f32 {
 /// cable ducts of the plane and of the mounting plate), not along the mounting plate
 /// only.
 pub fn on_plane(layout: &Layout, w: &RoutedWire) -> bool {
+    any_on_plane(layout, w.items)
+}
+
+fn any_on_plane(layout: &Layout, items: (u64, u64)) -> bool {
     let plane = |id: u64| layout.enclosures.iter().filter(|e| !e.planes.is_empty()).any(|e| e.item(id).is_some_and(|i| matches!(i.face, Face::Plane(..))));
-    layout.enclosures.iter().any(|e| !e.planes.is_empty()) && (plane(w.items.0) || plane(w.items.1))
+    layout.enclosures.iter().any(|e| !e.planes.is_empty()) && (plane(items.0) || plane(items.1))
 }
 
 /// Wires and cables run freely through the enclosure: it has no cable duct to lay
@@ -1298,9 +1308,12 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, mut 
     // The class each space's segregation zones were last computed for.
     let mut zoned: HashMap<usize, Class> = HashMap::new();
     let frozen: HashMap<&str, &FrozenRoute> = prj.layout.frozen.iter().map(|f| (f.key.as_str(), f)).collect();
-    // The control points of the cables and tubes, numbered in the order of each route.
+    // The control points of the cables and tubes, numbered in the order of each route; those of a
+    // wire led by routing rules are not used.
+    let led: std::collections::HashSet<String> = wiring.iter().filter(|w| w.ruled.led).map(wire_key).collect();
     let controls: HashMap<String, Vec<(usize, usize, V3)>> = controls::of_routes(prj, &pos, &lineup_of)
         .into_iter()
+        .filter(|(key, _)| !led.contains(key))
         .map(|(key, points)| (key, points.into_iter().enumerate().map(|(n, (lu, q))| (n, lu, q)).collect()))
         .collect();
     let controlled = |job: &Job| job.fixed.is_none() && controls.contains_key(job.key.as_str());

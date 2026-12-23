@@ -1266,6 +1266,27 @@ it, cables in 3D included. A *set length* counts for the wires and hoses instead
 length drawn; cables routed in 3D keep the length drawn. The command `edit_routing_path`
 changes a path.
 
+**Routing rules for a wire.** A rule leads a wire through chosen cable ducts and routing
+paths of the mounting plate, or round them. The rules are one ordered list in the project
+(roadmap 2.27):
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  wire -K1:4 -> -X1:2    avoid duct A, through path "P1"
+```
+
+The wire runs through the ducts and paths of its rule in their order, and the routing lays
+what is between them; it counts in the duct fill there. The order of the list is the
+priority: rules that do not disagree all apply, and where two disagree the higher one wins.
+Closed paths and the classes a path refuses hold for every wire, whatever a rule says. A
+rule names ducts and paths by their ID and follows a renamed device. A step whose duct is
+deleted, or that no way of the wire passes, is skipped: the other steps still hold and the
+check *Routing rules* names the step and the reason. A wire led by a rule keeps to the ducts
+when wires are routed in 3D, and its control points are not used. Cores of a cable, wires
+on the door alone and wires of a cabinet without cable ducts are not led. The commands
+`add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` and
+`list_route_rules` write and list the rules.
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is

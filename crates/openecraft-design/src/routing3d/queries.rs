@@ -159,6 +159,7 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
             e.reservations.clear();
         }
     }
+    v.layout.route_rules.clear(); // followed by the wiring already
     v.layout.controls.retain(|c| keys.contains(c.key.as_str()));
     v.layout.frozen.retain(|f| keys.contains(f.key.as_str()));
     v

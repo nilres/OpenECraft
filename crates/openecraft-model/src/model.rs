@@ -162,7 +162,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The newest file format this version reads and writes: 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
-/// as no tag, so they refuse the file; every project is written in it.
+/// as no tag, so they refuse the file; every project is written in it. They would also drop the
+/// routing rules ([`panel::Layout::route_rules`]) on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own

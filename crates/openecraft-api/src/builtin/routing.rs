@@ -14,7 +14,7 @@ use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
-use openecraft_core::routing3d::{self, Class, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RoutingPath, ShieldEnds, ZoneKind};
+use openecraft_core::routing3d::{self, Class, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -162,6 +162,36 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: remove_routing_object,
     },
     CtxSpec {
+        name: "list_route_rules",
+        help: tr_const!("Lists the routing rules in the order of their priority: the wire each applies to, its steps through and round cable ducts and routing paths, and the problems of the rules"),
+        params: &[],
+        run: |c, a| list_route_rules(c.project(), a),
+    },
+    CtxSpec {
+        name: "add_route_rule",
+        help: tr_const!("Adds a routing rule for a wire: the cable ducts and routing paths it runs through, in this order, and those it avoids. The first rule has the highest priority; a step that cannot be followed is skipped and reported by the check route_rules"),
+        params: &[param("wire", Kind::Str, RULE_WIRE), RULE_THROUGH, RULE_AVOID, optional("position", Kind::Int, tr_const!("Place in the list, from 1 (default: at the end)"))],
+        run: add_route_rule,
+    },
+    CtxSpec {
+        name: "edit_route_rule",
+        help: tr_const!("Changes a routing rule: its wire, the cable ducts and routing paths to run through and those to avoid; what is not given stays"),
+        params: &[param("id", Kind::Int, RULE_ID), optional("wire", Kind::Str, RULE_WIRE), RULE_THROUGH, RULE_AVOID],
+        run: edit_route_rule,
+    },
+    CtxSpec {
+        name: "move_route_rule",
+        help: tr_const!("Moves a routing rule in the list: where two rules disagree, the higher one wins"),
+        params: &[param("id", Kind::Int, RULE_ID), param("position", Kind::Int, tr_const!("New place in the list, from 1"))],
+        run: move_route_rule,
+    },
+    CtxSpec {
+        name: "remove_route_rule",
+        help: tr_const!("Removes a routing rule"),
+        params: &[param("id", Kind::Int, RULE_ID)],
+        run: remove_route_rule,
+    },
+    CtxSpec {
         name: "freeze_routes",
         help: tr_const!("Freezes routes for production (kept by the recalculation while possible) or releases them"),
         params: &[
@@ -305,6 +335,10 @@ const DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Descrip
 
 const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 const ROUTE_KEY: &str = tr_const!("Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire");
+const RULE_ID: &str = tr_const!("Id of the routing rule");
+const RULE_WIRE: &str = tr_const!("The two ends of the wire, from|to, e.g. -K1:2|-X1:1");
+const RULE_THROUGH: Param = optional("through", Kind::Str, tr_const!("Ids of the cable ducts and routing paths to run through, in order, comma separated"));
+const RULE_AVOID: Param = optional("avoid", Kind::Str, tr_const!("Ids of the cable ducts and routing paths to avoid, comma separated"));
 const CONTROL_X: &str = tr_const!("X of the point in mm from the left of the enclosure");
 const CONTROL_Y: &str = tr_const!("Y of the point in mm from the top of the enclosure");
 const CONTROL_Z: &str = tr_const!("Z of the point in mm from the rear wall of the enclosure");
@@ -566,6 +600,126 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
     let changes: Vec<Value> = r.changes.iter().map(|c| json!({ "key": c.key, "label": c.label, "frozen_mm": c.before.round(), "now_mm": c.after.map(f32::round) })).collect();
     let problems: Vec<&str> = r.problems.iter().map(|p| p.message.as_str()).collect();
     Ok(json!({ "items": items, "bundles": bundles, "branches": branches, "shields": shields, "paths": paths, "frozen": prj.layout.frozen.len(), "changes": changes, "problems": problems }))
+}
+
+fn rule_json(prj: &Project, n: usize, r: &RouteRule) -> Value {
+    let steps: Vec<Value> = r
+        .steps
+        .iter()
+        .map(|s| {
+            let found = openecraft_core::panel::route_rules::object_name(&prj.layout, s.object);
+            json!({
+                "take": if s.take == Take::Through { "through" } else { "avoid" },
+                "object": s.object,
+                "enclosure": found.as_ref().map(|f| prj.layout.enclosures[f.0].name.clone()),
+                "name": found.map(|f| f.1),
+            })
+        })
+        .collect();
+    json!({ "position": n + 1, "id": r.id, "wire": r.wire().as_str(), "steps": steps })
+}
+
+fn list_route_rules(prj: &Project, _a: &Args) -> Result<Value, String> {
+    let rules: Vec<Value> = prj.layout.route_rules.iter().enumerate().map(|(n, r)| rule_json(prj, n, r)).collect();
+    let problems: Vec<String> = if rules.is_empty() { Vec::new() } else { openecraft_core::panel::route_rules::problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect() };
+    Ok(json!({ "rules": rules, "problems": problems }))
+}
+
+/// The key of the wire `text` names (`from|to`, either way round).
+fn rule_wire(prj: &Project, text: &str) -> Result<String, String> {
+    let unknown = || crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire {} in the panel wiring", text));
+    let (a, b) = text.split_once('|').map(|(a, b)| (a.trim(), b.trim())).ok_or_else(unknown)?;
+    let an = Analysis::build(prj);
+    let w = an.wiring.iter().find(|w| (w.from == a && w.to == b) || (w.from == b && w.to == a)).ok_or_else(unknown)?;
+    if !w.cable.is_empty() {
+        return Err(tr_fmt!("The wire {} is a core of the cable {}: a routing rule leads single wires only", text, w.cable));
+    }
+    Ok(format!("{a}|{b}"))
+}
+
+/// The steps of `take` given as `name`; none when it is not given.
+fn rule_steps(prj: &Project, a: &Args, name: &str, take: Take) -> Result<Option<Vec<RouteStep>>, String> {
+    let Some(list) = a.value(name).and_then(Value::as_str) else { return Ok(None) };
+    let step = |w: &str| {
+        let object = w.parse::<u64>().ok().filter(|&id| openecraft_core::panel::route_rules::object_name(&prj.layout, id).is_some());
+        object.map(|object| RouteStep { take, object }).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable duct or routing path {}", w)))
+    };
+    crate::builtin::common::words(list).into_iter().map(step).collect::<Result<_, _>>().map(Some)
+}
+
+fn checked_steps(steps: Vec<RouteStep>) -> Result<Vec<RouteStep>, String> {
+    if steps.is_empty() {
+        return Err(tr("A routing rule needs a cable duct or routing path to run through or to avoid").into());
+    }
+    match steps.iter().enumerate().find(|(n, s)| steps[..*n].iter().any(|x| x.object == s.object)) {
+        Some((_, s)) => Err(tr_fmt!("The routing rule names {} twice", s.object)),
+        None => Ok(steps),
+    }
+}
+
+fn rule_index(prj: &Project, a: &Args) -> Result<usize, String> {
+    let id = a.int("id").unwrap_or(0);
+    prj.layout.route_rules.iter().position(|r| i64::try_from(r.id) == Ok(id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No routing rule {}", id)))
+}
+
+/// The place `position` (from 1) in a list of `len` rules; past its end: the end.
+fn rule_place(a: &Args, len: usize) -> Result<usize, String> {
+    match a.int("position") {
+        None => Ok(len),
+        Some(n) if n >= 1 => Ok((n as usize - 1).min(len)),
+        Some(n) => Err(tr_fmt!("No place {} in the list of routing rules", n)),
+    }
+}
+
+fn add_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let wire = rule_wire(prj, a.req("wire"))?;
+        let mut steps = rule_steps(prj, a, "through", Take::Through)?.unwrap_or_default();
+        steps.extend(rule_steps(prj, a, "avoid", Take::Avoid)?.unwrap_or_default());
+        let steps = checked_steps(steps)?;
+        let at = rule_place(a, prj.layout.route_rules.len())?;
+        let rule = RouteRule { id: prj.new_id(), applies_to: RuleTarget::Wire(wire.into()), steps };
+        prj.layout.route_rules.insert(at, rule);
+        Ok(rule_json(prj, at, &prj.layout.route_rules[at]))
+    })
+}
+
+fn edit_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let at = rule_index(prj, a)?;
+        let mut rule = prj.layout.route_rules[at].clone();
+        if let Some(wire) = a.str("wire") {
+            rule.applies_to = RuleTarget::Wire(rule_wire(prj, wire)?.into());
+        }
+        for (name, take) in [("through", Take::Through), ("avoid", Take::Avoid)] {
+            if let Some(steps) = rule_steps(prj, a, name, take)? {
+                rule.steps.retain(|s| s.take != take);
+                let from = if take == Take::Through { 0 } else { rule.steps.len() };
+                rule.steps.splice(from..from, steps);
+            }
+        }
+        rule.steps = checked_steps(rule.steps)?;
+        prj.layout.route_rules[at] = rule;
+        Ok(rule_json(prj, at, &prj.layout.route_rules[at]))
+    })
+}
+
+fn move_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let at = rule_index(prj, a)?;
+        let to = rule_place(a, prj.layout.route_rules.len() - 1)?;
+        let rule = prj.layout.route_rules.remove(at);
+        prj.layout.route_rules.insert(to, rule);
+        Ok(rule_json(prj, to, &prj.layout.route_rules[to]))
+    })
+}
+
+fn remove_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let at = rule_index(prj, a)?;
+        let rule = prj.layout.route_rules.remove(at);
+        Ok(json!({ "removed": rule.id }))
+    })
 }
 
 fn freeze_routes(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

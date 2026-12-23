@@ -48,6 +48,7 @@ pub mod planes;
 pub mod plot;
 pub mod points;
 pub mod rack;
+pub mod route_rules;
 pub mod separation;
 pub mod roofs;
 pub mod solar;
@@ -67,6 +68,7 @@ pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, line
 pub use macros::{all_macros, builtin_macros, changed_with_placements, group_members, insert_macro, macro_from_items, placements, remove_macro, save_macro, update_placements, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
 pub use network::{Carried, Network, Networks};
+pub use route_rules::{Ruled, WireRules};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
 pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
@@ -1653,6 +1655,9 @@ pub struct RoutedWire {
     /// contacts of a contactor).
     #[serde(default)]
     pub link: bool,
+    /// What the routing rules made of it.
+    #[serde(default, skip_serializing_if = "Ruled::is_empty")]
+    pub ruled: Ruled,
 }
 
 /// Where a routed wire end comes from.
@@ -1820,6 +1825,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
     let mut points: HashMap<u64, Vec<PlacedPoint>> = HashMap::new();
     let pos = positions(&prj.layout);
     let networks = Networks::new(&prj.layout);
+    let rules = WireRules::new(&prj.layout.route_rules);
     // The links of one device made already (a schematic may run through one twice).
     let mut linked: HashSet<(String, String)> = HashSet::new();
     // Terminals joined by a jumper or the mounting rail take no wire.
@@ -1869,21 +1875,34 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin);
         let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin);
         let e = &prj.layout.enclosures[ea];
+        let steps = rules.steps(&from, &to);
+        let usable = !steps.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
+        let carried = Some(Carried::laid(prj, &c.cable, &c.net));
+        let ruled;
         let (r, length, door_routes, legs) = match (da, db) {
             // Both ends on the door: along the door, not into the cabinet.
             (Some(a), Some(b)) if ea == eb => {
                 let on_door = route_door(e, p(a[0], a[1]), p(b[0], b[1]));
                 let bundle = door_bundle(e, on_door.via_ducts);
+                ruled = route_rules::follow(&steps, false, |_| None::<()>).1;
                 let length = (a[2] - bundle).abs() + on_door.plate_length + (b[2] - bundle).abs();
                 (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new() }, length, (Some(on_door), None), Vec::new())
             }
             _ if ea == eb => {
-                let r = networks.of(ea).route(pa, pb, Some(Carried::laid(prj, &c.cable, &c.net)), &|_, _, _| 1.0);
+                let net = networks.of(ea);
+                let (led, by) = route_rules::follow(&steps, usable, |s| net.led(pa, pb, carried, &|_, _, _| 1.0, s));
+                ruled = by;
+                let r = led.unwrap_or_else(|| net.route(pa, pb, carried, &|_, _, _| 1.0));
                 let length = r.plate_length + la + lb;
                 (r, length, (ra, rb), Vec::new())
             }
             // Into another enclosure of the line-up through the cable passages.
-            _ => match lineup::route_through(&networks, &pos, (ea, pa), (eb, pb), Some(Carried::laid(prj, &c.cable, &c.net))) {
+            _ => match {
+                let through = |s: &network::Steps| lineup::route_through(&networks, &pos, (ea, pa), (eb, pb), carried, s);
+                let (led, by) = route_rules::follow(&steps, usable, |s| through(s).ok());
+                ruled = by;
+                led.map_or_else(|| through(&network::Steps::default()), Ok)
+            } {
                 Ok((r, legs)) => {
                     let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
                     (r, plate + la + lb, (ra, rb), legs)
@@ -1918,6 +1937,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             axes: (xa, xb),
             legs,
             link: sa.tag == sb.tag && ia.id == ib.id,
+            ruled,
         });
     }
     Wired { routed, ends, routed_at, open, open_at }
@@ -1946,6 +1966,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
     order.sort_by(|&a, &b| areas[b].total_cmp(&areas[a]));
     let mut loads = DuctLoads::new(prj);
     let networks = Networks::new(&prj.layout);
+    let rules = WireRules::new(&prj.layout.route_rules);
     // Wires into other enclosures keep their routes and load the ducts first.
     for (w, area) in routed.iter().zip(&areas).filter(|(w, _)| !w.legs.is_empty()) {
         for (_, r) in w.stretches() {
@@ -1957,7 +1978,11 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
         let (from, to) = ends[i];
         let area = areas[i];
         let carried = Carried::laid(prj, &routed[i].cable, &routed[i].net);
-        let r = networks.of(routed[i].enclosure).route(from, to, Some(carried), &|duct, s, t| loads.cost(duct, s, t, area));
+        let (net, cost) = (networks.of(routed[i].enclosure), |duct: u64, s: f32, t: f32| loads.cost(duct, s, t, area));
+        // The rules it follows are followed again: they come before the fill.
+        let steps = if routed[i].ruled.led { rules.steps(&routed[i].from, &routed[i].to) } else { Vec::new() };
+        let led = route_rules::follow(&steps, true, |s| net.led(from, to, Some(carried), &cost, s)).0;
+        let r = led.unwrap_or_else(|| net.route(from, to, Some(carried), &cost));
         loads.add(&r, area);
         let w = &mut routed[i];
         w.length += r.plate_length - w.route.plate_length;

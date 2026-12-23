@@ -1375,6 +1375,8 @@ Die Symbole und Funktionsdefinitionen des Projekts haben eine eigene Elementnumm
 
 Der Befehl `edit_routing_path` (Plugin `routing`; `enclosure`, `id` und wahlweise `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) ändert einen Verlegeweg in einem Rückgängig-Schritt (Roadmap 2.27); was nicht angegeben ist, bleibt, leere `classes` erlauben alle. `closed` und `length` sind neue Felder eines Wegs in der Projektdatei, weggelassen, wenn sie nichts sagen (sie brauchen das Format 2026.12.22, in dem jedes Projekt geschrieben wird). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
+Die Befehle `add_route_rule` (Plugin `routing`; `wire` als `from|to`, `through` und `avoid` mit IDs von Kabelkanälen und Verlegewegen, wahlweise `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) und `remove_route_rule` (`id`) ändern die geordnete Liste der Verlegeregeln, je ein Rückgängig-Schritt; `list_route_rules` gibt die Regeln mit ihren Schritten und Problemen (Roadmap 2.27). Die erste Regel hat den höchsten Vorrang. Die Prüfung `route_rules` meldet jeden übersprungenen Schritt. `route_rules` ist ein neues Feld des Layouts in der Projektdatei, weggelassen, wenn es leer ist (es braucht das Format 2026.12.22, in dem jedes Projekt geschrieben wird): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
 ### Hashes der Bibliothekselemente
 
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des

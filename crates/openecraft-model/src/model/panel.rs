@@ -55,6 +55,9 @@ pub struct Layout {
     /// Control points cables and tubes are led through, by the key of their route.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub controls: Vec<super::routing3d::RouteControl>,
+    /// The routing rules, the first with the highest priority.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub route_rules: Vec<super::routing3d::RouteRule>,
     /// How single cables, wires and tubes are laid in rooms (by the key of their route),
     /// where not as the routing rules say ([`super::routing3d::RoutingRules::laying`]).
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty", serialize_with = "super::device_ref::keyed_by_id")]
@@ -1870,6 +1873,7 @@ impl Default for Layout {
             routing: Default::default(),
             frozen: Vec::new(),
             controls: Vec::new(),
+            route_rules: Vec::new(),
             laying: Default::default(),
             pv_design: Default::default(),
             checks: PanelRules::default(),
@@ -2713,7 +2717,7 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
         list(enclosures, &other.enclosures, one)
             && one(wire_reserve, &other.wire_reserve)
             && *ferrules == other.ferrules
@@ -2728,6 +2732,7 @@ impl Layout {
             && one(routing, &other.routing)
             && list(frozen, &other.frozen, one)
             && list(controls, &other.controls, one)
+            && route_rules == &other.route_rules
             && one(laying, &other.laying)
             && one(pv_design, &other.pv_design)
             && one(checks, &other.checks)
