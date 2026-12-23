@@ -360,7 +360,7 @@ fn repair_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 /// The name of every object of the project by its id.
-fn names(prj: &Project) -> HashMap<u64, String> {
+pub(super) fn names(prj: &Project) -> HashMap<u64, String> {
     let mut names = HashMap::new();
     let numbers = openecraft_core::wirenum::wire_numbers(prj, &openecraft_core::netlist::Netlist::build(prj, false), None);
     for pg in &prj.pages {

@@ -2,7 +2,7 @@
 //! with their pictures, and the GitHub workflow `setup_git --workflow` writes, which checks the project and shows them.
 
 use super::files::OnDisk;
-use super::management::{commit, project_at, repository_git, write};
+use super::management::{commit_of, project_at, repository_git, write};
 use super::{optional, param, Args, Kind, Tool};
 use crate::mcp::resolve;
 use crate::session::Session;
@@ -123,7 +123,7 @@ fn changed_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let entry = s.path.clone().filter(|p| layout::is_manifest(p) || is_split_index(p)).ok_or_else(|| tr("The project is not a project folder or split project"))?;
     let dir = entry.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
     let name = entry.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    let since = commit(dir, a.req("since"))?;
+    let since = commit_of(dir, a.req("since"))?;
     // A project damaged there, which this state may repair, or not there yet: every page is listed.
     let (before, problem) = match project_at(dir, &name, &since, true) {
         Ok(before) => (before.unwrap_or_default(), None),
