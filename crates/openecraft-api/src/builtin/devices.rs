@@ -93,6 +93,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("tag", Kind::Str, tr_const!("Current device tag")),
             param("new_tag", Kind::Str, tr_const!("New device tag")),
+            optional("merge", Kind::Bool, tr_const!("Join the device of the new tag when it exists: functions, parts and data go to it (default off)")),
         ],
         run: rename_device,
     },
@@ -429,7 +430,15 @@ fn check_device(prj: &Project, tag: &str) -> Result<(), String> {
 }
 
 fn open_json(open: &[(u32, parts::FunctionTemplate)]) -> Value {
-    Value::Array(open.iter().map(|(n, t)| json!({ "template": n, "kind": t.kind, "pins": t.pins })).collect())
+    let template = |n: &u32, t: &parts::FunctionTemplate| {
+        let mut v = json!({ "template": n, "kind": t.kind, "pins": t.pins });
+        // The channel the template stands for ("Channel A"): the function text of a function placed from it.
+        if !t.description.trim().is_empty() {
+            v["description"] = json!(t.description.trim());
+        }
+        v
+    };
+    Value::Array(open.iter().map(|(n, t)| template(n, t)).collect())
 }
 
 fn open_templates(prj: &Project, a: &Args) -> Result<Value, String> {
@@ -457,14 +466,14 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(n) => open.iter().find(|(i, _)| i64::from(*i) == n).ok_or_else(|| tr_fmt!("Template {} of {} is not open", n, tag))?,
         None => open.first().ok_or_else(|| tr_fmt!("{} has no open function template", tag))?,
     };
-    let (n, pins) = (*n, t.pin_list());
+    let (n, pins, channel) = (*n, t.pin_list(), t.description.trim().to_string());
     // Terminals, plug pins and PLC points have their own numbering (strips, plugs, PLC cards).
     if matches!(t.kind, parts::FnKind::Terminal | parts::FnKind::PlugPin | parts::FnKind::PlcInput | parts::FnKind::PlcOutput | parts::FnKind::PlcAnalogInput | parts::FnKind::PlcAnalogOutput) {
         return Err(tr_fmt!("{} functions are placed with their strip, plug or card", tr(t.kind.title())));
     }
     let symbol = openecraft_core::unplaced::symbol_with_pins(t.kind, pins.len()).ok_or_else(|| tr_fmt!("No symbol draws a {} function with {} connection points", tr(t.kind.title()), pins.len()))?;
     let mut args = serde_json::Map::new();
-    for (k, v) in [("page", json!(a.req("page"))), ("symbol", json!(symbol)), ("x", json!(a.num("x").unwrap_or_default())), ("y", json!(a.num("y").unwrap_or_default())), ("tag", json!(tag)), ("pins", json!(pins.join(",")))] {
+    for (k, v) in [("page", json!(a.req("page"))), ("symbol", json!(symbol)), ("x", json!(a.num("x").unwrap_or_default())), ("y", json!(a.num("y").unwrap_or_default())), ("tag", json!(tag)), ("pins", json!(pins.join(","))), ("function_text", json!(channel))] {
         args.insert(k.into(), v);
     }
     let mut out = super::drawing::place_symbol(prj, &Args(&args))?;
@@ -616,6 +625,23 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let (old, new) = (a.req("tag").trim(), a.req("new_tag").trim());
     if !prj.all_tags().iter().any(|t| t == old) && !prj.unplaced_tags().any(|t|t==old) {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", old)));
+    }
+    let exists = openecraft_core::placement_ops::meets_device(prj, old, new);
+    let shared = prj.cable(new).is_some() || prj.harnesses.iter().any(|h| h.tag == *new);
+    if new != old && a.flag("merge") && (exists || shared) {
+        if let Some(problem) = openecraft_core::placement_ops::merge_problem(prj, old, new) {
+            return Err(problem);
+        }
+        let released = ops::rename_released(prj, old);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+        openecraft_core::placement_ops::merge_device(prj, old, new);
+        openecraft_core::netlist::ends::align_routes(prj);
+        return Ok(json!({ "old": old, "new": new, "merged": true }));
+    }
+    if exists && openecraft_core::placement_ops::merge_problem(prj, old, new).is_none() {
+        return Err(tr_fmt!("Device {} already exists; with merge, {} joins it", new, old));
     }
     if let Some(problem) = ops::rename_problem_typed(prj, old, new) {
         return Err(problem);

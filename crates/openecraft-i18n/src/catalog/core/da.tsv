@@ -38,6 +38,7 @@ A let line is a variable, not an element	En let-linje er en variabel, ikke et el
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A level, a sort and an input of a view need a format	Et niveau, en sortering og et input i en visning skal have et format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	En grænse for blændingsvurderingen ligger mellem 10 og 40; 0 bruger den for anvendelsen
+A list of devices outside the pages shows a tag other than the name of its device	En liste over enheder uden for siderne viser en anden betegnelse end navnet på sin enhed
 A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
@@ -74,7 +75,7 @@ A value expected instead of {}	Der forventes en værdi i stedet for {}
 A variable needs a name	En variabel skal have et navn
 A view cannot list this kind of object yet	En visning kan endnu ikke vise denne slags objekter
 A whole number expected instead of {}	Der forventes et heltal i stedet for {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	En ledning, et kabelsymbol, en forbindelsesdefinition eller en kabeldefinition viser en anden betegnelse end navnet på sit kabel
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	En ledning, et kabelsymbol, en forbindelsesdefinition, en kabeldefinition, en busforbindelse eller et feltkabel viser en anden betegnelse end navnet på sit kabel
 A0 landscape	A0 liggende
 A1 landscape	A1 liggende
 A2 landscape	A2 liggende
@@ -104,10 +105,6 @@ Alarm limit H	Alarmgrænse H
 Alarm limit HH	Alarmgrænse HH
 Alarm limit L	Alarmgrænse L
 Alarm limit LL	Alarmgrænse LL
-Align bottom	Juster nederst
-Align left	Venstrejuster
-Align right	Højrejuster
-Align top	Juster øverst
 All aspects (with product)	Alle aspekter (med produkt)
 All devices of page {} are in the schematic already	Alle enheder på side {} er allerede i diagrammet
 All symbols of the library instead of those the project uses	Alle bibliotekets symboler i stedet for dem, projektet bruger
@@ -277,8 +274,6 @@ Capacitor, polarized	Kondensator, polariseret
 Category tree of the part browser	Kategoritræ i artikelbrowseren
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
-Centre horizontally	Centrer vandret
-Centre vertically	Centrer lodret
 Centrifugal pump	Centrifugalpumpe
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Ændret i projektmappen af et andet program og også i det åbne projekt: {}{}. Gem projektet under et andet navn, eller åbn det igen og gentag ændringerne
 Changed since mounted	Ændret siden montering
@@ -1090,6 +1085,7 @@ Line reactor	Netdrossel
 Linear motor 3-phase	Lineærmotor 3-faset
 Lines of the type {} are drawn dashed.	Linjer af typen {} tegnes stiplede.
 List of values	Liste med værdier
+Lists of devices outside the pages bound to the device of their tag	Lister over enheder uden for siderne bundet til enheden for deres betegnelse
 Literal braces	Krøllede parenteser (bogstaveligt)
 Litre per minute	Liter pr. minut
 Litre per second	Liter pr. sekund
@@ -1650,6 +1646,7 @@ Power factor	Effektfaktor
 Power factor cos phi	Effektfaktor cos phi
 Power factor meter	Effektfaktormåler
 Power loss (W)	Effekttab (W)
+Power loss of the parts	Delenes effekttab
 Power module	Strømforsyningsmodul
 Power per area (W/m²)	Effekt pr. areal (W/m²)
 Power supplies, transformers	Strømforsyninger, transformere
@@ -2555,7 +2552,7 @@ Wire number {} is used for {} different potentials	Ledningsnummeret {} bruges ti
 Wire refers to unknown connection class {}	Forbindelsen henviser til den ukendte forbindelsesklasse {}
 Wire {} – {} changed after it was wired	Ledningen {} – {} blev ændret, efter at den blev trukket
 Wires at connection points	Ledninger ved tilslutningspunkter
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner og kabeldefinitioner bundet til kablet for deres betegnelse
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner, kabeldefinitioner, busforbindelser og feltkabler bundet til kablet for deres betegnelse
 Wires, cables and tubes	Ledninger, kabler og slanger
 Wiring machine	Ledningsbearbejdningsmaskine
 Wiring machine job list (CSV)	Ordreliste til ledningsbearbejdningsmaskine (CSV)
@@ -2692,7 +2689,9 @@ yellow	gul
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
 {} busbar systems have no short-circuit withstand data	{} samleskinnesystemer har ingen data for kortslutningsstyrke
 {} cannot be changed	{} kan ikke ændres
@@ -2734,6 +2733,7 @@ yellow	gul
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a cable or a harness and cannot be merged with a device	{} er et kabel eller et ledningsnet og kan ikke lægges sammen med en enhed
 {} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
 {} is a further placement of a function with another device tag	{} er en yderligere placering af en funktion med en anden enhedsmærkning
 {} is a further placement of a placement, not of a function	{} er en yderligere placering af en placering, ikke af en funktion

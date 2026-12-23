@@ -306,6 +306,7 @@ Device tag, e.g. -K1; missing structure identifiers come from the page or a stru
 Device tag: the accessories that can still be added to its parts	Sigla del dispositivo: gli accessori che si possono ancora aggiungere ai suoi articoli
 Device tags (text)	Sigle dispositivo (testo)
 Device tags of the members in slot order, separated by commas or blanks	Sigle dispositivo dei membri nell'ordine dei posti, separate da virgole o spazi
+Device {} already exists; with merge, {} joins it	Il dispositivo {} esiste già; con merge, {} viene unito ad esso
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispositivi con articoli in dismissione o fuori produzione e la loro conversione ai successori
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispositivi, conduttori, potenziali, cavi, morsettiere, PLC, quadro, fluidica, calcoli elettrici, struttura e traduzioni
 Diameter in mm	Diametro in mm
@@ -558,9 +559,11 @@ Item numbers	Numeri di elemento
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	L'elemento {} si trova nel layout del quadro: modificarlo con set_panel_item o place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementi disegnati selezionati, che centre_view mostra (nell'editor: predefinita la selezione)
 Its name	Il suo nome
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Unisce al dispositivo della nuova sigla, se esiste: funzioni, articoli e dati passano a esso (predefinito: no)
 Jumper number	Numero di ponticello
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
+Keep the position as given instead of rounding it to 4 mm	Mantieni la posizione indicata invece di arrotondarla a 4 mm
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Conserva l'intero progetto come punto di controllo: elencato e confrontato con le revisioni, senza rilasciarne una, bloccare pagine o occupare un indice di revisione; con discard rimuove il punto di controllo con quel nome. Elenca i punti di controllo
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
@@ -1741,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is a built-in title block; give the title block a new name	{} è un cartiglio integrato; assegna un nuovo nome al cartiglio
 {} is a room already	{} è già un locale
 {} is a room: use mount_on_wall	{} è un locale: usare mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} è già posizionato nel quadro {}: modificare la posizione con set_panel_item
 {} is ambiguous: use #id:pin	{} è ambiguo: usa #id:pin
 {} is an enclosure already	{} è già un armadio
 {} is no EPLAN variant of part {} and no symbol of the project	{} non è una variante EPLAN dell'articolo {} né un simbolo del progetto

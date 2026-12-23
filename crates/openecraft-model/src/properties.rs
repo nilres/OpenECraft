@@ -1684,6 +1684,18 @@ pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borr
     Some(d.map_or(text.into(), |d| from_map(d, text)))
 }
 
+/// The keys of the properties a device has values of its own for ([`stored`]): its text map and its rows.
+pub fn own_device_keys(prj: &Project, tag: &str) -> Vec<String> {
+    let mut keys: std::collections::BTreeSet<String> = prj.devices.get(tag).map(|d| d.values.keys().cloned().collect()).unwrap_or_default();
+    let schema = crate::schema::Schema::of(prj);
+    for (prop, index, _) in prj.device_id(tag).into_iter().flat_map(|id| prj.property_rows.of_object(id)) {
+        if let Some(d) = schema.by_id(prop) {
+            keys.insert(if d.indices > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() });
+        }
+    }
+    keys.into_iter().collect()
+}
+
 /// The own text of a property of an object of the project, without the chain and without a
 /// check: its row, else the text of its map (`values`, which an importer or a builder may still
 /// fill). `object` is the hidden id of the object whose map `values` is. Content outside the
@@ -1787,6 +1799,8 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key).map(|v| from_map(d, &v).into_owned()),
         Level::Symbol if !d.allows(OverrideLevel::Function) => None,
+        // Only a project definition has defaults: without one for the key no symbol is looked for.
+        Level::Symbol if !prj.property_db.functions.iter().any(|f| f.defaults.contains_key(key)) => None,
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
         // Part data is text in the unit of the property (`part.power` "5.5" for kW).
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()).map(|v| from_map(d, &v).into_owned()),
@@ -2401,6 +2415,11 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Device(tag) => {
             let dev = prj.devices.get(tag);
+            if key == "device.parts_power_loss" {
+                let part = |n: &str| project_part(prj, n).or_else(|| crate::parts::find_part(prj, None, n));
+                let losses = dev.into_iter().flat_map(|d| &d.parts).filter_map(|r| Some((part(&r.number)?.power_loss()? * r.quantity() as f32) as f64));
+                return Some(losses.reduce(|a, b| a + b).map(num).unwrap_or_default());
+            }
             let parts: Vec<(std::borrow::Cow<Part>, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
             let syms = device_symbols(prj, tag);
             let dt = crate::structure::Dt::parse(tag);

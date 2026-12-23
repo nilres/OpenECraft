@@ -270,9 +270,9 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
 }
 
 /// The source with the chosen pages only, the device and cable tags `to` uses renamed
-/// on all of them at once (one rename against the target's tags of before the copy), and
-/// the property rows of the pages and their objects as text values.
-fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) -> Project {
+/// on all of them at once (one rename against the target's tags of before the copy, marked
+/// there as given automatically), and the property rows of the pages and their objects as text values.
+fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied) -> Project {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
     crate::placements::detach_lone(&mut stage.pages.iter_mut().flat_map(|p| &mut p.symbols).collect::<Vec<_>>(), from, crate::properties::row_texts);
@@ -294,7 +294,7 @@ fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) ->
     for tag in tags.iter().filter(|t| taken.contains(*t)) {
         let dt = crate::structure::Dt::parse(tag);
         let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| "X".into());
-        let new = to.next_tag_reserved(&dt.structure(), &letter, &reserved);
+        let new = to.allocate_tag_reserved(&dt.structure(), &letter, &reserved);
         reserved.insert(new.clone());
         ops::rename_device(&mut stage, tag, &new);
         copied.renamed.push((tag.clone(), new));
@@ -363,7 +363,7 @@ impl Stations {
             None => 0,
         };
         let controller = self.take(from, to, source.controller, heads, copied).unwrap_or(0);
-        let tag = heads.renamed.get(&source.tag).cloned().unwrap_or_else(|| source.tag.clone());
+        let tag = heads.renamed.get(source.tag.as_str()).map_or(source.tag.as_str(), |t| t.as_str()).into();
         let station = Station { controller, tag, bus, racks: from.plc.named(source).racks, ..source.clone() };
         // Alike apart from the ID, which is each project's own, and the racks, which the cards make by number.
         let alike = |x: &&Station| Station { id: x.id, name: x.name.clone(), tag: x.tag.clone(), racks: x.racks.clone(), ..station.clone() } == **x;
@@ -374,8 +374,8 @@ impl Stations {
                 Some(x) => x.id,
                 None => {
                     let new = if same.is_some() { free_station_name(to, name) } else { name.to_string() };
-                    let other_head = !heads.copied.contains(&station.tag) && (to.devices.contains_key(&station.tag) || to.device_id(&station.tag).is_some());
-                    let tag = if other_head { String::new() } else { station.tag.clone() };
+                    let other_head = !heads.copied.contains(station.tag.as_str()) && (to.devices.contains_key(station.tag.as_str()) || to.device_id(&station.tag).is_some());
+                    let tag = if other_head { Default::default() } else { station.tag.clone() };
                     let id = to.new_id();
                     to.plc.stations.push(Station { id, name: new, tag, ..station });
                     id

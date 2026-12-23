@@ -306,6 +306,7 @@ Device tag, e.g. -K1; missing structure identifiers come from the page or a stru
 Device tag: the accessories that can still be added to its parts	Készülékjel: a cikkeihez még hozzáadható tartozékok
 Device tags (text)	Készülékazonosítók (szöveg)
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
+Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
 Devices with parts that are phased out or discontinued, and their change to the successors	Kifutó vagy megszűnt alkatrészeket használó készülékek és átállításuk az utódokra
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Készülékek, vezetékek, potenciálok, kábelek, sorkapocslécek, PLC, szekrény, fluid, villamos számítások, struktúra és fordítások
 Diameter in mm	Átmérő mm-ben
@@ -558,9 +559,11 @@ Item numbers	Tételszámok
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	A(z) {} elem a szekrényelrendezésben van: a set_panel_item vagy a place_panel_device paranccsal módosítsa
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Kijelöltként rajzolt elemek, amelyeket a centre_view mutat (a szerkesztőben: alapértelmezés szerint a kijelölés)
 Its name	Neve
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Összevonás az új jelölésű készülékkel, ha létezik: a funkciók, cikkek és adatok hozzá kerülnek (alapértelmezés: ki)
 Jumper number	Áthidalásszám
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
+Keep the position as given instead of rounding it to 4 mm	A pozíció megtartása a megadott értéken a 4 mm-re kerekítés helyett
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	A teljes projektet ellenőrzőpontként őrzi meg: a revíziókkal együtt listázva és összehasonlítva, anélkül hogy kiadna egyet, oldalakat zárolna vagy revízióindexet foglalna; a discard az adott nevű ellenőrzőpontot eltávolítja. Listázza az ellenőrzőpontokat
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	A projekt mutatói: oldalak, szimbólumok, vezetékek, készülékek, alkatrészek, kábelek és ellenőrzési eredmények
@@ -1741,6 +1744,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is a built-in title block; give the title block a new name	{} beépített szövegmező; adjon új nevet a szövegmezőnek
 {} is a room already	A(z) {} már helyiség
 {} is a room: use mount_on_wall	A(z) {} egy helyiség: használja a mount_on_wall parancsot
+{} is already placed in enclosure {}: change its position with set_panel_item	{} már el van helyezve a(z) {} szekrényben: a helyzetét a set_panel_item paranccsal módosítsa
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
 {} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma

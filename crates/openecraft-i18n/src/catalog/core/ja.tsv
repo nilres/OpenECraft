@@ -35,6 +35,7 @@ A let line is a variable, not an element	let 行は変数であり、要素で�
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A level, a sort and an input of a view need a format	ビューのレベル、並べ替え、入力には書式が必要です
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	グレア評価の上限は10～40です。0は用途の値になります
+A list of devices outside the pages shows a tag other than the name of its device	ページ外のデバイス一覧に、そのデバイスの名前と異なるタグが表示されています
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -69,7 +70,7 @@ A value expected instead of {}	{} ではなく値が必要です
 A variable needs a name	変数には名前が必要です
 A view cannot list this kind of object yet	ビューはこの種類のオブジェクトをまだ一覧表示できません
 A whole number expected instead of {}	{} ではなく整数が必要です
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義またはケーブル定義に、そのケーブルの名前と異なるタグが表示されています
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続またはフィールドケーブルに、そのケーブルの名前と異なるタグが表示されています
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -99,10 +100,6 @@ Alarm limit H	警報限界 H
 Alarm limit HH	警報限界 HH
 Alarm limit L	警報限界 L
 Alarm limit LL	警報限界 LL
-Align bottom	下揃え
-Align left	左揃え
-Align right	右揃え
-Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
 Ammeter	電流計
@@ -260,8 +257,6 @@ Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
-Centre horizontally	左右中央揃え
-Centre vertically	上下中央揃え
 Centrifugal pump	遠心ポンプ
 Changed since mounted	取付後に変更
 Changed since wired	配線後に変更
@@ -1045,6 +1040,7 @@ Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
 List of values	値のリスト
+Lists of devices outside the pages bound to the device of their tag	ページ外のデバイス一覧をタグのデバイスに結び付けました
 Literal braces	波かっこ (リテラル)
 Litre per minute	リットル/分
 Litre per second	リットル/秒
@@ -1589,6 +1585,7 @@ Power factor	力率
 Power factor cos phi	力率 cos phi
 Power factor meter	力率計
 Power loss (W)	損失電力 (W)
+Power loss of the parts	部品の損失電力
 Power module	電源モジュール
 Power per area (W/m²)	面積あたりの電力 (W/m²)
 Power supplies, transformers	電源装置、変圧器
@@ -2471,7 +2468,7 @@ Wire number {} is used for {} different potentials	電線番号 {} が {} 個の
 Wire refers to unknown connection class {}	接続が不明な接続クラス {} を参照しています
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wires at connection points	接続ポイントの電線
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義をタグのケーブルに結び付けました
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続、フィールドケーブルをタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
 Wiring machine job list (CSV)	電線加工機用ジョブリスト (CSV)
@@ -2607,7 +2604,9 @@ yellow	黄
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください
 {} and {} join more than one connection	{} と {} は複数の接続を結んでいます
 {} cannot be changed	{} は変更できません
 {} cannot be removed	{} は削除できません
@@ -2641,6 +2640,7 @@ yellow	黄
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
+{} is a cable or a harness and cannot be merged with a device	{} はケーブルまたはハーネスのため、デバイスと結合できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a further placement of a function with another device tag	{} は別のデバイスタグを持つ機能の追加の配置です
 {} is a further placement of a placement, not of a function	{} は機能ではなく配置の追加の配置です

@@ -61,6 +61,7 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Häi
 A line type needs a name	Viivatyypillä on oltava nimi
 A link joins building entries of two different rooms	Yhteys yhdistää kahden eri tilan läpiviennit
 A link joins two building entries	Yhteys yhdistää kaksi rakennuksen läpivientiä
+A list of devices outside the pages shows a tag other than the name of its device	Sivujen ulkopuolinen laiteluettelo näyttää muun tunnuksen kuin laitteensa nimen
 A luminaire turns in steps of 90°	Valaisin kääntyy 90°:n askelin
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -113,7 +114,7 @@ A view cannot list this kind of object yet	Näkymä ei voi vielä luetella täll
 A view of numbering units needs the analysis of the project	Numerointiyksiköiden näkymä edellyttää projektin analysointia
 A whole building in two rooms: the supply cable and the water main come in through building entries to the house connection box and the remote controlled valve; main distribution with busbars, Hager NH fuse switch disconnectors of three sizes and energy meters; cables and the water pipe pass a wall penetration into the technical room with PLC and pump cabinets, tanks and booster pumps, a compressor with air receiver and dryers and oilers at the outlets, a heat pump with buffer tank and hot water circulation, temperature, pressure and level sensors, a PV system with generator junction box, Victron MultiPlus-II and Inverter RS on the wall, Cerbo GX and Pylontech batteries in a 19-inch rack.	Koko rakennus kahdessa tilassa: syöttökaapeli ja päävesijohto tulevat rakennuksen läpivientien kautta liittymiskaappiin ja kauko-ohjattuun venttiiliin; pääkeskus virtakiskoilla, kolmen kokoisilla Hager NH -varokekuormaerottimilla ja energiamittareilla; kaapelit ja vesiputki kulkevat seinäläpiviennin kautta tekniseen tilaan, jossa on PLC- ja pumppukeskuskaapit, säiliöt ja paineenkorotuspumput, kompressori paineilmasäiliöineen sekä kuivaimet ja voitelulaitteet ulosotoissa, lämpöpumppu puskurisäiliöllä ja lämpimän käyttöveden kierrolla, lämpötila-, paine- ja pinta-anturit, aurinkosähköjärjestelmä generaattorikytkentäkoteloineen, Victron MultiPlus-II ja Inverter RS seinällä sekä Cerbo GX ja Pylontech-akut 19 tuuman räkissä.
 A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely tai kaapelimäärittely näyttää muun tunnuksen kuin kaapelinsa nimen
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely, kaapelimäärittely, väyläyhteys tai kenttäkaapeli näyttää muun tunnuksen kuin kaapelinsa nimen
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -147,10 +148,6 @@ Alarm limit H	Hälytysraja H
 Alarm limit HH	Hälytysraja HH
 Alarm limit L	Hälytysraja L
 Alarm limit LL	Hälytysraja LL
-Align bottom	Tasaa alas
-Align left	Tasaa vasemmalle
-Align right	Tasaa oikealle
-Align top	Tasaa ylös
 All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
@@ -371,8 +368,6 @@ Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
 Cellar sockets	Kellarin pistorasiat
-Centre horizontally	Keskitä vaakasuunnassa
-Centre vertically	Keskitä pystysuunnassa
 Centrifugal pump	Keskipakopumppu
 Change request {}: {}	Muutospyyntö {}: {}
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Muutettu projektikansiossa toisella ohjelmalla ja myös avoimessa projektissa: {}{}. Tallenna projekti toisella nimellä tai avaa se uudelleen ja toista muutokset
@@ -1301,6 +1296,7 @@ Link {} joins two building entries of the same room	Yhteys {} yhdistää saman t
 Link {}: a building entry it joins no longer exists	Yhteys {}: yhdistettyä rakennuksen läpivientiä ei enää ole
 Liquid level	Pinnankorkeus
 List of values	Arvoluettelo
+Lists of devices outside the pages bound to the device of their tag	Sivujen ulkopuoliset laiteluettelot sidottu tunnuksensa laitteeseen
 Literal braces	Aaltosulkeet (kirjaimellisesti)
 Litre per minute	Litra minuutissa
 Litre per second	Litra sekunnissa
@@ -1972,6 +1968,7 @@ Power factor cos phi	Tehokerroin cos phi
 Power factor meter	Tehokerroinmittari
 Power loss (W)	Häviöteho (W)
 Power loss at 80 % (W)	Häviöteho 80 %:n virralla (W)
+Power loss of the parts	Osien häviöteho
 Power module	Tehomoduuli
 Power per area (W/m²)	Teho pinta-alaa kohti (W/m²)
 Power supplies, transformers	Virtalähteet, muuntajat
@@ -2596,6 +2593,7 @@ The PLC has no input or output {}	PLC:ssä ei ole tuloa eikä lähtöä {}
 The SolidCraft design has no bodies	SolidCraft-mallissa ei ole kappaleita
 The SolidCraft design is damaged	SolidCraft-malli on vaurioitunut
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-malli on tallennettu ilman laskettua mallia: tallenna se SolidCraftissa mallivälimuistin kanssa
+The Visio file contains no pages	Visio-tiedosto ei sisällä sivuja
 The address {} is out of range	Osoite {} on sallitun alueen ulkopuolella
 The answer is OK, Not OK or Not applicable, not {}	Vastaus on OK, Ei OK tai Ei sovellu, ei {}
 The archive contains no project	Arkisto ei sisällä projektia
@@ -2708,6 +2706,7 @@ The lower limit {} is above the upper limit {}	Alaraja {} on ylärajan {} yläpu
 The luminaire can hang 0 to {} mm below the ceiling	Katon valaisin voi riippua 0–{} mm katon alapuolella
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
 The maintenance factor is above 0 and at most 1	Huoltokerroin on yli 0 ja enintään 1
+The masters (stencils) of the Visio file expand to too many shapes	Visio-tiedoston perusmuodoista (kaavaimista) syntyy liian monta muotoa
 The median illuminance outside is 0 or above	Ulkoinen mediaanivalaistusvoimakkuus on 0 tai suurempi
 The meter cabinet has no connection point zone (APZ) ({})	Mittarikeskuksessa ei ole liitäntäpistealuetta (APZ) ({})
 The meter cabinet has no field for control devices ({})	Mittarikeskuksessa ei ole kenttää ohjauslaitteille ({})
@@ -3005,6 +3004,8 @@ Vibration	Värähtely
 Vibration resistance	Värähtelynkesto
 View projects	Katsele projekteja
 Violations	Rikkomukset
+Visio drawing (.vsdx)	Visio-piirustus (.vsdx)
+Visio drawing (.vsdx, .vdx)	Visio-piirustus (.vsdx, .vdx)
 Volt	Voltti
 Volt-ampere	Volttiampeeri
 Voltage drop (V)	Jännitteenalenema (V)
@@ -3073,7 +3074,7 @@ Wire {}	Johdin {}
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
 Wires at terminal clamps	Johtimet riviliittimien liitäntäkohdissa
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt, kaapelimäärittelyt, väyläyhteydet ja kenttäkaapelit sidottu tunnuksensa kaapeliin
 Wires, cables and tubes	Johdot, kaapelit ja putket
 Wiring machine	Johdinkäsittelykone
 Wiring machine job list (CSV)	Johdinkäsittelykoneen työluettelo (CSV)
@@ -3251,9 +3252,12 @@ yellow	keltainen
 {} ({}): Cu {} x {} mm, {} pieces, developed length {} mm	{} ({}): Cu {} x {} mm, {} kpl, oikaistu pituus {} mm
 {} A of the commercial unit are above the {} A of direct metering: transformer-rated metering	Liiketilan {} A ylittää suorakytkentäisen mittauksen rajan {} A: virtamuuntajamittaus
 {} A, 30 mA, type {}	{} A, 30 mA, tyyppi {}
+{} Visio geometry rows of an unknown kind were left out	{} tuntemattoman tyyppistä Visio-geometriariviä jätettiin pois
 {} already has a value that wins over its format	Kohteella {} on jo arvo, joka ohittaa sen muotoilun
 {} already has values	Kohteella {} on jo arvoja
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ja {} ovat molemmat riviliitinryhmä, pistoke tai PLC-kortti eikä niitä voi yhdistää
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
+{} and {} both have results in the inspection and test report; clear those of one of them first	Sekä {} että {} sisältävät tuloksia tarkastus- ja testauspöytäkirjassa; tyhjennä ensin toisen tulokset
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle
@@ -3323,6 +3327,7 @@ yellow	keltainen
 {} is a built-in property	{} on sisäinen ominaisuus
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
+{} is a cable or a harness and cannot be merged with a device	{} on kaapeli tai johtosarja eikä sitä voi yhdistää laitteeseen
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a further placement of a function with another device tag	{} on lisäsijoitus toiminnolle, jolla on toinen laitetunnus
 {} is a further placement of a placement, not of a function	{} on sijoituksen lisäsijoitus, ei toiminnon
@@ -3447,6 +3452,7 @@ yellow	keltainen
 {} s	{} s
 {} schematic pages could not be drawn and were left out	{} piirikaaviosivua ei voitu piirtää ja ne jätettiin pois
 {} schematic pages could not be read and were left out	{} piirikaaviosivua ei voitu lukea ja ne jätettiin pois
+{} shapes refer to a master (stencil) that was not found in the file: only their texts were imported	{} muotoa viittaa perusmuotoon (kaavaimeen), jota ei löytynyt tiedostosta: vain niiden tekstit tuotiin
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Pohjapiirroslehtiä: {}; tiloja: {}, ovia: {}, laitteita: {}
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} socket outlets, switches, lights and heating elements are not in the schematic	{} pistorasiaa, kytkintä, valaisinta ja lämmityselementtiä ei ole piirikaaviossa

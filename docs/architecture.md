@@ -16,7 +16,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                   ├─► openecraft-base (foundations of the model; i18n, parts)
                   │     └─► openecraft-model (the data of a project) ─► openecraft-design (netlist, edits, electrical, PLC, fluid, harness, panel, routing)
                   └─► openecraft-core (re-exports base, model and design) ─► openecraft-formats (3D exports; + jt, xt), openecraft-pdf, openecraft-dwg
-                           │                                  └─► openecraft-dxf, -epr, -epj, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
+                           │                                  └─► openecraft-dxf, -epr, -epj, -visio, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
                            │                                  └─► openecraft-analysis (built-in check and report registries, the analysis with them and the exports that need it)
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
@@ -263,7 +263,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
    floor plan and their building in the layout; `docs/epr-format.md`), `epj` (the pages of an EPLAN
    project export read as a project: schematic pages with their devices, drawn with the symbols
-   the export defines).
+   the export defines), `visio` (pages written as a Visio drawing `.vsdx` through `render::Draw`, Visio
+   drawings `.vsdx` and `.vdx` read as schematic pages).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of
    its files, one property per line, defaults left out, the same bytes for the same project
@@ -275,7 +276,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::file_check` checks the files
-   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files and the values of the property rows from the registry of definitions (the `file_schemas` tool, `skill/schemas/`, the `.cache/schemas/` of a project, plan 3.21 PR 2 and 3); `storage::stamps` is the one table of file
+   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files and the values of the property rows from the registry of definitions (the `file_schemas` tool, `skill/schemas/`, the `.cache/schemas/` of a project, plan 3.21 PR 2 and 3), against which `file_check::schema_findings` matches the files (PR 4); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::snapshots` keeps the pages and the projects of the revisions of a project folder as lists of
    file hashes in `revisions/` (plan 3.19), a release or a checkpoint whose pages are those of its project as one
@@ -327,7 +328,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    whether it was changed outside the history; `store/library_sync` is the rule of a library sync from another
    folder, roadmap 3.13 PR 4: the items matched by ID, else by kind and key, compared by the chains of
    both histories, so that an older copy or an item one side removed is reported, not taken; a take goes
-   through the library files (`storage::library::with_files`) and leaves its notes on the writer),
+   through the library files (`storage::library::with_files`) and leaves its notes on the writer; `library_sync::older` keeps the by-name imports of the front ends (company forms, property libraries, PR 6) from taking an earlier revision of an item over the project's),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

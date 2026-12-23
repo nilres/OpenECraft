@@ -38,6 +38,7 @@ A let line is a variable, not an element	Een let-regel is een variabele, geen el
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A level, a sort and an input of a view need a format	Een niveau, een sortering en een invoer van een weergave hebben een formaat nodig
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een verblindingswaarde-limiet ligt tussen 10 en 40; 0 neemt die van het gebruik
+A list of devices outside the pages shows a tag other than the name of its device	Een lijst met apparaten buiten de pagina's toont een andere code dan de naam van zijn apparaat
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
@@ -74,7 +75,7 @@ A value expected instead of {}	In plaats van {} wordt een waarde verwacht
 A variable needs a name	Een variabele heeft een naam nodig
 A view cannot list this kind of object yet	Een weergave kan dit soort objecten nog niet tonen
 A whole number expected instead of {}	In plaats van {} wordt een geheel getal verwacht
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Een draad, kabelsymbool, verbindingsdefinitie of kabeldefinitie toont een andere aanduiding dan de naam van zijn kabel
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Een draad, kabelsymbool, verbindingsdefinitie, kabeldefinitie, busverbinding of veldkabel toont een andere aanduiding dan de naam van zijn kabel
 A0 landscape	A0 liggend
 A1 landscape	A1 liggend
 A2 landscape	A2 liggend
@@ -104,10 +105,6 @@ Alarm limit H	Alarmgrens H
 Alarm limit HH	Alarmgrens HH
 Alarm limit L	Alarmgrens L
 Alarm limit LL	Alarmgrens LL
-Align bottom	Onder uitlijnen
-Align left	Links uitlijnen
-Align right	Rechts uitlijnen
-Align top	Boven uitlijnen
 All aspects (with product)	Alle aspecten (met product)
 All devices of page {} are in the schematic already	Alle apparaten van pagina {} staan al in het schema
 All symbols of the library instead of those the project uses	Alle symbolen van de bibliotheek in plaats van de symbolen die het project gebruikt
@@ -277,8 +274,6 @@ Capacitor, polarized	Condensator, gepolariseerd
 Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
-Centre horizontally	Horizontaal centreren
-Centre vertically	Verticaal centreren
 Centrifugal pump	Centrifugaalpomp
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	In de projectmap door een ander programma en ook in het geopende project gewijzigd: {}{}. Sla het project onder een andere naam op, of open het opnieuw en herhaal de wijzigingen
 Changed since mounted	Gewijzigd sinds montage
@@ -1090,6 +1085,7 @@ Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
 List of values	Lijst met waarden
+Lists of devices outside the pages bound to the device of their tag	Lijsten met apparaten buiten de pagina's gekoppeld aan het apparaat van hun code
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
@@ -1373,6 +1369,7 @@ Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
 Not redone: {} changed {} since the undo	Niet opnieuw uitgevoerd: {} heeft {} sinds het ongedaan maken gewijzigd
+Not undone: the project no longer holds what this step left	Niet ongedaan gemaakt: het project bevat niet meer wat deze stap achterliet
 Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
 Nothing required	Niets vereist
 Number of NC contacts	Aantal verbreekcontacten
@@ -1651,6 +1648,7 @@ Power factor	Arbeidsfactor
 Power factor cos phi	Arbeidsfactor cos phi
 Power factor meter	Arbeidsfactormeter
 Power loss (W)	Vermogensverlies (W)
+Power loss of the parts	Vermogensverlies van de artikelen
 Power module	Voedingsmodule
 Power per area (W/m²)	Vermogen per oppervlak (W/m²)
 Power supplies, transformers	Voedingen, transformatoren
@@ -2557,7 +2555,7 @@ Wire number {} is used for {} different potentials	Draadnummer {} wordt gebruikt
 Wire refers to unknown connection class {}	Verbinding verwijst naar de onbekende verbindingsklasse {}
 Wire {} – {} changed after it was wired	Draad {} – {} is gewijzigd nadat deze is bedraad
 Wires at connection points	Draden op aansluitpunten
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities en kabeldefinities gekoppeld aan de kabel van hun aanduiding
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities, kabeldefinities, busverbindingen en veldkabels gekoppeld aan de kabel van hun aanduiding
 Wires, cables and tubes	Draden, kabels en slangen
 Wiring machine	Draadbewerkingsmachine
 Wiring machine job list (CSV)	Opdrachtenlijst voor draadbewerkingsmachines (CSV)
@@ -2694,7 +2692,9 @@ yellow	geel
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} en {} zijn beide een klemmenstrook, stekker of PLC-kaart en kunnen niet worden samengevoegd
 {} and {} are not selective	{} en {} zijn niet selectief
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide
 {} and {} join more than one connection	{} en {} verbinden meer dan één verbinding
 {} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
 {} cannot be changed	{} kan niet worden gewijzigd
@@ -2736,6 +2736,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a cable or a harness and cannot be merged with a device	{} is een kabel of kabelboom en kan niet met een apparaat worden samengevoegd
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a further placement of a function with another device tag	{} is een extra plaatsing van een functie met een andere apparaataanduiding
 {} is a further placement of a placement, not of a function	{} is een extra plaatsing van een plaatsing, niet van een functie
