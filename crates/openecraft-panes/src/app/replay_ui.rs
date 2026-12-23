@@ -23,9 +23,11 @@ type Key = (u64, u64, u64, openecraft_i18n::Lang);
 #[derive(Default)]
 pub struct ReplayUi {
     pub open: bool,
-    /// The list of conflicts the dialog was opened for ([`Session::replay_list`]): another list
-    /// (another opening) opens it again.
+    /// The list of conflicts the dialog shows ([`Session::replay_list`]).
     shown: Option<u64>,
+    /// The lists it was opened for: another list (another opening) opens it again, the window of
+    /// another project coming to the front does not.
+    told: BTreeSet<u64>,
     /// The rows that take the journal's value, by index; the others keep the files'.
     pub picked: BTreeSet<usize>,
     /// The rows and what they were built for: the list, the revision of the history (undo,
@@ -101,7 +103,7 @@ impl ReplayUi {
     /// Opens the dialog when the session has replay conflicts it was not opened for yet;
     /// returns whether it opened. Nothing is picked: the files' values stay unless the user picks.
     pub fn notice(&mut self, session: &Session) -> bool {
-        if session.replay_conflicts().is_empty() || self.shown == Some(session.replay_list()) {
+        if session.replay_conflicts().is_empty() || !self.told.insert(session.replay_list()) {
             return false;
         }
         self.show(session);

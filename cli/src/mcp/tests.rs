@@ -398,6 +398,8 @@ fn tools_have_a_title_and_annotations() {
     assert_eq!(hints("list_pages"), ("List pages".to_string(), true, false, false));
     assert_eq!(hints("check"), ("Check".to_string(), true, false, false));
     assert_eq!(hints("delete_items"), ("Delete items".to_string(), false, true, false));
+    assert_eq!(hints("replay_conflicts"), ("Replay conflicts".to_string(), true, false, false));
+    assert_eq!(hints("take_replayed"), ("Take replayed".to_string(), false, true, false));
     // A report can be written to a file.
     assert_eq!(hints("report"), ("Report".to_string(), false, true, false));
     // The parts server is beyond the project and its files.

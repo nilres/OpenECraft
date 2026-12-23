@@ -6,7 +6,7 @@
 //! that sets an object, a device row or a field whole is merged with what the project holds
 //! where the two changed different properties ([`merge`]); the rest are conflicts, kept with
 //! the op that would take the line's value ([`Conflict::ours`]), and the project keeps its
-//! own. Replaying a line twice therefore gives the same project.
+//! own there. Replaying a line twice therefore gives the same project.
 
 use serde::de::DeserializeOwned;
 use serde::Serialize;
@@ -16,7 +16,7 @@ use crate::model::Project;
 
 use super::journal::{Line, LineOp};
 use super::object::{find, id_count, key_id, list_len, Object, Place, PropRef, TypedOp, Value};
-use super::op::{on_page, Op};
+use super::op::{on_page, FieldValue, Op};
 
 /// A change of a line that the project holds otherwise: what it addresses, the property and
 /// the op that would put the line's value there (none when the target is gone or the op
@@ -28,7 +28,8 @@ pub struct Conflict {
     /// What the op addresses: an object id, `device:<tag>`, `field:<name>`, `part:<index>`,
     /// `segment:<id>` or `foreign_key:<system>/<id>`.
     pub target: String,
-    /// The property or the properties (`/`-paths of the values, `,`-separated) that differ.
+    /// The property or the properties (`/`-paths of the values, `,`-separated, each key as
+    /// [`path_key`] writes it) that differ.
     pub property: String,
     pub ours: Option<TypedOp>,
     /// The op of the line.
@@ -42,7 +43,12 @@ impl Conflict {
     pub fn values(&self, p: &Project) -> (Option<Json>, Option<Json>) {
         let op = in_names_of(p, &self.line).unwrap_or_else(|_| self.line.clone());
         let (now, line) = sides(p, &op);
-        (at_paths(now, &self.property), at_paths(line, &self.property))
+        // The id of a device the project does not have as the target names it.
+        let shown = |v: Option<Json>| match at_paths(v, &self.property) {
+            Some(Json::String(s)) => Some(Json::String(key_id(&s).map_or(s, crate::model::structure_refs::missing_row_text))),
+            v => v,
+        };
+        (shown(now), shown(line))
     }
 
     /// Puts the line's value over `p` as it is now (other conflicts of the object taken
@@ -110,9 +116,24 @@ fn at_paths(v: Option<Json>, property: &str) -> Option<Json> {
     let paths: Vec<&str> = property.split(',').filter(|s| s.starts_with('/')).collect();
     match paths[..] {
         [] => Some(v),
-        [path] => v.pointer(path).cloned(),
-        _ => Some(Json::Object(paths.iter().filter_map(|path| Some((path.to_string(), v.pointer(path)?.clone()))).collect())),
+        [path] => at_path(&v, path).cloned(),
+        _ => Some(Json::Object(paths.iter().filter_map(|path| Some((path_text(path), at_path(&v, path)?.clone()))).collect())),
     }
+}
+
+/// The value at one path of [`Conflict::property`].
+fn at_path<'a>(v: &'a Json, path: &str) -> Option<&'a Json> {
+    path.split('/').skip(1).try_fold(v, |v, key| v.get(path_text(key)))
+}
+
+/// A key in a path of [`Conflict::property`]: a `/` or `,` of its own (the name of a library item, a text) parts no path.
+fn path_key(key: &str) -> String {
+    key.replace('~', "~0").replace('/', "~1").replace(',', "~2")
+}
+
+/// A path of [`Conflict::property`], or a key of one, as people read it.
+pub fn path_text(path: &str) -> String {
+    path.replace("~2", ",").replace("~1", "/").replace("~0", "~")
 }
 
 /// What a replay did, counted by op.
@@ -140,7 +161,8 @@ impl Report {
     /// The conflicts as they stand over `p`, the project after the whole replay: each op that
     /// takes the line's value is built over `p` (a later line may have changed the object),
     /// a conflict whose value `p` holds is dropped, and of the conflicts of one target and
-    /// property only the last line's stays.
+    /// property only the last line's stays, none where that line puts back what the first one
+    /// found (a change taken back).
     pub fn settle(&mut self, p: &Project) {
         if self.conflicts.is_empty() {
             return;
@@ -162,9 +184,15 @@ impl Report {
                 Outcome::Conflict(target, property, ours) => settled.push(Conflict { target, property, ours, ..c }),
             }
         }
+        let key = |c: &Conflict| (c.target.clone(), c.property.clone());
+        let given = |op: &TypedOp, c: &Conflict| at_paths(sides(p, op).1, &c.property);
+        let mut found = std::collections::HashMap::new();
+        for c in &settled {
+            found.entry(key(c)).or_insert_with(|| given(&c.line.inverse(), c));
+        }
         let mut seen = std::collections::HashSet::new();
         settled.reverse();
-        settled.retain(|c| seen.insert((c.target.clone(), c.property.clone())));
+        settled.retain(|c| seen.insert(key(c)) && found.get(&key(c)) != Some(&given(&c.line, c)));
         settled.reverse();
         self.conflicts = settled;
     }
@@ -210,7 +238,20 @@ fn replay_with(p: &mut Project, line: &Line, report: &mut Report, theirs: bool) 
                 continue;
             }
         };
-        match replay_op(p, named.as_ref().unwrap_or(op)) {
+        let by_tag = named.as_ref().unwrap_or(op);
+        let mut outcome = replay_op(p, by_tag);
+        if !theirs && matches!(outcome, Outcome::Conflict(..)) {
+            // The properties only the line changed are put: the conflict is about the others.
+            if let Some(rest) = beside_conflict(p, by_tag).filter(|rest| rest.apply(p).is_ok()) {
+                report.merged += 1;
+                done.push(Op::Typed(rest));
+                outcome = replay_op(p, by_tag);
+            }
+        }
+        if !matches!(outcome, Outcome::Conflict(..)) {
+            report.conflicts.retain(|c| !settled_by(p, c, by_tag));
+        }
+        match outcome {
             Outcome::Applied(op) => {
                 report.applied += 1;
                 done.push(Op::Typed(op));
@@ -308,6 +349,66 @@ fn named(p: &Project, op: &TypedOp) -> Result<Option<TypedOp>, u64> {
 /// `op` as [`named`] names its devices in `p`; the id of a device `p` does not have.
 fn in_names_of(p: &Project, op: &TypedOp) -> Result<TypedOp, u64> {
     named(p, op).map(|named| named.unwrap_or_else(|| op.clone()))
+}
+
+/// Of a line's op in conflict with `p`, what it changes beside the conflict: the op that puts
+/// the properties only the line changed, over `p` as it is; none when there is nothing to put.
+fn beside_conflict(p: &Project, op: &TypedOp) -> Option<TypedOp> {
+    match op {
+        TypedOp::Update { object, page, before, after } => {
+            let (_, now) = find(p, *object)?;
+            let rest = merge_beside(before, after, &now).filter(|rest| *rest != now)?;
+            Some(TypedOp::Update { object: *object, page: *page, before: now, after: rest })
+        }
+        TypedOp::Device { tag, id, before: Some(before), after: Some(after) } => {
+            let now = p.devices.get(tag)?.clone();
+            let rest = merge_beside(&**before, &**after, &now).filter(|rest| *rest != now)?;
+            Some(TypedOp::Device { tag: tag.clone(), id: *id, before: Some(Box::new(now)), after: Some(Box::new(rest)) })
+        }
+        TypedOp::SetField { before, after } if before.name() == after.name() && !op.is_whole_objects() => {
+            let now = before.current(p);
+            let rest = merge_beside(&**before, &**after, &now).filter(|rest| !rest.same(&now))?;
+            Some(TypedOp::SetField { before: std::sync::Arc::new(now), after: std::sync::Arc::new(rest) })
+        }
+        _ => None,
+    }
+}
+
+/// Whether `op`, a later line's that `p` agrees with, settles the conflict `c`: it deletes the
+/// object, creates again the one `c` deletes, or sets the property of `c` to what `p` holds.
+fn settled_by(p: &Project, c: &Conflict, op: &TypedOp) -> bool {
+    if target_of(op) != c.target {
+        return false;
+    }
+    if matches!((&c.line, op), (_, TypedOp::Delete { .. }) | (TypedOp::Delete { .. }, TypedOp::Create { .. })) {
+        return true;
+    }
+    let paths = c.property.starts_with('/');
+    let same_property = match op {
+        TypedOp::Update { .. } | TypedOp::Device { .. } | TypedOp::SetField { .. } => paths || c.property.is_empty(),
+        _ => !paths && property_of(op) == c.property,
+    };
+    if !same_property {
+        return false;
+    }
+    let (now, after) = sides(p, op);
+    let (now, after) = (at_paths(now, &c.property), at_paths(after, &c.property));
+    after == now && after != at_paths(sides(p, &op.inverse()).1, &c.property)
+}
+
+/// What `op` addresses, as [`Conflict::target`] names it.
+fn target_of(op: &TypedOp) -> String {
+    match op {
+        TypedOp::Create { object, .. } | TypedOp::Delete { object, .. } => object.id().to_string(),
+        TypedOp::SetProp { object, .. } | TypedOp::Update { object, .. } | TypedOp::Move { object, .. } | TypedOp::Reorder { object, .. } => object.to_string(),
+        TypedOp::Device { tag, .. } | TypedOp::DeviceId { tag, .. } => format!("device:{tag}"),
+        TypedOp::RenameDevice { before, .. } => format!("device:{before}"),
+        TypedOp::PartRow { at, .. } => format!("part:{at}"),
+        TypedOp::SetField { after, .. } => format!("field:{}", after.name()),
+        TypedOp::RenameSegment { id, .. } => format!("segment:{id}"),
+        TypedOp::ForeignKey { system, foreign, .. } => format!("foreign_key:{system}/{foreign}"),
+        TypedOp::Allocate { group, scope, .. } => format!("counter:{group}/{scope}"),
+    }
 }
 
 /// Applies `op`; an op that does not apply (a place that is gone, an id held twice) is a conflict without an op.
@@ -468,6 +569,10 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
                 return put(p, op, &target);
             }
             let now = std::sync::Arc::new(before.current(p));
+            // The counter of the ids never goes back: a number is given once.
+            if matches!((&*now, &**after), (FieldValue::next_id(now), FieldValue::next_id(line)) if now >= line) {
+                return Outcome::Already;
+            }
             let set = |after| TypedOp::SetField { before: now.clone(), after: std::sync::Arc::new(after) };
             // Whole pages, device rows or parts are not merged: their ops are of their own.
             if op.is_whole_objects() {
@@ -536,6 +641,13 @@ pub fn merge<T: Serialize + DeserializeOwned>(before: &T, after: &T, now: &T) ->
     Err((paths, read(ours)))
 }
 
+/// [`merge`] where the two conflict: `now` with the changes of the properties only the line
+/// changed; none when it does not read back.
+fn merge_beside<T: Serialize + DeserializeOwned>(before: &T, after: &T, now: &T) -> Option<T> {
+    let (theirs, _) = merge_json(Some(&json(before)?), Some(&json(after)?), Some(&json(now)?), "", &mut Vec::new());
+    serde_json::from_value(theirs?).ok()
+}
+
 /// The merged value where both changed a property, once with the project's value there and
 /// once with the line's; `None`: no such key.
 fn merge_json(b: Option<&Json>, a: Option<&Json>, n: Option<&Json>, path: &str, paths: &mut Vec<String>) -> (Option<Json>, Option<Json>) {
@@ -551,7 +663,7 @@ fn merge_json(b: Option<&Json>, a: Option<&Json>, n: Option<&Json>, path: &str, 
         keys.sort();
         keys.dedup();
         for key in keys {
-            let (t, o) = merge_json(b.get(key), a.get(key), n.get(key), &format!("{path}/{key}"), paths);
+            let (t, o) = merge_json(b.get(key), a.get(key), n.get(key), &format!("{path}/{}", path_key(key)), paths);
             if let Some(t) = t {
                 theirs.insert(key.clone(), t);
             }
