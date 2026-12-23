@@ -317,7 +317,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   names the segments that are missing, were changed after another followed them or
   cannot be read, and `check` warns of them. The editor's MCP endpoint offers it too.
   An archive (`archive_project`) carries `history/`; `--no_history` leaves it out, for
-  example for a customer.
+  example for a customer. `clean_history --before 2026-12-03` lists the operations of the days
+  before that one, and `--dry_run false` removes them: they can no longer be queried or
+  undone, `check` still accepts the history, and `project_history` names the day in
+  `cleaned_before`. The revisions of the library items stay. A history that `check` warns of
+  is not cleaned.
 - **Project maintenance:** `compress_project` lists what the project no longer uses:
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
