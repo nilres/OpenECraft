@@ -579,6 +579,7 @@ Door leaf {}	Deurvleugel {}
 Door leaf {} (front view)	Deurvleugel {} (vooraanzicht)
 Double socket outlet with PE	Dubbele wandcontactdoos met randaarde
 Downstream	Nageschakeld
+Downward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
 Drill	Boor
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Hoofdcontacten 4-polig
 Main distribution board	Hoofdverdeelinrichting
 Main function	Hoofdfunctie
 Main function with contact image	Hoofdfunctie met contactbeeld
+Main functions	Hoofdfuncties
 Main switch	Hoofdschakelaar
 Main switch 1-pole	Hoofdschakelaar 1-polig
 Main switch 2-pole	Hoofdschakelaar 2-polig
@@ -1328,7 +1330,6 @@ No report block at or below {}	Geen rapportblok op of onder {}
 No revision style with the ID {}	Geen revisiestijl met ID {}
 No revision style {}	Geen revisiestijl {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
-No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
 No such page or level	Geen zodanige pagina of dergelijk niveau
@@ -1844,6 +1845,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Rechterdeurvleugel
 Right door leaf (front view)	Rechterdeurvleugel (vooraanzicht)
 Right side panel	Rechterzijwand
+Rightward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar rechts
 Ring earth electrode	Ringaarde
 Ring terminal	Ringkabelschoen
 Rivet nut	Blindklinkmoer
@@ -1992,6 +1994,7 @@ Short circuit between potentials {}	Kortsluiting tussen de potentialen {}
 Short circuit between {} and {}	Kortsluiting tussen {} en {}
 Short circuit between {} and {} through {}	Kortsluiting tussen {} en {} via {}
 Shut-off valve	Afsluiter
+Side of the connection point designations	Zijde van de aansluitbenamingen
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaal
 Signal and operating devices	Meld- en bedieningsapparaten
@@ -2924,6 +2927,7 @@ yellow	geel
 {}: linked to several fluid devices ({})	{}: gekoppeld aan meerdere vloeistoftechnische apparaten ({})
 {}: load {} A above the usable {} A	{}: belasting {} A boven de bruikbare {} A
 {}: load {} A above the usable {} A of the power supply	{}: belasting {} A boven de bruikbare {} A van de voeding
+{}: main function not placed	{}: hoofdfunctie niet geplaatst
 {}: main function placed {} times	{}: hoofdfunctie {} keer geplaatst
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inschakelvermogen {} kA onder de piekkortsluitstroom {} kA
 {}: member of several device groups ({})	{}: lid van meerdere apparaatgroepen ({})

@@ -578,6 +578,7 @@ Door leaf {}	Стулка дверей {}
 Door leaf {} (front view)	Стулка дверей {} (фронтальний вигляд)
 Double socket outlet with PE	Подвійна розетка із заземлювальним контактом
 Downstream	Нижче за схемою
+Downward shift of the connection point designations	Зсув позначень точок підключення вниз
 Drag chain	Кабельний ланцюг
 Drawing number	Номер креслення
 Drill	Свердло
@@ -1129,6 +1130,7 @@ Main contacts 4-pole	Головні контакти, 4-полюсні
 Main distribution board	Головний розподільний щит
 Main function	Головна функція
 Main function with contact image	Головна функція із зображенням контактів
+Main functions	Головні функції
 Main switch	Головний вимикач
 Main switch 1-pole	Головний вимикач, 1-полюсний
 Main switch 2-pole	Головний вимикач, 2-полюсний
@@ -1328,7 +1330,6 @@ No report block at or below {}	Немає блоку звітів на рівн�
 No revision style with the ID {}	Немає стилю ревізії з ID {}
 No revision style {}	Немає стилю ревізії {}
 No room has luminaires or asks for light	Жодне приміщення не має світильників і не вимагає світла
-No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
 No such page or level	Немає такої сторінки або такого поверху
@@ -1840,6 +1841,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Права стулка дверей
 Right door leaf (front view)	Права стулка дверей (фронтальний вигляд)
 Right side panel	Права бічна стінка
+Rightward shift of the connection point designations	Зсув позначень точок підключення праворуч
 Ring earth electrode	Кільцевий заземлювач
 Ring terminal	Кільцевий наконечник
 Rivet nut	Заклепкова гайка
@@ -1988,6 +1990,7 @@ Short circuit between potentials {}	Коротке замикання між п�
 Short circuit between {} and {}	Коротке замикання між {} і {}
 Short circuit between {} and {} through {}	Коротке замикання між {} і {} через {}
 Shut-off valve	Запірний клапан
+Side of the connection point designations	Сторона позначень точок підключення
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальні пристрої та пристрої керування
@@ -2920,6 +2923,7 @@ yellow	жовтий
 {}: linked to several fluid devices ({})	{}: пов’язано з кількома гідропневматичними пристроями ({})
 {}: load {} A above the usable {} A	{}: навантаження {} A перевищує допустимі {} A
 {}: load {} A above the usable {} A of the power supply	{}: навантаження {} A перевищує допустимі {} A блока живлення
+{}: main function not placed	{}: головну функцію не розміщено
 {}: main function placed {} times	{}: головну функцію розміщено {} раз(и)
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: комутаційна здатність на ввімкнення {} kA нижча за ударний струм короткого замикання {} kA
 {}: member of several device groups ({})	{}: член кількох груп пристроїв ({})

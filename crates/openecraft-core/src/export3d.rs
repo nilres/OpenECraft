@@ -60,6 +60,39 @@ pub struct EnclosureScene {
     pub solids: Vec<Solid>,
 }
 
+/// What a solid shows, by the ids of the project: files that identify every solid (IFC)
+/// make its identifier of `object` and `role`, so both stay the same when the object is
+/// renamed, moved or changed and when others are added.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Source {
+    /// The panel item it shows; `None`: a component of the enclosure, a copper bar or a drive.
+    pub item: Option<u64>,
+    /// The object it belongs to: a panel item, an enclosure, a mounting plane or an inner
+    /// wall of a room; 0: the project.
+    pub object: u64,
+    /// Which of the solids of the object it is, empty for the one that is the object itself.
+    pub role: String,
+}
+
+impl Source {
+    fn of(object: u64, role: impl Into<String>) -> Source {
+        Source { item: None, object, role: role.into() }
+    }
+
+    fn item(id: u64, role: &str) -> Source {
+        Source { item: Some(id), object: id, role: role.into() }
+    }
+
+    fn component(e: &Enclosure, role: Role) -> Source {
+        match role {
+            Role::Plane(id) | Role::RoomWall(panel::Face::Inner(id, _)) => Source::of(id, ""),
+            Role::Standoffs(id) => Source::of(id, kind_role(role)),
+            Role::RoomWall(panel::Face::Wall(n)) => Source::of(e.id, format!("{} {n}", kind_role(role))),
+            _ => Source::of(e.id, kind_role(role)),
+        }
+    }
+}
+
 fn color(kind: ItemKind) -> [u8; 3] {
     match kind {
         ItemKind::Rail => [205, 208, 212],
@@ -104,36 +137,39 @@ pub fn enclosure_solids(prj: &Project, e: &Enclosure) -> Vec<Solid> {
 /// The solids of an enclosure, each with the id of the panel item it shows (`None`: a
 /// component of the enclosure or a drive).
 pub fn enclosure_item_solids(prj: &Project, e: &Enclosure) -> Vec<(Option<u64>, Solid)> {
+    enclosure_sources(prj, e).into_iter().map(|(from, s)| (from.item, s)).collect()
+}
+
+/// The solids of an enclosure, each with what it shows.
+fn enclosure_sources(prj: &Project, e: &Enclosure) -> Vec<(Source, Solid)> {
     let h = e.height;
     let up = |q: [f32; 3]| [q[0], h - q[1], q[2]];
     // Boxes in enclosure coordinates (y down) to y up.
     let up_box = |(a, b): ([f32; 3], [f32; 3])| box_triangles(up([a[0], b[1], a[2]]), up([b[0], a[1], b[2]]));
     let mut out = Vec::new();
-    let item = std::cell::Cell::new(None);
-    let mut solid = |name: &str, color: [u8; 3], transparent: bool, triangles: Vec<Tri>, colors: Vec<[u8; 3]>| {
-        out.push((item.get(), Solid { name: name.to_string(), color, transparent, triangles, colors: paint(color, colors) }));
+    let mut solid = |from: Source, name: &str, color: [u8; 3], transparent: bool, triangles: Vec<Tri>, colors: Vec<[u8; 3]>| {
+        out.push((from, Solid { name: name.to_string(), color, transparent, triangles, colors: paint(color, colors) }));
     };
     // The maker's model of the enclosure takes the place of the generic body, walls,
     // door and plates.
     let maker = panel::maker_model(prj, e);
     if let Some(model) = &maker {
         let of = |door: bool| -> Vec<Tri> { model.iter().filter(|(f, _)| (*f == Some(panel::Face::Door)) == door).map(|(_, t)| *t).collect() };
-        solid(&format!("{} {} {}", e.name, kind_role(Role::Body), e.part), component_color(Role::Body), false, of(false), Vec::new());
-        solid(&format!("{} {}", e.name, kind_role(Role::Door)), component_color(Role::Door), true, of(true), Vec::new());
+        solid(Source::component(e, Role::Body), &format!("{} {} {}", e.name, kind_role(Role::Body), e.part), component_color(Role::Body), false, of(false), Vec::new());
+        solid(Source::component(e, Role::Door), &format!("{} {}", e.name, kind_role(Role::Door)), component_color(Role::Door), true, of(true), Vec::new());
     }
     let generic = |role: Role| maker.is_none() || !matches!(role, Role::Body | Role::Door | Role::Wall(_) | Role::GlandPlate | Role::MountingPlate);
     for c in panel::components(e).into_iter().filter(|c| !c.boxes.is_empty() && generic(c.role)) {
         let name = if c.part.is_empty() { format!("{} {}", e.name, kind_role(c.role)) } else { format!("{} {} {}", e.name, kind_role(c.role), c.part) };
         let tris = c.boxes.into_iter().flat_map(up_box).collect();
-        solid(&name, component_color(c.role), matches!(c.role, Role::Door | Role::RoomWall(_)), tris, Vec::new());
+        solid(Source::component(e, c.role), &name, component_color(c.role), matches!(c.role, Role::Door | Role::RoomWall(_)), tris, Vec::new());
     }
     for it in e.items.iter().filter(|i| i.kind != ItemKind::Cutout) {
-        item.set(Some(it.id));
         // A busbar system: its copper bars and their insulating holders apart.
         if it.kind == ItemKind::Busbar {
-            for (color, name) in [(panel::busbars::COPPER, "Busbar"), (panel::busbars::HOLDER, "Busbar holder")] {
+            for (color, name, role) in [(panel::busbars::COPPER, "Busbar", ""), (panel::busbars::HOLDER, "Busbar holder", "holder")] {
                 let tris: Vec<Tri> = panel::busbars::mesh(prj, it).into_iter().filter(|t| t.1 == Some(color)).map(|t| t.0).collect();
-                solid(name, color, false, panel::place_triangles(e, it, tris).into_iter().map(|t| t.map(up)).collect(), Vec::new());
+                solid(Source::item(it.id, role), name, color, false, panel::place_triangles(e, it, tris).into_iter().map(|t| t.map(up)).collect(), Vec::new());
             }
             continue;
         }
@@ -149,19 +185,19 @@ pub fn enclosure_item_solids(prj: &Project, e: &Enclosure) -> Vec<(Option<u64>, 
                 (box_triangles(up([b0[0], b1[1], b0[2]]), up([b1[0], b0[1], b1[2]])), Vec::new())
             }
         };
-        solid(name, base, false, tris, colors);
+        solid(Source::item(it.id, ""), name, base, false, tris, colors);
     }
-    item.set(None);
     // The copper bars placed in the enclosure, bent as they are made.
     let m = &prj.layout.manufacturing;
     for b in m.bars.iter().filter(|b| b.enclosure == e.name && b.place.is_some()) {
-        solid(&format!("Copper bar {}", b.name), panel::busbars::COPPER, false, panel::copper::mesh(e, b, &m.bar_rules).into_iter().map(|t| t.map(up)).collect(), Vec::new());
+        // With a role: `Project::object_ids` leaves the bars out, so an item can have the same id.
+        solid(Source::of(b.id, "copper bar"), &format!("Copper bar {}", b.name), panel::busbars::COPPER, false, panel::copper::mesh(e, b, &m.bar_rules).into_iter().map(|t| t.map(up)).collect(), Vec::new());
     }
     // The drives of the machines on the floor (shafts, couplings, belts, gear cases).
     for d in panel::drives(prj, e) {
         let name = e.items.iter().find(|i| i.id == d.machine).map_or_else(|| "Drive".to_string(), |i| format!("{} drive", i.tag));
         let (tris, colors) = d.triangles.into_iter().map(|(t, c)| (t.map(up), c)).unzip();
-        solid(&name, [112, 116, 124], false, tris, colors);
+        solid(Source::of(d.machine, format!("drive {}", d.motor)), &name, [112, 116, 124], false, tris, colors);
     }
     out
 }
@@ -189,7 +225,8 @@ pub fn lineup_solids(prj: &Project, e: &Enclosure, lineup: bool) -> Vec<Solid> {
     out
 }
 
-/// Name of a component in the exported scene (machine data, not translated).
+/// Name of a component in the exported scene (machine data, not translated); part of the
+/// GlobalIds of the IFC export ([`Source::role`]), which change with it.
 fn kind_role(role: Role) -> &'static str {
     match role {
         Role::Body => "enclosure",
@@ -221,14 +258,19 @@ pub fn scene(prj: &Project) -> Vec<EnclosureScene> {
 
 /// The scene with, for every solid of an enclosure, the id of the panel item it shows.
 pub fn scene_items(prj: &Project) -> Vec<(EnclosureScene, Vec<Option<u64>>)> {
+    scene_sources(prj).into_iter().map(|(es, from)| (es, from.into_iter().map(|s| s.item).collect())).collect()
+}
+
+/// The scene with, for every solid of an enclosure, what it shows.
+pub fn scene_sources(prj: &Project) -> Vec<(EnclosureScene, Vec<Source>)> {
     let pos = panel::positions(&prj.layout);
     prj.layout
         .enclosures
         .iter()
         .zip(pos)
         .map(|(e, o)| {
-            let (items, solids) = enclosure_item_solids(prj, e).into_iter().unzip();
-            (EnclosureScene { name: e.name.clone(), offset: [o[0], e.build.plinth, o[2]], solids }, items)
+            let (from, solids) = enclosure_sources(prj, e).into_iter().unzip();
+            (EnclosureScene { name: e.name.clone(), offset: [o[0], e.build.plinth, o[2]], solids }, from)
         })
         .collect()
 }

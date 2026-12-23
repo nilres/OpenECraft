@@ -578,6 +578,7 @@ Door leaf {}	Ajtószárny {}
 Door leaf {} (front view)	Ajtószárny {} (elölnézet)
 Double socket outlet with PE	Kettős dugaszolóaljzat védőérintkezővel
 Downstream	Utána kapcsolt
+Downward shift of the connection point designations	A csatlakozásmegnevezések eltolása lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
 Drill	Fúró
@@ -1129,6 +1130,7 @@ Main contacts 4-pole	Főérintkezők, 4 pólusú
 Main distribution board	Főelosztó
 Main function	Főfunkció
 Main function with contact image	Főfunkció érintkezőtükörrel
+Main functions	Főfunkciók
 Main switch	Főkapcsoló
 Main switch 1-pole	Főkapcsoló, 1 pólusú
 Main switch 2-pole	Főkapcsoló, 2 pólusú
@@ -1328,7 +1330,6 @@ No report block at or below {}	Nincs kimutatásblokk a(z) {} szinten vagy alatta
 No revision style with the ID {}	Nincs {} azonosítójú revíziós stílus
 No revision style {}	Nincs {} revízióstílus
 No room has luminaires or asks for light	Egyetlen helyiségnek sincs lámpatestje, és egyik sem kér fényt
-No routed wire, cable or tube {}	Nincs fektetett vezeték, kábel vagy cső: {}
 No segment template named {}	Nincs ilyen nevű szegmenssablon: {}
 No subproject {}	Nincs ilyen alprojekt: {}
 No such page or level	Nincs ilyen oldal vagy szint
@@ -1840,6 +1841,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Jobb ajtószárny
 Right door leaf (front view)	Jobb ajtószárny (elölnézet)
 Right side panel	Jobb oldalfal
+Rightward shift of the connection point designations	A csatlakozásmegnevezések eltolása jobbra
 Ring earth electrode	Körföldelő
 Ring terminal	Gyűrűs saru
 Rivet nut	Szegecsanya
@@ -1988,6 +1990,7 @@ Short circuit between potentials {}	Rövidzárlat a következő potenciálok kö
 Short circuit between {} and {}	Rövidzárlat {} és {} között
 Short circuit between {} and {} through {}	Rövidzárlat {} és {} között ezen át: {}
 Shut-off valve	Elzárószelep
+Side of the connection point designations	A csatlakozásmegnevezések oldala
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Jel
 Signal and operating devices	Jelző- és kezelőkészülékek
@@ -2920,6 +2923,7 @@ yellow	sárga
 {}: linked to several fluid devices ({})	{}: több fluidkészülékhez kapcsolva ({})
 {}: load {} A above the usable {} A	{}: a(z) {} A terhelés meghaladja a használható {} A-t
 {}: load {} A above the usable {} A of the power supply	{}: a(z) {} A terhelés meghaladja a tápegység használható {} A-ét
+{}: main function not placed	{}: a főfunkció nincs elhelyezve
 {}: main function placed {} times	{}: a főfunkció {}-szor van elhelyezve
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: a(z) {} kA bekapcsolóképesség kisebb a(z) {} kA zárlati csúcsáramnál
 {}: member of several device groups ({})	{}: több készülékcsoport tagja ({})

@@ -4259,6 +4259,8 @@ name = "openecraft-formats"
 version = "0.1.7"
 dependencies = [
  "epaint_default_fonts",
+ "gif 0.13.3",
+ "image",
  "openecraft-aml",
  "openecraft-analysis",
  "openecraft-core",
@@ -4277,6 +4279,7 @@ dependencies = [
  "png 0.18.1",
  "resvg",
  "serde_json",
+ "tiff",
 ]
 
 [[package]]
@@ -4593,8 +4596,10 @@ dependencies = [
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
  "objc2-pdf-kit",
+ "openecraft-analysis",
  "openecraft-base",
  "openecraft-client",
+ "openecraft-core",
  "openecraft-fonts",
  "openecraft-i18n",
  "openecraft-jt",

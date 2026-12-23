@@ -1,0 +1,1 @@
+- **New project name in the project folder:** renaming a project whose folder is saved on every change now also changes the name in its `.oecproj` file; until now it kept the old name until the whole project was saved.

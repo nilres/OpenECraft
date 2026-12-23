@@ -1103,8 +1103,8 @@ pub fn add_pipe_run(prj: &mut Project, room: usize, face: Face, points: &[P], of
         points,
         width,
         classes: vec![Class::Fluid],
-        reserve: 0.0,
         face: Some(face),
+        ..Default::default()
     };
     let id = path.id;
     prj.layout.enclosures[room].paths.push(path);
