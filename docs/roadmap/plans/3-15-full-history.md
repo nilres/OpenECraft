@@ -63,7 +63,9 @@ history queries answer on CLI and MCP, and an export carries no history.
    - **3b**: "undo the rest" in the editor and as `rest` of the tool `undo`.
    - **3c**: the merge barrier. Built: the working copy notes in `journal/arrivals.json` which lines of other clients
      came with a merge or pull and after which own line; `past` places them behind the own steps before them.
-   - Left: the command line's own runs resumed, `Writers` only as the cache of the session.
+   - Not built: the steps of earlier runs are not resumed on the command line and the MCP server. The command line
+     refuses `undo`, and an agent of the MCP server would take back what the user did in the editor before, which the
+     editor's own agents may not either. `Writers` is seeded from the history on opening and serves the session from there.
 4. **Clean-up command** `clean_history`: drops the segments before a date into a new base segment that names the
    hash of what it replaced, as one step that `check` accepts; undo before the cut is refused with that reason;
    `--dry_run` lists what would go. *Done when:* a cleaned history passes `check`, is smaller, and its queries still
