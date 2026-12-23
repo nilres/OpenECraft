@@ -93,7 +93,8 @@ fn worst(printed: &Picture, expected: &Picture) -> (usize, String) {
 }
 
 /// Where the pictures differ: a line, a text or a fill that is missing, moved or of
-/// another colour.
+/// another colour. Colours less than about 100 apart pass for each other, so a light fill
+/// on white has to be checked by its pixels.
 fn difference(printed: &Picture, expected: &Picture) -> Option<String> {
     let (n, place) = worst(printed, expected);
     (n > SPECKS).then(|| format!("{n} pixels {place}"))
@@ -183,7 +184,7 @@ fn a_missing_letter_or_line_is_a_difference() {
 
 #[test]
 fn lines_dashes_and_fills_are_drawn_as_in_the_svg() {
-    same("<line x1=\"5\" y1=\"5\" x2=\"55\" y2=\"5\" stroke=\"#000\" stroke-width=\"0.35\" stroke-linecap=\"round\"/>\
+    let page = same("<line x1=\"5\" y1=\"5\" x2=\"55\" y2=\"5\" stroke=\"#000\" stroke-width=\"0.35\" stroke-linecap=\"round\"/>\
           <line x1=\"5\" y1=\"8\" x2=\"55\" y2=\"14\" stroke=\"#c00\" stroke-width=\"0.5\" stroke-linecap=\"round\" stroke-dasharray=\"1.5 1\"/>\
           <polyline points=\"5,18 15,18 15,28 8,20\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/>\
           <circle cx=\"25\" cy=\"25\" r=\"5\" fill=\"none\" stroke=\"#1a3d8f\" stroke-width=\"0.7\"/>\
@@ -191,12 +192,30 @@ fn lines_dashes_and_fills_are_drawn_as_in_the_svg() {
           <polygon points=\"35,18 50,18 42,34\" fill=\"#dcdcdc\" stroke=\"#000\" stroke-width=\"0.35\" stroke-linecap=\"round\"/>\
           <path d=\"M5,32 C10,25 20,40 25,35 Q30,30 32,36\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.5\"/>\
           <path fill-rule=\"evenodd\" d=\"M52,20 h6 v6 h-6 z M54,22 h2 v2 h-2 z\" fill=\"#000\"/>");
+    // Too light for the comparison: the inside of the triangle.
+    assert_eq!(page.at(840, 440), [0xdc; 3]);
 }
 
 #[test]
 fn a_line_without_length_is_a_dot() {
     let dot = same("<line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"20\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\"/>");
     assert_eq!(dot.at(600, 400), [0; 3]);
+}
+
+/// As in the SVG: a line without length has no dashes.
+#[test]
+fn a_dashed_line_without_length_is_not_drawn() {
+    let page = same("<line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"20\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"1.5 1\"/>");
+    assert!(page.pixels.iter().all(|p| *p == [255; 3]));
+}
+
+/// Each picture shows what lies under its own place, on turned paper too.
+#[test]
+fn several_transparent_pictures_show_what_is_under_each() {
+    let image = |x: u32, y: u32| format!("<image x=\"{x}\" y=\"{y}\" width=\"20\" height=\"10\" preserveAspectRatio=\"none\" image-rendering=\"optimizeSpeed\" href=\"data:image/png;base64,{}\"/>", half_red());
+    let page = same(&format!("<rect x=\"16\" y=\"6\" width=\"6\" height=\"6\" fill=\"#00f\"/><rect x=\"46\" y=\"26\" width=\"6\" height=\"6\" fill=\"#080\"/>{}{}", image(5, 4), image(35, 24)));
+    assert_eq!((page.at(380, 180), page.at(980, 580)), ([0, 0, 255], [0, 0x88, 0]));
+    assert_eq!((page.at(200, 180), page.at(800, 580)), ([255, 0, 0], [255, 0, 0]));
 }
 
 #[test]

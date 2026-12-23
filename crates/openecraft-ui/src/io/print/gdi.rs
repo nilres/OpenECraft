@@ -7,6 +7,7 @@
 use super::Placed;
 use resvg::tiny_skia::{self, PathSegment, Point, Transform};
 use resvg::usvg::{self, fontdb, Node, Paint};
+use std::cell::OnceCell;
 use std::collections::HashMap;
 use windows_sys::Win32::Foundation::{COLORREF, POINT};
 use windows_sys::Win32::Graphics::Gdi::{
@@ -35,7 +36,7 @@ pub fn draw(hdc: HDC, tree: &usvg::Tree, placed: &Placed) -> Result<(), String> 
         SetTextAlign(hdc, TA_BASELINE);
         SetStretchBltMode(hdc, HALFTONE);
     }
-    let mut canvas = Canvas { hdc, tree, page, placed, fonts: HashMap::new() };
+    let mut canvas = Canvas { hdc, tree, page, placed, fonts: HashMap::new(), whole: OnceCell::new() };
     let result = canvas.nodes(tree.root(), page);
     // SAFETY: the state saved above; the fonts are deselected with it.
     unsafe { RestoreDC(hdc, -1) };
@@ -120,6 +121,8 @@ struct Canvas<'a> {
     placed: &'a Placed,
     /// The fonts of the texts as fonts of GDI, none where Windows has not the same.
     fonts: HashMap<fontdb::ID, Option<HFONT>>,
+    /// The page as a picture, drawn once when the first picture needs what lies under it.
+    whole: OnceCell<tiny_skia::Pixmap>,
 }
 
 impl Canvas<'_> {
@@ -180,7 +183,14 @@ impl Canvas<'_> {
         let stroke = stroke.to_tiny_skia();
         let fineness = tiny_skia::PathStroker::compute_resolution_scale(&ts);
         // The dashes as lines of their own, as `resvg` draws them.
-        let dashed = stroke.dash.as_ref().and_then(|d| p.data().dash(d, fineness));
+        let dashed = match &stroke.dash {
+            Some(d) => match p.data().dash(d, fineness) {
+                Some(dashes) => Some(dashes),
+                // No dash at all: a line without length.
+                None => return Ok(()),
+            },
+            None => None,
+        };
         let path = dashed.as_ref().unwrap_or(p.data());
         // A pen is round: a stroke that is stretched one way is filled instead.
         let (a, b) = (ts.sx.hypot(ts.ky), ts.kx.hypot(ts.sy));
@@ -380,6 +390,20 @@ impl Canvas<'_> {
         (!font.is_null()).then_some(font)
     }
 
+    /// The whole page as a picture, `scale` of its pixels for one of the device.
+    fn whole(&self, scale: f32) -> Result<&tiny_skia::Pixmap, String> {
+        if let Some(page) = self.whole.get() {
+            return Ok(page);
+        }
+        let p = self.placed;
+        let (w, h) = ((p.width as f32 * scale).ceil().max(1.0), (p.height as f32 * scale).ceil().max(1.0));
+        let mut page = tiny_skia::Pixmap::new(w as u32, h as u32).ok_or("page too large")?;
+        page.fill(tiny_skia::Color::WHITE);
+        let ts = self.page.post_translate(-p.x as f32, -p.y as f32).post_scale(w / p.width as f32, h / p.height as f32);
+        resvg::render(self.tree, ts, &mut page.as_mut());
+        Ok(self.whole.get_or_init(|| page))
+    }
+
     /// Sends the place of `node` on the page as a picture: the node alone where it is
     /// opaque, all the page shows where it is not (what lies under a transparent
     /// picture). What follows is drawn over it.
@@ -401,21 +425,21 @@ impl Canvas<'_> {
         let scale = (super::MAX_DPI / 96.0 / self.page.sx.hypot(self.page.ky)).min(1.0);
         let (w, h) = ((width as f32 * scale).ceil().max(1.0), (height as f32 * scale).ceil().max(1.0));
         let on_picture = |t: Transform| t.post_translate(-left as f32, -top as f32).post_scale(w / width as f32, h / height as f32);
-        let empty = || tiny_skia::Pixmap::new(w as u32, h as u32).ok_or("page too large");
-        let mut alone = empty()?;
+        let mut alone = tiny_skia::Pixmap::new(w as u32, h as u32).ok_or("page too large")?;
         if let Some(b) = node.abs_layer_bounding_box() {
             // `render_node` moves the node by these bounds.
             resvg::render_node(node, on_picture(ts).pre_translate(b.x(), b.y()), &mut alone.as_mut());
         }
         let mut bits = alone.take();
         if bits.as_chunks::<4>().0.iter().any(|p| p[3] != 255) {
-            let mut page = empty()?;
-            page.fill(tiny_skia::Color::WHITE);
-            resvg::render(self.tree, on_picture(self.page), &mut page.as_mut());
-            for (pixel, page) in bits.as_chunks_mut::<4>().0.iter_mut().zip(page.data().as_chunks::<4>().0) {
-                if pixel[3] != 255 {
-                    *pixel = *page;
-                }
+            let page = self.whole(scale)?;
+            // The pixel of the page under the middle of a pixel of the picture.
+            let under = |i: u32, start: i32, step: f32, size: i32, pixels: u32| (((start as f32 + (i as f32 + 0.5) * step) * pixels as f32 / size as f32) as u32).min(pixels - 1);
+            for (i, pixel) in bits.as_chunks_mut::<4>().0.iter_mut().enumerate().filter(|(_, pixel)| pixel[3] != 255) {
+                let (x, y) = (i as u32 % w as u32, i as u32 / w as u32);
+                let x = under(x, left - p.x, width as f32 / w, p.width, page.width());
+                let y = under(y, top - p.y, height as f32 / h, p.height, page.height());
+                *pixel = page.data().as_chunks::<4>().0[y as usize * page.width() as usize + x as usize];
             }
         }
         // Opaque: premultiplied equals straight; GDI wants blue, green, red.
