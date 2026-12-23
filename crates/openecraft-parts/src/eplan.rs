@@ -740,8 +740,8 @@ fn group_variants(read: &mut [(String, Part)], partnr: &str) {
 }
 
 /// The parts of an EPLAN parts XML file. A part with several variants gives one whole part per
-/// variant, numbered by [`variant_numbers`]; the others are
-/// variants of the one with the number of the part (`group_variants`).
+/// variant, numbered by [`variant_numbers`]; the others are variants of the one with the number of the part
+/// (`group_variants`).
 pub fn from_eplan_xml(text: &str) -> Result<Vec<Part>, String> {
     from_eplan_documents(&[text])
 }
@@ -980,7 +980,7 @@ fn write_group(out: &mut String, group: &[&Part], names: &Names) {
     for ((p, attrs), id) in group.iter().zip(&all).zip(group_ids(group)) {
         // A number the import would give it anyway is not written, as EPLAN has none on a variant.
         let implied = p.number == *base || (id != "1" && p.number == variant_number(base, &id));
-        let own: Vec<_> = attrs.iter().filter(|a| if a.0 == "P_ARTICLE_PARTNR" { !implied } else { !shared(a) }).cloned().collect();
+        let own: Vec<_> = attrs.iter().filter(|a| if a.0 == "P_ARTICLE_PARTNR" { !implied } else { !common.contains(a) }).cloned().collect();
         let _ = write!(body, "  <variant P_ARTICLE_VARIANT=\"{}\"", esc(&id));
         write_attributes(&mut body, &own);
         let mut inner = String::new();

@@ -109,3 +109,17 @@ fn a_new_variant_is_not_merged_into_its_base() {
         assert_eq!((variant.variant_of.as_str(), variant.voltage.as_str(), variant.weight), (number, "230 V", 0.0), "{number}");
     }
 }
+
+/// The other way round: a part is not taken for a known variant that has its order number, nor a variant of itself.
+#[test]
+fn a_part_is_not_merged_into_a_known_variant() {
+    let part = |number: &str, of: &str, id: &str| Part { number: number.into(), variant_of: of.into(), variant: id.into(), order_number: "3RT20151BB41".into(), manufacturer: "ACME".into(), ..Default::default() };
+    let known = part("OLD.BLUE", "OLD.K1", "2");
+    let merged = merge_imported(vec![part("ACME.K1", "", ""), part("ACME.K1-V2", "ACME.K1", "2")], [&known]);
+    assert_eq!((merged.merged, merged.renamed.len(), merged.parts.len()), (0, 0, 2));
+    // Imported before variants were grouped, with its part deleted since: both are that one part.
+    let known = part("ACME.K1-V2", "", "");
+    let merged = merge_imported(vec![part("ACME.K1", "", ""), part("ACME.K1-V2", "ACME.K1", "2")], [&known]);
+    assert_eq!(merged.parts.len(), 1);
+    assert_eq!((merged.parts[0].variant_of.as_str(), merged.parts[0].variant.as_str()), ("", ""), "no variant of itself");
+}
