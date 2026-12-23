@@ -606,6 +606,29 @@ async fn passwords_and_failed_sign_ins() {
 }
 
 #[tokio::test]
+async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
+    let app = router(state(Some(TOKEN)).with_trusted_proxies(openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }));
+    sign_up(&app, "anna", "Reader", "").await;
+    let login = |spoofed: String, client: &'static str| async {
+        let req = Request::builder()
+            .method("POST")
+            .uri("/api/v1/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("CF-Connecting-IP", spoofed)
+            .header("X-Forwarded-For", client)
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+            .body(Body::from(r#"{"name": "anna", "password": "guess"}"#))
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().status()
+    };
+    for i in 0..openecraft_auth::throttle::FREE_ATTEMPTS {
+        assert_eq!(login(format!("198.51.100.{i}"), "203.0.113.1").await, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.2").await, StatusCode::UNAUTHORIZED, "another client is not slowed down");
+}
+
+#[tokio::test]
 async fn unknown_tokens_are_refused_for_reading() {
     let app = app(Some(TOKEN));
     // No token reads anonymously, a wrong or expired one is an error.

@@ -89,7 +89,7 @@ async fn main() {
         log::info!("sign-in with directory {} ({})", d.id, d.url);
     }
     for p in &args.trusted_proxies {
-        log::info!("client addresses of requests from {p} are taken from CF-Connecting-IP / X-Forwarded-For");
+        log::info!("client addresses of requests from {p} are taken from {}", args.client_ip_header);
     }
     let token = args.token;
     if openecraft_auth::server_config::secret_on_command_line(std::env::args(), "--token") {
@@ -107,7 +107,7 @@ async fn main() {
         }
     };
     let server = routes::Server { store, sessions: sessions::Sessions::with_history(history), users, access, throttle: Default::default(), views: Default::default() };
-    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies(args.trusted_proxies) };
+    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies { addresses: args.trusted_proxies, client_header: args.client_ip_header } };
     if let Some(verifier) = state.cloudflare.clone() {
         tokio::spawn(async move { verifier.prefetch().await });
     }

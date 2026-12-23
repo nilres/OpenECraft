@@ -25,6 +25,6 @@ pub use account::*;
 pub use config::{write_private, AccessConfig, AccessFile};
 pub use directory::{common_name, sign_in, Directory, DirectoryKind, SignInError};
 pub use errors::{announced_size, error_text, json_errors};
-pub use headers::{security_headers, ClientIp, TrustedProxies, DEFAULT_CSP};
+pub use headers::{client_ip_header, security_headers, ClientIp, TrustedProxies, DEFAULT_CLIENT_IP_HEADER, DEFAULT_CSP};
 pub use log_text::log_text;
 pub use throttle::Throttle;
