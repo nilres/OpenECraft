@@ -1671,16 +1671,16 @@ impl ProjectFolder {
     /// The PDF is drawn with the reports of a registry (built-in and of plugins), as
     /// `archive::archive_with`.
     pub fn archive_with(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
-        let beside = self.beside_project()?;
+        let beside = self.beside_project(opts)?;
         self.archive_beside(prj, opts, reports, beside)
     }
 
-    /// The `models/`, `library/` and `history/` files of the disk an archive of this folder takes
-    /// ([`ProjectFolder::archive_with`]), read at once: an archive written beside the window (a job)
+    /// The `models/`, `library/` and (not with `no_history`) `history/` files of the disk an archive
+    /// of this folder takes ([`ProjectFolder::archive_with`]), read at once: an archive written beside the window (a job)
     /// takes them as they were when it started, while the window's saves go on.
-    pub fn beside_project(&self) -> Result<Beside, String> {
+    pub fn beside_project(&self, opts: &ArchiveOptions) -> Result<Beside, String> {
         let mut files = Vec::new();
-        for top in [MODELS, LIBRARY, "history"] {
+        for top in [MODELS, LIBRARY].into_iter().chain((!opts.no_history).then_some("history")) {
             for path in walk(&*self.fs, &self.dir().join(top)) {
                 let rel = rel_path(self.dir(), &path);
                 if !volatile(&rel) && !library::is_file(&rel) {
@@ -1691,7 +1691,7 @@ impl ProjectFolder {
         Ok(Beside(files))
     }
 
-    /// [`ProjectFolder::archive_with`] with the files `beside` read before.
+    /// [`ProjectFolder::archive_with`] with the files `beside` read before with the same options.
     pub fn archive_beside(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports, beside: Beside) -> Result<Vec<u8>, String> {
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -1708,7 +1708,7 @@ impl ProjectFolder {
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
         entries.extend([(".gitattributes".to_string(), ATTRIBUTES.as_bytes().to_vec()), (".gitignore".to_string(), IGNORE.as_bytes().to_vec())]);
-        entries.extend(beside.0.into_iter().filter(|(rel, _)| !opts.no_history || !rel.starts_with("history/")));
+        entries.extend(beside.0);
         let mut zip = ZipWriter::new(&opts.date);
         for (name, content) in &entries {
             zip.add(name, content);

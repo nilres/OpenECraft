@@ -357,6 +357,7 @@ fn an_archive_without_history_holds_none_and_opens() {
     let files = |opts: &ArchiveOptions| archive::manifest(&folder.archive_with(&prj, opts, Vec::new()).unwrap()).unwrap().files;
     assert!(segments.iter().all(|s| files(&ArchiveOptions::default()).iter().any(|f| f == s)), "all of it by default");
     let opts = ArchiveOptions { no_history: true, ..Default::default() };
+    assert!(folder.beside_project(&opts).unwrap().0.iter().all(|(rel, _)| !rel.starts_with("history/")), "not even read");
     assert!(!files(&opts).iter().any(|f| f.starts_with("history/")) && files(&opts).iter().any(|f| f == "models/part.stl"));
     let copy = base.join("copy");
     let (unpacked, _) = ProjectFolder::unpack(&folder.archive_with(&prj, &opts, Vec::new()).unwrap(), &copy).unwrap();
@@ -3375,7 +3376,7 @@ fn an_archive_takes_the_files_beside_the_project_as_they_were_when_it_started() 
     let dir = base.join("plant");
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
-    let beside = folder.beside_project().unwrap();
+    let beside = folder.beside_project(&ArchiveOptions::default()).unwrap();
     std::fs::remove_file(dir.join("models/part.stl")).unwrap();
     std::fs::write(dir.join("models/new.stl"), b"solid").unwrap();
     let bytes = folder.archive_beside(&prj, &ArchiveOptions::default(), Vec::new(), beside).unwrap();
