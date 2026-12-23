@@ -123,7 +123,8 @@ impl Branch {
             theirs.remove(storage::NEXT_ID_FILE);
         }
         let (mut files, found) = storage::merge::merge_files(&base, &ours, &theirs);
-        let conflicts = conflicts_of(&found);
+        let mut conflicts = conflicts_of(&found);
+        name_devices(&mut conflicts, [&ours, &theirs], [main, &head]);
         let open: Vec<Conflict> = conflicts.iter().filter(|c| !take.contains_key(&c.file)).cloned().collect();
         if !open.is_empty() {
             return Err(open);
@@ -232,8 +233,8 @@ fn check(base: &Project, main: &Project, head: &Project, merged: &Project) -> Re
             return Err(tr_fmt!("The project and the branch each have a device {} of their own: rename one of them, then merge", tag));
         }
     }
-    // The files name a device by its tag: what one side added to a device under the name the other side changed would be
-    // a second device.
+    // Pages name a device by its id and follow the new name; its data and the keys of its routes are filed by its tag:
+    // what one side added there under the name the other side changed would be a second device.
     let used = merged.device_tags();
     for (tag, id) in base.names.iter() {
         for (renamed, other) in [(head, main), (main, head)] {
@@ -255,6 +256,25 @@ fn conflicts_of(found: &[String]) -> Vec<Conflict> {
     }).collect();
     out.sort();
     out
+}
+
+/// Names the device of each conflict in a table by device by its tag: the file and the place name only its id.
+fn name_devices(conflicts: &mut [Conflict], sides: [&Files; 2], projects: [&Project; 2]) {
+    if conflicts.is_empty() {
+        return;
+    }
+    let projects = projects.map(|prj| prj.complete());
+    for c in conflicts {
+        let field = c.file.strip_prefix("data/").and_then(|rest| rest.split_once('/')).map(|(field, _)| field);
+        if !field.is_some_and(|field| storage::BY_DEVICE.contains(&field)) {
+            continue;
+        }
+        let row = |files: &Files| serde_json::from_slice::<BTreeMap<String, serde::de::IgnoredAny>>(files.get(&c.file)?).ok()?.into_keys().next();
+        let Some(key) = sides.into_iter().find_map(row) else { continue };
+        let Some((id, _)) = crate::model::device_ref::key_id(&key) else { continue };
+        let Some(tag) = projects.iter().find_map(|prj| prj.names.tag_of(id)) else { continue };
+        c.place = if c.place.contains(&key) { c.place.replacen(&key, tag, 1) } else { format!("{tag}: {}", c.place) };
+    }
 }
 
 /// The file `name` of `files` alone.

@@ -196,6 +196,12 @@ fn files_stay_in_the_root_folder() {
     let report: serde_json::Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!((r["isError"].as_bool(), report["failed"].as_u64(), report["results"][0]["ok"].as_bool()), (Some(false), Some(0), Some(true)), "{r}");
     assert!(s.project().is_ok());
+    // A batch among the steps names its files as it would alone.
+    let master = json!({ "command": "set_library_master", "args": { "folder": std::env::temp_dir().join("oec-elsewhere").display().to_string() } });
+    let r = call_tool(&mut s, "run_script", json!({ "files": "plan.oec", "steps": [{ "command": "batch", "args": { "steps": [master] } }] }));
+    let report: serde_json::Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!((report["results"][0]["ok"].as_bool(), report["results"][0]["code"].as_str()), (Some(false), Some("refused")), "{r}");
+    assert!(report["results"][0]["error"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
     // A project whose file name is only dots does not lead the files named after it out of the folder.
     let dots = root.join("...oec");
     std::fs::copy(&inside, &dots).unwrap();
@@ -622,4 +628,65 @@ fn run_code_takes_a_check_scheme_of_the_project_as_a_name() {
     let r = call_tool(&mut s, "run_code", json!({ "code": "oec.check({ scheme: 'strict' }); 1" }));
     assert_eq!(r["isError"], false, "{r}");
     let _ = std::fs::remove_dir_all(&root);
+}
+
+/// What a stored script calls is known only while it runs: the folder and the tools of the server hold for its commands.
+#[test]
+fn a_stored_script_stays_inside_the_limits_of_the_server() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-script-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    let define = |name: &str, step: Value| json!({ "definition": { "name": name, "params": [{ "name": "at", "kind": "str", "help": "" }], "steps": [step] } });
+    assert_eq!(call_tool(&mut s, "new_project", json!({}))["isError"], false);
+    let r = call_tool(&mut s, "define_script", define("master", json!({ "command": "set_library_master", "args": { "folder": { "=": "at" } } })));
+    assert_eq!(r["isError"], false, "{r}");
+    assert!(names(&mut s).contains(&"script_master".to_string()));
+    // A relative folder is in the root folder, as for a call of the command itself.
+    let r = call_tool(&mut s, "script_master", json!({ "at": "library" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let kept = s.project().unwrap().standards.masters.clone();
+    assert!(format!("{kept:?}").contains(&format!("oec-mcp-script-{}", std::process::id())), "{kept:?}");
+    let outside = root.parent().unwrap().join("elsewhere").display().to_string();
+    let r = call_tool(&mut s, "script_master", json!({ "at": outside }));
+    assert_eq!(r["isError"], true, "{r}");
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    let r = call_tool(&mut s, "batch", json!({ "steps": [{ "command": "script_master", "args": { "at": outside } }] }));
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    // A restricted offer with the script but not its command.
+    s.mcp_tools = vec!["script_master".into()];
+    s.mcp_tools_restricted = true;
+    let r = call_tool(&mut s, "script_master", json!({ "at": "inside" }));
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("set_library_master is not among the tools"), "{r}");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+/// The author of a script names its parameters: `target` is a file of other tools, not here.
+#[test]
+fn a_parameter_of_a_stored_script_is_no_file_by_its_name() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-script-names-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    call_tool(&mut s, "new_project", json!({}));
+    let page = s.project().unwrap().pages[0].name.clone();
+    let step = json!({ "command": "set_page", "args": { "page": page, "description": { "=": "target" } } });
+    let def = json!({ "name": "note", "params": [{ "name": "target", "kind": "str", "help": "" }], "steps": [step] });
+    assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    let described = |s: &mut Session| all_tools(s).into_iter().find(|t| t["name"] == "script_note").unwrap()["description"].as_str().unwrap().to_string();
+    assert!(described(&mut s).contains("without a description"));
+    let mut def = def;
+    def["help"] = json!("Writes a note");
+    assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    assert!(described(&mut s).contains("its author describes it as: Writes a note"), "the words of the project are told apart from those of the server");
+    for (tool, args) in [
+        ("script_note", json!({ "target": "../-K1" })),
+        ("batch", json!({ "steps": [{ "command": "script_note", "args": { "target": "../-K1" } }] })),
+    ] {
+        call_tool(&mut s, "set_page", json!({ "page": page, "description": "" }));
+        let r = call_tool(&mut s, tool, args);
+        assert_eq!(r["isError"], false, "{r}");
+        assert_eq!(s.project().unwrap().pages[0].description, "../-K1");
+    }
+    std::fs::remove_dir_all(&root).ok();
 }

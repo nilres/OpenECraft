@@ -69,6 +69,23 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   `<name>.state.json` (revisión, contador de identificadores, quién creó y modificó por
   última vez el proyecto) en el directorio de datos. Un guardado escribe solo los archivos que han cambiado. Los archivos de proyecto de versiones anteriores (`<name>.oec`) se convierten en el
   primer inicio y se conservan como `<name>.oec.bak`.
+- **Proyectos de un formato de archivo anterior:** el servidor lee un proyecto así tal como
+  está y lo escribe en el formato actual en el primer guardado que lo modifica. Desde
+  entonces las versiones anteriores de OpenECraft, en el servidor y en cada equipo, no
+  pueden abrir el proyecto. Justo antes de ese guardado el servidor conserva una vez el
+  proyecto tal como estaba, en `.backups/<name>/format<N>/` en el directorio de datos
+  (`<N>` es el formato anterior; `format<N>.1` cuando ese nombre contiene otro estado), e
+  indica el lugar en su registro. Si no se puede hacer la copia (disco lleno, sin permisos),
+  el guardado se rechaza y el proyecto queda como estaba. Las copias no son proyectos del
+  servidor: ninguna lista, página o petición las muestra, solo llega a ellas quien puede
+  leer el directorio de datos. Al eliminar un proyecto se eliminan también sus copias. Un
+  administrador puede eliminar una copia que ya nadie necesite.
+- **Restaurar una copia así:** detenga el servidor, saque `<name>` y `<name>.state.json` del
+  directorio de datos, copie la carpeta `<name>` y el archivo `<name>.state.json` (si
+  existe) de `.backups/<name>/format<N>/` al directorio de datos e inicie la versión del
+  servidor que usaba antes. Faltarán entonces todos los cambios hechos desde la copia. La
+  versión actual también abre el proyecto restaurado y lo convierte de nuevo en el siguiente
+  cambio.
 - Con `--token` (u `OPENECRAFT_PROJECT_TOKEN`) cada petición necesita
   `Authorization: Bearer <token>`; sin él, sin cuentas de usuario y sin directorios, todo
   el que llega al servidor puede modificar sus proyectos, pero solo los clientes de la
@@ -101,6 +118,13 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` en el archivo de configuración): responde
   bajo la ruta y también en la raíz; el editor usa entonces
   `https://example.com/projects`.
+- Detrás de un proxy inverso todas las peticiones proceden de la dirección del proxy:
+  indíquela con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de
+  configuración), para que los inicios de sesión fallidos se cuenten por cliente. El cliente
+  es la última dirección de `X-Forwarded-For`, que añaden nginx (con
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy y un Cloudflare
+  Tunnel; `--client-ip-header` (`client_ip_header`) indica otra cabecera, que el proxy tiene
+  que definir por sí mismo ([Cloudflare](access-control.md#cloudflare-access-servidor-de-artículos)).
 - **Cuentas de usuario** (`users.json` en el directorio de datos, hashes de contraseña
   Argon2): los lectores abren los proyectos en solo lectura, los revisores además guardan
   comentarios, marcado y aprobaciones, los editores bloquean, modifican, guardan y crean
