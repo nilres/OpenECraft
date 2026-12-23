@@ -82,10 +82,16 @@ impl VisioGeom {
             }
             VisioGeom::Circle { cx, cy, r, .. } => Some((cx - r, cy - r, cx + r, cy + r)),
             VisioGeom::Curve { pieces, .. } => {
+                // The control points may lie far outside of the curve.
+                const STEPS: usize = 32;
                 let first = pieces.first()?[0];
                 let (mut min_x, mut min_y, mut max_x, mut max_y) = (first.0, first.1, first.0, first.1);
-                for piece in pieces {
-                    for &(x, y) in piece {
+                for [p0, p1, p2, p3] in pieces {
+                    for i in 1..=STEPS {
+                        let t = i as f64 / STEPS as f64;
+                        let u = 1.0 - t;
+                        let at = |a: f64, b: f64, c: f64, d: f64| u * u * u * a + 3.0 * u * u * t * b + 3.0 * u * t * t * c + t * t * t * d;
+                        let (x, y) = (at(p0.0, p1.0, p2.0, p3.0), at(p0.1, p1.1, p2.1, p3.1));
                         min_x = min_x.min(x);
                         min_y = min_y.min(y);
                         max_x = max_x.max(x);
@@ -296,9 +302,10 @@ impl Draw for VsdxDraw {
     }
 }
 
-/// Canonical geometry key for a symbol group's non-text geometry (translation-invariant).
+/// Canonical geometry key for a symbol group's non-text geometry (translation-invariant) and its
+/// bounds; none for a symbol that gets no master.
 fn symbol_geom_fingerprint(sym_key: &str, children: &[VisioGeom]) -> Option<(String, (f64, f64, f64, f64))> {
-    if sym_key.is_empty() {
+    if sym_key.is_empty() || children.iter().any(|c| matches!(c, VisioGeom::Group { .. })) {
         return None;
     }
     let geoms: Vec<&VisioGeom> = children.iter().filter(|c| !matches!(c, VisioGeom::Text { .. })).collect();
@@ -323,16 +330,17 @@ fn symbol_geom_fingerprint(sym_key: &str, children: &[VisioGeom]) -> Option<(Str
     Some((fp, (min_x, min_y, max_x, max_y)))
 }
 
-fn q4(v: f64) -> i64 {
-    (v * 10_000.0).round() as i64
+/// Micrometres: places on the grid are whole numbers, so that rounding hardly ever tells equal symbols apart.
+fn quantum(v: f64) -> i64 {
+    (v * MM_PER_INCH * 1000.0).round() as i64
 }
 
 fn append_geom_fingerprint(out: &mut String, item: &VisioGeom, origin: (f64, f64)) {
     match item {
         VisioGeom::Poly { pts, closed, width_in, color, dashed, fill } => {
-            let _ = write!(out, "P:{}:{}:{}:{}:{:?}:", *closed as u8, *dashed as u8, q4(*width_in), color, fill);
+            let _ = write!(out, "P:{}:{}:{}:{}:{:?}:", *closed as u8, *dashed as u8, quantum(*width_in), color, fill);
             for &(x, y) in pts {
-                let _ = write!(out, "{},{};", q4(x - origin.0), q4(y - origin.1));
+                let _ = write!(out, "{},{};", quantum(x - origin.0), quantum(y - origin.1));
             }
             out.push('|');
         }
@@ -340,39 +348,35 @@ fn append_geom_fingerprint(out: &mut String, item: &VisioGeom, origin: (f64, f64
             let _ = write!(
                 out,
                 "C:{},{},{}:{}:{}:{:?}|",
-                q4(cx - origin.0),
-                q4(cy - origin.1),
-                q4(*r),
-                q4(*width_in),
+                quantum(cx - origin.0),
+                quantum(cy - origin.1),
+                quantum(*r),
+                quantum(*width_in),
                 color,
                 fill
             );
         }
         VisioGeom::Curve { pieces, closed, width_in, color, fill } => {
-            let _ = write!(out, "B:{}:{}:{}:{:?}:", *closed as u8, q4(*width_in), color, fill);
+            let _ = write!(out, "B:{}:{}:{}:{:?}:", *closed as u8, quantum(*width_in), color, fill);
             for piece in pieces {
                 for &(x, y) in piece {
-                    let _ = write!(out, "{},{};", q4(x - origin.0), q4(y - origin.1));
+                    let _ = write!(out, "{},{};", quantum(x - origin.0), quantum(y - origin.1));
                 }
             }
             out.push('|');
         }
-        VisioGeom::Group { children, .. } => {
-            out.push_str("G{");
-            for c in children {
-                if !matches!(c, VisioGeom::Text { .. }) {
-                    append_geom_fingerprint(out, c, origin);
-                }
-            }
-            out.push_str("}|");
-        }
-        VisioGeom::Text { .. } => {}
+        VisioGeom::Group { .. } | VisioGeom::Text { .. } => {}
     }
 }
+
+/// ID of the first shape in the group of a master; the others follow in the order they are drawn.
+const FIRST_MASTER_SHAPE: u32 = 2;
 
 struct ExportMaster {
     id: u32,
     name: String,
+    /// Width and height in inches.
+    size: (f64, f64),
     xml: String,
 }
 
@@ -445,7 +449,7 @@ fn collect_export_masters(
         let _ = writeln!(xml, "      <Cell N=\"LinePattern\" V=\"0\"/>");
         let _ = writeln!(xml, "      <Cell N=\"FillPattern\" V=\"0\"/>");
         xml.push_str("      <Shapes>\n");
-        let mut next_id = 2u32;
+        let mut next_id = FIRST_MASTER_SHAPE;
         for child in children {
             if !matches!(child, VisioGeom::Text { .. }) {
                 write_shape(&mut xml, child, (min_x, min_y), empty_map, &mut next_id, 8);
@@ -457,7 +461,7 @@ fn collect_export_masters(
         xml.push_str("</MasterContents>\n");
 
         id_by_fp.insert(fp, id);
-        masters.push(ExportMaster { id, name, xml });
+        masters.push(ExportMaster { id, name, size: (w, h), xml });
     }
 }
 
@@ -488,14 +492,19 @@ fn write_shape(
                     let _ = writeln!(out, "{pad}  <Cell N=\"Height\" V=\"{h:.6}\"/>");
                     let _ = writeln!(out, "{pad}  <Cell N=\"LocPinX\" V=\"{:.6}\"/>", w * 0.5);
                     let _ = writeln!(out, "{pad}  <Cell N=\"LocPinY\" V=\"{:.6}\"/>", h * 0.5);
-                    let texts: Vec<&VisioGeom> = children.iter().filter(|c| matches!(c, VisioGeom::Text { .. })).collect();
-                    if !texts.is_empty() {
-                        let _ = writeln!(out, "{pad}  <Shapes>");
-                        for t in texts {
-                            write_shape(out, t, (min_x, min_y), masters, next_id, indent + 4);
+                    // Every shape of the master is named, in the order of the drawing among the texts.
+                    let _ = writeln!(out, "{pad}  <Shapes>");
+                    let mut master_shape = FIRST_MASTER_SHAPE;
+                    for child in children {
+                        if matches!(child, VisioGeom::Text { .. }) {
+                            write_shape(out, child, (min_x, min_y), masters, next_id, indent + 4);
+                        } else {
+                            let _ = writeln!(out, "{pad}    <Shape ID=\"{next_id}\" Type=\"Shape\" MasterShape=\"{master_shape}\"/>");
+                            *next_id += 1;
+                            master_shape += 1;
                         }
-                        let _ = writeln!(out, "{pad}  </Shapes>");
                     }
+                    let _ = writeln!(out, "{pad}  </Shapes>");
                     let _ = writeln!(out, "{pad}</Shape>");
                     return;
                 }
@@ -868,6 +877,12 @@ pub fn export_pages_with(prj: &Project, an: &Analysis, sel: &[usize], mode: Outp
         for m in &masters {
             let safe = esc(&m.name);
             let _ = writeln!(masters_xml, "  <Master ID=\"{}\" NameU=\"{safe}\" Name=\"{safe}\">", m.id);
+            let _ = writeln!(masters_xml, "    <PageSheet>");
+            let _ = writeln!(masters_xml, "      <Cell N=\"PageWidth\" V=\"{:.6}\"/>", m.size.0);
+            let _ = writeln!(masters_xml, "      <Cell N=\"PageHeight\" V=\"{:.6}\"/>", m.size.1);
+            let _ = writeln!(masters_xml, "      <Cell N=\"PageScale\" V=\"1\" U=\"MM\"/>");
+            let _ = writeln!(masters_xml, "      <Cell N=\"DrawingScale\" V=\"1\" U=\"MM\"/>");
+            let _ = writeln!(masters_xml, "    </PageSheet>");
             let _ = writeln!(masters_xml, "    <Rel r:id=\"rId{}\"/>", m.id);
             let _ = writeln!(masters_xml, "  </Master>");
             let _ = writeln!(
