@@ -58,7 +58,7 @@ fn views_and_sections_keep_to_their_own_commands() {
     assert_eq!(refused(&p, &prj, "define_working_section", json!({ "name": "mine" })), "mine is the name of a view");
     assert_eq!(refused(&p, &prj, "define_working_section", json!({ "name": "pages" })), "pages is the name of a view");
     assert_eq!(refused(&p, &prj, "define_working_section", json!({ "name": "My part" })), "The name of a working section must be snake_case: My part");
-    assert!(refused(&p, &prj, "define_working_section", json!({ "name": "a", "filter": "page.name =" })).contains("page.name ="));
+    assert!(refused(&p, &prj, "define_working_section", json!({ "name": "a", "filter": "page.name =" })).contains("The formula ends too early"));
     let e = refused(&p, &prj, "delete_working_section", json!({ "name": "mine" }));
     assert_eq!((e.as_str(), crate::kind_of(&e)), ("No working section named mine", crate::ErrorKind::NotFound));
 
