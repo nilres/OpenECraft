@@ -458,3 +458,47 @@ fn a_text_keeps_the_height_of_its_capitals_through_export_and_import() {
     };
     assert!((height(&prj) - 2.5).abs() < 1e-3, "{}", height(&prj));
 }
+
+#[test]
+fn logic_blocks_are_not_symbols_of_the_page_import() {
+    let blocks = "0 BLOCK\n2 OEC_PIN\n10 0\n20 0\n0 ENDBLK\n0 BLOCK\n2 OEC_BRIDGE\n10 0\n20 0\n0 ENDBLK";
+    let inserts = "0 INSERT\n2 OEC_PIN\n8 OEC_LOGIC\n10 1\n20 1\n0 INSERT\n2 OEC_BRIDGE\n8 OEC_LOGIC\n10 2\n20 2\n0 LINE\n10 0\n20 0\n11 5\n21 0";
+    let mut prj = Project::default();
+    let r = import_page(&mut prj, &dxf("", blocks, inserts), "Old drawing", 0, DxfOptions { fit: false, symbols: None }).unwrap();
+    assert_eq!(r.symbols, 0);
+    assert!(prj.symbols.is_empty());
+    assert_eq!(r.lines, 1, "the ordinary line is still imported");
+}
+
+#[test]
+fn the_drawing_of_a_symbol_opened_as_a_page_is_its_graphics_only() {
+    use crate::symbols::{Anchor, FieldKind, Prim};
+    let u = crate::model::symlib::UserSymbol {
+        key: "motor".into(),
+        name: "Motor".into(),
+        letter: "M".into(),
+        prims: vec![
+            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: false },
+            Prim::Circle { c: p(4.0, 4.0), r: 2.0, fill: true, color: None },
+            Prim::Field { kind: FieldKind::Tag, pos: p(1.0, 1.0), size: 2.0, anchor: Anchor::Left, angle: None },
+            Prim::Image { name: "logo.png".into(), data: "QUJD".to_string().into(), corners: [p(0.0, 0.0), p(4.0, 0.0), p(4.0, 4.0), p(0.0, 4.0)] },
+        ],
+        pins: vec![crate::model::symlib::UserPin { pos: p(0.0, 0.0), label: "1".into(), ..Default::default() }],
+        ..Default::default()
+    };
+    for symbols in [None, Some(AttMap::default())] {
+        let mut prj = Project::default();
+        let r = import_page(&mut prj, &crate::dxf::symbol_dxf(&u), "x", 0, DxfOptions { fit: false, symbols }).unwrap();
+        assert_eq!((r.symbols, prj.symbols.len(), prj.devices.len()), (0, 0, 0), "the name of the symbol is no device");
+        assert_eq!((r.lines, r.texts), (1, 0), "neither markers nor settings");
+        assert!(r.shapes > 1, "the filled circle");
+    }
+}
+
+#[test]
+fn a_turned_text_of_a_block_keeps_its_direction() {
+    let text = dxf("", "0 BLOCK\n2 SIGN\n10 0\n20 0\n0 TEXT\n10 0\n20 0\n40 2.5\n1 UP\n50 90\n0 ENDBLK", "0 INSERT\n2 SIGN\n10 0\n20 0");
+    let mut prj = Project::default();
+    import_page(&mut prj, &text, "x", 0, DxfOptions { fit: false, symbols: Some(AttMap::default()) }).unwrap();
+    assert!(matches!(prj.symbols[0].prims[0], crate::symbols::Prim::Text { angle: Some(a), .. } if a == 90.0), "{:?}", prj.symbols[0].prims);
+}
