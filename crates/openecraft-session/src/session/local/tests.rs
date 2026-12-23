@@ -951,6 +951,23 @@ fn a_step_on_a_device_the_host_journaled_reads_as_the_step_sent() {
 }
 
 #[test]
+fn a_guest_that_opened_while_the_host_had_lines_to_fold_writes_no_file_when_it_closes() {
+    let (_dir, manifest) = project_folder("close-beside");
+    let mut first = open_folder(&manifest);
+    first.edit(Origin::Editor, "rename", |p| p.info.name = "Not folded yet".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Of the guest".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "Of the guest" && !s[1].dirty());
+    second.guest.as_mut().unwrap().guest.set_other_program();
+    drop(second);
+    assert_ne!(stored_page_name(&manifest), "Of the guest", "the host has the step and folds it");
+    first.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Of the guest");
+}
+
+#[test]
 fn a_guest_that_closes_after_its_host_was_killed_keeps_what_the_host_never_took() {
     let (_dir, manifest) = project_folder("close-orphan");
     let mut first = open_folder(&manifest);

@@ -534,6 +534,11 @@ impl Session {
     /// say where it listens, or takes nothing), it leaves its steps in a journal of its own for
     /// the next open.
     fn leave_guest(&mut self) {
+        if self.guest.is_some() {
+            // What waited for a fold when this session opened the folder is the host's to fold;
+            // a takeover below counts anew.
+            self.unfolded_since = None;
+        }
         for _ in 0..LEAVE_TRIES {
             if self.guest.is_some() {
                 self.feed_journal();
