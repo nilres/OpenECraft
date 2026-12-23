@@ -538,3 +538,20 @@ impl Laying {
         }
     }
 }
+
+impl RouteControl {
+    /// Turned round: the last control point first, each stretch as it ran.
+    pub fn turn(&mut self) {
+        let mut slants: Vec<bool> = self.points.iter().map(|p| p.slant).collect();
+        slants.push(self.slant_end);
+        slants.reverse();
+        self.points.reverse();
+        for (p, s) in self.points.iter_mut().zip(&slants) {
+            p.slant = *s;
+        }
+        self.slant_end = slants[slants.len() - 1];
+    }
+}
+
+#[cfg(test)]
+mod tests;

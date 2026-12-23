@@ -18,7 +18,8 @@ use super::grid::{self, Request, Space, Way, PASSED};
 use super::{RoutedItem, RouteKind, Routing, RoutingRules};
 use crate::model::routing3d::{ControlPoint, RouteControl, Surface};
 use crate::model::{Layout, Project};
-use crate::panel::RoutedWire;
+use crate::netlist::Connection;
+use crate::panel::{OpenWire, RoutedWire};
 use crate::panel::{self, Enclosure, EnclosureExt, Face, ItemKind};
 use crate::parts::vec3::{add, cross, dist, dot, length, norm, scale, sub, V3};
 use openecraft_i18n::{tr, tr_fmt};
@@ -78,18 +79,6 @@ impl Hand {
 
 pub fn control<'a>(layout: &'a Layout, key: &str) -> Option<&'a RouteControl> {
     layout.controls.iter().find(|c| c.key == key)
-}
-
-/// The control points of the route turned round: the last one first, each stretch as it ran.
-pub fn turn(c: &mut RouteControl) {
-    let mut slants: Vec<bool> = c.points.iter().map(|p| p.slant).collect();
-    slants.push(c.slant_end);
-    slants.reverse();
-    c.points.reverse();
-    for (p, s) in c.points.iter_mut().zip(&slants) {
-        p.slant = *s;
-    }
-    c.slant_end = slants[slants.len() - 1];
 }
 
 /// The route `key` is led through the space by control points: its own, or those of the
@@ -202,6 +191,44 @@ pub fn order(keys: &[&str], hands: &BTreeMap<String, Hand>) -> Vec<usize> {
         }
     }
     out
+}
+
+/// What a stretch of a cable duct costs a wire that follows another one through other ducts
+/// ([`follow_ducts`]).
+const OTHER_DUCT: f32 = 6.0;
+
+/// The wires that follow another one laid along the cable ducts of the plate
+/// (`RouteControl::follow`) take the ducts it takes, as far as they lead them on. A wire
+/// that follows one which follows another comes after it.
+pub fn follow_ducts(prj: &Project, routed: &mut [RoutedWire], ends: &[(panel::WireEnd, panel::WireEnd)]) {
+    let layout = &prj.layout;
+    if layout.controls.iter().all(|c| c.follow.is_none()) {
+        return;
+    }
+    let keys: Vec<String> = routed.iter().map(super::wire_key).collect();
+    let hands = hands(layout, &|k| keys.iter().any(|x| x == k));
+    let order = order(&keys.iter().map(String::as_str).collect::<Vec<_>>(), &hands);
+    let on_plate = |w: &RoutedWire| !w.on_door() && w.legs.is_empty() && !super::wire_in_3d(layout, w);
+    for i in order {
+        let Some(l) = hands.get(&keys[i]).and_then(|h| h.leader.as_ref()).and_then(|l| keys.iter().position(|k| k == l)) else { continue };
+        if !on_plate(&routed[i]) || !on_plate(&routed[l]) || routed[i].enclosure != routed[l].enclosure {
+            continue;
+        }
+        let taken = routed[l].route.runs.clone();
+        let cost = |duct: u64, s: f32, t: f32| if taken.iter().any(|r| r.duct == duct && r.from < t + 1.0 && r.to > s - 1.0) { 1.0 } else { OTHER_DUCT };
+        let r = panel::route_weighted(&layout.enclosures[routed[i].enclosure], ends[i].0, ends[i].1, &cost);
+        let w = &mut routed[i];
+        w.length += r.plate_length - w.route.plate_length;
+        w.route = r;
+    }
+}
+
+/// The virtual wiring ([`panel::virtual_wiring`]) with the wires that follow another one.
+pub fn wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
+    let panel::Wired { mut routed, ends, open, .. } = panel::wire_connections(prj, conns);
+    panel::reroute_overfull(prj, &mut routed, &ends);
+    follow_ducts(prj, &mut routed, &ends);
+    (routed, open)
 }
 
 // ---------------------------------------------------------------------- where a point lies
@@ -497,8 +524,10 @@ impl Laying<'_> {
             for b in &goals {
                 let (from, to) = (a[a.len() - 1], b[b.len() - 1]);
                 let flat = if slant { vec![Vec::new()] } else { corners(from, to, self.radius) };
-                for way in self.lifted(from, to, &flat).into_iter().chain(flat) {
-                    let points = grid::simplify(a.iter().copied().chain(way).chain(b.iter().rev().copied()).collect());
+                let whole = |way: Vec<V3>| grid::simplify(a.iter().copied().chain(way).chain(b.iter().rev().copied()).collect());
+                // A slanted one is straight where it can be.
+                let over = if slant && self.checked(whole(Vec::new()), ends).is_some() { Vec::new() } else { self.lifted(from, to, &flat) };
+                for points in over.into_iter().chain(flat).map(whole) {
                     ways.push((self.cost(&points), points));
                 }
             }
@@ -544,7 +573,9 @@ impl Laying<'_> {
             let level_with = (p[axis] - q[axis]).abs() < 2.0 * self.radius + 1.0;
             let between = p[axis].min(q[axis])..=p[axis].max(q[axis]);
             let levels = self.space.levels(p, q, axis, self.req.half).into_iter().filter(|l| level_with || between.contains(l));
-            for level in [p[axis], q[axis]].into_iter().chain(levels) {
+            // Level with one of its ends, down or up to the other at last.
+            let own = [p[axis], q[axis]].into_iter().filter(|_| level_with);
+            for level in own.chain(levels) {
                 // How far along a stretch the slant up to the level reaches.
                 let run = |from: V3| {
                     let h = (level - from[axis]).abs();

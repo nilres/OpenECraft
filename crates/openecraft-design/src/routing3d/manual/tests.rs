@@ -28,16 +28,6 @@ fn cabinet() -> Project {
 }
 
 #[test]
-fn a_turned_route_keeps_the_slant_of_each_stretch() {
-    let mut c = RouteControl { points: vec![point(1.0, true), point(2.0, false)], slant_end: false, ..Default::default() };
-    turn(&mut c);
-    assert_eq!(c.points.iter().map(|p| (p.at[0], p.slant)).collect::<Vec<_>>(), vec![(2.0, false), (1.0, false)]);
-    assert!(c.slant_end, "the first stretch is the last one now");
-    turn(&mut c);
-    assert_eq!((c.points[0].slant, c.points[1].slant, c.slant_end), (true, false, false));
-}
-
-#[test]
 fn the_first_follower_takes_over_the_points_of_a_route_that_is_gone() {
     let l = layout(vec![led("-A", &[1.0, 2.0], None), led("-B", &[9.0], Some("-A")), led("-C", &[], Some("-A")), led("-D", &[], Some("-C"))]);
     let all = hands(&l, &|_| true);

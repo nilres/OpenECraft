@@ -29,13 +29,14 @@ impl Bench {
         self.time += 0.5;
         let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, SIZE)), time: Some(self.time), events, ..Default::default() };
         let (ui, prj, an) = (&mut self.ui, &mut self.prj, &self.an);
-        let _ = self.ctx.run_ui(input, |ui_| {
+        let mut out = self.ctx.run_ui(input, |ui_| {
             let mut prj = CopyOnWrite::direct(prj);
             match ui.view {
                 View::ThreeD => ui.view_3d(ui_, &mut prj, 0, an),
                 _ => ui.front_view(ui_, &mut prj, 0, an, &PartsDb::default()),
             }
         });
+        out.textures_delta.clear();
     }
 
     /// Routes again what was changed.

@@ -1937,7 +1937,6 @@ pub struct OpenWire {
 pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
     let mut wired = wire_connections(prj, conns);
     reroute_overfull(prj, &mut wired.routed, &wired.ends);
-    follow_ducts(prj, &mut wired.routed, &wired.ends);
     (wired.routed, wired.open)
 }
 
@@ -2068,7 +2067,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
 /// are routed again one by one, thickest first, and keep out of stretches they would
 /// fill above the limit unless every other way is more than [`OVERFILL_COST`] times
 /// longer. Without overfull ducts the shortest routes stay.
-fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
+pub(crate) fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
     if overfull(prj, routed) {
         reroute(prj, routed, ends);
     }
@@ -2099,36 +2098,6 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
         let area = areas[i];
         let r = route_weighted(e, from, to, &|duct, s, t| loads.cost(duct, s, t, area));
         loads.add(&r, area);
-        let w = &mut routed[i];
-        w.length += r.plate_length - w.route.plate_length;
-        w.route = r;
-    }
-}
-
-/// What a stretch of a cable duct costs a wire that follows another one through other ducts
-/// ([`follow_ducts`]).
-const OTHER_DUCT: f32 = 6.0;
-
-/// The wires that follow another one laid along the cable ducts of the plate
-/// (`RouteControl::follow`) take the ducts it takes, as far as they lead them on. A wire
-/// that follows one which follows another comes after it.
-pub fn follow_ducts(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
-    let layout = &prj.layout;
-    if layout.controls.iter().all(|c| c.follow.is_none()) {
-        return;
-    }
-    let keys: Vec<String> = routed.iter().map(crate::routing3d::wire_key).collect();
-    let hands = crate::routing3d::manual::hands(layout, &|k| keys.iter().any(|x| x == k));
-    let order = crate::routing3d::manual::order(&keys.iter().map(String::as_str).collect::<Vec<_>>(), &hands);
-    let on_plate = |w: &RoutedWire| !w.on_door() && w.legs.is_empty() && !crate::routing3d::wire_in_3d(layout, w);
-    for i in order {
-        let Some(l) = hands.get(&keys[i]).and_then(|h| h.leader.as_ref()).and_then(|l| keys.iter().position(|k| k == l)) else { continue };
-        if !on_plate(&routed[i]) || !on_plate(&routed[l]) || routed[i].enclosure != routed[l].enclosure {
-            continue;
-        }
-        let taken = routed[l].route.runs.clone();
-        let cost = |duct: u64, s: f32, t: f32| if taken.iter().any(|r| r.duct == duct && r.from < t + 1.0 && r.to > s - 1.0) { 1.0 } else { OTHER_DUCT };
-        let r = route_weighted(&layout.enclosures[routed[i].enclosure], ends[i].0, ends[i].1, &cost);
         let w = &mut routed[i];
         w.length += r.plate_length - w.route.plate_length;
         w.route = r;

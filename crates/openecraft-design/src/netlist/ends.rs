@@ -136,7 +136,7 @@ fn turn_route(layout: &mut crate::model::Layout, before: &str, after: &str) {
     }
     for c in layout.controls.iter_mut().filter(|c| c.key == before) {
         c.key = after.into();
-        crate::routing3d::manual::turn(c);
+        c.turn();
     }
     for c in layout.controls.iter_mut().filter(|c| c.follow.as_ref().is_some_and(|f| *f == before)) {
         c.follow = Some(after.into());
