@@ -81,9 +81,9 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   anlegt).
 - **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_PROJECT_TLS_CERT`,
   `OPENECRAFT_PROJECT_TLS_KEY`, `tls_cert` / `tls_key` in der Konfigurationsdatei) liefert HTTPS mit
-  einem Zertifikat und seinem privaten Schlüssel (PEM, z. B. von der Zertifizierungsstelle
-  des Unternehmens). `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
-  Start ein selbstsigniertes Zertifikat und behält es im Ordner `tls` des Datenverzeichnisses; der Server
+  einem Zertifikat und seinem privaten Schlüssel (PEM, z. B. von Let's
+  Encrypt); er liest sie beim Start, starten Sie ihn also nach einer Erneuerung neu. `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
+  Start ein selbstsigniertes Zertifikat und behält es im Ordner `.tls` des Datenverzeichnisses; der Server
   schreibt bei jedem Start seinen Fingerabdruck ins Log
   (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`), damit die Benutzer ihn vergleichen.
   Ohne TLS-Option spricht der Server einfaches HTTP, sodass Token und Passwörter
@@ -97,9 +97,12 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   und lehnen es zu anderen Servern mit einer Meldung ab. Für Tests und geschlossene
   Labornetze wird es in *Einstellungen › Server › Erweitert* ausgeschaltet
   (Artikelmanager: *Erweitert* neben *Verbinden*; Kommandozeile:
-  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Clients prüfen das Zertifikat gegen die
-  üblichen Zertifizierungsstellen: Einem selbstsignierten Zertifikat vertrauen sie noch
-  nicht, ein Browser erst nach seiner Warnung.
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Desktop-Programme prüfen das Zertifikat
+  gegen die öffentlichen Zertifizierungsstellen: Weder einem selbstsignierten Zertifikat
+  noch einem der eigenen Zertifizierungsstelle eines Unternehmens vertrauen sie bisher.
+  Ein Browser vertraut dem, was sein Computer vertraut, und einem selbstsignierten
+  Zertifikat nach seiner Warnung. Auch der Webeditor folgt der Einstellung, selbst wenn er
+  über `http://` geöffnet ist.
 - Hinter einem Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare
   Tunnel mit `https://example.com/projects`, starten Sie den Server mit
   `--base-path /projects` (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in der

@@ -73,9 +73,9 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   server over by creating the first administrator).
 - **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_PROJECT_TLS_CERT`,
   `OPENECRAFT_PROJECT_TLS_KEY`, `tls_cert` / `tls_key` in the configuration file) serves HTTPS with
-  a certificate and its private key (PEM, e.g. of the company's certificate authority).
+  a certificate and its private key (PEM, e.g. from Let's Encrypt); it reads them at the start, so restart it after renewing them.
   `--tls-self-signed` (`tls_self_signed = true`) makes a self-signed certificate at the
-  first start and keeps it in the folder `tls` of the data directory; the server logs its fingerprint at
+  first start and keeps it in the folder `.tls` of the data directory; the server logs its fingerprint at
   every start (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) for the users to compare.
   Without a TLS option the server speaks plain HTTP, so tokens and passwords cross the
   network unencrypted: keep it on `127.0.0.1` behind a TLS reverse proxy when it is
@@ -87,9 +87,11 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   `http://` only to this computer (`localhost`, `127.0.0.1`, `::1`) and refuse it to
   other servers with a message. It is switched off for tests and closed lab networks in
   *Settings › Servers › Advanced* (parts manager: *Advanced* beside *Connect*; command
-  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The clients check the certificate
-  against the usual certificate authorities: they do not trust a self-signed
-  certificate yet, a browser only after its warning.
+  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The desktop programs
+  check the certificate against the public certificate authorities: they trust neither a
+  self-signed certificate nor one of a company's own authority yet. A browser trusts what
+  its computer trusts, and a self-signed certificate after its warning. The web editor
+  follows the setting too, also when it is opened over `http://` itself.
 - Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
   with `https://example.com/projects`, start the server with `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in the configuration file): it answers

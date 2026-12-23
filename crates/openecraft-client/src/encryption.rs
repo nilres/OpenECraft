@@ -21,7 +21,9 @@ pub fn required() -> bool {
 
 /// Whether a request to `url` would travel unencrypted to another computer.
 pub fn unencrypted(url: &str) -> bool {
-    let Ok(url) = url::Url::parse(url.trim()) else { return false };
+    let url = url.trim();
+    // The sender may read an address this parser does not (`http://[fe80::1%25eth0]/`).
+    let Ok(url) = url::Url::parse(url) else { return url.get(..5).is_some_and(|s| s.eq_ignore_ascii_case("http:")) };
     url.scheme() == "http"
         && match url.host() {
             Some(url::Host::Domain(name)) => !name.eq_ignore_ascii_case("localhost"),
@@ -36,9 +38,19 @@ pub fn refused(url: &str) -> Option<String> {
     refusal(required(), url)
 }
 
+/// The answer to a request that was sent: refused like a request if a redirect led it over
+/// plain `http://` to another computer.
+pub fn checked(answer: ehttp::Result<ehttp::Response>) -> ehttp::Result<ehttp::Response> {
+    let response = answer?;
+    match refused(&response.url) {
+        Some(why) => Err(why),
+        None => Ok(response),
+    }
+}
+
 fn refusal(required: bool, url: &str) -> Option<String> {
     (required && unencrypted(url)).then(|| {
-        tr_fmt!("{} is not encrypted: use its https:// address. While Require encryption is on (Advanced), plain http:// only goes to this computer.", origin(url))
+        tr_fmt!("{} is not encrypted: use its https:// address. Plain http:// goes only to this computer while Require encryption is on; it is switched off under Advanced, for the command line with OPENECRAFT_REQUIRE_ENCRYPTION=false.", origin(url))
     })
 }
 

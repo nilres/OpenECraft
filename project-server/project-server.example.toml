@@ -41,9 +41,10 @@ data = "projects"
 # HTTPS without a reverse proxy (or --tls-cert / --tls-key, OPENECRAFT_PROJECT_TLS_CERT /
 # OPENECRAFT_PROJECT_TLS_KEY): a certificate chain and its private key as PEM files. Or
 # tls_self_signed = true (--tls-self-signed): a self-signed certificate made at the first
-# start and kept in the folder tls of the data directory; the server prints its fingerprint at every start, for
-# the users to compare with the code their client shows. Without either the server
-# speaks plain HTTP, e.g. behind a reverse proxy that encrypts.
+# start and kept in the folder .tls of the data directory; the server prints its
+# fingerprint at every start, for the users to compare. The files are read at the start:
+# restart the server after renewing them. Without either the server speaks plain HTTP,
+# e.g. behind a reverse proxy that encrypts.
 # tls_cert = "/etc/openecraft/cert.pem"
 # tls_key = "/etc/openecraft/key.pem"
 # tls_self_signed = true

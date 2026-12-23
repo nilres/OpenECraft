@@ -55,11 +55,15 @@ pub struct Args {
     #[arg(long, env = "OPENECRAFT_PROJECT_TLS_KEY")]
     tls_key: Option<PathBuf>,
     /// HTTPS with a self-signed certificate, made at the first start and kept in the
-    /// folder `tls` in the data directory;
+    /// folder `.tls` in the data directory;
     /// the server prints its fingerprint for the users to compare.
     #[arg(long, env = "OPENECRAFT_PROJECT_TLS_SELF_SIGNED", num_args = 0..=1, default_missing_value = "true", value_parser = clap::builder::BoolishValueParser::new())]
     tls_self_signed: Option<bool>,
 }
+
+/// The folder of a self-signed certificate in the data directory: a name no project can
+/// have, whose folder is beside it.
+const TLS_FOLDER: &str = ".tls";
 
 /// The configuration file: the options without `--config`.
 #[derive(Debug, Default, Deserialize)]
@@ -125,7 +129,7 @@ impl Settings {
         let key = args.tls_key.clone().or(file.tls_key.clone().map(in_file));
         let self_signed = args.tls_self_signed.or(file.tls_self_signed).unwrap_or(false);
         let settings = Settings::merge(args, file);
-        let tls = tls::Source::from_options(cert, key, self_signed, settings.data.join("tls"))?;
+        let tls = tls::Source::from_options(cert, key, self_signed, settings.data.join(TLS_FOLDER))?;
         Ok(Settings { base_path, tls, ..settings })
     }
 

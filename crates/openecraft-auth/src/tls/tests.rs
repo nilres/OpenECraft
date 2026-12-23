@@ -25,6 +25,16 @@ fn short_code_is_the_first_eight_bytes() {
 }
 
 #[test]
+fn a_computer_name_a_certificate_cannot_hold_is_left_out() {
+    let local = ["localhost", "127.0.0.1", "::1"];
+    assert_eq!(names(None), local);
+    assert_eq!(names(Some("M\u{dc}LLER-PC")), local);
+    assert_eq!(names(Some(" ")), local);
+    assert_eq!(names(Some("localhost")), local);
+    assert_eq!(names(Some("SERVER-1")), ["localhost", "127.0.0.1", "::1", "server-1"]);
+}
+
+#[test]
 fn a_self_signed_certificate_is_made_once_and_kept() {
     let dir = folder("kept");
     let first = load(&Source::SelfSigned(dir.clone())).unwrap();

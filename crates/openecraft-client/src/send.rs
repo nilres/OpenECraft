@@ -26,7 +26,7 @@ pub fn fetch(request: ehttp::Request, on_done: impl 'static + Send + FnOnce(ehtt
         // An address ehttp cannot send to fails like any request: later, off the caller's
         // stack, so that callers holding a lock the answer takes do not deadlock.
         Some(why) => ehttp::fetch(ehttp::Request::get("refused:"), move |_| on_done(Err(why))),
-        None => ehttp::fetch(prepared(request), on_done),
+        None => ehttp::fetch(prepared(request), move |answer| on_done(crate::encryption::checked(answer))),
     }
 }
 

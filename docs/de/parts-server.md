@@ -351,8 +351,8 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `use_successor_parts` stellt sie um.
 - **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_TLS_CERT`,
   `OPENECRAFT_TLS_KEY`, `tls_cert` / `tls_key` in der Konfigurationsdatei) liefert HTTPS mit
-  einem Zertifikat und seinem privaten Schlüssel (PEM, z. B. von der Zertifizierungsstelle
-  des Unternehmens). `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
+  einem Zertifikat und seinem privaten Schlüssel (PEM, z. B. von Let's
+  Encrypt); er liest sie beim Start, starten Sie ihn also nach einer Erneuerung neu. `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
   Start ein selbstsigniertes Zertifikat und behält es im Ordner `<data>.tls` neben der Datenbank; der Server
   schreibt bei jedem Start seinen Fingerabdruck ins Log
   (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`), damit die Benutzer ihn vergleichen.
@@ -366,9 +366,12 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   und lehnen es zu anderen Servern mit einer Meldung ab. Für Tests und geschlossene
   Labornetze wird es in *Einstellungen › Server › Erweitert* ausgeschaltet
   (Artikelmanager: *Erweitert* neben *Verbinden*; Kommandozeile:
-  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Clients prüfen das Zertifikat gegen die
-  üblichen Zertifizierungsstellen: Einem selbstsignierten Zertifikat vertrauen sie noch
-  nicht, ein Browser erst nach seiner Warnung.
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Desktop-Programme prüfen das Zertifikat
+  gegen die öffentlichen Zertifizierungsstellen: Weder einem selbstsignierten Zertifikat
+  noch einem der eigenen Zertifizierungsstelle eines Unternehmens vertrauen sie bisher.
+  Ein Browser vertraut dem, was sein Computer vertraut, und einem selbstsignierten
+  Zertifikat nach seiner Warnung. Auch der Webeditor folgt der Einstellung, selbst wenn er
+  über `http://` geöffnet ist.
 - Hinter einem Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare
   Tunnel mit `https://example.com/parts`, starten Sie den Server mit `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` in der Konfigurationsdatei): Er antwortet unter

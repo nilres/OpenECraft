@@ -23,7 +23,7 @@ impl Transport for Http {
         if let Some(why) = openecraft_client::encryption::refused(&request.url) {
             return Err(why);
         }
-        ehttp::fetch_blocking(request)
+        openecraft_client::encryption::checked(ehttp::fetch_blocking(request))
     }
 }
 

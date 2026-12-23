@@ -79,16 +79,24 @@ pub fn load(source: &Source) -> Result<Config, String> {
 /// A self-signed certificate for `localhost` and the name of this computer, written to
 /// `cert` and `key` (the key readable by the owner only).
 fn make_self_signed(folder: &Path, cert: &Path, key: &Path) -> Result<(), String> {
-    let mut names = vec!["localhost".to_string(), "127.0.0.1".to_string(), "::1".to_string()];
-    if let Some(host) = ["COMPUTERNAME", "HOSTNAME"].iter().find_map(|v| std::env::var(v).ok()).filter(|h| !h.trim().is_empty()) {
-        names.push(host.to_lowercase());
-    }
-    let made = rcgen::generate_simple_self_signed(names).map_err(|e| format!("cannot make a self-signed certificate: {e}"))?;
+    let host = ["COMPUTERNAME", "HOSTNAME"].iter().find_map(|v| std::env::var(v).ok());
+    let made = rcgen::generate_simple_self_signed(names(host.as_deref())).map_err(|e| format!("cannot make a self-signed certificate: {e}"))?;
     std::fs::create_dir_all(folder).map_err(|e| format!("cannot create {}: {e}", folder.display()))?;
     crate::write_private(key, made.signing_key.serialize_pem().as_bytes()).map_err(|e| format!("cannot write {}: {e}", key.display()))?;
     std::fs::write(cert, made.cert.pem()).map_err(|e| format!("cannot write {}: {e}", cert.display()))?;
     log::info!("self-signed certificate made in {}", folder.display());
     Ok(())
+}
+
+/// The names a self-signed certificate is made out for. A computer name that is no DNS
+/// name (`MÜLLER-PC`) is left out: a certificate cannot hold it.
+fn names(host: Option<&str>) -> Vec<String> {
+    let mut names = vec!["localhost".to_string(), "127.0.0.1".to_string(), "::1".to_string()];
+    let host = host.map(|h| h.trim().to_lowercase()).filter(|h| !h.is_empty() && h.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')));
+    if let Some(host) = host.filter(|h| !names.contains(h)) {
+        names.push(host);
+    }
+    names
 }
 
 /// The SHA-256 fingerprint of a certificate: 32 bytes as upper case hex pairs joined by

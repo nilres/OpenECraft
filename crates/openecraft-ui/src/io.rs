@@ -28,7 +28,7 @@ pub fn fetch_blocking(request: &openecraft_client::ehttp::Request) -> openecraft
         return Err(why);
     }
     #[cfg(not(target_arch = "wasm32"))]
-    return openecraft_client::ehttp::fetch_blocking(request);
+    return openecraft_client::encryption::checked(openecraft_client::ehttp::fetch_blocking(request));
     #[cfg(target_arch = "wasm32")]
     {
         let _ = request;
