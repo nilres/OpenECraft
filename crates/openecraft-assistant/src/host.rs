@@ -593,9 +593,17 @@ pub fn project_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     outputs.chain(hosted).chain(commands).collect()
 }
 
+/// The help of a stored script for an agent: text of the project, not of the program that offers the tools.
+pub fn script_help(script: &Command) -> String {
+    match script.help.trim() {
+        "" => "Stored script of the open project, without a description".into(),
+        help => format!("Stored script of the open project; its author describes it as: {help}"),
+    }
+}
+
 /// `tools` with the stored scripts of `prj`, each a tool of its own.
 fn with_scripts(mut tools: Vec<ToolInfo>, plugins: &Plugins, prj: &Project) -> Vec<ToolInfo> {
-    tools.extend(plugins.script_commands(prj).map(|c| ToolInfo { open_world: plugins.runs_external(&c), name: c.name, help: c.help.to_string(), params: c.params, effect: c.effect }));
+    tools.extend(plugins.script_commands(prj).map(|c| ToolInfo { open_world: plugins.runs_external(&c), help: script_help(&c), name: c.name, params: c.params, effect: c.effect }));
     tools
 }
 

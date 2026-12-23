@@ -196,6 +196,12 @@ fn files_stay_in_the_root_folder() {
     let report: serde_json::Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!((r["isError"].as_bool(), report["failed"].as_u64(), report["results"][0]["ok"].as_bool()), (Some(false), Some(0), Some(true)), "{r}");
     assert!(s.project().is_ok());
+    // A batch among the steps names its files as it would alone.
+    let master = json!({ "command": "set_library_master", "args": { "folder": std::env::temp_dir().join("oec-elsewhere").display().to_string() } });
+    let r = call_tool(&mut s, "run_script", json!({ "files": "plan.oec", "steps": [{ "command": "batch", "args": { "steps": [master] } }] }));
+    let report: serde_json::Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!((report["results"][0]["ok"].as_bool(), report["results"][0]["code"].as_str()), (Some(false), Some("refused")), "{r}");
+    assert!(report["results"][0]["error"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
     // A project whose file name is only dots does not lead the files named after it out of the folder.
     let dots = root.join("...oec");
     std::fs::copy(&inside, &dots).unwrap();
@@ -667,6 +673,12 @@ fn a_parameter_of_a_stored_script_is_no_file_by_its_name() {
     let step = json!({ "command": "set_page", "args": { "page": page, "description": { "=": "target" } } });
     let def = json!({ "name": "note", "params": [{ "name": "target", "kind": "str", "help": "" }], "steps": [step] });
     assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    let described = |s: &mut Session| all_tools(s).into_iter().find(|t| t["name"] == "script_note").unwrap()["description"].as_str().unwrap().to_string();
+    assert!(described(&mut s).contains("without a description"));
+    let mut def = def;
+    def["help"] = json!("Writes a note");
+    assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    assert!(described(&mut s).contains("its author describes it as: Writes a note"), "the words of the project are told apart from those of the server");
     for (tool, args) in [
         ("script_note", json!({ "target": "../-K1" })),
         ("batch", json!({ "steps": [{ "command": "script_note", "args": { "target": "../-K1" } }] })),

@@ -12,11 +12,20 @@ use serde_json::{Map, Value};
 /// The most commands one run of a script calls.
 pub const MAX_RUNS: usize = 10_000;
 
+/// The most elements the `for_each` of one run go through, with those a condition leaves out.
+pub const MAX_ELEMENTS: usize = 100_000;
+
+/// The most the answers one run keeps may take, about their bytes as JSON.
+pub const MAX_KEPT: usize = 32_000_000;
+
 /// The longest name of a script: the name of its command is a tool name, which AI services limit to 64 characters.
 pub const MAX_NAME: usize = 57;
 
 /// Commands no script calls: a translation may ask a service, and a script changes no scripts.
 const REFUSED: [&str; 3] = [crate::builtin::languages::MACHINE_TRANSLATE, "define_script", "delete_script"];
+
+/// The command that can run a PLC outside the simulation (its parameter `plc`).
+const SIMULATE: &str = "simulate";
 
 /// The expression an argument is (`{"=": "…"}`).
 fn expression(v: &Value) -> Option<&str> {
@@ -128,7 +137,7 @@ struct Scope(Map<String, Value>);
 
 impl Scope {
     /// The JSON the names lead to; what an object does not have is null.
-    fn at(&self, steps: &[format_lang::Step]) -> Result<Value, ResolveError> {
+    fn at(&self, steps: &[format_lang::Step]) -> Result<&Value, ResolveError> {
         let mut at: Option<&Value> = None;
         for s in steps {
             let next = match at {
@@ -148,7 +157,7 @@ impl Scope {
                 (Some(_), _) => return Err(ResolveError::Message(tr_fmt!("{} is no list", s.name))),
             });
         }
-        at.cloned().ok_or(ResolveError::Unknown)
+        at.ok_or(ResolveError::Unknown)
     }
 
     fn evaluate(&mut self, expr: &Expr) -> Result<format_lang::Value, String> {
@@ -164,7 +173,7 @@ impl Scope {
         let expr = parse(text)?;
         if let Kind::Path(segs) = &expr.kind {
             if let Some(steps) = self.steps(segs)? {
-                return self.at(&steps).map_err(|e| match e {
+                return self.at(&steps).cloned().map_err(|e| match e {
                     ResolveError::Message(m) => m,
                     ResolveError::Unknown => tr_fmt!("Unknown name {} in the formula", text),
                 });
@@ -201,7 +210,7 @@ impl Scope {
 
 impl Resolve for Scope {
     fn path(&mut self, steps: &[format_lang::Step]) -> Result<format_lang::Value, ResolveError> {
-        from_json(&self.at(steps)?).ok_or_else(|| ResolveError::Message(tr_fmt!("{} is no single value", steps.last().map_or("", |s| &s.name))))
+        from_json(self.at(steps)?).ok_or_else(|| ResolveError::Message(tr_fmt!("{} is no single value", steps.last().map_or("", |s| &s.name))))
     }
 }
 
@@ -238,6 +247,23 @@ fn to_json(v: format_lang::Value) -> Value {
     }
 }
 
+/// About how many bytes `v` takes.
+fn weight(v: &Value) -> usize {
+    let held: usize = match v {
+        Value::String(s) => s.len(),
+        Value::Array(l) => l.iter().map(weight).sum(),
+        Value::Object(o) => o.iter().map(|(k, v)| k.len() + weight(v)).sum(),
+        _ => 0,
+    };
+    held + 8
+}
+
+/// Counts an answer that is kept; an error when the script keeps too much.
+fn keep(answer: &Value, kept: &mut usize) -> Result<(), String> {
+    *kept += weight(answer);
+    if *kept > MAX_KEPT { Err(tr_fmt!("A script keeps at most {} MB of answers", MAX_KEPT / 1_000_000)) } else { Ok(()) }
+}
+
 /// Runs the steps of `script` in `batch`. The answer has the number of commands run and the kept answers. An error names
 /// the step; the caller takes the batch back.
 pub(crate) fn run(plugins: &Plugins, script: &Script, batch: &mut DynamicBatch, args: &Map<String, Value>) -> Result<Value, String> {
@@ -245,11 +271,15 @@ pub(crate) fn run(plugins: &Plugins, script: &Script, batch: &mut DynamicBatch, 
     validate(script, &|name| plugins.command(name).map(|c| c.params.clone()))?;
     let given = |p: &Param| args.get(p.name.as_ref()).filter(|v| !v.is_null()).or(p.default.as_ref()).cloned().unwrap_or_default();
     let mut scope = Scope(script.params.iter().map(|p| (p.name.to_string(), given(p))).collect());
-    let (mut results, mut runs) = (Map::new(), 0);
+    let (mut results, mut runs, mut elements_seen, mut kept) = (Map::new(), 0, 0, 0);
     for (i, step) in script.steps.iter().enumerate() {
         let failed = |e: String| coded(kind_of(&e), tr_fmt!("Step {} of the script ({}) failed, the script was taken back: {}", i, step.command, e));
         let answer = if step.for_each.is_empty() {
-            run_step(plugins, step, batch, &mut scope, &mut runs).map_err(failed)?.unwrap_or_default()
+            let answer = run_step(plugins, step, batch, &mut scope, &mut runs).map_err(failed)?.unwrap_or_default();
+            if !step.result.is_empty() {
+                keep(&answer, &mut kept).map_err(failed)?;
+            }
+            answer
         } else {
             let elements = match scope.json(&step.for_each).map_err(failed)? {
                 Value::Array(l) => l,
@@ -258,8 +288,17 @@ pub(crate) fn run(plugins: &Plugins, script: &Script, batch: &mut DynamicBatch, 
             };
             let mut answers = Vec::new();
             for element in elements {
+                elements_seen += 1;
+                if elements_seen > MAX_ELEMENTS {
+                    return Err(failed(tr_fmt!("A script goes through at most {} elements of its lists", MAX_ELEMENTS)));
+                }
                 scope.0.insert(step.element().into(), element);
-                answers.extend(run_step(plugins, step, batch, &mut scope, &mut runs).map_err(failed)?);
+                let answer = run_step(plugins, step, batch, &mut scope, &mut runs).map_err(failed)?;
+                // An answer nobody asked for is not held.
+                if let Some(answer) = answer.filter(|_| !step.result.is_empty()) {
+                    keep(&answer, &mut kept).map_err(failed)?;
+                    answers.push(answer);
+                }
             }
             scope.0.remove(step.element());
             answers.into()
@@ -287,6 +326,11 @@ fn run_step(plugins: &Plugins, step: &Step, batch: &mut DynamicBatch, scope: &mu
     // The front end's own limits (the folder and the tools of an MCP server) hold for each command as if it were called alone.
     if let Some(guard) = &plugins.step_guard {
         guard(batch.project(), &step.command, &mut args)?;
+    }
+    // Who runs a script does not see which PLC it names: it never reaches a machine outside the simulation, also where the
+    // caller could (the command line allows every PLC, since there the user names it).
+    if let Some(plc) = args.get("plc").and_then(Value::as_str).filter(|n| step.command == SIMULATE && plugins.plc_backend(n).is_some_and(|b| b.is_link())) {
+        return Err(coded(ErrorKind::Refused, tr_fmt!("A script does not run the PLC {}: it is outside the simulation", plc)));
     }
     batch.step_command(plugins, command, &args).map(Some)
 }

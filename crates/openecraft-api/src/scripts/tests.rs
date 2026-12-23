@@ -167,6 +167,25 @@ fn a_run_without_end_is_stopped() {
 }
 
 #[test]
+fn the_elements_a_condition_leaves_out_count_too() {
+    let list: Vec<usize> = (0..=MAX_ELEMENTS).collect();
+    let (p, mut prj, mut h) = setup(json!({
+        "name": "none", "params": [{ "name": "list", "kind": "list", "help": "" }],
+        "steps": [{ "command": "list_page_types", "for_each": "list", "if": "item < 0" }]
+    }));
+    let e = call(&p, &mut prj, &mut h, "script_none", json!({ "list": list })).unwrap_err();
+    assert!(e.contains("100000"), "{e}");
+    assert_eq!(call(&p, &mut prj, &mut h, "script_none", json!({ "list": [1, 2] })).unwrap()["runs"], 0);
+}
+
+#[test]
+fn the_answers_a_script_keeps_are_limited() {
+    let (half, mut kept) = (json!("x".repeat(MAX_KEPT / 2)), 0);
+    keep(&half, &mut kept).unwrap();
+    assert!(keep(&half, &mut kept).unwrap_err().contains("32 MB"));
+}
+
+#[test]
 fn a_script_changed_since_it_was_chosen_does_not_run() {
     let (p, mut prj, mut h) = setup(json!({ "name": "note", "steps": [{ "command": "set_page", "args": { "page": "11", "description": "old" } }] }));
     let new = json!({ "name": "note", "steps": [{ "command": "set_page", "args": { "page": "11", "description": "new" } }] });

@@ -26,8 +26,6 @@ fn socket() -> UserSymbol {
 /// A socket outlet with wires to a second one at L, N and PE.
 fn project() -> Project {
     let mut prj = Project::default();
-    // Not the id of a symbol: a model option takes both by their ids.
-    prj.pages[0].id = 100;
     prj.symbols.push(socket());
     for (id, y) in [(1, 180.0), (2, 100.0)] {
         prj.pages[0].symbols.push(SymbolInst { id, sym: "user:socket".into(), tag: format!("-X{id}"), pos: p(60.0, y), pins: vec!["L".into(), "N".into(), "PE".into()], ..Default::default() });
@@ -153,6 +151,7 @@ fn a_renamed_input_keeps_its_conditions_and_values() {
 fn a_renamed_input_keeps_the_values_of_a_switched_off_symbol() {
     use openecraft_model::options;
     let mut prj = project();
+    prj.pages[0].id = 100; // the symbol has the number 1 of the page
     set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", Some("true"))])).unwrap();
     options::define(&mut prj, "Off", "", "").unwrap();
     options::assign(&mut prj, "Off", &[1]).unwrap();

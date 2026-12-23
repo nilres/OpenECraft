@@ -282,7 +282,8 @@ fn allowing_a_stored_script_allows_its_commands_and_no_others() {
     define(&mut prj, json!([{ "command": "list_pages" }, describe]));
     {
         let mut host = ProjectHost::new(&plugins, &mut prj);
-        assert!(host.tools().iter().any(|t| t.name == "script_tidy"));
+        let tool = host.tools().into_iter().find(|t| t.name == "script_tidy").unwrap();
+        assert!(tool.help.starts_with("Stored script of the open project"), "its help is no text of the editor: {}", tool.help);
         agent.ask(None, "Tidy up".into());
         round(&mut agent, &provider, &mut host, &offer, &answer("", &[("t1", "call_tool", json!({ "name": "script_tidy", "arguments": {} }))]));
         agent.advance(&mut host, &offer, &approvals);

@@ -567,6 +567,23 @@ fn a_plc_outside_the_simulation_plays_the_scenarios_where_links_are_allowed() {
     assert!(run(&mut s, "simulate", json!({ "plc": "test_gateway", "plc_args": { "broken": "yes" } })).is_err());
 }
 
+/// Who runs a stored script does not see the PLC it names, so it gets none outside the simulation, also on the command line.
+#[test]
+fn a_stored_script_runs_no_plc_outside_the_simulation() {
+    let mut s = conveyor_with(Some(vec![Mode::Lockstep, Mode::Free]));
+    s.plugins.allow_plc_links(&["*"]);
+    let step = json!({ "command": "simulate", "args": { "plc": { "=": "machine" }, "scenario": "Part ejected" }, "result": "run" });
+    let def = json!({ "name": "play", "params": [{ "name": "machine", "kind": "str", "help": "" }], "steps": [step] });
+    run(&mut s, "define_script", json!({ "definition": def })).unwrap();
+    let mut prj = s.project().unwrap().clone();
+    let command = s.plugins.command_of(&prj, "script_play").unwrap();
+    let mut play = |plc: &str| s.plugins.run(&command, &mut prj, json!({ "machine": plc }).as_object().unwrap());
+    let e = play("test_gateway").unwrap_err();
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+    assert!(e.contains("test_gateway"), "{e}");
+    assert_eq!(play("structured_text").unwrap()["results"]["run"]["passed"], true);
+}
+
 #[test]
 fn a_plc_that_cannot_keep_time_as_asked_is_refused() {
     let mut s = conveyor_with(Some(vec![Mode::Free]));

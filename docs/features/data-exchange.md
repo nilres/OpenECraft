@@ -9,7 +9,8 @@ also for the HTML print document; *File › Print* offers all or the current pag
 print dialog of the system, in the browser in its print dialog) with bookmarks per page, clickable cross
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
-and copyable, **DXF** and **DWG** (AutoCAD 2004 in
+and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
+project on A4; comments made on it are read back at their place), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
@@ -50,6 +51,16 @@ OpenECraft brings its elements back to the layers of the project they came from.
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
+
+A drawing whose blocks carry a device tag as an attribute (`TAG`, `NAME`, `DEVICE`,
+`DESIGNATION` or `BMK`) opens in the import preview first. The preview lists the page, the
+symbols and the devices the import would add, the devices the project has already (found
+by their tag; they keep their data and get only the parts and properties they lack) and the
+entities it leaves out. Nothing changes until *Import all*, which imports the drawing as one
+undo step and shows the new page. The parameters above the list turn the blocks into symbols
+(ticked at first), scale a large drawing down and map the attributes, e.g.
+`BMK=tag,PN=part`. Command line / MCP: `import_dxf` and `import_dwg` with `symbols`, and
+`dry_run` for the proposal.
 
 **Reference drawings** (*Insert › Reference drawing…*; the section *Reference drawings*
 of the *Page properties* and, for a level, of the tab *Floor plan on paper* of the
