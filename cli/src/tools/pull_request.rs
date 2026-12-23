@@ -132,6 +132,7 @@ fn changed_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let old: HashMap<u64, String> = drawn(s, &before, |prj, an| prj.pages.iter().enumerate().map(|(i, p)| (p.id, page_svg_with(prj, an, i))).collect());
     let output = a.str("output").map(Path::new);
     let prj = s.project()?;
+    let png = page_image::Style::new(page_image::Format::Png, page_image::DEFAULT_WIDTH, OutputMode::Colour, None, None)?;
     let (changed, pictures) = drawn(s, prj, |prj, an| {
         let (mut changed, mut pictures) = (Vec::new(), String::new());
         for (i, page) in prj.pages.iter().enumerate() {
@@ -144,8 +145,8 @@ fn changed_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
             if output.is_some() {
                 let title = esc(&name);
                 // A page that cannot be drawn does not take the others with it.
-                let picture = match page_image::png(prj, an, i, page_image::DEFAULT_WIDTH, OutputMode::Colour) {
-                    Ok(png) => format!("<img alt=\"{title}\" src=\"data:image/png;base64,{}\">", base64_encode(&png)),
+                let picture = match page_image::picture(prj, an, i, png) {
+                    Ok(picture) => format!("<img alt=\"{title}\" src=\"data:image/png;base64,{}\">", base64_encode(&picture)),
                     Err(e) => format!("<p>{}</p>", esc(&e)),
                 };
                 pictures.push_str(&format!("<h2>{title}</h2>\n{picture}\n"));
