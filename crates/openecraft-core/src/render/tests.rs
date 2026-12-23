@@ -2792,3 +2792,21 @@ fn symbol_texts_follow_the_text_style_of_their_layer() {
     prj.layers[0].text_size = 0.0;
     assert!((large.height() / area(&prj).height() - 2.0).abs() < 0.01);
 }
+
+/// The area a contact image is picked at is that of its texts at the height of their layer.
+#[test]
+fn the_area_of_a_contact_image_follows_the_height_of_its_layer() {
+    let mut prj = overload_relay();
+    let usual = image_of(&prj, 1).unwrap().bounds();
+    prj.layers.push(crate::graphics::Layer { text_size: 2.0 * SMALL_SIZE, ..crate::graphics::Layer::new("L") });
+    let mut at = crate::model::arrangement::ArrangedText { offset: p(4.0, 0.0), ..Default::default() };
+    at.text.layer = "L".into();
+    prj.pages[0].symbols[0].contact_text = Some(at);
+    let image = image_of(&prj, 1).unwrap();
+    assert!((image.bounds().height() / usual.height() - 2.0).abs() < 0.01, "{:?} {usual:?}", image.bounds());
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    let (at, ..) = d.styled.iter().find(|(_, t, st)| t == "95" && st.size == 2.0 * SMALL_SIZE).unwrap();
+    assert!(image.bounds().contains(*at) && at.y == image.row_at(0).y, "{at:?} {:?}", image.bounds());
+}

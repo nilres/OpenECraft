@@ -1972,31 +1972,43 @@ pub struct ContactImage {
     pub origin: P,
     pub rows: Vec<ContactRow>,
     pub form: ContactImageForm,
+    /// Height of its texts, by its arrangement entry and the layer of that, and their shift.
+    pub size: f32,
+    pub shift: P,
 }
 
 impl ContactImage {
     /// Middle of the contact of row `i`.
     pub fn row_at(&self, i: usize) -> P {
-        self.origin + p(0.0, i as f32 * CONTACT_ROW)
+        self.origin + self.shift + p(0.0, i as f32 * self.pitch())
+    }
+
+    /// From row to row: further apart for larger texts.
+    fn pitch(&self) -> f32 {
+        CONTACT_ROW * (self.size / SMALL_SIZE).max(1.0)
     }
 
     /// Where the cross reference of a row begins.
     fn reference_x(&self, row: &ContactRow) -> f32 {
-        let cx = self.origin.x;
-        (cx + 4.2 + row_text_width(&row.right)).max(cx + 7.5)
+        let cx = self.origin.x + self.shift.x;
+        (cx + 4.2 + self.text_width(&row.right)).max(cx + 7.5)
+    }
+
+    fn text_width(&self, t: &str) -> f32 {
+        row_text_width(t) * self.size / SMALL_SIZE
     }
 
     /// Area of the contact image (to pick and drag it).
     pub fn bounds(&self) -> R {
         if self.form == ContactImageForm::Cross {
-            return contact_cross::Cross::of(&self.rows, SMALL_SIZE).bounds(self.origin);
+            return contact_cross::Cross::of(&self.rows, self.size).bounds(self.origin + self.shift);
         }
         let mut r = R::nothing();
         for (i, row) in self.rows.iter().enumerate() {
             let q = self.row_at(i);
             let reference = row.reference.as_ref().map_or("reserve", |(t, ..)| t.as_str());
-            r.extend(p(q.x - 3.6 - row_text_width(&row.left), q.y - CONTACT_ROW / 2.0));
-            r.extend(p(self.reference_x(row) + row_text_width(reference), q.y + CONTACT_ROW / 2.0));
+            r.extend(p(q.x - 3.6 - self.text_width(&row.left), q.y - self.pitch() / 2.0));
+            r.extend(p(self.reference_x(row) + self.text_width(reference), q.y + self.pitch() / 2.0));
         }
         r
     }
@@ -2035,7 +2047,9 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
         None if form == ContactImageForm::Cross => contact_cross::origin(prj, page_i, def, s, &rows),
         None => contact_image_origin(prj, page_i, def, s, &rows),
     };
-    Some(ContactImage { origin, rows, form })
+    let at = s.contact_text.as_ref();
+    let size = at.map_or(SMALL_SIZE, |a| graphics::Look::of(prj, &a.text.layer).text_size(a.height(SMALL_SIZE)));
+    Some(ContactImage { origin, rows, form, size, shift: at.map_or_else(P::default, |a| a.offset) })
 }
 
 /// Where the first row of the contact image of a symbol is drawn when it is not placed
@@ -2122,14 +2136,12 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
     let upright = at.map(|a| ArrangedText { angle: 0.0, ..a.clone() });
     let at = upright.as_ref();
     let layer = at.map(|a| a.text.layer.as_str()).filter(|l| !l.is_empty());
-    let size = at.map_or(SMALL_SIZE, |a| graphics::Look::of(prj, &a.text.layer).text_size(a.height(SMALL_SIZE)));
-    let pitch = CONTACT_ROW * (size / SMALL_SIZE).max(1.0);
-    let shift = at.map_or_else(P::default, |a| a.offset);
+    let size = image.size;
     if image.form == ContactImageForm::Cross {
-        return contact_cross::draw(d, prj, export, at, image.origin + shift, &image.rows, size, ink);
+        return contact_cross::draw(d, prj, export, at, image.origin + image.shift, &image.rows, size, ink);
     }
     for (i, row) in image.rows.iter().enumerate() {
-        let c = image.origin + shift + p(0.0, i as f32 * pitch);
+        let c = image.row_at(i);
         let (text_ink, line_ink) = match (&row.reference, ink) {
             (None, Ink::Text) => (Ink::FrameText, Ink::Frame),
             (_, Ink::Text) => (Ink::Text, Ink::Line),
@@ -2143,7 +2155,7 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
         d.layer(None);
         arranged_text(d, prj, export, at, p(c.x - 3.6, c.y), &row.left, size, Anchor::Right, VAnchor::Middle, text_ink);
         arranged_text(d, prj, export, at, p(c.x + 3.6, c.y), &row.right, size, Anchor::Left, VAnchor::Middle, text_ink);
-        let rx = (c.x + 4.2 + row.right.chars().count() as f32 * size * 0.6).max(c.x + 7.5);
+        let rx = image.reference_x(row);
         match &row.reference {
             Some((r, page, id)) => {
                 arranged_text(d, prj, export, at, p(rx, c.y), r, size, Anchor::Left, VAnchor::Middle, Ink::CrossRef);
