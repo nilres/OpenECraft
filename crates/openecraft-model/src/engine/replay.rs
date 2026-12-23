@@ -27,7 +27,7 @@ pub struct Conflict {
     /// The sequence number of the line.
     pub seq: u64,
     /// What the op addresses: an object id, `device:<tag>`, `field:<name>`, `part:<index>`,
-    /// `segment:<id>` or `foreign_key:<system>/<id>`.
+    /// `segment:<id>`, `foreign_key:<system>/<id>` or `option:<name>`.
     pub target: String,
     /// The property or the properties (`/`-paths of the values, `,`-separated) that differ.
     pub property: String,
@@ -348,6 +348,14 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
             }
         }
         TypedOp::Allocate { group, scope, value, before, after } => replay_allocate(p, op, (group, scope, value), *before, *after),
+        TypedOp::SwitchOption { option, after, .. } => {
+            let target = format!("option:{option}");
+            match p.model_options.get(option).map(|o| o.active) {
+                None => Outcome::Conflict(target, "active".into(), None),
+                Some(now) if now == *after => Outcome::Already,
+                Some(_) => put(p, op, &target),
+            }
+        }
     }
 }
 

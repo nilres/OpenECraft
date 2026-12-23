@@ -546,6 +546,11 @@ pub enum TypedOp {
     ///
     /// [D-R1]: https://github.com/nilres/OpenECraft/blob/master/docs/roadmap/decisions.md#d-r1
     Allocate { group: String, scope: String, value: String, before: Option<u64>, after: Option<u64> },
+    /// Switches the model option `option` on or off with all that belongs to it (`options::set_active`): the op names
+    /// the option and holds none of its content. Stale when the option is not `before`, Invalid when there is none or
+    /// no page would stay. The inverse restores the project exactly where the switched-off objects have the places a
+    /// switch gives them; the command that makes the op sees to that first.
+    SwitchOption { option: String, before: bool, after: bool },
 }
 
 impl TypedOp {
@@ -607,6 +612,7 @@ impl TypedOp {
             TypedOp::RenameSegment { id, before, after } => TypedOp::RenameSegment { id: *id, before: after.clone(), after: before.clone() },
             TypedOp::ForeignKey { system, foreign, before, after } => TypedOp::ForeignKey { system: system.clone(), foreign: foreign.clone(), before: *after, after: *before },
             TypedOp::Allocate { group, scope, value, before, after } => TypedOp::Allocate { group: group.clone(), scope: scope.clone(), value: value.clone(), before: *after, after: *before },
+            TypedOp::SwitchOption { option, before, after } => TypedOp::SwitchOption { option: option.clone(), before: *after, after: *before },
         }
     }
 
@@ -709,6 +715,12 @@ impl TypedOp {
                 RenameError::Stale => EngineError::Stale(format!("segment {id}")),
                 RenameError::Invalid => EngineError::Invalid(format!("segment {id} cannot be renamed to {after}: the name is in use or the rows are not in order")),
             }),
+            TypedOp::SwitchOption { option, before, after } => {
+                if p.model_options.get(option).is_some_and(|o| o.active != *before) {
+                    return Err(EngineError::Stale(format!("option {option}")));
+                }
+                crate::options::set_active(p, option, *after).map(|_| ()).map_err(EngineError::Invalid)
+            }
         }
     }
 
@@ -720,7 +732,7 @@ impl TypedOp {
             TypedOp::Update { object, page, .. } => vec![*object, *page],
             TypedOp::Move { object, from, to } => vec![*object, from.parent, to.parent],
             TypedOp::Reorder { object, parent, .. } => vec![*object, *parent],
-            TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => Vec::new(),
+            TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } | TypedOp::SwitchOption { .. } => Vec::new(),
         }
     }
 }

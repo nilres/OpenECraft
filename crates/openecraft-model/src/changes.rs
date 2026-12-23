@@ -102,11 +102,12 @@ impl ChangeSet {
     }
 
     /// [`ChangeSet::of_ops`] for ops that were applied: `prj` is the project after them, which names the
-    /// pages a [`TypedOp::RenameSegment`] changed (the op alone cannot).
+    /// pages a [`TypedOp::RenameSegment`] or a [`TypedOp::SwitchOption`] changed (the op alone cannot).
     pub fn of_ops_in(ops: &[Op], prj: &Project) -> ChangeSet {
         let mut set = ChangeSet::default();
         for op in ops {
             match op {
+                Op::Typed(TypedOp::SwitchOption { option, .. }) => set.of_switch(Switched::of(prj, option, ops)),
                 Op::Typed(TypedOp::RenameSegment { id, after, .. }) => set.of_rename(prj, *id, after),
                 op => set.extend(&ChangeSet::of_ops(std::slice::from_ref(op))),
             }
@@ -134,6 +135,20 @@ impl ChangeSet {
         if prj.whole_pages().skip(prj.pages.len()).any(page_holds) {
             self.0.insert(Input::Area("model_options"));
         }
+    }
+
+    /// An option was switched: the pages that hold something of it, in effect or not. Every page where that is not known.
+    fn of_switch(&mut self, content: Option<Switched>) {
+        self.0.insert(Input::Area("model_options"));
+        let Some(content) = content else {
+            self.0.insert(Input::Pages);
+            return;
+        };
+        if !content.pages.is_empty() {
+            self.0.insert(Input::Pages);
+        }
+        self.0.extend(content.pages.iter().map(|pg| Input::Page(pg.id)));
+        self.0.extend(content.on.iter().map(|page| Input::Page(*page)));
     }
 
     /// A page object that is created, deleted or moved changes its page; a page changes the
@@ -182,6 +197,7 @@ impl ChangeSet {
             TypedOp::RenameSegment { .. } => {
                 self.0.extend([Input::Pages, Input::Area("structures"), Input::Area("report_blocks"), Input::Area("preplanning"), Input::Area("model_options")]);
             }
+            TypedOp::SwitchOption { .. } => self.of_switch(None),
             TypedOp::SetField { before, after } => self.extend(&ChangeSet::of_patch(&Patch { changes: vec![Change { before: before.clone(), after: after.clone() }] })),
         }
     }
@@ -361,6 +377,7 @@ impl Objects {
             match op {
                 Op::Rebase(p) => o.partial |= p.changes.iter().any(|c| holds_objects(c.field())),
                 Op::ReplaceProject => o.partial = true,
+                Op::Typed(TypedOp::SwitchOption { option, after, .. }) => o.of_switch(Switched::of(prj, option, ops), *after),
                 Op::Typed(t) => o.of_typed(t, prj, &with_id),
             }
         }
@@ -414,10 +431,26 @@ impl Objects {
             },
             TypedOp::RenameDevice { id, .. } => self.add(ObjectChange::Changed, "device", *id),
             // The texts of every holder of the level change, unnamed.
-            TypedOp::RenameSegment { .. } => self.partial = true,
+            TypedOp::RenameSegment { .. } | TypedOp::SwitchOption { .. } => self.partial = true,
             TypedOp::SetField { after, .. } => self.partial |= holds_objects(after.name()),
             TypedOp::PartRow { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => {}
         }
+    }
+
+    /// An option was switched: what belongs to it comes to its pages (`on`) or leaves them.
+    fn of_switch(&mut self, content: Option<Switched>, on: bool) {
+        let Some(content) = content else {
+            self.partial = true;
+            return;
+        };
+        let change = if on { ObjectChange::Created } else { ObjectChange::Deleted };
+        for pg in content.pages {
+            self.add(change, "page", pg.id);
+            self.partial |= !crate::engine::objects_on(pg, |kind, id| self.add(change, kind_name(kind), id));
+        }
+        content.on.into_iter().for_each(|page| self.add(ObjectChange::Changed, "page", page));
+        content.items.into_iter().for_each(|(kind, id)| self.add(change, kind, id));
+        self.partial |= content.partial;
     }
 
     pub fn extend(&mut self, other: &Objects) {
@@ -429,6 +462,47 @@ impl Objects {
 
     pub fn is_empty(&self) -> bool {
         self.ids.is_empty() && !self.partial
+    }
+}
+
+/// What a [`TypedOp::SwitchOption`] puts into effect or takes out of it.
+struct Switched<'a> {
+    pages: Vec<&'a Page>,
+    /// The pages of the project with items of the option, and these items by kind.
+    on: BTreeSet<u64>,
+    items: Vec<(&'static str, u64)>,
+    /// A page has items whose kinds are not known: its drawing is not loaded.
+    partial: bool,
+}
+
+impl<'a> Switched<'a> {
+    /// The content of the option `name` in `prj`, the project after `ops`. `None` when it is not known: the option is
+    /// gone, or another of the ops set the options, so that something else may belong to it than when it was switched.
+    fn of(prj: &'a Project, name: &str, ops: &[Op]) -> Option<Switched<'a>> {
+        let sets_options = |op: &Op| match op {
+            Op::Rebase(p) => p.changes.iter().any(|c| c.field() == "model_options"),
+            Op::Typed(TypedOp::SetField { after, .. }) => after.name() == "model_options",
+            _ => false,
+        };
+        let members = &prj.model_options.get(name).filter(|_| !ops.iter().any(sets_options))?.members;
+        let mut out = Switched { pages: prj.whole_pages().filter(|pg| members.contains(&pg.id)).collect(), on: BTreeSet::new(), items: Vec::new(), partial: false };
+        for pg in &prj.pages {
+            let known = out.items.len();
+            let all = crate::engine::objects_on(pg, |kind, id| {
+                if members.contains(&id) {
+                    out.items.push((kind_name(kind), id));
+                }
+            });
+            // The number of a wire goes with the wire.
+            out.items.extend(pg.conn_defs.iter().filter(|c| c.hidden && !members.contains(&c.id) && members.contains(&c.line)).map(|c| ("conn_def", c.id)));
+            out.items.extend(pg.switched_off_items().iter().filter(|s| s.item.is_in(members)).map(|s| (s.item.kind(), s.item.id())));
+            let drawn = !all && pg.drawn_ids().iter().any(|id| members.contains(id));
+            out.partial |= drawn;
+            if drawn || out.items.len() > known {
+                out.on.insert(pg.id);
+            }
+        }
+        Some(out)
     }
 }
 

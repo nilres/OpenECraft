@@ -579,9 +579,19 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     Ok(n)
 }
 
-/// Sets the options with a condition by the configurator options. Returns the
-/// options switched with their new state.
-pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String> {
+/// The project after the option `name` is switched and switched back, with the number of objects moved: the places of
+/// the switched-off objects as a switch gives them. It differs from `prj` when these were edited around since (a page
+/// added, an object before one deleted), and a [`crate::engine::TypedOp::SwitchOption`] is exact from it on.
+pub fn there_and_back(prj: &Project, name: &str) -> Result<(usize, Project), String> {
+    let mut out = prj.clone();
+    let was = prj.model_options.get(name).is_some_and(|o| o.active);
+    let n = set_active(&mut out, name, !was)?;
+    set_active(&mut out, name, was)?;
+    Ok((n, out))
+}
+
+/// The options whose condition on the configurator options says otherwise than they are, with the state it gives.
+pub fn by_conditions(prj: &Project) -> Result<Vec<(String, bool)>, String> {
     let wanted: Vec<(String, bool)> = prj
         .model_options
         .options
@@ -589,14 +599,17 @@ pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String
         .filter(|o| !o.condition.trim().is_empty())
         .map(|o| Ok((o.name.clone(), prj.configuration.holds(&o.condition)?)))
         .collect::<Result<_, String>>()?;
-    let mut switched = Vec::new();
-    for (name, active) in wanted {
-        if prj.model_options.get(&name).is_some_and(|o| o.active != active) {
-            set_active(prj, &name, active)?;
-            switched.push((name, active));
-        }
+    Ok(wanted.into_iter().filter(|(name, active)| prj.model_options.get(name).is_some_and(|o| o.active != *active)).collect())
+}
+
+/// Sets the options with a condition by the configurator options. Returns the
+/// options switched with their new state.
+pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String> {
+    let wanted = by_conditions(prj)?;
+    for (name, active) in &wanted {
+        set_active(prj, name, *active)?;
     }
-    Ok(switched)
+    Ok(wanted)
 }
 
 /// The id is a page or an item on a page.
@@ -769,19 +782,24 @@ pub fn settle(prj: &mut Project) -> usize {
         }
     }
     // A project has a page: when joined projects would leave none, all stay.
-    if prj.pages.iter().any(|pg| off.contains(&pg.id)) && !prj.pages.iter().all(|pg| off.contains(&pg.id)) {
+    let leave = prj.pages.iter().any(|pg| off.contains(&pg.id)) && !prj.pages.iter().all(|pg| off.contains(&pg.id));
+    if leave || !moved.is_empty() {
         let order = page_order(prj, []);
-        let mut before = 0;
-        for (index, pg) in std::mem::take(&mut prj.pages).into_iter().enumerate() {
-            let id = pg.id;
-            if off.contains(&id) {
-                moved.insert(id);
-                prj.model_options.switched_off_pages.push(Parked { page: before, index, item: Item::Page(Box::new(pg)), order: order.clone() });
-            } else {
-                prj.pages.push(pg);
+        let (gone, stay): (Vec<Page>, Vec<Page>) = std::mem::take(&mut prj.pages).into_iter().partition(|pg| leave && off.contains(&pg.id));
+        prj.pages = stay;
+        moved.extend(gone.iter().map(|pg| pg.id));
+        prj.model_options.switched_off_pages.extend(gone.into_iter().map(|pg| Parked { page: 0, index: 0, item: Item::Page(Box::new(pg)), order: Vec::new() }));
+        // Every switched-off page by its place among all pages, whatever was switched before: switching back gives the
+        // same project ([`crate::engine::TypedOp::SwitchOption`]).
+        let place: HashMap<u64, usize> = order.iter().enumerate().map(|(i, id)| (*id, i)).collect();
+        let on: HashSet<u64> = prj.pages.iter().map(|pg| pg.id).collect();
+        for p in &mut prj.model_options.switched_off_pages {
+            if let Some(&i) = place.get(&p.item.id()) {
+                (p.page, p.index) = (order[..i].iter().rev().copied().find(|id| on.contains(id)).unwrap_or(0), i);
+                p.order.clone_from(&order);
             }
-            before = id;
         }
+        prj.model_options.switched_off_pages.sort_by_key(|p| place.get(&p.item.id()).copied());
     }
     let mut n = moved.len();
     for pg in prj.whole_pages_mut() {

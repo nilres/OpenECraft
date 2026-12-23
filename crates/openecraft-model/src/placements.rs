@@ -398,6 +398,7 @@ pub fn touched(ops: &[Op]) -> bool {
         Op::Typed(TypedOp::SetProp { prop, .. }) => !matches!(prop, PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror),
         Op::Typed(TypedOp::Create { object, .. } | TypedOp::Delete { object, .. } | TypedOp::Update { after: object, .. }) => matches!(object, Object::Symbol(_) | Object::Page(_)),
         Op::Typed(TypedOp::SetField { after, .. }) => matches!(after.name(), "pages" | "model_options"),
+        Op::Typed(TypedOp::SwitchOption { .. }) => true,
         _ => false,
     })
 }

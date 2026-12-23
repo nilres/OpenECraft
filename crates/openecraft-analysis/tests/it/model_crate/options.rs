@@ -786,3 +786,98 @@ fn a_copied_page_takes_its_switched_off_content_along() {
     assert_eq!(page_of(&to, copied.pages[0]).switched_off_items().len(), 5);
     assert_ids_once(&to, "transferred");
 }
+
+/// The step that switches the option *Off* to `active`.
+fn switch(active: bool) -> openecraft_core::engine::TypedOp {
+    openecraft_core::engine::TypedOp::SwitchOption { option: "Off".into(), before: !active, after: active }
+}
+
+#[test]
+fn a_switch_as_an_op_gives_the_project_and_the_changes_of_the_same_edit() {
+    use openecraft_core::analysis::{Analysis, QueryDb};
+    use openecraft_core::changes::{ChangeSet, Input, Objects};
+    use openecraft_core::engine::{diff, Op};
+    let (mut prj, id) = mixed();
+    let page = prj.pages[1].id;
+    let mut db = QueryDb::default();
+    db.analyse(&prj);
+    for active in [false, true, false] {
+        let before = prj.clone();
+        let mut edited = prj.clone();
+        set_active(&mut edited, "Off", active).unwrap();
+        let ops = [Op::Typed(switch(active))];
+        prj.apply_step(&ops).unwrap();
+        assert!(prj == edited, "active {active}");
+        let set = ChangeSet::of_ops_in(&ops, &prj);
+        assert_eq!(set.0, [Input::Page(page), Input::Page(id), Input::Pages, Input::Area("model_options")].into(), "active {active}");
+        // The objects that came or went, as the edit names them.
+        let as_edit: Vec<Op> = diff(&before, &prj).into_iter().map(Op::Typed).collect();
+        assert_eq!(Objects::of_ops_in(&ops, &prj), Objects::of_ops_in(&as_edit, &prj), "active {active}");
+        db.set_changes(set);
+        let (kept, fresh) = (db.analyse(&prj), Analysis::build(&prj));
+        assert!(kept.netlist == fresh.netlist && kept.index == fresh.index && kept.connections == fresh.connections && kept.wiring == fresh.wiring && kept.routing == fresh.routing, "active {active}");
+        let mut back = prj.clone();
+        back.apply_step(&[ops[0].inverse()]).unwrap();
+        assert!(back == before, "undo, active {active}");
+    }
+    // Not what the op expects, and an option that is not there: nothing changes.
+    let held = prj.clone();
+    assert!(switch(false).apply(&mut prj).is_err());
+    assert!(openecraft_core::engine::TypedOp::SwitchOption { option: "None".into(), before: true, after: false }.apply(&mut prj).is_err());
+    assert!(prj == held);
+    // Beside another op of the options what belonged to the option is not known: every page may differ.
+    let other = Op::Typed(openecraft_core::engine::TypedOp::set_field(
+        openecraft_core::engine::FieldValue::model_options(Default::default()),
+        openecraft_core::engine::FieldValue::model_options(prj.model_options.clone()),
+    ));
+    let ops = [Op::Typed(switch(false)), other];
+    assert!(ChangeSet::of_ops_in(&ops, &prj).contains(Input::Pages) && Objects::of_ops_in(&ops, &prj).partial);
+}
+
+#[test]
+fn a_switch_in_the_journal_is_replayed_also_after_lines_of_the_builds_before_it() {
+    use openecraft_core::engine::replay::{replay, Report};
+    use openecraft_core::engine::{diff, journal, journal::Line, ClientId, Op, Origin, Txn, TypedOp};
+    let (on, _) = mixed();
+    let mut off = on.clone();
+    set_active(&mut off, "Off", false).unwrap();
+    let line = |seq, ops: Vec<TypedOp>| Line::at(seq, 1, "a1b2", &Txn::new(ClientId(1), Origin::Editor, "set_model_option", 0, ops.into_iter().map(Op::Typed).collect()), 0);
+    // The builds before wrote the pages and the options, this one the option alone.
+    let segment: String = [line(1, diff(&on, &off)), line(2, vec![switch(true)]), line(3, vec![switch(false)])].iter().map(|l| l.encode().unwrap()).collect();
+    assert!(segment.lines().nth(1).unwrap().contains(r#"{"typed":{"switch_option":{"option":"Off","before":false,"after":true}}}"#), "{segment}");
+    let read = journal::lines(segment.as_bytes());
+    assert!(read.error.is_none() && read.lines.len() == 3);
+    let run = |prj: &mut Project, lines: &[Line]| {
+        let mut report = Report::default();
+        lines.iter().for_each(|l| replay(prj, l, &mut report));
+        report
+    };
+    let mut prj = on.clone();
+    for (n, want) in [(1, &off), (2, &on), (3, &off)] {
+        let mut prj = on.clone();
+        let report = run(&mut prj, &read.lines[..n]);
+        assert!(report.conflicts.is_empty() && prj == *want, "{n} lines: {:?}", report.conflicts);
+    }
+    // Twice, as after a kill before the fold.
+    for _ in 0..2 {
+        assert!(run(&mut prj, &read.lines).conflicts.is_empty());
+        assert!(prj == off);
+    }
+    // Over files changed meanwhile: a page more, an item of the option gone, the option switched already.
+    let mut other = on.clone();
+    let id = other.new_id();
+    other.pages.push(Page::new(id, "99", "", PageKind::Schematic));
+    other.pages.iter_mut().for_each(|pg| pg.texts.retain(|t| t.text != "Off"));
+    let last = &read.lines[2..];
+    let report = run(&mut other, last);
+    assert!(report.conflicts.is_empty() && report.applied == 1);
+    assert!(!other.model_options.get("Off").unwrap().active && other.pages.iter().any(|pg| pg.id == id));
+    assert_eq!(run(&mut other, last).already, 1);
+    // Without the option: a conflict that names it, and no op.
+    other.model_options.options.clear();
+    settle(&mut other);
+    let held = other.clone();
+    let report = run(&mut other, last);
+    assert_eq!(report.conflicts.iter().map(|c| (c.target.as_str(), c.ours.is_none())).collect::<Vec<_>>(), [("option:Off", true)]);
+    assert!(other == held);
+}
