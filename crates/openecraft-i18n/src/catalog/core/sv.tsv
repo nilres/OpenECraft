@@ -2691,6 +2691,7 @@ yellow	gul
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} och {} har båda resultat i besiktnings- och provningsprotokollet; ta först bort resultaten för den ena
 {} and {} join more than one connection	{} och {} förenar mer än en förbindelse
 {} busbar systems have no short-circuit withstand data	{} samlingsskensystem saknar uppgifter om kortslutningshållfasthet
 {} cannot be changed	{} kan inte ändras

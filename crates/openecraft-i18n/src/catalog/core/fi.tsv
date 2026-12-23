@@ -3256,6 +3256,7 @@ yellow	keltainen
 {} already has values	Kohteella {} on jo arvoja
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ja {} ovat molemmat riviliitinryhmä, pistoke tai PLC-kortti eikä niitä voi yhdistää
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
+{} and {} both have results in the inspection and test report; clear those of one of them first	Sekä {} että {} sisältävät tuloksia tarkastus- ja testauspöytäkirjassa; tyhjennä ensin toisen tulokset
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle

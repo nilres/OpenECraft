@@ -542,6 +542,42 @@ fn links_and_fluid_lists_follow_a_merged_device() {
     assert_ne!(get(&prj, &Object::Device("-Q2".into()), "device.exclude_from_bom"), "true", "its own part is still ordered");
 }
 
+/// What a device has once stays one after a merge: its place in the field, its key of another system, its test results.
+#[test]
+fn a_merge_leaves_one_place_and_one_test_record_and_keeps_ordered_parts_and_foreign_keys() {
+    use openecraft_core::model::{field::Place, inspection::TestResult, plc_hw::Station};
+    use openecraft_core::placement_ops::{merge_device, merge_problem};
+    use openecraft_core::properties::{put, Object};
+    let (mut prj, ..) = mcb();
+    prj.pages[0].symbols.push(SymbolInst { id: 910, sym: "cb1".into(), tag: "-Q2".into(), pos: p_at(200.0), ..Default::default() });
+    prj.next_id = 1000;
+    prj.normalize();
+    put(&mut prj, &Object::Device("-Q2".into()), "device.exclude_from_bom", "true");
+    put(&mut prj, &Object::Device("-Q2".into()), "device.driven_by", "-Q1");
+    let (old, new) = (prj.device_id("-Q1").unwrap(), prj.device_id("-Q2").unwrap());
+    prj.foreign_keys.put("eplan", "a", Some(old));
+    prj.foreign_keys.put("eplan", "b", Some(new));
+    prj.foreign_keys.put("erp", "c", Some(old));
+    prj.field.places.push(Place { tag: "-Q1".into(), node: 1, ..Default::default() });
+    prj.field.places.push(Place { tag: "-Q2".into(), node: 2, ..Default::default() });
+    let result = |tag: &str| TestResult { circuit: tag.into(), polarity: "ok".into(), ..Default::default() };
+    prj.inspection.results = vec![result("-Q1"), result("-Q2")];
+    assert!(merge_problem(&prj, "-Q1", "-Q2").is_some(), "both were tested");
+    prj.inspection.results[1].polarity.clear();
+    assert_eq!(merge_problem(&prj, "-Q1", "-Q2"), None);
+    let mut heads = prj.clone();
+    heads.plc.stations = ["-Q1", "-Q2"].into_iter().map(|tag| Station { tag: tag.into(), ..Default::default() }).collect();
+    assert!(merge_problem(&heads, "-Q1", "-Q2").is_some(), "both are the head of a station");
+
+    merge_device(&mut prj, "-Q1", "-Q2");
+    assert_eq!(prj.field.places.iter().map(|p| (p.tag.as_str(), p.node)).collect::<Vec<_>>(), [("-Q2", 2)]);
+    assert_eq!(prj.inspection.results.iter().map(|r| (r.circuit.as_str(), r.polarity.as_str())).collect::<Vec<_>>(), [("-Q2", "ok")]);
+    assert_ne!(prj.device_own("-Q2", "device.exclude_from_bom").as_deref(), Some("true"), "the part of -Q1 is still ordered");
+    assert!(prj.device_own("-Q2", "device.driven_by").is_none());
+    let key = |system: &str, foreign: &str| prj.foreign_keys.object(system, foreign);
+    assert_eq!((key("eplan", "a"), key("eplan", "b"), key("erp", "c")), (Some(old), Some(new), Some(new)));
+}
+
 #[test]
 fn devices_that_cannot_be_merged_are_refused_and_stay_as_they_are() {
     let (mut prj, ..) = mcb();

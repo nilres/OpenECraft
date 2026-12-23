@@ -2710,6 +2710,7 @@ yellow	żółty
 {} ({}) is not connected to the equipotential bonding	{} ({}) nie jest przyłączone do połączeń wyrównawczych
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} i {} są listwą zaciskową, wtykiem lub kartą PLC i nie można ich połączyć
 {} and {} are not selective	{} i {} nie są selektywne
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} i {} mają wyniki w protokole z badań odbiorczych; najpierw usuń wyniki jednego z nich
 {} and {} join more than one connection	{} i {} łączą więcej niż jedno połączenie
 {} busbar systems have no short-circuit withstand data	{} systemów szyn zbiorczych nie ma danych o wytrzymałości zwarciowej
 {} cannot be changed	Nie można zmienić {}

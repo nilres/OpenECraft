@@ -2605,6 +2605,7 @@ yellow	黄
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください
 {} and {} join more than one connection	{} と {} は複数の接続を結んでいます
 {} cannot be changed	{} は変更できません
 {} cannot be removed	{} は削除できません

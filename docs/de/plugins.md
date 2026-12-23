@@ -1128,7 +1128,9 @@ Hilfsfunktionen ohne Hauptfunktion). `rename_device` und `rename_symbol_device` 
 das Betriebsmittel um: jede Funktion, jeder Artikel, jeder Platz im Aufbau und jedes
 Kabelende folgt ihm. `rename_device` mit `merge` führt es mit dem Betriebsmittel zusammen, das
 das neue Kennzeichen schon hat: dieses behält ID, Hauptartikel, Beschreibung und Werte, das andere
-füllt, was fehlt. Zwei Hauptfunktionen melden die Prüfungen. Ohne `merge` wird ein vorhandenes
+füllt, was fehlt. Zwei Hauptfunktionen melden die Prüfungen. Zwei Klemmleisten, Stecker,
+SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso wenig zwei
+Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
 Kennzeichen abgelehnt.
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
