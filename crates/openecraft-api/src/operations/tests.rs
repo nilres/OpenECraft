@@ -33,7 +33,7 @@ fn run(plugins: &Plugins, name: &str, args: Value, prj: &mut Project, history: &
 }
 
 fn with(plugin: &dyn Plugin) -> Plugins {
-    let mut plugins = Plugins::builtin();
+    let mut plugins = Plugins::new([] as [&str; 0]);
     plugins.add(plugin, Origin::External("meter".into())).unwrap();
     plugins
 }
@@ -62,9 +62,9 @@ fn an_operation_of_a_plugin_is_one_step_that_names_its_kind_and_parameters() {
 
     // Undo and redo take the ops alone: the plugin is not asked again.
     let after = prj.clone();
-    assert!(h.undo(&mut prj));
+    assert!(h.undo(&mut prj).is_some());
     assert_eq!(prj.records, before.records);
-    assert!(h.redo(&mut prj));
+    assert!(h.redo(&mut prj).is_some());
     assert_eq!(prj.records, after.records);
     assert_eq!(log.lock().unwrap().len(), 1);
 
@@ -125,7 +125,7 @@ fn a_plugin_in_rust_registers_the_same() {
     let plugins = with(&Renames);
     let mut prj = Project::default();
     if prj.pages.is_empty() {
-        prj = openecraft_core::sample::sample_project();
+        prj = openecraft_core::sample::demo_project();
     }
     let mut h = History::new(&prj);
     run(&plugins, "declared", json!({ "name": "77" }), &mut prj, &mut h).unwrap();
@@ -139,6 +139,6 @@ fn a_plugin_in_rust_registers_the_same() {
 #[test]
 fn a_change_nobody_knows_is_refused_when_the_plugin_is_added() {
     let (plugin, _) = meter(json!(["point", "no_such_part"]), json!({}));
-    let e = Plugins::builtin().add(&plugin, Origin::External("meter".into())).unwrap_err();
+    let e = Plugins::new([] as [&str; 0]).add(&plugin, Origin::External("meter".into())).unwrap_err();
     assert!(e.contains("no_such_part"), "{e}");
 }
