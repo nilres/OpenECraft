@@ -1011,6 +1011,7 @@ yes	так
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
+{} is not a number	{} не є числом
 {} is not defined	{} не визначено
 {} is used by: {}	{} використовується для: {}
 {} lx	{} lx

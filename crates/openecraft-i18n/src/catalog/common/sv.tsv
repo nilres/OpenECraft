@@ -1011,6 +1011,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
 {} is missing at this revision	{} saknas i denna revision
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
+{} is not a number	{} är inget tal
 {} is not defined	{} är inte definierad
 {} is used by: {}	{} används av: {}
 {} lx	{} lx
