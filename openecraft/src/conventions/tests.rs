@@ -1927,7 +1927,7 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 41] = [
+    const READERS: [(&str, &str); 42] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
         ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
@@ -1944,6 +1944,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-design/src/interchange.rs", "ids in use"),
         ("crates/openecraft-design/src/ops.rs", "names and references follow a rename"),
         ("crates/openecraft-design/src/strips.rs", "a jumper to a terminal that is switched off is no loose end"),
+        ("crates/openecraft-design/src/symbol_inputs.rs", "the values of placed symbols follow a renamed input"),
         ("crates/openecraft-model/src/changes.rs", "what an edit touched"),
         ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
         ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),

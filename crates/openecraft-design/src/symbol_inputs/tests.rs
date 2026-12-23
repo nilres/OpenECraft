@@ -148,6 +148,19 @@ fn a_renamed_input_keeps_its_conditions_and_values() {
 }
 
 #[test]
+fn a_renamed_input_keeps_the_values_of_a_switched_off_symbol() {
+    use openecraft_model::options;
+    let mut prj = project();
+    set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", Some("true"))])).unwrap();
+    options::define(&mut prj, "Off", "", "").unwrap();
+    options::assign(&mut prj, "Off", &[1]).unwrap();
+    options::set_active(&mut prj, "Off", false).unwrap();
+    define_symbol_inputs(&mut prj, "user:socket", &Definition { rename: Some(("usb".into(), "charger".into())), ..Default::default() }).unwrap();
+    options::set_active(&mut prj, "Off", true).unwrap();
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:socket?charger=true");
+}
+
+#[test]
 fn a_scaled_and_turned_symbol_keeps_its_wires() {
     let mut prj = project();
     prj.pages[0].wires.clear();
