@@ -40,12 +40,13 @@ fn normal(s: &str) -> String {
 /// The known part an imported one is: the one of the same number, else of the same
 /// order number (at least 6 letters and digits) from a manufacturer of a similar name,
 /// else the only part with that order number.
+/// A variant is known by its number only: the order number it has may be that of the whole part.
 pub fn find_known<'a>(part: &Part, known: &[&'a Part]) -> Option<&'a Part> {
     if let Some(k) = known.iter().find(|k| k.number.eq_ignore_ascii_case(&part.number)) {
         return Some(k);
     }
     let order = normal(&part.order_number);
-    if order.len() < 6 {
+    if order.len() < 6 || part.is_variant() {
         return None;
     }
     let same: Vec<&'a Part> = known.iter().copied().filter(|k| normal(&k.order_number) == order).collect();
@@ -134,6 +135,9 @@ pub fn merge(known: &Part, imported: &Part) -> Part {
     out.accessories = union(&known.accessories, &imported.accessories);
     out.required_accessories = union(&known.required_accessories, &imported.required_accessories);
     out.fits = union(&known.fits, &imported.fits);
+    if out.variant_of == out.number {
+        (out.variant_of, out.variant) = Default::default();
+    }
     out
 }
 

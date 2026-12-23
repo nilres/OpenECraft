@@ -89,3 +89,23 @@ fn a_renamed_base_part_keeps_its_variants() {
     rename_references(&mut parts, &[("T.OLD".into(), "T.NEW".into())]);
     assert_eq!(parts[1].variant_of, "T.NEW");
 }
+
+/// The variants of an EPLAN part share its order number: a new one is not taken for the known part (#1489).
+#[test]
+fn a_new_variant_is_not_merged_into_its_base() {
+    let xml = r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1" P_ARTICLE_ORDERNR="3RT20151BB41" P_ARTICLE_MANUFACTURER="ACME">
+      <variant P_ARTICLE_VARIANT="2" P_ARTICLE_VOLTAGE="230 V"/><variant P_ARTICLE_VARIANT="1" P_ARTICLE_VOLTAGE="24 V" P_ARTICLE_WEIGHT="5"/></part></partsmanagement>"#;
+    let list = crate::from_eplan_xml(xml).unwrap();
+    for number in ["ACME.K1", "SHIPPED.K1"] {
+        let known = Part { number: number.into(), order_number: "3RT20151BB41".into(), manufacturer: "ACME".into(), voltage: "230 V".into(), ..Default::default() };
+        let merged = merge_imported(list.clone(), [&known]);
+        let mut db = crate::PartsDb::default();
+        db.retain(|_| false);
+        db.merge(vec![known]);
+        db.merge(merged.parts);
+        let (base, variant) = (db.get(number).unwrap().clone(), db.get("ACME.K1-V2").unwrap().clone());
+        assert_eq!((base.variant_of.as_str(), base.variant.as_str(), base.voltage.as_str()), ("", "", "24 V"), "{number}");
+        // Listed before its part, it keeps the values of the file.
+        assert_eq!((variant.variant_of.as_str(), variant.voltage.as_str(), variant.weight), (number, "230 V", 0.0), "{number}");
+    }
+}

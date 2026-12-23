@@ -1614,10 +1614,8 @@ impl App {
                 let facts = list.iter().map(|p| PartFacts::of(p, source.kind, &front_views)).collect();
                 // The database before, taken back when the project refuses the parts: both keep the same parts.
                 let old = self.parts_db.clone();
-                for p in &list {
-                    self.parts_db.upsert(p.clone());
-                }
-                self.parts_db.sort();
+                // A variant of the file keeps its values, whatever its part was before.
+                self.parts_db.merge(list.clone());
                 // A part the project has already takes what the import brings, as one undo step.
                 let db = &self.parts_db;
                 let refreshed = step(&mut self.session, "import_parts", |prj| {
