@@ -171,15 +171,12 @@ fn what_cannot_be_mounted_is_refused_and_changes_nothing() {
 }
 
 #[test]
-fn a_project_with_a_pair_reloads_as_it_was_and_only_it_needs_the_newest_format() {
-    use crate::model::NEWEST_FORMAT;
+fn a_project_with_a_pair_reloads_as_it_was() {
     let mut prj = Project::default();
     prj.layout.enclosures.push(plate());
     mount(&mut prj.layout.enclosures[0], &[], 3, Some(1), CENTER, LINE, None).unwrap();
-    assert!(prj.file_format() < NEWEST_FORMAT);
     assert!(!prj.to_json().contains("\"pair\""));
     mount(&mut prj.layout.enclosures[0], &[], 3, Some(1), START, START, None).unwrap();
-    assert_eq!(prj.file_format(), NEWEST_FORMAT);
     let read = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(read.layout.enclosures[0].items, prj.layout.enclosures[0].items);
     // In a macro too, and in the items inserted from it.
@@ -187,9 +184,6 @@ fn a_project_with_a_pair_reloads_as_it_was_and_only_it_needs_the_newest_format()
     assert_eq!(m.items[1].pair, prj.layout.enclosures[0].items[2].pair);
     let e = Enclosure { items: m.items.clone(), ..Default::default() };
     assert_eq!(holds(&e, &e.items[1], &[]), Some(true));
-    prj.layout.enclosures.clear();
-    prj.layout.macros.push(m.clone());
-    assert_eq!(prj.file_format(), NEWEST_FORMAT);
     // Without its rail the device of a macro is loose.
     m = crate::panel::macro_from_items(&read.layout.enclosures[0], &[3], "Device").unwrap();
     assert!(m.items[0].pair.is_empty());

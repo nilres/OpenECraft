@@ -22,7 +22,7 @@ One file per area of the reference; the files are listed in the table below once
 | [F12 Macros and project options](12-macros.md) | 7 |
 | [F13 Parts and master data](13-parts.md) | 15 |
 | [F14 Reports, forms and labeling](14-reports-forms.md) | 12 |
-| [F15 Checks and messages](15-checks.md) | 8 |
+| [F15 Checks and messages](15-checks.md) | 9 |
 | [F16 Panel layout](16-panel-layout.md) | 19 |
 | [F17 Fluid power and process engineering](17-fluid-process.md) | 17 |
 | [F18 Pre-planning](18-preplanning.md) | 20 |

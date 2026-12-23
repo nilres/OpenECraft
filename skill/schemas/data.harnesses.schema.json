@@ -7,7 +7,15 @@
           "connections": {
             "items": {
               "items": {
-                "type": "string"
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "pin": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
               },
               "type": "array"
             },
@@ -38,7 +46,15 @@
         "connections": {
           "items": {
             "items": {
-              "type": "string"
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "pin": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
             },
             "type": "array"
           },
@@ -68,7 +84,15 @@
           "connections": {
             "items": {
               "items": {
-                "type": "string"
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "pin": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
               },
               "type": "array"
             },

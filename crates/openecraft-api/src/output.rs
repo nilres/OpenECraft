@@ -199,7 +199,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "table_get",
         help: tr_const!("Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it"),
-        params: &[KIND, optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW")), optional("path", Kind::Str, tr_const!("Write the table as CSV to this file")),
+        params: &[KIND, optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW")), optional("path", Kind::Str, tr_const!("Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV")),
             optional("units", Kind::Object, tr_const!("Units of the quantity columns of defined properties, e.g. {\"user.drive_power\": \"W\"}")),
         ],
         needs_project: true,
@@ -292,9 +292,9 @@ pub const RUN_CODE: Hosted = Hosted {
     effect: Effect::Change,
 };
 
-/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]).
-pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate::Batch, String> {
-    plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
+/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]), with the stored scripts of `prj`.
+pub fn batch_steps(plugins: &Plugins, prj: Option<&Project>, args: &Map<String, Value>) -> Result<crate::Batch, String> {
+    plugins.batch_of(prj, args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
 }
 
 /// The answer of [`BATCH`]: the answers of its commands.
@@ -806,7 +806,9 @@ fn table_get(_: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn F
     let all = tables::rows_in(prj, &Netlist::build(prj, true), &Netlist::build(prj, false), kind, &units);
     let rows: Vec<tables::Row> = tables::filter_rows(prj, kind, &all, a.str("filter").unwrap_or(""))?.into_iter().cloned().collect();
     if let Some(path) = a.str("path").filter(|p| !p.trim().is_empty()) {
-        files.write(path, tables::to_csv(prj, kind, &rows).as_bytes())?;
+        let workbook = path.trim_end().to_ascii_lowercase().ends_with(".xlsx");
+        let bytes = if workbook { tables::to_xlsx(prj, kind, &rows) } else { tables::to_csv(prj, kind, &rows).into_bytes() };
+        files.write(path, &bytes)?;
         return Ok(json!({ "path": path, "rows": rows.len() }));
     }
     let columns = kind.columns();

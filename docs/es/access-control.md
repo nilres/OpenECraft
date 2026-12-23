@@ -147,8 +147,13 @@ gestionado de Access, de modo que el servidor toma el usuario de ese token:
   `127.0.0.1`, para que nadie más le envíe tokens.
 - Detrás de cloudflared todas las peticiones proceden de `127.0.0.1`: inicie cada servidor
   con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de configuración) para
-  que los inicios de sesión fallidos se cuenten para el cliente de `CF-Connecting-IP` (o la
-  última dirección de `X-Forwarded-For`).
+  que los inicios de sesión fallidos se cuenten para el cliente, la última dirección de
+  `X-Forwarded-For`, que añade Cloudflare. Con otro proxy entre cloudflared y el servidor,
+  esa dirección es la de cloudflared: indique entonces la cabecera de Cloudflare con
+  `--client-ip-header CF-Connecting-IP` (`client_ip_header`), pero solo si todas las
+  peticiones pasan por Cloudflare. nginx y Caddy transmiten un `CF-Connecting-IP` tal como
+  lo envió el cliente, así que un cliente que llegue a ellos directamente podría elegir la
+  dirección para la que se le cuenta.
 - Las páginas web de otros sitios no pueden cambiar nada para un usuario de Access: sus
   peticiones (`Sec-Fetch-Site` u `Origin` de otro origen) se rechazan, para que la cookie
   de Access no actúe por el usuario. Un proxy que reescribe `Host` (`httpHostHeader` de

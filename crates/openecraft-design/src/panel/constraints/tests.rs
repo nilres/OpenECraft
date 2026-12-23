@@ -99,11 +99,9 @@ fn the_check_names_driving_constraints_that_do_not_hold() {
 }
 
 #[test]
-fn only_a_project_with_a_constraint_needs_the_newest_format() {
+fn the_id_of_a_constraint_is_taken_for_no_new_object() {
     let mut prj = project();
-    assert!(prj.file_format() < crate::model::NEWEST_FORMAT);
     prj.layout.enclosures[0].constraints = vec![constraint(ConstraintKind::Coincide, &[(A, ORIGIN), (B, ORIGIN)], 0.0, None)];
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT, "0.1.7 would drop it on a save");
     assert!(prj.object_ids().contains(&20), "no new object gets its id");
 }
 

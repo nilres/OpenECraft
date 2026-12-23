@@ -161,7 +161,12 @@
           },
           "devices": {
             "items": {
-              "type": "string"
+              "properties": {
+                "id": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
             },
             "type": "array"
           },

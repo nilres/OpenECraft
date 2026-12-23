@@ -224,6 +224,7 @@ fn set_translation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if !prj.languages.targets.contains(&lang) {
             prj.languages.targets.push(lang.clone());
         }
+        translation::placeholders::check(a.req("text"), a.req("translation"))?;
         translation::set(prj, a.req("text"), &lang, a.req("translation"));
         list(prj)
     })
@@ -234,7 +235,9 @@ fn fill_translations(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let bad = || tr("The translations are an object of lines and texts").to_string();
     let mut made = std::collections::BTreeMap::new();
     for (line, t) in a.value("translations").and_then(Value::as_object).ok_or_else(bad)? {
-        made.insert(line.clone(), t.as_str().ok_or_else(bad)?.to_string());
+        let t = t.as_str().ok_or_else(bad)?;
+        translation::placeholders::check(line, t)?;
+        made.insert(line.clone(), t.to_string());
     }
     fill(ctx, &lang, &made)
 }

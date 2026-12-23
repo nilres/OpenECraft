@@ -1245,6 +1245,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selectiv până 
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectivitatea și protecția de rezervă a perechilor de dispozitive din tabelele producătorilor, după numărul de articol; adaugă, înlocuiește sau elimină o intrare
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Trimite simbolurile, textele, imaginile și formele în spatele celorlalte de același fel
 Separator: semicolon, comma or tab	Separator: semicolon, comma sau tab
+Sequences of commands kept in the project, each a command of its own	Secvențe de comenzi păstrate în proiect, fiecare o comandă proprie
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Stabilește o setare pentru proiect; nivelul proiectului are prioritate față de utilizator, stație de lucru și companie (cu excepția setărilor acestui computer, precum project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Setează modul de afișare a referințelor încrucișate (numai setările indicate) și afișează setările
 Sets how the terminals of a jumper are bridged	Setează modul în care sunt puntate bornele unei punți
@@ -1678,7 +1679,7 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Zonă de lucru pe x, mm
 Working area in y, mm	Zonă de lucru pe y, mm
 Wrap width in mm (0: no wrapping)	Lățime de rupere a rândurilor în mm (0: fără rupere a rândurilor)
-Write the table as CSV to this file	Scriere tabel ca CSV în acest fișier
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Scriere tabel în acest fișier: un registru de lucru Excel dacă numele se termină în .xlsx, altfel CSV
 Writes the text of a prompt of list_prompts for the project	Scrie textul unui prompt din list_prompts pentru proiect
 X of the point in mm from the left of the enclosure	X al punctului în mm de la stânga carcasei
 X position in mm	Poziția X în mm

@@ -11,7 +11,12 @@
             "items": {
               "properties": {
                 "busbar": {
-                  "type": "string"
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
                 },
                 "depth": {
                   "type": "number"
@@ -183,10 +188,20 @@
                         "type": "number"
                       },
                       "combiner": {
-                        "type": "string"
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          }
+                        },
+                        "type": "object"
                       },
                       "earthing": {
-                        "type": "string"
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          }
+                        },
+                        "type": "object"
                       },
                       "id": {
                         "type": "number"
@@ -225,7 +240,12 @@
                               "type": "number"
                             },
                             "inverter": {
-                              "type": "string"
+                              "properties": {
+                                "id": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
                             },
                             "mppt": {
                               "type": "number"
@@ -649,7 +669,15 @@
                   "type": "boolean"
                 },
                 "tag": {
-                  "type": "string"
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "string"
+                  ]
                 },
                 "w": {
                   "type": "number"
@@ -1002,13 +1030,29 @@
       "items": {
         "properties": {
           "at": {
-            "type": "string"
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "pin": {
+                "type": "string"
+              }
+            },
+            "type": "object"
           },
           "kind": {
             "type": "string"
           },
           "to": {
-            "type": "string"
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "pin": {
+                "type": "string"
+              }
+            },
+            "type": "object"
           }
         },
         "type": "object"

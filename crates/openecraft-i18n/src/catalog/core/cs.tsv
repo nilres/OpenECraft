@@ -1296,6 +1296,7 @@ Names snapshot {}, which the files do not have	Odkazuje na snímek {}, který so
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
 Needs the right {}	Vyžaduje právo {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Není to sešit aplikace Excel (.xlsx) ani soubor CSV v UTF-8
 Net {}	Síť {}
 Nets	Sítě
 Network (m)	Síť (m)
@@ -2485,7 +2486,6 @@ Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown macro	Neznámé makro
 Unknown mounting point: {}	Neznámý montážní bod: {}
-Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
 Unknown representation type: {}	Neznámý typ zobrazení: {}
 Unknown revision	Neznámá revize
@@ -2886,6 +2886,7 @@ yellow	žlutá
 {}: category 4 needs a high DCavg and MTTFd	{}: kategorie 4 vyžaduje vysoké DCavg a MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategorie {} vyžaduje DCavg alespoň 60 %
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
+{}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
 {}: compression method not supported	{}: metoda komprese není podporována
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
 {}: connection points {} used by {} functions (pages {})	{}: připojovací body {} použity {} funkcemi (stránky {})

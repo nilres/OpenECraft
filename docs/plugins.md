@@ -433,6 +433,8 @@ and the MCP server.
 
 The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. `API_VERSION` stays the same.
 
+Devices and cables are named by their tags in the project a plugin gets: a symbol, wire, connection or cable definition, enclosure, panel item, harness end, cable accessory or side table holds the tag of its device or cable (a connection point `tag:pin`), and the tables `devices`, `strips`, `plugs` and `plc_cards`, the layings of routes and the fluid links are keyed by tag. The ID form in which project files store them since format 2026.12.22 (`{"id": 17}`, `~17`) never reaches a plugin; the hidden ids stay in `device_ids`. The host binds the texts of the project a command answers with to the devices and cables of those tags. `API_VERSION` stays the same.
+
 The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
 
 The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on. The level of a terminal of a multi-level block is `pages[].symbols[].level` (2 to 9; missing: 1), and `block` the hidden ID of the terminal whose block it stands on (missing: none); `strips[].levels` is gone too and is turned into levels and blocks the same way.
@@ -1238,9 +1240,13 @@ Machine translation (roadmap 4.13): the command `fill_translations` of `language
 
 Translators (roadmap 4.13): `reg.translator(name, title, help, |lines, source, target| …)` adds a machine translation of the project texts that answers one translation per line (`None`: none); an external plugin lists it under `translators` of `describe` and answers the request `translate`. The command `machine_translate` of `languages` (`language`, optional `translator`: the first one when empty) sends the lines without a translation into that language to it and fills its answers like `fill_translations`, as one undo step (`filled`, `skipped`, `translator`). The Languages pane of the editor has a *Machine translation* button for each target language when a plugin offers a translator, and runs it beside the window. A translator gets only the lines and the language codes and runs only on such a command or click; a service it calls keeps its address and key in the settings of its plugin, never in the project. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+Placeholders in the dictionary (roadmap F22.1): `%0` to `%99` in a source line each stand for one whole run of the digits 0 to 9, and the translation puts them where it names them: `Motor %0` translates "Motor 1", and "1.3kw" is `%0.%1kw`. The same number twice stands for the same digits; `%05`, `%100` and a percent sign without digits are text. The entry of a line itself wins, then the one with the fewest placeholders, then the one with the fewest different ones. `set_translation`, `fill_translations`, `import_dictionary`, `import_system_dictionary` and `sync_library` refuse a new translation that names a placeholder its line does not have; `machine_translate` counts one as `skipped`. `missing_words` leaves out the lines such an entry translates, `collect_texts` those that are translated into every target language, `take_system_translations` copies the entry itself, and `suggest_translations` offers it for a typed text it fits. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 Suggestions while typing (roadmap 4.13): the command `suggest_translations` of `languages` (`text`, optional `limit`, 10 when not given) lists the lines of the project and system dictionaries that contain the text, case ignored, and have a translation into a target language: those that begin with it first. Each has `text`, `translations` (language code to translation, the project's winning over the system's) and `system` (true for a line only the system dictionary has). The function text, the page description and the free texts of the editor offer them in a popup under the field while it is typed; choosing one sets the text and copies the translations the project dictionary does not have into it, as one undo step. Only the dictionaries are read: nothing leaves the computer while typing. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 Placed property texts: the command `remove_placed_property` (`id`, `key`) of the built-in plugin `properties` removes the text of the key, every copy of it, and answers `removed` and `placed`; a key not placed at the symbol and a key another text of the symbol is docked to are refused. `get_page` lists the `placed_properties` of each symbol: `key`, `dx`, `dy`, `size`, `hidden` and `dock_to`. `place_property` and `remove_placed_property` ignore blanks around `key`. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+Local overrides of placement schemes: a text changed at a symbol that uses a scheme (`place_property`, or moved or formatted in the text mode of the editor) is marked as user defined, and placing the scheme again (`apply_property_scheme` without `ids`, `edit_property_schemes`) keeps it. `apply_property_scheme` with `ids` replaces every text. The command `reset_placed_property` (`id`, `key`) takes the scheme's text of the key again; a key the scheme does not place is removed as by `remove_placed_property`. It answers `scheme`, `placed` and `user_defined`. `get_page` gives every symbol of a scheme its `scheme` and `user_defined`, and every entry of `placed_properties` its `user_defined`. A project with such a text is written in format 2026.12.21. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 Further placements: a symbol that shows a function drawn elsewhere (roadmap 2.19) has `placement_of`, the item id of the symbol of that function, in `get_page`; its `label` and `function_text` are those of the function. `update_symbol` with `label` or `function_text` and the property commands change the function, and are refused where it is drawn on a released page.
 
@@ -1252,7 +1258,7 @@ Plug counterparts (roadmap 2.21): a row of `project.plugs` may have `mate`, the 
 
 ### Ordered standards
 
-Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards hold items is written in file format 9, one without in format 8. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
+Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.22 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
 `adopt_us_conventions` (plugin `standards`) takes up the US conventions in one step: the project property `project.units` becomes `in` (lengths, coordinates and new dimensions in inches), `nfpa` goes in front of the standards and `Tabloid ladder (NFPA)` becomes the default frame of the pages that choose none; it answers with `units`, `default_frame` and `standards`.
 
@@ -1267,7 +1273,7 @@ The symbols and function definitions of the project keep an item number of their
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
@@ -1307,6 +1313,34 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Stored scripts
+
+A project keeps scripts: sequences of commands that run as one change with one undo step. `define_script` (`definition`) stores one after checking it, `list_scripts` lists them and `delete_script` (`name`) removes one. Each script is a command of its own, `script_<name>`, with the parameters it declares: the command line, the MCP server and `batch` offer it like any other command, and `batch` with `dry_run` shows what it would change. The editor keeps the scripts of a project but does not offer them yet.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- An argument is a literal or an expression of the format language, written as `{"=": "…"}`. Expressions read the parameters, the element of a `for_each` (`item`, or the name in `as`) and the answers kept by `result`; lists count from 1, and an object in a list is named by its position (`pages[1].name`), not by a filter. A field an answer does not have is empty.
+- A parameter with a `default` can be left out of a call.
+- `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands, goes through at most 100,000 elements of its lists and keeps at most 32 MB of answers.
+- A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
+- A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
 
 ### Page types
 

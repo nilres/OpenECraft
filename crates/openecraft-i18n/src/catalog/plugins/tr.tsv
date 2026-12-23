@@ -1248,6 +1248,7 @@ Selective up to this short-circuit current in kA (0: not given)	kA cinsinden bu 
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Üretici tablolarından cihaz çiftlerinin seçicilik ve yedek koruması, parça numarasına göre; bir giriş ekler, değiştirir veya kaldırır
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Sembolleri, metinleri, resimleri ve şekilleri kendi türündeki diğerlerinin arkasına gönderir
 Separator: semicolon, comma or tab	Ayırıcı: semicolon, comma veya tab
+Sequences of commands kept in the project, each a command of its own	Projede saklanan komut dizileri, her biri kendi başına bir komut
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Proje için bir ayar belirler; proje düzeyi kullanıcı, iş istasyonu ve şirket düzeylerinden önce gelir (project.reopen_last_project gibi bu bilgisayarın ayarları hariç)
 Sets how cross references are shown (only the given settings) and shows the settings	Çapraz referansların nasıl gösterileceğini ayarlar (yalnızca verilen ayarlar) ve ayarları gösterir
 Sets how the terminals of a jumper are bridged	Bir köprünün klemenslerinin nasıl köprüleneceğini ayarlar
@@ -1681,7 +1682,7 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	x yönünde çalışma alanı, mm
 Working area in y, mm	y yönünde çalışma alanı, mm
 Wrap width in mm (0: no wrapping)	mm cinsinden kaydırma genişliği (0: kaydırma yok)
-Write the table as CSV to this file	Tabloyu CSV olarak bu dosyaya yaz
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Tabloyu bu dosyaya yaz: adı .xlsx ile bitiyorsa Excel çalışma kitabı, aksi halde CSV
 Writes the text of a prompt of list_prompts for the project	Proje için list_prompts içindeki bir istemin metnini yazar
 X of the point in mm from the left of the enclosure	Noktanın panonun solundan mm cinsinden X değeri
 X position in mm	mm cinsinden X konumu

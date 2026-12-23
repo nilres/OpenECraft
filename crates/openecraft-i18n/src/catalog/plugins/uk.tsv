@@ -1245,6 +1245,7 @@ Selective up to this short-circuit current in kA (0: not given)	Селектив
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективність і резервний захист пар пристроїв із таблиць виробників за номером виробу; додає, замінює або вилучає запис
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Переміщує символи, тексти, зображення та фігури на задній план відносно інших того ж виду
 Separator: semicolon, comma or tab	Роздільник: semicolon, comma або tab
+Sequences of commands kept in the project, each a command of its own	Послідовності команд, що зберігаються в проєкті, кожна — окрема команда
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Задає налаштування для проєкту; рівень проєкту має перевагу над користувачем, робочим місцем і компанією (крім налаштувань цього комп'ютера, як-от project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Задає спосіб показу перехресних посилань (лише задані параметри) і показує параметри
 Sets how the terminals of a jumper are bridged	Задає спосіб з’єднання клем перемички
@@ -1678,7 +1679,7 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Робоча зона за x, мм
 Working area in y, mm	Робоча зона за y, мм
 Wrap width in mm (0: no wrapping)	Ширина перенесення в мм (0: без перенесення)
-Write the table as CSV to this file	Записати таблицю як CSV у цей файл
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Записати таблицю в цей файл: книга Excel, якщо назва закінчується на .xlsx, інакше CSV
 Writes the text of a prompt of list_prompts for the project	Записує текст промпту з list_prompts для проєкту
 X of the point in mm from the left of the enclosure	X точки в мм від лівого краю корпусу
 X position in mm	Положення X у мм

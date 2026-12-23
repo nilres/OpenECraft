@@ -740,6 +740,15 @@ par langue – les textes du projet à partir du dictionnaire, les rapports et l
 cartouches dans cette langue (anglais, allemand, français, espagnol ; les autres langues
 reçoivent des titres de rapport en anglais).
 
+Une entrée couvre tous les textes qui ne diffèrent que par leurs nombres : dans la ligne
+source et sa traduction, `%0` à `%99` représentent chacun une suite de chiffres. `Motor %0`
+traduit « Motor 1 » et « Motor 40 », et « 1.3kw » est `%0.%1kw`, un nombre décimal en étant
+deux ; le texte allemand peut ainsi être `%0,%1 kW`. La traduction peut les nommer dans un
+autre ordre ou plusieurs fois. L'entrée du texte lui-même l'emporte, puis celle qui a le
+moins d'espaces réservés. Une traduction qui nomme un espace réservé que sa ligne n'a pas est
+refusée. Ces entrées arrivent dans le dictionnaire par CSV ou par la commande
+`set_translation`.
+
 ## Modèles de projet
 
 **Modèles de projet** (dans l'esprit des projets de base d'EPLAN) : *Fichier › Nouveau ›

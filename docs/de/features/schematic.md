@@ -744,6 +744,15 @@ Projekttexte aus dem Wörterbuch, Berichte und Schriftfelder in dieser Sprache (
 Deutsch, Französisch, Spanisch; andere Sprachen erhalten englische
 Berichtsüberschriften).
 
+Ein Eintrag deckt alle Texte ab, die sich nur in ihren Zahlen unterscheiden: In der
+Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolge. `Motor %0`
+übersetzt „Motor 1“ und „Motor 40“, und „1.3kw“ ist `%0.%1kw`, denn eine Dezimalzahl sind
+zwei; der deutsche Text kann so `%0,%1 kW` sein. Die Übersetzung darf sie in anderer
+Reihenfolge oder mehrmals nennen. Der Eintrag des Textes selbst gewinnt, dann der mit den
+wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre Zeile nicht
+hat, wird abgelehnt. Solche Einträge kommen über CSV oder den Befehl `set_translation` ins
+Wörterbuch.
+
 ## Projektvorlagen
 
 **Projektvorlagen** (im Sinne der Basisprojekte von EPLAN): *Datei › Neu › Neues Projekt
