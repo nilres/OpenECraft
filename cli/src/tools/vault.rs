@@ -60,7 +60,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("version", Kind::Str, tr_const!("Id of the file version (version_id of vault_browse)")),
             optional("path", Kind::Str, tr_const!("Also save the project in this local file")),
-            optional("upgrade", Kind::Bool, tr_const!("Agree to write over a project of an older file format at path; the original is kept beside it")),
+            optional("upgrade", Kind::Bool, tr_const!("Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project")),
         ],
         needs_project: false,
         run: open,
@@ -212,7 +212,8 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
         if let Ok((_, local, _)) = crate::session::read_project_to_write(path) {
             if local.converted() {
                 if !a.flag("upgrade") {
-                    return Err(tr_fmt!("{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)", path.display(), local.from, openecraft_core::model::FORMAT));
+                    let why = tr_fmt!("{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)", path.display(), local.from, openecraft_core::model::FORMAT);
+                    return Err(format!("{why}. {}", crate::session::older_versions()));
                 }
                 crate::session::backup_original(path, &local)?;
             }

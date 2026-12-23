@@ -530,6 +530,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	Tamam
 Object	Nesne
 Off	Kapalı
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz.
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
