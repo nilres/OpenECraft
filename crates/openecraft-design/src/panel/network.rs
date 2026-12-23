@@ -7,7 +7,7 @@ use crate::geom::{p, P};
 use crate::model::potentials::PotentialKind;
 use crate::model::routing3d::{Class, RouteKind, RoutingPath};
 use crate::model::Project;
-use crate::parts::vec3::{add, dist, scale, segment_in_box, segments_closest, sub, V3};
+use crate::parts::vec3::{add, dist, path_length, scale, segment_in_box, segments_closest, sub, V3};
 use std::cell::OnceCell;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
@@ -367,10 +367,6 @@ impl<'a> Network<'a> {
         }
         Some(Route { points, plate_length: real[1], via_ducts: true, runs, space })
     }
-}
-
-fn path_length(points: &[V3]) -> f32 {
-    points.windows(2).map(|s| dist(s[0], s[1])).sum()
 }
 
 /// The networks of the enclosures of a layout, each built when it is first asked for.

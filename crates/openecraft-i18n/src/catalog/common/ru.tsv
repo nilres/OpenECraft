@@ -965,6 +965,7 @@ Working plane	Рабочая плоскость
 X position in mm (window macros)	Положение по X в мм (макросы окон)
 Y position in mm, downwards (window macros)	Положение по Y в мм, вниз (макросы окон)
 Yes	Да
+Yes / no	Да / нет
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён
 approved	утверждено
@@ -995,6 +996,7 @@ yes	да
 {} ({})	{} ({})
 {} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} cannot be operated by hand	{} нельзя привести в действие вручную
+{} changes of the operation journal were not in the files yet: they were replayed	Изменения журнала операций, которых ещё не было в файлах, применены повторно: {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
@@ -1007,6 +1009,7 @@ yes	да
 {} lx, uniformity {}	{} lx, равномерность {}
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
+{} on page {}	{} на листе {}
 {} parts	Изделий: {}
 {} projects	Проектов: {}
 {} symbols	Символов: {}

@@ -965,6 +965,7 @@ Working plane	Pracovní rovina
 X position in mm (window macros)	Poloha X v mm (makra oken)
 Y position in mm, downwards (window macros)	Poloha Y v mm, směrem dolů (makra oken)
 Yes	Ano
+Yes / no	Ano / ne
 Zs max (Ω)	Zs max (Ω)
 access denied	přístup odepřen
 approved	schváleno
@@ -995,6 +996,7 @@ yes	ano
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně
+{} changes of the operation journal were not in the files yet: they were replayed	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity: {}
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje
@@ -1007,6 +1009,7 @@ yes	ano
 {} lx, uniformity {}	{} lx, rovnoměrnost {}
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
+{} on page {}	{} na stránce {}
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} symbols	Symboly: {}
