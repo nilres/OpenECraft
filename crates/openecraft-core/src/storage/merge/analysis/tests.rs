@@ -3,7 +3,7 @@ use crate::geom::p;
 use crate::model::{Cable, Project, SymbolInst};
 use crate::objectid::{self, Client};
 use crate::sample::demo_project;
-use crate::storage::merge::merge_files;
+use crate::storage::merge::{merge_files, Side};
 use crate::storage::split;
 
 /// The demo and a branch of it for each of two working copies.

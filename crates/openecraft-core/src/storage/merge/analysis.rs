@@ -9,7 +9,7 @@
 //! other is not listed.
 
 use super::super::canonical::Node;
-use super::{check_versions, client_clash, format_of, merge_files_recorded, Change, Side};
+use super::{check_versions, client_clash, format_of, merge_files_recorded, Change};
 use crate::model::names::{Kind as Named, ObjectName, Texts};
 use crate::model::structure::Structures;
 use crate::model::FileFormat;
