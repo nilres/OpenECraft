@@ -1968,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} je aktuální
 Opened {}	Otevřeno: {}
 Opened {} from Vault (version {})	{} otevřeno z Vault (verze {})
 Opened {} from the project server	{} otevřen z projektového serveru
-Opening	Otvor
 Opening angle of the door in the 3D view	Úhel otevření dveří ve 3D pohledu
 Opening in the mounting plate / door: click two corners (round: in the properties)	Otvor v montážní desce / dveřích: klikněte na dva rohy (kruhový: ve vlastnostech)
 Opening {}…	Otevírání {}…
@@ -2489,7 +2488,6 @@ Routing around symbols	Vedení kolem symbolů
 Routing path	Trasa vedení
 Routing path {} mm – double-click or Enter to finish	Trasa vedení {} mm – poklikáním nebo Enter ukončíte
 Routing paths	Trasy vedení
-Routing rules	Pravidla vedení
 Routing the cables and wires again… the routes shown are from before the last change	Kabely a vodiče se znovu trasují… zobrazené trasy jsou z doby před poslední změnou
 Row	Řádek
 Row distance	Vzdálenost řad

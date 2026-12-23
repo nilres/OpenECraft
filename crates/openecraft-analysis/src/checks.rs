@@ -35,7 +35,7 @@ pub fn trade_of(check: &str) -> &'static str {
         "assembly_cycle" | "variant_cycle" | "part_number_case" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
         | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "symbol_inputs" => "",
-        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" => "mechanical",
+        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" => "mechanical",
         "fluid_and_process" => "fluid",
         "buildings" | "installation" | "knx" => "installation",
         _ => "electrical",
@@ -106,6 +106,7 @@ pub fn builtin() -> Vec<Check> {
         reading("knx", tr_const!("KNX bus: individual addresses, lines and bus current"), &[Area::Pages, Area::Rest, Area::Parts], |prj, _| openecraft_core::knx::problems(prj)).explained(tr_const!("Every KNX device needs an individual address of its own (area.line.device), and every line a KNX power supply that gives at least the bus current its devices draw (10 mA where the part data states none). A line segment takes 64 devices. Fix: set the bus address of the device (the command number_knx_addresses numbers a line), add a power supply or a line repeater.")),
         entry("grid_operator", tr_const!("Grid operator rules"), |prj, _| openecraft_core::grid::problems(prj)),
         entry("routing_3d", tr_const!("3D routing"), |_, an| check_routing(&an.routing)),
+        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring], |prj, rd| panel::route_rules::problems(prj, rd.wiring())).explained(tr_const!("A routing rule leads a wire through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit the wire or lies on no way of it; the other steps still hold. Fix: change or remove the rule, or open the way.")),
         reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
