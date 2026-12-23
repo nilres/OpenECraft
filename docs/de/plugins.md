@@ -734,13 +734,13 @@ Ein Plugin kann auch ein WebAssembly-Modul sein, das in einer Sandbox läuft: Es
 
 | Fähigkeit | Nötig für |
 | --- | --- |
-| `read_project` | jeden Eintrag, dessen Anfrage das Projekt enthält: Prüfungen, Auswertungen, Auswertungsschritte, Exporter, Fenster, Prompts, `report_source` und Befehle ohne `"needs_project": false` |
-| `edit_project` | Befehle mit einem anderen `effect` als `read` und Ereignisse mit `edits` |
+| `read_project` | jeden Eintrag, dessen Anfrage das Projekt enthält: Prüfungen, Auswertungen, Auswertungsschritte, Exporter, Fenster, Prompts, Operationen, `before_removal`, `report_source` und Befehle ohne `"needs_project": false` |
+| `edit_project` | Befehle mit einem anderen `effect` als `read`, Operationen, `mergers` und Ereignisse mit `edits` |
 
 Ein Plugin, das einen Eintrag ohne die nötige Fähigkeit beschreibt, wird nicht geladen, ebenso eines mit einer Fähigkeit, die der Host nicht kennt. Eine zu importierende Datei hat der Benutzer gewählt, sie braucht keine Fähigkeit.
 
 - **`reads` ist Pflicht** für jede Prüfung, jede Auswertung und jeden Auswertungsschritt (`layout`, `parts`, `pages`, `rest`): Das Plugin bekommt nur diese Teile des Projekts, und sein Ergebnis bleibt erhalten, bis sich einer davon, die Sprache oder das Plugin ändert.
-- **Grenzen:** ein Modul von 16 MB, 512 MB Speicher und 50 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich). Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird.
+- **Grenzen:** ein Modul von 16 MB, 512 MB Speicher und 50 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich). Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Sekunden.
 - **Nicht verfügbar:** `plc_gateways` und das `interval` von Ereignissen.
 - Der Web-Editor lädt WASM-Plugins noch nicht.
 

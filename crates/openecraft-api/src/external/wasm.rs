@@ -3,7 +3,7 @@
 //! the project it declares as `capabilities`, and its checks, reports and report steps say what they read, so that their
 //! results are kept while that stays.
 
-use super::{decode, project_areas, Description, EventDesc, Transport};
+use super::{decode, project_areas, Description, EventDesc, Transport, REMOVAL_TIMEOUT};
 use crate::{coded, Check, Effect, ErrorKind, Reads, Registry, Report};
 use openecraft_core::ext::cancel;
 use openecraft_core::report_queries::Reader;
@@ -14,6 +14,7 @@ use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
 use std::sync::{Arc, Mutex};
+use std::time::Instant;
 
 /// What a module may do, by its name in `plugin.json`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -76,7 +77,7 @@ impl Guest {
         if !request["project"].is_null() {
             self.may(Capability::ReadProject)?;
         }
-        let answer: Value = serde_json::from_slice(&self.answer(request.to_string().as_bytes())?).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+        let answer: Value = serde_json::from_slice(&self.answer(request)?).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
         match request["method"].as_str() {
             Some("describe") if answer.get("error").is_none() => self.described(&answer)?,
             Some("list_reports") => {
@@ -85,12 +86,15 @@ impl Guest {
                 }
             }
             Some("command") if !answer["project"].is_null() => self.may(Capability::EditProject)?,
+            Some("apply" | "merge") => self.may(Capability::EditProject)?,
             _ => {}
         }
         Ok(answer)
     }
 
-    fn answer(&self, request: &[u8]) -> Result<Vec<u8>, String> {
+    fn answer(&self, request: &Value) -> Result<Vec<u8>, String> {
+        let removal = request["method"] == "before_removal";
+        let request = request.to_string();
         let mut hash = DefaultHasher::new();
         request.hash(&mut hash);
         let hash = hash.finish();
@@ -98,8 +102,14 @@ impl Guest {
         if let Some(e) = failed.get(&hash) {
             return Err(message(e, &self.limits));
         }
-        self.sandbox.ask(request, &cancel::cancelled).map_err(|e| {
-            let text = message(&e, &self.limits);
+        // The user waits for a deletion: the time of a program. Its answer is not kept, so the clock may end it.
+        let start = Instant::now();
+        let late = || removal && start.elapsed() > REMOVAL_TIMEOUT;
+        self.sandbox.ask(request.as_bytes(), &|| late() || cancel::cancelled()).map_err(|e| {
+            let text = match e {
+                Error::Cancelled if late() => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not answer within {} s and was stopped", REMOVAL_TIMEOUT.as_secs())),
+                _ => message(&e, &self.limits),
+            };
             if matches!(e, Error::Fuel | Error::Memory) {
                 if failed.len() >= MAX_FAILED {
                     failed.clear();
@@ -125,12 +135,12 @@ impl Guest {
             }
         }
         let d: Description = decode(answer.clone())?;
-        let project = d.commands.iter().any(|c| c.needs_project) || d.report_source || !(d.checks.is_empty() && d.reports.is_empty() && d.report_steps.is_empty() && d.exporters.is_empty() && d.panes.is_empty() && d.prompts.is_empty());
+        let project = d.commands.iter().any(|c| c.needs_project) || d.report_source || !(d.operations.is_empty() && d.before_removal.is_empty() && d.checks.is_empty() && d.reports.is_empty() && d.report_steps.is_empty() && d.exporters.is_empty() && d.panes.is_empty() && d.prompts.is_empty());
         if project {
             self.may(Capability::ReadProject)?;
         }
         let edits = d.events.iter().any(|e| matches!(e, EventDesc::Of { edits: true, .. }));
-        if edits || d.commands.iter().any(|c| c.effect != Effect::Read) {
+        if edits || !(d.operations.is_empty() && d.mergers.is_empty()) || d.commands.iter().any(|c| c.effect != Effect::Read) {
             self.may(Capability::EditProject)?;
         }
         // Both need something that goes on between the requests: a program, a thread that waits.

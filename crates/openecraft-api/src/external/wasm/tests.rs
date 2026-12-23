@@ -180,6 +180,11 @@ fn a_plugin_without_a_capability_offers_nothing_that_needs_it() {
     assert!(refused(json!({ "commands": [{ "name": "c", "effect": "read" }] }), &[]).contains("read_project"));
     assert!(refused(json!({ "commands": [{ "name": "c" }] }), read).contains("edit_project"));
     assert!(refused(json!({ "events": [{ "event": "changed", "edits": true }] }), read).contains("edit_project"));
+    assert!(refused(json!({ "before_removal": [{ "name": "r" }] }), &[]).contains("read_project"));
+    let operation = json!({ "operations": [{ "name": "o", "changes": ["part"] }] });
+    assert!(refused(operation.clone(), &[Capability::EditProject]).contains("read_project"));
+    assert!(refused(operation, read).contains("edit_project"));
+    assert!(refused(json!({ "mergers": [{ "name": "m", "extensions": ["x"] }] }), read).contains("edit_project"));
     // Data and commands without a project need none.
     assert!(loaded(json!({ "commands": [{ "name": "c", "effect": "read", "needs_project": false }] }), &[]).is_ok());
 }
@@ -222,6 +227,13 @@ fn a_request_that_ended_at_a_limit_is_not_run_again() {
     let (again, seen) = cancel::until(&|| true, || guest.ask(&json!({ "method": "x" })).unwrap_err());
     assert_eq!((again, seen), (first, false));
     assert!(cancel::until(&|| true, || guest.ask(&json!({ "method": "y" }))).1, "another request runs");
+}
+
+#[test]
+fn a_deletion_does_not_wait_for_a_plugin_that_does_not_end() {
+    let endless = guest(&fixed("", ENDLESS, &json!({})), Limits { fuel: u64::MAX, ..Limits::default() }, ANY.to_vec()).unwrap();
+    let e = with_lang(Lang::En, || endless(&json!({ "method": "before_removal" })).unwrap_err());
+    assert!(e.contains("within 2 s") && crate::kind_of(&e) == ErrorKind::Cancelled, "{e}");
 }
 
 #[test]

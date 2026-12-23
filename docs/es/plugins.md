@@ -736,13 +736,13 @@ Un plugin también puede ser un módulo WebAssembly, que se ejecuta en un entorn
 
 | Capacidad | Necesaria para |
 | --- | --- |
-| `read_project` | cada entrada cuya solicitud lleva el proyecto: comprobaciones, informes, pasos de informe, exportadores, paneles, prompts, `report_source` y comandos sin `"needs_project": false` |
-| `edit_project` | comandos con un `effect` distinto de `read` y eventos con `edits` |
+| `read_project` | cada entrada cuya solicitud lleva el proyecto: comprobaciones, informes, pasos de informe, exportadores, paneles, prompts, operaciones, `before_removal`, `report_source` y comandos sin `"needs_project": false` |
+| `edit_project` | comandos con un `effect` distinto de `read`, operaciones, `mergers` y eventos con `edits` |
 
 Un plugin que describe una entrada sin la capacidad necesaria no se carga, y tampoco uno con una capacidad que el host no conoce. Un archivo para importar lo ha elegido el usuario y no necesita ninguna capacidad.
 
 - **`reads` es obligatorio** para cada comprobación, informe y paso de informe (`layout`, `parts`, `pages`, `rest`): el plugin recibe solo esas partes del proyecto, y su resultado se conserva hasta que cambia una de ellas, el idioma o el plugin.
-- **Límites:** un módulo de 16 MB, 512 MB de memoria y 50 mil millones de pasos por solicitud (contados, no cronometrados: el resultado es el mismo en cada ordenador). Una solicitud que alcanza un límite falla con un mensaje y no se repite mientras siga siendo la misma. Las comprobaciones terminan cuando se cancela su ejecución.
+- **Límites:** un módulo de 16 MB, 512 MB de memoria y 50 mil millones de pasos por solicitud (contados, no cronometrados: el resultado es el mismo en cada ordenador). Una solicitud que alcanza un límite falla con un mensaje y no se repite mientras siga siendo la misma. Las comprobaciones terminan cuando se cancela su ejecución, `before_removal` a los 2 segundos.
 - **No disponibles:** `plc_gateways` y el `interval` de los eventos.
 - El editor web todavía no carga plugins WASM.
 

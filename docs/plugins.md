@@ -708,13 +708,13 @@ A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches n
 
 | Capability | Needed for |
 | --- | --- |
-| `read_project` | every entry whose request carries the project: checks, reports, report steps, exporters, panes, prompts, `report_source` and commands without `"needs_project": false` |
-| `edit_project` | commands with another `effect` than `read` and events with `edits` |
+| `read_project` | every entry whose request carries the project: checks, reports, report steps, exporters, panes, prompts, operations, `before_removal`, `report_source` and commands without `"needs_project": false` |
+| `edit_project` | commands with another `effect` than `read`, operations, `mergers` and events with `edits` |
 
 A plugin that describes an entry without the capability it needs is not loaded, nor is one with a capability the host does not know. A file to import is the one the user chose and needs no capability.
 
 - **`reads` is required** of every check, report and report step (`layout`, `parts`, `pages`, `rest`): the plugin gets only those parts of the project, and its result is kept until one of them, the language or the plugin changes.
-- **Limits:** a module of 16 MB, 512 MB of memory and 50 billion steps per request (counted, not timed: the result is the same on every computer). A request that reaches a limit fails with a message and is not run again while it stays the same. Checks end when their run is cancelled.
+- **Limits:** a module of 16 MB, 512 MB of memory and 50 billion steps per request (counted, not timed: the result is the same on every computer). A request that reaches a limit fails with a message and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
 - **Not available:** `plc_gateways` and the `interval` of events.
 - The web editor does not load WASM plugins yet.
 

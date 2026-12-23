@@ -3074,3 +3074,4 @@ z of the foot of the rod in the floor plan of the building, mm	z des Fußes der 
 {}: part {} is discontinued, successor {}	{}: Artikel {} ist abgekündigt, Nachfolger {}	{} : l'article {} est arrêté, successeur {}	{}: el artículo {} está descatalogado, sucesor {}
 {}: the program to run is missing	{}: das auszuführende Programm fehlt	{} : le programme à exécuter manque	{}: falta el programa que se ejecuta
 {}: {} is too large	{}: {} ist zu groß	{} : {} est trop grand	{}: {} es demasiado grande
+The plugin did not answer within {} s and was stopped	Das Plugin hat nicht innerhalb von {} s geantwortet und wurde beendet	Le plugin n'a pas répondu en {} s et a été arrêté	El plugin no respondió en {} s y se ha detenido
