@@ -22,6 +22,8 @@ fn named(prj: &Project, folders: bool) -> Vec<String> {
 #[test]
 fn the_folders_are_those_of_the_page_tree() {
     assert_eq!(named(&project(&["=", "+"], &PAGES), true), ["=A1/+CAB1/1.dxf", "=A1/+CAB2/1.dxf", "=A2/1.dxf", "1.dxf"]);
+    // The location above the function.
+    assert_eq!(named(&project(&["+", "="], &PAGES), true), ["+CAB1/=A1/1.dxf", "+CAB2/=A1/1.dxf", "=A2/1.dxf", "1.dxf"]);
     // A location the tree does not show stays in the name.
     assert_eq!(named(&project(&["="], &PAGES), true), ["=A1/=A1+CAB1_1.dxf", "=A1/=A1+CAB2_1.dxf", "=A2/1.dxf", "1.dxf"]);
     // Without levels the tree has a group per designation.

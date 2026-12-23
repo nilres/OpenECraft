@@ -1,11 +1,10 @@
 //! The print dialog of the system on the desktop (roadmap 1.9): Windows through
-//! `PrintDlgExW` and GDI (the chosen pages drawn as pictures at up to [`MAX_DPI`]),
-//! Linux through the print portal (`org.freedesktop.portal.Print`, which prints a
-//! PDF), macOS through PDFKit. Where the system has none the caller prints through
-//! the browser.
+//! `PrintDlgExW` and GDI (the chosen pages drawn as vectors, see `gdi`), Linux through
+//! the print portal (`org.freedesktop.portal.Print`, which prints a PDF), macOS through
+//! PDFKit. Where the system has none the caller prints through the browser.
 
 use super::PrintJob;
-use resvg::{tiny_skia, usvg};
+use resvg::usvg;
 
 /// How a print went.
 #[derive(Debug, PartialEq)]
@@ -23,9 +22,12 @@ pub enum Outcome {
 /// A message of a print that failed after the dialog, from the thread that spools.
 pub type Report = Box<dyn Fn(String) + Send>;
 
-/// The highest resolution the pages are drawn at for the printer: fine enough for
-/// lines and texts of a drawing, and an A3 page stays about 70 MB.
-pub const MAX_DPI: f32 = 300.0;
+/// The highest resolution of what is sent to the printer as a picture.
+#[cfg(target_os = "windows")]
+const MAX_DPI: f32 = 300.0;
+
+#[cfg(target_os = "windows")]
+mod gdi;
 
 #[cfg(target_os = "windows")]
 pub fn native(job: &PrintJob, report: Report) -> Result<Outcome, String> {
@@ -90,50 +92,12 @@ pub fn place(mm: (f32, f32), area: (i32, i32)) -> Placed {
     Placed { x: (area.0 - width) / 2, y: (area.1 - height) / 2, width, height, turned: turn }
 }
 
-/// The size in pixels a page of `mm` is drawn at for a place of `placed`: the size of
-/// the place, at most [`MAX_DPI`]; in the orientation of the page.
+/// The page `svg` as a tree with the texts laid out in `fonts`.
 #[cfg_attr(not(any(test, target_os = "windows")), allow(dead_code))]
-pub fn raster_size(mm: (f32, f32), placed: &Placed) -> (u32, u32) {
-    let (w, h) = if placed.turned { (placed.height, placed.width) } else { (placed.width, placed.height) };
-    let most = mm.0 / 25.4 * MAX_DPI;
-    let scale = if w as f32 > most { most / w as f32 } else { 1.0 };
-    (((w as f32 * scale).round() as u32).max(1), ((h as f32 * scale).round() as u32).max(1))
-}
-
-/// The page `svg` drawn `size` pixels large on white.
-#[cfg_attr(not(any(test, target_os = "windows")), allow(dead_code))]
-pub fn raster(svg: &str, size: (u32, u32), fonts: std::sync::Arc<usvg::fontdb::Database>) -> Result<tiny_skia::Pixmap, String> {
+pub fn tree(svg: &str, fonts: std::sync::Arc<usvg::fontdb::Database>) -> Result<usvg::Tree, String> {
     let family = fonts.family_name(&usvg::fontdb::Family::SansSerif).to_string();
     let options = usvg::Options { fontdb: fonts, font_family: family, ..Default::default() };
-    let tree = usvg::Tree::from_str(svg, &options).map_err(|e| e.to_string())?;
-    let mut pixmap = tiny_skia::Pixmap::new(size.0, size.1).ok_or("page too large")?;
-    pixmap.fill(tiny_skia::Color::WHITE);
-    let (sw, sh) = (tree.size().width().max(0.001), tree.size().height().max(0.001));
-    resvg::render(&tree, tiny_skia::Transform::from_scale(size.0 as f32 / sw, size.1 as f32 / sh), &mut pixmap.as_mut());
-    Ok(pixmap)
-}
-
-/// The pixels of `pixmap` as a top-down device independent bitmap (blue, green, red,
-/// unused), turned a quarter to the left when `turned`: its width, height and bytes.
-#[cfg_attr(not(any(test, target_os = "windows")), allow(dead_code))]
-pub fn bitmap(pixmap: &tiny_skia::Pixmap, turned: bool) -> (u32, u32, Vec<u8>) {
-    let (w, h) = (pixmap.width(), pixmap.height());
-    let src = pixmap.data();
-    let (bw, bh) = if turned { (h, w) } else { (w, h) };
-    let mut out = vec![0u8; (bw * bh * 4) as usize];
-    for y in 0..h {
-        for x in 0..w {
-            let s = ((y * w + x) * 4) as usize;
-            // Turned left: the top row of the page becomes the left column, read upwards.
-            let (dx, dy) = if turned { (y, w - 1 - x) } else { (x, y) };
-            let d = ((dy * bw + dx) * 4) as usize;
-            // Drawn on white: every pixel is opaque, premultiplied equals straight.
-            out[d] = src[s + 2];
-            out[d + 1] = src[s + 1];
-            out[d + 2] = src[s];
-        }
-    }
-    (bw, bh, out)
+    usvg::Tree::from_str(svg, &options).map_err(|e| e.to_string())
 }
 
 /// Fonts for the texts of the pages: Arial of the system where there is one (the
@@ -179,9 +143,7 @@ pub fn fonts() -> std::sync::Arc<usvg::fontdb::Database> {
 mod windows {
     use super::{Outcome, PrintJob, Report};
     use windows_sys::Win32::Foundation::{GlobalFree, HWND};
-    use windows_sys::Win32::Graphics::Gdi::{
-        DeleteDC, GetDeviceCaps, SetStretchBltMode, StretchDIBits, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HALFTONE, HDC, HORZRES, SRCCOPY, VERTRES,
-    };
+    use windows_sys::Win32::Graphics::Gdi::{DeleteDC, GetDeviceCaps, HDC, HORZRES, VERTRES};
     use windows_sys::Win32::Storage::Xps::{AbortDoc, EndDoc, EndPage, StartDocW, StartPage, DOCINFOW};
     use windows_sys::Win32::UI::Controls::Dialogs::{
         PrintDlgExW, PD_CURRENTPAGE, PD_NOSELECTION, PD_PAGENUMS, PD_RESULT_PRINT, PD_RETURNDC, PD_USEDEVMODECOPIESANDCOLLATE, PRINTDLGEXW, PRINTPAGERANGE,
@@ -302,35 +264,15 @@ mod windows {
         // SAFETY: queries of a valid printer context.
         let area = unsafe { (GetDeviceCaps(hdc, HORZRES as i32), GetDeviceCaps(hdc, VERTRES as i32)) };
         let placed = super::place(mm, area);
-        let pixmap = super::raster(svg, super::raster_size(mm, &placed), fonts)?;
-        let (w, h, bits) = super::bitmap(&pixmap, placed.turned);
-        drop(pixmap);
-        // SAFETY: an all-zero header is valid; the fields are set below.
-        let mut info: BITMAPINFO = unsafe { std::mem::zeroed() };
-        info.bmiHeader = BITMAPINFOHEADER {
-            biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
-            biWidth: w as i32,
-            // Negative: the rows go from the top down.
-            biHeight: -(h as i32),
-            biPlanes: 1,
-            biBitCount: 32,
-            biCompression: BI_RGB,
-            ..info.bmiHeader
-        };
-        // SAFETY: `bits` holds `w * h` pixels of 32 bits as `info` says.
-        unsafe {
-            if StartPage(hdc) <= 0 {
-                return Err("StartPage".into());
-            }
-            SetStretchBltMode(hdc, HALFTONE);
-            let lines = StretchDIBits(hdc, placed.x, placed.y, placed.width, placed.height, 0, 0, w as i32, h as i32, bits.as_ptr().cast(), &info, DIB_RGB_COLORS, SRCCOPY);
-            if lines == 0 {
-                EndPage(hdc);
-                return Err("StretchDIBits".into());
-            }
-            if EndPage(hdc) <= 0 {
-                return Err("EndPage".into());
-            }
+        let tree = super::tree(svg, fonts)?;
+        // SAFETY: a valid printer context with a document started.
+        if unsafe { StartPage(hdc) } <= 0 {
+            return Err("StartPage".into());
+        }
+        super::gdi::draw(hdc, &tree, &placed)?;
+        // SAFETY: the page started above.
+        if unsafe { EndPage(hdc) } <= 0 {
+            return Err("EndPage".into());
         }
         Ok(())
     }

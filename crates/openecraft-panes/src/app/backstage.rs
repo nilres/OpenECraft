@@ -101,7 +101,7 @@ pub fn export_icon(e: &openecraft_api::Exporter) -> Icon {
         _ if name == "device_tags" => Icon::Device,
         _ if name == "manufacturing_package" || name == "copper_bar_program" => Icon::Drill,
         "pdf" | "html" => Icon::Print,
-        "svg" | "png" => Icon::Image,
+        "svg" | "png" | "jpg" | "bmp" | "gif" | "tiff" => Icon::Image,
         "dxf" | "dwg" | "vsdx" => Icon::Line,
         "gltf" | "stp" | "igs" | "ifc" | "jt" | "x_t" | "sc" => Icon::Cube,
         "csv" | "xlsx" => Icon::Table,

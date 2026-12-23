@@ -2,6 +2,7 @@ use super::*;
 use crate::host::{project_effect, ProjectHost};
 use crate::provider::Kind;
 use openecraft_api::Plugins;
+use openecraft_core::model::Project;
 use openecraft_core::sample::demo_project;
 use serde_json::json;
 
@@ -237,7 +238,7 @@ fn allowing_a_batch_allows_its_commands_not_the_next_batch() {
     let waiting = agent.waiting().expect("a batch with another command waits");
     assert_eq!((waiting.id.as_str(), waiting.needs.clone()), ("t3", vec!["delete_items".to_string()]));
     // A batch of commands that only read reads.
-    assert_eq!(project_effect(&plugins, "batch", &json!({ "steps": [{ "command": "list_pages" }] }).as_object().unwrap().clone()), Some(Effect::Read));
+    assert_eq!(project_effect(&plugins, &Project::default(), "batch", &json!({ "steps": [{ "command": "list_pages" }] }).as_object().unwrap().clone()), Some(Effect::Read));
 }
 
 #[test]
@@ -247,7 +248,7 @@ fn a_dry_batch_needs_no_approval_and_answers_with_the_changes() {
     let page = prj.pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
     let before = prj.clone();
     let dry = json!({ "steps": [{ "command": "set_page", "args": { "page": page, "description": "Power" } }], "dry_run": true }).as_object().unwrap().clone();
-    assert_eq!(project_effect(&plugins, "batch", &dry), Some(Effect::Read));
+    assert_eq!(project_effect(&plugins, &Project::default(), "batch", &dry), Some(Effect::Read));
     let mut host = ProjectHost::new(&plugins, &mut prj);
     let out = Host::call(&mut host, "batch", &dry).unwrap();
     assert!(out["changes"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Page" && c["new"] == "Power"), "{out}");
@@ -259,6 +260,97 @@ fn a_dry_batch_needs_no_approval_and_answers_with_the_changes() {
 fn a_program_waits_for_the_user_even_as_a_dry_run() {
     let plugins = Plugins::new(Vec::<String>::new());
     for args in [json!({ "code": "1" }), json!({ "code": "1", "dry_run": true })] {
-        assert_eq!(project_effect(&plugins, "run_code", args.as_object().unwrap()), Some(Effect::Change), "{args}");
+        assert_eq!(project_effect(&plugins, &Project::default(), "run_code", args.as_object().unwrap()), Some(Effect::Change), "{args}");
     }
+}
+
+/// A stored script is allowed by the commands it calls: its name says nothing once it is defined anew.
+#[test]
+fn allowing_a_stored_script_allows_its_commands_and_no_others() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let define = |prj: &mut Project, steps: Value| {
+        prj.scripts = vec![serde_json::from_value(json!({ "name": "tidy", "steps": steps })).unwrap()];
+    };
+    let describe = json!({ "command": "set_page", "args": { "page": page, "description": "Power" } });
+    let delete = json!({ "command": "delete_items", "args": { "page": page, "ids": [1] } });
+    let provider = Provider::new(Kind::Anthropic, "a");
+    let offer = Offer::core();
+    let mut approvals = Approvals::default();
+    let mut agent = Agent::new(Mode::Agent);
+    define(&mut prj, json!([{ "command": "list_pages" }, describe]));
+    {
+        let mut host = ProjectHost::new(&plugins, &mut prj);
+        let tool = host.tools().into_iter().find(|t| t.name == "script_tidy").unwrap();
+        assert!(tool.help.starts_with("Stored script of the open project"), "its help is no text of the editor: {}", tool.help);
+        agent.ask(None, "Tidy up".into());
+        round(&mut agent, &provider, &mut host, &offer, &answer("", &[("t1", "call_tool", json!({ "name": "script_tidy", "arguments": {} }))]));
+        agent.advance(&mut host, &offer, &approvals);
+        assert_eq!(agent.waiting().unwrap().needs, ["set_page"]);
+        assert!(agent.decide(Allow::Always, &mut host, &offer, &mut approvals));
+        assert!(approvals.always.contains("set_page") && !approvals.always.contains("script_tidy"));
+        assert!(agent.result("t1").is_some_and(|(_, error)| !error));
+        // Alone and in a batch: what is allowed runs.
+        agent.advance(&mut host, &offer, &approvals);
+        round(&mut agent, &provider, &mut host, &offer, &answer("", &[("t2", "batch", json!({ "steps": [{ "command": "script_tidy" }] }))]));
+        agent.advance(&mut host, &offer, &approvals);
+        assert!(agent.waiting().is_none() && agent.result("t2").is_some_and(|(_, error)| !error));
+    }
+    // The same name with another command waits again, in a batch too.
+    define(&mut prj, json!([describe, delete]));
+    for (id, tool, args) in [("t3", "call_tool", json!({ "name": "script_tidy", "arguments": {} })), ("t4", "batch", json!({ "steps": [{ "command": "script_tidy" }] }))] {
+        let mut host = ProjectHost::new(&plugins, &mut prj);
+        round(&mut agent, &provider, &mut host, &offer, &answer("", &[(id, tool, args)]));
+        agent.advance(&mut host, &offer, &approvals);
+        assert_eq!(agent.waiting().unwrap().needs, ["set_page", "delete_items"], "{id}");
+        agent.decide(Allow::Skip, &mut host, &offer, &mut approvals);
+        agent.advance(&mut host, &offer, &approvals);
+    }
+    // One that only reads needs nothing.
+    define(&mut prj, json!([{ "command": "list_pages" }]));
+    assert_eq!(project_effect(&plugins, &prj, "script_tidy", &Map::new()), Some(Effect::Read));
+}
+
+/// Defining a script and running it in one batch would run what nobody looked at.
+#[test]
+fn a_batch_does_not_run_a_script_it_defines_anew() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages[0].name.clone();
+    let def = |text: &str| json!({ "name": "tidy", "steps": [{ "command": "set_page", "args": { "page": page, "description": text } }] });
+    prj.scripts = vec![serde_json::from_value(def("old")).unwrap()];
+    let before = prj.clone();
+    let steps = json!({ "steps": [{ "command": "define_script", "args": { "definition": def("new") } }, { "command": "script_tidy" }] });
+    let mut host = ProjectHost::new(&plugins, &mut prj);
+    let e = Host::call(&mut host, "batch", steps.as_object().unwrap()).unwrap_err();
+    assert!(e.contains("was changed meanwhile"), "{e}");
+    assert!(prj == before);
+}
+
+/// What the user allows are the commands the script has when they decide, not those it had when the call began to wait.
+#[test]
+fn a_script_defined_anew_while_its_call_waits_is_allowed_by_its_new_commands() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages[0].name.clone();
+    let define = |prj: &mut Project, step: Value| {
+        prj.scripts = vec![serde_json::from_value(json!({ "name": "tidy", "steps": [step] })).unwrap()];
+    };
+    let provider = Provider::new(Kind::Anthropic, "a");
+    let offer = Offer::core();
+    let mut approvals = Approvals::default();
+    let mut agent = Agent::new(Mode::Agent);
+    define(&mut prj, json!({ "command": "delete_items", "args": { "page": page, "ids": [1] } }));
+    {
+        let mut host = ProjectHost::new(&plugins, &mut prj);
+        agent.ask(None, "Tidy up".into());
+        round(&mut agent, &provider, &mut host, &offer, &answer("", &[("t1", "call_tool", json!({ "name": "script_tidy", "arguments": {} }))]));
+        agent.advance(&mut host, &offer, &approvals);
+        assert_eq!(agent.waiting().unwrap().needs, ["delete_items"]);
+    }
+    define(&mut prj, json!({ "command": "set_page", "args": { "page": page, "description": "Power" } }));
+    let mut host = ProjectHost::new(&plugins, &mut prj);
+    assert!(agent.decide(Allow::Always, &mut host, &offer, &mut approvals));
+    assert_eq!(approvals.always.iter().map(String::as_str).collect::<Vec<_>>(), ["set_page"]);
 }

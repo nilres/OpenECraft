@@ -579,6 +579,7 @@ Door leaf {}	Křídlo dveří {}
 Door leaf {} (front view)	Křídlo dveří {} (čelní pohled)
 Double socket outlet with PE	Dvojitá zásuvka s ochranným kolíkem
 Downstream	Následný
+Downward shift of the connection point designations	Posun označení přípojných bodů dolů
 Drag chain	Energetický řetěz
 Drawing number	Číslo výkresu
 Drill	Vrták
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Hlavní kontakty 4pólové
 Main distribution board	Hlavní rozváděč
 Main function	Hlavní funkce
 Main function with contact image	Hlavní funkce se zrcadlem kontaktů
+Main functions	Hlavní funkce přístrojů
 Main switch	Hlavní vypínač
 Main switch 1-pole	Hlavní vypínač 1pólový
 Main switch 2-pole	Hlavní vypínač 2pólový
@@ -1842,6 +1844,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Pravé křídlo dveří
 Right door leaf (front view)	Pravé křídlo dveří (čelní pohled)
 Right side panel	Pravá boční stěna
+Rightward shift of the connection point designations	Posun označení přípojných bodů doprava
 Ring earth electrode	Obvodový zemnič
 Ring terminal	Kabelové oko
 Rivet nut	Nýtovací matice
@@ -1990,6 +1993,7 @@ Short circuit between potentials {}	Zkrat mezi potenciály {}
 Short circuit between {} and {}	Zkrat mezi {} a {}
 Short circuit between {} and {} through {}	Zkrat mezi {} a {} přes {}
 Shut-off valve	Uzavírací ventil
+Side of the connection point designations	Strana označení přípojných bodů
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signál
 Signal and operating devices	Signalizační a ovládací přístroje
@@ -2922,6 +2926,7 @@ yellow	žlutá
 {}: linked to several fluid devices ({})	{}: propojeno s několika tekutinovými přístroji ({})
 {}: load {} A above the usable {} A	{}: zátěž {} A nad využitelnými {} A
 {}: load {} A above the usable {} A of the power supply	{}: zátěž {} A nad využitelnými {} A napájecího zdroje
+{}: main function not placed	{}: hlavní funkce není umístěna
 {}: main function placed {} times	{}: hlavní funkce umístěna {}krát
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: zapínací schopnost {} kA je nižší než nárazový zkratový proud {} kA
 {}: member of several device groups ({})	{}: člen několika skupin přístrojů ({})

@@ -80,7 +80,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   a change of a project folder that is not written says so too (`warning`). The first
   write keeps the original as `<file>.format<N>.bak` (`<folder>.format<N>.bak`, a copy of
   the whole folder without `.git`, for a project folder or split project) and then writes
-  the current format. `--project` reads it but refuses to write it without `--upgrade`
+  the current format; older versions of OpenECraft, also those of colleagues, cannot open
+  the upgraded project. `--project` reads it but refuses to write it without `--upgrade`
   (`run_script` too): pass that, or upgrade it with `convert_project`, which keeps the original the same way and converts a project folder
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
@@ -215,7 +216,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.min_text_height` and `project.text_clearance` are the limits of the check
   `readability` in mm (0 to 20): the least height of the capitals (1 without a value, below it
   an error), the minimum (1.8 without a value, below it a warning) and the space between the
-  texts of two items (0); `check_settings` shows them.
+  texts of two items (0); `check_settings` shows them. `project.pin_label_side` (`Left` or
+  `Right`), `project.pin_label_offset_x` and `project.pin_label_offset_y` (mm, -50 to 50) move the
+  automatically placed connection point designations; the page properties of the same names win.
   `upgrade_text_heights` takes over the text sizes of a project made before they were heights
   of the capitals (`open_project` says so). `project.active_representation_types` lists the representation types the project uses, their
   keys separated by commas (`multi_line,single_line`; empty: all): a symbol of another type cannot be
@@ -656,7 +659,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Revision marks per export**: `export --format pdf --options "since=A"` marks the
   changes since revision A in this file only, `style=Red` draws them in that revision
   style of the project; an empty value (`since=`, `style=`) takes the last released
-  revision or the built-in style. The PDF, SVG, PNG, HTML, DXF and DWG exports take both;
+  revision or the built-in style. The PDF, SVG, picture (PNG, JPG, BMP, GIF, TIFF), HTML, DXF
+  and DWG exports take both;
   without them an export follows the choice of the project (`set_revision_marking`),
   which stays as it is ([revisions](features/revisions-and-review.md)).
 - **Report blocks by structure level**: `list_report_tree` shows the report blocks as a

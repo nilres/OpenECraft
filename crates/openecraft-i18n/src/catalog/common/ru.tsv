@@ -110,6 +110,7 @@ Clearance top	Зазор сверху
 Clearances	Зазоры
 Client	Заказчик
 Close	Закрыть
+Closed: nothing is routed along it	Закрыт: по нему ничего не прокладывается
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
 Code	Код
 Coding: {}	Кодировка: {}
@@ -295,6 +296,7 @@ Harnesses	Жгуты
 Heating	Обогрев
 Height	Высота
 Height above floor	Высота над полом
+Height above the mounting plate	Высота над монтажной панелью
 Highest short-circuit current	Наибольший ток короткого замыкания
 History	История
 Hose no.	№ шланга
@@ -357,6 +359,7 @@ Legal and privacy	Правовая информация и конфиденци�
 Legal notice	Выходные данные
 Legal notice of the operator, disclaimer and privacy notice	Выходные данные оператора, отказ от ответственности и уведомление о конфиденциальности
 Length	Длина
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Длина в мм, учитываемая для проводов и шлангов между кабельными каналами (0: как начерчено)
 Letter-code class	Класс буквенного кода
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
@@ -530,6 +533,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Объект
 Off	Откл.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)

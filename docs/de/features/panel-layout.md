@@ -1416,6 +1416,16 @@ Ein in seiner Liste ausgewählter Verlegeweg oder eine Reservierung zeigt in der
 der Montageplatte Griffe: die Ecken eines Weges, die Ecken und Kantenmitten einer
 Reservierung.
 
+Ein Verlegeweg verbindet die Kabelkanäle der Montageplatte, in denen er liegt oder denen er
+auf 5 mm nahe kommt (auch in der Höhe), und andere Wege, auf die er trifft. Kanäle und Wege
+bilden dann ein Netz: Die Drähte und Schläuche, die in Kanälen laufen, nehmen einen Weg von
+einem Kanal zum nächsten, wo seine Art und seine Klassen sie zulassen, und Drahtlängen und
+Kanalfüllung folgen jeder Änderung. Ihre Betriebsmittel verlassen sie weiterhin in einen
+Kanal, nicht in einen Weg. Ein Weg kann *gesperrt* werden: Nichts wird darin verlegt, auch
+keine Kabel in 3D. Eine *vorgegebene Länge* zählt für die Drähte und Schläuche anstelle der
+gezeichneten; in 3D verlegte Kabel behalten die gezeichnete Länge. Der Befehl
+`edit_routing_path` ändert einen Weg.
+
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie
 Kabel). In einem Schrank ohne Kabelkanäle und in einem Raum gibt es nichts, worin sie

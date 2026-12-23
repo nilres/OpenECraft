@@ -1366,6 +1366,8 @@ El plugin integrado `standards` tiene los comandos `list_standards`, `set_standa
 
 Los símbolos y definiciones de función del proyecto guardan un número de elemento propio (hoja de ruta 3.7), según el esquema de numeración de su tipo (`list_numbering_schemes`): `number` de un símbolo y de una definición de función en el archivo de proyecto, omitido cuando está vacío (un proyecto que contiene uno se escribe en el formato 2026.12.21). `set_item_number` (plugin `numbering`; `kind` `symbol` o `function_definition`, `key`, `number`, vacío lo retira) lo asigna en un paso de deshacer y rechaza un número que no se ajusta al esquema, que tiene otro elemento del tipo (para una definición de función también uno suministrado) o cuyo segmento de puntos de conexión (el quinto; `n` para cualquier cantidad) difiere de los puntos de conexión del elemento; `list_item_numbers` (`kind`, opcional) lista los elementos con su `number` (`null`: ninguno). `list_function_definitions` y `define_function` muestran `number` (una definición suministrada su número derivado); una copia bajo otra clave (`from`) no toma el número de su base. La comprobación `item_numbers` informa de esos números escritos a mano en los archivos. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
+El comando `edit_routing_path` (plugin `routing`; `enclosure`, `id` y, opcionalmente, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) cambia una ruta de tendido en un solo paso de deshacer (hoja de ruta 2.27); lo que no se indica se queda, unas `classes` vacías las permiten todas. `closed` y `length` son campos nuevos de una ruta en el archivo del proyecto, omitidos cuando no dicen nada (necesitan el formato 2026.12.22, en el que se escribe todo proyecto). Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
 ### Hashes de los elementos de biblioteca
 
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
@@ -1419,7 +1421,7 @@ versiones anteriores; `API_VERSION` no cambia.
 
 ### Scripts guardados
 
-Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo cambio con un solo paso de deshacer. `define_script` (`definition`) guarda uno después de comprobarlo, `list_scripts` los lista y `delete_script` (`name`) elimina uno. Cada script es un comando propio, `script_<name>`, con los parámetros que declara: la línea de comandos, el servidor MCP y `batch` lo ofrecen como cualquier otro comando, y `batch` con `dry_run` muestra lo que cambiaría. El editor conserva los scripts de un proyecto, pero todavía no los ofrece.
+Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo cambio con un solo paso de deshacer. `define_script` (`definition`) guarda uno después de comprobarlo, `list_scripts` los lista y `delete_script` (`name`) elimina uno. Cada script es un comando propio, `script_<name>`, con los parámetros que declara: la línea de comandos, el servidor MCP y `batch` lo ofrecen como cualquier otro comando, y `batch` con `dry_run` muestra lo que cambiaría. El editor los lista con los comandos de los plugins (pestaña Plugins, búsqueda de comandos), en Scripts guardados; su asistente y los agentes de IA los llaman como herramientas, y permitir un script permite los comandos que llama, no su nombre. Un script que cambió desde que se eligió no se ejecuta: un `batch` no puede volver a definir un script y llamarlo.
 
 ```json
 {
