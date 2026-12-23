@@ -73,7 +73,7 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr("The files of the project changed since it was opened (a git merge, another program): open it again first").into());
     }
     let base_at = merge_bases(dir, &ours_at, &theirs_at)?.into_iter().next().ok_or_else(|| tr("The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)"))?;
-    let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR]);
+    let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR], false);
     let missing = || tr_fmt!("{} is missing at this revision", entry);
     let Sides { base, ours, theirs, marks } = Sides::of(at(&base_at)?.unwrap_or_default(), at(&ours_at)?.ok_or_else(missing)?, at(&theirs_at)?.ok_or_else(missing)?)?;
     let mut files = folder_files(dir, &entry)?;

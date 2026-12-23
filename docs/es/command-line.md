@@ -317,6 +317,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. El editor lo guarda junto a su ventana, de modo que ni la apertura ni un cambio lo esperan: tras los cambios escritos en la carpeta como mucho una vez por minuto y al cerrarse, siempre el proyecto tal como lo contienen los archivos, nunca un cambio aún no escrito; también lee una carpeta junto a su ventana. La primera apertura tras un git checkout o pull, o tras cambios que el editor no guardó, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
+- **Reparar una carpeta de proyecto:** `repair_project --path plant` muestra cómo reparar una
+  carpeta que no se abre: cada archivo dañado, ausente o con los dos lados de un conflicto de
+  fusión de git se toma de `backup.oecz`, y se vuelven a hacer los cambios posteriores a la
+  copia de seguridad que contiene `history/` (`source`: `backup`, `history` o `lost`).
+  `as_saved` indica si el archivo reparado es el último que escribió OpenECraft (`false`:
+  faltan cambios posteriores; `null`: no se sabe), y `notes` nombra lo que no se pudo
+  recuperar. `--apply` copia los archivos dañados junto a la carpeta
+  (`<folder>.damaged-<date>.bak`) y escribe los reparados; los demás archivos se quedan como
+  están, también si son más recientes que la copia. Solo el dibujo de una página perdida pasa a
+  las copias, y el índice ya no nombra esa página. Sin copia de seguridad, con una dañada o
+  con la de otro proyecto, el comando se niega.
 - **Historial de una carpeta de proyecto:** `project_history` lista las operaciones
   guardadas en `history/` en el orden en que se hicieron, cada cambio con su hora (UTC),
   cliente, sesión, interfaz, autor, comando y operaciones (una operación pequeña entera,
@@ -390,6 +401,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (en la carpeta del proyecto, o `--path <folder>`) configura ambos, y `core.longpaths`, por usted.
+
+  **Pull requests en GitHub:** `openecraft-cli setup_git --workflow` en la carpeta del proyecto escribe también
+  `.github/workflows/openecraft.yml` en el repositorio; confirme ese archivo. En cada pull request, el flujo de
+  trabajo comprueba los archivos fusionados (`check_files`: un archivo dañado o fusionado a medias lo hace fallar)
+  y el proyecto (`check --fail_on error`), y dibuja las páginas que se ven distintas. El resumen de la ejecución y
+  un comentario en la pull request enumeran esas páginas y enlazan a sus imágenes, una página para el navegador que se
+  conserva con la ejecución mientras existan sus artefactos. El comentario nombra el commit que muestra: una
+  ejecución que falla antes de dibujar las páginas (un archivo dañado) deja el comentario de la anterior. Una pull request de un fork o de Dependabot, cuyo
+  token solo lee, recibe el resumen sin el comentario. GitHub no inicia ninguna ejecución mientras la pull request
+  esté en conflicto con su base. El flujo de trabajo descarga la versión de OpenECraft que lo escribió (`VERSION`
+  en el archivo; auméntela cuando edite el proyecto con una más reciente, e indique una que exista si el archivo lo
+  escribió un programa compilado desde el código fuente). Comprueba un solo proyecto (`PROJECT`): para un segundo en el
+  repositorio, copie el archivo con otro nombre de archivo y otro `name`. Un flujo de trabajo ya existente nunca se
+  reemplaza.
+  Las páginas vienen de `openecraft-cli --project P.oecproj changed_pages --since origin/main`, que compara cada
+  página tal como se dibuja, de modo que también cuenta un dispositivo o un cajetín modificado, y el
+  archivo incrustado en una página de documento. Una página que no se puede dibujar aparece con el motivo en lugar de
+  su imagen;
+  `--output <folder>` escribe `pages.html` con las imágenes y `changes.md` con la lista.
 
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
