@@ -230,6 +230,11 @@ pub(crate) fn plan_in(fs: &Fs, manifest: &Path) -> Result<Plan, String> {
         if broken > 0 {
             notes.push(tr_fmt!("Parts of the history are missing or damaged ({}): changes only they hold are not recovered", broken));
         }
+        // A clean-up of the history is no damage to `check`, but may have dropped changes the backup lacks.
+        let clients = fs.list(&dir.join(journal_history::DIR)).unwrap_or_default().into_iter().filter_map(|e| e.name.parse().ok());
+        if let Some(day) = clients.filter_map(|client| journal_history::cleaned(&**fs, dir, client)).max().filter(|day| *day > date) {
+            notes.push(tr_fmt!("The history was cleaned up to {}, after the backup of {}: changes between them are not recovered", day, date));
+        }
         if lines.is_empty() {
             notes.push(tr_fmt!("The history holds no change after the backup of {}: later changes of the damaged files are not recovered", date));
         } else if !current {

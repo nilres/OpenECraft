@@ -422,3 +422,16 @@ fn a_folder_another_program_hosts_is_refused() {
     refuse_open_elsewhere(&*fs, &dir).unwrap();
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn changes_a_clean_up_of_the_history_dropped_are_named() {
+    let plant = edited();
+    let page = plant.page_file(0);
+    plant.write(&page, DAMAGED);
+    let named = |plan: &Plan| plan.notes.iter().any(|n| n.contains("cleaned up to 2999-01-01"));
+    assert!(!named(&plant.plan().unwrap()));
+    journal_history::clean(&*plant.fs, plant.dir(), "2999-01-01", false).unwrap();
+    let plan = plant.plan().unwrap();
+    assert_eq!(sources(&plan), [(page.as_str(), Source::Backup, Some(false))]);
+    assert!(named(&plan), "{:?}", plan.notes);
+}
