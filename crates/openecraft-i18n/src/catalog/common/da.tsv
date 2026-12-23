@@ -487,6 +487,7 @@ No report block {}	Ingen rapportblok {}
 No revision {}	Ingen revision {}
 No room named {}	Intet rum med navnet {}
 No routed wire {} – {}	Ingen ført ledning {} – {}
+No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No rule {}	Ingen regel {}
 No scenario named {}	Intet scenarie med navnet {}
 No segment {}	Intet segment {}
@@ -540,6 +541,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mail
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
+Opening	Åbning
 Operating pressure	Driftstryk
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
@@ -737,6 +739,7 @@ Rotation	Rotation
 Round	Rund
 Route	Før
 Routing	Føring
+Routing rules	Føringsregler
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
 Rule	Regel
 Rule set	Regelsæt
@@ -1005,6 +1008,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not a number	{} er ikke et tal
 {} is not defined	{} er ikke defineret
 {} is used by: {}	{} bruges af: {}
 {} lx	{} lx

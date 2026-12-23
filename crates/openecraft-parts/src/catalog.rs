@@ -1052,6 +1052,13 @@ Breaking capacity: 100 kA".into();
             let p = c.add(&format!("GEN.{single}-{cs}"), &desc, "Wiring material", "Ferrule", "", 0.03, (0.0, 0.0, 0.0, 0.0), &[]);
             p.mounting.clear();
             p.tech_data = format!("Cross-section: {shown} mm²{awg_note}\nColour: {color}\nColour code: {code}\nLength: {len} mm");
+            // The other lengths of its metal sleeve, for deeper and shallower openings.
+            for other in crate::ferrule_lengths(cs.parse().unwrap_or_default()).iter().filter(|l| **l != len) {
+                let desc = format!("Ferrule {shown} mm², insulated, {color}, {other} mm ({code})");
+                let p = c.add(&format!("GEN.{single}-{cs}-{other}"), &desc, "Wiring material", "Ferrule", "", 0.03, (0.0, 0.0, 0.0, 0.0), &[]);
+                p.mounting.clear();
+                p.tech_data = format!("Cross-section: {shown} mm²{awg_note}\nColour: {color}\nColour code: {code}\nLength: {other} mm");
+            }
             // Twin ferrules: two wires of the cross-section in one; from 0.5 mm² (DIN from 0.34 mm²).
             if has_twin && (colors.is_none() || i > 2) {
                 let p = c.add(&format!("GEN.{twin}-{cs}"), &format!("Twin ferrule 2 x {shown} mm², insulated, {color} ({code})"), "Wiring material", "Ferrule", "", 0.06, (0.0, 0.0, 0.0, 0.0), &[]);

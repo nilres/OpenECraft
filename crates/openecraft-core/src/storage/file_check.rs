@@ -627,6 +627,8 @@ impl Check<'_> {
                 refer(&["enclosures", "items"], "mounted_on", &items, ITEM);
                 // A constraint may outlive its items: the check `layout_constraints` reports it.
                 refer(&["enclosures", "constraints", "refs"], "item", &None, ITEM);
+                // As may a routing rule its duct or path: the check `route_rules` reports it.
+                refer(&["route_rules", "steps"], "object", &None, ITEM);
                 refer(&["enclosures"], "bayed_to", &enclosures, ENCLOSURE);
                 refer(&["enclosures"], "room", &enclosures, ENCLOSURE);
                 refer(&["enclosures"], "level", &levels, LEVEL);

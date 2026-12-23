@@ -1105,7 +1105,7 @@ fn a_project_file_still_opens_as_a_project() {
     for name in ["plant.oec", "plant.oecz", "Plant.oecproj", "plant.epj", "plant.epr", "notes.txt"] {
         assert!(!app.imports_into(name), "{name}");
     }
-    assert!(app.imports_into("devices.CSV"));
+    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd"));
     // A project dropped with a device list opens; the device list is not shown.
     let project = dir.join("dropped.oec");
     let mut prj = Project::new_default();
@@ -1140,7 +1140,8 @@ fn the_preview_offers_every_import_of_the_extension_and_reads_the_file_again() {
     app.open_dropped(&ctx, vec![dropped(file)], None);
     app.poll_loaded(&ctx);
     let offered: Vec<&str> = app.import_preview.mergers.iter().map(|m| m.name.as_str()).collect();
-    assert_eq!(offered, ["device_list", "other_list"]);
+    assert_eq!(offered[..2], ["device_list", "other_list"]);
+    assert!(offered.contains(&"erp"), "the connectors after them: {offered:?}");
     app.import_preview.refresh(&app.session);
     let system = |app: &App| app.import_preview.proposal.as_ref().unwrap().as_ref().unwrap().system.clone();
     assert_eq!(system(&app), "csv");

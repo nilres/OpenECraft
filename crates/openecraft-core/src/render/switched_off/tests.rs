@@ -56,3 +56,17 @@ fn a_page_with_all_in_effect_has_none() {
     assert!(SwitchedOff::of(&project(true), 0).is_none());
     assert!(SwitchedOff::of(&project(false), 7).is_none());
 }
+
+#[test]
+fn a_switched_off_structure_box_is_drawn_and_found_beside_the_page() {
+    let mut prj = project(false);
+    let id = prj.new_id();
+    prj.pages[0].structure_boxes.push(crate::model::structure::StructureBox { id, a: p(220.0, 10.0), b: p(280.0, 90.0), structure: crate::structure::Dt::parse("+Off"), ..Default::default() });
+    options::assign(&mut prj, "Heating", &[id]).unwrap();
+    assert_eq!(prj.pages[0].structure_boxes.len(), 1);
+    let view = SwitchedOff::of(&prj, 0).unwrap();
+    let mut beside = Texts::default();
+    view.draw(&mut beside);
+    assert!(beside.0.iter().any(|t| t.contains("+Off")), "{:?}", beside.0);
+    assert!(view.holds(id) && !view.holds(prj.pages[0].structure_boxes[0].id));
+}

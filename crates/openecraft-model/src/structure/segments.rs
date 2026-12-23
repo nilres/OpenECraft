@@ -63,7 +63,7 @@ fn add_page(needed: &mut Needed, pg: &Page) {
             add(needed, a, id);
         }
     }
-    for dt in pg.area_structures() {
+    for dt in pg.held_structures() {
         add_dt(needed, dt);
     }
 }
@@ -82,6 +82,7 @@ impl Project {
         for pg in self.whole_pages() {
             add_page(&mut needed, pg);
         }
+        self.model_options.lost_structures().for_each(|dt| add_dt(&mut needed, dt));
         for b in &self.report_blocks {
             for (a, id) in [(Aspect::Function, &b.function), (Aspect::Location, &b.location)] {
                 if !id.is_empty() {

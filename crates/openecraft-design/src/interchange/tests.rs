@@ -297,3 +297,36 @@ fn a_device_list_edited_elsewhere_comes_back_by_the_ids_of_the_project() {
     prj.info.id.clear();
     assert!(device_list_csv(&prj, "").contains("\n-K1;;Main contactor 24 V;"));
 }
+
+#[test]
+fn a_record_that_is_no_device_is_listed_and_makes_none() {
+    let mut prj = Project::default();
+    prj.devices.entry("-K1".into()).or_default();
+    prj.sync_device_ids();
+    // As a plugin sends them: parts beside devices, one named like a device of the project.
+    let file: Incoming = serde_json::from_value(serde_json::json!({ "system": "erp", "records": [
+        { "kind": "part", "foreign": "1", "key": "3RT2015", "fields": { "price": "12", "description": "Contactor" } },
+        { "kind": "part", "key": "-K1", "fields": { "description": "Contactor" } },
+        { "key": "-K1", "fields": { "description": "Main contactor" } },
+    ] }))
+    .unwrap();
+    let p = propose(&prj, &file).unwrap();
+    assert_eq!(p.rows.iter().map(|r| (r.kind, r.action)).collect::<Vec<_>>(), [(Kind::Part, Action::Ambiguous), (Kind::Part, Action::Ambiguous), (Kind::Device, Action::Change)]);
+    assert!(p.rows[0].reason.contains("only takes devices"), "{}", p.rows[0].reason);
+    assert!(p.ignored.is_empty(), "the fields of a part are no unknown fields of a device");
+    apply(&mut prj, &p);
+    assert_eq!(prj.devices.keys().collect::<Vec<_>>(), ["-K1"], "no device named like the part");
+    assert_eq!(prj.devices["-K1"].description, "Main contactor");
+    assert!(prj.foreign_keys.is_empty());
+}
+
+#[test]
+fn a_row_with_nothing_but_conflicts_changes_nothing_until_they_are_overwritten() {
+    let change = |conflict| FieldChange { field: "price".into(), old: "1".into(), new: "2".into(), conflict };
+    let row = |changes| Row { kind: Kind::Part, key: "P".into(), foreign: String::new(), action: Action::Change, object: None, matched: Some(Matched::Key), changes, reason: String::new(), records_key: false };
+    let mut p = Proposal { rows: vec![row(vec![change(true)])], ..Default::default() };
+    assert!(!p.changes_anything() && p.conflicts() == 1);
+    assert!(row(vec![change(true), change(false)]).changes_anything());
+    p.overwrite_conflicts();
+    assert!(p.changes_anything() && p.conflicts() == 0);
+}

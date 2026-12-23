@@ -81,7 +81,7 @@ fn electrical_items_remain_selectable_inside_page_graphics() {
     let mut prj = Project::default();
     prj.symbols.push(UserSymbol {
         key: "user:frame".into(), func: Func::Graphic,
-        prims: vec![Prim::Line { a: p(0., 0.), b: p(300., 200.), dashed: false }],
+        prims: vec![Prim::Line { a: p(0., 0.), b: p(300., 200.), dashed: false, color: None, width: 0.0 }],
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:frame".into(), ..Default::default() });
@@ -695,7 +695,7 @@ fn designation_of_poles_on_one_point_is_dragged_together() {
     let (top, bottom) = (p(0.0, -4.0), p(0.0, 4.0));
     prj.symbols.push(UserSymbol {
         key: "user:poles".into(),
-        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false }],
+        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false, color: None, width: 0.0 }],
         pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     });
@@ -3062,6 +3062,44 @@ fn a_filled_spline_takes_the_points_its_zoom_needs() {
     assert!(near > far, "finer when zoomed in: {near} {far}");
 }
 
+/// A source whose loads wait for the front end (the browser), with a rectangle on every page.
+#[derive(Default)]
+struct Deferred {
+    loads: std::sync::atomic::AtomicUsize,
+}
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Deferred {
+    fn load(&self, _page: u64, hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        self.loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let shapes = vec![Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() }];
+        Ok((openecraft_core::model::page_graphics::Drawing { shapes, ..Default::default() }, hash.to_string()))
+    }
+
+    fn deferred(&self) -> bool {
+        true
+    }
+}
+
+/// Plan 3.27 PR 12: the hover hit and the snap of a frame index a page whose drawing loads
+/// without it and never load it; once loaded between frames, its items are hit.
+#[test]
+fn the_hover_of_a_page_whose_drawing_loads_loads_nothing() {
+    use openecraft_core::model::page_graphics;
+    let source = std::sync::Arc::new(Deferred::default());
+    let mut prj = Project::default();
+    prj.pages[0].put_on_disk(source.clone(), "h".into(), page_graphics::Summary::default());
+    let mut ed = Editor { zoom: 8., ..Default::default() };
+    for analysis in [None, Some(1)] {
+        ed.index_analysis = analysis;
+        assert_eq!(ed.hit(&prj, 0, p(10., 15.)), None, "not hit while it loads");
+        assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 0, "the frame loads nothing");
+    }
+    assert!(page_graphics::loads_requested());
+    assert_eq!(page_graphics::load_requested(), 1);
+    assert_eq!(ed.hit(&prj, 0, p(10., 15.)), Some(1), "hit in the next frame");
+    assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 1);
+}
+
 #[test]
 fn leaving_the_page_forgets_the_key_point_held() {
     let mut ed = Editor { tool: Tool::Wire, ..Default::default() };
@@ -3149,6 +3187,54 @@ fn delete_key_takes_everything_on_a_page_and_the_frame_after_draws_it() {
             run(&mut ed, &mut prj, vec![]);
         }
     }
+}
+
+/// One frame of the editor on `page`: the paint callbacks among its shapes.
+fn gpu_frame(ed: &mut Editor, prj: &mut Project, page: usize) -> usize {
+    let (idx, an) = (Index::build(prj), Analysis::build(prj));
+    let ctx = egui::Context::default();
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), ..Default::default() };
+    let mut output = ctx.run_ui(input, |ui| {
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), page, &idx, &an);
+    });
+    output.textures_delta.clear();
+    output.shapes.iter().filter(|s| matches!(s.shape, EShape::Callback(_))).count()
+}
+
+#[test]
+fn pages_are_drawn_by_the_graphics_card_only_when_asked_and_while_it_works() {
+    let mut prj = demo_project();
+    let mut ed = Editor { zoom: 2.0, offset: Vec2::ZERO, fit_pending: false, ..Default::default() };
+    assert_eq!(gpu_frame(&mut ed, &mut prj, 0), 0, "the painter without OEC_GPU_PAGES");
+    assert!(ed.scene_stats.is_none());
+    ed.gpu_pages = true;
+    assert!(gpu_frame(&mut ed, &mut prj, 0) > 0);
+    let first = ed.scene_stats.expect("stats of the scene");
+    assert!(first.bytes > 0 && first.draw_calls > 0, "{first:?}");
+    // A pan sends no geometry.
+    ed.offset = vec2(37.5, -12.25);
+    gpu_frame(&mut ed, &mut prj, 0);
+    let pan = ed.scene_stats.expect("stats of the scene");
+    assert_eq!((pan.bytes, pan.draw_calls), (0, first.draw_calls));
+    // After a GL error the page is the painter's again.
+    ed.page_gpu.fail();
+    assert_eq!(gpu_frame(&mut ed, &mut prj, 0), 0);
+    assert!(ed.scene_stats.is_none());
+}
+
+#[test]
+fn cross_references_lead_to_the_same_pages_after_a_pan_with_the_scene() {
+    let mut prj = demo_project();
+    let links = |gpu: bool, prj: &mut Project, page: usize| {
+        let mut ed = Editor { zoom: 2.0, offset: vec2(-15.0, 8.0), fit_pending: false, gpu_pages: gpu, ..Default::default() };
+        gpu_frame(&mut ed, prj, page);
+        ed.offset += vec2(40.0, 25.0);
+        gpu_frame(&mut ed, prj, page);
+        ed.page_links.clone()
+    };
+    let page = (0..prj.pages.len()).find(|&i| !links(false, &mut prj, i).is_empty()).expect("a page with cross references");
+    let painter = links(false, &mut prj, page);
+    assert_eq!(links(true, &mut prj, page), painter);
 }
 
 // ------------------------------------------------------------ text fields and text mode

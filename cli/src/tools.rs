@@ -94,7 +94,7 @@ pub enum Entry {
     Tool(&'static Tool),
     /// Check, reports, exports and prompts (shared with the editor).
     Output(&'static openecraft_api::output::Tool),
-    Plugin(Command),
+    Plugin(Box<Command>),
 }
 
 impl From<&'static Tool> for Entry {
@@ -173,7 +173,7 @@ impl Entry {
 pub fn entries(session: &Session) -> Vec<Entry> {
     let output = openecraft_api::output::TOOLS.iter().map(Entry::Output);
     let scripts = session.project().ok().into_iter().flat_map(|prj| session.plugins.script_commands(prj));
-    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().chain(scripts).map(Entry::Plugin)).collect()
+    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().chain(scripts).map(|c| Entry::Plugin(Box::new(c)))).collect()
 }
 
 /// Whether `name` is a stored script of the open project: its parameters are named by its author, so none is a file by its
@@ -186,7 +186,7 @@ pub fn lookup(session: &Session, name: &str) -> Option<Entry> {
     find(name)
         .map(Entry::Tool)
         .or_else(|| openecraft_api::output::find(name).map(Entry::Output))
-        .or_else(|| session.plugins.command(name).cloned().or_else(|| session.plugins.command_of(session.project().ok()?, name)).map(Entry::Plugin))
+        .or_else(|| session.plugins.command(name).cloned().or_else(|| session.plugins.command_of(session.project().ok()?, name)).map(|c| Entry::Plugin(Box::new(c))))
 }
 
 /// Checks the parameters against the tool and runs it. Changes of the project become
