@@ -519,6 +519,7 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Symbole massenweise ersetzen	Remplacer des symboles en masse	Reemplazar símbolos en bloque
 Bundle Ø	Bündel-Ø	Ø faisceau	Ø del haz
 Bus	Bus	Bus	Bus
+Bus ports of other devices	Busports anderer Betriebsmittel	Ports de bus d'autres appareils	Puertos de bus de otros dispositivos
 Bus system	Bussystem	Système de bus	Sistema de bus
 Bus systems	Bussysteme	Systèmes de bus	Sistemas de bus
 Bus topology	Bustopologie	Topologie de bus	Topología de bus
@@ -1278,6 +1279,7 @@ Draws what switched-off options keep on the pages faint, else it is hidden; it i
 Drilling list (CSV)	Bohrliste (CSV)	Liste de perçage (CSV)	Lista de taladros (CSV)
 Drilling list of this face (CSV)	Bohrliste dieser Fläche (CSV)	Liste de perçage de cette face (CSV)	Lista de taladros de esta cara (CSV)
 Drilling pattern of the face shown as DXF, DWG or CSV	Bohrbild der angezeigten Fläche als DXF, DWG oder CSV	Plan de perçage de la face affichée en DXF, DWG ou CSV	Patrón de taladrado de la cara mostrada como DXF, DWG o CSV
+Drives, valve terminals and converters on a bus that are no station	Antriebe, Ventilinseln und Umrichter an einem Bus, die keine Station sind	Variateurs, îlots de distributeurs et convertisseurs sur un bus qui ne sont pas une station	Accionamientos, islas de válvulas y convertidores en un bus que no son una estación
 Drop an enclosure here to add it; onto a room to put it in there	Gehäuse hier ablegen, um es anzulegen; auf einem Raum, um es dort hineinzustellen	Déposez une enveloppe ici pour l'ajouter ; sur une pièce pour l'y placer	Suelte aquí una envolvente para añadirla; sobre una sala para colocarla en ella
 Drop between the pages	Zwischen den Seiten ablegen	Déposer entre les pages	Soltar entre las páginas
 Drop between the rows or onto a section	Zwischen den Zeilen oder auf einem Abschnitt ablegen	Déposer entre les lignes ou sur une section	Soltar entre las filas o sobre una sección
@@ -3319,7 +3321,6 @@ Routing around symbols	Führung um Symbole herum	Routage autour des symboles	Tra
 Routing path	Verlegeweg	Chemin de routage	Ruta de tendido
 Routing path {} mm – double-click or Enter to finish	Verlegeweg {} mm – Doppelklick oder Enter zum Abschließen	Chemin de routage {} mm – double-clic ou Entrée pour terminer	Ruta de tendido {} mm – doble clic o Intro para terminar
 Routing paths	Verlegewege	Chemins de routage	Rutas de tendido
-Routing rules	Verlegeregeln	Règles de routage	Reglas de tendido
 Routing the cables and wires again… the routes shown are from before the last change	Kabel und Leitungen werden neu verlegt… die gezeigten Trassen sind von vor der letzten Änderung	Nouveau tracé des câbles et des fils… les tracés affichés datent d'avant la dernière modification	Volviendo a trazar los cables y conductores… las rutas mostradas son de antes del último cambio
 Row	Zeile	Ligne	Fila
 Row distance	Reihenabstand	Distance entre rangées	Distancia entre filas

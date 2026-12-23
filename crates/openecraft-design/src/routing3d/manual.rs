@@ -109,6 +109,13 @@ pub(super) fn in_cabinet(layout: &Layout, key: &str, door: [bool; 2]) -> bool {
     false
 }
 
+/// What is set by hand for the wire leads it in the cabinet or along its cable ducts, not on the
+/// door only: routing rules that lead it take the place of that.
+pub(crate) fn leads_inside(layout: &Layout, w: &RoutedWire) -> bool {
+    let (key, door) = (super::wire_key(w), [w.door.0.is_some(), w.door.1.is_some()]);
+    in_cabinet(layout, &key, door) || control(layout, &key).is_some_and(|c| c.follow.is_some() && follows_inside(&c.points, door))
+}
+
 /// A wire that starts or ends (`door`) at a device on the door and follows another route
 /// between the joints of `points` follows it in the cabinet, not on the door only.
 pub(super) fn follows_inside(points: &[ControlPoint], door: [bool; 2]) -> bool {
@@ -224,7 +231,7 @@ const OTHER_DUCT: f32 = 6.0;
 
 /// The wires that follow another one laid along the cable ducts of the plate
 /// (`RouteControl::follow`) take the ducts it takes, as far as they lead them on. A wire
-/// that follows one which follows another comes after it.
+/// that follows one which follows another comes after it; one led by routing rules keeps to them.
 pub fn follow_ducts(prj: &Project, routed: &mut [RoutedWire], ends: &[(panel::WireEnd, panel::WireEnd)]) {
     let layout = &prj.layout;
     if layout.controls.iter().all(|c| c.follow.is_none()) {
@@ -236,7 +243,7 @@ pub fn follow_ducts(prj: &Project, routed: &mut [RoutedWire], ends: &[(panel::Wi
     let on_plate = |w: &RoutedWire| !w.on_door() && w.legs.is_empty() && !super::wire_in_3d(layout, w);
     for i in order {
         let Some(l) = hands.get(&keys[i]).and_then(|h| h.leader.as_ref()).and_then(|l| keys.iter().position(|k| k == l)) else { continue };
-        if !on_plate(&routed[i]) || !on_plate(&routed[l]) || routed[i].enclosure != routed[l].enclosure {
+        if routed[i].ruled.led || !on_plate(&routed[i]) || !on_plate(&routed[l]) || routed[i].enclosure != routed[l].enclosure {
             continue;
         }
         let taken = routed[l].route.runs.clone();

@@ -1469,6 +1469,28 @@ chemin. Un chemin peut être *bloqué* : rien n'y est routé, pas même les câb
 câbles routés en 3D gardent la longueur dessinée. La commande `edit_routing_path` modifie un
 chemin.
 
+**Règles de routage pour un fil.** Une règle guide un fil par des goulottes et chemins de
+routage choisis de la plaque de montage, ou les lui fait éviter. Les règles forment une
+liste ordonnée dans le projet (feuille de route 2.27) :
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  wire -K1:4 -> -X1:2    avoid duct A, through path "P1"
+```
+
+Le fil emprunte les goulottes et chemins de sa règle dans leur ordre, et le routage pose ce
+qui est entre eux ; il y compte dans le remplissage des goulottes. L'ordre de la liste est la
+priorité : les règles qui ne se contredisent pas s'appliquent toutes, et là où deux se
+contredisent, la plus haute l'emporte. Les chemins bloqués et les classes qu'un chemin refuse
+valent pour tout fil, quoi que dise une règle. Une règle nomme les goulottes et chemins par
+leur ID et suit un appareil renommé. Une étape dont la goulotte est supprimée, ou par
+laquelle ne passe aucun trajet du fil, est ignorée : les autres étapes restent valables et le
+contrôle *Règles de routage* nomme l'étape et la raison. Un fil guidé par une règle reste dans
+les goulottes quand les fils sont routés en 3D, et ses points de passage ne sont pas
+utilisés. Les conducteurs d'un câble, les fils sur la porte seule et les fils d'une armoire
+sans goulottes ne sont pas guidés. Les commandes `add_route_rule`, `edit_route_rule`,
+`move_route_rule`, `remove_route_rule` et `list_route_rules` écrivent et listent les règles.
+
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme
 des câbles). Dans une armoire sans goulottes, et dans une salle, il n'y a rien pour

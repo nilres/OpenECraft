@@ -8,6 +8,7 @@
 //! the vertical.
 
 use crate::panel::EnclosureExt;
+use super::network::Steps;
 use super::{item_box, Carried, Enclosure, Face, ItemKind, Layout, Networks, PanelItem, Route, WireEnd, DUCT_PROFILE, PLATE_MARGIN, PLATE_Z};
 use crate::geom::{p, P};
 use crate::model::Project;
@@ -25,6 +26,8 @@ const OPEN_STEP: f32 = 100.0;
 /// Reasons why a wire between two enclosures is not routed (reports).
 pub const NOT_BAYED: &str = "enclosures not bayed";
 pub const NO_PASSAGE: &str = "no cable passage between the enclosures";
+/// The routing rules leave no way (never reported: the wire is then laid without them).
+const NOT_LED: &str = "no way by the routing rules";
 
 /// The line-ups of a layout, each from left to right; an enclosure that is bayed to
 /// none and has none bayed to it is a line-up of its own. A broken chain (unknown
@@ -448,11 +451,12 @@ fn passage_end(e: &Enclosure, o: V3, at: V3) -> (P, f32) {
 /// passages are chosen so that the whole way is shortest. Returns the route in the
 /// first enclosure and the legs in the others, or the reason why there is no way.
 pub fn route_across(layout: &Layout, pos: &[V3], from: (usize, WireEnd), to: (usize, WireEnd)) -> Result<(Route, Vec<Leg>), &'static str> {
-    route_through(&Networks::new(layout), pos, from, to, None)
+    route_through(&Networks::new(layout), pos, from, to, None, &Steps::default())
 }
 
-/// [`route_across`] in the networks of the enclosures, for what is `carried`.
-pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, WireEnd), (b, to): (usize, WireEnd), carried: Option<Carried>) -> Result<(Route, Vec<Leg>), &'static str> {
+/// [`route_across`] in the networks of the enclosures, for what is `carried`, led by `steps`
+/// (those to take in the order of the enclosures).
+pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, WireEnd), (b, to): (usize, WireEnd), carried: Option<Carried>, steps: &Steps) -> Result<(Route, Vec<Leg>), &'static str> {
     let layout = networks.layout;
     let lu = lineup_of(layout, a);
     let (Some(ia), Some(ib)) = (lu.iter().position(|&i| i == a), lu.iter().position(|&i| i == b)) else { return Err(NOT_BAYED) };
@@ -462,15 +466,22 @@ pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, 
     if hops.is_empty() || hops.iter().any(|h| h.is_empty()) {
         return Err(NO_PASSAGE);
     }
+    let mut of_each = vec![Steps { through: Vec::new(), avoid: steps.avoid.clone() }; chain.len()];
+    let mut reached = 0;
+    for &id in &steps.through {
+        reached = (reached..chain.len()).find(|&k| networks.of(chain[k]).holds(id, carried)).ok_or(NOT_LED)?;
+        of_each[reached].through.push(id);
+    }
     let end = |k: usize, at: V3| passage_end(&layout.enclosures[chain[k]], pos[chain[k]], at);
-    let route = |k: usize, s: WireEnd, t: WireEnd| networks.of(chain[k]).route(s, t, carried, &|_, _, _| 1.0);
+    let route = |k: usize, s: WireEnd, t: WireEnd| networks.of(chain[k]).led(s, t, carried, &|_, _, _| 1.0, &of_each[k]);
+    let plate_length = |r: Option<Route>| r.map_or(f32::INFINITY, |r| r.plate_length);
     let n = hops.len();
     // Shortest way to each passage of a hop, and the passage of the hop before it.
     let mut cost: Vec<f32> = hops[0]
         .iter()
         .map(|&at| {
             let (q, x) = end(0, at);
-            route(0, from, WireEnd::at(q)).plate_length + x
+            plate_length(route(0, from, WireEnd::at(q))) + x
         })
         .collect();
     let mut back: Vec<Vec<usize>> = vec![Vec::new()];
@@ -483,7 +494,7 @@ pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, 
                 .enumerate()
                 .map(|(i, &before)| {
                     let (qi, xi) = end(h, before);
-                    (i, cost[i] + xi + route(h, WireEnd::at(qi), WireEnd::at(qj)).plate_length + xj)
+                    (i, cost[i] + xi + plate_length(route(h, WireEnd::at(qi), WireEnd::at(qj))) + xj)
                 })
                 .min_by(|x, y| x.1.total_cmp(&y.1))
                 .unwrap_or((0, f32::INFINITY));
@@ -498,7 +509,7 @@ pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, 
         .enumerate()
         .map(|(i, &at)| {
             let (q, x) = end(n, at);
-            (i, cost[i] + x + route(n, WireEnd::at(q), to).plate_length)
+            (i, cost[i] + x + plate_length(route(n, WireEnd::at(q), to)))
         })
         .min_by(|x, y| x.1.total_cmp(&y.1))
         .map(|x| x.0)
@@ -510,13 +521,13 @@ pub(crate) fn route_through(networks: &Networks, pos: &[V3], (a, from): (usize, 
             j = back[h][j];
         }
     }
-    let first = route(0, from, WireEnd::at(end(0, at[0]).0));
+    let first = route(0, from, WireEnd::at(end(0, at[0]).0)).ok_or(NOT_LED)?;
     let legs = (1..=n)
         .map(|k| {
             let (q, x) = end(k, at[k - 1]);
             let target = if k == n { to } else { WireEnd::at(end(k, at[k]).0) };
-            Leg { enclosure: chain[k], route: route(k, WireEnd::at(q), target), passage: at[k - 1], passage_length: end(k - 1, at[k - 1]).1 + x }
+            Ok(Leg { enclosure: chain[k], route: route(k, WireEnd::at(q), target).ok_or(NOT_LED)?, passage: at[k - 1], passage_length: end(k - 1, at[k - 1]).1 + x })
         })
-        .collect();
+        .collect::<Result<_, &str>>()?;
     Ok((first, legs))
 }

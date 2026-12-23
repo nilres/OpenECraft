@@ -190,7 +190,7 @@ pub fn route(prj: &Project, a: PinRef, b: PinRef) -> Option<TubeRoute> {
         (r.plate_length, bends(&r), encs[ea].name.clone())
     } else {
         let pos = panel::positions(&prj.layout);
-        let (r, legs) = panel::lineup::route_through(&panel::Networks::new(&prj.layout), &pos, (ea, wa), (eb, wb), Some(panel::Carried::TUBE)).ok()?;
+        let (r, legs) = panel::lineup::route_through(&panel::Networks::new(&prj.layout), &pos, (ea, wa), (eb, wb), Some(panel::Carried::TUBE), &Default::default()).ok()?;
         let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
         let names: Vec<&str> = std::iter::once(ea).chain(legs.iter().map(|l| l.enclosure)).map(|k| encs[k].name.as_str()).collect();
         (plate, bends(&r) + legs.iter().map(|l| bends(&l.route) + 2).sum::<usize>(), names.join(" / "))
