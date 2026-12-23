@@ -3509,6 +3509,27 @@ fn an_own_step_of_an_earlier_session_is_undone_after_reopening() {
     assert!(!s.can_undo(), "opening the folder is no step");
 }
 
+/// The steps a clean-up removed cannot be taken back: undo says so once instead of doing nothing.
+#[test]
+fn an_undo_that_reaches_a_cleaned_history_says_why_it_ends() {
+    let (_dir, manifest) = project_folder("cleaned");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Renamed");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    drop(s);
+    let done = openecraft_core::store::journal_history::clean(&openecraft_core::fsys::Native, manifest.parent().unwrap(), "2999-01-01", false).unwrap();
+    assert_eq!(done.segments.len(), 1, "{done:?}");
+    let mut s = open_folder_timed(&manifest);
+    rename_page(&mut s, 0, "Again");
+    s.undo();
+    assert!(s.refused.is_empty() && s.can_undo(), "the step of this session is taken back");
+    s.undo();
+    assert!(s.refused.iter().any(|m| m.contains("2999-01-01")), "{:?}", s.refused);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.can_undo()), ("Renamed", false));
+}
+
 #[test]
 fn a_takeover_undoes_the_last_step_of_the_session_killed() {
     let (_dir, manifest) = project_folder("takeover");
