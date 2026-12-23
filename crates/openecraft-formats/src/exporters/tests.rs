@@ -81,7 +81,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..7], ["svg", "png", "png_zip", "html", "pdf", "dxf", "dwg"]);
+    assert_eq!(&names[..11], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "html", "pdf", "dxf", "dwg"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -220,6 +220,15 @@ fn pages_are_exported_as_pictures() {
     let files = openecraft_core::zip::read_zip(&run("png_zip", json!({ "pages": "1-2", "width": 640 })).unwrap()).unwrap();
     assert_eq!(files.len(), 2);
     assert_eq!(files[0].1, one);
+    for (kind, start) in [("png", &b"\x89PNG"[..]), ("jpg", b"\xff\xd8\xff"), ("bmp", b"BM"), ("gif", b"GIF89a"), ("tiff", b"II")] {
+        let one = run(kind, json!({ "page": "1", "width": 640, "depth": 8 })).unwrap();
+        assert!(one.starts_with(start), "{kind}");
+        let files = openecraft_core::zip::read_zip(&run("png_zip", json!({ "pages": "1", "type": kind, "width": 640, "depth": 8 })).unwrap()).unwrap();
+        assert!(files.len() == 1 && files[0].0.ends_with(&format!(".{kind}")) && files[0].1 == one, "{kind}");
+    }
+    assert!(run("png_zip", json!({ "type": "webp" })).is_err());
+    let small = run("jpg", json!({ "page": "1", "width": 640, "quality": 20 })).unwrap();
+    assert!(small.len() < run("jpg", json!({ "page": "1", "width": 640 })).unwrap().len());
 }
 
 #[test]
