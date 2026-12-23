@@ -30,9 +30,9 @@ stays fast at any project size.
   folders, `data/<field>/order.json`, `data/<field>.json`. Every file is written by `storage::canonical` (PR 1); layouts 1
   and 2 wrote one line (`line`).
 - **Rules:** `devices`, `strips`, `plugs`, `plc_cards`, `import_sources` are `Rule::Map` (one file per entry, named by
-  tag plus 8 hex digits of its hash); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
+  tag plus 8 hex digits of its hash; the four device maps by `~<id>` since plan 2.2 PR 5); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
   `symbols` `Rule::List("key")`; the rest `Rule::Whole`.
-- **Keys:** the four device maps are keyed by tag (`Project::devices: BTreeMap<String, DeviceData>`), with ObjectIds in
+- **Keys:** the four device maps were keyed by tag (`Project::devices: BTreeMap<String, DeviceData>`), with ObjectIds in
   `device_ids`. Plan [2.2](2-2-structure-identifiers.md) PR 5 switched the store form to IDs (the "store form" of its
   point 7): since split layout 9 and folder layout 24 the rows of the four maps are keyed `~17`, their files named by
   that key ([storage](../../architecture/storage.md)); the readable layout of devices builds on it.

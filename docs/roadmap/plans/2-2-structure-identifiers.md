@@ -229,11 +229,11 @@ named exception: free-text property values (`device.material_owner`, `device.dri
 device tag or a location). A `tag:pin` is bound by the device of its tag; the pin stays text, because a connection
 point ID (2.43) belongs to a symbol, not to a device, and the netlist names ends by designation (with 2.19). Route keys
 `a|b` and `hose:a|b` are bound by the devices of both ends, a cable route key by its cable; maps keyed by them
-(`layout.laying`, `fluid.links`) are built again when a key changes. All of them are still written as text: PR 5.
+(`layout.laying`, `fluid.links`) are built again when a key changes. All of them were written as text until PR 5.
 
 **PR 5 (M). Switch the store form.** Next `FORMAT`; record keys change from tag to ID, so also the next `storage::LAYOUT`
-(the ID-keyed groups of [plan 3.25](3-25-readable-files.md) PR 5 build on it) (no step in a SQLite conversion: [D-R10](../decisions.md#d-r10)). `TypedOp::Device` is keyed by ID and `rename_structure` becomes
-`TYPED` (with A). Tests: both done-when tests, upgrades from every format, a kill during an upgrade. Docs:
+(the ID-keyed groups of [plan 3.25](3-25-readable-files.md) PR 5 build on it) (no step in a SQLite conversion: [D-R10](../decisions.md#d-r10)). `TypedOp::Device` is keyed by ID in the journal and the device
+renames of `rename_structure`, `TYPED` already, are ops by ID (with A). Tests: both done-when tests, upgrades from every format, a kill during an upgrade. Docs:
 `docs/architecture.md`, `docs/plugins.md` in four languages, changelog fragment. Done when: 2.2 is done.
 
 **State 2026-12-23: done in five parts** (#1366). 5a (#1372) read the ID forms (`{"id": 17}`, `{"id": 17, "pin": "A1"}`, keys
