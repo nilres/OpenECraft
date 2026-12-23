@@ -556,6 +556,7 @@ Its name	其名称
 Jumper number	跳线编号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
+Keep the position as given instead of rounding it to 4 mm	保持给定的位置，不取整到 4 mm
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
 Key of a project symbol (list_symbols)	项目符号的键 (list_symbols)
@@ -1385,7 +1386,6 @@ Terminal designation to put it before; without it: at the end	要放在其前面
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子代号，或层设在符号上的端子的键 (3@2)
 Terminal designations in strip order, separated by commas	按端子排顺序排列的端子代号，以逗号分隔
 Terminal order, levels, jumpers, spare terminals and accessories	端子顺序、层、跳线、备用端子和附件
-Text height in mm	文本高度 (mm)
 Text height in mm (0: fitted to the page)	文字高度（毫米）（0：适应页面）
 Text height in mm (default 3.5)	文本高度 (mm)（默认 3.5）
 Text in id, name or order number	ID、名称或订货号中的文本

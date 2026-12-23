@@ -126,6 +126,15 @@ start. 3 is independent and closes the roadmap's done-when; it may go second. 5 
 - Not marked: the connection point designations and contact image (`arrange_symbol_text`), which placing the scheme
   again still overwrites, and texts changed in the symbol's property dialog (PR 4).
 
+## Status
+
+- PR 1: built (#1207).
+- PR 3: built. The table of the settings is in `crates/openecraft-api/src/builtin/properties/placement/tests.rs`:
+  every parameter of `place_property` and every setting of `arrange_symbol_text` (both targets), each with the test
+  of TESTS or `crates/openecraft-core/src/render/tests.rs` that pins what it draws. A parameter without a row fails
+  the table test; every row is run through its command and must change the SVG and the PDF of the page. The text
+  height (`size`) got its own render test.
+
 ## Risks
 
 1. **Older builds.** A build before PR 1 reads an ID where it expects a name: its symbols draw the same, but it

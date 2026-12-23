@@ -20,7 +20,7 @@ use egui::Mesh;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::review::{Hit, MarkupKind, Pen};
 use openecraft_core::symlib::Symbols;
-use openecraft_core::symbols::{Anchor, Func, SymbolDef};
+use openecraft_core::symbols::{Anchor, Func};
 use openecraft_core::device_boxes;
 use openecraft_core::netlist::junctions;
 use openecraft_core::structure::StructureBox;
@@ -28,6 +28,8 @@ use openecraft_core::model::region;
 use openecraft_core::grips::{self, Grip};
 use crate::handles::grip_cursor;
 use openecraft_core::{cabledef, conndef, graphics, routing, snap_lines, structure_boxes};
+use openecraft_core::text_fields::{self, FieldKey, TextField};
+use crate::text_frames;
 use egui::{pos2, vec2, Align2, Color32, FontId, Key, Painter, PointerButton, Pos2, Rect, Sense, Shape as EShape, Stroke, Vec2};
 use openecraft_core::spatial::{Kind, PageIndex, Snap, SnapKind, SnapKinds};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -35,6 +37,7 @@ use std::sync::{Arc, Mutex};
 
 mod views;
 mod text_frame;
+mod text_mode;
 pub use text_frame::TextFrame;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -106,57 +109,37 @@ impl Tool {
     }
 }
 
-/// Distance of the turning handle from the item, and how near the pointer must be to
-/// take it, in screen points.
-const TURN_HANDLE: f32 = 24.0;
-const TURN_HANDLE_HIT: f32 = 8.0;
+// Distance of the turning handle from the item, and how near the pointer must be to take it.
+use crate::text_frames::{TURN_HANDLE, TURN_HANDLE_HIT};
 
 /// Direction of `q` seen from `c` in degrees, counter-clockwise on the page (y down).
 fn direction(c: P, q: P) -> f32 {
     (-(q.y - c.y)).atan2(q.x - c.x).to_degrees()
 }
 
-/// Where the designation of pin `i` of a placed symbol is drawn.
-fn pin_place(prj: &Project, idx: &Index, page_i: usize, s: &SymbolInst, i: usize) -> Option<render::PinLabelPlace> {
-    prj.symbol(&s.sym).and_then(|def| {
-        let head = render::stack_head(&def, s, i);
-        render::pin_label_places(prj, idx, page_i, &def, s).into_iter().find(|l| l.pin == head)
-    })
-}
-
-/// Part of a symbol that can be dragged on its own.
+/// Text that can be dragged on its own: the tag block, a placed property, a connection point
+/// designation, the interruption texts or the contact image of a symbol, or a placed label or a
+/// cable core text of a wire ([`text_fields::FieldKey`]).
 #[derive(Clone, Copy, Debug, PartialEq)]
-enum Handle {
-    /// The tag block.
-    Tag,
-    /// A placed property (index).
-    Prop(usize),
-    /// The designation of a connection point (pin index).
-    Pin(usize),
-    /// The designation of its only connection point, placed freely.
-    OnlyPin,
-    /// Name and cross reference of an interruption point.
-    Intr(render::IntrText),
-    /// The contact image of a coil or another main function.
-    ContactImage,
-}
-
-/// Text that can be dragged on its own: the tag block, a placed property, a
-/// connection point designation or the interruption texts of a symbol, or a cable
-/// core text of a wire.
-#[derive(Clone, Copy, Debug, PartialEq)]
-enum PropHandle {
-    Symbol(u64, Handle),
-    Wire(u64, render::CoreText),
-}
+struct PropHandle(u64, FieldKey);
 
 impl PropHandle {
     /// The symbol or wire the text belongs to.
     fn id(self) -> u64 {
-        match self {
-            PropHandle::Symbol(id, _) | PropHandle::Wire(id, _) => id,
-        }
+        self.0
     }
+
+    /// A text of a wire: it is dragged without selecting the wire first.
+    fn is_wire(self) -> bool {
+        matches!(self.1, FieldKey::Label(_) | FieldKey::Core(_))
+    }
+}
+
+/// Is `q` inside the area of `corners` (a turned rectangle), or within `tol` of it?
+fn in_corners(corners: &[P; 4], q: P, tol: f32) -> bool {
+    let side = |a: P, b: P| (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x);
+    let s: Vec<f32> = (0..4).map(|i| side(corners[i], corners[(i + 1) % 4])).collect();
+    s.iter().all(|v| *v >= 0.0) || s.iter().all(|v| *v <= 0.0) || (0..4).any(|i| dist_to_segment(q, corners[i], corners[(i + 1) % 4]) <= tol)
 }
 
 fn bend_wire(w: &mut Wire, pointer: P, start: P, offsets: [P; 2], t: f32, grid: f32) {
@@ -181,8 +164,19 @@ enum Drag {
     /// connection point.
     End { start: P, from: P, applied: P, moving: Box<routing::Moving>, lines: snap_lines::SnapLines },
     Box { start: Pos2 },
-    /// `side`: side of a dragged connection point designation (symbol orientation).
-    Prop { handle: PropHandle, start: P, orig: P, side: Option<LabelSide>, last: Option<P> },
+    /// Texts dragged on their own, each from its place; `step`: the grid `base` snaps to (0:
+    /// free), the baseline point and angle of the text taken hold of (in text mode; the origin: the
+    /// move itself snaps). The others move by as much.
+    Prop { moving: Vec<(PropHandle, text_fields::Origin)>, base: (P, f32), start: P, last: Option<P>, step: f32 },
+    /// The turning handle of a text field in text mode, turning as the handle of a symbol does
+    /// ([`crate::handles::Turn`]): `from` are the fields with a handle as they were when the drag
+    /// began. One turns about its own place, several as a group about the middle of the `frame`
+    /// around them; `last` is the angle shown, of the one field or by which the group was turned.
+    FieldTurn { pivot: P, turn: crate::handles::Turn, from: Vec<text_frames::Turned<PropHandle, text_fields::Origin>>, frame: Option<[P; 4]>, last: f32 },
+    /// A side grip of a text field in text mode: the box width. `fixed`: the other side, `dir`
+    /// the direction of the text, `right` the grip on the end of the text; `others`: the other
+    /// fields with a handle, which get the same width.
+    FieldWidth { handle: PropHandle, origin: text_fields::Origin, fixed: P, dir: P, right: bool, width: f32, last: f32, others: Vec<PropHandle> },
     /// A grip of the single selected item changes its size or shape; `last`: where
     /// it was put last.
     Grip { grab: grips::Grab, last: Option<P> },
@@ -369,6 +363,20 @@ pub struct EguiDraw<'a> {
     pub links: Vec<(R, usize)>,
 }
 
+/// Top of a laid out text of the height `size` (in points of the screen) relative to its
+/// anchor: its baseline is where the exports draw it ([`render::baseline`]), not where the
+/// line height of the screen font would put it.
+fn text_top(galley: &egui::Galley, size: f32, v: VAnchor) -> f32 {
+    match galley.rows.as_slice() {
+        [row] if !row.glyphs.is_empty() => size * render::baseline(v) - row.pos.y - row.glyphs[0].pos.y,
+        _ => match v {
+            VAnchor::Top => 0.0,
+            VAnchor::Middle => -galley.size().y / 2.0,
+            VAnchor::Bottom => -galley.size().y,
+        },
+    }
+}
+
 impl EguiDraw<'_> {
     fn w2s(&self, q: P) -> Pos2 {
         let x = self.mirror.map(|m| m - q.x).unwrap_or(q.x);
@@ -472,11 +480,7 @@ impl Draw for EguiDraw<'_> {
                 Anchor::Center => -size.x / 2.0,
                 Anchor::Right => -size.x,
             },
-            match st.v {
-                VAnchor::Top => 0.0,
-                VAnchor::Middle => -size.y / 2.0,
-                VAnchor::Bottom => -size.y,
-            },
+            text_top(&galley, st.size * self.zoom, st.v),
         );
         // egui turns clockwise; the text's angle is counter-clockwise.
         let angle = -st.angle.to_radians();
@@ -534,7 +538,7 @@ impl Draw for EguiDraw<'_> {
 /// the baseline, and stretched along it by `wide` (the width factor of the letters),
 /// applied before the shape's rotation.
 fn skewed(painter: &Painter, shape: &TextShape, k: f32, wide: f32) -> Mesh {
-    let tex = painter.fonts(|f| f.font_image_size());
+    let tex = painter.fonts(|f| f.font_image_resolution());
     let options = painter.ctx().tessellation_options(|o| *o);
     let local = TextShape::new(Pos2::ZERO, shape.galley.clone(), shape.fallback_color).with_underline(shape.underline);
     let mut mesh = Mesh::default();
@@ -734,6 +738,9 @@ pub struct Editor {
     /// Device tag of the next symbols placed (navigator: place a function); ends with
     /// the Place tool.
     pub place_tag: Option<String>,
+    /// Function (or one of its placements) the next symbol placed draws once more, in
+    /// another representation (roadmap 2.19); the tool returns to Select afterwards.
+    pub place_function: Option<u64>,
     /// Part of the next symbol placed (Insert center): goes to its device.
     pub place_part: Option<String>,
     /// The page is locked by another user of a shared project.
@@ -811,6 +818,26 @@ pub struct Editor {
     pub key_cursor: crate::key_cursor::KeyCursor,
     /// The free text edited in place on the page (#1149), opened by a double-click on it.
     pub text_frame: Option<TextFrame>,
+    /// Text mode (Edit › Text mode): the text fields of the selection are shown with their
+    /// frames and placed, turned and formatted on their own.
+    pub text_mode: bool,
+    /// The text fields with a handle in text mode.
+    text_active: Vec<PropHandle>,
+    /// The text whose baseline goes on the grid when the texts taken together by Select all move:
+    /// the first one of the object selected first. Kept while it is one of several with a handle.
+    text_lead: Option<PropHandle>,
+    /// The object of the selection that was selected first (none known after a frame selection).
+    first_selected: Option<u64>,
+    /// The symbols and wires whose fields text mode shows: those selected when it began.
+    text_owners: BTreeSet<u64>,
+    /// Every object whose texts were shown since text mode began ([`Editor::texts_left`]).
+    text_seen: BTreeSet<u64>,
+    /// The fields of text mode as they were when it began, for Discard.
+    text_snapshot: Option<text_fields::Snapshot>,
+    /// The text fields of the page drawn last in text mode.
+    text_fields: Vec<TextField>,
+    /// The placed wire labels drawn last, to pick and drag them.
+    wire_labels: Vec<render::PlacedWireLabel>,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -942,6 +969,7 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            place_function: None,
             keys_active: true,
             clip: None,
             clip_text: String::new(),
@@ -950,8 +978,28 @@ impl Default for Editor {
             coords: crate::coords::Coords::default(),
             key_cursor: crate::key_cursor::KeyCursor::default(),
             text_frame: None,
+            text_mode: false,
+            text_active: Vec::new(),
+            text_lead: None,
+            first_selected: None,
+            text_owners: BTreeSet::new(),
+            text_seen: BTreeSet::new(),
+            text_snapshot: None,
+            text_fields: Vec::new(),
+            wire_labels: Vec::new(),
         }
     }
+}
+
+/// A further placement of a function the canvas asks for, rotation in quarter turns.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlaceFunction {
+    pub function: u64,
+    pub page: usize,
+    pub symbol: String,
+    pub at: P,
+    pub rot: u8,
+    pub mirror: bool,
 }
 
 /// What the canvas wants the application to do.
@@ -979,6 +1027,9 @@ pub struct CanvasOutput {
     pub placed_part: Option<String>,
     /// A part dropped onto the page (parts management, data portal) and where.
     pub dropped_part: Option<(String, P)>,
+    /// A function to draw once more (Place in another representation): the application runs
+    /// the command `place_function`.
+    pub place_function: Option<PlaceFunction>,
     /// The canvas with the select tool, for the context menu.
     pub response: Option<egui::Response>,
 }
@@ -1062,6 +1113,7 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.place_function = None;
         self.place_part = None;
         self.pts.clear();
         self.coords.picking_base = false;
@@ -1085,6 +1137,12 @@ impl Editor {
         if self.coords.picking_base {
             return tr("Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel").to_string();
         }
+        if self.text_mode {
+            return tr_fmt!(
+                "Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode",
+                self.cmd_key(Cmd::TextMode)
+            );
+        }
         let finish = Action::FinishPolyline.id();
         match &self.tool {
             Tool::Select => format!(
@@ -1097,6 +1155,11 @@ impl Editor {
                 self.cmd_key(Cmd::Rotate)
             ),
             Tool::DeviceBox => tr("Click two corners of the device box, then place device connection points on its outline · Esc or right click to finish").to_string(),
+            Tool::Place(_) if self.place_function.is_some() => tr_fmt!(
+                "Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel",
+                self.cmd_key(Cmd::Rotate),
+                self.cmd_key(Cmd::Mirror)
+            ),
             Tool::Place(_) => match &self.place_tag {
                 Some(tag) => tr_fmt!("Click to place for device {} · {} rotate · {} mirror · Esc or right click to finish", tag, self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
                 None => tr_fmt!("Click to place · {} rotate · {} mirror · Esc or right click to finish", self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
@@ -1216,7 +1279,17 @@ impl Editor {
         }
     }
 
+    /// Ends what is being done, and with it Place in another representation: without its function
+    /// the Place tool would place a new device.
     pub fn cancel(&mut self) {
+        self.stop();
+        if self.place_function.is_some() {
+            self.set_tool(Tool::Select);
+        }
+    }
+
+    /// [`Self::cancel`] where the tool goes on, on another page.
+    fn stop(&mut self) {
         self.wire_start = None;
         self.pts.clear();
         self.drag = Drag::None;
@@ -1227,7 +1300,7 @@ impl Editor {
     /// Another page is shown: the operation in progress, the selection and the keyboard
     /// cursor belonged to the page before.
     pub fn leave_page(&mut self) {
-        self.cancel();
+        self.stop();
         self.selection.clear();
         self.key_cursor.hide();
         self.snap_found = None;
@@ -1323,7 +1396,7 @@ impl Editor {
     /// Selects and centres the item `id` of the page `page_i` (0: none, only clears the
     /// selection).
     pub fn show_item(&mut self, prj: &Project, page_i: usize, id: u64) {
-        self.cancel();
+        self.stop();
         self.selection.clear();
         if id == 0 {
             return;
@@ -1372,11 +1445,11 @@ impl Editor {
     /// the settings, the clip and the tool with what it places; this one stops what it
     /// was doing and goes back to selecting. Its view and selection stay.
     pub fn hand_over(&mut self, to: &mut Editor) {
-        // Picking the base point goes along; `cancel` would end it.
+        // Picking the base point goes along; `stop` would end it.
         let picking = std::mem::take(&mut self.coords.picking_base);
         self.key_cursor.hide();
-        self.cancel();
-        to.cancel();
+        self.stop();
+        to.stop();
         to.take_settings(self);
         self.coords.picking_base = picking;
         self.coords.hand_over(&mut to.coords);
@@ -1390,6 +1463,7 @@ impl Editor {
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_tag = self.place_tag.take();
+        to.place_function = self.place_function.take();
         to.place_part = self.place_part.take();
         to.linked.clear();
         if to.tool != Tool::Select {
@@ -1400,7 +1474,7 @@ impl Editor {
     /// Selects the items `ids` of the page `page_i` (cross selection); `centre` moves
     /// the view to the first one, at the zoom it has.
     pub fn select_items(&mut self, prj: &Project, page_i: usize, ids: &[u64], centre: bool) {
-        self.cancel();
+        self.stop();
         self.selection = ids.iter().copied().collect();
         let first = ids.first().and_then(|id| ops::item_bounds(&prj.symbol_table(), prj.pages.get(page_i)?, *id));
         if let Some(b) = first.filter(|_| centre) {
@@ -1472,6 +1546,7 @@ impl Editor {
         let near = ix.near(q, tol.max(1.2) + 0.01);
         if self.core_label_page == Some(page.id) {
             if let Some((id, _, _)) = self.core_label_hits.iter().find(|(_, _, r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) { return Some(*id); }
+            if let Some(l) = self.wire_label_at(prj, q) { return Some(l.wire); }
         }
         for t in near.of(Kind::Text).iter().map(|i| &page.texts[*i]).filter(|t| usable(&t.layer)) {
             if render::text_bounds(prj, page_i, t).expand(tol * 0.5).contains(q) {
@@ -1560,32 +1635,42 @@ impl Editor {
         }
     }
 
-    /// Tag block or placed property of a selected symbol under `q`.
+    /// The placed wire label drawn under `q` (on a layer that is shown).
+    fn wire_label_at(&self, prj: &Project, q: P) -> Option<&render::PlacedWireLabel> {
+        let tol = (2. / self.zoom).max(0.3);
+        self.wire_labels.iter().rev().find(|l| graphics::shown(prj, &l.layer, false) && !graphics::locked(prj, &l.layer) && in_corners(&l.corners(), q, tol))
+    }
+
+    /// A text of a wire under `q`, or the tag block, a placed property or another text of a
+    /// selected symbol.
     fn prop_hit(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<PropHandle> {
         let page = &prj.pages[page_i];
         if let Some((id, which, _)) = self.core_label_hits.iter().find(|(_,_,r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) {
-            return Some(PropHandle::Wire(*id, *which));
+            return Some(PropHandle(*id, FieldKey::Core(*which)));
+        }
+        if let Some(l) = self.wire_label_at(prj, q) {
+            return Some(PropHandle(l.wire, FieldKey::Label(l.index)));
         }
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
             let def = prj.symbol(&s.sym);
             for (i, r) in render::props_bounds(prj, page_i, s, def.as_deref()).into_iter().enumerate() {
                 if r.expand(0.3).contains(q) {
-                    return Some(PropHandle::Symbol(s.id, Handle::Prop(i)));
+                    return Some(PropHandle(s.id, FieldKey::Prop(i)));
                 }
             }
             let Some(def) = def else { continue };
             if let Some(l) = render::pin_label_places(prj, idx, page_i, &def, s).iter().find(|l| l.bounds.expand(0.2).contains(q)) {
-                let pin = if def.pins.len() == 1 { Handle::OnlyPin } else { Handle::Pin(l.pin) };
-                return Some(PropHandle::Symbol(s.id, pin));
+                let pin = if def.pins.len() == 1 { FieldKey::OnlyPin } else { FieldKey::Pin(l.pin) };
+                return Some(PropHandle(s.id, pin));
             }
             if render::tag_block_bounds(prj, idx, page_i, &def, s).is_some_and(|r| r.expand(0.3).contains(q)) {
-                return Some(PropHandle::Symbol(s.id, Handle::Tag));
+                return Some(PropHandle(s.id, FieldKey::Tag));
             }
             if let Some((t, _)) = render::interruption_text_bounds(prj, idx, page_i, &def, s).into_iter().find(|(_, r)| r.expand(0.3).contains(q)) {
-                return Some(PropHandle::Symbol(s.id, Handle::Intr(t)));
+                return Some(PropHandle(s.id, FieldKey::Intr(t)));
             }
             if render::contact_image(prj, idx, page_i, &def, s).is_some_and(|c| c.bounds().expand(0.3).contains(q)) {
-                return Some(PropHandle::Symbol(s.id, Handle::ContactImage));
+                return Some(PropHandle(s.id, FieldKey::ContactImage));
             }
         }
         None
@@ -1674,6 +1759,7 @@ impl Editor {
         let dark = ui.visuals().dark_mode;
         let pal = Palette::new(dark);
         self.coords.inches = openecraft_core::us::inches(prj);
+        self.track_first_selected();
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         take_keys(ui, &resp);
         let rect = resp.rect;
@@ -1727,6 +1813,15 @@ impl Editor {
         if ptr.is_some() && ui.input(|i| i.pointer.delta() != Vec2::ZERO || i.pointer.any_pressed()) {
             self.key_cursor.at = None;
         }
+        // Tab moves the handle in text mode; the focus egui moves by Tab (to the page or the
+        // format bar) is given up.
+        if self.text_mode && self.text_frame.is_none() && self.keys_active && self.text_tab(ui) {
+            ui.memory_mut(|m| {
+                if let Some(f) = m.focused() {
+                    m.surrender_focus(f);
+                }
+            });
+        }
         let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
         // Enter that ends a field drawn before the page is still in the input though the field
         // has given up the keys; a question over the window and a button held keep them too.
@@ -1748,15 +1843,22 @@ impl Editor {
             let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(openecraft_core::text_height::em(render::SMALL_SIZE, openecraft_core::text_height::UBUNTU_LIGHT_CAP) * self.zoom), Color32::WHITE);
             let size = galley.size() / self.zoom;
             let dx = match l.anchor { Anchor::Left => 0., Anchor::Center => -size.x / 2., Anchor::Right => -size.x };
-            let dy = match l.v { VAnchor::Top => 0., VAnchor::Middle => -size.y / 2., VAnchor::Bottom => -size.y };
+            let dy = text_top(&galley, render::SMALL_SIZE * self.zoom, l.v) / self.zoom;
             let min = l.pos + p(dx, dy);
             (l.wire, l.which, R::from_points(min, min + p(size.x, size.y)))
         }).collect();
+        self.wire_labels = render::placed_wire_labels(prj, (&an.netlist, &an.open), page_i);
+        if self.text_mode {
+            self.update_text_fields(prj, idx, an, page_i);
+        } else {
+            self.text_fields.clear();
+            self.text_active.clear();
+        }
         // Connection points and wire ends off the grid are invisible grid lines.
         // A symbol dragged in snaps by itself, also while a place tool is in use (it is
         // still hovered in the frame of the release).
         let placing = resp.dnd_hover_payload::<PlacePayload>().map(|pl| (pl.symbol, false)).or(match self.tool {
-            Tool::Place(key) => Some((key, true)),
+            Tool::Place(key) => Some((self.placed_key(prj, page_i, key), true)),
             _ => None,
         });
         let drop_hover = resp.dnd_hover_payload::<PlacePayload>().is_some() || resp.dnd_hover_payload::<PartDrag>().is_some();
@@ -1790,6 +1892,9 @@ impl Editor {
         // ------------------------------------------------------------ keyboard
         if kb {
             self.keyboard(ui, prj, page_i, &mut out);
+            if self.text_mode && editable && self.text_frame.is_none() {
+                self.text_arrows(ui, prj, idx, page_i);
+            }
         }
         // Enter on the empty field of the coordinate window.
         if std::mem::take(&mut self.coords.finish) && editable {
@@ -1832,6 +1937,8 @@ impl Editor {
             // The fingers navigate.
         } else if self.tool.is_review() {
             self.review_mouse(&resp, world, &mut out);
+        } else if editable && self.text_mode {
+            self.text_mouse(ui, &resp, prj, an, idx, page_i, rect, world, &mut out);
         } else if editable {
             self.mouse(ui, &resp, prj, page_i, rect, world, snapped, an, idx, &mut out);
         } else if resp.dnd_hover_payload::<PartDrag>().is_some() {
@@ -1915,7 +2022,7 @@ impl Editor {
                 _ => g.rect(a, b, 0.5, Ink::Ghost, false),
             }
         }
-        if self.tool == Tool::Select && matches!(self.drag, Drag::None) && !matches!(pointer_prop, Some(PropHandle::Wire(..))) {
+        if self.tool == Tool::Select && !self.text_mode && matches!(self.drag, Drag::None) && !pointer_prop.is_some_and(PropHandle::is_wire) {
             self.draw_hover(&painter, rect, &pal, prj, page_i, pointer_hit, an);
         }
         if let (Some(sn), Some(pl), true) = (snapped, resp.dnd_hover_payload::<PlacePayload>(), editable) {
@@ -2043,7 +2150,7 @@ impl Editor {
             }
         }
         // Handles of the movable texts of a single selected symbol or wire.
-        if self.tool == Tool::Select && self.selection.len() == 1 && editable {
+        if self.tool == Tool::Select && !self.text_mode && self.selection.len() == 1 && editable {
             let page = &prj.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
             if let Some(s) = page.symbols.iter().find(|s| self.selection.contains(&s.id)) {
@@ -2056,22 +2163,37 @@ impl Editor {
             }
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
                 boxes.extend(self.core_label_hits.iter().filter(|(id,_,_)| *id == w.id).map(|(_,_,r)| *r));
+                boxes.extend(self.wire_labels.iter().filter(|l| l.wire == w.id).map(render::PlacedWireLabel::bounds));
             }
             for r in boxes {
                 let sr = Rect::from_min_max(self.w2s(rect, r.min), self.w2s(rect, r.max)).expand(1.0);
                 painter.rect_stroke(sr, 0.0, Stroke::new(1.0, pal.ghost), egui::StrokeKind::Outside);
             }
         }
-        if self.tool == Tool::Select && editable {
+        if self.tool == Tool::Select && !self.text_mode && editable {
+            if let Some(l) = world.and_then(|q| self.wire_label_at(prj, q)) {
+                let c = l.corners().map(|q| self.w2s(rect, q));
+                painter.add(EShape::closed_line(c.to_vec(), Stroke::new(1., pal.selected)));
+                ui.ctx().set_cursor_icon(if matches!(self.drag, Drag::Prop { .. }) { egui::CursorIcon::Grabbing } else { egui::CursorIcon::Grab });
+            }
             for label in &self.core_labels {
                 let target = self.core_label_hits.iter().find(|(id,which,_)| *id == label.wire && *which == label.which).map(|(_,_,r)| *r).unwrap_or(label.bounds);
                 let hover = world.is_some_and(|q| target.expand((2. / self.zoom).max(0.3)).contains(q));
                 if hover || label.conflict {
                     let sr = Rect::from_min_max(self.w2s(rect, target.min), self.w2s(rect, target.max)).expand(2.);
                     painter.rect_stroke(sr, 0., Stroke::new(1., if label.conflict { pal.error } else { pal.selected }), egui::StrokeKind::Outside);
-                    if hover { ui.ctx().set_cursor_icon(if matches!(self.drag, Drag::Prop { handle: PropHandle::Wire(..), .. }) { egui::CursorIcon::Grabbing } else { egui::CursorIcon::Grab }); }
+                    if hover { ui.ctx().set_cursor_icon(if matches!(self.drag, Drag::Prop { .. }) { egui::CursorIcon::Grabbing } else { egui::CursorIcon::Grab }); }
                 }
             }
+        }
+        if self.text_mode {
+            self.draw_text_fields(&painter, rect, &pal, prj, page_i, world);
+        }
+        // What a dragged text belongs to: an overlay of the drag, neither kept nor exported.
+        for (a, b) in self.drag_anchor_lines(prj, idx, an, page_i) {
+            let (a, b) = (self.w2s(rect, a), self.w2s(rect, b));
+            painter.with_clip_rect(rect).line_segment([a, b], Stroke::new(1.0, pal.selected.gamma_multiply(0.8)));
+            painter.with_clip_rect(rect).circle_filled(b, 2.5, pal.selected);
         }
         for label in self.core_label_preview.iter().filter(|_| self.core_label_preview_page == Some(prj.pages[page_i].id)) {
             let mut g = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(if label.conflict { Ink::Error } else { Ink::Ghost }), mirror: None, textures: None, links: Vec::new() };
@@ -2129,8 +2251,15 @@ impl Editor {
             None => String::new(),
         };
         // Drawn last: over the page, and the pointer reaches it before the canvas.
+        if editable && self.text_mode && self.text_frame.is_none() && matches!(self.drag, Drag::None | Drag::FieldTurn { .. } | Drag::FieldWidth { .. }) {
+            if let Some(m) = self.format_bar(ui, prj, page_i, rect) {
+                out.message = Some(m);
+            }
+        }
         if editable {
-            self.text_frame_ui(ui, prj, page_i, rect);
+            if let Some(m) = self.text_frame_ui(ui, prj, page_i, rect) {
+                out.message = Some(m);
+            }
         } else {
             self.text_frame = None;
         }
@@ -2141,15 +2270,17 @@ impl Editor {
         let page = &prj.pages[page_i];
         match self.tool.clone() {
             Tool::Place(key) => {
-                if let Some(def) = prj.symbol(key) {
+                if let Some(def) = prj.symbol(self.placed_key(prj, page_i, key)) {
                     let mut inst = SymbolInst {
                         pos: sn,
                         rot: self.place_rotation(prj, page, &def, sn),
                         mirror: self.place_mirror,
                         ..ops::symbol_preview(prj, &def)
                     };
+                    if let Some(function) = self.armed_function(prj) {
+                        inst.set_tag(function.tag.clone());
                     // The strip or tag it adopts in the search direction, `-X?` for a new one.
-                    if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
+                    } else if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
                         inst.set_tag(tag);
                     }
                     // A tinted box behind it: the symbol stays visible on a page zoomed out.
@@ -2157,7 +2288,10 @@ impl Editor {
                     let r = Rect::from_two_pos(g.w2s(b.min), g.w2s(b.max)).expand(3.0);
                     g.painter.rect_filled(r, 2.0, g.pal.ghost.gamma_multiply(0.18));
                     render::draw_symbol(g, &def, &inst, Ink::Ghost);
-                    self.autoconnect_hints(g, prj, page, inst);
+                    // The command `place_function` draws no wires.
+                    if self.place_function.is_none() {
+                        self.autoconnect_hints(g, prj, page, inst);
+                    }
                 }
             }
             Tool::Wire => {
@@ -2409,6 +2543,14 @@ impl Editor {
                 i.events.clone(),
             )
         });
+        if self.text_mode {
+            if esc && self.text_frame.is_none() {
+                self.set_text_mode(false);
+            } else if all {
+                self.select_all_texts();
+            }
+            return;
+        }
         if esc && !self.cancel_step() {
             if self.tool != Tool::Select {
                 self.set_tool(Tool::Select);
@@ -2712,6 +2854,8 @@ impl Editor {
     fn drop_at(&mut self, prj: &mut Project, page_i: usize, pl: &PlacePayload, number: Option<&str>, at: P, out: &mut CanvasOutput) {
         let tool = self.tool.clone();
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
+        // A drop places what is dropped, never the function armed by Place in another representation.
+        let armed = self.place_function.take();
         // A symbol without a device (Insert center) gets its tag as when placed by click.
         self.place_tag = (!pl.tag.is_empty()).then(|| pl.tag.clone());
         self.place_once = Some((pl.label.clone(), pl.pins.clone()));
@@ -2720,6 +2864,7 @@ impl Editor {
         self.place_mirror = false;
         self.place_at(prj, page_i, pl.symbol, at, out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
+        self.place_function = armed;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
@@ -2729,6 +2874,9 @@ impl Editor {
 
     fn place_at(&mut self, prj: &mut Project, page_i: usize, key: &str, sn: P, out: &mut CanvasOutput) {
         let Some(def) = prj.symbol(key) else { return };
+        if let Some(function) = self.place_function {
+            return self.place_placement(prj, page_i, function, def.key, sn, out);
+        }
         let mut ctx = self.place_ctx.clone();
         ctx.plc_article.clone_from(&self.place_part);
         ctx.tag_given = self.place_tag.is_some();
@@ -2774,6 +2922,31 @@ impl Editor {
                 self.tool = Tool::Place(next);
             }
         }
+    }
+
+    /// The function Place in another representation draws once more.
+    fn armed_function<'a>(&self, prj: &'a Project) -> Option<&'a SymbolInst> {
+        let id = prj.function_id(self.place_function?).ok()?;
+        openecraft_core::properties::find_symbol(prj, id).map(|(_, s)| s)
+    }
+
+    /// The symbol the Place tool with `key` places on page `page_i`: Place in another
+    /// representation draws the function with its own symbol on an overview page.
+    fn placed_key(&self, prj: &Project, page_i: usize, key: &'static str) -> &'static str {
+        if self.place_function.is_none() || prj.pages[page_i].kind != PageKind::Overview {
+            return key;
+        }
+        self.armed_function(prj).and_then(|s| prj.symbol(&s.sym)).map_or(key, |d| d.key)
+    }
+
+    /// Asks to draw `function` once more at `sn` (Place in another representation). The
+    /// application runs the command `place_function`, which says why when it refuses; the tool
+    /// returns to Select.
+    fn place_placement(&mut self, prj: &Project, page_i: usize, function: u64, key: &'static str, sn: P, out: &mut CanvasOutput) {
+        let key = self.placed_key(prj, page_i, key);
+        let rot = prj.symbol(key).map_or(0, |d| self.place_rotation(prj, &prj.pages[page_i], &d, sn));
+        out.place_function = Some(PlaceFunction { function, page: page_i, symbol: key.to_string(), at: sn, rot, mirror: self.place_mirror });
+        self.set_tool(Tool::Select);
     }
 
     /// Rotation of a symbol placed at `sn`: a device connection point on the outline of a
@@ -3108,10 +3281,35 @@ impl Editor {
                     *last = Some(at);
                 }
             }
-            (Drag::Prop { handle, start, orig, side, last }, Some(w)) if *last != Some((w - *start).snap(0.5)) => {
-                let delta = (w - *start).snap(0.5);
+            (Drag::Prop { moving, base, start, last, step }, Some(w)) if *last != Some(text_frames::drag_delta(*base, w - *start, *step)) => {
+                let delta = text_frames::drag_delta(*base, w - *start, *step);
                 *last = Some(delta);
-                Self::drag_prop(prj.write_page(page_i), idx, page_i, *handle, *orig, delta, *side);
+                let prj = prj.write_page(page_i);
+                for (h, from) in moving.iter() {
+                    text_fields::place(prj, idx, page_i, h.0, h.1, *from, delta);
+                }
+            }
+            (Drag::FieldWidth { handle, origin, fixed, dir, right, width, last, others }, Some(w)) => {
+                let along = (w - *fixed).x * dir.x + (w - *fixed).y * dir.y;
+                let to = (if *right { along } else { -along }).max(2.0);
+                let to = if ui.input(|i| i.modifiers.alt) { (to * 10.0).round() / 10.0 } else { to.round() };
+                if to != *last {
+                    *last = to;
+                    let anchor = text_fields::format_of(prj, page_i, handle.0, handle.1).anchor.unwrap_or(Anchor::Left);
+                    // The anchor point moves so that the side not dragged stays.
+                    let at = |w: f32| match (anchor, *right) {
+                        (Anchor::Left, true) | (Anchor::Right, false) => 0.0,
+                        (Anchor::Center, _) => w / 2.0,
+                        (Anchor::Right, true) | (Anchor::Left, false) => w,
+                    };
+                    let shift = (at(to) - at(*width)) * if *right { 1.0 } else { -1.0 };
+                    let prj = prj.write_page(page_i);
+                    text_fields::set_format(prj, page_i, handle.0, handle.1, &text_fields::Format { width: Some(to), ..Default::default() });
+                    text_fields::place(prj, idx, page_i, handle.0, handle.1, *origin, *dir * shift);
+                    for h in others.iter() {
+                        text_fields::set_format(prj, page_i, h.0, h.1, &text_fields::Format { width: Some(to), ..Default::default() });
+                    }
+                }
             }
             _ => {}
         }
@@ -3131,7 +3329,7 @@ impl Editor {
             let turn = turn.and_then(|(_, _, pivot)| Some((grips::start_turn(&prj.pages[page_i], *self.selection.iter().next()?)?, pivot)));
             let grip = self.grip_hit(prj, page_i, ow).filter(|_| editable && turn.is_none()).and_then(|(id, g)| grips::grab(prj, page_i, id, g));
             let handle = self.prop_hit(prj, idx, page_i, ow).filter(|_| editable);
-            let end = self.wire_end_hit(prj, page_i, ow).filter(|_| editable && !matches!(handle, Some(PropHandle::Wire(..))));
+            let end = self.wire_end_hit(prj, page_i, ow).filter(|_| editable && !handle.is_some_and(PropHandle::is_wire));
             let handle = handle.filter(|_| end.is_none());
             // The texts of a single selected symbol are placed on their own; with several
             // selected, dragging a text moves them all.
@@ -3147,29 +3345,10 @@ impl Editor {
                 self.drag = Drag::Bend { id: wire.id, start: ow, controls: wire.bezier_offsets(), t: wire.drag_parameter(ow), last: None };
             } else if let Some(end) = end {
                 self.start_end_drag(prj, page_i, ow, end);
-            } else if let Some(handle) = handle.filter(|h| matches!(h, PropHandle::Wire(..)) || self.selection.len() == 1) {
-                let page = &prj.pages[page_i];
-                let orig = match handle {
-                    PropHandle::Symbol(id, h) => match (page.symbols.iter().find(|s| s.id == id), h) {
-                        (Some(s), Handle::Prop(i)) => s.props[i].offset,
-                        (Some(s), Handle::Tag) => s.tag_offset.unwrap_or_else(|| {
-                            prj.symbol(&s.sym).and_then(|def| render::tag_block_bounds(prj, idx, page_i, &def, s)).map(|r| r.min - s.pos).unwrap_or_default()
-                        }),
-                        (Some(s), Handle::Pin(i)) => pin_place(prj, idx, page_i, s, i).map(|l| l.shift).unwrap_or_default(),
-                        (Some(s), Handle::OnlyPin) => pin_place(prj, idx, page_i, s, 0).map(|l| l.pos - s.pos - s.pin_text.as_ref().map_or_else(P::default, |a| a.offset)).unwrap_or_default(),
-                        (Some(s), Handle::Intr(t)) => prj.symbol(&s.sym).map(|def| intr_place(&def, s, t).offset).unwrap_or_default(),
-                        (Some(s), Handle::ContactImage) => prj.symbol(&s.sym).and_then(|def| render::contact_image(prj, idx, page_i, &def, s)).map(|c| c.origin - s.pos).unwrap_or_default(),
-                        _ => P::default(),
-                    },
-                    PropHandle::Wire(id, which) => self.core_labels.iter().find(|l| l.wire == id && l.which == which).map(|l| l.offset).unwrap_or_default(),
-                };
-                // A designation placed automatically keeps the place it has now.
-                let side = match handle {
-                    PropHandle::Symbol(id, Handle::Pin(i)) => page.symbols.iter().find(|s| s.id == id).and_then(|s| pin_place(prj, idx, page_i, s, i)).map(|l| l.side),
-                    _ => None,
-                };
-                if matches!(handle, PropHandle::Wire(..)) { self.selection = BTreeSet::from([handle.id()]); }
-                self.drag = Drag::Prop { handle, start: ow, orig, side, last: None };
+            } else if let Some(handle) = handle.filter(|h| h.is_wire() || self.selection.len() == 1) {
+                let from = text_fields::origin(prj, idx, page_i, handle.0, handle.1, &self.core_labels);
+                if handle.is_wire() { self.selection = BTreeSet::from([handle.id()]); }
+                self.drag = Drag::Prop { moving: vec![(handle, from)], base: (P::default(), 0.0), start: ow, last: None, step: 0.5 };
             } else if let Some(id) = hit {
                 if !self.selection.contains(&id) {
                     if !shift {
@@ -3210,7 +3389,8 @@ impl Editor {
                     }
                 }
                 Drag::End { moving, .. } => { moving.finish(prj.write(), page_i); }
-                Drag::Prop { .. } | Drag::Grip { .. } | Drag::Turn { .. } | Drag::Bend { .. } | Drag::None => {}
+                Drag::Prop { moving, last: Some(_), .. } => self.reattach_labels(prj, page_i, &moving),
+                Drag::Prop { .. } | Drag::FieldTurn { .. } | Drag::FieldWidth { .. } | Drag::Grip { .. } | Drag::Turn { .. } | Drag::Bend { .. } | Drag::None => {}
             }
         }
         if resp.clicked_by(PointerButton::Primary) {
@@ -3273,52 +3453,6 @@ impl Editor {
         }
     }
 
-    /// Moves the text `handle` of a symbol or wire by `delta` from its place `orig`.
-    #[allow(clippy::too_many_arguments)]
-    fn drag_prop(prj: &mut Project, idx: &Index, page_i: usize, handle: PropHandle, orig: P, delta: P, side: Option<LabelSide>) {
-        let to = orig + delta;
-        let symbols = prj.symbol_table();
-        let anchor = match handle {
-            PropHandle::Symbol(id, Handle::OnlyPin) => prj.pages[page_i].symbols.iter().find(|s| s.id == id).and_then(|s| pin_place(prj, idx, page_i, s, 0)).map(|l| l.anchor),
-            _ => None,
-        };
-        let page = &mut prj.pages[page_i];
-        match handle {
-            PropHandle::Symbol(id, part) => {
-                if let Some(s) = page.symbols.iter_mut().find(|s| s.id == id) {
-                    match part {
-                        Handle::Prop(i) => {
-                            s.props[i].offset = to;
-                            // Moved at a symbol of a scheme: placing the scheme again keeps it.
-                            s.props[i].local |= !s.scheme.is_empty();
-                        }
-                        Handle::Tag => s.tag_offset = Some(to),
-                        Handle::ContactImage => s.contact_image_offset = Some(to),
-                        Handle::Pin(i) => {
-                            let offset = orig + delta.untransform(s.rot, s.mirror);
-                            s.set_pin_placement(i, PinPlacement { side, offset });
-                        }
-                        Handle::OnlyPin => s.pin_label = Some(PinLabel { offset: to, anchor: anchor.unwrap_or(Anchor::Left) }),
-                        Handle::Intr(t) => {
-                            if let Some(def) = symbols.get(&s.sym) {
-                                let place = TextPlace { offset: to, ..intr_place(&def, s, t) };
-                                match t {
-                                    render::IntrText::Label => s.label_place = Some(place),
-                                    render::IntrText::Xref => s.xref_place = Some(place),
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            PropHandle::Wire(id, which) => {
-                if let Some(w) = page.wires.iter_mut().find(|w| w.id == id) {
-                    *which.offset_mut(w) = Some(to);
-                }
-            }
-        }
-    }
-
     /// Starts dragging the end `is_a` at `from` of the selected wire `wire` alone.
     fn start_end_drag(&mut self, prj: &Project, page_i: usize, start: P, (wire, is_a, from): (u64, bool, P)) {
         let moving = Box::new(routing::Moving::wire_end(prj, page_i, wire, is_a));
@@ -3375,7 +3509,7 @@ impl Editor {
             return;
         }
         let icon = match (&self.tool, &self.drag) {
-            (_, Drag::Bend { .. } | Drag::Prop { .. } | Drag::End { .. }) => egui::CursorIcon::Grabbing,
+            (_, Drag::Bend { .. } | Drag::Prop { .. } | Drag::FieldTurn { .. } | Drag::FieldWidth { .. } | Drag::End { .. }) => egui::CursorIcon::Grabbing,
             (_, Drag::Move { .. }) => egui::CursorIcon::Move,
             (_, Drag::Box { .. }) => egui::CursorIcon::Crosshair,
             (Tool::Select, Drag::None) if editable && end_hit => egui::CursorIcon::Grab,
@@ -3460,12 +3594,6 @@ pub fn take_keys(ui: &egui::Ui, resp: &egui::Response) {
     }
 }
 
-
-/// Current place of the name or the cross reference of an interruption point.
-fn intr_place(def: &SymbolDef, s: &SymbolInst, t: render::IntrText) -> TextPlace {
-    let (label, xref) = render::interruption_places(def, s);
-    if t == render::IntrText::Label { label } else { xref }
-}
 
 #[cfg(test)]
 mod tests;

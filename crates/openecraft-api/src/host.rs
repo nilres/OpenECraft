@@ -64,7 +64,7 @@ fn last_seq(history: &History) -> u64 {
 fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
     let from = if last_seq(history) < told.seq { 0 } else { told.seq };
     let entries = history.log().entries().iter().filter(|e| e.seq > from);
-    entries.map(|e| crate::EventStep { kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone() }).collect()
+    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone() }).collect()
 }
 
 /// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to

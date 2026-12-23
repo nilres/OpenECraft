@@ -561,6 +561,7 @@ Its name	Neve
 Jumper number	Áthidalásszám
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
+Keep the position as given instead of rounding it to 4 mm	A pozíció megtartása a megadott értéken a 4 mm-re kerekítés helyett
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	A teljes projektet ellenőrzőpontként őrzi meg: a revíziókkal együtt listázva és összehasonlítva, anélkül hogy kiadna egyet, oldalakat zárolna vagy revízióindexet foglalna; a discard az adott nevű ellenőrzőpontot eltávolítja. Listázza az ellenőrzőpontokat
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	A projekt mutatói: oldalak, szimbólumok, vezetékek, készülékek, alkatrészek, kábelek és ellenőrzési eredmények
@@ -1401,7 +1402,6 @@ Terminal designation to put it before; without it: at the end	Annak a sorkapocsn
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Sorkapocs megnevezése, vagy a szimbólumon megadott szinten lévő sorkapocs kulcsa (3@2)
 Terminal designations in strip order, separated by commas	Sorkapocs-megnevezések lécsorrendben, vesszővel elválasztva
 Terminal order, levels, jumpers, spare terminals and accessories	Sorkapocssorrend, szintek, áthidalások, tartalék sorkapcsok és tartozékok
-Text height in mm	Szövegmagasság mm-ben
 Text height in mm (0: fitted to the page)	Szövegmagasság mm-ben (0: az oldalhoz igazítva)
 Text height in mm (default 3.5)	Szövegmagasság mm-ben (alapértelmezés: 3.5)
 Text in id, name or order number	Szöveg az azonosítóban, a névben vagy a rendelési számban

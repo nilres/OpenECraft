@@ -29,6 +29,10 @@ Add link	Tilføj link
 Add to favorites	Føj til favoritter
 Address	Adresse
 Administrator	Administrator
+Align bottom	Juster nederst
+Align left	Venstrejuster
+Align right	Højrejuster
+Align top	Juster øverst
 Aluminium	Aluminium
 Ambient temperature	Omgivelsestemperatur
 Angle	Vinkel
@@ -81,7 +85,9 @@ Catalog id	Katalog-id
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" adskiller dens niveauer, f.eks. Motorer / Stjerne-trekant
 Centimetre	Centimeter
+Centre horizontally	Centrer vandret
 Centre point	Centrum
+Centre vertically	Centrer lodret
 Centred	Centreret
 Certificates	Certifikater
 Change	Ændring
@@ -130,6 +136,7 @@ Connection points	Tilslutningspunkter
 Connection points: {}	Tilslutningspunkter: {}
 Connections	Forbindelser
 Connector	Stikforbinder
+Contact image	Kontaktspejl
 Contact voltage UB (V)	Berøringsspænding UB (V)
 Contactor	Kontaktor
 Contacts bounce when they close	Kontakterne preller, når de slutter
@@ -333,6 +340,7 @@ Jumper	Bro
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
+Label	Etiket
 Language	Sprog
 Languages	Sprog
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Største tilladte blændingsvurdering (UGR), 10 til 40; 0: den for anvendelsen
@@ -535,6 +543,7 @@ Orientation	Retning
 Other	Andet
 Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
+Outline	Omrids
 Output	Udgang
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
@@ -834,6 +843,7 @@ Test instrument	Måleinstrument
 Test instruments (IEC 61557)	Måleinstrumenter (IEC 61557)
 Tested by	Afprøvet af
 Text	Tekst
+Text height in mm	Teksthøjde i mm
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra

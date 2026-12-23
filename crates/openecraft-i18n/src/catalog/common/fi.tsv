@@ -33,6 +33,10 @@ Add link	Lisää linkki
 Add to favorites	Lisää suosikkeihin
 Address	Osoite
 Administrator	Järjestelmänvalvoja
+Align bottom	Tasaa alas
+Align left	Tasaa vasemmalle
+Align right	Tasaa oikealle
+Align top	Tasaa ylös
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
 Angle	Kulma
@@ -46,6 +50,7 @@ As with every website, the server that delivers this page receives the IP addres
 Aspect	Aspekti
 Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
 At rest	Lepotilassa
+Attribute block	Ominaisuuslohko
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attribuuttitunnisteet tai tekstit paikkamerkkeineen: TAG={placeholder};… (attribuutit ilman paikkamerkkiä jätetään pois)
 Author	Tekijä
 Automatic	Automaattinen
@@ -72,6 +77,7 @@ Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi 
 Bundles	Niput
 Busbar	Kokoojakisko
 Busbar holder	Kokoojakiskon pidike
+Cabinet	Keskuskaappi
 Cable	Kaapeli
 Cable clamp rail	Kaapelinkiinnityskisko
 Cable core	Kaapelin johdin
@@ -91,7 +97,9 @@ Catalog id	Luettelon ID
 Category	Luokka
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
 Centimetre	Senttimetri
+Centre horizontally	Keskitä vaakasuunnassa
 Centre point	Keskipiste
+Centre vertically	Keskitä pystysuunnassa
 Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
@@ -141,6 +149,7 @@ Connection points	Liitäntäpisteet
 Connection points: {}	Liitäntäpisteet: {}
 Connections	Yhteydet
 Connector	Liitin
+Contact image	Kosketinkuvio
 Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
 Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
@@ -193,6 +202,7 @@ Device (PV generator) the modules belong to; its parts then count them in the bi
 Device box	Laitelaatikko
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
+Device name only	Vain laitenimi
 Device tag	Laitetunnus
 Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (oletus: seuraava vapaa)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
@@ -364,6 +374,7 @@ Jumper	Silta
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
+Label	Merkintä
 Language	Kieli
 Languages	Kielet
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Suurin sallittu häikäisyluku (UGR), 10–40; 0: käyttötarkoituksen arvo
@@ -588,6 +599,7 @@ Orientation	Suunta
 Other	Muu
 Other aspect	Muu aspekti
 Outer diameter	Ulkohalkaisija
+Outline	Ääriviiva
 Output	Lähtö
 Output file; without it the content is returned	Tulostiedosto; ilman sitä sisältö palautetaan
 Output voltage (V)	Lähtöjännite (V)
@@ -686,6 +698,7 @@ Problem	Ongelma
 Problems	Ongelmat
 Process engineering	Prosessitekniikka
 Product	Tuote
+Product designation levels	Tuotetunnuksen tasot
 Product group	Tuoteryhmä
 Product subgroup	Tuotealaryhmä
 Product top group	Tuotepääryhmä
@@ -900,6 +913,7 @@ Test instrument	Mittalaite
 Test instruments (IEC 61557)	Mittalaitteet (IEC 61557)
 Tested by	Testaaja
 Text	Teksti
+Text height in mm	Tekstin korkeus (mm)
 Text to find	Etsittävä teksti
 Texts	Tekstit
 The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board	PE-riviliittimet kytkeytyvät asennuskiskoon: yhdistettyinä toisiinsa ja keskuksen muihin vastaaviin riviliitinrimoihin

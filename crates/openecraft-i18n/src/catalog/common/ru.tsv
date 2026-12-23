@@ -29,6 +29,10 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
+Align bottom	Выровнять по нижнему краю
+Align left	Выровнять по левому краю
+Align right	Выровнять по правому краю
+Align top	Выровнять по верхнему краю
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
 Angle	Угол
@@ -81,7 +85,9 @@ Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
 Centimetre	Сантиметр
+Centre horizontally	Центрировать по горизонтали
 Centre point	Центр
+Centre vertically	Центрировать по вертикали
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
@@ -130,6 +136,7 @@ Connection points	Точки подключения
 Connection points: {}	Точки подключения: {}
 Connections	Соединения
 Connector	Разъём
+Contact image	Зеркало контактов
 Contact voltage UB (V)	Напряжение прикосновения UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакты дребезжат при замыкании
@@ -333,6 +340,7 @@ Jumper	Перемычка
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
+Label	Надпись
 Language	Язык
 Languages	Языки
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
@@ -535,6 +543,7 @@ Orientation	Ориентация
 Other	Прочее
 Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
+Outline	Контур
 Output	Выход
 Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Output voltage (V)	Выходное напряжение (В)
@@ -834,6 +843,7 @@ Test instrument	Измерительный прибор
 Test instruments (IEC 61557)	Измерительные приборы (IEC 61557)
 Tested by	Проверил
 Text	Текст
+Text height in mm	Высота текста в мм
 Text to find	Искомый текст
 Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён

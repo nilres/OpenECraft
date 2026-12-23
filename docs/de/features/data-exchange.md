@@ -16,7 +16,8 @@ Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, 
 Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004; jedes Symbol
 ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
 Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
-Linien und Texte stattdessen), SVG je Seite, druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
+Linien und Texte stattdessen), SVG je Seite, Seiten als **PNG**-Bilder (`png` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen; 100 bis 10000
+Pixel breit, in Farbe, Grau oder Schwarzweiß), die Seiten als **Visio**-Zeichnung (`vsdx`, ein Zeichenblatt je Seite, jedes Symbol eine Gruppe mit dem Namen seines Geräts; `explode`: einzelne Formen; *Datei › Import* liest `.vsdx`- und `.vdx`-Zeichnungen mit ihren Mastern (Schablonen) als Stromlaufplanseiten, `visio`), druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
 Enden, Farbe, Querschnitt, verlegter Länge, Abisolierlänge und Anschlussart beider
 Enden (Aderendhülse nach DIN 46228-4, Zwillingsaderendhülse, Ring-, Gabel-,
 Stiftkabelschuh, Flachstecker oder Flachsteckhülse) mit ihren Artikeln, eine

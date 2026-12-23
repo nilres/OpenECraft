@@ -29,6 +29,10 @@ Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
+Align bottom	아래쪽 맞춤
+Align left	왼쪽 맞춤
+Align right	오른쪽 맞춤
+Align top	위쪽 맞춤
 Aluminium	알루미늄
 Ambient temperature	주위 온도
 Angle	각도
@@ -78,7 +82,9 @@ Catalog	카탈로그
 Catalog id	카탈로그 ID
 Category	범주
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	범주. \" / \"로 수준을 구분합니다. 예: 모터 / 스타-델타
+Centre horizontally	가로 가운데 맞춤
 Centre point	중심
+Centre vertically	세로 가운데 맞춤
 Centred	가운데
 Certificates	인증서
 Change	변경
@@ -126,6 +132,7 @@ Connection points	연결 지점
 Connection points: {}	연결 지점: {}
 Connections	연결
 Connector	커넥터
+Contact image	접점 이미지
 Contact voltage UB (V)	접촉 전압 UB (V)
 Contactor	접촉기
 Contacts bounce when they close	접점을 닫을 때 바운스함
@@ -327,6 +334,7 @@ Jumper	점퍼
 Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
+Label	레이블
 Language	언어
 Languages	언어
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	허용되는 최대 눈부심 등급(UGR), 10~40; 0: 용도의 값
@@ -529,6 +537,7 @@ Orientation	방향
 Other	기타
 Other aspect	기타 측면
 Outer diameter	외경
+Outline	외곽선
 Output	출력
 Output file; without it the content is returned	출력 파일. 지정하지 않으면 내용이 반환됩니다
 Output voltage (V)	출력 전압 (V)
@@ -827,6 +836,7 @@ Test instrument	측정기
 Test instruments (IEC 61557)	측정기 (IEC 61557)
 Tested by	시험자
 Text	텍스트
+Text height in mm	텍스트 높이(mm)
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다

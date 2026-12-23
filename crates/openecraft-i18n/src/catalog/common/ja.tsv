@@ -29,6 +29,10 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+Align bottom	下揃え
+Align left	左揃え
+Align right	右揃え
+Align top	上揃え
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
 Angle	角度
@@ -79,7 +83,9 @@ Catalog id	カタログ ID
 Category	カテゴリ
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centimetre	センチメートル
+Centre horizontally	左右中央揃え
 Centre point	中心
+Centre vertically	上下中央揃え
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -127,6 +133,7 @@ Connection points	接続ポイント
 Connection points: {}	接続ポイント: {}
 Connections	接続
 Connector	コネクター
+Contact image	接点イメージ
 Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
 Contacts bounce when they close	接点は閉じるときにバウンスする
@@ -328,6 +335,7 @@ Jumper	ジャンパー
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
+Label	ラベル
 Language	言語
 Languages	言語
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	許容される最大のグレア評価(UGR)、10～40。0: 用途の値
@@ -530,6 +538,7 @@ Orientation	向き
 Other	その他
 Other aspect	その他のアスペクト
 Outer diameter	外径
+Outline	輪郭
 Output	出力
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
@@ -828,6 +837,7 @@ Test instrument	測定器
 Test instruments (IEC 61557)	測定器 (IEC 61557)
 Tested by	試験者
 Text	テキスト
+Text height in mm	テキストの高さ (mm)
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています

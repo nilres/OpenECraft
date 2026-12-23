@@ -29,6 +29,10 @@ Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
+Align bottom	底端对齐
+Align left	左对齐
+Align right	右对齐
+Align top	顶端对齐
 Aluminium	铝
 Ambient temperature	环境温度
 Angle	角度
@@ -78,7 +82,9 @@ Catalog	目录
 Catalog id	目录 ID
 Category	类别
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	类别；\" / \" 分隔其层级，例如 电机 / 星三角
+Centre horizontally	水平居中
 Centre point	圆心
+Centre vertically	垂直居中
 Centred	居中
 Certificates	证书
 Change	更改
@@ -126,6 +132,7 @@ Connection points	连接点
 Connection points: {}	连接点：{}
 Connections	连接
 Connector	连接器
+Contact image	触点映像
 Contact voltage UB (V)	接触电压 UB (V)
 Contactor	接触器
 Contacts bounce when they close	触点闭合时弹跳
@@ -327,6 +334,7 @@ Jumper	跳线
 Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
+Label	标签
 Language	语言
 Languages	语言
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
@@ -529,6 +537,7 @@ Orientation	方向
 Other	其他
 Other aspect	其他方面
 Outer diameter	外径
+Outline	轮廓
 Output	输出
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
@@ -827,6 +836,7 @@ Test instrument	测试仪器
 Test instruments (IEC 61557)	测试仪器 (IEC 61557)
 Tested by	测试人
 Text	文本
+Text height in mm	文本高度 (mm)
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭

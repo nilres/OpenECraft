@@ -885,6 +885,7 @@ KBL usage: no end, ring terminal, splice or dangler (empty: none)	KBL-käyttöta
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Säilytä liitännät (oletus): liitetyt johdot venyvät, siirretyt johdot pysyvät liitäntäpisteissä ja johdoissa, joihin ne päättyvät; false irrottaa ne
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Säilytä kotelointiluokka: lämmönsiirrin tai jäähdytyslaite suodatinpuhaltimien sijaan
 Keep the instance mounting datum instead of refreshing it from its part	Säilytä ilmentymän asennuskohdepiste sen sijaan, että se päivitettäisiin osasta
+Keep the position as given instead of rounding it to 4 mm	Säilytä sijainti annettuna sen sijaan, että se pyöristetään 4 mm:iin
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Tallentaa koko projektin tarkistuspisteeksi: se luetellaan ja sitä verrataan revisioiden kanssa julkaisematta mitään, lukitsematta sivuja tai varaamatta revisioindeksiä; discard poistaa tämännimisen tarkistuspisteen. Luettelee tarkistuspisteet
 Key figures of the project and a list of its device tags	Projektin tunnusluvut ja luettelo sen laitetunnuksista
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektin tunnusluvut: sivut, symbolit, johdot, laitteet, osat, kaapelit ja tarkistusten tulokset
@@ -2162,7 +2163,6 @@ Terminal designations in strip order, separated by commas	Riviliittimien nimityk
 Terminal diagram: only the devices wired directly to each terminal, with cable and core (the default); false: every device of its potential	Riviliitinkaavio: vain suoraan kuhunkin riviliittimeen johdotetut laitteet kaapeleineen ja johtimineen (oletus); false: kaikki sen potentiaalin laitteet
 Terminal order, levels, jumpers, spare terminals and accessories	Riviliittimien järjestys, kerrokset, sillat, varariviliittimet ja tarvikkeet
 Text box size: project (with the margin of the project) or fitted	Tekstilaatikon koko: project (projektin reunuksella) tai fitted
-Text height in mm	Tekstin korkeus (mm)
 Text height in mm (0: fitted to the page)	Tekstin korkeus millimetreinä (0: sovitettu sivulle)
 Text height in mm (default 3.5)	Tekstin korkeus millimetreinä (oletus 3.5)
 Text in id, name or order number	Teksti tunnisteessa, nimessä tai tilausnumerossa

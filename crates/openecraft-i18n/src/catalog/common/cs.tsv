@@ -29,6 +29,10 @@ Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
+Align bottom	Zarovnat dolů
+Align left	Zarovnat doleva
+Align right	Zarovnat doprava
+Align top	Zarovnat nahoru
 Aluminium	Hliník
 Ambient temperature	Okolní teplota
 Angle	Úhel
@@ -81,7 +85,9 @@ Catalog id	ID katalogu
 Category	Kategorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
 Centimetre	Centimetr
+Centre horizontally	Zarovnat vodorovně na střed
 Centre point	Střed
+Centre vertically	Zarovnat svisle na střed
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
@@ -130,6 +136,7 @@ Connection points	Přípojné body
 Connection points: {}	Přípojné body: {}
 Connections	Spojení
 Connector	Konektor
+Contact image	Zrcadlo kontaktů
 Contact voltage UB (V)	Dotykové napětí UB (V)
 Contactor	Stykač
 Contacts bounce when they close	Kontakty při sepnutí zakmitávají
@@ -333,6 +340,7 @@ Jumper	Propojka
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
+Label	Popisek
 Language	Jazyk
 Languages	Jazyky
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
@@ -535,6 +543,7 @@ Orientation	Orientace
 Other	Ostatní
 Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
+Outline	Obrys
 Output	Výstup
 Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
 Output voltage (V)	Výstupní napětí (V)
@@ -834,6 +843,7 @@ Test instrument	Měřicí přístroj
 Test instruments (IEC 61557)	Měřicí přístroje (IEC 61557)
 Tested by	Zkoušel
 Text	Text
+Text height in mm	Výška textu v mm
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý

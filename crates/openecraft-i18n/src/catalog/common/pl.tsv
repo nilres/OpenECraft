@@ -29,6 +29,10 @@ Add link	Dodaj link
 Add to favorites	Dodaj do ulubionych
 Address	Adres
 Administrator	Administrator
+Align bottom	Wyrównaj do dołu
+Align left	Wyrównaj do lewej
+Align right	Wyrównaj do prawej
+Align top	Wyrównaj do góry
 Aluminium	Aluminium
 Ambient temperature	Temperatura otoczenia
 Angle	Kąt
@@ -81,7 +85,9 @@ Catalog id	Identyfikator katalogu
 Category	Kategoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
 Centimetre	Centymetr
+Centre horizontally	Wyśrodkuj w poziomie
 Centre point	Środek
+Centre vertically	Wyśrodkuj w pionie
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
 Change	Zmiana
@@ -130,6 +136,7 @@ Connection points	Punkty połączeń
 Connection points: {}	Punkty połączeń: {}
 Connections	Połączenia
 Connector	Złącze
+Contact image	Obraz styków
 Contact voltage UB (V)	Napięcie dotykowe UB (V)
 Contactor	Stycznik
 Contacts bounce when they close	Styki drgają przy zamykaniu
@@ -337,6 +344,7 @@ Jumper	Mostek
 Key	Klucz
 Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
+Label	Etykieta
 Language	Język
 Languages	Języki
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Największy dopuszczalny wskaźnik olśnienia (UGR), od 10 do 40; 0: wartość dla przeznaczenia
@@ -539,6 +547,7 @@ Orientation	Orientacja
 Other	Inne
 Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
+Outline	Obrys
 Output	Wyjście
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
@@ -838,6 +847,7 @@ Test instrument	Przyrząd pomiarowy
 Test instruments (IEC 61557)	Przyrządy pomiarowe (IEC 61557)
 Tested by	Badał
 Text	Tekst
+Text height in mm	Wysokość tekstu w mm
 Text to find	Tekst do znalezienia
 Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
