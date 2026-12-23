@@ -7,6 +7,7 @@ use super::{optional, param, Args, Kind, Tool};
 use crate::mcp::resolve;
 use crate::session::Session;
 use openecraft_core::fsys::{self, FileSystem};
+use openecraft_core::model::device_ref::key_id;
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
 use openecraft_core::sample;
@@ -418,7 +419,12 @@ fn numbers(value: &str) -> Vec<u64> {
 
 /// The object ids a line names: the whole numbers after one of [`ID_KEYS`].
 fn ids_of(line: &str) -> Vec<u64> {
-    pairs(line).into_iter().filter(|(key, _)| ID_KEYS.contains(key)).flat_map(|(_, value)| numbers(value)).collect()
+    pairs(line).into_iter().flat_map(|(key, value)| key_ids(key).into_iter().chain(if ID_KEYS.contains(&key) { numbers(value) } else { Vec::new() })).collect()
+}
+
+/// The ids a key of a map by device or route names (`~17`, `~17:A1|~23:B2`, `hose:~17:A1|…`, layout 9).
+fn key_ids(key: &str) -> Vec<u64> {
+    key.split('|').filter_map(|end| key_id(end.strip_prefix("hose:").unwrap_or(end)).map(|(id, _)| id)).collect()
 }
 
 /// Where the JSON string that `text` starts in ends (at its closing quote).
@@ -499,7 +505,7 @@ fn find_device(s: &mut Session, a: &Args) -> Result<Value, String> {
         let mut places = Vec::new();
         for (file, lines) in &files {
             for (i, line) in lines.iter().enumerate() {
-                let names_device = pairs(line).iter().any(|&(k, value)| k == key || k == "tag" && value.starts_with(&quoted) || k == "id" && numbers(value).first() == Some(id));
+                let names_device = pairs(line).iter().any(|&(k, value)| k == key || k == "tag" && value.starts_with(&quoted) || k == "id" && numbers(value).first() == Some(id) || key_ids(k).contains(id));
                 if names_device {
                     let shown: Vec<String> = lines[record(lines, i)].iter().map(|l| named_line(l, &names)).collect();
                     places.push(json!({ "file": file, "line": i + 1, "record": shown.join("\n") }));

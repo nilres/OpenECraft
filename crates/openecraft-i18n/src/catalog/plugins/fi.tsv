@@ -2703,7 +2703,7 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Työalue x-suunnassa, mm
 Working area in y, mm	Työalue y-suunnassa, mm
 Wrap width in mm (0: no wrapping)	Rivitysleveys mm (0: ei rivitystä)
-Write the table as CSV to this file	Kirjoita taulukko CSV-muodossa tähän tiedostoon
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Kirjoita taulukko tähän tiedostoon: Excel-työkirja, jos nimen lopussa on .xlsx, muuten CSV
 Writes the lengths of the cables of the final circuits (of their 3D routes, estimated where not routed) into the cable list	Kirjoittaa ryhmäjohtojen kaapelien pituudet (3D-reittien mukaan, arvioituina jos ei reititetty) kaapeliluetteloon
 Writes the text of a prompt of list_prompts for the project	Kirjoittaa list_prompts-kehotteen tekstin projektille
 X in mm	X millimetreinä

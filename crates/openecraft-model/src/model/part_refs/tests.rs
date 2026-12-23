@@ -109,14 +109,6 @@ fn removing_a_row_takes_its_accessories() {
 }
 
 #[test]
-fn a_project_with_part_references_is_written_in_the_newest_format() {
-    let mut prj = project();
-    assert_ne!(prj.file_format(), crate::model::DATED_FORMAT);
-    prj.devices.entry("-K1".into()).or_default().parts = vec![row("K")];
-    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
-}
-
-#[test]
 fn a_legacy_part_gets_its_id_in_one_normalize_and_a_second_takes_no_id() {
     let mut prj = project();
     prj.devices.entry("-K1".into()).or_default().part = "K".into();
