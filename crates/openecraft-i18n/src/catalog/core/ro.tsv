@@ -2691,6 +2691,7 @@ yellow	galben
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
 {} and {} are not selective	{} și {} nu sunt selective
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele
 {} and {} join more than one connection	{} și {} unesc mai mult de o conexiune
 {} busbar systems have no short-circuit withstand data	{} sisteme de bare nu au date privind rezistența la scurtcircuit
 {} cannot be changed	{} nu poate fi modificat

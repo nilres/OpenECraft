@@ -2692,6 +2692,7 @@ yellow	giallo
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
 {} and {} are not selective	{} e {} non sono selettivi
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} hanno entrambi risultati nel rapporto di verifica; cancellare prima quelli di uno dei due
 {} and {} join more than one connection	{} e {} uniscono più di una connessione
 {} busbar systems have no short-circuit withstand data	{} sistemi di sbarre non hanno dati di tenuta al cortocircuito
 {} cannot be changed	{} non può essere modificato

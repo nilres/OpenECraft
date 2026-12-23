@@ -2690,6 +2690,7 @@ yellow	gul
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
 {} busbar systems have no short-circuit withstand data	{} samleskinnesystemer har ingen data for kortslutningsstyrke
 {} cannot be changed	{} kan ikke ændres
