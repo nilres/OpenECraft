@@ -626,7 +626,8 @@ fn a_part_of_a_device_that_places_its_symbols_reaches_the_connections() {
 }
 
 /// A parts edit of a device on 500 pages against the connections of the whole build (what the one query of
-/// all connections ran before 2.4 E4 part 2): `cargo test -p openecraft-analysis --release --test it bench_parts_edit -- --ignored --nocapture`
+/// all connections ran before 2.4 E4 part 2). The project has no panel layout, so the edit moves no device and computes
+/// no page again: the time of finding that out. `cargo test -p openecraft-analysis --release --test it bench_parts_edit -- --ignored --nocapture`
 #[test]
 #[ignore = "timing, run by hand"]
 fn bench_parts_edit_against_the_legacy_build() {
@@ -697,6 +698,45 @@ fn a_page_edit_computes_the_connections_of_its_owners_again() {
     assert_same(&prj, &mut q, "moved");
     assert!(q.recomputed("page_conns") - owned >= owners.len());
     assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
+/// A device that is only drawn gets its row with its first part or value, and loses it with the last.
+#[test]
+fn a_new_or_deleted_device_row_that_places_no_device_computes_no_connections() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let tag = placed_device(&prj);
+    let row = prj.devices.remove(tag.as_str()).unwrap();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let (places, owned, conns) = (q.recomputed("places"), q.recomputed("page_conns"), q.recomputed("connections"));
+    let create = openecraft_core::engine::TypedOp::Device { tag, id: None, before: None, after: Some(Box::new(row)) };
+    let delete = create.inverse();
+    apply_same(&mut prj, &mut q, vec![create], "row created");
+    assert_eq!(q.recomputed("places"), places + 1, "the places are looked up again");
+    assert_eq!((q.recomputed("page_conns"), q.recomputed("connections")), (owned, conns));
+    assert_eq!(q.entries(), fresh_entries(&prj));
+    apply_same(&mut prj, &mut q, vec![delete], "row deleted");
+    assert_eq!((q.recomputed("page_conns"), q.recomputed("connections")), (owned, conns));
+    assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
+/// A net over several pages is owned by the first of them: another one when that page is removed or moved.
+#[test]
+fn a_net_whose_first_page_is_removed_or_moved_gets_another_owner() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let open = Netlist::build(&prj, false);
+    let first = open.nets.iter().filter(|n| !n.fluid).find(|n| n.pins.iter().any(|p| p.page != owner(n))).map(owner).expect("a net over several pages");
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let before = legacy(&prj).2;
+    let page = prj.pages.remove(first);
+    assert_same(&prj, &mut q, "its first page removed");
+    prj.pages.push(page);
+    assert_same(&prj, &mut q, "its first page put at the end");
+    let page = prj.pages.pop().unwrap();
+    prj.pages.insert(first, page);
+    assert_same(&prj, &mut q, "its first page back");
+    assert!(legacy(&prj).2 == before);
 }
 
 /// Parts added and removed, symbols moved and wires deleted at random, on several pages: the connections stay

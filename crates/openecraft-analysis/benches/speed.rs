@@ -696,7 +696,8 @@ fn main() {
             an = cache.analyse_kept(&prj, &an.routing);
         }));
 
-        // A device that gets another part: the connections of the pages owning its nets are computed again (2.4 E4).
+        // A device that gets one more of its part: the queries find that it moves nothing in the panel layout (this project
+        // has none) and compute no connections again (2.4 E4).
         let tag = prj.devices.iter().find(|(_, d)| !d.parts.is_empty()).map(|(tag, _)| tag.clone()).expect("a device with parts");
         ok &= report(pages, size, &EDIT_PARTS, median_ms(runs(5), || {
             prj.devices.get_mut(tag.as_str()).expect("device").parts[0].count += 1;

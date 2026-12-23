@@ -18,8 +18,8 @@
 //! - `device_reads`: what [`connections`] reads of the device table, the parts of each device
 //!   (the part a placed symbol selects, which places it in the panel layout); an edit of a device
 //!   that leaves them equal (its description, its values) stops there.
-//! - `conn_project`: the project the connections read, those pages and the rest, the rows of the device table
-//!   without their parts (`device_tags`): a parts edit leaves it equal.
+//! - `conn_project`: the project the connections read, those pages and the rest, without the device table: they
+//!   read it for the places below only, so that no edit of a device row, a new or deleted one among them, reaches it.
 //! - `places` and `owner_places(page)`: where the panel layout has the devices of the connection points
 //!   ([`place_of`], the one read of the parts of a device), all of them and those of the nets a page owns.
 //! - `scan_paths`, `assigned`, `joints`: the drawn routes, the connections assigned to a harness and the terminals
@@ -55,7 +55,6 @@ const SCAN: Query<(u64, u64), PageScan> = Query { name: "page_scan", run: page_s
 const NETLIST: Query<u64, Netlist> = Query { name: "netlist", run: netlist };
 const PAGE_CONNECTIONS: Query<(u64, u64), Page> = Query { name: "page_connections", run: page_connections };
 const DEVICE_READS: Query<(), ByDevice<DeviceData>> = Query { name: "device_reads", run: device_reads };
-const DEVICE_TAGS: Query<(), ByDevice<DeviceData>> = Query { name: "device_tags", run: device_tags };
 const CONN_PROJECT: Query<(), Project> = Query { name: "conn_project", run: conn_project };
 const PLACES: Query<(), Vec<Vec<Place>>> = Query { name: "places", run: places };
 const OWNER_PLACES: Query<u64, HashMap<(usize, usize), Place>> = Query { name: "owner_places", run: owner_places };
@@ -153,19 +152,10 @@ fn device_reads(db: &Db, (): ()) -> Result<ByDevice<DeviceData>, Error> {
     Ok(out)
 }
 
-/// The rows of the device table without their parts: equal while no device comes, goes or is renamed.
-fn device_tags(db: &Db, (): ()) -> Result<ByDevice<DeviceData>, Error> {
-    let mut out = ByDevice::clone(&*db.get(&DEVICE_READS, ())?);
-    for d in out.values_mut() {
-        d.parts.clear();
-    }
-    Ok(out)
-}
-
+/// The pages and the rest of the project without the device table, which only [`places`] reads.
 fn conn_project(db: &Db, (): ()) -> Result<Project, Error> {
     let pages = db.input::<(), Pages>("pages", &())?;
     let mut prj = Project::clone(&*db.input::<(), Project>("rest", &())?);
-    prj.devices = ByDevice::clone(&*db.get(&DEVICE_TAGS, ())?);
     for &(key, schematic) in pages.iter() {
         prj.pages.push(if schematic {
             let held = db.get(&PAGE_CONNECTIONS, (key, 1))?;
@@ -386,8 +376,12 @@ impl NetQueries {
             }
         }
         let gone: Vec<u64> = held.difference(&ids).copied().collect();
-        self.db.remove_inputs("device", &gone);
         self.db.set_input("device_ids", &(), ids.clone(), Durability::High);
+        if !gone.is_empty() {
+            // Brought up to date first: it no longer reads the rows that go, so they take no other result along.
+            let _ = self.db.get(&DEVICE_READS, ());
+            self.db.remove_inputs("device", &gone);
+        }
         self.devices = Some(ids);
     }
 
