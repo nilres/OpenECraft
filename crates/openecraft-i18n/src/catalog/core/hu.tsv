@@ -578,6 +578,7 @@ Door leaf {}	Ajtószárny {}
 Door leaf {} (front view)	Ajtószárny {} (elölnézet)
 Double socket outlet with PE	Kettős dugaszolóaljzat védőérintkezővel
 Downstream	Utána kapcsolt
+Downward shift of the connection point designations	A csatlakozásmegnevezések eltolása lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
 Drill	Fúró
@@ -1840,6 +1841,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Jobb ajtószárny
 Right door leaf (front view)	Jobb ajtószárny (elölnézet)
 Right side panel	Jobb oldalfal
+Rightward shift of the connection point designations	A csatlakozásmegnevezések eltolása jobbra
 Ring earth electrode	Körföldelő
 Ring terminal	Gyűrűs saru
 Rivet nut	Szegecsanya
@@ -1988,6 +1990,7 @@ Short circuit between potentials {}	Rövidzárlat a következő potenciálok kö
 Short circuit between {} and {}	Rövidzárlat {} és {} között
 Short circuit between {} and {} through {}	Rövidzárlat {} és {} között ezen át: {}
 Shut-off valve	Elzárószelep
+Side of the connection point designations	A csatlakozásmegnevezések oldala
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Jel
 Signal and operating devices	Jelző- és kezelőkészülékek

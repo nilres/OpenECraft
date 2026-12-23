@@ -579,6 +579,7 @@ Door leaf {}	Folha da porta {}
 Door leaf {} (front view)	Folha da porta {} (vista frontal)
 Double socket outlet with PE	Tomada dupla com PE
 Downstream	A jusante
+Downward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
 Drill	Broca
@@ -1843,6 +1844,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Folha direita da porta
 Right door leaf (front view)	Folha direita da porta (vista frontal)
 Right side panel	Painel lateral direito
+Rightward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para a direita
 Ring earth electrode	Anel de aterramento
 Ring terminal	Terminal olhal
 Rivet nut	Porca rebite
@@ -1991,6 +1993,7 @@ Short circuit between potentials {}	Curto-circuito entre os potenciais {}
 Short circuit between {} and {}	Curto-circuito entre {} e {}
 Short circuit between {} and {} through {}	Curto-circuito entre {} e {} através de {}
 Shut-off valve	Válvula de bloqueio
+Side of the connection point designations	Lado das designações dos pontos de conexão
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sinal
 Signal and operating devices	Dispositivos de sinalização e comando
