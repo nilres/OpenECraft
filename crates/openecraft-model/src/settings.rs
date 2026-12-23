@@ -323,6 +323,17 @@ pub const MIN_TEXT_HEIGHT_DEFAULT: f32 = 1.8;
 pub const MIN_TEXT_HEIGHT_FLOOR_DEFAULT: f32 = 1.0;
 const TEXT_LIMIT_RANGE: (f32, f32) = (0.0, 20.0);
 
+/// The side of the lead the connection point designations placed automatically are tried on
+/// first (#1544): Left (above a horizontal lead) or Right (below one); none: the side the
+/// symbol asks for, else left. A page's `page.pin_label_side` wins.
+pub const PIN_LABEL_SIDE: &str = "project.pin_label_side";
+/// How far the connection point designations placed automatically are shifted on the page, mm to
+/// the right and downwards; a page's own shift wins, and so does a designation placed by hand or
+/// shifted by the arrangement of its symbol.
+pub const PIN_LABEL_OFFSET_X: &str = "project.pin_label_offset_x";
+pub const PIN_LABEL_OFFSET_Y: &str = "project.pin_label_offset_y";
+const PIN_LABEL_OFFSET_RANGE: (f32, f32) = (-50.0, 50.0);
+
 /// The highest level of detail of a planning object (roadmap 2.28): the check `preplanning`
 /// reports one above it; none: [`MAX_PLANNING_LEVEL_DEFAULT`].
 pub const MAX_PLANNING_LEVEL: &str = "project.max_planning_level";
@@ -518,8 +529,12 @@ pub fn check_range(key: &str, value: &str) -> Result<(), String> {
     if COLORS.contains(&key) && !value.trim().is_empty() && parse_color(value).is_none() {
         return Err(tr_fmt!("{} takes a colour written #rrggbb, not {}", key, value.trim()));
     }
-    if matches!(key, MIN_TEXT_HEIGHT | MIN_TEXT_HEIGHT_FLOOR | TEXT_CLEARANCE) {
-        let (least, most) = TEXT_LIMIT_RANGE;
+    let lengths = match key {
+        MIN_TEXT_HEIGHT | MIN_TEXT_HEIGHT_FLOOR | TEXT_CLEARANCE => Some(TEXT_LIMIT_RANGE),
+        PIN_LABEL_OFFSET_X | PIN_LABEL_OFFSET_Y => Some(PIN_LABEL_OFFSET_RANGE),
+        _ => None,
+    };
+    if let Some((least, most)) = lengths {
         return match value.trim().parse::<f32>() {
             Ok(n) if !(least..=most).contains(&n) => Err(tr_fmt!("{} takes a number from {} to {}", key, least, most)),
             _ => Ok(()),
@@ -593,6 +608,31 @@ pub fn text_clearance(prj: &Project) -> f32 {
 fn text_limit(prj: &Project, key: &str, default: f32) -> f32 {
     let (least, most) = TEXT_LIMIT_RANGE;
     resolve(prj, key).0.trim().parse::<f32>().ok().filter(|n| n.is_finite()).map_or(default, |n| n.clamp(least, most))
+}
+
+/// Where the connection point designations of a page that are placed automatically stand:
+/// `right` of the lead (below a horizontal one) or left of it, `None` as the symbol asks for, and
+/// their shift in page millimetres.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct PinLabelPlacing {
+    pub right: Option<bool>,
+    /// To the right and downwards.
+    pub offset: [f32; 2],
+}
+
+/// The placing of the connection point designations of page `page_i`: each value of the page,
+/// else the setting of the project ([`PIN_LABEL_SIDE`], [`PIN_LABEL_OFFSET_X`], [`PIN_LABEL_OFFSET_Y`]).
+pub fn pin_label_placing(prj: &Project, page_i: usize) -> PinLabelPlacing {
+    let page = prj.pages.get(page_i);
+    let value = |own: &str, key: &str| page.and_then(|p| p.own(prj, own)).map(|v| v.into_owned()).filter(|v| !v.trim().is_empty()).unwrap_or_else(|| resolve(prj, key).0);
+    let (least, most) = PIN_LABEL_OFFSET_RANGE;
+    let mm = |own: &str, key: &str| value(own, key).trim().parse::<f32>().ok().filter(|n| n.is_finite()).map_or(0.0, |n| n.clamp(least, most));
+    let right = match value("page.pin_label_side", PIN_LABEL_SIDE).as_str() {
+        "Left" => Some(false),
+        "Right" => Some(true),
+        _ => None,
+    };
+    PinLabelPlacing { right, offset: [mm("page.pin_label_offset_x", PIN_LABEL_OFFSET_X), mm("page.pin_label_offset_y", PIN_LABEL_OFFSET_Y)] }
 }
 
 /// The highest level of detail of a planning object ([`MAX_PLANNING_LEVEL`]).
