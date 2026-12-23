@@ -373,6 +373,7 @@ Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
 Join the Discord server	Liity Discord-palvelimelle
 Jumper	Silta
+Junction	Liitospiste
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
@@ -1107,6 +1108,7 @@ yes	kyllä
 {} lx, uniformity {}	{} lx, tasaisuus {}
 {} mm	{} mm
 {} must not be negative	{} ei saa olla negatiivinen
+{} on page {}	{} sivulla {}
 {} parts	{} osaa
 {} projects	{} projektia
 {} symbols	Symboleja: {}
