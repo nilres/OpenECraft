@@ -451,6 +451,19 @@ fn a_cleaned_history_passes_the_check_and_answers_the_lines_after_the_cut() {
     assert_eq!((seqs(), read(&fs, dir()).iter().filter(|s| s.client == "12" && !s.cleaned.is_empty()).count()), (vec![8, 9], 1));
 }
 
+/// Lines of an old day that come after a clean-up (a branch merged later) are dropped by one with an
+/// earlier day: the history stays cleaned as far as the first one reached.
+#[test]
+fn a_clean_up_with_an_earlier_day_keeps_the_later_day_of_the_one_before() {
+    let fs = MemoryFs::default();
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0)]).unwrap();
+    clean(&fs, dir(), "2026-12-10", false).unwrap();
+    keep(&fs, dir(), &[line(2, 12, "c3d4", 0)]).unwrap();
+    assert_eq!(clean(&fs, dir(), "2026-12-05", false).unwrap().lines, 1);
+    assert_eq!(cleaned(&fs, dir(), 12).as_deref(), Some("2026-12-10"));
+    assert!(check(&fs, dir()).is_empty() && read(&fs, dir()).len() == 1);
+}
+
 /// Dropping segments must neither hide what was wrong with them nor what goes missing after.
 #[test]
 fn a_clean_up_refuses_a_broken_history_and_a_segment_gone_later_is_still_missing() {

@@ -402,7 +402,9 @@ pub fn clean(fs: &dyn FileSystem, project_dir: &Path, before: &str, dry_run: boo
             continue;
         }
         let day = goes.iter().filter_map(|(n, ..)| n.get(..10)).max().unwrap_or(before);
-        let header = Header { history: VERSION, cleaned: before.to_string(), replaced, ..Header::default() };
+        // An earlier clean-up whose place this one takes may have reached further.
+        let until = goes.iter().map(|(_, _, h)| h.cleaned.as_str()).chain([before]).max().unwrap_or(before);
+        let header = Header { history: VERSION, cleaned: until.to_string(), replaced, ..Header::default() };
         let text = serde_json::to_string(&header).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))? + "\n";
         // Named by its content: the clean-ups of two branches are two files.
         let path = folder.join(format!("{day}-cleaned-{}.{}", &blake3::hash(text.as_bytes()).to_hex()[..8], journal::SEGMENT_EXT));
