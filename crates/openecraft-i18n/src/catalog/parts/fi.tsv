@@ -1,4 +1,4 @@
-# English<TAB>Suomi – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+# English<TAB>Suomi – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy	
 (renamed from {})	(nimetty uudelleen nimestä {})
 19-inch module technology	19 tuuman moduulitekniikka
 2D front view from the EPLAN macro: {} elements	2D-etunäkymä EPLAN-makrosta: {} elementtiä
