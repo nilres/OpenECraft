@@ -19,7 +19,7 @@
 use crate::panel::EnclosureExt;
 use crate::model::{Cable, Project};
 use crate::netlist::{Connection, Netlist, PinRef};
-use crate::panel::{self, Face, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
+use crate::panel::{self, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
 use crate::parts::vec3::{add, dist, dot, manhattan, norm, scale, sub, V3};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, HashMap};
@@ -329,13 +329,7 @@ pub fn has_controls(layout: &Layout, w: &RoutedWire) -> bool {
 /// cable ducts on its mounting plate (at either end of the wire): without ducts to lay
 /// them in, wires laid along the plate would run through the devices and each other.
 pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
-    runs_between_points(layout, (w.enclosure, w.last_enclosure()), w.items)
-}
-
-/// [`between_points`] for a wire between these enclosures and items.
-pub fn runs_between_points(layout: &Layout, enclosures: (usize, usize), items: (u64, u64)) -> bool {
-    let open = |k: usize| layout.enclosures.get(k).is_some_and(|e| e.is_room() || !e.items.iter().any(|i| i.kind == ItemKind::Duct && i.face == Face::Plate));
-    open(enclosures.0) || open(enclosures.1) || any_on_plane(layout, items)
+    panel::route_rules::runs_between_points(layout, (w.enclosure, w.last_enclosure()), w.items)
 }
 
 /// A wire from a device on the door to one on a mounting plane of the same cabinet: it
@@ -360,12 +354,7 @@ fn door_side(prj: &Project, w: &RoutedWire) -> f32 {
 /// cable ducts of the plane and of the mounting plate), not along the mounting plate
 /// only.
 pub fn on_plane(layout: &Layout, w: &RoutedWire) -> bool {
-    any_on_plane(layout, w.items)
-}
-
-fn any_on_plane(layout: &Layout, items: (u64, u64)) -> bool {
-    let plane = |id: u64| layout.enclosures.iter().filter(|e| !e.planes.is_empty()).any(|e| e.item(id).is_some_and(|i| matches!(i.face, Face::Plane(..))));
-    layout.enclosures.iter().any(|e| !e.planes.is_empty()) && (plane(items.0) || plane(items.1))
+    panel::route_rules::on_plane(layout, w.items)
 }
 
 /// Wires and cables run freely through the enclosure: it has no cable duct to lay

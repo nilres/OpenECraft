@@ -7,7 +7,6 @@ use super::{Face, ItemKind, Layout, RoutedWire};
 use crate::issue::{Issue, Severity};
 use crate::model::routing3d::{RouteKind, RouteRule, Take};
 use crate::model::Project;
-use crate::routing3d::has_controls;
 use openecraft_i18n::tr_fmt;
 use std::collections::HashMap;
 
@@ -157,7 +156,7 @@ pub fn problems(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
                 say(crate::issue!(Severity::Warning, None, "Routing rule {}: the wire {} is a core of the cable {}, which the rule does not lead", n, label, w.cable), "wire".into());
                 continue;
             }
-            Some(w) if w.ruled.led && has_controls(layout, w) => say(crate::issue!(Severity::Warning, None, "Routing rule {}: it leads the wire {}, whose control points are not used", n, label), "control points".into()),
+            Some(w) if w.ruled.led && layout.controls.iter().any(|c| c.key.as_str().split_once('|') == Some((w.from.as_str(), w.to.as_str()))) => say(crate::issue!(Severity::Warning, None, "Routing rule {}: it leads the wire {}, whose control points are not used", n, label), "control points".into()),
             Some(_) => {}
         }
         for (index, s) in r.steps.iter().enumerate() {
@@ -190,7 +189,20 @@ pub fn problems(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
 /// the door alone and not laid from connection point to connection point.
 pub(super) fn can_be_led(layout: &Layout, cable: &str, enclosures: (usize, usize), items: (u64, u64), faces: (Face, Face)) -> bool {
     let door = faces == (Face::Door, Face::Door) && enclosures.0 == enclosures.1;
-    cable.is_empty() && !door && !crate::routing3d::runs_between_points(layout, enclosures, items)
+    cable.is_empty() && !door && !runs_between_points(layout, enclosures, items)
+}
+
+/// A wire between these enclosures and items is laid from connection point to connection point
+/// (`crate::routing3d::between_points`).
+pub fn runs_between_points(layout: &Layout, enclosures: (usize, usize), items: (u64, u64)) -> bool {
+    let open = |k: usize| layout.enclosures.get(k).is_some_and(|e| e.is_room() || !e.items.iter().any(|i| i.kind == ItemKind::Duct && i.face == Face::Plate));
+    open(enclosures.0) || open(enclosures.1) || on_plane(layout, items)
+}
+
+/// One of the items is on a mounting plane.
+pub fn on_plane(layout: &Layout, items: (u64, u64)) -> bool {
+    let plane = |id: u64| layout.enclosures.iter().filter(|e| !e.planes.is_empty()).any(|e| e.item(id).is_some_and(|i| matches!(i.face, Face::Plane(..))));
+    layout.enclosures.iter().any(|e| !e.planes.is_empty()) && (plane(items.0) || plane(items.1))
 }
 
 #[cfg(test)]

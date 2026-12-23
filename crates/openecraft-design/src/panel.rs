@@ -1897,22 +1897,22 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
                 (r, length, (ra, rb), Vec::new())
             }
             // Into another enclosure of the line-up through the cable passages.
-            _ => match {
+            _ => {
                 let through = |s: &network::Steps| lineup::route_through(&networks, &pos, (ea, pa), (eb, pb), carried, s);
                 let (led, by) = route_rules::follow(&steps, usable, |s| through(s).ok());
                 ruled = by;
-                led.map_or_else(|| through(&network::Steps::default()), Ok)
-            } {
-                Ok((r, legs)) => {
-                    let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
-                    (r, plate + la + lb, (ra, rb), legs)
+                match led.map_or_else(|| through(&network::Steps::default()), Ok) {
+                    Ok((r, legs)) => {
+                        let plate = r.plate_length + legs.iter().map(|l| l.route.plate_length + l.passage_length).sum::<f32>();
+                        (r, plate + la + lb, (ra, rb), legs)
+                    }
+                    Err(reason) => {
+                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+                        open_at.push(n);
+                        continue;
+                    }
                 }
-                Err(reason) => {
-                    open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
-                    open_at.push(n);
-                    continue;
-                }
-            },
+            }
         };
         ends.push((pa, pb));
         routed_at.push(n);

@@ -48,6 +48,13 @@ pub fn class_of_net(prj: &Project, net: &str) -> Class {
     }
 }
 
+/// A duct or path run along on the way: its nodes, each with the edge to it from the one before,
+/// and where it was entered for each node it is left at.
+struct Along {
+    line: Vec<(usize, Way)>,
+    entered: HashMap<usize, usize>,
+}
+
 /// What an edge runs along.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Way {
@@ -107,6 +114,36 @@ fn stretch(duct: &PanelItem, a: P, b: P) -> (f32, f32) {
     let (s, t) = (axis(duct, s), axis(duct, t));
     let (a, b) = (axis(duct, a), axis(duct, b));
     (a.min(b).max(s.min(t)), a.max(b).min(s.max(t)))
+}
+
+/// The nodes of the way found in `parts`, with the way to each: from the end back to the start,
+/// between two parts along the duct or path between them.
+fn trace(parts: &[Reached], runs_along: &[Along]) -> Option<Vec<(usize, Way)>> {
+    let mut path = vec![(1usize, Way::Across)];
+    for (k, part) in parts.iter().enumerate().rev() {
+        loop {
+            let last = path.len() - 1;
+            let (before, way) = part.prev[path[last].0];
+            if before == usize::MAX {
+                break;
+            }
+            path[last].1 = way;
+            path.push((before, Way::Across));
+        }
+        let Some(Along { line, entered }) = k.checked_sub(1).map(|h| &runs_along[h]) else { break };
+        // Back along the duct or path to where it was entered.
+        let left = path[path.len() - 1].0;
+        let mut j = line.iter().position(|x| x.0 == left)?;
+        let i = *entered.get(&j)?;
+        while j != i {
+            let last = path.len() - 1;
+            path[last].1 = line[if j > i { j } else { j + 1 }].1;
+            j = if j > i { j - 1 } else { j + 1 };
+            path.push((line[j].0, Way::Across));
+        }
+    }
+    path.reverse();
+    Some(path)
 }
 
 impl Way {
@@ -403,7 +440,7 @@ impl<'a> Network<'a> {
         // One part up to each duct or path to take and one after the last; between two parts
         // the way runs along it, from the node it is entered at to the one it is left at.
         let mut parts = vec![reach(&[(0, 0.0, 0.0)], through.first().map_or(&[], std::slice::from_ref), through.is_empty())];
-        let mut runs_along: Vec<(Vec<(usize, Way)>, HashMap<usize, usize>)> = Vec::new();
+        let mut runs_along: Vec<Along> = Vec::new();
         for (k, &way) in through.iter().enumerate() {
             let list: &[usize] = match way {
                 Way::Duct(di) => chains.iter().find(|c| c.0 == di).map_or(&self.on_duct[di], |c| &c.1),
@@ -442,36 +479,18 @@ impl<'a> Network<'a> {
             let bars: Vec<Way> = std::iter::once(way).chain(through.get(k + 1).copied()).collect();
             let next = reach(&seeds, &bars, k + 1 == through.len());
             parts.push(next);
-            runs_along.push((line, entered));
+            runs_along.push(Along { line, entered });
         }
         let real = &parts[parts.len() - 1].real;
         if !parts[parts.len() - 1].dist[1].is_finite() {
             return None;
         }
-        let mut path = vec![(1usize, Way::Across)];
-        for (k, part) in parts.iter().enumerate().rev() {
-            loop {
-                let last = path.len() - 1;
-                let (before, way) = part.prev[path[last].0];
-                if before == usize::MAX {
-                    break;
-                }
-                path[last].1 = way;
-                path.push((before, Way::Across));
-            }
-            let Some((line, entered)) = k.checked_sub(1).map(|h| &runs_along[h]) else { break };
-            // Back along the duct or path to where it was entered.
-            let left = path[path.len() - 1].0;
-            let mut j = line.iter().position(|x| x.0 == left)?;
-            let i = *entered.get(&j)?;
-            while j != i {
-                let last = path.len() - 1;
-                path[last].1 = line[if j > i { j } else { j + 1 }].1;
-                j = if j > i { j - 1 } else { j + 1 };
-                path.push((line[j].0, Way::Across));
-            }
-        }
-        path.reverse();
+        let path = trace(&parts, &runs_along)?;
+        Some(self.laid(&path, &pos, real[1]))
+    }
+
+    /// The route along the nodes of `path`, each with the way to it, at the places `pos` gives.
+    fn laid(&self, path: &[(usize, Way)], pos: &dyn Fn(usize) -> P, plate_length: f32) -> Route {
         let mut runs: Vec<DuctRun> = Vec::new();
         for w in path.windows(2) {
             let (Way::Duct(di) | Way::Path(_, Some(di))) = w[1].1 else { continue };
@@ -485,7 +504,7 @@ impl<'a> Network<'a> {
         }
         let mut points: Vec<P> = Vec::new();
         let mut space: Vec<V3> = Vec::new();
-        for &(i, way) in &path {
+        for &(i, way) in path {
             let q = pos(i);
             let height = self.heights.get(i).copied().flatten().unwrap_or(DUCT_PROFILE.1 / 2.0);
             if let (Some(&last), Some(&low)) = (points.last(), space.last()) {
@@ -505,7 +524,7 @@ impl<'a> Network<'a> {
         if !path.iter().any(|s| matches!(s.1, Way::Path(..))) {
             space.clear();
         }
-        Some(Route { points, plate_length: real[1], via_ducts: true, runs, space })
+        Route { points, plate_length, via_ducts: true, runs, space }
     }
 }
 
