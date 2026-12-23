@@ -268,6 +268,61 @@ fn unstripped(strip: &[Option<ControlPoint>; 2]) -> bool {
     *strip == [None; 2]
 }
 
+/// A rule of the ordered list of routing rules (`Layout::route_rules`, roadmap 2.27): the
+/// cable ducts and routing paths what it applies to takes, in order, or avoids. The order of
+/// the list is the priority. A step that cannot be followed is skipped and reported
+/// (`crate::panel::route_rules`); it stays here until it is removed.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouteRule {
+    pub id: u64,
+    pub applies_to: RuleTarget,
+    pub steps: Vec<RouteStep>,
+}
+
+/// What a routing rule applies to.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum RuleTarget {
+    /// One wire by its two ends (`-K1:2|-X1:1`, `crate::routing3d::wire_key`), either way round.
+    Wire(super::device_ref::RouteText),
+}
+
+impl Default for RuleTarget {
+    fn default() -> Self {
+        RuleTarget::Wire(Default::default())
+    }
+}
+
+impl RouteRule {
+    /// The key of the wire it applies to, bound to its devices by id in memory.
+    pub fn wire(&self) -> &super::device_ref::RouteText {
+        let RuleTarget::Wire(key) = &self.applies_to;
+        key
+    }
+
+    pub fn wire_mut(&mut self) -> &mut super::device_ref::RouteText {
+        let RuleTarget::Wire(key) = &mut self.applies_to;
+        key
+    }
+}
+
+/// A step of a routing rule.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouteStep {
+    pub take: Take,
+    /// Id of the cable duct or routing path; it may outlive it.
+    pub object: u64,
+}
+
+/// What a step does with its duct or path.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Take {
+    #[default]
+    Through,
+    Avoid,
+}
+
 /// A control point of a route (see [`RouteControl`]).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

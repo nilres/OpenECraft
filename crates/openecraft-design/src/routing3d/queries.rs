@@ -178,6 +178,7 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
             e.reservations.clear();
         }
     }
+    v.layout.route_rules.clear(); // followed by the wiring already
     // The control points of its routes, and of those they follow (one that is gone leaves
     // them to its followers).
     let mut led: BTreeSet<String> = keys.iter().map(|k| k.to_string()).collect();

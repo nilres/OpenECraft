@@ -354,6 +354,7 @@ pub const TYPED: &[&str] = &[
     "copy_panel_items", "group_panel_items", "save_panel_macro", "update_panel_macro", "insert_panel_macro", "enclosure_weight",
     "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "list_mounting_planes", "list_mounting_points", "list_constraints",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "edit_routing_path", "add_routing_reservation", "remove_routing_object",
+    "list_route_rules", "add_route_rule", "edit_route_rule", "move_route_rule", "remove_route_rule",
     "freeze_routes", "show_route", "lay_route", "add_control_point", "move_control_point", "remove_control_point", "set_route_slant", "follow_route", "stack_route", "strip_cable", "set_cable_shield", "add_cable", "set_cable", "move_cable_core", "list_cable_cores", "assign_core", "set_core_spare", "add_shield", "remove_shield",
     // process, rooms, harnesses, sheets, plc
     "get_plc_points", "get_plc_hardware", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates", "list_reference_drawings",
@@ -365,7 +366,7 @@ pub const TYPED: &[&str] = &[
     "set_harness_end", "set_harness_part",
     "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template", "copy_page_template", "edit_cover_layout",
-    "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_rack", "remove_rack", "set_bus_system", "connect_ports", "create_bus_cables",
+    "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_rack", "remove_rack", "set_bus_system", "set_bus_port", "remove_bus_port", "connect_ports", "create_bus_cables",
     "disconnect_port", "import_automationml",
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",

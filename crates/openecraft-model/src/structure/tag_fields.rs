@@ -141,6 +141,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
             f(Kind::Route, t.parts_mut().0);
         }
     }
+    for r in &mut prj.layout.route_rules {
+        f(Kind::Route, r.wire_mut().parts_mut().0);
+    }
     rekey(&mut prj.layout.laying, Kind::Route, f, |_, _| {});
     prj.layout.plot.solar.iter_mut().for_each(|a| solar(a, f));
     for b in &mut prj.layout.buildings {
@@ -159,6 +162,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     }
     for s in &mut prj.plc.stations {
         f(Kind::Device, s.tag.parts_mut().0);
+    }
+    for p in &mut prj.plc.ports {
+        f(Kind::Device, p.device.parts_mut().0);
     }
     for crate::model::plc_hw::BusConnection { cable, .. } in &mut prj.plc.connections {
         cable_text(f, cable);

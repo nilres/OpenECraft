@@ -200,7 +200,6 @@ Connection point designations, comma separated, e.g. 13,14	쉼표로 구분된 �
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	연결점(예: -K1:13) 또는 장치(예: -K1, 모든 연결점)
 Connector id (required unless removing)	커넥터 ID(제거하는 경우 외에는 필수)
 Connects two connection points with wires routed around symbols and other wires	심볼과 다른 전선을 우회하는 경로의 전선으로 두 연결 지점을 연결합니다
-Connects two ports of stations with a network cable; connections already on these ports are replaced	스테이션의 두 포트를 네트워크 케이블로 연결합니다. 이 포트에 이미 있는 연결은 교체됩니다
 Constraints of the panel layout	패널 배치의 구속
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	라이브러리 항목을 General이 아닌 표준으로 복사합니다. 프로젝트가 지금 찾는 것 또는 다른 표준의 것을 사용합니다
 Copies function texts between the single-line diagram and the schematic where one side is empty	한쪽이 비어 있는 경우 단선도와 회로도 간에 기능 텍스트를 복사합니다
@@ -401,7 +400,6 @@ First byte of the outputs if it differs; -1 removes it	출력의 첫 번째 바�
 First counter value (default 1)	첫 카운터 값(기본값 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	먼저 문자가 프로젝트의 문자 코드에 맞지 않는 장치에 해당 클래스의 코드를 부여합니다(-K3에서 -QA3로, 모든 기능과 함께)
 First page number (default 1)	첫 페이지 번호(기본값 1)
-First port as station:port, e.g. PLC1:X1 P2	station:port 형식의 첫 번째 포트(예: PLC1:X1 P2)
 First row with the column names	열 이름이 있는 첫 행
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	외함 또는 모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버를 장착하거나 모두 분리합니다
 Fix the errors	오류 수정
@@ -1066,7 +1064,6 @@ Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
 Points in between: [[x, y], …]	중간 점: [[x, y], …]
 Points in mm: [[x, y], …]	점(mm): [[x, y], …]
-Port as station:port	station:port 형식의 포트
 Port must be given as station:port: {}	포트는 station:port 형식으로 지정해야 합니다: {}
 Port {} is not connected	포트 {}이(가) 연결되어 있지 않습니다
 Position down in metres	아래쪽 방향 위치(m)
@@ -1222,7 +1219,6 @@ Saves the planned devices of a segment as a template	세그먼트의 계획된 �
 Saves the properties placed at a symbol as a placement scheme	심볼에 배치된 속성을 배치 스키마로 저장합니다
 Saw cut	톱 절단폭
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	배율 1 : n: 페이지 1밀리미터당 도면의 밀리미터 수(층 아래에서는 1)
-Second port as station:port	station:port 형식의 두 번째 포트
 Seconds for the whole way (default: 1)	전체 이동 경로에 걸리는 시간(초, 기본값: 1)
 Segment path, e.g. Plant/Area 1	세그먼트 경로(예: Plant/Area 1)
 Segments not to use, comma separated	사용하지 않을 구간(쉼표로 구분)
