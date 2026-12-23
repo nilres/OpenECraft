@@ -181,3 +181,36 @@ fn a_branch_saved_as_a_project_gets_an_id_of_its_own() {
     s.attach_store();
     assert_eq!(s.branch_name(), None);
 }
+
+#[test]
+fn a_host_that_shows_a_branch_takes_no_request_for_the_project_until_it_is_back() {
+    use openecraft_core::engine::object::{PropRef, Value};
+    use openecraft_core::engine::{ClientId, Op, Origin, Txn, TypedOp, PROJECT};
+    use openecraft_core::store::local::{is_hosted, Client, Join};
+    let mut s = folder("host");
+    assert!(s.is_host());
+    s.create_branch("b").unwrap();
+    let page = &s.prj.pages[0];
+    let name = page.name.clone();
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(name.clone()), after: Value::Text("From the command line".into()) };
+    let txn = Txn::new(ClientId(1), Origin::Cli, "rename_page", 0, vec![Op::Typed(op)]);
+    let dir = s.branches_manifest().unwrap().parent().unwrap().to_path_buf();
+    let project_dir = dir.clone();
+    let asking = std::thread::spawn(move || {
+        let Ok(Join::Joined(client)) = Client::join(&openecraft_core::fsys::Native, &dir) else { panic!("joins the host") };
+        client.apply(&txn)
+    });
+    let start = std::time::Instant::now();
+    while !s.has_requests() && start.elapsed() < std::time::Duration::from_secs(10) {
+        s.serve_clients(false);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(s.has_requests(), "kept for the end of an edit");
+    s.enter_branch("b").unwrap();
+    assert!(!s.is_host() && !is_hosted(&openecraft_core::fsys::Native, &project_dir), "the folder is free for other programs");
+    assert!(!s.serve_clients(true));
+    assert_eq!(s.prj.pages[0].name, name, "the branch does not get it");
+    assert!(asking.join().unwrap().is_err(), "the other program hears that it is not done");
+    s.leave_branch().unwrap();
+    assert!(s.is_host());
+}

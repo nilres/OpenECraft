@@ -3289,7 +3289,6 @@ yellow	keltainen
 {} cannot be taken: another library item of the project has this key and is kept (take that item's row too, or rename it first)	Kohdetta {} ei voi ottaa käyttöön: projektin toisella kirjastokohteella on tämä avain ja se säilytetään (ota myös kyseisen kohteen rivi tai nimeä se ensin uudelleen)
 {} cards were found by their ID although their device tag changed	{} korttia löytyi ID:nsä perusteella, vaikka niiden laitetunnus oli muuttunut
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Toimintolokin muutoksia on ristiriidassa tiedostoihin sillä välin tehtyjen muutosten kanssa: {}; tiedostot säilyttävät arvonsa
-{} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen tiedostoihin, joita toinen ohjelma on sillä välin muuttanut: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Toimintolokin kokonaisten kenttien muutoksia ei voi soveltaa uudelleen, koska loki ei sisällä niiden arvoja: {}
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} yhteysmerkintää, {} paikkamerkkiä ja {} siirtoa piirikaaviosivuilla jätettiin pois

@@ -215,6 +215,8 @@ fn run_entry(session: &mut Session, entry: Entry, values: &Map<String, Value>) -
         session.take_back(state, prj);
     }
     session.commit();
+    // The steps the host of the project folder refused.
+    session.host_refused()?;
     // The check of a project folder reads its history too: lines skipped, library items changed outside it.
     if entry.name() == "check" && result.is_ok() {
         for note in session.history_check() {

@@ -307,7 +307,7 @@ impl App {
 
     /// Writes the project to a path the user chose; returns where it went (a split
     /// project chosen among other files gets a folder of its own).
-    fn write_project_as(&mut self, path: String) -> Result<(String, usize), String> {
+    pub(super) fn write_project_as(&mut self, path: String) -> Result<(String, usize), String> {
         let path = if io::is_split(&path) {
             openecraft_core::store::split_folder::place(std::path::Path::new(&path)).display().to_string()
         } else if openecraft_core::store::layout::is_manifest(std::path::Path::new(&path)) {
@@ -315,6 +315,15 @@ impl App {
         } else {
             path
         };
+        // The folder of another window is written by its session: this one would write over
+        // its files and then follow it.
+        if self.project_with_folder(&path, Some(self.current)).is_some() || self.folder_being_read_for_another(&path, Some(self.current)) {
+            return Err(tr_fmt!("{} is open in another window: close it there or choose another place.", io::short_name(&path)));
+        }
+        // The folder waits for its merge, and another program may host it meanwhile.
+        if let Some(name) = self.session.branch_name().filter(|_| self.session.has_folder_of(std::path::Path::new(&path))) {
+            return Err(tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
+        }
         // Chosen again as the place to save to: the original is kept as Save does.
         if self.session.file_name.as_deref() == Some(path.as_str()) {
             if let Some(from) = self.session.raised_from() {
@@ -346,16 +355,17 @@ impl App {
                 let folder = openecraft_core::store::layout::is_manifest(std::path::Path::new(&path));
                 let new = self.session.file_name.as_deref() != Some(path.as_str());
                 self.session.file_name = Some(path.clone());
-                // A file this session wrote first is no older project: nothing to ask or keep.
-                if new {
-                    self.session.agree_raise();
-                }
                 // Other copies of a folder may be edited from now on: this one creates its
                 // objects as the computer's client number.
                 self.session.work_on_copy();
                 self.session.mark_saved();
                 // A project folder takes every change from now on.
                 self.session.attach_store();
+                // A file this session wrote first is no older project: nothing to ask or keep. Agreed only
+                // now: attaching still folds into the folder before, whose question may be open.
+                if new {
+                    self.session.agree_raise();
+                }
                 // Saved elsewhere: the folder kept in the browser is no longer the project's, its lock goes.
                 if self.current == crate::projects::MAIN && !self.session.on_own_file_system() {
                     self.browser_read_only = false;
@@ -1366,6 +1376,17 @@ impl App {
         if self.imports_into(&loaded.name) {
             return self.open_into_project(ctx, loaded);
         }
+        // A project folder another window has open stays in that window: a second session
+        // would follow the first, which answers on the same thread.
+        let except = (!new_window).then_some(self.current);
+        if let Some(p) = self.project_with_folder(&loaded.name, except) {
+            self.show_project(ctx, p);
+            return self.notify(ctx, tr_fmt!("{} is open in another window already.", io::short_name(&loaded.name)));
+        }
+        // Not yet: another window still reads it, which takes the folder from the start of the read.
+        if self.folder_being_read_for_another(&loaded.name, except) {
+            return self.notify(ctx, tr_fmt!("{} is being opened in another window already.", io::short_name(&loaded.name)));
+        }
         let manifest = openecraft_core::store::layout::is_manifest(std::path::Path::new(&loaded.name));
         let to_browser = if manifest && self.browser.is_some() { loaded.folder.take() } else { None };
         if let (Some(files), Some(browser)) = (to_browser, self.browser.as_mut()) {
@@ -1430,6 +1451,23 @@ impl App {
         let path = name.clone();
         let job = Job::start(tr("Reading the project folder").to_string(), ctx, move || io::open_project(&path, &[]));
         self.reading = Some(Reading { job, name, then });
+    }
+
+    /// Whether the project folder of the manifest `file` is being read ([`App::read_folder`]) to
+    /// open in a window other than `except` (none: a new one). The folder is taken from the start
+    /// of the read until it opens, fails or is let go, as the folder of a session is once open.
+    pub(super) fn folder_being_read_for_another(&self, file: &str, except: Option<u32>) -> bool {
+        let Some(reading) = &self.reading else { return false };
+        let owner = match &reading.then {
+            AfterReading::Loaded { new_window: false, target, .. } => *target,
+            AfterReading::Loaded { .. } => None,
+            AfterReading::Reopened { .. } => Some(crate::projects::MAIN),
+        };
+        if owner.is_some() && owner == except {
+            return false;
+        }
+        let folder = |manifest: &str| std::path::Path::new(manifest).parent().map(|dir| std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()));
+        folder(&reading.name) == folder(file)
     }
 
     /// The project folder read beside the window, once it is read.
