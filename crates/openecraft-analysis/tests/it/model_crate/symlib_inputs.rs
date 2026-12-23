@@ -111,3 +111,24 @@ fn pasting_scaling_replacing_and_copying_keep_the_values() {
     assert!(prj.pages[0].wires.iter().any(|w| w.b == at), "the wire follows");
     assert_eq!(openecraft_core::symlib::usage(&prj, s.library_key()), 1);
 }
+
+#[test]
+fn a_page_template_with_such_a_symbol_needs_the_newest_format_too() {
+    let mut prj = Project::default();
+    prj.page_templates.push(openecraft_core::page_templates::PageTemplate::default());
+    assert!(prj.file_format() < NEWEST_FORMAT);
+    prj.page_templates[0].content.symbol_defs.push(socket("user:socket"));
+    assert_eq!(prj.file_format(), NEWEST_FORMAT);
+}
+
+#[test]
+fn a_replacement_with_a_scale_and_a_copy_of_unknown_values_keep_them() {
+    let mut prj = project();
+    ops::replace_symbol(&mut prj, 0, 1, "user:other@2").unwrap();
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:other?outlets=3&usb=true@2");
+    // A value its input does not take any more: the copy draws as the symbol did.
+    prj.symbols[1].inputs[0].values = vec!["1".into(), "2".into()];
+    ops::copy_symbol_to_project(&mut prj, 0, &[1]).unwrap();
+    let s = &prj.pages[0].symbols[0];
+    assert!(s.library_key() != "user:other" && s.sym.ends_with("?outlets=3&usb=true@2"), "{}", s.sym);
+}
