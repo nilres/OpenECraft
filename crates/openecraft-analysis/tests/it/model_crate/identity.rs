@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use openecraft_core::objectid::{client_of, counter_of, Clients};
 use openecraft_core::archive;
 use openecraft_core::geom::p;
-use openecraft_core::model::DATED_FORMAT;
+use openecraft_core::model::FORMAT;
 use openecraft_core::sample;
 
 fn demo() -> Project {
@@ -20,7 +20,8 @@ fn unique(prj: &Project) -> bool {
 
 /// A project file of an older format: no client table, no device ids.
 fn old_file(prj: &Project, format: u32) -> String {
-    let mut v: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    // Files of those formats named devices by tag: the exchange form.
+    let mut v = serde_json::to_value(prj).unwrap();
     v.as_object_mut().unwrap().remove("clients");
     v.as_object_mut().unwrap().remove("device_ids");
     v.as_object_mut().unwrap().remove("names");
@@ -149,15 +150,14 @@ fn files_of_the_formats_one_and_two_convert_on_open() {
         let (opened, conv) = archive::convert(&old_file(&prj, format)).unwrap();
         assert!(conv.converted(), "format {format}");
         assert_eq!(conv.from, format);
-        assert_eq!(opened.format, DATED_FORMAT);
+        assert_eq!(opened.format, FORMAT);
         assert!(conv.message().unwrap().contains("hidden ids"), "{:?}", conv.message());
         // Every object keeps the id it had and every device got one.
         assert_eq!(opened.names.len(), prj.names.len());
         assert!(opened.pages.iter().map(|pg| pg.id).eq(prj.pages.iter().map(|pg| pg.id)));
         assert_eq!(opened.clients, Clients::default());
         assert!(unique(&opened));
-        // Only the format its numbered wires need is written.
-        assert!(opened.to_json().contains(&format!("\"format\": {},", DATED_FORMAT.number())));
+        assert!(opened.to_json().contains(&format!("\"format\": {},", FORMAT.number())));
     }
     let (current, conv) = archive::convert(&prj.to_json()).unwrap();
     assert!(!conv.converted() && current == prj);

@@ -530,6 +530,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Объект
 Off	Откл.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
@@ -806,6 +807,7 @@ State	Состояние
 Status	Состояние
 Step {} of the batch ({}) failed, the batch was taken back: {}	Шаг {} пакета ({}) не выполнен, пакет отменён: {}
 Stop	Стоп
+Stored scripts	Сохранённые скрипты
 String	Цепочка
 Strip	Клеммник
 Structure	Структура
@@ -907,6 +909,7 @@ Unknown kind of library item: {}	Неизвестный вид элемента 
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса
+Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown node: {}	Неизвестный узел: {}
 Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}

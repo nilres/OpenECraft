@@ -530,6 +530,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Av
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
@@ -806,6 +807,7 @@ State	Tillstånd
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Steg {} i batchen ({}) misslyckades, batchen togs tillbaka: {}
 Stop	Stopp
+Stored scripts	Lagrade skript
 String	Sträng
 Strip	Plint
 Structure	Struktur
@@ -907,6 +909,7 @@ Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
 Unknown macro box	Okänd makroruta
+Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown node: {}	Okänd nod: {}
 Unknown option {}	Okänt alternativ {}
 Unknown parameter: {}	Okänd parameter: {}

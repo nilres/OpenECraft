@@ -149,7 +149,7 @@ fn plugs_are_coupled_and_uncoupled_by_commands() {
     assert_eq!(plug["counterpart"], json!({ "id": s.project().unwrap().device_id("-X2"), "plug": "-X2" }));
     assert_eq!((plug["pins"][0]["socket_side"].as_str(), plug["pins"][0]["potential"].as_str()), (Some("=+24V"), Some("+24V")));
     assert_eq!(run(&mut s, "get_plug", json!({ "plug": "-X2" })).unwrap()["counterpart"]["plug"], "-X3");
-    assert!(s.project().unwrap().file_format() == openecraft_core::model::DATED_FORMAT);
+    assert!(s.project().unwrap().file_format() == openecraft_core::model::FORMAT);
 
     assert!(run(&mut s, "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X1" })).unwrap_err().contains("No plug -X1"));
     assert!(run(&mut s, "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X2" })).unwrap_err().contains("own counterpart"));

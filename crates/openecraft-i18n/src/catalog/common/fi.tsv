@@ -596,6 +596,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekti
 Off	Pois
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia.
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
@@ -884,6 +885,7 @@ State	Tila
 Status	Tila
 Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
 Stop	Seis
+Stored scripts	Tallennetut skriptit
 String	Merkkijono
 Strip	Riviliitin
 Structure	Rakenne
@@ -994,10 +996,12 @@ Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko
+Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}
 Unknown option {}	Tuntematon vaihtoehto {}
 Unknown page: {}	Tuntematon sivu: {}
 Unknown parameter: {}	Tuntematon parametri: {}
+Unknown parameter: {} (known: {})	Tuntematon parametri: {} (tunnetut: {})
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
 Unknown report step: {}	Tuntematon raporttivaihe: {}

@@ -54,6 +54,12 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     // after the name of a command that has a parameter of that name belongs to the
     // command (`parts_connect --token`, `vault_download --version 7`), so this comes
     // before `--version` is answered.
+    // A stored script is a command of the project: that is opened first, to know the script and its parameters.
+    let asked = if command == "help" { inv.words.first().map_or("", String::as_str) } else { command };
+    if asked.starts_with(openecraft_core::model::scripts::COMMAND_PREFIX) && inv.options.project.is_some() && tools::lookup(&session, asked).is_none() {
+        settle(&mut session, &inv.options)?;
+        open(&mut session, &inv.options)?;
+    }
     let tool = match command {
         "help" | "mcp" | "version" => None,
         name => tools::lookup(&session, name),
@@ -66,12 +72,12 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if inv.options.version {
         return Ok(version());
     }
-    session.set_author(inv.options.author.clone());
-    if let Some(role) = &inv.options.role {
-        let role = openecraft_core::collab::ProjectRole::ALL.into_iter().find(|r| r.name().eq_ignore_ascii_case(role.trim())).ok_or_else(|| tr_fmt!("Unknown role: {}", role))?;
-        session.set_role(role);
+    // A project opened above keeps its server; the author may have been a parameter of the script.
+    if session.project().is_ok() {
+        session.set_author(inv.options.author.clone());
+    } else {
+        settle(&mut session, &inv.options)?;
     }
-    session.project_server = crate::project_server::ProjectServer::from_settings(&inv.options, |k| std::env::var(k).ok());
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),
@@ -110,13 +116,8 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
             session.plugins.allow_plc_links(&["*"]);
             let json = read_json_argument(inv.options.json.as_deref())?;
             let params = tools::from_cli(tool.clone(), json.as_deref(), &inv.params)?;
-            if tool.needs_project() {
-                let path = inv.options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
-                if inv.options.project_server.is_some() {
-                    session.open_shared(path)?;
-                } else {
-                    session.open_as(path, if inv.options.upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
-                }
+            if tool.needs_project() && session.project().is_err() {
+                open(&mut session, &inv.options)?;
             }
             // A folder changed since this app wrote it (a merge, a pull): the files and
             // the data check as read, before the command writes the folder.
@@ -146,6 +147,28 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     }
 }
 
+/// Who works on the project, and the server a shared one is on.
+fn settle(session: &mut Session, options: &args::Options) -> Result<(), String> {
+    session.set_author(options.author.clone());
+    if let Some(role) = &options.role {
+        let role = openecraft_core::collab::ProjectRole::ALL.into_iter().find(|r| r.name().eq_ignore_ascii_case(role.trim())).ok_or_else(|| tr_fmt!("Unknown role: {}", role))?;
+        session.set_role(role);
+    }
+    session.project_server = crate::project_server::ProjectServer::from_settings(options, |k| std::env::var(k).ok());
+    Ok(())
+}
+
+/// Opens the project `--project` names.
+fn open(session: &mut Session, options: &args::Options) -> Result<(), String> {
+    let path = options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
+    if options.project_server.is_some() {
+        session.open_shared(path)?;
+    } else {
+        session.open_as(path, if options.upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+    }
+    Ok(())
+}
+
 fn version() -> String {
     format!("openecraft-cli {}\n", env!("CARGO_PKG_VERSION"))
 }
@@ -173,7 +196,7 @@ fn usage(session: &Session) -> String {
         let mark = if SESSION_ONLY.contains(&tool.name()) { format!(" {}", tr("(MCP server only)")) } else { String::new() };
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
     }
-    out.push_str(&format!("\n{}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it")));
+    out.push_str(&format!("\n{}. {}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it"), crate::session::older_versions()));
     out
 }
 

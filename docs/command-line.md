@@ -80,7 +80,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   a change of a project folder that is not written says so too (`warning`). The first
   write keeps the original as `<file>.format<N>.bak` (`<folder>.format<N>.bak`, a copy of
   the whole folder without `.git`, for a project folder or split project) and then writes
-  the current format. `--project` reads it but refuses to write it without `--upgrade`
+  the current format; older versions of OpenECraft, also those of colleagues, cannot open
+  the upgraded project. `--project` reads it but refuses to write it without `--upgrade`
   (`run_script` too): pass that, or upgrade it with `convert_project`, which keeps the original the same way and converts a project folder
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
@@ -641,6 +642,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   writes a page per room with the map; `export --format lighting_stf` and
   `--format lighting_ifc` write the rooms and their luminaires for DIALux and Relux
   ([lighting calculation](features/lighting.md)).
+- **Drawings as pages**: `import_dxf --path plant.dxf --symbols true` (`import_dwg` for a
+  DWG) puts a drawing on a new page, its blocks as symbols and their attributes as device
+  tags and properties; `--attributes "BMK=tag,PN=part"` maps the attributes. With
+  `--dry_run true` it changes nothing and answers with the page, the symbols and the devices
+  the import would add or change ([data exchange](features/data-exchange.md#output--data-exchange)).
 - **Reference drawings**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
   puts a DXF or DWG of another trade under a page (`--building`, `--level`: under a
   level), linked to the file and kept as an embedded copy; `reload_reference_drawings`

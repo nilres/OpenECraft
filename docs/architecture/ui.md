@@ -86,7 +86,8 @@ One set of design tokens drives every front end: the editor, the website, the pa
 
 - **Tokens.** Surfaces (window, pane, card, header, selection), text (primary, secondary, disabled), lines and the
   state colours (ok, warning, error, info, changed, locked), for the light and the dark design. They live in
-  `openecraft_shell::style`, next to the state colours that are there today; nothing else defines a colour.
+  `openecraft_ui::style` (`crates/openecraft-ui/src/style.rs`, re-exported by the shell, which depends on it); nothing
+  else defines a colour.
 - **Density modes.** *Compact* (default on desktop), *comfortable* and *touch* change row height, spacing and target
   size through the tokens. Tablet and workshop use is the touch mode, never a size typed into one pane.
 - **Contrast.** Every pair of text and surface tokens is tested in both designs and at both ends of the text
