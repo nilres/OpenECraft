@@ -809,6 +809,7 @@ State	Stare
 Status	Stare
 Step {} of the batch ({}) failed, the batch was taken back: {}	Pasul {} al lotului ({}) a eșuat, lotul a fost anulat: {}
 Stop	Oprire
+Stored scripts	Scripturi salvate
 String	Șir
 Strip	Șir de cleme
 Structure	Structură
@@ -910,6 +911,7 @@ Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută
+Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown node: {}	Nod necunoscut: {}
 Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}

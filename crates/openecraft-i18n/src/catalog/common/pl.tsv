@@ -813,6 +813,7 @@ State	Stan
 Status	Stan
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} partii ({}) nie powiódł się, partia została cofnięta: {}
 Stop	Stop
+Stored scripts	Zapisane skrypty
 String	Łańcuch
 Strip	Listwa zaciskowa
 Structure	Struktura
@@ -914,6 +915,7 @@ Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
 Unknown macro box	Nieznana ramka makra
+Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown node: {}	Nieznany węzeł: {}
 Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}

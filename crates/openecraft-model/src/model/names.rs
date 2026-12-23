@@ -38,6 +38,24 @@ pub struct ObjectName {
     /// The whole tag when it cannot be rebuilt from `structure` and `name` (empty: it can).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub verbatim: String,
+    /// Only one side of a merge of two versions still had the row (`storage::merge`): it names what
+    /// refers to its id and is no device of its own. The next save leaves it out.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub removed: bool,
+}
+
+/// The tags of ids a file names that have no row of their own ([`Project::resolve_names`]): of a device whose name
+/// another row has too, and of a device or cable one side of a merge removed.
+#[derive(Debug, Default, PartialEq)]
+pub struct Rowless {
+    pub devices: HashMap<u64, String>,
+    pub cables: HashMap<u64, String>,
+}
+
+impl Rowless {
+    pub fn is_empty(&self) -> bool {
+        self.devices.is_empty() && self.cables.is_empty()
+    }
 }
 
 impl ObjectName {
@@ -96,19 +114,31 @@ impl Project {
     /// the objects keep. An id `names` has already (an old file with both) stays. A row
     /// that names a structure row the file lacks (a merge lost it) gives its id to the one
     /// device tag with that name that has no id yet; with none or several, the id stays with the
-    /// stand-in text of the missing row ([`missing_row_text`]) and `verify` lists it.
-    pub fn resolve_names(&mut self) {
+    /// stand-in text of the missing row ([`missing_row_text`]) and `verify` lists it. Returns the
+    /// tags of the ids that got no row: what the file names by them is to follow the tag.
+    pub fn resolve_names(&mut self) -> Rowless {
         let rows = std::mem::take(&mut self.stored_names.0);
+        let mut rowless = Rowless::default();
         if rows.is_empty() {
-            return;
+            return rowless;
         }
         let texts = Texts::of(&self.structures);
         let known: std::collections::HashSet<u64> = self.names.values().copied().collect();
-        let (lost, mut whole): (Vec<&ObjectName>, Vec<&ObjectName>) = rows.iter().filter(|r| r.kind == Kind::Device && !known.contains(&r.id)).partition(|r| !r.is_irregular() && r.structure.iter().any(|id| !texts.0.contains_key(id)));
+        let cables: std::collections::HashSet<u64> = self.cables.iter().map(|c| c.id).collect();
+        for row in rows.iter().filter(|r| r.kind == Kind::Cable && !cables.contains(&r.id)) {
+            rowless.cables.insert(row.id, row.tag(&texts));
+        }
+        for row in rows.iter().filter(|r| r.kind == Kind::Device && r.removed && !known.contains(&r.id)) {
+            rowless.devices.insert(row.id, row.tag(&texts));
+        }
+        let (lost, mut whole): (Vec<&ObjectName>, Vec<&ObjectName>) = rows.iter().filter(|r| r.kind == Kind::Device && !r.removed && !known.contains(&r.id)).partition(|r| !r.is_irregular() && r.structure.iter().any(|id| !texts.0.contains_key(id)));
         // Equal names with two ids (merged files, offline edits) are joined to the lower id (plan 2.2 decision 10).
         whole.sort_by_key(|r| r.id);
         for row in whole {
-            self.names.entry(row.tag(&texts)).or_insert(row.id);
+            let tag = row.tag(&texts);
+            if *self.names.entry(tag.clone()).or_insert(row.id) != row.id {
+                rowless.devices.insert(row.id, tag);
+            }
         }
         let mut free: Vec<String> = self.device_tags().into_iter().filter(|t| !self.names.contains_key(*t)).map(String::from).collect();
         let mut claimed = std::collections::HashSet::new();
@@ -120,9 +150,14 @@ impl Project {
             };
             if claimed.insert(tag.clone()) {
                 free.retain(|t| *t != tag);
-                self.names.entry(tag).or_insert(row.id);
+                if *self.names.entry(tag.clone()).or_insert(row.id) != row.id {
+                    rowless.devices.insert(row.id, tag);
+                }
+            } else {
+                rowless.devices.insert(row.id, tag);
             }
         }
+        rowless
     }
 }
 

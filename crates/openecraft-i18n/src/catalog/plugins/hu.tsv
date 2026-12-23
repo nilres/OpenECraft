@@ -1248,6 +1248,7 @@ Selective up to this short-circuit current in kA (0: not given)	Szelektív eddig
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Készülékpárok szelektivitása és tartalékvédelme a gyártói táblázatokból, cikkszám szerint; bejegyzést ad hozzá, cserél le vagy távolít el
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	A szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú mögé küldi
 Separator: semicolon, comma or tab	Elválasztó: semicolon, comma vagy tab
+Sequences of commands kept in the project, each a command of its own	A projektben tárolt parancssorozatok, mindegyik önálló parancs
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Beállítást ad meg a projekthez; a projekt szintje erősebb a felhasználó, a munkaállomás és a vállalat szintjénél (kivéve a számítógép beállításait, például a project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Beállítja a kereszthivatkozások megjelenítését (csak a megadott beállításokat), és megjeleníti a beállításokat
 Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áthidalva egy áthidalás sorkapcsai
@@ -1681,7 +1682,7 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Munkaterület x irányban, mm
 Working area in y, mm	Munkaterület y irányban, mm
 Wrap width in mm (0: no wrapping)	Tördelési szélesség mm-ben (0: nincs tördelés)
-Write the table as CSV to this file	A táblázat írása CSV-ként ebbe a fájlba
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	A táblázat írása ebbe a fájlba: Excel-munkafüzet, ha a neve .xlsx végű, különben CSV
 Writes the text of a prompt of list_prompts for the project	Megírja a list_prompts egy promptjának szövegét a projekthez
 X of the point in mm from the left of the enclosure	A pont X koordinátája mm-ben a szekrény bal szélétől
 X position in mm	X pozíció mm-ben

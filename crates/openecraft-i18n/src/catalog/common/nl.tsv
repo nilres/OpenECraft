@@ -809,6 +809,7 @@ State	Status
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Stap {} van de batch ({}) is mislukt, de batch is teruggedraaid: {}
 Stop	Stop
+Stored scripts	Opgeslagen scripts
 String	String
 Strip	Klemmenstrook
 Structure	Structuur
@@ -909,6 +910,7 @@ Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
 Unknown macro box	Onbekend macrokader
+Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown node: {}	Onbekend knooppunt: {}
 Unknown option {}	Onbekende optie {}
 Unknown parameter: {}	Onbekende parameter: {}

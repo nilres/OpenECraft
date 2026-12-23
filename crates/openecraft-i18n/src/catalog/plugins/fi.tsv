@@ -2032,6 +2032,7 @@ Sends symbols, texts, pictures and shapes to the back of the others of their kin
 Sends the lines of the project texts without a translation into a language to a translator of a plugin and fills its answers, marked as machine-made	Lähettää kielelle kääntämättömät projektitekstien rivit laajennuksen kääntäjälle ja täyttää sen vastaukset konekäännöksiksi merkittyinä
 Separator of the levels, 1 or 2 signs; empty: the default (.)	Tasojen erotin, 1 tai 2 merkkiä; tyhjä: oletus (.)
 Separator: semicolon, comma or tab	Erotin: semicolon, comma tai tab
+Sequences of commands kept in the project, each a command of its own	Projektiin tallennetut komentosarjat, jokainen oma komentonsa
 Set section_axis first	Aseta ensin section_axis
 Sets PLC card hardware; preserves channel addresses unless address parameters or readdress are supplied	Asettaa PLC-kortin laitteiston; säilyttää kanavaosoitteet, ellei osoiteparametreja tai readdress-valintaa anneta
 Sets a logic attribute of a connection point of a symbol's function; it keeps it when the symbol is replaced	Asettaa symbolin toiminnon liitäntäpisteen logiikka-attribuutin; se säilyy, kun symboli korvataan
@@ -2244,6 +2245,7 @@ Symbol {} draws no contact image	Symboli {} ei piirrä kosketinkuviota
 Symbol {} has no connection point {}	Symbolilla {} ei ole liitäntäpistettä {}
 Symbol {} has no fluid ports	Symbolilla {} ei ole fluidiliitäntöjä
 Symbol {} is not a junction	Symboli {} ei ole haaroitus
+Symbol {} uses no placement scheme	Symboli {} ei käytä sijoituskaaviota
 Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of	Projektiviennistä luettavat symbolit pilkuin erotettuina: kirjasto/numero/variantti tai kirjasto/numero kaikille sen varianteille; ilman tätä luetaan ne perussymbolit, joita osien makrot eivät pystyneet yhdistämään ja joille projektilla ei ole määritystä
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolit, johdot, tekstit, kaapeli- ja yhteysmäärittelyt piirikaaviosivuilla
 Synchronizes the library items of the project from another project folder or library folder: an item newer in the source or new is taken, one the project changed later, removed or that changed on both sides is kept and listed with its case and both dates (older_in_source, removed_in_project, removed_in_source, both_changed, no_history); take names further items to take (or remove) despite their case	Synkronoi projektin kirjastokohteet toisesta projektikansiosta tai kirjastokansiosta: lähteessä uudempi tai uusi kohde otetaan käyttöön, projektissa myöhemmin muutettu, poistettu tai molemmilla puolilla muutettu kohde säilytetään ja luetellaan tapauksineen ja molempine päivämäärineen (older_in_source, removed_in_project, removed_in_source, both_changed, no_history); take nimeää lisäkohteet, jotka otetaan käyttöön (tai poistetaan) tapauksestaan huolimatta
@@ -2271,6 +2273,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Ottaa käyttöön tuotannon palautteen (CSV tai JSON): työ, ohjelma, työvaihe, kohde, tila, poikkeamat, aika, viesti
 Takes pages or page items out of their project option (hidden content is shown again)	Poistaa sivut tai sivun kohteet projektivaihtoehdostaan (piilotettu sisältö näytetään taas)
 Takes the pin back: a sync offers newer copies of the item again	Poistaa kiinnityksen: synkronointi tarjoaa taas kohteen uudempia kopioita
+Takes the text of a property at a symbol from its placement scheme again, undoing the changes made at the symbol (a text the scheme does not place is removed)	Ottaa symbolissa olevan ominaisuuden tekstin uudelleen sen sijoituskaaviosta ja kumoaa symbolissa tehdyt muutokset (teksti, jota kaavio ei sijoita, poistetaan)
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Ottaa käyttöön tekstikoot projektista, joka on tehty ennen kuin ne olivat versaalikorkeuksia (ISO 3098): scale säilyttää tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut (tekstit tulostuvat noin 11 % suurempina)
 Takes up the US conventions: lengths in inches, the NFPA symbols in front of the other standards and the ladder frame of 11 x 17 in (rungs numbered after the page) for the pages that choose no frame	Ottaa käyttöön US-käytännöt: pituudet tuumina, NFPA-symbolit ennen muita standardeja ja 11 x 17 in tikapuukehys (askelmat numeroitu sivun mukaan) sivuille, joille ei valita muuta kehystä
 Target language code	Kohdekielen koodi
@@ -2705,7 +2708,7 @@ Words to find in the titles, names and search terms (standards such as VDE 0100-
 Working area in x, mm	Työalue x-suunnassa, mm
 Working area in y, mm	Työalue y-suunnassa, mm
 Wrap width in mm (0: no wrapping)	Rivitysleveys mm (0: ei rivitystä)
-Write the table as CSV to this file	Kirjoita taulukko CSV-muodossa tähän tiedostoon
+Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV	Kirjoita taulukko tähän tiedostoon: Excel-työkirja, jos nimen lopussa on .xlsx, muuten CSV
 Writes the lengths of the cables of the final circuits (of their 3D routes, estimated where not routed) into the cable list	Kirjoittaa ryhmäjohtojen kaapelien pituudet (3D-reittien mukaan, arvioituina jos ei reititetty) kaapeliluetteloon
 Writes the text of a prompt of list_prompts for the project	Kirjoittaa list_prompts-kehotteen tekstin projektille
 X in mm	X millimetreinä

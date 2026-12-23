@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Status** | Proposed |
-| **Roadmap item** | [2.50](../roadmap/phase-2-object-model.md#2-50) (#1068, #1128) |
+| **Roadmap item** | [2.50](../roadmap/phase-2-object-model.md#2-50) (#1068, #1128); [D-C3](../roadmap/decisions.md#d-c3) with [2.51](../roadmap/phase-2-object-model.md#2-51) and [2.52](../roadmap/phase-2-object-model.md#2-52) |
 
 ## Context
 
@@ -52,6 +52,19 @@ per-command rights checks.
   - `run_script` stays as the headless multi-project runner on disk (orthogonal to single-project `run_code`).
   - `batch` stays for external connectors or non-code MCP clients sending static step lists; it is not expanded further.
 
+### What plugins get
+
+Tiers 1 and 2 also get what a team needs to use them; a code mode program is shared as a stored script instead
+([automation.md](../architecture/automation.md#distribution-rollout-trust-and-compatibility)):
+
+- **Distribution** (2.51): install from a folder, a URL or a Git repository, with versions, an update check and
+  uninstall.
+- **Company rollout** (2.52): a plugin set at the company settings level that every workstation loads.
+- **Trust** (2.52): before a plugin first loads, the editor shows its author and what it may do; the company set and
+  plugins signed by a key the company trusts load without the question.
+- **Compatibility** (2.51): `plugin.json` names the range of `API_VERSION` it supports; outside it the plugin is refused
+  at load.
+
 ## Consequences
 
 - Positive: one command registry and one security boundary across editor, CLI, MCP and browser; zero C toolchain
@@ -75,5 +88,6 @@ per-command rights checks.
 ## Links
 
 - [automation.md#code-mode](../architecture/automation.md#code-mode)
+- [automation.md#extension-tiers](../architecture/automation.md#extension-tiers)
 - [Roadmap 2.50](../roadmap/phase-2-object-model.md#2-50)
 - Related: [ADR 0002](0002-operations-write-path.md), [ADR 0007](0007-format-language.md), issues #1068, #1128

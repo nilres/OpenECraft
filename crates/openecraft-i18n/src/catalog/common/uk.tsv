@@ -809,6 +809,7 @@ State	Стан
 Status	Стан
 Step {} of the batch ({}) failed, the batch was taken back: {}	Крок {} пакета ({}) не виконано, пакет скасовано: {}
 Stop	Стоп
+Stored scripts	Збережені скрипти
 String	Ланцюжок
 Strip	Клемник
 Structure	Структура
@@ -910,6 +911,7 @@ Unknown kind of library item: {}	Невідомий вид елемента бі
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
 Unknown macro box	Невідома рамка макросу
+Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown node: {}	Невідомий вузол: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
