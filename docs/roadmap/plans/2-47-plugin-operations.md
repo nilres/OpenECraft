@@ -46,11 +46,14 @@ tests.
 | Record | ID of its own from the project's counter, kind, values by field; a field may refer to an object by ID |
 
 Merge rules of a field: `conflict` (default: changed differently on both sides is reported), `ours`, `max`, `min`,
-`union` (a set). Files: `data/records/<kind>/`, a group file per range of IDs as cables have (`Rule::Group`).
+`union` (a set). A record keeps the rules of its fields other than `conflict` as they were when it was written: git merges
+one file at a time, without the file of the definitions. Files: `data/record_kinds.json` and a file per record in
+`data/records/` (`Rule::Map`).
 
-**Operations.** `TypedOp::Record { id, before, after }` creates, changes and deletes a record, and
-`TypedOp::RecordKind { before, after }` sets a definition. The writes per target get `Target::Record(id)` with the
-field, so an undo stops only at a later change of the same field.
+**Operations.** `TypedOp::Record { id, before, after }` creates, changes and deletes a record; a
+change sets only the fields that differ. The definitions change rarely and are a field of the project as others are
+(`TypedOp::SetField`). The writes per target get `Target::Record(id, field)`, so an undo stops only at a later change of
+the same field.
 
 **Operation kind.** A plugin declares name, title, parameters and the record kinds and areas it changes. The host sends
 `apply` with the parameters and the project; the answer is a list of changes to records and objects, or a changed
@@ -69,7 +72,7 @@ yet is added in PR 5 or named in the plan with its reason.
 
 Each pull request is buildable and tested, in the editor, the command line and MCP, with texts in four languages.
 
-1. **PR 1 (M). Records in the model.** `Project::records`, both typed ops with inverse, apply and writes, files, merge
+1. **PR 1 (M). Records in the model.** `Project::record_kinds` and `records`, the typed op with inverse, apply and writes, files, merge
    rules in the merge driver and the replay, comparison, format number if a release came in between. Tests: undo and
    redo, journal and replay after a kill, two branches that change different fields merge, the same field is reported,
    each rule, records of an unknown plugin survive a save.

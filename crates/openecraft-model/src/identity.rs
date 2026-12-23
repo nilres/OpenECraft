@@ -50,6 +50,7 @@ impl Project {
         ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
         ids.extend(self.preplanning.ids());
+        ids.extend(self.records.keys());
         // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
         ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
         // Their racks (PR 3).

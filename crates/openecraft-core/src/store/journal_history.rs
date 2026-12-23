@@ -714,6 +714,7 @@ fn touches(op: &LineOp, id: u64) -> bool {
     match t {
         TypedOp::RenameDevice { id: device, .. } => *device == id,
         TypedOp::DeviceId { before, after, .. } | TypedOp::ForeignKey { before, after, .. } => [before, after].contains(&&Some(id)),
+        TypedOp::Record { id: record, .. } => *record == id,
         t => t.objects().contains(&id),
     }
 }

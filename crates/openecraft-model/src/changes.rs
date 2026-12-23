@@ -189,6 +189,9 @@ impl ChangeSet {
             TypedOp::Allocate { .. } => {
                 self.0.insert(Input::Area("numbering"));
             }
+            TypedOp::Record { id, .. } => {
+                self.0.extend([Input::Area("records"), Input::Record("records", *id)]);
+            }
             TypedOp::Reorder { object, parent, .. } => match parent {
                 &PROJECT => self.0.extend([Input::Pages, Input::Page(*object)]),
                 parent => page(self, *parent),
@@ -453,6 +456,10 @@ impl Objects {
             // The texts of every holder of the level change, unnamed.
             TypedOp::RenameSegment { .. } => self.partial = true,
             TypedOp::SetField { after, .. } => self.partial |= holds_objects(after.name()),
+            TypedOp::Record { id, before, after } => {
+                let change = if before.is_none() { ObjectChange::Created } else if after.is_none() { ObjectChange::Deleted } else { ObjectChange::Changed };
+                self.add(change, "record", *id);
+            }
             TypedOp::PartRow { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => {}
         }
     }

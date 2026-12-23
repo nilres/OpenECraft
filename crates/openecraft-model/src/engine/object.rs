@@ -6,6 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::geom::P;
+use crate::model::records::Record;
 use crate::model::structure_levels::RenameError;
 use crate::model::*;
 
@@ -554,6 +555,9 @@ pub enum TypedOp {
     ///
     /// [D-R1]: https://github.com/nilres/OpenECraft/blob/master/docs/roadmap/decisions.md#d-r1
     Allocate { group: String, scope: String, value: String, before: Option<u64>, after: Option<u64> },
+    /// Creates (`before` is `None`), deletes (`after` is `None`) or changes the record `id` of a plugin (roadmap 2.47).
+    /// A change sets the fields that differ and is stale only when one of those is not at `before`.
+    Record { id: u64, before: Option<Box<Record>>, after: Option<Box<Record>> },
 }
 
 impl TypedOp {
@@ -615,6 +619,7 @@ impl TypedOp {
             TypedOp::RenameSegment { id, before, after } => TypedOp::RenameSegment { id: *id, before: after.clone(), after: before.clone() },
             TypedOp::ForeignKey { system, foreign, before, after } => TypedOp::ForeignKey { system: system.clone(), foreign: foreign.clone(), before: *after, after: *before },
             TypedOp::Allocate { group, scope, value, before, after } => TypedOp::Allocate { group: group.clone(), scope: scope.clone(), value: value.clone(), before: *after, after: *before },
+            TypedOp::Record { id, before, after } => TypedOp::Record { id: *id, before: after.clone(), after: before.clone() },
         }
     }
 
@@ -682,6 +687,7 @@ impl TypedOp {
                 p.numbering.set_counter(group, scope, *after);
                 Ok(())
             }
+            TypedOp::Record { id, before, after } => super::tables::set_record(&mut p.records, *id, before.as_deref(), after.as_deref()),
             TypedOp::RenameDevice { id, before, after } => super::tables::rename_device(&mut p.devices, &mut p.names, *id, before, after).map(|()| p.adopt_device_id(after)),
             TypedOp::PartRow { at, before, after } => super::tables::set_part(p, *at, before, after),
             TypedOp::SetField { before, after } => {
@@ -728,7 +734,7 @@ impl TypedOp {
             TypedOp::Update { object, page, .. } => vec![*object, *page],
             TypedOp::Move { object, from, to } => vec![*object, from.parent, to.parent],
             TypedOp::Reorder { object, parent, .. } => vec![*object, *parent],
-            TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => Vec::new(),
+            TypedOp::Record { .. } | TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => Vec::new(),
         }
     }
 }
