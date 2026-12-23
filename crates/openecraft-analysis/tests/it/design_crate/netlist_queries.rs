@@ -779,6 +779,38 @@ fn random_edits_give_what_the_legacy_build_gives() {
 }
 
 #[test]
+fn a_core_row_changed_alone_reaches_the_connections() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let before = legacy(&prj).2;
+    let alone = |c: &&Connection| c.cable.is_empty() && c.joint.is_empty() && before.iter().filter(|o| o.key == c.key).count() == 1;
+    let free: Vec<ConnectionKey> = before.iter().filter(alone).map(|c| c.key).take(2).collect();
+    let id = prj.new_id();
+    // A core no wire names: assigned to a connection, then to another one, then without its row.
+    for (what, carried) in [("assigned", Some(free[0])), ("another connection", Some(free[1])), ("row removed", None)] {
+        let mut after = prj.clone();
+        let cable = &mut after.cables[0];
+        match carried {
+            Some(key) => {
+                cable.cores = format!("{} X9", cable.cores.trim_end_matches(" X9"));
+                cable.core_row_mut("X9", || id).unwrap().connection = Some(key);
+            }
+            None => cable.core_rows.retain(|r| r.name != "X9"),
+        }
+        let ran = q.recomputed("connections");
+        let ops = openecraft_core::engine::diff(&prj, &after);
+        apply_same(&mut prj, &mut q, ops, what);
+        assert_eq!(q.recomputed("connections"), ran + 1, "{what}");
+        assert_eq!(q.scanned(), 0, "{what}");
+        let (nl, open) = q.netlists(&prj);
+        let on: Vec<ConnectionKey> = q.connections(&prj, &nl, &open).iter().filter(|c| c.core == "X9" && c.cable == prj.cables[0].tag).map(|c| c.key).collect();
+        assert_eq!(on, carried.into_iter().collect::<Vec<_>>(), "{what}");
+    }
+    assert!(legacy(&prj).2 == before);
+}
+
+#[test]
 fn a_deleted_device_row_and_its_undo_reach_the_connections() {
     let mut prj = k1_of_two_parts();
     prj.devices.get_mut("-K1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "SECOND.PART".into(), count: 1, ..Default::default() });

@@ -28,7 +28,8 @@
 //! - `page_conns(page)`: [`net_connections`] of the nets the page owns, by the index of the net; reads the
 //!   places of their connection points only, so that a parts edit computes again the pages owning a net whose
 //!   device moved in the panel layout and no other.
-//! - `connections`: those of every page in the order of the nets, then the pre-planned ones ([`planned`]).
+//! - `connections`: those of every page in the order of the nets, then the pre-planned ones ([`planned`]);
+//!   the cable and core of each from the core row that carries it ([`by_core_rows`]), as [`connections`] does.
 //!
 //! [`Netlist::build`] (every page scanned, nothing kept) stays beside it as the oracle of
 //! the equality tests and the answer when a query is cancelled.
@@ -245,6 +246,7 @@ fn connections_query(db: &Db, (): ()) -> Result<Vec<Connection>, Error> {
     let mut out: Vec<Connection> = nets.into_iter().flat_map(|(_, c)| c.iter().cloned()).collect();
     let (prj, nl, joints) = (db.get(&CONN_PROJECT, ())?, db.get(&NETLIST, 1)?, db.get(&JOINTS, ())?);
     out.extend(planned(&prj, &nl, &joints, &out));
+    by_core_rows(&prj, &mut out);
     Ok(out)
 }
 
