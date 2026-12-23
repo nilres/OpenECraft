@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Definicja kabla wymaga punktu początkowego i końcowego
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Typowa osłona: screen, roller_blind, blackout, venetian_25 lub louvres_80
 A connection needs two different connection points	Połączenie wymaga dwóch różnych punktów przyłączeniowych
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Wiązanie mówi, jak dwa elementy szafy leżą względem siebie. Elementy można odsunąć: nic nie podąża samo. Rozwiązanie: przesuń elementy z powrotem, zmień wartość wiązania lub usuń je.
 A copper bar needs at least one segment	Szyna miedziana wymaga co najmniej jednego odcinka
 A mounting plane cannot be parallel to {}	Płaszczyzna montażowa nie może być równoległa do {}
 A new formula {} needs its formula	Nowa formuła {} wymaga podania formuły
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Identyfikator konektora (wymagany, chyba że profil jest usuwany)
 Connects two connection points with wires routed around symbols and other wires	Łączy dwa punkty połączeń przewodami prowadzonymi wokół symboli i innych przewodów
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Łączy dwa porty stacji kablem sieciowym; istniejące połączenia na tych portach są zastępowane
+Constraints of the panel layout	Wiązania zabudowy szafy
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopiuje element biblioteki do normy innej niż General, tak jak projekt go teraz rozwiązuje, lub z innej normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopiuje teksty funkcji między schematem jednokreskowym a schematem elektrycznym tam, gdzie jedna strona jest pusta
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopiuje elementy kilka razy w stałej odległości wraz z danymi ich urządzeń (artykuły, kable, listwy zaciskowe, karty PLC); urządzenia otrzymują nowe oznaczenia, zaciski nowe numery
@@ -472,6 +474,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Rozmiar siatki strony w mm, jeden z rozmiarów siatki edytora (Widok › Rozmiar siatki), do którego edytor przyciąga na tej stronie (tylko strony schematu, przeglądowe i graficzne); 0: brak własnego, obowiązuje rozmiar siatki użytkownika
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupuje elementy w zespół, który jest zaznaczany i przesuwany razem; bez nazwy elementy opuszczają swoje zespoły
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Punkt chwytu urządzenia: start (lewa lub górna krawędź), center (domyślnie) lub end (prawa lub dolna krawędź)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Przekazuje programy obudowy do produkcji jako zlecenie: manifest i programy wszystkich jej powierzchni i szyn miedzianych
 Has a divider between power and signal cables	Ma przegrodę między kablami mocy i sygnałowymi
 Height above the floor in metres	Wysokość nad podłogą w metrach
@@ -659,6 +662,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Wyświetla elementy biblioteki projektu z rodzajem, kluczem, ID i skrótem zawartości; skrót zmienia się przy każdej zmianie elementu, także przy zmianie nazwy, jeśli element zawiera swoją nazwę
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Wyświetla wiersze tekstów projektu bez tłumaczenia dla każdego języka docelowego wraz z miejscami ich użycia
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Wyświetla płaszczyzny montażowe szaf z ich powierzchniami, blachami i kołkami dystansowymi
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Wyświetla punkty montażowe szyn obudowy i punkty chwytu jej urządzeń z ich położeniem na płaszczyźnie oraz parę, którą zamontowano każde urządzenie
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Wyświetla schematy numeracji elementów biblioteki: rodzaj, segmenty i poziomy drzewa
 Lists the page templates (built-in and the project's own)	Wyświetla listę szablonów stron (wbudowanych i własnych projektu)
 Lists the page types: the built-in ones and those of the project, with their flags	Wyświetla typy stron: wbudowane i projektu, z ich flagami
@@ -696,7 +700,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Wyświetla listę makr okien umieszczonych na stronach (ramki makr) z makrem, wariantem, wartościami symboli zastępczych i liczbą elementów
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Wyświetla listę tego, co obwód porusza w symulacji: ruchy projektu i ruchy utworzone dla siłowników schematu płynowego, z urządzeniami, które je poruszają, i ich łącznikami pozycyjnymi
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Wymienia, co obliczenia oświetlenia wiedzą o pomieszczeniach: przeznaczenie, wymagane natężenie oświetlenia (lx), równomierność, płaszczyznę roboczą, współczynniki odbicia oraz oprawy z ich miejscem na rzucie pomieszczenia (x, z w mm), wysokością nad podłogą, strumieniem świetlnym (lm), mocą (W) i pochodzeniem ich rozsyłu światła (file, flux: znany jest tylko strumień świetlny, none)
-Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d …)	Wyświetla, gdzie występuje urządzenie: jego symbole na stronach i jego elementy w zabudowie szafy, każdy z typem reprezentacji (multi_line, single_line, overview, panel_2d …)
+Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Wyświetla, gdzie występuje urządzenie: jego symbole na stronach i jego elementy w zabudowie szafy, każdy z typem reprezentacji (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Wyświetla, gdzie część akcesoryjna pasuje w obudowie: wolne pola szafy licznikowej lub rozdzielczej (dane części Fields i Rows), wolne otwory w jej ścianach bocznych na ramkę łączącą obudowy (dane części Opening i Side openings), ściany obudowy, której jest akcesorium, urządzenia, do których części pasuje
 Load losses of the transformer in W (0: typical)	Straty obciążeniowe transformatora w W (0: typowe)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Odbiorniki sieci, obciążenie każdego urządzenia zabezpieczającego, zapotrzebowanie ze współczynnikiem jednoczesności, symetria faz i bilanse obciążenia zasilaczy
@@ -754,7 +758,9 @@ Motions of the simulation	Ruchy symulacji
 Mounting height above the floor in mm (default: that of the part)	Wysokość montażu nad podłogą w mm (domyślnie: ta z artykułu)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Płaszczyzna montażowa: jej nazwa lub numer w szafie (1 to pierwsza)
 Mounting plate size as width and height; empty object restores the centred plate	Rozmiar płyty montażowej jako szerokość i wysokość; pusty obiekt przywraca wyśrodkowaną płytę
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Punkt montażowy szyny: line (dowolne miejsce, domyślnie), start (lewy lub górny koniec), center lub end (prawy lub dolny koniec)
 Mounting size must contain a positive width and height	Rozmiar montażowy musi zawierać dodatnią szerokość i wysokość
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Montuje urządzenie na szynie za pomocą pary punktów: jego punkt chwytu leży na punkcie montażowym szyny (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Przesuwa kolumnę schematu oznaczania przed inną kolumnę; eksportowane oznaczenia mają tę kolejność
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Przesuwa punkt pośredni trasy przewodu, kabla lub węża; prowadzenie zgłasza błąd, gdy trasa nie może przez niego przejść
 Moves a core of a cable before another core; wires keep their cores	Przenosi żyłę kabla przed inną żyłę; przewody zachowują swoje żyły
@@ -1021,6 +1027,7 @@ Pin designation	Oznaczenie pinu
 Pin designation to put it before; without it: at the end	Oznaczenie pinu, przed którym go umieścić; bez niego: na końcu
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Przypina element biblioteki do rewizji projektu: synchronizacja biblioteki wyświetla go jako przypięty i nie zastępuje go ani nie usuwa, także gdy źródło jest nowsze, dopóki nie zostanie odpięty
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Przypina element biblioteki do normy z listy jego rodzaju, aby jego klucz był rozwiązywany stamtąd niezależnie od tego, co stoi przed nią
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Miejsce punktu chwytu na linii w mm od początku szyny; domyślnie miejsce najbliższe urządzeniu
 Placed by hand: X offset of its first contact from the insertion point in mm	Umieszczony ręcznie: przesunięcie X pierwszego styku od punktu wstawienia w mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Umieszczony ręcznie: przesunięcie Y pierwszego styku od punktu wstawienia w mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Wartości symboli zastępczych KEY=wartość; KEY2=wartość (mogą zawierać {OPTION})
@@ -1116,6 +1123,7 @@ Quantity per end (default 1)	Ilość na koniec (domyślnie 1)
 R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
 Rack number	Numer kasety
 Rail id (action rail)	Identyfikator szyny (akcja rail)
+Rail id; the nearest rail on the face of the device by default	ID szyny; domyślnie najbliższa szyna na płaszczyźnie urządzenia
 Rapid traverse, mm/min	Posuw szybki, mm/min
 Rated current of the supply in A (0: not limited)	Prąd znamionowy zasilania w A (0: bez ograniczenia)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Moc znamionowa transformatora zasilającego w kVA (0: brak, prądy zwarciowe są podane)

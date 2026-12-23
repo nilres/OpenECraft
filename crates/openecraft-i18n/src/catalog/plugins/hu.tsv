@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Gyakori árnyékoló: screen, roller_blind, blackout, venetian_25 vagy louvres_80
 A connection needs two different connection points	Egy összeköttetéshez két különböző csatlakozási pont kell
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	A kényszer megmondja, hogyan helyezkedik el egymáshoz képest a szekrény két eleme. Az elemek elmozdíthatók: magától semmi sem követi őket. Megoldás: tolja vissza az elemeket, módosítsa a kényszer értékét, vagy törölje.
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Két állomásport összekötése hálózati kábellel; az e portokon már meglévő kapcsolatok lecserélődnek
+Constraints of the panel layout	A szekrényelrendezés kényszerei
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Egy könyvtárelemet a General-tól eltérő szabványba másol, ahogy a projekt most feloldja, vagy egy másik szabványból
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra a készülékeik adataival (cikkek, kábelek, sorkapocslécek, PLC-kártyák); a készülékek új azonosítót, a sorkapcsok új számot kapnak
@@ -472,6 +474,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Az oldal rácsmérete mm-ben, a szerkesztő egyik rácsmérete (Nézet › Rácsméret), amelyhez a szerkesztő ezen az oldalon igazít (csak kapcsolási rajz-, áttekintő és grafikus oldalak); 0: nincs saját, a felhasználó rácsmérete érvényes
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Elemeket csoportosít egy együtt kijelölt és mozgatott szerelvénybe; név nélkül az elemek kilépnek a szerelvényeikből
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Generálandó csoportok, helyettesítő karakterek megengedettek (-X*, -W1); üres: az összes
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	A készülék fogópontja: start (bal vagy felső él), center (alapértelmezett) vagy end (jobb vagy alsó él)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Átadja egy szekrény programjait megbízásként a gyártásnak: az összes felület és rézsín manifestje és programjai
 Has a divider between power and signal cables	Elválasztó van a teljesítmény- és jelkábelek között
 Height above the floor in metres	Padló feletti magasság méterben
@@ -658,6 +661,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Felsorolja a projekt könyvtárelemeit fajtával, kulccsal, azonosítóval és tartalom-hash-sel; a hash az elem minden változásával változik, átnevezéskor is, ha az elem tartalmazza a nevét
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Felsorolja a projektszövegek fordítás nélküli sorait célnyelvenként, a használatuk helyeivel
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Felsorolja a szekrények szerelősíkjait felületeikkel, lemezeikkel és távtartóikkal
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Felsorolja a szekrény sínjeinek szerelési pontjait és készülékeinek fogópontjait a felületen elfoglalt helyükkel, valamint a párt, amellyel az egyes készülékek fel vannak szerelve
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Felsorolja a könyvtárelemek számozási sémáit: fajta, szegmensek és a fa szintjei
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the page types: the built-in ones and those of the project, with their flags	Felsorolja az oldaltípusokat: a beépítetteket és a projekt sajátjait, jelzőikkel
@@ -695,7 +699,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Felsorolja az oldalakon elhelyezett ablakmakrókat (makródobozokat) a makróval, változattal, helyőrzőértékekkel és az elemek számával
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Felsorolja, mit mozgat az áramkör a szimulációban: a projekt mozgásait és a fluidterv hengereihez létrehozottakat, az őket mozgató készülékekkel és a helyzetkapcsolóikkal
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Felsorolja, mit tud a világításszámítás a helyiségekről: használat, előírt megvilágítás (lx), egyenletesség, munkasík, reflexiós tényezők, és a lámpatestek a helyiség alaprajzán lévő helyükkel (x, z mm-ben), a padló feletti magassággal, fényárammal (lm), teljesítménnyel (W) és a fényeloszlásuk eredetével (file, flux: csak a fényáram ismert, none)
-Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d …)	Felsorolja, hol jelenik meg egy készülék: szimbólumai az oldalakon és elemei a szekrényelrendezésben, mindegyik az ábrázolástípusával (multi_line, single_line, overview, panel_2d …)
+Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Felsorolja, hol jelenik meg egy készülék: szimbólumai az oldalakon és elemei a szekrényelrendezésben, mindegyik az ábrázolástípusával (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Felsorolja, hová illik egy tartozék a szekrényben: a mérő- vagy elosztószekrény szabad mezői (Fields és Rows alkatrészadat), oldalfalainak szabad nyílásai a szekrényeket összekötő kerethez (Opening és Side openings alkatrészadat), annak a szekrénynek az oldalai, amelynek tartozéka, az eszközök, amelyek alkatrészéhez illik
 Load losses of the transformer in W (0: typical)	A transzformátor rövidzárási veszteségei W-ban (0: tipikus)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	A hálózat fogyasztói, az egyes védőkészülékek terhelése, igény az egyidejűségi tényezővel, fázisszimmetria és a tápegységek terhelési mérlege
@@ -753,7 +757,9 @@ Motions of the simulation	A szimuláció mozgásai
 Mounting height above the floor in mm (default: that of the part)	Szerelési magasság a padló felett mm-ben (alapértelmezett: a cikké)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	A sín szerelési pontja: line (bárhol, alapértelmezett), start (bal vagy felső vég), center vagy end (jobb vagy alsó vég)
 Mounting size must contain a positive width and height	A szerelési méretnek pozitív szélességet és magasságot kell tartalmaznia
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Készüléket szerel sínre pontpárral: a fogópontja a sín szerelési pontjára kerül (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Egy feliratozási séma oszlopát egy másik oszlop elé helyezi; az exportált feliratozás ezt a sorrendet követi
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Áthelyezi egy vezeték, kábel vagy cső nyomvonalának egy támpontját; a fektetés hibát jelez, ahol a nyomvonal nem vezethető át rajta
 Moves a core of a cable before another core; wires keep their cores	Egy kábel erét egy másik ér elé helyezi; a vezetékek megtartják az ereiket
@@ -1020,6 +1026,7 @@ Pin designation	Láb megnevezése
 Pin designation to put it before; without it: at the end	Annak a lábnak a megnevezése, amely elé kerül; nélküle: a végére
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Egy könyvtárelemet a projekt revíziójához rögzít: a könyvtár szinkronizálása rögzítettként listázza, és nem cseréli le és nem távolítja el, akkor sem, ha a forrás újabb, amíg fel nem oldják
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Egy könyvtárelemet a fajtája listájának egy szabványához rögzít, hogy a kulcsa onnan oldódjon fel, bármi álljon is előtte
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	A fogópont helye a vonalon mm-ben a sín kezdetétől; alapértelmezés szerint a készülékhez legközelebbi hely
 Placed by hand: X offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező X eltolása a beszúrási ponttól mm-ben
 Placed by hand: Y offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező Y eltolása a beszúrási ponttól mm-ben
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek KEY=érték; KEY2=érték ({OPTION} használható)
@@ -1115,6 +1122,7 @@ Quantity per end (default 1)	Mennyiség végenként (alapértelmezés: 1)
 R/X ratio of the supply impedance	A betáplálás impedanciájának R/X aránya
 Rack number	Modultartó száma
 Rail id (action rail)	Sínazonosító (rail művelet)
+Rail id; the nearest rail on the face of the device by default	A sín azonosítója; alapértelmezés szerint a készülék felületén lévő legközelebbi sín
 Rapid traverse, mm/min	Gyorsjárat, mm/min
 Rated current of the supply in A (0: not limited)	A betáplálás névleges árama A-ben (0: korlátlan)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	A betáplálást tápláló transzformátor névleges teljesítménye kVA-ban (0: nincs, a zárlati áramok meg vannak adva)

@@ -1408,7 +1408,9 @@ One schematic page, the potentials of IEC 60204-1	Eén schemapagina, de potentia
 One-way flow control valve	Smoorterugslagventiel
 Only a luminaire on the ceiling hangs below it	Alleen een armatuur op het plafond hangt eronder
 Only a luminaire on the ceiling is moved on the floor plan	Alleen een armatuur op het plafond wordt in de plattegrond verplaatst
+Only a place on the line of the rail takes an offset	Alleen een plaats op de lijn van de rail heeft een afstand
 Only another enclosure can be bayed there	Daar kan alleen een andere behuizing aangebouwd worden
+Only devices are mounted on a rail	Alleen apparaten worden op een rail gemonteerd
 Only revisions that are not released can be submitted	Alleen revisies die niet zijn vrijgegeven, kunnen worden ingediend
 Only symbols of the symbol library can be scaled	Alleen symbolen uit de symboolbibliotheek kunnen worden geschaald
 Only {}	Alleen {}
@@ -2274,6 +2276,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Het armatuur kan 0 tot {} mm
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The maintenance factor is above 0 and at most 1	De onderhoudsfactor is boven 0 en hoogstens 1
 The median illuminance outside is 0 or above	De mediaan van de verlichtingssterkte buiten is 0 of hoger
+The middle of the device would not be on the rail	Het midden van het apparaat zou niet op de rail liggen
 The middle of the furniture has to lie in the floor plan of {}	Het midden van het meubel moet in de plattegrond van {} liggen
 The middle of the task area has to lie in the floor plan of {}	Het midden van het taakgebied moet in de plattegrond van {} liggen
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
@@ -2347,6 +2350,7 @@ The workbook has no sheet	De werkmap heeft geen werkblad
 The working plane has to lie between the floor and the ceiling at {} mm	Het werkvlak moet op {} mm tussen de vloer en het plafond liggen
 The year of weather does not hold the 8760 hours of a year	Het weerjaar bevat niet de 8760 uren van een jaar
 There is no element at place {}	Er is geen element op positie {}
+There is no mounting rail on the face of the device	Er is geen montagerail op het vlak van het apparaat
 Thermal overload relay	Thermisch overbelastingsrelais
 Thermal overload relay 1-pole	Thermisch overbelastingsrelais 1-polig
 Thermal overload relay 2-pole	Thermisch overbelastingsrelais 2-polig
@@ -2468,10 +2472,12 @@ Unknown cable {}	Onbekende kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
+Unknown handle: {}	Onbekend grijppunt: {}
 Unknown job {}	Onbekende opdracht {}
 Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown macro	Onbekende macro
+Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown object: {}	Onbekend object: {}
 Unknown representation type: {}	Onbekend weergavetype: {}
@@ -2974,6 +2980,8 @@ yellow	geel
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: het railsysteem met {} rails verbindt {} geleiders ({}): kortsluiting
 {}: the busbar {} of earth electrode {} does not exist	{}: de rail {} van aardelektrode {} bestaat niet
 {}: the class {} has the letter code {} in {}	{}: de klasse {} heeft de lettercode {} in {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: de voorwaarde {} ({}) noemt een element of een punt dat niet bestaat
+{}: the constraint {} ({}) of {} is off by {}	{}: de voorwaarde {} ({}) van {} wijkt {} af
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: de uitsparing voor {} reikt over de naad tussen de deurvleugels en wordt met de hand gemaakt
 {}: the device has its main function at symbol {}; place that function instead	{}: de hoofdfunctie van het apparaat staat bij symbool {}; plaats die functie
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: het apparaat heeft geen hoofdfunctie om in de kastlay-out te plaatsen; gebruik place_panel_device

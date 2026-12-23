@@ -1405,7 +1405,9 @@ One schematic page, the potentials of IEC 60204-1	Egy kapcsolásirajz-oldal, az 
 One-way flow control valve	Egyirányú fojtószelep
 Only a luminaire on the ceiling hangs below it	Csak a mennyezeten lévő lámpatest függeszthető alá
 Only a luminaire on the ceiling is moved on the floor plan	Csak a mennyezeten lévő lámpatest mozgatható az alaprajzon
+Only a place on the line of the rail takes an offset	Csak a sín vonalán lévő helynek van távolsága
 Only another enclosure can be bayed there	Oda csak egy másik szekrény sorolható
+Only devices are mounted on a rail	Sínre csak készülékek szerelhetők
 Only revisions that are not released can be submitted	Csak a ki nem adott revíziók küldhetők be
 Only symbols of the symbol library can be scaled	Csak a szimbólumtár szimbólumai méretezhetők
 Only {}	Csak {}
@@ -2270,6 +2272,7 @@ The luminaire can hang 0 to {} mm below the ceiling	A lámpatest 0–{} mm-rel l
 The macro box has no items left	A makródoboznak nem maradt eleme
 The maintenance factor is above 0 and at most 1	A karbantartási tényező 0 fölött van és legfeljebb 1
 The median illuminance outside is 0 or above	A kinti megvilágítás mediánja 0 vagy afölött van
+The middle of the device would not be on the rail	A készülék közepe nem lenne a sínen
 The middle of the furniture has to lie in the floor plan of {}	A bútor közepének a(z) {} alaprajzán kell feküdnie
 The middle of the task area has to lie in the floor plan of {}	A látási feladat területe közepének a(z) {} alaprajzán kell feküdnie
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
@@ -2343,6 +2346,7 @@ The workbook has no sheet	A munkafüzetben nincs munkalap
 The working plane has to lie between the floor and the ceiling at {} mm	A munkasíknak a padló és a mennyezet között kell feküdnie {} mm-nél
 The year of weather does not hold the 8760 hours of a year	Az időjárási év nem tartalmazza az év 8760 óráját
 There is no element at place {}	A(z) {}. helyen nincs elem
+There is no mounting rail on the face of the device	A készülék felületén nincs szerelősín
 Thermal overload relay	Hőkioldós túlterhelésrelé
 Thermal overload relay 1-pole	Termikus túlterhelésrelé, 1 pólusú
 Thermal overload relay 2-pole	Termikus túlterhelésrelé, 2 pólusú
@@ -2464,10 +2468,12 @@ Unknown cable {}	Ismeretlen kábel: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Ismeretlen másolási terjedelem: {}; adja meg a full, without_reports, header vagy interactive értéket
 Unknown function {}	Ismeretlen függvény: {}
 Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
+Unknown handle: {}	Ismeretlen fogópont: {}
 Unknown job {}	Ismeretlen megbízás: {}
 Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
+Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
@@ -2970,6 +2976,8 @@ yellow	sárga
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: a(z) {} sínes gyűjtősín-rendszer {} vezetőt köt össze ({}): rövidzárlat
 {}: the busbar {} of earth electrode {} does not exist	{}: a(z) {} sín a(z) {} földelőhöz nem létezik
 {}: the class {} has the letter code {} in {}	{}: a(z) {} osztály betűkódja {} itt: {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: a(z) {} kényszer ({}) nem létező elemre vagy pontra hivatkozik
+{}: the constraint {} ({}) of {} is off by {}	{}: a(z) {} kényszer ({}), {}: az eltérés {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: a(z) {} kivágása átnyúlik az ajtószárnyak közötti illesztésen, kézzel készül
 {}: the device has its main function at symbol {}; place that function instead	{}: az eszköz főfunkciója a(z) {} szimbólumnál van; inkább azt a funkciót helyezze el
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: az eszköznek nincs főfunkciója, amely a szekrényelrendezésben elhelyezhető; használja ezt: place_panel_device

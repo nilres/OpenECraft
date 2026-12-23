@@ -1418,7 +1418,9 @@ One schematic page, the potentials of IEC 60204-1	Jedna strona schematu, potencj
 One-way flow control valve	Zawór dławiąco-zwrotny
 Only a luminaire on the ceiling hangs below it	Tylko oprawa na suficie może być zawieszona pod nim
 Only a luminaire on the ceiling is moved on the floor plan	Tylko oprawa na suficie jest przesuwana na rzucie
+Only a place on the line of the rail takes an offset	Tylko miejsce na linii szyny przyjmuje odległość
 Only another enclosure can be bayed there	Można tam dołączyć tylko inną obudowę
+Only devices are mounted on a rail	Na szynie montuje się tylko urządzenia
 Only revisions that are not released can be submitted	Przesłać można tylko rewizje, które nie zostały wydane
 Only symbols of the symbol library can be scaled	Skalować można tylko symbole z biblioteki symboli
 Only {}	Tylko {}
@@ -2290,6 +2292,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The maintenance factor is above 0 and at most 1	Współczynnik utrzymania jest powyżej 0 i co najwyżej 1
 The median illuminance outside is 0 or above	Mediana natężenia oświetlenia na zewnątrz wynosi 0 lub więcej
+The middle of the device would not be on the rail	Środek urządzenia nie leżałby na szynie
 The middle of the furniture has to lie in the floor plan of {}	Środek mebla musi leżeć na rzucie {}
 The middle of the task area has to lie in the floor plan of {}	Środek obszaru zadania wzrokowego musi leżeć na rzucie {}
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
@@ -2363,6 +2366,7 @@ The workbook has no sheet	Skoroszyt nie ma arkusza
 The working plane has to lie between the floor and the ceiling at {} mm	Płaszczyzna robocza musi leżeć między podłogą a sufitem na {} mm
 The year of weather does not hold the 8760 hours of a year	Rok pogodowy nie zawiera 8760 godzin roku
 There is no element at place {}	Na pozycji {} nie ma elementu
+There is no mounting rail on the face of the device	Na płaszczyźnie urządzenia nie ma szyny montażowej
 Thermal overload relay	Przekaźnik termiczny
 Thermal overload relay 1-pole	Przekaźnik przeciążeniowy termiczny 1-biegunowy
 Thermal overload relay 2-pole	Przekaźnik przeciążeniowy termiczny 2-biegunowy
@@ -2485,10 +2489,12 @@ Unknown cable {}	Nieznany kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Nieznany zakres kopii {}: podaj full, without_reports, header lub interactive
 Unknown function {}	Nieznana funkcja {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
+Unknown handle: {}	Nieznany punkt chwytu: {}
 Unknown job {}	Nieznane zlecenie {}
 Unknown kind of furniture: {}	Nieznany rodzaj mebla: {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
+Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown object: {}	Nieznany obiekt: {}
 Unknown representation type: {}	Nieznany typ reprezentacji: {}
@@ -2997,6 +3003,8 @@ yellow	żółty
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: system szyn zbiorczych z {} szynami łączy {} przewody ({}): zwarcie
 {}: the busbar {} of earth electrode {} does not exist	{}: szyna {} uziomu {} nie istnieje
 {}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: wiązanie {} ({}) wskazuje element lub punkt, który nie istnieje
+{}: the constraint {} ({}) of {} is off by {}	{}: wiązanie {} ({}) elementów {} odbiega o {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
 {}: the device has its main function at symbol {}; place that function instead	{}: funkcja główna urządzenia jest przy symbolu {}; umieść zamiast tego tę funkcję
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: urządzenie nie ma funkcji głównej do umieszczenia w zabudowie szafy; użyj place_panel_device
