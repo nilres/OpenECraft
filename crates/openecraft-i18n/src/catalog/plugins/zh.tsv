@@ -1721,6 +1721,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} is a built-in title block; give the title block a new name	{} 是内置标题栏；请为标题栏指定新名称
 {} is a room already	{} 已经是房间
 {} is a room: use mount_on_wall	{} 是房间：请使用 mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} 已放置在机柜 {} 中：请用 set_panel_item 更改位置
 {} is ambiguous: use #id:pin	{} 不明确：请使用 #id:pin
 {} is an enclosure already	{} 已经是机柜
 {} is no EPLAN variant of part {} and no symbol of the project	{} 既不是部件 {} 的 EPLAN 变体，也不是项目符号

@@ -1721,6 +1721,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is a built-in title block; give the title block a new name	{}은(는) 기본 제공 표제란입니다. 표제란에 새 이름을 지정하십시오
 {} is a room already	{}은(는) 이미 방입니다
 {} is a room: use mount_on_wall	{}은(는) 방입니다: mount_on_wall을 사용하십시오
+{} is already placed in enclosure {}: change its position with set_panel_item	{}은(는) 이미 외함 {}에 배치되어 있습니다: set_panel_item으로 위치를 변경하세요
 {} is ambiguous: use #id:pin	{}이(가) 모호합니다. #id:pin을 사용하세요
 {} is an enclosure already	{}은(는) 이미 외함입니다
 {} is no EPLAN variant of part {} and no symbol of the project	{}은(는) 부품 {}의 EPLAN 변형도 프로젝트 기호도 아닙니다
