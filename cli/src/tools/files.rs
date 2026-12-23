@@ -476,9 +476,12 @@ pub(crate) fn schemas(defs: &Project) -> Result<std::collections::BTreeMap<Strin
     schema::schemas(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)
 }
 
+/// The names and contents of project files.
+type Files = Vec<(String, Vec<u8>)>;
+
 /// The files of the demo and every example project the schemas are learnt from, made once.
 fn sample_files() -> Result<&'static [(String, Vec<u8>)], String> {
-    static FILES: std::sync::OnceLock<Result<Vec<(String, Vec<u8>)>, String>> = std::sync::OnceLock::new();
+    static FILES: std::sync::OnceLock<Result<Files, String>> = std::sync::OnceLock::new();
     let made = FILES.get_or_init(|| {
         let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
         let mut files = Vec::new();
