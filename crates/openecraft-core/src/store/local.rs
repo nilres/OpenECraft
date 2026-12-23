@@ -55,6 +55,14 @@ const ANSWER_TIMEOUT: Duration = Duration::from_secs(60);
 /// How long a client waits for an answer: a request the host took is answered after its
 /// work (a fold of its journal), however long the wait for it was.
 const CLIENT_TIMEOUT: Duration = Duration::from_secs(600);
+/// How often and how long apart a client looks for the session file of a host that starts
+/// just now ([`Client::join_waiting`]).
+const JOIN_TRIES: u32 = 50;
+const JOIN_PAUSE: Duration = Duration::from_millis(20);
+/// How often a host tries again to take the lock, and how long apart: a program that only
+/// asks whether the folder is hosted ([`is_hosted`]) keeps it from the host for a moment.
+const HOLD_TRIES: u32 = 3;
+const HOLD_PAUSE: Duration = Duration::from_millis(1);
 /// The longest request (a transaction that sets whole fields).
 const MAX_REQUEST: u64 = 512 << 20;
 /// How long the listener waits for a transaction to publish before it answers [`Request::Since`] with none.
@@ -275,14 +283,23 @@ impl Host {
         if !fs.stat(project_dir)?.is_dir {
             return Err(io::Error::new(io::ErrorKind::NotADirectory, project_dir.display().to_string()));
         }
-        let Some(lock) = fs.try_hold(&project_dir.join(LOCK_FILE))? else { return Ok(None) };
+        let mut lock = fs.try_hold(&project_dir.join(LOCK_FILE))?;
+        for _ in 0..HOLD_TRIES {
+            if lock.is_some() {
+                break;
+            }
+            std::thread::sleep(HOLD_PAUSE);
+            lock = fs.try_hold(&project_dir.join(LOCK_FILE))?;
+        }
+        let Some(lock) = lock else { return Ok(None) };
+        let file = project_dir.join(SESSION_DIR).join(LOCAL_FILE);
+        // Left by a host that was killed: a client must not take it for the file of this one.
+        _ = fs.remove_file(&file);
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
         let port = listener.local_addr()?.port();
         let key = format!("{:016x}{:016x}", uuid::random(), uuid::random());
         let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: program_number(&*fs) };
-        let dir = project_dir.join(SESSION_DIR);
-        fs.create_dir_all(&dir)?;
-        let file = dir.join(LOCAL_FILE);
+        fs.create_dir_all(&project_dir.join(SESSION_DIR))?;
         fs.write_atomic(&file, &serde_json::to_vec_pretty(&announced).map_err(io::Error::other)?)?;
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
@@ -455,6 +472,18 @@ impl Client {
         }
     }
 
+    /// [`Client::join`] that waits a moment for the session file: a host that starts just now
+    /// holds the lock before it wrote the file, and one that ends removed it already.
+    pub fn join_waiting(fs: &dyn FileSystem, project_dir: &Path) -> Result<Join, String> {
+        for _ in 0..JOIN_TRIES {
+            if let Ok(found) = Client::join(fs, project_dir) {
+                return Ok(found);
+            }
+            std::thread::sleep(JOIN_PAUSE);
+        }
+        Client::join(fs, project_dir)
+    }
+
     /// Asks the host to fold its journal into the files; the last folded number.
     pub fn fold(&self) -> Result<u64, Failed> {
         match self.ask(Request::Fold)? {
@@ -533,7 +562,7 @@ fn refused(answer: Answer) -> Failed {
 /// refuses the commit, when transactions wait (no program answered, or one that has the
 /// folder open without hosting it has some).
 pub fn fold_before_commit(fs: &dyn FileSystem, project_dir: &Path) -> Result<u64, String> {
-    let asked = match Client::join(fs, project_dir) {
+    let asked = match Client::join_waiting(fs, project_dir) {
         Ok(Join::Joined(host)) => host.fold().map(Some).map_err(|e| e.to_string()),
         Ok(Join::Alone) => Ok(None),
         Err(e) => Err(e),

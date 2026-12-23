@@ -12,6 +12,7 @@ use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value as Json;
 
+use crate::model::options::ModelOptions;
 use crate::model::Project;
 
 use super::journal::{Line, LineOp};
@@ -380,6 +381,8 @@ fn beside_conflict(p: &Project, op: &TypedOp) -> Option<TypedOp> {
             let rest = merge_beside(&**before, &**after, &now).filter(|rest| *rest != now)?;
             Some(TypedOp::Device { tag: tag.clone(), id: *id, before: Some(Box::new(now)), after: Some(Box::new(rest)) })
         }
+        // The content they parked is put already.
+        TypedOp::SetField { before, after } if parks(before) || parks(after) => None,
         TypedOp::SetField { before, after } if before.name() == after.name() && !op.is_whole_objects() => {
             let now = before.current(p);
             let rest = merge_beside(&**before, &**after, &now).filter(|rest| !rest.same(&now))?;
@@ -446,6 +449,38 @@ fn property_of(op: &TypedOp) -> String {
         TypedOp::ForeignKey { .. } => "object".into(),
         TypedOp::Allocate { .. } => "counter".into(),
         TypedOp::Update { .. } | TypedOp::Device { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } => String::new(),
+    }
+}
+
+/// Whether the value is options with content parked in them, as versions before roadmap 2.23 wrote them.
+fn parks(value: &FieldValue) -> bool {
+    matches!(value, FieldValue::model_options(o) if o.parked.0)
+}
+
+/// A change of the options in a line of an older version: the content it parked or put back, then the options.
+fn replay_parked(p: &mut Project, op: &TypedOp, before: &FieldValue, after: &FieldValue) -> Outcome {
+    let (FieldValue::model_options(b), FieldValue::model_options(a)) = (before, after) else {
+        return Outcome::Conflict(format!("field:{}", after.name()), String::new(), None);
+    };
+    let start = (p.pages.clone(), p.model_options.clone());
+    crate::options::follow_parked(p, b, a);
+    // The options alone: their content is where it belongs now.
+    let with = |p: &Project, o: &ModelOptions| FieldValue::model_options(ModelOptions { options: o.options.clone(), ..p.model_options.clone() });
+    let mut conflict = None;
+    match merge(&with(p, b), &with(p, a), &with(p, &p.model_options)) {
+        Ok(FieldValue::model_options(merged)) => p.model_options.options = merged.options,
+        Ok(_) => {}
+        Err((paths, _)) => conflict = Some(paths.join(",")),
+    }
+    crate::options::settle(p);
+    match conflict {
+        // Over the content as it is settled now.
+        Some(property) => {
+            let set = TypedOp::SetField { before: std::sync::Arc::new(with(p, &p.model_options)), after: std::sync::Arc::new(with(p, a)) };
+            Outcome::Conflict("field:model_options".into(), property, Some(set))
+        }
+        None if start.0 == p.pages && start.1 == p.model_options => Outcome::Already,
+        None => Outcome::Applied(op.clone()),
     }
 }
 
@@ -575,6 +610,7 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
                 _ => put(p, op, &target),
             }
         }
+        TypedOp::SetField { before, after } if parks(before) || parks(after) => replay_parked(p, op, before, after),
         TypedOp::SetField { before, after } => {
             let target = format!("field:{}", after.name());
             if after.is_in(p) {

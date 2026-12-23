@@ -406,6 +406,8 @@ fn replay_conflicts(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn take_replayed(s: &mut Session, a: &Args) -> Result<Value, String> {
+    // The conflicts are the project's and wait with it.
+    super::branches::on_project(s)?;
     let picked = a
         .str("take")
         .unwrap_or_default()

@@ -966,6 +966,23 @@ fn a_step_on_a_device_the_host_journaled_reads_as_the_step_sent() {
 }
 
 #[test]
+fn a_guest_that_opened_while_the_host_had_lines_to_fold_writes_no_file_when_it_closes() {
+    let (_dir, manifest) = project_folder("close-beside");
+    let mut first = open_folder(&manifest);
+    first.edit(Origin::Editor, "rename", |p| p.info.name = "Not folded yet".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Of the guest".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "Of the guest" && !s[1].dirty());
+    second.guest.as_mut().unwrap().guest.set_other_program();
+    drop(second);
+    assert_ne!(stored_page_name(&manifest), "Of the guest", "the host has the step and folds it");
+    first.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Of the guest");
+}
+
+#[test]
 fn a_guest_that_closes_after_its_host_was_killed_keeps_what_the_host_never_took() {
     let (_dir, manifest) = project_folder("close-orphan");
     let mut first = open_folder(&manifest);
@@ -1026,4 +1043,28 @@ fn of_two_guests_of_a_killed_host_one_hosts_and_the_edits_of_both_stay() {
     host.fold_now();
     assert_eq!(stored_names(&manifest), ["Of the second", "Of the third"]);
     assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.info.name, "Of the host");
+}
+
+#[test]
+fn a_request_that_waits_for_the_end_of_an_edit_is_not_done_in_the_project_opened_next() {
+    let (_dir, manifest) = project_folder("next");
+    let mut s = open_folder(&manifest);
+    let name = s.prj.pages[0].name.clone();
+    let txn = rename_page(&s.prj, &name, "From the command line");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let asking = std::thread::spawn(move || {
+        let Ok(Join::Joined(client)) = Client::join(&openecraft_core::fsys::Native, &dir) else { panic!("joins the host") };
+        client.apply(&txn)
+    });
+    let start = std::time::Instant::now();
+    while !s.has_requests() && start.elapsed() < std::time::Duration::from_secs(10) {
+        s.serve_clients(false);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(s.has_requests(), "kept for the end of the edit");
+    // The same pages in a project that is no folder: the transaction would fit.
+    s.replace(demo_project(), None, None);
+    assert!(!s.has_requests() && !s.serve_clients(true));
+    assert_eq!(s.prj.pages[0].name, name);
+    assert!(asking.join().unwrap().is_err(), "the other program hears that it is not done");
 }

@@ -373,7 +373,7 @@ pub struct Session {
     save_error: Option<String>,
     /// The lease of a share this session hosts its folder under ([`Session::host_under_lease`]).
     lease: Option<openecraft_core::store::lease::Held>,
-    /// The last folded sequence number, for the heartbeat of the lease.
+    /// The last folded sequence number of the folder of `lease`, for its heartbeat.
     lease_folded: u64,
     /// Files of the folder another program changed that a fold kept: they are read again.
     foreign: Option<Foreign>,
@@ -478,6 +478,8 @@ pub struct Session {
     /// Edits taken back, with their reason, to be shown once: they changed a protected object or device (roadmap 2.36),
     /// or their ops did not fit the committed project.
     pub refused: Vec<String>,
+    /// The branch shown (roadmap 3.12), with the project that waits beside it.
+    pub on_branch: Option<branches::OnBranch>,
     /// The rights of the user on the project (roadmap 4.11): direct edits are checked against them when committed, as
     /// the commands of `Plugins` (which hold the same rights) are; the default allows everything.
     pub rights: openecraft_core::collab::Rights,
@@ -760,6 +762,7 @@ impl Session {
             parts_narrowing: None,
             structure_kept: Vec::new(),
             refused: Vec::new(),
+            on_branch: None,
             rights: Default::default(),
             probe: Default::default(),
             library_watch: Default::default(),
@@ -783,6 +786,9 @@ impl Session {
     /// folder first. A project folder replays the transactions of its journal that its files
     /// lack ([`replay`]): the next fold writes them.
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
+        // Another project opened over a branch: the branch keeps its last steps, the project waited in its folder.
+        self.flush_branch();
+        self.on_branch = None;
         // What the folder of the project before lacks goes there first, with the last steps of its
         // guests. The same folder opened again is read once more: it was read beside the window,
         // while this session still took steps of other programs and folded them.
@@ -1008,6 +1014,8 @@ impl Session {
     /// The journal of the folder starts a new editing session; what the folder before lacked
     /// is not written to it (fold first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
+        // A branch saved as a project of its own is that project from now on.
+        self.on_branch = None;
         let from = self.drawings.take();
         self.attach(from);
     }
@@ -1095,6 +1103,11 @@ impl Session {
         if let Some(local::Found::Joined(joined)) = manifest.as_deref().filter(|_| self.fs.is_none()).map(|m| self.host_or_join(m, Vec::new(), local::ANNOUNCE_TRIES)) {
             self.guest = Some(*joined);
             self.journal = None;
+        }
+        if self.stored_at != manifest {
+            // The lease is of the folder before: this one is hosted under one of its own, or none.
+            self.lease = None;
+            self.lease_folded = 0;
         }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
@@ -1329,6 +1342,7 @@ impl Session {
     /// Hands the committed transactions (an edit, undo or redo) to the journal and folds them
     /// into the files when it is time ([`FoldTimes`]).
     fn flush_store(&mut self) {
+        self.flush_branch();
         if self.stored.is_none() {
             return;
         }
@@ -1558,8 +1572,10 @@ impl Session {
     /// [`Session::replay_conflicts`]) as one undo step ([`crate::conflicts::take_ops`]); the
     /// other conflicts keep the files' values. The list is empty afterwards. An error, changing
     /// nothing and keeping the list, for an index that is not there or a conflict that no
-    /// longer fits the project (it was edited since).
+    /// longer fits the project (it was edited since), and while a branch is shown: the conflicts
+    /// are the project's and wait with it.
     pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), String> {
+        self.not_shown()?;
         let ops = crate::conflicts::take_ops(&self.prj, &self.replay_conflicts, picked)?;
         if !ops.is_empty() {
             self.edit_ops(openecraft_core::engine::Origin::Editor, "replay_conflicts", ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())?;
@@ -1636,7 +1652,10 @@ impl Session {
                     return;
                 }
                 self.unfolded_since = None;
-                self.lease_folded = seq.unwrap_or(self.lease_folded);
+                // With files kept as another program's the folded number stayed.
+                if let (Some(seq), 0) = (seq, saved.foreign) {
+                    self.lease_folded = seq;
+                }
                 self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
                 // On a file system that confirms later (the browser's) the folder is saved once it did.
                 let fs = self.file_system();
@@ -1748,7 +1767,8 @@ impl Session {
         let before = self.prj.info.id.clone();
         let renew = match self.file_name.as_deref() {
             Some(file) => file != path,
-            None => before.is_empty(),
+            // A branch has no file, but the ID of its project.
+            None => before.is_empty() || self.on_branch.is_some(),
         };
         if renew {
             self.take_project_id(layout::id_at(std::path::Path::new(path)));
@@ -1799,6 +1819,10 @@ impl Session {
     /// Changes since the last save (undo back to the saved state leaves none), or a write its file
     /// system has not confirmed yet ([`Session::awaiting_disk`]).
     pub fn dirty(&self) -> bool {
+        // A branch shown writes its operations after every step: only what could not be written is unsaved.
+        if let Some(on) = &self.on_branch {
+            return on.written != self.history.state();
+        }
         self.saved != Some(self.history.state()) || self.unconfirmed.is_some()
     }
 
@@ -3386,6 +3410,7 @@ fn moves_symbols(op: &Op) -> bool {
     matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
 }
 
+pub mod branches;
 mod library_files;
 pub use library_files::{LibraryFiles, LIBRARY_FILES};
 

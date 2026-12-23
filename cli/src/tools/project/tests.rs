@@ -611,6 +611,30 @@ fn take_replayed_without_a_pick_is_kept_when_the_folder_is_opened_again() {
 }
 
 #[test]
+fn undecided_conflicts_wait_with_the_project_while_the_tools_work_on_a_branch() {
+    let manifest = folder_with_replay_conflicts("project-replay-branch");
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let listed = run(&mut s, "replay_conflicts", json!({})).unwrap();
+    run(&mut s, "branch_create", json!({ "name": "agent" })).unwrap();
+    run(&mut s, "branch_switch", json!({ "name": "agent" })).unwrap();
+    let branch = s.project().unwrap().clone();
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap()["conflicts"], json!([]));
+    assert!(refused(&mut s, "take_replayed", json!({ "take": "0" })).contains("agent"));
+    assert!(refused(&mut s, "take_replayed", json!({})).contains("agent"));
+    assert!(*s.project().unwrap() == branch);
+    run(&mut s, "branch_switch", json!({})).unwrap();
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap(), listed);
+    assert_eq!(run(&mut s, "take_replayed", json!({ "take": "0" })).unwrap(), json!({ "taken": 1, "kept": 2 }));
+    s.commit();
+    // The step is the project's: no undo or redo of it on the branch.
+    run(&mut s, "branch_switch", json!({ "name": "agent" })).unwrap();
+    assert!(!s.can_undo() && !s.can_redo());
+    run(&mut s, "branch_switch", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Ours 0");
+}
+
+#[test]
 fn take_replayed_takes_an_index_given_twice_once() {
     let manifest = folder_with_replay_conflicts("project-replay-twice");
     let mut s = session();

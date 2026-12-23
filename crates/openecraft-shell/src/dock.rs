@@ -96,6 +96,8 @@ pub enum ToolPane {
     /// The conflicts of the replay of the operation journal on opening a project folder.
     ReplayConflicts,
     ChangeRequests,
+    /// The branches of the project folder (roadmap 3.12).
+    Branches,
     Preplanning,
     SingleLine,
     Process,
@@ -143,7 +145,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 54] = [
+    pub const ALL: [ToolPane; 55] = [
         ToolPane::Start,
         ToolPane::Help,
         ToolPane::Reports,
@@ -165,6 +167,7 @@ impl ToolPane {
         ToolPane::ImportPreview,
         ToolPane::ReplayConflicts,
         ToolPane::ChangeRequests,
+        ToolPane::Branches,
         ToolPane::Preplanning,
         ToolPane::SingleLine,
         ToolPane::Process,
@@ -631,7 +634,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
             tr_const!("Project data"),
             tools(&[T::Reports, T::ReportBlocks, T::ReportDesigner, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
-        (tr_const!("Tools"), tools(&[T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
+        (tr_const!("Tools"), tools(&[T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::Branches, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::BulkReplace, T::Forms, T::LibraryItems, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
         (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Start, T::Help])),

@@ -104,7 +104,7 @@ const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
 /// Parameters that are ids of the vault, a format, the content of a file or a git revision, not files
 /// (tool, parameter).
-const NOT_PATHS: [(&str, &str); 6] = [("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
+const NOT_PATHS: [(&str, &str); 7] = [("branch_merge", "take"), ("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
@@ -274,7 +274,7 @@ impl Host for Cli<'_> {
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
-        let result = self.run(name, args);
+        let result = keep_on_branch(self.0, name).and_then(|_| self.run(name, args));
         if let Err(e) = &result {
             crate::log_file::failed(name, e);
         }
@@ -296,6 +296,29 @@ impl Host for Cli<'_> {
     fn prompt(&self, name: &str, args: &Map<String, Value>) -> Result<String, String> {
         openecraft_api::output::prompt_text(&self.0.plugins, self.0.project()?, name, args)
     }
+}
+
+/// An agent kept on a branch (roadmap 3.12) works on it from its first tool on a project folder and cannot leave,
+/// merge or discard it, nor write the files of a project past it.
+pub(crate) fn keep_on_branch(session: &mut Session, name: &str) -> Result<(), String> {
+    let Some(branch) = session.mcp_branch.clone() else { return Ok(()) };
+    if tools::branches::LEAVE.contains(&name) {
+        return Err(only_branch(&branch));
+    }
+    if session.branch.is_none() && session.folder().is_some() {
+        tools::branches::switch(session, &branch, true)?;
+    }
+    Ok(())
+}
+
+/// Why an agent kept on `branch` does not get a tool or a file.
+pub(crate) fn only_branch(branch: &str) -> String {
+    openecraft_api::coded(openecraft_api::ErrorKind::Refused, openecraft_i18n::tr_fmt!("This agent works on the branch {} only (OPENECRAFT_MCP_BRANCH)", branch))
+}
+
+/// The branch from `OPENECRAFT_MCP_BRANCH`, if set.
+pub fn branch_from_env() -> Option<String> {
+    std::env::var("OPENECRAFT_MCP_BRANCH").ok().map(|b| b.trim().to_string()).filter(|b| !b.is_empty())
 }
 
 /// What the loop of the server hears: a message, the end of the input, or a request of
@@ -321,6 +344,7 @@ const WAIT: std::time::Duration = std::time::Duration::from_secs(1);
 pub fn serve(session: &mut Session, mut input: impl BufRead + Send + 'static, mut output: impl Write) -> Result<(), String> {
     session.origin = openecraft_core::engine::Origin::Mcp;
     session.hosts = true;
+    session.mcp_branch = session.mcp_branch.take().or_else(branch_from_env);
     let (tx, heard) = std::sync::mpsc::channel();
     let waker = tx.clone();
     session.set_wake(std::sync::Arc::new(move || _ = waker.send(Heard::Wake)));

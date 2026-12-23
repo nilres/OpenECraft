@@ -3684,6 +3684,41 @@ fn a_session_hosting_under_a_lease_stages_its_folds_and_writes_nothing_after_a_t
 }
 
 #[test]
+fn the_lease_of_a_folder_goes_with_it_when_another_is_opened() {
+    use openecraft_core::store::lease::{self, Claim, Held, SessionFile, Times};
+    let (_dir, leased) = project_folder("lease-before");
+    let (_other, manifest) = project_folder("lease-after");
+    let dir = leased.parent().unwrap().to_path_buf();
+    let Claim::Host(held) = lease::claim(openecraft_core::fsys::native(), &dir, SessionFile::default(), 0, Times::default()).unwrap() else { panic!("hosts") };
+    let mut s = open_folder(&leased);
+    s.host_under_lease(Some(Held::with_clock(held, || 1_000)));
+    // The same folder read again stays under its lease.
+    let again = ProjectFolder::open(&leased).unwrap().load().unwrap().project;
+    s.replace(again, Some(leased.display().to_string()), None);
+    assert!(s.lease.is_some());
+    let next = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    s.replace(next, Some(manifest.display().to_string()), None);
+    assert!(s.lease.is_none());
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "After".into());
+    assert!(s.take_save_error().is_none());
+    assert_eq!(stored_name(&manifest), "After");
+}
+
+#[test]
+fn a_fold_that_kept_a_file_of_another_program_does_not_count_for_the_lease() {
+    let (_dir, manifest) = project_folder("lease-foreign");
+    let mut s = open_folder(&manifest);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "First".into());
+    let folded = s.lease_folded;
+    assert!(folded > 0);
+    let page = s.page;
+    std::fs::write(manifest.parent().unwrap().join(format!("pages/{}.json", s.prj.pages[page].id)), "{\"foreign\":true}").unwrap();
+    s.edit(openecraft_core::engine::Origin::Editor, "rename_page", |p| p.pages[page].name = "Ours".into());
+    assert_eq!(s.take_store_foreign(), 1);
+    assert_eq!(s.lease_folded, folded, "its line is not in the files");
+}
+
+#[test]
 fn the_author_is_the_identity_of_the_user_else_the_login_name() {
     use openecraft_core::settings::{self, Levels};
     use openecraft_core::store::history::login_name;
@@ -4771,7 +4806,7 @@ fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
     let symbol = |labels: &[&str]| UserSymbol {
         key: "user:box".into(),
         name: "Box".into(),
-        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false }).collect(),
+        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     };
     let mut prj = Project::default();
@@ -5127,6 +5162,30 @@ fn a_conflict_not_decided_when_the_project_closes_is_asked_at_the_next_opening()
     drop(s);
     assert_eq!(peeked(&manifest).pages[0].name, "Ours");
     assert!(open_folder_timed(&manifest).replay_conflicts().is_empty());
+}
+
+#[test]
+fn a_conflict_not_decided_waits_over_a_branch_and_an_end_on_it() {
+    let (_dir, manifest) = project_folder("redo-branch");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs".into());
+    frame(&mut s, &clock, 2_000);
+    let list = s.replay_list();
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    assert!(s.replay_conflicts().is_empty() && s.take_replayed(&[0]).is_err());
+    s.leave_branch().unwrap();
+    assert_eq!((s.replay_conflicts().len(), s.replay_list()), (1, list), "asked once, the dialog does not open again");
+    s.enter_branch("b").unwrap();
+    // The program ends on the branch.
+    drop(s);
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!((s.replay_conflicts().len(), s.prj.pages[0].name.as_str()), (1, "Theirs"));
+    s.take_replayed(&[0]).unwrap();
+    drop(s);
+    assert_eq!(peeked(&manifest).pages[0].name, "Ours");
 }
 
 #[test]
