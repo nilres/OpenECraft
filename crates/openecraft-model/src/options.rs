@@ -68,7 +68,7 @@ impl Item {
 
 impl ModelOptions {
     pub fn is_empty(&self) -> bool {
-        self.options.is_empty()
+        self.options.is_empty() && self.switched_off_pages.is_empty() && self.lost.is_empty()
     }
 
     pub fn get(&self, name: &str) -> Option<&ModelOption> {
@@ -125,10 +125,18 @@ impl Page {
         self.switched_off.clear();
     }
 
-    /// Makes the switched-off items of the page those of `other` that `keep` holds for: a page taken
-    /// from another project gets what belongs to the options of the project it comes to.
-    pub fn take_switched_off_items(&mut self, other: &Page, keep: impl Fn(&Item) -> bool) {
-        self.switched_off = other.switched_off.iter().filter(|s| keep(&s.item)).cloned().collect();
+    /// Makes the switched-off items of the page those of `other`.
+    pub fn take_switched_off_items(&mut self, other: &Page) {
+        self.switched_off.clone_from(&other.switched_off);
+    }
+
+    /// Fits a page of another project to `options`: what they switch off is off, what they switch on is in
+    /// effect, and switched-off items they do not name or `keep` refuses stay behind.
+    pub fn fit_switched_off(&mut self, options: &ModelOptions, keep: impl Fn(&Item) -> bool) {
+        let named: BTreeSet<u64> = options.options.iter().flat_map(|o| o.members.iter().copied()).collect();
+        self.switched_off.retain(|s| s.item.is_in(&named));
+        settle_page(self, &options.switched_off_members());
+        self.switched_off.retain(|s| keep(&s.item));
     }
 }
 

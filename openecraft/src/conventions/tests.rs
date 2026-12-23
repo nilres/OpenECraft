@@ -1906,7 +1906,7 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 27] = [
+    const READERS: [(&str, &str); 28] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
@@ -1930,6 +1930,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/model/structure_refs.rs", "the rows of all identifiers"),
         ("crates/openecraft-model/src/options.rs", "the filter"),
         ("crates/openecraft-model/src/placements.rs", "a function that is switched off is not gone"),
+        ("crates/openecraft-model/src/properties.rs", "the property values of all symbols"),
         ("crates/openecraft-model/src/structure/segments.rs", "the identifiers in use"),
         ("crates/openecraft-model/src/structure/tag_fields.rs", "the tags of all symbols"),
         ("crates/openecraft-model/src/text_sizes.rs", "the upgrade of older files"),
@@ -1948,10 +1949,11 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 16] = [
+    const NAMES: [&str; 17] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
+        "fit_switched_off",
         "leave_switched_off_out",
         "switched_off_pages",
         "switched_off_pages_mut",

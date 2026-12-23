@@ -355,6 +355,11 @@ fn parked_content_without_its_page_is_kept_and_reported() {
     openecraft_core::verify::repair(&mut back);
     set_active(&mut back, "Off", true).unwrap();
     assert_eq!(back.lost_content().count(), 5, "neither a repair nor the switch drops it");
+    // Without the option too: the content is in the file.
+    let mut bare = back.clone();
+    remove(&mut bare, "Off").unwrap();
+    assert!(bare.model_options.options.is_empty());
+    assert_eq!(Project::from_json(&bare.to_json()).unwrap().lost_content().count(), 5);
     // The page is there again: so is its content.
     back.pages.push(Page::new(id, "99", "", PageKind::Schematic));
     settle(&mut back);
@@ -521,10 +526,52 @@ fn a_page_taken_from_a_revision_keeps_the_switched_off_content_of_the_project() 
     now.pages.retain(|p| p.id != id);
     take(&mut now, &old, &Change::Page(id));
     assert_eq!(page_of(&now, id).switched_off_items().len(), 5);
+    // A revision from when the option was on: its content stays switched off, once.
+    let on = mixed().0;
+    let symbol = page_of(&on, id).symbols[0].id;
+    for deleted in [false, true] {
+        let mut now = prj.clone();
+        if deleted {
+            now.pages.retain(|p| p.id != id);
+        }
+        take(&mut now, &on, &Change::Page(id));
+        settle(&mut now);
+        let page = page_of(&now, id);
+        assert_eq!((page.switched_off_items().len(), page.symbols.len()), (5, page_of(&prj, id).symbols.len()), "deleted {deleted}");
+        assert!(page.symbols.iter().all(|s| s.id != symbol) && now.switched_off_ids().iter().filter(|x| **x == symbol).count() == 1);
+        assert!(now.lost_content().next().is_none());
+    }
+    // One from when it was off, taken while it is on: the content is in effect.
+    let mut now = on.clone();
+    take(&mut now, &old, &Change::Page(id));
+    assert!(page_of(&now, id).switched_off_items().is_empty());
+    assert_eq!(page_of(&now, id).symbols.iter().map(|s| s.id).collect::<Vec<_>>(), page_of(&on, id).symbols.iter().map(|s| s.id).collect::<Vec<_>>());
     // Another project gets what is in effect alone.
     let mut other = with_pages(1);
     take(&mut other, &old, &Change::Page(id));
     assert!(other.switched_off().next().is_none());
+}
+
+#[test]
+fn content_of_an_option_that_is_gone_is_in_effect() {
+    let (on, _) = mixed();
+    let mut off = on.clone();
+    set_active(&mut off, "Off", false).unwrap();
+    // As a merge that takes the options of the side that removed the option.
+    off.model_options.options.clear();
+    settle(&mut off);
+    assert!(off.pages == on.pages && off.switched_off().next().is_none());
+}
+
+#[test]
+fn a_page_kept_on_the_server_comes_back_by_the_options_of_now() {
+    use openecraft_core::collab::{restore, Target};
+    let (on, id) = mixed();
+    let mut off = on.clone();
+    set_active(&mut off, "Off", false).unwrap();
+    off.pages.retain(|p| p.id != id);
+    let back = restore(&off, &on, &[Target::Page(id)]);
+    assert_eq!(page_of(&back, id).switched_off_items().len(), 5);
 }
 
 #[test]

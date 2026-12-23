@@ -573,14 +573,11 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
                     if let Some(i) = at {
                         keep.extend(page_ids(&to.pages[i]));
                     }
-                    // The other project's switched-off items stay there; a page that comes back takes
-                    // along what an inactive option of `to` still names.
-                    match at {
-                        Some(i) => page.take_switched_off_items(&to.pages[i], |_| true),
-                        None => {
-                            let off = to.model_options.switched_off_members();
-                            page.take_switched_off_items(&from.pages[fi], |item| item.is_in(&off) && !used.contains(&item.id()) && given(item.id()));
-                        }
+                    // The options of `to` say what is in effect. What they switch off stays as `to` has it; a
+                    // page that comes back brings it along.
+                    page.fit_switched_off(&to.model_options, |item| at.is_none() && !used.contains(&item.id()) && given(item.id()));
+                    if let Some(i) = at {
+                        page.take_switched_off_items(&to.pages[i]);
                     }
                     renumber_page(to, &mut page, &mut keep, links);
                     links.pages = true;

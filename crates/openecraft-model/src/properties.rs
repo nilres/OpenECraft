@@ -985,14 +985,15 @@ fn merged_values(prj: &Project, object: rows::ObjectId, values: &Values) -> Valu
 /// its values in the maps, one of a newer file has them in its rows, and both look
 /// the same.
 pub fn pages_with_rows(prj: &Project) -> std::borrow::Cow<'_, [Page]> {
-    let has = |pg: &Page| prj.property_rows.has_object(pg.id) || pg.symbols.iter().any(|s| prj.property_rows.has_object(s.id));
+    let off = |pg: &Page| pg.switched_off.iter().flat_map(|s| s.item.symbols()).any(|s| prj.property_rows.has_object(s.id));
+    let has = |pg: &Page| prj.property_rows.has_object(pg.id) || pg.symbols.iter().any(|s| prj.property_rows.has_object(s.id)) || off(pg);
     if prj.property_rows.is_empty() || !prj.pages.iter().any(has) {
         return std::borrow::Cow::Borrowed(&prj.pages);
     }
     let mut pages = prj.pages.clone();
     for pg in pages.iter_mut().filter(|pg| has(pg)) {
         pg.values.extend(row_texts(prj, pg.id));
-        for s in &mut pg.symbols {
+        for s in pg.symbols.iter_mut().chain(pg.switched_off.iter_mut().flat_map(|s| s.item.symbols_mut())) {
             s.values.extend(row_texts(prj, s.id));
         }
     }

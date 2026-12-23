@@ -1195,6 +1195,7 @@ fn the_engineering_form_loads_no_drawing_of_revisions_or_parked_pages() {
     assert_eq!(edited.pages[1].description, "Second");
     let mut expected = prj.clone();
     expected.pages[1].description = "Second".into();
+    expected.format = expected.file_format();
     assert!(edited == expected, "the drawings on disk stay there");
     let sent = &log.lock().unwrap()[1]["project"];
     let revisions = sent["revisions"].as_array().unwrap();

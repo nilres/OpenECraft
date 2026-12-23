@@ -3,6 +3,7 @@
 
 use openecraft_api::{Args, Plugins};
 use openecraft_core::analysis::{Analysis, QueryDb};
+use openecraft_core::ext::Exporter;
 use openecraft_core::model::Project;
 use openecraft_core::{options, sample};
 use std::collections::BTreeSet;
@@ -48,11 +49,15 @@ fn tables(p: &Plugins, prj: &Project, an: &mut Analysis) -> Vec<(String, Vec<u8>
     out
 }
 
-/// What every exporter gives for `prj`.
-fn exports(p: &Plugins, prj: &Project, an: &mut Analysis) -> Vec<(String, Vec<u8>)> {
+/// What the exporters `which` give for `prj`, those of one page for `page`: the content, or the message of a refusal.
+fn exports(p: &Plugins, prj: &Project, page: &str, which: &[String]) -> Vec<Result<Vec<u8>, String>> {
+    let mut an = Analysis::build(prj);
     an.set_reports(p.reports_of(prj));
-    let none = serde_json::Map::new();
-    p.exporters().map(|e| (format!("export {}", e.name), (e.run)(prj, an, &Args(&none)).map_or_else(String::into_bytes, |x| x.into_bytes()))).collect()
+    let run = |e: &Exporter| {
+        let args = e.params.iter().filter(|a| a.name == "page").map(|a| (a.name.to_string(), page.into())).collect();
+        (e.run)(prj, &an, &Args(&args)).map(|x| x.into_bytes())
+    };
+    which.iter().map(|name| run(p.exporter(name).unwrap())).collect()
 }
 
 fn differ(what: &str, a: &[(String, Vec<u8>)], b: &[(String, Vec<u8>)]) -> Vec<String> {
@@ -63,8 +68,10 @@ fn differ(what: &str, a: &[(String, Vec<u8>)], b: &[(String, Vec<u8>)]) -> Vec<S
 #[test]
 fn every_output_is_that_of_a_project_without_the_switched_off_content() {
     let p = Plugins::new(Vec::<String>::new());
-    let (mut different, mut exported, mut pages) = (Vec::new(), 0, 0);
-    for e in sample::EXAMPLES.iter().take(8) {
+    let (mut different, mut pages) = (Vec::new(), 0);
+    // The exporters still to be seen writing a file: many refuse a project without what they export.
+    let mut waiting: Vec<String> = p.exporters().map(|e| e.name.clone()).collect();
+    for (n, e) in sample::EXAMPLES.iter().enumerate() {
         let mut on = (e.build)();
         on.normalize();
         options::define(&mut on, "Off", "", "").unwrap();
@@ -73,23 +80,27 @@ fn every_output_is_that_of_a_project_without_the_switched_off_content() {
             continue;
         }
         options::assign(&mut on, "Off", &ids.iter().copied().collect::<Vec<_>>()).unwrap();
-        let mut db = QueryDb::default();
-        db.analyse(&on);
         let mut off = on.clone();
         options::set_active(&mut off, "Off", false).unwrap();
         let without = deleted(&on, &ids, "Off");
-        let want = tables(&p, &without, &mut Analysis::build(&without));
-        assert!(!differ(e.key, &want, &tables(&p, &on, &mut Analysis::build(&on))).is_empty(), "{}: the content shows while it is on", e.key);
         pages += on.pages.len() - off.pages.len();
-        different.extend(differ(e.key, &want, &tables(&p, &off, &mut Analysis::build(&off))));
-        different.extend(differ(&format!("{} (kept analysis)", e.key), &want, &tables(&p, &off, &mut db.analyse(&off))));
-        // The exports draw every page: the simplest projects are enough for the exporters.
-        if exported < 3 {
-            exported += 1;
-            let want = exports(&p, &without, &mut Analysis::build(&without));
-            different.extend(differ(e.key, &want, &exports(&p, &off, &mut Analysis::build(&off))));
+        if n < 8 {
+            let mut db = QueryDb::default();
+            db.analyse(&on);
+            let want = tables(&p, &without, &mut Analysis::build(&without));
+            assert!(!differ(e.key, &want, &tables(&p, &on, &mut Analysis::build(&on))).is_empty(), "{}: the content shows while it is on", e.key);
+            different.extend(differ(e.key, &want, &tables(&p, &off, &mut Analysis::build(&off))));
+            different.extend(differ(&format!("{} (kept analysis)", e.key), &want, &tables(&p, &off, &mut db.analyse(&off))));
         }
+        // A page with content that is off, where the example has one beside the page that is off itself.
+        let page = on.pages.iter().find(|pg| !ids.contains(&pg.id) && pg.symbols.iter().any(|s| ids.contains(&s.id))).unwrap_or(&off.pages[0]);
+        let page = openecraft_core::structure::page_full_name(page);
+        let (want, have) = (exports(&p, &without, &page, &waiting), exports(&p, &off, &page, &waiting));
+        different.extend(waiting.iter().zip(want.iter().zip(&have)).filter(|(_, (w, h))| w != h).map(|(name, _)| format!("{}: export {name}", e.key)));
+        let mut written = want.iter().map(Result::is_ok);
+        waiting.retain(|_| !written.next().unwrap());
     }
-    assert!(exported == 3 && pages > 0);
+    assert!(pages > 0);
+    assert_eq!(waiting, Vec::<String>::new(), "exporters no example project has something for");
     assert!(different.is_empty(), "{} differ:\n{}", different.len(), different.join("\n"));
 }
