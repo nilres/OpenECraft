@@ -66,6 +66,24 @@ fn a_cable_is_its_route_and_its_cores() {
     assert_eq!(in_schematic(&prj, &an, &LayoutPick { cables: vec!["-W77".into()], ..Default::default() }, 0).first(), Some(&(cores[0].0, id)));
 }
 
+/// Plan 2.29, PR 3b-2: a wire whose connection a core row carries is a core of that cable, also
+/// where the wire names none.
+#[test]
+fn a_cable_is_the_wires_its_core_rows_carry() {
+    let mut prj = sample::demo_project();
+    let an = Analysis::build(&prj);
+    let c = an.connections.iter().find(|c| !c.wires.is_empty() && c.cable.is_empty() && routed_wire(&an, &ends(&prj, c)).is_none() && an.connections.iter().filter(|o| std::sync::Arc::ptr_eq(&o.wires, &c.wires)).count() == 1).expect("a wire without a cable").clone();
+    let id = prj.new_id();
+    prj.cables.push(crate::model::Cable { id, tag: "-W88".into(), cores: "1 2".into(), ..Default::default() });
+    let row = prj.new_id();
+    prj.cables.last_mut().unwrap().core_row_mut("2", || row).unwrap().connection = Some(c.key);
+    let an = Analysis::build(&prj);
+    let (page, wire) = c.wires[0];
+    assert!(prj.pages[page].wires.iter().any(|w| w.id == wire && w.cable.is_empty()));
+    assert!(in_schematic(&prj, &an, &LayoutPick { cables: vec!["-W88".into()], ..Default::default() }, 0).contains(&(page, wire)));
+    assert_eq!(in_layout(&prj, &an, page, &one(wire)).cables, vec!["-W88".to_string()]);
+}
+
 #[test]
 fn a_deleted_device_has_no_counterpart() {
     let mut prj = sample::demo_project();
