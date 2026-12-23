@@ -1813,6 +1813,7 @@ Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
 Page types	Sivutyypit
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
 Page {} has two PDM document links, the older one by its name is kept apart	Sivulla {} on kaksi PDM-dokumenttilinkkiä, vanhempi nimen mukainen säilytetään erillään
+Page {} is a fixed page output from another project	Sivu {} on toisen projektin kiinteä tulostesivu
 Page {} is locked	Sivu {} on lukittu
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Page {} is protected: remove its protection to change or delete it	Sivu {} on suojattu: poista suojaus muokataksesi tai poistaaksesi sen

@@ -33,6 +33,7 @@ pub enum Action {
     Delete(usize),
     GenerateLevel(LevelBlocks),
     DeleteLevel(LevelBlocks),
+    Freeze(usize, bool),
     Output,
 }
 
@@ -67,13 +68,16 @@ pub struct ReportBlocksOut {
     pub generate: Option<usize>,
     /// Generate the pages of the blocks at and below this level.
     pub generate_level: Option<LevelBlocks>,
+    /// Freeze this block (true) or let it follow its report again.
+    pub freeze: Option<(usize, bool)>,
     /// Ask for the project file to output the report pages to.
     pub output_target: bool,
 }
 
 #[allow(clippy::too_many_lines)]
-/// Draws the pane; `reports` are the reports a block can generate, by id and title.
-pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, reports: &[(ReportId, String)], ui: &mut egui::Ui) -> ReportBlocksOut {
+/// Draws the pane; `reports` are the reports a block can generate, by id and title, `stale` says which blocks are out of
+/// date ([`Session::outdated_blocks`]).
+pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, reports: &[(ReportId, String)], stale: &[bool], ui: &mut egui::Ui) -> ReportBlocksOut {
     let mut out = ReportBlocksOut::default();
     {
         let mut action = None;
@@ -120,7 +124,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                 openecraft_ui::ui_kit::card(ui, |ui| {
                     egui::ScrollArea::vertical().id_salt("rbtree_scroll").auto_shrink([false, false]).show(ui, |ui| {
                         let tree = report_blocks::block_tree(prj, &BlockLevel::default());
-                        level_rows(ui, prj, &tree, ru, &mut action);
+                        level_rows(ui, prj, &tree, stale, ru, &mut action);
                         if blocks.is_empty() {
                             ui.weak(tr("A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them."));
                         }
@@ -211,8 +215,13 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             ui.spinner();
                         }
                         ui.horizontal_wrapped(|ui| {
-                            if icons::text_button(ui, Icon::Rotate, tr("Generate")).on_hover_text(tr("Replaces the pages of this block")).clicked() {
+                            let frozen = blocks[i].frozen;
+                            if ui.add_enabled_ui(!frozen, |ui| icons::text_button(ui, Icon::Rotate, tr("Generate"))).inner.on_hover_text(tr("Replaces the pages of this block")).clicked() {
                                 action = Some(Action::Generate(i));
+                            }
+                            let mut now = frozen;
+                            if ui.checkbox(&mut now, tr("Frozen")).on_hover_text(tr("The block is not generated again and its pages keep the content they show now")).changed() {
+                                action = Some(Action::Freeze(i, now));
                             }
                             if icons::text_button(ui, Icon::Delete, tr("Delete")).on_hover_text(tr("The pages it generated stay")).clicked() {
                                 action = Some(Action::Delete(i));
@@ -238,6 +247,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             Some(Action::Generate(i)) => out.generate = Some(i),
             Some(Action::GenerateAll) => out.generate_all = true,
             Some(Action::Delete(i)) => steps.push(Step::Delete(i, blocks[i].name.clone())),
+            Some(Action::Freeze(i, frozen)) => out.freeze = Some((i, frozen)),
             Some(Action::GenerateLevel(level)) => out.generate_level = Some(level),
             Some(Action::DeleteLevel(level)) => steps.push(Step::DeleteLevel(level)),
             Some(Action::Output) => {
@@ -291,9 +301,18 @@ pub fn generate_block(session: &mut Session, analysis: &openecraft_core::analysi
     Ok(n)
 }
 
+/// Freezes the block of the row `i` named `name` with the content its pages show by `analysis`, or lets it follow its
+/// report again, as one undo step.
+pub fn freeze_block(session: &mut Session, analysis: &openecraft_core::analysis::Analysis, i: usize, name: &str, frozen: bool) -> Result<(), String> {
+    if session.prj.report_blocks.get(i).is_none_or(|b| b.name != name) {
+        return Err(tr_fmt!("No report block {}", name));
+    }
+    edit_copy(session, "set_report_block", |prj| report_blocks::set_frozen(prj, analysis, i, frozen))
+}
+
 /// The blocks and fixed pages of `node`, then its levels below, each with its actions: the
 /// tree of the report blocks by structure level.
-fn level_rows(ui: &mut egui::Ui, prj: &Project, node: &BlockNode, ru: &mut ReportBlocksUi, action: &mut Option<Action>) {
+fn level_rows(ui: &mut egui::Ui, prj: &Project, node: &BlockNode, stale: &[bool], ru: &mut ReportBlocksUi, action: &mut Option<Action>) {
     for &i in &node.blocks {
         let b = &prj.report_blocks[i];
         let pages = report_blocks::report_pages(prj, Some(&b.name));
@@ -303,13 +322,23 @@ fn level_rows(ui: &mut egui::Ui, prj: &Project, node: &BlockNode, ru: &mut Repor
         } else {
             tr_fmt!("{} – {} ({} pages, {} frozen)", b.name, b.kind.title(), pages.len(), frozen)
         };
-        if ui.selectable_label(ru.selected == Some(i), text).clicked() {
+        let clicked = ui.horizontal(|ui| {
+            let clicked = ui.selectable_label(ru.selected == Some(i), text).clicked();
+            if b.frozen {
+                ui.weak(tr("Frozen"));
+            } else if stale.get(i) == Some(&true) {
+                ui.colored_label(ui.visuals().warn_fg_color, tr("Out of date")).on_hover_text(tr("The report has changed since its pages were generated"));
+            }
+            clicked
+        });
+        if clicked.inner {
             ru.selected = Some(i);
             ru.name.clear();
         }
     }
     for &p in &node.fixed {
-        ui.weak(tr_fmt!("{} (fixed page from another project)", prj.pages[p].name));
+        let page = &prj.pages[p];
+        ui.weak(if page.report.as_ref().is_some_and(|r| r.held) { tr_fmt!("{} (frozen page)", page.name) } else { tr_fmt!("{} (fixed page from another project)", page.name) });
     }
     for child in &node.children {
         let designation = child.level.designation();
@@ -330,7 +359,7 @@ fn level_rows(ui: &mut egui::Ui, prj: &Project, node: &BlockNode, ru: &mut Repor
                     *action = Some(Action::DeleteLevel(level()));
                 }
             })
-            .body(|ui| level_rows(ui, prj, child, ru, action));
+            .body(|ui| level_rows(ui, prj, child, stale, ru, action));
     }
 }
 
@@ -410,7 +439,7 @@ pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), Strin
             }
             // The block of the row, not the first one of the name; the pages generated by blocks of that name follow.
             prj.report_blocks[row].name = new.to_string();
-            for r in prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.frozen.is_none() && r.block == old) {
+            for r in prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(&old)) {
                 r.block = new.to_string();
             }
             Ok(())
@@ -419,7 +448,7 @@ pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), Strin
             if prj.report_blocks.get(row).is_none_or(|b| b.name != name) {
                 return Err(gone());
             }
-            prj.report_blocks.remove(row);
+            report_blocks::remove_block(prj, row);
             Ok(())
         }),
         Step::DeleteLevel(level) => edit_copy(session, "delete_report_level", |prj| report_blocks::delete_blocks(prj, &level.names).map(drop)),
