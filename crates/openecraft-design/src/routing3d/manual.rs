@@ -367,6 +367,20 @@ pub fn rest_depth(e: &Enclosure, face: Face, x: f32, y: f32, half: f32, clearanc
     front + half + LAID_GAP
 }
 
+/// The device or what else stands on the face at the control point `p`, in front of which a
+/// route of half thickness `half` passes it instead of on the face.
+pub fn stands_at<'a>(e: &'a Enclosure, p: &ControlPoint, half: f32, clearance: f32) -> Option<&'a panel::PanelItem> {
+    let Some(Surface::Face(face)) = p.on.filter(|_| p.at[2] <= 0.0) else { return None };
+    let bare = half + LAID_GAP;
+    let [x, y, _] = p.at;
+    if face == Face::Door || rest_depth(e, face, x, y, half, clearance) <= bare {
+        return None;
+    }
+    let by = half + clearance;
+    let over = |i: &&panel::PanelItem| i.face == face && x > i.x - by && x < i.x + i.w + by && y > i.y - by && y < i.y + i.h + by;
+    e.items.iter().filter(|i| matches!(i.kind, ItemKind::Device | ItemKind::Busbar | ItemKind::Accessory)).filter(over).max_by(|a, b| (a.z + a.d).total_cmp(&(b.z + b.d)))
+}
+
 /// Where the duct marker `at` (along the duct, height above its base) on the side wall
 /// `side` of the duct lies on the duct's face: face x, y and z.
 fn on_duct_wall(d: &panel::PanelItem, side: u8, at: V3) -> V3 {
@@ -575,6 +589,14 @@ pub struct Laying<'a> {
     pub others: &'a [Laid],
 }
 
+/// The shares of its bend radius a route is laid with, one after the other, where its control
+/// points leave no room for bends of the whole radius: laid and told rather than not laid.
+pub const TIGHTER: [f32; 3] = [0.75, 0.5, 0.25];
+/// How many times as long as the way of the automatic routing one with two bends may be.
+const DETOUR: f32 = 1.5;
+/// What a way from one place in a cable duct to another costs more outside of it, by its length.
+const OUTSIDE_COST: f32 = 0.5;
+
 /// A way from one stop to the next.
 #[derive(Clone, Debug)]
 struct Stretch {
@@ -600,6 +622,29 @@ fn angle(u: V3, v: V3) -> f32 {
 }
 
 impl Laying<'_> {
+    /// How far (mm) the route can run straight out of its end `i` where that is not far enough
+    /// to bend with its radius after it; `None` where it is.
+    pub fn no_way_out(&self, i: usize) -> Option<f32> {
+        let (q, leave) = (self.req.at[i], self.req.leave[i]);
+        let need = self.req.straight[i] + self.radius;
+        let clear = |far: f32| self.space.line_clear(&[q, add(q, scale(leave, far))], [true, false], self.req);
+        if leave == [0.0; 3] || clear(need) {
+            return None;
+        }
+        Some((1..need.ceil() as usize).map(|mm| mm as f32).take_while(|mm| clear(*mm)).last().unwrap_or(0.0))
+    }
+
+    /// The way of the automatic routing where those `found` from `p` to `q` are a long way
+    /// round beside it (two bends have no room on the short one).
+    fn shorter(&self, p: V3, q: V3, ends: [bool; 2], found: &[Stretch]) -> Option<Stretch> {
+        let least = found.iter().map(|s| grid::length(&s.points)).fold(f32::INFINITY, f32::min);
+        let direct: f32 = sub(q, p).iter().map(|v| v.abs()).sum();
+        if least <= DETOUR * (direct + 4.0 * self.radius) {
+            return None;
+        }
+        self.automatic(p, q, ends).filter(|s| least > DETOUR * grid::length(&s.points))
+    }
+
     /// The length of the straight pieces a bend by `turn` takes on both of its sides.
     fn tangent(&self, turn: f32) -> f32 {
         self.radius * (turn / 2.0).tan()
@@ -673,7 +718,9 @@ impl Laying<'_> {
             return None;
         }
         let shared = self.beside(&points)?;
-        let cost = self.cost(&points) + shared + WAY_OUT_COST * self.space.in_ways_out(&points, self.req) as f32;
+        let in_duct = |q: V3| self.space.in_channel(q, self.req);
+        let outside = if in_duct(points[0]) && in_duct(points[points.len() - 1]) { OUTSIDE_COST * self.space.way_along(points.clone(), self.req).free } else { 0.0 };
+        let cost = self.cost(&points) + shared + outside + WAY_OUT_COST * self.space.in_ways_out(&points, self.req) as f32;
         Some(Stretch { points, cost, automatic: false })
     }
 
@@ -887,13 +934,17 @@ impl Laying<'_> {
             let ends = [i == 0, last];
             let along = beside.filter(|b| i == kept.iter().filter(|s| s.number < b.before).count()).map(|l| self.beside_route(p, q, ends, l));
             found_beside |= matches!(along, Some(Some(_)));
-            let mut found = match along {
+            let mut found = match along.clone() {
                 Some(Some(way)) => vec![way],
                 Some(None) if stops.is_empty() => return None,
                 _ => self.stretches(p, q, slant, ends),
             };
             if found.is_empty() {
                 found.extend(self.automatic(p, q, ends));
+            } else if along.is_none_or(|b| b.is_none()) {
+                if let Some(short) = self.shorter(p, q, ends, &found) {
+                    found = vec![short];
+                }
             }
             if !found.is_empty() {
                 ways.push(found);
@@ -947,6 +998,9 @@ impl Laying<'_> {
         if nearest_along(&line, from) > nearest_along(&line, to) {
             line.reverse();
         }
+        // Over to it where it runs nearest, or where it runs nearest in a cable duct.
+        let places = |set: Option<V3>, q: V3| -> Vec<(V3, f32)> { std::iter::once((q, 0.0)).chain(self.in_duct(&line, q).filter(|_| set.is_none()).map(|d| (d, FARTHER_COST))).collect() };
+        let (starts, goals) = (places(leader.from, from), places(leader.to, to));
         let first = norm(sub(line[1], line[0]));
         // Aside along the surface the route runs along, and away from it.
         let away = if first[2].abs() < 0.7 { [0.0, 0.0, 1.0] } else { [1.0, 0.0, 0.0] };
@@ -957,9 +1011,11 @@ impl Laying<'_> {
         for ring in 1..=RINGS {
             for (u, v, more) in [(1.0, 0.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 1.0, 1.0), (1.0, 1.0, 2.0), (-1.0, 1.0, 2.0), (0.0, -1.0, 3.0), (1.0, -1.0, 4.0), (-1.0, -1.0, 4.0)] {
                 let aside = scale(add(scale(side, u), scale(away, v)), pitch * ring as f32);
-                if let Some(lane) = self.lane((from, to), &line, aside) {
-                    let more = more + FARTHER_COST * ring as f32;
-                    lanes.push((more + lane.at_least(a, b), more, lane));
+                for ((from, x), (to, y)) in starts.iter().flat_map(|s| goals.iter().map(move |g| (*s, *g))) {
+                    if let Some(lane) = self.lane((from, to), &line, aside) {
+                        let more = more + FARTHER_COST * ring as f32 + x + y;
+                        lanes.push((more + lane.at_least(a, b), more, lane));
+                    }
                 }
             }
         }
@@ -981,6 +1037,20 @@ impl Laying<'_> {
         // In a cable duct with no lane left: with the others in it.
         let best = best.or_else(|| self.lane((from, to), &line, [0.0; 3]).and_then(|l| self.on_lane((a, b), ends, &l)));
         best.map(|(cost, points)| Stretch { points, cost, automatic: false })
+    }
+
+    /// The place in a cable duct on `line` nearest to `q`, where `line` runs nearest to it
+    /// outside of one and farther away than it runs from there to that place: going over to it
+    /// there would be longer than what it runs beside it.
+    fn in_duct(&self, line: &[V3], q: V3) -> Option<V3> {
+        let near = nearest_on(line, q);
+        if self.space.in_channel(near, self.req) {
+            return None;
+        }
+        let total = grid::length(line);
+        let n = (total / PIECE).ceil().max(1.0) as usize;
+        let at = |k: usize| between(line, total * k as f32 / n as f32, total).first().copied();
+        (0..n).filter_map(at).filter(|p| self.space.in_channel(*p, self.req)).min_by(|x, y| dist(*x, q).total_cmp(&dist(*y, q))).filter(|p| dist(near, q) > (nearest_along(line, *p) - nearest_along(line, near)).abs())
     }
 
     /// The lane `aside` of `line` where it is free, for a route that leaves its ends
@@ -1252,6 +1322,14 @@ pub fn point_at(prj: &Project, k: usize, q: V3, half: f32, snap: f32) -> Control
     p
 }
 
+/// The route `key`: one that has a way, or one between two places in the layout the automatic
+/// routing found none for.
+fn known<'a>(routing: &'a Routing, key: &str) -> Result<&'a RoutedItem, String> {
+    let placed = |i: &&RoutedItem| if i.routed() { !i.points.is_empty() } else { i.ends.iter().all(|e| e.point.is_some()) };
+    routing.item(key).filter(placed).ok_or_else(|| tr_fmt!("No routed wire, cable or tube {}", key))
+}
+
+/// [`known`], and it has a way.
 fn routed<'a>(routing: &'a Routing, key: &str) -> Result<&'a RoutedItem, String> {
     routing.item(key).filter(|i| i.routed() && !i.points.is_empty()).ok_or_else(|| tr_fmt!("No routed wire, cable or tube {}", key))
 }
@@ -1288,6 +1366,9 @@ pub fn layer(layout: &Layout, key: &str) -> i32 {
 /// Puts the route `key` where it is to lie in the cable ducts and returns its layer.
 pub fn stack(prj: &mut Project, routing: &Routing, key: &str, place: &Place) -> Result<i32, String> {
     routed(routing, key)?;
+    if *place != Place::Automatic && in_space(&prj.layout, key) {
+        return Err(tr_fmt!("{} is laid by hand: its control points say where it lies in the cable ducts", key));
+    }
     let others = || prj.layout.controls.iter().filter(|c| c.key != key).map(|c| c.layer).chain([0]);
     let beside = |other: &str| match routed(routing, other) {
         Ok(_) if other == key => Err(tr("A route cannot lie under or over itself").to_string()),
@@ -1436,7 +1517,7 @@ fn record_of<'a>(prj: &'a mut Project, key: &str) -> Option<&'a mut RouteControl
 /// where there is none. Returns its number. The route is no longer frozen and stops
 /// following another one ([`settle`]) where the point lies on the stretch beside it.
 pub fn insert(prj: &mut Project, routing: &Routing, key: &str, index: usize, point: ControlPoint) -> Result<usize, String> {
-    routed(routing, key)?;
+    known(routing, key)?;
     let count = control(&prj.layout, key).map_or(0, |c| c.points.len());
     if !beside_joints(&prj.layout, key, index.min(count)) {
         settle(prj, routing, key);
@@ -1453,7 +1534,7 @@ pub fn insert(prj: &mut Project, routing: &Routing, key: &str, index: usize, poi
 /// Lays the route `key` through `points` alone, in this order; those it had go and it
 /// follows no other route.
 pub fn lay(prj: &mut Project, routing: &Routing, key: &str, points: Vec<ControlPoint>, slant_end: bool) -> Result<(), String> {
-    routed(routing, key)?;
+    known(routing, key)?;
     let c = record(prj, key);
     (c.points, c.slant_end, c.follow) = (points, slant_end, None);
     prj.layout.frozen.retain(|f| f.key != key);
@@ -1461,15 +1542,20 @@ pub fn lay(prj: &mut Project, routing: &Routing, key: &str, points: Vec<ControlP
 }
 
 /// The corners of the route `it` from end to end, each as the control point that lies there
-/// and where it is in the enclosure of it.
+/// (its ends, at the connection points, as points in space) and where it is in the enclosure
+/// of it.
 pub fn way(prj: &Project, it: &RoutedItem) -> Vec<(ControlPoint, V3)> {
     let pos = panel::positions(&prj.layout);
     let first = it.enclosures.first().copied().unwrap_or(0);
     let corners = it.stretches().into_iter().flat_map(|(leg, points)| points.iter().map(move |q| (leg.unwrap_or(first), *q)));
+    let last = corners.clone().count().saturating_sub(1);
     corners
-        .map(|(k, q)| {
+        .enumerate()
+        .map(|(n, (k, q))| {
             let k = if prj.layout.enclosures[k].is_room() { k } else { super::controls::enclosure_at(prj, &pos, k, q) };
-            (point_at(prj, k, q, it.diameter / 2.0, ON_SURFACE), sub(q, pos[k]))
+            let at = sub(q, pos[k]);
+            let point = if n == 0 || n == last { ControlPoint { enclosure: prj.layout.enclosures[k].id, at, ..Default::default() } } else { point_at(prj, k, q, it.diameter / 2.0, ON_SURFACE) };
+            (point, at)
         })
         .collect()
 }
@@ -1514,7 +1600,7 @@ pub fn put(prj: &mut Project, routing: &Routing, key: &str, index: usize, point:
 /// Lets the stretch `n` of the route `key` (the one to control point `n`, from 0; the number
 /// of its points: the one to its end) run slanted, or in right angles.
 pub fn set_slant(prj: &mut Project, routing: &Routing, key: &str, n: usize, slant: bool) -> Result<(), String> {
-    routed(routing, key)?;
+    known(routing, key)?;
     if !control(&prj.layout, key).is_some_and(RouteControl::joined) {
         settle(prj, routing, key);
     }
@@ -1731,7 +1817,7 @@ pub fn nudged(prj: &Project, p: &ControlPoint, steps: [f32; 2]) -> ControlPoint 
 /// it where `beside.1`: the route is laid from its end), otherwise into the stretch that runs
 /// nearest to it. Returns its number.
 pub fn place_beside(prj: &mut Project, routing: &Routing, key: &str, point: ControlPoint, beside: Option<(usize, bool)>) -> Result<usize, String> {
-    let it = routed(routing, key)?;
+    let it = known(routing, key)?;
     let near = |prj: &Project| {
         let count = control(&prj.layout, key).map_or(0, |c| c.points.len());
         if count == 0 { 0 } else { shown_at(prj, &point, it.diameter / 2.0).and_then(|q| super::controls::place_on(prj, it, q).ok()).map_or(count, |p| p.index) }
@@ -1789,6 +1875,14 @@ pub fn tight_message(kind: RouteKind, label: &str, n: usize, radius: f32) -> Str
 
 pub fn missed_message(kind: RouteKind, label: &str, n: usize) -> String {
     tr_fmt!("Control point {} of {} {} cannot be reached: it lies in something, too near an end of the route, or what it lay on is gone. The route leaves it out. Move or remove it.", n + 1, kind.title(), label)
+}
+
+pub fn tighter_message(kind: RouteKind, label: &str, r: f32, radius: f32) -> String {
+    tr_fmt!("{} {} has no room for its bend radius of {} mm: it is laid with {} mm. Move its control points or its ends, or let a stretch run slanted.", kind.title(), label, format!("{radius:.0}"), format!("{r:.0}"))
+}
+
+pub fn blocked_message(kind: RouteKind, label: &str, end: &str, have: f32, need: f32) -> String {
+    tr_fmt!("{} {} has {} mm to run straight out of {}, for its bend radius it needs {} mm. Make room in front of the connection points.", kind.title(), label, format!("{have:.0}"), end, format!("{need:.0}"))
 }
 
 pub fn alone_message(kind: RouteKind, label: &str, leader: &str) -> String {

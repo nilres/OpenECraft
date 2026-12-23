@@ -330,3 +330,46 @@ fn the_joints_of_a_route_go_with_it() {
     let c = manual::control(&prj.layout, FIRST).unwrap();
     assert!(c.points.is_empty() && c.follow.is_some());
 }
+
+#[test]
+fn a_cable_the_automatic_routing_finds_no_way_for_is_laid_by_hand() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let way = an.routing.item("-W1").unwrap().points.clone();
+    // Too stiff for the room it has.
+    while Analysis::build(&prj).routing.item("-W1").unwrap().routed() {
+        prj.layout.routing.bend_cable += 1.0;
+        assert!(prj.layout.routing.bend_cable < 60.0);
+    }
+    let an = Analysis::build(&prj);
+    let radius = an.routing.item("-W1").unwrap().bend_radius;
+    let on = |q: V3| manual::point_at(&prj, 0, q, 0.0, f32::INFINITY);
+    let mid = on(way[way.len() / 2]);
+    assert_eq!(manual::insert(&mut prj, &an.routing, "-W1", 0, mid), Ok(0));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let it = an.routing.item("-W1").unwrap();
+    let told: Vec<&str> = an.routing.problems.iter().map(|p| p.message.as_str()).filter(|m| m.contains("-W1")).collect();
+    assert!(it.routed() && told.iter().any(|m| m.contains("it is laid with")), "{told:?}");
+    assert!(it.radii.iter().all(|r| *r < radius), "{:?}", it.radii);
+}
+
+#[test]
+fn a_point_close_beside_a_connection_leads_no_wire_across_the_cabinet() {
+    let mut prj = demo_project();
+    prj.layout.routing.bend_wire = 12.0;
+    let an = Analysis::build(&prj);
+    let start = an.routing.item(LEAD).unwrap().ends[0].point.unwrap();
+    let mut long = Vec::new();
+    for (dx, dy) in [(15.0, 0.0), (30.0, 0.0), (45.0, 0.0), (15.0, 60.0), (30.0, 60.0), (-15.0, 60.0), (-30.0, 0.0), (0.0, 80.0)] {
+        let mut prj = prj.clone();
+        let p = manual::point_at(&prj, 0, [start[0] + dx, start[1] + dy, start[2]], 0.0, 0.0);
+        manual::insert(&mut prj, &an.routing, LEAD, 0, p).unwrap();
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(LEAD).unwrap();
+        let to: f32 = it.points.windows(2).take_while(|s| dist(s[0], it.controls[0]) > 0.1).map(|s| dist(s[0], s[1])).sum();
+        if it.missed.is_empty() && to > 300.0 {
+            long.push((dx, dy, to));
+        }
+    }
+    assert!(long.is_empty(), "{long:?}");
+}

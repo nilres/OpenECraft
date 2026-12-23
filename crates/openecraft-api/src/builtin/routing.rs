@@ -46,6 +46,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("kind", Kind::Str, tr_const!("Only wire, cable or tube")),
             optional("by_hand", Kind::Bool, tr_const!("Only those laid by hand or following another route")),
+            optional("ways", Kind::Bool, tr_const!("With the way of each corner by corner, as show_route gives it")),
         ],
         run: |c, a| list_routing(c.project(), a),
     },
@@ -160,7 +161,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "show_route",
         help: tr_const!("Shows how one wire, cable or tube runs: its way corner by corner on the faces and in the cable ducts, its control points, what it follows and what follows it, its length, and what the routing found wrong; also the faces and cable ducts of its enclosures its control points can lie on. Read it before laying the route with lay_route"),
-        params: &[param("key", Kind::Str, ROUTE_KEY)],
+        params: &[
+            param("key", Kind::Str, ROUTE_KEY),
+            optional("surfaces", Kind::Bool, tr_const!("The faces and cable ducts its control points can lie on (true); false: the route alone")),
+        ],
         run: |c, a| show_route(c.project(), a),
     },
     CtxSpec {
@@ -168,7 +172,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lays a wire, cable or tube by hand in one step: through the points given in their order, with two bends at most from one to the next, and others beside it that follow it. Replaces the control points it had. The answer shows the way that came out and the points and stretches that could not be laid like that"),
         params: &[
             param("key", Kind::Str, ROUTE_KEY),
-            param("points", Kind::List, tr_const!("The points from the first end of the route on: [{\"face\": \"plate\", \"x\": 300, \"y\": 460}, {\"duct\": 12, \"side\": 1, \"x\": 120}, …] with enclosure, x, y, z, face, duct, side and slant as in add_control_point; without face, duct and z on the mounting plate, without y in the middle of the slot of a duct")),
+            param("points", Kind::List, tr_const!("The points from the first end of the route on: [{\"face\": \"plate\", \"x\": 300, \"y\": 460}, {\"duct\": 12, \"side\": 1, \"x\": 120}, …] with enclosure, x, y, z, face, duct, side and slant as in add_control_point; without face, duct and z on the mounting plate, without y in the slot of a duct at the height of the nearer end of the route")),
             optional("enclosure", Kind::Str, tr_const!("Enclosure of the points that name none (if missing the first one the route runs through)")),
             optional("slant_end", Kind::Bool, tr_const!("The stretch from the last point to the end runs straight at any angle")),
             optional("exact", Kind::Bool, tr_const!("Leave the points where they are given instead of putting them on the control point grid")),
@@ -349,7 +353,7 @@ const LENGTH: Param = optional("length", Kind::Num, tr_const!("Length in m"));
 const DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description"));
 
 const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
-const ROUTE_KEY: &str = tr_const!("Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire");
+const ROUTE_KEY: &str = tr_const!("Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire (either way round) or its wire number where only one wire has it");
 const CONTROL_X: &str = tr_const!("X of the point in mm from the left of the enclosure");
 const CONTROL_Y: &str = tr_const!("Y of the point in mm from the top of the enclosure");
 const CONTROL_Z: &str = tr_const!("Z of the point in mm from the rear wall of the enclosure; on a face: how far it is lifted off it (0 if missing)");
@@ -539,7 +543,7 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
         .filter(|(_, i)| kind.as_deref().is_none_or(|k| i.kind.key() == k))
         .filter(|(_, i)| !a.flag("by_hand") || prj.layout.controls.iter().any(|c| c.key == i.key && (!c.points.is_empty() || c.follow.is_some())))
         .map(|(idx, i)| {
-            json!({
+            let mut v = json!({
                 "key": i.key,
                 "kind": i.kind.key(),
                 "label": i.label,
@@ -562,7 +566,12 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
                 "automatic_stretches": i.automatic.iter().map(|n| n + 1).collect::<Vec<_>>(),
                 "missed_points": i.missed.iter().map(|n| n + 1).collect::<Vec<_>>(),
                 "problem": i.control_error,
-            })
+            });
+            if a.flag("ways") {
+                v["way"] = json!(way_json(prj, i));
+                v["on_door"] = json!(i.wire.and_then(|wi| an.wiring.get(wi)).map(|w| door_way(prj, w)).unwrap_or_default());
+            }
+            v
         })
         .collect();
     let bundles: Vec<Value> = r
@@ -628,15 +637,55 @@ fn point_json(prj: &Project, p: &ControlPoint) -> Value {
     v
 }
 
+/// The corners of the route: where each lies on a surface and in its enclosure.
+fn way_json(prj: &Project, it: &routing3d::RoutedItem) -> Vec<Value> {
+    let corner = |(p, q): (ControlPoint, [f32; 3])| {
+        let mut v = point_json(prj, &p);
+        v["in_enclosure"] = json!(q.map(rounded));
+        v
+    };
+    routing3d::manual::way(prj, it).into_iter().map(corner).collect()
+}
+
+/// The control points of the route on a face where something stands: it passes in front.
+fn in_front(prj: &Project, it: &routing3d::RoutedItem) -> Vec<Value> {
+    let points = prj.layout.controls.iter().find(|c| c.key == it.key).map_or(&[][..], |c| &c.points);
+    let (half, clearance) = (it.diameter / 2.0, prj.layout.routing.clearance.max(0.0));
+    let shown = |(n, p): (usize, &ControlPoint)| {
+        let e = prj.layout.enclosures.iter().find(|e| e.id == p.enclosure)?;
+        let item = routing3d::manual::stands_at(e, p, half, clearance)?;
+        let Some(Surface::Face(face)) = p.on else { return None };
+        Some(json!({ "point": n + 1, "device": item.tag, "from_face_mm": rounded(routing3d::manual::rest_depth(e, face, p.at[0], p.at[1], half, clearance)) }))
+    };
+    points.iter().enumerate().filter_map(shown).collect()
+}
+
+/// The enclosure the points of a route lie in that name none: the first one it runs through.
+fn home_of(prj: &Project, it: &routing3d::RoutedItem) -> String {
+    let k = it.enclosures.first().copied().or_else(|| it.ends.iter().find_map(|e| e.enclosure));
+    k.and_then(|k| prj.layout.enclosures.get(k)).map(|e| e.name.clone()).unwrap_or_default()
+}
+
+/// The key of the route `given` names: its key, that of a wire with its ends the other way
+/// round, or the number of a wire that is the only one of this number.
+fn key_of(an: &Analysis, given: &str) -> Result<String, String> {
+    let there = |k: &str| an.routing.item(k).map(|i| i.key.to_string());
+    if let Some(k) = there(given).or_else(|| given.split_once('|').and_then(|(a, b)| there(&format!("{b}|{a}")))) {
+        return Ok(k);
+    }
+    let mut wires: Vec<String> = an.wiring.iter().filter(|w| !given.is_empty() && w.number == given).filter_map(|w| there(&routing3d::wire_key(w))).collect();
+    wires.dedup();
+    match wires.len() {
+        0 => Err(no_route(given)),
+        1 => Ok(wires.remove(0)),
+        _ => Err(tr_fmt!("Several wires have the number {}: {}", given, wires.join(", "))),
+    }
+}
+
 /// How the route `key` runs in the analysis: what a command that lays it answers with.
 fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
     let Some(it) = an.routing.item(key) else { return Value::Null };
     let numbers = |list: &[usize]| list.iter().map(|n| n + 1).collect::<Vec<_>>();
-    let way = routing3d::manual::way(prj, it).into_iter().map(|(p, q)| {
-        let mut v = point_json(prj, &p);
-        v["in_enclosure"] = json!(q.map(rounded));
-        v
-    });
     json!({
         "key": it.key,
         "kind": it.kind.key(),
@@ -653,8 +702,9 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "followers": an.routing.items.iter().filter(|i| i.follows.as_deref() == Some(key)).map(|i| i.key.clone()).collect::<Vec<_>>(),
         "missed_points": numbers(&it.missed),
         "automatic_stretches": numbers(&it.automatic),
+        "in_front": in_front(prj, it),
         "problem": it.control_error,
-        "way": way.collect::<Vec<_>>(),
+        "way": way_json(prj, it),
         "on_door": it.wire.and_then(|wi| an.wiring.get(wi)).map(|w| door_way(prj, w)).unwrap_or_default(),
     })
 }
@@ -671,9 +721,9 @@ fn door_way(prj: &Project, w: &panel::RoutedWire) -> Vec<Value> {
 /// that comes out: only the routes this changes are searched again for it.
 fn relay(ctx: &mut Ctx, a: &Args, f: impl Fn(&mut Project, &Analysis, &str) -> Result<Value, String>) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let key = a.req("key");
         let mut db = QueryDb::default();
         let before = db.analyse(prj);
+        let key = &key_of(&before, a.req("key")).unwrap_or_else(|_| a.req("key").to_string());
         let mut out = f(prj, &before, key)?;
         let after = db.analyse_kept(prj, &before.routing);
         let laid = !after.routes_pending || after.routing.rerouted.iter().any(|k| k == key);
@@ -691,9 +741,18 @@ fn no_route(key: &str) -> String {
 
 fn show_route(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
-    let it = an.routing.item(a.req("key")).ok_or_else(|| no_route(a.req("key")))?;
+    let key = key_of(&an, a.req("key"))?;
+    let it = an.routing.item(&key).ok_or_else(|| no_route(&key))?;
     let mut out = route_json(prj, &an, &it.key);
-    let surfaces = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| {
+    if a.value("surfaces").and_then(Value::as_bool) == Some(false) {
+        return Ok(out);
+    }
+    let mut within = it.enclosures.clone();
+    if within.is_empty() {
+        within.extend(it.ends.iter().filter_map(|e| e.enclosure));
+        within.dedup();
+    }
+    let surfaces = within.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| {
         let faces = routing3d::manual::faces(e);
         let ducts = e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && faces.contains(&i.face));
         json!({
@@ -713,8 +772,9 @@ fn show_route(prj: &Project, a: &Args) -> Result<Value, String> {
 /// The fields of a point of `lay_route`.
 const POINT_FIELDS: [&str; 11] = ["enclosure", "x", "y", "z", "at", "face", "duct", "side", "slant", "in_enclosure", "follows"];
 
-/// The point `v` of `lay_route`, in the enclosure `home` where it names none.
-fn point_of(prj: &Project, v: &Value, home: &str, exact: bool) -> Result<ControlPoint, String> {
+/// The point `v` of `lay_route`, in the enclosure `home` where it names none; one in the slot
+/// of a duct without `y` as high as the nearer one of the `ends` of the route.
+fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool) -> Result<ControlPoint, String> {
     let mut m = v.as_object().cloned().ok_or_else(|| tr("each point is an object with x and y").to_string())?;
     if let Some(k) = m.keys().find(|k| !POINT_FIELDS.contains(&k.as_str())) {
         return Err(tr_fmt!("a point has no field {}", k));
@@ -728,10 +788,18 @@ fn point_of(prj: &Project, v: &Value, home: &str, exact: bool) -> Result<Control
     m.entry("enclosure").or_insert_with(|| json!(home));
     let e = &prj.layout.enclosures[enclosure_index(prj, m["enclosure"].as_str().unwrap_or_default())?];
     let duct = m.get("duct").and_then(Value::as_u64).and_then(|id| e.item(id));
+    if let Some(v) = m.get("duct").filter(|_| duct.is_none_or(|d| d.kind != panel::ItemKind::Duct)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable duct {}", v)));
+    }
     if !m.contains_key("y") {
         if let Some(d) = duct {
             let (rim, top, _) = panel::duct_walls(d);
-            m.insert("y".into(), json!((rim + top) / 2.0));
+            let along = m.get("x").and_then(Value::as_f64).unwrap_or(0.0) as f32;
+            let at = if d.w >= d.h { [d.x + along, d.y + d.h / 2.0] } else { [d.x + d.w / 2.0, d.y + along] };
+            let off = |q: &[f32; 3]| (q[0] - at[0]).hypot(q[1] - at[1]);
+            let o = panel::positions(&prj.layout)[prj.layout.enclosures.iter().position(|x| x.id == e.id).unwrap_or(0)];
+            let near = ends.iter().map(|q| panel::point_on_face(e, d.face, [q[0] - o[0], q[1] - o[1], q[2] - o[2]])).min_by(|a, b| off(a).total_cmp(&off(b)));
+            m.insert("y".into(), json!(near.map_or((rim + top) / 2.0, |q| (q[2] - d.z).clamp(rim, top))));
         }
     }
     if ["x", "y"].iter().any(|k| m.get(*k).and_then(Value::as_f64).is_none()) {
@@ -759,19 +827,23 @@ fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     let mut out = relay(ctx, a, |prj, an, key| {
         let it = an.routing.item(key).ok_or_else(|| no_route(key))?;
-        let first = it.enclosures.first().and_then(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.clone()).unwrap_or_default();
+        let first = home_of(prj, it);
         let home = a.str("enclosure").unwrap_or(&first);
-        let laid = points.iter().enumerate().map(|(n, v)| point_of(prj, v, home, a.flag("exact")).map_err(|e| tr_fmt!("Point {}: {}", n + 1, e))).collect::<Result<Vec<_>, _>>()?;
+        let ends: Vec<[f32; 3]> = it.ends.iter().filter_map(|e| e.point).collect();
+        let laid = points.iter().enumerate().map(|(n, v)| point_of(prj, v, home, &ends, a.flag("exact")).map_err(|e| tr_fmt!("Point {}: {}", n + 1, e))).collect::<Result<Vec<_>, _>>()?;
         routing3d::manual::lay(prj, &an.routing, key, laid, a.flag("slant_end"))?;
-        for f in &followers {
-            routing3d::manual::follow(prj, &an.routing, &an.wiring, f.as_str().unwrap_or_default(), key)?;
+        let beside = followers.iter().map(|f| key_of(an, f.as_str().unwrap_or_default())).collect::<Result<Vec<_>, _>>()?;
+        for f in &beside {
+            routing3d::manual::follow(prj, &an.routing, &an.wiring, f, key)?;
         }
-        Ok(json!({}))
+        Ok(json!({ "not_beside": beside }))
     })?;
     // Those that found no place beside it.
     if !followers.is_empty() {
         let with: Vec<Value> = out["route"]["followers"].as_array().cloned().unwrap_or_default();
-        out["not_beside"] = json!(followers.iter().filter(|f| !with.contains(f)).collect::<Vec<_>>());
+        out["not_beside"].as_array_mut().into_iter().for_each(|l| l.retain(|f| !with.contains(f)));
+    } else if let Some(o) = out.as_object_mut() {
+        o.remove("not_beside");
     }
     Ok(out)
 }
@@ -801,7 +873,11 @@ fn control_on(prj: &Project, a: &Args) -> Result<Option<ControlPoint>, String> {
                 n @ (1 | 2) => n as u8 - 1,
                 n => return Err(tr_fmt!("A cable duct has the walls 1 and 2, not {}", n)),
             };
-            let along = routing3d::manual::slot_near(duct.w.max(duct.h), x);
+            let length = duct.w.max(duct.h);
+            if !(-0.5..=length + 0.5).contains(&x) {
+                return Err(tr_fmt!("Cable duct {} is {} mm long: x {} lies beyond its end", id, format!("{length:.0}"), x));
+            }
+            let along = routing3d::manual::slot_near(length, x);
             return Ok(Some(ControlPoint { enclosure: e.id, at: [along, y, 0.0], on: Some(Surface::Duct(duct.id, side)), slant: a.flag("slant"), joint: None }));
         }
         (None, None) => return Ok(None),
@@ -866,7 +942,8 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let now = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
         let joints = [(Joint::From, "from"), (Joint::To, "to")].map(|(j, name)| (j, name, a.value(name).filter(|v| !v.is_null())));
         let some = joints.iter().any(|j| j.2.is_some());
-        match a.str("leader") {
+        let leader = a.str("leader").map(|l| key_of(an, l)).transpose()?;
+        match leader.as_deref() {
             Some(leader) if some && now.as_deref() == Some(leader) => {}
             Some(leader) => routing3d::manual::follow(prj, &an.routing, &an.wiring, key, leader)?,
             None if some => {}
@@ -874,10 +951,10 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 routing3d::manual::settle(prj, &an.routing, key);
             }
         }
-        let home = an.routing.item(key).and_then(|it| it.enclosures.first()).and_then(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.clone()).unwrap_or_default();
+        let home = an.routing.item(key).map(|it| home_of(prj, it)).unwrap_or_default();
         for (joint, name, v) in joints {
             let Some(v) = v else { continue };
-            let point = if v.as_object().is_some_and(|m| m.is_empty()) { None } else { Some(point_of(prj, v, &home, true).map_err(|e| format!("{name}: {e}"))?) };
+            let point = if v.as_object().is_some_and(|m| m.is_empty()) { None } else { Some(point_of(prj, v, &home, &[], true).map_err(|e| format!("{name}: {e}"))?) };
             routing3d::manual::join(prj, &an.routing, key, joint, point)?;
         }
         let follows = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
@@ -887,16 +964,18 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn stack_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     use routing3d::manual::Place;
-    let other = || a.str("other").map(str::to_string).ok_or_else(|| tr("Name the other route it is to lie under or over").to_string());
-    let place = match a.req("place") {
-        "bottom" => Place::Bottom,
-        "top" => Place::Top,
-        "under" => Place::Under(other()?),
-        "over" => Place::Over(other()?),
-        "automatic" => Place::Automatic,
-        p => return Err(tr_fmt!("Unknown place in the cable duct: {}", p)),
-    };
-    relay(ctx, a, |prj, an, key| Ok(json!({ "layer": routing3d::manual::stack(prj, &an.routing, key, &place)? })))
+    relay(ctx, a, |prj, an, key| {
+        let other = || a.str("other").ok_or_else(|| tr("Name the other route it is to lie under or over").to_string()).and_then(|o| key_of(an, o));
+        let place = match a.req("place") {
+            "bottom" => Place::Bottom,
+            "top" => Place::Top,
+            "under" => Place::Under(other()?),
+            "over" => Place::Over(other()?),
+            "automatic" => Place::Automatic,
+            p => return Err(tr_fmt!("Unknown place in the cable duct: {}", p)),
+        };
+        Ok(json!({ "layer": routing3d::manual::stack(prj, &an.routing, key, &place)? }))
+    })
 }
 
 fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

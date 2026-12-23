@@ -1724,9 +1724,15 @@ combien le point en est écarté) ou `duct` et `side`, `before` et `slant` ;
 parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`
 le pose en une étape par une liste de `points`, avec des `followers` à côté, sur la grille
 des points de passage sauf avec `exact`. Chacune de ces commandes répond avec la `route`
-obtenue : longueur et chemin, `missed_points`, `automatic_stretches` et `problem`.
+obtenue : longueur et chemin, `missed_points`, `automatic_stretches`, `in_front` (points sur
+une face où se trouve un appareil : le parcours passe devant) et `problem`.
 `list_routing` avec `by_hand` ne liste que les parcours posés à la main et ceux qui en
-suivent un autre.
+suivent un autre ; `ways` y ajoute le chemin de chacun. Un fil est désigné par ses
+extrémités dans un ordre quelconque ou par son numéro.
+
+Un fil ou un câble pour lequel le routage automatique ne trouve aucun chemin peut aussi
+être posé à la main. Là où la place manque pour son rayon de courbure, il est posé avec un
+rayon plus petit, qu'un message indique.
 
 **Couches dans les goulottes.** Le routage remplit une goulotte à partir de son fond,
 rangée sur rangée ; là où un parcours traverse une paroi de la goulotte, il monte au-dessus du bord

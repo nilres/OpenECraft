@@ -1681,8 +1681,14 @@ camino o de `from` a `to`, y sin estos datos lo suelta. `show_route` muestra esq
 canaletas en las que pueden estar sus puntos; `lay_route` lo tiende en un paso por una
 lista de `points`, con `followers` a su lado, en la cuadrícula de los puntos de paso salvo
 con `exact`. Cada una de estas órdenes responde con la `route` resultante: longitud y
-camino, `missed_points`, `automatic_stretches` y `problem`. `list_routing` con `by_hand`
-lista solo los recorridos tendidos a mano y los que siguen a otro.
+camino, `missed_points`, `automatic_stretches`, `in_front` (puntos en una cara donde hay
+un aparato: el recorrido pasa por delante) y `problem`. `list_routing` con `by_hand`
+lista solo los recorridos tendidos a mano y los que siguen a otro; `ways` añade el camino
+de cada uno. Un hilo se nombra por sus extremos en cualquier orden o por su número.
+
+También se puede tender a mano un hilo o un cable para el que el enrutado automático no
+encuentra camino. Donde falta sitio para su radio de curvatura, se tiende con uno menor y
+un mensaje lo indica.
 
 **Capas en las canaletas.** El enrutado llena una canaleta desde su fondo, fila sobre fila;
 donde un recorrido atraviesa una pared de la canaleta, sube por encima del borde cerrado. *Capa en la

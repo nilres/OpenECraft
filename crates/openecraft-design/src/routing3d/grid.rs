@@ -2366,6 +2366,9 @@ impl Space {
             if d.depth == axis {
                 let at = |height: f32| if d.down { d.hi[axis] - height } else { d.lo[axis] + height };
                 out.extend([at(d.rim + half + 0.5), at((d.rim + d.top) / 2.0)]);
+            } else if d.axis != axis {
+                // Along it between its walls.
+                out.push((d.lo[axis] + d.hi[axis]) / 2.0);
             }
             out.extend([d.lo[axis] - half - 0.1, d.hi[axis] + half + 0.1]);
         }

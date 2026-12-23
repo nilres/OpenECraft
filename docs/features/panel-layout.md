@@ -1487,8 +1487,13 @@ changes a stretch, `follow_route` lays a route beside its `leader`, all its way 
 ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,
 with `followers` beside it, on the control point grid unless `exact`. Each of these
 commands answers with the `route` that came out: its length and way, `missed_points`,
-`automatic_stretches` and the `problem`. `list_routing` with `by_hand` lists only the
-routes laid by hand and those that follow another one.
+`automatic_stretches`, `in_front` (points on a face where a device stands: the route
+passes in front of it) and the `problem`. `list_routing` with `by_hand` lists only the
+routes laid by hand and those that follow another one; `ways` adds the way of each. A
+wire is named by its ends in either order or by its number.
+
+A wire or cable the automatic routing finds no way for can be laid by hand too. Where it
+has no room for its bend radius, it is laid with a smaller one and a message tells which.
 
 **Layers in the cable ducts.** The routing fills a cable duct from its floor up, row on
 row; where a route goes through a wall of the duct, it rises over the closed rim there. *Layer in

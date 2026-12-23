@@ -1035,22 +1035,14 @@ fn lookup(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: 
     }
 }
 
-/// What is to be routed: the cables, hoses and the wires that are no cores of a cable,
-/// in the order they are routed (the cable glands of the line-ups taken, the thickest
-/// cable first).
-pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netlist) -> Vec<Job> {
-    let rules = &prj.layout.routing;
-    let pos = panel::positions(&prj.layout);
-    let mut jobs: Vec<Job> = Vec::new();
-    let mut glands = Glands::default();
-    let target = |p: &crate::netlist::PinRef| (p.page, prj.pages[p.page].symbols[p.sym].id);
-    // Cables
+/// The cables to be routed, the thickest first.
+fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glands, jobs: &mut Vec<Job>) {
     let mut cables: Vec<&Cable> = prj.cables.iter().collect();
     cables.sort_by(|a, b| cable_diameter(b).total_cmp(&cable_diameter(a)).then(a.tag.cmp(&b.tag)));
     for c in cables {
         let cores: Vec<&Connection> = conns.iter().filter(|x| x.cable == c.tag).collect();
         let Some((a, b)) = cable_end_tags(prj, c, &cores) else { continue };
-        let Some(ends) = ends_between(prj, &pos, &a, &b, [&pins_at(prj, &cores, &a), &pins_at(prj, &cores, &b)], &mut glands, cable_diameter(c)) else { continue };
+        let Some(ends) = ends_between(prj, pos, &a, &b, [&pins_at(prj, &cores, &a), &pins_at(prj, &cores, &b)], glands, cable_diameter(c)) else { continue };
         let shielded = is_shielded(c);
         jobs.push(Job {
             kind: RouteKind::Cable,
@@ -1062,14 +1054,25 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             shielded,
             wire: None,
             fixed: None,
-            extra: 2.0 * rules.cable_reserve,
+            extra: 2.0 * prj.layout.routing.cable_reserve,
             bend: 0.0,
             straight: [0.0; 2],
             set_length: 0.0,
-            target: cores.first().map(|c| target(&c.a)),
+            target: cores.first().map(|c| (c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id)),
             laying: Laying::Surface,
         });
     }
+}
+
+/// What is to be routed: the cables, hoses and the wires that are no cores of a cable,
+/// in the order they are routed (the cable glands of the line-ups taken, the thickest
+/// cable first).
+pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netlist) -> Vec<Job> {
+    let pos = panel::positions(&prj.layout);
+    let mut jobs: Vec<Job> = Vec::new();
+    let mut glands = Glands::default();
+    let target = |p: &crate::netlist::PinRef| (p.page, prj.pages[p.page].symbols[p.sym].id);
+    cable_jobs(prj, conns, &pos, &mut glands, &mut jobs);
     // Hoses, tubes and pipes with their configuration: bend radius, and the insertion
     // depth at both ends for the cut length. They end at the nozzles of their devices,
     // the routes coming to them twice as far straight out of them as they are thick.
@@ -1685,6 +1688,10 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         let mut no_zone = false;
         let mut followed = false;
         let mut tight: Vec<usize> = Vec::new();
+        // The least radius it is bent with where it has no room for its own; the ends it
+        // cannot leave straight on far enough and how far it can.
+        let mut tighter_bends: Option<f32> = None;
+        let mut blocked: Vec<(usize, f32)> = Vec::new();
         // The legs on which it runs beside the route it follows.
         let doors = job.wire.and_then(|wi| wiring.get(wi)).map_or([false; 2], |w| [w.door.0.is_some(), w.door.1.is_some()]);
         let inside = hand.is_some_and(|h| h.leader.is_some() && manual::follows_inside(&h.points, doors));
@@ -1737,8 +1744,24 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 let mut own = mine.clone();
                 let beside = leader.as_ref().filter(|_| inside).and_then(|l| manual::Beside::of(l, h, &mut own, beside_on[i]));
                 let led = if own.is_empty() && beside.is_none() && !slant_end { None } else { laying.through(leg.a, leg.b, &own, slant_end && i + 1 == legs.len(), beside.as_ref()) };
+                // With tighter bends where it has no room for those of its radius.
+                let tighter = || manual::TIGHTER.iter().filter(|_| !own.is_empty()).find_map(|share| {
+                    let r = radius * share;
+                    let req = grid::Request { turn: (space.cell * 0.5).max(r), ..job.request(leg, space, &ignore, rules) };
+                    let laying = manual::Laying { req: &req, radius: r, ..laying };
+                    Some((laying.through(leg.a, leg.b, &own, slant_end && i + 1 == legs.len(), beside.as_ref()).filter(|l| l.missed.len() < own.len())?, r))
+                });
+                let led = led.map(|l| (l, radius)).or_else(tighter);
+                if led.is_none() && !own.is_empty() {
+                    // Told below why it finds none.
+                    on_legs.extend(mine.iter().map(|s| s.number));
+                    blocked.extend((0..2).filter_map(|i| laying.no_way_out(i).map(|have| (i, have))));
+                }
                 match led {
-                    Some(led) => {
+                    Some((led, r)) => {
+                        if r < radius {
+                            tighter_bends = Some(tighter_bends.map_or(r, |t: f32| t.min(r)));
+                        }
                         on_legs.extend(mine.iter().map(|s| s.number));
                         passed.extend(mine.iter().map(|s| (s.number, s.at)));
                         item.automatic.extend(led.automatic);
@@ -1807,7 +1830,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             if hand.is_some() {
                 laid.entry(leg.lineup).or_default().push(manual::Laid { points: points.clone(), half: job.diameter / 2.0 });
             }
-            let radii = grid::corner_radii(&points, radius);
+            let radii = grid::corner_radii(&points, tighter_bends.unwrap_or(radius));
             ways.push((leg.lineup, points, free, radii));
         }
         // Control points in no line-up or room the route is searched through; a wire to
@@ -1819,6 +1842,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             let mut told: Vec<String> = item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)).collect();
             told.extend(item.automatic.iter().map(|&n| manual::automatic_message(job.kind, &job.label, n, h.points.len())));
             told.extend(tight.iter().map(|&n| manual::tight_message(job.kind, &job.label, n, radius)));
+            told.extend(tighter_bends.map(|r| manual::tighter_message(job.kind, &job.label, r, radius)));
+            told.extend(blocked.iter().map(|&(i, have)| manual::blocked_message(job.kind, &job.label, &job.ends[i].tag, have, job.straight[i] + radius)));
             if let Some(l) = h.leader.as_ref().filter(|_| inside && !followed) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
             }

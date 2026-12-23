@@ -1681,8 +1681,14 @@ läuft, dazu die Flächen und Kabelkanäle, auf denen ihre Punkte liegen können
 `lay_route` verlegt sie in einem Schritt durch eine Liste von `points`, mit `followers`
 daneben, auf dem Raster der Stützpunkte, außer mit `exact`. Jeder dieser Befehle
 antwortet mit der `route`, die entstanden ist: Länge und Weg, `missed_points`,
-`automatic_stretches` und `problem`. `list_routing` mit `by_hand` listet nur von Hand
-verlegte Wege und solche, die einem anderen folgen.
+`automatic_stretches`, `in_front` (Punkte auf einer Fläche, wo ein Gerät steht: Der Weg
+läuft davor) und `problem`. `list_routing` mit `by_hand` listet nur von Hand
+verlegte Wege und solche, die einem anderen folgen; `ways` gibt den Weg von jedem dazu.
+Eine Leitung wird mit ihren Enden in beliebiger Reihenfolge oder mit ihrer Nummer genannt.
+
+Auch eine Leitung oder ein Kabel, für das die automatische Verlegung keinen Weg findet,
+lässt sich von Hand verlegen. Wo der Platz für den Biegeradius fehlt, wird mit einem
+kleineren verlegt, und eine Meldung nennt ihn.
 
 **Lagen in den Kabelkanälen.** Die Verlegung füllt einen Kabelkanal von seinem Boden aus,
 Reihe auf Reihe; wo ein Weg durch eine Wand des Kanals geht, steigt er dort über den geschlossenen Rand.

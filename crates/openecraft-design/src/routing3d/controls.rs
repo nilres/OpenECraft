@@ -229,6 +229,13 @@ fn routed<'a>(routing: &'a Routing, key: &str) -> Result<&'a super::RoutedItem, 
 /// to `at` (layout coordinates), between the control points before and after it
 /// there. The route is no longer frozen. Returns the number of the new point (from 0).
 pub fn add_control(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> Result<usize, String> {
+    // Without a way yet: after those it has, where it is asked for.
+    if let Some(k) = routing.item(key).filter(|i| !i.routed()).and_then(|i| i.ends[0].enclosure) {
+        let pos = panel::positions(&prj.layout);
+        let k = enclosure_at(prj, &pos, k, at);
+        let point = ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(at, pos[k]), ..Default::default() };
+        return super::manual::insert(prj, routing, key, usize::MAX, point);
+    }
     let it = routed(routing, key)?;
     let mut place = place_on(prj, it, at)?;
     if !super::manual::beside_joints(&prj.layout, key, place.index) && super::manual::settle(prj, routing, key) {

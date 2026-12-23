@@ -603,7 +603,7 @@ fn set_ferrule_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let Some(cs) = ends.wires_at(&at).iter().find(|(other, _)| *other == to).map(|(_, cs)| cs.clone()) else {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire from {} to {}", at, to)));
         };
-        let [length, cut] = ["length", "shorten_to"].map(|k| a.num(k).unwrap_or(0.0) as f32);
+        let [length, cut] = ["length", "shorten_to"].map(|k| a.num(k).unwrap_or(0.0));
         production::set_sleeve(prj, &ends, &at, &to, &cs, length, cut)?;
         let e = ends.end(prj, &at, &to, &cs);
         let depth = ends.depth(&at);

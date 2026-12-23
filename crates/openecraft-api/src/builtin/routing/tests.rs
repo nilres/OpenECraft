@@ -444,3 +444,52 @@ fn wires_to_the_door_follow_each_other_along_the_door_and_in_the_cabinet() {
     assert_eq!(run(&mut s, "follow_route", json!({ "key": f })).unwrap()["follows"], Value::Null);
     assert!(run(&mut s, "follow_route", json!({ "key": f, "from": { "x": 1, "y": 1 } })).unwrap_err().contains("follows no other route"));
 }
+
+#[test]
+fn the_routing_commands_take_either_end_first_and_refuse_what_lies_nowhere() {
+    let mut s = demo();
+    let (l, back) = ("-K1:2|-X1:1", "-X1:1|-K1:2");
+    let shown = run(&mut s, "show_route", json!({ "key": back })).unwrap();
+    assert_eq!(shown["key"], l);
+    let duct = shown["surfaces"][0]["ducts"][0].clone();
+    assert!(run(&mut s, "show_route", json!({ "key": l, "surfaces": false })).unwrap().get("surfaces").is_none());
+    let out = run(&mut s, "lay_route", json!({ "key": back, "points": [{ "x": 300, "y": 460 }], "followers": ["-X1:2|-K1:4"] })).unwrap();
+    assert_eq!((&out["key"], &out["not_beside"], &out["route"]["in_front"]), (&json!(l), &json!([]), &json!([])));
+    let length = duct["width"].as_f64().unwrap().max(duct["height"].as_f64().unwrap());
+    for (point, says) in [(json!({ "duct": duct["duct"], "x": length + 20.0 }), "beyond its end"), (json!({ "duct": 999_999, "x": 10 }), "No cable duct 999999")] {
+        let e = run(&mut s, "lay_route", json!({ "key": l, "points": [point] })).unwrap_err();
+        assert!(e.contains(says), "{e}");
+    }
+    let e = run(&mut s, "stack_route", json!({ "key": l, "place": "bottom" })).unwrap_err();
+    assert!(e.contains("laid by hand"), "{e}");
+    let listed = run(&mut s, "list_routing", json!({ "by_hand": true, "ways": true })).unwrap();
+    assert!(listed["items"].as_array().unwrap().iter().all(|i| i["way"].as_array().unwrap().len() > 1));
+    // On the plate where a device stands: in front of it, and told.
+    let prj = s.project().unwrap();
+    let k1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": k1.x + k1.w / 2.0, "y": k1.y + k1.h / 2.0 }] })).unwrap();
+    assert_eq!((&out["route"]["in_front"][0]["point"], &out["route"]["in_front"][0]["device"]), (&json!(1), &json!("-T1")), "{}", out["route"]);
+}
+
+#[test]
+fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
+    let mut s = demo();
+    let l = "-K1:2|-X1:1";
+    let shown = run(&mut s, "show_route", json!({ "key": l })).unwrap();
+    // Its ends lie at the connection points, in space.
+    let way = shown["way"].as_array().unwrap();
+    assert!([&way[0], way.last().unwrap()].iter().all(|w| w.get("face").is_none() && w["at"] == w["in_enclosure"]), "{way:?}");
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let duct = e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).min_by(|a, b| a.y.total_cmp(&b.y)).unwrap().clone();
+    let points = json!([{ "duct": duct.id, "side": 1, "x": 80 }, { "duct": duct.id, "side": 1, "x": 280 }]);
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points })).unwrap();
+    let route = &out["route"];
+    assert_eq!(route["missed_points"], json!([]), "{route}");
+    let o = s.project().unwrap().layout.enclosures[0].plate_point(openecraft_core::geom::p(duct.x, duct.y), 0.0);
+    let inside = route["way"].as_array().unwrap().windows(2).any(|w| {
+        let y = |k: usize| w[k]["in_enclosure"][1].as_f64().unwrap() as f32;
+        let x = |k: usize| w[k]["in_enclosure"][0].as_f64().unwrap() as f32;
+        (x(0) - x(1)).abs() > 100.0 && [0, 1].iter().all(|&k| y(k) > o[1] + 2.0 && y(k) < o[1] + duct.h - 2.0)
+    });
+    assert!(inside, "{} {route}", o[1]);
+}
