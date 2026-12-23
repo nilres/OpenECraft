@@ -96,7 +96,7 @@ impl Rows {
     /// has the same row (or none) in both.
     pub fn agree(&self, other: &Rows, page: &Page) -> bool {
         let same = |a: Aspect, text: &str| text.is_empty() || self.id(a, text) == other.id(a, text);
-        Aspect::ALL.into_iter().all(|a| same(a, page_text(page, a))) && page.area_structures().all(|dt| Aspect::ALL.into_iter().all(|a| same(a, dt.get(a))))
+        Aspect::ALL.into_iter().all(|a| same(a, page_text(page, a))) && page.held_structures().all(|dt| Aspect::ALL.into_iter().all(|a| same(a, dt.get(a))))
     }
 }
 
@@ -333,7 +333,7 @@ pub fn missing_rows(pg: &Page) -> Vec<u64> {
     let mut ids: Vec<u64> = Aspect::ALL
         .into_iter()
         .map(|a| page_text(pg, a))
-        .chain(pg.area_structures().flat_map(|dt| Aspect::ALL.into_iter().map(move |a| dt.get(a))))
+        .chain(pg.held_structures().flat_map(|dt| Aspect::ALL.into_iter().map(move |a| dt.get(a))))
         .filter_map(missing_row)
         .collect();
     ids.sort_unstable();
@@ -343,7 +343,7 @@ pub fn missing_rows(pg: &Page) -> Vec<u64> {
 
 /// The number of structure identifiers a page and its structure boxes and regions hold.
 pub fn held_on(pg: &Page) -> usize {
-    Aspect::ALL.into_iter().filter(|a| !page_text(pg, *a).is_empty()).count() + pg.area_structures().map(|dt| Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()).count()).sum::<usize>()
+    Aspect::ALL.into_iter().filter(|a| !page_text(pg, *a).is_empty()).count() + pg.held_structures().map(|dt| Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()).count()).sum::<usize>()
 }
 
 /// The number of structure identifiers the pages, structure boxes and regions of the project hold.
@@ -537,11 +537,7 @@ pub fn carry<'a>(from: &Structures, to: &Structures, pages: impl IntoIterator<It
         for a in Aspect::ALL {
             carrier.fix(a, page_field(pg, a));
         }
-        for dt in pg.area_structures_mut() {
-            for a in Aspect::ALL {
-                carrier.fix(a, dt.get_mut(a));
-            }
-        }
+        pg.held_structures_mut().for_each(|dt| carrier.fix_all(dt));
     }
 }
 
@@ -558,6 +554,12 @@ impl<'a> Carrier<'a> {
             by_id[s.aspect as usize].entry(s.id).or_insert(&s.identifier);
         }
         Carrier { rows: Rows::of(from), by_id }
+    }
+
+    fn fix_all(&self, dt: &mut Dt) {
+        for a in Aspect::ALL {
+            self.fix(a, dt.get_mut(a));
+        }
     }
 
     fn fix(&self, aspect: Aspect, text: &mut String) {
@@ -590,9 +592,11 @@ pub fn carry_segments(from: &Structures, to: &Structures, segments: &mut [Segmen
     }
 }
 
-/// [`carry`] for the switched-off pages of the model options `held`.
+/// [`carry`] for the switched-off pages of the model options `held` and the structure boxes on no page.
 pub fn carry_switched_off(from: &Structures, to: &Structures, held: &mut crate::model::options::ModelOptions) {
     carry(from, to, held.switched_off_pages_mut());
+    let carrier = Carrier::new(from, to);
+    held.lost_structures_mut().for_each(|dt| carrier.fix_all(dt));
 }
 
 pub fn page_field(pg: &mut Page, aspect: Aspect) -> &mut String {
