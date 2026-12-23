@@ -20,6 +20,21 @@ pub struct OnBranch {
     pub(super) written: u64,
     /// The state that could not be written: tried again with the next step or when the branch is left.
     failed: Option<u64>,
+    /// The conflicts of the project that waits, if the user has some to decide.
+    undecided: Option<Undecided>,
+}
+
+/// The conflicts of the replay of the journal ([`Session::replay_conflicts`]) of the project a branch left: they are not
+/// in its files.
+struct Undecided {
+    conflicts: Vec<openecraft_core::engine::replay::Conflict>,
+    /// The number of their list ([`Session::replay_list`]).
+    list: u64,
+    /// The project they were left with.
+    project: Project,
+    /// They go into the journal as the session ends ([`Session::keep_undecided`]), and went there with the switch: a
+    /// session that ends on the branch leaves them to the next open.
+    keep: bool,
 }
 
 impl Session {
@@ -54,7 +69,7 @@ impl Session {
         self.branches().map(|b| b.names()).unwrap_or_default()
     }
 
-    fn not_shown(&self) -> Result<(), String> {
+    pub(super) fn not_shown(&self) -> Result<(), String> {
         match self.branch_name() {
             Some(name) => Err(tr_fmt!("The branch {} is shown; go back to the project first", name)),
             None => Ok(()),
@@ -121,8 +136,13 @@ impl Session {
             Some(_) => self.write_branch()?,
             None => self.folder_written()?,
         }
+        let undecided = match &mut self.on_branch {
+            Some(on) => on.undecided.take(),
+            None if self.replay_conflicts.is_empty() => None,
+            None => Some(Undecided { conflicts: self.replay_conflicts.clone(), list: self.replay_list, project: self.prj.project.clone(), keep: self.undecided }),
+        };
         self.replace_in(None, head, None, None);
-        self.on_branch = Some(OnBranch { branch, manifest, fs, written: self.history.state(), failed: None });
+        self.on_branch = Some(OnBranch { branch, manifest, fs, written: self.history.state(), failed: None, undecided });
         Ok(())
     }
 
@@ -134,8 +154,27 @@ impl Session {
         let (name, manifest, fs) = (on.branch.branch.name.clone(), on.manifest.clone(), on.fs.clone());
         let store = ProjectFolderStore::open_in(&fs.clone().unwrap_or_else(openecraft_core::fsys::native), &manifest)?;
         let project = store.load()?.project;
+        let undecided = self.on_branch.as_mut().and_then(|on| on.undecided.take());
         self.replace_in(fs, project, Some(manifest.display().to_string()), None);
+        if let Some(undecided) = undecided {
+            self.wait_again(undecided);
+        }
         Ok(Some(name))
+    }
+
+    /// The conflicts that waited with the project wait for the user again, joined with those its reading replayed. The
+    /// list keeps its number when nothing changed meanwhile, so that the dialog does not open again.
+    fn wait_again(&mut self, left: Undecided) {
+        let found = std::mem::take(&mut self.replay_conflicts);
+        self.undecided = left.keep;
+        // Read back from the journal they have other numbers.
+        let known = |f: &openecraft_core::engine::replay::Conflict| left.conflicts.iter().any(|c| (&c.target, &c.property, &c.line) == (&f.target, &f.property, &f.line));
+        if found.iter().all(known) && left.project == self.prj.project {
+            (self.replay_conflicts, self.replay_list) = (left.conflicts, left.list);
+        } else {
+            self.replay_conflicts = crate::conflicts::join(left.conflicts, found, &left.project, &self.prj.project);
+            self.replay_list = next_list();
+        }
     }
 
     /// Writes the committed steps of the branch shown, if any; an error leaves them unsaved ([`Session::dirty`]).
