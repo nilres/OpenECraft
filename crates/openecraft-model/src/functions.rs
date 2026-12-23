@@ -736,6 +736,10 @@ pub fn remove(prj: &mut Project, key: &str) -> usize {
 pub fn assign_problem(prj: &Project, symbol_id: u64, key: &str) -> Option<String> {
     let d = get(prj, key)?;
     let (_, s) = crate::properties::find_symbol(prj, symbol_id)?;
+    // The one the function has already, also from before this rule or an import.
+    if of_symbol(prj, s).is_some_and(|own| own.key == d.key) {
+        return None;
+    }
     if !fitting(prj, s).iter().any(|f| f.key == d.key) {
         return Some(tr_fmt!("Function definition {} does not fit the symbol {}: it is for another kind of function", d.key, s.sym));
     }

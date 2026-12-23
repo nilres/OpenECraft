@@ -960,6 +960,12 @@ fn a_function_definition_that_does_not_fit_the_symbol_is_refused() {
     run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.coil" })).unwrap();
     assert_eq!(s.project().unwrap().pages[0].symbols[0].function_def, "user.coil");
     run(&mut s, "assign_function_definition", json!({ "id": 900, "function": own.key })).unwrap();
+    // A definition the symbol has already, from before this rule, can be assigned again.
+    let mut held = prj.clone();
+    held.pages[0].symbols[0].function_def = "user.wide".into();
+    let mut s = with_project(held);
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.wide" })).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].symbols[0].pins, ["1", "2"]);
     // The connection points of a device box are symbols of their own.
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "devbox".into(), tag: "-A1".into(), ..Default::default() });
