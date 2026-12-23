@@ -1160,7 +1160,7 @@ fn drawn_with_snapshots(source: Option<Arc<dyn openecraft_core::model::page_grap
     let mut page = prj.pages.last().unwrap().clone();
     page.id = prj.new_id();
     page.name = "Parked".into();
-    prj.model_options.options.push(ModelOption { name: "Off".into(), active: false, ..Default::default() });
+    prj.model_options.options.push(ModelOption { name: "Off".into(), active: false, members: [page.id].into(), ..Default::default() });
     prj.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }]);
     if let Some(source) = &source {
         for pg in prj.whole_pages_mut() {

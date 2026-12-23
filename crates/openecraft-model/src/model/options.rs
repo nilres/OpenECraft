@@ -126,3 +126,18 @@ pub enum Item {
     CableDef(CableDef),
     Junction(Junction),
 }
+
+impl Project {
+    /// [`crate::options::settle`] of a project just read and of the projects its revisions keep. A revision still
+    /// equals the pages it was made of.
+    pub(crate) fn settle_options(&mut self) {
+        for r in self.revisions.iter_mut().filter(|r| r.project.0.model_options.parked.0) {
+            let same = *r.pages.0 == *crate::properties::pages_with_rows(&r.project.0);
+            std::sync::Arc::make_mut(&mut r.project.0).settle_options();
+            if same {
+                r.pages = revision::Snapshot(std::sync::Arc::new(crate::properties::pages_with_rows(&r.project.0).into_owned()));
+            }
+        }
+        crate::options::settle(self);
+    }
+}

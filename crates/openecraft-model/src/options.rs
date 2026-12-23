@@ -190,19 +190,6 @@ impl Project {
         self.model_options.switched_off_pages.clear();
         self.model_options.lost.clear();
     }
-
-    /// [`settle`] of a project just read and of the projects its revisions keep. A revision still
-    /// equals the pages it was made of.
-    pub(crate) fn settle_options(&mut self) {
-        for r in self.revisions.iter_mut().filter(|r| r.project.0.model_options.parked.0) {
-            let same = *r.pages.0 == *crate::properties::pages_with_rows(&r.project.0);
-            std::sync::Arc::make_mut(&mut r.project.0).settle_options();
-            if same {
-                r.pages = revision::Snapshot(std::sync::Arc::new(crate::properties::pages_with_rows(&r.project.0).into_owned()));
-            }
-        }
-        settle(self);
-    }
 }
 
 /// The inactive options that hide content of the pages `ids` or one of the pages itself (names).
@@ -350,11 +337,9 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
     }
     let ids: BTreeSet<u64> = ids.iter().copied().collect();
     option_mut(prj, name)?.members.extend(ids.iter().copied());
-    if !active {
-        if prj.pages.iter().all(|p| ids.contains(&p.id)) {
-            option_mut(prj, name)?.members.retain(|id| !ids.contains(id));
-            return Err(tr("An option cannot hide all pages").into());
-        }
+    if !active && prj.pages.iter().all(|p| ids.contains(&p.id)) {
+        option_mut(prj, name)?.members.retain(|id| !ids.contains(id));
+        return Err(tr("An option cannot hide all pages").into());
     }
     settle(prj);
     Ok(ids.len())
@@ -464,7 +449,7 @@ fn page_at(prj: &Project, p: &Parked, pending: &[Parked]) -> usize {
 /// An object that can be in a list of a page: what [`settle_list`] moves.
 trait Part: Sized {
     fn wrap(self) -> Item;
-    fn unwrap(item: Item) -> Result<Self, Item>;
+    fn unwrap(item: Item) -> Option<Self>;
     fn is(item: &Item) -> bool;
 }
 
@@ -474,10 +459,10 @@ macro_rules! parts {
             fn wrap(self) -> Item {
                 Item::$variant($wrap(self))
             }
-            fn unwrap(item: Item) -> Result<Self, Item> {
+            fn unwrap(item: Item) -> Option<Self> {
                 match item {
-                    Item::$variant(x) => Ok($unwrap(x)),
-                    item => Err(item),
+                    Item::$variant(x) => Some($unwrap(x)),
+                    _ => None,
                 }
             }
             fn is(item: &Item) -> bool {
@@ -510,13 +495,9 @@ fn settle_list<T: Part>(list: &mut Vec<T>, id: impl Fn(&T) -> (u64, Option<u64>)
     if !list.iter().any(is_off) && !held.iter().any(|h| T::is(&h.item) && !h.item.is_in(off)) {
         return 0;
     }
-    let mut mine = Vec::new();
-    for SwitchedOff { index, item } in std::mem::take(held) {
-        match T::unwrap(item) {
-            Ok(x) => mine.push((index, x)),
-            Err(item) => held.push(SwitchedOff { index, item }),
-        }
-    }
+    let (own, others): (Vec<_>, Vec<_>) = std::mem::take(held).into_iter().partition(|h| T::is(&h.item));
+    *held = others;
+    let mut mine: Vec<(usize, T)> = own.into_iter().filter_map(|h| Some((h.index, T::unwrap(h.item)?))).collect();
     mine.sort_by_key(|(index, _)| *index);
     let was_off: HashSet<u64> = mine.iter().map(|(_, x)| id(x).0).collect();
     for (index, x) in mine {
