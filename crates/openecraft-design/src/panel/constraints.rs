@@ -3,7 +3,7 @@
 //! evaluated on the places the items have; nothing moves by them until there is a solver
 //! (roadmap 6.17).
 
-use super::{device_rotation, face_point, pairs, Enclosure, ItemKind, PanelItem};
+use super::{device_rotation, face_point, pairs, Enclosure, PanelItem};
 use crate::issue::{Issue, Severity};
 use crate::model::panel::{Axis, Constraint, ConstraintKind, ConstraintRef};
 use crate::model::Project;
@@ -40,9 +40,10 @@ pub fn point(e: &Enclosure, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
     Some(face_point(e, item.face, on_face))
 }
 
-/// How an item is turned on its face, degrees; a rail, duct or busbar that runs down is turned by 90.
+/// How an item is turned on its face, degrees; a rail, duct or busbar that runs down is turned by 90,
+/// whatever [`PanelItem::rotation`] says: it is drawn along its longer side.
 fn turned(prj: &Project, item: &PanelItem) -> f32 {
-    if item.rotation.is_none() && matches!(item.kind, ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar) {
+    if item.kind.is_profile() {
         return if item.horizontal() { 0.0 } else { 90.0 };
     }
     device_rotation(prj, item).degrees() as f32

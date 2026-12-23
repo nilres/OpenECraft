@@ -1,5 +1,5 @@
 use super::*;
-use crate::model::panel::{Face, PanelRotation};
+use crate::model::panel::{Face, ItemKind, PanelRotation};
 
 const R: u64 = 11;
 const A: u64 = 12;
@@ -39,6 +39,9 @@ fn every_kind_is_measured_on_the_places_of_the_items() {
     assert_eq!(measure(&prj, &constraint(Offset, &[(R, pairs::START), (A, pairs::START)], 80.0, Some(Axis::X))), Some((80.0, 0.0)));
     prj.layout.enclosures[0].items[2].rotation = Some(PanelRotation::Deg270);
     assert_eq!(measure(&prj, &constraint(Angle, &pair, 0.0, None)), Some((270.0, 90.0)), "off by the shorter way round");
+    assert_eq!(measure(&prj, &constraint(Angle, &[(R, ORIGIN), (A, ORIGIN)], 0.0, None)), Some((0.0, 0.0)));
+    // A rail is turned as it runs, not by a rotation set on it.
+    prj.layout.enclosures[0].items[0].rotation = Some(PanelRotation::Deg90);
     assert_eq!(measure(&prj, &constraint(Angle, &[(R, ORIGIN), (A, ORIGIN)], 0.0, None)), Some((0.0, 0.0)));
     let place = point(&prj.layout.enclosures[0], &prj.layout.enclosures[0].items[1], ORIGIN);
     let fix = Constraint { at: place, ..constraint(Fix, &pair[..1], 0.0, None) };
