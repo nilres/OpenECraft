@@ -1,7 +1,7 @@
 //! Which entry of a dictionary translates a line: the entry of the line itself, else one with placeholders. `%0` to
 //! `%99` each stand for one whole run of the digits 0 to 9, so `Motor %0` fits "Motor 1" and "Motor 040" and a decimal
 //! number takes two (`%0.%1kw`). The same placeholder twice stands for the same digits. Every lookup in the project's
-//! and the system dictionary goes through [`find`].
+//! and the system dictionary goes through [`find`]; the texts that are not translated are matched by [`entries`] too.
 
 use super::Dictionary;
 use openecraft_i18n::tr_fmt;
@@ -46,6 +46,23 @@ pub fn has(text: &str) -> bool {
     !numbers(text).is_empty()
 }
 
+/// The entry that fits `line` and every text that differs from it only in its numbers: each run of digits as a
+/// placeholder of its own. None for a line without digits or with more runs than there are placeholders.
+pub fn form(line: &str) -> Option<String> {
+    let (mut out, mut rest, mut n) = (String::new(), line, 0);
+    while let Some(at) = rest.find(|c: char| c.is_ascii_digit()) {
+        out += &format!("{}%{n}", &rest[..at]);
+        rest = &rest[at + digits(&rest[at..]).len()..];
+        n += 1;
+    }
+    (1..=100).contains(&n).then(|| out + rest)
+}
+
+/// Whether `translation` has every placeholder of `line`: a machine that lost one would lose the number in every text.
+pub fn keeps_all(line: &str, translation: &str) -> bool {
+    numbers(line).is_subset(&numbers(translation))
+}
+
 /// Refuses a translation that names a placeholder `line` does not have.
 pub fn check(line: &str, translation: &str) -> Result<(), String> {
     match numbers(translation).difference(&numbers(line)).next() {
@@ -65,16 +82,16 @@ pub fn check_new(before: &Dictionary, after: &Dictionary) -> Result<(), String> 
 }
 
 /// An entry with placeholders that fits a line, with the digits each of them stands for.
-struct Fit<'d, 'l> {
+struct Fit<'d, 'l, V> {
     entry: &'d str,
-    translations: &'d BTreeMap<String, String>,
+    value: &'d V,
     digits: BTreeMap<u8, &'l str>,
     /// How many runs of digits of the line are left to placeholders.
     runs: usize,
 }
 
-fn fit<'d, 'l>(entry: &'d str, translations: &'d BTreeMap<String, String>, line: &'l str) -> Option<Fit<'d, 'l>> {
-    let mut out = Fit { entry, translations, digits: BTreeMap::new(), runs: 0 };
+fn fit<'d, 'l, V>(entry: &'d str, value: &'d V, line: &'l str) -> Option<Fit<'d, 'l, V>> {
+    let mut out = Fit { entry, value, digits: BTreeMap::new(), runs: 0 };
     let mut rest = line;
     for piece in pieces(entry) {
         match piece {
@@ -94,7 +111,7 @@ fn fit<'d, 'l>(entry: &'d str, translations: &'d BTreeMap<String, String>, line:
 }
 
 /// The beginnings of entries that are `head` and one more digit.
-fn with_a_digit(dict: &Dictionary, head: &str) -> Vec<String> {
+fn with_a_digit<V>(dict: &BTreeMap<String, V>, head: &str) -> Vec<String> {
     let mut out = Vec::new();
     for c in '0'..='9' {
         let next = format!("{head}{c}");
@@ -108,7 +125,7 @@ fn with_a_digit(dict: &Dictionary, head: &str) -> Vec<String> {
 }
 
 /// The first entry at or after `from` in the order of the dictionary.
-fn first<'d>(dict: &'d Dictionary, from: &str) -> Option<&'d str> {
+fn first<'d, V>(dict: &'d BTreeMap<String, V>, from: &str) -> Option<&'d str> {
     dict.range::<str, _>((Bound::Included(from), Bound::Unbounded)).next().map(|(k, _)| k.as_str())
 }
 
@@ -116,7 +133,7 @@ fn first<'d>(dict: &'d Dictionary, from: &str) -> Option<&'d str> {
 /// placeholders, then the one with the fewest different placeholders, then the first of the dictionary. A line without
 /// letters is not translated and has none. The sorted entries are searched run by run, only as far as one begins like
 /// the line, so a line takes a few probes and not a pass over the dictionary.
-fn fitting<'d, 'l>(dict: &'d Dictionary, line: &'l str) -> Vec<Fit<'d, 'l>> {
+fn fitting<'d, 'l, V>(dict: &'d BTreeMap<String, V>, line: &'l str) -> Vec<Fit<'d, 'l, V>> {
     let mut out = Vec::new();
     if !line.chars().any(char::is_alphabetic) {
         return out;
@@ -125,7 +142,7 @@ fn fitting<'d, 'l>(dict: &'d Dictionary, line: &'l str) -> Vec<Fit<'d, 'l>> {
     while let Some((mut head, rest)) = open.pop() {
         let Some(at) = rest.find(|c: char| c.is_ascii_digit()) else {
             head.push_str(rest);
-            out.extend(dict.get_key_value(&head).and_then(|(entry, tr)| fit(entry, tr, line)));
+            out.extend(dict.get_key_value(&head).and_then(|(entry, value)| fit(entry, value, line)));
             continue;
         };
         let run = digits(&rest[at..]);
@@ -148,7 +165,7 @@ fn fitting<'d, 'l>(dict: &'d Dictionary, line: &'l str) -> Vec<Fit<'d, 'l>> {
 }
 
 /// The entries of `dict` that fit `line`: its own and those with placeholders.
-pub fn entries<'d>(dict: &'d Dictionary, line: &str) -> Vec<&'d str> {
+pub fn entries<'d, V>(dict: &'d BTreeMap<String, V>, line: &str) -> Vec<&'d str> {
     let own = dict.get_key_value(line).map(|(k, _)| k.as_str());
     own.into_iter().chain(fitting(dict, line).into_iter().map(|f| f.entry)).collect()
 }
@@ -172,7 +189,7 @@ pub fn find<'d>(dict: &'d Dictionary, line: &str, pick: impl Fn(&str, &'d BTreeM
         return Some(Found { entry, translation, text: Cow::Borrowed(translation) });
     }
     fitting(dict, line).into_iter().find_map(|f| {
-        let translation = pick(f.entry, f.translations)?;
+        let translation = pick(f.entry, f.value)?;
         let text: Option<String> = pieces(translation)
             .into_iter()
             .map(|p| match p {

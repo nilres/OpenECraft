@@ -10,6 +10,7 @@ use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::charset::{Changed, Charset};
+use crate::interchange::Proposal;
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
@@ -50,6 +51,10 @@ pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
 pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
 /// Reads a file into records to import into the open project ([`Merger`]).
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
+/// What importing a file would change, compared by the merger itself ([`Merge::Own`]).
+pub type MergeProposeFn = dyn Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync;
+/// Makes the change of the rows chosen from a proposal of the same merger ([`Merge::Own`]).
+pub type MergeApplyFn = dyn Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 /// Translates lines of the project texts from the source language into a target language ([`Translator`]):
@@ -483,10 +488,9 @@ impl Importer {
     }
 }
 
-/// Reads a file of another system into records that are imported into the open project
-/// (command line and MCP: `import_into`): it never writes; the records are matched to the
-/// objects of the project by foreign key, then by key, and shown as a proposal before they
-/// are applied (`crate::interchange`).
+/// Reads a file of another system that is imported into the open project (command line and
+/// MCP: `import_into`): what it would change is shown as a proposal (`crate::interchange`)
+/// before it is applied as one step.
 #[derive(Clone)]
 pub struct Merger {
     pub name: String,
@@ -494,7 +498,19 @@ pub struct Merger {
     /// File extensions without the dot, in lower case.
     pub extensions: Vec<String>,
     pub params: Vec<Param>,
-    pub run: Arc<MergeFn>,
+    pub run: Merge,
+}
+
+/// Who compares the file of a [`Merger`] with the project.
+#[derive(Clone)]
+pub enum Merge {
+    /// The merger only reads records; the host matches them to the devices of the project by
+    /// foreign key, then by key.
+    Records(Arc<MergeFn>),
+    /// The merger makes the proposal and applies the rows chosen from it, for objects other
+    /// than devices. A value marked as a conflict ([`crate::interchange::FieldChange`]) stays
+    /// as it is in the project; the host takes the mark away to overwrite it.
+    Own { propose: Arc<MergeProposeFn>, apply: Arc<MergeApplyFn> },
 }
 
 impl Merger {
@@ -1067,7 +1083,22 @@ impl Registry {
         run: impl Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
-        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Records(Arc::new(run)) });
+        self
+    }
+
+    /// A merger that compares the file with the project itself ([`Merge::Own`]).
+    pub fn own_merger(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        propose: impl Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync + 'static,
+        apply: impl Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Own { propose: Arc::new(propose), apply: Arc::new(apply) } });
         self
     }
 
