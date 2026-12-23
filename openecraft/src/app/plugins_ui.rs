@@ -101,7 +101,7 @@ impl App {
             return;
         }
         let Some(script) = trigger_to_allow(&self.plugins, &self.plugins_ui, &self.session.prj) else { return };
-        let changes = self.plugins.script_changes(&self.session.prj, &script.command()).unwrap_or_default();
+        let Some(changes) = self.plugins.script_changes(&self.session.prj, &script.command()) else { return };
         if let Some(allowed) = trigger_ask_window(&script, &changes, ctx) {
             self.answer_script_trigger(&script, allowed);
         }

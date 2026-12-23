@@ -179,6 +179,10 @@ fn the_editor_asks_before_a_script_runs_by_itself() {
     change(&mut app, "First");
     let script = asked(&app).expect("the user is asked");
     assert!(!ran(&app) && app.session.take_notes().is_empty());
+    app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, false);
+    assert!(asked(&app).is_none(), "not for a script that nothing runs");
+    app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, true);
+    assert!(asked(&app).is_some());
     app.answer_script_trigger(&script, false);
     change(&mut app, "Second");
     assert!(asked(&app).is_none() && !ran(&app), "not asked again in this session");

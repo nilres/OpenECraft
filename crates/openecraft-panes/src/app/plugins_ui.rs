@@ -74,11 +74,13 @@ impl PluginsUi {
     }
 }
 
-/// The script of `prj` that was to run by itself and that the user was not asked for yet.
+/// The script of `prj` that was to run by itself and that the user was not asked for yet; none that is no command any
+/// more (the plugin of the scripts switched off), since nothing would run it.
 pub fn trigger_to_allow(plugins: &openecraft_api::Plugins, st: &PluginsUi, prj: &Project) -> Option<Script> {
     plugins.held_back().into_iter().find(|s| {
         let key = openecraft_api::trigger_key(s);
-        prj.scripts.contains(s) && !st.trusted.contains(&key) && !st.declined.contains(&key)
+        let offered = || plugins.command_of(prj, &s.command()).and_then(|c| c.script).is_some_and(|now| *now == *s);
+        !st.trusted.contains(&key) && !st.declined.contains(&key) && offered()
     })
 }
 
@@ -91,11 +93,12 @@ pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Conte
         ui.label(tr("This project has a stored script that is to run by itself after changes of the project:"));
         ui.monospace(&script.name);
         if !script.help.trim().is_empty() {
-            ui.weak(&script.help);
+            // Text of the project, of any length: it must not push the buttons out of the window.
+            egui::ScrollArea::vertical().id_salt("trigger_help").max_height(120.0).show(ui, |ui| ui.weak(&script.help));
         }
         ui.label(if changes.is_empty() { tr("It only reads the project.") } else { tr("It changes the project with these commands:") });
         if !changes.is_empty() {
-            ui.monospace(changes.join(", "));
+            egui::ScrollArea::vertical().id_salt("trigger_commands").max_height(120.0).show(ui, |ui| ui.monospace(changes.join(", ")));
         }
         ui.label(tr("Allow it only if you trust who wrote it. It then runs from the next change on; this computer remembers it until the script is changed."));
         ui.horizontal(|ui| {
