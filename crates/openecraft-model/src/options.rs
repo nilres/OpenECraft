@@ -9,7 +9,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, SwitchedOff};
 
 impl Default for ModelOption {
@@ -141,6 +141,27 @@ impl Page {
         self.switched_off.clear();
     }
 
+    /// The page with its switched-off items in its lists and nothing else on it: what a view draws beside
+    /// the page. An export never asks for it.
+    pub fn switched_off_alone(&self) -> Page {
+        let mut pg = self.clone();
+        pg.symbols.clear();
+        pg.wires.clear();
+        pg.texts.clear();
+        pg.conn_defs.clear();
+        pg.cable_defs.clear();
+        pg.junctions.clear();
+        pg.structure_boxes.clear();
+        pg.regions.clear();
+        pg.macro_boxes.clear();
+        pg.graphics_mut().shapes_mut().clear();
+        pg.graphics_mut().dimensions_mut().clear();
+        pg.graphics_mut().images_mut().clear();
+        pg.graphics_mut().ref_drawings_mut().clear();
+        settle_page(&mut pg, &BTreeSet::new());
+        pg
+    }
+
     /// Puts the switched-off items of the page in effect, as on a copy that is worked on whole; [`settle`]
     /// switches them off again.
     pub fn switch_all_on(&mut self) {
@@ -191,6 +212,50 @@ impl Project {
     /// [`Self::whole_pages`] to change them.
     pub fn whole_pages_mut(&mut self) -> impl Iterator<Item = &mut Page> {
         self.pages.iter_mut().chain(self.model_options.switched_off_pages_mut())
+    }
+
+    /// The switched-off pages with the place each has in the list of pages (it stands before the page of
+    /// that index), in the order of the list.
+    pub fn switched_off_places(&self) -> Vec<(usize, &Page)> {
+        if self.model_options.switched_off_pages.is_empty() {
+            return Vec::new();
+        }
+        let rank: HashMap<u64, usize> = page_order(self, []).into_iter().enumerate().map(|(i, id)| (id, i)).collect();
+        let mut out: Vec<(usize, usize, &Page)> = Vec::new();
+        for p in &self.model_options.switched_off_pages {
+            let Item::Page(pg) = &p.item else { continue };
+            // A file of an older version names only the page before it.
+            match rank.get(&pg.id) {
+                Some(me) => out.push((self.pages.iter().rposition(|x| rank[&x.id] < *me).map_or(0, |i| i + 1), *me, pg)),
+                None => out.push((page_at(self, p, &[]), usize::MAX, pg)),
+            }
+        }
+        out.sort_by_key(|(at, rank, _)| (*at, *rank));
+        out.into_iter().map(|(at, _, pg)| (at, pg)).collect()
+    }
+
+    /// The switched-off page `id` alone in a project like this one, in effect with what is on it, for a
+    /// view that shows it. What belongs to other inactive options stays switched off.
+    pub fn switched_off_page_alone(&self, id: u64) -> Option<Project> {
+        let mut page = self.model_options.switched_off_pages.iter().find_map(|p| match &p.item {
+            Item::Page(pg) if pg.id == id => Some((**pg).clone()),
+            _ => None,
+        })?;
+        settle_page(&mut page, &self.model_options.switched_off_members());
+        let mut out = self.without_pages();
+        out.drop_switched_off_pages();
+        out.revisions.clear();
+        out.pages.push(page);
+        Some(out)
+    }
+
+    /// The inactive option that switches the object `id` off: its own, or that of its page.
+    pub fn switched_off_by(&self, id: u64) -> Option<&ModelOption> {
+        let inactive = |item: &Item| self.model_options.options.iter().find(|o| !o.active && item.is_in(&o.members));
+        let own = self.whole_pages().flat_map(|pg| &pg.switched_off).find(|s| s.item.id() == id);
+        own.and_then(|s| inactive(&s.item)).or_else(|| {
+            self.model_options.switched_off_pages.iter().find(|p| p.item.id() == id || matches!(&p.item, Item::Page(pg) if item_ids(pg).contains(&id))).and_then(|p| inactive(&p.item))
+        })
     }
 
     /// The ids of all content that is not in effect.

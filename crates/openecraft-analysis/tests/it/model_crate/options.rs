@@ -587,6 +587,61 @@ fn joined_projects_follow_the_options_they_get() {
     assert!(page_of(&merged, id) == page_of(&on, id));
 }
 
+/// Every id of the project is there once.
+fn assert_ids_once(prj: &Project, what: &str) {
+    let mut seen = BTreeSet::new();
+    let doubled: Vec<u64> = prj.object_ids().into_iter().filter(|id| !seen.insert(*id)).collect();
+    assert!(doubled.is_empty(), "{what}: doubled {doubled:?}");
+}
+
+#[test]
+fn a_page_that_is_switched_off_and_taken_from_a_revision_doubles_no_id_and_loses_nothing() {
+    use openecraft_core::compare::{diff, take, Item as Change};
+    // The page itself is off, and so are items on it.
+    let (mut on, id) = mixed();
+    define(&mut on, "Page", "", "").unwrap();
+    assign(&mut on, "Page", &[id]).unwrap();
+    on.normalize();
+    let mut items_off = on.clone();
+    set_active(&mut items_off, "Off", false).unwrap();
+    for (what, old) in [("all on", &on), ("items off", &items_off)] {
+        for also in [false, true] {
+            let mut prj = on.clone();
+            if also {
+                set_active(&mut prj, "Off", false).unwrap();
+            }
+            set_active(&mut prj, "Page", false).unwrap();
+            prj.normalize();
+            let what = format!("{what}, items off now {also}");
+            assert_ids_once(&prj, &what);
+            let held = page_of(&prj, id).clone();
+            assert!(diff(&prj, old).iter().any(|d| d.item == Change::Page(id)), "{what}: offered");
+            let mut now = prj.clone();
+            take(&mut now, old, &Change::Page(id));
+            settle(&mut now);
+            now.normalize();
+            assert_eq!(now.pages.len(), prj.pages.len() + 1, "{what}: added once");
+            let copy = now.pages.iter().find(|pg| !prj.pages.iter().any(|p| p.id == pg.id)).unwrap();
+            let kept: BTreeSet<u64> = prj.object_ids().into_iter().collect();
+            assert!(!kept.contains(&copy.id) && item_ids(copy).iter().all(|x| !kept.contains(x)), "{what}: new ids");
+            let revision = page_of(old, id);
+            // All of the revision's page that the options of now have in effect; what they switch off stays with the page that is off.
+            let whole = revision.symbols.len() + revision.switched_off_items().iter().filter(|s| matches!(s.item, Item::Symbol(_))).count();
+            let expected = whole - page_of(&prj, id).switched_off_items().iter().filter(|s| matches!(s.item, Item::Symbol(_))).count();
+            assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (expected, 0), "{what}: the content of the revision");
+            assert_ids_once(&now, &what);
+            assert!(page_of(&now, id) == &held, "{what}: the switched-off page is as it was");
+            assert!(Project::from_json(&now.to_json()).unwrap() == now, "{what}: read back");
+            set_active(&mut now, "Page", true).unwrap();
+            set_active(&mut now, "Off", true).unwrap();
+            now.normalize();
+            assert_ids_once(&now, &what);
+            assert!(page_of(&now, id) == page_of(&on, id), "{what}: switched on again");
+            assert!(now.lost_content().next().is_none(), "{what}");
+        }
+    }
+}
+
 /// [`mixed`] as an older file whose page with the options' items is gone: five objects kept without a page.
 fn with_lost() -> Project {
     let (mut prj, id) = mixed();

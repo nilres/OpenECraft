@@ -243,6 +243,7 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes,
+            Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
@@ -876,6 +877,7 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes = !self.editor.show_macro_boxes,
+            Cmd::SwitchedOffOptions => self.shell.hide_switched_off = !self.shell.hide_switched_off,
             Cmd::WireColours => {
                 let args = json!({ "enabled": !self.session.prj.wire_colors });
                 if let Err(e) = command_step(&mut self.session, &self.plugins, "set_wire_colors", args) {

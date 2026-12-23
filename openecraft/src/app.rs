@@ -35,6 +35,7 @@ mod cable_rename;
 mod replace_symbol;
 mod format_ui;
 mod released_ui;
+mod switched_off_ui;
 mod bug_report_ui;
 mod parts_import_ui;
 mod check_ui;
@@ -189,6 +190,8 @@ pub struct App {
     format: Option<format_ui::Draft>,
     /// An edit of released pages waits for the answer whether to start the next revision.
     released: Option<released_ui::Prompt>,
+    /// The content of switched-off options: the item clicked, the page shown, their rows in the page list.
+    switched_off_ui: switched_off_ui::SwitchedOffUi,
     /// Report a bug: the form and its screenshot.
     bug_report: openecraft_ui::bug_report::Report,
     /// Report a bug was chosen: the form opens when the frame's windows are drawn.
@@ -689,6 +692,7 @@ impl App {
             bulk_replace: Default::default(),
             format: None,
             released: None,
+            switched_off_ui: Default::default(),
             bug_report: Default::default(),
             bug_report_wanted: false,
             bug_report_about: None,
