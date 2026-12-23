@@ -1294,6 +1294,7 @@ Names snapshot {}, which the files do not have	Nomina lo snapshot {}, che i file
 Names structure identifier row {}, which the files do not have	Nomina la riga {} degli identificatori di struttura, che i file non hanno
 Names {}, which the files do not have	Nomina {}, che i file non hanno
 Needs the right {}	Richiede il diritto {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Non è né una cartella di lavoro Excel (.xlsx) né un file CSV in UTF-8
 Net {}	Rete {}
 Nets	Reti
 Network (m)	Rete (m)
@@ -2857,6 +2858,7 @@ yellow	giallo
 {}: category 4 needs a high DCavg and MTTFd	{}: la categoria 4 richiede DCavg e MTTFd alti
 {}: category {} needs a DCavg of at least 60 %	{}: la categoria {} richiede un DCavg di almeno il 60 %
 {}: category {} needs measures against common cause failure	{}: la categoria {} richiede misure contro i guasti di causa comune
+{}: column {} holds a formula without a value: {}	{}: la colonna {} contiene una formula senza valore: {}
 {}: compression method not supported	{}: metodo di compressione non supportato
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: i punti di connessione {} del simbolo sono cablati; solo un disegno senza fili può essere un riferimento incrociato di coppia
 {}: connection points {} used by {} functions (pages {})	{}: punti di connessione {} usati da {} funzioni (pagine {})

@@ -1294,6 +1294,7 @@ Names snapshot {}, which the files do not have	Nämner ögonblicksbilden {}, som
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
 Needs the right {}	Kräver rättigheten {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Varken en Excel-arbetsbok (.xlsx) eller en CSV-fil i UTF-8
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)
@@ -2856,6 +2857,7 @@ yellow	gul
 {}: category 4 needs a high DCavg and MTTFd	{}: kategori 4 kräver hög DCavg och MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} kräver en DCavg på minst 60 %
 {}: category {} needs measures against common cause failure	{}: kategori {} kräver åtgärder mot fel med gemensam orsak
+{}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})

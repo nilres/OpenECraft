@@ -1114,13 +1114,7 @@ impl App {
                     Done::FloorPlan { level, name, sheets }
                 }));
             }
-            Purpose::Table(kind) => {
-                let text = if openecraft_core::archive::is_archive(&loaded.bytes) { openecraft_core::xlsx::first_sheet_csv(&loaded.bytes) } else { Ok(loaded.text()) };
-                match text {
-                    Ok(text) => self.import_table(ctx, kind, &text),
-                    Err(e) => self.notify_error(ctx, tr_fmt!("Table import failed: {}", e)),
-                }
-            }
+            Purpose::Table(kind) => self.import_table(ctx, kind, &loaded.bytes),
             Purpose::Dictionary => match step(&mut self.session, "import_dictionary", |prj| translation::from_csv(prj, &loaded.text())) {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} translations imported", n)),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),

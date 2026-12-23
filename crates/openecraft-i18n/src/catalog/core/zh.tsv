@@ -1223,6 +1223,7 @@ Names section {}, which the files do not have	引用了文件中不存在的分�
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
 Needs the right {}	需要权限 {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	既不是 Excel 工作簿 (.xlsx)，也不是 UTF-8 的 CSV 文件
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)
@@ -2730,6 +2731,7 @@ yellow	黄色
 {}: category 4 needs a high DCavg and MTTFd	{}：类别 4 需要高 DCavg 和高 MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}：类别 {} 需要至少 60 % 的 DCavg
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
+{}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
 {}: compression method not supported	{}：不支持该压缩方法
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
 {}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）
