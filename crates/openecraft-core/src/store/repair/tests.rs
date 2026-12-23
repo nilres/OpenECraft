@@ -396,3 +396,29 @@ fn a_kill_between_the_steps_leaves_the_folder_damaged_or_repaired() {
     }
     assert_eq!((again, finished), (3, 3));
 }
+
+#[test]
+fn a_conflict_nobody_decided_is_no_change_to_recover() {
+    let mut plant = edited();
+    let (page, good) = (plant.page_file(0), plant.files());
+    let pg = &plant.prj.pages[0];
+    let op = TypedOp::SetProp { object: pg.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(pg.name.clone()), after: Value::Text("Undecided".into()) };
+    let txn = Txn::new(ClientId(1), Origin::Editor, open_replay::UNDECIDED, 0, vec![Op::Typed(op)]);
+    plant.seq += 1;
+    journal_history::keep(&*plant.fs, plant.dir(), &[Line::at(plant.seq, 1, "a1b2", &txn, 1_796_256_000_000 + plant.seq)]).unwrap();
+    plant.write(&page, DAMAGED);
+    plant.plan().unwrap().apply().unwrap();
+    assert_eq!(plant.read(&page), good[&page]);
+}
+
+#[test]
+fn a_folder_another_program_hosts_is_refused() {
+    let dir = std::env::temp_dir().join(format!("openecraft-repair-hosted-{}", std::process::id()));
+    let fs = fsys::native();
+    fs.create_dir_all(&dir).unwrap();
+    let host = fs.try_hold(&dir.join(local::LOCK_FILE)).unwrap().unwrap();
+    assert_eq!(kind_of(&refuse_open_elsewhere(&*fs, &dir).unwrap_err()), ErrorKind::Locked);
+    drop(host);
+    refuse_open_elsewhere(&*fs, &dir).unwrap();
+    std::fs::remove_dir_all(&dir).unwrap();
+}

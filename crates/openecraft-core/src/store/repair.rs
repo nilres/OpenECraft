@@ -13,7 +13,7 @@
 
 use super::integrity::{self, BACKUP};
 use super::layout::{self, cannot_read, cannot_write, disk_name, folder_of, INDEX_FILE};
-use super::{fold, journal, journal_history, ProjectFolder};
+use super::{fold, journal, journal_history, local, replay as open_replay, ProjectFolder};
 use crate::engine::journal::Line;
 use crate::engine::replay::{replay, Report};
 use crate::error_kind::{coded, kind_of, ErrorKind};
@@ -334,7 +334,7 @@ impl Drop for Backup {
 /// A folder a running program has open is not repaired: that program would write over it.
 fn refuse_open_elsewhere(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
     let running = fs.list(&dir.join(journal::DIR)).unwrap_or_default().iter().any(|e| e.name.ends_with(&format!(".{}", journal::LIVE_EXT)) && fs.is_held(&e.path));
-    if running {
+    if running || local::is_hosted(fs, dir) {
         return Err(coded(ErrorKind::Locked, tr("Another program has the project open: close it there, then repair the project").to_string()));
     }
     Ok(())
@@ -375,6 +375,7 @@ fn project_id(index: &[u8]) -> Result<String, String> {
 
 /// The lines of the history of `dir` that the history in `backup` lacks, in their order, then
 /// those of the operation journal that are folded into the files but not in the history yet.
+/// The lines of conflicts nobody decided are no change of the project.
 fn lines_after(fs: &dyn FileSystem, dir: &Path, backup: &Backup) -> Vec<Line> {
     let key = |l: &Line| (l.client.clone(), l.session.clone(), l.seq);
     let (memory, manifest) = backup.0.place();
@@ -386,6 +387,7 @@ fn lines_after(fs: &dyn FileSystem, dir: &Path, backup: &Backup) -> Vec<Line> {
         waiting.sort_by_key(|l| l.seq);
         lines.extend(waiting);
     }
+    lines.retain(|l| l.command != open_replay::UNDECIDED);
     lines
 }
 
