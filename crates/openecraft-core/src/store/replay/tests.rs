@@ -160,7 +160,7 @@ fn lines_of_version_1_pending_at_the_upgrade_of_a_folder_of_layout_8_are_replaye
     let fs: Fs = mem.clone();
     let manifest = PathBuf::from("/plant/Plant.oecproj");
     let dir = manifest.parent().unwrap();
-    let prj = crate::storage::with_keyed_maps();
+    let prj = crate::storage::with_keyed_maps(demo_project());
     ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
     crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
     let (tag, row) = prj.devices.iter().find(|(t, _)| prj.names.get(*t).is_some()).map(|(t, r)| (t.clone(), r.clone())).unwrap();

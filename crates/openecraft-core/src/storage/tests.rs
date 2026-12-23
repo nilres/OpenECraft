@@ -1276,7 +1276,7 @@ fn by_device_files(files: &Files) -> Vec<&String> {
 
 #[test]
 fn the_files_of_layout_8_are_read_as_before_and_written_with_the_maps_by_id() {
-    let prj = with_keyed_maps();
+    let prj = with_keyed_maps(demo_project());
     let old = layout_8_files(&prj);
     assert_eq!(is_current(&old[INDEX]), Ok(false));
     assert!(older(Some(&old[INDEX])) && form_only(Some(&old[INDEX]), old.get("data/structures.json").map(Vec::as_slice), &prj));
@@ -1297,7 +1297,7 @@ fn the_files_of_layout_8_are_read_as_before_and_written_with_the_maps_by_id() {
 
 #[test]
 fn a_device_whose_id_changed_gets_its_row_written_again() {
-    let prj = with_keyed_maps();
+    let prj = with_keyed_maps(demo_project());
     let tag = prj.devices.iter().map(|(t, _)| t.clone()).find(|t| prj.names.get(t).is_some()).unwrap();
     // Deleted and made again with the same tag and row: another id, the rows equal by tag.
     let mut again = prj.clone();

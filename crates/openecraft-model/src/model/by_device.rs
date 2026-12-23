@@ -5,8 +5,8 @@
 //! the tag and nothing else ([`ByDevice::rename`]). The references of the project still hold
 //! the tag as text, so the table answers calls by tag, as a `BTreeMap<String, T>` did, and
 //! walks its rows in the order of the tags: reports and exports keep their order. The tag
-//! index is the text of the name of each id; the store form and the exchange form write the
-//! same map by tag as before, so no file changes.
+//! index is the text of the name of each id; the exchange form writes the map by tag, the store
+//! form by the id of the device (`~17`, roadmap 2.2b PR 5d), so a rename changes no row of a file.
 //!
 //! A row put in by its tag alone (the callers know no id) gets a pending id of its own until
 //! [`crate::Project::sync_device_ids`] gives it the id the project has for the tag

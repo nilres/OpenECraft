@@ -296,7 +296,7 @@ fn folder_of_layout_8() -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
     let mem = MemoryFs::shared();
     let manifest = PathBuf::from("/plant/Plant.oecproj");
     let plain: Fs = mem.clone();
-    let prj = crate::storage::with_keyed_maps();
+    let prj = crate::storage::with_keyed_maps(crate::sample::demo_project());
     ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
     crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
     (mem, manifest, prj)

@@ -55,7 +55,8 @@ fn a_project_read_by_id_names_its_devices_by_tag() {
     prj.wiring_marks = vec![WiringMark { from: "-K1:1".into(), to: "-K1:2".into(), ..Default::default() }; 2];
     let text = prj.to_json();
     let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
-    v["devices"] = serde_json::json!({ "~77": v["devices"]["-K1"] });
+    // The store form keys the row by the id (layout 9).
+    assert!(v["devices"].get("~77").is_some() && v["devices"].get("-K1").is_none(), "{}", v["devices"]);
     v["wiring_marks"][0]["from"] = serde_json::json!({ "id": 77, "pin": "1" });
     v["wiring_marks"][0]["to"] = "~77:2".into();
     v["wiring_marks"][1]["to"] = serde_json::json!({ "id": 99, "pin": "2" });

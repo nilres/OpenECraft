@@ -557,10 +557,9 @@ pub(crate) fn with_odd_parts(mut prj: Project) -> Project {
     prj
 }
 
-/// The demo with a laying of a route between two named devices, one of a tube to a free end and a fluid link.
+/// `prj` (the demo) with a laying of a route between two named devices, one of a tube to a free end and a fluid link.
 #[cfg(test)]
-pub(crate) fn with_keyed_maps() -> Project {
-    let mut prj = crate::sample::demo_project();
+pub(crate) fn with_keyed_maps(mut prj: Project) -> Project {
     prj.normalize();
     let mut tags = prj.devices.iter().map(|(t, _)| t.clone()).filter(|t| prj.names.get(t).is_some());
     let (a, b) = (tags.next().unwrap(), tags.next().unwrap());
