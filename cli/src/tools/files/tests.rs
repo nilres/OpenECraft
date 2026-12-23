@@ -557,3 +557,27 @@ fn file_schemas_of_a_project_has_its_own_properties_and_editor_settings() {
     assert!(rows["$defs"]["values"]["properties"].get(&id).is_none());
     assert!(run(&mut s, "file_schemas", json!({})).is_err());
 }
+
+/// Roadmap 3.17b: `repair_project` shows what it would do, and with `apply` takes a damaged page from the daily backup.
+#[test]
+fn repair_project_takes_a_damaged_page_from_the_backup() {
+    let dir = demo_folder("files-repair");
+    let (path, page) = (dir.to_str().unwrap(), dir.join("pages").join("3.json"));
+    let mut s = session();
+    assert!(run(&mut s, "repair_project", json!({ "path": path })).unwrap_err().contains("nothing to repair"));
+    // The next save takes the backup.
+    run(&mut s, "open_project", json!({ "path": dir.join("demo.oecproj").to_str().unwrap() })).unwrap();
+    run(&mut s, "set_page", json!({ "page": "2", "function": "OTHER" })).unwrap();
+    run(&mut s, "save_project", json!({})).unwrap();
+    let good = std::fs::read(&page).unwrap();
+    std::fs::write(&page, &good[..good.len() / 2]).unwrap();
+
+    let mut s = session();
+    let out = run(&mut s, "repair_project", json!({ "path": path })).unwrap();
+    assert_eq!((&out["files"][0]["file"], &out["applied"]), (&json!("pages/3.json"), &json!(false)), "{out}");
+    assert_ne!(std::fs::read(&page).unwrap(), good, "only shown");
+    let out = run(&mut s, "repair_project", json!({ "path": path, "apply": true })).unwrap();
+    assert_eq!(std::fs::read(&page).unwrap(), good, "{out}");
+    let kept = PathBuf::from(out["kept"].as_str().unwrap());
+    assert_eq!(std::fs::read(kept.join("pages").join("3.json")).unwrap(), good[..good.len() / 2]);
+}
