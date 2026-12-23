@@ -93,7 +93,7 @@ pub const TRIGGER_ASK_WAIT: f64 = 1.0;
 pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Context) -> Option<bool> {
     let mut answer = None;
     let now = ctx.input(|i| i.time);
-    let opened = ctx.data_mut(|d| *d.get_temp_mut_or_insert_with(egui::Id::new(("trigger_ask", openecraft_api::trigger_key(script))), || now));
+    let opened = ctx.data_mut(|d| *d.get_temp_mut_or_insert_with(egui::Id::unique(("trigger_ask", openecraft_api::trigger_key(script))), || now));
     let wait = opened + TRIGGER_ASK_WAIT - now;
     if wait > 0.0 {
         ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));

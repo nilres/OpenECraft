@@ -159,7 +159,8 @@ fn a_click_right_after_the_question_of_a_script_opened_answers_nothing() {
     let screen_rect = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0)));
     let frame = |time: f64, events: Vec<egui::Event>| {
         let mut answer = None;
-        let out = ctx.run_ui(egui::RawInput { screen_rect, time: Some(time), events, ..Default::default() }, |ui| answer = trigger_ask_window(&script, &[], ui.ctx()));
+        let mut out = ctx.run_ui(egui::RawInput { screen_rect, time: Some(time), events, ..Default::default() }, |ui| answer = trigger_ask_window(&script, &[], ui.ctx()));
+        out.textures_delta.clear();
         (answer, out.shapes.iter().find_map(|s| place(&s.shape, tr("Let it run"))))
     };
     let click = |time: f64, pos: egui::Pos2| {
