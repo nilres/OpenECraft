@@ -615,6 +615,16 @@ Ausrichtung des Symbols), die die automatische Platzierung für die Bezeichnung 
 Anschlusspunkts zuerst versucht; ist sie belegt, folgen die anderen Seiten.
 `set_pin_designation_side` nimmt `symbol`, `pin` und `side` an (eine davon oder `auto`);
 der Symboleditor stellt dieselben Seiten bereit.
+Benutzersymbole können `inputs` deklarieren, eine Liste von Parametern mit `name`, `kind` (`bool`,
+`number` oder `text`), `default` und `values` (die Werte, die sie nehmen; leer: alle). Ein Anschluss
+mit `when` und eine Grafik in der Form `{"When": {"when": "outlets >= 2", "draw": {…}}}` sind nur da,
+solange diese Bedingung der Formatsprache für die Werte des platzierten Symbols gilt, die Teil seines
+Schlüssels sind: `user:socket?outlets=3&usb=true`. Eine Bedingung, die sich nicht entscheiden lässt,
+zeigt ihr Element. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) setzt Werte
+eines platzierten Symbols, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) die Eingaben
+und Bedingungen eines Benutzersymbols; beide lehnen es ab, einen Anschluss mit einer Leitung
+wegzunehmen. Die Prüfung `symbol_inputs` meldet fehlende und falsche Werte und Bedingungen, die nicht
+funktionieren.
 Die Seiteneigenschaft `page.explicit_wire_junctions` macht Kreuzungen von Endpunkt zu
 Leiterinnerem nichtleitend, sofern kein Verbindungsknoten sie verbindet, und Anschlüsse
 von Betriebsmitteln verbinden nur mit gezeichneten Leiterendpunkten. Interne

@@ -279,6 +279,7 @@ Ask again before this change	Vóór deze wijziging opnieuw vragen
 Ask or tell the assistant… # names a page or device, / a prompt	Vraag de assistent iets of geef een opdracht… # noemt een pagina of apparaat, / een prompt
 Ask the AI assistant	AI-assistent vragen
 Ask the AI assistant about the selection	AI-assistent vragen over de selectie
+Asks before the two devices are joined	Vraagt om bevestiging voordat de twee apparaten worden samengevoegd
 Aspects of the pages	Aspecten van de pagina's
 Aspects, identifiers and work areas as a file for other projects	Aspecten, aanduidingen en werkgebieden als bestand voor andere projecten
 Assembly {}	Samenstel {}
@@ -798,6 +799,7 @@ Device numbering…	Apparaatnummering…
 Device properties	Apparaateigenschappen
 Device selection	Apparaatselectie
 Device tags, separated by commas	Apparaataanduidingen, gescheiden door komma's
+Device {} exists: {} joins it with its functions, parts and places.	Apparaat {} bestaat: {} wordt ermee samengevoegd met functies, artikelen en plaatsen.
 Device, terminal, wire and cable markers for marking software	Apparaat-, klem-, draad- en kabelmarkeringen voor markeringssoftware
 Devices ({})	Apparaten ({})
 Devices are not copied: a device is placed once.	Apparaten worden niet gekopieerd: een apparaat wordt één keer geplaatst.
@@ -1594,6 +1596,7 @@ Measured	Gemeten
 Measures against common cause failure (at least 65 points)	Maatregelen tegen uitval door een gemeenschappelijke oorzaak (minstens 65 punten)
 Median illuminance outside	Mediaan van de verlichtingssterkte buiten
 Merge a symbol library file	Een symboolbibliotheekbestand samenvoegen
+Merge devices	Apparaten samenvoegen
 Merged with the parts already known: {}	Samengevoegd met al bekende artikelen: {}
 Messages ({})	Meldingen ({})
 Messages of this session	Meldingen van deze sessie
@@ -2972,6 +2975,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Het daglicht van de ruimtes over het weerjaar van het perceel: het aandeel van de gebruiksuren waarin het alleen de vereiste verlichtingssterkte haalt, de te donkere en te heldere uren, de zonuren, en elk uur van het jaar van de gekozen ruimte
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	De dagen van links naar rechts, de uren van elk van onder naar boven, in de kleuren van de verlichtingssterkte gemiddeld over het werkvlak; de lijnen markeren de gebruiksuren
 The definition was changed meanwhile: Save replaces that version	De definitie is intussen gewijzigd: Opslaan vervangt die versie
+The description and the values of the existing device stay; only missing ones are filled in.	De omschrijving en waarden van het bestaande apparaat blijven; alleen ontbrekende worden aangevuld.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	De apparaten van de simulatie met hun toestand, spanning en stroom, en de scenario's van het project
