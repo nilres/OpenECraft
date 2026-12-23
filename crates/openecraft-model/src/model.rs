@@ -32,6 +32,7 @@ pub mod process;
 pub mod options;
 pub mod page_templates;
 pub mod page_types;
+pub mod scripts;
 pub mod graphics;
 pub mod potentials;
 pub mod checks;
@@ -110,11 +111,10 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// structure identifier ([`crate::structure::segments`]), 6 the identifiers of pages and
 /// structure boxes by the id of their row ([`structure_refs`]), 7 those of report blocks and
 /// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
-/// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
-/// ([`crate::archive::convert`]). A project with data the builds of format 8 cannot read
-/// is written in a newer format instead ([`Project::file_format`], up to [`NEWEST_FORMAT`]);
-/// every other stays in this one.
-pub const FORMAT: FileFormat = FileFormat::counted(8);
+/// ([`crate::names`]), then the dated ones up to [`NEWEST_FORMAT`], which names the devices and
+/// cables of the holders by id. Every project is written in it ([`Project::file_format`]); files
+/// of the formats before are converted when opened ([`crate::archive::convert`]).
+pub const FORMAT: FileFormat = NEWEST_FORMAT;
 /// The file format 9: standards other than General ([`standards`]), which the builds of
 /// format 8 would open as General alone (roadmap 3.6). Only a project that has them and no
 /// regions is written in it, so that those builds refuse it and still open every other one.
@@ -142,28 +142,34 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
-/// The newest file format this version reads and writes: 2026.12.21 writes the ids of
+/// The file format 2026.12.21 writes the ids of
 /// properties as `"client.counter"` ([`crate::properties::PropId`]; #1211, step b), where
 /// [`DATED_FORMAT`] wrote numbers. The builds of 2026.12.20 (0.1.7) would not find the values
-/// of the rows, so they refuse the file. Only a project that holds a property id (a value
+/// of the rows, so they refuse the file. Only a project that held a property id (a value
 /// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
 /// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
-/// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
+/// which those builds would drop on a save), a dictionary entry with placeholders
+/// ([`translation::Languages::holds_newest`], which those builds would take as a literal text), a check scheme with trades ([`checks::CheckScheme::trades`],
 /// dropped on a save too), an item number of a symbol or function definition of its own
 /// (dropped on a save as well, roadmap 3.7), a symbol with inputs or conditions
 /// ([`symlib::SymbolInput`], roadmap 2.48), segment definitions or the hashes of a `refines` link
-/// ([`preplanning::Preplanning::holds_newest`]), a panel item mounted by a pair of points
-/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too) or a PLC station is written in it; every other stays in
-/// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
+/// ([`preplanning::Preplanning::definitions`]), a panel item mounted by a pair of points
+/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too), stored scripts ([`Project::scripts`]), a property text changed at a symbol of a scheme ([`PlacedProp::local`], dropped on a save too) or a PLC station was written in it, also when only an item of a standard
+/// holds them; every other stayed in [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
+pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
+/// The newest file format this version reads and writes: 2026.12.22 names the device or cable of a
+/// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
+/// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
+/// as no tag, so they refuse the file; every project is written in it.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
 /// release renames it after the release's date (`docs/releasing.md`). Development builds thus
 /// write a format every later release reads (as older, upgraded with a backup) and no earlier
 /// one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 22);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -201,6 +207,7 @@ pub struct Project {
     /// Device level data (article assignment etc.) by device; calls by tag ([`ByDevice`]).
     pub devices: ByDevice<DeviceData>,
     /// Panel layout (enclosures, mounting plates, rails, ducts, devices).
+    #[serde(serialize_with = "structure_refs::holders")]
     pub layout: Layout,
     pub cables: Vec<Cable>,
     pub wire_numbering: WireNumbering,
@@ -235,13 +242,13 @@ pub struct Project {
     #[serde(skip_serializing_if = "ByDevice::is_empty")]
     pub plc_cards: ByDevice<PlcCard>,
     /// PLC stations, bus systems, bus connections and device descriptions.
-    #[serde(skip_serializing_if = "plc_hw::Hardware::is_empty")]
+    #[serde(skip_serializing_if = "plc_hw::Hardware::is_empty", serialize_with = "structure_refs::holders")]
     pub plc: plc_hw::Hardware,
     /// Released revisions, oldest first.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub revisions: Vec<revision::Revision>,
     /// Wire harnesses with the connections they contain.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "structure_refs::holders")]
     pub harnesses: Vec<harness::Harness>,
     /// Project symbol library (user symbols).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -261,16 +268,16 @@ pub struct Project {
     #[serde(skip_serializing_if = "marking::Settings::is_default")]
     pub marking: marking::Settings,
     /// Defaults and numbering of hoses / pipes.
-    #[serde(skip_serializing_if = "fluid::FluidSettings::is_default")]
+    #[serde(skip_serializing_if = "fluid::FluidSettings::is_default", serialize_with = "structure_refs::holders")]
     pub fluid: fluid::FluidSettings,
     /// PCT loops of the pre-planning.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "structure_refs::holders")]
     pub pct_loops: Vec<process::PctLoop>,
     /// Source and target languages of the project texts with their dictionary.
     #[serde(skip_serializing_if = "translation::Languages::is_default")]
     pub languages: translation::Languages,
     /// Wired / problem marks of the wiring assistant.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "structure_refs::holders")]
     pub wiring_marks: Vec<wiring::WiringMark>,
     /// Mounted / problem marks of the mounting assistant.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -287,6 +294,9 @@ pub struct Project {
     /// The page types of the project (roadmap 2.38): its own and those taking the place of a built-in one.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub page_types: Vec<page_types::PageType>,
+    /// The stored scripts of the project (roadmap 2.44), each a command `script_<name>`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub scripts: Vec<scripts::Script>,
     /// Layers of graphics, texts, dimensions and images (visibility, locking, print).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub layers: Vec<graphics::Layer>,
@@ -307,13 +317,13 @@ pub struct Project {
     #[serde(skip_serializing)]
     pub baselines: Vec<compare::Baseline>,
     /// Comments, redline / greenline markup, approvals and change requests.
-    #[serde(skip_serializing_if = "review::Review::is_empty")]
+    #[serde(skip_serializing_if = "review::Review::is_empty", serialize_with = "structure_refs::holders")]
     pub review: review::Review,
     /// Results of the inspection and test of the installation, per circuit.
-    #[serde(skip_serializing_if = "inspection::Inspection::is_empty")]
+    #[serde(skip_serializing_if = "inspection::Inspection::is_empty", serialize_with = "structure_refs::holders")]
     pub inspection: inspection::Inspection,
     /// Supply, installation conditions, safety functions and rule sets.
-    #[serde(skip_serializing_if = "electrical::Electrical::is_default")]
+    #[serde(skip_serializing_if = "electrical::Electrical::is_default", serialize_with = "structure_refs::holders")]
     pub electrical: electrical::Electrical,
     /// Country, grid operator and site of the grid connection and the profiles of
     /// grid operators the project brings along (`crate::grid`).
@@ -326,13 +336,13 @@ pub struct Project {
     #[serde(skip_serializing_if = "properties::AcceptProperties::is_default")]
     pub accept_properties_from_macros: properties::AcceptProperties,
     /// Field wiring: plant layout, route network, bonding and cable accessories.
-    #[serde(skip_serializing_if = "field::Field::is_empty")]
+    #[serde(skip_serializing_if = "field::Field::is_empty", serialize_with = "structure_refs::holders")]
     pub field: field::Field,
     /// Subprojects taken out of this project, or the project this one was taken from.
     #[serde(skip_serializing_if = "subproject::Subprojects::is_empty")]
     pub subprojects: subproject::Subprojects,
     /// Options that show or hide model content.
-    #[serde(skip_serializing_if = "options::ModelOptions::is_empty")]
+    #[serde(skip_serializing_if = "options::ModelOptions::is_empty", serialize_with = "structure_refs::holders")]
     pub model_options: options::ModelOptions,
     /// How cross references are shown (format, structure, interruption points).
     #[serde(skip_serializing_if = "CrossRefs::is_default")]
@@ -376,7 +386,7 @@ pub struct Project {
     #[serde(skip_serializing_if = "crate::model::prop_rows::PropRows::is_empty")]
     pub property_rows: crate::model::prop_rows::PropRows,
     /// Scenarios of the simulation (`crate::simulation`).
-    #[serde(skip_serializing_if = "simulation::Simulation::is_empty")]
+    #[serde(skip_serializing_if = "simulation::Simulation::is_empty", serialize_with = "structure_refs::holders")]
     pub simulation: simulation::Simulation,
     pub next_id: u64,
     /// Client this working copy creates objects for (not stored; 0: a local install).
@@ -403,7 +413,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -444,6 +454,7 @@ impl Project {
             structures: structures.clone(),
             page_templates: page_templates.clone(),
             page_types: page_types.clone(),
+            scripts: scripts.clone(),
             layers: layers.clone(),
             line_types: line_types.clone(),
             default_layers: default_layers.clone(),
@@ -523,6 +534,7 @@ impl Default for Project {
             structures: Default::default(),
             page_templates: Vec::new(),
             page_types: Vec::new(),
+            scripts: Vec::new(),
             layers: Vec::new(),
             line_types: Vec::new(),
             default_layers: Default::default(),
@@ -1674,7 +1686,7 @@ pub struct Section {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct SymbolInst {
     pub id: u64,
     /// Key into the symbol library.
@@ -1688,8 +1700,8 @@ pub struct SymbolInst {
     #[serde(skip_serializing_if = "stored_default")]
     pub mirror: bool,
     /// Device tag, e.g. `-K1`: the text of the name row of [`SymbolInst::device`] (derived;
-    /// set it with [`SymbolInst::set_tag`]).
-    #[serde(skip_serializing_if = "stored_default")]
+    /// set it with [`SymbolInst::set_tag`]). The store form writes the id of the device or cable.
+    #[serde(skip_serializing_if = "stored_default", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub tag: String,
     /// The hidden id of the device of `tag`, in memory only (roadmap 2.2b PR 3).
     #[serde(skip)]
@@ -1847,6 +1859,16 @@ pub struct PinLabel {
     pub offset: P,
     pub anchor: crate::symbols::Anchor,
 }
+
+// A cable symbol keeps the tag of its cable as text: its `function.cable` value, which tells it is
+// one, holds the tag as text too.
+device_ref::ref_pairs!(
+    SymbolInst,
+    |s| [if s.is_cable_symbol() { 0 } else { device_ref::pair::device(s.device, &s.tag) }, 0],
+    |s, [id, _]| if id != 0 {
+        s.device = device_ref::DeviceRef(id);
+    }
+);
 
 impl SymbolInst {
     /// Sets the device tag. The symbol is unbound until [`Project::bind_devices`] (which
@@ -2217,6 +2239,9 @@ pub struct PlacedProp {
     /// Docking, centring, base point, column and row.
     #[serde(skip_serializing_if = "is_zero")]
     pub position: PropPosition,
+    /// Changed at the symbol: placing its scheme again keeps this text ("user defined").
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub local: bool,
 }
 
 impl Default for PlacedProp {
@@ -2234,12 +2259,13 @@ impl Default for PlacedProp {
             fit: Default::default(),
             value: Default::default(),
             position: Default::default(),
+            local: false,
         }
     }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct Wire {
     pub id: u64,
     #[serde(skip_serializing_if = "stored_default")]
@@ -2291,7 +2317,7 @@ pub struct Wire {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub explicit_junctions: Option<bool>,
     /// Tag of the cable this wire is a core of, and the core designation.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
     /// The cable of `cable` by id, in memory only (set the text with [`Wire::set_cable`]).
     #[serde(skip)]
@@ -2309,6 +2335,10 @@ pub struct Wire {
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
 }
+
+device_ref::ref_pairs!(Wire, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
+    w.cable_ref = device_ref::CableRef(id);
+});
 
 impl Wire {
     /// Sets the cable tag. The wire is unbound until [`Project::bind_devices`] (which every
@@ -3618,7 +3648,7 @@ pub enum PointTargets {
 /// is kept beside them, so that a build that does not know the binding draws the point
 /// and the next open binds it again by its place ([`Page::bind_points`]).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct ConnDef {
     pub id: u64,
     #[serde(skip_serializing_if = "stored_default")]
@@ -3656,7 +3686,7 @@ pub struct ConnDef {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub class: String,
     /// Cable and core of the wire it sits on.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
     /// The cable of `cable` by id, in memory only (set the text with [`ConnDef::set_cable`]).
     #[serde(skip)]
@@ -3666,6 +3696,10 @@ pub struct ConnDef {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
 }
+
+device_ref::ref_pairs!(ConnDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
+    w.cable_ref = device_ref::CableRef(id);
+});
 
 /// Direction the stem of a directed T-junction points to (the bar lies across it).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Default)]
@@ -3935,7 +3969,7 @@ impl Junction {
 
 /// Cable definition line from `a` to `b`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct CableDef {
     pub id: u64,
     #[serde(skip_serializing_if = "stored_default")]
@@ -3943,7 +3977,7 @@ pub struct CableDef {
     #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
     /// Complete tag of the cable.
-    #[serde(skip_serializing_if = "stored_default")]
+    #[serde(skip_serializing_if = "stored_default", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
     /// The cable of `cable` by id, in memory only (set the text with [`CableDef::set_cable`]).
     #[serde(skip)]
@@ -3952,6 +3986,10 @@ pub struct CableDef {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
 }
+
+device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
+    w.cable_ref = device_ref::CableRef(id);
+});
 
 impl ConnDef {
     /// Sets the cable tag (see [`Wire::set_cable`]).
@@ -3982,12 +4020,6 @@ impl ConnDef {
     /// Whether it lies on `w`.
     pub fn lies_on(&self, w: &Wire) -> bool {
         !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
-    }
-
-    /// Whether the builds of the file formats before [`NEWEST_FORMAT`] would read it wrongly: one
-    /// placed for a number, or one with the ends of a pre-planned connection.
-    pub fn newest_format(&self) -> bool {
-        self.hidden || self.from.is_some() || self.to.is_some()
     }
 
     /// Whether it gives a number set by hand, which automatic numbering keeps: a point
@@ -4166,11 +4198,10 @@ impl Project {
     /// What a file names by id, replaced by the texts of the rows: structure identifiers and device names.
     fn resolve_references(&mut self) {
         self.resolve_structure_refs();
-        self.resolve_names();
-        // shortcut: parts read on other threads (the open cache, `structure_refs::reading_part`) do not
-        // report keys by id; nothing writes them before the store form switches (roadmap 2.2b PR 5c).
+        let rowless = self.resolve_names();
+        // Parts read on other threads report theirs to `resolve_parts` (`structure_refs::reading_part`).
         if device_ref::take_read_ids() {
-            self.resolve_device_keys();
+            self.resolve_device_keys(&rowless);
         }
     }
 
@@ -4190,82 +4221,10 @@ impl Project {
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
-    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a property id
-    /// (a value row, a property of its own), a part variant or a PLC station, else [`DATED_FORMAT`] while it holds a definition
-    /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
-    /// [`SymbolInst::newest_format`]; those of revisions and page
-    /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
-    /// jumpers as links ([`StripData::links`]), refined planned devices ([`preplanning::Preplanning::newest_format`])
-    /// or settings of device tags of its own (formats of the format language),
-    /// else [`REGIONS_FORMAT`] while a page holds regions, else [`STANDARDS_FORMAT`] when a standard
-    /// other than General holds items, else [`FORMAT`].
+    /// File format the project is written in: [`FORMAT`] for every project, whose store form names
+    /// the devices of its holders by id (roadmap 2.2b PR 5c).
     pub fn file_format(&self) -> FileFormat {
-        let holds = |points: &[ConnDef], symbols: &[SymbolInst]| points.iter().any(ConnDef::newest_format) || symbols.iter().any(SymbolInst::newest_format);
-        let newest = |pg: &Page| holds(&pg.conn_defs, &pg.symbols);
-        // The builds before keep neither checkpoints nor the project of a release (#1178).
-        let kept = || self.revisions.iter().any(|r| r.state == revision::State::Checkpoint || !r.project.is_default() || !r.project_snapshot.is_empty() || r.pages.0.iter().any(newest));
-        let keyed = self.check_settings.accepted.iter().any(|a| a.keyed);
-        // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
-        let tags = !self.device_tags.is_default();
-        let coupled = self.plugs.values().any(|p| p.mate.is_some());
-        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
-        let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
-        let linked = self.strips.values().any(|d| !d.links.is_empty());
-        // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
-        let refined = self.preplanning.newest_format();
-        // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
-        let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
-        // The builds before read a variant without its base and would show it without the base's data.
-        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
-        if variants || self.holds_newest() {
-            return NEWEST_FORMAT;
-        }
-        if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
-            return DATED_FORMAT;
-        }
-        if self.pages.iter().any(|pg| !pg.regions.is_empty()) {
-            return REGIONS_FORMAT;
-        }
-        let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
-        if held { STANDARDS_FORMAT } else { FORMAT }
-    }
-
-    /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
-    /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
-    /// PLC card with address areas, content of an inactive option, a panel item mounted by a pair of points, a constraint between panel items, a check scheme with trades, a symbol with inputs or conditions or an item number of a symbol or function definition,
-    /// also in the project kept by a revision or a baseline.
-    fn holds_newest(&self) -> bool {
-        let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
-        // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
-        let stations = self.plc.stations.iter().any(|s| s.id != 0);
-        // 0.1.7 drops the trades of a check scheme on a save, which then runs the checks of every trade (F15.2 PR 3).
-        let trades = self.check_settings.schemes.iter().any(|s| !s.trades.is_empty());
-        // 0.1.7 drops the address areas of a card on a save (roadmap 2.30 PR 4).
-        let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
-        // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
-        // 0.1.7 cannot read the condition of a graphic and drops the inputs of a symbol (roadmap 2.48).
-        // A page template has the symbols it places as copies of its own.
-        let inputs = self.symbols.iter().chain(self.page_templates.iter().flat_map(|t| t.content.symbol_defs.iter())).any(|u| !u.inputs.is_empty() || crate::symlib::inputs::is_conditional(u))
-            || self.places_values();
-        let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
-        // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
-        let planning = self.preplanning.holds_newest();
-        // 0.1.7 drops the switched-off content of the pages on a save (roadmap 2.23).
-        let switched_off = self.holds_switched_off();
-        // 0.1.7 drops the mounting pair of a panel item and the constraints of an enclosure on a save (roadmap 2.26).
-        let macros = self.standards.libraries.values().flat_map(|l| &l.macros).chain(&self.layout.macros).flat_map(|m| &m.items);
-        let pairs = self.layout.enclosures.iter().flat_map(|e| &e.items).chain(macros).any(|i| !i.pair.is_empty()) || self.layout.enclosures.iter().any(|e| !e.constraints.is_empty());
-        switched_off || profile_checks || stations || trades || areas || inputs || numbers || planning || pairs || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest() || r.pages.0.iter().any(|pg| !pg.switched_off.is_empty())) || self.baselines.iter().any(|b| b.project.0.holds_newest())
-    }
-
-    /// Whether a symbol is placed with values of its inputs, also a parked one or one of a page
-    /// template or of a page kept by a revision: 0.1.7 knows no such key.
-    fn places_values(&self) -> bool {
-        let valued = |s: &SymbolInst| s.sym.contains('?') && s.library_key() != s.sym;
-        let on = |pages: &[Page]| pages.iter().flat_map(|pg| &pg.symbols).any(valued);
-        let off = |s: &options::SwitchedOff| s.item.symbols().iter().any(valued);
-        let parked = self.switched_off().any(|item| item.symbols().iter().any(valued)) || self.revisions.iter().any(|r| r.pages.0.iter().any(|pg| pg.switched_off.iter().any(off)));
-        parked || on(&self.pages) || self.page_templates.iter().any(|t| t.content.symbols.iter().any(valued)) || self.revisions.iter().any(|r| on(&r.pages.0))
+        FORMAT
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

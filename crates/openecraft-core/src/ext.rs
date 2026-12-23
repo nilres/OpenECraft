@@ -166,6 +166,9 @@ pub struct Command {
     /// name of an `openecraft_core::collab::FunctionRight` (`edit_library`, `edit_parts`, `generate`, `release`,
     /// `export`); `None`: none.
     pub right: Option<String>,
+    /// The stored script the command runs (`openecraft_api::Plugins::script_commands`); its `run` only says that it needs the
+    /// plugins.
+    pub script: Option<Arc<crate::model::scripts::Script>>,
 }
 
 /// Adds its issues to the project check.
@@ -762,7 +765,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None });
         self
     }
 
@@ -781,6 +784,7 @@ impl Registry {
             ctx: Some(run),
             needs_project: true,
             right: None,
+            script: None,
         });
         self
     }

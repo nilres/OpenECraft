@@ -83,7 +83,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`not_written`), et une modification non écrite d'un dossier de projet le dit aussi
   (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
   (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
-  projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
+  projet ou un projet fractionné) puis écrit le format actuel ; les versions antérieures
+  d'OpenECraft, y compris celles de vos collègues, ne peuvent pas ouvrir le projet
+  converti. `--project` le lit mais
   refuse de l'écrire sans `--upgrade` (`run_script` aussi) : passez cette option ou
   convertissez-le avec `convert_project`, qui conserve l'original de
   la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
@@ -712,6 +714,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `export --format lighting_report_pdf` écrit une page par salle avec la carte ;
   `export --format lighting_stf` et `--format lighting_ifc` écrivent les salles et
   leurs luminaires pour DIALux et Relux ([calcul d'éclairage](features/lighting.md)).
+- **Dessins comme pages** : `import_dxf --path plant.dxf --symbols true` (`import_dwg` pour
+  un DWG) met un dessin sur une nouvelle page, ses blocs comme symboles et leurs attributs
+  comme repères et propriétés d'appareil ; `--attributes "BMK=tag,PN=part"` fait
+  correspondre les attributs. Avec `--dry_run true`, rien ne change et la réponse donne la
+  page, les symboles et les appareils que l'import ajouterait ou modifierait
+  ([échange de données](features/data-exchange.md#sorties--échange-de-données)).
 - **Dessins de référence** : `add_reference_drawing --path ../architect/ground.dwg --page 3`
   place un DXF ou DWG d'un autre corps de métier sous une page (`--building`, `--level` :
   sous un niveau), lié au fichier et conservé en copie incorporée ;

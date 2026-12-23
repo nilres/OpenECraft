@@ -50,7 +50,7 @@ points come from the code of the images and hold everywhere; the files below are
 | --- | --- | --- |
 | Plain ports | 8090, 8091 and 8080 of the images reach the proxy only: published on `127.0.0.1`, or not at all when the proxy is a container on the same network | Tokens and passwords cross them unencrypted |
 | Client address | `trusted_proxies` in both `.toml` files names the address the **container** sees the proxy at ([table](#the-address-of-the-proxy)) | Otherwise all visitors share one counter of failed sign-ins (`auth::throttle`): 30 failures of anybody slow down everybody |
-| `CF-Connecting-IP` | The proxy removes it from requests, unless it is Cloudflare's | It wins over `X-Forwarded-For` (`auth::headers`, `ClientIp`): a client could invent an address for every guess and never be slowed down. Do this before `trusted_proxies` |
+| `CF-Connecting-IP` | The proxy removes it from requests, unless it is Cloudflare's | Up to 0.1.7 it wins over `X-Forwarded-For` (`auth::headers`, `ClientIp`): a client could invent an address for every guess and never be slowed down. Do this before `trusted_proxies` |
 | `X-Forwarded-For` | Set to the client's address by the proxy; the last entry counts | |
 | Sizes | Parts server 32 MB, `/api/v1/uploads` `max_upload_gb` (10), project server 256 MB | nginx allows 1 MB by default |
 | Time | Allow answers of some minutes; no WebSocket, no event stream | Backup, compact and imports |
@@ -780,9 +780,8 @@ Small and independent, most useful first:
 
 1. **Servers stop on SIGTERM** (`parts-server/src/main.rs`, `project-server/src/main.rs`): today every `docker stop`,
    `podman stop` and systemd stop kills them. Until then `STOPSIGNAL SIGINT` in the Dockerfile, which helps every way of hosting.
-2. **`CF-Connecting-IP` only when asked for** (`auth::headers`): behind nginx or Caddy as documented today, with
-   `trusted_proxies` set, a client can avoid the throttle. A setting for the header, or `X-Forwarded-For` unless
-   Cloudflare is configured; until then a warning in both example files.
+2. **`CF-Connecting-IP` only when asked for** (`auth::headers`): done after 0.1.7 with the setting `client_ip_header`
+   (default `X-Forwarded-For`). The proxy removes the header for images up to 0.1.7; it does no harm later.
 3. **Ship the files of this plan**: `compose.site.yaml`, the Podman units and the nginx site in `installer/`, a section in
    `docs/installation.md` and its three translations, a check of `docker compose config`, the units and `nginx -t` in CI.
 4. **`compose.yaml` passes no `OPENECRAFT_PROJECT_WEB`**, and `trusted_proxies` has no variable and takes no ranges.

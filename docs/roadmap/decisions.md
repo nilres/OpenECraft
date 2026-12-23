@@ -100,11 +100,23 @@ Decided by the maintainer after the adversarial review of the roadmap, the plans
 ## Review of contributions (2026-12-16)
 
 Decided by the maintainer after reviewing a week of contributions against the roadmap and the target architecture.
+D-C3 was added later as a proposal and is not decided yet.
 
 | ID | Decision |
 | --- | --- |
 | <a id="d-c1"></a>D-C1 | **Foundations first.** A feature beyond EPLAN parity (phase 6), or a new slice of a phase-4 feature, starts only when the foundation items it would store its data in or build on are done: the object model and operations (phase 2), the project file and library items (phase 3), and the domain item it extends (for example rooms from walls, 6.20). Its **Needs** name those items, so the Needs rule ([D-S11](#d-s11)) holds it back. Until then an area gets bug fixes and content, not new features. Applied first to [6.5](phase-6-beyond.md#6-5) (#565). |
 | <a id="d-c2"></a>D-C2 | **Roadmap rows change by decision.** The scope, size and Needs of a roadmap item change only by a maintainer decision recorded here or in the item's plan, not inside the pull request that builds the item. A pull request that needs a larger item proposes the change in an issue first. |
+| <a id="d-c3"></a>D-C3 | **What plugins get beside the three tiers** (proposed; #1128, 2026-12-18). [ADR 0018](../adr/0018-extensions-and-code-mode.md) names the tiers: process plugins, WASM plugins ([2.13](phase-2-object-model.md#2-13)) and code mode ([2.50](phase-2-object-model.md#2-50)). Plugins also get distribution (install from a URL or Git, versions, updates), a supported API range, a company plugin set and a trust question before the first load. Adds items [2.51](phase-2-object-model.md#2-51) and [2.52](phase-2-object-model.md#2-52). |
+
+## Recorded from reviews (2026-12-19)
+
+Decisions made in pull requests and issue threads that the plan did not yet hold. Each is proposed for the maintainer's
+sign-off with its ADR, because the one-way parts change stored data.
+
+| ID | Decision |
+| --- | --- |
+| <a id="d-t1"></a>D-T1 | **Text sizes are ISO 3098 capital heights, and pages are checked for readability.** A stored text size is the nominal capital height in mm; the em-box basis is gone; limits are project properties (floor 1.0 mm error, minimum 1.8 mm warning); older projects are upgraded once, by an undoable step and the command `upgrade_text_heights` ([ADR 0020](../adr/0020-text-size-iso-3098.md), #813 PR 1 #906, PR 2 #1140). The roadmap row for the check is [F15.9](phase-4-parity/15-checks.md#f15-9). Proposed 2026-12-19. |
+| <a id="d-w1"></a>D-W1 | **Drawn wires embed their definition point, and connection classes are referenced by ID.** Amends [D-AG02](#d-ag02) and [ADR 0009](../adr/0009-connections-on-definition-points.md#amendment-2026-12-19-drawn-wires-embed-their-point): autoconnect lines keep placed points, a drawn wire carries the point data itself, a class is a field of the point and is referenced by ID, below the point's own value in the precedence. Design of [#643](https://github.com/nilres/OpenECraft/issues/643), slice PR 2 of that issue, in plan [2.20](plans/2-20-connections.md). Proposed 2026-12-19. |
 
 <a id="d-plc"></a>
 ## The simulation against an external PLC (2026-12-21)

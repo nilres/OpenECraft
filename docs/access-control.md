@@ -128,8 +128,12 @@ OAuth, so the server takes the user from that token:
   sends it tokens.
 - Behind cloudflared every request comes from `127.0.0.1`: start either server with
   `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file) so that
-  failed sign-ins are counted for the client in `CF-Connecting-IP` (or the last address
-  of `X-Forwarded-For`).
+  failed sign-ins are counted for the client, the last address of `X-Forwarded-For`,
+  which Cloudflare adds. With another proxy between cloudflared and the server that
+  address is cloudflared's: name the header of Cloudflare there with
+  `--client-ip-header CF-Connecting-IP` (`client_ip_header`), but only if every request
+  comes through Cloudflare. nginx and Caddy pass a `CF-Connecting-IP` on as the client
+  sent it, so a client that reaches them directly could choose the address it is counted for.
 - Web pages of other sites cannot change anything for a user of Access: their requests
   (`Sec-Fetch-Site` or `Origin` of another origin) are refused, so that the cookie of
   Access does not act for the user. A proxy that rewrites `Host` (cloudflared's
