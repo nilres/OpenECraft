@@ -1648,7 +1648,11 @@ le suivant), puis faites un clic droit. Un fil avec des points de passage est ro
 quitte), sans eux il revient dans les goulottes. Le fil d'un appareil
 de la porte est conduit sur la porte par les points de passage qui y sont, et dans
 l'armoire par ceux de l'armoire : entre eux, il fait une boucle autour de la charnière, à la
-hauteur du dernier point de la porte, assez longue pour la porte entièrement retournée. Les
+hauteur du dernier point de la porte, assez longue pour la porte entièrement retournée.
+Avec *Calculer la boucle à la charnière de la porte* dans les règles de routage
+(`hinge_loop` de `routing_rules`, désactivé dans un nouveau projet), chaque fil vers la
+porte y sort droit de sa borne et fait une telle boucle ; sans cela, la boucle d'un fil non
+posé à la main compte pour 150 mm. Les
 points dans l'armoire ne sont pas possibles s'il continue dans une autre enveloppe (le
 routage signale une erreur pour lui). Faites glisser un point de passage pour le
 déplacer : dans la vue de face sur la face affichée (il garde sa distance à la face),
@@ -1759,11 +1763,14 @@ câble. Un message nomme les câbles plus épais qu'une fente qu'ils traversent,
 blindés sans rail de blindage près de la fin de leur gaine. Commande : `strip_cable` avec
 `key`, `end` (1 ou 2) et `point` ; sans point, elle annule le dégainage.
 
-**Couches dans les goulottes.** Le routage remplit une goulotte à partir de son fond,
-rangée sur rangée ; là où un parcours traverse une paroi de la goulotte, il monte au-dessus du bord
+**Couches dans les goulottes.** Les fils sont dans une goulotte à la hauteur où ils
+traversent ses parois. Avec *Remplir les goulottes depuis le fond* dans les règles de
+routage (`fill_from_floor` de `routing_rules`, désactivé dans un nouveau projet), ils
+reposent sur son fond, rangée sur rangée ; là où un parcours traverse une paroi de la goulotte, il monte au-dessus du bord
 fermé. *Couche dans la goulotte* dans le menu contextuel d'un fil, câble ou tube le met
 *Tout en bas*, *Tout en haut* ou, avec *Sous un autre…*, sous celui sur lequel on clique
-ensuite ; *Automatique* l'annule. Chaque couche commence une rangée à elle tant que la
+ensuite ; *Automatique* l'annule. Une goulotte où passe un tel parcours est toujours
+remplie depuis son fond. Chaque couche commence une rangée à elle tant que la
 goulotte est assez profonde pour toutes ; dans une goulotte plus remplie, seul l'ordre reste. La couche
 vaut dans toutes les goulottes que prend le parcours et reste quand il est posé autrement.
 Les parcours avec des points de passage se trouvent là où sont ceux-ci et n'ont pas de couche.

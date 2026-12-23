@@ -608,7 +608,8 @@ pub const TIGHTER: [f32; 3] = [0.75, 0.5, 0.25];
 /// How many times as long as the way of the automatic routing one with two bends may be.
 const DETOUR: f32 = 1.5;
 /// How far (mm) a route goes over to the one it follows outside of the cable ducts at most
-/// where they lead there too, and how much longer the way through them may be.
+/// where they lead there too, and how much longer the way through them, with that
+/// beside the other route, may be.
 const FAR_OUTSIDE: f32 = 150.0;
 const LONGER_IN_DUCTS: f32 = 1.25;
 /// What a way from one place in a cable duct to another costs more outside of it, by its length.
@@ -1186,7 +1187,8 @@ impl Laying<'_> {
             return best;
         }
         let way = if i == 0 { self.automatic(q, lane[0], [end, false]) } else { self.automatic(lane[0], q, [false, end]) };
-        let as_short = |w: &Stretch| best.as_ref().is_none_or(|b| 2.0 * self.bare(&w.points) < bare && grid::length(&w.points) < LONGER_IN_DUCTS * grid::length(&b.1));
+        let beside = grid::length(lane);
+        let as_short = |w: &Stretch| best.as_ref().is_none_or(|b| 2.0 * self.bare(&w.points) < bare && grid::length(&w.points) + beside < LONGER_IN_DUCTS * (grid::length(&b.1) + beside));
         let way = way.filter(as_short).map(|mut way| {
             if i == 1 {
                 way.points.reverse();

@@ -1462,6 +1462,7 @@ File {}	Datei {}	Fichier {}	Archivo {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Dateien anderer Systeme (CSV, JSON, KiCad, FreeCAD)	Fichiers d'autres systèmes (CSV, JSON, KiCad, FreeCAD)	Archivos de otros sistemas (CSV, JSON, KiCad, FreeCAD)
 File…	Datei…	Fichier…	Archivo…
 Fill	Füllen	Remplir	Rellenar
+Fill cable ducts from the floor up	Kabelkanäle vom Boden her füllen	Remplir les goulottes depuis le fond	Llenar las canaletas desde el fondo
 Fill the gaps of deleted devices	Lücken gelöschter Betriebsmittel füllen	Combler les trous des appareils supprimés	Rellenar los huecos de dispositivos borrados
 Filled	Gefüllt	Rempli	Relleno
 Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
@@ -1878,10 +1879,10 @@ Invert the direction of panning by scrolling	Richtung des Verschiebens durch Scr
 Invert vertically	Vertikal umkehren	Inverser verticalement	Invertir verticalmente
 Inverter or charge controller (devices with PV input data)	Wechselrichter oder Laderegler (Betriebsmittel mit PV-Eingangsdaten)	Onduleur ou régulateur de charge (appareils avec des données d'entrée PV)	Inversor o regulador de carga (dispositivos con datos de entrada FV)
 Isolines	Isolinien	Isolignes	Isolíneas
+It changes the project with these commands:	Es ändert das Projekt mit diesen Befehlen:	Il modifie le projet avec ces commandes :	Cambia el proyecto con estos comandos:
 It goes over to the other route here; before that it runs through control points of its own	Hier geht sie zur anderen Verlegung hinüber; davor läuft sie durch eigene Stützpunkte	Il rejoint l'autre parcours ici ; avant, il passe par ses propres points de passage	Aquí pasa al otro recorrido; antes pasa por sus propios puntos de paso
 It keeps its way as control points of its own	Sie behält ihren Weg als eigene Stützpunkte	Il garde son chemin sous forme de points de passage propres	Conserva su camino como puntos de paso propios
 It leaves the other route here; from there on it runs through control points of its own	Hier verlässt sie die andere Verlegung; ab da läuft sie durch eigene Stützpunkte	Il quitte l'autre parcours ici ; ensuite, il passe par ses propres points de passage	Aquí deja el otro recorrido; a partir de ahí pasa por sus propios puntos de paso
-It changes the project with these commands:	Es ändert das Projekt mit diesen Befehlen:	Il modifie le projet avec ces commandes :	Cambia el proyecto con estos comandos:
 It only reads the project.	Es liest das Projekt nur.	Il ne fait que lire le projet.	Solo lee el proyecto.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Es läuft mit Ihren Rechten und kann Maschinen im Netzwerk erreichen. Starten Sie es nur, wenn Sie seinem Plugin vertrauen.	Il s'exécute avec vos droits et peut atteindre des machines du réseau. Ne le lancez que si vous faites confiance à son plugin.	Se ejecuta con sus permisos y puede llegar a máquinas de la red. Inícielo solo si confía en su plugin.
 It stands through the working plane: the points in it are no part of the plane	Es steht durch die Nutzebene: die Punkte darin gehören nicht zur Ebene	Il traverse le plan utile : les points qu'il contient ne font pas partie du plan	Atraviesa el plano de trabajo: los puntos que contiene no forman parte del plano
@@ -4264,6 +4265,7 @@ The web version is updated on its server.	Die Webversion wird auf ihrem Server a
 The wire tool routes around symbols and other wires	Das Verbindungswerkzeug führt um Symbole und andere Verbindungen herum	L'outil fil contourne les symboles et les autres fils	La herramienta de cable rodea los símbolos y otros cables
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Die Leitungen hinter seinen Polen (1 zu 2, 3 zu 4, N zu N') erhalten das Potenzial davor mit dessen Farbe und Querschnitt: die Leitung hinter einem Leitungsschutzschalter ist weiterhin L1	Les fils après ses pôles (1 vers 2, 3 vers 4, N vers N') prennent le potentiel d'avant, avec sa couleur et sa section : le fil après un disjoncteur reste L1	Los hilos después de sus polos (1 a 2, 3 a 4, N a N') toman el potencial anterior, con su color y su sección: el hilo después de un interruptor automático sigue siendo L1
 The wires get the free cores of the cable in order (left to right)	Die Leitungen erhalten der Reihe nach (von links nach rechts) die freien Adern des Kabels	Les fils reçoivent dans l'ordre (de gauche à droite) les âmes libres du câble	Los hilos reciben en orden (de izquierda a derecha) los núcleos libres del cable
+The wires lie on the floor of the cable ducts, row on row; otherwise as high as they come through the walls	Die Leitungen liegen auf dem Boden der Kabelkanäle, Reihe auf Reihe; sonst so hoch, wie sie durch die Wände kommen	Les fils reposent au fond des goulottes, rangée sur rangée ; sinon à la hauteur où ils traversent les parois	Los hilos se apoyan en el fondo de las canaletas, fila sobre fila; si no, a la altura a la que atraviesan las paredes
 The wires of the connection take these values again	Die Verbindungsstücke übernehmen diese Werte erneut	Les fils de la liaison reprennent ces valeurs	Los cables de la conexión vuelven a tomar estos valores
 The workspace file holds no workspace	Die Arbeitsbereichsdatei enthält keinen Arbeitsbereich	Le fichier d'espaces de travail ne contient aucun espace de travail	El archivo de espacios de trabajo no contiene ningún espacio de trabajo
 The workspace of the command line could not be opened: {}	Der Arbeitsbereich der Kommandozeile konnte nicht geöffnet werden: {}	L'espace de travail de la ligne de commande n'a pas pu être ouvert : {}	No se pudo abrir el espacio de trabajo de la línea de comandos: {}
@@ -4573,6 +4575,7 @@ Wires must leave here in all four directions. Until then the connection is chain
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Verbindungen einer Klasse übernehmen ihre Farbe, ihren Querschnitt und Leitertyp, sofern diese nicht an der Verbindung oder ihrem Verbindungsdefinitionspunkt gesetzt sind; die Klasse verbindet sie nie.	Les fils d'une classe prennent sa couleur, sa section et son type de conducteur, sauf s'ils sont définis sur le fil ou son point de définition de liaison ; la classe ne les relie jamais.	Los cables de una clase toman su color, sección y tipo de conductor salvo que estén definidos en el cable o en su punto de definición de conexión; la clase nunca los une.
 Wires of the connection	Drähte der Verbindung	Fils de la liaison	Hilos de la conexión
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Drähte nehmen ebenfalls die hindernisbewussten 3D-Wege statt nur der Kabelkanäle auf der Platte	Les fils prennent aussi les tracés 3D qui évitent les obstacles, au lieu des seules goulottes sur la plaque	Los cables también siguen los recorridos 3D que evitan obstáculos, en lugar de solo las canaletas de la placa
+Wires to the door run straight out of their connection points and in a loop round the hinge, with its real length; otherwise the loop counts as 150 mm. Wires led by hand always do	Leitungen zur Tür laufen gerade aus ihren Anschlüssen und in einer Schleife um das Scharnier, mit deren wirklicher Länge; sonst zählt die Schleife 150 mm. Für von Hand geführte Leitungen gilt das immer	Les fils vers la porte sortent droit de leurs bornes et font une boucle autour de la charnière, de sa longueur réelle ; sinon la boucle compte pour 150 mm. Pour les fils guidés à la main, c'est toujours le cas	Los hilos a la puerta salen rectos de sus bornes y forman un bucle alrededor de la bisagra, con su longitud real; si no, el bucle cuenta como 150 mm. Para los hilos guiados a mano es siempre así
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Drähte ohne eigene Farbe oder eigenen Querschnitt übernehmen sie vom Potenzial ihrer Verbindung; Kabeladern behalten die Werte des Kabels.	Les fils sans couleur ni section propres les reprennent du potentiel de leur liaison ; les conducteurs de câble gardent les valeurs du câble.	Los hilos sin color ni sección propios los toman del potencial de su conexión; los conductores de cable conservan los valores del cable.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Leitungen, offene Kabelkanäle, Wände davor und die anderen Einstellungen von Layoutbereich › Anzeigen mit einem Klick	Fils, goulottes ouvertes, murs devant et les autres réglages de Espace de montage › Afficher en un clic	Hilos, canaletas abiertas, paredes delante y los demás ajustes de Espacio de montaje › Mostrar con un clic
 Wiring and mounting	Verdrahtung und Montage	Câblage et montage	Cableado y montaje
@@ -4598,6 +4601,7 @@ Without them the values stay in the project but the properties are not defined. 
 Work area	Arbeitsbereich	Zone de travail	Área de trabajo
 Work area {}	Arbeitsbereich {}	Zone de travail {}	Área de trabajo {}
 Work areas	Arbeitsbereiche	Zones de travail	Áreas de trabajo
+Work out the loop at the door hinge	Schleife am Türscharnier berechnen	Calculer la boucle à la charnière de la porte	Calcular el bucle en la bisagra de la puerta
 Workbench	Werkbank	Établi	Banco de trabajo
 Working	In Betrieb	En service	En funcionamiento
 Working plane with it in half of the hours	Nutzebene, die sie in der Hälfte der Stunden hat	Plan utile qui l'a pendant la moitié des heures	Plano de trabajo que la tiene en la mitad de las horas
@@ -5088,8 +5092,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} wires, {} – {} mm	{} Verbindungen, {} – {} mm	{} fils, {} – {} mm	{} cables, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} läuft durch die Stützpunkte: {} mm	{} {} passe par ses points de passage : {} mm	{} {} pasa por sus puntos de paso: {} mm
 {} {} of building {}	{} {} von Gebäude {}	{} {} du bâtiment {}	{} {} del edificio {}
-{} {} runs beside {}: {} mm	{} {} verläuft neben {}: {} mm	{} {} passe à côté de {} : {} mm	{} {} pasa junto a {}: {} mm
 {} {} on page {}	{} {} auf Seite {}	{} {} sur la page {}	{} {} en la página {}
+{} {} runs beside {}: {} mm	{} {} verläuft neben {}: {} mm	{} {} passe à côté de {} : {} mm	{} {} pasa junto a {}: {} mm
 {} °C (max. {} °C)	{} °C (max. {} °C)	{} °C (max. {} °C)	{} °C (máx. {} °C)
 {} °C (max.)	{} °C (max.)	{} °C (max.)	{} °C (máx.)
 {} · follows from here	{} · folgt ab hier	{} · suit à partir d'ici	{} · sigue desde aquí

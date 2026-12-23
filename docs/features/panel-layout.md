@@ -1421,7 +1421,10 @@ point to connection point like a cable (one laid in the cable ducts leaves them)
 without them it goes back to the ducts. The wire of a device on the door is led along the
 door by control points there, and through the cabinet by those in it: between them it runs
 in a loop round the hinge, at the height of the last point on the door, long enough for
-the door turned right round. Points in the cabinet are not possible where it runs on into
+the door turned right round. With *Work out the loop at the door hinge* in the routing rules
+(`hinge_loop` of `routing_rules`, off in a new project) every wire to the door runs straight
+out of its connection point there and in such a loop; without it the loop of a wire not
+laid by hand counts as 150 mm. Points in the cabinet are not possible where it runs on into
 another enclosure (the routing reports an error for it). Drag a control point to move it: in the front view on the face
 shown (it keeps its distance from the face), in the 3D view over the surfaces under the
 pointer. A control point free in space (given by a command without a face, or in a
@@ -1518,11 +1521,13 @@ length of the cable. A message names the cables that are thicker than a slot the
 shielded cables without a clamp rail near the end of their sheath. Command:
 `strip_cable` with `key`, `end` (1 or 2) and `point`; without a point it takes the stripping back.
 
-**Layers in the cable ducts.** The routing fills a cable duct from its floor up, row on
-row; where a route goes through a wall of the duct, it rises over the closed rim there. *Layer in
+**Layers in the cable ducts.** The wires lie in a cable duct as high as they come through its
+walls. With *Fill cable ducts from the floor up* in the routing rules (`fill_from_floor` of
+`routing_rules`, off in a new project) they lie on its floor, row on row; where a route goes
+through a wall of the duct, it rises over the closed rim there. *Layer in
 the cable duct* in the context menu of a wire, cable or tube puts it *To the bottom*, *To the top*
-or, *Under another one…*, under the one clicked next; *Automatic* takes that back. Every
-layer begins a row of its own as long as the duct is deep enough for all of them; in a fuller duct
+or, *Under another one…*, under the one clicked next; *Automatic* takes that back. A
+duct with such a route in it is always filled from its floor up. Every layer begins a row of its own as long as the duct is deep enough for all of them; in a fuller duct
 only the order stays. The layer applies in all ducts the route goes through and stays when it is
 laid another way. Routes with control points lie where those are and have no layer. Command: `stack_route` with
 `place` (`bottom`, `top`, `under` or `over` with `other`, `automatic`).

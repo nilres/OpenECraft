@@ -373,6 +373,12 @@ pub fn door_to_plane(layout: &Layout, w: &RoutedWire) -> bool {
     w.legs.is_empty() && (w.door.0.is_some() != w.door.1.is_some()) && (on_plane(layout, w) || has_controls(layout, w))
 }
 
+/// The route in the cabinet of a wire from the door ([`door_to_plane`]) begins at the door;
+/// one led by hand runs in the order of the wire.
+pub fn from_the_door(layout: &Layout, w: &RoutedWire) -> bool {
+    w.door.0.is_some() || !has_controls(layout, w)
+}
+
 /// Where the loop round the hinge of a wire from the door ends that is led through control
 /// points in the cabinet (enclosure coordinates): there its route in the cabinet starts.
 pub fn loop_end(layout: &Layout, w: &RoutedWire) -> Option<V3> {
@@ -615,7 +621,8 @@ pub fn device_end(prj: &Project, pos: &[V3], tag: &str, pins: &[PinRef]) -> End 
             let along = at.iter().filter(|p| p.1[2].abs() < 0.5).fold([0.0; 3], |s, p| add(s, p.1));
             let out = if at.len() > 1 && dist(along, [0.0; 3]) >= 0.5 { along } else { at.iter().fold([0.0; 3], |s, p| add(s, p.1)) };
             // (A cable comes along an axis to cores that leave at an angle.)
-            let out = if at.len() > 1 && dist(out, [0.0; 3]) >= 0.5 { panel::nearest_exit(out).vector() } else { out };
+            let slanted = at.iter().any(|p| grid::Space::axis_of(p.1).is_none());
+            let out = if slanted && at.len() > 1 && dist(out, [0.0; 3]) >= 0.5 { panel::nearest_exit(out).vector() } else { out };
             let leave = if at.is_empty() || dist(out, [0.0; 3]) < 0.5 { direction([0.0, 0.0, 1.0]) } else { direction(out) };
             // The terminals of a strip across the bars the points lie on: the route may
             // pass through those, not through the strip's other terminals.
@@ -1238,7 +1245,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
                 }
                 let [a, b] = [c.a, c.b].map(|p| device(&p));
                 let inside = if a.item == Some(door) { b } else { a };
-                if w.door.0.is_some() { [on_plate, inside] } else { [inside, on_plate] }
+                if from_the_door(&prj.layout, w) { [on_plate, inside] } else { [inside, on_plate] }
             }
             (None, true, Some(c)) => [c.a, c.b].map(|p| device(&p)),
             _ => [end(&w.from, w.enclosure, w.items.0, w.route.points.first()), end(&w.to, w.last_enclosure(), w.items.1, last.points.last())],
@@ -1249,7 +1256,8 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         let fixed = (!free).then(|| wire_points(&prj.layout, &pos, w));
         // Straight out of its connection points as far as its ferrules or terminals go.
         let diameter = crate::harness::outer_diameter(&w.cross_section);
-        let mut straight = conn.map_or([0.0; 2], |c| straight_out(prj, &wire_ends, w, c, direct, from_door.is_some()));
+        let looped = [&w.door_routes.0, &w.door_routes.1].into_iter().flatten().any(|r| r.looped);
+        let mut straight = conn.map_or([0.0; 2], |c| straight_out(prj, &wire_ends, w, c, direct, from_door.is_some() && looped));
         if direct || from_door.is_some() {
             for (end, straight) in ends.iter_mut().zip(&mut straight) {
                 if at_slant(end, *straight + prj.layout.routing.bend_radius(RouteKind::Wire, diameter)) {
@@ -1944,7 +1952,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             if let Some(l) = h.leader.as_ref().filter(|_| inside && !followed) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
             }
-            item.control_error = told.first().cloned();
+            item.control_error = (!told.is_empty()).then(|| told.join("\n"));
             problems.extend(told.into_iter().map(|message| Problem { level: Level::Warning, message, target: job.target }));
         } else if let Some(r) = tighter_bends {
             problems.push(Problem { level: Level::Warning, message: manual::tighter_message(job.kind, &job.label, r, radius), target: job.target });

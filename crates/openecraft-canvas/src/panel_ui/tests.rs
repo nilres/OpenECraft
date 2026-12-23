@@ -1810,6 +1810,11 @@ fn nothing_drawn_in_3d_clips_anything() {
     let example = |key: &str| openecraft_core::sample::example(key).unwrap();
     let projects = [
         ("demo", openecraft_core::sample::demo_project()),
+        ("demo, ducts from the floor up, door loops", {
+            let mut prj = openecraft_core::sample::demo_project();
+            (prj.layout.routing.fill_from_floor, prj.layout.routing.hinge_loop) = (true, true);
+            prj
+        }),
         ("pump_room", example("pump_room")),
         ("building_services", example("building_services")),
         ("pv_transformer_metering", example("pv_transformer_metering")),
@@ -3797,6 +3802,7 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
 fn the_ferrule_of_a_slanted_terminal_in_the_door_is_drawn_along_it_and_found_by_a_click() {
     use openecraft_core::parts::Exit;
     let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.hinge_loop = true;
     let number = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-S3").unwrap().part.clone();
     let mut part = panel::part_by_number(&prj, &number).unwrap().into_owned();
     part.connection_points = openecraft_core::parts::default_connection_points(&part);
@@ -3839,6 +3845,7 @@ fn a_wire_put_at_the_bottom_lies_under_the_others_in_its_duct() {
     // The wires through the middle of the duct of the demo most of them run in, by their
     // height: on its floor, row on row; one put to the bottom under all others.
     let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.fill_from_floor = true;
     let ei = prj.layout.enclosures.iter().position(|e| e.name.ends_with("+CAB1")).unwrap();
     let ducts: Vec<PanelItem> = prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).cloned().collect();
     let mut ui = PanelUi { enclosure: ei, show_wires: true, ..Default::default() };

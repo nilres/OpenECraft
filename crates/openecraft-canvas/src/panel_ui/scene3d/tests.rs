@@ -155,7 +155,7 @@ fn ways_to_the_door_turn_with_it_and_bend_over_the_hinge() {
     let right = panel::DoorLeaf { hinge: panel::DoorHinge::Right, ..left };
     let open = |q: V3| door_swing_dir(&left, DOOR_OPEN_ANGLE, q);
     let at = [open([300.0, 500.0, -15.0]), open([20.0, 500.0, -15.0]), [20.0, 400.0, -45.0], [60.0, 400.0, -200.0]];
-    let door: Vec<DoorPoint> = at.iter().zip([1.0, 1.0, 0.0, 0.0]).map(|(&at, share)| DoorPoint { at, share, hinge: [0.0; 3], axis: [0.0, -1.0, 0.0] }).collect();
+    let door: Vec<DoorPoint> = at.iter().zip([1.0, 1.0, 0.0, 0.0]).map(|(&at, share)| DoorPoint { at, share, hinge: [0.0; 3], axis: [0.0, -1.0, 0.0], looped: true }).collect();
     // Closed: the part on the door where the closed door has it, the part inside stays.
     let closed = with_door(&at, &door, -DOOR_OPEN_ANGLE);
     let n = closed.len();
@@ -174,6 +174,12 @@ fn ways_to_the_door_turn_with_it_and_bend_over_the_hinge() {
     let mid = vec3::scale(vec3::add(at[1], at[2]), 0.5);
     let bent = with_door(&[mid], &door, -DOOR_OPEN_ANGLE)[0];
     assert!((bent[0].hypot(bent[2]) - (25.0 + 2425.0_f32.sqrt()) / 2.0).abs() < 1e-2 && (bent[1] - 450.0).abs() < 1e-3, "{bent:?}");
+    // Without the loop only the points it has: between door and cabinet straight.
+    let door: Vec<DoorPoint> = door.iter().map(|d| DoorPoint { looped: false, ..*d }).collect();
+    assert_eq!((with_door(&at, &door, 0.0), with_door(&at, &door, -DOOR_OPEN_ANGLE).len()), (at.to_vec(), at.len()));
+    let bent = with_door(&[mid], &door, -DOOR_OPEN_ANGLE)[0];
+    let half = door_swing_dir(&left, -DOOR_OPEN_ANGLE / 2.0, mid);
+    assert!(vec3::dist(bent, half) < 1e-3, "{bent:?} {half:?}");
     // Right hinge: mirrored.
     let q = door_swing_dir(&right, 0.5, [-100.0, 0.0, -10.0]);
     let m = door_swing_dir(&left, 0.5, [100.0, 0.0, -10.0]);

@@ -2,8 +2,11 @@
 use openecraft_core::panel::fill::*;
 // uses of the module
 use openecraft_core::panel::{DuctRun, ItemKind, PanelItem, Route, RoutedWire};
+
 use openecraft_core::model::Project;
+
 use std::collections::HashMap;
+
 use openecraft_core::model::panel::Stretch;
 use openecraft_core::panel::EndKind;
 use openecraft_core::panel::Enclosure;
@@ -34,6 +37,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
             via_ducts: true,
             runs: runs.iter().map(|&(from, to)| DuctRun { duct: 7, from, to }).collect(),
             space: Vec::new(),
+            looped: false,
         },
         length: 0.0,
         items: (1, 2),

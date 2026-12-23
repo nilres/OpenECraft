@@ -170,7 +170,7 @@ fn ways_along_a_duct_lie_inside_it() {
     // plate at z 0; all on the duct's middle line.
     let line = vec![[-50.0, 20.0, -100.0], [-50.0, 20.0, 15.0], [550.0, 20.0, 15.0], [550.0, 200.0, 15.0]];
     let ways: Vec<Way> = (0..6).map(|_| Way { points: &line, radii: &[], diameter: 8.0, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] }).collect();
-    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
     let laid = spread_ways(&ways, 8.0, &[], &[duct], &[]);
     let middles: Vec<V3> = laid.iter().map(|(p, _)| p.windows(2).find(|s| (s[1][0] - s[0][0]).abs() > 500.0).map(|s| [0, 1, 2].map(|k| (s[0][k] + s[1][k]) / 2.0)).unwrap()).collect();
     for q in &middles {
@@ -186,7 +186,7 @@ fn many_ways_along_a_duct_stay_inside_it_apart_and_inside_when_it_is_over_full()
     // Wires into a duct (x 0 .. 420, inside 40 wide (y) and 30 deep (z) on a plate at
     // z 0) across its wall, along its middle line and out across the other wall.
     let line = vec![[10.0, -50.0, 15.0], [10.0, 20.0, 15.0], [410.0, 20.0, 15.0], [410.0, 90.0, 15.0]];
-    let duct = Channel { inside: ([0.0, 0.0, 0.0], [420.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [420.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
     let ways = |n: usize, diameter: f32| -> Vec<Way> { (0..n).map(|_| Way { points: &line, radii: &[], diameter, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] }).collect() };
     let inside = |q: V3, r: f32| q[1] >= r - 0.05 && q[1] <= 40.0 - r + 0.05 && q[2] >= r - 0.05 && q[2] <= 30.0 - r + 0.05;
     // Where a way is half way along the duct.
@@ -223,7 +223,7 @@ fn ways_of_different_thickness_that_fit_a_duct_lie_apart_in_it() {
     // A duct along x, 12 wide (y) and 14 deep (z): a wire of 10 mm with one of 1.5 beside
     // it and another one of 1.5 in the row above fit, so their rows are not drawn
     // together: none lies in another, all inside the duct.
-    let duct = Channel { inside: ([0.0, 0.0, 0.0], [100.0, 12.0, 14.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [100.0, 12.0, 14.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
     let ways: [(V3, f32); 3] = [([50.0, 6.0, 7.0], 10.0), ([50.0, 6.0, 7.0], 1.5), ([50.0, 6.0, 7.0], 1.5)];
     assert!(crate::panel::duct_lanes_in_order(12.0, 14.0, &[10.0, 1.5, 1.5], &[0, 1, 2]).1);
     let laid: Vec<(V3, f32)> = ways.iter().zip(packed(&duct, 0, &ways, &[0, 1, 2], &[])).map(|(&(at, d), to)| (add(at, to), d)).collect();
@@ -244,7 +244,7 @@ fn a_stretch_lifted_onto_its_lane_takes_the_one_coming_down_from_it_into_no_obst
     // cover.
     let line = vec![[955.8, 579.0, 87.5], [955.8, 579.0, 95.5], [908.2, 579.0, 95.5], [908.2, 579.0, 50.0], [865.0, 579.0, 50.0], [865.0, 745.0, 50.0]];
     let lid = ([825.0, 105.0, 97.5], [905.0, 1895.0, 600.0]);
-    let duct = Channel { inside: ([827.0, 105.0, 2.0], [903.0, 1895.0, 97.5]), floor: [0.0, 0.0, 1.0], rim: 23.0, wall: 2.0 };
+    let duct = Channel { inside: ([827.0, 105.0, 2.0], [903.0, 1895.0, 97.5]), floor: [0.0, 0.0, 1.0], rim: 23.0, wall: 2.0, from_floor: true };
     let ways: Vec<Way> = (0..6).map(|_| Way { points: &line, radii: &[], diameter: 2.4, rest: [0.0, 0.0, 1.0], below: 40.0, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0, 0.0, 1.0], [0.0; 3]], straight: [14.0, 0.0] }).collect();
     let grown = (lid.0.map(|v| v - 1.2), lid.1.map(|v| v + 1.2));
     let clear = |p: &[V3]| p.windows(2).all(|s| segment_in_box(s[0], s[1], grown).is_none());
@@ -305,7 +305,7 @@ fn strands_through_each_other_are_pushed_apart() {
 
     // Two lying on each other in a channel (60 wide, 20 deep) move apart inside it.
     let same = [[0.0, 30.0, 10.0], [400.0, 30.0, 10.0]];
-    let channel = || Channel { inside: ([-10.0, 0.0, 0.0], [410.0, 60.0, 20.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0 };
+    let channel = || Channel { inside: ([-10.0, 0.0, 0.0], [410.0, 60.0, 20.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
     let free = [strand(&same, [0.0; 3], f32::INFINITY), strand(&same, [0.0; 3], f32::INFINITY)];
     let apart = separate(&free, &[], &[channel()], &[]);
     assert!(gap(&apart[0], &apart[1]) >= 6.0 - 0.1, "{apart:?}");
@@ -378,7 +378,7 @@ fn ways_cross_the_walls_of_a_duct_above_their_rim() {
     // the wall at y 40.
     let line = vec![[100.0, 20.0, 5.5], [300.0, 20.0, 5.5], [300.0, 200.0, 5.5]];
     let way = Way { points: &line, radii: &[0.0, 30.0, 0.0], diameter: 10.0, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] };
-    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0, from_floor: true };
     let (points, _) = spread_ways(&[way], 8.0, &[], &[duct], &[]).remove(0);
     // Where it crosses y 40 it lies 25 above the floor at least; its ends stay.
     let crossing = points.windows(2).find(|s| s[0][1] != s[1][1] && (s[0][1] - 40.0) * (s[1][1] - 40.0) <= 0.0).expect("crosses the wall");
@@ -397,7 +397,7 @@ fn strands_over_the_rim_of_a_duct_stay_over_it() {
     // Two wires 10 mm thick lying on each other in a duct (floor z 0, walls closed up to
     // 20), both up over the rim and out across the wall at y 40: pushed apart, the parts
     // inside the duct before the wall stay 25 above the floor at least.
-    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0, from_floor: true };
     let line = vec![[100.0, 20.0, 5.0], [300.0, 20.0, 5.0], [300.0, 20.0, 25.0], [300.0, 46.0, 25.0], [300.0, 200.0, 25.0]];
     fn strand(points: &[V3]) -> Strand<'_> {
         Strand { points, diameter: 10.0, rest: [0.0; 3], below: f32::INFINITY, tails: [0.0; 2], held: false }
@@ -424,7 +424,7 @@ fn strands_crossing_in_an_open_tray_pass_one_over_the_other() {
     // A tray under the ceiling (inside y 2910 .. 2990, open downwards: its floor is the
     // ceiling, away from it is -y), two cables 8 mm thick in it at y 2925: one along x,
     // one coming across (along z) and turning into x beside the first.
-    let tray = Channel { inside: ([0.0, 2910.0, 875.0], [5000.0, 2990.0, 975.0]), floor: [0.0, -1.0, 0.0], rim: 0.0, wall: 0.0 };
+    let tray = Channel { inside: ([0.0, 2910.0, 875.0], [5000.0, 2990.0, 975.0]), floor: [0.0, -1.0, 0.0], rim: 0.0, wall: 0.0, from_floor: true };
     let along = vec![[1000.0, 2925.0, 896.0], [4000.0, 2925.0, 896.0]];
     let across = vec![[1725.0, 2925.0, 375.0], [1725.0, 2925.0, 904.0], [3500.0, 2925.0, 904.0]];
     fn strand(points: &[V3]) -> Strand<'_> {
@@ -449,8 +449,8 @@ fn a_way_from_one_duct_into_the_next_keeps_under_the_cover_of_the_first() {
     // not along it into its cover.
     let line = vec![[100.0, 20.0, 56.0], [550.0, 20.0, 60.0], [550.0, 400.0, 60.0]];
     let way = Way { points: &line, radii: &[0.0, 100.0, 0.0], diameter: 26.0, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] };
-    let first = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0 };
-    let next = Channel { inside: ([502.0, -500.0, 0.0], [600.0, 500.0, 130.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0 };
+    let first = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0, from_floor: true };
+    let next = Channel { inside: ([502.0, -500.0, 0.0], [600.0, 500.0, 130.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0, from_floor: true };
     for channels in [[next, first], [first, next]] {
         let (points, _) = spread_ways(&[Way { points: &line, ..way }], 8.0, &[], &channels, &[]).remove(0);
         for s in points.windows(2) {
@@ -615,7 +615,7 @@ fn a_way_laid_out_moves_its_corner_behind_its_ferrule_only_into_free_space() {
     assert!(furthest(&[in_front], &[]) <= 20.0 + 1e-3);
     // Moved on, the corner would stand at y 26: inside a duct whose inside begins at 24,
     // and in the wall (2 thick) of one whose inside begins at 28.
-    let duct = |y: f32| Channel { inside: ([-20.0, y, 0.0], [20.0, y + 60.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 18.0, wall: 2.0 };
+    let duct = |y: f32| Channel { inside: ([-20.0, y, 0.0], [20.0, y + 60.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 18.0, wall: 2.0, from_floor: true };
     assert!(furthest(&[], &[duct(24.0)]) <= 20.0 + 1e-3);
     assert!(furthest(&[], &[duct(28.0)]) <= 20.0 + 1e-3);
 }
@@ -751,7 +751,7 @@ fn a_way_comes_onto_its_lane_in_a_bundle_on_a_slanting_piece() {
 #[test]
 fn a_way_laid_by_hand_goes_over_the_walls_of_a_duct_only() {
     // A duct along x, 40 mm wide, closed up to 15 mm above its floor.
-    let c = Channel { inside: ([0.0, 0.0, 2.0], [400.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0 };
+    let c = Channel { inside: ([0.0, 0.0, 2.0], [400.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0, from_floor: true };
     let over = 2.0 + 15.0 + 3.0 + 1.0;
     // In at its open end along the floor, out through a side wall.
     let way = [[-100.0, 20.0, 6.0], [300.0, 20.0, 6.0], [300.0, 200.0, 6.0]];
@@ -778,8 +778,8 @@ fn a_way_lies_on_the_floor_of_a_duct_between_its_walls() {
     // the first one, along it, out of its open end through the side of the second one,
     // along that and out of its side.
     let line = vec![[535.0, 625.0, 57.5], [535.0, 745.0, 57.5], [745.0, 745.0, 57.5], [745.0, 1200.0, 57.5], [900.0, 1200.0, 57.5]];
-    let first = Channel { inside: ([107.0, 707.0, 22.0], [695.0, 783.0, 97.0]), floor: [0.0, 0.0, 1.0], rim: 18.0, wall: 2.0 };
-    let second = Channel { inside: ([707.0, 107.0, 22.0], [783.0, 1800.0, 97.0]), floor: [0.0, 0.0, 1.0], rim: 18.0, wall: 2.0 };
+    let first = Channel { inside: ([107.0, 707.0, 22.0], [695.0, 783.0, 97.0]), floor: [0.0, 0.0, 1.0], rim: 18.0, wall: 2.0, from_floor: true };
+    let second = Channel { inside: ([707.0, 107.0, 22.0], [783.0, 1800.0, 97.0]), floor: [0.0, 0.0, 1.0], rim: 18.0, wall: 2.0, from_floor: true };
     let way = Way { points: &line, radii: &[0.0, 25.0, 25.0, 25.0, 0.0], diameter: 4.8, rest: [0.0, 0.0, 1.0], below: 30.0, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] };
     let laid = lay_out(&[way], 8.0, &[], &[first, second], &[], &|_, _| true).unwrap().remove(0);
     let height = |k: usize, at: f32, from: f32| laid.windows(2).filter(|s| s[0][1 - k] > from && (s[0][k] - at) * (s[1][k] - at) <= 0.0).map(|s| s[0][2].min(s[1][2])).fold(f32::INFINITY, f32::min);
@@ -795,7 +795,7 @@ fn a_way_of_a_lower_layer_lies_under_the_others_in_a_duct() {
     // Four wires with room for all of them side by side: on the floor. The third one put
     // under the others alone in the lowest row, over them alone in the highest one.
     let line = vec![[50.0, 200.0, 30.0], [50.0, 20.0, 30.0], [450.0, 20.0, 30.0], [450.0, 200.0, 30.0]];
-    let duct = Channel { inside: ([0.0, 0.0, 2.0], [500.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 2.0], [500.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0, from_floor: true };
     let heights = |layer: i32| -> Vec<f32> {
         let ways: Vec<Way> = (0..4).map(|i| Way { points: &line, radii: &[0.0, 10.0, 10.0, 0.0], diameter: 4.0, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer: if i == 2 { layer } else { 0 }, leave: [[0.0; 3]; 2], straight: [0.0; 2] }).collect();
         spread_ways(&ways, 8.0, &[], &[duct], &[]).iter().map(|(p, _)| p.windows(2).find(|s| s[0][0] <= 250.0 && s[1][0] > 250.0).map(|s| s[0][2] + (s[1][2] - s[0][2]) * (250.0 - s[0][0]) / (s[1][0] - s[0][0])).unwrap()).collect()
@@ -813,8 +813,8 @@ fn ways_that_cross_at_the_wall_of_a_duct_pass_over_one_another() {
     // at the walls.
     let thin = vec![[60.0, 300.0, 30.0], [10.0, 300.0, 30.0], [10.0, 20.0, 30.0], [400.0, 20.0, 30.0], [400.0, -60.0, 30.0]];
     let thick = vec![[-60.0, 300.0, 30.0], [30.0, 300.0, 30.0], [30.0, 10.0, 30.0], [420.0, 10.0, 30.0], [420.0, 90.0, 30.0]];
-    let first = Channel { inside: ([0.0, -20.0, 2.0], [40.0, 400.0, 80.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0 };
-    let second = Channel { inside: ([44.0, 0.0, 2.0], [500.0, 40.0, 80.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0 };
+    let first = Channel { inside: ([0.0, -20.0, 2.0], [40.0, 400.0, 80.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0, from_floor: true };
+    let second = Channel { inside: ([44.0, 0.0, 2.0], [500.0, 40.0, 80.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0, from_floor: true };
     let way = |line, diameter| Way { points: line, radii: &[0.0, 8.0, 8.0, 8.0, 0.0], diameter, rest: [0.0, 0.0, 1.0], below: 30.0, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] };
     let laid = spread_ways(&[way(&thin, 2.4), way(&thick, 6.0)], 8.0, &[], &[first, second], &[]);
     let least = laid[0].0.windows(2).flat_map(|s| laid[1].0.windows(2).map(move |t| segment_gap_for_test(s[0], s[1], t[0], t[1]))).fold(f32::INFINITY, f32::min);
@@ -824,7 +824,7 @@ fn ways_that_cross_at_the_wall_of_a_duct_pass_over_one_another() {
 
 #[test]
 fn ways_apart_from_each_other_in_a_duct_do_not_share_a_lane() {
-    let duct = Channel { inside: ([0.0, 0.0, 2.0], [500.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0 };
+    let duct = Channel { inside: ([0.0, 0.0, 2.0], [500.0, 40.0, 60.0]), floor: [0.0, 0.0, 1.0], rim: 15.0, wall: 2.0, from_floor: true };
     let lines = [8.0, 32.0].map(|y| vec![[50.0, 200.0, 30.0], [50.0, y, 30.0], [450.0, y, 30.0], [450.0, 200.0, 30.0]]);
     let ways: Vec<Way> = lines.iter().map(|line| Way { points: line, radii: &[0.0, 10.0, 10.0, 0.0], diameter: 4.0, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], straight: [0.0; 2] }).collect();
     let at: Vec<V3> = spread_ways(&ways, 8.0, &[], &[duct], &[]).iter().map(|(p, _)| passing(p, 0, 250.0)).collect();
@@ -845,4 +845,22 @@ fn a_way_that_turns_back_on_itself_stays_where_it_was_routed() {
     let mut radii = vec![0.0, 9.5, 9.5, 0.0];
     straight_out(&mut points, &mut radii, 14.0, true);
     assert!(points.iter().flatten().all(|v| v.abs() < 100.0) && radii.iter().all(|r| (0.0..=9.5).contains(r)), "{points:?} {radii:?}");
+}
+
+#[test]
+fn ways_lie_as_high_as_they_were_routed_in_a_duct_not_filled_from_its_floor() {
+    // In through the side of a duct closed up to 20 above its floor, along it at 40 and out: alone, two together, and
+    // two of them with a layer, which fills the duct from its floor up.
+    let line = vec![[50.0, -50.0, 40.0], [50.0, 20.0, 40.0], [450.0, 20.0, 40.0], [450.0, 90.0, 40.0]];
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [500.0, 40.0, 70.0]), floor: [0.0, 0.0, 1.0], rim: 20.0, wall: 0.0, from_floor: false };
+    let heights = |layers: &[i32], duct: Channel| -> Vec<f32> {
+        let ways: Vec<Way> = layers.iter().map(|&layer| Way { points: &line, radii: &[0.0; 4], diameter: 4.0, rest: [0.0; 3], below: f32::INFINITY, steps: 2, held: false, tied: false, layer, leave: [[0.0; 3]; 2], straight: [0.0; 2] }).collect();
+        spread_ways(&ways, 8.0, &[], &[duct], &[]).iter().map(|(p, _)| passing(p, 0, 250.0)[2]).collect()
+    };
+    assert_eq!(heights(&[0], duct), [40.0]);
+    assert!(heights(&[0, 0], duct).iter().all(|z| (z - 40.0).abs() < 0.1), "{:?}", heights(&[0, 0], duct));
+    let low = 2.0 + FLOOR_GAP + 0.1;
+    for floor in [heights(&[0, 0], Channel { from_floor: true, ..duct }), heights(&[0, 1], duct)] {
+        assert!(floor[0] < low, "{floor:?}");
+    }
 }

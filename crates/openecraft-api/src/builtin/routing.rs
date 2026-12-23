@@ -71,6 +71,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("reuse_failed_searches", Kind::Bool, tr_const!("Reuse failed searches during one routing calculation")),
             optional("wires_3d", Kind::Bool, tr_const!("Route the wires in 3D as well (otherwise through the cable ducts)")),
+            optional("fill_from_floor", Kind::Bool, tr_const!("Fill the cable ducts from their floor up (otherwise the wires lie as high as they come through the walls)")),
+            optional("hinge_loop", Kind::Bool, tr_const!("Work out the loop of the wires round the hinge of a door (otherwise it counts as 150 mm; wires led by hand always have it)")),
             optional("grid", Kind::Num, tr_const!("Edge length of the routing grid in mm")),
             optional("point_grid", Kind::Num, tr_const!("Grid in mm the control points of all routes snap to in the views; 0: none")),
             optional("clearance", Kind::Num, tr_const!("Distance from devices, rails and busbars in mm")),
@@ -399,8 +401,10 @@ fn rules_json(r: &routing3d::RoutingRules) -> Value {
 fn routing_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let r = &mut prj.layout.routing;
-        if let Some(v) = a.value("wires_3d").and_then(Value::as_bool) {
-            r.wires_3d = v;
+        for (name, field) in [("wires_3d", &mut r.wires_3d), ("fill_from_floor", &mut r.fill_from_floor), ("hinge_loop", &mut r.hinge_loop)] {
+            if let Some(v) = a.value(name).and_then(Value::as_bool) {
+                *field = v;
+            }
         }
         if let Some(v)=a.value("reuse_failed_searches").and_then(Value::as_bool) {r.reuse_failed_searches=v;}
         for (name, field) in [
@@ -861,6 +865,7 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
         }
     }
     m.entry("enclosure").or_insert_with(|| json!(home));
+    let mut least = None;
     let e = &prj.layout.enclosures[enclosure_index(prj, m["enclosure"].as_str().unwrap_or_default())?];
     let duct = m.get("duct").and_then(Value::as_u64).and_then(|id| e.item(id));
     if let Some(v) = m.get("duct").filter(|_| duct.is_none_or(|d| d.kind != panel::ItemKind::Duct)) {
@@ -874,7 +879,9 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
             let off = |q: &[f32; 3]| (q[0] - at[0]).hypot(q[1] - at[1]);
             let o = panel::positions(&prj.layout)[prj.layout.enclosures.iter().position(|x| x.id == e.id).unwrap_or(0)];
             let near = ends.iter().map(|q| panel::point_on_face(e, d.face, [q[0] - o[0], q[1] - o[1], q[2] - o[2]])).min_by(|a, b| off(a).total_cmp(&off(b)));
-            m.insert("y".into(), json!(near.map_or((rim + top) / 2.0, |q| (q[2] - d.z).clamp(rim, top))));
+            let height = near.map_or((rim + top) / 2.0, |q| (q[2] - d.z).clamp(rim, top));
+            least = Some((height, top));
+            m.insert("y".into(), json!(height));
         }
     }
     if ["x", "y"].iter().any(|k| m.get(*k).and_then(Value::as_f64).is_none()) {
@@ -891,7 +898,18 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
         let at = ["x", "y", "z"].map(|k| args.num(k).unwrap_or(0.0));
         ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant"), joint: None }
     });
-    Ok(if exact { point } else { routing3d::manual::on_grid(prj, point, [true; 2]) })
+    if exact {
+        return Ok(point);
+    }
+    let mut point = routing3d::manual::on_grid(prj, point, [true; 2]);
+    // No lower than the bend out of the connection point ends.
+    if let Some((height, top)) = least {
+        let up = prj.layout.routing.point_grid;
+        if point.at[1] < height - 0.01 && point.at[1] + up <= top {
+            point.at[1] += up;
+        }
+    }
+    Ok(point)
 }
 
 /// Where a route bends first out of its ends; a core of a cable out of its connection point

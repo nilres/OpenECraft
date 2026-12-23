@@ -72,6 +72,14 @@ pub struct RoutingRules {
     /// Opt in to retaining impossible ahead searches when channel fill changes.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub reuse_failed_searches: bool,
+    /// The cable ducts are filled from their floor up; otherwise the wires lie in them as
+    /// high as they come through the walls.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub fill_from_floor: bool,
+    /// Wires to the door run straight out of their connection points there and in a loop
+    /// round the hinge as long as the way round it; otherwise the loop is taken as 150 mm.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hinge_loop: bool,
     /// Smallest bend radius as a multiple of the outer diameter: wires, cables, tubes.
     pub bend_wire: f32,
     pub bend_cable: f32,
@@ -337,6 +345,8 @@ impl Default for RoutingRules {
             segregation_factor: 4.0,
             wires_3d: false,
             reuse_failed_searches: false,
+            fill_from_floor: false,
+            hinge_loop: false,
             bend_wire: 4.0,
             bend_cable: 4.0,
             bend_tube: 5.0,

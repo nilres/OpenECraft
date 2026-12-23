@@ -1605,7 +1605,11 @@ wird wie ein Kabel in 3D von Anschlusspunkt zu Anschlusspunkt verlegt (eine in d
 Kabelkanälen verlässt sie), ohne sie kehrt sie in die Kanäle zurück. Die Leitung
 eines Betriebsmittels auf der Tür wird von Stützpunkten dort über die Tür geführt und von
 denen im Schrank durch ihn: Dazwischen läuft sie in einer Schlaufe um das Scharnier, in der
-Höhe des letzten Punkts auf der Tür und lang genug für die ganz herumgedrehte Tür. Punkte
+Höhe des letzten Punkts auf der Tür und lang genug für die ganz herumgedrehte Tür. Mit
+*Schleife am Türscharnier berechnen* in den Verlegeregeln (`hinge_loop` von
+`routing_rules`, in einem neuen Projekt aus) läuft jede Leitung zur Tür dort gerade aus
+ihrem Anschluss und in einer solchen Schleife; ohne sie zählt die Schleife einer nicht von
+Hand verlegten Leitung 150 mm. Punkte
 im Schrank sind nicht möglich, wo sie in ein weiteres Gehäuse läuft (die Verlegung meldet
 dafür einen Fehler). Einen Stützpunkt ziehen, um
 ihn zu verschieben: in der Vorderansicht auf der gezeigten Fläche (er behält seinen
@@ -1715,11 +1719,14 @@ Ablänglänge des Kabels. Eine Meldung nennt die Kabel, die dicker sind als ein 
 den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Befehl:
 `strip_cable` mit `key`, `end` (1 oder 2) und `point`; ohne Punkt nimmt er das Abmanteln zurück.
 
-**Lagen in den Kabelkanälen.** Die Verlegung füllt einen Kabelkanal von seinem Boden aus,
-Reihe auf Reihe; wo ein Weg durch eine Wand des Kanals geht, steigt er dort über den geschlossenen Rand.
+**Lagen in den Kabelkanälen.** Die Leitungen liegen in einem Kabelkanal so hoch, wie
+sie durch seine Wände kommen. Mit *Kabelkanäle vom Boden her füllen* in den Verlegeregeln
+(`fill_from_floor` von `routing_rules`, in einem neuen Projekt aus) liegen sie auf seinem
+Boden, Reihe auf Reihe; wo ein Weg durch eine Wand des Kanals geht, steigt er dort über den geschlossenen Rand.
 *Lage im Kabelkanal* im Kontextmenü einer Leitung, eines Kabels oder Schlauchs legt sie
 *Ganz nach unten*, *Ganz nach oben* oder mit *Unter eine andere…* unter die als Nächstes
-angeklickte; *Automatisch* nimmt das zurück. Jede Lage beginnt eine eigene Reihe, solange
+angeklickte; *Automatisch* nimmt das zurück. Ein
+Kanal mit einem solchen Weg wird immer vom Boden her gefüllt. Jede Lage beginnt eine eigene Reihe, solange
 der Kanal für alle tief genug ist; in einem volleren Kanal bleibt nur die Reihenfolge. Die
 Lage gilt in allen Kanälen, durch die der Weg geht, und bleibt, wenn er anders verlegt
 wird. Wege mit Stützpunkten liegen dort, wo diese sind, und haben keine Lage. Befehl:

@@ -2,33 +2,57 @@
 use openecraft_core::panel::*;
 // uses of the module
 use openecraft_core::panel::fastening::FasteningExt;
+
 use openecraft_i18n::{tr, tr_fmt};
+
 use openecraft_core::geom::{p, P, R};
+
 use openecraft_core::model::Project;
+
 use openecraft_core::netlist::Connection;
+
 use openecraft_core::parts::vec3::{box_triangles, surfaces_intersect, Tri, V3};
+
 use openecraft_core::parts::{Exit, FnKind};
+
 use std::collections::{BTreeSet, HashMap, HashSet};
+
 use openecraft_core::panel::assembly::{assembly, mounted, Assembly, Piece};
+
 use openecraft_core::panel::clipboard::{copy_items, paste_items, PanelClip};
+
 use openecraft_core::panel::mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items};
+
 use openecraft_core::panel::checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
+
 use openecraft_core::panel::drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
+
 use openecraft_core::panel::fastening::{fastening_material, Fastening};
+
 use openecraft_core::panel::fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
+
 use openecraft_core::panel::lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
+
 use openecraft_core::panel::macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
+
 use openecraft_core::panel::placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
+
 use openecraft_core::panel::planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-use openecraft_core::panel::points::{device_points, nozzles, point_of, PlacedPoint};
+
+use openecraft_core::panel::points::{device_points, nozzles, point_of, PlacedPoint};
+
 use openecraft_core::panel::rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
+
 use openecraft_core::panel::rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
     room_of, room_place, rooms, set_outline, turned_place, set_room, stand_on_floor, at_mounting_height, stands_inside, wall_length_set, walls, Wall, MIN_WALL, ROOM_WALL,
     penetration_link, wall_links, WallLink, Via, MAX_WALL_THICKNESS, PENETRATION_SIZE, PENETRATION_TOP, is_outside, outside_building, through_wall,
 };
+
 use openecraft_core::panel::rooms::inner_footprint;
+
 use openecraft_core::panel::system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
+
 use openecraft_core::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -554,14 +578,40 @@ fn door_devices() {
 }
 
 #[test]
-fn door_wires_run_over_the_hinge() {
+fn door_wires_are_as_long_as_ever_without_the_loop_worked_out() {
     let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let e = &prj.layout.enclosures[0];
+    let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap();
+    let w = an.wiring.iter().find(|w| (w.items.0 == s3.id) != (w.items.1 == s3.id) && !w.on_door()).unwrap();
+    let (start, extra, route) = wiring_end(e, s3, None, false);
+    let route = route.unwrap();
+    assert_eq!(start.pos.x, 0.0);
+    assert_eq!(route.points.last().unwrap().x, DOOR_FRAME / 2.0);
+    let behind = s3.d.max(0.0);
+    assert!((extra - route.plate_length - DOOR_LOOP - (e.depth - PLATE_Z)).abs() <= behind, "{extra}");
+    assert!(w.length > extra);
+    // In 3D from the hinge straight behind the door to the plate.
+    let (at, route) = if w.items.0 == s3.id { (w.door.0, &w.door_routes.0) } else { (w.door.1, &w.door_routes.1) };
+    let (at, route) = (at.unwrap(), route.as_ref().unwrap());
+    let plate = [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z + 30.0];
+    let path = door_path(e, at, None, route, plate);
+    let on_door = path.iter().filter(|q| q.1 == 1.0).count();
+    assert_eq!((path[0].0, path.last().unwrap().0, on_door, path.len()), (at, plate, route.points.len() + 1, on_door + 3));
+    let hinge = route.points.last().unwrap().x;
+    assert!(path[on_door].0[..2] == [hinge, plate[1]] && path[on_door + 1].0 == [hinge, plate[1], plate[2]], "{path:?}");
+}
+
+#[test]
+fn door_wires_run_over_the_hinge() {
+    let mut prj = demo_project();
+    prj.layout.routing.hinge_loop = true;
     let an = Analysis::build(&prj);
     let e = &prj.layout.enclosures[0];
     let s2 = e.items.iter().find(|i| i.tag == "-S2").unwrap();
     let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap();
     let w = an.wiring.iter().find(|w| (w.items.0 == s3.id) != (w.items.1 == s3.id) && !w.on_door()).expect("door device is wired into the cabinet");
-    let (start, extra, door_route) = wiring_end(e, s3, None);
+    let (start, extra, door_route) = wiring_end(e, s3, None, true);
     assert_eq!(start.pos.x, 0.0);
     let leaf = doors::leaf_at(e, s3.center().x);
     let hinge = *door_route.as_ref().unwrap().points.last().unwrap();
@@ -1121,14 +1171,16 @@ fn restricted_areas_lie_on_their_faces_in_3d() {
 fn door_wires_run_over_the_hinge_side() {
     let mut e = Enclosure { width: 600.0, height: 800.0, depth: 250.0, ..Default::default() };
     let lamp = PanelItem { id: 1, face: Face::Door, x: 290.0, y: 100.0, w: 22.0, h: 22.0, d: 40.0, ..Default::default() };
-    let (end, _, route) = wiring_end(&e, &lamp, None);
+    let (end, _, route) = wiring_end(&e, &lamp, None, true);
     assert_eq!(end.pos.x, 0.0, "the plate's left edge");
     assert!((route.unwrap().points.last().unwrap().x - HINGE_RADIUS).abs() < 1e-3);
     // Hinged on the right: over the right frame to the plate's right edge.
     e.door_hinge = DoorHinge::Right;
-    let (end, _, route) = wiring_end(&e, &lamp, None);
+    let (end, _, route) = wiring_end(&e, &lamp, None, true);
     assert_eq!(end.pos.x, e.plate_size().0);
     assert!((route.unwrap().points.last().unwrap().x - (600.0 - HINGE_RADIUS)).abs() < 1e-3);
+    let before = wiring_end(&e, &lamp, None, false).2.unwrap();
+    assert!((before.points.last().unwrap().x - (600.0 - DOOR_FRAME / 2.0)).abs() < 1e-3);
     // From the part data of a maker's enclosure, and as a key.
     let mut prj = Project::default();
     prj.parts.push(openecraft_core::parts::Part { number: "RIT.1".into(), width: 600.0, height: 600.0, depth: 350.0, tech_data: "Door hinge: right".into(), ..Default::default() });
@@ -1257,7 +1309,7 @@ fn wiring_and_heights_follow_a_mounting_plate_that_is_not_at_the_usual_place() {
     // A device on the left wall, its front at 32 / 320 / 120 of the enclosure: 85 mm in
     // front of that plate and 28 mm left of its edge.
     let on_wall = PanelItem { face: Face::Left, x: 100.0, y: 300.0, w: 40.0, h: 40.0, d: 30.0, ..Default::default() };
-    let (end, length, _) = wiring_end(&e, &on_wall, None);
+    let (end, length, _) = wiring_end(&e, &on_wall, None, false);
     assert_eq!(end.pos, p(0.0, 280.0));
     assert!((length - 113.0).abs() < 0.01, "{length}");
     // A device on the plate 100 mm below its top edge, which is 40 mm below the roof.
@@ -1302,7 +1354,8 @@ fn with_slanted_terminals(tag: &str, exit: openecraft_core::parts::Exit, turn: f
 #[test]
 fn a_door_wire_leaves_a_slanted_terminal_along_it() {
     use openecraft_core::parts::vec3::{dist, norm, sub};
-    let prj = with_slanted_terminals("-S3", openecraft_core::parts::Exit::Up, -30.0, 0.0);
+    let mut prj = with_slanted_terminals("-S3", openecraft_core::parts::Exit::Up, -30.0, 0.0);
+    prj.layout.routing.hinge_loop = true;
     let an = Analysis::build(&prj);
     let e = &prj.layout.enclosures[0];
     let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap().id;

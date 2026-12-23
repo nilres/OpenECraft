@@ -1611,7 +1611,10 @@ punto de conexión como un cable (uno en las canaletas sale de ellas), sin ellos
 las canaletas. El hilo de un aparato de la puerta se lleva por la puerta con los puntos de
 paso que hay en ella, y por el armario con los del armario: entre ellos hace un bucle
 alrededor de la bisagra, a la altura del último punto de la puerta, suficiente para la
-puerta girada del todo. Los puntos en el armario no son posibles si sigue a otra envolvente
+puerta girada del todo. Con *Calcular el bucle en la bisagra de la puerta* en las reglas de
+tendido (`hinge_loop` de `routing_rules`, desactivado en un proyecto nuevo) cada hilo a la
+puerta sale allí recto de su borne y hace ese bucle; sin ello, el bucle de un hilo no
+tendido a mano cuenta como 150 mm. Los puntos en el armario no son posibles si sigue a otra envolvente
 (el enrutado informa de un error para él). Arrastre un punto de paso para moverlo: en la vista frontal sobre la cara
 mostrada (mantiene su distancia a la cara), en la vista 3D sobre las superficies bajo el
 puntero. Un punto de paso libre en el espacio (dado por un comando sin cara, o de un
@@ -1714,11 +1717,14 @@ longitud de corte del cable. Un mensaje nombra los cables más gruesos que una r
 pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Comando:
 `strip_cable` con `key`, `end` (1 o 2) y `point`; sin punto deshace el pelado.
 
-**Capas en las canaletas.** El enrutado llena una canaleta desde su fondo, fila sobre fila;
-donde un recorrido atraviesa una pared de la canaleta, sube por encima del borde cerrado. *Capa en la
+**Capas en las canaletas.** Los hilos están en una canaleta a la altura a la que
+atraviesan sus paredes. Con *Llenar las canaletas desde el fondo* en las reglas de tendido
+(`fill_from_floor` de `routing_rules`, desactivado en un proyecto nuevo) se apoyan en su
+fondo, fila sobre fila; donde un recorrido atraviesa una pared de la canaleta, sube por encima del borde cerrado. *Capa en la
 canaleta* en el menú contextual de un hilo, cable o tubo lo pone *Abajo del todo*, *Arriba
 del todo* o, con *Debajo de otro…*, debajo del que se haga clic a continuación;
-*Automático* lo deshace. Cada capa empieza una fila propia mientras la canaleta sea lo bastante
+*Automático* lo deshace. Una canaleta con un recorrido así se llena siempre desde
+su fondo. Cada capa empieza una fila propia mientras la canaleta sea lo bastante
 profunda para todas; en una canaleta más llena solo queda el orden. La capa vale en todas las canaletas por
 las que pasa el recorrido y se mantiene cuando se tiende de otra manera. Los recorridos con puntos de
 paso están donde están estos y no tienen capa. Comando: `stack_route` con `place`

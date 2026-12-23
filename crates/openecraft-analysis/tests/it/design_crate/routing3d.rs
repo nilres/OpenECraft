@@ -764,7 +764,14 @@ fn a_wire_from_a_swing_frame_crosses_at_its_hinge_with_a_loop() {
 
 #[test]
 fn a_wire_from_the_door_to_a_mounting_plane_is_routed_from_the_mounting_plate_on() {
+    for looped in [false, true] {
+        from_the_door_to_a_plane(looped);
+    }
+}
+
+fn from_the_door_to_a_plane(looped: bool) {
     let (mut prj, id) = plane_project(0);
+    prj.layout.routing.hinge_loop = looped;
     // -K1 into the door: its wire runs along the door, over the hinge on the left and
     // from the edge of the mounting plate there through the space to -K2 on the plane.
     prj.layout.enclosures[0].items.retain(|i| i.tag != "-K1");
@@ -788,7 +795,7 @@ fn a_wire_from_the_door_to_a_mounting_plane_is_routed_from_the_mounting_plate_on
     assert!(!runs_through(&it.points, sheet), "{:?}", it.points);
     // Its length: along the door with the loop over the hinge, the routed way, the reserve.
     let routed = openecraft_core::parts::vec3::path_length(&it.points);
-    let round = panel::hinge_loop_length(e, &panel::doors::leaf_at(e, 100.0), [panel::HINGE_RADIUS, 400.0, panel::door_bundle(e, false)]);
+    let round = if looped { panel::hinge_loop_length(e, &panel::doors::leaf_at(e, 100.0), [panel::HINGE_RADIUS, 400.0, panel::door_bundle(e, false)]) } else { panel::DOOR_LOOP };
     assert!(w.length > routed + prj.layout.wire_reserve + round, "{} {routed}", w.length);
     assert!(w.length < routed + prj.layout.wire_reserve + round + 1200.0, "{} {routed}", w.length);
     assert!((w.length - it.length).abs() < 1.0);

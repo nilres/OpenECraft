@@ -240,6 +240,9 @@ pub struct Channel {
     /// Thickness of its side walls (0: open, a cable tray): the strands keep out of
     /// them but where they cross them.
     pub wall: f32,
+    /// It is filled from its floor up ([`crate::model::routing3d::RoutingRules::fill_from_floor`]);
+    /// otherwise its ways lie as high as they were routed, over the rim of its walls.
+    pub from_floor: bool,
 }
 
 /// A polyline laid out with others by [`spread_ways`]: its corners, their bend radii, its
@@ -290,6 +293,7 @@ pub fn spread_ways(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[
     let (_, chains) = chains(&stretches, cell);
     let across = turned(&chains);
     let runs = runs_of(ways);
+    let channels = &layered(ways, &runs, channels)[..];
     let groups = groups(ways, &runs);
     // The move of each run onto its lane, across its axis.
     let mut moves: HashMap<(usize, usize), V3> = HashMap::new();
@@ -304,14 +308,15 @@ pub fn spread_ways(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[
     let together: std::collections::HashSet<(usize, usize)> = order.iter().flat_map(|m| m.iter().map(|&r| (runs[r].0, runs[r].1))).collect();
     for members in order.into_iter().chain(again) {
         let axis = runs[members[0]].2;
-        let middle = middle(&runs, members);
+        let stacked = channel_of(&runs, members, channels);
+        let middle = if stacked.is_some() { middle(&runs, members) } else { scale(members.iter().fold([0.0; 3], |m, &r| add(m, runs[r].5)), 1.0 / members.len() as f32) };
         let line = (axis, {
             let mut k = key_of(middle, cell);
             k[axis] = 0;
             k
         });
         // In a duct along it: packed into it.
-        if let Some(c) = channel_of(&runs, members, channels).map(|c| &channels[c]) {
+        if let Some(c) = stacked.map(|c| &channels[c]).or_else(|| channels.iter().find(|c| inside(c, middle) && along(c, axis))) {
             let at: Vec<(V3, f32)> = members.iter().map(|&r| (runs[r].5, ways[runs[r].0].diameter)).collect();
             // In the order of the sides the ways come into the channel from (or leave it
             // to), so that they do not cross each other there.
@@ -744,7 +749,11 @@ fn passages(points: &[V3], half: f32, channels: &[Channel]) -> (Vec<V3>, Vec<Opt
             if i == 0 || i + 1 == n {
                 return q;
             }
-            let c = channels.iter().filter(|c| c.rim > 0.0).find(|c| {
+            if let Some(c) = channels.iter().filter(|c| c.rim > 0.0).find(|c| inside(c, q)).filter(|c| !c.from_floor) {
+                let (lo, hi) = band(c);
+                return at_height(c, q, height(c, q).clamp(lo, hi));
+            }
+            let c = channels.iter().filter(|c| c.rim > 0.0 && c.from_floor).find(|c| {
                 let h = height(c, q);
                 let least = if beside(c, q, 1.0) { lowest } else { band(c).0 };
                 h > -c.rim && h < least && (beside(c, q, 1.0) || (h > c.rim && beside(c, q, c.wall + half)))
@@ -761,7 +770,7 @@ fn passages(points: &[V3], half: f32, channels: &[Channel]) -> (Vec<V3>, Vec<Opt
             if i == 0 || i + 1 == n {
                 return None;
             }
-            let over = channels.iter().filter(|c| c.rim > 0.0).filter(|c| inside(c, points[i]) && (through(c, points[i - 1], points[i]) || through(c, points[i], points[i + 1]))).map(|c| {
+            let over = channels.iter().filter(|c| c.rim > 0.0 && c.from_floor).filter(|c| inside(c, points[i]) && (through(c, points[i - 1], points[i]) || through(c, points[i], points[i + 1]))).map(|c| {
                 let next = |k: &usize| *k > 0 && *k + 1 < n && inside(c, points[*k]) && !through(c, points[i], points[*k]);
                 let lane = [i - 1, i + 1].into_iter().filter(next).map(|k| height(c, points[k])).fold(height(c, points[i]), f32::min);
                 let (lo, hi) = band(c);
@@ -935,7 +944,7 @@ fn in_ducts(points: Vec<V3>, radii: Vec<f32>, half: f32, channels: &[Channel], p
                 let in_band = |h: f32| h >= lo - 1e-3 && h <= hi + 1e-3;
                 match (inside(c, p), inside(c, q)) {
                     // (Out of or into its open end, as from one duct on into the next: no wall.)
-                    (true, false) | (false, true) if !through(c, p, q) => {}
+                    (true, false) | (false, true) if c.from_floor && !through(c, p, q) => {}
                     (true, false) | (false, true) => {
                         // Where it crosses the wall: the end of the part inside, at the
                         // height of the corner inside (held in the band). Outside, the
@@ -1161,10 +1170,21 @@ fn middle(runs: &[Run], members: &[usize]) -> V3 {
     scale(sum, 1.0 / members.len() as f32)
 }
 
-/// The channel along the runs `members` they lie in.
+/// The channels, those a way has a layer in filled from their floor up too.
+fn layered(ways: &[Way], runs: &[Run], channels: &[Channel]) -> Vec<Channel> {
+    let in_layers = |c: &Channel| (0..runs.len()).any(|r| ways[runs[r].0].layer != 0 && inside(c, middle(runs, &[r])));
+    channels.iter().map(|c| Channel { from_floor: c.from_floor || in_layers(c), ..*c }).collect()
+}
+
+/// The channel leads along `axis`.
+fn along(c: &Channel, axis: usize) -> bool {
+    (0..3).all(|k| c.inside.1[axis] - c.inside.0[axis] >= c.inside.1[k] - c.inside.0[k])
+}
+
+/// The channel filled from its floor up along the runs `members` they lie in.
 fn channel_of(runs: &[Run], members: &[usize], channels: &[Channel]) -> Option<usize> {
     let (axis, at) = (runs[members[0]].2, middle(runs, members));
-    channels.iter().position(|c| inside(c, at) && (0..3).all(|k| c.inside.1[axis] - c.inside.0[axis] >= c.inside.1[k] - c.inside.0[k]))
+    channels.iter().position(|c| c.from_floor && inside(c, at) && along(c, axis))
 }
 
 /// The runs laid side by side: the `groups` of at least two and, in a channel, all that
@@ -1200,7 +1220,8 @@ fn sharing(runs: &[Run], groups: BTreeMap<usize, Vec<usize>>, channels: &[Channe
 /// the channel `c` (across it), in the given `order` across it. In a channel too full
 /// for its lanes the rows lie closer together than the ways are thick: every way stays
 /// inside it, between its floor and its cover (the fill of the duct tells it is over-full).
-/// Each of the `layers` begins a row of its own, where there is room for that.
+/// Each of the `layers` begins a row of its own, where there is room for that. The rows
+/// lie on its floor or, not [`Channel::from_floor`], as high as the ways were routed.
 fn packed(c: &Channel, axis: usize, ways: &[(V3, f32)], order: &[usize], layers: &[i32]) -> Vec<V3> {
     let up = (0..3).find(|&k| k != axis && c.floor[k].abs() > 0.5).unwrap_or((axis + 1) % 3);
     let across = 3 - axis - up;
@@ -1208,7 +1229,7 @@ fn packed(c: &Channel, axis: usize, ways: &[(V3, f32)], order: &[usize], layers:
     let diameters: Vec<f32> = ways.iter().map(|w| w.1).collect();
     let (width, height) = (hi[across] - lo[across], hi[up] - lo[up]);
     let lanes = match crate::panel::duct_lanes_in_layers(width, height, &diameters, order, layers) {
-        (lanes, true) => lanes,
+        (lanes, true) if c.from_floor => lanes,
         _ => crate::panel::duct_lanes_in_order(width, height, &diameters, order).0,
     };
     // Rows stacked up from its floor, under its cover (where a way crosses a wall of the
@@ -1225,7 +1246,8 @@ fn packed(c: &Channel, axis: usize, ways: &[(V3, f32)], order: &[usize], layers:
     let squeeze = if over && highest - lowest > room { room / (highest - lowest) } else { 1.0 };
     // The highest the lowest middle may lie with the top of the rows under the cover.
     let ceiling = if over { (depth - thickest / 2.0 - (highest - lowest) * squeeze).max(thickest / 2.0) } else { (depth - (top - lowest)).max(lowest - bottom) };
-    let floor_row = (lowest - bottom + FLOOR_GAP).min(ceiling);
+    let routed = || ways.iter().map(|w| (w.0[up] - base) * sign).fold(f32::INFINITY, f32::min).max(c.rim + thickest / 2.0);
+    let floor_row = if c.from_floor { lowest - bottom + FLOOR_GAP } else { routed() }.min(ceiling);
     ways.iter()
         .zip(lanes)
         .map(|(&(at, diameter), [x, y])| {
@@ -1597,6 +1619,7 @@ const MOST_MOVE_EXTRA: f32 = 20.0;
 /// bent round their corners ([`Way::steps`] points per quarter turn) and pushed apart
 /// ([`separate`]); `progress` as for [`separate_with`].
 pub fn lay_out(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[Channel], insides: &[(V3, V3)], progress: &dyn Fn(usize, usize) -> bool) -> Option<Vec<Vec<V3>>> {
+    let channels = &layered(ways, &runs_of(ways), channels)[..];
     let mut laid = spread_ways(ways, cell, obstacles, channels, insides);
     for (w, (points, radii)) in ways.iter().zip(&mut laid).filter(|(w, _)| !w.held) {
         radii.resize(points.len(), 0.0);
@@ -1756,6 +1779,9 @@ pub fn separate(strands: &[Strand], obstacles: &[(V3, V3)], channels: &[Channel]
 #[allow(clippy::too_many_lines)]
 pub fn separate_with(strands: &[Strand], obstacles: &[(V3, V3)], channels: &[Channel], insides: &[(V3, V3)], progress: &dyn Fn(usize, usize) -> bool) -> Option<Vec<Vec<V3>>> {
     let radius: Vec<f32> = strands.iter().map(|s| s.diameter.max(0.0) / 2.0).collect();
+    // How flat two strands may cross to pass one over the other (the square of the sine):
+    // rising from the floor of a channel they do at flatter angles.
+    let flat = if channels.iter().any(|c| c.from_floor) { 0.05 } else { 0.2 };
     let Samples { mut at, owner, mut fixed, arc, spans } = samples(strands, obstacles);
     let was = at.clone();
     // The boxes a sample stays in (where it was in one) and those it keeps out of, by the
@@ -1941,7 +1967,7 @@ pub fn separate_with(strands: &[Strand], obstacles: &[(V3, V3)], channels: &[Cha
                             // Across each other: one over the other (along both), otherwise
                             // apart.
                             let over = cross(own, other);
-                            let crossing = dot(over, over) > 0.05 * dot(own, own) * dot(other, other);
+                            let crossing = dot(over, over) > flat * dot(own, own) * dot(other, other);
                             let (away, gap) = if crossing {
                                 let n = norm(over);
                                 let h = dot(sub(p, q), n);
