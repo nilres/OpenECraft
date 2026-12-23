@@ -1646,6 +1646,7 @@ Power factor	Güç faktörü
 Power factor cos phi	Güç faktörü cos phi
 Power factor meter	Güç faktörü ölçer
 Power loss (W)	Güç kaybı (W)
+Power loss of the parts	Parçaların güç kaybı
 Power module	Güç modülü
 Power per area (W/m²)	Alan başına güç (W/m²)
 Power supplies, transformers	Güç kaynakları, transformatörler
@@ -2692,7 +2693,9 @@ yellow	sarı
 {} (routed)	{} (yönlendirilmiş)
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} ve {} için muayene ve test raporunda sonuçlar var; önce birinin sonuçlarını silin
 {} and {} join more than one connection	{} ile {} birden fazla bağlantıyı birleştiriyor
 {} busbar systems have no short-circuit withstand data	{} bara sisteminin kısa devre dayanım verisi yok
 {} cannot be changed	{} değiştirilemez
@@ -2734,6 +2737,7 @@ yellow	sarı
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
+{} is a cable or a harness and cannot be merged with a device	{} bir kablo veya kablo demetidir ve bir cihazla birleştirilemez
 {} is a colour code of IEC 60757	{} bir IEC 60757 renk kodudur
 {} is a further placement of a function with another device tag	{} başka cihaz etiketine sahip bir fonksiyonun ek yerleştirmesidir
 {} is a further placement of a placement, not of a function	{} bir fonksiyonun değil, bir yerleştirmenin ek yerleştirmesidir

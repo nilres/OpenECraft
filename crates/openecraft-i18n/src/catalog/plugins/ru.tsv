@@ -308,6 +308,7 @@ Device tag, e.g. -K1; missing structure identifiers come from the page or a stru
 Device tag: the accessories that can still be added to its parts	Обозначение устройства: принадлежности, которые ещё можно добавить к его изделиям
 Device tags (text)	Обозначения устройств (текст)
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
+Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -561,6 +562,7 @@ Item numbers	Номера элементов
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Элемент {} находится в компоновке шкафа: измените его с помощью set_panel_item или place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Элементы, отрисованные выделенными, которые показывает centre_view (в редакторе: по умолчанию выделение)
 Its name	Его имя
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Объединить с устройством нового обозначения, если оно существует: функции, изделия и данные переходят к нему (по умолчанию выкл.)
 Jumper number	Номер перемычки
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Сохранять соединения (по умолчанию): присоединённые провода растягиваются, перемещаемые провода остаются на точках подключения и проводах, где они заканчиваются; false отсоединяет их
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Сохранить степень защиты: теплообменник или холодильный агрегат вместо вентиляторов с фильтром
@@ -1750,6 +1752,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is a built-in title block; give the title block a new name	{} — встроенная основная надпись; дайте надписи новое имя
 {} is a room already	{} уже является помещением
 {} is a room: use mount_on_wall	{} — помещение: используйте mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} уже размещено в шкафу {}: измените положение с помощью set_panel_item
 {} is ambiguous: use #id:pin	{} неоднозначно: используйте #id:pin
 {} is an enclosure already	{} уже является корпусом
 {} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта

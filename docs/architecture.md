@@ -276,7 +276,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::file_check` checks the files
-   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files and the values of the property rows from the registry of definitions (the `file_schemas` tool, `skill/schemas/`, the `.cache/schemas/` of a project, plan 3.21 PR 2 and 3); `storage::stamps` is the one table of file
+   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files and the values of the property rows from the registry of definitions (the `file_schemas` tool, `skill/schemas/`, the `.cache/schemas/` of a project, plan 3.21 PR 2 and 3), against which `file_check::schema_findings` matches the files (PR 4); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::snapshots` keeps the pages and the projects of the revisions of a project folder as lists of
    file hashes in `revisions/` (plan 3.19), a release or a checkpoint whose pages are those of its project as one
