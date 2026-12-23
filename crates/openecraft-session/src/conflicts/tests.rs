@@ -182,3 +182,14 @@ fn an_edit_of_another_property_of_the_object_leaves_the_conflict_open() {
     assert!(!en(|| rows(&p, &found))[0].takes);
     assert!(take_ops(&p, &found, &[0]).is_err());
 }
+
+#[test]
+fn a_switch_of_an_option_the_files_do_not_have_names_the_option_and_cannot_be_taken() {
+    let mut p = project();
+    let switch = TypedOp::SwitchOption { option: "Heating".into(), before: true, after: false };
+    let found = conflicts(&mut p, vec![switch]);
+    let rows = rows(&p, &found);
+    assert_eq!(rows.len(), 1);
+    assert_eq!((rows[0].subject.as_str(), rows[0].property.as_str()), ("Option Heating", "Active"));
+    assert_eq!((rows[0].files.as_deref(), rows[0].journal.as_deref(), rows[0].takes), (None, Some("false"), false));
+}

@@ -85,7 +85,8 @@ pub const INDEX: &str = "project.oecp";
 /// 9: the maps keyed by device or route name it by the ids of the devices and cables (roadmap 2.2b
 /// PR 5d): the rows of the tables by device under `~17` (their files named by it, [`BY_DEVICE`]),
 /// the layings of the routes under `~17:A1|~23:B2` or `~9`, the fluid links under `~17`; the keys by
-/// text of layout 8 and before are read as before.
+/// text of layout 8 and before are read as before. The kinds of the records of plugins in a file and
+/// each record in one of its own (roadmap 2.47), added before the layout was released.
 pub const LAYOUT: u32 = 9;
 /// The layout that put the graphics of a page in a file of its own.
 const GRAPHICS_LAYOUT: u32 = 4;
@@ -190,6 +191,8 @@ const RULES: &[(&str, Rule)] = &[
     ("preplanning", Rule::Whole),
     ("property_db", Rule::Whole),
     (ROWS, Rule::Group),
+    ("record_kinds", Rule::Whole),
+    ("records", Rule::Map),
     ("report_blocks", Rule::Whole),
     ("review", Rule::Whole),
     ("revisions", Rule::Whole),
@@ -213,7 +216,7 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
     }
     same!(
         baselines, cables, clients, configuration, devices, electrical, field, foreign_keys, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
-        preplanning, property_db, property_rows, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
+        preplanning, property_db, property_rows, record_kinds, records, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     )
 }
 
@@ -1356,7 +1359,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     }
     fields!(
         baselines, cables, clients, configuration, devices, electrical, field, foreign_keys, forms, harnesses, import_sources, languages, layout, mounting_marks, page_templates, parts, pct_loops, plc, plc_cards, plugs,
-        preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
+        preplanning, property_db, record_kinds, records, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     );
     // The pages in the order of the side the index is from; each page from the side
     // its file is from. A page whose file they removed is gone.

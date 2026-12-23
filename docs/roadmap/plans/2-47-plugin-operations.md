@@ -47,11 +47,14 @@ tests.
 
 Merge rules of a field: `conflict` (default: changed differently on both sides is reported), `ours`, `max`, `min`,
 `union` (a set). `ours` keeps the value of the side merged into: the only rule whose result depends on the direction of
-the merge. Files: `data/records/<kind>/`, a group file per range of IDs as cables have (`Rule::Group`).
+the merge. A record keeps the rules of its fields other than `conflict` as they were when it was written: git merges
+one file at a time, without the file of the definitions. Files: `data/record_kinds.json` and a file per record in
+`data/records/` (`Rule::Map`).
 
-**Operations.** `TypedOp::Record { id, before, after }` creates, changes and deletes a record, and
-`TypedOp::RecordKind { before, after }` sets a definition. The writes per target get `Target::Record(id)` with the
-field, so an undo stops only at a later change of the same field.
+**Operations.** `TypedOp::Record { id, before, after }` creates, changes and deletes a record; a
+change sets only the fields that differ. The definitions change rarely and are a field of the project as others are
+(`TypedOp::SetField`). The writes per target get `Target::Record(id, field)`, so an undo stops only at a later change of
+the same field.
 
 **Operation kind.** A plugin declares name, title, parameters and the record kinds and areas it changes. The host sends
 `apply` with the parameters and the project; the answer is a list of changes to records and objects, or a changed
@@ -72,18 +75,20 @@ yet is added in PR 5 or named in the plan with its reason.
 
 Each pull request is buildable and tested, in the editor, the command line and MCP, with texts in four languages.
 
-1. **PR 1 (M). Records in the model.** `Project::records`, both typed ops with inverse, apply and writes, files, merge
+1. **PR 1 (M). Records in the model.** `Project::record_kinds` and `records`, the typed op with inverse, apply and writes, files, merge
    rules in the merge driver and the replay, comparison, format number if a release came in between. Tests: undo and
    redo, journal and replay after a kill, two branches that change different fields merge, the same field is reported,
    each rule, records of an unknown plugin survive a save.
 2. **PR 2 (M). Record kinds of plugins.** `Registry::record_kind`, `record_kinds` in `describe`, the definition written
    on first use, commands `list_records`, `set_record`, `delete_record`, `docs/plugins.md` in four languages.
 3. **PR 3 (M). Operation kinds.** `Registry::operation_kind`, `operations` in `describe`, the request `apply`, kind and
-   parameters in the transaction, the journal and the history; front ends offer them as commands.
+   parameters in the transaction, the journal and the history; front ends offer them as commands. Built: a changed project or records in the answer of `apply`, held to the
+   `changes` the kind declares.
 4. **PR 4 (S). Before removal.** The check in the host, `before_removal` for external plugins, the notice in the editor
    and as an error on the command line.
 5. **PR 5 (M). Editor and sample.** A pane with the records of a kind as a table to edit, the hooks still missing, and
-   the sample external plugin that runs the whole done-when.
+   the sample external plugin that runs the whole done-when. Built: the records in the pane Plugin panes, and
+   `examples/plugins/measuring_points`.
 
 PR 2 and PR 4 need PR 1 and nothing of each other. PR 3 needs PR 2, PR 5 all of them.
 
@@ -93,8 +98,8 @@ PR 2 and PR 4 need PR 1 and nothing of each other. PR 3 needs PR 2, PR 5 all of 
   one is still unreleased.
 - **Speed.** Before-removal checks of external programs run in the way of the user. Only steps that delete a kind the
   plugin asked for start one, once.
-- **A field that refers to a deleted object.** The deletion does not know the records of plugins. PR 1 settles it;
-  proposed: the field keeps the ID, and a check reports it.
+- **A field that refers to a deleted object.** The deletion does not know the records of plugins: the field keeps the ID,
+  so that an undo of the deletion makes it whole again, and the check `record_references` reports it.
 - **Merge without the definition.** Two branches that both add a record kind with different definitions: the higher
   version wins, the same version with other content is a conflict.
 
