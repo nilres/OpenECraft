@@ -180,11 +180,12 @@ pub struct FieldRules {
 
 /// An accessory of a cable at one end (device tag of the end) or at both ends.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct Accessory {
     pub id: u64,
-    pub cable: String,
-    /// Device tag of the end; empty = at both ends.
+    pub cable: super::device_ref::CableText,
+    /// Device tag of the end; empty = at both ends. The store form writes the id of the device.
+    #[serde(serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub at: String,
     /// The device of `at` by id, in memory only (set the text with [`Accessory::set_at`]).
     #[serde(skip)]
@@ -194,6 +195,10 @@ pub struct Accessory {
     /// Quantity per end.
     pub count: u32,
 }
+
+super::device_ref::ref_pairs!(Accessory, |a| [super::device_ref::pair::device(a.at_device, &a.at), 0], |a, [id, _]| if id != 0 {
+    a.at_device = super::device_ref::DeviceRef(id);
+});
 
 impl Accessory {
     /// Sets the device tag of the end (empty: both ends). The accessory is unbound until
@@ -224,7 +229,7 @@ pub enum AccessoryKind {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RouteDef {
-    pub cable: String,
+    pub cable: super::device_ref::CableText,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub via: Vec<u64>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -357,8 +362,8 @@ impl Field {
 
     /// Cable routes and accessories, independent of device endpoint tags.
     pub fn rename_cable(&mut self,old:&str,new:&str) {
-        for route in self.routes.iter_mut().filter(|route|route.cable==old) {route.cable=new.into();}
-        for accessory in self.accessories.iter_mut().filter(|accessory|accessory.cable==old) {accessory.cable=new.into();}
+        for route in self.routes.iter_mut().filter(|route|route.cable==old) {route.cable.set(new);}
+        for accessory in self.accessories.iter_mut().filter(|accessory|accessory.cable==old) {accessory.cable.set(new);}
     }
 }
 

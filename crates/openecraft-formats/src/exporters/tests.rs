@@ -221,3 +221,55 @@ fn pages_are_exported_as_pictures() {
     assert_eq!(files.len(), 2);
     assert_eq!(files[0].1, one);
 }
+
+#[test]
+fn pages_are_exported_and_imported_as_visio() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let exp = builtin().into_iter().find(|e| e.name == "vsdx").unwrap();
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&exp.params, &a).unwrap();
+        match (exp.run)(&prj, &an, &Args(&a)).unwrap().content {
+            Export::Binary(b) => b,
+            Export::Text(_) => panic!("vsdx is binary"),
+        }
+    };
+    let grouped = run(json!({ "pages": "1-2" }));
+    let flat = run(json!({ "pages": "1-2", "explode": true }));
+    let page2_of = |zip_bytes: &[u8]| {
+        let files = openecraft_core::zip::read_zip(zip_bytes).unwrap();
+        String::from_utf8(files.into_iter().find(|(n, _)| n == "visio/pages/page2.xml").unwrap().1).unwrap()
+    };
+    assert!(page2_of(&grouped).contains("Type=\"Group\""));
+    assert!(!page2_of(&flat).contains("Type=\"Group\""));
+
+    let imp = crate::importers::builtin().into_iter().find(|i| i.name == "visio").unwrap();
+    assert!(imp.reads("plan.vsdx") && imp.reads("old.VDX") && !imp.reads("plan.dxf"));
+    let imported = (imp.run)(&grouped, &Args(&args(json!({ "fit": true })))).unwrap();
+    assert_eq!(imported.project.pages.len(), 2);
+    assert!(!imported.project.pages[1].graphics().shapes().is_empty());
+}
+
+#[test]
+fn a_pdf_is_scaled_to_a_paper_format_on_request() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+    };
+    let boxes = |pdf: &str, size: &str| pdf.matches(&format!("/MediaBox [0 0 {size}]")).count();
+    assert_eq!(boxes(&run(json!({ "paper": "A4" })).unwrap(), "841.89 595.28"), prj.pages.len());
+    assert_eq!(boxes(&run(json!({ "paper": "A4", "margin": 0 })).unwrap(), "841.89 595.28"), prj.pages.len());
+    assert_eq!(boxes(&run(json!({})).unwrap(), "1190.55 841.89"), prj.pages.len());
+    assert_eq!(run(json!({ "margin": 5 })).unwrap_err(), "The margin needs a paper format");
+    assert_eq!(run(json!({ "paper": "A4", "margin": 100 })).unwrap_err(), "A margin of 100 mm leaves no room on A4");
+    assert!(run(json!({ "paper": "Custom" })).is_err());
+    // Every format the parameter offers is one.
+    for paper in e.params.iter().find(|p| p.name == "paper").unwrap().values.as_ref().unwrap().list() {
+        assert!(run(json!({ "paper": paper, "pages": "1" })).is_ok(), "{paper}");
+    }
+}

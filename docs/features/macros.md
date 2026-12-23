@@ -65,7 +65,9 @@ rows; filter, edit cells in place, fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a
 spreadsheet (rows by key, only changed cells are applied); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
-The round trip also works with **Excel** files (`.xlsx`: export, change, import);
+The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
+without the editor: `table_get --table devices --path devices.xlsx` writes a table,
+`table_import` applies the changed file (CSV or Excel, told apart by its content);
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

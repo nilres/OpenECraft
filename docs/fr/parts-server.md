@@ -109,7 +109,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   DN140B, dalle RC132V, réglette étanche WT120C, applique WL120V), `spelsberg` (boîtes de
   dérivation Abox 025-L à 350-L, placées comme enveloppes de la salle), `striebel_john` (armoires murales ComfortLine A de 5 à 9 rangées
   et de 1 à 5 largeurs de champ avec les panneaux de comptage, de distribution et multimédia de leur hauteur,
-  portes, serrures, brides et autres accessoires), `victron` (onduleur /
+  portes, serrures, brides et autres accessoires), `jung` et `theben` (alimentations KNX, routeurs IP, actionneurs de commutation, de variation, de stores et de chauffage et entrées binaires pour rail DIN ; `abb`, `gira`, `hager`, `schneider_electric` et `siemens` contiennent aussi de tels appareils KNX), `victron` (onduleur /
   chargeur MultiPlus-II, Inverter RS Smart Solar, SmartSolar MPPT, Orion-Tr, Cerbo GX, SmartShunt, BMV-712, Lynx
   Distributor ; surtout des articles pour le montage mural direct), `wago` (bornes de
   raccordement 221 et 2273 pour boîtes de dérivation) et `weidmueller` (bornes,
@@ -360,17 +360,42 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   articles › 🌐 Serveur d'articles* télécharge tous les articles ou téléverse des articles.
   Le contrôle du projet avertit des appareils dont les articles sont arrêtés ;
   `use_successor_parts` les fait passer au successeur.
-- Le serveur parle en HTTP simple, les jetons et les mots de passe traversent donc le réseau
-  sans chiffrement. Gardez-le sur `127.0.0.1` derrière un proxy inverse TLS lorsqu'il est
-  accessible depuis d'autres machines, p. ex. avec [Caddy](https://caddyserver.com/), qui
-  obtient le certificat :
+- **HTTPS** : `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_TLS_CERT`,
+  `OPENECRAFT_TLS_KEY`, `tls_cert` / `tls_key` dans le fichier de configuration) sert HTTPS
+  avec un certificat et sa clé privée (PEM, p. ex. de Let's Encrypt) ; il les lit au
+  démarrage, redémarrez-le donc après leur renouvellement. `--tls-self-signed` (`tls_self_signed = true`) crée au premier
+  démarrage un certificat auto-signé et le garde dans le dossier `<data>.tls` à côté de la base de données ; le serveur
+  écrit son empreinte dans le journal à chaque démarrage
+  (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) pour que les utilisateurs la comparent.
+  Sans option TLS, le serveur parle en HTTP simple, les jetons et les mots de passe
+  traversent donc le réseau sans chiffrement : gardez-le alors sur `127.0.0.1` derrière un
+  proxy inverse TLS lorsqu'il est accessible depuis d'autres machines, p. ex. avec
+  [Caddy](https://caddyserver.com/), qui obtient le certificat :
   `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- **Exiger le chiffrement** : l'éditeur, le gestionnaire d'articles et la ligne de
+  commande n'envoient du `http://` simple qu'à cet ordinateur (`localhost`, `127.0.0.1`,
+  `::1`) et le refusent vers les autres serveurs avec un message. Il se désactive pour
+  les tests et les réseaux de laboratoire fermés dans *Paramètres › Serveurs › Avancé*
+  (gestionnaire d'articles : *Avancé* à côté de *Connecter* ; ligne de commande :
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Les programmes de bureau vérifient le
+  certificat auprès des autorités de certification publiques : ils ne font encore confiance
+  ni à un certificat auto-signé ni à celui de l'autorité propre d'une entreprise. Un
+  navigateur fait confiance à ce que son ordinateur accepte, et à un certificat auto-signé
+  après son avertissement. L'éditeur web suit aussi le réglage, même s'il est lui-même
+  ouvert en `http://`.
 - Derrière un proxy inverse qui transmet l'adresse entière, comme un Cloudflare Tunnel
   avec `https://example.com/parts`, démarrez le serveur avec `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` dans le fichier de configuration) : il répond
   sous ce chemin et toujours à la racine, pour les clients du réseau ; les clients
   utilisent `https://example.com/parts`. Un même nom d'hôte peut ainsi porter le serveur
   d'articles, le serveur de projets (`/projects`) et l'éditeur web (`/editor/`).
+- Derrière un proxy inverse, chaque requête vient de l'adresse du proxy : nommez-la avec
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` dans le fichier de configuration), pour
+  que les connexions échouées soient comptées par client. Le client est la dernière adresse
+  de `X-Forwarded-For`, qu'ajoutent nginx (avec
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy et un Cloudflare
+  Tunnel ; `--client-ip-header` (`client_ip_header`) nomme un autre en-tête, que le proxy
+  doit définir lui-même ([Cloudflare](access-control.md#cloudflare-access-serveur-darticles)).
 
 ## Serveur d'articles public
 

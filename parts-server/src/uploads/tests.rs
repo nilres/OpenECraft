@@ -28,10 +28,26 @@ fn only_edz_files_are_taken_by_their_name() {
 }
 
 #[test]
+fn upload_names_have_no_control_characters() {
+    for name in ["a\nb.edz", "a\r\n[INFO] forged.edz", "a\tb.edz", "a\u{1b}[2K.edz", "a\0.edz", "a\u{85}b.edz"] {
+        assert!(file_name(name).is_err(), "{name:?}");
+    }
+    assert_eq!(file_name("Müller & Söhne (2).edz\n").unwrap(), "Müller & Söhne (2).edz");
+}
+
+#[test]
 fn the_importer_reaches_the_server_on_this_machine() {
     assert_eq!(local_address("0.0.0.0:8095".parse().unwrap()), "http://127.0.0.1:8095");
     assert_eq!(local_address("[::]:8090".parse().unwrap()), "http://[::1]:8090");
     assert_eq!(local_address("192.168.1.5:8090".parse().unwrap()), "http://192.168.1.5:8090");
+}
+
+#[test]
+fn the_importer_gets_its_own_listener_where_it_cannot_use_the_one_of_the_server() {
+    let needs = |bind: &str, tls: bool| needs_own_listener(bind.parse().unwrap(), tls);
+    assert!(!needs("127.0.0.1:8090", false) && !needs("0.0.0.0:8090", false) && !needs("[::]:8090", false));
+    assert!(needs("192.168.1.5:8090", false), "plain HTTP to the network is refused");
+    assert!(needs("127.0.0.1:8090", true) && needs("0.0.0.0:8090", true), "the certificate has another name");
 }
 
 #[test]

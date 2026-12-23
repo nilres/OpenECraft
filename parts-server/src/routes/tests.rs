@@ -606,6 +606,30 @@ async fn passwords_and_failed_sign_ins() {
 }
 
 #[tokio::test]
+async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
+    let app = router(state(Some(TOKEN)).with_trusted_proxies(openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }));
+    sign_up(&app, "anna", "Reader", "").await;
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
+        let req = Request::builder()
+            .method("POST")
+            .uri("/api/v1/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("CF-Connecting-IP", spoofed)
+            .header("X-Forwarded-For", client)
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+            .body(Body::from(r#"{"name": "anna", "password": "guess"}"#))
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().status()
+    };
+    for i in 0..openecraft_auth::throttle::FREE_ATTEMPTS {
+        assert_eq!(login(format!("198.51.100.{i}"), "203.0.113.1").await, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.2").await, StatusCode::UNAUTHORIZED, "another client is not slowed down");
+}
+
+#[tokio::test]
 async fn unknown_tokens_are_refused_for_reading() {
     let app = app(Some(TOKEN));
     // No token reads anonymously, a wrong or expired one is an error.
@@ -1435,6 +1459,8 @@ async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
     assert_eq!(status, StatusCode::FORBIDDEN);
     let (status, _) = call(&app, "POST", "/api/v1/uploads?name=parts.csv", Some(TOKEN), "7z").await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a%0Ab.edz", Some(TOKEN), "7z").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
     let (status, _, _) = send(&app, "POST", "/api/v1/uploads?name=big.edz", Some(TOKEN), vec![0; max as usize + 1]).await;
     assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
     // Larger than other requests may be, within the limit of uploads.
@@ -1582,4 +1608,42 @@ async fn the_file_checks_of_the_gate_run_on_import_and_approval() {
     json::<Submission>(&app, "POST", &format!("/api/v1/submissions/{}/approval", submission.id), Some(TOKEN), "").await;
     let part: Part = json(&app, "GET", "/api/v1/parts/SUB.1", None, "").await;
     assert_eq!(part.licence, "", "stored as suggested: the catalog gives the licence");
+}
+
+/// The messages logged by all tests of the program.
+struct LoggedLines(Mutex<Vec<String>>);
+
+impl log::Log for LoggedLines {
+    fn enabled(&self, _: &log::Metadata) -> bool {
+        true
+    }
+
+    fn log(&self, record: &log::Record) {
+        self.0.lock().unwrap().push(record.args().to_string());
+    }
+
+    fn flush(&self) {}
+}
+
+/// The messages logged from now on that contain `part`, read when called.
+fn logged(part: &str) -> impl Fn() -> Vec<String> + '_ {
+    static LINES: LoggedLines = LoggedLines(Mutex::new(Vec::new()));
+    // Set by another test already.
+    let _ = log::set_logger(&LINES);
+    log::set_max_level(log::LevelFilter::Info);
+    move || LINES.0.lock().unwrap().iter().filter(|l| l.contains(part)).cloned().collect()
+}
+
+#[tokio::test]
+async fn names_of_failed_sign_ins_cannot_forge_log_lines() {
+    let app = app(Some(TOKEN));
+    let lines = logged("forged-login");
+    sign_up(&app, "forged-login", "Reader", "").await;
+    let seen = lines().len();
+    // A name without an account and a wrong password of an account.
+    for name in [r"x\n[INFO] forged-login", r"forged-login\n"] {
+        let (status, _) = call(&app, "POST", "/api/v1/login", None, &format!(r#"{{"name": "{name}", "password": "guess"}}"#)).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(lines()[seen..], [r"failed login of 'x\n[INFO] forged-login'", "failed login of 'forged-login'"]);
 }

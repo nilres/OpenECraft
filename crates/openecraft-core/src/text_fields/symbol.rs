@@ -13,24 +13,30 @@ use openecraft_i18n::tr;
 
 /// The name of a text element, in the language of the user.
 pub fn name(prim: &Prim) -> String {
-    match prim {
+    match prim.plain() {
         Prim::Text { .. } => tr("Text"),
-        Prim::Field { kind, .. } => match kind {
-            FieldKind::Tag => tr("Device tag"),
-            FieldKind::TagName => tr("Device name only"),
-            FieldKind::Product(_) => tr("Product designation levels"),
-            FieldKind::Label => tr("Label"),
-            FieldKind::FunctionText => tr("Function text"),
-            FieldKind::Pin(_) => tr("Connection point"),
-        },
+        Prim::Field { kind, .. } => return field_name(*kind),
         _ => tr("Attribute block"),
+    }
+    .to_string()
+}
+
+/// The name of a text the graphics write from the device, in the language of the user.
+pub fn field_name(kind: FieldKind) -> String {
+    match kind {
+        FieldKind::Tag => tr("Device tag"),
+        FieldKind::TagName => tr("Device name only"),
+        FieldKind::Product(_) => tr("Product designation levels"),
+        FieldKind::Label => tr("Label"),
+        FieldKind::FunctionText => tr("Function text"),
+        FieldKind::Pin(_) => tr("Connection point"),
     }
     .to_string()
 }
 
 /// What the element shows on the symbol `preview` (the rows of a property block one a line).
 fn shown(prim: &Prim, preview: &SymbolInst) -> Option<String> {
-    Some(match prim {
+    Some(match prim.plain() {
         Prim::Text { text, .. } => text.clone(),
         Prim::Field { kind, .. } => render::field_text(preview, *kind, None),
         Prim::PropertyBlock(b) => b
@@ -50,7 +56,7 @@ fn shown(prim: &Prim, preview: &SymbolInst) -> Option<String> {
 
 /// Place, height, alignment and angle of a text element.
 fn placed(prim: &Prim) -> Option<(P, f32, Anchor, f32)> {
-    match prim {
+    match prim.plain() {
         Prim::Text { pos, size, anchor, angle, .. } | Prim::Field { pos, size, anchor, angle, .. } => Some((*pos, *size, *anchor, angle.unwrap_or(0.0))),
         Prim::PropertyBlock(b) => Some((b.pos, b.size, b.anchor, b.angle)),
         _ => None,
@@ -66,11 +72,13 @@ pub fn fields(prims: &[Prim], preview: &SymbolInst) -> Vec<TextField> {
         .filter_map(|(i, prim)| {
             let (pos, size, anchor, angle) = placed(prim)?;
             let text = shown(prim, preview)?;
-            let drawn = readability::drawn_frame(|d| render::draw_prims(d, std::slice::from_ref(prim), preview, Ink::Line));
+            let draw = |d: &mut dyn render::Draw| render::draw_prims(d, std::slice::from_ref(prim), preview, Ink::Line);
+            let drawn = readability::drawn_frame(draw);
             let empty = drawn.is_none();
             let style = TextStyle { angle, ..TextStyle::plain(size, anchor, VAnchor::Middle) };
             let corners = drawn.unwrap_or_else(|| readability::empty_frame(pos, &style));
-            Some(field(i as u64, FieldKey::Element, name(prim), text, corners, empty))
+            let base = readability::first_baseline(draw).unwrap_or_else(|| readability::baseline_of(pos, &style));
+            Some(field(i as u64, FieldKey::Element, name(prim), text, corners, empty, base))
         })
         .collect()
 }
@@ -82,7 +90,7 @@ pub fn origin(prim: &Prim) -> P {
 
 /// Puts a text element at `at`.
 pub fn place(prim: &mut Prim, at: P) {
-    match prim {
+    match prim.plain_mut() {
         Prim::Text { pos, .. } | Prim::Field { pos, .. } => *pos = at,
         Prim::PropertyBlock(b) => b.pos = at,
         _ => {}
@@ -98,7 +106,7 @@ pub fn format_of(prim: &Prim) -> Format {
 /// Sets what `f` holds of the height, alignment and angle of a text element. A text or field
 /// without an angle stays upright when the symbol is turned; it keeps none while it is given 0°.
 pub fn set_format(prim: &mut Prim, f: &Format) {
-    let (size, anchor, angle) = match prim {
+    let (size, anchor, angle) = match prim.plain_mut() {
         Prim::Text { size, anchor, angle, .. } | Prim::Field { size, anchor, angle, .. } => {
             if let Some(a) = f.angle {
                 *angle = Some(normal_angle(a)).filter(|a| *a != 0.0 || angle.is_some());

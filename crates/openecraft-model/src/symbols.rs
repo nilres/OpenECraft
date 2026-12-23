@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
 mod shipped;
-pub use shipped::{alias, aliases, drawing, holds, iec_equivalent, iec_kind, read_file, shipped_class, standards_of, Alias, STANDARDS};
+pub use shipped::{alias, aliases, drawing, has_inputs, holds, iec_equivalent, iec_kind, read_file, shipped_class, source, source_of, standards_of, Alias, STANDARDS};
 
 /// A hand-operated switch that stays in its position until it is operated again
 /// (detent, turning or a key to reset it); a push button returns when it is let go.
@@ -374,6 +374,27 @@ pub enum Prim {
     /// Instance property drawn at this position (stays horizontal when rotated).
     Field { kind: FieldKind, pos: P, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32> },
     PropertyBlock(PropertyBlock),
+    /// A graphic of a user symbol that is there on a condition over the inputs of the symbol
+    /// (roadmap 2.48). A [`SymbolDef`] has none: `symlib::inputs::resolve` leaves the graphics that show.
+    When { when: String, draw: Box<Prim> },
+}
+
+impl Prim {
+    /// The graphic without its conditions.
+    pub fn plain(&self) -> &Prim {
+        match self {
+            Prim::When { draw, .. } => draw.plain(),
+            prim => prim,
+        }
+    }
+
+    /// The graphic without its conditions, to change it.
+    pub fn plain_mut(&mut self) -> &mut Prim {
+        match self {
+            Prim::When { draw, .. } => draw.plain_mut(),
+            prim => prim,
+        }
+    }
 }
 
 fn is_empty_data(data: &openecraft_parts::Shared<String>) -> bool {
@@ -661,23 +682,31 @@ impl SymbolDef {
     }
 }
 
+/// Bounding box of one graphic primitive; empty ([`R::nothing`]) for texts, fields and property blocks.
+pub fn prim_bounds(prim: &Prim) -> R {
+    let mut bounds = R::nothing();
+    match prim {
+        Prim::Line { a, b, .. } => {
+            bounds.extend(*a);
+            bounds.extend(*b);
+        }
+        Prim::Poly { pts, .. } | Prim::Path { pts, .. } => pts.iter().for_each(|q| bounds.extend(*q)),
+        Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => corners.iter().for_each(|q| bounds.extend(*q)),
+        Prim::Circle { c, r, .. } => {
+            bounds.extend(p(c.x - r, c.y - r));
+            bounds.extend(p(c.x + r, c.y + r));
+        }
+        Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => {}
+        Prim::When { draw, .. } => return prim_bounds(draw),
+    }
+    bounds
+}
+
 /// Bounding box of a symbol's graphics and pins (texts are not included).
 pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
     let mut bounds = R::nothing();
     for prim in prims {
-        match prim {
-            Prim::Line { a, b, .. } => {
-                bounds.extend(*a);
-                bounds.extend(*b);
-            }
-            Prim::Poly { pts, .. } | Prim::Path {pts,..} => pts.iter().for_each(|q| bounds.extend(*q)),
-            Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => corners.iter().for_each(|q| bounds.extend(*q)),
-            Prim::Circle { c, r, .. } => {
-                bounds.extend(p(c.x - r, c.y - r));
-                bounds.extend(p(c.x + r, c.y + r));
-            }
-            Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => {}
-        }
+        bounds.union(prim_bounds(prim));
     }
     for q in pins {
         bounds.extend(q);
@@ -694,10 +723,15 @@ pub fn library() -> &'static [SymbolDef] {
     &shipped::get().defs
 }
 
-/// A built-in symbol as a project without a list of standards draws it. User symbols of a
-/// project and the drawings of its standards are found with
+/// A built-in symbol as a project without a list of standards draws it, one with inputs as
+/// their defaults draw it. User symbols of a project, values of a placed symbol and the drawings of its standards are found with
 /// [`Project::symbol`](crate::model::Project::symbol).
 pub fn builtin(key: &str) -> Option<&'static SymbolDef> {
+    shipped::builtin(key).or_else(|| key.contains('?').then(|| shipped::builtin(crate::symlib::library_key(key))).flatten())
+}
+
+/// [`builtin`] for a key without values.
+pub(crate) fn builtin_plain(key: &str) -> Option<&'static SymbolDef> {
     shipped::builtin(key)
 }
 
