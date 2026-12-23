@@ -432,6 +432,20 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     assert_eq!((stored(&file).info.name.as_str(), s.project().unwrap().info.name.as_str()), ("Their name", "Their name"));
     assert!(s.take_warnings().iter().any(|w| w.contains("1 changes made here were left out")));
     assert_eq!(s.replay_conflicts().len(), 1, "`take_replayed` can take it");
+    // A read of changed files without a conflict leaves it to be decided.
+    let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"description\": \"Theirs ", "\"description\": \"Theirs too ", 1);
+    std::fs::write(&index, &theirs).unwrap();
+    s.edit_typed("author", |prj| {
+        let mut next = prj.clone();
+        next.info.author = "Ours".into();
+        Ok((next, ()))
+    })
+    .unwrap();
+    s.commit();
+    s.fold_now().unwrap();
+    assert!(s.take_warnings().iter().all(|w| !w.contains("left out")));
+    assert!(stored(&file).info.description.starts_with("Theirs too "));
+    assert!(openecraft_session::conflicts::take_ops(s.project().unwrap(), s.replay_conflicts(), &[0]).is_ok_and(|ops| ops.len() == 1));
     // The next step reaches the files.
     rename_in_run(&mut s, "Ours again").unwrap();
     s.fold_now().unwrap();

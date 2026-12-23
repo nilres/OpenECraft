@@ -135,3 +135,29 @@ fn take_ops_takes_a_conflict_that_needs_one_taken_before_it() {
     }
     assert_eq!((next.pages.len(), next.pages[1].texts.len()), (2, 1), "the page taken first holds the text moved onto it");
 }
+
+#[test]
+fn conflicts_that_wait_are_joined_by_those_found_later() {
+    let rename = |after: &str| TypedOp::SetProp { object: 100, page: PROJECT, prop: PropRef::PageName, before: Value::Text("3".into()), after: Value::Text(after.into()) };
+    let named = |name: &str| {
+        let mut p = project();
+        p.pages[0].name = name.into();
+        p
+    };
+    let waiting = conflicts(&mut named("Theirs"), vec![rename("Ours")]);
+    // The files changed the value once more: the op is built over it.
+    let joined = join(waiting.clone(), Vec::new(), &named("Theirs"), &named("Again"));
+    assert_eq!(joined.len(), 1);
+    assert!(joined[0].ours.as_ref().unwrap().apply(&mut named("Again")).is_ok());
+    // They hold the journal's value now: nothing to decide.
+    assert!(join(waiting.clone(), Vec::new(), &named("Theirs"), &named("Ours")).is_empty());
+    // Edited here since: it stays and does not fit.
+    let edited = join(waiting.clone(), Vec::new(), &named("Edited"), &named("Edited"));
+    assert_eq!(edited, waiting);
+    assert!(take_ops(&named("Edited"), &edited, &[0]).is_err());
+    // One found for the same property takes its place.
+    let found = conflicts(&mut named("Again"), vec![rename("Ours again")]);
+    let joined = join(edited, found, &named("Edited"), &named("Again"));
+    assert_eq!(joined.len(), 1);
+    assert_eq!(joined[0].values(&named("Again")).1, Some("Ours again".into()));
+}

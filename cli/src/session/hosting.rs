@@ -282,6 +282,8 @@ impl Session {
         let path = self.path.clone().ok_or_else(super::no_project)?;
         let loaded = ProjectFolderStore::open(&path)?.load()?;
         let mine = before.cloned().zip(self.project.clone());
+        // The conflicts `take_replayed` has not decided yet wait on.
+        let waiting = std::mem::take(&mut self.replay_conflicts);
         // The folder stays hosted: the project is replaced under it.
         let (hosting, replayed) = (self.hosting.take(), self.replayed.take());
         // The lines in the journal are the history of the steps so far.
@@ -297,17 +299,22 @@ impl Session {
             (h.retry, h.urgent) = (None, false);
         }
         let seq = self.hosting.as_ref().map_or(0, |h| h.journal.seq());
+        let mut found = 0;
         if let (Some(h), Some(prj), Some((before, now))) = (&mut self.history, &mut self.project, mine) {
             let (next, report) = replay::redo(prj, &before, &now, seq);
-            self.replay_conflicts = report.conflicts.clone();
-            if report.changed() && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files")) {
+            let changed = report.changed();
+            found = report.conflicts.len();
+            self.replay_conflicts = openecraft_session::conflicts::join(waiting, report.conflicts, &now, &next);
+            if changed && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files")) {
                 *prj = next;
             }
+        } else {
+            self.replay_conflicts = waiting;
         }
         self.journal_steps();
         self.warnings.push(replay::redone_note(foreign));
-        if !self.replay_conflicts.is_empty() {
-            self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", self.replay_conflicts.len()));
+        if found > 0 {
+            self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", found));
         }
         Ok(())
     }

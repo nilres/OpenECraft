@@ -625,6 +625,9 @@ impl Session {
         let seq = self.journal.as_ref().map_or(0, |j| j.seq());
         let (project, report) = replay::redo(&files, &foreign.base, self.history.committed(), seq);
         self.replay_notes.push(replay::redone_note(foreign.files));
+        let (found, waiting) = (report.conflicts.len(), std::mem::take(&mut self.replay_conflicts));
+        let listed = waiting.len();
+        let list = crate::conflicts::join(waiting, report.conflicts, &self.prj.project, &project);
         self.foreign = None;
         self.stored = Some(files);
         (self.folded_rev, self.stored_checked, self.fold_retry) = (None, false, None);
@@ -636,26 +639,28 @@ impl Session {
         if let (Some(host), Some(journal)) = (&self.host, &self.journal) {
             host.reset(journal.seq());
         }
-        if !report.conflicts.is_empty() {
-            self.replay_notes.push(replay::conflicts_note(report.conflicts.len()));
-            self.replay_conflicts.retain(|old| !report.conflicts.iter().any(|c| c.target == old.target && c.property == old.property));
-            self.replay_conflicts.extend(report.conflicts);
+        if found > 0 || list.len() != listed {
             self.replay_list = super::next_list();
+        }
+        self.replay_conflicts = list;
+        if found > 0 {
+            self.replay_notes.push(replay::conflicts_note(found));
             self.undecided = true;
         }
         true
     }
 
     /// Before the session leaves its folder: the conflicts with files another program changed
-    /// while it was open that the user has not decided go into the journal as a line no fold
-    /// holds, so that the next open asks for them.
+    /// while it was open that the user has not decided go into the journal as lines no fold
+    /// holds, so that the next open asks for them. A line each: one the journal refuses loses no other.
     pub(super) fn keep_undecided(&mut self) {
         if !std::mem::take(&mut self.undecided) || self.discarded || self.unfolded_since.is_some() {
             return;
         }
-        let ops = self.replay_conflicts.iter().map(|c| engine::Op::Typed(c.line.clone())).collect();
         if let Some(journal) = &mut self.journal {
-            _ = journal.record(&Txn::new(self.history.client, engine::Origin::Editor, replay::UNDECIDED, 0, ops));
+            for c in &self.replay_conflicts {
+                _ = journal.record(&Txn::new(self.history.client, engine::Origin::Editor, replay::UNDECIDED, 0, vec![engine::Op::Typed(c.line.clone())]));
+            }
             _ = journal.flush();
         }
     }

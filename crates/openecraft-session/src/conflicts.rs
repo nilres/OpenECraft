@@ -5,7 +5,7 @@
 //! picked ones. Translated when they are made.
 
 use openecraft_core::engine::object::{find, Object, ObjectKind, Place, TypedOp};
-use openecraft_core::engine::replay::{path_text, Conflict, Retaken};
+use openecraft_core::engine::replay::{path_text, Conflict, Report, Retaken};
 use openecraft_core::model::Project;
 use openecraft_core::structure::page_full_name;
 use openecraft_i18n::{tr, tr_fmt};
@@ -72,6 +72,24 @@ pub fn take_ops(p: &Project, conflicts: &[Conflict], picked: &[usize]) -> Result
         touched.insert(c.target.clone());
     }
     Ok(ops)
+}
+
+/// The conflicts `waiting` for the user over the project `before`, and those `found` when files
+/// another program changed were read again, as they stand over `now`, the project then: a value
+/// the files changed once more can still be taken. One whose property was edited here since stays
+/// as it is (it no longer fits); of two of one property the one found stays.
+pub fn join(waiting: Vec<Conflict>, found: Vec<Conflict>, before: &Project, now: &Project) -> Vec<Conflict> {
+    if waiting.is_empty() {
+        return found;
+    }
+    let mut scratch = before.clone();
+    let (open, edited): (Vec<Conflict>, Vec<Conflict>) = waiting.into_iter().partition(|c| c.ours.as_ref().is_none_or(|op| fits(&mut scratch, op)));
+    let mut report = Report { conflicts: open.into_iter().chain(found).collect(), ..Report::default() };
+    report.settle(now);
+    let settled = report.conflicts;
+    let mut all: Vec<Conflict> = edited.into_iter().filter(|c| !settled.iter().any(|s| s.target == c.target && s.property == c.property)).collect();
+    all.extend(settled);
+    all
 }
 
 /// Whether `op` applies to `p` (tried, then taken back).

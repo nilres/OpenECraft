@@ -5086,6 +5086,24 @@ fn a_value_another_program_changed_too_is_a_conflict_the_user_decides() {
 }
 
 #[test]
+fn a_waiting_conflict_can_be_taken_after_its_value_changed_elsewhere_again() {
+    let (_dir, manifest) = project_folder("redo-again");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs".into());
+    frame(&mut s, &clock, 2_000);
+    assert_eq!(s.replay_conflicts().len(), 1);
+    // The user edits something else of the page; the files get a third name.
+    s.edit(openecraft_core::engine::Origin::Editor, "describe", |p| p.pages[0].description = "Mine".into());
+    elsewhere(&manifest, |p| p.pages[0].name = "Theirs again".into());
+    frame(&mut s, &clock, 2_000);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[0].description.as_str(), s.replay_conflicts().len()), ("Theirs again", "Mine", 1));
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[0].description.as_str()), ("Ours", "Mine"));
+}
+
+#[test]
 fn a_conflict_not_decided_when_the_project_closes_is_asked_at_the_next_opening() {
     let (_dir, manifest) = project_folder("redo-close");
     let mut s = open_folder_timed(&manifest);
@@ -5148,6 +5166,8 @@ fn a_kill_between_the_line_and_the_fold_over_changed_files_loses_nothing() {
         let mut s = open_folder_timed(&manifest);
         let clock = test_clock(&mut s);
         rename_page(&mut s, 0, "Ours");
+        // Twice: the fold below writes the last value without the number of its line.
+        rename_page(&mut s, 1, "First");
         rename_page(&mut s, 1, "Ours too");
         elsewhere(&manifest, |p| p.pages[0].description = "Theirs".into());
         if read {
