@@ -29,6 +29,10 @@ Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
+Align bottom	底端对齐
+Align left	左对齐
+Align right	右对齐
+Align top	顶端对齐
 Aluminium	铝
 Ambient temperature	环境温度
 Angle	角度
@@ -78,13 +82,16 @@ Catalog	目录
 Catalog id	目录 ID
 Category	类别
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	类别；\" / \" 分隔其层级，例如 电机 / 星三角
+Centre horizontally	水平居中
 Centre point	圆心
+Centre vertically	垂直居中
 Centred	居中
 Certificates	证书
 Change	更改
 Changing the data or the results afterwards takes the signature away.	之后修改数据或结果会撤销签名。
 Channel	通道
 Characteristic	特性
+Check	检查
 Check settings	检查设置
 Check {} failed: {}	检查 {} 失败：{}
 Checking the project	正在检查项目
@@ -125,6 +132,7 @@ Connection points	连接点
 Connection points: {}	连接点：{}
 Connections	连接
 Connector	连接器
+Contact image	触点映像
 Contact voltage UB (V)	接触电压 UB (V)
 Contactor	接触器
 Contacts bounce when they close	触点闭合时弹跳
@@ -220,6 +228,7 @@ Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
 Escape route	疏散路线
+Export	导出
 Export as CSV…	导出为 CSV…
 Export as JSON…	导出为 JSON…
 Export failed: {}	导出失败：{}
@@ -264,6 +273,7 @@ Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
 General	常规
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
 Gland plate	法兰板
@@ -312,6 +322,7 @@ Insulation test voltage (V)	绝缘测试电压 (V)
 Integration	集成
 Internal (bottom)	内部（下）
 Interruption point	中断点
+Invalid item number: {}	无效的条目编号：{}
 Invalid segment name: {}	无效的规划段名称：{}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
@@ -323,6 +334,7 @@ Jumper	跳线
 Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
+Label	标签
 Language	语言
 Languages	语言
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
@@ -389,6 +401,8 @@ Material	材料
 Measured at the origin	在电源进线处测量
 Median {} %	中位数 {} %
 Medium	介质
+Message	消息
+Messages	消息
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
 Metre	米
 Millimetre	毫米
@@ -508,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	按结构和标识字母以原理图顺序（页、列、从上到下）为设备标识符编号
 OK	OK
+Object	对象
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
@@ -522,6 +537,7 @@ Orientation	方向
 Other	其他
 Other aspect	其他方面
 Outer diameter	外径
+Outline	轮廓
 Output	输出
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
@@ -667,6 +683,7 @@ Reject	拒绝
 Relative humidity	相对湿度
 Relay	继电器
 Relay, time relay, counter	继电器、时间继电器、计数器
+Release	发布
 Released	已发布
 Released pages cannot be moved	无法移动已发布页
 Remark	备注
@@ -782,6 +799,7 @@ State	状态
 Status	状态
 Step {} of the batch ({}) failed, the batch was taken back: {}	批处理的第 {} 步（{}）失败，整个批处理已撤回：{}
 Stop	停止
+Stored scripts	已保存的脚本
 String	组串
 Strip	剥线
 Structure	结构
@@ -819,6 +837,7 @@ Test instrument	测试仪器
 Test instruments (IEC 61557)	测试仪器 (IEC 61557)
 Tested by	测试人
 Text	文本
+Text height in mm	文本高度 (mm)
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
@@ -878,9 +897,11 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框
+Unknown name {} in the formula	公式中有未知名称 {}
 Unknown node: {}	未知节点：{}
 Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
@@ -936,6 +957,7 @@ Working plane	工作面
 X position in mm (window macros)	X 位置 (mm)（窗口宏）
 Y position in mm, downwards (window macros)	Y 位置 (mm)，向下（窗口宏）
 Yes	是
+Yes / no	是 / 否
 Zs max (Ω)	Zs 最大值 (Ω)
 access denied	拒绝访问
 approved	已批准
@@ -976,6 +998,7 @@ yes	是
 {} lx, uniformity {}	{} lx，均匀度 {}
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
+{} on page {}	页 {1} 上的 {0}
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} symbols	{} 个符号

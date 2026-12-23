@@ -282,7 +282,7 @@ fn a_new_server_installs_the_bundled_catalogs_as_parts_folders() {
     for b in &bundles {
         let folder = dir.join(folder_of(&b.catalog.id));
         assert!(folder.join(CATALOG).is_file(), "{}", b.catalog.id);
-        let gate = parts_folder::check(FS, &folder);
+        let gate = parts_folder::check(FS, &folder, true);
         assert!(gate.iter().all(|f| !f.finding.check.eq("file_name") && !f.finding.check.eq("canonical") && !f.finding.check.eq("stray")), "{}: {gate:?}", b.catalog.id);
         assert_eq!(parts_folder::read(FS, &folder).len(), b.parts.len(), "{}", b.catalog.id);
     }
@@ -369,7 +369,7 @@ fn attached_files_are_kept_beside_their_part() {
     assert!(!beside(&dir, "acme", "ACME.k2", "manual.pdf").exists());
     assert_eq!(std::fs::read(beside(&dir, "_", "ACME.k2", "manual.pdf")).unwrap(), b"%PDF-2");
     for folder in ["acme", "_"] {
-        let gate = parts_folder::check(FS, &dir.join(folder));
+        let gate = parts_folder::check(FS, &dir.join(folder), false);
         assert!(gate.iter().all(|f| f.finding.check != "stray" && f.finding.check != "beside"), "{folder}: {gate:?}");
     }
     // Deleted and removed: no files left.
@@ -568,4 +568,49 @@ fn folders_benchmark() {
     }
     time("parts folders, index deleted", &|| on_folders(&path, &dir));
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
+fn variants_are_kept_in_the_file_of_their_base_and_follow_it() {
+    let path = temp_file("variants.sqlite");
+    let mut store = database(&path);
+    let of = |id: &str, number: &str| Part { variant_of: "ACME.K1".into(), variant: id.into(), number: number.into(), voltage: format!("{id} V"), ..store.get("ACME.K1").unwrap().unwrap() };
+    let list = vec![of("48", "ACME.K1-V48"), Part { model_3d: None, price: 0.0, ..of("230", "ZZ.OWN") }];
+    store.put_parts("ann", list).unwrap();
+    let before = store.all().unwrap();
+    drop(store);
+    let dir = path.parent().unwrap().join("parts");
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.all().unwrap(), before);
+    let file = dir.join("acme/parts/ACME/K1.json");
+    assert!(file.is_file() && !dir.join("acme/parts/ACME/K1-V48.json").exists() && !dir.join("acme/parts/ZZ").exists());
+    let flags = |store: &Store| {
+        let mut flags = HashMap::new();
+        store.backend.each_brief(&mut |p, models| {
+            flags.insert(p.number, models & HAS_3D);
+        }).unwrap();
+        (flags["ACME.K1"], flags["ACME.K1-V48"], flags["ZZ.OWN"])
+    };
+    assert_eq!(flags(&store), (HAS_3D, HAS_3D, 0));
+    assert_eq!(store.search(&PartQuery { q: Some("zz.own".into()), ..Default::default() }).unwrap().total, 1);
+    // The base changes: the variants follow it, each with an entry of its own in the history.
+    let base = store.get("ACME.K1").unwrap().unwrap();
+    let put = store.put_parts("ann", vec![Part { price: 99.0, description: "New".into(), voltage: "1 V".into(), ..base }]).unwrap();
+    assert_eq!(put.len(), 1, "only what was sent is told");
+    let get = |store: &Store, n: &str| store.get(n).unwrap().unwrap();
+    assert_eq!((get(&store, "ACME.K1-V48").price, get(&store, "ACME.K1-V48").voltage.as_str()), (99.0, "48 V"));
+    assert_eq!((get(&store, "ZZ.OWN").price, get(&store, "ZZ.OWN").description.as_str(), get(&store, "ZZ.OWN").revision), (0.0, "New", store.revision));
+    assert_eq!(store.reindex().unwrap(), 0, "nothing was changed by another program");
+    // Another program changes a variant in the file of the base.
+    edit(&file, "\"voltage\": \"48 V\"", "\"voltage\": \"60 V\"");
+    assert_eq!(store.reindex().unwrap(), 1);
+    assert_eq!(get(&store, "ACME.K1-V48").voltage, "60 V");
+    // The base is deleted: the variants stay.
+    store.delete("ann", "ACME.K1").unwrap();
+    assert_eq!((get(&store, "ACME.K1-V48").price, get(&store, "ZZ.OWN").voltage.as_str()), (99.0, "230 V"));
+    assert!(store.get("ACME.K1").unwrap().is_none() && !file.exists());
+    drop(store);
+    delete_indexes(&dir);
+    let store = on_folders(&path, &dir);
+    assert_eq!(get(&store, "ZZ.OWN").description, "New");
 }

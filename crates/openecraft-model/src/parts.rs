@@ -108,8 +108,8 @@ fn ensure_with(prj: &mut Project, db: &PartsDb, number: &str, seen: &mut Vec<Str
     for c in &part.components {
         ensure_with(prj, db, &c.number, seen);
     }
-    // A variant needs its base to be resolved (roadmap 2.22).
-    if !part.variant_of.is_empty() {
+    // A variant that takes fields from its base needs it (roadmap 2.22).
+    if part.inherits() {
         ensure_with(prj, db, &part.variant_of, seen);
     }
 }
@@ -453,7 +453,7 @@ fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> st
     let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
     while let Some(n) = todo.pop() {
         for p in prj.parts.iter().filter(|p| p.number == n) {
-            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain((!p.variant_of.is_empty()).then_some(p.variant_of.as_str()));
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain(p.inherits().then_some(p.variant_of.as_str()));
             for m in named {
                 if used.insert(m.to_string()) {
                     todo.push(m);
@@ -848,20 +848,29 @@ fn usage_with(prj: &Project, db: Option<&PartsDb>, tag: &str, placed: &[(FnKind,
 }
 
 /// Assigns connection designations from the function templates to the placed
-/// functions of a device ([`pair_templates`]). Returns how many changed.
+/// functions of a device ([`pair_templates`]), and the channel a template names (its
+/// description, "Channel A") to the function text of a function without one. Returns how many
+/// functions changed.
 pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) -> usize {
     let pairs = pair_templates(prj, db, tag).pairs;
     let symbols = prj.symbol_table();
     let mut changed = 0;
-    for (PlacedFn { id, .. }, t) in pairs {
+    for (PlacedFn { id, channel }, t) in pairs {
         let pins = t.pin_list();
+        let text = t.description.trim();
         for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.id == id && s.tag == tag && !s.is_placement()) {
             // PLC channels of a card take their designations from the card.
             let n_pins = symbols.get(&s.sym).map(|d| d.pins.len()).unwrap_or(0);
+            let mut done = false;
             if kind_of_symbol(&s.sym).is_some() && n_pins == pins.len() && s.pins != pins {
                 s.pins.clone_from(&pins);
-                changed += 1;
+                done = true;
             }
+            if channel.is_none() && !text.is_empty() && s.function_text.trim().is_empty() {
+                s.function_text = text.to_string();
+                done = true;
+            }
+            changed += usize::from(done);
         }
     }
     changed

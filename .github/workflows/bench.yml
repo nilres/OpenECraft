@@ -19,7 +19,7 @@ jobs:
     if: ${{ github.event_name != 'pull_request' || github.event.label.name == 'bench-5000' }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
       # The page editor (frame benchmark, picture sweep) builds the window crates.
       - name: Linux dependencies
@@ -33,7 +33,7 @@ jobs:
         run: cargo bench -p openecraft-canvas --bench frame --locked -- all
       # The picture sweep of every page (raster tests), too slow for every push.
       - if: ${{ !cancelled() }}
-        run: cargo test -p openecraft-canvas --release --locked -- --ignored every_page_draws_the_same_twice
+        run: cargo test -p openecraft-canvas --release --locked -- --ignored every_page_draws_the_same_twice the_scene_draws_every_page_as_the_painter
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

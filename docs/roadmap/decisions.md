@@ -11,7 +11,7 @@ state the question, the options and the recommendation. IDs are stable: `D-AGnn`
 | ID | Question | Decision | Date |
 | --- | --- | --- | --- |
 | <a id="d-ag02"></a>D-AG02 | What is a connection? ([AG-02](../architecture/coverage.md#ag-02-stable-identity-and-stored-data-of-derived-connections-nets-and-potentials-adr)) | As in EPLAN: connections are generated from the drawing; user data (number, colour, cross-section) is stored on connection definition points placed on the line ([E-06-021](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/06-connections.md)). | 2026-11-30 |
-| <a id="d-ag05"></a>D-AG05 | How is the content of a switched-off project option kept? ([AG-05](../architecture/coverage.md#ag-05-options-variants-macros-with-value-sets-and-placeholders-adr)) | **Open.** Options: A, objects stay in place with their option, shown faint or hidden and skipped by reports (EPLAN, [E-12-073](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/12-macros.md)); B, moved to a side store until switched on (current code). Recommendation: A. The user wants to learn how options are used first; left open for someone with that experience to decide (2026-12-03). Macros, variants, placeholders and value sets: [ADR 0017](../adr/0017-macros-as-component-classes.md) proposed (2026-12-05): macros are component classes, symbols declare inputs and draw by conditions. | – |
+| <a id="d-ag05"></a>D-AG05 | How is the content of a switched-off project option kept? ([AG-05](../architecture/coverage.md#ag-05-options-variants-macros-with-value-sets-and-placeholders-adr)) | **Yes, on the page** (option A): the content of a switched-off option stays on its page. One shared filter leaves it out of the netlist, checks, reports and exports, and a conventions test fails code that reads pages around that filter. The editor can show it faint or hide it (EPLAN, [E-12-073](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/12-macros.md)). Rejected: B, moved to a side store until switched on (the code before [2.23](phase-2-object-model.md#2-23)). Plan: [2.23](plans/2-23-project-options.md). Macros, variants, placeholders and value sets: [ADR 0017](../adr/0017-macros-as-component-classes.md), accepted 2026-12-22: macros are component classes, symbols declare inputs and draw by conditions. | 2026-12-22 |
 | <a id="d-ag06"></a>D-AG06 | Is a rule-based configuration layer (EPLAN Engineering Configuration) in scope? ([AG-06](../architecture/coverage.md#ag-06-rule-based-configuration-component-classes-instances-generation-adr)) | Yes, fully integrated in OpenECraft, in Rust on the same engine: component classes, parameters, rules and generation, with provenance of generated objects. | 2026-11-30 |
 | <a id="d-ag08"></a>D-AG08 | How are parts positioned in the 3D layout? ([AG-08](../architecture/coverage.md#ag-08-3d-layout-space-assemblies-mates-mounting-logic-drilling-and-nc-data-adr)) | Both, staged: handle and mounting-point pairs with snapping first ([E-16-084](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md)); parametric constraints stored in the same model from the start and kept by a constraint solver later (item 6.17), with no storage change. | 2026-11-30 |
 | <a id="d-ag21"></a>D-AG21 | How is a working section defined? ([AG-21](../architecture/coverage.md#ag-21-working-sections-subprojects-and-scoped-rights-adr)) | As in EPLAN: a saved filter ([E-01-140](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/01-project.md)), used for edit rights and exports; a subproject is a branch limited to the section that merges back. | 2026-11-30 |
@@ -100,11 +100,36 @@ Decided by the maintainer after the adversarial review of the roadmap, the plans
 ## Review of contributions (2026-12-16)
 
 Decided by the maintainer after reviewing a week of contributions against the roadmap and the target architecture.
+D-C3 was added later as a proposal and is not decided yet.
 
 | ID | Decision |
 | --- | --- |
 | <a id="d-c1"></a>D-C1 | **Foundations first.** A feature beyond EPLAN parity (phase 6), or a new slice of a phase-4 feature, starts only when the foundation items it would store its data in or build on are done: the object model and operations (phase 2), the project file and library items (phase 3), and the domain item it extends (for example rooms from walls, 6.20). Its **Needs** name those items, so the Needs rule ([D-S11](#d-s11)) holds it back. Until then an area gets bug fixes and content, not new features. Applied first to [6.5](phase-6-beyond.md#6-5) (#565). |
 | <a id="d-c2"></a>D-C2 | **Roadmap rows change by decision.** The scope, size and Needs of a roadmap item change only by a maintainer decision recorded here or in the item's plan, not inside the pull request that builds the item. A pull request that needs a larger item proposes the change in an issue first. |
+| <a id="d-c3"></a>D-C3 | **What plugins get beside the three tiers** (proposed; #1128, 2026-12-18). [ADR 0018](../adr/0018-extensions-and-code-mode.md) names the tiers: process plugins, WASM plugins ([2.13](phase-2-object-model.md#2-13)) and code mode ([2.50](phase-2-object-model.md#2-50)). Plugins also get distribution (install from a URL or Git, versions, updates), a supported API range, a company plugin set and a trust question before the first load. Adds items [2.51](phase-2-object-model.md#2-51) and [2.52](phase-2-object-model.md#2-52). |
+
+## Recorded from reviews (2026-12-19)
+
+Decisions made in pull requests and issue threads that the plan did not yet hold. Each is proposed for the maintainer's
+sign-off with its ADR, because the one-way parts change stored data.
+
+| ID | Decision |
+| --- | --- |
+| <a id="d-t1"></a>D-T1 | **Text sizes are ISO 3098 capital heights, and pages are checked for readability.** A stored text size is the nominal capital height in mm; the em-box basis is gone; limits are project properties (floor 1.0 mm error, minimum 1.8 mm warning); older projects are upgraded once, by an undoable step and the command `upgrade_text_heights` ([ADR 0020](../adr/0020-text-size-iso-3098.md), #813 PR 1 #906, PR 2 #1140). The roadmap row for the check is [F15.9](phase-4-parity/15-checks.md#f15-9). Proposed 2026-12-19. |
+| <a id="d-w1"></a>D-W1 | **Drawn wires embed their definition point, and connection classes are referenced by ID.** Amends [D-AG02](#d-ag02) and [ADR 0009](../adr/0009-connections-on-definition-points.md#amendment-2026-12-19-drawn-wires-embed-their-point): autoconnect lines keep placed points, a drawn wire carries the point data itself, a class is a field of the point and is referenced by ID, below the point's own value in the precedence. Design of [#643](https://github.com/nilres/OpenECraft/issues/643), slice PR 2 of that issue, in plan [2.20](plans/2-20-connections.md). Proposed 2026-12-19. |
+
+<a id="d-plc"></a>
+## The simulation against an external PLC (2026-12-21)
+
+Decided by the maintainer for [plan 6.1, PLC link](plans/6-1-plc-link.md) (#847), answering the open questions of the issue.
+
+| ID | Decision |
+| --- | --- |
+| <a id="d-plc1"></a>D-PLC1 | **PLC gateways, not a built-in vendor.** The simulation links to an external PLC through a new `Registry` extension point, `plc_backends`. The Structured Text interpreter is its built-in entry; external plugins declare PLC gateways: programs the editor starts once per simulation run and talks to in JSON lines over stdin and stdout. Vendor adapters (TwinCAT over ADS first) live outside the editor's build. They are process plugins, tier 1 of [ADR 0018](../adr/0018-extensions-and-code-mode.md): the WASM plugins of [2.13](phase-2-object-model.md#2-13) have no network. The editor's thread never talks to a gateway. |
+| <a id="d-plc2"></a>D-PLC2 | **Connection settings belong to the machine.** The chosen gateway and its arguments (AmsNetId, endpoint, GVL name) are stored by the editor per machine and given on the command line; the project stores nothing of them. |
+| <a id="d-plc3"></a>D-PLC3 | **No ADS library in the editor.** The editor, the command line and the MCP server get no dependency on a vendor's protocol (no `ads` crate); ADS is in the TwinCAT adapter. |
+| <a id="d-plc4"></a>D-PLC4 | **The project check never uses a gateway.** The check `simulation_scenarios` plays the scenarios with the built-in program, so it gives the same result on every machine and in CI. Playing them against a gateway is `simulate --plc` (command line, MCP) and *Play scenario* in the editor. |
+| <a id="d-plc5"></a>D-PLC5 | **Built now.** The PLC link is built before the Needs of [6.1](phase-6-beyond.md#6-1) (2.4, 3.12) are done, an exception to [D-C1](#d-c1): it stores nothing in the project, reads no query and uses no branch. Its steps go into one pull request, a commit per step. The rest of 6.1 keeps its Needs. |
 
 ## Provisional defaults
 
@@ -126,7 +151,6 @@ They answer the open questions of the [implementation plans](plans/).
 Asked one at a time, each with an explanation, a recommendation and what EPLAN does:
 
 1. The 14 rows marked as left out of the roadmap (groups A to D; EEC formats; EEC diagram editor).
-2. [D-AG05](#d-ag05): how the content of a switched-off project option is kept.
-3. [0.12](#d-0-12): review of the content of the generated benchmark projects.
-4. Confirm the provisional defaults [P-1 to P-7](#provisional-defaults).
-5. The limits of the 5,000-page benchmark, which were extrapolated, not measured.
+2. [0.12](#d-0-12): review of the content of the generated benchmark projects.
+3. Confirm the provisional defaults [P-1 to P-7](#provisional-defaults).
+4. The limits of the 5,000-page benchmark, which were extrapolated, not measured.

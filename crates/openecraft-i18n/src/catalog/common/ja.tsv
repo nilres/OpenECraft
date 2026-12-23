@@ -29,6 +29,10 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+Align bottom	下揃え
+Align left	左揃え
+Align right	右揃え
+Align top	上揃え
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
 Angle	角度
@@ -79,13 +83,16 @@ Catalog id	カタログ ID
 Category	カテゴリ
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centimetre	センチメートル
+Centre horizontally	左右中央揃え
 Centre point	中心
+Centre vertically	上下中央揃え
 Centred	中央
 Certificates	証明書
 Change	変更
 Changing the data or the results afterwards takes the signature away.	後からデータや結果を変更するとサインは取り消されます。
 Channel	チャンネル
 Characteristic	特性
+Check	チェック
 Check settings	チェックの設定
 Check {} failed: {}	チェック {} が失敗しました: {}
 Checking the project	プロジェクトをチェック中
@@ -126,6 +133,7 @@ Connection points	接続ポイント
 Connection points: {}	接続ポイント: {}
 Connections	接続
 Connector	コネクター
+Contact image	接点イメージ
 Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
 Contacts bounce when they close	接点は閉じるときにバウンスする
@@ -221,6 +229,7 @@ Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
 Escape route	避難経路
+Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
 Export as JSON…	JSON としてエクスポート…
 Export failed: {}	エクスポートに失敗しました: {}
@@ -265,6 +274,7 @@ Functional safety	機能安全
 Functions	機能
 Fuse	ヒューズ
 General	全般
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	ストリングの接続先の接続箱 (デバイス)。そこから各インバーターへ直流幹線が通ります。空欄: なし
 Gives up a subproject: its pages are unlocked again	サブプロジェクトを破棄します。そのページのロックが再び解除されます
 Gland plate	グランドプレート
@@ -313,6 +323,7 @@ Insulation test voltage (V)	絶縁試験電圧 (V)
 Integration	統合
 Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
+Invalid item number: {}	無効な項目番号: {}
 Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
@@ -324,6 +335,7 @@ Jumper	ジャンパー
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
+Label	ラベル
 Language	言語
 Languages	言語
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	許容される最大のグレア評価(UGR)、10～40。0: 用途の値
@@ -390,6 +402,8 @@ Material	材質
 Measured at the origin	引込口で測定
 Median {} %	中央値 {} %
 Medium	媒体
+Message	メッセージ
+Messages	メッセージ
 Metal carriers meeting at a node are connected	ノードで接する金属製支持材は接続されているとみなす
 Metre	メートル
 Millimetre	ミリメートル
@@ -509,6 +523,7 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	デバイスタグを構造と識別文字ごとに回路図の順序 (ページ、列、上から下) で番号付けします
 OK	OK
+Object	オブジェクト
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
@@ -523,6 +538,7 @@ Orientation	向き
 Other	その他
 Other aspect	その他のアスペクト
 Outer diameter	外径
+Outline	輪郭
 Output	出力
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
@@ -668,6 +684,7 @@ Reject	却下
 Relative humidity	相対湿度
 Relay	リレー
 Relay, time relay, counter	リレー、タイマーリレー、カウンター
+Release	リリース
 Released	リリース済み
 Released pages cannot be moved	リリース済みのページは移動できません
 Remark	備考
@@ -783,6 +800,7 @@ State	状態
 Status	ステータス
 Step {} of the batch ({}) failed, the batch was taken back: {}	バッチの手順 {} ({}) が失敗したため、バッチ全体を取り消しました: {}
 Stop	停止
+Stored scripts	保存済みスクリプト
 String	ストリング
 Strip	被覆剥き
 Structure	構造
@@ -820,6 +838,7 @@ Test instrument	測定器
 Test instruments (IEC 61557)	測定器 (IEC 61557)
 Tested by	試験者
 Text	テキスト
+Text height in mm	テキストの高さ (mm)
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
@@ -879,9 +898,11 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
 Unknown macro box	不明なマクロボックス
+Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown node: {}	不明なノード: {}
 Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
@@ -936,6 +957,7 @@ Working plane	作業面
 X position in mm (window macros)	X 位置 (mm、ウィンドウマクロ)
 Y position in mm, downwards (window macros)	Y 位置 (mm、下向き、ウィンドウマクロ)
 Yes	はい
+Yes / no	はい / いいえ
 Zs max (Ω)	Zs 最大 (Ω)
 access denied	アクセスが拒否されました
 approved	承認済み
@@ -976,6 +998,7 @@ yes	はい
 {} lx, uniformity {}	{} lx、均斉度 {}
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
+{} on page {}	ページ {1} 上の {0}
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} symbols	{} 個のシンボル

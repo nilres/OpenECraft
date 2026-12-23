@@ -294,6 +294,7 @@ pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen:
         }
         Ok(())
     })?;
+    next.languages.check_new(&prj.languages)?;
     // An ID derived from the key is no entry of `library_ids`: named there, the front end's fix-up
     // of the IDs (`Project::follow_library_ids`) keeps it instead of giving the new key a new one.
     for row in rows.iter().filter(|r| r.case != Case::RemovedInSource && !Project::ONE_ITEM_KINDS.contains(&r.kind.as_str())) {
@@ -514,6 +515,22 @@ pub fn sync_json(plan: &SyncPlan, source: &Path, dry_run: bool, chosen: &dyn Fn(
         "kept": plan.rows.iter().filter(|r| r.case != Case::Same).count() - taken,
         "notes": notes,
     })
+}
+
+/// The by-name imports of the front ends (3.13 PR 6: company forms, property libraries): the
+/// items of `incoming`, the project `prj` with an imported library merged into a copy of it,
+/// that the rule of a sync ([`plan`]) finds older than the project's item by the history of the
+/// folder `dir` ([`Case::OlderInSource`]): older revisions of items the project holds, which the
+/// import leaves out. As kind and key; an item the merge added or changed to a hash the history
+/// does not know is not older.
+pub fn older(fs: &dyn FileSystem, dir: &Path, prj: &Project, incoming: &Project) -> Result<BTreeSet<(String, String)>, String> {
+    let history = history::library(fs, dir);
+    if history.items.is_empty() {
+        return Ok(BTreeSet::new());
+    }
+    let ours = Side { items: library::items(prj)?.items, history, ..Side::default() };
+    let theirs = Side { items: library::items(incoming)?.items, ..Side::default() };
+    Ok(plan(&ours, &theirs).rows.into_iter().filter(|r| r.case == Case::OlderInSource).map(|r| (r.kind, r.key)).collect())
 }
 
 /// The items of `kinds` of the company library, the master library of General

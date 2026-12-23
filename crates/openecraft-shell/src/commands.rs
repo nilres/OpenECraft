@@ -46,6 +46,7 @@ pub enum Cmd {
     ProjectProperties,
     ProjectMaintenance,
     NewProjectId,
+    ReplayConflicts,
     Settings,
     Quit,
     // Home
@@ -137,6 +138,7 @@ pub enum Cmd {
     Increment,
     GridUnits,
     KeyboardCursor,
+    TextMode,
     AutoConnectSelection,
     JoinCollinear,
     ApplyConnDefs,
@@ -175,6 +177,7 @@ pub enum Cmd {
     ConnectionPoints,
     RevisionMarks,
     MacroBoxes,
+    SwitchedOffOptions,
     WireColours,
     HighlightDevice,
     Panes,
@@ -254,6 +257,7 @@ pub enum Cmd {
     Revisions,
     Compare,
     ChangeRequests,
+    Branches,
     Preplanning,
     SingleLine,
     Process,
@@ -270,10 +274,13 @@ pub enum Cmd {
     SymbolEditor,
     EditSymbol,
     ReplaceSymbol,
+    BulkReplaceSymbols,
+    PlaceInAnotherRepresentation,
     CopySymbolToProject,
     Forms,
     LibraryItems,
     SyncLibrary,
+    CheckLibraryFiles,
     ReportBlocks,
     ReportDesigner,
     PartsManagement,
@@ -492,6 +499,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::PathFunctionText
             | Cmd::WireTool
             | Cmd::TextTool
+            | Cmd::TextMode
             | Cmd::ConnDefTool
             | Cmd::CableDefTool
             | Cmd::StructureBoxTool
@@ -661,6 +669,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Removes what the project no longer uses and the accepted check messages no finding matches any more")),
     d(C::NewProjectId, "new_project_id", tr_const!("New project ID"), I::Info)
         .tip(tr_const!("Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own")),
+    d(C::ReplayConflicts, "replay_conflicts", tr_const!("Conflicts of the operation journal"), I::Warning).tool(ToolPane::ReplayConflicts)
+        .tip(tr_const!("Changes of the operation journal that conflict with changes made to the files meanwhile, such as a git pull: keep the files' value or take the journal's, property by property")),
     d(C::Settings, "settings", tr_const!("Settings…"), I::Settings).tip(tr_const!("Project and user settings in one dialog")),
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home
@@ -786,6 +796,10 @@ pub static ALL: &[Def] = &[
         .toggle()
         .keys("F9")
         .tip(tr_const!("A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it")),
+    d(C::TextMode, "text_mode", tr_const!("Text mode"), I::Text)
+        .toggle()
+        .keys("Shift+T")
+        .tip(tr_const!("Switches text mode on or off: every text of the selected symbol or wire, and then of the one clicked, is shown with a frame, empty ones too; drag a text to move it, turn it by its handle, make its box narrower or wider by its side grips and format it in the bar below it. Text mode stays on until Esc or this command ends it")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),
@@ -837,6 +851,9 @@ pub static ALL: &[Def] = &[
     d(C::ConnectionPoints, "connection_points", tr_const!("Connection points"), I::Pins).toggle(),
     d(C::RevisionMarks, "revision_marks", tr_const!("Revision marks"), I::RevisionMarks).toggle(),
     d(C::MacroBoxes, "macro_boxes", tr_const!("Macro boxes"), I::MacroBoxes).toggle().tip(tr_const!("Window macros placed on the pages (not printed)")),
+    d(C::SwitchedOffOptions, "switched_off_options", tr_const!("Switched-off options"), I::SwitchedOffOptions)
+        .toggle()
+        .tip(tr_const!("Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed")),
     d(C::WireColours, "wire_colours", tr_const!("Wire colours"), I::WireColours)
         .toggle()
         .tip(tr_const!("Draw wires in their colour (also in PDF and SVG); saved with the project")),
@@ -958,6 +975,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
+    d(C::Branches, "branches", tr_const!("Project branches"), I::Compare)
+        .tool(ToolPane::Branches)
+        .tip(tr_const!("Branches of the project folder: changes kept apart, reviewed and merged")),
     d(C::Preplanning, "preplanning", tr_const!("Pre-planning"), I::Preplanning)
         .tool(ToolPane::Preplanning)
         .tip(tr_const!("Plant segments with planned devices before the schematic")),
@@ -993,6 +1013,11 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Edits the definition of the symbol the selection is placed with")),
     d(C::ReplaceSymbol, "replace_symbol", tr_const!("Replace symbol…"), I::ReplaceSymbol)
         .tip(tr_const!("Draws the selected symbols with another symbol: their data stay and their wires follow the connection points")),
+    d(C::BulkReplaceSymbols, "bulk_replace_symbols", tr_const!("Bulk replace symbols"), I::ReplaceSymbol)
+        .tool(ToolPane::BulkReplace)
+        .tip(tr_const!("Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages")),
+    d(C::PlaceInAnotherRepresentation, "place_in_another_representation", tr_const!("Place in another representation"), I::SingleLine)
+        .tip(tr_const!("Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data")),
     d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
         .tip(tr_const!("Copies the built-in symbol of the selection into the symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor")),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
@@ -1001,6 +1026,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::SyncLibrary, "sync_library", tr_const!("Synchronize library…"), I::Compare)
         .tip(tr_const!("Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)")),
+    d(C::CheckLibraryFiles, "check_library_files", tr_const!("Check library files"), I::Check)
+        .tip(tr_const!("Reads every library file of the project folder and applies those another program changed, added or removed as one undo step; the editor also looks every 2 seconds, this check finds every change (desktop only)")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),

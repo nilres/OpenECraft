@@ -380,3 +380,41 @@ fn the_check_lists_an_iec_symbol_in_a_project_of_nfpa() {
     prj.standards.order = vec!["nfpa".into(), "iec".into()];
     assert!(prj.lower_standard_items(&used).is_empty(), "a pinned symbol is where it was put");
 }
+
+/// Checks that a project whose standard `acme` has the items of `library` keeps them on a save.
+fn kept(what: &str, library: Value) {
+    let mut acme = Project::default();
+    acme.standards.libraries.insert("acme".into(), serde_json::from_value(library).unwrap());
+    assert_eq!(Project::from_json(&acme.to_json()).unwrap().standards.libraries, acme.standards.libraries, "{what}");
+}
+
+/// A library with one page template of this content.
+fn template(content: Value) -> Value {
+    json!({ "page_template": [{ "name": "T", "content": content }] })
+}
+
+#[test]
+fn the_items_of_a_standard_are_kept_on_a_save() {
+    let when = json!({ "When": { "when": "usb", "draw": { "Circle": { "c": { "x": 0.0, "y": 0.0 }, "r": 1.0, "fill": false } } } });
+    let held = [
+        ("symbol with inputs", template(json!({ "symbol_defs": [{ "key": "user:s", "inputs": [{ "name": "usb" }] }] }))),
+        ("symbol with a condition", template(json!({ "symbol_defs": [{ "key": "user:s", "prims": [when] }] }))),
+        ("symbol with an item number", template(json!({ "symbol_defs": [{ "key": "user:s", "number": "1.10" }] }))),
+        ("symbol placed with values", template(json!({ "symbols": [{ "id": 1, "sym": "inst_socket_outlet?outlets=3" }] }))),
+        ("text changed at its symbol", template(json!({ "symbols": [{ "id": 1, "sym": "coil", "props": [{ "key": "device.description", "local": true }] }] }))),
+        ("part variant", template(json!({ "parts": [{ "number": "B", "variant_of": "A" }] }))),
+        ("address areas", template(json!({ "plc_cards": { "-K1": { "areas": [{ "start": 4, "size": 2 }] } } }))),
+        ("racks", template(json!({ "plc_stations": [{ "name": "S", "racks": [{ "number": "0" }] }] }))),
+        ("mounting pair", json!({ "macro": [{ "name": "M", "items": [{ "id": 1, "pair": { "handle": "start", "receiver": "start" } }] }] })),
+        ("number point", template(json!({ "conn_defs": [{ "id": 1, "hidden": true, "number": "5" }] }))),
+        ("further placement", template(json!({ "symbols": [{ "id": 2, "sym": "coil", "function": 1 }] }))),
+        ("jumper link", template(json!({ "strips": { "-X1": { "links": [{ "a": { "symbol": 1 }, "b": { "symbol": 2 } }] } } }))),
+        ("coupled plug", template(json!({ "plugs": { "-X1": { "mate": 7 } } }))),
+        ("part reference", template(json!({ "devices": { "-K1": { "parts": [{ "number": "A" }] } } }))),
+        ("region", template(json!({ "regions": [{ "id": 1 }] }))),
+        ("condition in a frame", json!({ "plot_frame": [{ "name": "F", "artwork": [when] }] })),
+    ];
+    for (what, library) in held {
+        kept(what, library);
+    }
+}

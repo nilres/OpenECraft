@@ -240,7 +240,7 @@ renames of `rename_structure`, `TYPED` already, are ops by ID (with A). Tests: b
 `~17`, `~17:A1|~23:B2`; a structure identifier may not start with `~`) and journal lines of version 2, 5b (#1413) wrote
 the device ops of the journal by ID, 5c (#1430) wrote every device and cable reference of a holder by ID in format
 2026.12.22, 5d (#1537) keyed the tables by device, the layings and the fluid links by ID (split layout 9, folder layout
-24) with a backup and a resumable upgrade of older folders, and 5e brought the documents and the ratchets up to date. The
+26) with a backup and a resumable upgrade of older folders, and 5e brought the documents and the ratchets up to date. The
 done-when test `no_device_or_cable_tag_is_stored_as_text_in_any_example` walks the store form of every example; its
 named exceptions are the rows of `names`, the own tags of cables and harnesses, the free texts of pages and
 property rows and the revisions (snapshots keep the texts of their time). The exchange form (clips, macros,
@@ -276,7 +276,7 @@ The recommended option is first; the work goes on with it until answered.
 1. "No tag stored as text": the persisted forms, with readable text derived in memory (keeps about 1,000 read sites), or
    also no text field in memory (much more work, and 2.19 changes the same readers again)?
 2. Older versions: no text copy, so they open the file read-only without structure, or a copy for them, which breaks the
-   done-when? Related: the open `BASE_FORMAT` question.
+   done-when? Related: the open `BASE_FORMAT` question. **Answered (2026-12-23):** no copy.
 3. Page codes such as `&EFS`: text until 4.6, as they are no part of a device tag, or segments now?
 4. 2.2b: a step of its own right after 2.3, or part of 2.19, with tags as text until then?
 5. Roadmap: 2.2 stays for 2.2a (M) and 2.2b gets an item of its own (L), or one row with size L? This plan changes no row.

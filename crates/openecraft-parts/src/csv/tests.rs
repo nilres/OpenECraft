@@ -81,7 +81,7 @@ fn connection_points_in_csv() {
     ];
     let csv = to_csv(std::slice::from_ref(&part));
     let header = csv.lines().next().unwrap();
-    assert!(header.contains(";Connection points;Catalog;Lifecycle;Successor;Clearance top;") && header.ends_with(";Terminal type;Wall mounting;Floor mounting;Restricted areas;Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of"));
+    assert!(header.contains(";Connection points;Catalog;Lifecycle;Successor;Clearance top;") && header.ends_with(";Terminal type;Wall mounting;Floor mounting;Restricted areas;Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of;Variant"));
     assert!(csv.contains("A1:5.5/0/60/up|14:40/74/55.25/down"));
     assert_eq!(from_csv(&csv).unwrap()[0].connection_points, part.connection_points);
     // Files without the column (older exports) have no points.
@@ -156,4 +156,14 @@ OWN.K1;NaN;inf;-inf;nan;1,5
     let p = &back[0];
     assert_eq!((p.price, p.width, p.height, p.depth, p.weight), (0.0, 0.0, 0.0, 0.0, 1.5));
     assert_eq!(*p, back[0].clone(), "a part equals its clone");
+}
+
+#[test]
+fn a_whole_variant_comes_back_whole() {
+    let base = Part { number: "OWN.K1".into(), accessories: vec!["OWN.A".into()], weight: 2.0, ..Default::default() };
+    let variant = Part { number: "OWN.K1-24V".into(), variant_of: "OWN.K1".into(), variant: "24V".into(), ..Default::default() };
+    let back = from_csv(&to_csv(&[base, variant])).unwrap();
+    assert_eq!((back[1].variant_of.as_str(), back[1].variant.as_str()), ("OWN.K1", "24V"));
+    let whole = crate::variant::resolve(&back[1], &|n| back.iter().find(|p| p.number == n));
+    assert!(whole.accessories.is_empty() && whole.weight == 0.0, "nothing is taken from the base");
 }

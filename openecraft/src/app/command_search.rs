@@ -139,6 +139,13 @@ impl App {
                         if !self.entry_runs(&h.item) {
                             r.inner.clone().on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing")));
                         }
+                        let refusal = match &h.item {
+                            Entry::Plugin(c) => (!enabled).then(|| self.plugin_command_refusal(c)),
+                            item => item.cmd().and_then(|c| self.cmd_refusal(c)),
+                        };
+                        if let Some(why) = refusal {
+                            r.inner.clone().on_disabled_hover_text(why);
+                        }
                         // Only when the selection moved: every frame would undo the wheel.
                         if selected && self.search.reveal {
                             r.inner.scroll_to_me(None);

@@ -103,7 +103,13 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   interpreter (`wire.number`, `wire.points`, `wire.name`). The session builds such a view once per analysis
   (`Analysis::id`), whatever else changed; the Connections pane draws the shipped view `connections`. The Cables
   pane draws the view `cables` (root `cable`) and takes the cores of a cable open from the device index
-  (`Index::cable_cores`), not from the pages.
+  (`Index::cable_cores`), not from the pages. The root `issue` lists the messages of the check (`Analysis::issues`),
+  each the object of its finding (`issue:<key>`, `Issue::finding_key`) with the page, object, check title and
+  category read without the interpreter; the session makes it again when the messages, the project or the language
+  changed, since a check run of a part replaces the messages of the same analysis. The root `comment` lists the
+  comments of the review (`comment:<id>`) and is made again after any change. The Messages pane draws the view
+  `messages` and keeps its switches (severity, accepted, page) and the column sorted by; the Review pane lists the
+  view `comments` and keeps its switches (all pages, done ones).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 
@@ -210,6 +216,26 @@ invalidates only the routes of its component and, with early cut-off, nothing do
 Length and route properties (`route.length`, `route.segments`) are read-only block properties that depend on the
 result. Routing a whole project is a job with partial results (by component) and progress; the page on screen is
 served from the cache first.
+
+### Today's records
+
+The project already holds most of these tables. Item 2.27 extends its records instead of adding a second network beside
+them ([plan](../roadmap/plans/2-27-routing-networks.md)). Where the text above and the table below differ, the table says
+what is built; the text above is the target.
+
+| Table or column here | Record today (`openecraft-model`) | Difference |
+| --- | --- | --- |
+| `route_segment` in a cabinet | Cable duct: `PanelItem` of the kind `Duct`; drawn path: `RoutingPath` in `Enclosure::paths` | The edge of a duct is its centre line and is not stored. A path is a chain of stretches with one ID |
+| `route_node` in a cabinet | Computed: ends and junctions of ducts, corners of a path | Not stored, so it cannot be named by a pin |
+| `route_node`, `route_segment` of the plant | `Field::nodes`, `Field::segments` | Coordinates in metres on no page; places of devices are `Field::places` |
+| `route_segment` between buildings | `Layout::site_links` | Joins two building entries; 2.27 leaves it as it is |
+| Medium class, cross-section | `RoutingPath::kind`, `classes`, `width`, `reserve`; `Segment::classes`, `width`, `height`, `reserve` | |
+| Length override | `Segment::length`, `SiteLink::length` | On a path with 2.27 PR 1 |
+| Closed flag | None | On a path with 2.27 PR 1, on a duct with PR 2, on a segment with PR 4 |
+| `route_pin` of a cable of the plant | `RouteDef` (`via`, `avoid`) | `via` names nodes in order, `avoid` segments |
+| `route_pin` in a cabinet | `Layout::controls`, `Layout::frozen` | Points in space, not segments; segments with 2.27 PR 3 |
+| `route`, `fill` | The queries `wiring_of`, `rerouted`, `duct_fill`, `field_plan` and those of the 3D router | |
+| `joint_path` | None | F09.13 |
 
 ## Regions
 

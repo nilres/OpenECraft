@@ -44,7 +44,7 @@ pub struct Layout {
     #[serde(skip_serializing_if = "is_on")]
     pub auto_glands: bool,
     /// 3D macros of the project (groups of items to insert again).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "super::device_ref::by_text")]
     pub macros: Vec<PanelMacro>,
     /// Rules of the 3D routing.
     #[serde(skip_serializing_if = "super::routing3d::RoutingRules::is_default")]
@@ -923,6 +923,9 @@ pub struct Enclosure {
     /// Rooms: walls inside the room.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub inner_walls: Vec<InnerWall>,
+    /// Rooms: the texts of the floor plan that text mode moved, turned or formatted.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub plan_texts: Vec<RoomText>,
     /// Rooms: id of the level of a building the room is on, 0 for none; `site` is then
     /// measured in the building's floor plan and the room stands on the level's floor.
     #[serde(skip_serializing_if = "is_zero")]
@@ -931,6 +934,10 @@ pub struct Enclosure {
     /// (see `crate::panel::planes`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub planes: Vec<MountingPlane>,
+    /// Relations between points of the items that the user states (see
+    /// `crate::panel::constraints`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub constraints: Vec<Constraint>,
     /// Ratings of the assembly (IEC 61439): set on the left enclosure of a line-up,
     /// they hold for the whole line-up (see `crate::assembly`).
     #[serde(skip_serializing_if = "AssemblyRatings::is_default")]
@@ -1095,6 +1102,10 @@ pub struct PanelItem {
     /// An explicit free placement must not acquire an inferred legacy rail parent.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub mounting_explicit: bool,
+    /// The points of the device and of its rail that lie on each other (roadmap 2.26,
+    /// `crate::panel::pairs`); empty for a device clipped on anywhere along its rail.
+    #[serde(skip_serializing_if = "MountPair::is_empty")]
+    pub pair: MountPair,
     /// Round cutout (diameter = width).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub round: bool,
@@ -1125,6 +1136,87 @@ pub struct PanelItem {
     /// while it is wired).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub uncovered: bool,
+    /// Place and look of the item's label (the tag of a device, the cross-section and cut
+    /// length of a rail, duct or busbar, the part number of an accessory) where the user set
+    /// them; by default the drawing places and sizes it.
+    #[serde(skip_serializing_if = "ItemLabel::is_auto")]
+    pub label: ItemLabel,
+}
+
+/// A handle of an item and the mounting point of its support ([`PanelItem::mounted_on`])
+/// it was put on, by their keys (`docs/architecture/layout-3d.md`, "Pairing").
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MountPair {
+    pub handle: String,
+    pub receiver: String,
+}
+
+impl MountPair {
+    pub fn is_empty(&self) -> bool {
+        self.handle.is_empty() && self.receiver.is_empty()
+    }
+}
+
+/// A text of the floor plan of a room as text mode left it: `label.offset` is the point the
+/// text is aligned at from its automatic place (mm of the room), `label.size` its height in mm
+/// of the room (unset: as high on the screen at every zoom as the floor plan draws it); it has
+/// no box width.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RoomText {
+    pub of: RoomTextOf,
+    #[serde(default)]
+    pub label: ItemLabel,
+}
+
+/// Which text of the floor plan of a room a [`RoomText`] is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum RoomTextOf {
+    /// Number and length of the wall with this index.
+    Wall(u16),
+    /// Number and length of the inner wall with this id.
+    Inner(u64),
+    /// The name of the cabinet (enclosure) with this id standing in the room.
+    Cabinet(u64),
+    /// The tag (or part number) of the item with this id standing on the floor.
+    Item(u64),
+}
+
+/// Place and look of the label of a panel item, as far as the user set them; what is not
+/// set the drawing chooses.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ItemLabel {
+    /// Middle of the label from the middle of the item, mm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<P>,
+    /// Angle in degrees, counter-clockwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f32>,
+    /// Text height in mm of the enclosure.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f32>,
+    /// Width of the text box in mm, at which the text wraps (0: as wide as the text).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub width: f32,
+    /// Bold, italic and the other settings of the letters.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub text: super::PropText,
+}
+
+impl ItemLabel {
+    /// Nothing set: the drawing places and sizes the label.
+    pub fn is_auto(&self) -> bool {
+        *self == ItemLabel::default()
+    }
+
+    /// The numbers are usable (a file may hold anything).
+    pub fn is_valid(&self) -> bool {
+        self.offset.is_none_or(|o| o.x.is_finite() && o.y.is_finite())
+            && self.angle.is_none_or(f32::is_finite)
+            && self.size.is_none_or(|s| s.is_finite() && s > 0.0)
+            && self.width.is_finite()
+    }
 }
 
 super::device_ref::ref_pairs!(
@@ -1450,6 +1542,98 @@ pub enum Face {
     Plane(u64, u8),
 }
 
+/// A relation between points of panel items of one enclosure (ADR 0011): stored and checked,
+/// no item follows it. Whether it holds is computed (`crate::panel::constraints::evaluate`),
+/// never stored; one whose item is gone stays until it is deleted.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Constraint {
+    pub id: u64,
+    pub kind: ConstraintKind,
+    /// The points it relates: two, one for `fix`.
+    pub refs: Vec<ConstraintRef>,
+    /// `distance`, `offset`: mm; `angle`: degrees.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub value: f32,
+    /// The direction in the enclosure it is measured in; `distance` without one: the
+    /// straight line.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub axis: Option<Axis>,
+    /// `fix`: the place in the enclosure (x to the right, y down, z towards the door), mm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 3]>,
+    /// It is to hold; otherwise it only measures and is not checked.
+    pub driving: bool,
+}
+
+impl Default for Constraint {
+    fn default() -> Self {
+        Constraint { id: 0, kind: ConstraintKind::Coincide, refs: Vec::new(), value: 0.0, axis: None, at: None, driving: true }
+    }
+}
+
+/// A point of a panel item by its key (`crate::panel::constraints::point`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConstraintRef {
+    pub item: u64,
+    pub point: String,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConstraintKind {
+    /// The points lie on each other.
+    #[default]
+    Coincide,
+    /// The points have the same coordinate on the axis.
+    Align,
+    /// The points are `value` mm apart.
+    Distance,
+    /// The second point lies `value` mm further along the axis than the first.
+    Offset,
+    /// The second item is turned by `value` degrees against the first on their face.
+    Angle,
+    /// The point stays where it is.
+    Fix,
+}
+
+impl ConstraintKind {
+    pub const ALL: [ConstraintKind; 6] = [Self::Coincide, Self::Align, Self::Distance, Self::Offset, Self::Angle, Self::Fix];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Coincide => "coincide",
+            Self::Align => "align",
+            Self::Distance => "distance",
+            Self::Offset => "offset",
+            Self::Angle => "angle",
+            Self::Fix => "fix",
+        }
+    }
+}
+
+/// A direction of an enclosure: x to the right, y down, z towards the door.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Axis {
+    X,
+    Y,
+    Z,
+}
+
+impl Axis {
+    pub const ALL: [Axis; 3] = [Axis::X, Axis::Y, Axis::Z];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Axis::X => "x",
+            Axis::Y => "y",
+            Axis::Z => "z",
+        }
+    }
+}
+
 /// A mounting plane inside a cabinet beside its own faces: a sheet parallel to one of
 /// them that carries devices, rails and cable ducts on both of its sides, e.g. a plate
 /// on stand-offs in front of the mounting plate, a partition between two walls or a
@@ -1740,8 +1924,10 @@ impl Default for Enclosure {
             room: 0,
             outline: Vec::new(),
             inner_walls: Vec::new(),
+            plan_texts: Vec::new(),
             level: 0,
             planes: Vec::new(),
+            constraints: Vec::new(),
             ratings: Default::default(),
             separation: None,
         }
@@ -1827,9 +2013,23 @@ impl PanelItem {
     pub fn seated_on(&self, rail: &PanelItem) -> bool {
         let anchor = self.rail_anchor();
         self.kind == ItemKind::Device && rail.kind == ItemKind::Rail && self.rail_vertical!=rail.horizontal()
-            && self.face == rail.face && if rail.horizontal() {(rail.x..=rail.x+rail.w).contains(&anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
-            else {(rail.y..=rail.y+rail.h).contains(&anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
+            && self.face == rail.face && if rail.horizontal() {rail.spans(anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
+            else {rail.spans(anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
             && (self.z + self.rail_mount.clip_on - rail.z - rail.d).abs() < 0.01
+    }
+
+    /// Rails: whether the place `at` (x, or y on a rail that runs down) lies on its length. The ends
+    /// have a tolerance: a device mounted on one or moved with its rail is off by the last digits.
+    pub fn spans(&self, at: f32) -> bool {
+        let start = if self.horizontal() { self.x } else { self.y };
+        (start - 0.01..=start + self.length() + 0.01).contains(&at)
+    }
+
+    /// Forgets the mounting pair of an item without a support.
+    pub fn unpair_loose(&mut self) {
+        if self.mounted_on == 0 {
+            self.pair = MountPair::default();
+        }
     }
 
     pub fn seat_on(&mut self, rail: &PanelItem) {

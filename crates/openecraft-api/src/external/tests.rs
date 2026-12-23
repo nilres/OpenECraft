@@ -772,7 +772,8 @@ fn an_external_plugin_is_told_only_of_the_areas_it_subscribed_to_with_the_steps(
     let req = sent.lock().unwrap()[0].clone();
     assert_eq!(req["pages"], json!([]));
     assert!(!req["enclosures"].as_array().unwrap().is_empty(), "{req}");
-    assert_eq!(req["steps"], json!([{ "kind": "do", "origin": "cli", "command": "add_enclosure" }]));
+    assert_eq!(req["steps"], json!([{ "seq": req["steps"][0]["seq"], "kind": "do", "origin": "cli", "command": "add_enclosure" }]));
+    assert!(req["steps"][0]["seq"].as_u64().unwrap() > 0);
 }
 
 #[test]
@@ -816,11 +817,112 @@ fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
     assert!(err.contains("symbols"), "{err}");
 }
 
+/// An event of the steps `seqs`.
+fn stepped(revision: u64, seqs: &[u64]) -> crate::ProjectEvent {
+    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into() }).collect();
+    crate::ProjectEvent { revision, pages: vec![revision], steps, ..Default::default() }
+}
+
+#[test]
+fn a_plugin_with_an_interval_gets_quick_edits_as_one_request_in_order() {
+    let info = Info { id: "slow_events".into(), name: Text::Owned("Slow events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let plugin = External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "events": [{ "event": "changed", "interval": 1 }] })),
+        Some(m) if m.starts_with("event") => {
+            log.lock().unwrap().push(req.clone());
+            Ok(json!({}))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("events".into())).unwrap();
+    let handler = p.list()[0].registry.events[0].clone();
+    let prj = openecraft_core::sample::demo_project();
+    for n in 1..=10 {
+        (handler.run)(&prj, &stepped(n, &[n])).unwrap();
+    }
+    assert!(sent.lock().unwrap().is_empty());
+    let deadline = std::time::Instant::now() + Duration::from_secs(20);
+    while sent.lock().unwrap().is_empty() && std::time::Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let requests = std::mem::take(&mut *sent.lock().unwrap());
+    assert_eq!(requests.len(), 1, "{requests:?}");
+    let revisions: Vec<u64> = requests[0]["events"].as_array().unwrap().iter().map(|e| e["revision"].as_u64().unwrap()).collect();
+    assert_eq!((requests[0]["method"].clone(), requests[0]["since"].clone(), revisions), (json!("events"), json!(0), (1..=10).collect()));
+    assert_eq!(requests[0]["events"][9]["steps"][0]["seq"], json!(10));
+    // The next request starts after the last step sent; a plugin dropped sends what it gathered.
+    (handler.run)(&prj, &stepped(11, &[11])).unwrap();
+    drop((handler, p));
+    let requests = sent.lock().unwrap().clone();
+    assert_eq!((requests.len(), requests[0]["since"].clone(), requests[0]["events"][0]["revision"].clone()), (1, json!(10), json!(11)));
+}
+
+#[test]
+fn events_a_plugin_failed_to_take_are_sent_again_with_the_next() {
+    let fail = Arc::new(std::sync::atomic::AtomicBool::new(true));
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let (log, failing) = (sent.clone(), fail.clone());
+    let outbox = Outbox::new(
+        Arc::new(move |req: &Value| match failing.load(std::sync::atomic::Ordering::SeqCst) {
+            true => Err("busy".to_string()),
+            false => {
+                log.lock().unwrap().push(req.clone());
+                Ok(json!({}))
+            }
+        }),
+        Duration::from_secs(3600),
+    );
+    outbox.push(&stepped(1, &[1, 2])).unwrap();
+    outbox.flush();
+    // The error comes with the next event, which is sent with the one that failed.
+    assert_eq!(outbox.push(&stepped(2, &[3])), Err("busy".to_string()));
+    fail.store(false, std::sync::atomic::Ordering::SeqCst);
+    outbox.flush();
+    outbox.push(&stepped(3, &[4])).unwrap();
+    outbox.flush();
+    let requests = sent.lock().unwrap().clone();
+    let revisions = |r: &Value| r["events"].as_array().unwrap().iter().map(|e| e["revision"].as_u64().unwrap()).collect::<Vec<_>>();
+    assert_eq!((revisions(&requests[0]), requests[0]["since"].clone()), (vec![1, 2], json!(0)));
+    assert_eq!((revisions(&requests[1]), requests[1]["since"].clone()), (vec![3], json!(3)));
+    // More events than the log holds steps become one of everything.
+    for n in 0..=MAX_PENDING as u64 {
+        outbox.push(&stepped(10 + n, &[10 + n])).unwrap();
+    }
+    outbox.flush();
+    let last = sent.lock().unwrap().last().unwrap().clone();
+    assert_eq!((revisions(&last), last["events"][0]["everything"].clone()), (vec![10 + MAX_PENDING as u64], json!(true)));
+}
+
+#[test]
+fn since_is_the_last_step_sent_also_after_the_log_started_again() {
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let outbox = Outbox::new(
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req["since"].clone());
+            Ok(json!({}))
+        }),
+        Duration::from_secs(3600),
+    );
+    outbox.push(&stepped(1, &[5, 6])).unwrap();
+    outbox.flush();
+    // Another project: its log counts from 1 again.
+    outbox.push(&stepped(2, &[1])).unwrap();
+    outbox.flush();
+    outbox.push(&stepped(3, &[2])).unwrap();
+    outbox.flush();
+    assert_eq!(*sent.lock().unwrap(), [json!(0), json!(6), json!(1)]);
+}
+
 #[test]
 fn an_event_gets_less_time_than_a_command() {
     assert_eq!(time_for(&json!({ "method": "command" }), TIMEOUT), TIMEOUT);
     assert_eq!(time_for(&json!({ "method": "event" }), TIMEOUT), EVENT_TIMEOUT);
     assert_eq!(time_for(&json!({ "method": "event" }), Duration::from_secs(1)), Duration::from_secs(1));
+    assert_eq!(time_for(&json!({ "method": "events" }), TIMEOUT), EVENT_TIMEOUT);
 }
 
 #[test]
@@ -1058,9 +1160,10 @@ fn drawn_with_snapshots(source: Option<Arc<dyn openecraft_core::model::page_grap
     let mut page = prj.pages.last().unwrap().clone();
     page.id = prj.new_id();
     page.name = "Parked".into();
-    prj.model_options.options.push(ModelOption { name: "Off".into(), active: false, parked: vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    prj.model_options.options.push(ModelOption { name: "Off".into(), active: false, members: [page.id].into(), ..Default::default() });
+    prj.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }]);
     if let Some(source) = &source {
-        for pg in prj.pages.iter_mut().chain(parked_pages(&mut prj.model_options)) {
+        for pg in prj.whole_pages_mut() {
             let summary = pg.graphics().summary();
             pg.put_on_disk(source.clone(), "hash".into(), summary);
         }
@@ -1070,17 +1173,9 @@ fn drawn_with_snapshots(source: Option<Arc<dyn openecraft_core::model::page_grap
     prj
 }
 
-fn parked_pages(options: &mut openecraft_core::model::options::ModelOptions) -> impl Iterator<Item = &mut openecraft_core::model::Page> {
-    options.options.iter_mut().flat_map(|o| o.parked.iter_mut()).filter_map(|p| match &mut p.item {
-        openecraft_core::model::options::Item::Page(pg) => Some(&mut **pg),
-        _ => None,
-    })
-}
-
 /// The shapes of every page of the project: its pages, the parked ones, those of its revisions and their projects.
 fn all_shapes(prj: &Project) -> Vec<usize> {
-    let mut prj = prj.clone();
-    let mut n: Vec<usize> = prj.pages.iter_mut().chain(parked_pages(&mut prj.model_options)).map(|pg| pg.graphics().shapes().len()).collect();
+    let mut n: Vec<usize> = prj.whole_pages().map(|pg| pg.graphics().shapes().len()).collect();
     n.extend(prj.revisions.iter().flat_map(|r| r.pages.0.iter()).map(|pg| pg.graphics().shapes().len()));
     n.extend(prj.revisions.iter().flat_map(|r| r.project.0.pages.iter()).map(|pg| pg.graphics().shapes().len()));
     n
@@ -1100,6 +1195,7 @@ fn the_engineering_form_loads_no_drawing_of_revisions_or_parked_pages() {
     assert_eq!(edited.pages[1].description, "Second");
     let mut expected = prj.clone();
     expected.pages[1].description = "Second".into();
+    expected.format = expected.file_format();
     assert!(edited == expected, "the drawings on disk stay there");
     let sent = &log.lock().unwrap()[1]["project"];
     let revisions = sent["revisions"].as_array().unwrap();
@@ -1518,5 +1614,5 @@ fn translators_are_read_from_describe_and_answered_by_translate() {
     let c = p.command("machine_translate").unwrap().clone();
     let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
     assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
-    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(missing[0].to_uppercase().as_str()));
+    assert_eq!(prj.languages.lookup(&missing[0], "de").as_deref(), Some(missing[0].to_uppercase().as_str()));
 }

@@ -124,6 +124,7 @@ const PARTS_FOLDER: &str = "data/parts/";
 const PART_KEY: &str = "number";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
 const NEXT_ID: &str = "next_id";
+pub(crate) const NEXT_ID_FILE: &str = "data/next_id.json";
 const ORDER: &str = "order";
 /// Folder of the embedded files of the split format, named by their hash.
 pub const EMBEDDED: &str = "files/";
@@ -318,10 +319,61 @@ impl Kept {
 /// Whether the files of a store are not those this version writes for `base`: their layout is older
 /// (one line, defaults written out), their format is older (the identifiers are texts), or the rows
 /// in `structures` (the file of the store, if any) are not the rows of `base` (loading joined a row
-/// away, gave ids). The first commit against such a base writes every file again
+/// away, gave ids), or a row of a device name is not ([`joined_names`]). The first commit against such a base writes every file again
 /// ([`split_since_as`] with `upgrade`). A store whose files cannot be read counts as stale.
 pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
-    older(index) || other_rows(structures, base)
+    older(index) || parks_options(index) || other_rows(structures, base) || joined_names(index, base)
+}
+
+/// Whether the index holds a row of a device name that `base`, read from it, joined into another one of
+/// the same name ([`Project::resolve_names`]), or a row a merge kept for the files that name it: files may
+/// name a device or cable by an id the next index has no row of.
+fn joined_names(index: Option<&[u8]>, base: &Project) -> bool {
+    use crate::model::names::{Kind, ObjectName, Texts};
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        names: Vec<ObjectName>,
+    }
+    let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return false };
+    let mut other = head.project.names.iter().filter(|n| n.removed || (n.kind == Kind::Device && base.names.tag_of(n.id).is_none())).peekable();
+    if other.peek().is_none() {
+        return false;
+    }
+    let texts = Texts::of(&base.structures);
+    other.any(|n| n.removed || base.names.contains_key(&n.tag(&texts)))
+}
+
+/// Whether the index holds content parked in the model options, as versions before roadmap 2.23
+/// wrote it: reading put it on its pages, whose files are to be written with the index then.
+fn parks_options(index: Option<&[u8]>) -> bool {
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        model_options: HeadOptions,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadOptions {
+        options: Vec<HeadOption>,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadOption {
+        parked: Vec<serde::de::IgnoredAny>,
+    }
+    let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok());
+    head.is_some_and(|h| h.project.model_options.options.iter().any(|o| !o.parked.is_empty()))
 }
 
 /// Whether the rows in `structures` (the file of a store, if any) are not the rows of `base`.
@@ -336,7 +388,7 @@ fn other_rows(structures: Option<&[u8]>, base: &Project) -> bool {
 /// rows that loading joined or gave ids): its files name each other by what it changed, so one
 /// of them left as it was does not fit the others written again.
 pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
-    head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !other_rows(structures, base)
+    head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !parks_options(index) && !other_rows(structures, base) && !joined_names(index, base)
 }
 
 /// Whether the file `name`, as this version writes it of files of an older layout (`index`),
@@ -407,6 +459,15 @@ fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
     let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
     let format = head.project.format.map_or(FileFormat::default(), |f| crate::model::file_format::of_value(&f).unwrap_or(FileFormat::from(u32::MAX)));
     Some((head.layout, format))
+}
+
+/// The page file and the graphics file of the page that `path`, one of the two, belongs to; none for another file.
+pub fn page_files(path: &str) -> Vec<String> {
+    let page = graphics::page_file(path).or_else(|| {
+        let stem = path.strip_prefix(PAGES)?.strip_prefix('/')?.strip_suffix(".json")?;
+        (!stem.contains('/')).then(|| path.to_string())
+    });
+    page.map(|page| { let drawn = format!("{}{}", page.trim_end_matches(".json"), graphics::EXT); vec![page, drawn] }).unwrap_or_default()
 }
 
 /// The files of the project.
@@ -705,10 +766,10 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     if last_rows.as_ref().is_some_and(|last| !rows.agree_blocks(last, prj)) {
         kept.fields.retain(|field| !matches!(*field, "report_blocks" | "preplanning"));
     }
-    // The holders name their devices and cables by id, the tables by device are keyed by it: one whose
-    // id is gone is written as its text now (the tables compare by tag, not by id).
-    let moved = last.is_some_and(|last| prj.refs_moved_from(last));
-    if moved {
+    // The holders name their devices and cables by id, the tables by device are keyed by it: what shows a tag
+    // whose id is another now is written again (the tables compare by tag, not by id).
+    let moved = last.map(|last| prj.refs_moved_from(last)).unwrap_or_default();
+    if !moved.is_empty() {
         kept.fields.retain(|field| !crate::model::Project::REF_FIELDS.contains(field) && !BY_DEVICE.contains(field));
     }
     let embedded = Rc::new(RefCell::new(Files::new()));
@@ -719,7 +780,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     let unique = |pages: &[Page]| pages.iter().map(|pg| pg.id).collect::<BTreeSet<_>>().len() == pages.len();
     let own_pages = unique(&prj.pages);
     let before: BTreeMap<u64, &Page> = last.filter(|last| unique(&last.pages)).map(|last| last.pages.iter().map(|pg| (pg.id, pg)).collect()).unwrap_or_default();
-    let unchanged = |pg: &Page, was: &Page| !moved && pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
+    let unchanged = |pg: &Page, was: &Page| pg == was && !moved.on(pg) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
             if own_pages && (only.is_none() || scope.is_some()) {
@@ -731,7 +792,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        if was.is_some_and(|was| !moved && graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
+                        if was.is_some_and(|was| graphics::engineering_eq(pg, was) && !moved.on(pg) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
                             files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
@@ -1292,7 +1353,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         let own = prj.complete();
         structure_refs::carry(&own.structures, &from.structures, pages.iter_mut().filter(|pg| ours.contains(&pg.id)));
         if !index {
-            structure_refs::carry_parked(&own.structures, &from.structures, &mut out.model_options);
+            structure_refs::carry_switched_off(&own.structures, &from.structures, &mut out.model_options);
         }
         // The report blocks and pre-planning segments of our side follow the rename too.
         if !theirs("report_blocks") {
@@ -1310,6 +1371,8 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         out.next_id = out.next_id.max(from.next_id);
     }
     out.fix_next_id();
+    // The pages and the options can come from different sides.
+    crate::options::settle(&mut out);
     // Its number stays registered when the files taken over lost the client file: the
     // next save writes it again.
     if let Some(own) = prj.clients.get(prj.client).filter(|_| prj.client != 0 && out.clients.get(prj.client).is_none()) {

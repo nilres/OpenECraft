@@ -317,6 +317,12 @@ pub fn device_key(tag: &str, id: Option<u64>) -> std::borrow::Cow<'_, str> {
     }
 }
 
+/// Writes a field of the project whose references are no holders of its devices (`Project::bind_devices` does not
+/// walk them: the 3D macros of the layout) as texts: reading would not find the tags of their ids.
+pub fn by_text<T: serde::Serialize, S: serde::Serializer>(value: &T, s: S) -> Result<S::Ok, S::Error> {
+    super::structure_refs::nested(|| value.serialize(s))
+}
+
 impl<'de, R: Reference> serde::Deserialize<'de> for RefText<R> {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         struct Form<R>(std::marker::PhantomData<R>);

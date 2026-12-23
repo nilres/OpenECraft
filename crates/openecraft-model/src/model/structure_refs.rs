@@ -12,7 +12,7 @@
 //! Which form is written is chosen by thread-local switches, like the writers of
 //! `model::document`: the store form is on only inside [`store_form`] (what writes a
 //! project to disk) and only for the holders of the project's own structure
-//! ([`pages`]: the `pages` field, the parked pages of the options, `report_blocks` and
+//! ([`pages`]: the `pages` field, the switched-off pages, `report_blocks` and
 //! `preplanning`). Everything else,
 //! also a project nested in a project ([`nested`]), keeps the text. Both forms are read
 //! everywhere; ids are resolved at the end of [`Project::read_json`] ([`reading`]).
@@ -43,17 +43,28 @@ pub struct Rows([HashMap<String, u64>; 6], Rc<Vec<ObjectName>>, Rc<Tags>);
 #[derive(Debug, Default, PartialEq)]
 struct Tags([HashMap<String, u64>; 2]);
 
+/// The ids the store form names cables by: none for a tag two cables have ([`crate::Project::cable`]), nor for
+/// an id two cables have, which reading could not tell apart.
+pub(crate) fn cable_ids(cables: &[crate::model::Cable]) -> HashMap<&str, u64> {
+    let mut held: HashMap<u64, usize> = HashMap::with_capacity(cables.len());
+    let mut ids: HashMap<&str, u64> = HashMap::with_capacity(cables.len());
+    for c in cables.iter().filter(|c| c.id != 0) {
+        *held.entry(c.id).or_default() += 1;
+        if !c.tag.is_empty() {
+            ids.entry(c.tag.as_str()).and_modify(|id| *id = 0).or_insert(c.id);
+        }
+    }
+    ids.retain(|_, id| held.get(&*id) == Some(&1));
+    ids
+}
+
 impl Rows {
     /// The rows of the project and its names (`crate::names`): what the store form writes.
     pub fn of_project(prj: &Project) -> Rows {
         let mut rows = Rows::of(&prj.structures);
         rows.1 = Rc::new(prj.names());
         let devices = prj.names.iter().map(|(tag, id)| (tag.clone(), *id)).collect();
-        let mut cables = HashMap::new();
-        for c in prj.cables.iter().filter(|c| c.id != 0 && !c.tag.is_empty()) {
-            // A tag of two cables names neither ([`crate::Project::cable`]).
-            cables.entry(c.tag.clone()).and_modify(|id: &mut u64| *id = 0).or_insert(c.id);
-        }
+        let cables = cable_ids(&prj.cables).into_iter().map(|(tag, id)| (tag.to_string(), id)).collect();
         rows.2 = Rc::new(Tags([devices, cables]));
         rows
     }
@@ -476,9 +487,9 @@ impl Project {
         let before = PENDING.with(|p| p.replace(waiting));
         self.resolve_structure_refs();
         PENDING.with(|p| p.set(before));
-        self.resolve_names();
+        let rowless = self.resolve_names();
         if ids {
-            self.resolve_device_keys();
+            self.resolve_device_keys(&rowless);
         }
     }
 
@@ -573,13 +584,9 @@ pub fn carry_segments(from: &Structures, to: &Structures, segments: &mut [Segmen
     }
 }
 
-/// [`carry`] for the parked pages of the model options of `prj`.
-pub fn carry_parked(from: &Structures, to: &Structures, held: &mut crate::model::options::ModelOptions) {
-    let parked = held.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
-        crate::model::options::Item::Page(pg) => Some(&mut **pg),
-        _ => None,
-    });
-    carry(from, to, parked);
+/// [`carry`] for the switched-off pages of the model options `held`.
+pub fn carry_switched_off(from: &Structures, to: &Structures, held: &mut crate::model::options::ModelOptions) {
+    carry(from, to, held.switched_off_pages_mut());
 }
 
 pub fn page_field(pg: &mut Page, aspect: Aspect) -> &mut String {

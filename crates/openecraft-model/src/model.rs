@@ -32,6 +32,7 @@ pub mod process;
 pub mod options;
 pub mod page_templates;
 pub mod page_types;
+pub mod scripts;
 pub mod graphics;
 pub mod potentials;
 pub mod checks;
@@ -147,9 +148,14 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// of the rows, so they refuse the file. Only a project that held a property id (a value
 /// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
 /// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
-/// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
-/// dropped on a save too) or a PLC station was written in it; every other stayed in
-/// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
+/// which those builds would drop on a save), a dictionary entry with placeholders
+/// ([`translation::Languages::holds_newest`], which those builds would take as a literal text), a check scheme with trades ([`checks::CheckScheme::trades`],
+/// dropped on a save too), an item number of a symbol or function definition of its own
+/// (dropped on a save as well, roadmap 3.7), a symbol with inputs or conditions
+/// ([`symlib::SymbolInput`], roadmap 2.48), segment definitions or the hashes of a `refines` link
+/// ([`preplanning::Preplanning::definitions`]), a panel item mounted by a pair of points
+/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too), stored scripts ([`Project::scripts`]), a property text changed at a symbol of a scheme ([`PlacedProp::local`], dropped on a save too) or a PLC station was written in it, also when only an item of a standard
+/// holds them; every other stayed in [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
@@ -288,6 +294,9 @@ pub struct Project {
     /// The page types of the project (roadmap 2.38): its own and those taking the place of a built-in one.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub page_types: Vec<page_types::PageType>,
+    /// The stored scripts of the project (roadmap 2.44), each a command `script_<name>`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub scripts: Vec<scripts::Script>,
     /// Layers of graphics, texts, dimensions and images (visibility, locking, print).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub layers: Vec<graphics::Layer>,
@@ -404,7 +413,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -445,6 +454,7 @@ impl Project {
             structures: structures.clone(),
             page_templates: page_templates.clone(),
             page_types: page_types.clone(),
+            scripts: scripts.clone(),
             layers: layers.clone(),
             line_types: line_types.clone(),
             default_layers: default_layers.clone(),
@@ -524,6 +534,7 @@ impl Default for Project {
             structures: Default::default(),
             page_templates: Vec::new(),
             page_types: Vec::new(),
+            scripts: Vec::new(),
             layers: Vec::new(),
             line_types: Vec::new(),
             default_layers: Default::default(),
@@ -749,10 +760,12 @@ pub enum ReportKind {
     CopperBars,
     /// The ratings of each assembly (IEC 61439) with what it is built into.
     AssemblyRatings,
+    /// The KNX devices with their individual addresses, lines and bus current.
+    KnxDevices,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 56] = [
+    pub const ALL: [ReportKind; 57] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -809,6 +822,7 @@ impl ReportKind {
         ReportKind::Lighting,
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
+        ReportKind::KnxDevices,
     ];
 
     /// English catalog key of the title.
@@ -870,6 +884,7 @@ impl ReportKind {
             ReportKind::BoardOverview => tr_const!("Distribution board overview"),
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
+            ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
         }
     }
 
@@ -937,6 +952,7 @@ impl ReportKind {
             ReportKind::BoardOverview => "board_overview",
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
+            ReportKind::KnxDevices => "knx_devices",
         }
     }
 
@@ -1151,6 +1167,11 @@ pub struct Page {
     /// check "Lines left by a move" lists those that still end open.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub moved_lines: Vec<MovedLine>,
+    /// The items of the page that belong to inactive options (roadmap 2.23): the lists above hold
+    /// only what is in effect, so that no reader takes these by mistake
+    /// ([`Page::switched_off_items`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub(crate) switched_off: Vec<options::SwitchedOff>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -1630,6 +1651,7 @@ impl Page {
             structure_boxes: Vec::new(),
             regions: Vec::new(),
             moved_lines: Vec::new(),
+            switched_off: Vec::new(),
             extra: Default::default(),
             disk: None,
         }
@@ -1767,6 +1789,13 @@ pub struct SymbolInst {
     /// Arrangement entry of the contact image (from the scheme).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contact_text: Option<ArrangedText>,
+    /// Look of the tag block set by hand (height, angle, alignment, box width, bold,
+    /// italic); None: as the page writes it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_text: Option<TagText>,
+    /// What is set at this placed symbol in place of what its symbol gives.
+    #[serde(skip_serializing_if = "UserDefined::is_empty")]
+    pub user_defined: UserDefined,
     /// Function definition; empty = the symbol's built-in one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub function_def: String,
@@ -1864,7 +1893,7 @@ impl SymbolInst {
     /// The key of the symbol this one places, without its scale factor
     /// ([`crate::symlib::scaled_key`]).
     pub fn library_key(&self) -> &str {
-        crate::symlib::scale_of(&self.sym).0
+        crate::symlib::library_key(&self.sym)
     }
 
     /// Area of the symbol graphics in its own coordinates: the outline of a device box,
@@ -2003,6 +2032,8 @@ impl Default for SymbolInst {
             scheme: String::new(),
             pin_text: None,
             contact_text: None,
+            tag_text: None,
+            user_defined: UserDefined::default(),
             function_def: String::new(),
             function: 0,
             auxiliary: false,
@@ -2208,6 +2239,9 @@ pub struct PlacedProp {
     /// Docking, centring, base point, column and row.
     #[serde(skip_serializing_if = "is_zero")]
     pub position: PropPosition,
+    /// Changed at the symbol: placing its scheme again keeps this text ("user defined").
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub local: bool,
 }
 
 impl Default for PlacedProp {
@@ -2225,6 +2259,7 @@ impl Default for PlacedProp {
             fit: Default::default(),
             value: Default::default(),
             position: Default::default(),
+            local: false,
         }
     }
 }
@@ -2765,6 +2800,38 @@ pub struct PlcCard {
     /// Device description (overrides the one from the parts).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub device: String,
+    /// The address areas of the card (roadmap 2.30 PR 4); empty: derived from the start bytes and
+    /// the description (`plc_hw::modules`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub areas: Vec<plc_hw::AddressArea>,
+}
+
+impl PlcCard {
+    /// First byte of the inputs (`input`) or outputs.
+    pub fn start(&self, input: bool) -> u32 {
+        if input { self.start_byte } else { self.output_byte.unwrap_or(self.start_byte) }
+    }
+
+    /// Moves the stored areas by as many bytes as the start bytes moved from those of `old`.
+    pub fn follow_starts(&mut self, old: &PlcCard) {
+        for input in [true, false] {
+            let delta = i64::from(self.start(input)) - i64::from(old.start(input));
+            for a in self.areas.iter_mut().filter(|a| a.input() == input) {
+                a.start = (i64::from(a.start) + delta).clamp(0, u32::MAX.into()) as u32;
+            }
+        }
+    }
+
+    /// Sets the areas and the start bytes to their first input and output area.
+    pub fn set_areas(&mut self, areas: Vec<plc_hw::AddressArea>) {
+        let first = |input: bool| areas.iter().filter(|a| a.input() == input).map(|a| a.start).min();
+        match (first(true), first(false)) {
+            (Some(i), o) => (self.start_byte, self.output_byte) = (i, o.filter(|o| *o != i)),
+            (None, Some(o)) => (self.start_byte, self.output_byte) = (o, None),
+            (None, None) => {}
+        }
+        self.areas = areas;
+    }
 }
 
 /// When a cross reference shows the structure of the page it points to.
@@ -4131,10 +4198,10 @@ impl Project {
     /// What a file names by id, replaced by the texts of the rows: structure identifiers and device names.
     fn resolve_references(&mut self) {
         self.resolve_structure_refs();
-        self.resolve_names();
+        let rowless = self.resolve_names();
         // Parts read on other threads report theirs to `resolve_parts` (`structure_refs::reading_part`).
         if device_ref::take_read_ids() {
-            self.resolve_device_keys();
+            self.resolve_device_keys(&rowless);
         }
     }
 
@@ -4167,14 +4234,9 @@ impl Project {
     }
 
     /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, their projects
-    /// and parked options too, so that a revision still equals the pages it was made of.
+    /// and switched-off ones too, so that a revision still equals the pages it was made of.
     fn take_wire_numbers(&mut self) {
-        self.pages.iter_mut().for_each(Page::take_wire_numbers);
-        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
-            if let options::Item::Page(pg) = &mut p.item {
-                pg.take_wire_numbers();
-            }
-        }
+        self.whole_pages_mut().for_each(Page::take_wire_numbers);
         let outdated = |pages: &[Page]| pages.iter().any(|pg| !pg.outdated_numbers().is_empty());
         for r in self.revisions.iter_mut().filter(|r| outdated(&r.pages.0)) {
             std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(Page::take_wire_numbers);
@@ -4194,6 +4256,7 @@ impl Project {
             self.standards.normalize_names();
             crate::phases::time("ids", || {
                 self.fix_next_id();
+                self.settle_options();
                 self.take_wire_numbers();
                 self.migrate_wire_numbers();
                 // The check schemes of files before their IDs get the hidden ID of their library item, the scheme the project uses is named by it (#1126).
@@ -4311,7 +4374,7 @@ impl Project {
 
     /// Turns the orders by designation of strips and plugs in older files into keys on their
     /// terminals and pins ([`terminal_order::upgrade`], roadmap 2.21 PR 1); the keys go to the same
-    /// symbols in the pages of revisions and parked options, so that a revision still equals the
+    /// symbols in the pages of revisions and of inactive options, so that a revision still equals the
     /// pages it was made of, and the project of a revision keys its own.
     fn upgrade_terminal_order(&mut self, symbols: &crate::symlib::Symbols) {
         for r in self.revisions.iter_mut() {
@@ -4325,17 +4388,9 @@ impl Project {
         }
         let mut all: Vec<&mut SymbolInst> = self.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).collect();
         let keys = terminal_order::upgrade(&mut all, self.strips.iter_mut(), self.plugs.iter_mut(), |s| terminal_order::member(symbols, s));
-        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
-            match &mut p.item {
-                options::Item::Page(pg) => {
-                    terminal_order::follow(&mut pg.symbols, &keys);
-                }
-                options::Item::Symbol(s) => {
-                    terminal_order::follow(std::slice::from_mut(&mut **s), &keys);
-                }
-                _ => {}
-            }
-        }
+        self.each_switched_off_mut(&mut |item| {
+            terminal_order::follow(item.symbols_mut(), &keys);
+        });
         for r in self.revisions.iter_mut().filter(|r| r.pages.0.iter().any(|pg| terminal_order::follows(&pg.symbols, &keys))) {
             for pg in std::sync::Arc::make_mut(&mut r.pages.0).iter_mut() {
                 terminal_order::follow(&mut pg.symbols, &keys);
@@ -4353,9 +4408,9 @@ impl Project {
         if !self.strips.values().any(jumper_links::is_legacy) {
             return;
         }
-        // The terminals parked in options keep their jumpers too, after those of the pages (a key
+        // The terminals of inactive options keep their jumpers too, after those of the pages (a key
         // on a page wins).
-        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).chain(jumper_links::parked_symbols(&self.model_options)).collect();
+        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).chain(crate::options::switched_off_in(&self.pages, &self.model_options).flat_map(|item| item.symbols())).collect();
         // After the blocks are on the terminals: a terminal on the block of another designation is
         // named by its designation alone, as before.
         let keys: std::collections::HashMap<u64, String> = all.iter().filter(|s| terminal_order::member(symbols, s) == Some(true)).map(|s| (s.id, self.terminal_key(s))).collect();
@@ -4364,7 +4419,7 @@ impl Project {
 
     /// Turns the levels by designation of the strips of older files into levels and blocks on
     /// their terminals ([`terminal_blocks::upgrade`], roadmap 2.21 PR 2), after their order
-    /// became keys; revisions and parked options as [`Project::upgrade_terminal_order`]: the project
+    /// became keys; revisions and inactive options as [`Project::upgrade_terminal_order`]: the project
     /// of a revision turns its own (since #1178 it holds the baselines of older files).
     fn upgrade_terminal_blocks(&mut self, symbols: &crate::symlib::Symbols) {
         for r in self.revisions.iter_mut().filter(|r| terminal_blocks::pending(&r.project.0)) {
@@ -4376,17 +4431,9 @@ impl Project {
         let analysed: Vec<bool> = self.pages.iter().map(|p| self.analysed(p)).collect();
         let mut all: Vec<(bool, &mut SymbolInst)> = self.pages.iter_mut().zip(&analysed).flat_map(|(p, a)| p.symbols.iter_mut().map(move |s| (*a, s))).collect();
         let blocks = terminal_blocks::upgrade(&mut all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s));
-        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
-            match &mut p.item {
-                options::Item::Page(pg) => {
-                    terminal_blocks::follow(&mut pg.symbols, &blocks);
-                }
-                options::Item::Symbol(s) => {
-                    terminal_blocks::follow(std::slice::from_mut(&mut **s), &blocks);
-                }
-                _ => {}
-            }
-        }
+        self.each_switched_off_mut(&mut |item| {
+            terminal_blocks::follow(item.symbols_mut(), &blocks);
+        });
         for r in self.revisions.iter_mut().filter(|r| r.pages.0.iter().any(|pg| terminal_blocks::follows(&pg.symbols, &blocks))) {
             for pg in std::sync::Arc::make_mut(&mut r.pages.0).iter_mut() {
                 terminal_blocks::follow(&mut pg.symbols, &blocks);
@@ -4438,14 +4485,13 @@ impl Project {
     /// Moves the numbers older files keep on their wires onto points placed for them
     /// ([`ConnDef::hidden`]), one in the middle of each numbered wire; the next
     /// renumbering leaves one per connection (plan 2.20, PR 4). The pages of revisions,
-    /// their projects and parked options too: the point of a wire has the same ID in all of
+    /// their projects and inactive options too: the point of a wire has the same ID in all of
     /// them, so that a revision still equals the pages it was made of, and on every computer
     /// and in every branch that opens the file ([`crate::objectid::derived`]).
     fn migrate_wire_numbers(&mut self) {
         let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
-        let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| matches!(&p.item, options::Item::Page(pg) if legacy(pg)));
         let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy) || r.project.0.pages.iter().any(legacy));
-        if !self.pages.iter().any(legacy) && !parked() && !kept() {
+        if !self.whole_pages().any(legacy) && !kept() {
             return;
         }
         let mut ids = PointIds { used: self.object_ids().into_iter().collect(), ..Default::default() };
@@ -4455,12 +4501,8 @@ impl Project {
         for pg in &mut pages {
             self.migrate_page_numbers(pg, &mut ids);
         }
-        for o in &mut options.options {
-            for p in &mut o.parked {
-                if let options::Item::Page(pg) = &mut p.item {
-                    self.migrate_page_numbers(pg, &mut ids);
-                }
-            }
+        for pg in options.switched_off_pages_mut() {
+            self.migrate_page_numbers(pg, &mut ids);
         }
         for r in revisions.iter_mut().filter(|r| r.pages.0.iter().any(legacy)) {
             std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
@@ -4553,11 +4595,7 @@ impl Project {
     /// that holds only its counterpart (`PlugData::mate`) names no device: it is left when the
     /// plug is deleted, and the counterpart reports the plug as gone (`plugs::problems`).
     pub fn unplaced_tags(&self) -> impl Iterator<Item = &str> {
-        let parked = self.model_options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
-            options::Item::Symbol(s) => vec![s.tag.as_str()],
-            options::Item::Page(pg) => pg.symbols.iter().map(|s| s.tag.as_str()).collect(),
-            _ => Vec::new(),
-        });
+        let off = self.switched_off().flat_map(|item| item.symbols()).map(|s| s.tag.as_str());
         self.devices
             .keys()
             .chain(self.strips.keys())
@@ -4566,7 +4604,7 @@ impl Project {
             .map(String::as_str)
             .chain(self.layout.enclosures.iter().flat_map(|e| e.items.iter()).map(|i| i.tag.as_str()))
             .chain(self.layout.enclosures.iter().map(|e|e.device_tag.as_str()))
-            .chain(parked)
+            .chain(off)
             .filter(|t| !t.is_empty())
     }
 

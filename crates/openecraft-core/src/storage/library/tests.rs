@@ -95,6 +95,8 @@ fn with_every_kind() -> Project {
     with_revision_styles(&mut prj);
     with_interchange(&mut prj);
     with_index_schemes(&mut prj);
+    with_segment_definitions(&mut prj);
+    prj.scripts.push(stored_script());
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -183,6 +185,20 @@ fn with_index_schemes(prj: &mut Project) {
     let counter = |characters: &str, width| Element::Counter { characters: characters.into(), width, filler: String::new() };
     prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![counter("AKS", 0)], ..IndexScheme::default() });
     prj.revision_marking.index_schemes.push(IndexScheme { name: "Numbers".into(), elements: vec![Element::Separator { text: "Rev. ".into() }, counter("", 2)], ..IndexScheme::default() });
+}
+
+/// The kind of folder layout 25 (roadmap 2.44).
+fn stored_script() -> crate::model::scripts::Script {
+    use crate::model::scripts::{Script, Step};
+    Script { name: "tidy".into(), help: "Tidies".into(), steps: vec![Step { command: "sort_pages".into(), ..Default::default() }], ..Default::default() }
+}
+
+/// Gives `prj` two segment definitions, the kind of folder layout 24 (roadmap 2.28), one nesting the other.
+fn with_segment_definitions(prj: &mut Project) {
+    use crate::model::preplanning::{DefinitionChild, PlanningKind, SegmentDefinition};
+    let child = DefinitionChild { key: "segment.2".into(), count: 2, sort_key: String::new() };
+    prj.preplanning.definitions.push(SegmentDefinition { key: "segment.1".into(), name: "Line".into(), kind: PlanningKind::Segment, children: vec![child], user_defined: true, ..Default::default() });
+    prj.preplanning.definitions.push(SegmentDefinition { key: "segment.2".into(), name: "-M".into(), kind: PlanningKind::Function, user_defined: true, ..Default::default() });
 }
 
 /// `with_every_kind` choosing its revision style "Red wires" by its ID.
@@ -969,7 +985,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     assert_eq!(integration["import_schemes"].as_array().map(Vec::len), Some(2));
     assert_eq!(integration["export_profiles"].as_array().map(Vec::len), Some(1));
     // Read back: the project as it was, without IDs of its own for the schemes and profiles (nor for
-    // the numbering schemes of the revision index, files from layout 22).
+    // the numbering schemes of the revision index, files from layout 22, and the segment definitions, from 24).
     let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
@@ -977,6 +993,8 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("import_scheme");
     without.library_ids.remove("export_profile");
     without.library_ids.remove("revision_index_scheme");
+    without.library_ids.remove("segment_definition");
+    without.library_ids.remove("script");
     assert!(read == without);
     // The next save moves them into files of their own, with the IDs derived from their names.
     let mut new = storage::split(&read).unwrap();
@@ -1096,6 +1114,8 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("import_scheme");
     without.library_ids.remove("export_profile");
     without.library_ids.remove("revision_index_scheme");
+    without.library_ids.remove("segment_definition");
+    without.library_ids.remove("script");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
@@ -1692,4 +1712,64 @@ fn the_nfpa_drawings_under_iec_keys_keep_the_ids_of_their_old_keys() {
         assert_eq!((envelope.key.as_str(), envelope.id), (key, Project::derived_standard_library_id("nfpa", "symbol", old)), "{old}");
         assert!(!root.join(format!("{}.json", stem_of(old))).exists(), "{old} has one file only");
     }
+}
+
+#[test]
+fn a_stored_script_is_a_file_of_its_own_that_leaves_the_index() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("script", "tidy")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("script", "tidy"));
+    assert_eq!(envelope.id, prj.library_id("script", "tidy"));
+    assert!(!String::from_utf8_lossy(&files[INDEX]).contains("sort_pages"));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!((&read.scripts, &read.library_ids["script"]), (&prj.scripts, &prj.library_ids["script"]));
+}
+
+#[test]
+fn a_segment_definition_is_a_file_of_its_own_that_leaves_the_preplanning() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("segment.1", "\"Line\""), ("segment.2", "\"-M\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("segment_definition", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("segment_definition", key));
+        assert_eq!(envelope.id, prj.library_id("segment_definition", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let record = String::from_utf8_lossy(&files["data/preplanning.json"]).to_string();
+    assert!(!record.contains("segment.1"), "{record}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.preplanning, prj.preplanning);
+    assert_eq!(read.library_ids["segment_definition"], prj.library_ids["segment_definition"]);
+}
+
+/// The item numbers of a symbol and a function definition are part of their library files, and
+/// the project folder names the format that keeps them.
+#[test]
+fn item_numbers_are_kept_in_the_files_of_their_items() {
+    let mut prj = project_with_a_lamp();
+    prj.symbols[0].number = "1.50.10.10.2.10.1.A".into();
+    prj.property_db.functions.push(crate::model::functions::FunctionDef { key: "user.own".into(), name: "Own".into(), symbol: "user:acme_lamp".into(), number: "1.50.10.10.2.990".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let mut moved = storage::split(&prj).unwrap();
+    extract(&mut moved).unwrap();
+    let library: Files = moved.iter().filter(|(p, _)| is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    let holds = |kind: &str, number: &str| library.iter().any(|(p, c)| p.contains(&format!("/{kind}/")) && String::from_utf8_lossy(c).contains(number));
+    assert!(holds("symbol", "1.50.10.10.2.10.1.A") && holds("function_definition", "1.50.10.10.2.990"));
+    let mut back: Files = moved.into_iter().filter(|(p, _)| !is_file(p)).collect();
+    restore(&mut back, &library).unwrap();
+    let (read, _) = storage::join(&back).unwrap();
+    assert_eq!(read.symbols[0].number, "1.50.10.10.2.10.1.A");
+    assert_eq!(read.property_db.functions[0].number, "1.50.10.10.2.990");
+    assert_eq!(crate::item_numbers::stored(&read), crate::item_numbers::stored(&prj));
+    assert_eq!(read.file_format(), crate::model::NEWEST_FORMAT);
+    // Shipped symbols have their numbers in a table of their own.
+    let shipped = crate::symlib::shipped_symbol(&prj, "user:acme_lamp", None, "general", Some(crate::symbols::Category::Loads), None).unwrap();
+    assert!(shipped.number.is_empty());
 }

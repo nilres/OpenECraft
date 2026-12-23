@@ -5,12 +5,13 @@
 //! command `list_library_items` of the plugin `library`. `export_symbol_file` writes a symbol
 //! of the project as a shipped symbol file (roadmap 3.32 PR 2). The tool `project_history` (roadmap
 //! 3.15) queries the operations kept in the history of the folder
-//! (`openecraft_api::builtin::history`).
+//! (`openecraft_api::builtin::history`). `apply_library_files` reads the library files another
+//! program changed back as one undo step (roadmap 3.5 PR 3, `openecraft_core::store::library_watch`).
 
 use super::{Args, Tool};
 use crate::session::Session;
 use openecraft_api::builtin::history::{self, QUERY};
-use openecraft_api::builtin::library::{HISTORY, SYNC};
+use openecraft_api::builtin::library::{FILES, HISTORY, SYNC};
 use openecraft_api::params::{optional, param, Kind};
 use openecraft_core::parts::FnKind;
 use openecraft_core::symbols::Category;
@@ -20,6 +21,7 @@ use serde_json::{json, Value};
 pub static TOOLS: &[Tool] = &[
     Tool { name: HISTORY.name, help: HISTORY.help, params: HISTORY.params, needs_project: true, run: library_history },
     Tool { name: SYNC.name, help: SYNC.help, params: SYNC.params, needs_project: true, run: sync_library },
+    Tool { name: FILES.name, help: FILES.help, params: FILES.params, needs_project: true, run: apply_library_files },
     Tool { name: QUERY.name, help: QUERY.help, params: QUERY.params, needs_project: true, run: project_history },
     Tool {
         name: "export_symbol_file",
@@ -41,6 +43,8 @@ pub static TOOLS: &[Tool] = &[
 fn project_history(s: &mut Session, a: &Args) -> Result<Value, String> {
     s.project()?;
     let dir = s.folder().ok_or_else(|| tr("The project is not in a project folder and keeps no history of its operations."))?;
+    // The lines of a journal reach the history with a fold.
+    s.files_current(&dir)?;
     let mut answer = history::query(&openecraft_core::fsys::Native, &dir, a)?;
     answer["unsaved"] = json!(s.unsaved());
     Ok(answer)
@@ -72,7 +76,35 @@ fn export_symbol_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(json!({ "path": path.display().to_string(), "file": rel, "standard": standard }))
 }
 
+/// [`FILES`]: every library file of the folder read and hashed, those another program changed
+/// made one undo step `library_files`.
+fn apply_library_files(s: &mut Session, _: &Args) -> Result<Value, String> {
+    use openecraft_core::store::library_watch;
+    s.project()?;
+    let manifest = s.path.clone().filter(|p| openecraft_core::store::layout::is_manifest(p) && p.is_file()).ok_or_else(|| tr("The project is not in a project folder and has no library files."))?;
+    if s.follows_host() {
+        return Err(tr("Another program has the project folder open: it reads the changed library files itself").to_string());
+    }
+    let fs = openecraft_core::fsys::native();
+    let changes = library_watch::Watch::default().scan_all(&fs, &manifest);
+    let before = s.project()?.clone();
+    let looked = library_watch::take_changes(&fs, &manifest, &before, &changes, |next| {
+        if openecraft_core::engine::diff(&before, &next).is_empty() {
+            return Ok(false);
+        }
+        super::edit_copy(s, library_watch::LIBRARY_FILES, |prj| {
+            *prj = next;
+            Ok(())
+        })
+        .map(|()| true)
+    });
+    Ok(openecraft_api::builtin::library::files_answer(&looked))
+}
+
 fn library_history(s: &mut Session, a: &Args) -> Result<Value, String> {
+    if let Some(dir) = s.folder() {
+        s.files_current(&dir)?;
+    }
     openecraft_api::builtin::library::history(s.project()?, s.library_history().as_ref(), a)
 }
 

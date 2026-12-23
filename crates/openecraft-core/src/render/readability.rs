@@ -28,6 +28,90 @@ fn line_width(line: &str, style: &TextStyle) -> f32 {
     }
 }
 
+/// The corners of a text as the exports draw it (top left, top right, bottom right, bottom
+/// left as it reads): as wide as the PDF export draws it, from the height of its capitals down
+/// to its descenders, slanted letters leaning out to the right, turned with it. What a frame
+/// around the text must enclose.
+pub fn text_corners(pos: P, shown: &str, style: &TextStyle) -> [P; 4] {
+    let s = style.size;
+    let w = shown.lines().map(|l| line_width(l, style)).fold(0.0, f32::max) * style.width;
+    let x = match style.h {
+        Anchor::Left => 0.0,
+        Anchor::Center => -w / 2.0,
+        Anchor::Right => -w,
+    };
+    let base = s * baseline(style.v);
+    let lean = if style.italic { s * 0.25 } else { 0.0 };
+    let r = R::from_points(p(x, base - s * CAP_HEIGHT), p(x + w + lean, base + s * 0.25));
+    [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)].map(|q| pos + text::rotate(q, style.angle))
+}
+
+/// The point of the baseline of a text at `pos` that belongs to its anchor: its start, middle
+/// or end as it is aligned. Unlike the frame it does not depend on the letters.
+pub fn baseline_point(pos: P, style: &TextStyle) -> P {
+    pos + text::rotate(p(0.0, style.size * baseline(style.v)), style.angle)
+}
+
+/// The baseline of a text at `pos`: its [`baseline_point`] and its angle.
+pub fn baseline_of(pos: P, style: &TextStyle) -> (P, f32) {
+    (baseline_point(pos, style), style.angle)
+}
+
+/// The texts `draw` draws: the corners of each ([`text_corners`]), its angle and its
+/// [`baseline_point`].
+fn drawn_texts(draw: impl FnOnce(&mut dyn Draw)) -> Vec<([P; 4], f32, P)> {
+    #[derive(Default)]
+    struct Corners(Vec<([P; 4], f32, P)>);
+    impl Draw for Corners {
+        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+        fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {
+            self.styled_text(pos, text, &TextStyle::plain(size, h, v), ink);
+        }
+        fn styled_text(&mut self, pos: P, shown: &str, style: &TextStyle, _: Ink) {
+            if !shown.trim().is_empty() && style.size > 0.0 {
+                self.0.push((text_corners(pos, shown, style), style.angle, baseline_point(pos, style)));
+            }
+        }
+    }
+    let mut c = Corners::default();
+    draw(&mut c);
+    c.0
+}
+
+/// The baseline ([`baseline_of`]) of the first text `draw` draws; None when it draws no text.
+pub fn first_baseline(draw: impl FnOnce(&mut dyn Draw)) -> Option<(P, f32)> {
+    drawn_texts(draw).first().map(|t| (t.2, t.1))
+}
+
+/// The frame around every text `draw` draws, each measured as [`text_corners`] does, turned
+/// as the first one is; None when it draws no text.
+pub fn drawn_frame(draw: impl FnOnce(&mut dyn Draw)) -> Option<[P; 4]> {
+    let texts = drawn_texts(draw);
+    let (first, angle, _) = *texts.first()?;
+    let o = first[0];
+    let mut r = R::nothing();
+    for q in texts.iter().flat_map(|(cs, ..)| cs) {
+        r.extend(text::rotate(*q - o, -angle));
+    }
+    Some([r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)].map(|q| o + text::rotate(q, angle)))
+}
+
+/// The frame of a text at `pos` that shows nothing: three letters wide, as high as a line, so
+/// that it can be picked.
+pub fn empty_frame(pos: P, style: &TextStyle) -> [P; 4] {
+    let (s, w) = (style.size, style.size * text::LETTER * 3.0);
+    let x = match style.h {
+        Anchor::Left => 0.0,
+        Anchor::Center => -w / 2.0,
+        Anchor::Right => -w,
+    };
+    let base = s * baseline(style.v);
+    let r = R::from_points(p(x, base - s * CAP_HEIGHT), p(x + w, base + s * 0.25));
+    [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)].map(|q| pos + text::rotate(q, style.angle))
+}
+
 /// A text as drawn.
 #[derive(Clone, Debug, PartialEq)]
 pub struct DrawnText {
