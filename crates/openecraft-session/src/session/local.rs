@@ -142,6 +142,9 @@ const ANNOUNCE_WAIT: std::time::Duration = std::time::Duration::from_millis(20);
 /// How often a guest that closes looks for a program that takes what its host never took.
 const LEAVE_TRIES: usize = 3;
 
+/// How often a fold is repeated for files another program keeps changing ([`Session::settle_foreign`]).
+const FOREIGN_TRIES: usize = 3;
+
 /// How far above the numbers a guest saw it numbers the steps it leaves in a journal of its own:
 /// the folds of the program that holds the folder record numbers below them, so they stay unfolded.
 const LEFT_GAP: u64 = 1_000_000;
@@ -480,7 +483,10 @@ impl Session {
     /// withdrawn and not done. A session that follows a host takes what it answered and
     /// published ([`Session::follows_host`]). Returns whether the project changed.
     pub fn serve_clients(&mut self, can_commit: bool) -> bool {
-        let followed = self.follow(can_commit);
+        let mut followed = self.follow(can_commit);
+        if can_commit && self.foreign_due() {
+            followed |= self.settle_foreign();
+        }
         if followed {
             self.clamp_page();
         }
@@ -498,13 +504,14 @@ impl Session {
             if !reply.take() {
                 continue;
             }
+            let rev = self.history.rev;
             let answer = match request {
                 local::Request::Fold => self.fold_for_client(),
                 local::Request::Apply(txn) => self.apply_for_client(txn, &author),
                 // Answered by the listener.
                 local::Request::Since { .. } => local::Answer::Refused(String::new()),
             };
-            changed |= matches!(answer, local::Answer::Applied { .. });
+            changed |= matches!(answer, local::Answer::Applied { .. }) || self.history.rev != rev;
             reply.answer(answer);
         }
         if changed {
@@ -570,6 +577,99 @@ impl Session {
         }
     }
 
+    /// Whether the files another program changed are to be read now ([`Session::settle_foreign`]):
+    /// at once, or after the wait once they could not be read.
+    fn foreign_due(&self) -> bool {
+        self.foreign.is_some() && self.fold_retry.is_none_or(|_| self.fold_due((self.clock)()))
+    }
+
+    /// After a fold that kept files another program changed meanwhile ([`super::Foreign`]): reads the
+    /// project again from the files, makes the changes made here on it again ([`replay::redo`])
+    /// and folds them. Not while an edit is open. Call it only where the project may change under
+    /// the front end. Returns whether the project changed.
+    pub(super) fn settle_foreign(&mut self) -> bool {
+        let rev = self.history.rev;
+        if self.foreign.is_some() && !self.has_open_ops() {
+            // An undo since the last commit has no line yet.
+            self.feed_journal();
+        }
+        for _ in 0..FOREIGN_TRIES {
+            if self.foreign.is_none() || self.has_open_ops() || self.discarded || self.lost {
+                break;
+            }
+            // The edits since go to the files they fit first.
+            if self.folded_rev != Some(self.history.rev) {
+                self.fold();
+                if self.fold_retry.is_some() {
+                    break;
+                }
+            }
+            if !self.read_foreign() {
+                break;
+            }
+            self.fold();
+        }
+        self.history.rev != rev
+    }
+
+    /// Puts the project of the files with the changes made here in place: the steps of this
+    /// session stay undoable, the other program's changes are no step. Where both changed one
+    /// value the files' stays and the conflict joins those of the replay. Files that cannot be read
+    /// change nothing: the lines stay in the journal and the read is tried again after a wait.
+    fn read_foreign(&mut self) -> bool {
+        let (Some(foreign), Some(manifest)) = (&self.foreign, self.stored_at.clone()) else { return false };
+        let mut files = match self.folder(&manifest).and_then(|f| f.load()) {
+            Ok(loaded) => loaded.project,
+            Err(e) => {
+                self.retry_fold(e);
+                return false;
+            }
+        };
+        files.normalize();
+        openecraft_core::line::migrate(&mut files);
+        let seq = self.journal.as_ref().map_or(0, |j| j.seq());
+        let (project, report) = replay::redo(&files, &foreign.base, self.history.committed(), seq);
+        self.replay_notes.push(replay::redone_note(foreign.files));
+        let (found, waiting) = (report.conflicts.len(), std::mem::take(&mut self.replay_conflicts));
+        let listed = waiting.len();
+        let list = crate::conflicts::join(waiting, report.conflicts, &self.prj.project, &project);
+        self.foreign = None;
+        self.stored = Some(files);
+        (self.folded_rev, self.stored_checked, self.fold_retry) = (None, false, None);
+        self.rebase_onto(project);
+        // No step of this session: the files and the lines in the journal hold it.
+        self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
+        let now = (self.clock)();
+        (self.unfolded_since, self.last_edit) = (Some(now), now);
+        if let (Some(host), Some(journal)) = (&self.host, &self.journal) {
+            host.reset(journal.seq());
+        }
+        if found > 0 || list.len() != listed {
+            self.replay_list = super::next_list();
+        }
+        self.replay_conflicts = list;
+        if found > 0 {
+            self.replay_notes.push(replay::conflicts_note(found));
+            self.undecided = true;
+        }
+        true
+    }
+
+    /// Before the session leaves its folder: the conflicts with files another program changed
+    /// while it was open that the user has not decided go into the journal as lines no fold
+    /// holds, so that the next open asks for them. A line each: one the journal refuses loses no other.
+    pub(super) fn keep_undecided(&mut self) {
+        if !std::mem::take(&mut self.undecided) || self.discarded || self.unfolded_since.is_some() {
+            return;
+        }
+        if let Some(journal) = &mut self.journal {
+            for c in &self.replay_conflicts {
+                _ = journal.record(&Txn::new(self.history.client, engine::Origin::Editor, replay::UNDECIDED, 0, vec![engine::Op::Typed(c.line.clone())]));
+            }
+            _ = journal.flush();
+        }
+    }
+
     /// Before a host closes: answers what guests of this program sent it that it has not
     /// answered yet ([`local::Awaited`]), up to [`LAST_ANSWERS`]. Such a guest does not wait
     /// for its host when it closes (the host answers on the same thread), so a window closed
@@ -586,6 +686,7 @@ impl Session {
 
     fn fold_for_client(&mut self) -> local::Answer {
         self.fold_rest();
+        self.settle_foreign();
         // A fold that waits for the user's answer about the file format wrote nothing.
         if self.raise.held || self.discarded || self.unfolded() {
             let why = self.save_error.clone().unwrap_or_else(|| tr("The changes could not be written to the files of the project").to_string());

@@ -674,6 +674,7 @@ Create and open	Létrehozás és megnyitás
 Create bus cables	Buszkábelek létrehozása
 Create draft	Piszkozat létrehozása
 Create revision	Revízió létrehozása
+Created	Létrehozva
 Created on the server	Létrehozva a szerveren
 Created {}	Létrehozva: {}
 Created {} as a copy of {} and opened it	{} létrehozva {} másolataként, és megnyitva
@@ -770,6 +771,7 @@ Delete the property and all its values	Tulajdonság törlése az összes érték
 Delete this workspace	A munkaterület törlése
 Delete variant	Változat törlése
 Delete zone	Zóna törlése
+Deleted	Törölve
 Deleted completely: {} items of the layout, {} functions on the pages	Teljesen törölve: az elrendezés {} eleme, az oldalak {} funkciója
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Teljesen törölve: az elrendezés {} eleme, az oldalak {} funkciója; {} funkció marad a nem szerkeszthető oldalakon
 Deletes the report blocks at and below this level with the pages they generated	Törli a kimutatásblokkokat ezen a szinten és alatta az általuk létrehozott oldalakkal együtt
