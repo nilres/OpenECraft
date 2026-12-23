@@ -230,9 +230,7 @@ pub(crate) fn plan_in(fs: &Fs, manifest: &Path) -> Result<Plan, String> {
         if broken > 0 {
             notes.push(tr_fmt!("Parts of the history are missing or damaged ({}): changes only they hold are not recovered", broken));
         }
-        // A clean-up of the history is no damage to `check`, but may have dropped changes the backup lacks.
-        let clients = fs.list(&dir.join(journal_history::DIR)).unwrap_or_default().into_iter().filter_map(|e| e.name.parse().ok());
-        if let Some(day) = clients.filter_map(|client| journal_history::cleaned(&**fs, dir, client)).max().filter(|day| *day > date) {
+        if let Some(day) = cleaned(&**fs, dir).filter(|day| *day > date) {
             notes.push(tr_fmt!("The history was cleaned up to {}, after the backup of {}: changes between them are not recovered", day, date));
         }
         if lines.is_empty() {
@@ -376,6 +374,13 @@ fn project_id(index: &[u8]) -> Result<String, String> {
     let fields = storage::index_fields(index)?;
     let info = fields.get("info").and_then(|info| serde_json::from_str::<serde_json::Value>(info.get()).ok());
     Ok(info.and_then(|info| info["id"].as_str().map(str::to_string)).unwrap_or_default())
+}
+
+/// The day up to which the history of `dir` was cleaned, by any client: no damage to its check, but the changes
+/// before that day are gone.
+fn cleaned(fs: &dyn FileSystem, dir: &Path) -> Option<String> {
+    let clients = fs.list(&dir.join(journal_history::DIR)).unwrap_or_default().into_iter().filter_map(|e| e.name.parse().ok());
+    clients.filter_map(|client| journal_history::cleaned(fs, dir, client)).max()
 }
 
 /// The lines of the history of `dir` that the history in `backup` lacks, in their order, then
