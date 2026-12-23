@@ -84,6 +84,25 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 }
 
 #[test]
+fn a_copied_terminal_stands_on_the_copy_of_its_block_or_on_none() {
+    let (mut src, page) = source();
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    let other = src.pages.iter().position(|pg| pg.id != page && pg.kind == PageKind::Schematic).unwrap();
+    let (away, base, on_copied, on_away) = (src.new_id(), src.new_id(), src.new_id(), src.new_id());
+    let term = |id: u64, label: &str, level: Option<u8>, block: u64| SymbolInst { id, sym: "user:shared".into(), tag: "-X9".into(), label: label.into(), level, block, ..Default::default() };
+    src.pages[other].symbols.push(term(away, "1", None, 0));
+    src.pages[i].symbols.push(term(base, "2", None, 0));
+    src.pages[i].symbols.push(term(on_copied, "2+", Some(2), base));
+    src.pages[i].symbols.push(term(on_away, "1+", Some(2), away));
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    let pg = to.pages.iter().find(|pg| pg.id == r.pages[0]).unwrap();
+    let by_label = |l: &str| pg.symbols.iter().find(|s| s.tag == "-X9" && s.label == l).unwrap();
+    assert_eq!(by_label("2+").block, by_label("2").id);
+    assert_eq!(by_label("1+").block, 0, "its block stayed in the source");
+}
+
+#[test]
 fn definitions_the_target_lacks_come_with_the_page() {
     let (mut src, page) = source();
     src.symbols.move_symbol("user:only_source", Some("user:shared")).unwrap();
@@ -488,21 +507,21 @@ fn a_plc_card_joins_no_other_station_of_the_same_name() {
     use crate::model::plc_hw::Station;
     let (mut src, pages) = across_pages();
     src.pages[0].symbols[0].tag = "-A2".into();
-    src.plc.stations.push(Station { name: "S1".into(), address: "192.168.0.10".into(), ..Default::default() });
-    src.plc_cards.insert("-A2".into(), PlcCard { station: "S1".into(), slot: "3".into(), ..Default::default() });
+    src.plc.stations.push(Station { id: 5, name: "S1".into(), address: "192.168.0.10".into(), ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: 5, slot: "3".into(), ..Default::default() });
     // Another S1 in the target: the source's comes along under a free name.
     let mut to = Project::new_default();
-    to.plc.stations.push(Station { name: "S1".into(), address: "10.0.0.1".into(), ..Default::default() });
+    to.plc.stations.push(Station { id: 5, name: "S1".into(), address: "10.0.0.1".into(), ..Default::default() });
     let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
     let card = to.plc_cards.values().next().unwrap();
-    assert_eq!(card.station, "S1 2");
+    assert_eq!(to.plc.station_name(card.station), "S1 2", "never the target's station of the source's ID");
     assert_eq!(to.plc.stations.iter().map(|s| (s.name.as_str(), s.address.as_str())).collect::<Vec<_>>(), [("S1", "10.0.0.1"), ("S1 2", "192.168.0.10")]);
     assert!(r.renamed.contains(&("S1".to_string(), "S1 2".to_string())));
     // The same station in the target: the card joins it.
     let mut to = Project::new_default();
     to.plc.stations.push(src.plc.stations[0].clone());
     copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
-    assert_eq!(to.plc_cards.values().next().unwrap().station, "S1");
+    assert_eq!(to.plc.station_name(to.plc_cards.values().next().unwrap().station), "S1");
     assert_eq!(to.plc.stations.len(), 1);
 }
 
@@ -587,18 +606,37 @@ fn copied_objects_follow_the_option_rules_of_pages() {
 }
 
 #[test]
+fn copied_objects_put_their_cards_on_the_racks_of_the_copied_station() {
+    use crate::model::plc_hw::{Rack, Station};
+    let (mut src, pages) = across_pages();
+    src.pages[0].symbols[0].tag = "-A2".into();
+    let racks = vec![Rack { id: 9, number: "1".into(), slots: 8, ..Default::default() }];
+    src.plc.stations.push(Station { id: 5, name: "S1".into(), racks, ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: 5, rack: 9, slot: "3".into(), ..Default::default() });
+    let sel: BTreeSet<u64> = [src.pages[0].symbols[0].id].into();
+    let mut to = Project::new_default();
+    let onto = to.pages[0].id;
+    copy_objects(&src, pages[0], &sel, &mut to, onto, None).unwrap();
+    let st = to.plc.station("S1").unwrap();
+    assert!(st.racks.iter().all(|r| r.id != 0), "the copied racks have IDs of the target");
+    assert_eq!(st.racks.iter().map(|r| (r.number.as_str(), r.slots)).collect::<Vec<_>>(), [("1", 8)]);
+    let card = &to.plc_cards["-A2"];
+    assert_eq!((card.rack, card.rack_number.as_str()), (st.racks[0].id, ""), "the card is on the copied rack");
+}
+
+#[test]
 fn copied_objects_follow_the_station_rules_of_pages_and_report_their_new_tags() {
     use crate::model::plc_hw::Station;
     let (mut src, pages) = across_pages();
     src.pages[0].symbols[0].tag = "-A2".into();
-    src.plc.stations.push(Station { name: "S1".into(), address: "192.168.0.10".into(), ..Default::default() });
-    src.plc_cards.insert("-A2".into(), PlcCard { station: "S1".into(), slot: "3".into(), ..Default::default() });
+    src.plc.stations.push(Station { id: 5, name: "S1".into(), address: "192.168.0.10".into(), ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: 5, slot: "3".into(), ..Default::default() });
     let sel: BTreeSet<u64> = [src.pages[0].symbols[0].id].into();
     let mut to = Project::new_default();
-    to.plc.stations.push(Station { name: "S1".into(), address: "10.0.0.1".into(), ..Default::default() });
+    to.plc.stations.push(Station { id: 5, name: "S1".into(), address: "10.0.0.1".into(), ..Default::default() });
     let onto = to.pages[0].id;
     let r = copy_objects(&src, pages[0], &sel, &mut to, onto, None).unwrap();
-    assert_eq!(to.plc_cards["-A2"].station, "S1 2");
+    assert_eq!(to.plc.station_name(to.plc_cards["-A2"].station), "S1 2");
     assert_eq!(to.plc.stations.iter().map(|s| (s.name.as_str(), s.address.as_str())).collect::<Vec<_>>(), [("S1", "10.0.0.1"), ("S1 2", "192.168.0.10")]);
     assert!(r.renamed.contains(&("S1".to_string(), "S1 2".to_string())));
 
@@ -647,19 +685,20 @@ fn a_copied_station_brings_its_bus_system_and_controller_and_no_head_of_the_targ
     use crate::model::plc_hw::{BusSystem, Station};
     let (mut src, pages) = across_pages();
     src.pages[0].symbols[0].tag = "-A2".into();
-    src.plc.networks.push(BusSystem { name: "PN1".into(), subnet: "192.168.0.0".into(), ..Default::default() });
-    src.plc.stations.push(Station { name: "CPU1".into(), network: "PN1".into(), address: "192.168.0.1".into(), ..Default::default() });
-    src.plc.stations.push(Station { name: "ET1".into(), network: "PN1".into(), controller: "CPU1".into(), tag: "-A9".into(), address: "192.168.0.20".into(), ..Default::default() });
-    src.plc_cards.insert("-A2".into(), PlcCard { station: "ET1".into(), ..Default::default() });
+    src.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), subnet: "192.168.0.0".into(), ..Default::default() });
+    src.plc.stations.push(Station { id: 3, name: "CPU1".into(), bus: 7, address: "192.168.0.1".into(), ..Default::default() });
+    src.plc.stations.push(Station { id: 4, name: "ET1".into(), bus: 7, controller: 3, tag: "-A9".into(), address: "192.168.0.20".into(), ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: 4, ..Default::default() });
     // The target has another CPU1 and a device -A9 of its own.
     let mut to = Project::new_default();
-    to.plc.stations.push(Station { name: "CPU1".into(), address: "10.0.0.1".into(), ..Default::default() });
+    to.plc.stations.push(Station { id: 4, name: "CPU1".into(), address: "10.0.0.1".into(), ..Default::default() });
     to.devices.insert("-A9".into(), DeviceData { description: "The target's own".into(), ..Default::default() });
     let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
     assert_eq!(r.networks, ["PN1"]);
     assert!(to.plc.network("PN1").is_some());
     let et = to.plc.stations.iter().find(|s| s.name == "ET1").unwrap();
-    assert_eq!(et.controller, "CPU1 2", "the controller came along under a free name");
+    assert_eq!(to.plc.bus_name(et.bus), "PN1", "the station refers to the copy of its bus system");
+    assert_eq!(to.plc.station_name(et.controller), "CPU1 2", "the controller came along under a free name");
     assert_eq!(et.tag, "", "the target's -A9 is no head of it");
     assert_eq!(to.plc.stations.iter().find(|s| s.name == "CPU1 2").unwrap().address, "192.168.0.1");
     assert!(r.definitions() >= 1);
@@ -671,17 +710,17 @@ fn cards_of_one_station_copied_one_after_the_other_join_one_station() {
     let (mut src, pages) = across_pages();
     src.pages[0].symbols[0].tag = "-A2".into();
     src.pages[1].symbols[0].tag = "-A3".into();
-    src.plc.stations.push(Station { name: "PLC".into(), address: "192.168.0.10".into(), ..Default::default() });
+    src.plc.stations.push(Station { id: 5, name: "PLC".into(), address: "192.168.0.10".into(), ..Default::default() });
     for tag in ["-A2", "-A3"] {
-        src.plc_cards.insert(tag.into(), PlcCard { station: "PLC".into(), ..Default::default() });
+        src.plc_cards.insert(tag.into(), PlcCard { station: 5, ..Default::default() });
     }
     let mut to = Project::new_default();
-    to.plc.stations.push(Station { name: "PLC".into(), address: "10.0.0.1".into(), ..Default::default() });
+    to.plc.stations.push(Station { id: 5, name: "PLC".into(), address: "10.0.0.1".into(), ..Default::default() });
     copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
     let r = copy_pages(&src, &pages[1..], &mut to, 2).unwrap();
     assert_eq!(to.plc.stations.iter().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["PLC", "PLC 2"]);
-    assert_eq!(to.plc_cards["-A2"].station, "PLC 2");
-    assert_eq!(to.plc_cards["-A3"].station, "PLC 2");
+    assert_eq!(to.plc.station_name(to.plc_cards["-A2"].station), "PLC 2");
+    assert_eq!(to.plc.station_name(to.plc_cards["-A3"].station), "PLC 2");
     assert!(r.renamed.contains(&("PLC".to_string(), "PLC 2".to_string())));
 }
 
@@ -891,4 +930,72 @@ fn a_planned_connection_is_copied_with_both_its_symbols() {
     let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
     assert!(alone.conn_defs.is_empty());
     assert!(crate::conndef::orphans(&to).is_empty());
+}
+
+/// The source with the part of a device of `page` made a variant of a base part only the
+/// source has, which gives it its manufacturer (roadmap 2.22); the number of the variant.
+fn with_variant(src: &mut Project, page: u64) -> String {
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    let number = src.pages[i].symbols.iter().filter_map(|s| src.devices.get(&s.tag)).flat_map(|d| d.parts.iter().map(|p| p.number.clone())).next().expect("the page has a device with a part");
+    src.parts.push(Part { number: "T.BASE".into(), manufacturer: "Base maker".into(), ..Default::default() });
+    let part = src.parts.iter_mut().find(|p| p.number == number).unwrap();
+    part.variant_of = "T.BASE".into();
+    part.manufacturer.clear();
+    number
+}
+
+#[test]
+fn a_copied_page_brings_the_bases_of_its_variant_parts() {
+    let (mut src, page) = source();
+    let number = with_variant(&mut src, page);
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(r.parts.contains(&number) && r.parts.contains(&"T.BASE".to_string()), "{:?}", r.parts);
+    assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
+    assert!(to.parts.iter().find(|p| p.number == number).unwrap().manufacturer.is_empty(), "the variant stays as it is stored");
+    // A target that has the variant but not its base gets the base.
+    let mut to = target();
+    to.parts.push(src.parts.iter().find(|p| p.number == number).unwrap().clone());
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(r.parts.contains(&"T.BASE".to_string()) && !r.parts.contains(&number), "{:?}", r.parts);
+    assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
+}
+
+#[test]
+fn copied_objects_bring_the_bases_of_their_variant_parts() {
+    let (mut src, page) = source();
+    let number = with_variant(&mut src, page);
+    let mut to = Project::new_default();
+    let target_page = to.pages.iter().find(|pg| pg.kind == PageKind::Schematic).unwrap().id;
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    let sel: BTreeSet<u64> = src.pages[i].symbols.iter().filter(|s| src.devices.get(&s.tag).is_some_and(|d| d.parts.iter().any(|p| p.number == number))).map(|s| s.id).collect();
+    let r = copy_objects(&src, page, &sel, &mut to, target_page, Some(p(200.0, 200.0))).unwrap();
+    assert!(r.parts.contains(&"T.BASE".to_string()), "{:?}", r.parts);
+    assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
+}
+
+/// Regression: a duplicated cable gets new ids for its core rows and shields, and its cores carry the
+/// connections between the copies, not those of the originals.
+#[test]
+fn copied_cables_get_new_row_ids_and_carry_the_connections_of_the_copies() {
+    use crate::model::connection::ConnectionKey;
+    use crate::model::line::{Shield, ShieldExtent};
+    let (mut prj, _) = across_pages();
+    let [a, b] = [0, 1].map(|i| prj.pages[i].symbols[0].id);
+    let key = ConnectionKey::new((a, 0), (b, 1));
+    let (row, spare, shield) = (prj.new_id(), prj.new_id(), prj.new_id());
+    let w1 = prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap();
+    w1.core_row_mut("BN", || row).unwrap().connection = Some(key);
+    w1.core_row_mut("BK", || spare).unwrap().connection = Some(ConnectionKey::new((a, 1), (999_999, 0)));
+    w1.shields.push(Shield { id: shield, extent: ShieldExtent::Group, cores: vec![row], ..Default::default() });
+    let r = duplicate_pages(&mut prj, &[0, 1], None).unwrap();
+    let ids = prj.object_ids();
+    assert_eq!(ids.len(), ids.iter().collect::<BTreeSet<_>>().len(), "no id twice");
+    let [one, two] = [0, 1].map(|i| prj.pages.iter().find(|p| p.id == r.pages[i]).unwrap());
+    let copy = prj.cables.iter().find(|c| c.tag == one.wires[0].cable).unwrap();
+    assert_ne!(copy.tag, "-W1");
+    assert_eq!(copy.core_row("BN").and_then(|c| c.connection), Some(ConnectionKey::new((one.symbols[0].id, 0), (two.symbols[0].id, 1))));
+    assert_eq!(copy.core_row("BK").and_then(|c| c.connection), None, "an end not copied frees the core");
+    assert_eq!(copy.shields[0].cores, vec![copy.core_row("BN").unwrap().id]);
+    assert!(prj.cable("-W1").unwrap().core_of(key).is_some(), "the original keeps its connection");
 }

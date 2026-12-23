@@ -303,7 +303,7 @@ borne sont des liaisons distinctes). Numérotation automatique : séquentielle,
 page/colonne (`3.4.1`) ou par nom de potentiel (`L1`, `+24V`), avec préfixe et valeur de
 départ ; les numéros fixés à la main sont conservés. Montrés sur le schéma, dans la liste
 des liaisons et la liste de fils de l'armoire ; vérifications des numéros contradictoires
-et en double. Un projet avec des numéros de liaison est écrit au format de fichier 11,
+et en double. Un projet avec des numéros de liaison est écrit au format de fichier 2026.12.20,
 que la version 0.1.6 et les plus anciennes refusent d'ouvrir.
 
 Pour des fils précoupés, le projet peut plutôt numéroter chaque fil (*Un numéro par
@@ -320,9 +320,9 @@ d'un fil ou fixé par un point de définition de liaison ne vaut que pour ce fil
 **Numérotation** (dans l'esprit de la numérotation hors ligne d'EPLAN) : *Appareils ›
 Numérotation des appareils…* renumérote les repères d'appareil par structure et lettre
 d'identification dans l'ordre du schéma (page, colonne, de haut en bas) selon un format :
-`{letter}{n}` (`-K1`),
-`{letter}{page}.{n}` (`-K3.1`), `{letter}{page}{column}` (`-K34`) ou style NFPA
-`{page}{column}{letter}` (`-34K`), avec valeur de départ, pas, lettres et portée, et un
+`letter & n` (`-K1`),
+`letter & page & "." & n` (`-K3.1`), `letter & page & column` (`-K34`) ou style NFPA
+`page & column & letter` (`-34K`), avec valeur de départ, pas, lettres et portée, et un
 aperçu des nouveaux repères ; tout ce qui se réfère à un repère suit (articles, borniers,
 connecteurs, données API, implantation d'armoire, faisceaux) ; les repères d'appareils
 qui ne sont pas placés (liste des appareils, implantation d'armoire) ne sont pas donnés à
@@ -343,11 +343,13 @@ qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices
 comment un appareil reçoit son repère quand il est placé. Par défaut, il reçoit ses
 lettres repères et le numéro suivant de sa structure (`-K1`, `-K2`). Avec *Repérer les
 nouveaux appareils selon un format*, le repère suit un format qui peut nommer
-l'emplacement de l'appareil : `{letter}{page:2}.{column}{row}` donne `-Q09.2B` à un
-disjoncteur en page 9, colonne 2, ligne B (`{page:2}` écrit au moins deux chiffres ; `{column}` est la colonne que montre la bande,
-poursuivie sur le projet ou la structure quand le cadre numérote ainsi ses colonnes).
+l'emplacement de l'appareil : `letter & pad_digits(page, 2) & "." & column & row` donne `-Q09.2B` à un
+disjoncteur en page 9, colonne 2, ligne B (`pad_digits(page, 2)` écrit au moins deux chiffres ; `column` est la colonne que montre la bande,
+poursuivie sur le projet ou la structure quand le cadre numérote ainsi ses colonnes). Un format est une expression du langage de format qui relie
+les noms `letter`, `page`, `column`, `row` et le compteur `n` (seul ou comme `pad(n, 3)`) par `&` ; les
+formats des versions antérieures (`{letter}{n}`) sont convertis à la lecture.
 Un format peut être fixé par lettre repère, un deuxième appareil au même emplacement
-reçoit `.2`, et avec `{n}` le compteur compte par emplacement. Les contacts et autres
+reçoit `.2`, et avec `n` le compteur compte par emplacement. Les contacts et autres
 fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change jamais,
 *Numérotation des appareils…* part du même format et remet les repères en accord avec
 leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler

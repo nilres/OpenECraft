@@ -4,6 +4,8 @@ Terminal strips with multi-level terminals and accessories, plugs, PLC cards wit
 
 A new terminal joins the strip of the terminal placed or selected last with the next number; without one it starts a new strip with number 1 at the next free tag (`-X2` when `-X1` exists), named by the device tag format of the project.
 
+With a **search direction** (Left, Right, Up or Down) a new terminal instead joins the strip of the nearest terminal in that direction from where it is placed, and a contact or other function without a tag of its own takes the tag of the nearest device with its letter; where none lies that way it starts a new strip or device, and while it hangs on the cursor it shows the tag it will take or `-X?`. The project sets it with the setting *Search direction of strip and tag adoption* (`set_setting search_direction Left`, also at the company, workstation or user level), a page overrides it with the property of the same name (`set_properties` with `page.search_direction`; empty: as the project). Without one, terminals and contacts join the strip or device placed last as before.
+
 ## Terminal strip editor
 
 Terminal order (move up / down, sort; `move_terminal` puts a terminal before another, and a new terminal takes its place among its neighbours by designation), renumbering 1 … n,
@@ -14,7 +16,7 @@ every terminal has its part: PE terminals take the strip's part with the tech da
 length of the strip, connection points per terminal); **automatic accessories**
 from the tech data of the terminal parts (`End bracket: …`, `End plate: …`,
 `Jumper: …` with jumper parts `Poles: n`; an end bracket part in the strip's parts
-list, product group `End bracket`, takes the place of the one of the tech data): an end bracket at both ends, an end
+list, product group `End bracket`, takes the place of the one of the tech data, wherever it stands in the list): an end bracket at both ends, an end
 plate after the last terminal of each part, plug-in jumpers of the shortest
 fitting length (cut if longer, teeth broken off at terminals in between) – in the
 bill of materials, the terminal diagram, the panel layout (2D / 3D) and the check;
@@ -23,7 +25,7 @@ switch for the automatic accessories.
 **Multi-level terminals**: a terminal on level 2 or higher sits on the block of the
 terminal before it (one part per block, tech data `Levels: 2`); the terminal
 diagram lists every level, the rail layout and the bill of materials count blocks,
-and the check reports more levels than the part has. The level can also be set on the terminal symbol itself (`set_terminal` with `id`, the
+and the check reports more levels than the part has. In the panel layout a terminal on an upper level is wired to the connection points of its block, also with a designation of its own. The level can also be set on the terminal symbol itself (`set_terminal` with `id`, the
 symbol id from `get_strip`; a terminal number such as `3@2` in the terminals table, the
 properties, the terminal strip window, `set_properties` or the label of `place_symbol` /
 `update_symbol`; the field *Terminal level* of the properties; or the `level` field of
@@ -47,10 +49,10 @@ would mix them, or a change of level that would give two symbols one key, is ref
 with the reason, and only terminals on schematic pages have levels. The check reports a
 designation with levels from both places, a block with two terminals on one level and a
 level in the project file that is not 1 to 9 (it counts as no level, as 0 does; one that is
-no whole number up to 255 is left out when the project is saved). A jumper belongs to
-the key of a terminal and bridges exactly the terminals of its keys, also on one level
-across blocks; it follows its terminal to another level unless another symbol keeps the
-old key. In the terminal strip window and the field *Terminal level* a terminal whose
+no whole number up to 255 is left out when the project is saved). A jumper is a
+chain of links between terminals: it bridges exactly the terminals it links, also on one
+level across blocks, and stays on them when they get another designation, level or place;
+deleting a terminal in the middle of a jumper joins its neighbours. In the terminal strip window and the field *Terminal level* a terminal whose
 designation another terminal of the schematic has too gets the new level on its own
 symbol, so that terminals placed as `3`, `3`, `3` become the levels of one block one
 by one (a further placement of a terminal is the same terminal); a designation with
@@ -66,7 +68,10 @@ the panel layout the upper levels land on the connection points of their block (
 have no points per level), and a wire between two levels of one designation is treated
 like one between two terminals of the strip. **Jumper kinds**: plug-in
 jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers (any
-level, no part); plug-in and saddle jumpers must stay on one level. Commands:
+level, no part); plug-in and saddle jumpers must stay on one level. **No wires where a jumper is**: terminals on a jumper (other than a wire jumper), on
+a busbar or on the mounting rail are connected already, so a line drawn between two of them is
+listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
+takes no second wire to them; a cable core stays a core. A wire between two terminals of one strip (a wire jumper, or a line without a jumper) is wired: it is in the wiring checklist with its length, as a link of the strip that is not laid through the ducts. Commands:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
@@ -89,8 +94,9 @@ N or PE terminals of a distribution board sit on – one level, PE terminals all
 jumper part; an interrupted N busbar is one busbar per section. A busbar touches every
 terminal it lies on: one passing a terminal that is not on it is reported by the check of
 the strips; the bill of materials counts its length in metres (tech data `Busbar` of the
-terminal part: the busbar part, the widths of the terminals its length). *Renumber
-jumpers 1 … n* in the strip window numbers the jumpers in strip order from 1. **PE over the mounting
+terminal part: the busbar part, the widths of the terminals its length). Jumper
+numbers are not stored: the chains are numbered 1 … n in strip order by themselves, so
+*Renumber jumpers 1 … n* in the strip window (`renumber_jumpers`) changes nothing. **PE over the mounting
 rail** (strip window, `set_strip pe_rail=true`): the PE terminals of the strip contact
 the mounting rail and are connected with each other and with those of the other such
 strips of the same board (the cabinet they are placed in, else their tags without the
@@ -100,6 +106,14 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 (a terminal with more connection points, a jumper or a twin ferrule is wanted). The
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
+
+**Same wire number on both sides** (strip window, `set_strip same_number=true`): the
+terminals of the strip are feed-through terminals for the wire numbers. When the
+connections are numbered, the wires on both sides of a terminal get one number, that of the
+first of them; a number set by hand on one side is taken by the others. With *One number
+per wire (between two connection points)* a side looped on to another wire keeps its own
+numbers. The check *Cables and wire numbers* warns when the sides carry different numbers,
+e.g. after the option was switched on and before the connections are numbered again.
 
 **Connection point designations** of a terminal (e.g. `a` / `b`, `a` … `d` on the
 terminal with four connection points) are entered in *Properties › Connection points*
@@ -113,7 +127,9 @@ one without as before (`-X1:3`) (#796).
 connection points), male pin and female socket (one each); tag = plug (`-X10`),
 designation = pin. Male and female pins of the same designation are mated: the
 potential passes through, the two sides are separate connections (wire numbers,
-cables). Pins are numbered per plug when placed; the plug window and the *plug
+cables). A plug can be coupled to a counterpart plug with another tag (`couple_plugs`, `uncouple_plugs`; `get_plug` names the
+counterpart): their pins of the same designation mate in the same way, and the check reports a counterpart that is no
+plug, is gone or is not coupled back. Pins are numbered per plug when placed; the plug window and the *plug
 diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug
@@ -199,7 +215,10 @@ in octal) and IEC 61131-3 global variables (CODESYS); addresses
 used on several cards are reported. Each export writes the tag names in the characters and
 length its tool accepts (`ä` as `ae`, a space as `_`; at most 24 characters for STEP 7, 32 for
 Control Expert, 40 for Studio 5000, 128 for TIA Portal), keeps them unique and lists every
-symbolic name it changed after the export.
+symbolic name it changed after the export. The TwinCAT 3 list was tested with TwinCAT 3.1.4024:
+*Add › Existing Item* takes it unchanged, and since it is `qualified_only` the program names
+its variables with the list's name, `GVL_IO.Start`. The simulation can run with TwinCAT
+itself ([An external PLC](simulation.md#an-external-plc)).
 
 ## Marking
 

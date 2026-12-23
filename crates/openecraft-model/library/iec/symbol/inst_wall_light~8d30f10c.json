@@ -1,0 +1,70 @@
+{
+  "id": "bb6c8016a81877bdb7ab388b57cd5981",
+  "name": "Wall light",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_wall_light",
+  "item": {
+    "name": "Wall light",
+    "key": "inst_wall_light",
+    "library": "",
+    "letter": "E",
+    "class": "luminaire",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3.2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.767767, "y": -1.767767},
+          "b": {"x": 1.767767, "y": 1.767767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.767767, "y": 1.767767},
+          "b": {"x": 1.767767, "y": -1.767767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3.2, "y": -3.2},
+          "b": {"x": 3.2, "y": -3.2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

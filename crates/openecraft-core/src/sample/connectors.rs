@@ -1,6 +1,8 @@
 //! Level 12: connectors – a sensor and a valve on M12 / M8, a fan and its thermostat on
 //! GX aviation connectors, a buzzer on a D-sub and an operator panel on a ribbon cable
-//! between two IDC connectors; the plugs window shows their pin-outs.
+//! between two IDC connectors; the plugs window shows their pin-outs. Two sensors come in on
+//! three-level terminals (`1`, `1+`, `1-` on one block) through a plug coupled to a
+//! counterpart of another tag.
 
 use super::*;
 use crate::pinout::{self, Side};
@@ -22,10 +24,12 @@ pub(super) fn project() -> Project {
     sensors(&mut prj);
     fan(&mut prj);
     panel(&mut prj);
-    add_page(&mut prj, "5", "Plug diagram", PageKind::Report(ReportKind::PlugDiagram.into()));
-    add_page(&mut prj, "6", "Cable overview", PageKind::Report(ReportKind::CableOverview.into()));
-    add_page(&mut prj, "7", "Cable diagram", PageKind::Report(ReportKind::CableDiagram.into()));
-    add_page(&mut prj, "8", "Bill of materials", PageKind::Report(ReportKind::BillOfMaterials.into()));
+    sensor_terminals(&mut prj);
+    add_page(&mut prj, "6", "Plug diagram", PageKind::Report(ReportKind::PlugDiagram.into()));
+    add_page(&mut prj, "7", "Terminal diagram -X1", PageKind::Report(ReportKind::TerminalDiagram.into()));
+    add_page(&mut prj, "8", "Cable overview", PageKind::Report(ReportKind::CableOverview.into()));
+    add_page(&mut prj, "9", "Cable diagram", PageKind::Report(ReportKind::CableDiagram.into()));
+    add_page(&mut prj, "10", "Bill of materials", PageKind::Report(ReportKind::BillOfMaterials.into()));
 
     let db = PartsDb::default();
     assign_parts(
@@ -50,8 +54,27 @@ pub(super) fn project() -> Project {
             ("-X15", &["GEN.CON-DSUB-9M", "GEN.CON-DSUB-9F"]),
             ("-X20", &["GEN.CON-BOX-10M", "GEN.CON-IDC-10F"]),
             ("-X21", &["GEN.CON-BOX-10M", "GEN.CON-IDC-10F"]),
+            ("-B3", &["GEN.PROX-M12-PNP"]),
+            ("-B4", &["GEN.PROX-M12-PNP"]),
+            ("-P4", &["GEN.LMP-GN-24"]),
+            ("-P5", &["GEN.LMP-GN-24"]),
+            ("-P6", &["GEN.LMP-GN-24"]),
+            ("-P7", &["GEN.LMP-GN-24"]),
+            ("-X1", &["GEN.TB-3L-1.5"]),
+            // The sensor plug: the socket in the cabinet and its counterpart on the field side.
+            ("-X2", &["GEN.CON-DSUB-9F"]),
+            ("-X3", &["GEN.CON-DSUB-9M"]),
         ],
     );
+    // -X2 and -X3 are counterparts (E-08-098), each naming the other by its device id.
+    prj.sync_device_ids();
+    for (plug, other) in [("-X2", "-X3"), ("-X3", "-X2")] {
+        prj.plugs.entry(plug.to_string()).or_default().mate = prj.device_id(other);
+    }
+    // +24V reaches 2 over a plug-in jumper from 1, 0V reaches 2- over a wire jumper from 1-.
+    let id = |label: &str| prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == "-X1" && s.label == label).expect("terminal").id;
+    let links = vec![JumperLink::new(id("1"), id("2"), JumperKind::PlugIn), JumperLink::new(id("1-"), id("2-"), JumperKind::Wire)];
+    prj.strips.entry("-X1".to_string()).or_default().links = links;
     for (tag, part, length, desc) in [
         ("-W11", "GEN.CBL-SENS-3X0.34", 5.0, "Proximity switch"),
         ("-W12", "GEN.CBL-SENS-3X0.34", 3.0, "Valve"),
@@ -224,4 +247,51 @@ fn panel(prj: &mut Project) {
     g.text(200.0, 84.0, "Pins 6 - 10 are spare. The check reports cores on the wrong pin.", 2.5);
     g.text(200.0, 96.0, "Controller board", 2.5);
     g.text(200.0, 160.0, "Operator panel board", 2.5);
+}
+
+/// Two proximity switches on three-level terminals of -X1: `n` brings +24V out, `n+` the
+/// switched signal back to a lamp in the cabinet, `n-` 0V out to a lamp at the sensor. The
+/// field side goes through the socket -X2, whose pins mate with those of its counterpart -X3.
+/// The second block takes +24V and 0V over jumpers from the first (see [`project`]).
+fn sensor_terminals(prj: &mut Project) {
+    let page = add_page(prj, "5", "Sensors on three-level terminals and coupled plugs", PageKind::Schematic);
+    let mut g = Pg { prj, page };
+    rails(&mut g);
+    for (n, x, sensor, inside, outside) in [(1, 60.0, "-B3", "-P4", "-P5"), (2, 160.0, "-B4", "-P6", "-P7")] {
+        let (s, m) = (x + 20.0, x + 40.0);
+        // Cabinet side: +24V and 0V to the levels n and n-, the signal of n+ through a lamp to 0V.
+        if n == 1 {
+            g.w(x, 24.0, x, 68.0).w(m, 32.0, m, 68.0);
+        }
+        g.sym("lamp", s, 48.0, 0, inside, "", &format!("Sensor {n}")).w(s, 32.0, s, 44.0).w(s, 52.0, s, 68.0);
+        let mut bottom = 0;
+        for (i, (at, suffix)) in [(x, ""), (s, "+"), (m, "-")].into_iter().enumerate() {
+            g.sym("term", at, 72.0, 0, "-X1", &format!("{n}{suffix}"), "");
+            // `n+` and `n-` on levels 2 and 3 of the block of `n`.
+            if let Some(t) = g.prj.pages[g.page].symbols.last_mut() {
+                if i == 0 {
+                    bottom = t.id;
+                } else {
+                    (t.level, t.block) = (Some(i as u8 + 1), bottom);
+                }
+            }
+            g.w(at, 76.0, at, 96.0);
+            let pin = (3 * (n - 1) + i + 1).to_string();
+            g.sym("plug_f", at, 100.0, 0, "-X2", &pin, "");
+            g.sym("plug_m", at, 140.0, 0, "-X3", &pin, "");
+            g.w(at, 144.0, at, 152.0);
+        }
+        // Field side: the sensor switches +24V onto the signal, a lamp shows the supply.
+        g.w(x, 152.0, x, 160.0);
+        g.sym("prox", x, 164.0, 0, sensor, "", &format!("Sensor {n}"));
+        g.path(&[(x, 168.0), (x, 176.0), (s, 176.0), (s, 152.0)]);
+        g.path(&[(x, 156.0), (x + 30.0, 156.0), (x + 30.0, 186.0)]);
+        g.sym("lamp", x + 30.0, 190.0, 0, outside, "", &format!("Supply sensor {n}"));
+        g.path(&[(x + 30.0, 194.0), (x + 30.0, 200.0), (m, 200.0), (m, 152.0)]);
+    }
+    g.text(240.0, 60.0, "Three-level terminals and coupled plugs", 3.5);
+    g.text(240.0, 72.0, "-X1: 1, 1+ and 1- are the levels of one terminal block, 2, 2+ and 2- of another.", 2.5);
+    g.text(240.0, 78.0, "-X2 (socket in the cabinet) is coupled to its counterpart -X3 (field side):", 2.5);
+    g.text(240.0, 84.0, "their pins of the same designation mate.", 2.5);
+    g.text(240.0, 90.0, "A plug-in jumper brings +24V from 1 to 2, a wire jumper 0V from 1- to 2-.", 2.5);
 }

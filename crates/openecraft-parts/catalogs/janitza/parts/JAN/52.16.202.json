@@ -1,0 +1,53 @@
+{
+  "id": "225e36cc38355bf0b1defbe0856d71b8",
+  "name": "JAN.52.16.202",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "JAN.52.16.202",
+  "item": {
+    "number": "JAN.52.16.202",
+    "type_number": "UMG 604-PRO",
+    "order_number": "52.16.202",
+    "manufacturer": "Janitza",
+    "supplier": "",
+    "description": "Power analyser UMG 604-PRO, 230 V AC supply, 4 voltage and 4 current inputs (x/1 A or x/5 A), Ethernet, Modbus, DIN rail 6 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "System monitoring",
+    "identifier": "P",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "1 A / 5 A (transformer)",
+    "power": "",
+    "tech_data": "Accuracy class: 0.2S (energy)\nInterfaces: Ethernet, RS-485 (Modbus RTU)\nModules: 6",
+    "certificates": "",
+    "datasheet": "",
+    "width": 107.5,
+    "height": 90,
+    "depth": 82,
+    "weight": 0.35,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 5
+    },
+    "functions": [
+      {
+        "kind": "Meter",
+        "pins": "1S1 1S2 2S1 2S2 3S1 3S2 V1 V2 V3 N",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "L N",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -34,9 +34,9 @@ FROM rust:${RUST_VERSION}-bookworm AS build
 WORKDIR /src
 COPY . .
 ARG OPENECRAFT_BUILD_ID=
-RUN cargo build --release --locked -p openecraft-parts-server -p openecraft-project-server \
+RUN cargo build --release --locked -p openecraft-parts-server -p openecraft-project-server -p openecraft-cli \
     && mkdir /out \
-    && cp target/release/openecraft-parts-server target/release/openecraft-project-server /out/
+    && cp target/release/openecraft-parts-server target/release/openecraft-project-server target/release/openecraft-cli /out/
 # The third-party licenses of the whole workspace, as in every other package.
 COPY --from=tools /usr/local/cargo/bin/cargo-about /usr/local/cargo/bin/
 RUN cargo fetch --locked \
@@ -56,13 +56,14 @@ WORKDIR /data
 VOLUME /data
 USER openecraft
 
-# Data portal: parts-db.sqlite and parts-db.sqlite.access.json in /data. The settings
-# come from the configuration file below (mount your own there, or give options on the
-# command line: `docker run … openecraft-parts-server --install-catalogs all`); the
+# Data portal: parts-db.sqlite, parts-db.access.json and the parts folders parts-db.parts/
+# in /data. The settings come from the configuration file below (mount your own there, or
+# give options on the command line: `docker run … openecraft-parts-server --install-catalogs all`); the
 # administrator token is read from OPENECRAFT_TOKEN, the legal notice of the operator
 # shown by the web page from the variables OPENECRAFT_LEGAL_… (docs/parts-server.md).
+# openecraft-cli beside the server imports the EDZ files uploaded on the web page.
 FROM runtime AS parts-server
-COPY --from=build /out/openecraft-parts-server /usr/local/bin/
+COPY --from=build /out/openecraft-parts-server /out/openecraft-cli /usr/local/bin/
 COPY installer/docker/parts-server.toml /etc/openecraft/parts-server.toml
 ENV OPENECRAFT_PARTS_SERVER_CONFIG=/etc/openecraft/parts-server.toml
 EXPOSE 8090

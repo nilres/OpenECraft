@@ -3,7 +3,7 @@
 //! few functions, bounded by a step budget and computed with a portable math library.
 //! This module is the core: lexer, parser, syntax tree, printer, values and the tree
 //! evaluator. It knows no model: names and paths are asked of a [`Resolve`].
-//! `formula` is the template dialect on top of it.
+//! `formula` is the template dialect on top of it, `tag_format` the dialect of device tag formats.
 //!
 //! Syntax in short (`docs/architecture.md`):
 //!

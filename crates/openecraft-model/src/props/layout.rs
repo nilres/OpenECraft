@@ -69,7 +69,7 @@ pub fn wrap(text: &str, size: f32, factor: f32, width: f32, hyphen: bool) -> Vec
                 if !cur.is_empty() {
                     out.push(std::mem::take(&mut cur));
                 }
-                let per = ((limit / (size * 0.62)).floor() as usize).max(2);
+                let per = ((limit / (size * crate::text::LETTER)).floor() as usize).max(2);
                 while est_width(&word, size) > limit && word.chars().count() > per {
                     let head: String = word.chars().take(per - 1).collect();
                     out.push(format!("{head}-"));
@@ -124,13 +124,13 @@ fn local(pp: &PlacedProp, shown: &str) -> Local {
     let n = lines.len();
     let pitch = spacing * size;
     let text_w = lines.iter().map(|l| est_width(l, size) * factor).fold(0.0, f32::max);
-    let text_w = if empty { size * 0.62 * EMPTY_LETTERS } else { text_w };
+    let text_w = if empty { size * crate::text::LETTER * EMPTY_LETTERS } else { text_w };
     let w = if fit.width > 0.0 { fit.width } else { text_w };
     let h = if fit.height > 0.0 { fit.height } else { block_height(n, size, spacing) };
     let top = match pp.format.valign {
         PropVAlign::Top => 0.0,
         PropVAlign::Middle => -h / 2.0,
-        PropVAlign::Baseline => -3.0 * HALF_LINE * size / 2.0,
+        PropVAlign::Baseline => -(HALF_LINE + crate::draw::baseline(crate::model::VAnchor::Middle)) * size,
         PropVAlign::Bottom => -h,
     };
     let y0 = top + HALF_LINE * size;
@@ -265,8 +265,8 @@ pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolD
     let locals: Vec<Option<Local>> =
         s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, &text(prj, page_i, s, pp)))).collect();
     let frame = s.props.iter().any(|pp| pp.position.x_from_column || pp.position.y_from_row).then(|| frame::of_page(prj, page_i));
-    let column = frame.as_ref().map(|f| f.area().min.x + (f.column_index(s.pos) as f32 + 0.5) * f.column_width());
-    let row = frame.as_ref().map(|f| f.area().min.y + (f.row_index(s.pos) as f32 + 0.5) * f.row_height());
+    let column = frame.as_ref().map(|f| f.column_centre(f.column_index(s.pos)));
+    let row = frame.as_ref().map(|f| f.row_centre(f.row_index(s.pos)));
     let base = s
         .props
         .iter()

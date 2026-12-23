@@ -1,0 +1,113 @@
+{
+  "id": "b6d66ec83cd13e56d5c9ce1c227001bf",
+  "name": "COSMO.CVS13",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "COSMO.CVS13",
+  "item": {
+    "number": "COSMO.CVS13",
+    "type_number": "CVS13",
+    "order_number": "CVS13",
+    "manufacturer": "COSMO",
+    "supplier": "",
+    "description": "Stainless steel heating circuit manifold Standard for 13 circuits, with flow indicators, without ball valves",
+    "note": "",
+    "top_group": "Fluid",
+    "group": "Fluid power components",
+    "subgroup": "Heating circuit manifold",
+    "identifier": "WP",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Circuits: 13\nMaterial: stainless steel\nMax. operating pressure: 6 bar\nMax. operating temperature: 60 °C\nDimensions: approximate (50 mm outlet spacing), see the manufacturer data",
+    "certificates": "",
+    "datasheet": "",
+    "width": 800,
+    "height": 420,
+    "depth": 90,
+    "weight": 6.2,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "FluidComponent",
+        "pins": "F R",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F1 R1",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F2 R2",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F3 R3",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F4 R4",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F5 R5",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F6 R6",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F7 R7",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F8 R8",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F9 R9",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F10 R10",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F11 R11",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F12 R12",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F13 R13",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

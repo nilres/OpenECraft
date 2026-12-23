@@ -656,6 +656,15 @@ fn a_page_with_a_new_location_needs_no_project_lock() {
 }
 
 #[test]
+fn a_change_of_only_the_notation_is_project_wide_data() {
+    let base = project();
+    let mut noted = base.clone();
+    noted.structures.notation.set(F, None, Some("="));
+    assert!(!noted.structures.same_content(&base.structures));
+    assert!(changes(&base, &noted).contains(&Target::Project));
+}
+
+#[test]
 fn a_page_edit_that_drops_a_keyed_row_stays_a_change_of_the_page() {
     let mut prj = Project::default();
     prj.pages[0].function = "A".into();

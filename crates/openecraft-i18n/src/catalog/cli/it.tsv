@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copia progetti in una cartella, il progetto intero o una sua parte (scope); senza files viene copiato il progetto aperto
 Creates a new project (optionally the demo project) and saves it if a path is given	Crea un nuovo progetto (facoltativamente il progetto demo) e lo salva se viene indicato un percorso
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Crea o modifica un catalogo sul server articoli (ID, nome, produttore, versione, descrizione)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Crea o modifica un blocco di report (pagine di report generate insieme, ad es. uno schema morsetti per morsettiera)
 Creates or changes a user of the parts server (administrators only)	Crea o modifica un utente del server articoli (solo amministratori)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Crea o sostituisce un articolo sul server articoli (stesso JSON di parts_get; i campi mancanti sono vuoti)
-Creates or replaces a report scheme	Crea o sostituisce uno schema di report
 DWG file	File DWG
 DXF file	File DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro o Other (predefinito: per nome file)
@@ -104,12 +102,9 @@ Folder id (default root)	ID cartella (predefinito root)
 Folder the copies go into	Cartella in cui vanno le copie
 Folder with project files	Cartella con i file di progetto
 Folder with project files (instead of a database; default: the current folder)	Cartella con i file di progetto (invece di un database; predefinita: la cartella corrente)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Modulo: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schemi di morsettiere e cavi come disegni), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funzione (=) delle pagine generate
 Further parameters of the export as name=value, separated by commas	Altri parametri dell'esportazione come nome=valore, separati da virgole
 GSDML or ESI file	File GSDML o ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genera una pagina di schema per ogni dispositivo pianificato che ha una macro di pagina e non è ancora nello schema
-Generates the pages of the report blocks again (replacing the pages they generated before)	Rigenera le pagine dei blocchi di report (sostituendo le pagine generate in precedenza)
 Git revision of the other side (default: the upstream branch of the current one)	Revisione git dell'altro lato (predefinita: il ramo upstream di quello attuale)
 Give a device tag	Indicare una sigla di dispositivo
 Give either template or path	Indica template oppure path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Indicare il progetto (path) o i suo
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Assegna a un articolo del progetto la distribuzione luminosa del suo produttore da un file EULUMDAT (.ldt) o IES (.ies); il calcolo dell'illuminazione la usa per ogni apparecchio di illuminazione con questo articolo
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Assegna a un utente o gruppo un ruolo su un produttore (ambito) del server articoli, con deny ne revoca i diritti, con revoke rimuove le assegnazioni (solo amministratori)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Assegna al lotto l'anno meteorologico di un file meteo (EPW) per la luce diurna dei locali nell'arco di un anno (calculate_daylight_year); fornisce la luce diurna del lotto come fa set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Gruppi da generare, caratteri jolly consentiti (-X*, -W1); vuoto: tutti
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Passa un'area di lavoro di un file di aree di lavoro all'editor di questo computer, che la apre al prossimo avvio e la conserva come area di lavoro salvata
 History entries kept per part (default: the setting of the server)	Voci di cronologia conservate per articolo (predefinito: l'impostazione del server)
 Id of a file (file_id of vault_browse) that gets a new version	ID di un file (file_id di vault_browse) che riceve una nuova versione
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importa nel livello di riesame i commenti che un revisore ha inserito in un'esportazione PDF del progetto (note, caselle di testo, evidenziazioni, forme, risposte); i commenti già importati vengono ignorati
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Inserisce una macro di un file di libreria di macro: una macro finestra su una pagina come riquadro macro, una macro di pagina come nuova pagina dopo di essa
 Inserts an edited subproject: its pages replace the pages taken out	Inserisce un sottoprogetto modificato: le sue pagine sostituiscono le pagine estratte
-Invalid form: {}	Modulo non valido: {}
 Keep the file checked out after the check-in	Mantieni il check-out del file dopo il check-in
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Tipo di server: OpenECraft (server articoli) o Eplan (EPLAN Data Portal: solo ricerca e lettura, il token è il token di accesso personale dell'account EPLAN)
 LDT or IES file	File LDT o IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Plugin caricati (predefiniti e dalle cartelle dei plugin di --plugins / OPENECRAFT_PLUGINS) con i relativi comandi, verifiche, report ed esportazioni; ne attiva o disattiva uno per questa sessione
 Local file to put into the vault	File locale da inserire nel vault
 Local groups of the user, separated by commas	Gruppi locali dell'utente, separati da virgole
-Location (+) of the generated pages	Luogo (+) delle pagine generate
 Macro library file (JSON, exported by the editor)	File di libreria macro (JSON, esportato dall'editor)
 Macro library file (JSON; created if missing)	File di libreria delle macro (JSON; creato se mancante)
 Macro {} is a page macro	La macro {} è una macro di pagina
@@ -171,19 +163,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Nome dell'importatore (predefinito: scelto in base all'estensione)
 Name of the knowledge vault (default Vault)	Nome del vault (predefinito Vault)
 Name of the pane	Nome del riquadro
+Name of the project on the project server	Nome del progetto sul server dei progetti
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Nome dello schema da scegliere; none = le lettere dei simboli, non verificate
 Name of the template (default: its template name, otherwise the project name)	Nome del modello (predefinito: il suo nome di modello, altrimenti il nome del progetto)
 Name of the workspace	Nome per l'area di lavoro
 Names of the workspaces, separated by commas (default: all)	Nomi delle aree di lavoro, separati da virgole (predefinito: tutte)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	I nuovi account attendono l'approvazione di un amministratore (true) o accedono subito (false)
 New file name (save as)	Nuovo nome file (salva con nome)
-New pages for every value of the group column (default true)	Nuove pagine per ogni valore della colonna di raggruppamento (predefinito true)
-New part number	Nuovo codice articolo
-New report block {} needs a kind	Il nuovo blocco di report {} richiede un tipo (kind)
 No grant of {} found	Nessuna assegnazione di {} trovata
 No importer named {} (importers: {})	Nessun importatore di nome {} (importatori: {})
 No importer reads {} (importers: {})	Nessun importatore legge {} (importatori: {})
 No profile named {}	Nessun profilo denominato {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Nessun server dei progetti scelto: indicarlo con --project-server o OPENECRAFT_PROJECT_SERVER
 No role {} defined	Nessun ruolo {} definito
 No simulation is running: simulation_step starts one	Nessuna simulazione in corso: simulation_step ne avvia una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nessuna cartella dei modelli: indica --templates <cartella> o imposta OPENECRAFT_TEMPLATES
@@ -197,7 +188,6 @@ Number of hits to skip	Numero di risultati da ignorare
 Only show the changes, write nothing	Mostra solo le modifiche, non scrivere nulla
 Only the pages of this report block; default all report pages	Solo le pagine di questo blocco di report; predefinito tutte le pagine di report
 Only the projects that match these search terms	Solo i progetti che corrispondono a questi termini di ricerca
-Only this block	Solo questo blocco
 Only this device	Solo questo dispositivo
 Only this further variant (default: the whole macro)	Solo questa altra variante (predefinito: l'intera macro)
 Only those whose file changed since it was read (default: false)	Solo quelli il cui file è cambiato dopo la lettura (predefinito: false)
@@ -206,6 +196,7 @@ Open it with upgrade and save it, or convert it with convert_project	Aprilo con 
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Apri il modello stesso per modificarlo: segnaposto, parametri e condizioni di pagina restano (save_project_template lo salva)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Apre un file di progetto o un archivio (uno di un vecchio formato di file viene salvato solo con upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Apre un file di progetto o un archivio dal vault; vault_upload senza destinazione ne esegue il check-in di una nuova versione
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Apre un progetto del server dei progetti (--project-server, OPENECRAFT_PROJECT_SERVER) con i diritti che il server concede; le modifiche non vengono rinviate, save_project con un percorso scrive una copia
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Apre il file di progetto di un altro programma, ad es. di Elektroplanung (.epr), come nuovo progetto; non ha un file finché save_project non riceve un percorso
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price o Modified
 Output file	File di output
@@ -263,9 +254,6 @@ Replace the project parts by their newer server versions	Sostituisci gli articol
 Replacement text	Testo sostitutivo
 Replaces the content of the macro boxes whose macro changed in a macro library file	Sostituisce il contenuto dei riquadri macro la cui macro è cambiata in un file di libreria delle macro
 Replaces the pages generated before by the page macros of the rules whose condition holds	Sostituisce le pagine generate in precedenza con le macro di pagina delle regole la cui condizione è soddisfatta
-Report scheme; empty: the form of the report	Schema di report; vuoto: il modulo del report
-Report the scheme belongs to	Report a cui appartiene lo schema
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Report, ad es. terminal_diagram, terminal_lineup, cable_connections (obbligatorio per un nuovo blocco)
 Return all part data instead of a summary	Restituisci tutti i dati dell'articolo invece di un riepilogo
 Revision of the change; returns the part as it was	Revisione della modifica; restituisce l'articolo com'era
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Diritti separati da virgole: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +305,19 @@ Text to search for	Testo da cercare
 The catalog needs a name	Il catalogo richiede un nome
 The open project has unsaved changes: save it first or pass discard	Il progetto aperto contiene modifiche non salvate: salvalo prima o indica discard
 The part number must not be empty	Il codice articolo non può essere vuoto
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Gli articoli sono destinati agli articoli condivisi di OpenECraft: ognuno ha bisogno della sua licenza
 The parts server has no form library yet	Il server articoli non ha ancora una libreria dei moduli
 The project has no file yet: pass a path	Il progetto non ha ancora un file: indica un percorso
 The project has no title blocks, report schemes or plot frames of its own	Il progetto non ha cartigli, schemi di report o cornici propri
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
+The project server has no project {} for this user	Il server dei progetti non ha alcun progetto {} per questo utente
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Il repository è superficiale, quindi gli oggetti inviati non si possono riconoscere: recuperarne prima la cronologia (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Lo stato della simulazione in corso: dispositivi con tensione, corrente e potenza, potenziali e i cambi di stato avvenuti finora
 The table a pane of a plugin shows of the open project (the panes: plugins)	La tabella che un riquadro di un plugin mostra del progetto aperto (i riquadri: plugins)
 The value; empty removes the value of the level	Il valore; vuoto rimuove il valore del livello
 This command needs a project: --project <file>	Questo comando richiede un progetto: --project <file>
 This computer keeps no record of its working copies	Questo computer non tiene un registro delle sue copie di lavoro
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Questo progetto è di prima che le dimensioni dei testi fossero altezze delle maiuscole (ISO 3098): i suoi testi vengono stampati circa l'11 % più grandi. upgrade_text_heights --mode scale mantiene la loro altezza stampata, scale_round la arrotonda a 0,1 mm, keep lascia i numeri
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Riduce la cronologia di tutti gli articoli sul server degli articoli, rimuove i file non più usati e compatta il database (solo amministratori)
 Unknown command: {}. Run openecraft-cli help for a list.	Comando sconosciuto: {}. Esegui openecraft-cli help per un elenco.
 Unknown example {}: see list_examples	Esempio sconosciuto {}: vedere list_examples
@@ -334,6 +325,7 @@ Unknown format {}: give oec, oecp or oecz	Formato {} sconosciuto: indicare oec, 
 Unknown letter code scheme: {}	Schema di codici letterali sconosciuto: {}
 Unknown pane: {}	Riquadro sconosciuto: {}
 Unknown plugin: {}	Plugin sconosciuto: {}
+Unknown role: {}	Ruolo sconosciuto: {}
 Unknown structure template: {}	Modello di struttura sconosciuto: {}
 Unknown template {}: give a built-in one ({}) or a project file	Modello sconosciuto {}: indica uno integrato ({}) o un file di progetto
 Unknown {}: {} (possible: {})	{} sconosciuto: {} (possibili: {})
@@ -376,6 +368,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user o group
 user, workstation or company	user, workstation o company
 wire {} on page {}	conduttore {} nella pagina {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} è un progetto condiviso: la riga di comando non invia modifiche al server dei progetti, nulla è stato modificato. Modificarlo nell'editor
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} è un archivio e resta invariato: salva il progetto come file di progetto (save_project --path <file>.oec) o converti l'archivio (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} è un archivio: indica un percorso per salvare il progetto come file di progetto
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} è nel vecchio formato di file {} e non viene scritto: convertilo prima nel formato {} con convert_project (l'originale viene conservato accanto)

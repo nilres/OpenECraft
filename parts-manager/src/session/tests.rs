@@ -116,7 +116,7 @@ fn reloading_keeps_unsaved_changes() {
     // Without changes the editor shows the new server state.
     s.revert();
     assert_eq!(s.draft.as_ref().unwrap().part.description, "theirs");
-    assert_eq!(s.apply(&Reply::Imported(Ok(ImportResult { imported: 3, revision: 6 }))), Some(FollowUp::Reload));
+    assert_eq!(s.apply(&Reply::Imported(Ok(ImportResult { imported: 3, revision: 6, ..Default::default() }))), Some(FollowUp::Reload));
 }
 
 fn catalog(id: &str, name: &str) -> Catalog {
@@ -320,7 +320,7 @@ fn numbers_that_differ_only_in_case_are_taken() {
 
 #[test]
 fn both_starts_install_the_settings_of_this_computer_for_the_import_of_3d_data() {
-    // The 3D models of parts and EDZ archives are read with `openecraft_step::import_options`,
+    // The 3D models of parts and enclosure packages are read with `openecraft_step::import_options`,
     // the settings levels of this computer: the parts manager reads them as the editor does.
     let main = include_str!("../main.rs");
     let starts: Vec<&str> = main.split("fn main()").skip(1).collect();

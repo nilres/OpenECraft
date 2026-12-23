@@ -36,3 +36,36 @@ fn big_page_has_its_entities() {
     assert_eq!(pg.symbols.len() + pg.wires.len() + pg.texts.len() + drawn, BIG_PAGE_ENTITIES);
     assert!(crate::frame::of_page(&prj, 0).size().0 > 1000.0, "an A0 page");
 }
+
+#[test]
+fn the_structured_project_has_the_same_devices_with_structure() {
+    let (plain, structured) = (bench_project(120, 1), structured_bench_project(120, 1));
+    assert_eq!(plain.devices.len(), structured.devices.len());
+    assert!(structured.devices.keys().all(|t| t.starts_with("=P") && t.contains("+C")), "every tag has a plant and a cabinet");
+    let further: Vec<Vec<String>> = structured.devices.keys().map(|t| crate::structure::further_designations(&structured, t)).filter(|f| !f.is_empty()).collect();
+    assert_eq!(further.len(), 10, "pages 10, 20, … but not the reports 50 and 100");
+    assert!(further.iter().flatten().all(|d| crate::structure::is_designation(d)));
+    let tags: std::collections::BTreeSet<&String> = structured.pages.iter().flat_map(|p| &p.symbols).map(|s| &s.tag).filter(|t| !t.is_empty()).collect();
+    assert!(tags.iter().all(|t| structured.devices.get(t.as_str()).is_some()), "the symbols name the devices");
+}
+
+#[test]
+fn layout_bench_places_every_device_in_line_ups() {
+    let prj = layout_bench_project(120, 1);
+    let placed: Vec<&str> = prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|it| it.kind == crate::panel::ItemKind::Device).map(|it| it.tag.as_str()).collect();
+    let mut unique = placed.clone();
+    unique.sort_unstable();
+    unique.dedup();
+    assert_eq!(unique.len(), placed.len(), "each device once");
+    assert_eq!(placed.len(), prj.devices.len());
+    assert!(prj.layout.enclosures.len() > LAYOUT_LINEUP, "{} enclosures", prj.layout.enclosures.len());
+    let lineups = crate::panel::lineups(&prj.layout);
+    assert_eq!(lineups.len(), prj.layout.enclosures.len().div_ceil(LAYOUT_LINEUP));
+    for e in &prj.layout.enclosures {
+        for it in e.items.iter().filter(|it| it.kind == crate::panel::ItemKind::Device) {
+            assert!(it.x >= 0.0 && it.x + it.w <= LAYOUT_PLATE && it.y >= 0.0 && it.y + it.h <= e.height, "{} at {}, {}", it.tag, it.x, it.y);
+        }
+    }
+    let problems: Vec<String> = Analysis::build(&prj).issues.iter().filter(|i| i.severity <= Severity::Error).map(|i| i.message()).collect();
+    assert!(problems.is_empty(), "{problems:#?}");
+}

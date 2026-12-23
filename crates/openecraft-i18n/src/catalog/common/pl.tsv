@@ -1,7 +1,6 @@
 # English<TAB>Polski – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(wszystkie)
 (no entries)	(brak wpisów)
-(no part)	(brak artykułu)
 (no structure)	(brak struktury)
 (none)	(brak)
 (optional)	(opcjonalnie)
@@ -30,6 +29,10 @@ Add link	Dodaj link
 Add to favorites	Dodaj do ulubionych
 Address	Adres
 Administrator	Administrator
+Align bottom	Wyrównaj do dołu
+Align left	Wyrównaj do lewej
+Align right	Wyrównaj do prawej
+Align top	Wyrównaj do góry
 Aluminium	Aluminium
 Ambient temperature	Temperatura otoczenia
 Angle	Kąt
@@ -41,6 +44,7 @@ Area	Obszar
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jak w przypadku każdej witryny, serwer dostarczający tę stronę otrzymuje adres IP Twojego urządzenia, aby móc odpowiedzieć.
 Aspect	Aspekt
 At rest	W spoczynku
+Author	Autor
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
@@ -81,13 +85,16 @@ Catalog id	Identyfikator katalogu
 Category	Kategoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
 Centimetre	Centymetr
+Centre horizontally	Wyśrodkuj w poziomie
 Centre point	Środek
+Centre vertically	Wyśrodkuj w pionie
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
 Change	Zmiana
 Changing the data or the results afterwards takes the signature away.	Późniejsza zmiana danych lub wyników usuwa podpis.
 Channel	Kanał
 Characteristic	Charakterystyka
+Check	Kontrola
 Check settings	Ustawienia kontroli
 Check {} failed: {}	Kontrola {} nie powiodła się: {}
 Checking the project	Sprawdzanie projektu
@@ -126,8 +133,10 @@ Connection class {} already exists	Klasa połączenia {} już istnieje
 Connection point	Punkt połączenia
 Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
+Connection points: {}	Punkty połączeń: {}
 Connections	Połączenia
 Connector	Złącze
+Contact image	Obraz styków
 Contact voltage UB (V)	Napięcie dotykowe UB (V)
 Contactor	Stycznik
 Contacts bounce when they close	Styki drgają przy zamykaniu
@@ -177,7 +186,7 @@ Description (page macros: default the page description)	Opis (makra stron: domy�
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
-Device connection box three-phase	Puszka przyłączeniowa urządzenia trójfazowa
+Device box	Skrzynka urządzenia
 Device connection point	Punkt przyłączeniowy urządzenia
 Device description	Opis urządzenia
 Device tag	Oznaczenie urządzenia
@@ -228,6 +237,7 @@ Error	Błąd
 Errors	Błędy
 Escape route	Droga ewakuacyjna
 Exclude from bill of materials	Wyklucz z zestawienia materiałów
+Export	Eksport
 Export as CSV…	Eksportuj jako CSV…
 Export as JSON…	Eksportuj jako JSON…
 Export failed: {}	Eksport nie powiódł się: {}
@@ -237,13 +247,16 @@ Face	Powierzchnia
 Failed	Niepowodzenie
 Fastening	Mocowanie
 Favorites	Ulubione
+Field cables	Kable obiektowe
 Field wiring	Okablowanie obiektowe
 File	Plik
 Files	Pliki
 Fill level	Stopień wypełnienia
 Filter	Filtr
 Filter circuits…	Filtruj obwody…
+Filter connections…	Filtruj połączenia…
 Filter devices…	Filtruj urządzenia…
+Filter projects…	Filtruj projekty…
 First fault current Id (A)	Prąd pierwszego zwarcia Id (A)
 Fit	Dopasuj
 Fits	Pasuje do
@@ -269,6 +282,7 @@ Functional safety	Bezpieczeństwo funkcjonalne
 Functions	Funkcje
 Fuse	Bezpiecznik
 General	Ogólne
+Generate	Generuj
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Skrzynka przyłączeniowa generatora (urządzenie), do której biegną stringi, stamtąd główny kabel DC do każdego falownika; puste: brak
 Gives up a subproject: its pages are unlocked again	Porzuca podprojekt: jego strony zostają ponownie odblokowane
 Gland plate	Płyta dławicowa
@@ -318,6 +332,8 @@ Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
 Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
+Invalid item number: {}	Nieprawidłowy numer elementu: {}
+Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
 Item ids (default: the whole page as a page macro)	Identyfikatory elementów (domyślnie: cała strona jako makro strony)
@@ -325,11 +341,10 @@ Its MPP tracker (input), from 1	Jego tracker MPP (wejście), od 1
 Job	Zlecenie
 Join the Discord server	Dołącz do serwera Discord
 Jumper	Mostek
-Junction box with terminals	Puszka rozgałęźna z zaciskami
-Junction box with terminals three-phase	Puszka rozgałęźna z zaciskami trójfazowa
 Key	Klucz
 Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
+Label	Etykieta
 Language	Język
 Languages	Języki
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Największy dopuszczalny wskaźnik olśnienia (UGR), od 10 do 40; 0: wartość dla przeznaczenia
@@ -339,7 +354,7 @@ Last changed	Ostatnia zmiana
 Last changed by	Ostatnio zmienione przez
 Layer	Warstwa
 Layers	Warstwy
-Leave out stored baselines and wiring marks	Pomiń zapisane wersje bazowe i znaczniki okablowania
+Leave out checkpoints, release projects and wiring marks	Pomiń punkty kontrolne, projekty wydań i znaczniki okablowania
 Left	Lewo
 Left side	Lewa strona
 Legal and privacy	Informacje prawne i prywatność
@@ -372,6 +387,7 @@ Location (+)	Miejsce montażu (+)
 Locked	Zablokowana
 Locked by {}	Zablokowane przez {}
 Logo	Logo
+Loop	Pętla
 Loop impedance Zs (Ω)	Impedancja pętli zwarcia Zs (Ω)
 Luminaires	Oprawy
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Oprawy bez rozsyłu światła i bez strumienia świetlnego pozostają ciemne: {}
@@ -395,6 +411,8 @@ Material	Materiał
 Measured at the origin	Zmierzone w złączu
 Median {} %	Mediana {} %
 Medium	Medium
+Message	Komunikat
+Messages	Komunikaty
 Metal carriers meeting at a node are connected	Metalowe nośniki kabli stykające się w węźle są połączone
 Metre	Metr
 Millimetre	Milimetr
@@ -419,17 +437,16 @@ NC contact	Styk rozwierny
 NO contact	Styk zwierny
 Name	Nazwa
 Name (default: the name of the file)	Nazwa (domyślnie: nazwa pliku)
-Name of the block	Nazwa bloku
 Name of the copy	Nazwa kopii
 Name of the plot, e.g. the cadastral parcel	Nazwa działki, np. działka ewidencyjna
 Name of the point, e.g. a survey point	Nazwa punktu, np. punkt osnowy
-Name of the scheme	Nazwa wzorca
 Name of the template	Nazwa szablonu
 Net	Sieć
 Never	Nigdy
 New group	Nowa grupa
 New installation	Nowa instalacja
 New name	Nowa nazwa
+New part number	Nowy numer artykułu
 Next	Dalej
 Next inspection	Następna kontrola
 Next page	Następna strona
@@ -439,6 +456,8 @@ No cable {}	Brak kabla {}
 No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
+No connection {}	Brak połączenia {}
+No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
 No enclosure {}	Brak obudowy {}
 No escape route {}	Brak drogi ewakuacyjnej {}
@@ -461,10 +480,12 @@ No parts found	Nie znaleziono artykułów
 No planned device {}	Brak zaplanowanego urządzenia {}
 No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
+No projects found	Nie znaleziono projektów
 No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No report block {}	Brak bloku raportu {}
+No revision {}	Brak rewizji {}
 No room named {}	Brak pomieszczenia o nazwie {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
 No rule {}	Brak reguły {}
@@ -511,6 +532,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Liczba p
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeruje oznaczenia urządzeń według struktury i litery kodu w kolejności schematu (strona, kolumna, od góry do dołu)
 OK	OK
+Object	Obiekt
 Off	Wył.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
@@ -525,6 +547,7 @@ Orientation	Orientacja
 Other	Inne
 Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
+Outline	Obrys
 Output	Wyjście
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
@@ -613,6 +636,7 @@ Press	Prasa
 Previous page	Poprzednia strona
 Price	Cena
 Price unit	Jednostka ceny
+Printing failed: {}	Drukowanie nie powiodło się: {}
 Privacy	Prywatność
 Problem	Problem
 Problems	Problemy
@@ -670,6 +694,7 @@ Reject	Odrzuć
 Relative humidity	Wilgotność względna
 Relay	Przekaźnik
 Relay, time relay, counter	Przekaźnik, przekaźnik czasowy, licznik
+Release	Wydaj
 Released	Wydane
 Released pages cannot be moved	Nie można przenosić wydanych stron
 Remark	Uwaga
@@ -692,6 +717,7 @@ Required	Wymagany
 Required illuminance	Wymagane natężenie oświetlenia
 Required uniformity	Wymagana równomierność
 Reserve	Rezerwa
+Reset filter	Resetuj filtr
 Resistor	Rezystor
 Resolution	Rozdzielczość
 Responsible for the content	Odpowiedzialny za treść
@@ -731,6 +757,7 @@ Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
 Segment	Odcinek
+Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
 Select a part in the tree or create a new one.	Wybierz artykuł w drzewie lub utwórz nowy.
 Selection list	Lista wyboru
@@ -796,6 +823,7 @@ Supply system	Sieć zasilająca
 Swing frame	Rama uchylna
 Symbol	Symbol
 Symbol key	Klucz symbolu
+Symbol: {}	Symbol: {}
 Symbolic address	Adres symboliczny
 Symbols	Symbole
 System	System
@@ -819,6 +847,7 @@ Test instrument	Przyrząd pomiarowy
 Test instruments (IEC 61557)	Przyrządy pomiarowe (IEC 61557)
 Tested by	Badał
 Text	Tekst
+Text height in mm	Wysokość tekstu w mm
 Text to find	Tekst do znalezienia
 Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
@@ -843,7 +872,6 @@ The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powi�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punkt odniesienia działki nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The required values are not reached	Wymagane wartości nie są osiągnięte
 The required values are reached	Wymagane wartości są osiągnięte
-The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
 The scheme needs a name	Schemat wymaga nazwy
 The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
@@ -879,6 +907,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
 Unknown macro box	Nieznana ramka makra
@@ -887,7 +916,6 @@ Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
 Unknown part: {}	Nieznany artykuł: {}
 Unknown property: {}	Nieznana właściwość: {}
-Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown report step: {}	Nieznany krok raportu: {}
 Unknown report: {}	Nieznany raport: {}
 Unknown scheme: {}	Nieznany schemat: {}
@@ -896,7 +924,9 @@ Unknown segment: {}	Nieznany odcinek: {}
 Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
+Unknown view: {}	Nieznany widok: {}
 Update	Aktualizuj
+Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
 Use	Przeznaczenie
 User	Użytkownik
@@ -919,6 +949,7 @@ Warning	Ostrzeżenie
 Warnings	Ostrzeżenia
 Weather file (EPW)	Plik pogodowy (EPW)
 Weight	Masa
+Why the message is accepted	Dlaczego komunikat został zaakceptowany
 Width	Szerokość
 Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0
 Window	Okno
@@ -978,6 +1009,7 @@ yes	tak
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
 {} parts	Artykuły: {}
+{} projects	Projekty: {}
 {} symbols	Symbole: {}
 {} users	Użytkownicy: {}
 {} wires	Przewody: {}

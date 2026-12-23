@@ -185,7 +185,7 @@ fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
 }
 
 project_fields!(
-    format: u32,
+    format: crate::model::FileFormat,
     info: ProjectInfo,
     pages: Vec<Page>,
     sections: Vec<Section>,
@@ -241,6 +241,7 @@ project_fields!(
     model_options: options::ModelOptions,
     xref: CrossRefs,
     check_settings: checks::CheckSettings,
+    revision_marking: revision_style::RevisionMarking,
     protection: crate::model::protection::Protections,
     integration: integration::Integration,
     clients: crate::objectid::Clients,
@@ -281,7 +282,7 @@ impl Patch {
             return Err(EngineError::Stale(c.field().into()));
         }
         self.changes.iter().for_each(|c| c.after.put(p));
-        if self.changes.iter().any(|c| matches!(c.field(), "pages" | "layout" | "harnesses" | "field" | "names" | "cables")) {
+        if self.changes.iter().any(|c| matches!(c.field(), "pages" | "layout" | "harnesses" | "field" | "names" | "cables" | "pct_loops" | "electrical" | "review" | "inspection" | "fluid" | "plc" | "simulation" | "wiring_marks")) {
             p.settle_device_refs();
         }
         Ok(())

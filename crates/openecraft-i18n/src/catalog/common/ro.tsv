@@ -1,7 +1,6 @@
 # English<TAB>Română – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(toate)
 (no entries)	(nicio intrare)
-(no part)	(fără articol)
 (no structure)	(fără structură)
 (none)	(niciunul)
 (optional)	(opțional)
@@ -30,6 +29,10 @@ Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
+Align bottom	Aliniere jos
+Align left	Aliniere la stânga
+Align right	Aliniere la dreapta
+Align top	Aliniere sus
 Aluminium	Aluminiu
 Ambient temperature	Temperatură ambiantă
 Angle	Unghi
@@ -41,6 +44,7 @@ Area	Zonă
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
+Author	Autor
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
@@ -81,13 +85,16 @@ Catalog id	ID catalog
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
 Centimetre	Centimetru
+Centre horizontally	Centrare pe orizontală
 Centre point	Centru
+Centre vertically	Centrare pe verticală
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
 Changing the data or the results afterwards takes the signature away.	Modificarea ulterioară a datelor sau rezultatelor anulează semnătura.
 Channel	Canal
 Characteristic	Caracteristică
+Check	Verificare
 Check settings	Setări de verificare
 Check {} failed: {}	Verificarea {} a eșuat: {}
 Checking the project	Se verifică proiectul
@@ -126,8 +133,10 @@ Connection class {} already exists	Clasa de conexiune {} există deja
 Connection point	Punct de conexiune
 Connection point {}	Punct de conexiune {}
 Connection points	Puncte de conexiune
+Connection points: {}	Puncte de conexiune: {}
 Connections	Conexiuni
 Connector	Conector
+Contact image	Imaginea contactelor
 Contact voltage UB (V)	Tensiune de atingere UB (V)
 Contactor	Contactor
 Contacts bounce when they close	Contactele vibrează la închidere
@@ -176,7 +185,7 @@ Description (page macros: default the page description)	Descriere (macro-uri de 
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
-Device connection box three-phase	Doză de conectare a aparatului trifazată
+Device box	Casetă de dispozitiv
 Device connection point	Punct de conexiune al dispozitivului
 Device description	Descriere de dispozitiv
 Device tag	Identificator de dispozitiv
@@ -224,6 +233,7 @@ Equipotential bonding	Legătură echipotențială
 Error	Eroare
 Errors	Erori
 Escape route	Cale de evacuare
+Export	Export
 Export as CSV…	Export ca CSV…
 Export as JSON…	Export ca JSON…
 Export failed: {}	Exportul nu a reușit: {}
@@ -233,13 +243,16 @@ Face	Față
 Failed	Eșuat
 Fastening	Fixare
 Favorites	Favorite
+Field cables	Cabluri de câmp
 Field wiring	Cablare de câmp
 File	Fișier
 Files	Fișiere
 Fill level	Grad de umplere
 Filter	Filtru
 Filter circuits…	Filtrează circuitele…
+Filter connections…	Filtrare conexiuni…
 Filter devices…	Filtrare dispozitive…
+Filter projects…	Filtrare proiecte…
 First fault current Id (A)	Curentul primului defect Id (A)
 Fit	Încadrare
 Fits	Compatibil cu
@@ -265,6 +278,7 @@ Functional safety	Siguranță funcțională
 Functions	Funcții
 Fuse	Siguranță fuzibilă
 General	General
+Generate	Generare
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Cutie de joncțiune a generatorului (aparat) la care merg șirurile, de acolo un cablu principal CC la fiecare invertor; gol: niciuna
 Gives up a subproject: its pages are unlocked again	Renunță la un subproiect: paginile sale sunt deblocate din nou
 Gland plate	Placă pentru presetupe
@@ -314,6 +328,8 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid item number: {}	Număr de element nevalid: {}
+Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
 Item ids (default: the whole page as a page macro)	ID-uri elemente (implicit: întreaga pagină ca macro de pagină)
@@ -321,11 +337,10 @@ Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
 Join the Discord server	Alătură-te serverului Discord
 Jumper	Punte
-Junction box with terminals	Doză de derivație cu cleme
-Junction box with terminals three-phase	Doză de derivație cu cleme trifazată
 Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
+Label	Etichetă
 Language	Limbă
 Languages	Limbi
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
@@ -335,7 +350,7 @@ Last changed	Ultima modificare
 Last changed by	Ultima modificare de
 Layer	Strat
 Layers	Straturi
-Leave out stored baselines and wiring marks	Omiterea versiunilor de referință salvate și a marcajelor de cablare
+Leave out checkpoints, release projects and wiring marks	Omiterea punctelor de control, a proiectelor aprobărilor și a marcajelor de cablare
 Left	Stânga
 Left side	Partea stângă
 Legal and privacy	Informații legale și confidențialitate
@@ -368,6 +383,7 @@ Location (+)	Loc de montare (+)
 Locked	Blocat
 Locked by {}	Blocat de {}
 Logo	Siglă
+Loop	Buclă
 Loop impedance Zs (Ω)	Impedanța buclei Zs (Ω)
 Luminaires	Corpuri de iluminat
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Corpurile de iluminat fără distribuție luminoasă și fără flux luminos rămân stinse: {}
@@ -391,6 +407,8 @@ Material	Material
 Measured at the origin	Măsurat la origine
 Median {} %	Mediană {} %
 Medium	Mediu
+Message	Mesaj
+Messages	Mesaje
 Metal carriers meeting at a node are connected	Suporturile metalice de cabluri care se întâlnesc într-un nod sunt conectate
 Metre	Metru
 Millimetre	Milimetru
@@ -415,17 +433,16 @@ NC contact	Contact normal închis
 NO contact	Contact normal deschis
 Name	Nume
 Name (default: the name of the file)	Nume (implicit: numele fișierului)
-Name of the block	Numele blocului
 Name of the copy	Numele copiei
 Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cadastrală
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
-Name of the scheme	Numele schemei
 Name of the template	Numele șablonului
 Net	Rețea
 Never	Niciodată
 New group	Grup nou
 New installation	Instalație nouă
 New name	Nume nou
+New part number	Număr de articol nou
 Next	Următorul
 Next inspection	Următoarea inspecție
 Next page	Pagina următoare
@@ -435,6 +452,8 @@ No cable {}	Niciun cablu {}
 No circuit {}	Niciun circuit {}
 No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
+No connection {}	Nicio conexiune {}
+No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
 No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
@@ -457,10 +476,12 @@ No parts found	Nu s-au găsit articole
 No planned device {}	Nu există dispozitivul planificat {}
 No plug {}	Niciun conector {}
 No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
+No projects found	Nu s-au găsit proiecte
 No protection {}	Nicio protecție {}
 No protective measure of its own	Fără măsură de protecție proprie
 No report block named {}	Niciun bloc de raport cu numele {}
 No report block {}	Niciun bloc de raport {}
+No revision {}	Nicio revizie {}
 No room named {}	Nicio încăpere cu numele {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
 No rule {}	Nicio regulă {}
@@ -507,6 +528,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Numărul
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numerotează identificatorii de dispozitiv pe structură și literă de identificare, în ordinea schemei (pagină, coloană, de sus în jos)
 OK	OK
+Object	Obiect
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
@@ -521,6 +543,7 @@ Orientation	Orientare
 Other	Altele
 Other aspect	Alt aspect
 Outer diameter	Diametru exterior
+Outline	Contur
 Output	Ieșire
 Output file; without it the content is returned	Fișier de ieșire; fără el, conținutul este returnat
 Output voltage (V)	Tensiune de ieșire (V)
@@ -609,6 +632,7 @@ Press	Presă
 Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
+Printing failed: {}	Tipărirea nu a reușit: {}
 Privacy	Confidențialitate
 Problem	Problemă
 Problems	Probleme
@@ -666,6 +690,7 @@ Reject	Respingere
 Relative humidity	Umiditate relativă
 Relay	Releu
 Relay, time relay, counter	Releu, releu de timp, contor
+Release	Aprobare
 Released	Aprobat
 Released pages cannot be moved	Paginile aprobate nu pot fi mutate
 Remark	Observație
@@ -688,6 +713,7 @@ Required	Necesar
 Required illuminance	Iluminare necesară
 Required uniformity	Uniformitate necesară
 Reserve	Rezervă
+Reset filter	Resetare filtru
 Resistor	Rezistor
 Resolution	Rezoluție
 Responsible for the content	Responsabil pentru conținut
@@ -727,6 +753,7 @@ Search parts	Căutare articole
 Searching…	Se caută…
 Section	Secțiune
 Segment	Segment
+Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție
@@ -792,6 +819,7 @@ Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
 Symbol	Simbol
 Symbol key	Cheie simbol
+Symbol: {}	Simbol: {}
 Symbolic address	Adresă simbolică
 Symbols	Simboluri
 System	Sistem
@@ -815,6 +843,7 @@ Test instrument	Aparat de măsură
 Test instruments (IEC 61557)	Aparate de măsură (IEC 61557)
 Tested by	Verificat de
 Text	Text
+Text height in mm	Înălțimea textului în mm
 Text to find	Text de căutat
 Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
@@ -839,7 +868,6 @@ The reference drawing {} has no linked file	Desenul de referință {} nu are fi�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punctul de referință al terenului nu are latitudine și longitudine: soarele nu poate fi poziționat
 The required values are not reached	Valorile necesare nu sunt atinse
 The required values are reached	Valorile necesare sunt atinse
-The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
 The scheme needs a name	Schema necesită un nume
 The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
@@ -875,6 +903,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută
@@ -883,7 +912,6 @@ Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
-Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
@@ -892,7 +920,9 @@ Unknown segment: {}	Segment necunoscut: {}
 Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
+Unknown view: {}	Vizualizare necunoscută: {}
 Update	Actualizare
+Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare
 User	Utilizator
@@ -915,6 +945,7 @@ Warning	Avertisment
 Warnings	Avertismente
 Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
+Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Window	Fereastră
@@ -974,6 +1005,7 @@ yes	da
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
 {} parts	{} articole
+{} projects	{} proiecte
 {} symbols	Simboluri: {}
 {} users	{} utilizatori
 {} wires	{} conductoare

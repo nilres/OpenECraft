@@ -42,6 +42,7 @@ pub(crate) fn switches_power(kind: FnKind) -> bool {
             | FnKind::Breaker3
             | FnKind::Breaker4
             | FnKind::Disconnector3
+            | FnKind::Disconnector4
             | FnKind::MotorProtection
             | FnKind::ResidualCurrent
             | FnKind::MainContacts3
@@ -77,7 +78,7 @@ pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> 
         n
     }
     let symbols = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols);
-    for s in symbols.filter(|s| crate::parts::kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)) {
+    for s in symbols.filter(|s| crate::functions::kind_of(prj, s) == Some(FnKind::CurrentTransformer)) {
         if let (Some(&a), Some(&b)) = (nl.pin_net.get(&(s.id, 0)), nl.pin_net.get(&(s.id, 1))) {
             let (ra, rb) = (root(&parent, a), root(&parent, b));
             if ra != rb {
@@ -94,7 +95,7 @@ pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> 
 /// side (N'). Terminals have one side. Each side with true for the outgoing one.
 fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, turned: &BTreeSet<u64>, tag: &str) -> Vec<(bool, BTreeSet<usize>)> {
     let symbols: Vec<&SymbolInst> = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
-    let kind = |s: &SymbolInst| crate::parts::kind_of_symbol(&s.sym);
+    let kind = |s: &SymbolInst| crate::functions::kind_of(prj, s);
     let canon = |n: usize| *alias.get(&n).unwrap_or(&n);
     let (mut feed, mut out, mut terminals) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
     for s in &symbols {
@@ -163,7 +164,7 @@ pub const HOLDER: [u8; 3] = [70, 72, 78];
 /// `Bar: Cu 30 x 10 mm`), on insulating holders behind them that reach just across the
 /// outer bars ([`holder_places`]).
 pub fn mesh(prj: &Project, it: &PanelItem) -> Vec<(Tri, Option<[u8; 3]>)> {
-    let section = super::part_by_number(prj, &it.part).and_then(|p| p.tech_value("Bar")).map(numbers).unwrap_or_default();
+    let section = super::part_by_number(prj, &it.part).and_then(|p| p.tech_value("Bar").map(numbers)).unwrap_or_default();
     let (big, small) = match section.as_slice() {
         [a, b, ..] => (a.max(*b), a.min(*b)),
         _ => (30.0, 10.0),
@@ -328,7 +329,7 @@ fn mounting_problems(prj: &Project) -> Vec<Issue> {
             let centres: Vec<f32> = crate::production::bar_centres(&prj.parts, &bar.part, across).into_iter().map(|c| b0 + c).collect();
             let pitch = (centres.len() > 1).then(|| centres.windows(2).map(|w| w[1] - w[0]).fold(f32::MAX, f32::min));
             for d in mounted_on(prj, &e.items, bar) {
-                let Some(size) = super::part_by_number(prj, &d.part).and_then(system_size) else { continue };
+                let Some(size) = super::part_by_number(prj, &d.part).and_then(|p| system_size(&p)) else { continue };
                 let target = prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.tag == d.tag).map(|s| (pi, s.id)));
                 if let Some(pitch) = pitch.filter(|p| (p - size).abs() > 1.0) {
                     v.push(crate::issue!(

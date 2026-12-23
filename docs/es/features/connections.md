@@ -301,7 +301,7 @@ borne son conexiones distintas). Numeración automática: secuencial, página/co
 (`3.4.1`) o por nombre de potencial (`L1`, `+24V`), con prefijo y valor inicial; los
 números fijados a mano se conservan. Se muestran en el esquema, en la lista de
 conexiones y en la lista de hilos del armario; comprobaciones de números en conflicto y
-duplicados. Un proyecto con números de conexión se escribe en el formato de archivo 11,
+duplicados. Un proyecto con números de conexión se escribe en el formato de archivo 2026.12.20,
 que la versión 0.1.6 y las anteriores no abren.
 
 Para hilos precortados, el proyecto puede numerar en su lugar cada hilo (*Un número
@@ -319,9 +319,9 @@ ese hilo.
 **Numeración** (en el espíritu de la numeración offline de EPLAN): *Dispositivos ›
 Numeración de dispositivos…* renumera los identificadores de dispositivo por estructura
 y letra identificativa en el orden del esquema (página, columna, de arriba abajo) según
-un formato: `{letter}{n}` (`-K1`),
-`{letter}{page}.{n}` (`-K3.1`), `{letter}{page}{column}` (`-K34`) o el estilo NFPA
-`{page}{column}{letter}` (`-34K`), con valor inicial, paso, letras y ámbito, y una
+un formato: `letter & n` (`-K1`),
+`letter & page & "." & n` (`-K3.1`), `letter & page & column` (`-K34`) o el estilo NFPA
+`page & column & letter` (`-34K`), con valor inicial, paso, letras y ámbito, y una
 vista previa de los identificadores nuevos; todo lo que remite a un identificador lo
 sigue (artículos, regletas, conectores, datos de PLC, diseño del armario, mazos); los
 identificadores de los dispositivos que no están colocados (lista de dispositivos,
@@ -342,11 +342,13 @@ no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 equipos…* define cómo recibe su designación un dispositivo al colocarlo. Por defecto
 recibe sus letras de código y el número siguiente de su estructura (`-K1`, `-K2`). Con
 *Designar los nuevos dispositivos según un formato*, la designación sigue un formato
-que puede nombrar el lugar del dispositivo: `{letter}{page:2}.{column}{row}` da
-`-Q09.2B` a un interruptor automático en la página 9, columna 2, fila B (`{page:2}`
-escribe al menos dos dígitos; `{column}` es la columna que muestra la franja, continuada
-por el proyecto o la estructura cuando el marco numera así sus columnas). Se puede fijar un formato por letra de código, un
-segundo dispositivo en el mismo lugar recibe `.2`, y con `{n}` el contador cuenta por
+que puede nombrar el lugar del dispositivo: `letter & pad_digits(page, 2) & "." & column & row` da
+`-Q09.2B` a un interruptor automático en la página 9, columna 2, fila B (`pad_digits(page, 2)`
+escribe al menos dos dígitos; `column` es la columna que muestra la franja, continuada
+por el proyecto o la estructura cuando el marco numera así sus columnas). Un formato es una expresión del lenguaje de formato que une
+los nombres `letter`, `page`, `column`, `row` y el contador `n` (solo o como `pad(n, 3)`) con `&`; los
+formatos de versiones anteriores (`{letter}{n}`) se convierten al leerlos. Se puede fijar un formato por letra de código, un
+segundo dispositivo en el mismo lugar recibe `.2`, y con `n` el contador cuenta por
 lugar. Los contactos y demás funciones de un dispositivo conservan su designación;
 mover un dispositivo nunca la cambia, *Numeración de dispositivos…* parte del mismo
 formato y vuelve a ajustar las designaciones a sus lugares. Un número ya asignado no se

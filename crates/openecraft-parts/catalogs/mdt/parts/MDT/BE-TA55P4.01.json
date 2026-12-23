@@ -1,0 +1,48 @@
+{
+  "id": "ee95f7fb41ae1204f52bd89159b50600",
+  "name": "MDT.BE-TA55P4.01",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.BE-TA55P4.01",
+  "item": {
+    "number": "MDT.BE-TA55P4.01",
+    "type_number": "BE-TA55P4.01",
+    "order_number": "BE-TA55P4.01",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX push button Plus 4-fold, 55 mm, pure white matt / glossy, status and orientation LEDs, integrated bus coupler, flush-mounted",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Sensors, switches, pushbuttons",
+    "subgroup": "Push button",
+    "identifier": "SF",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "30 V DC (KNX)",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nRockers: 4\nBus: KNX\nDesign: 55 mm (frames of the 55 mm ranges)\nDimensions: with frame",
+    "certificates": "",
+    "datasheet": "",
+    "width": 80,
+    "height": 80,
+    "depth": 14,
+    "weight": 0.05,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX-",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

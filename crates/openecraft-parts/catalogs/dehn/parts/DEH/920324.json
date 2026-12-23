@@ -1,0 +1,47 @@
+{
+  "id": "5eddabf545bd48cfffa5654e904407fa",
+  "name": "DEH.920324",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.920324",
+  "item": {
+    "number": "DEH.920324",
+    "type_number": "BXT ML4 BD 24",
+    "order_number": "920324",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge protection module BLITZDUCTOR XT BXT ML4 BD 24, 4 cores, 24 V, for balanced data lines",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V",
+    "current": "",
+    "power": "",
+    "tech_data": "Cores: 4\nInterface: balanced",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "1 2 3 4 1' 2' 3' 4'",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "DEH.920300"
+    ]
+  }
+}
