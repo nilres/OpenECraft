@@ -814,11 +814,12 @@ impl Plugins {
         }
     }
 
-    /// The machine translations of the project texts, the built-in ones first.
+    /// The checks asked before objects are deleted.
     pub fn removal_checks(&self) -> impl Iterator<Item = &crate::RemovalCheck> {
         self.enabled().flat_map(|r| &r.removal_checks)
     }
 
+    /// The machine translations of the project texts, the built-in ones first.
     pub fn translators(&self) -> impl Iterator<Item = &Translator> {
         self.enabled().flat_map(|r| &r.translators)
     }
