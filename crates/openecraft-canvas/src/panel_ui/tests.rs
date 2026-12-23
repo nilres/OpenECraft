@@ -808,22 +808,23 @@ fn wires_go_into_the_openings_of_generated_connection_points() {
     let mut checked = 0;
     for (wi, w) in an.wiring.iter().enumerate().filter(|(_, w)| w.enclosure == 0 && w.door == (None, None) && !w.links_one_device()) {
         let segs: Vec<([f32; 3], [f32; 3])> = scene.picks.iter().filter(|p| matches!(p.2, routing_ui::RouteRef::Wire(i) if i == wi)).map(|p| (p.0, p.1)).collect();
-        for (t, axis, kind) in [(w.terminals.0, w.axes.0, w.ends.0), (w.terminals.1, w.axes.1, w.ends.1)] {
+        for (t, axis, kind, from, to) in [(w.terminals.0, w.axes.0, w.ends.0, &w.from, &w.to), (w.terminals.1, w.axes.1, w.ends.1, &w.to, &w.from)] {
             let Some(t) = t.filter(|_| kind == panel::EndKind::Generated) else { continue };
             let (t, axis) = ([t[0], e.height - t[1], t[2]], axis.map(|x| [x[0], -x[1], x[2]]).expect("the axis of a connection point"));
             assert!(axis[1].abs() > 0.99, "{} – {}: generated points open up or down, not {axis:?}", w.from, w.to);
-            let hole = sub(t, scale(axis, scene3d::INSERTED));
+            let inserted = scene3d::wire_end(&prj, &an.ends, from, to, &w.cross_section).inserted();
+            let hole = sub(t, scale(axis, inserted));
             assert!(segs.iter().any(|s| dist(s.0, hole) < 0.01 || dist(s.1, hole) < 0.01), "{} – {}: the drawn wire does not start in the opening below {t:?}", w.from, w.to);
             // Along the drawn wire from the opening to 4 mm out of the device.
             let mut at = hole;
             let mut used = vec![false; segs.len()];
-            while dist(at, hole) < scene3d::INSERTED + 4.0 {
+            while dist(at, hole) < inserted + 4.0 {
                 let Some(k) = (0..segs.len()).find(|&k| !used[k] && (dist(segs[k].0, at) < 0.01 || dist(segs[k].1, at) < 0.01)) else { break };
                 used[k] = true;
                 at = if dist(segs[k].0, at) < 0.01 { segs[k].1 } else { segs[k].0 };
             }
             let d = sub(at, hole);
-            assert!(dist(at, hole) >= scene3d::INSERTED + 4.0 && dot(d, axis) > 0.9 * dist(at, hole), "{} – {}: out of the opening at {t:?} towards {d:?}", w.from, w.to);
+            assert!(dist(at, hole) >= inserted + 4.0 && dot(d, axis) > 0.9 * dist(at, hole), "{} – {}: out of the opening at {t:?} towards {d:?}", w.from, w.to);
             checked += 1;
         }
     }
@@ -1809,6 +1810,11 @@ fn nothing_drawn_in_3d_clips_anything() {
     let example = |key: &str| openecraft_core::sample::example(key).unwrap();
     let projects = [
         ("demo", openecraft_core::sample::demo_project()),
+        ("demo, ducts from the floor up, door loops", {
+            let mut prj = openecraft_core::sample::demo_project();
+            (prj.layout.routing.fill_from_floor, prj.layout.routing.hinge_loop) = (true, true);
+            prj
+        }),
         ("pump_room", example("pump_room")),
         ("building_services", example("building_services")),
         ("pv_transformer_metering", example("pv_transformer_metering")),
@@ -2294,6 +2300,87 @@ fn bent_terminations(prj: &Project) -> (usize, Vec<(f32, String)>) {
 }
 
 #[test]
+fn cores_and_wires_laid_by_hand_end_in_the_openings_of_their_terminals() {
+    // As a wire along the cable ducts: the tip of the ferrule in the opening, not before it.
+    let mut prj = openecraft_core::sample::demo_project();
+    let key = "-K1:2|-X1:1";
+    lay_on_plate(&mut prj, key, &[[300.0, 460.0], [300.0, 560.0]]);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let ctx = egui::Context::default();
+    let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    while s.waiting.is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    }
+    let pos = panel::positions(&prj.layout);
+    let tips: Vec<[f32; 3]> = s.tube_paths.iter().flat_map(|(p, ..)| [p[0], p[p.len() - 1]]).collect();
+    // Drawn into the opening at `at`, which its wire leaves in the direction `out`.
+    let ends_in = |at: [f32; 3], out: [f32; 3], by: f32| {
+        let tip = scene3d::layout_to_view(&prj, &shown, &pos, 0, None, vec3::sub(at, vec3::scale(vec3::norm(out), by)));
+        tips.iter().any(|t| vec3::dist(*t, tip) < 0.5)
+    };
+    let mut cores = 0;
+    for it in an.routing.items.iter().filter(|i| i.routed() && !i.points.is_empty()) {
+        for ((q, out), pin) in it.ends.iter().filter(|e| e.enclosure == Some(0)).flat_map(|e| e.cores.iter().zip(&e.exits).zip(&e.pins)) {
+            assert!(ends_in(*q, *out, routing_ui::core_end(&prj, &an, &it.key, pin).inserted()), "{} core at {q:?}", it.key);
+            cores += 1;
+        }
+    }
+    assert!(cores > 2, "{cores}");
+    let w = &an.wiring[an.routing.item(key).unwrap().wire.unwrap()];
+    for (at, axis, from, to) in [(w.terminals.0, w.axes.0, &w.from, &w.to), (w.terminals.1, w.axes.1, &w.to, &w.from)] {
+        assert!(ends_in(vec3::add(at.unwrap(), pos[0]), axis.unwrap(), scene3d::wire_end(&prj, &an.ends, from, to, &w.cross_section).inserted()), "{from}");
+    }
+}
+
+/// The route `key` laid by hand over points of the mounting plate.
+fn lay_on_plate(prj: &mut Project, key: &str, points: &[[f32; 2]]) {
+    use openecraft_core::routing3d::manual;
+    let an = Analysis::build(prj);
+    let points = points.iter().map(|at| manual::face_marker(prj, 0, panel::Face::Plate, *at, 0.0)).collect();
+    manual::lay(prj, &an.routing, key, points, false).unwrap();
+}
+
+#[test]
+fn a_route_laid_by_hand_is_drawn_on_the_floor_of_the_duct_where_its_points_lie() {
+    // Through the cable duct below -K1, in which other wires lie: not on top of them.
+    let mut prj = openecraft_core::sample::demo_project();
+    let key = "-K1:2|-X1:1";
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Duct && i.face == panel::Face::Plate && i.w > i.h && i.y == 480.0).unwrap().clone();
+    let y = duct.y + duct.h / 2.0;
+    lay_on_plate(&mut prj, key, &[[160.0, y], [360.0, y]]);
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.missed.is_empty() && it.controls.len() == 2, "{:?}", it.control_error);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let s = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    let (path, half, _) = s.tube_paths.iter().find(|t| matches!(t.2, routing_ui::RouteRef::Wire(wi) if Some(wi) == it.wire)).unwrap();
+    let base = panel::duct_walls(&duct).2;
+    let floor = scene3d::layout_to_view(&prj, &shown, &panel::positions(&prj.layout), 0, None, vec3::add(panel::face_point(&prj.layout.enclosures[0], panel::Face::Plate, [260.0, y, duct.z + base]), panel::positions(&prj.layout)[0]));
+    // Between its points, where it does not rise over a wall.
+    let off = path.windows(2).filter(|p| (p[0][0] - floor[0]) * (p[1][0] - floor[0]) <= 0.0).map(|p| p[0][2].min(p[1][2]) - floor[2]).fold(f32::INFINITY, f32::min);
+    assert!((off - half - openecraft_core::routing3d::manual::LAID_GAP).abs() < 0.1, "{off} above the floor, {half} thick");
+}
+
+#[test]
+fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_and_the_opening_allow() {
+    use openecraft_core::production::{self, Termination};
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.cable.is_empty()).unwrap();
+    let (from, to, device) = (w.from.clone(), w.to.clone(), w.from.rsplit_once(':').unwrap().0.to_string());
+    let into = |prj: &Project, cs: &str| scene3d::wire_end(prj, &Analysis::build(prj).ends, &from, &to, cs).inserted();
+    production::set_termination(&mut prj, &device, "", Some(Termination::Ferrule));
+    // 8 mm deep where the part does not tell it: the longer ones look out.
+    assert_eq!(["0.5", "1.5", "4", "25"].map(|cs| into(&prj, cs)), [8.0; 4]);
+    production::set_termination(&mut prj, &device, "", Some(Termination::Ring));
+    assert_eq!(into(&prj, "1.5"), 0.0);
+}
+
+#[test]
 fn ferrules_and_terminals_are_not_bent() {
     // A ferrule or crimped terminal does not bend: wires and cores run straight out of
     // their connection points as far as it reaches, along the cable ducts (demo, example
@@ -2639,6 +2726,8 @@ fn a_control_point_is_added_on_a_cable_and_dragged_in_the_front_view() {
     let menu = ui.route_menu.clone().expect("the cable right-clicked");
     assert_eq!((menu.key.as_str(), menu.handle, ui.selected_route.as_deref()), ("-W1", None, Some("-W1")));
     assert!((menu.at[0] - on[0]).abs() < 1.0 && (menu.at[1] - on[1]).abs() < 1.0, "{:?} {on:?}", menu.at);
+    // The open menu lies over the point: closed first.
+    frame(&ctx, &mut ui, &mut prj, &an, 0.3, vec![egui::Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() }]);
     // Added there (the menu entry), the control point is drawn where the route passes it.
     routing3d::add_control(&mut prj, &an.routing, "-W1", menu.at).unwrap();
     let an = Analysis::build(&prj);
@@ -2747,7 +2836,9 @@ fn a_control_point_goes_on_the_wire_chosen_in_a_duct_and_its_error_is_told() {
     let t1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
     let (lo, hi) = panel::item_box(&prj.layout.enclosures[0], &t1);
     let inside = std::array::from_fn(|k| (lo[k] + hi[k]) / 2.0 + panel::positions(&prj.layout)[0][k]);
-    ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None });
+    // (A point free in space: one on a surface would lie in front of the device.)
+    prj.layout.controls[0].points[0].on = None;
+    ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     ui.control_feedback(&an);
     assert!(ui.status.contains("moved"), "{}", ui.status);
@@ -2768,7 +2859,7 @@ fn a_dropped_control_point_shows_it_is_routed_until_the_routing_has_it() {
     let an = cache.analyse(&prj);
     let at = routing3d::control_points(&prj, "-W1")[0];
     let to = [at[0] + 50.0, at[1] - 60.0, at[2]];
-    ui.control_drag = Some(routing_ui::ControlDrag { key: "-W1".into(), index: 0, at: to, from: at, view: None });
+    ui.control_drag = Some(routing_ui::ControlDrag { key: "-W1".into(), index: 0, at: to, from: at, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     // Dropped: the routing shown does not have it yet.
     assert!(ui.status.contains("routing again"), "{}", ui.status);
@@ -3705,4 +3796,144 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
     assert!(!green.is_empty() && green.iter().all(|c| c.g() > c.r() && c.g() > c.b()), "{green:?}");
     // Not in another enclosure than the one shown.
     assert!(ui.tints_3d(&scene, 1, &scene3d::Highlight::default()).iter().all(Option::is_none));
+}
+
+#[test]
+fn the_ferrule_of_a_slanted_terminal_in_the_door_is_drawn_along_it_and_found_by_a_click() {
+    use openecraft_core::parts::Exit;
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.hinge_loop = true;
+    let number = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-S3").unwrap().part.clone();
+    let mut part = panel::part_by_number(&prj, &number).unwrap().into_owned();
+    part.connection_points = openecraft_core::parts::default_connection_points(&part);
+    part.connection_points.iter_mut().for_each(|c| (c.exit, c.turn, c.depth) = (Exit::Up, -30.0, 10.0));
+    prj.parts.retain(|p| p.number != number);
+    prj.parts.push(part);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, door_open: false, door_angle: 0.0, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let ctx = egui::Context::default();
+    let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    while s.waiting.is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    }
+    let ends: Vec<_> = s.ferrules.iter().filter(|(e, ..)| e.at.starts_with("-S3:")).collect();
+    assert!(!ends.is_empty());
+    for (end, [tip, back], target) in &ends {
+        let d = vec3::norm(vec3::sub(*back, *tip));
+        assert!(vec3::dist(d, [-0.5, 0.866, 0.0]) < 0.02, "{}: {d:?}", end.at);
+        let w = match target {
+            routing_ui::RouteRef::Wire(wi) => &an.wiring[*wi],
+            _ => continue,
+        };
+        let at = if w.from == end.at { w.door.0 } else { w.door.1 }.unwrap();
+        let e = &prj.layout.enclosures[0];
+        assert!((vec3::dist(*tip, [at[0], e.height - at[1], at[2]]) - scene3d::wire_end(&prj, &an.ends, &end.at, &end.to, &end.cross_section).inserted()).abs() < 0.1, "{}", end.at);
+        // Seen from the front, clicked in its middle: only with its wire selected.
+        let on_screen = |v: [f32; 3]| Some(p(v[0], -v[1]));
+        let middle = p((tip[0] + back[0]) / 2.0, -(tip[1] + back[1]) / 2.0);
+        ui.deselect();
+        assert_eq!(ui.ferrule_near(&an, &s.ferrules, on_screen, middle), None);
+        ui.select_wire(w.key());
+        assert_eq!(ui.ferrule_near(&an, &s.ferrules, on_screen, middle).as_ref(), Some(end));
+    }
+}
+
+#[test]
+fn a_wire_put_at_the_bottom_lies_under_the_others_in_its_duct() {
+    // The wires through the middle of the duct of the demo most of them run in, by their
+    // height: on its floor, row on row; one put to the bottom under all others.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.fill_from_floor = true;
+    let ei = prj.layout.enclosures.iter().position(|e| e.name.ends_with("+CAB1")).unwrap();
+    let ducts: Vec<PanelItem> = prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).cloned().collect();
+    let mut ui = PanelUi { enclosure: ei, show_wires: true, ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut heights = |prj: &Project, duct: &PanelItem| -> Vec<(String, f32, f32)> {
+        let an = Analysis::build(prj);
+        let shown = ui.shown_3d(prj, ei);
+        let scene = ui.scene_3d(&ctx, prj, &an, ei, &shown);
+        // (The view has its y upwards.)
+        let e = &prj.layout.enclosures[ei];
+        let (b0, b1) = panel::item_box(e, duct);
+        let (lo, hi) = ([b0[0], e.height - b1[1]], [b1[0], e.height - b0[1]]);
+        let k = usize::from(duct.h > duct.w);
+        let at = (lo[k] + hi[k]) / 2.0;
+        let mut list = Vec::new();
+        for (path, radius, t) in scene.tube_paths.iter().map(|p| (&p.0, p.1, &p.2)) {
+            let routing_ui::RouteRef::Wire(wi) = t else { continue };
+            for s in path.windows(2).filter(|s| (s[0][k] - at) * (s[1][k] - at) < 0.0) {
+                let q = |j: usize| s[0][j] + (s[1][j] - s[0][j]) * (at - s[0][k]) / (s[1][k] - s[0][k]);
+                if q(1 - k) > lo[1 - k] && q(1 - k) < hi[1 - k] && q(2) > b0[2] && q(2) < b1[2] {
+                    list.push((openecraft_core::routing3d::wire_key(&an.wiring[*wi]), q(2), radius));
+                }
+            }
+        }
+        list.sort_by(|a, b| a.1.total_cmp(&b.1));
+        list
+    };
+    let (duct, before) = ducts.iter().map(|d| (d, heights(&prj, d))).max_by_key(|(_, l)| l.len()).unwrap();
+    assert!(before.len() > 3, "{before:?}");
+    // (The bottom of the duct is 2 mm thick.)
+    assert!(before[0].1 - before[0].2 < PLATE_Z + 2.0 + 1.0, "{before:?}");
+    let key = before[before.len() - 1].0.clone();
+    let an = Analysis::build(&prj);
+    openecraft_core::routing3d::manual::stack(&mut prj, &an.routing, &key, &openecraft_core::routing3d::manual::Place::Bottom).unwrap();
+    let after = heights(&prj, duct);
+    assert_eq!(after[0].0, key, "{before:?} {after:?}");
+    assert!(after.iter().skip(1).all(|o| o.1 >= after[0].1 + after[0].2 + o.2 - 0.3), "{after:?}");
+}
+
+#[test]
+fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let e = prj.layout.enclosures[0].id;
+    let mark = openecraft_core::model::routing3d::ControlPoint { enclosure: e, at: [115.0, 712.5, 37.5], on: None, slant: false, joint: None };
+    openecraft_core::routing3d::manual::strip(&mut prj, &an.routing, "-W1", 0, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let ui = PanelUi { show_wires: true, ..Default::default() };
+    let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, None);
+    // As the cable names them, though its connections are all set to BK.
+    let color = |name: &str| super::wire_look(super::WireColors::of(&prj), name, false, false, false);
+    for core in ["BN", "BK", "GY", "GNYE"] {
+        let i = an.routing.items.iter().find(|i| i.core.as_ref().is_some_and(|c| c.core == core)).unwrap();
+        let line = lines.iter().find(|l| matches!(&l.target, routing_ui::RouteRef::Item(k) if *k == i.key)).unwrap();
+        assert_eq!((line.color, line.stripe), (color(core).0, color(core).1), "{core}");
+        assert!(line.color != color("").0, "{core}");
+    }
+}
+
+/// #1536: black lines only on the white sheet, never on the dark canvas around it.
+#[test]
+fn the_views_of_the_layout_draw_nothing_dark_on_the_canvas_of_the_dark_theme() {
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(panel::Enclosure::default());
+    let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
+    let q = panel::site_poses(&prj)[room].apply([1500.0, 0.0, 1500.0]);
+    openecraft_core::installation::place(&mut prj, room, "GEN.LAMP-CEILING-LED", [q[0], q[2]]).unwrap();
+    let cabinet = prj.layout.enclosures.iter().position(|e| !e.is_room()).unwrap();
+    let an = Analysis::default();
+    let mut draw = |what: &str, view: &mut dyn FnMut(&mut egui::Ui, &mut Project)| {
+        let ctx = egui::Context::default();
+        ctx.set_theme(egui::Theme::Dark);
+        let mut shapes = Vec::new();
+        for _ in 0..2 {
+            let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0))), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| view(ui, &mut prj));
+            out.textures_delta.clear();
+            shapes = out.shapes.into_iter().map(|s| s.shape).collect::<Vec<_>>();
+        }
+        assert!(shapes.len() > 1, "{what}");
+        assert_eq!(crate::raster::dark_inks(&shapes), Vec::<String>::new(), "{what}");
+    };
+    for face in [Face::Plate, Face::Door, Face::Left] {
+        let mut front = PanelUi { view: View::Front, face, show_heat: true, ..Default::default() };
+        draw(&format!("panel layout {face:?}"), &mut |ui, prj| front.front_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), cabinet, &an, &PartsDb::default()));
+    }
+    let mut plan = PanelUi { view: View::Plan, ..Default::default() };
+    draw("floor plan", &mut |ui, prj| plan.plan_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), room));
+    draw("installation in the site plan", &mut |ui, prj| site_plan::paint_installation(ui, ui.max_rect(), prj, &site_plan::SitePlan::default(), &[], None));
 }

@@ -108,6 +108,7 @@ Clearance top	上のクリアランス
 Clearances	クリアランス
 Client	依頼者
 Close	閉じる
+Closed: nothing is routed along it	閉止: ここには何も配線されません
 Code	コード
 Coding: {}	コーディング: {}
 Coil voltage	コイル電圧
@@ -291,6 +292,7 @@ Harnesses	ハーネス
 Heating	ヒーター
 Height	高さ
 Height above floor	床面からの高さ
+Height above the mounting plate	取付板からの高さ
 Highest short-circuit current	最大短絡電流
 History	履歴
 Hose no.	ホース番号
@@ -352,6 +354,7 @@ Legal and privacy	法的情報とプライバシー
 Legal notice	法的表示
 Legal notice of the operator, disclaimer and privacy notice	運営者の法的表示、免責事項、およびプライバシーに関する通知
 Length	長さ
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	配線ダクト間の電線とホースに数える長さ (mm、0: 作図どおり)
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
@@ -479,6 +482,7 @@ No report block {}	レポートブロック {} はありません
 No revision {}	リビジョン {} はありません
 No room named {}	{} という名前の部屋はありません
 No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
+No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No rule {}	ルール {} はありません
 No scenario named {}	{} という名前のシナリオはありません
 No segment {}	セグメント {} がありません
@@ -532,6 +536,7 @@ Only web and e-mail addresses (http, https, mailto) are links	リンクにでき
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
+Opening	開口部
 Operating pressure	使用圧力
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
@@ -728,6 +733,7 @@ Rotation	回転
 Round	円形
 Route	ルート
 Routing	配線ルート
+Routing rules	配線ルール
 Rows of modules (east-west: rows of pairs)	モジュールの列（東西向き：ペアの列）
 Rule	ルール
 Rule set	ルールセット
@@ -993,6 +999,7 @@ yes	はい
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
+{} is not a number	{} は数値ではありません
 {} is not defined	{} は定義されていません
 {} is used by: {}	{} は次で使用されています: {}
 {} lx	{} lx

@@ -12,8 +12,9 @@
 //! fastening hardware, rail standoffs, busbar holders and the wires and cables inside;
 //! a device placed in several enclosures counts in full in each.
 
-use super::{components, item_name, part_by_number, Enclosure, ItemKind, Role};
+use super::{components, item_name, part_by_number, Enclosure, ItemKind, PanelItem, Role};
 use crate::model::Project;
+use crate::parts::Part;
 use crate::strips;
 use std::collections::BTreeSet;
 
@@ -39,6 +40,16 @@ impl Weight {
 fn once(list: &mut Vec<String>, name: &str) {
     if !list.iter().any(|n| n == name) {
         list.push(name.to_string());
+    }
+}
+
+/// How many times the item `it` weighs what its part `part` does: a rail, duct or busbar by its cut length, in metres for a
+/// part sold by the metre (or without a length), else in pieces of the part's length; anything else once.
+pub fn pieces(part: Option<&Part>, it: &PanelItem) -> f32 {
+    match part {
+        _ if !it.kind.is_profile() => 1.0,
+        Some(p) if p.quantity_unit != "m" && p.width > 0.0 => it.length() / p.width,
+        _ => it.length() / 1000.0,
     }
 }
 
@@ -88,13 +99,7 @@ pub fn enclosure_weight(prj: &Project, e: &Enclosure) -> Weight {
                 }
                 None => item(&mut w, 1.0),
             },
-            ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar => {
-                let pieces = match part_by_number(prj, &it.part) {
-                    Some(p) if p.quantity_unit != "m" && p.width > 0.0 => it.length() / p.width,
-                    _ => it.length() / 1000.0,
-                };
-                item(&mut w, pieces);
-            }
+            ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar => item(&mut w, pieces(part_by_number(prj, &it.part).as_deref(), it)),
             ItemKind::Accessory | ItemKind::MountingPlate => item(&mut w, 1.0),
             ItemKind::Cutout => {}
         }

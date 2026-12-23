@@ -204,6 +204,9 @@ impl ChangeSet {
             TypedOp::Allocate { .. } => {
                 self.0.insert(Input::Area("numbering"));
             }
+            TypedOp::Record { id, .. } => {
+                self.0.extend([Input::Area("records"), Input::Record("records", *id)]);
+            }
             TypedOp::Reorder { object, parent, .. } => match parent {
                 &PROJECT => self.0.extend([Input::Pages, Input::Page(*object)]),
                 parent => page(self, *parent),
@@ -361,9 +364,9 @@ impl ObjectChange {
     }
 }
 
-/// The names of the kinds of objects in [`Objects`]: the objects of the pages and the devices.
-pub const OBJECT_KINDS: [&str; 15] = [
-    "page", "symbol", "wire", "text", "shape", "dimension", "image", "ref_drawing", "conn_def", "cable_def", "junction", "structure_box", "macro_box", "region", "device",
+/// The names of the kinds of objects in [`Objects`]: the objects of the pages, the devices and the records of plugins.
+pub const OBJECT_KINDS: [&str; 16] = [
+    "page", "symbol", "wire", "text", "shape", "dimension", "image", "ref_drawing", "conn_def", "cable_def", "junction", "structure_box", "macro_box", "region", "device", "record",
 ];
 
 /// The name of an object kind in [`OBJECT_KINDS`].
@@ -470,6 +473,10 @@ impl Objects {
             // The texts of every holder of the level change, unnamed.
             TypedOp::RenameSegment { .. } | TypedOp::SwitchOption { .. } => self.partial = true,
             TypedOp::SetField { after, .. } => self.partial |= holds_objects(after.name()),
+            TypedOp::Record { id, before, after } => {
+                let change = if before.is_none() { ObjectChange::Created } else if after.is_none() { ObjectChange::Deleted } else { ObjectChange::Changed };
+                self.add(change, "record", *id);
+            }
             TypedOp::PartRow { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => {}
         }
     }
@@ -546,5 +553,5 @@ impl<'a> Switched<'a> {
 
 /// Whether a field of the project holds the objects of [`Objects`].
 fn holds_objects(field: &str) -> bool {
-    matches!(field, "pages" | "devices" | "names")
+    matches!(field, "pages" | "devices" | "names" | "records")
 }

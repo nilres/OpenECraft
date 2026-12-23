@@ -12,6 +12,7 @@ A new formula {} needs its formula	Az új {} képlethez meg kell adni a képlete
 A new page type needs the built-in type it is based on: {}	Egy új oldaltípushoz kell a beépített típus, amelyre épül: {}
 A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
+A pipe run keeps its corners: remove it and add it anew	A csővezeték-nyomvonal megtartja sarkait: távolítsa el, és adja hozzá újra
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció
 A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga alá
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
@@ -32,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Megfelelő méretű tömszelencét ad minden kábelhez, amely kilép a szekrényből és nem talál szabad tömszelencét: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Kábelátvezetést ad hozzá a jobb oldali szomszédhoz: egymással szemben lévő kerek kivágások mindkét oldalfalban; a szekrények közötti vezetékek ezen át futnak
 Adds a configurator rule: insert a page macro when the condition holds	Konfigurátorszabályt ad hozzá: oldalmakró beszúrása, ha a feltétel teljesül
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Támpontot ad egy vezeték, kábel vagy cső nyomvonalához ott, ahol az a legközelebb halad a megadott ponthoz: a nyomvonal áthalad a támpontjain, megtartja hajlítási sugarát és mindentől távol marad
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Szerelősíkot ad a szekrényhez: távtartókon álló lapot, válaszfalat, takarást vagy lengőkeretet, amely mindkét oldalán készülékeket, síneket és kábelcsatornákat hordoz (felületek plane1a, plane1b, ...); a válaszfalak és takarások rekeszekre osztják
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Csomópontot ad a terepi nyomvonalhálózathoz (elágazás, átvezetés, szekrény vagy készülék elérési pontja)
 Adds a page	Oldalt ad hozzá
@@ -67,6 +67,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Középvonalának összes pontja az épület alaprajzán (x, z mm-ben), a kezdettől a kijáratig
 Allow renaming onto an identifier in use: both become one	Átnevezés engedélyezése egy használt azonosítóra: a kettő eggyé válik
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Megengedett osztályok vesszővel elválasztva: power, control, signal, fluid (alapértelmezés: az összes)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Megengedett osztályok vesszővel elválasztva: power, control, signal, fluid (üres: az összes)
 Allowed values separated by commas (empty: any value)	Megengedett értékek vesszővel elválasztva (üres: bármely érték)
 Also create a bus cable for every connection without cable	Buszkábel létrehozása minden kábel nélküli kapcsolathoz is
 Also give the daylight autonomy and the hours of sun at every point of the grid	Adja meg a rács minden pontján a nappali fény autonómiáját és a napsütéses órákat is
@@ -146,6 +147,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Módosít egy elhelyezett szimbólumot; ha elmozdul, a csatlakozó vezetékvégek követik
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Módosít egy referenciarajzot: nevét, kapcsolt fájlját, elhelyezését (eredet, lépték, szög), mennyire halvány a rajzolása, és hogy mely rétegei jelennek meg és nyomtatódnak
 Changes a region (only the given properties); the devices in it follow	Módosít egy tartományt (csak a megadott tulajdonságokat); a benne lévő készülékek követik
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Módosít egy fektetési utat: sarokpontjait, magasságát, szélességét, fajtáját, osztályait, tartalékát és nevét; lezárja vagy hosszt ad meg neki
 Changes a text (only the given properties)	Módosít egy szöveget (csak a megadott tulajdonságokat)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Módosítja egy épület földelőjét: hely, hossz, falaktól mért távolság, mélység, háló, alkatrész vagy sín; átnevezi vagy eltávolítja
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	Megváltoztat egy menekülési útvonalat: a nevét, a szélességét, az összes pontját vagy egy pontot, amelyet áthelyez, hozzáad vagy eltávolít
@@ -202,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Csatlakozásmegnevez�
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Csatlakozási pont, pl. -K1:13, vagy eszköz, pl. -K1 (minden csatlakozási pontja)
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Két állomásport összekötése hálózati kábellel; az e portokon már meglévő kapcsolatok lecserélődnek
 Constraints of the panel layout	A szekrényelrendezés kényszerei
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Egy könyvtárelemet a General-tól eltérő szabványba másol, ahogy a projekt most feloldja, vagy egy másik szabványból
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
@@ -403,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
-First port as station:port, e.g. PLC1:X1 P2	Első port állomás:port alakban, pl. PLC1:X1 P2
 First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi
 Fix the errors	Hibák javítása
@@ -509,6 +509,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	Milyen messze lóg a mennyezet alatt mm-ben (0: a mennyezeten)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Milyen messze van leengedve az ablak felső szélétől, 0 (fent) – 1 (teljesen lent)
 Hyperlink (URL)	Hivatkozás (URL)
+ID of the routing path	A fektetési út azonosítója
 IP address or bus address	IP-cím vagy buszcím
 IT system with distributed neutral	IT-rendszer kivezetett nullavezetővel
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Annak a bútornak az azonosítója, amelyen a látási feladat területe fekszik: átveszi a helyét, a méretét és a felső szélét
@@ -875,6 +876,7 @@ No region with id {}	Nincs tartomány ezzel az azonosítóval: {}
 No report definition named {}	Nincs {} nevű kimutatásdefiníció
 No routed item {}	Nincs {} fektetett elem
 No routing path or reservation {}	Nincs {} fektetési út vagy foglalás
+No routing path {}	Nincs {} fektetési út
 No rule for {} and {}	Nincs szabály ehhez: {} és {}
 No rule library or rule set {}	Nincs {} szabálykönyvtár vagy szabálykészlet
 No safety function {}	Nincs {} biztonsági funkció
@@ -1076,7 +1078,6 @@ Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
 Points in mm: [[x, y], …]	Pontok mm-ben: [[x, y], …]
-Port as station:port	Port állomás:port alakban
 Port must be given as station:port: {}	A portot állomás:port alakban kell megadni: {}
 Port {} is not connected	A(z) {} port nincs csatlakoztatva
 Position down in metres	Pozíció lefelé, méterben
@@ -1155,7 +1156,6 @@ Remove the scheme from the project	A séma eltávolítása a projektből
 Remove the type: its pages take the built-in type of their kind	Típus eltávolítása: oldalai a fajtájuk beépített típusát kapják
 Remove unused definitions (default: false)	A nem használt definíciók eltávolítása (alapértelmezés: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Eltávolít egy összeköttetési osztályt; vezetékei és összeköttetés-definíciós pontjai elveszítik az osztályt, és értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
-Removes a control point of the route of a wire, cable or tube, or all of them	Eltávolítja egy vezeték, kábel vagy cső nyomvonalának egy vagy összes támpontját
 Removes a copper bar	Eltávolít egy rézsínt
 Removes a layer; its items move to the default layer	Eltávolít egy réteget; elemei az alapértelmezett rétegre kerülnek
 Removes a library item from a standard other than General	Eltávolít egy könyvtárelemet a General-tól eltérő szabványból
@@ -1235,7 +1235,6 @@ Saves the planned devices of a segment as a template	Sablonként menti egy szegm
 Saves the properties placed at a symbol as a placement scheme	Elmenti egy szimbólumon elhelyezett tulajdonságokat elhelyezési sémaként
 Saw cut	Fűrészvágás
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Lépték 1 : n: a rajz milliméterei az oldal egy milliméterére (1 egy szint alatt)
-Second port as station:port	Második port állomás:port alakban
 Seconds for the whole way (default: 1)	A teljes út ideje másodpercben (alapértelmezés: 1)
 Segment path, e.g. Plant/Area 1	Szegmens elérési útja, pl. Plant/Area 1
 Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasztva
@@ -1683,7 +1682,6 @@ X of the point in mm from the left of the enclosure	A pont X koordinátája mm-b
 X position in mm	X pozíció mm-ben
 Y of the point in mm from the top of the enclosure	A pont Y koordinátája mm-ben a szekrény tetejétől
 Y position in mm (downwards)	Y pozíció mm-ben (lefelé)
-Z of the point in mm from the rear wall of the enclosure	A pont Z koordinátája mm-ben a szekrény hátfalától
 along needs the side auto	az along az auto oldalt igényli
 any, wires, cables or tubes	any, wires, cables vagy tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) vagy document (&)

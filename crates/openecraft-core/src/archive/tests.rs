@@ -40,7 +40,7 @@ fn archive_contains_project_files_and_manifest() {
     prj.pages.push(doc);
     crate::revision::create(&mut prj, "A", "2026-10-23", "anna", "", false);
     crate::revision::add_checkpoint(&mut prj, "Before handover", "2026-10-24", "anna", "").unwrap();
-    let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
+    let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true, ..Default::default() };
     let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
     assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", FORMAT));

@@ -588,6 +588,15 @@ se reflète avec le symbole et ne déplace jamais le point de connexion. Command
 `place_pin_label`. La désignation d'un symbole à un seul point de connexion (tel qu'un
 point de connexion d'appareil) se glisse librement et garde son alignement.
 
+*Fichier › Paramètres › Autres paramètres du projet › Désignations de connexion* déplace les
+désignations placées automatiquement dans tout le projet : le *Côté* les essaie d'abord à
+gauche des traits (au-dessus des traits horizontaux) ou à droite (en dessous des traits
+horizontaux), et les deux décalages les déplacent en mm vers la droite et vers le bas
+(négatif : vers la gauche et vers le haut). Une page prend ses propres valeurs parmi ses
+propriétés (`page.pin_label_side`, `page.pin_label_offset_x`, `page.pin_label_offset_y`).
+Une désignation placée à la main, ou dont le symbole a son propre décalage pour elles,
+reste où elle est.
+
 Un symbole personnel peut indiquer le côté où chaque désignation est essayée d'abord :
 sélectionnez un point de connexion dans l'éditeur de symboles et choisissez *Côté de la
 désignation*. Donnez le même côté aux points de connexion supérieurs d'un disjoncteur
@@ -746,8 +755,15 @@ traduit « Motor 1 » et « Motor 40 », et « 1.3kw » est `%0.%1kw`, un nombre
 deux ; le texte allemand peut ainsi être `%0,%1 kW`. La traduction peut les nommer dans un
 autre ordre ou plusieurs fois. L'entrée du texte lui-même l'emporte, puis celle qui a le
 moins d'espaces réservés. Une traduction qui nomme un espace réservé que sa ligne n'a pas est
-refusée. Ces entrées arrivent dans le dictionnaire par CSV ou par la commande
-`set_translation`.
+refusée. Les textes du projet qui ne diffèrent que par leurs nombres sont une seule ligne à
+traduire, `Motor %0`, pour *Collecter les textes du projet*, les mots manquants et le
+contrôle ; un texte dont aucun autre n'a la forme reste tel quel.
+
+Les noms de produits, références et autres textes qui restent tels quels vont dans la liste
+*Textes qui ne sont pas traduits* de la même fenêtre (ou clic droit sur une ligne du
+dictionnaire et *Ne pas traduire*) ; `OEC-%0` représente chaque numéro d'une série. Un texte
+de la liste reste inchangé dans chaque langue, même si le dictionnaire en a une traduction,
+n'est pas signalé comme manquant et n'est pas envoyé à une traduction automatique.
 
 ## Modèles de projet
 

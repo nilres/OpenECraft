@@ -35,6 +35,8 @@ pub enum Target {
     ForeignKey(String, String),
     /// A counter of the numbering of a scope.
     Counter(String, String),
+    /// A field of a record of a plugin; the empty name stands for the record itself.
+    Record(u64, String),
 }
 
 /// A write of one property of a target, or of the target as a whole (`prop` is `None`), which
@@ -63,6 +65,8 @@ impl fmt::Display for Conflict {
             Target::Parts => write!(f, "parts")?,
             Target::Field(name) => write!(f, "{name}")?,
             Target::ForeignKey(a, b) | Target::Counter(a, b) => write!(f, "{a} {b}")?,
+            Target::Record(id, field) if field.is_empty() => write!(f, "#{id}")?,
+            Target::Record(id, field) => write!(f, "#{id} {field}")?,
         }
         match self.prop {
             Some(p) => write!(f, " {p:?}"),
@@ -90,6 +94,18 @@ pub fn writes(op: &Op) -> Vec<Write> {
         TypedOp::ForeignKey { system, foreign, .. } => vec![whole(Target::ForeignKey(system.clone(), foreign.clone()))],
         TypedOp::Allocate { group, scope, .. } => vec![whole(Target::Counter(group.clone(), scope.clone()))],
         TypedOp::SwitchOption { .. } => vec![whole(Target::Field("model_options"))],
+        TypedOp::Record { id, before, after } => {
+            let field = |name: &str| whole(Target::Record(*id, name.to_string()));
+            match (before, after) {
+                (Some(b), Some(a)) => {
+                    let same = |name: &&str| b.fields.contains_key(*name) && a.fields.contains_key(*name);
+                    let names = b.changed(a);
+                    // A field that comes or goes is a write of the record: who takes the record back sees it.
+                    names.iter().any(|n| !same(n)).then(|| field("")).into_iter().chain(names.iter().map(|n| field(n))).collect()
+                }
+                (b, a) => std::iter::once(field("")).chain(b.iter().chain(a).flat_map(|r| r.fields.keys()).map(|n| field(n))).collect(),
+            }
+        }
     }
 }
 
@@ -122,6 +138,11 @@ pub struct Writers {
 }
 
 impl Writers {
+    /// Whether a second client wrote: only then can a write of others be in the way.
+    pub fn shared(&self) -> bool {
+        self.shared
+    }
+
     /// Notes the writes of an applied (or redone) step.
     pub fn record(&mut self, txn: &Txn) {
         self.record_by(txn, None);

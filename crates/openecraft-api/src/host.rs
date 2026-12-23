@@ -1,9 +1,9 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merge, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
-use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
+use openecraft_core::engine::{Cause, Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::forms::ViewDef;
 use openecraft_core::history::{BatchMark, History};
@@ -68,14 +68,72 @@ fn last_seq(history: &History) -> u64 {
 fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
     let from = if last_seq(history) < told.seq { 0 } else { told.seq };
     let entries = history.log().entries().iter().filter(|e| e.seq > from);
-    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone() }).collect()
+    let made_here = |e: &openecraft_core::engine::Entry| e.kind == openecraft_core::engine::Kind::Do && e.txn.client == history.client && !e.txn.told_only && !e.txn.ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Rebase(_)));
+    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), operation: e.txn.operation.clone(), made_here: made_here(e) }).collect()
+}
+
+/// The most answers of event handlers one after another, each to the step of the one before.
+pub const MAX_CHAIN: u32 = 8;
+
+/// The commands an event handler answered, to be run after it ([`Plugins::answered`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Answer {
+    pub steps: Vec<Value>,
+    pub cause: Cause,
+}
+
+/// What the event handlers gave: their errors, one per handler, and the edits they ask for, in their order.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Heard {
+    pub errors: Vec<String>,
+    pub answers: Vec<Answer>,
+}
+
+impl Heard {
+    pub fn is_empty(&self) -> bool {
+        self.errors.is_empty() && self.answers.is_empty()
+    }
+}
+
+/// What a script is remembered by that may run by itself ([`Plugins::trust_trigger`]): all of its definition.
+pub fn trigger_key(script: &Script) -> String {
+    serde_json::to_string(script).unwrap_or_default()
+}
+
+/// The error `e` of the event handler of `id`: a plugin, or a stored script by its command.
+pub fn handler_error(id: &str, e: impl std::fmt::Display) -> String {
+    match id.strip_prefix(COMMAND_PREFIX) {
+        Some(script) => tr_fmt!("Script {}: {}", script, e),
+        None => tr_fmt!("Plugin {}: {}", id, e),
+    }
 }
 
 /// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to
-/// ([`crate::ProjectEvent::only`]), on the thread of the caller. Answers their errors, one per handler.
-pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
-    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.of).map(|e| (id, h, e)));
-    told.filter_map(|(id, h, e)| (h.run)(prj, &e).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
+/// ([`crate::ProjectEvent::only`]), on the thread of the caller. A plugin is not told of a change its handlers made
+/// alone, unless it asks for it.
+pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Heard {
+    let mut heard = Heard::default();
+    let seq = event.steps.last().map_or(0, |s| s.seq);
+    for (id, h) in handlers {
+        // An undo of its step, or a step of the same plugin in another program, is none of its own; that of a script
+        // called by hand is, so that it does not run again after its own change.
+        let own = |s: &crate::EventStep| s.made_here && s.cause.as_ref().is_some_and(|c| c.plugin == *id);
+        if !h.of.own && !event.steps.is_empty() && event.steps.iter().all(own) {
+            continue;
+        }
+        let Some(part) = event.only(&h.of) else { continue };
+        // Only a step made here that it is told of for its own sake is answered. A direct edit among them starts anew:
+        // someone who goes on editing does not make the chain longer.
+        let answerable = event.steps.iter().filter(|s| s.made_here && (h.of.own || !own(s)));
+        let depth = answerable.map(|s| 1 + s.cause.as_ref().map_or(0, |c| c.depth)).min();
+        match (h.run)(prj, &part) {
+            Err(e) => heard.errors.push(handler_error(id, e)),
+            Ok(steps) if steps.is_empty() || depth.is_none() => {}
+            Ok(_) if depth > Some(MAX_CHAIN) => heard.errors.push(handler_error(id, tr_fmt!("its edits were stopped, {} event handlers answered one another", MAX_CHAIN))),
+            Ok(steps) => heard.answers.push(Answer { steps, cause: Cause { plugin: id.clone(), seq, depth: depth.unwrap_or(1) } }),
+        }
+    }
+    heard
 }
 
 /// The reports of the enabled plugins ([`Plugins::report_list`]): a job asks them for those of its project
@@ -175,6 +233,7 @@ impl<'a> DynamicBatch<'a> {
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
             .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
             .or_else(|| plugins.rights.refused(self.history.committed(), self.prj))
+            .or_else(|| crate::removal::ask(plugins.removal_checks(), self.history.committed(), self.prj).refused)
         {
             *self.prj = before;
             return Err(reason);
@@ -236,16 +295,26 @@ pub struct Plugins {
     translators: crate::builtin::languages::Translators,
     /// The commands of the enabled plugins, for the built-in `define_script`.
     known: crate::builtin::scripts::Commands,
+    /// The record kinds of the enabled plugins, for the built-in commands of records.
+    record_kinds: crate::builtin::records::Kinds,
     /// The limits a front end sets each command of a stored script (roadmap 2.44): what a script calls is only known while it
     /// runs, so the front end cannot look at it before. May change the arguments or refuse the command.
     pub step_guard: Option<StepGuard>,
+    /// The stored scripts that may run by themselves ([`Plugins::allow_triggers`]).
+    triggers: Vec<String>,
+    /// Those allowed as they are defined ([`Plugins::trust_trigger`]).
+    trusted: Vec<String>,
+    /// The front end asks the user for the scripts of [`Plugins::held_back`]: no message says that they did not run.
+    pub asks_for_triggers: bool,
+    /// Those the user was told of that they may not, once each as they are defined.
+    held_back: std::sync::Arc<std::sync::Mutex<Vec<Script>>>,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone(), p.record_kinds.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -297,6 +366,15 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
+        if let Some(kind) = registry.removal_checks.iter().flat_map(|c| &c.kinds).find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())) {
+            return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", info.id, kind));
+        }
+        for (name, kind) in &registry.record_kinds {
+            let twice = registry.record_kinds.iter().filter(|(n, _)| n == name).count() > 1;
+            if let Some(bad) = std::iter::once(name).chain(kind.fields.keys()).find(|n| twice || !is_snake_case(n)) {
+                return Err(tr_fmt!("Plugin {}: the name '{}' is invalid or already taken", info.id, bad));
+            }
+        }
         for s in &registry.symbols {
             let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
             // A key like `user:lamp@2` is the symbol `user:lamp` drawn larger.
@@ -320,6 +398,7 @@ impl Plugins {
             let run = e.run.clone();
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
         }
+        crate::operations::declare(&info.id, &mut registry)?;
         if let Ok(mut known) = self.known.write() {
             known.extend(registry.commands.iter().map(|c| (c.name.clone(), c.params.clone())));
         }
@@ -340,6 +419,9 @@ impl Plugins {
         }
         if let Ok(mut translators) = self.translators.write() {
             *translators = self.translators().cloned().collect();
+        }
+        if let Ok(mut kinds) = self.record_kinds.write() {
+            *kinds = self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.record_kinds.iter().map(|(name, kind)| (format!("{}.{name}", l.info.id), kind.clone()))).collect();
         }
     }
 
@@ -425,6 +507,7 @@ impl Plugins {
                 needs_project: true,
                 right: None,
                 script: Some(std::sync::Arc::new(s.clone())),
+                operation: None,
             }
         })
     }
@@ -432,6 +515,19 @@ impl Plugins {
     /// The command `name` of the plugins or of the stored scripts of `prj`.
     pub fn command_of(&self, prj: &Project, name: &str) -> Option<Command> {
         self.command(name).cloned().or_else(|| name.starts_with(COMMAND_PREFIX).then(|| self.script_commands(prj).find(|c| c.name == name)).flatten())
+    }
+
+    /// The commands of the stored script `name` (`script_<name>`) of `prj` that change the project, each once: what a user
+    /// allows who allows the script. `None` when there is no such script.
+    pub fn script_changes(&self, prj: &Project, name: &str) -> Option<Vec<String>> {
+        let script = self.command_of(prj, name)?.script?;
+        let mut out: Vec<String> = Vec::new();
+        for step in &script.steps {
+            if self.command(&step.command).is_none_or(|c| c.effect != crate::Effect::Read) && !out.contains(&step.command) {
+                out.push(step.command.clone());
+            }
+        }
+        Some(out)
     }
 
     /// Whether `command` runs the program of an external plugin, itself or in a step of its script.
@@ -482,15 +578,65 @@ impl Plugins {
         }
     }
 
-    /// The event handlers of the enabled plugins, with the id of their plugin.
-    pub fn event_handlers(&self) -> Vec<(String, EventHandler)> {
-        self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.events.iter().map(|h| (l.info.id.clone(), h.clone()))).collect()
+    /// The event handlers of the enabled plugins, with the id of their plugin, then the stored scripts of `prj` that run
+    /// after changes, with their command.
+    pub fn event_handlers(&self, prj: &Project) -> Vec<(String, EventHandler)> {
+        let plugins = self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.events.iter().map(|h| (l.info.id.clone(), h.clone())));
+        plugins.chain(self.script_commands(prj).filter_map(|c| Some((c.name.clone(), self.trigger(c.script?)?)))).collect()
+    }
+
+    /// Lets these stored scripts (`*`: all) run by themselves after the changes their `on` names. A script comes with
+    /// the project, maybe from someone else, so that none does unless the user of this computer allows it.
+    pub fn allow_triggers(&mut self, names: &[&str]) {
+        self.triggers = names.iter().map(|n| n.to_string()).collect();
+    }
+
+    /// Lets a script run by itself as it is defined now ([`trigger_key`]), in every project that has it: one changed
+    /// since is another one.
+    pub fn trust_trigger(&mut self, key: String) {
+        if !self.trusted.contains(&key) {
+            self.trusted.push(key);
+        }
+    }
+
+    /// The scripts that were to run by themselves and may not, each once as it is defined.
+    pub fn held_back(&self) -> Vec<Script> {
+        self.held_back.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    fn trigger_allowed(&self, script: &Script) -> bool {
+        self.triggers.iter().any(|t| t == "*" || *t == script.name) || (!self.trusted.is_empty() && self.trusted.contains(&trigger_key(script)))
+    }
+
+    /// The event handler of a script with a trigger: it answers its own command. One that is not allowed says so once.
+    fn trigger(&self, script: std::sync::Arc<Script>) -> Option<EventHandler> {
+        let on = script.on.as_ref()?;
+        let of = crate::Subscription { areas: on.areas.clone(), kinds: on.kinds.clone(), objects: on.objects.clone(), own: false };
+        let (allowed, held_back, asks) = (self.trigger_allowed(&script), self.held_back.clone(), self.asks_for_triggers);
+        let run = move |_: &Project, event: &crate::ProjectEvent| {
+            if !event.steps.iter().any(|s| s.made_here) {
+                return Ok(Vec::new());
+            }
+            if !allowed {
+                let mut told = held_back.lock().unwrap_or_else(|e| e.into_inner());
+                if told.contains(&script) {
+                    return Ok(Vec::new());
+                }
+                told.push((*script).clone());
+                if asks {
+                    return Ok(Vec::new());
+                }
+                return Err(openecraft_i18n::tr("it is to run by itself after this change, which is not allowed here (OPENECRAFT_SCRIPT_TRIGGERS of the command line)").to_string());
+            }
+            Ok(vec![serde_json::json!({ "command": script.command(), "args": crate::scripts::event_args(&script, event) })])
+        };
+        Some(EventHandler { name: "trigger".into(), of, run: std::sync::Arc::new(run) })
     }
 
     /// The event of what changed since `told`; none when no enabled plugin listens, and when nothing changed in the
     /// end: an edit that was refused or taken back raises the revision, but the history is at the state before.
     pub fn change_event(&self, history: &History, told: Told) -> Option<crate::ProjectEvent> {
-        if history.rev == told.rev || history.state() == told.state || !self.enabled().any(|r| !r.events.is_empty()) {
+        if history.rev == told.rev || history.state() == told.state || !(self.enabled().any(|r| !r.events.is_empty()) || history.committed().scripts.iter().any(|s| s.on.is_some())) {
             return None;
         }
         let changes = history.changes_since(told.rev);
@@ -498,9 +644,39 @@ impl Plugins {
     }
 
     /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
-    /// for them. Answers the errors of the handlers, which never take the change back.
-    pub fn project_changed(&self, prj: &Project, history: &History, told: Told) -> Vec<String> {
-        self.change_event(history, told).map_or_else(Vec::new, |event| tell(&self.event_handlers(), prj, &event))
+    /// for them. Their errors never take the change back; the caller runs the edits they ask for ([`Plugins::answered`]).
+    pub fn project_changed(&self, prj: &Project, history: &History, told: Told) -> Heard {
+        self.change_event(history, told).map_or_else(Heard::default, |event| tell(&self.event_handlers(prj), prj, &event))
+    }
+
+    /// The commands of `answer` for the project as it is now, to be run with the origin `Plugin` and `History::cause` set.
+    /// None when its plugin is off by now or something was undone, redone or opened since the event: the edit answered
+    /// may be gone. They are held to the limits of a stored script, and can be stored scripts.
+    pub fn answered(&self, answer: &Answer, history: &History, prj: &Project) -> Result<Option<Batch>, String> {
+        let seq = answer.cause.seq;
+        // An undo takes back a step made since (a batch that failed) or, without one, the edit answered.
+        let since = history.log().entries().iter().filter(|e| e.seq > seq);
+        let kept = since.map(|e| e.kind == openecraft_core::engine::Kind::Undo).try_fold(0usize, |made, undo| if undo { made.checked_sub(1) } else { Some(made + 1) });
+        let id = &answer.cause.plugin;
+        // A plugin may have an id like the command of a script. The script as it is now: one defined anew meanwhile runs
+        // only when it is allowed as well.
+        let script = || self.command_of(prj, id).and_then(|c| c.script).is_some_and(|s| s.on.is_some() && self.trigger_allowed(&s));
+        let on = || self.loaded.iter().any(|l| l.enabled && l.info.id == *id) || (id.starts_with(COMMAND_PREFIX) && script());
+        // Steps to redo: one after the edit was undone, and an answer would drop them.
+        if last_seq(history) < seq || history.can_redo() || kept.is_none() || !on() {
+            return Ok(None);
+        }
+        let named = |e: String| error_kind::coded(error_kind::kind_of(&e), handler_error(id, e));
+        let mut batch = self.batch_of(Some(prj), &answer.steps).map_err(named)?;
+        for (command, args) in &mut batch {
+            if crate::scripts::refused(self, &command.name, args) {
+                return Err(named(tr_fmt!("An event handler cannot call the command {} like this", command.name)));
+            }
+            if let Some(guard) = self.step_guard.as_ref().filter(|_| command.script.is_none()) {
+                guard(prj, &command.name, args).map_err(named)?;
+            }
+        }
+        Ok(Some(batch))
     }
 
     /// The symbols of the enabled plugins.
@@ -571,14 +747,19 @@ impl Plugins {
         self.mergers().find(|m| m.name == name)
     }
 
-    /// The merger that reads files with this name.
+    /// The merger that reads files with this name when none is chosen: the first that reads
+    /// records, else the only one. None when several others read it: which one fits the file
+    /// is not guessed ([`Plugins::mergers_for`] names them).
     pub fn merger_for(&self, file: &str) -> Option<&Merger> {
-        self.mergers().find(|m| m.reads(file))
+        let all = self.mergers_for(file);
+        all.first().copied().filter(|m| all.len() == 1 || matches!(m.run, Merge::Records(_)))
     }
 
-    /// All mergers that read files with this name, the one of `merger_for` first.
+    /// All mergers that read files with this name, those that read records first.
     pub fn mergers_for(&self, file: &str) -> Vec<&Merger> {
-        self.mergers().filter(|m| m.reads(file)).collect()
+        let mut all: Vec<&Merger> = self.mergers().filter(|m| m.reads(file)).collect();
+        all.sort_by_key(|m| !matches!(m.run, Merge::Records(_)));
+        all
     }
 
     /// The schemes of letter codes the plugins offer (the built-in ones first).
@@ -633,6 +814,16 @@ impl Plugins {
         if let Ok(mut models) = self.models.write() {
             models.links = names.iter().map(|n| n.to_string()).collect();
         }
+    }
+
+    /// The record kinds of the enabled plugins by their key `<plugin>.<name>`.
+    pub fn record_kinds(&self) -> std::collections::BTreeMap<String, openecraft_core::model::records::RecordKind> {
+        self.record_kinds.read().map(|kinds| kinds.clone()).unwrap_or_default()
+    }
+
+    /// The checks asked before objects are deleted.
+    pub fn removal_checks(&self) -> impl Iterator<Item = &crate::RemovalCheck> {
+        self.enabled().flat_map(|r| &r.removal_checks)
     }
 
     /// The machine translations of the project texts, the built-in ones first.
@@ -766,11 +957,18 @@ impl Plugins {
         self.allowed(command)?;
         // The commands of a stored script are steps of one transaction, each run as if it were called alone.
         if command.script.is_some() {
-            // As the project has it now: an earlier step of a batch may have replaced or deleted it.
-            let now = self.command_of(prj, &command.name);
-            let (params, script) = now.and_then(|c| Some((c.params, c.script?))).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Unknown command: {}", command.name)))?;
-            params::check(&params, &args)?;
+            // An earlier step of a batch, or another change since it was chosen, may have replaced or deleted it: what runs
+            // is what was looked at, and allowed, or nothing.
+            let script = self.command_of(prj, &command.name).and_then(|c| c.script).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Unknown command: {}", command.name)))?;
+            if command.script.as_ref() != Some(&script) {
+                return Err(tr_fmt!("The script {} was changed meanwhile: call it again", script.name));
+            }
             history.nest(true);
+            // The log names the commands of its steps: this tells that they are the script's.
+            let called = history.cause.is_none();
+            if called {
+                history.cause = Some(Cause { plugin: command.name.clone(), ..Default::default() });
+            }
             let mut batch = DynamicBatch::begin(history, prj, origin, sync_ids, false);
             let ran = match crate::scripts::run(self, &script, &mut batch, &args) {
                 Ok(value) => Ok((value, batch.commit(&command.name))),
@@ -780,6 +978,9 @@ impl Plugins {
                 }
             };
             history.nest(false);
+            if called {
+                history.cause = None;
+            }
             return ran;
         }
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
@@ -806,7 +1007,14 @@ impl Plugins {
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
         // A command with a context is also asked whether it makes a message set to prevent errors (F15.2); a plain one after its fixups.
         let prevented = || command.ctx.as_ref().and_then(|_| crate::prevent::prevented(self.checks(), history.committed(), prj));
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))) {
+        let mut failed = Vec::new();
+        let mut ask = |prj: &Project, history: &History| {
+            let asked = crate::removal::ask(self.removal_checks(), history.committed(), prj);
+            failed.extend(asked.failed);
+            asked.refused
+        };
+        let mut removal = |r: Option<String>| r.or_else(|| command.ctx.as_ref().and_then(|_| ask(prj, history)));
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))).map(|(v, r)| (v, removal(r))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -858,18 +1066,23 @@ impl Plugins {
         }
         // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
         let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
-        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
+        if let Some(reason) = command.ctx.is_none().then(|| refused().or_else(|| ask(prj, history))).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
             return Err(reason);
+        }
+        if let (Some(map), false) = (value.as_object_mut(), failed.is_empty()) {
+            map.insert("removal_checks_failed".into(), Value::from(failed));
         }
         // A plain command (`Registry::command`) changed the project in place: its step is the typed ops of what it did with
         // its fixups (`engine::diff`; where old files repeat ids, the pages are set whole, as on a copy).
         let ops = ops.unwrap_or_else(|| openecraft_core::engine::diff(history.committed(), prj).into_iter().map(openecraft_core::engine::Op::Typed).collect());
         let undo: Vec<_> = ops.iter().rev().map(openecraft_core::engine::Op::inverse).collect();
         let own = std::mem::replace(&mut history.origin, origin);
+        history.operation = command.operation.as_ref().map(|o| openecraft_core::engine::Operation { kind: o.key.clone(), params: args.clone() });
         let done = ops.is_empty() || history.track_ops(prj, ops, &command.name);
+        history.operation = None;
         history.origin = own;
         // The ops do not fit the committed project (an edit still pending, which the front ends commit first): the
         // command is taken back, so that no change is left without a step.

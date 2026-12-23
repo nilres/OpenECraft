@@ -590,6 +590,14 @@ dreht und spiegelt sich mit dem Symbol und verschiebt nie den Anschlusspunkt. Be
 `place_pin_label`. Die Bezeichnung eines Symbols mit einem einzigen Anschlusspunkt (wie
 eines Geräteanschlusspunkts) wird frei gezogen und behält ihre Ausrichtung.
 
+*Datei › Einstellungen › Weitere Projekteinstellungen › Anschlussbezeichnungen* verschiebt
+die automatisch platzierten Bezeichnungen des ganzen Projekts: Die *Seite* versucht sie
+zuerst links der Zuleitungen (über waagerechten) oder rechts (unter waagerechten), und die
+zwei Verschiebungen rücken sie in mm nach rechts und nach unten (negativ: nach links und
+nach oben). Eine Seite nimmt eigene Werte unter ihren Eigenschaften (`page.pin_label_side`,
+`page.pin_label_offset_x`, `page.pin_label_offset_y`). Eine von Hand platzierte Bezeichnung
+oder eine, deren Symbol eine eigene Verschiebung dafür hat, bleibt, wo sie ist.
+
 Ein eigenes Symbol kann die Seite nennen, auf der jede Bezeichnung zuerst versucht wird:
 im Symboleditor einen Anschlusspunkt auswählen und *Seite der Bezeichnung* wählen. Erhalten
 die oberen Anschlusspunkte eines vierpoligen Leitungsschutzschalters dieselbe Seite, bleiben
@@ -750,8 +758,16 @@ Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolg
 zwei; der deutsche Text kann so `%0,%1 kW` sein. Die Übersetzung darf sie in anderer
 Reihenfolge oder mehrmals nennen. Der Eintrag des Textes selbst gewinnt, dann der mit den
 wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre Zeile nicht
-hat, wird abgelehnt. Solche Einträge kommen über CSV oder den Befehl `set_translation` ins
-Wörterbuch.
+hat, wird abgelehnt. Projekttexte, die sich nur in
+ihren Zahlen unterscheiden, führen *Texte aus dem Projekt sammeln*, die fehlenden Wörter und
+die Prüfung als eine zu übersetzende Zeile, `Motor %0`; ein Text, dessen Form kein anderer
+hat, bleibt, wie er ist.
+
+Produktnamen, Typnummern und Ähnliches, das bleibt, wie es ist, kommen auf die Liste *Texte,
+die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile des
+Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
+Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
+wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
 
 ## Projektvorlagen
 

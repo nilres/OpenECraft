@@ -123,6 +123,7 @@ Clearance top	Etäisyys ylhäällä
 Clearances	Etäisyydet
 Client	Tilaaja
 Close	Sulje
+Closed: nothing is routed along it	Suljettu: mitään ei reititetä sitä pitkin
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vaatii kirjautumisen: käytä Kirjaudu Cloudflare Access-palvelulla
 Code	Koodi
 Coding: {}	Koodaus: {}
@@ -325,6 +326,7 @@ Heat pump	Lämpöpumppu
 Heating	Lämmitys
 Height	Korkeus
 Height above floor	Korkeus lattiasta
+Height above the mounting plate	Korkeus asennuslevyn yläpuolella
 Hide automatic wire and cable labels	Piilota automaattiset johdin- ja kaapelimerkinnät
 Highest short-circuit current	Suurin oikosulkuvirta
 History	Historia
@@ -394,6 +396,7 @@ Legal and privacy	Oikeudelliset tiedot ja tietosuoja
 Legal notice	Oikeudelliset tiedot
 Legal notice of the operator, disclaimer and privacy notice	Ylläpitäjän oikeudelliset tiedot, vastuuvapauslauseke ja tietosuojaseloste
 Length	Pituus
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Johdoille ja letkuille johtokourujen välillä laskettava pituus, mm (0: kuten piirretty)
 Letter-code class	Kirjaintunnuksen luokka
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Kirjaimet A:sta Z:aan, muut hyväksytyt tunnukset |-merkin jälkeen (QA|FC); tyhjä: symbolien kirjaimet
 Level	Pinnankorkeus
@@ -544,6 +547,7 @@ No report block {}	Ei raporttilohkoa {}
 No revision {}	Ei revisiota {}
 No room named {}	Ei tilaa nimeltä {}
 No routed wire {} – {}	Ei reititettyä johtoa {} – {}
+No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment definition {}	Segmenttimääritystä {} ei löydy
@@ -603,6 +607,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja s�
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft toimitetaan ilman takuuta. Sen laskelmat ja tarkistukset tukevat suunnittelua; pätevän henkilön on varmistettava tulokset sovellettavien standardien ja määräysten mukaan.
+Opening	Aukko
 Operating pressure	Käyttöpaine
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
@@ -808,6 +813,7 @@ Rotation	Kierto
 Round	Pyöreä
 Route	Reititä
 Routing	Reititys
+Routing rules	Reitityssäännöt
 Rows of modules (east-west: rows of pairs)	Moduulirivit (itä-länsi: paririvit)
 Rule	Sääntö
 Rule set	Sääntökokoelma
@@ -937,6 +943,7 @@ The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
 The glare rating UGR {} is above its limit of {}	Häikäisyluku UGR {} ylittää rajansa {}
+The history segment {} fails its hash chain or cannot be read; project_history lists the details	Historiaosuus {} rikkoo tiivisteketjunsa tai sitä ei voida lukea; project_history näyttää yksityiskohdat
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
@@ -1105,6 +1112,7 @@ yes	kyllä
 {} is missing at this revision	{} puuttuu tästä revisiosta
 {} is no 19-inch rack	{} ei ole 19 tuuman räkki
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a number	{} ei ole luku
 {} is not a room	{} ei ole huone
 {} is not defined	{} ei ole määritetty
 {} is used by: {}	Kohdetta {} käyttää: {}

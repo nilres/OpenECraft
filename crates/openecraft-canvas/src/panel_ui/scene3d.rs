@@ -38,9 +38,6 @@ const LANE_CELL: f32 = 8.0;
 /// Wires without cable ducts shorter than this (mm on the plate) between two connection
 /// points run at their height instead of along the plate.
 const JUMPER: f32 = 200.0;
-/// How far a wire goes into the opening of its connection point (its stripped end or
-/// ferrule), mm.
-pub(super) const INSERTED: f32 = 8.0;
 /// How far a wire runs straight out of the opening of its connection point at most, mm
 /// (four times its thickness and 4 mm where that is less).
 const LEAD: f32 = 12.0;
@@ -80,8 +77,11 @@ struct TubeWay {
     as_is: bool,
     /// Tied into bundles with the ones it runs together with (see [`Way`]).
     tied: bool,
+    layer: i32,
     /// The direction it leaves its ends in (see [`Way`]).
     leave: [V3; 2],
+    /// How far it goes on into the openings at its ends once it is laid ([`super::routing_ui::RouteLine`]).
+    into: [f32; 2],
     /// How its first and last end look where they are connected ([`wire_end`]).
     ends: [EndLook; 2],
     /// A wire to a door: its points as routed with the door open and how far they turn
@@ -93,7 +93,7 @@ impl TubeWay {
     /// Its [`DoorPoint`]s; those of a way along the plate do not turn.
     fn door_points(&self) -> Vec<DoorPoint> {
         match self.door.is_empty() {
-            true => self.points.iter().map(|&at| DoorPoint { at, share: 0.0, hinge: at, axis: [0.0, 1.0, 0.0] }).collect(),
+            true => self.points.iter().map(|&at| DoorPoint { at, share: 0.0, hinge: at, axis: [0.0, 1.0, 0.0], looped: false }).collect(),
             false => self.door.clone(),
         }
     }
@@ -109,6 +109,8 @@ struct DoorPoint {
     share: f32,
     hinge: V3,
     axis: V3,
+    /// Its way runs in a loop round the hinge ([`panel::Route::looped`]).
+    looped: bool,
 }
 
 /// `q` turned by `angle` about the axis `axis` (a unit vector) through `at`.
@@ -122,12 +124,14 @@ fn turn_about(q: V3, at: V3, axis: V3, angle: f32) -> V3 {
 /// The way `points` of a wire to a door, laid out with the door open, with the door
 /// turned by `delta` from there: each point turns as far as the nearest stretch of the
 /// way as routed (`door`), so that the part on the door turns with it, the part inside
-/// stays and the short piece over the hinge loop bends between them.
+/// stays and the piece between them bends, or runs in a loop round the hinge
+/// ([`round_hinge`]).
 fn with_door(points: &[V3], door: &[DoorPoint], delta: f32) -> Vec<V3> {
-    if door.is_empty() || delta == 0.0 {
+    let looped = door.iter().any(|d| d.looped);
+    if door.is_empty() || (delta == 0.0 && !looped) {
         return points.to_vec();
     }
-    points
+    let turns: Vec<(V3, f32, DoorPoint)> = points
         .iter()
         .map(|&q| {
             let mut best = (f32::INFINITY, door[0].share, door[0]);
@@ -140,10 +144,61 @@ fn with_door(points: &[V3], door: &[DoorPoint], delta: f32) -> Vec<V3> {
                     best = (d, a.share + (b.share - a.share) * t, if b.share > a.share { *b } else { *a });
                 }
             }
-            let (_, share, at) = best;
-            if share > 0.0 { turn_about(q, at.hinge, at.axis, share * delta) } else { q }
+            (q, best.1, best.2)
         })
-        .collect()
+        .collect();
+    let over = door.windows(2).find(|w| looped && (w[0].share - w[1].share).abs() > 0.5).map(|w| if w[0].share > w[1].share { (w[0], w[1]) } else { (w[1], w[0]) });
+    let place = |q: V3, share: f32, at: &DoorPoint| {
+        let q = if share > 0.0 { turn_about(q, at.hinge, at.axis, share * delta) } else { q };
+        match &over {
+            Some((a, b)) if share > 0.0 && share < 1.0 => add(q, round_hinge(a, b, share, delta)),
+            _ => q,
+        }
+    };
+    let mut out = Vec::with_capacity(points.len());
+    for (i, &(q, share, at)) in turns.iter().enumerate() {
+        out.push(place(q, share, &at));
+        if let Some(&(next, to, _)) = turns.get(i + 1).filter(|_| looped) {
+            let steps = ((to - share).abs() * 16.0).ceil() as usize;
+            out.extend((1..steps).map(|k| {
+                let s = k as f32 / steps as f32;
+                place(add(q, vec3::scale(sub(next, q), s)), share + (to - share) * s, &at)
+            }));
+        }
+    }
+    out
+}
+
+/// How far the loop round the hinge from `a` on the door to `b` in the cabinet lies beside
+/// the straight way between them that the wires are laid out along, where it turns with the
+/// door as far as `share`, with the door turned by `delta` from there: the loop is as far
+/// from the axis of the hinge as the two are. All wires of a loop are moved alike and stay
+/// beside each other; it leaves both ends the way it was laid out.
+fn round_hinge(a: &DoorPoint, b: &DoorPoint, share: f32, delta: f32) -> V3 {
+    // The part of the loop at each end over which it goes over from the straight way: at its
+    // ends the wires lie closest to others that are not moved.
+    const EASE: f32 = 0.35;
+    let split = |q: V3| {
+        let v = sub(q, a.hinge);
+        let up = dot(v, a.axis);
+        (sub(v, vec3::scale(a.axis, up)), up)
+    };
+    // With the door closed the two lie a part of a turn apart.
+    let ((from, up), (to, up_to)) = (split(turn_about(a.at, a.hinge, a.axis, -DOOR_OPEN_ANGLE)), split(b.at));
+    let (r, r_to) = (vec3::length(from), vec3::length(to));
+    if r < 1e-3 || r_to < 1e-3 {
+        return [0.0; 3];
+    }
+    let x = norm(from);
+    let y = cross(a.axis, x);
+    let turn = dot(to, y).atan2(dot(to, x));
+    let mix = |a: f32, b: f32| a * share + b * (1.0 - share);
+    let ((sin, cos), r) = (mix(0.0, turn).sin_cos(), mix(r, r_to));
+    let v = add(add(vec3::scale(x, r * cos), vec3::scale(y, r * sin)), vec3::scale(a.axis, mix(up, up_to)));
+    let round = turn_about(add(a.hinge, v), a.hinge, a.axis, share * (DOOR_OPEN_ANGLE + delta));
+    let straight = turn_about(add(b.at, vec3::scale(sub(a.at, b.at), share)), a.hinge, a.axis, share * delta);
+    let t = (share.min(1.0 - share) / EASE).min(1.0);
+    vec3::scale(sub(round, straight), t * t * (3.0 - 2.0 * t))
 }
 
 /// How the end of a wire or core at its connection point looks: the pieces of the
@@ -155,6 +210,35 @@ fn with_door(points: &[V3], door: &[DoorPoint], delta: f32) -> Vec<V3> {
 pub(super) struct EndLook {
     pieces: Vec<(EndPiece, Color32)>,
     pub straight: f32,
+    /// Depth of the opening of the connection point, mm (0: not known).
+    depth: f32,
+    /// The end, where it has a ferrule of its own.
+    ferrule: Option<super::terminations::EndOf>,
+}
+
+impl EndLook {
+    /// How far the end goes into the opening of its connection point, mm: the metal sleeve
+    /// of its ferrule, its pin or plate, or the conductor as long as it is stripped, as far
+    /// as the opening is deep. A ring or fork lies round the connection point.
+    pub fn inserted(&self) -> f32 {
+        let depth = openecraft_core::parts::opening_depth(self.depth);
+        match self.pieces.first() {
+            None => depth,
+            Some((EndPiece { shape: EndShape::Ring { .. } | EndShape::Fork { .. }, .. }, _)) => 0.0,
+            Some((tip, _)) => tip.length.min(depth),
+        }
+    }
+}
+
+/// The way `points` going straight on at its ends as far as `into` tells for each.
+fn into_openings(mut points: Vec<V3>, into: [f32; 2]) -> Vec<V3> {
+    for by in into {
+        if by > 0.0 && points.len() > 1 {
+            points[0] = sub(points[0], vec3::scale(norm(sub(points[1], points[0])), by));
+        }
+        points.reverse();
+    }
+    points
 }
 
 impl std::ops::Deref for EndLook {
@@ -180,7 +264,8 @@ pub(super) fn wire_end(prj: &Project, ends: &production::Ends, at: &str, to: &st
         .into_iter()
         .map(|p| (p, Color32::from_rgb(p.color[0], p.color[1], p.color[2])))
         .collect();
-    EndLook { pieces, straight: t.straight(cross_section, outer) }
+    let ferrule = t.ferrule.filter(|_| !t.shared).map(|_| super::terminations::EndOf { at: at.into(), to: to.into(), cross_section: cross_section.into() });
+    EndLook { pieces, straight: t.straight(cross_section, outer), depth: ends.depth(at), ferrule }
 }
 
 /// How a wire of `code` (mounted: `done`) looks selected and while another wire is
@@ -741,6 +826,8 @@ pub(super) struct Scene3d {
     pub roof_picks: Vec<RoofPick>,
     /// The tubes drawn: the way of each, its radius and what it is.
     pub tube_paths: Vec<(Vec<V3>, f32, RouteRef)>,
+    /// The ferrules at the ends of the wires and cores, from the tip to the end of the collar.
+    pub ferrules: Vec<(super::terminations::EndOf, [V3; 2], RouteRef)>,
     /// How far each of them runs straight out of its first and its last point (its
     /// ferrules or terminals there, [`EndLook::straight`]).
     pub straight_ends: Vec<[f32; 2]>,
@@ -767,6 +854,7 @@ struct LayoutWay {
     steps: usize,
     held: bool,
     tied: bool,
+    layer: i32,
     leave: [V3; 2],
     straight: [f32; 2],
 }
@@ -776,10 +864,13 @@ impl LayoutInput {
     fn key(&self) -> u64 {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         for w in &self.ways {
-            (w.points.len(), w.bends.len(), w.steps, w.held, w.tied).hash(&mut h);
+            (w.points.len(), w.bends.len(), w.steps, w.held, w.tied, w.layer).hash(&mut h);
             w.points.iter().chain(&w.leave).flatten().chain(&w.bends).chain(&w.rest).chain(&w.straight).chain([&w.diameter, &w.below]).for_each(|v| v.to_bits().hash(&mut h));
         }
         (self.obstacles.len(), self.insides.len(), self.channels.len()).hash(&mut h);
+        for c in &self.channels {
+            (c.from_floor, c.rim.to_bits(), c.wall.to_bits()).hash(&mut h);
+        }
         let boxes = self.obstacles.iter().chain(&self.insides).chain(self.channels.iter().map(|c| &c.inside));
         boxes.flat_map(|(lo, hi)| lo.iter().chain(hi)).chain(self.channels.iter().flat_map(|c| &c.floor)).for_each(|v| v.to_bits().hash(&mut h));
         h.finish()
@@ -787,7 +878,7 @@ impl LayoutInput {
 
     /// The ways laid out; `None` when `progress` (rounds done, of all) answers false.
     fn lay_out(&self, progress: &dyn Fn(usize, usize) -> bool) -> Option<Vec<Vec<V3>>> {
-        let ways: Vec<Way> = self.ways.iter().map(|w| Way { points: &w.points, radii: &w.bends, diameter: w.diameter, rest: w.rest, below: w.below, steps: w.steps, held: w.held, tied: w.tied, leave: w.leave, straight: w.straight }).collect();
+        let ways: Vec<Way> = self.ways.iter().map(|w| Way { points: &w.points, radii: &w.bends, diameter: w.diameter, rest: w.rest, below: w.below, steps: w.steps, held: w.held, tied: w.tied, layer: w.layer, leave: w.leave, straight: w.straight }).collect();
         bundles::lay_out(&ways, LANE_CELL, &self.obstacles, &self.channels, &self.insides, progress)
     }
 }
@@ -1053,7 +1144,7 @@ fn leave_device(along: &mut Vec<V3>, own: (V3, V3), height: f32) {
 /// most where that runs the same way), and comes down there, not straight back along the
 /// device; on to the ducts as before.
 fn out_of_terminal(along: &mut Vec<V3>, terminal: V3, axis: Option<V3>, lead: f32) {
-    let Some(x) = axis.filter(|x| x[2].abs() < 0.5) else { return };
+    let Some(x) = axis.filter(|x| x[2].abs() < 0.9) else { return };
     if along.len() < 2 || (along[0][0] - terminal[0]).abs() > 0.01 || (along[0][1] - terminal[1]).abs() > 0.01 {
         return;
     }
@@ -1067,7 +1158,14 @@ fn out_of_terminal(along: &mut Vec<V3>, terminal: V3, axis: Option<V3>, lead: f3
     let ahead = (b[0] - a[0]) * x[0] + (b[1] - a[1]) * x[1] > 0.5 * len;
     let lead = if ahead { lead.min(len / 2.0) } else { lead };
     let q = [a[0] + x[0] * lead, a[1] + x[1] * lead];
-    along.splice(0..1, [[q[0], q[1], terminal[2]], [q[0], q[1], a[2]]]);
+    along.splice(0..1, [[q[0], q[1], terminal[2] + x[2] * lead], [q[0], q[1], a[2]]]);
+}
+
+/// The tip of a wire end in the opening of the connection point `at` of a door device that
+/// opens along the door ([`panel::door_way_out`]).
+fn in_door_terminal(at: V3, axis: Option<V3>, look: &EndLook) -> Option<V3> {
+    panel::door_way_out(at, axis)?;
+    axis.map(|x| sub(at, vec3::scale(x, look.inserted())))
 }
 
 /// The openings of the connection points of a device drawn as a box (its part has no
@@ -1081,7 +1179,7 @@ fn openings(s: &mut Scene3d, prj: &Project, e: &panel::Enclosure, it: &panel::Pa
     let up = |q: V3| [q[0], e.height - q[1], q[2]];
     for pt in panel::device_points(prj, it) {
         let c = panel::face_point(e, it.face, pt.pos);
-        let a = norm(sub(panel::face_point(e, it.face, vec3::add(pt.pos, panel::exit_vector(pt.exit))), c));
+        let a = norm(sub(panel::face_point(e, it.face, vec3::add(pt.pos, pt.dir)), c));
         let u = norm(cross(a, if a[0].abs() < 0.9 { [1.0, 0.0, 0.0] } else { [0.0, 1.0, 0.0] }));
         let v = cross(a, u);
         let at = |du: f32, dv: f32| pose.apply(up(vec3::add(c, vec3::add(vec3::scale(a, 0.2), vec3::add(vec3::scale(u, du), vec3::scale(v, dv))))));
@@ -2109,7 +2207,7 @@ impl PanelUi {
                     } else {
                         hi[up_axis] -= side;
                     }
-                    channels.push(Channel { inside: seen(up_box((lo, hi))), floor: pose.turn([n[0], -n[1], n[2]]), rim: 0.0, wall: 0.0 });
+                    channels.push(Channel { inside: seen(up_box((lo, hi))), floor: pose.turn([n[0], -n[1], n[2]]), rim: 0.0, wall: 0.0, from_floor: prj.layout.routing.fill_from_floor });
                 }
                 if it.kind == ItemKind::Duct && !e.is_room() {
                     if it.face == Face::Plate {
@@ -2121,7 +2219,7 @@ impl PanelUi {
                         let across = if it.w >= it.h { 1 } else { 0 };
                         (lo[across], hi[across]) = (b0[across] + side, b1[across] - side);
                         (lo[2], hi[2]) = (b0[2] + side, b0[2] + side + depth);
-                        channels.push(Channel { inside: seen(up_box((lo, hi))), floor: pose.turn([0.0, 0.0, 1.0]), rim: panel::duct_walls(it).0 - side, wall: side });
+                        channels.push(Channel { inside: seen(up_box((lo, hi))), floor: pose.turn([0.0, 0.0, 1.0]), rim: panel::duct_walls(it).0 - side, wall: side, from_floor: prj.layout.routing.fill_from_floor });
                         // Its cover and what is above it, down to the top of its walls: a way
                         // into the duct comes in under the cover, through the slots.
                         lids.push(seen(up_box(([b0[0], b0[1], b0[2] + panel::duct_walls(it).1], [b1[0], b1[1], b1[2] + dpt]))));
@@ -2231,13 +2329,17 @@ impl PanelUi {
                 let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, false, done, false);
                 let looks = wire_looks(super::WireColors::of(prj), &wire.color, done);
                 let diameter = openecraft_core::harness::outer_diameter(&wire.cross_section);
+                let end = [wire_end(prj, &an.ends, &wire.from, &wire.to, &wire.cross_section), wire_end(prj, &an.ends, &wire.to, &wire.from, &wire.cross_section)];
                 // Door ends run along the door and over the hinge loop; the part on the
                 // door swings with it (and how far each point turns with the door).
-                let door_end = |at: V3, route: &Option<panel::Route>, plate: Option<&openecraft_core::geom::P>, z: f32| -> (Vec<V3>, Vec<(f32, usize)>) {
+                let door_end = |at: V3, axis: Option<V3>, look: &EndLook, route: &Option<panel::Route>, plate: Option<&openecraft_core::geom::P>, z: f32| -> (Vec<V3>, Vec<(f32, usize)>) {
                     let (Some(q), Some(route)) = (plate, route) else { return (Vec::new(), Vec::new()) };
-                    let (path, n) = panel::door_path(e, at, route, e.plate_point(*q, z));
+                    let mut path = panel::door_path(e, at, axis, route, e.plate_point(*q, z));
+                    if let Some(tip) = in_door_terminal(at, axis, look).filter(|_| route.looped) {
+                        path.insert(0, (tip, 1.0));
+                    }
                     let leaf = leaf_at(at[0]);
-                    path.into_iter().enumerate().map(|(i, v)| if i < n { (open(leaf, up(v)), (1.0, leaf)) } else { (up(v), (0.0, leaf)) }).unzip()
+                    path.into_iter().map(|(v, share)| (door_swing(e, &leaves[leaf], DOOR_OPEN_ANGLE * share, up(v)), (share, leaf))).unzip()
                 };
                 // Cable passages (line-up coordinates) in this enclosure's view: through
                 // one straight on, for the bend radius on this side of its wall.
@@ -2260,7 +2362,13 @@ impl PanelUi {
                     (Some(a), Some(b)) if wire.on_door() => match &wire.door_routes.0 {
                         Some(r) => {
                             let leaf = leaf_at(a[0]);
-                            let v: Vec<V3> = panel::door_jumper_path(e, a, b, r).into_iter().map(|v| open(leaf, up(v))).collect();
+                            let v: Vec<V3> = in_door_terminal(a, wire.axes.0, &end[0])
+                                .filter(|_| r.looped)
+                                .into_iter()
+                                .chain(panel::door_jumper_path(e, a, b, wire.axes, r))
+                                .chain(in_door_terminal(b, wire.axes.1, &end[1]).filter(|_| r.looped))
+                                .map(|v| open(leaf, up(v)))
+                                .collect();
                             let shares = vec![(1.0, leaf); v.len()];
                             vec![(0, v, shares, [[0.0; 3]; 2], [true; 2])]
                         }
@@ -2275,15 +2383,31 @@ impl PanelUi {
                             // Along the door and over its hinge to the mounting plate, then
                             // as routed to the plane (or the other way round).
                             if let Some(space) = &in_space {
+                                // Led by hand it starts where its loop round the hinge ends,
+                                // not on the plate (the last three points of its way there).
+                                let from_loop = openecraft_core::routing3d::loop_end(&prj.layout, wire).is_some();
+                                let door_end = |at, axis, look: &EndLook, route: &Option<panel::Route>, plate| {
+                                    let (mut path, mut shares) = door_end(at, axis, look, route, plate, 5.0);
+                                    if from_loop {
+                                        path.truncate(path.len().saturating_sub(3));
+                                        shares.truncate(path.len());
+                                    }
+                                    (path, shares)
+                                };
                                 let (mut v, mut shares) = match a {
-                                    Some(a) => door_end(a, &wire.door_routes.0, route.points.first(), 5.0),
+                                    Some(a) => door_end(a, wire.axes.0, &end[0], &wire.door_routes.0, route.points.first()),
                                     None => (Vec::new(), Vec::new()),
                                 };
                                 match (a, b) {
                                     (Some(_), _) => v.extend(space.iter().skip(1).copied()),
                                     (None, Some(b)) => {
-                                        v.extend(space.iter().skip(1).rev().copied());
-                                        let (end, end_shares) = door_end(b, &wire.door_routes.1, route.points.last(), 5.0);
+                                        // (From its device on.)
+                                        let mut space = space.clone();
+                                        if openecraft_core::routing3d::from_the_door(&prj.layout, wire) {
+                                            space.reverse();
+                                        }
+                                        v.extend(space.iter().take(space.len() - 1).copied());
+                                        let (end, end_shares) = door_end(b, wire.axes.1, &end[1], &wire.door_routes.1, route.points.last());
                                         shares.resize(v.len(), (0.0, 0));
                                         v.extend(end.into_iter().rev());
                                         shares.extend(end_shares.into_iter().rev());
@@ -2304,7 +2428,7 @@ impl PanelUi {
                             // Out of its own devices at the height of its connection points,
                             // over what stands in its way along the plate (but its own devices);
                             // from a passage down to the plate before the first duct.
-                            let mut along: Vec<V3> = route.points.iter().map(|q| to3(q.x, q.y, z)).collect();
+                            let mut along: Vec<V3> = route.in_space(z).iter().map(|q| to3(q[0], q[1], q[2])).collect();
                             if let (Some(q), Some(first)) = (entry, along.first().copied()) {
                                 let at = through(q, 1.0)[1];
                                 along.insert(0, [at[0], at[1], first[2]]);
@@ -2322,31 +2446,36 @@ impl PanelUi {
                             let (mut from_terminal, mut to_terminal) = (false, false);
                             let mut leave = [[0.0; 3]; 2];
                             let axes = [wire.axes.0, wire.axes.1].map(|x| x.map(|x| [x[0], -x[1], x[2]]));
-                            let out = |along: &mut Vec<V3>, t: V3, b: (V3, V3), axis: Option<V3>| {
-                                out_of_terminal(along, t, axis, (4.0 * diameter + 4.0).min(LEAD));
+                            let out = |along: &mut Vec<V3>, t: V3, b: (V3, V3), axis: Option<V3>, look: &EndLook| {
+                                // In an opening as deep as its part tells, or round the
+                                // connection point, straight at least as far as its end does
+                                // not bend.
+                                let inserted = look.inserted();
+                                let least = if look.depth > 0.0 || inserted == 0.0 { look.straight - inserted } else { 0.0 };
+                                out_of_terminal(along, t, axis, (4.0 * diameter + 4.0).min(LEAD).max(least));
                                 leave_device(along, b, t[2]);
                                 under_terminal(along, t, diameter);
                                 down_before_duct(along, t, &duct_boxes, diameter / 2.0);
                                 along.insert(0, t);
-                                if let Some(x) = axis {
-                                    along.insert(0, vec3::sub(t, vec3::scale(x, INSERTED)));
+                                if let Some(x) = axis.filter(|_| inserted > 0.0) {
+                                    along.insert(0, vec3::sub(t, vec3::scale(x, inserted)));
                                 }
                                 axis.unwrap_or([0.0; 3])
                             };
                             if let (None, None, Some(t), Some(b)) = (entry, a, wire.terminals.0.map(up), own(wire.items.0)) {
-                                leave[0] = out(&mut along, t, b, axes[0]);
+                                leave[0] = out(&mut along, t, b, axes[0], &end[0]);
                                 from_terminal = true;
                             }
                             if let (None, None, Some(t), Some(b)) = (exit, b, wire.terminals.1.map(up), own(wire.items.1)) {
                                 along.reverse();
-                                leave[1] = out(&mut along, t, b, axes[1]);
+                                leave[1] = out(&mut along, t, b, axes[1], &end[1]);
                                 along.reverse();
                                 to_terminal = true;
                             }
                             let connected = [(entry, a, wire.terminals.0, &wire.door_routes.0), (exit, b, wire.terminals.1, &wire.door_routes.1)].map(|(through, door, terminal, door_route)| through.is_none() && if door.is_some() { door_route.is_some() } else { terminal.is_some() });
                             // From the connection points down to the plate.
                             let (mut v, mut shares) = match (entry, a) {
-                                (None, Some(a)) => door_end(a, &wire.door_routes.0, route.points.first(), z),
+                                (None, Some(a)) => door_end(a, wire.axes.0, &end[0], &wire.door_routes.0, route.points.first(), z),
                                 (None, None) if !from_terminal => (wire.terminals.0.map(up).into_iter().collect(), Vec::new()),
                                 _ => (Vec::new(), Vec::new()),
                             };
@@ -2356,7 +2485,7 @@ impl PanelUi {
                             v.extend(exit.into_iter().flat_map(|q| through(q, -1.0).into_iter().rev()));
                             match (exit, b) {
                                 (None, Some(b)) => {
-                                    let (end, end_shares) = door_end(b, &wire.door_routes.1, route.points.last(), z);
+                                    let (end, end_shares) = door_end(b, wire.axes.1, &end[1], &wire.door_routes.1, route.points.last(), z);
                                     shares.resize(v.len(), (0.0, 0));
                                     v.extend(end.into_iter().rev());
                                     shares.extend(end_shares.into_iter().rev());
@@ -2373,10 +2502,10 @@ impl PanelUi {
                 // the mounting plate.
                 let bend = prj.layout.routing.bend_radius(RouteKind::Wire, diameter);
                 let on_plate = !e.is_room() && wire.door == (None, None);
-                let end = [wire_end(prj, &an.ends, &wire.from, &wire.to, &wire.cross_section), wire_end(prj, &an.ends, &wire.to, &wire.from, &wire.cross_section)];
                 for (i, path, shares, leave, connected) in &paths {
+                    let looped = [&wire.door_routes.0, &wire.door_routes.1].into_iter().flatten().any(|r| r.looped);
                     let door: Vec<DoorPoint> = match shares.iter().any(|s| s.0 > 0.0) {
-                        true => path.iter().zip(shares).map(|(q, &(share, leaf))| DoorPoint { at: pose.apply(*q), share, hinge: hinge(leaf).0, axis: hinge(leaf).1 }).collect(),
+                        true => path.iter().zip(shares).map(|(q, &(share, leaf))| DoorPoint { at: pose.apply(*q), share, hinge: hinge(leaf).0, axis: hinge(leaf).1, looped }).collect(),
                         false => Vec::new(),
                     };
                     let (rest, below) = match on_plate {
@@ -2419,7 +2548,7 @@ impl PanelUi {
                     let path: Vec<V3> = path.iter().map(|q| pose.apply(*q)).collect();
                     if diameter > 0.0 {
                         let bends = vec![bend; path.len()];
-                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, leave: leave.map(|x| pose.turn(x)), ends, door }));
+                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, layer: openecraft_core::routing3d::manual::layer(&prj.layout, &openecraft_core::routing3d::wire_key(wire)), leave: leave.map(|x| pose.turn(x)), into: [0.0; 2], ends, door }));
                         continue;
                     }
                     let points = with_door(&path, &door, delta);
@@ -2493,7 +2622,7 @@ impl PanelUi {
         for line in self.routing_lines_3d(prj, an, &keys, &to_view, selected_wire, self.route_drawn_selected()) {
             if line.diameter > 0.0 {
                 let (sides, steps) = if matches!(line.target, RouteRef::Wire(_)) { (WIRE_SIDES, 2) } else { (TUBE_SIDES, 4) };
-                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, leave: line.leave, ends: line.ends, door: Vec::new() });
+                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, layer: line.layer, leave: line.leave, into: line.into, ends: line.ends, door: Vec::new() });
                 continue;
             }
             let way = way_of(&line.target).map_or(NONE, |of| s.add_way(of, line.looks, Some(Top::Line { points: line.points.clone(), diameter: 0.0 })));
@@ -2530,7 +2659,12 @@ impl PanelUi {
                 insides.push(([0, 1, 2].map(|i| corners.iter().map(|q| q[i]).fold(f32::INFINITY, f32::min)), [0, 1, 2].map(|i| corners.iter().map(|q| q[i]).fold(f32::NEG_INFINITY, f32::max))));
             }
         }
-        let ways = pending.iter().map(|t| LayoutWay { points: t.points.clone(), bends: t.bends.clone(), diameter: t.diameter, rest: t.rest, below: t.below, steps: t.steps, held: t.as_is, tied: t.tied, leave: t.leave, straight: t.ends.each_ref().map(|e| e.straight) }).collect();
+        // Laid by hand, a route stays where its control points are, but over the walls of the
+        // cable ducts it goes through.
+        for t in pending.iter_mut().filter(|t| t.as_is && t.rest != [0.0; 3]) {
+            (t.points, t.bends) = bundles::over_walls(&t.points, &t.bends, t.diameter / 2.0, &channels);
+        }
+        let ways = pending.iter().map(|t| LayoutWay { points: t.points.clone(), bends: t.bends.clone(), diameter: t.diameter, rest: t.rest, below: t.below, steps: t.steps, held: t.as_is, tied: t.tied, layer: t.layer, leave: t.leave, straight: t.ends.each_ref().map(|e| e.straight) }).collect();
         let laid = match lay_out(LayoutInput { ways, obstacles, channels, insides }) {
             Ok(ways) => ways,
             Err(key) => {
@@ -2540,10 +2674,16 @@ impl PanelUi {
         };
         let mut laid = laid.iter();
         for t in &pending {
-            let points = &with_door(laid.next().unwrap_or(&t.points), &t.door, delta);
+            let points = &into_openings(with_door(laid.next().unwrap_or(&t.points), &t.door, delta), t.into);
             tube_ways.push((points.clone(), t.diameter / 2.0));
             s.tube_paths.push((points.clone(), t.diameter / 2.0, t.target.clone()));
             s.straight_ends.push(t.ends.each_ref().map(|e| e.straight));
+            for (k, look) in t.ends.iter().enumerate().filter(|_| points.len() > 1) {
+                let (tip, next) = if k == 0 { (points[0], points[1]) } else { (points[points.len() - 1], points[points.len() - 2]) };
+                if let Some(end) = &look.ferrule {
+                    s.ferrules.push((end.clone(), [tip, add(tip, vec3::scale(norm(sub(next, tip)), look.straight))], t.target.clone()));
+                }
+            }
             // The ferrules, terminals or bare conductors at the connection points; flat
             // terminals face away from the plate.
             let up = if t.rest == [0.0; 3] { [0.0, 0.0, 1.0] } else { t.rest };

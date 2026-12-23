@@ -578,6 +578,7 @@ Door leaf {}	Створка двери {}
 Door leaf {} (front view)	Створка двери {} (вид спереди)
 Double socket outlet with PE	Двойная розетка с заземляющим контактом
 Downstream	Нижестоящий
+Downward shift of the connection point designations	Сдвиг обозначений точек подключения вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
 Drill	Сверло
@@ -1129,6 +1130,7 @@ Main contacts 4-pole	Главные контакты 4-полюсные
 Main distribution board	Главный распределительный щит
 Main function	Главная функция
 Main function with contact image	Главная функция с зеркалом контактов
+Main functions	Главные функции
 Main switch	Главный выключатель
 Main switch 1-pole	Главный выключатель 1-полюсный
 Main switch 2-pole	Главный выключатель 2-полюсный
@@ -1328,7 +1330,6 @@ No report block at or below {}	Нет блока отчётов на уровн�
 No revision style with the ID {}	Нет стиля ревизии с ID {}
 No revision style {}	Нет стиля ревизии {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
-No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No segment template named {}	Нет шаблона сегмента с именем {}
 No subproject {}	Нет подпроекта {}
 No such page or level	Нет такой страницы или такого уровня
@@ -1841,6 +1842,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Правая створка двери
 Right door leaf (front view)	Правая створка двери (вид спереди)
 Right side panel	Правая боковая стенка
+Rightward shift of the connection point designations	Сдвиг обозначений точек подключения вправо
 Ring earth electrode	Кольцевой заземлитель
 Ring terminal	Кольцевой наконечник
 Rivet nut	Заклёпочная гайка
@@ -1989,6 +1991,7 @@ Short circuit between potentials {}	Короткое замыкание межд
 Short circuit between {} and {}	Короткое замыкание между {} и {}
 Short circuit between {} and {} through {}	Короткое замыкание между {} и {} через {}
 Shut-off valve	Запорный клапан
+Side of the connection point designations	Сторона обозначений точек подключения
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальные устройства и органы управления
@@ -2783,7 +2786,6 @@ yellow	жёлтый
 {} is not a column of the scheme	{} не является столбцом схемы
 {} is not a connection point, e.g. -K1:13	{} не является точкой подключения, например -K1:13
 {} is not a name	{} не является именем
-{} is not a number	{} не является числом
 {} is not a property of {}	{} не является свойством {}
 {} is not a time	{} не является значением времени
 {} is not a variable for whole numbers	{} не является целочисленной переменной
@@ -2921,6 +2923,7 @@ yellow	жёлтый
 {}: linked to several fluid devices ({})	{}: связано с несколькими устройствами гидропневматики ({})
 {}: load {} A above the usable {} A	{}: нагрузка {} A выше допустимых {} A
 {}: load {} A above the usable {} A of the power supply	{}: нагрузка {} A выше допустимых {} A блока питания
+{}: main function not placed	{}: главная функция не размещена
 {}: main function placed {} times	{}: главная функция размещена {} раз
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: включающая способность {} kA ниже ударного тока короткого замыкания {} kA
 {}: member of several device groups ({})	{}: входит в несколько групп устройств ({})

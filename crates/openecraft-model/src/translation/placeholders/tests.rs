@@ -127,3 +127,16 @@ fn the_search_finds_the_same_entries_as_a_pass_over_the_dictionary() {
     }
     assert!(found > 500, "{found}");
 }
+
+#[test]
+fn the_form_of_a_line_has_a_placeholder_for_each_number_and_fits_the_line() {
+    for (line, expected) in [("Motor 040", "Motor %0"), ("1.3kw", "%0.%1kw"), ("Load 100%", "Load %0%"), ("Load %5", "Load %%0"), ("Load 50%60", "Load %0%%1"), ("Motor %0", "Motor %%0"), ("Größe 3 ä", "Größe %0 ä")] {
+        let made = form(line).unwrap();
+        assert_eq!(made, expected);
+        assert_eq!(de(&[(&made, &made)], line).as_deref(), Some(line), "{made}");
+    }
+    assert_eq!(form("Motor A"), None);
+    let numbers = |n: usize| "a1 ".repeat(n);
+    assert!(form(&numbers(100)).unwrap().contains("a%99 "));
+    assert_eq!(form(&numbers(101)), None, "more numbers than placeholders");
+}

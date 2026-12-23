@@ -522,6 +522,14 @@ turns and mirrors with the symbol and never moves the connection point. Command:
 `place_pin_label`. The designation of a symbol with a single connection point (such as a
 device connection point) is dragged freely and keeps its alignment.
 
+*File › Settings › Further project settings › Connection point designations* moves the
+automatically placed designations of the whole project: *Side* tries them to the left of
+the leads (above horizontal ones) or to the right (below horizontal ones) first, and the
+two shifts move them in mm to the right and downwards (negative: to the left and
+upwards). A page takes values of its own among its properties (`page.pin_label_side`,
+`page.pin_label_offset_x`, `page.pin_label_offset_y`). A designation placed by hand, or
+one whose symbol has a shift of its own for them, stays where it is.
+
 A symbol of your own can name the side each designation is tried on first: select a
 connection point in the symbol editor and choose *Designation side*. Give the upper
 connection points of a four-pole breaker the same side, and 1, 3, 5 and 7 stay in one
@@ -666,8 +674,16 @@ translation, `%0` to `%99` each stand for one run of digits. `Motor %0` translat
 "Motor 1" and "Motor 40", and "1.3kw" is `%0.%1kw`, a decimal number being two, so that the
 German text can be `%0,%1 kW`. The translation may name them in another order or more than
 once. The entry of the text itself wins, then the one with the fewest placeholders. A
-translation that names a placeholder its line does not have is refused. Such entries come
-into the dictionary by CSV or the command `set_translation`.
+translation that names a placeholder its line does not have is refused. The project's texts
+that differ only in their numbers are listed as one line to translate, `Motor %0`, by
+*Collect texts from the project*, the missing words and the check; a text whose form no other
+shares stays as it is.
+
+Product names, type numbers and the like that stay as they are go on the list *Texts that
+are not translated* of the same window (or right-click a line of the dictionary and choose
+*Do not translate*); `OEC-%0` stands for every number of a series. A listed text is left
+unchanged in every language, even if the dictionary has a translation for it, is not
+reported as missing and is not sent to a machine translation.
 
 ## Project templates
 

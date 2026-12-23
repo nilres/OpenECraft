@@ -160,6 +160,11 @@ fn subject(p: &Project, c: &Conflict) -> String {
         }
         "foreign_key" => tr_fmt!("ID of another system {}", rest),
         "option" => tr_fmt!("Option {}", rest),
+        "record" => {
+            let record = rest.parse::<u64>().ok().and_then(|id| p.records.get(&id));
+            let kind = record.map(|r| p.record_kinds.get(&r.kind).map_or(r.kind.as_str(), |k| k.title.as_str()));
+            tr_fmt!("Record of a plugin {}", kind.unwrap_or(rest))
+        }
         _ => target.to_string(),
     }
 }

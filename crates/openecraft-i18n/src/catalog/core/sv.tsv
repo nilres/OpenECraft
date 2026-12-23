@@ -579,6 +579,7 @@ Door leaf {}	Dörrblad {}
 Door leaf {} (front view)	Dörrblad {} (frontvy)
 Double socket outlet with PE	Dubbelt vägguttag med skyddsjord
 Downstream	Efter
+Downward shift of the connection point designations	Förskjutning av anslutningspunktsbeteckningarna nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
 Drill	Borr
@@ -1130,6 +1131,7 @@ Main contacts 4-pole	Huvudkontakter 4-poliga
 Main distribution board	Huvudcentral
 Main function	Huvudfunktion
 Main function with contact image	Huvudfunktion med kontaktbild
+Main functions	Huvudfunktioner
 Main switch	Huvudbrytare
 Main switch 1-pole	Huvudbrytare 1-polig
 Main switch 2-pole	Huvudbrytare 2-polig
@@ -1329,7 +1331,6 @@ No report block at or below {}	Inget rapportblock på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
 No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Inget rum har armaturer eller kräver ljus
-No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No segment template named {}	Ingen segmentmall med namnet {}
 No subproject {}	Inget delprojekt {}
 No such page or level	Ingen sådan sida eller våning
@@ -1842,6 +1843,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Höger dörrblad
 Right door leaf (front view)	Höger dörrblad (frontvy)
 Right side panel	Höger sidovägg
+Rightward shift of the connection point designations	Förskjutning av anslutningspunktsbeteckningarna åt höger
 Ring earth electrode	Ringjordtag
 Ring terminal	Ringkabelsko
 Rivet nut	Nitmutter
@@ -1990,6 +1992,7 @@ Short circuit between potentials {}	Kortslutning mellan potentialer {}
 Short circuit between {} and {}	Kortslutning mellan {} och {}
 Short circuit between {} and {} through {}	Kortslutning mellan {} och {} via {}
 Shut-off valve	Avstängningsventil
+Side of the connection point designations	Sida för anslutningspunktsbeteckningarna
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- och manöverdon
@@ -2784,7 +2787,6 @@ yellow	gul
 {} is not a column of the scheme	{} är ingen kolumn i schemat
 {} is not a connection point, e.g. -K1:13	{} är ingen anslutningspunkt, t.ex. -K1:13
 {} is not a name	{} är inget namn
-{} is not a number	{} är inget tal
 {} is not a property of {}	{} är inte en egenskap för {}
 {} is not a time	{} är ingen tid
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
@@ -2922,6 +2924,7 @@ yellow	gul
 {}: linked to several fluid devices ({})	{}: länkad till flera fluidapparater ({})
 {}: load {} A above the usable {} A	{}: last {} A över de användbara {} A
 {}: load {} A above the usable {} A of the power supply	{}: last {} A över nätaggregatets användbara {} A
+{}: main function not placed	{}: huvudfunktion inte placerad
 {}: main function placed {} times	{}: huvudfunktion placerad {} gånger
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inkopplingsförmågan {} kA ligger under stötkortslutningsströmmen {} kA
 {}: member of several device groups ({})	{}: medlem i flera apparatgrupper ({})
