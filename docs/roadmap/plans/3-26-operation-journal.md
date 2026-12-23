@@ -313,7 +313,8 @@ changed one value the files keep theirs and the answer counts it. Amended after 
 does the same with the same code (`store::replay::redo`; `Session::settle_foreign`, between two frames and never while
 an edit is open), its steps stay undoable, and where both changed one value the replay dialog asks. A conflict not
 decided when the project closes goes into the journal as a line of its own (`undecided_conflicts`), so the next open
-asks again. Files that cannot be read leave the lines in the journal; the read is tried again. Kept as decided: tools name a project folder, not a folder above it.
+asks again. Conflicts that wait are settled over the project read (`conflicts::join`, the MCP host too), so a value the
+files change once more can still be taken. Files that cannot be read leave the lines in the journal; the read is tried again. Kept as decided: tools name a project folder, not a folder above it.
 Amended with PR 5c, **staged saves** (left for later by PR 5b): a fold or commit of a folder written under the
 lease of a share (`ProjectFolderStore::stage_under`, `Session::host_under_lease`; `lease::Held` shares the lease
 between the saves and the heartbeat) is staged in the fence `.save/<n>/` of its session (`fold::apply_staged`):

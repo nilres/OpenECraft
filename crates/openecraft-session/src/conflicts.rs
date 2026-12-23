@@ -32,7 +32,7 @@ pub struct ConflictRow {
 }
 
 /// The rows of `conflicts` of the replay over `p`, in their order. A row takes the journal's
-/// value when its op fits `p` as it is now (an edit since may have changed the object).
+/// value when it fits `p` as it is now ([`Conflict::fits`]: an edit since may have changed the property).
 pub fn rows(p: &Project, conflicts: &[Conflict]) -> Vec<ConflictRow> {
     let mut scratch = None;
     conflicts
@@ -44,7 +44,7 @@ pub fn rows(p: &Project, conflicts: &[Conflict]) -> Vec<ConflictRow> {
                 true => (files.map(|v| place_text(p, v)), journal.map(|v| place_text(p, v))),
                 false => (files.map(text), journal.map(text)),
             };
-            let takes = c.ours.as_ref().is_some_and(|op| fits(scratch.get_or_insert_with(|| p.clone()), op));
+            let takes = c.ours.is_some() && c.fits(scratch.get_or_insert_with(|| p.clone()));
             ConflictRow { index, seq: c.seq, subject: subject(p, c), property: property_title(c), files, journal, takes }
         })
         .collect()
@@ -62,7 +62,7 @@ pub fn take_ops(p: &Project, conflicts: &[Conflict], picked: &[usize]) -> Result
     for i in picked {
         let c = conflicts.get(i).ok_or_else(|| tr_fmt!("There is no conflict {}", i))?;
         // Each fits the project with the ones before taken; one of an object taken before is built over that.
-        let fits = c.ours.as_ref().is_some_and(|op| touched.contains(&c.target) || fits(&mut next, op));
+        let fits = c.ours.is_some() && (touched.contains(&c.target) || c.fits(&mut next));
         let taken = if fits { c.take(&mut next) } else { Retaken::Not };
         match taken {
             Retaken::Put(op) => ops.push(op),
@@ -83,22 +83,13 @@ pub fn join(waiting: Vec<Conflict>, found: Vec<Conflict>, before: &Project, now:
         return found;
     }
     let mut scratch = before.clone();
-    let (open, edited): (Vec<Conflict>, Vec<Conflict>) = waiting.into_iter().partition(|c| c.ours.as_ref().is_none_or(|op| fits(&mut scratch, op)));
+    let (open, edited): (Vec<Conflict>, Vec<Conflict>) = waiting.into_iter().partition(|c| c.ours.is_none() || c.fits(&mut scratch));
     let mut report = Report { conflicts: open.into_iter().chain(found).collect(), ..Report::default() };
     report.settle(now);
     let settled = report.conflicts;
     let mut all: Vec<Conflict> = edited.into_iter().filter(|c| !settled.iter().any(|s| s.target == c.target && s.property == c.property)).collect();
     all.extend(settled);
     all
-}
-
-/// Whether `op` applies to `p` (tried, then taken back).
-fn fits(p: &mut Project, op: &TypedOp) -> bool {
-    let fits = op.apply(p).is_ok();
-    if fits {
-        _ = op.inverse().apply(p);
-    }
-    fits
 }
 
 /// A value as text: a string as it is, anything else as JSON.

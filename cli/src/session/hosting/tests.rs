@@ -435,9 +435,9 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     // A read of changed files without a conflict leaves it to be decided.
     let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"description\": \"Theirs ", "\"description\": \"Theirs too ", 1);
     std::fs::write(&index, &theirs).unwrap();
-    s.edit_typed("author", |prj| {
+    s.edit_typed("company", |prj| {
         let mut next = prj.clone();
-        next.info.author = "Ours".into();
+        next.info.company = "Ours".into();
         Ok((next, ()))
     })
     .unwrap();
