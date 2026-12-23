@@ -42,10 +42,7 @@ impl Copy {
 fn whole_life(plugin: &dyn Plugin) {
     let mut plugins = Plugins::new([] as [&str; 0]);
     plugins.add(plugin, Origin::External("measuring_points".into())).unwrap();
-    let mut start = Project::default();
-    if start.pages.is_empty() {
-        start = openecraft_core::sample::demo_project();
-    }
+    let start = openecraft_core::sample::demo_project();
     let page = start.pages[0].name.clone();
     let mut a = Copy::of(&start);
 
