@@ -52,7 +52,7 @@ fn the_same_embedded_file_is_archived_once() {
 fn page_aspects_are_written_only_when_used() {
     let mut prj = demo_project();
     let plain = prj.to_json();
-    assert!(plain.contains(&format!("\"format\": {},", DATED_FORMAT.number())));
+    assert!(plain.contains(&format!("\"format\": {},", FORMAT.number())));
     for key in ["designation", "page_aspects", "page_tree", "page_numbers"] {
         assert!(!plain.contains(&format!("\"{key}\"")), "{key} in a file without page aspects");
     }
@@ -60,18 +60,18 @@ fn page_aspects_are_written_only_when_used() {
     prj.structures.page_tree = vec!["document".into()];
     prj.structures.page_numbers = openecraft_core::structure::PageNumbers::PerDesignation;
     let text = prj.to_json();
-    assert!(text.starts_with(&format!("{{\n  \"format\": {},", DATED_FORMAT.number())), "{}", &text[..40]);
+    assert!(text.starts_with(&format!("{{\n  \"format\": {},", FORMAT.number())), "{}", &text[..40]);
     let (back, conv) = convert(&text).unwrap();
     assert!(!conv.converted() && conv.message().is_none());
-    assert_eq!((back.format, back.pages[1].designation["document"].as_str()), (DATED_FORMAT, "EFS"));
+    assert_eq!((back.format, back.pages[1].designation["document"].as_str()), (FORMAT, "EFS"));
     assert_eq!(back.structures, prj.structures);
     // As the split files and in archives.
     let files = storage::split(&prj).unwrap();
     let texts: Vec<String> = files.values().map(|f| String::from_utf8_lossy(f).replace(' ', "")).collect();
-    assert!(texts.iter().any(|t| t.contains(&format!("\"format\":{}", DATED_FORMAT.number()))));
+    assert!(texts.iter().any(|t| t.contains(&format!("\"format\":{}", FORMAT.number()))));
     let bytes = archive(&prj, &ArchiveOptions::default()).unwrap();
     let (restored, _, conv) = restore(&bytes).unwrap();
-    assert_eq!((conv.from, restored.pages[1].designation.len()), (DATED_FORMAT, 1));
+    assert_eq!((conv.from, restored.pages[1].designation.len()), (FORMAT, 1));
     // Values of newer versions do not make the file unreadable.
     let future = text.replace("\"per_designation\"", "\"per_volume\"").replace("\"document\": \"EFS\"", "\"document\": \"EFS\", \"volume\": \"2\"");
     let (later, _) = convert(&future).unwrap();

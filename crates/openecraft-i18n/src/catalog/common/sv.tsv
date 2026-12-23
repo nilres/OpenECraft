@@ -806,6 +806,7 @@ State	Tillstånd
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Steg {} i batchen ({}) misslyckades, batchen togs tillbaka: {}
 Stop	Stopp
+Stored scripts	Lagrade skript
 String	Sträng
 Strip	Plint
 Structure	Struktur
@@ -907,6 +908,7 @@ Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
 Unknown macro box	Okänd makroruta
+Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown node: {}	Okänd nod: {}
 Unknown option {}	Okänt alternativ {}
 Unknown parameter: {}	Okänd parameter: {}
@@ -962,6 +964,7 @@ Working plane	Arbetsplan
 X position in mm (window macros)	X-position i mm (fönstermakron)
 Y position in mm, downwards (window macros)	Y-position i mm, nedåt (fönstermakron)
 Yes	Ja
+Yes / no	Ja / nej
 Zs max (Ω)	Zs max (Ω)
 access denied	åtkomst nekad
 approved	godkänd
@@ -992,6 +995,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} cannot be operated by hand	{} kan inte manövreras manuellt
+{} changes of the operation journal were not in the files yet: they were replayed	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen
 {} circuits	{} kretsar
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan
@@ -1004,6 +1008,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, jämnhet {}
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
+{} on page {}	{} på sida {}
 {} parts	{} artiklar
 {} projects	{} projekt
 {} symbols	{} symboler

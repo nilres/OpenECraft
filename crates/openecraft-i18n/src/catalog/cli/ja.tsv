@@ -17,7 +17,7 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	プロジェクトをこのローカルファイルにも保存
 Also take over values changed on both sides since the last export	前回のエクスポート以降に両側で変更された値も反映
 Also verify each project (slower)	各プロジェクトも検証する (低速)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get でエクスポートし (スプレッドシートで変更した) CSV を適用します: 変更されたセルが設定されます
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get でエクスポートし (スプレッドシートで変更した) CSV または Excel ファイル (.xlsx) を適用します: 変更されたセルが設定されます
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	構造テンプレートを適用します: ページのアスペクト、テンプレートの識別子、ページアスペクトのコード (文書種別)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	部品サーバーに登録したユーザーを承認し、サインインできるようにします (管理者のみ)
 Archive file (.oecz)	アーカイブファイル (.oecz)
@@ -34,7 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、複数回書かれたキー、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、複数回書かれたキー、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します。ファイルの種類のスキーマが許可しない値も示します (skill/schemas/)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
@@ -355,6 +355,5 @@ wire {} on page {}	ページ {1} 上の電線 {0}
 {} is no file of a project folder or split project	{} はプロジェクトフォルダーまたは分割プロジェクトのファイルではありません
 {} is no project folder or split project	{} はプロジェクトフォルダーでも分割プロジェクトでもありません
 {} is not a device of the circuit	{} は回路のデバイスではありません
-{} on page {}	ページ {1} 上の {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルをチェックしてください
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください

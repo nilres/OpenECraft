@@ -481,7 +481,9 @@ vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). 
 fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
 DXF- / DWG-Export je Ebene. *Nach oben* und *Nach unten* ändern die Reihenfolge der Liste (Befehl
 `move_layer`; Umbenennen und Löschen sind `rename_layer` und `remove_layer`); die Reihenfolge dient
-nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
+nur der Anzeige und ändert nicht, was obenauf gezeichnet wird. Die Texte von Symbolen und Verbindungen
+(Betriebsmittelkennzeichen, platzierte Eigenschaften, Anschlussbezeichnungen, Kontaktspiegel, Verbindungsbeschriftungen)
+lassen sich im Textmodus auf eine Ebene legen und übernehmen deren Farbe, Textstil, Transparenz und Sichtbarkeit.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 
@@ -714,7 +716,7 @@ und Bezeichnungen zu platzieren. Befehl:
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), ihrer
 Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
 Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
 
@@ -741,6 +743,15 @@ und einer Prüfung auf unübersetzte Texte. *Projektdaten › Als PDF in Sprache
 Projekttexte aus dem Wörterbuch, Berichte und Schriftfelder in dieser Sprache (Englisch,
 Deutsch, Französisch, Spanisch; andere Sprachen erhalten englische
 Berichtsüberschriften).
+
+Ein Eintrag deckt alle Texte ab, die sich nur in ihren Zahlen unterscheiden: In der
+Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolge. `Motor %0`
+übersetzt „Motor 1“ und „Motor 40“, und „1.3kw“ ist `%0.%1kw`, denn eine Dezimalzahl sind
+zwei; der deutsche Text kann so `%0,%1 kW` sein. Die Übersetzung darf sie in anderer
+Reihenfolge oder mehrmals nennen. Der Eintrag des Textes selbst gewinnt, dann der mit den
+wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre Zeile nicht
+hat, wird abgelehnt. Solche Einträge kommen über CSV oder den Befehl `set_translation` ins
+Wörterbuch.
 
 ## Projektvorlagen
 

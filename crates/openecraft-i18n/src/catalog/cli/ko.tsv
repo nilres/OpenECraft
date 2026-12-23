@@ -17,7 +17,7 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	이 로컬 파일에도 프로젝트 저장
 Also take over values changed on both sides since the last export	마지막 내보내기 이후 양쪽에서 변경된 값도 적용
 Also verify each project (slower)	각 프로젝트도 검증(더 느림)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get으로 내보낸(그리고 스프레드시트에서 변경한) CSV를 적용합니다: 변경된 셀이 설정됩니다
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get으로 내보낸(그리고 스프레드시트에서 변경한) CSV 또는 Excel 파일(.xlsx)을 적용합니다: 변경된 셀이 설정됩니다
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	구조 템플릿을 적용합니다: 페이지의 측면, 템플릿의 식별자 및 페이지 측면의 코드(문서 종류)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	부품 서버에 가입한 사용자를 승인하여 로그인할 수 있게 합니다(관리자만)
 Archive file (.oecz)	아카이브 파일(.oecz)
@@ -34,7 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	부품 서버에서 부품의 번호를 변경합니다
 Check scheme file (JSON)	검사 스키마 파일(JSON)
 Check-in comment	체크 인 설명
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	프로젝트 폴더 또는 분할 프로젝트의 파일을 검사하고 각 문제를 파일과 줄로 알려 줍니다: 올바른 JSON이 아니거나 git 병합 충돌의 양쪽 내용을 담은 파일, 잘못되었거나 두 번 사용된 ID, 두 번 이상 있는 키, 파일에 없는 객체에 대한 참조, data/clients/에 파일이 없는 클라이언트 번호의 ID, 키나 ID가 가리키는 파일이 아닌 다른 파일에 있는 레코드. 문제가 있으면 실패하며 마지막 줄에 문제를 JSON으로 보여 줍니다
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	프로젝트 폴더 또는 분할 프로젝트의 파일을 검사하고 각 문제를 파일과 줄로 알려 줍니다: 올바른 JSON이 아니거나 git 병합 충돌의 양쪽 내용을 담은 파일, 잘못되었거나 두 번 사용된 ID, 두 번 이상 있는 키, 파일에 없는 객체에 대한 참조, data/clients/에 파일이 없는 클라이언트 번호의 ID, 키나 ID가 가리키는 파일이 아닌 다른 파일에 있는 레코드. 문제가 있으면 실패하며 마지막 줄에 문제를 JSON으로 보여 줍니다. 파일 종류의 스키마가 허용하지 않는 값도 표시합니다 (skill/schemas/)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access는 OpenECraft 부품 서버 앞에만 있습니다
 Column mapping {field code: column name} (added to the profile's)	열 매핑 {필드 코드: 열 이름}(프로필의 매핑에 추가됨)
 Comment stored in the archive	아카이브에 저장되는 설명
@@ -355,6 +355,5 @@ wire {} on page {}	페이지 {1}의 전선 {0}
 {} is no file of a project folder or split project	{}은(는) 프로젝트 폴더 또는 분할 프로젝트의 파일이 아닙니다
 {} is no project folder or split project	{}은(는) 프로젝트 폴더도 분할 프로젝트도 아닙니다
 {} is not a device of the circuit	{}은(는) 회로의 장치가 아닙니다
-{} on page {}	페이지 {1}의 {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{}은(는) 이전 버전으로 작성되었습니다: 편집기 또는 명령줄로 열어 한 번 저장한 다음 파일을 검사하십시오
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{}은(는) 이전 버전으로 작성되었습니다: 편집기 또는 명령줄로 열어 한 번 저장한 다음 fmt를 실행하십시오

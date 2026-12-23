@@ -13,8 +13,11 @@
 //! embeds every font, writes the XMP metadata, an sRGB output intent (`srgb`) and the
 //! identifiers the standard wants. *Layers* put the drawing into optional content
 //! groups a viewer can switch: one per layer of the drawing, otherwise one per kind of
-//! line (wires, texts, frame, cross references …).
+//! line (wires, texts, frame, cross references …). A *paper* format scales every page to
+//! it ([`Fit`]); the page keeps the scale, so that comments made on it are read back at
+//! their place in the drawing (`pdf_comments`).
 
+use openecraft_core::frame::Paper;
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::{PageKind, Project};
 use openecraft_core::plotstyle::{OutputMode, PlotDraw};
@@ -23,7 +26,7 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::ttf::Font;
 use openecraft_fonts::Fallback;
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::sync::OnceLock;
@@ -138,7 +141,62 @@ pub struct Options {
     pub layers: bool,
     /// Colour, grey or black and white (the plot style table of the project applies).
     pub output: OutputMode,
+    /// The paper every page is scaled to; none: each in the format of its plot frame.
+    pub paper: Option<OnPaper>,
 }
+
+/// A paper format with a margin that leaves room for the drawing.
+#[derive(Clone, Copy, Debug)]
+pub struct OnPaper {
+    /// Short and long side, mm.
+    sides: (f32, f32),
+    margin: f32,
+}
+
+impl OnPaper {
+    /// The least room, mm, a margin has to leave on the short side.
+    const ROOM: f32 = 20.0;
+
+    /// `paper` with `margin` mm on every side.
+    pub fn new(paper: Paper, margin: f32) -> Result<OnPaper, String> {
+        let sides = paper.size().ok_or_else(|| tr("The paper needs a format with a fixed size").to_string())?;
+        if !(margin >= 0.0 && sides.0 - 2.0 * margin >= Self::ROOM) {
+            return Err(tr_fmt!("A margin of {} mm leaves no room on {}", margin, paper.name()));
+        }
+        Ok(OnPaper { sides, margin })
+    }
+
+    /// A drawing of `width` × `height` mm on the paper, turned as the drawing is: as large as it fits, in the middle.
+    fn fit(self, (width, height): (f32, f32)) -> Fit {
+        let (short, long) = self.sides;
+        let (w, h) = if width > height { (long, short) } else { (short, long) };
+        let scale = ((w - 2.0 * self.margin) / width).min((h - 2.0 * self.margin) / height);
+        Fit { size: (w * K, h * K), scale, left: (w - width * scale) / 2.0 * K, bottom: (h - height * scale) / 2.0 * K }
+    }
+}
+
+/// Where the drawing of a page lies on its sheet, in points.
+struct Fit {
+    /// Width and height of the sheet.
+    size: (f32, f32),
+    scale: f32,
+    left: f32,
+    bottom: f32,
+}
+
+impl Fit {
+    fn point(&self, x: f32, y: f32) -> (f32, f32) {
+        (self.left + x * self.scale, self.bottom + y * self.scale)
+    }
+
+    fn rect(&self, r: [f32; 4]) -> [f32; 4] {
+        let ((l, b), (r, t)) = (self.point(r[0], r[1]), self.point(r[2], r[3]));
+        [l, b, r, t]
+    }
+}
+
+/// Entry of a page scaled to a paper: scale, left and bottom of the drawing and its height, in points.
+pub(crate) const FIT_KEY: &str = "OEC_Fit";
 
 /// Points per millimetre.
 const K: f32 = 72.0 / 25.4;
@@ -819,7 +877,7 @@ fn write_layers<'a>(w: &mut Writer, next: &mut usize, pages: &'a [PdfDraw]) -> (
 
 /// Writes a file attached to a document page: file, specification and the annotation
 /// of its icon; returns the annotation, the name and the specification object.
-fn write_attachment(w: &mut Writer, next: &mut usize, (file_name, mime): (&str, &str), bytes: &[u8], frame: &openecraft_core::frame::PlotFrame, pdfa: bool) -> (usize, String, usize) {
+fn write_attachment(w: &mut Writer, next: &mut usize, (file_name, mime): (&str, &str), bytes: &[u8], frame: &openecraft_core::frame::PlotFrame, fit: &Fit, pdfa: bool) -> (usize, String, usize) {
     let (min, max) = openecraft_core::document::icon_area(frame);
     let (file, spec, annot) = (*next, *next + 1, *next + 2);
     *next += 3;
@@ -847,14 +905,12 @@ endstream", ops.len()));
     } else {
         ("", String::new())
     };
+    let rect = fit.rect([min.x * K, (frame.height() - max.y) * K, max.x * K, (frame.height() - min.y) * K]);
     w.obj(
         annot,
         &format!(
             "<< /Type /Annot /Subtype /FileAttachment /Rect [{:.2} {:.2} {:.2} {:.2}] /FS {spec} 0 R /Contents {name} /Name /Paperclip{flags}{appearance} >>",
-            min.x * K,
-            (frame.height() - max.y) * K,
-            max.x * K,
-            (frame.height() - min.y) * K
+            rect[0], rect[1], rect[2], rect[3]
         ),
     );
     (annot, name, spec)
@@ -916,7 +972,7 @@ pub fn document_pages_drawn(prj: &Project, an: &Analysis, sel: &[usize], opts: &
 }
 
 fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> String {
-    let Options { pdfa, layers, output } = options;
+    let Options { pdfa, layers, output, paper } = options;
     let idx = &an.index;
     let pages: Vec<PdfDraw> = sel
         .iter()
@@ -938,6 +994,7 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
     let sheets = Sheets {
         name: &prj.info.name,
         sizes: frames.iter().map(|f| (f.width(), f.height())).collect(),
+        paper,
         titles: sel.iter().map(|&i| format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
         nodes: outline_nodes(prj, sel),
         place: &|target| sel.iter().position(|x| *x == target),
@@ -982,6 +1039,7 @@ pub fn drawings(name: &str, pages: &[Drawing]) -> String {
     let sheets = Sheets {
         name,
         sizes: pages.iter().map(|p| p.size).collect(),
+        paper: None,
         titles: pages.iter().map(|p| p.title.clone()).collect(),
         nodes: (0..pages.len()).map(Outline::Page).collect(),
         place: &|_| None,
@@ -999,6 +1057,8 @@ struct Sheets<'a> {
     name: &'a str,
     /// Width and height of the pages, mm.
     sizes: Vec<(f32, f32)>,
+    /// The paper the pages are scaled to.
+    paper: Option<OnPaper>,
     /// The bookmark of each page.
     titles: Vec<String>,
     nodes: Vec<Outline>,
@@ -1010,11 +1070,21 @@ struct Sheets<'a> {
 
 /// The document of the drawn `pages`.
 fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> String {
-    let Sheets { name, sizes, titles, nodes, place, attached } = sheets;
+    let Sheets { name, sizes, paper, titles, nodes, place, attached } = sheets;
+    let fits: Vec<Fit> = sizes.iter().map(|&(w, h)| paper.map_or(Fit { size: (w * K, h * K), scale: 1.0, left: 0.0, bottom: 0.0 }, |paper| paper.fit((w, h)))).collect();
     // Object numbers: 1 catalog, 2 page tree, 3 font (PDF/A: the metadata), 4 outline root, 5 info, then
     // per page: page, content, bookmark; then the link annotations.
     let n = pages.len();
     let page_obj = |i: usize| 6 + 3 * i;
+    // A link of page `k` on its sheet; scaled, it is cut at the drawing as the drawing itself is.
+    let link_area = |k: usize, r: &[f32; 4]| {
+        if paper.is_none() {
+            return Some(*r);
+        }
+        let (w, h) = (sizes[k].0 * K, sizes[k].1 * K);
+        let cut = [r[0].max(0.0), r[1].max(0.0), r[2].min(w), r[3].min(h)];
+        (cut[0] < cut[2] && cut[1] < cut[3]).then(|| fits[k].rect(cut))
+    };
     let mut next = 6 + 3 * n;
     // Bytes above 127 after the header mark the file as binary (PDF/A).
     let header = if pdfa { "%PDF-1.7\n%\u{e2}\u{e3}\u{cf}\u{d3}\n" } else if layers { "%PDF-1.5\n" } else { "%PDF-1.4\n" };
@@ -1063,19 +1133,24 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
     // The image objects already written, so that a logo of the title block is written once.
     let mut images: std::collections::HashMap<&PdfImage, usize> = std::collections::HashMap::new();
     for (k, d) in pages.iter().enumerate() {
-        let (width, height) = (sizes[k].0 * K, sizes[k].1 * K);
+        let fit = &fits[k];
+        let (width, height) = fit.size;
         let mut annots = Vec::new();
         attached(k, &mut |file, bytes, frame| {
-            let (annot, name, spec) = write_attachment(&mut w, &mut next, file, bytes, frame, pdfa);
+            let (annot, name, spec) = write_attachment(&mut w, &mut next, file, bytes, frame, fit, pdfa);
             annots.push(format!("{annot} 0 R"));
             attachments.push(format!("{name} {spec} 0 R"));
             files.push(format!("{spec} 0 R"));
         });
         for (rect, target, at) in &d.links {
             let Some(target) = place(*target).filter(|t| *t != k) else { continue };
+            let Some(rect) = link_area(k, rect) else { continue };
             // A point of the page in the upper left corner of the window, some room around it.
             let view = match at {
-                Some(at) => format!("/XYZ {:.2} {:.2} null", x((at.x - LINK_ROOM).max(0.0)), (sizes[target].1 - (at.y - LINK_ROOM).max(0.0)) * K),
+                Some(at) => {
+                    let (left, top) = fits[target].point(x((at.x - LINK_ROOM).max(0.0)), (sizes[target].1 - (at.y - LINK_ROOM).max(0.0)) * K);
+                    format!("/XYZ {left:.2} {top:.2} null")
+                }
                 None => "/Fit".to_string(),
             };
             let body = format!(
@@ -1087,6 +1162,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
             next += 1;
         }
         for (rect, url) in &d.urls {
+            let Some(rect) = link_area(k, rect) else { continue };
             let body = format!(
                 "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /A << /S /URI /URI ({}) >> >>",
                 rect[0],
@@ -1125,16 +1201,20 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
             let list: Vec<String> = d.used.iter().enumerate().map(|(l, n)| format!("/L{l} {} 0 R", ocg + layer_names.iter().position(|x| *x == n).unwrap_or(0))).collect();
             format!(" /Properties << {} >>", list.join(" "))
         };
+        let (dw, dh) = (sizes[k].0 * K, sizes[k].1 * K);
+        let fitted = if paper.is_some() { format!(" /{FIT_KEY} [{:.6} {:.2} {:.2} {dh:.2}]", fit.scale, fit.left, fit.bottom) } else { String::new() };
         w.obj(
             po,
             &format!(
-                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width:.2} {height:.2}] /Resources << /Font << {standard_fonts}{}{fallback_refs} >>{xobject}{properties} >> /Contents {} 0 R /Annots [{}] >>",
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width:.2} {height:.2}]{fitted} /Resources << /Font << {standard_fonts}{}{fallback_refs} >>{xobject}{properties} >> /Contents {} 0 R /Annots [{}] >>",
                 unicode.map(|u| format!(" /F5 {u} 0 R")).unwrap_or_default(),
                 po + 1,
                 annots.join(" ")
             ),
         );
-        let ops = ascii85(&miniz_oxide::deflate::compress_to_vec_zlib(d.ops.as_bytes(), 6));
+        // Scaled, what the drawing has beyond its sheet would lie on the margin.
+        let scaled = paper.map(|_| format!("q {:.6} 0 0 {:.6} {:.2} {:.2} cm 0 0 {dw:.2} {dh:.2} re W n\n{}Q\n", fit.scale, fit.scale, fit.left, fit.bottom, d.ops));
+        let ops = ascii85(&miniz_oxide::deflate::compress_to_vec_zlib(scaled.as_ref().unwrap_or(&d.ops).as_bytes(), 6));
         w.obj(po + 1, &format!("<< /Length {} /Filter [/ASCII85Decode /FlateDecode] >>\nstream\n{ops}\nendstream", ops.len()));
     }
     let names = if attachments.is_empty() { String::new() } else { format!(" /Names << /EmbeddedFiles << /Names [{}] >> >>", attachments.join(" ")) };

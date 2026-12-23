@@ -621,3 +621,122 @@ fn the_tab_keys_switch_within_the_tab_group_of_the_pane() {
     assert_eq!(next_tab(&tree, Pane::Page, true), Some(Pane::Tool(ToolPane::Reports)));
     assert_eq!(next_tab(&tree, Pane::Tool(ToolPane::Reports), true), Some(Pane::Page));
 }
+
+#[test]
+fn the_marker_cross_sits_in_the_middle_of_the_tabs() {
+    let rect = egui::Rect::from_min_size(egui::pos2(100.0, 50.0), egui::vec2(400.0, 300.0));
+    let cross = markers(rect);
+    assert_eq!(cross.len(), 5);
+    assert_eq!(marker_at(rect, rect.center()), Some(Marker::Center));
+    let step = MARKER_SIZE + 4.0;
+    assert_eq!(marker_at(rect, rect.center() + egui::vec2(-step, 0.0)), Some(Marker::Left));
+    assert_eq!(marker_at(rect, rect.center() + egui::vec2(step, 0.0)), Some(Marker::Right));
+    assert_eq!(marker_at(rect, rect.center() + egui::vec2(0.0, -step)), Some(Marker::Top));
+    assert_eq!(marker_at(rect, rect.center() + egui::vec2(0.0, step)), Some(Marker::Bottom));
+    assert_eq!(marker_at(rect, rect.min + egui::vec2(5.0, 5.0)), None, "beside the cross");
+    for (_, r) in &cross {
+        assert!(rect.contains_rect(*r));
+    }
+    assert!(markers(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(60.0, 300.0))).is_empty(), "too narrow");
+
+    assert_eq!(marker_preview(rect, Marker::Left), egui::Rect::from_min_size(rect.min, egui::vec2(200.0, 300.0)));
+    assert_eq!(marker_preview(rect, Marker::Bottom), egui::Rect::from_min_size(egui::pos2(100.0, 200.0), egui::vec2(400.0, 150.0)));
+    assert_eq!(marker_preview(rect, Marker::Center), rect);
+}
+
+fn tabs_of(tree: &Tree<Pane>, pane: Pane) -> TileId {
+    find(tree, pane).and_then(|id| tree.tiles.parent_of(id)).unwrap()
+}
+
+#[test]
+fn a_pane_dropped_on_a_marker_docks_there() {
+    let mut tree = default_tree();
+    let props = find(&tree, Pane::Properties).unwrap();
+
+    // Centre: a tab of the navigators, the one shown.
+    let nav = tabs_of(&tree, NAVIGATORS[0]);
+    assert!(dock_at(&mut tree, props, nav, Marker::Center));
+    assert_eq!(tabs_of(&tree, Pane::Properties), nav);
+    assert!(tree.active_tiles().contains(&props));
+    assert_eq!(next_tab(&tree, Pane::Properties, true), Some(NAVIGATORS[0]), "last tab of the group");
+
+    // A side: tabs of its own on the right of the page's tabs.
+    let page = tabs_of(&tree, Pane::Page);
+    assert!(dock_at(&mut tree, props, page, Marker::Right));
+    let own = tabs_of(&tree, Pane::Properties);
+    assert_ne!(own, page);
+    let row = tree.tiles.parent_of(page).unwrap();
+    let Some(Tile::Container(Container::Linear(l))) = tree.tiles.get(row) else { panic!("a row") };
+    assert_eq!(l.dir, LinearDir::Horizontal);
+    let at = |id| l.children.iter().position(|c| *c == id).unwrap();
+    assert_eq!(at(own), at(page) + 1, "right of the page");
+
+    // Below, and above: the tabs it is alone in go with it.
+    assert!(dock_at(&mut tree, own, page, Marker::Top));
+    assert_eq!(tabs_of(&tree, Pane::Properties), own);
+    let col = tree.tiles.parent_of(page).unwrap();
+    let Some(Tile::Container(Container::Linear(l))) = tree.tiles.get(col) else { panic!("a column") };
+    assert_eq!((l.dir, l.children.iter().position(|c| *c == own)), (LinearDir::Vertical, Some(0)));
+
+    tree.simplify(&egui_tiles::SimplificationOptions { all_panes_must_have_tabs: true, ..Default::default() });
+    let all = panes(&tree);
+    assert!(all.iter().all(|p| all.iter().filter(|q| *q == p).count() == 1), "every pane once");
+    assert!(from_json(&to_json(&tree)).is_some());
+}
+
+#[test]
+fn a_pane_does_not_dock_on_itself() {
+    let mut tree = default_tree();
+    let props = find(&tree, Pane::Properties).unwrap();
+    let own = tabs_of(&tree, Pane::Properties);
+    assert!(!dock_at(&mut tree, props, own, Marker::Left), "alone in these tabs");
+    assert!(!dock_at(&mut tree, own, own, Marker::Center));
+    let row = tree.tiles.parent_of(own).unwrap();
+    assert!(!dock_at(&mut tree, row, own, Marker::Left), "tabs inside the dragged tile");
+    let page = find(&tree, Pane::Page).unwrap();
+    assert!(!dock_at(&mut tree, props, page, Marker::Left), "a pane, not tabs");
+    assert_eq!(tabs_of(&tree, Pane::Properties), own, "unchanged");
+
+    // A tab of a group docks beside its own group.
+    let nav = tabs_of(&tree, NAVIGATORS[1]);
+    let devices = find(&tree, NAVIGATORS[1]).unwrap();
+    assert!(dock_at(&mut tree, devices, nav, Marker::Bottom));
+    assert_ne!(tabs_of(&tree, NAVIGATORS[1]), nav);
+    assert_eq!(tabs_of(&tree, NAVIGATORS[0]), nav);
+}
+
+/// Lays a tree out as the editor does, without its panes.
+struct Plain;
+
+impl egui_tiles::Behavior<Pane> for Plain {
+    fn pane_ui(&mut self, _ui: &mut egui::Ui, _tile: TileId, _pane: &mut Pane) -> egui_tiles::UiResponse {
+        egui_tiles::UiResponse::None
+    }
+
+    fn tab_title_for_pane(&mut self, _pane: &Pane) -> egui::WidgetText {
+        "pane".into()
+    }
+
+    /// As the editor: every pane in tabs.
+    fn simplification_options(&self) -> egui_tiles::SimplificationOptions {
+        egui_tiles::SimplificationOptions { all_panes_must_have_tabs: true, ..Default::default() }
+    }
+}
+
+#[test]
+fn the_cross_shows_over_the_innermost_tabs_under_the_pointer() {
+    let mut tree = default_tree();
+    let ctx = egui::Context::default();
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0))), ..Default::default() };
+    ctx.run_ui(input, |ui| tree.ui(&mut Plain, ui)).drop_without_applying_deltas();
+    let page = tabs_of(&tree, Pane::Page);
+    let props = find(&tree, Pane::Properties).unwrap();
+    let rect = tree.tiles.rect(page).unwrap();
+    assert_eq!(drop_target(&tree, props, rect.center()), Some(page));
+    let own = tabs_of(&tree, Pane::Properties);
+    let at = tree.tiles.rect(own).unwrap().center();
+    assert_eq!(drop_target(&tree, props, at), None, "its own tabs, alone there");
+    let page_tile = find(&tree, Pane::Page).unwrap();
+    assert_eq!(drop_target(&tree, page_tile, at), Some(own), "another pane over them");
+    assert_eq!(drop_target(&tree, props, egui::pos2(-10.0, -10.0)), None, "outside");
+}

@@ -23,9 +23,11 @@ fn demo_into(dir: PathBuf, file: &str) -> PathBuf {
     dir
 }
 
+/// The file of the row of the device `tag`, keyed by its id (layout 9).
 fn device_file(dir: &Path, tag: &str) -> PathBuf {
     let on = OnDisk::named(dir).unwrap();
-    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"{tag}\""))).unwrap()
+    let id = on.open().unwrap().names.get(tag).copied().unwrap();
+    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"~{id}\""))).unwrap()
 }
 
 fn text(v: Value) -> String {
@@ -524,6 +526,33 @@ fn check_files_leaves_a_stopped_save_of_a_split_project_as_it_is_and_names_it() 
 }
 
 #[test]
+fn fold_journal_refuses_a_commit_while_changes_of_the_journal_wait() {
+    use openecraft_core::engine::{journal::Line, ClientId, Origin, Txn};
+    use openecraft_core::store::journal;
+    let dir = demo_folder("fold-journal");
+    let mut s = session();
+    let path = dir.to_str().unwrap();
+    assert_eq!(run(&mut s, "fold_journal", json!({ "path": path })).unwrap(), json!({ "folded": 0 }));
+    // A program that ended before its fold left a line.
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, Vec::new());
+    std::fs::create_dir_all(dir.join(journal::DIR)).unwrap();
+    std::fs::write(dir.join(journal::DIR).join("1-2026-12-03-dead.jsonl"), Line::at(5, 1, "dead", &txn, 0).to_json()).unwrap();
+    let refused = run(&mut s, "fold_journal", json!({ "path": path })).unwrap_err();
+    assert!(refused.contains("commit"), "{refused}");
+    // A run that opens the folder replays it and writes it with its next change: the commit may go on.
+    run(&mut s, "open_project", json!({ "path": dir.join("demo.oecproj").to_str().unwrap() })).unwrap();
+    s.edit_typed("rename", |prj| {
+        let mut next = prj.clone();
+        next.info.name = "Renamed".into();
+        Ok((next, ()))
+    })
+    .unwrap();
+    s.commit();
+    s.host_refused().unwrap();
+    assert!(run(&mut s, "fold_journal", json!({ "path": path })).is_ok());
+}
+
+#[test]
 fn file_schemas_of_a_project_has_its_own_properties_and_editor_settings() {
     let dir = temp_dir("files-schemas");
     let mut s = session();
@@ -599,8 +628,68 @@ fn repair_project_of_the_open_project_reads_it_again() {
 
     run(&mut s, "repair_project", json!({ "path": dir.to_str().unwrap(), "apply": true })).unwrap();
     let name = outside["name"].as_str().unwrap();
-    run(&mut s, "set_page", json!({ "page": name, "function": "AGAIN" })).unwrap();
+    run(&mut s, "set_page", json!({ "page": name, "name": "77" })).unwrap();
     run(&mut s, "save_project", json!({})).unwrap();
-    let text = std::fs::read_to_string(&other).unwrap();
-    assert!(text.contains("Changed outside") && text.contains("AGAIN"), "{text}");
+    let kept: Value = serde_json::from_slice(&std::fs::read(&other).unwrap()).unwrap();
+    assert_eq!((&kept["description"], &kept["name"]), (&json!("Changed outside"), &json!("77")), "{kept}");
+}
+
+#[test]
+fn every_file_of_the_demo_and_the_examples_matches_the_schema_of_its_kind() {
+    let kinds = schema::values(sample_files().unwrap().iter().map(|(name, content)| (name.as_str(), content.as_slice())), &Project::default()).unwrap();
+    let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        // The schemas without samples, as a project that opens is matched.
+        let frames = schema::values([], &prj).unwrap();
+        // As a split project and as a project folder, whose library items are files of their own.
+        let split = storage::split(&prj).unwrap();
+        let mut folder = split.clone();
+        library::extract(&mut folder).unwrap();
+        for files in [split, folder] {
+            assert_eq!(file_check::schema_findings(&files, &kinds), vec![], "{}", prj.info.name);
+            assert_eq!(file_check::schema_findings(&files, &frames), vec![], "{}", prj.info.name);
+        }
+    }
+}
+
+#[test]
+fn check_files_names_a_value_the_schema_of_its_kind_does_not_allow() {
+    let dir = demo_folder("files-check-schema");
+    let path = dir.to_str().unwrap();
+    let mut s = session();
+    let page = dir.join("pages").join("3.json");
+    let original = std::fs::read(&page).unwrap();
+    let mut v: Value = serde_json::from_slice(&original).unwrap();
+    v["name"] = json!(["not", "a", "name"]);
+    std::fs::write(&page, storage::canonical(&v).unwrap()).unwrap();
+    let line = String::from_utf8(std::fs::read(&page).unwrap()).unwrap().lines().position(|l| l.contains("\"name\"")).unwrap() + 1;
+    let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+    assert!(findings(&err).iter().any(|f| f["file"] == "pages/3.json" && f["line"] == json!(line) && f["problem"] == "schema" && f["message"].as_str().unwrap().contains("\"/name\"")), "{err}");
+    std::fs::write(&page, original).unwrap();
+    run(&mut s, "check_files", json!({ "path": path })).unwrap();
+}
+
+#[test]
+fn check_files_takes_every_form_the_reader_takes() {
+    let dir = demo_folder("files-check-forms");
+    let path = dir.to_str().unwrap();
+    let mut s = session();
+    let pages: Vec<PathBuf> = std::fs::read_dir(dir.join("pages")).unwrap().map(|e| e.unwrap().path()).filter(|p| !p.to_string_lossy().ends_with(".graphics.json")).collect();
+    let parsed = |page: &PathBuf| serde_json::from_slice::<Value>(&std::fs::read(page).unwrap()).unwrap();
+    let page = pages.iter().find(|page| parsed(page)["symbols"].as_array().is_some_and(|list| !list.is_empty())).unwrap();
+    let mut v = parsed(page);
+    // No sample holds `null` or a text there; the reader takes both.
+    v["symbols"][0]["xref_place"] = Value::Null;
+    v["symbols"][0]["level"] = json!("2");
+    std::fs::write(page, storage::canonical(&v).unwrap()).unwrap();
+    let out = run(&mut s, "check_files", json!({ "path": path })).unwrap();
+    assert_eq!(out["findings"], json!([]), "{out}");
+    // Nor is it named when another file keeps the project from opening.
+    let other = pages.iter().find(|other| *other != page).unwrap();
+    let mut broken = parsed(other);
+    broken["name"] = json!(["not", "a", "name"]);
+    std::fs::write(other, storage::canonical(&broken).unwrap()).unwrap();
+    let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+    let named: BTreeSet<String> = findings(&err).iter().filter(|f| f["problem"] == "schema").map(|f| f["file"].as_str().unwrap().to_string()).collect();
+    assert_eq!(named, BTreeSet::from([format!("pages/{}", other.file_name().unwrap().to_str().unwrap())]), "{err}");
 }

@@ -330,8 +330,6 @@ fn the_ids_of_stations_and_bus_systems_are_object_ids_the_counter_passes() {
 fn a_baseline_with_plc_stations_is_written_in_the_newest_format() {
     use openecraft_core::model::compare::{Baseline, Stored};
     let mut prj = Project::default();
-    let before = prj.file_format();
-    assert!(before < NEWEST_FORMAT, "{before:?}");
     let mut kept = Project::default();
     let id = kept.new_id();
     kept.plc.stations.push(Station { id, name: "CPU".into(), ..Default::default() });

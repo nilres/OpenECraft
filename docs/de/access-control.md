@@ -146,8 +146,13 @@ Benutzer diesem Token:
   damit niemand sonst ihm Token sendet.
 - Hinter cloudflared kommt jede Anfrage von `127.0.0.1`: Beide Server mit
   `--trusted-proxy 127.0.0.1` starten (`trusted_proxies` in der Konfigurationsdatei),
-  damit fehlgeschlagene Anmeldungen dem Client in `CF-Connecting-IP` (oder der letzten
-  Adresse von `X-Forwarded-For`) angerechnet werden.
+  damit fehlgeschlagene Anmeldungen dem Client angerechnet werden, der letzten Adresse
+  von `X-Forwarded-For`, die Cloudflare anfügt. Mit einem weiteren Proxy zwischen
+  cloudflared und dem Server ist diese Adresse die von cloudflared: Nennen Sie dort den
+  Header von Cloudflare mit `--client-ip-header CF-Connecting-IP` (`client_ip_header`),
+  aber nur, wenn jede Anfrage über Cloudflare kommt. nginx und Caddy geben ein
+  `CF-Connecting-IP` so weiter, wie der Client es gesendet hat; ein Client, der sie direkt
+  erreicht, könnte also die Adresse wählen, der er angerechnet wird.
 - Webseiten anderer Websites können für einen Benutzer von Access nichts ändern: Ihre
   Anfragen (`Sec-Fetch-Site` oder `Origin` eines anderen Ursprungs) werden abgewiesen,
   damit das Cookie von Access nicht für den Benutzer handelt. Ein Proxy, der `Host`

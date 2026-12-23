@@ -320,16 +320,39 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   font, so they look the same on the desktop and in the browser. *Devices › Parts
   management › 🌐 Parts server* downloads all parts or uploads parts. The project check
   warns about devices with discontinued parts; `use_successor_parts` changes them over.
-- The server speaks plain HTTP, so tokens and passwords cross the network unencrypted.
-  Keep it on `127.0.0.1` behind a TLS reverse proxy when it is reachable from other
-  machines, e.g. with [Caddy](https://caddyserver.com/), which fetches the certificate:
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_TLS_CERT`,
+  `OPENECRAFT_TLS_KEY`, `tls_cert` / `tls_key` in the configuration file) serves HTTPS with
+  a certificate and its private key (PEM, e.g. from Let's Encrypt); it reads them at the start, so restart it after renewing them.
+  `--tls-self-signed` (`tls_self_signed = true`) makes a self-signed certificate at the
+  first start and keeps it in the folder `<data>.tls` beside the database; the server logs its fingerprint at
+  every start (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) for the users to compare.
+  Without a TLS option the server speaks plain HTTP, so tokens and passwords cross the
+  network unencrypted: keep it on `127.0.0.1` behind a TLS reverse proxy when it is
+  reachable from other machines, e.g. with [Caddy](https://caddyserver.com/), which
+  fetches the certificate:
   `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- **Require encryption**: the editor, the parts manager and the command line send plain
+  `http://` only to this computer (`localhost`, `127.0.0.1`, `::1`) and refuse it to
+  other servers with a message. It is switched off for tests and closed lab networks in
+  *Settings › Servers › Advanced* (parts manager: *Advanced* beside *Connect*; command
+  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The desktop programs
+  check the certificate against the public certificate authorities: they trust neither a
+  self-signed certificate nor one of a company's own authority yet. A browser trusts what
+  its computer trusts, and a self-signed certificate after its warning. The web editor
+  follows the setting too, also when it is opened over `http://` itself.
 - Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
   with `https://example.com/parts`, start the server with `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` in the configuration file): it answers under the
   path and still at the root, for clients on the network; the clients use
   `https://example.com/parts`. One hostname can so carry the parts server, the project
   server (`/projects`) and the web editor (`/editor/`).
+- Behind a reverse proxy every request comes from the proxy's address: name it with
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file), so that
+  failed sign-ins are counted per client. The client is the last address of
+  `X-Forwarded-For`, which nginx (with
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy and a Cloudflare
+  Tunnel add; `--client-ip-header` (`client_ip_header`) names another header, which the
+  proxy has to set itself ([Cloudflare](access-control.md#cloudflare-access-parts-server)).
 
 ## Public parts server
 

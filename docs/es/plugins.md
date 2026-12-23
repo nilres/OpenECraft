@@ -236,7 +236,8 @@ comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.s
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) son lo que muestran el panel
 Mensajes y la lista del panel Comentarios. Un proyecto guarda vistas
-propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
+propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
+renombrar una propiedad reescribe sus formatos que la leen.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
 `list_views` las lista y `run_view` muestra un grupo de una vista: los grupos que contiene,
@@ -432,6 +433,8 @@ en el servidor MCP.
 
 Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. `API_VERSION` no cambia.
 
+Los dispositivos y los cables se nombran por sus designaciones en el proyecto que recibe un plugin: un símbolo, un hilo, una definición de conexión o de cable, una envolvente, un elemento de montaje, un extremo de mazo, un accesorio de cable o una tabla auxiliar contiene la designación de su dispositivo o cable (un punto de conexión `tag:pin`), y las tablas `devices`, `strips`, `plugs` y `plc_cards`, los tendidos de las rutas y los enlaces de fluidos tienen como clave la designación. La forma por id en la que los archivos de proyecto los guardan desde el formato 2026.12.22 (`{"id": 17}`, `~17`) nunca llega a un plugin; los ids ocultos siguen en `device_ids`. El host vincula los textos del proyecto con el que responde un comando a los dispositivos y cables de esas designaciones. `API_VERSION` sigue igual.
+
 El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
 
 El orden de los bornes de una regleta y de los pines de un conector está en sus símbolos, `pages[].symbols[].sort_key` (hoja de ruta 2.21): una clave como las de `structures`; un símbolo sin clave se ordena por su designación entre los que tienen una. `strips[].order` y `plugs[].order` ya no existen; un proyecto con el que responde un plugin escrito para la API 1 los ve convertidos en claves. `API_VERSION` es 2 a partir de este cambio. El nivel de un borne de un bloque de varios niveles es `pages[].symbols[].level` (2 a 9; si falta: 1), y `block` el id oculto del borne sobre cuyo bloque está (si falta: ninguno); `strips[].levels` tampoco existe ya y se convierte del mismo modo en niveles y bloques.
@@ -496,12 +499,12 @@ eliminar una revisión (también con `start_revision`) necesita `release`.
 `graphics` de un comando, una comprobación, un informe, una exportación o un prompt de `describe` es `false` para uno
 que no lee ningún dibujo (`document`, `shapes`, `dimensions`, `images` y `ref_drawings` de una página): sus
 peticiones reciben entonces `project` en la forma de ingeniería, cada página sin estos cinco campos, también las
-páginas de `revisions` y de su `project` y las aparcadas por `model_options`, de modo que una carpeta de proyecto, que lee
+páginas de `revisions` y de su `project` y las desactivadas de `model_options`, de modo que una carpeta de proyecto, que lee
 el dibujo de una página solo cuando hace falta, no lee ninguno para él. `"graphics": false` en `plugin.json` es el
 valor por defecto de cada entrada del plugin, también de sus paneles, pasos de informe y fuente de informes,
 que no tienen `graphics` propio; sin ninguno de los dos, una entrada recibe el proyecto entero, como
 antes. Una página del proyecto con el que responde un comando conserva el dibujo de la página enviada con su `id`
-(aparcada o no); una página respondida con un `id` nuevo es una página nueva y no conserva ninguno, mientras que la
+(desactivada o no); una página respondida con un `id` nuevo es una página nueva y no conserva ninguno, mientras que la
 página del `id` anterior se borra con su dibujo. Una revisión respondida representa a la enviada con su
 `name` (en su orden donde los nombres se repiten), si no, cuando se renombró, a la siguiente enviada que ningún nombre
 tomó; sus páginas y las de su `project` conservan solo los dibujos de las páginas de esa. Las páginas de una revisión que el
@@ -513,6 +516,11 @@ existentes dice `"graphics": true` u omite el campo. Si no, una página conserva
 ese, comparado por el hash de su archivo gráfico, y un dibujo respondido para una página sustituye al enviado. Un
 comando que cambia un campo de una página de una carpeta de proyecto escribe un archivo de página. `API_VERSION` sigue
 igual.
+
+Las listas de una página (`symbols`, `wires`, …) y `pages` contienen lo que está vigente. Los elementos de una opción
+desactivada de `model_options` están en `switched_off` de su página, cada uno con su `index` en la lista completa y el
+`item`, y las páginas desactivadas en `switched_off_pages` de `model_options`. Un plugin que no trabaja con opciones
+devuelve ambos tal como los recibió.
 
 Cada comando integrado con el efecto `change` toma el parámetro `start_revision` (`openecraft_api::START_REVISION`, en la
 descripción del comando): cuando el cambio editaría páginas liberadas, el host inicia la revisión siguiente justo para
@@ -615,6 +623,16 @@ del símbolo) que la colocación automática prueba primero para la designación
 de conexión; si está ocupado, siguen los demás lados. `set_pin_designation_side` acepta
 `symbol`, `pin` y `side` (uno de ellos o `auto`); el editor de símbolos expone los mismos
 lados.
+Los símbolos de usuario pueden declarar `inputs`, una lista de parámetros con `name`, `kind` (`bool`,
+`number` o `text`), `default` y `values` (los valores que admiten; vacío: todos). Un punto de conexión
+con `when` y un gráfico de la forma `{"When": {"when": "outlets >= 2", "draw": {…}}}` solo están
+presentes mientras esta condición del lenguaje de formato se cumple para los valores del símbolo
+colocado, que forman parte de su clave: `user:socket?outlets=3&usb=true`. Una condición que no se puede
+decidir muestra su elemento. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) define
+valores de un símbolo colocado, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) las
+entradas y condiciones de un símbolo de usuario; ambos rechazan quitar un punto de conexión que tiene un
+hilo. La comprobación `symbol_inputs` notifica valores ausentes o erróneos y condiciones que no
+funcionan.
 La propiedad de página `page.explicit_wire_junctions` hace que los cruces de un extremo con
 el interior de un hilo no conduzcan salvo que un nodo de conexión los una, y los puertos de
 dispositivo conectan solo con extremos de hilo dibujados. Las fijaciones internas de
@@ -825,7 +843,13 @@ La característica `explicit_panel_mounts` admite `EnclosureKind::Assembly`, un 
 
 Use `add_enclosure` / `set_enclosure` con `assembly:true`, `place_mounting_plate` y `set_panel_item` con `mounted_on`, las dimensiones, `rail_offset`, `clip_on`, `rail_vertical` y `rail_mount_override`. Los desplazamientos y los cambios de profundidad del elemento padre arrastran a los descendientes una vez, incluidos los soportes anidados. Los elementos separados explícitamente mantienen su posición. Las listas de elementos exponen los campos de montaje. Las copias portables y las copias en patrón reasignan las referencias de montaje internas; eliminar un soporte separa a los hijos que quedan. Tanto los carriles horizontales como los verticales admiten el ajuste y la disposición. Los datos de proyecto originales sin estos campos opcionales conservan el comportamiento heredado.
 
-La característica `individual_panel_terminals` añade `PanelItem.terminal`: una designación no vacía liga una huella y su propio artículo a un borne de una regleta. Vacío conserva la disposición de la regleta completa. Los puntos físicos, las mallas, el cableado virtual y los extremos de cable 3D resuelven cada borne por separado; las colocaciones repetidas ambiguas no seleccionan un elemento arbitrario. Los artículos seleccionados específicos de cada función dirigen también la disposición de las regletas de bornes. `place_panel_device` crea un dispositivo o un borne con dimensiones explícitas; `set_panel_item` puede editar su designación de borne. `get_panel_points` expone los puntos físicos generados o exactos mediante la API compartida.
+`list_mounting_points` lista los puntos de montaje de los carriles (`line`, `start`, `center`, `end`) y los puntos de agarre de los dispositivos (`start`, `center`, `end`, en el clip) con su lugar en la cara. `mount_panel_item` pone un punto de agarre (`handle`) sobre un punto de montaje (`receiver`) de un carril (`rail`, por defecto el más cercano) o sobre su línea (`line`) a una distancia `offset` en mm. El elemento conserva el par (`handle`, `receiver`) cuando se mueve su carril y lo pierde cuando se le aparta del punto; `holds` indica si los dos puntos siguen coincidiendo.
+
+`add_constraint` indica cómo están situados entre sí puntos de dos elementos de un armario: `coincide`, `align`, `distance`, `offset`, `angle`, o `fix` para un elemento que se queda donde está. Un `point` es `origin` (la esquina superior izquierda en la superficie de montaje) o `start`, `center` o `end` de un carril o de un clip de carril; un `axis` es una dirección en el armario. Sin `value` se toma el valor actual. `list_constraints` da el valor medido y el estado `state` (`satisfied`, `broken`). Ningún elemento sigue una restricción: la comprobación `layout_constraints` avisa de una que no se cumple, salvo que `driving` sea false, y de una cuyo elemento se eliminó. `edit_constraint` y `delete_constraint` la cambian y la eliminan.
+
+Un elemento de un dispositivo en el diseño del armario aparece dos veces en `list_placements` (hoja de ruta 2.26), como `panel_2d` y como `layout_3d`, ambos con el mismo `id`: es un solo elemento, y un cambio se ve en los dos. La fila `layout_3d` tiene además su posición `pose` en el armario, su tamaño `size` a lo largo de sus propios ejes, `support` con el `id` del carril, la placa o el dispositivo sobre el que está montado y su posición respecto a él, y `room` con el nombre `name` de la sala donde está el armario y su posición en ella; si no, `support` y `room` son `null`. Una posición es un lugar `at` en mm y un giro `rotation` como cuaternión `[x, y, z, w]`, en las coordenadas de la vista 3D: x hacia la derecha, y hacia arriba desde el fondo del armario, z hacia el frente. Los ejes propios parten de la esquina trasera inferior izquierda; en un carril, x va a lo largo de él. Un cliente que cuenta elementos cuenta cada `id` una vez.
+
+La característica `individual_panel_terminals` añade `PanelItem.terminal`: una designación no vacía liga una huella y su propio artículo a un borne de una regleta. Vacío conserva la disposición de la regleta completa. Los puntos físicos, las mallas, el cableado virtual y los extremos de cable 3D resuelven cada borne por separado; las colocaciones repetidas ambiguas no seleccionan un elemento arbitrario. Los artículos seleccionados específicos de cada función dirigen también la disposición de las regletas de bornes. `place_panel_device` crea un dispositivo o un borne con dimensiones explícitas; `set_panel_item` puede editar su designación de borne. `place_panel_device` rechaza un dispositivo entero o un borne ya colocados; las huellas con `single_part` o sin identificador pueden repetirse. `get_panel_points` expone los puntos físicos generados o exactos mediante la API compartida.
 
 La característica `explicit_panel_geometry` conserva `PanelItem.single_part`: la huella representa solo su propio artículo de catálogo incluso sin designación de borne. Las dimensiones de catálogo que faltan pueden generar puntos de conexión no exactos usando la huella de la instancia, sin reescribir el catálogo. Varias vistas físicas se resuelven por el artículo seleccionado solo cuando es único. `Enclosure.no_implicit_plate` suprime la placa por defecto, mientras que `mounting_origin: [x,y,z]` da una referencia explícita de la cara de montaje en coordenadas de la envolvente. Los montajes abiertos toman por defecto la referencia cero y toda la extensión del lienzo; sus espacios de tendido no tienen paredes de armario. Los comandos de añadir y fijar envolventes exponen `implicit_plate`, `mounting_origin` (objeto con x/y/z; vacío lo restablece), `mounting_size` (objeto con width/height para una placa que no está centrada; vacío lo restablece) y `door_hinge` (`left` o `right`, el borde en el que está abisagrada la puerta vista desde el frente), y los comandos de colocación y edición de dispositivos exponen `single_part`. Las placas explícitas aportan su propio artículo a la lista de materiales.
 
@@ -1131,7 +1155,12 @@ a un identificador libre se renombra y conserva su ID. Unirse a un dispositivo e
 es un paso de deshacer, y las comprobaciones indican lo que no encaja (dos funciones
 principales, funciones auxiliares sin función principal). `rename_device` y
 `rename_symbol_device` renombran el dispositivo: cada función, artículo, lugar en el
-montaje y extremo de cable lo sigue.
+montaje y extremo de cable lo sigue. `rename_device` con `merge` lo une al dispositivo que ya
+tiene el nuevo identificador: este conserva su id, artículo principal, descripción y valores, el
+otro completa lo que falta. Las comprobaciones señalan dos funciones principales. No se unen dos
+regleteros, conectores, tarjetas PLC o cabezas de estación PLC, ni dos equipos que tengan ambos
+resultados en el informe de inspección y ensayo. Sin `merge` se rechaza un identificador
+existente.
 
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
@@ -1311,9 +1340,13 @@ Traducción automática (hoja de ruta 4.13): el comando `fill_translations` de `
 
 Traductores (hoja de ruta 4.13): `reg.translator(name, title, help, |lines, source, target| …)` añade una traducción automática de los textos del proyecto que responde una traducción por línea (`None`: ninguna); un plugin externo la lista en `translators` de `describe` y responde a la solicitud `translate`. El comando `machine_translate` de `languages` (`language`, `translator` opcional: el primero si está vacío) le envía las líneas sin traducción a ese idioma y rellena sus respuestas como `fill_translations`, en un paso de deshacer (`filled`, `skipped`, `translator`). El panel Idiomas del editor tiene un botón *Traducción automática* para cada idioma de destino cuando un plugin ofrece un traductor, y lo ejecuta junto a la ventana. Un traductor recibe solo las líneas y los códigos de idioma y solo se ejecuta con tal comando o clic; un servicio al que llama guarda su dirección y su clave en los ajustes de su plugin, nunca en el proyecto. Las adiciones son retrocompatibles; `API_VERSION` no cambia.
 
+Marcadores en el diccionario (hoja de ruta F22.1): `%0` a `%99` en una línea de origen representan cada uno una serie completa de los dígitos 0 a 9, y la traducción los pone donde los nombra: `Motor %0` traduce «Motor 1», y «1.3kw» es `%0.%1kw`. El mismo número dos veces representa los mismos dígitos; `%05`, `%100` y un signo de porcentaje sin dígitos son texto. La entrada de la propia línea gana, después la que tiene menos marcadores, después la que tiene menos distintos. `set_translation`, `fill_translations`, `import_dictionary`, `import_system_dictionary` y `sync_library` rechazan una traducción nueva que nombra un marcador que su línea no tiene; `machine_translate` la cuenta en `skipped`. `missing_words` omite las líneas que traduce una entrada así, `collect_texts` las que están traducidas a todos los idiomas de destino, `take_system_translations` copia la propia entrada, y `suggest_translations` la ofrece para un texto escrito al que corresponde. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
 Sugerencias al escribir (hoja de ruta 4.13): el comando `suggest_translations` de `languages` (`text`, `limit` opcional, 10 si no se da) lista las líneas de los diccionarios del proyecto y del sistema que contienen el texto, sin distinguir mayúsculas, y tienen una traducción a un idioma de destino: primero las que empiezan por él. Cada una tiene `text`, `translations` (código de idioma a traducción, la del proyecto antes que la del sistema) y `system` (verdadero para una línea que solo tiene el diccionario del sistema). El texto de función, la descripción de página y los textos libres del editor las ofrecen en una ventana emergente bajo el campo mientras se escribe; elegir una establece el texto y copia en el diccionario del proyecto las traducciones que no tiene, en un paso de deshacer. Solo se leen los diccionarios: nada sale del ordenador al escribir. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 Textos de propiedades colocados: el comando `remove_placed_property` (`id`, `key`) del plugin integrado `properties` elimina el texto de la clave, cada copia de ella, y responde con `removed` y `placed`; se rechazan una clave no colocada en el símbolo y una clave a la que está acoplado otro texto del símbolo. `get_page` enumera las `placed_properties` de cada símbolo: `key`, `dx`, `dy`, `size`, `hidden` y `dock_to`. `place_property` y `remove_placed_property` ignoran los espacios alrededor de `key`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Cambios locales de los esquemas de colocación: un texto cambiado en un símbolo que usa un esquema (`place_property`, o movido o formateado en el modo de texto del editor) se marca como definido por el usuario, y volver a colocar el esquema (`apply_property_scheme` sin `ids`, `edit_property_schemes`) lo conserva. `apply_property_scheme` con `ids` reemplaza cada texto. El comando `reset_placed_property` (`id`, `key`) vuelve a tomar el texto de la clave del esquema; una clave que el esquema no coloca se elimina como con `remove_placed_property`. Responde con `scheme`, `placed` y `user_defined`. `get_page` da a cada símbolo de un esquema su `scheme` y `user_defined`, y a cada entrada de `placed_properties` su `user_defined`. Un proyecto con un texto así se escribe en el formato 2026.12.21. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 Colocaciones adicionales: un símbolo que muestra una función dibujada en otro lugar (hoja de ruta 2.19) tiene en `get_page` `placement_of`, el identificador del símbolo de esa función; su `label` y su `function_text` son los de la función. `update_symbol` con `label` o `function_text` y los comandos de propiedades cambian la función, y se rechazan donde está dibujada en una página liberada.
 
@@ -1325,7 +1358,7 @@ Conectores complementarios (hoja de ruta 2.21): una fila de `project.plugs` pued
 
 ### Normas ordenadas
 
-Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template` y `plot_style_table`). Un marco, una macro 3D, una plantilla de página o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contienen elementos se escribe en el formato de archivo 9, uno sin ellos en el formato 8. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
+Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template` y `plot_style_table`). Un marco, una macro 3D, una plantilla de página o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contenían elementos se escribía en el formato de archivo 9, uno sin ellos en el formato 8; desde el formato 2026.12.22, cada proyecto se escribe en el formato más reciente. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
 
 El plugin integrado `standards` tiene los comandos `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vacío retira la fijación; se rechaza si no hay ninguna) y `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; vacío la quita) establece la biblioteca maestra de General, una carpeta de la empresa que `sync_library` toma como `source` cuando no se nombra ninguna y con la que el editor compara al abrir el proyecto (`masters` de `list_standards`). `set_library_follow` (`mode`: `offer` o `apply`; `followed` de `list_standards`) define cómo sigue el proyecto esa biblioteca maestra: con `apply`, el editor toma sin preguntar los elementos más recientes en la biblioteca maestra, como un solo paso de deshacer, al abrir el proyecto y en *Sincronizar biblioteca…*, y solo ofrece el resto (nunca un elemento nuevo, uno cambiado en ambos lados, una copia más reciente del proyecto o un elemento fijado); se rechaza sin biblioteca maestra, y quitar la biblioteca maestra quita también el modo. `set_standards` y `remove_library_item` se rechazan, nombrando las páginas, cuando un marco que usan las páginas dejaría de encontrarse. Editar o borrar un elemento que oculta una norma lo rechazan `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` e `import_plot_styles`; `list_page_templates` da `standard` (la norma de la que viene una plantilla) y cuenta una plantilla como `builtin` solo mientras ninguna norma la tiene; `parts_company_forms` deja fuera los marcos que oculta una norma y los nombra en `shadowed`. La comprobación `standards` lista los marcos de las páginas tomados de una norma más abajo en la lista que la primera que tiene su tipo. Los nombres de normas se escriben en minúsculas y solo contienen letras, dígitos, `_`, `-` y `.`; los nombres de un archivo de proyecto se normalizan igual al leerlo (`general` es General: sus elementos en `libraries` se descartan). `copy_library_item` solo copia en una norma de la lista del tipo. Un proyecto compartido solo pasa al formato 9 en el servidor de proyectos mientras ninguna otra sesión lo tiene abierto (el guardado se rechaza hasta que cierren), porque las sesiones de versiones anteriores no notarían el cambio. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
@@ -1338,7 +1371,7 @@ Los símbolos y definiciones de función del proyecto guardan un número de elem
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; otro
 nombre es un error que los enumera.
 
 `pin_library_revision` (`kind`, `key`; `unpin` lo quita) fija un elemento de biblioteca en la
@@ -1383,6 +1416,34 @@ versiones anteriores; `API_VERSION` no cambia.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Scripts guardados
+
+Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo cambio con un solo paso de deshacer. `define_script` (`definition`) guarda uno después de comprobarlo, `list_scripts` los lista y `delete_script` (`name`) elimina uno. Cada script es un comando propio, `script_<name>`, con los parámetros que declara: la línea de comandos, el servidor MCP y `batch` lo ofrecen como cualquier otro comando, y `batch` con `dry_run` muestra lo que cambiaría. El editor conserva los scripts de un proyecto, pero todavía no los ofrece.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- Un argumento es un valor fijo o una expresión del lenguaje de formatos, escrita como `{"=": "…"}`. Las expresiones leen los parámetros, el elemento de un `for_each` (`item`, o el nombre en `as`) y las respuestas guardadas con `result`; las listas cuentan desde 1, y un objeto de una lista se nombra por su posición (`pages[1].name`), no con un filtro. Un campo que una respuesta no tiene está vacío.
+- Un parámetro con un `default` puede omitirse en una llamada.
+- `for_each` nombra una lista de un parámetro o de una respuesta anterior, `if` omite una ejecución cuya expresión no es verdadera. Una ejecución de un script llama como máximo a 10.000 comandos, recorre como máximo 100.000 elementos de sus listas y guarda como máximo 32 MB de respuestas.
+- Un paso que falla deshace todo el script. Cada comando se comprueba como si se llamara solo: los derechos del usuario, y la carpeta y las herramientas a las que está limitado un servidor MCP.
+- Un script solo llama a comandos de plugins: ningún otro script, ninguna herramienta de la sesión como `save_project`, ni `machine_translate`, ni `simulate` con un PLC fuera de la simulación.
 
 ### Tipos de página
 

@@ -193,3 +193,29 @@ fn coordinates_that_are_no_finite_number_are_not_read() {
     assert!(prj.review.comments.iter().all(|c| finite(c.pos)));
     assert_eq!(prj.review, prj.review.clone(), "a review that holds no number but a finite one equals itself");
 }
+
+#[test]
+fn a_position_too_large_for_a_number_is_not_read() {
+    let huge = format!("1{}", "0".repeat(60));
+    let tiny = format!("0.{}1", "0".repeat(38));
+    let with = |page: &str, rect: &str| {
+        let mut objs = commented();
+        objs[2].1 = objs[2].1.replace("/Annots", &format!("{page} /Annots"));
+        objs[4].1 = objs[4].1.replace("72 523.28 92 543.28", rect);
+        pdf(&objs)
+    };
+    let usual = "72 523.28 92 543.28";
+    assert!(read(&with("/OEC_Fit [0.5 10 10 842]", usual)).unwrap().iter().any(|a| a.text.starts_with("Use")));
+    for file in [
+        with(&format!("/OEC_Fit [1 {huge} 0 842]"), usual),
+        with(&format!("/OEC_Fit [1 0 0 {huge}]"), usual),
+        with(&format!("/OEC_Fit [{tiny} 0 0 842]"), usual),
+        with("", &format!("72 523.28 {huge} {huge}")),
+    ] {
+        let mut prj = demo_project();
+        import(&mut prj, &file, "me", &[], "2026-12-22").unwrap();
+        assert!(!prj.review.comments.iter().any(|c| c.text.starts_with("Use")));
+        assert!(prj.review.comments.iter().all(|c| c.pos.x.is_finite() && c.pos.y.is_finite()));
+        assert!(prj.review.markups.iter().all(|m| [m.a.x, m.a.y, m.b.x, m.b.y].iter().all(|v| v.is_finite())));
+    }
+}
