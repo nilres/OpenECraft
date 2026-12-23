@@ -174,7 +174,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::TemperatureRise => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::climate::rise::table(&rd.view(&project)))))),
         ReportKind::ShortCircuit => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::short_circuit(&rd.view(&project), rd.netlist(), rd.connections()))))),
         ReportKind::Selectivity => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::selectivity(&rd.view(&project), rd.netlist(), rd.connections()))))),
-        ReportKind::BoardOverview => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::board_overview(&rd.view(&project), rd.netlist(), rd.connections()))))),
+        // Its column "Location" counts the columns: a scope of its own, as for the connection list.
+        ReportKind::BoardOverview => Some((
+            vec![Pages, Rest, Netlist, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || electrical_reports::board_overview(&prj, rd.netlist(), rd.connections())))
+            }),
+        )),
         ReportKind::AssemblyRatings => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(openecraft_core::assembly::plate(&rd.view(&project), rd.netlist(), rd.connections()))))),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
         ReportKind::Marking => Some((
