@@ -1314,6 +1314,7 @@ Import workspaces…	Importera arbetsytor…
 Imported	Importerat
 Imported {}	{} importerad
 Imported {} entries of the property library	{} poster i egenskapsbiblioteket importerade
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} poster i egenskapsbiblioteket importerade; projektets nyare revisioner behölls: {}
 Imported {} into the parts database	{} importerad till artikeldatabasen
 Imported {} macros	{} makron importerade
 Imported {} page templates	{} sidmallar importerade
@@ -1844,6 +1845,7 @@ Not declared	Ej angiven
 Not every setting of the settings files of this computer could be read	Alla inställningar i den här datorns inställningsfiler kunde inte läsas
 Not found: {}	Hittades inte: {}
 Not imported, as a standard of the project has them: {}	Inte importerade, eftersom en standard i projektet har dem: {}
+Not imported, as the project has newer revisions of them: {}	Inte importerade, eftersom projektet har nyare revisioner av dem: {}
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
 Not known until the project is checked again	Okänt tills projektet kontrolleras igen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena

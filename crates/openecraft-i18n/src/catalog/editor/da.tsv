@@ -1314,6 +1314,7 @@ Import workspaces…	Importér arbejdsområder…
 Imported	Importeret
 Imported {}	{} importeret
 Imported {} entries of the property library	{} poster i egenskabsbiblioteket er importeret
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} poster i egenskabsbiblioteket er importeret; projektets nyere revisioner er beholdt: {}
 Imported {} into the parts database	{} importeret til artikeldatabasen
 Imported {} macros	{} makroer importeret
 Imported {} page templates	{} sideskabeloner importeret
@@ -1844,6 +1845,7 @@ Not declared	Ikke angivet
 Not every setting of the settings files of this computer could be read	Ikke alle indstillinger i denne computers indstillingsfiler kunne læses
 Not found: {}	Ikke fundet: {}
 Not imported, as a standard of the project has them: {}	Ikke importeret, da en standard i projektet har dem: {}
+Not imported, as the project has newer revisions of them: {}	Ikke importeret, da projektet har nyere revisioner af dem: {}
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not known until the project is checked again	Ikke kendt, før projektet kontrolleres igen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
