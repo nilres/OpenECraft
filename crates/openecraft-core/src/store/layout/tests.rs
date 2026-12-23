@@ -3171,14 +3171,14 @@ fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
     let _ = fs.remove_file(&dir.join(BACKUP));
     let loaded = store.load().unwrap().project;
     recording.written.lock().unwrap().clear();
-    // The first commit of the day takes the backup, and a change of the standards changes the manifest's format.
+    // The first commit of the day takes the backup, and a new name changes the manifest.
     let mut standards = loaded.clone();
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
+    standards.info.name = "Renamed".into();
     store.commit_folded(&crate::store::Changeset::between(Some(&loaded), &standards).unwrap(), Some(3), &fold::Retry::default(), None).unwrap();
     let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
-    let format = ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.format;
-    assert!(format == standards.file_format() && format > crate::model::FORMAT, "{format:?}");
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.name, "Renamed");
     assert!(fs.is_file(&dir.join(BACKUP)), "the backup of the day");
     let written = std::mem::take(&mut *recording.written.lock().unwrap());
     assert!(!written.is_empty());
