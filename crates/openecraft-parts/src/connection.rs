@@ -5,6 +5,7 @@
 //! and of [`crate::Model2d`]: x to the right from the left edge, y down from the top
 //! edge, z the height above the mounting surface (rail, plate or door).
 
+use crate::vec3::V3;
 use crate::{FnKind, Part};
 use serde::{Deserialize, Serialize};
 
@@ -34,6 +35,17 @@ impl Exit {
         }
     }
 
+    /// The unit vector in the part's front view (y down, z to the front).
+    pub fn vector(self) -> V3 {
+        match self {
+            Exit::Up => [0.0, -1.0, 0.0],
+            Exit::Down => [0.0, 1.0, 0.0],
+            Exit::Left => [-1.0, 0.0, 0.0],
+            Exit::Right => [1.0, 0.0, 0.0],
+            Exit::Front => [0.0, 0.0, 1.0],
+        }
+    }
+
     pub fn from_code(s: &str) -> Option<Exit> {
         Exit::ALL.into_iter().find(|e| e.code().eq_ignore_ascii_case(s.trim()))
     }
@@ -56,6 +68,48 @@ pub struct ConnectionPoint {
     /// Most wires the clamp takes (0: not known).
     #[serde(skip_serializing_if = "is_zero_count")]
     pub max_wires: u32,
+    /// How deep the opening for the conductor is from `pos`, mm (0: not known, see
+    /// [`opening_depth`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub depth: f32,
+    /// A terminal entered at an angle: how far the wire is turned from `exit`, clockwise in
+    /// the front view (from up for [`Exit::Front`]), degrees.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub turn: f32,
+    /// How far it is tilted out of `exit` to the front, for [`Exit::Front`] to the side
+    /// `turn` tells, degrees (negative: to the mounting surface).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub tilt: f32,
+}
+
+/// Depth of the opening of a connection point whose part does not tell it, mm.
+pub const DEFAULT_OPENING_DEPTH: f32 = 8.0;
+
+/// [`ConnectionPoint::depth`], the default where it is not known.
+pub fn opening_depth(depth: f32) -> f32 {
+    if depth > 0.0 { depth } else { DEFAULT_OPENING_DEPTH }
+}
+
+/// The lengths of metal sleeve, mm, the ferrules of a cross-section (mm²) are sold in.
+pub fn ferrule_lengths(cross_section: f32) -> &'static [u32] {
+    const LENGTHS: [(f32, &[u32]); 15] = [
+        (0.14, &[6, 8]),
+        (0.25, &[6, 8]),
+        (0.34, &[6, 8, 10, 12]),
+        (0.5, &[6, 8, 10]),
+        (0.75, &[6, 8, 10, 12]),
+        (1.0, &[6, 8, 10, 12]),
+        (1.5, &[8, 10, 12, 18]),
+        (2.5, &[8, 12, 18]),
+        (4.0, &[10, 12, 18]),
+        (6.0, &[12, 18]),
+        (10.0, &[12, 18]),
+        (16.0, &[12, 18]),
+        (25.0, &[16, 18, 22]),
+        (35.0, &[16, 18, 25]),
+        (50.0, &[20, 25]),
+    ];
+    LENGTHS.iter().find(|(cs, _)| *cs == cross_section).map_or(&[], |(_, l)| *l)
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -67,6 +121,19 @@ fn is_zero_count(v: &u32) -> bool {
 }
 
 impl ConnectionPoint {
+    /// The direction the wire leaves in: a unit vector in the part's front view (y down, z
+    /// to the front).
+    pub fn direction(&self) -> V3 {
+        if self.turn == 0.0 && self.tilt == 0.0 {
+            return self.exit.vector();
+        }
+        let front = self.exit == Exit::Front;
+        let [x, y, _] = if front { Exit::Up.vector() } else { self.exit.vector() };
+        let ((sin, cos), (up, along)) = (self.turn.to_radians().sin_cos(), self.tilt.to_radians().sin_cos());
+        let (x, y) = (x * cos - y * sin, x * sin + y * cos);
+        if front { [x * up, y * up, along] } else { [x * along, y * along, up] }
+    }
+
     /// The point has limits for the wires it takes.
     pub fn has_wire_limits(&self) -> bool {
         self.min_cross_section > 0.0 || self.max_cross_section > 0.0 || self.max_wires > 0
@@ -188,12 +255,22 @@ impl Part {
 }
 
 /// CSV form: `A1:22.5/0/55/up|A2:22.5/74/55/down`; a point with wire limits adds the
-/// smallest and largest cross-section and the most wires: `1:5/0/40/up/0.2/1.5/1`.
+/// smallest and largest cross-section and the most wires: `1:5/0/40/up/0.2/1.5/1`, one
+/// with a known opening its depth behind them: `1:5/0/40/up/0.2/1.5/1/10`, one entered at
+/// an angle how far it is turned and tilted behind that: `1:5/0/40/up/0/0/0/0/-30/0`.
 pub fn points_to_text(points: &[ConnectionPoint]) -> String {
     points
         .iter()
         .map(|c| {
-            let limits = if c.has_wire_limits() { format!("/{}/{}/{}", c.min_cross_section, c.max_cross_section, c.max_wires) } else { String::new() };
+            let slanted = c.turn != 0.0 || c.tilt != 0.0;
+            let deep = c.depth > 0.0 || slanted;
+            let mut limits = if c.has_wire_limits() || deep { format!("/{}/{}/{}", c.min_cross_section, c.max_cross_section, c.max_wires) } else { String::new() };
+            if deep {
+                limits += &format!("/{}", c.depth);
+            }
+            if slanted {
+                limits += &format!("/{}/{}", c.turn, c.tilt);
+            }
             format!("{}:{}/{}/{}/{}{limits}", c.pin, c.pos[0], c.pos[1], c.pos[2], c.exit.code())
         })
         .collect::<Vec<_>>()
@@ -212,10 +289,16 @@ pub fn points_from_text(text: &str) -> Vec<ConnectionPoint> {
             let mut c = ConnectionPoint { pin: pin.trim().into(), pos: [num(x)?, num(y)?, num(z)?], exit: Exit::from_code(exit)?, ..Default::default() };
             match limits {
                 [] => {}
-                [min, max, wires] => {
+                [min, max, wires, more @ ..] if matches!(more.len(), 0 | 1 | 3) => {
                     c.min_cross_section = num(min)?.max(0.0);
                     c.max_cross_section = num(max)?.max(0.0);
                     c.max_wires = wires.parse().ok()?;
+                    if let [depth, slant @ ..] = more {
+                        c.depth = num(depth)?.max(0.0);
+                        if let [turn, tilt] = slant {
+                            (c.turn, c.tilt) = (num(turn)?, num(tilt)?);
+                        }
+                    }
                 }
                 _ => return None,
             }

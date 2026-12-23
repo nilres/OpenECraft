@@ -1968,7 +1968,6 @@ OpenECraft {} is up to date	O OpenECraft {} está atualizado
 Opened {}	{} aberto
 Opened {} from Vault (version {})	{} aberto do Vault (versão {})
 Opened {} from the project server	{} aberto a partir do servidor de projetos
-Opening	Abertura
 Opening angle of the door in the 3D view	Ângulo de abertura da porta na vista 3D
 Opening in the mounting plate / door: click two corners (round: in the properties)	Abertura na placa de montagem / porta: clique em dois cantos (redonda: nas propriedades)
 Opening {}…	Abrindo {}…
@@ -1983,6 +1982,7 @@ Open…	Abrir…
 Operate	Acionar
 Operations / year	Manobras / ano
 Option	Opção
+Option {}	Opção {}
 Optional	Opcional
 Options	Opções
 Orbit direction	Direção de rotação
@@ -2489,7 +2489,6 @@ Routing around symbols	Roteamento em torno dos símbolos
 Routing path	Caminho de roteamento
 Routing path {} mm – double-click or Enter to finish	Caminho de roteamento {} mm – clique duplo ou Enter para concluir
 Routing paths	Caminhos de roteamento
-Routing rules	Regras de roteamento
 Routing the cables and wires again… the routes shown are from before the last change	Roteando cabos e fios novamente… as rotas exibidas são de antes da última alteração
 Row	Linha
 Row distance	Distância entre fileiras

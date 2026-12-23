@@ -108,6 +108,13 @@ pub(super) fn held(i: &InputState, sc: &Shortcuts, fast: Option<Mod>) -> ([f32; 
     (dir, fast.is_some())
 }
 
+/// The directions of [`held`] without those an arrow key holds: the arrows move the control
+/// point selected.
+pub(super) fn without_arrows(i: &InputState, dir: [f32; 4]) -> [f32; 4] {
+    let arrows = [egui::Key::ArrowLeft, egui::Key::ArrowRight, egui::Key::ArrowUp, egui::Key::ArrowDown];
+    if arrows.iter().any(|k| i.key_down(*k)) { [0.0; 4] } else { dir }
+}
+
 /// Moves the camera for `dt` seconds with the keys held (see [`held`]); closer zooms at
 /// the centre of the view.
 pub(super) fn keys(cam: &mut Orbit, [ahead, side, rise, closer]: [f32; 4], fast: bool, dt: f32, surface: &Surface) {

@@ -133,6 +133,11 @@ emplacements dans l'implantation d'armoire et les pages portent le GUID de l'obj
 (`guid`), de sorte qu'une importation retrouve un appareil ou une page renommé depuis
 l'exportation.
 
+Les mêmes fichiers sont lus par *Fichier › Import › Importer dans le projet ouvert* (ligne de
+commande et MCP : `import_into`, p. ex. `--merger plm --options profile=Nom`), qui montre ce
+qu'ils modifient dans l'aperçu d'importation et l'applique en une seule étape d'annulation ; les
+conflits restent tels qu'ils sont dans le projet.
+
 ## KiCad et FreeCAD
 
 OpenECraft échange des données avec les outils libres de conception de circuits imprimés, [KiCad](https://www.kicad.org),

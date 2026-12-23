@@ -491,6 +491,7 @@ No report block {}	Brak bloku raportu {}
 No revision {}	Brak rewizji {}
 No room named {}	Brak pomieszczenia o nazwie {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
+No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No rule {}	Brak reguły {}
 No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
@@ -544,6 +545,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy inter
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
+Opening	Otwór
 Operating pressure	Ciśnienie robocze
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
@@ -741,6 +743,7 @@ Rotation	Obrót
 Round	Okrągły
 Route	Prowadź
 Routing	Prowadzenie
+Routing rules	Reguły prowadzenia
 Rows of modules (east-west: rows of pairs)	Rzędy modułów (wschód-zachód: rzędy par)
 Rule	Reguła
 Rule set	Zestaw reguł
@@ -1010,6 +1013,7 @@ yes	tak
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
+{} is not a number	{} nie jest liczbą
 {} is not defined	{} nie jest zdefiniowany
 {} is used by: {}	{} jest używany przez: {}
 {} lx	{} lx
