@@ -1273,7 +1273,7 @@ impl DerivedKind {
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
-            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "mttfd", "pfh", "pl", "required", "result", "met"],
+            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
             DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             DerivedKind::Route => &[
                 "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",

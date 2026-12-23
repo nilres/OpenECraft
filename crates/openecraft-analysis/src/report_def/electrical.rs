@@ -9,10 +9,15 @@ use openecraft_core::properties::DerivedKind;
 use openecraft_core::safety::{evaluate, pl_text};
 use openecraft_i18n::tr;
 
+/// A calculated value as a number with the digits an `f32` has; empty without one.
+fn number(x: Option<f32>) -> Value {
+    x.and_then(|x| x.to_string().parse::<f64>().ok()).filter(|x| x.is_finite()).map_or(Value::Empty, Value::Num)
+}
+
 /// The subsystems of each safety function, then a row of the function: its name, the subsystem (`Safety function` on
 /// the row of the function) and what it is as `kind` (`subsystem` or `function`, the same in every language), category,
-/// DCavg, MTTFd, PFHd and PL as the safety functions show them, then on the row of the function the required PL, the
-/// result and whether it is `met`.
+/// DCavg, MTTFd and PFHd as numbers and as the safety functions show them (`dc_text`, `mttfd_text`, `pfh_text`), the PL,
+/// then on the row of the function the required PL, the result and whether it is `met`.
 pub(super) fn safety(prj: &Project) -> DerivedRows {
     let pfh = |p: Option<f32>| p.map(|p| format!("{p:.2e}")).unwrap_or_else(|| "–".into());
     let mut rows = Vec::new();
@@ -24,8 +29,11 @@ pub(super) fn safety(prj: &Project) -> DerivedRows {
                 text_value(&s.name),
                 text_value("subsystem"),
                 text_value(s.category.title()),
+                number(Some(r.dc)),
                 text_value(&num(r.dc, 0)),
+                number(r.mttfd),
                 text_value(&r.mttfd.map(|m| num(m, 1)).unwrap_or_else(|| "–".into())),
+                number(r.pfh),
                 text_value(&pfh(r.pfh)),
                 text_value(&pl_text(r.pl)),
                 Value::Empty,
@@ -41,6 +49,9 @@ pub(super) fn safety(prj: &Project) -> DerivedRows {
             Value::Empty,
             Value::Empty,
             Value::Empty,
+            Value::Empty,
+            Value::Empty,
+            number(e.pfh),
             text_value(&pfh(e.pfh)),
             text_value(&pl_text(e.achieved)),
             text_value(&pl_text(Some(f.required))),

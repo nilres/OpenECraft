@@ -1320,7 +1320,7 @@ fn safety_values() -> Project {
     let tags = prj.all_tags();
     let sub = |name: &str, devices: &[&str], category: Category, dc: f32, mttfd: f32| Subsystem {
         name: name.into(),
-        devices: devices.iter().map(|d| d.to_string()).collect(),
+        devices: devices.iter().map(|d| (*d).into()).collect(),
         category,
         dc,
         mttfd,
@@ -1366,6 +1366,31 @@ fn the_rows_of_the_safety_functions_and_the_rule_checks_filter_the_same_in_every
 }
 
 #[test]
+fn the_values_of_a_subsystem_filter_and_sort_as_numbers() {
+    use openecraft_core::model::safety::{Category, SafetyFunction, Subsystem};
+    use openecraft_core::model::{DeviceData, PartRef};
+    let mut prj = demo_project();
+    let mut subsystems = Vec::new();
+    for (tag, data) in [("-K91", "PFHd: 1.2E-8"), ("-K92", "PFHd: 2.5E-9"), ("-K93", "MTTFd: 45")] {
+        let number = format!("SAFE{tag}");
+        prj.parts.push(openecraft_core::parts::Part { number: number.clone(), tech_data: data.into(), ..Default::default() });
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number, count: 1, ..Default::default() }], ..Default::default() });
+        subsystems.push(Subsystem { name: tag.into(), devices: vec![tag.into()], category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+    }
+    prj.electrical.safety = vec![SafetyFunction { name: "SF1".into(), subsystems, ..Default::default() }];
+    let an = Analysis::build(&prj);
+    let found = |filter: &str, sort: &str, format: &str| {
+        let sorts = vec![ReportSort { format: sort.into(), descending: false }];
+        let def = ReportDef { root: ReportRoot::Safety, filter: filter.into(), sorts, columns: vec![col("X", format, 1.0)], ..ReportDef::default() };
+        run(&prj, &an, &def).unwrap().rows.concat()
+    };
+    // As texts, 1.20e-8 comes before 2.50e-9.
+    assert_eq!(found("kind = \"subsystem\" and pfh > 0", "pfh", "pfh_text"), ["2.50e-9", "1.20e-8"]);
+    assert_eq!(found("mttfd > 44 and mttfd < 46", "mttfd", "mttfd_text"), ["45.0"]);
+    assert_eq!(found("dc >= 90", "subsystem", "dc"), ["90", "90", "90"]);
+}
+
+#[test]
 fn the_data_of_strips_and_their_elements_compares_as_numbers_and_is_the_same_in_every_language() {
     use openecraft_i18n::{with_lang, Lang};
     let prj = strip_values();
@@ -1393,7 +1418,7 @@ fn the_data_of_strips_and_their_elements_compares_as_numbers_and_is_the_same_in_
 }
 
 /// The guard of the shipped definitions, which run instead of their report functions: each is named
-/// as its report, gives the table of that function on the demo, every example, [`typed_values`], [`connection_values`] and
+/// as its report, gives the table of that function on the demo, every example, [`typed_values`], [`connection_values`],
 /// [`strip_values`] and [`safety_values`] in
 /// English and in German, has rows on some project and declares its reads in the built-in reports.
 #[test]
