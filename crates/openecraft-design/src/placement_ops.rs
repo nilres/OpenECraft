@@ -270,6 +270,8 @@ pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
         return;
     }
     let (source, target) = (properties::Object::Device(from.into()), properties::Object::Device(into.into()));
+    // Parts of `into` that are ordered stay in the bill of materials.
+    let ordered = prj.devices.get(into).is_some_and(|d| !d.parts.is_empty());
     if let Some(data) = prj.devices.get(from).cloned() {
         let row = prj.devices.entry(into.to_string()).or_default();
         row.parts.extend(data.parts);
@@ -280,7 +282,7 @@ pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
             row.extra = data.extra;
         }
     }
-    for key in properties::own_device_keys(prj, from) {
+    for key in properties::own_device_keys(prj, from).into_iter().filter(|k| !(ordered && k == "device.exclude_from_bom")) {
         let value = properties::stored(prj, &source, &key).map(|v| v.into_owned());
         if let Some(value) = value.filter(|_| properties::stored(prj, &target, &key).is_none()) {
             properties::put(prj, &target, &key, &value);
@@ -299,6 +301,9 @@ pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
             let free = prj.foreign_keys.foreign(&system, new).is_none();
             prj.foreign_keys.put(&system, &foreign, free.then_some(new));
         }
+        // The links by id: the counterpart of a plug, the device a planned one was refined into.
+        prj.plugs.values_mut().filter(|p| p.mate == Some(old)).for_each(|p| p.mate = Some(new));
+        prj.preplanning.segments.iter_mut().flat_map(|s| &mut s.devices).filter(|d| d.refined == old).for_each(|d| d.refined = new);
     }
     // The row is joined: the rename below only moves the references.
     prj.devices.remove(from);
@@ -314,6 +319,19 @@ pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
         once(&mut s.devices);
         once(&mut s.channel2);
     }
+    for g in &mut prj.fluid.groups {
+        once(&mut g.members);
+        if g.tag.as_str() == into {
+            g.members.retain(|m| m.as_str() != into);
+        }
+    }
+    for (valve, devices) in &mut prj.fluid.links {
+        once(devices);
+        if valve.as_str() == into {
+            devices.retain(|d| d.as_str() != into);
+        }
+    }
+    prj.fluid.links.retain(|_, devices| !devices.is_empty());
     if prj.device_own(into, "device.material_owner").is_some_and(|v| v == into) {
         properties::put(prj, &target, "device.material_owner", "");
     }

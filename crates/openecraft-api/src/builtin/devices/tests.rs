@@ -510,6 +510,37 @@ fn a_device_renamed_onto_another_joins_it() {
     assert_eq!(Index::build(&e).devices["-Q2"].mains.len(), 2, "two main functions, which the checks report");
 }
 
+/// What names the merged device by its hidden id or in a list of the fluid systems follows, once each.
+#[test]
+fn links_and_fluid_lists_follow_a_merged_device() {
+    use openecraft_core::model::{electrofluid::DeviceGroup, preplanning::{PlannedDevice, Segment}, PlugData};
+    let (mut prj, ..) = mcb();
+    for (i, tag) in ["-Q2", "-X2", "-V1"].into_iter().enumerate() {
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: 910 + i as u64, sym: "cb1".into(), tag: tag.into(), pos: p_at(200.0 + 40.0 * i as f32), ..Default::default() });
+    }
+    prj.next_id = 1000;
+    prj.devices.entry("-Q2".into()).or_default().parts.push(parts::PartRef { number: "B".into(), ..Default::default() });
+    prj.normalize();
+    put(&mut prj, &Object::Device("-Q1".into()), "device.exclude_from_bom", "true");
+    let (old, mate) = (prj.device_id("-Q1"), prj.device_id("-X2"));
+    prj.plugs.insert("-X2".into(), PlugData { mate: old, ..Default::default() });
+    prj.plugs.insert("-Q1".into(), PlugData { mate, ..Default::default() });
+    prj.preplanning.segments.push(Segment { devices: vec![PlannedDevice { refined: old.unwrap(), ..Default::default() }], ..Default::default() });
+    prj.fluid.groups.push(DeviceGroup { tag: "-KH1".into(), members: vec!["-Q1".into(), "-V1".into(), "-Q2".into()], ..Default::default() });
+    prj.fluid.groups.push(DeviceGroup { tag: "-Q2".into(), members: vec!["-Q1".into(), "-V1".into()], ..Default::default() });
+    prj.fluid.links.insert("-V1".into(), vec!["-Q1".into(), "-Q2".into()]);
+    prj.fluid.links.insert("-Q2".into(), vec!["-Q1".into()]);
+    openecraft_core::placement_ops::merge_device(&mut prj, "-Q1", "-Q2");
+    let new = prj.device_id("-Q2");
+    assert_eq!((prj.plugs["-X2"].mate, prj.plugs["-Q2"].mate), (new, mate));
+    assert_eq!(Some(prj.preplanning.segments[0].devices[0].refined), new);
+    let members = |i: usize| prj.fluid.groups[i].members.iter().map(|m| m.as_str()).collect::<Vec<_>>();
+    assert_eq!((members(0), members(1)), (vec!["-Q2", "-V1"], vec!["-V1"]), "once, and no group in itself");
+    let links: Vec<_> = prj.fluid.links.iter().map(|(k, v)| (k.as_str(), v.len())).collect();
+    assert_eq!(links, [("-V1", 1)]);
+    assert_eq!(get(&prj, &Object::Device("-Q2".into()), "device.exclude_from_bom"), "false", "its own part is still ordered");
+}
+
 #[test]
 fn devices_that_cannot_be_merged_are_refused_and_stay_as_they_are() {
     let (mut prj, ..) = mcb();
