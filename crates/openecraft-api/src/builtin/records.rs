@@ -48,15 +48,7 @@ impl Plugin for Records {
         ];
         reg.command_ctx("set_record", tr_const!("Creates a record of a plugin or changes fields of one"), params, move |ctx, a| set_record(ctx, a, &kinds));
         let kinds = self.kinds.clone();
-        reg.command_ctx("delete_record", tr_const!("Deletes a record of a plugin"), vec![param("id", Kind::Int, tr_const!("ID of the record"))], move |ctx, a| {
-            let id = id_of(a).unwrap_or_default();
-            let record = find(ctx.project(), id)?;
-            declared(&kinds, &record.kind)?;
-            ctx.edit(|prj| {
-                prj.records.remove(&id);
-                Ok(json!({ "deleted": id }))
-            })
-        });
+        reg.command_ctx("delete_record", tr_const!("Deletes a record of a plugin"), vec![param("id", Kind::Int, tr_const!("ID of the record"))], move |ctx, a| delete_record(ctx, id_of(a).unwrap_or_default(), &kinds));
         Ok(())
     }
 }
@@ -93,7 +85,15 @@ fn list_records(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     Ok(json!({ "records": ctx.project().records.iter().filter(|(_, r)| kind.is_none_or(|k| r.kind == k)).map(of).collect::<Vec<_>>() }))
 }
 
-fn set_record(ctx: &mut Ctx, a: &Args, kinds: &Kinds) -> Result<Value, String> {
+pub(crate) fn delete_record(ctx: &mut Ctx, id: u64, kinds: &Kinds) -> Result<Value, String> {
+    declared(kinds, &find(ctx.project(), id)?.kind)?;
+    ctx.edit(|prj| {
+        prj.records.remove(&id);
+        Ok(json!({ "deleted": id }))
+    })
+}
+
+pub(crate) fn set_record(ctx: &mut Ctx, a: &Args, kinds: &Kinds) -> Result<Value, String> {
     let id = id_of(a);
     let old = id.map(|id| find(ctx.project(), id).cloned()).transpose()?;
     let asked = a.str("kind").filter(|k| !k.is_empty());

@@ -169,6 +169,19 @@ pub struct Command {
     /// The stored script the command runs (`openecraft_api::Plugins::script_commands`); its `run` only says that it needs the
     /// plugins.
     pub script: Option<Arc<crate::model::scripts::Script>>,
+    /// Set for an operation kind ([`Registry::operation_kind`]).
+    pub operation: Option<OperationKind>,
+}
+
+/// What makes a command an operation kind of its plugin (roadmap 2.47): its steps carry the kind and the parameters
+/// (`crate::engine::Operation`) and change nothing but what it declares.
+#[derive(Clone)]
+pub struct OperationKind {
+    /// `<plugin>.<name>`, set when the plugin is added.
+    pub key: String,
+    pub title: Text,
+    /// Record kinds of the plugin by their name, and fields of the project (`pages`, `layout`, `devices`, …).
+    pub changes: Vec<String>,
 }
 
 /// Adds its issues to the project check.
@@ -604,6 +617,8 @@ pub struct EventStep {
     pub command: String,
     /// Set for a step an event handler or a stored script made.
     pub cause: Option<crate::engine::Cause>,
+    /// The operation kind of a plugin it is of, with its parameters.
+    pub operation: Option<crate::engine::Operation>,
     /// Done here: not undone or redone, and not taken over from another program or user of the project.
     pub made_here: bool,
 }
@@ -791,7 +806,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None, operation: None });
         self
     }
 
@@ -811,7 +826,18 @@ impl Registry {
             needs_project: true,
             right: None,
             script: None,
+            operation: None,
         });
+        self
+    }
+
+    /// A kind of operation: a command whose steps name the kind and its parameters in the history and the events. A run
+    /// that changes something not in `changes` ([`OperationKind::changes`]) fails.
+    pub fn operation_kind(&mut self, name: impl Into<String>, (title, help): (impl Into<Text>, impl Into<Text>), params: Vec<Param>, changes: &[&str], run: impl Fn(&mut Ctx, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
+        self.command_ctx(name, help, params, run);
+        if let Some(c) = self.commands.last_mut() {
+            c.operation = Some(OperationKind { key: c.name.clone(), title: title.into(), changes: changes.iter().map(|x| x.to_string()).collect() });
+        }
         self
     }
 

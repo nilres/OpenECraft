@@ -101,6 +101,8 @@ struct Description {
     translators: Vec<PaneDesc>,
     /// Data only: kinds of records the plugin keeps in the project ([`Registry::record_kind`]).
     record_kinds: Vec<RecordKindDesc>,
+    /// Kinds of operations ([`Registry::operation_kind`]): answered by `apply`.
+    operations: Vec<OperationDesc>,
     /// Checks asked before objects are deleted: answered by `before_removal`.
     before_removal: Vec<RemovalDesc>,
     /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
@@ -138,6 +140,9 @@ fn event_value(ev: &crate::ProjectEvent) -> Value {
         let mut v = json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command });
         if let Some(c) = &s.cause {
             v["cause"] = json!({ "plugin": c.plugin, "seq": c.seq });
+        }
+        if let Some(o) = &s.operation {
+            v["operation"] = json!(o);
         }
         v
     };
@@ -250,6 +255,26 @@ struct RemovalDesc {
     /// The kinds of object it is asked about; empty: all.
     #[serde(default)]
     kinds: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct OperationDesc {
+    #[serde(flatten)]
+    command: CommandDesc,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    changes: Vec<String>,
+}
+
+/// The answer of `apply`: records to set and to delete, then a changed project; all of it optional.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Applied {
+    records: Vec<Value>,
+    deleted_records: Vec<u64>,
+    project: Option<Value>,
+    result: Value,
 }
 
 #[derive(Deserialize)]
@@ -526,6 +551,40 @@ impl External {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
         }
         Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+    }
+}
+
+impl External {
+    fn add_operation(&self, reg: &mut Registry, o: OperationDesc, own: &crate::builtin::records::Kinds) {
+        let (c, t, kinds, id) = (o.command, self.transport.clone(), own.clone(), self.info.id.clone());
+        let (name, g) = (c.name.clone(), c.graphics.unwrap_or(self.graphics));
+        let changes: Vec<&str> = o.changes.iter().map(String::as_str).collect();
+        reg.operation_kind(c.name.clone(), (text(o.title, &c.name), text(c.help, &c.name)), c.params, &changes, move |ctx, args| {
+            let a: Applied = decode(ask(&t, json!({ "method": "apply", "name": name, "params": args.0, "project": project_value(ctx.project(), g)? }))?)?;
+            if let Some(changed) = a.project {
+                crate::host::edit_copy(ctx, |p| {
+                    *p = answered_project(p, changed, g)?;
+                    Ok(())
+                })?;
+            }
+            for record in a.records {
+                let mut record: serde_json::Map<String, Value> = decode(record)?;
+                // The kind by its name in the plugin.
+                if let Some(kind) = record.get("kind").and_then(Value::as_str).filter(|k| !k.contains('.')) {
+                    let key = format!("{id}.{kind}");
+                    record.insert("kind".into(), key.into());
+                }
+                crate::builtin::records::set_record(ctx, &crate::params::Args(&record), &kinds)?;
+            }
+            for id in a.deleted_records {
+                crate::builtin::records::delete_record(ctx, id, &kinds)?;
+            }
+            Ok(a.result)
+        })
+        .effect(c.effect);
+        if let Some(right) = &c.right {
+            reg.right(right);
+        }
     }
 }
 
@@ -1025,6 +1084,10 @@ impl Plugin for External {
                 let answer = ask(&t, json!({ "method": "before_removal", "name": name, "removed": removed, "project": project_value(prj, g)? }))?;
                 Ok(answer.get("refuse").and_then(Value::as_str).filter(|r| !r.is_empty()).map(String::from))
             });
+        }
+        let own: crate::builtin::records::Kinds = Arc::new(std::sync::RwLock::new(desc.record_kinds.iter().map(|k| (format!("{}.{}", self.info.id, k.name), k.kind.clone())).collect()));
+        for o in desc.operations {
+            self.add_operation(reg, o, &own);
         }
         for k in desc.record_kinds {
             reg.record_kind(k.name, k.kind);

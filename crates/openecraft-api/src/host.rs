@@ -69,7 +69,7 @@ fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
     let from = if last_seq(history) < told.seq { 0 } else { told.seq };
     let entries = history.log().entries().iter().filter(|e| e.seq > from);
     let made_here = |e: &openecraft_core::engine::Entry| e.kind == openecraft_core::engine::Kind::Do && e.txn.client == history.client && !e.txn.told_only && !e.txn.ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Rebase(_)));
-    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), made_here: made_here(e) }).collect()
+    entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), operation: e.txn.operation.clone(), made_here: made_here(e) }).collect()
 }
 
 /// The most answers of event handlers one after another, each to the step of the one before.
@@ -398,6 +398,7 @@ impl Plugins {
             let run = e.run.clone();
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
         }
+        crate::operations::declare(&info.id, &mut registry)?;
         if let Ok(mut known) = self.known.write() {
             known.extend(registry.commands.iter().map(|c| (c.name.clone(), c.params.clone())));
         }
@@ -506,6 +507,7 @@ impl Plugins {
                 needs_project: true,
                 right: None,
                 script: Some(std::sync::Arc::new(s.clone())),
+                operation: None,
             }
         })
     }
@@ -1067,7 +1069,9 @@ impl Plugins {
         let ops = ops.unwrap_or_else(|| openecraft_core::engine::diff(history.committed(), prj).into_iter().map(openecraft_core::engine::Op::Typed).collect());
         let undo: Vec<_> = ops.iter().rev().map(openecraft_core::engine::Op::inverse).collect();
         let own = std::mem::replace(&mut history.origin, origin);
+        history.operation = command.operation.as_ref().map(|o| openecraft_core::engine::Operation { kind: o.key.clone(), params: args.clone() });
         let done = ops.is_empty() || history.track_ops(prj, ops, &command.name);
+        history.operation = None;
         history.origin = own;
         // The ops do not fit the committed project (an edit still pending, which the front ends commit first): the
         // command is taken back, so that no change is left without a step.

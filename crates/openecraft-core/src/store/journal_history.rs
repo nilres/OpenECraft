@@ -661,7 +661,7 @@ fn past_of(line: &Line, own: &str, live: bool, me: ClientId) -> Past {
     match line.command.as_str() {
         "undo" => ops().map_or(Past::Barrier, |ops| Past::Undo(by, ops)),
         "redo" => ops().map_or(Past::Barrier, |ops| Past::Redo(by, ops, who)),
-        command => ops().map_or(Past::Barrier, |ops| Past::Do(Txn::new(by, line.front_end, command, 0, ops), who)),
+        command => ops().map_or(Past::Barrier, |ops| Past::Do(Txn { operation: line.operation.clone(), ..Txn::new(by, line.front_end, command, 0, ops) }, who)),
     }
 }
 

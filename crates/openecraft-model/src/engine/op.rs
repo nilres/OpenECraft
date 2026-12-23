@@ -83,6 +83,9 @@ macro_rules! project_fields {
         }
 
         impl FieldValue {
+            /// The names of all fields.
+            pub const NAMES: &[&str] = &[$(stringify!($f)),*];
+
             pub fn name(&self) -> &'static str {
                 match self { $(FieldValue::$f(_) => stringify!($f)),* }
             }

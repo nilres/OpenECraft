@@ -14,6 +14,7 @@ mod host;
 pub mod output;
 pub mod prevent;
 pub mod removal;
+pub mod operations;
 pub mod scripts;
 
 /// Typed parameters of commands (`openecraft_core::params`).
@@ -22,9 +23,10 @@ pub mod params {
 }
 
 pub use host::{handler_error, trigger_key, Answer, Heard, MAX_CHAIN, StepGuard, accepted_check, run_check, run_checks, Batch, DynamicBatch, run_checks_in, run_checks_until, tell, Loaded, Origin, Plugins, ReportList, Told, PLUGIN_PATH_VAR, START_REVISION};
-pub use openecraft_core::ext::{title, PlcBackend, PlcKind, Check, CheckRun, Command, Effect, EventHandler, EventStep, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, PluginPane, ProjectEvent, Prompt, Reads, Registry, RemovalCheck, Report, ReportStep, ReportSteps, RibbonButton, RunScope, Scope, StepReads, Subscription, Translator};
+pub use openecraft_core::ext::{title, PlcBackend, PlcKind, Check, CheckRun, Command, Effect, EventHandler, EventStep, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, OperationKind, PluginPane, ProjectEvent, Prompt, Reads, Registry, RemovalCheck, Report, ReportStep, ReportSteps, RibbonButton, RunScope, Scope, StepReads, Subscription, Translator};
 pub use openecraft_core::charset::{Changed, Charset};
 pub use openecraft_core::engine::Ctx;
+pub use openecraft_core::ext::CtxFn;
 /// The kinds of the errors of commands (`locked`, `not_found`, …): a command names one with [`coded`], a front end reads it with [`kind_of`].
 pub use openecraft_core::error_kind::{coded, kind_of, ErrorKind};
 pub use openecraft_core::simulation::models::{Declared as DeclaredDeviceModel, Model as DeviceModel};
