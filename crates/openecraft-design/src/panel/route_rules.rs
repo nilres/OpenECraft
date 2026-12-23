@@ -136,8 +136,9 @@ pub fn object_name(layout: &Layout, id: u64) -> Option<(usize, String)> {
 }
 
 /// The problems of the routing rules: a rule whose wire is not laid, and each step that is
-/// skipped, with the reason. Reads the project without its pages.
-pub fn problems(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
+/// skipped, with the reason. Reads the project without its pages. `leads_inside`: what is
+/// set by hand leads the wire in the cabinet (`routing3d::manual::rule_problems` gives it).
+pub fn problems(prj: &Project, wiring: &[RoutedWire], leads_inside: &dyn Fn(&RoutedWire) -> bool) -> Vec<Issue> {
     let layout = &prj.layout;
     if layout.route_rules.is_empty() {
         return Vec::new();
@@ -161,7 +162,7 @@ pub fn problems(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
                 say(crate::issue!(Severity::Warning, None, "Routing rule {}: the wire {} is not laid through the cable ducts of the mounting plate, the rule does not lead it", n, label), "wire".into());
                 continue;
             }
-            Some(w) if w.ruled.led && crate::routing3d::manual::leads_inside(layout, w) => say(crate::issue!(Severity::Warning, None, "Routing rule {}: it leads the wire {}, whose control points are not used", n, label), "control points".into()),
+            Some(w) if w.ruled.led && leads_inside(w) => say(crate::issue!(Severity::Warning, None, "Routing rule {}: it leads the wire {}, whose control points are not used", n, label), "control points".into()),
             Some(_) => {}
         }
         for (index, s) in r.steps.iter().enumerate() {
@@ -198,7 +199,7 @@ pub(super) fn can_be_led(layout: &Layout, cable: &str, enclosures: (usize, usize
 }
 
 /// A wire between these enclosures and items is laid from connection point to connection point
-/// (`crate::routing3d::between_points`).
+/// (`routing3d::between_points`).
 pub fn runs_between_points(layout: &Layout, enclosures: (usize, usize), items: (u64, u64)) -> bool {
     let open = |k: usize| layout.enclosures.get(k).is_some_and(|e| e.is_room() || !e.items.iter().any(|i| i.kind == ItemKind::Duct && i.face == Face::Plate));
     open(enclosures.0) || open(enclosures.1) || on_plane(layout, items)
