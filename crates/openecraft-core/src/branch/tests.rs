@@ -190,6 +190,47 @@ fn a_device_renamed_on_one_side_and_edited_on_the_other_is_both() {
 }
 
 #[test]
+fn a_device_made_anew_on_one_side_alone_merges() {
+    let (main, b) = branched(|p| {
+        let tag = p.pages[1].symbols[tagged(p)].tag.clone();
+        p.names.remove(&tag);
+        p.sync_device_ids();
+    });
+    let tag = main.pages[1].symbols[tagged(&main)].tag.clone();
+    let anew = b.project().unwrap().names.get(&tag).copied();
+    assert!(anew.is_some() && anew != main.names.get(&tag).copied());
+    let merged = b.merge(&main, &BTreeMap::new()).unwrap();
+    assert_eq!(merged.names.get(&tag).copied(), anew);
+}
+
+#[test]
+fn a_device_renamed_on_one_side_and_used_further_on_the_other_refuses_the_merge() {
+    let tag = demo_project().pages[1].symbols[tagged(&demo_project())].tag.clone();
+    let rename = |p: &mut Project| {
+        crate::ops::rename_device(p, &tag, "-K950");
+        p.sync_device_ids();
+    };
+    for branch_renames in [true, false] {
+        let (mut main, mut b) = branched(|_| {});
+        let mut head = b.head(&main).unwrap();
+        let id = main.names.get(&tag).copied();
+        let (renames, uses) = if branch_renames { (&mut head, &mut main) } else { (&mut main, &mut head) };
+        rename(renames);
+        let symbol = add(uses, 0, &tag);
+        b.record(&head);
+        let refused = b.merge(&main, &BTreeMap::new()).unwrap_err();
+        let refused = b.merge(&main, &all(&refused, Side::Ours)).unwrap_err();
+        assert!(refused[0].place.contains(&tag) && refused[0].place.contains("-K950"), "{refused:?}");
+        // Renamed on the other side too: one device, with the symbol added.
+        rename(if branch_renames { &mut main } else { &mut head });
+        b.record(&head);
+        let merged = b.merge(&main, &BTreeMap::new()).unwrap();
+        assert_eq!(merged.names.get("-K950").copied(), id);
+        assert_eq!(merged.pages[0].symbols.iter().find(|s| s.id == symbol).unwrap().tag, "-K950");
+    }
+}
+
+#[test]
 fn a_stored_branch_reads_back_the_same() {
     let (_, b) = branched(|p| p.pages[0].description = "Branch".into());
     let files = b.to_files().unwrap();
@@ -236,12 +277,14 @@ fn branches_are_made_once_listed_and_discarded() {
     let branches = Branches::new(fs.clone(), Path::new("/plant"));
     let mut main = demo_project();
     assert!(branches.names().is_empty());
-    for bad in ["", "../x", "a b", "a/b"] {
+    for bad in ["", "../x", "a b", "a/b", "con", "NUL", "com1", "x".repeat(65).as_str()] {
         assert!(branches.create(bad, &mut main).is_err(), "{bad}");
     }
     branches.create("b", &mut main).unwrap();
     branches.create("a", &mut main).unwrap();
     assert!(branches.create("a", &mut main).is_err());
+    assert!(branches.create("A", &mut main).is_err(), "one folder on Windows and macOS");
+    assert!(!branches.exists("A") && branches.open("A").is_err());
     assert_eq!(branches.names(), ["a", "b"]);
     branches.discard("a").unwrap();
     assert!(branches.discard("a").is_err() && branches.open("a").is_err());
