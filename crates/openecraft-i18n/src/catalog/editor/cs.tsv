@@ -1228,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Topná tělesa, ro
 Height (mm)	Výška (mm)
 Height above sea level	Nadmořská výška
 Height above the floor	Výška nad podlahou
-Height above the mounting plate	Výška nad montážní deskou
 Height above the plate	Výška nad deskou
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Výška jeho dolní hrany nad podlahou: police na stěně, závěsná skříňka
 Height of the eyes	Výška očí
@@ -2653,6 +2652,7 @@ Servers	Servery
 Service space in front	Servisní prostor vpředu
 Set base point	Nastavit základní bod
 Set by hand	Nastavit ručně
+Set length	Zadaná délka
 Set the cable lengths to the planned cut lengths	Nastavit délky kabelů na plánované délky řezu
 Set value	Nastavit hodnotu
 Sets the aspects of the pages and adds the template's identifiers	Nastaví aspekty stránek a přidá identifikátory šablony

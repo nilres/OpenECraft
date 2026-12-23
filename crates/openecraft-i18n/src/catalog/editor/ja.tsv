@@ -1197,7 +1197,6 @@ Heating elements, heating circuit manifolds and control boxes	発熱体、暖房
 Height (mm)	高さ (mm)
 Height above sea level	標高
 Height above the floor	床面からの高さ
-Height above the mounting plate	取付板からの高さ
 Height above the plate	板からの高さ
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	下端の床からの高さ: 壁の棚、吊り戸棚
 Height of the eyes	目の高さ
@@ -2573,6 +2572,7 @@ Servers	サーバー
 Service space in front	前面のサービススペース
 Set base point	基点を設定
 Set by hand	手動で設定
+Set length	指定した長さ
 Set the cable lengths to the planned cut lengths	ケーブル長を計画された切断長に設定します
 Set value	値を設定
 Sets the aspects of the pages and adds the template's identifiers	ページのアスペクトを設定し、テンプレートの識別子を追加します

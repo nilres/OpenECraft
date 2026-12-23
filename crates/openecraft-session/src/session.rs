@@ -9,7 +9,7 @@ use openecraft_core::fsys::Fs;
 use openecraft_core::store::history::Writer;
 use openecraft_core::store::{cache, fold, layout, replay, ProjectFolderStore, ProjectStore};
 use openecraft_core::engine::replay::Conflict;
-use openecraft_api::{Check, Plugins, Report, ReportList, Told};
+use openecraft_api::{Answer, Check, Heard, Plugins, Report, ReportList, Told};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
@@ -266,8 +266,12 @@ pub struct Session {
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
     told: Told,
-    /// The event handlers running beside the window, one round at a time under the one key `()`: their errors.
-    telling: Slots<(), Vec<String>>,
+    /// The event handlers running beside the window, one round at a time under the one key `()`, with the count of
+    /// projects opened (`openings`) they were started at.
+    telling: Slots<(), (u64, Heard)>,
+    openings: u64,
+    /// The edits the event handlers ask for, run by the next refresh without an edit under way.
+    answers: Vec<Answer>,
     index_writes: Option<u64>,
     /// The count of writes at the last commit: a commit without a write since compares nothing.
     committed_writes: u64,
@@ -690,6 +694,8 @@ impl Session {
             views: Default::default(),
             told,
             telling: Slots::default(),
+            openings: 0,
+            answers: Vec::new(),
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
@@ -890,6 +896,8 @@ impl Session {
         self.history.replace(&self.prj, command);
         self.writer.log_restarted();
         self.told = Told::at(&self.history);
+        self.openings += 1;
+        self.answers.clear();
     }
 
     /// The undo steps of this client in earlier sessions of its project folder, from the history and
@@ -2198,8 +2206,15 @@ impl Session {
     /// again with it).
     pub fn refresh(&mut self, plugins: &Plugins, editing: bool) {
         self.keep_shown_drawings();
+        self.hear_plugins();
+        self.run_answers(plugins, editing);
         self.refresh_analysis(plugins);
         self.tell_plugins(plugins);
+        // Without a runner the handlers have answered already, and no frame comes for it (at most `MAX_CHAIN` rounds).
+        while self.runner.is_none() && self.run_answers(plugins, editing) {
+            self.refresh_analysis(plugins);
+            self.tell_plugins(plugins);
+        }
         self.refresh_index(editing);
     }
 
@@ -2297,28 +2312,67 @@ impl Session {
     /// is a runner ([`Session::set_runner`]), since a plugin program may take long. While they run the next event
     /// waits and gathers what changes, so that events keep their order and none is lost.
     fn tell_plugins(&mut self, plugins: &Plugins) {
-        for (_, outcome) in self.telling.finished() {
-            match outcome {
-                Outcome::Done(errors) => self.refused.extend(errors),
-                Outcome::Failed(e) => self.refused.push(e),
-                Outcome::Cancelled => {}
-            }
-        }
-        if !self.telling.is_empty() {
+        self.hear_plugins();
+        // An edit that waits comes first: the next event tells of it too.
+        if !self.telling.is_empty() || !self.answers.is_empty() {
             return;
         }
         let event = plugins.change_event(&self.history, self.told);
         self.told = Told::at(&self.history);
         let Some(event) = event else { return };
-        let handlers = plugins.event_handlers();
+        let handlers = plugins.event_handlers(self.history.committed());
         // The committed project: the open one may hold a drag.
         let Some(runner) = self.runner.clone() else {
-            self.refused.extend(openecraft_api::tell(&handlers, self.history.committed(), &event));
+            let heard = openecraft_api::tell(&handlers, self.history.committed(), &event);
+            self.take_heard(heard);
             return;
         };
+        let opening = self.openings;
         let (prj, lang) = (self.history.committed().clone(), openecraft_i18n::lang());
-        let job = move |_: &Ctx| openecraft_i18n::with_lang(lang, || openecraft_api::tell(&handlers, &prj, &event));
+        let job = move |_: &Ctx| openecraft_i18n::with_lang(lang, || (opening, openecraft_api::tell(&handlers, &prj, &event)));
         self.telling.start(&runner, (), openecraft_i18n::tr("Plugins"), job);
+    }
+
+    /// Takes what the event handlers that finished beside the window gave; the edits only for the project they were told of.
+    fn hear_plugins(&mut self) {
+        for (_, outcome) in self.telling.finished() {
+            match outcome {
+                Outcome::Done((opening, heard)) if opening == self.openings => self.take_heard(heard),
+                Outcome::Done((_, heard)) => self.refused.extend(heard.errors),
+                Outcome::Failed(e) => self.refused.push(e),
+                Outcome::Cancelled => {}
+            }
+        }
+    }
+
+    fn take_heard(&mut self, heard: Heard) {
+        self.refused.extend(heard.errors);
+        self.answers.extend(heard.answers);
+    }
+
+    /// Runs the edits the event handlers asked for, each as one undo step on the project as it is now. While the user is
+    /// `editing` they wait. Gives whether there were any.
+    fn run_answers(&mut self, plugins: &Plugins, editing: bool) -> bool {
+        if self.answers.is_empty() || editing || self.has_open_ops() {
+            return false;
+        }
+        // What is written but not committed yet is the user's.
+        self.commit(true);
+        for answer in std::mem::take(&mut self.answers) {
+            let ran = plugins.answered(&answer, &self.history, &self.prj).and_then(|batch| {
+                let Some(batch) = batch else { return Ok(()) };
+                self.history.cause = Some(answer.cause.clone());
+                let origin = openecraft_core::engine::Origin::Plugin;
+                let ran = match batch.as_slice() {
+                    [(command, args)] => self.run_command(plugins, command, origin, args).map(|_| ()),
+                    _ => self.run_batch(plugins, &batch, origin).map(|_| ()),
+                };
+                self.history.cause = None;
+                ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
+            });
+            self.refused.extend(ran.err());
+        }
+        true
     }
 
     /// Rebuilds the analysis like [`Session::refresh`], but not the device index: a
@@ -2688,12 +2742,20 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.history.try_track_ops(&self.prj, ops, "follow_report_blocks") {
+        match self.track_following(ops, "follow_report_blocks") {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             // No step holds the pages: they are taken back, the project stays as committed.
             Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
         }
+    }
+
+    /// A step that follows from the one before and joins it: the event handlers answer that one only.
+    fn track_following(&mut self, ops: Vec<Op>, command: &str) -> Result<bool, openecraft_core::engine::EngineError> {
+        self.history.told_only = true;
+        let done = self.history.try_track_ops(&self.prj, ops, command);
+        self.history.told_only = false;
+        done
     }
 
     /// Accepted messages stored by the key their finding had before its check named its objects
@@ -2730,7 +2792,7 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.history.try_track_ops(&self.prj, ops, "follow_former_keys") {
+        match self.track_following(ops, "follow_former_keys") {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             Err(_) => self.history.drop_uncommitted(&mut self.prj.project),

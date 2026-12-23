@@ -1641,7 +1641,6 @@ Heating elements, heating circuit manifolds and control boxes	Lämmityselementit
 Height (mm)	Korkeus (mm)
 Height above sea level	Korkeus merenpinnasta
 Height above the floor	Korkeus lattiasta
-Height above the mounting plate	Korkeus asennuslevyn yläpuolella
 Height above the plate	Korkeus levyn yläpuolella
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Sen alareunan korkeus lattiasta: hylly seinällä, roikkuva kaappi
 Height of the eyes	Silmien korkeus
@@ -3429,6 +3428,7 @@ Service space in front	Huoltotila edessä
 Set base point	Aseta peruspiste
 Set by hand	Aseta käsin
 Set for the project	Asetettu projektille
+Set length	Asetettu pituus
 Set one by one	Aseta yksitellen
 Set scale	Aseta mittakaava
 Set the cable lengths to the planned cut lengths	Aseta kaapelien pituuksiksi suunnitellut katkaisupituudet
