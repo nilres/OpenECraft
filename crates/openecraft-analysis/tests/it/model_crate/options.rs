@@ -715,11 +715,11 @@ fn a_kept_page_comes_back_after_the_page_named() {
 fn another_state_of_switched_off_content_comes_back_switched_off() {
     let (mut prj, id) = mixed();
     set_active(&mut prj, "Off", false).unwrap();
-    let symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
+    let mut symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
         Item::Symbol(s) => Some(s.clone()),
         _ => None,
     });
-    let mut symbol = symbols.last().unwrap();
+    let mut symbol = symbols.next_back().unwrap();
     symbol.function_text = "Another state".into();
     prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Symbol(symbol), order: Vec::new() }]);
     settle(&mut prj);
@@ -877,6 +877,22 @@ fn what_only_switched_off_content_uses_is_in_use() {
     assert_eq!((symlib::usage(&prj, "user:own"), symlib::usage_counts(&prj).get("user:own")), (1, Some(&1)));
     // Nothing else of the project is read as switched on by this.
     assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty());
+}
+
+#[test]
+fn a_dictionary_entry_with_a_placeholder_that_only_switched_off_content_fits_is_in_use() {
+    use openecraft_core::{maintenance, translation};
+    let mut prj = used_while_off();
+    set_active(&mut prj, "Off", true).unwrap();
+    prj.pages[0].texts[0].text = "Only here 7".into();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!(prj.pages[0].texts.is_empty());
+    for line in ["Only here %0", "Spare %0"] {
+        prj.languages.dictionary.insert(line.into(), Default::default());
+    }
+    assert_eq!(maintenance::plan(&prj, &Default::default()).remove.translations, ["Spare %0"]);
+    assert_eq!(translation::remove_unused(&mut prj), 1);
+    assert!(prj.languages.dictionary.contains_key("Only here %0"));
 }
 
 #[test]

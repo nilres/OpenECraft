@@ -1295,6 +1295,7 @@ Names snapshot {}, which the files do not have	Посилається на зн�
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Needs the right {}	Потрібне право {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не є ні книгою Excel (.xlsx), ні файлом CSV в UTF-8
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)
@@ -2233,8 +2234,12 @@ The coordinates of the reference point {} are not valid	Координати о�
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
+The drawing has more than {} MB	Креслення більше за {} МБ
+The drawing has more than {} objects	У кресленні понад {} об'єктів
 The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
+The drawing refers to the block {}, which it does not define	Креслення посилається на блок {}, якого не визначає
 The embedded copy of the reference drawing is damaged	Вбудована копія опорного креслення пошкоджена
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Очі спостерігача розташовані щонайменше на 300 mm над підлогою та під стелею на {} mm
@@ -2477,7 +2482,6 @@ Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown macro	Невідомий макрос
 Unknown mounting point: {}	Невідома точка монтажу: {}
-Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
 Unknown representation type: {}	Невідомий тип подання: {}
 Unknown revision	Невідома ревізія
@@ -2878,6 +2882,7 @@ yellow	жовтий
 {}: category 4 needs a high DCavg and MTTFd	{}: категорія 4 потребує високих DCavg і MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: категорія {} потребує DCavg щонайменше 60 %
 {}: category {} needs measures against common cause failure	{}: категорія {} потребує заходів проти відмов зі спільної причини
+{}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})

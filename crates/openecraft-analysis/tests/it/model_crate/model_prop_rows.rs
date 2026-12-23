@@ -166,7 +166,7 @@ fn rows_are_saved_and_reloaded_equal() {
     assert!(json.contains("property_rows") && !json.contains("\"user.power\": \"2000\""));
     let back = Project::from_json(&json).unwrap();
     assert_eq!(back.property_rows, prj.property_rows);
-    assert_eq!(back.format, openecraft_core::model::NEWEST_FORMAT, "property ids need the newest format");
+    assert_eq!(back.format, openecraft_core::model::NEWEST_FORMAT);
     assert_eq!(Project { format: prj.format, ..back }, prj);
     assert!(!Project::default().to_json().contains("property_rows"), "an empty table is not written");
     // As split files, in the index.
@@ -536,12 +536,10 @@ fn revisions_and_comparisons_see_custom_values_and_old_files_do_not_look_changed
 }
 
 /// #1211: the built-in numbers with a unit are quantities. Values of a file before, in the unit
-/// of the property in the maps, become rows in SI when it is read; shown as before, and a
-/// project with such rows is written in the newest format, which older builds refuse.
+/// of the property in the maps, become rows in SI when it is read; shown as before.
 #[test]
 fn built_in_quantities_move_into_rows_in_si() {
     let mut prj = project();
-    assert!(prj.file_format() < openecraft_core::model::NEWEST_FORMAT);
     let values = &mut prj.devices.entry("-M1".into()).or_default().values;
     values.insert("device.rated_power".into(), "5,5".into());
     values.insert("device.temp_max".into(), "40".into());

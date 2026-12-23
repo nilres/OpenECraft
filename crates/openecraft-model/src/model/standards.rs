@@ -32,7 +32,7 @@ pub const GENERAL: &str = "general";
 pub const ONE: &str = "project";
 
 /// The kinds of library items, as `Project::library_keys` and the library files name them.
-pub const KINDS: [&str; 26] = [
+pub const KINDS: [&str; 27] = [
     "part",
     "symbol",
     "title_block",
@@ -59,6 +59,7 @@ pub const KINDS: [&str; 26] = [
     "export_profile",
     "revision_index_scheme",
     "segment_definition",
+    "script",
 ];
 
 /// The kinds a standard other than General can hold: every path reads them through the
@@ -326,6 +327,12 @@ impl Project {
     /// The items of General: the project's own fields.
     pub fn general_shelf(&self) -> Shelf<'_> {
         Shelf { plot_frame: &self.forms.frames, macros: &self.layout.macros, page_template: &self.page_templates, plot_style_table: self.plot_table.as_ref() }
+    }
+
+    /// The items of every standard the project's files hold: General's and those of all libraries,
+    /// also of one no list names.
+    pub fn shelves(&self) -> impl Iterator<Item = Shelf<'_>> {
+        std::iter::once(self.general_shelf()).chain(self.standards.libraries.values().map(Library::shelf))
     }
 
     /// Drops the pin of `key` of `kind` to General once General no longer has the item: deleting

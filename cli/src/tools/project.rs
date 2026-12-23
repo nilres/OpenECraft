@@ -9,7 +9,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 const DISCARD: Param = optional("discard", Kind::Bool, tr_const!("Discard unsaved changes of the open project"));
-pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak"));
+pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"));
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -83,7 +83,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "save_project",
         help: tr_const!("Saves the project to its file or to a new path"),
-        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it"))],
+        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"))],
         needs_project: true,
         run: save_project,
     },
@@ -433,7 +433,7 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
+    let batch = openecraft_api::output::batch_steps(&s.plugins, s.project().ok(), a.0)?;
     if a.flag("dry_run") {
         return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
     }
