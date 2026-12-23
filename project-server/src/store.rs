@@ -3,8 +3,10 @@
 //! editor like any other project) and a state file (`<name>.state.json`: revision,
 //! id counter, who created and last changed it, what it was copied from) in the data
 //! directory, and the folders the projects are sorted in (`folders.json`, [`Folders`]).
-//! A change writes only the files it concerns, each atomically.
+//! A change writes only the files it concerns, each atomically. Before a save raises the file
+//! format of a project its files are kept ([`backup`]).
 
+use crate::backup;
 use crate::folders::{self as tree, Folders};
 use openecraft_core::collab::{name_key, stored_name, CopySource, ProjectMeta, ID_BLOCK};
 use openecraft_core::model::{FileFormat, Project, NEWEST_FORMAT};
@@ -21,11 +23,11 @@ const STATE_EXT: &str = "state.json";
 /// Earlier revisions kept per project (in memory) to find what a save changed.
 pub const KEPT_REVISIONS: usize = 16;
 
-#[derive(Default, Serialize, Deserialize)]
+#[derive(Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-struct State {
+pub(crate) struct State {
     revision: u64,
-    next_id: u64,
+    pub(crate) next_id: u64,
     /// Missing in the state files of earlier versions: not known.
     #[serde(flatten)]
     meta: ProjectMeta,
@@ -140,7 +142,7 @@ impl Store {
                 let format = std::fs::read(&path).ok().and_then(|index| openecraft_core::storage::index_format(&index)).unwrap_or(project.format);
                 (project, format)
             };
-            let state_path = dir.join(format!("{name}.{STATE_EXT}"));
+            let state_path = state_file(dir, &name);
             let state: State = match std::fs::read_to_string(&state_path) {
                 Ok(text) => serde_json::from_str(&text).map_err(|e| invalid(e.to_string()))?,
                 Err(e) if e.kind() == io::ErrorKind::NotFound => State::default(),
@@ -195,11 +197,22 @@ impl Store {
     }
 
     /// Stores `entry` under `name`: in memory only if writing the files succeeded. The files are
-    /// written in the format of the project ([`Entry::format`]).
+    /// written in the format of the project ([`Entry::format`]); the first time they are raised to
+    /// a newer one the state before is kept, without that copy nothing is written.
     fn put(&mut self, name: &str, mut entry: Entry) -> io::Result<()> {
         entry.project.next_id = entry.next_id;
         entry.format = entry.project.file_format();
         if let Some(dir) = &self.dir {
+            if let Some(from) = self.projects.get(name).map(|old| old.format).filter(|from| *from < entry.format) {
+                match backup::keep(dir, name, entry.format) {
+                    Ok(Some(kept)) => log::info!("{name} changes from file format {from} to {}: the project as it was is kept in {}", entry.format, kept.display()),
+                    Ok(None) => {}
+                    Err(e) => {
+                        let e = format!("{name} was not saved: it would change from file format {from} to {}, and the server could not keep a copy of it before ({e}); the stored project is unchanged", entry.format);
+                        return Err(io::Error::other(e));
+                    }
+                }
+            }
             let path = index(dir, name);
             let files = self.tracked.entry(name.to_string()).or_default();
             match folder::save_tracked(&path, &entry.project, files) {
@@ -234,7 +247,7 @@ impl Store {
             self.tracked.remove(name);
             if let Some(dir) = &self.dir {
                 let _ = std::fs::remove_dir_all(dir.join(name));
-                let _ = std::fs::remove_file(dir.join(format!("{name}.{STATE_EXT}")));
+                let _ = std::fs::remove_file(state_file(dir, name));
             }
         }
         result
@@ -268,7 +281,7 @@ impl Store {
         Ok(revision)
     }
 
-    /// Removes the project with its folder and state file.
+    /// Removes the project with its folder, its state file and the copies kept of it ([`backup`]).
     pub fn delete(&mut self, name: &str) -> io::Result<()> {
         if self.projects.remove(name).is_none() {
             return Err(io::Error::new(io::ErrorKind::NotFound, name.to_string()));
@@ -283,7 +296,7 @@ impl Store {
             }
         }
         if let Some(dir) = &self.dir {
-            let removed = [std::fs::remove_dir_all(dir.join(name)), std::fs::remove_file(dir.join(format!("{name}.{STATE_EXT}")))];
+            let removed = [std::fs::remove_dir_all(dir.join(name)), std::fs::remove_file(state_file(dir, name)), backup::remove(dir, name)];
             for result in removed {
                 match result {
                     Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e),
@@ -320,7 +333,7 @@ impl Store {
 /// Writes the state file of the project `name` of `entry`.
 fn write_state(dir: &Path, name: &str, entry: &Entry) -> io::Result<()> {
     let state = State { revision: entry.revision, next_id: entry.next_id, meta: entry.meta.clone(), copied_from: entry.copied_from.clone() };
-    write(&dir.join(format!("{name}.{STATE_EXT}")), &serde_json::to_string_pretty(&state).map_err(io::Error::other)?)
+    write(&state_file(dir, name), &serde_json::to_string_pretty(&state).map_err(io::Error::other)?)
 }
 
 /// Why a project of the file format `format` is refused (D-R5): one of a newer format is
@@ -342,8 +355,13 @@ fn refuse_newer(project: &Project) -> io::Result<()> {
 }
 
 /// Index file of the project `name` in the data directory.
-fn index(dir: &Path, name: &str) -> PathBuf {
+pub(crate) fn index(dir: &Path, name: &str) -> PathBuf {
     dir.join(name).join(format!("{name}.{INDEX_EXT}"))
+}
+
+/// State file of the project `name` in the data directory.
+pub(crate) fn state_file(dir: &Path, name: &str) -> PathBuf {
+    dir.join(format!("{name}.{STATE_EXT}"))
 }
 
 /// Writes a temporary file first so a crash never leaves a half written file.
