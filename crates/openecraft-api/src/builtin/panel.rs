@@ -997,6 +997,11 @@ fn place_panel_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let ei=enclosure_index(prj,a.req("enclosure"))?;
         let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
         if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
+        let (tag,terminal)=(a.req("tag"),a.str("terminal").unwrap_or(""));
+        if let Some(e)=openecraft_core::strips::placed_in(prj,tag,terminal).filter(|_|!terminal.is_empty()||!a.flag("single_part")) {
+            let what=if terminal.is_empty() {tag.to_string()} else {format!("{tag}:{terminal}")};
+            return Err(tr_fmt!("{} is already placed in enclosure {}: change its position with set_panel_item",what,e));
+        }
         let item=PanelItem {id:prj.new_id(),tag:a.req("tag").into(),terminal:a.str("terminal").unwrap_or("").into(),part:a.str("part").unwrap_or("").into(),
             kind:panel::ItemKind::Device,face,x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),
             w:num_in(a,"width",1e-3,NO_MAX)?.unwrap_or(1.),h:num_in(a,"height",1e-3,NO_MAX)?.unwrap_or(1.),d:num_in(a,"depth",0.,NO_MAX)?.unwrap_or(0.),
