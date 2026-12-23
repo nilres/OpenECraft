@@ -82,7 +82,7 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
         "mcp" => {
             if let Some((_, url)) = inv.params.iter().find(|(k, _)| k == "attach") {
                 let (url, token) = mcp::editor_from(url.as_deref(), inv.options.token.as_deref())?;
-                mcp::attach(&url, &token, std::io::stdin().lock(), std::io::stdout().lock(), |r| openecraft_client::ehttp::fetch_blocking(&r))?;
+                mcp::attach(&url, &token, std::io::stdin().lock(), std::io::stdout().lock(), |r| parts_server::Transport::fetch(&parts_server::Http, &r))?;
                 return Ok(String::new());
             }
             // A PLC outside the simulation reaches machines on the network: only the ones named.
@@ -91,7 +91,7 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
             }
             (session.mcp_tools, session.mcp_tools_restricted) = mcp::tools_from_env();
             session.mcp_root = mcp::root_from_env();
-            mcp::serve(&mut session, std::io::stdin().lock(), std::io::stdout().lock())?;
+            mcp::serve(&mut session, std::io::BufReader::new(std::io::stdin()), std::io::stdout().lock())?;
             Ok(String::new())
         }
         "version" => Ok(version()),
