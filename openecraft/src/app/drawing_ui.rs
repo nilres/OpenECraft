@@ -1185,7 +1185,8 @@ impl App {
             ui.label(tr_fmt!("New tag for {}", old));
             let r = ui.text_edit_singleline(&mut new);
             // A device that has the tag already is joined, after the dialog said so: by a click, not by Enter.
-            merge = placement_ops::meets_device(&self.session.prj, &old, new.trim()) && old.trim() == old;
+            // A tag the plain rename takes (of a cable that shares it with a device) stays a rename.
+            merge = placement_ops::meets_device(&self.session.prj, &old, new.trim()) && old.trim() == old && ops::rename_problem_split(&self.session.prj, &old, new.trim()).0.is_some();
             let (problem, released) = if merge {
                 (placement_ops::merge_problem(&self.session.prj, &old, new.trim()), ops::rename_released(&self.session.prj, &old))
             } else {
