@@ -182,6 +182,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("remove_control_point", json!({ "key": "-W1" }));
     c.step("lay_route", json!({ "key": "-Q1:2|-K1:1", "points": [{ "x": 300, "y": 460 }] }));
     c.step("remove_control_point", json!({ "key": "-Q1:2|-K1:1" }));
+    c.step("stack_route", json!({ "key": "-Q1:2|-K1:1", "place": "bottom" }));
+    c.step("stack_route", json!({ "key": "-Q1:2|-K1:1", "place": "automatic" }));
     c.step("follow_route", json!({ "key": "-Q1:4|-K1:3", "leader": "-Q1:2|-K1:1" }));
     c.step("remove_control_point", json!({ "key": "-Q1:4|-K1:3" }));
     c.step("set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "first", "diameter": 11.5 }));
@@ -358,4 +360,30 @@ fn a_route_is_laid_in_one_step_and_tells_how_it_came_out() {
         assert!(e.contains(says), "{e}");
     }
     assert_eq!(s.project().unwrap().layout.controls, before);
+}
+
+#[test]
+fn routes_are_stacked_in_the_cable_ducts() {
+    let mut s = demo();
+    let (a, b) = ("-Q1:2|-K1:1", "-Q1:4|-K1:3");
+    let ways = |s: &mut Session, key: &str| run(s, "show_route", json!({ "key": key })).unwrap();
+    let before = ways(&mut s, a);
+    assert_eq!(before["layer"], 0);
+    let out = run(&mut s, "stack_route", json!({ "key": a, "place": "bottom" })).unwrap();
+    assert_eq!((&out["layer"], &out["route"]["layer"], &out["route"]["way"]), (&json!(-1), &json!(-1), &before["way"]));
+    assert_eq!(run(&mut s, "stack_route", json!({ "key": b, "place": "under", "other": a })).unwrap()["layer"], -2);
+    assert_eq!(run(&mut s, "stack_route", json!({ "key": b, "place": "over", "other": a })).unwrap()["layer"], 0);
+    assert_eq!(run(&mut s, "stack_route", json!({ "key": b, "place": "top" })).unwrap()["layer"], 1);
+    // It is no route laid by hand, and stays stacked when its control points go.
+    assert!(run(&mut s, "list_routing", json!({ "by_hand": true })).unwrap()["items"].as_array().unwrap().is_empty());
+    run(&mut s, "lay_route", json!({ "key": a, "points": [{ "x": 300, "y": 460 }] })).unwrap();
+    run(&mut s, "remove_control_point", json!({ "key": a })).unwrap();
+    assert_eq!(ways(&mut s, a)["layer"], -1);
+    for args in [json!({ "key": a, "place": "under", "other": a }), json!({ "key": a, "place": "under" }), json!({ "key": a, "place": "beside" }), json!({ "key": "-X9:1|-X9:2", "place": "top" })] {
+        assert!(run(&mut s, "stack_route", args.clone()).is_err(), "{args}");
+    }
+    for key in [a, b] {
+        run(&mut s, "stack_route", json!({ "key": key, "place": "automatic" })).unwrap();
+    }
+    assert!(s.project().unwrap().layout.controls.is_empty());
 }

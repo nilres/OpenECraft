@@ -195,6 +195,22 @@ fn a_route_follows_the_one_clicked() {
 }
 
 #[test]
+fn a_route_is_put_under_the_one_clicked() {
+    let mut b = Bench::new(View::Front);
+    b.ui.select_key(&b.an, LEAD);
+    b.ui.choose_tool(Tool::RouteByHand);
+    for (x, y) in [(140.0, 460.0), (300.0, 460.0), (300.0, 560.0)] {
+        b.click(b.plate(x, y));
+    }
+    b.key(Key::Enter, false);
+    b.ui.select_key(&b.an, OTHER);
+    b.ui.choose_tool(Tool::LayUnder);
+    b.click(b.plate(230.0, 460.0));
+    let c = b.prj.layout.controls.iter().find(|c| c.key == OTHER).unwrap();
+    assert_eq!((&b.ui.tool, c.layer, c.points.len(), &c.follow), (&Tool::Select, -1, 0, &None), "{}", b.ui.status);
+}
+
+#[test]
 fn control_points_are_set_on_surfaces_in_the_3d_view() {
     let mut b = Bench::new(View::ThreeD);
     b.ui.door_open = true;

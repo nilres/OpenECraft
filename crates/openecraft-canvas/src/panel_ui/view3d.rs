@@ -455,7 +455,7 @@ impl PanelUi {
                 self.hand_3d(prj, an, point.map(|p| p.0));
                 return;
             }
-            if self.tool == Tool::FollowRoute {
+            if matches!(self.tool, Tool::FollowRoute | Tool::LayUnder) {
                 self.take_follower(an);
                 self.deselect();
                 self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);

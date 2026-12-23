@@ -77,6 +77,7 @@ struct TubeWay {
     as_is: bool,
     /// Tied into bundles with the ones it runs together with (see [`Way`]).
     tied: bool,
+    layer: i32,
     /// The direction it leaves its ends in (see [`Way`]).
     leave: [V3; 2],
     /// How far it goes on into the openings at its ends once it is laid ([`super::routing_ui::RouteLine`]).
@@ -794,6 +795,7 @@ struct LayoutWay {
     steps: usize,
     held: bool,
     tied: bool,
+    layer: i32,
     leave: [V3; 2],
     straight: [f32; 2],
 }
@@ -803,7 +805,7 @@ impl LayoutInput {
     fn key(&self) -> u64 {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         for w in &self.ways {
-            (w.points.len(), w.bends.len(), w.steps, w.held, w.tied).hash(&mut h);
+            (w.points.len(), w.bends.len(), w.steps, w.held, w.tied, w.layer).hash(&mut h);
             w.points.iter().chain(&w.leave).flatten().chain(&w.bends).chain(&w.rest).chain(&w.straight).chain([&w.diameter, &w.below]).for_each(|v| v.to_bits().hash(&mut h));
         }
         (self.obstacles.len(), self.insides.len(), self.channels.len()).hash(&mut h);
@@ -814,7 +816,7 @@ impl LayoutInput {
 
     /// The ways laid out; `None` when `progress` (rounds done, of all) answers false.
     fn lay_out(&self, progress: &dyn Fn(usize, usize) -> bool) -> Option<Vec<Vec<V3>>> {
-        let ways: Vec<Way> = self.ways.iter().map(|w| Way { points: &w.points, radii: &w.bends, diameter: w.diameter, rest: w.rest, below: w.below, steps: w.steps, held: w.held, tied: w.tied, leave: w.leave, straight: w.straight }).collect();
+        let ways: Vec<Way> = self.ways.iter().map(|w| Way { points: &w.points, radii: &w.bends, diameter: w.diameter, rest: w.rest, below: w.below, steps: w.steps, held: w.held, tied: w.tied, layer: w.layer, leave: w.leave, straight: w.straight }).collect();
         bundles::lay_out(&ways, LANE_CELL, &self.obstacles, &self.channels, &self.insides, progress)
     }
 }
@@ -2448,7 +2450,7 @@ impl PanelUi {
                     let path: Vec<V3> = path.iter().map(|q| pose.apply(*q)).collect();
                     if diameter > 0.0 {
                         let bends = vec![bend; path.len()];
-                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, leave: leave.map(|x| pose.turn(x)), into: [0.0; 2], ends, door }));
+                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, layer: openecraft_core::routing3d::manual::layer(&prj.layout, &openecraft_core::routing3d::wire_key(wire)), leave: leave.map(|x| pose.turn(x)), into: [0.0; 2], ends, door }));
                         continue;
                     }
                     let points = with_door(&path, &door, delta);
@@ -2522,7 +2524,7 @@ impl PanelUi {
         for line in self.routing_lines_3d(prj, an, &keys, &to_view, selected_wire, self.route_drawn_selected()) {
             if line.diameter > 0.0 {
                 let (sides, steps) = if matches!(line.target, RouteRef::Wire(_)) { (WIRE_SIDES, 2) } else { (TUBE_SIDES, 4) };
-                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, leave: line.leave, into: line.into, ends: line.ends, door: Vec::new() });
+                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, layer: line.layer, leave: line.leave, into: line.into, ends: line.ends, door: Vec::new() });
                 continue;
             }
             let way = way_of(&line.target).map_or(NONE, |of| s.add_way(of, line.looks, Some(Top::Line { points: line.points.clone(), diameter: 0.0 })));
@@ -2564,7 +2566,7 @@ impl PanelUi {
         for t in pending.iter_mut().filter(|t| t.as_is && t.rest != [0.0; 3]) {
             (t.points, t.bends) = bundles::over_walls(&t.points, &t.bends, t.diameter / 2.0, &channels);
         }
-        let ways = pending.iter().map(|t| LayoutWay { points: t.points.clone(), bends: t.bends.clone(), diameter: t.diameter, rest: t.rest, below: t.below, steps: t.steps, held: t.as_is, tied: t.tied, leave: t.leave, straight: t.ends.each_ref().map(|e| e.straight) }).collect();
+        let ways = pending.iter().map(|t| LayoutWay { points: t.points.clone(), bends: t.bends.clone(), diameter: t.diameter, rest: t.rest, below: t.below, steps: t.steps, held: t.as_is, tied: t.tied, layer: t.layer, leave: t.leave, straight: t.ends.each_ref().map(|e| e.straight) }).collect();
         let laid = match lay_out(LayoutInput { ways, obstacles, channels, insides }) {
             Ok(ways) => ways,
             Err(key) => {

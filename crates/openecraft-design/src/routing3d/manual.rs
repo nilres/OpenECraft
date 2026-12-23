@@ -1099,6 +1099,51 @@ fn record<'a>(prj: &'a mut Project, key: &str) -> &'a mut RouteControl {
     &mut controls[i]
 }
 
+/// Where a route is to lie in the cable ducts ([`stack`]).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Place {
+    /// Under all others, over all others.
+    Bottom,
+    Top,
+    /// Under or over the route of this key.
+    Under(String),
+    Over(String),
+    /// With all routes nothing is set for.
+    Automatic,
+}
+
+/// The layer of the route `key` in the cable ducts ([`RouteControl::layer`]).
+pub fn layer(layout: &Layout, key: &str) -> i32 {
+    control(layout, key).map_or(0, |c| c.layer)
+}
+
+/// Puts the route `key` where it is to lie in the cable ducts and returns its layer.
+pub fn stack(prj: &mut Project, routing: &Routing, key: &str, place: &Place) -> Result<i32, String> {
+    routed(routing, key)?;
+    let others = || prj.layout.controls.iter().filter(|c| c.key != key).map(|c| c.layer).chain([0]);
+    let beside = |other: &str| match routed(routing, other) {
+        Ok(_) if other == key => Err(tr("A route cannot lie under or over itself").to_string()),
+        Ok(_) => Ok(layer(&prj.layout, other)),
+        Err(e) => Err(e),
+    };
+    let to = match place {
+        Place::Bottom => others().min().unwrap_or(0) - 1,
+        Place::Top => others().max().unwrap_or(0) + 1,
+        Place::Under(other) => beside(other)? - 1,
+        Place::Over(other) => beside(other)? + 1,
+        Place::Automatic => 0,
+    };
+    if to != 0 {
+        record(prj, key).layer = to;
+    } else if let Some(i) = prj.layout.controls.iter().position(|c| c.key == key) {
+        prj.layout.controls[i].layer = 0;
+        if prj.layout.controls[i].points.is_empty() && prj.layout.controls[i].follow.is_none() {
+            prj.layout.controls.remove(i);
+        }
+    }
+    Ok(to)
+}
+
 /// The corners of the polyline that make its shape: without them it would run more than
 /// `off` mm elsewhere.
 fn main_corners(line: &[V3], off: f32) -> Vec<V3> {
@@ -1248,7 +1293,7 @@ pub fn set_slant(prj: &mut Project, routing: &Routing, key: &str, n: usize, slan
         len if n == len && len > 0 => c.slant_end = slant,
         _ => {
             if c.points.is_empty() {
-                prj.layout.controls.retain(|c| c.key != key || c.follow.is_some());
+                prj.layout.controls.retain(|c| c.key != key || c.follow.is_some() || c.layer != 0);
             }
             return Err(tr_fmt!("Route {} has no control point {}", key, n + 1));
         }

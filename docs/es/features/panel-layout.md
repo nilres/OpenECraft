@@ -1671,6 +1671,16 @@ con `exact`. Cada una de estas órdenes responde con la `route` resultante: long
 camino, `missed_points`, `automatic_stretches` y `problem`. `list_routing` con `by_hand`
 lista solo los recorridos tendidos a mano y los que siguen a otro.
 
+**Capas en las canaletas.** El enrutado llena una canaleta desde su fondo, fila sobre fila;
+donde un recorrido atraviesa una pared de la canaleta, sube por encima del borde cerrado. *Capa en la
+canaleta* en el menú contextual de un hilo, cable o tubo lo pone *Abajo del todo*, *Arriba
+del todo* o, con *Debajo de otro…*, debajo del que se haga clic a continuación;
+*Automático* lo deshace. Cada capa empieza una fila propia mientras la canaleta sea lo bastante
+profunda para todas; en una canaleta más llena solo queda el orden. La capa vale en todas las canaletas por
+las que pasa el recorrido y se mantiene cuando se tiende de otra manera. Los recorridos con puntos de
+paso están donde están estos y no tienen capa. Comando: `stack_route` con `place`
+(`bottom`, `top`, `under` u `over` con `other`, `automatic`).
+
 **Empotrado en las salas.** Cada cable, hilo y tubo se tiende en las salas *en
 superficie* (como arriba), *empotrado en la pared* o *empotrado en el suelo*: como dicen
 las reglas de tendido (*Tendido en las salas*, comando `routing_rules` con `laying`) o

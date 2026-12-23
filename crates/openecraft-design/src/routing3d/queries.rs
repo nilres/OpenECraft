@@ -176,7 +176,9 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
             break;
         }
     }
-    v.layout.controls.retain(|c| led.contains(c.key.as_str()));
+    // (How they are stacked in the ducts changes no way.)
+    v.layout.controls.iter_mut().for_each(|c| c.layer = 0);
+    v.layout.controls.retain(|c| led.contains(c.key.as_str()) && (!c.points.is_empty() || c.follow.is_some()));
     v.layout.frozen.retain(|f| keys.contains(f.key.as_str()));
     v
 }

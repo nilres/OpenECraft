@@ -3791,3 +3791,47 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
     // Not in another enclosure than the one shown.
     assert!(ui.tints_3d(&scene, 1, &scene3d::Highlight::default()).iter().all(Option::is_none));
 }
+
+#[test]
+fn a_wire_put_at_the_bottom_lies_under_the_others_in_its_duct() {
+    // The wires through the middle of the duct of the demo most of them run in, by their
+    // height: on its floor, row on row; one put to the bottom under all others.
+    let mut prj = openecraft_core::sample::demo_project();
+    let ei = prj.layout.enclosures.iter().position(|e| e.name.ends_with("+CAB1")).unwrap();
+    let ducts: Vec<PanelItem> = prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).cloned().collect();
+    let mut ui = PanelUi { enclosure: ei, show_wires: true, ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut heights = |prj: &Project, duct: &PanelItem| -> Vec<(String, f32, f32)> {
+        let an = Analysis::build(prj);
+        let shown = ui.shown_3d(prj, ei);
+        let scene = ui.scene_3d(&ctx, prj, &an, ei, &shown);
+        // (The view has its y upwards.)
+        let e = &prj.layout.enclosures[ei];
+        let (b0, b1) = panel::item_box(e, duct);
+        let (lo, hi) = ([b0[0], e.height - b1[1]], [b1[0], e.height - b0[1]]);
+        let k = usize::from(duct.h > duct.w);
+        let at = (lo[k] + hi[k]) / 2.0;
+        let mut list = Vec::new();
+        for (path, radius, t) in scene.tube_paths.iter().map(|p| (&p.0, p.1, &p.2)) {
+            let routing_ui::RouteRef::Wire(wi) = t else { continue };
+            for s in path.windows(2).filter(|s| (s[0][k] - at) * (s[1][k] - at) < 0.0) {
+                let q = |j: usize| s[0][j] + (s[1][j] - s[0][j]) * (at - s[0][k]) / (s[1][k] - s[0][k]);
+                if q(1 - k) > lo[1 - k] && q(1 - k) < hi[1 - k] && q(2) > b0[2] && q(2) < b1[2] {
+                    list.push((openecraft_core::routing3d::wire_key(&an.wiring[*wi]), q(2), radius));
+                }
+            }
+        }
+        list.sort_by(|a, b| a.1.total_cmp(&b.1));
+        list
+    };
+    let (duct, before) = ducts.iter().map(|d| (d, heights(&prj, d))).max_by_key(|(_, l)| l.len()).unwrap();
+    assert!(before.len() > 3, "{before:?}");
+    // (The bottom of the duct is 2 mm thick.)
+    assert!(before[0].1 - before[0].2 < PLATE_Z + 2.0 + 1.0, "{before:?}");
+    let key = before[before.len() - 1].0.clone();
+    let an = Analysis::build(&prj);
+    openecraft_core::routing3d::manual::stack(&mut prj, &an.routing, &key, &openecraft_core::routing3d::manual::Place::Bottom).unwrap();
+    let after = heights(&prj, duct);
+    assert_eq!(after[0].0, key, "{before:?} {after:?}");
+    assert!(after.iter().skip(1).all(|o| o.1 >= after[0].1 + after[0].2 + o.2 - 0.3), "{after:?}");
+}

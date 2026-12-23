@@ -319,7 +319,7 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
             std::mem::take(&mut c.points).len().max(followed)
         }
     };
-    if c.points.is_empty() && c.follow.is_none() {
+    if c.points.is_empty() && c.follow.is_none() && c.layer == 0 {
         prj.layout.controls.remove(ci);
     }
     Ok(n)

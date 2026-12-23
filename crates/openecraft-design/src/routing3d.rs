@@ -1237,7 +1237,8 @@ fn route_straight_out_reach(prj: &Project, wiring: &mut [RoutedWire], mut jobs: 
 /// stands in for until that is done; `None` where more than control points changed.
 pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, cache: &Cache) -> Option<Routing> {
     let last = cache.last.as_deref().filter(|l| l.lang == openecraft_i18n::lang() && l.wiring.len() == wiring.len())?;
-    let set = |controls: &[RouteControl], key: &str| controls.iter().find(|c| c.key == key).cloned();
+    // (A layer in the ducts changes no way.)
+    let set = |controls: &[RouteControl], key: &str| controls.iter().find(|c| c.key == key && (!c.points.is_empty() || c.follow.is_some())).map(|c| RouteControl { layer: 0, ..c.clone() });
     let (now, then) = (&prj.layout.controls, &last.prj.layout.controls);
     let mut changed: Vec<String> = now.iter().chain(then).map(|c| c.key.to_string()).filter(|k| set(now, k) != set(then, k)).collect();
     changed.sort();

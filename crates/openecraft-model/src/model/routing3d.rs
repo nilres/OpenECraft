@@ -233,6 +233,10 @@ pub struct RouteControl {
     /// is gone and had no control points it could take over.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub follow: Option<super::device_ref::RouteText>,
+    /// Its layer in the cable ducts: it lies under the routes of higher layers and over those
+    /// of lower ones. 0: that of all routes nothing is set for.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub layer: i32,
 }
 
 /// A control point of a route (see [`RouteControl`]).

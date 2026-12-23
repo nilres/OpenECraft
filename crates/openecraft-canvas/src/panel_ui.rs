@@ -96,6 +96,8 @@ pub enum Tool {
     RouteByHand,
     /// The route selected (or clicked first) runs beside the one clicked.
     FollowRoute,
+    /// The route right-clicked lies under the one clicked next in the cable ducts.
+    LayUnder,
 }
 
 impl Tool {
@@ -1538,7 +1540,7 @@ impl PanelUi {
         if *t == Tool::PipeRun {
             return self.in_room;
         }
-        if matches!(t, Tool::RouteByHand | Tool::FollowRoute) {
+        if matches!(t, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
             return self.hand_allowed();
         }
         // Mounting planes divide the inside of a cabinet.
@@ -3361,7 +3363,7 @@ impl PanelUi {
             if self.view == View::ThreeD || (self.view == View::Front && !matches!(self.face, Face::Wall(_) | Face::Inner(..))) {
                 self.view = View::Plan;
             }
-        } else if matches!(tool, Tool::Plane(_) | Tool::RouteByHand | Tool::FollowRoute) {
+        } else if matches!(tool, Tool::Plane(_) | Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
             // A mounting plane is placed in the 3D view or on the face shown, a route is
             // laid by hand there too.
             if self.view != View::ThreeD {
@@ -4711,7 +4713,7 @@ impl PanelUi {
                 }
             }
             Tool::RouteByHand if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
-            Tool::RouteByHand | Tool::FollowRoute => self.with_front(prj, ei, rect, |ui, prj, f| ui.hand_2d(&resp, prj, an, f)),
+            Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder => self.with_front(prj, ei, rect, |ui, prj, f| ui.hand_2d(&resp, prj, an, f)),
             Tool::Walls | Tool::InnerWalls => {}
             Tool::Paste => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
