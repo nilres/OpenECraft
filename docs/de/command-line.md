@@ -803,7 +803,7 @@ Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` d
 des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
 Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
-`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das jedes Mal auf den Benutzer wartet, auch mit `dry_run`; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
+`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das ohne Nachfrage läuft: Die Statusleiste zeigt es mit *Programm pausieren* und *Programm stoppen*, und *Rückgängig* nimmt es zurück (der Web-Editor fragt jedes Mal); es ruft keinen ändernden Befehl eines externen Plugins auf, der nicht immer erlaubt ist; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
 nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
 schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das

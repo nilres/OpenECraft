@@ -100,13 +100,13 @@ Decided by the maintainer after the adversarial review of the roadmap, the plans
 ## Review of contributions (2026-12-16)
 
 Decided by the maintainer after reviewing a week of contributions against the roadmap and the target architecture.
-D-C3 was added later as a proposal and is not decided yet.
+D-C3 was added later as a proposal and accepted with ADR 0018 on 2026-12-23.
 
 | ID | Decision |
 | --- | --- |
 | <a id="d-c1"></a>D-C1 | **Foundations first.** A feature beyond EPLAN parity (phase 6), or a new slice of a phase-4 feature, starts only when the foundation items it would store its data in or build on are done: the object model and operations (phase 2), the project file and library items (phase 3), and the domain item it extends (for example rooms from walls, 6.20). Its **Needs** name those items, so the Needs rule ([D-S11](#d-s11)) holds it back. Until then an area gets bug fixes and content, not new features. Applied first to [6.5](phase-6-beyond.md#6-5) (#565). |
 | <a id="d-c2"></a>D-C2 | **Roadmap rows change by decision.** The scope, size and Needs of a roadmap item change only by a maintainer decision recorded here or in the item's plan, not inside the pull request that builds the item. A pull request that needs a larger item proposes the change in an issue first. |
-| <a id="d-c3"></a>D-C3 | **What plugins get beside the three tiers** (proposed; #1128, 2026-12-18). [ADR 0018](../adr/0018-extensions-and-code-mode.md) names the tiers: process plugins, WASM plugins ([2.13](phase-2-object-model.md#2-13)) and code mode ([2.50](phase-2-object-model.md#2-50)). Plugins also get distribution (install from a URL or Git, versions, updates), a supported API range, a company plugin set and a trust question before the first load. Adds items [2.51](phase-2-object-model.md#2-51) and [2.52](phase-2-object-model.md#2-52). |
+| <a id="d-c3"></a>D-C3 | **What plugins get beside the three tiers** (#1128, proposed 2026-12-18, accepted 2026-12-23). [ADR 0018](../adr/0018-extensions-and-code-mode.md) names the tiers: process plugins, WASM plugins ([2.13](phase-2-object-model.md#2-13)) and code mode ([2.50](phase-2-object-model.md#2-50)). Plugins also get distribution (install from a URL or Git, versions, updates), a supported API range, a company plugin set and a trust question before the first load. Adds items [2.51](phase-2-object-model.md#2-51) and [2.52](phase-2-object-model.md#2-52). |
 
 ## Recorded from reviews (2026-12-19)
 

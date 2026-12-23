@@ -784,7 +784,7 @@ herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `u
 propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
 edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
-`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que espera al usuario cada vez, también con `dry_run`; no lee ni escribe archivos para el agente. También dirige el editor:
+`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que se ejecuta sin preguntar: la barra de estado lo muestra con *Pausar el programa* y *Detener el programa* y *Deshacer* lo revierte (el editor web pregunta cada vez); no llama a ningún comando de un complemento externo que cambie algo salvo que esté siempre permitido; no lee ni escribe archivos para el agente. También dirige el editor:
 `open_page` abre una página por nombre, por equipo (la página de su función principal) o por
 posición, `close_page` cierra la pestaña de una página (por defecto la página mostrada; `others` cierra
 en su lugar todas las demás pestañas, la última pestaña queda abierta), `save_project` guarda el

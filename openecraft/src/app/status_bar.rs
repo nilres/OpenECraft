@@ -167,6 +167,27 @@ impl App {
                     }
                     ui.separator();
                 }
+                if self.assistant.programs.is_running() {
+                    ui.label(RichText::new(tr("Program of the AI agent")).small()).on_hover_text(tr("An AI agent runs a program on a copy of the project; you can go on working. What it changes joins your edits as one undo step when it ends."));
+                    let paused = self.assistant.programs.is_paused();
+                    if paused {
+                        ui.label(RichText::new(tr("Paused")).small().weak());
+                    } else {
+                        ui.add(egui::Spinner::new().size(12.0));
+                    }
+                    let (label, tip) = if paused {
+                        (tr("Resume program"), tr("The program goes on where it was paused"))
+                    } else {
+                        (tr("Pause program"), tr("Holds the program at its next step until you resume it"))
+                    };
+                    if ui.add(egui::Button::new(RichText::new(label).small()).frame(false)).on_hover_text(tip).clicked() {
+                        self.pause_program(&ctx, !paused);
+                    }
+                    if ui.add(egui::Button::new(RichText::new(tr("Stop program")).small()).frame(false)).on_hover_text(tr("Stops the program at once; it changes nothing")).clicked() {
+                        self.stop_program(&ctx);
+                    }
+                    ui.separator();
+                }
                 if self.session.checking() {
                     let why = if self.session.checks_in_worker() {
                         tr("The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.")

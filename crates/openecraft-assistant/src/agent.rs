@@ -12,6 +12,7 @@ use crate::host::{self, Host, Offer, ToolInfo};
 use crate::program::{self, Event, Session};
 use crate::provider::{HttpRequest, Kind, Provider, Request};
 use crate::{anthropic, openai, sse};
+use openecraft_api::output::RUN_CODE;
 use openecraft_api::Effect;
 use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -77,6 +78,9 @@ impl Call {
 
 /// What an approval of a call of `tool` covers in the project of `host` as it is now.
 fn needs(host: &dyn Host, tool: &str, args: &Map<String, Value>) -> Vec<String> {
+    if tool == RUN_CODE.name && host.runs_beside() {
+        return Vec::new();
+    }
     host::approval_names(tool, args, |n, a| host.effect(n, a), |n| host.script_changes(n))
 }
 
@@ -106,6 +110,8 @@ pub struct Agent {
     pending: VecDeque<(String, String, Value)>,
     results: Vec<Block>,
     waiting: Option<Call>,
+    /// The program (`run_code`) that runs beside the window.
+    beside: Option<Call>,
     /// A request to the model is due.
     due: bool,
     rounds: usize,
@@ -142,7 +148,7 @@ impl Agent {
 
     /// Something is under way: a request, an answer or tool calls.
     pub fn busy(&self) -> bool {
-        self.due || self.stream.is_some() || !self.pending.is_empty() || self.waiting.is_some() || self.program.is_some()
+        self.due || self.stream.is_some() || !self.pending.is_empty() || self.waiting.is_some() || self.beside.is_some() || self.program.is_some()
     }
 
     /// The tool is allowed for this chat.
@@ -158,6 +164,18 @@ impl Agent {
     /// The change waiting for the approval of the user.
     pub fn waiting(&self) -> Option<&Call> {
         self.waiting.as_ref()
+    }
+
+    /// The program (`run_code`) the host is to run beside the window; its end goes to [`Agent::finish_beside`].
+    pub fn beside(&self) -> Option<&Call> {
+        self.beside.as_ref()
+    }
+
+    /// The program ended: `host` answers its call.
+    pub fn finish_beside(&mut self, host: &mut dyn Host, offer: &Offer) {
+        if let Some(call) = self.beside.take() {
+            self.run(host, offer, call);
+        }
     }
 
     /// The answer streams in.
@@ -278,7 +296,7 @@ impl Agent {
     /// once all have their results a request is due. Returns whether a tool ran.
     pub fn advance(&mut self, host: &mut dyn Host, offer: &Offer, approvals: &Approvals) -> bool {
         let mut ran = false;
-        while self.waiting.is_none() {
+        while self.waiting.is_none() && self.beside.is_none() {
             let Some((id, name, input)) = self.pending.pop_front() else { break };
             let call = match self.prepare(host, offer, &id, &name, &input) {
                 Ok(call) => call,
@@ -293,6 +311,8 @@ impl Agent {
             } else if self.mode == Mode::Ask {
                 let e = "This tool changes the project, which the assistant may not do in Ask mode; the user can switch to Agent mode.".to_string();
                 self.results.push(Block::ToolResult { id, content: e, is_error: true });
+            } else if call.tool == RUN_CODE.name && host.runs_beside() && call.args.get("code").is_some_and(Value::is_string) {
+                self.beside = Some(call);
             } else if call.allowed_by(approvals, |n| self.allowed.contains(n)) {
                 self.run(host, offer, call);
                 ran = true;
@@ -300,7 +320,7 @@ impl Agent {
                 self.waiting = Some(call);
             }
         }
-        if self.waiting.is_none() && self.pending.is_empty() && !self.results.is_empty() {
+        if self.waiting.is_none() && self.beside.is_none() && self.pending.is_empty() && !self.results.is_empty() {
             let results = std::mem::take(&mut self.results);
             self.messages.push(Message { role: Role::User, blocks: results });
             self.due = true;
@@ -346,12 +366,12 @@ impl Agent {
                 return false;
             }
             Allow::Chat => {
-                if call.tool != openecraft_api::output::RUN_CODE.name {
+                if call.tool != RUN_CODE.name {
                     self.allowed.extend(call.needs.iter().cloned());
                 }
             }
             Allow::Always => {
-                if call.tool != openecraft_api::output::RUN_CODE.name {
+                if call.tool != RUN_CODE.name {
                     approvals.always.extend(call.needs.iter().cloned());
                 }
             }
@@ -366,7 +386,7 @@ impl Agent {
         self.stream = None;
         self.program = None;
         self.due = false;
-        let open: Vec<String> = self.waiting.take().map(|c| c.id).into_iter().chain(self.pending.drain(..).map(|(id, ..)| id)).collect();
+        let open: Vec<String> = self.waiting.take().into_iter().chain(self.beside.take()).map(|c| c.id).chain(self.pending.drain(..).map(|(id, ..)| id)).collect();
         for id in open {
             self.results.push(Block::ToolResult { id, content: "Stopped by the user.".into(), is_error: true });
         }

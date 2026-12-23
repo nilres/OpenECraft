@@ -115,7 +115,7 @@ impl ExecError {
     pub fn into_coded(self) -> String {
         match self {
             ExecError::Refused(msg) => coded(ErrorKind::Refused, msg),
-            ExecError::Cancelled => coded(ErrorKind::Refused, "code mode execution cancelled".to_string()),
+            ExecError::Cancelled => coded(ErrorKind::Cancelled, "code mode execution cancelled".to_string()),
             ExecError::BudgetExceeded(kind) => coded(ErrorKind::Refused, format!("code mode budget exceeded: {kind}")),
             ExecError::Syntax(msg) => format!("JavaScript syntax error: {msg}"),
             ExecError::Runtime(msg) => format!("JavaScript runtime error: {msg}"),

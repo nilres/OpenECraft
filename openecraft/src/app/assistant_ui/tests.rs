@@ -15,7 +15,7 @@ fn project(session: &Session) -> Project {
 /// Calls the tool `name` of the editor's assistant on `session`; whether it changed the project as the host tells.
 fn call(session: &mut Session, plugins: &Plugins, name: &str, a: Value) -> (Result<Value, String>, bool) {
     let page = session.page;
-    let mut work = Tools(session, false);
+    let mut work = Tools(session, false, None);
     let mut host = EditorHost::new(plugins, &mut work, page, Vec::new());
     let result = host.call(name, &args(a));
     (result, host.project.changed)
@@ -93,7 +93,7 @@ fn a_tool_that_fails_changes_nothing() {
 /// project and moved in its history.
 fn mcp_call(session: &mut Session, plugins: &Plugins, name: &str, a: Value) -> (Value, bool, bool) {
     let page = session.page;
-    let mut work = Tools(session, false);
+    let mut work = Tools(session, false, None);
     let mut host = EditorHost::new(plugins, &mut work, page, Vec::new());
     let msg = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": name, "arguments": a } });
     let reply = mcp::handle(&mut host, &editor_offer(), &msg).unwrap();
@@ -113,7 +113,7 @@ fn the_tools_of_the_headless_server_work_on_the_open_project() {
     }
     assert_eq!(editor_effect(&plugins, &Project::default(), "project_info", &Map::new()), Some(Effect::Read));
     assert_eq!(editor_effect(&plugins, &Project::default(), "table_get", &args(json!({ "table": "devices" }))), Some(Effect::Read));
-    let listed = mcp::handle(&mut EditorHost::new(&plugins, &mut Tools(&mut session, false), 0, Vec::new()), &editor_offer(), &json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" })).unwrap();
+    let listed = mcp::handle(&mut EditorHost::new(&plugins, &mut Tools(&mut session, false, None), 0, Vec::new()), &editor_offer(), &json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" })).unwrap();
     let names: Vec<&str> = listed["result"]["tools"].as_array().unwrap().iter().filter_map(|t| t["name"].as_str()).collect();
     for name in ["undo", "redo", "assign_part", "table_get", "project_info", "set_project_info"] {
         assert!(names.contains(&name), "{name} is offered");
@@ -213,7 +213,7 @@ fn an_agent_never_undoes_over_an_open_edit_or_a_step_of_the_user() {
     assert_eq!(session.history.undo_steps(), steps);
     // So is one the editor reports busy (the gesture has not reached the session yet).
     let page = session.page;
-    let mut work = Tools(&mut session, true);
+    let mut work = Tools(&mut session, true, None);
     let refused = EditorHost::new(&plugins, &mut work, page, Vec::new()).call("redo", &Map::new());
     assert!(refused.unwrap_err().contains("editing"));
 
@@ -267,7 +267,7 @@ fn typing_to_the_assistant_does_not_keep_its_undo_waiting() {
     assert!(result["isError"] == false, "{result}");
     app.session.commit(true);
     let page = app.session.page;
-    let mut work = Tools(&mut app.session, busy);
+    let mut work = Tools(&mut app.session, busy, None);
     let undone = EditorHost::new(&plugins, &mut work, page, Vec::new()).call("undo", &Map::new()).unwrap();
     assert_eq!(undone["undone"], json!(true));
     // A field of the project typed in is an edit.
@@ -311,18 +311,18 @@ fn a_change_and_a_restore_on_a_page_with_a_nan_lose_nothing() {
 fn the_tools_reach_the_project_folder_and_the_writer_of_the_session() {
     use openecraft_core::store::history::Synced;
     let mut session = Session::new(demo_project(), None);
-    assert!(Tools(&mut session, false).folder().is_none(), "no folder: no library tools");
+    assert!(Tools(&mut session, false, None).folder().is_none(), "no folder: no library tools");
     let dir = std::env::temp_dir().join(format!("oec-assistant-folder-{}", std::process::id()));
     _ = std::fs::remove_dir_all(&dir);
     openecraft_core::store::ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
     let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap();
     let mut session = Session::new(demo_project(), Some(manifest.display().to_string()));
-    let mut work = Tools(&mut session, false);
+    let mut work = Tools(&mut session, false, None);
     assert_eq!(work.folder().map(|(_, d)| d), Some(dir.join("plant")));
     work.note_sync(vec![Synced { kind: "symbol".into(), id: "i".into(), hash: None, prev: Vec::new(), copied: Vec::new() }]);
     assert_eq!(session.writer.synced().len(), 1);
     let plugins = Plugins::new(Vec::<String>::new());
-    let mut work = Tools(&mut session, false);
+    let mut work = Tools(&mut session, false, None);
     let host = EditorHost::new(&plugins, &mut work, 0, Vec::new());
     assert!(host.tools().iter().any(|t| t.name == "sync_library"));
     _ = std::fs::remove_dir_all(&dir);
@@ -340,7 +340,7 @@ fn an_agent_opens_a_page_selects_a_device_and_gets_the_preview_with_each_option(
     prj.pages[main].texts.push(openecraft_core::model::TextItem { id: note, pos: openecraft_core::geom::p(40., 40.), text: "hidden note".into(), layer: "Notes".into(), ..Default::default() });
     let mut session = Session::new(prj, None);
     let marked = marks(&session);
-    let mut work = Tools(&mut session, false);
+    let mut work = Tools(&mut session, false, None);
     let mut host = EditorHost::new(&plugins, &mut work, 0, Vec::new());
     let mut call = |name: &str, a: Value| {
         let msg = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": name, "arguments": a } });
@@ -461,7 +461,7 @@ fn an_agent_closes_page_tabs_in_the_editor() {
     let call = |app: &mut App, a: Value| {
         let tabs = app.ordered_page_tabs();
         let (page, selection) = app.agent_view();
-        let mut work = Tools(&mut app.session, false);
+        let mut work = Tools(&mut app.session, false, None);
         let mut host = EditorHost::new(&app.plugins, &mut work, page, selection).with_tabs(tabs);
         let answer = host.call("close_page", &args(a));
         let (changed, wanted) = outcome(&mut host);
@@ -491,7 +491,7 @@ fn an_agent_saves_the_project_to_its_file() {
     app.closed = false;
     let save = |app: &mut App| {
         let (page, selection) = app.agent_view();
-        let mut work = Tools(&mut app.session, false);
+        let mut work = Tools(&mut app.session, false, None);
         let mut host = EditorHost::new(&app.plugins, &mut work, page, selection);
         let answer = host.call("save_project", &Map::new());
         let (changed, wanted) = outcome(&mut host);
@@ -569,4 +569,113 @@ fn editor_host_runs_code_mode_as_one_undo_step_with_dry_run_and_file_block() {
     assert_eq!(refused["isError"], true, "{refused}");
     assert_eq!(refused["structuredContent"]["code"], "refused", "{refused}");
     assert!(!session.prj.strips.contains_key("-X2"), "file refusal inside editor rolls back prior commands");
+}
+
+/// An editor with the demo project whose agent asked for the program `code`, and where its answer goes.
+fn app_running(code: &str) -> (App, egui::Context, std::sync::mpsc::Receiver<Option<Value>>) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = Session::new(demo_project(), None);
+    app.closed = false;
+    let call = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": "run_code", "arguments": { "code": code } } });
+    let (inc, answer) = openecraft_assistant::endpoint::Incoming::new(call);
+    let mut view = app.agent_view();
+    app.run_external(&ctx, inc, &mut view, Asker::Agent);
+    app.programs_frame(&ctx, &mut view);
+    assert!(app.assistant.programs.is_running() && app.assistant.external.is_empty(), "it runs without asking");
+    (app, ctx, answer)
+}
+
+fn finish(app: &mut App, ctx: &egui::Context, answer: &std::sync::mpsc::Receiver<Option<Value>>) -> Value {
+    let mut view = app.agent_view();
+    for _ in 0..3000 {
+        app.programs_frame(ctx, &mut view);
+        if let Ok(reply) = answer.try_recv() {
+            return reply.unwrap()["result"].clone();
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("the program did not end");
+}
+
+#[test]
+fn a_program_runs_beside_the_window_as_one_undo_step() {
+    let (mut app, ctx, answer) = app_running("oec.add_strip({ strip: '-X9' }); for (let i = 0; i < 5; i++) oec.add_spare_terminal({ strip: '-X9' }); 7");
+    assert!(!app.session.prj.strips.contains_key("-X9"), "it works on a copy");
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!((result["isError"].clone(), result["structuredContent"]["result"].clone()), (json!(false), json!(7)), "{result}");
+    assert_eq!((app.session.prj.strips["-X9"].spares, app.session.history.undo_steps()), (5, 1));
+    app.session.undo();
+    assert!(!app.session.prj.strips.contains_key("-X9"));
+}
+
+#[test]
+fn an_error_of_a_program_keeps_its_kind() {
+    let (mut app, ctx, answer) = app_running("oec.set_page({ page: 'no such page', description: 'x' })");
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!((result["isError"].clone(), result["structuredContent"]["code"].clone()), (json!(true), json!("not_found")), "{result}");
+}
+
+#[test]
+fn a_program_that_is_stopped_answers_at_once_and_changes_nothing() {
+    let slow = "oec.add_strip({ strip: '-X9' }); function f(d) { for (let i = 0; i < 100000; i++) { if (d > 0) f(d - 1); } } f(9)";
+    let (mut app, ctx, answer) = app_running(slow);
+    app.stop_program(&ctx);
+    let result = answer.try_recv().unwrap().unwrap()["result"].clone();
+    assert_eq!((result["isError"].clone(), result["structuredContent"]["code"].clone()), (json!(true), json!("cancelled")), "{result}");
+    assert!(!app.assistant.programs.is_running() && !app.session.prj.strips.contains_key("-X9"));
+    assert_eq!(app.session.history.undo_steps(), 0);
+}
+
+/// The user's edit of page 1 while a program runs.
+fn describe_page(app: &mut App, text: &str) {
+    let plugins = Plugins::new(Vec::<String>::new());
+    one_named_step(&mut app.session, &plugins, "set_page", json!({ "page": "1", "description": text }));
+}
+
+#[test]
+fn a_program_and_the_edits_made_while_it_ran_both_stay() {
+    let (mut app, ctx, answer) = app_running("oec.add_page({ name: '91' }); oec.add_strip({ strip: '-X9' }); 7");
+    let plugins = Plugins::new(Vec::<String>::new());
+    describe_page(&mut app, "Changed by the user");
+    // Both add an object: their ids do not clash.
+    one_named_step(&mut app.session, &plugins, "add_page", json!({ "name": "92" }));
+    let before = project(&app.session);
+    let steps = app.session.history.undo_steps();
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!(result["isError"], false, "{result}");
+    let prj = &app.session.prj;
+    assert!(prj.pages.iter().any(|p| p.name == "91") && prj.pages.iter().any(|p| p.name == "92") && prj.strips.contains_key("-X9"));
+    assert!(prj.pages.iter().any(|p| p.description == "Changed by the user"));
+    assert_eq!(app.session.history.undo_steps(), steps + 1);
+    app.session.undo();
+    assert_eq!(project(&app.session), before, "undo takes back the program alone");
+}
+
+#[test]
+fn a_program_that_changed_what_the_user_changed_too_is_not_applied() {
+    let (mut app, ctx, answer) = app_running("oec.add_strip({ strip: '-X9' }); oec.set_page({ page: '1', description: 'By the program' })");
+    describe_page(&mut app, "Changed by the user");
+    let before = project(&app.session);
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!(result["isError"], true, "{result}");
+    assert_eq!(project(&app.session), before);
+}
+
+#[test]
+fn a_paused_program_waits_while_the_user_edits_and_goes_on() {
+    let (mut app, ctx, answer) = app_running("oec.add_strip({ strip: '-X9' }); for (let i = 0; i < 40; i++) oec.add_spare_terminal({ strip: '-X9' }); 7");
+    app.pause_program(&ctx, true);
+    let mut view = app.agent_view();
+    for _ in 0..25 {
+        app.programs_frame(&ctx, &mut view);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    assert!(app.assistant.programs.is_paused() && answer.try_recv().is_err(), "it waits");
+    describe_page(&mut app, "Changed by the user");
+    app.pause_program(&ctx, false);
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!(result["isError"], false, "{result}");
+    assert_eq!(app.session.prj.strips["-X9"].spares, 40);
+    assert!(app.session.prj.pages.iter().any(|p| p.description == "Changed by the user"));
 }

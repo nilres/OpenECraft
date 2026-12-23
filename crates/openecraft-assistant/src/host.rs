@@ -147,6 +147,11 @@ pub trait Host {
         None
     }
 
+    /// Programs (`run_code`) run beside the window, where the user sees and stops them: they need no approval.
+    fn runs_beside(&self) -> bool {
+        false
+    }
+
     /// Tools the host leaves to another server: names or prefixes ending in `*`, each
     /// with why ([`HEADLESS_ONLY`] for the editor).
     fn elsewhere(&self) -> &'static [(&'static str, &'static str)] {
@@ -456,6 +461,11 @@ pub trait Workspace {
         false
     }
 
+    /// See [`Host::runs_beside`].
+    fn runs_beside(&self) -> bool {
+        false
+    }
+
     /// Whether `save_project` of the editor may save the project, which its application does after the call: the
     /// answer tells the file it goes to. An error when the project has no file of its own to go to.
     fn saving(&self) -> Result<Value, String> {
@@ -679,7 +689,7 @@ pub fn project_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<S
         let changes = !approval_names(name, args, |n, a| project_effect(plugins, prj, n, a), |n| plugins.script_changes(prj, n)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
     }
-    // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
+    // A program may change the project, also as a dry run, which is not offered in Ask mode.
     if name == output::RUN_CODE.name {
         return Some(Effect::Change);
     }
@@ -981,6 +991,10 @@ impl Host for EditorHost<'_> {
 
     fn script_changes(&self, name: &str) -> Option<Vec<String>> {
         self.project.script_changes(name)
+    }
+
+    fn runs_beside(&self) -> bool {
+        self.project.work.runs_beside()
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
