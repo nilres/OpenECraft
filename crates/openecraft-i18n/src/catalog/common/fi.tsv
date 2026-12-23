@@ -144,6 +144,7 @@ Connecting…	Yhdistetään…
 Connection class	Yhteysluokka
 Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection point	Liitäntäpiste
+Connection point index {} is out of range	Liitäntäpisteen indeksi {} on sallitun alueen ulkopuolella
 Connection point {}	Liitäntäpiste {}
 Connection points	Liitäntäpisteet
 Connection points: {}	Liitäntäpisteet: {}
@@ -997,6 +998,7 @@ Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
+Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Update	Päivitä
 Upload	Lataa palvelimelle
@@ -1044,6 +1046,7 @@ X position in mm (window macros)	X-sijainti millimetreinä (ikkunamakrot)
 Y (mm)	Y (mm)
 Y position in mm, downwards (window macros)	Y-sijainti millimetreinä, alaspäin (ikkunamakrot)
 Yes	Kyllä
+Yes / no	Kyllä / ei
 Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)

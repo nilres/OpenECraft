@@ -349,6 +349,7 @@ Compressed air	Basınçlı hava
 Compressed air supply	Basınçlı hava beslemesi
 Compressor	Kompresör
 Condition '{}' needs OPTION=value	'{}' koşulu SEÇENEK=değer gerektirir
+Condition {}: {}	Koşul {}: {}
 Conductor class	İletken sınıfı
 Conductors selected for current-carrying capacity and voltage drop	İletkenler akım taşıma kapasitesi ve gerilim düşümüne göre seçilmiş
 Conduit	Tesisat borusu
@@ -777,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Tam sayfa adı (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	En dolu bölüm (mm)
 Function and location	Fonksiyon ve konum
 Function category	Fonksiyon kategorisi
+Function definition {} does not fit the symbol {}: it is for another kind of function	{} fonksiyon tanımı {} sembolüne uymuyor: başka bir fonksiyon türü içindir
 Function definition {} has the item number {} of the built-in definition {}	{0} fonksiyon tanımı, birlikte gelen {2} tanımının {1} öğe numarasına sahip
+Function definition {} has {} connection points, the symbol {} only {}	{} fonksiyon tanımının {} bağlantı noktası var, {} sembolünün yalnızca {}
 Function definitions {} and {} have the same item number {}	{} ve {} fonksiyon tanımları aynı {} öğe numarasına sahip
 Function of the page	Sayfanın fonksiyonu
 Function text shown	Gösterilen işlev metni
@@ -1644,6 +1647,7 @@ Power factor	Güç faktörü
 Power factor cos phi	Güç faktörü cos phi
 Power factor meter	Güç faktörü ölçer
 Power loss (W)	Güç kaybı (W)
+Power loss of the parts	Parçaların güç kaybı
 Power module	Güç modülü
 Power per area (W/m²)	Alan başına güç (W/m²)
 Power supplies, transformers	Güç kaynakları, transformatörler
@@ -1872,6 +1876,8 @@ Routing list (3D)	Yönlendirme listesi (3D)
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}
+Rule check {}	Kural denetimi {}
+Rule checks	Kural denetimleri
 Rule set verification	Kural seti doğrulaması
 Rule {}: no macro {}	Kural {}: {} makrosu yok
 Rule {}: {}	Kural {}: {}
@@ -1894,6 +1900,7 @@ Safety integrity level (SIL)	Güvenlik bütünlük seviyesi (SIL)
 Safety relay	Güvenlik rölesi
 Safety relays need their performance level (ISO 13849-1, 6.3)	Güvenlik rölelerinin performans seviyesi belirtilmelidir (ISO 13849-1, 6.3)
 Safety relevant	Güvenlikle ilgili
+Safety row {}	Güvenlik satırı {}
 Safety-related parts of control systems: reliability data of the safety devices	Kumanda sistemlerinin güvenlikle ilgili parçaları: güvenlik cihazlarının güvenilirlik verileri
 Sales area	Satış alanı
 Salinity meter	Tuzluluk ölçer
@@ -2021,6 +2028,7 @@ Smoke alarm	Duman dedektörü
 Smoke detector	Duman dedektörü
 Socket outlet	Priz
 Socket outlet three-phase	Üç fazlı priz
+Socket outlet, 1 to 4 outlets	Priz, 1 ila 4 çıkışlı
 Socket outlets and power	Prizler ve güç
 Socket side (female)	Soket tarafı (dişi)
 Soft starter	Yumuşak yolverici
@@ -2241,6 +2249,8 @@ The function shown by {} is not in the project	{} ile gösterilen fonksiyon proj
 The glare from the windows at the seat with the most: DGP {}, {}	En yüksek değerli oturma yerinde pencerelerden kamaşma: DGP {}, {}
 The illuminance outside is above 0	Dış aydınlık şiddeti 0'ın üzerindedir
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
+The input {} has no value	{} girişinin değeri yok
+The input {} is there twice	{} girişi iki kez var
 The inputs of a view need names of their own	Bir görünümün girişlerinin kendi adları olmalıdır
 The item is no frame in an opening of a side wall	Öğe, bir yan duvar açıklığındaki bir çerçeve değil
 The key {} is no ID of the form client.counter	{} anahtarı client.counter biçiminde bir kimlik değil
@@ -2320,6 +2330,7 @@ The separator of join stays its first argument	join ayırıcısı ilk bağımsı
 The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
 The subproject needs a name	Alt proje için bir ad gerekli
 The symbol has no connection points.	Sembolün bağlantı noktası yok.
+The symbol has no inputs	Sembolün girişi yok
 The symbol has no name.	Sembolün adı yok.
 The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
@@ -2569,7 +2580,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
-Yes / no	Evet / hayır
 Zener diode	Zener diyot
 above	üstte
 accepted	kabul edildi
@@ -2686,7 +2696,9 @@ yellow	sarı
 {} (routed)	{} (yönlendirilmiş)
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} ve {} için muayene ve test raporunda sonuçlar var; önce birinin sonuçlarını silin
 {} and {} join more than one connection	{} ile {} birden fazla bağlantıyı birleştiriyor
 {} busbar systems have no short-circuit withstand data	{} bara sisteminin kısa devre dayanım verisi yok
 {} cannot be changed	{} değiştirilemez
@@ -2728,6 +2740,7 @@ yellow	sarı
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
+{} is a cable or a harness and cannot be merged with a device	{} bir kablo veya kablo demetidir ve bir cihazla birleştirilemez
 {} is a colour code of IEC 60757	{} bir IEC 60757 renk kodudur
 {} is a further placement of a function with another device tag	{} başka cihaz etiketine sahip bir fonksiyonun ek yerleştirmesidir
 {} is a further placement of a placement, not of a function	{} bir fonksiyonun değil, bir yerleştirmenin ek yerleştirmesidir
@@ -2746,7 +2759,9 @@ yellow	sarı
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
+{} is no input of the symbol	{} sembolün bir girişi değil
 {} is no luminaire for the ceiling	{} bir tavan armatürü değil
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} bir giriş adı değil: küçük harfler, rakamlar ve _, biçim dilinin bir sözcüğü olmamalı
 {} is no valid library item of the kind {}: it was not applied	{} geçerli bir {} türü kütüphane öğesi değil: uygulanmadı
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
@@ -2803,6 +2818,7 @@ yellow	sarı
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
 {} takes a colour written #rrggbb, not {}	{} #rrggbb biçiminde bir renk alır, {} değil
+{} takes a number	{} bir sayı alır
 {} takes a number from {} to {}	{}, {} ile {} arasında bir sayı alır
 {} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır

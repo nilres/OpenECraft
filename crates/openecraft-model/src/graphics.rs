@@ -307,6 +307,17 @@ impl<'a> Look<'a> {
         }
     }
 
+    /// The text height on the layer for a text of the height `own`.
+    pub fn text_size(&self, own: f32) -> f32 {
+        self.0.map(|l| l.text_size).filter(|s| *s > 0.0).unwrap_or(own)
+    }
+
+    /// [`Look::text`] for the style of a text of a symbol or a wire.
+    pub fn text_style(&self, style: crate::text::TextStyle) -> crate::text::TextStyle {
+        let (bold, italic) = self.0.map_or((false, false), |l| (l.text_bold, l.text_italic));
+        crate::text::TextStyle { size: self.text_size(style.size), bold: style.bold || bold, italic: style.italic || italic, ..style }
+    }
+
     /// The colour `rgb` as it shows through the transparency of the layer: mixed with
     /// the paper (white), so that every back end draws the same.
     pub fn blend(&self, rgb: [u8; 3]) -> [u8; 3] {
@@ -382,23 +393,75 @@ pub fn layer_names(prj: &Project) -> Vec<String> {
     v
 }
 
+/// The layers of the texts of a symbol that have one: its tag block, placed properties, connection point designations and
+/// contact image.
+pub fn symbol_text_layers(s: &SymbolInst) -> impl Iterator<Item = &String> {
+    let arranged = s.pin_text.iter().chain(&s.contact_text).map(|t| &t.text.layer);
+    s.tag_text.iter().map(|t| &t.text.layer).chain(s.props.iter().map(|p| &p.text.layer)).chain(arranged)
+}
+
+/// The layers of the labels of a wire.
+pub fn wire_text_layers(w: &Wire) -> impl Iterator<Item = &String> {
+    w.labels.iter().map(|l| &l.text.layer)
+}
+
+fn symbol_layer_fields(s: &mut SymbolInst, f: &mut dyn FnMut(&mut String)) {
+    s.tag_text.iter_mut().for_each(|t| f(&mut t.text.layer));
+    s.props.iter_mut().for_each(|p| f(&mut p.text.layer));
+    s.pin_text.iter_mut().chain(&mut s.contact_text).for_each(|t| f(&mut t.text.layer));
+}
+
+fn wire_layer_fields(w: &mut Wire, f: &mut dyn FnMut(&mut String)) {
+    w.labels.iter_mut().for_each(|l| f(&mut l.text.layer));
+}
+
+fn page_layer_fields(pg: &mut Page, f: &mut dyn FnMut(&mut String)) {
+    pg.texts.iter_mut().for_each(|t| f(&mut t.layer));
+    pg.symbols.iter_mut().for_each(|s| symbol_layer_fields(s, f));
+    pg.wires.iter_mut().for_each(|w| wire_layer_fields(w, f));
+    // The drawn lists are read first: only a page whose layers change takes its drawing
+    // for the edit (a page on disk is not copied and written again for nothing).
+    // The layers are known without loading (`Page::drawn_layers`).
+    let mut changes = |layer: &String| {
+        let mut new = layer.clone();
+        f(&mut new);
+        new != *layer
+    };
+    if !pg.drawn_layers().iter().flatten().any(|(layer, _)| changes(layer)) {
+        return;
+    }
+    pg.graphics_mut().shapes_mut().iter_mut().for_each(|s| f(&mut s.layer));
+    pg.graphics_mut().dimensions_mut().iter_mut().for_each(|d| f(&mut d.layer));
+    pg.graphics_mut().images_mut().iter_mut().for_each(|i| f(&mut i.layer));
+}
+
+/// Every layer an item or a text of the project names: of the pages, of what switched-off options hold, of the page
+/// templates and of the property arrangements.
 fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
-    for pg in &mut prj.pages {
-        pg.texts.iter_mut().for_each(|t| f(&mut t.layer));
-        // The drawn lists are read first: only a page whose layers change takes its drawing
-        // for the edit (a page on disk is not copied and written again for nothing).
-        // The layers are known without loading (`Page::drawn_layers`).
-        let mut changes = |layer: &String| {
-            let mut new = layer.clone();
-            f(&mut new);
-            new != *layer
-        };
-        if !pg.drawn_layers().iter().flatten().any(|(layer, _)| changes(layer)) {
-            continue;
+    prj.pages.iter_mut().for_each(|pg| page_layer_fields(pg, &mut f));
+    for parked in prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+        match &mut parked.item {
+            options::Item::Page(pg) => page_layer_fields(pg, &mut f),
+            options::Item::Symbol(s) => symbol_layer_fields(s, &mut f),
+            options::Item::Wire(w) => wire_layer_fields(w, &mut f),
+            options::Item::Text(t) => f(&mut t.layer),
+            options::Item::Shape(s) => f(&mut s.layer),
+            options::Item::Dimension(d) => f(&mut d.layer),
+            options::Item::Image(i) => f(&mut i.layer),
+            options::Item::ConnDef(_) | options::Item::CableDef(_) | options::Item::Junction(_) => {}
         }
-        pg.graphics_mut().shapes_mut().iter_mut().for_each(|s| f(&mut s.layer));
-        pg.graphics_mut().dimensions_mut().iter_mut().for_each(|d| f(&mut d.layer));
-        pg.graphics_mut().images_mut().iter_mut().for_each(|i| f(&mut i.layer));
+    }
+    for clip in prj.page_templates.iter_mut().map(|t| &mut t.content) {
+        clip.texts.iter_mut().for_each(|t| f(&mut t.layer));
+        clip.shapes.iter_mut().for_each(|s| f(&mut s.layer));
+        clip.dimensions.iter_mut().for_each(|d| f(&mut d.layer));
+        clip.images.iter_mut().for_each(|i| f(&mut i.layer));
+        clip.symbols.iter_mut().for_each(|s| symbol_layer_fields(s, &mut f));
+        clip.wires.iter_mut().for_each(|w| wire_layer_fields(w, &mut f));
+    }
+    for s in &mut prj.property_db.schemes {
+        s.entries.iter_mut().for_each(|p| f(&mut p.text.layer));
+        s.pin_labels.iter_mut().chain(&mut s.contact_image).for_each(|t| f(&mut t.text.layer));
     }
 }
 

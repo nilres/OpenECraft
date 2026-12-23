@@ -35,7 +35,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "check_files",
-        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line"),
+        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line"),
         params: &[param("path", Kind::Str, PROJECT)],
         needs_project: false,
         run: check_files,
@@ -262,8 +262,27 @@ fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
     if heads && on.is_current()? {
         // Opened from the files read, never through the store: opening a split project finishes a
         // save that was stopped, which writes into the folder.
-        let split = manifest_read.is_none();
-        found.extend(file_check::check(&files, || Some(if split { storage::join(&files).map(|(prj, _)| prj) } else { on.open() })));
+        let opened = if manifest_read.is_none() { storage::join(&files).map(|(prj, _)| prj) } else { on.open() };
+        // Every file against the frame of its kind and the property values against their
+        // definitions, the project's own too.
+        let none = Project::default();
+        let defs = opened.as_ref().unwrap_or(&none);
+        found.extend(file_check::schema_findings(&files, &schema::values([], defs)?));
+        // The records only when the project does not open: their schemas are learnt from samples,
+        // which do not show every form the reader takes. Nor a file that reads as its model type.
+        if opened.is_err() {
+            let kinds = schema::values(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)?;
+            let named: BTreeSet<String> = found.iter().map(|f| f.file.clone()).collect();
+            let mut read: HashMap<String, bool> = HashMap::new();
+            for finding in file_check::schema_findings(&files, &kinds) {
+                let taken = named.contains(&finding.file) || *read.entry(finding.file.clone()).or_insert_with(|| files.get(&finding.file).is_some_and(|content| merge::reads(&finding.file, content)));
+                if !taken {
+                    found.push(finding);
+                }
+            }
+        }
+        found.extend(file_check::check(&files, || Some(opened)));
+        found.sort();
     } else {
         found.extend(parse_only(&files));
         found.sort();
@@ -484,14 +503,26 @@ const SCHEMAS: &str = "schemas";
 /// every example project, each written as a split project and as a project folder, with the
 /// property definitions of `defs`.
 pub(crate) fn schemas(defs: &Project) -> Result<std::collections::BTreeMap<String, String>, String> {
-    let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
-    let mut files = Vec::new();
-    for prj in projects {
-        let manifest = layout::Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: layout::FOLDER_LAYOUT, id: prj.info.id.clone(), standards: vec![library::STANDARD.into()] };
-        files.push((format!("project.{}", layout::EXT), serde_json::to_vec_pretty(&manifest).map_err(|e| e.to_string())?));
-        files.extend(schema::files_of(&prj)?);
-    }
-    schema::schemas(files.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)
+    schema::schemas(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)
+}
+
+/// The names and contents of project files.
+type Files = Vec<(String, Vec<u8>)>;
+
+/// The files of the demo and every example project the schemas are learnt from, made once.
+fn sample_files() -> Result<&'static [(String, Vec<u8>)], String> {
+    static FILES: std::sync::OnceLock<Result<Files, String>> = std::sync::OnceLock::new();
+    let made = FILES.get_or_init(|| {
+        let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+        let mut files = Vec::new();
+        for prj in projects {
+            let manifest = layout::Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: layout::FOLDER_LAYOUT, id: prj.info.id.clone(), standards: vec![library::STANDARD.into()] };
+            files.push((format!("project.{}", layout::EXT), serde_json::to_vec_pretty(&manifest).map_err(|e| e.to_string())?));
+            files.extend(schema::files_of(&prj)?);
+        }
+        Ok(files)
+    });
+    made.as_deref().map_err(Clone::clone)
 }
 
 #[cfg(test)]
