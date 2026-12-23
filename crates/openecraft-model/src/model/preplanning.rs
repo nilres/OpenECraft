@@ -22,14 +22,6 @@ impl Preplanning {
     pub fn ids(&self) -> impl Iterator<Item = u64> + '_ {
         self.segments.iter().flat_map(|s| std::iter::once(s.id).chain(s.devices.iter().map(|d| d.id))).filter(|id| *id != 0)
     }
-
-    /// Whether a planned device has an ID, was refined into a device or is a planning object of
-    /// another kind, in a container or at a level, or a segment has a level or an order: the
-    /// builds of the file formats before [`crate::model::NEWEST_FORMAT`] would drop them.
-    pub fn newest_format(&self) -> bool {
-        let planned = |d: &PlannedDevice| d.id != 0 || d.refined != 0 || d.object != PlanningKind::Function || d.parent != 0 || d.level != 0 || !d.sort_key.is_empty();
-        self.segments.iter().any(|s| s.level != 0 || !s.sort_key.is_empty() || s.devices.iter().any(planned))
-    }
 }
 
 /// A planning segment: its place in the tree, its structure and planned devices.

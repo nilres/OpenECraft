@@ -205,7 +205,6 @@ fn planning_objects_go_below_a_segment_or_a_container_at_a_level() {
     assert!(create_object(&mut prj, PlanningKind::Segment, plant, skid, "Area", 0).is_err(), "a segment is not in a container");
     assert!(create_object(&mut prj, PlanningKind::Function, plant, 0, "-M1", 0).is_err(), "planned twice");
     assert!(prj.object_ids().contains(&flow));
-    assert!(prj.preplanning.newest_format());
 
     let idx = Index::build(&prj);
     let too_deep = |most: usize| issues(&prj, &idx, most).iter().filter(|i| i.severity == Severity::Warning && i.message().contains("FIC1")).count();

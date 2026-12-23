@@ -3955,12 +3955,6 @@ impl ConnDef {
         !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
     }
 
-    /// Whether the builds of the file formats before [`NEWEST_FORMAT`] would read it wrongly: one
-    /// placed for a number, or one with the ends of a pre-planned connection.
-    pub fn newest_format(&self) -> bool {
-        self.hidden || self.from.is_some() || self.to.is_some()
-    }
-
     /// Whether it gives a number set by hand, which automatic numbering keeps: a point
     /// placed by hand always does, one placed for the number when `fixed`.
     pub fn fixes_number(&self) -> bool {
