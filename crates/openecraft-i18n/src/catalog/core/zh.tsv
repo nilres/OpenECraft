@@ -926,9 +926,11 @@ Input voltage	输入电压
 Inputs from	输入来自
 Inrush current	浪涌电流
 Inside (°C)	内部 (°C)
+Inspected circuit {}	检验回路 {}
 Inspection and test report: SELV, PELV and separation	检验和测试报告：SELV、PELV 和隔离
 Inspection and test report: data	检验和测试报告：数据
 Inspection and test report: summary	检验和测试报告：摘要
+Inspection item {}	检验项目 {}
 Installation altitude	安装海拔
 Installation date	安装日期
 Installation device	安装电器
@@ -1031,6 +1033,7 @@ Litre per minute	升每分
 Litre per second	升每秒
 Living room	客厅
 Load calculation	负载计算
+Load row {}	负载行 {}
 Loads and power supplies	负载和电源
 Loads behind it: {}	下游负载：{}
 Location of the page	页的位置
@@ -1578,6 +1581,7 @@ Power supply	供电
 Power supply AC/DC	电源 AC/DC
 Power supply and transformers	电源和变压器
 Power supply load budget	电源装置负载预算
+Power supply row {}	电源行 {}
 Power supply system (feeders as levels)	供电系统（馈线作为层级）
 PowerPoint presentation	PowerPoint 演示文稿
 Pre-arcing energy	弧前能量
@@ -2065,6 +2069,7 @@ Switch-disconnector 4-pole, automatic tripping	负荷隔离开关，4 极，自�
 Switch-disconnector 4-pole, rotary operated	负荷隔离开关，4 极，旋转操作
 Switches / Sensors	开关 / 传感器
 Switches, pushbuttons	开关、按钮
+Switchgear assembly {}	成套开关设备 {}
 Switching frequency	开关频率
 Switching output	开关输出
 Symbol {} belongs to no device: it is no placement of a function	符号 {} 不属于任何设备：它不是功能的放置

@@ -965,9 +965,11 @@ Input voltage	Tensiune de intrare
 Inputs from	Intrări de la
 Inrush current	Curent de pornire
 Inside (°C)	Interior (°C)
+Inspected circuit {}	Circuit verificat {}
 Inspection and test report: SELV, PELV and separation	Raport de verificare: SELV, PELV și separare
 Inspection and test report: data	Raport de verificare: date
 Inspection and test report: summary	Raport de verificare: rezumat
+Inspection item {}	Element al raportului de verificare {}
 Installation altitude	Altitudine de instalare
 Installation date	Data instalării
 Installation device	Aparat de instalații
@@ -1094,6 +1096,7 @@ Litre per minute	Litru pe minut
 Litre per second	Litru pe secundă
 Living room	Cameră de zi
 Load calculation	Calculul sarcinii
+Load row {}	Rând de sarcină {}
 Loads and power supplies	Consumatori și surse de alimentare
 Loads behind it: {}	Consumatori în aval: {}
 Location of the page	Locul de montare al paginii
@@ -1665,6 +1668,7 @@ Power supply	Alimentare
 Power supply AC/DC	Sursă de alimentare c.a./c.c.
 Power supply and transformers	Alimentare cu energie și transformatoare
 Power supply load budget	Bilanțul de sarcină al surselor de alimentare
+Power supply row {}	Rând al sursei de alimentare {}
 Power supply system (feeders as levels)	Sistem de alimentare cu energie (fideri ca niveluri)
 PowerPoint presentation	Prezentare PowerPoint
 Pre-arcing energy	Energie de prearc
@@ -2157,6 +2161,7 @@ Switch-disconnector 4-pole, automatic tripping	Separator de sarcină tetrapolar,
 Switch-disconnector 4-pole, rotary operated	Separator de sarcină tetrapolar, cu acționare rotativă
 Switches / Sensors	Comutatoare / senzori
 Switches, pushbuttons	Comutatoare, butoane
+Switchgear assembly {}	Tablou electric {}
 Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
 Symbol {} belongs to no device: it is no placement of a function	Simbolul {} nu aparține niciunui dispozitiv: nu este o plasare a unei funcții

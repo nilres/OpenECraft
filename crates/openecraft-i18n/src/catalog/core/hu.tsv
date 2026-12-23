@@ -964,9 +964,11 @@ Input voltage	Bemeneti feszültség
 Inputs from	Bemenetek innen
 Inrush current	Bekapcsolási áram
 Inside (°C)	Belül (°C)
+Inspected circuit {}	{}. ellenőrzött áramkör
 Inspection and test report: SELV, PELV and separation	Ellenőrzési és vizsgálati jegyzőkönyv: SELV, PELV és elválasztás
 Inspection and test report: data	Ellenőrzési és vizsgálati jegyzőkönyv: adatok
 Inspection and test report: summary	Ellenőrzési és vizsgálati jegyzőkönyv: összefoglaló
+Inspection item {}	{}. ellenőrzési tétel
 Installation altitude	Telepítési magasság
 Installation date	Beépítés dátuma
 Installation device	Installációs készülék
@@ -1093,6 +1095,7 @@ Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként
 Living room	Nappali
 Load calculation	Terhelésszámítás
+Load row {}	{}. terhelési sor
 Loads and power supplies	Fogyasztók és tápellátás
 Loads behind it: {}	Utána kapcsolt fogyasztók: {}
 Location of the page	Az oldal szerelési helye
@@ -1663,6 +1666,7 @@ Power supply	Betáplálás
 Power supply AC/DC	Tápegység AC/DC
 Power supply and transformers	Tápellátás és transzformátorok
 Power supply load budget	Tápegységek terhelési mérlege
+Power supply row {}	{}. tápegységsor
 Power supply system (feeders as levels)	Energiaellátó rendszer (leágazások mint szintek)
 PowerPoint presentation	PowerPoint-bemutató
 Pre-arcing energy	Olvadási energia
@@ -2155,6 +2159,7 @@ Switch-disconnector 4-pole, automatic tripping	Terheléskapcsoló, 4 pólusú, a
 Switch-disconnector 4-pole, rotary operated	Terheléskapcsoló, 4 pólusú, forgatással működtetett
 Switches / Sensors	Kapcsolók / érzékelők
 Switches, pushbuttons	Kapcsolók, nyomógombok
+Switchgear assembly {}	{}. kapcsolóberendezés
 Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
 Symbol {} belongs to no device: it is no placement of a function	A(z) {} szimbólum nem tartozik készülékhez: nem egy funkció elhelyezése
