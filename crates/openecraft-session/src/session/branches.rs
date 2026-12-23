@@ -5,6 +5,7 @@
 
 use super::*;
 use openecraft_core::branch::{Branch, Branches, Conflict, Side, Stored};
+use openecraft_core::collab::Right as _;
 use openecraft_core::compare::changes::ObjectChange;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeMap;
@@ -24,13 +25,16 @@ pub struct OnBranch {
 }
 
 /// The conflicts of the replay of the journal ([`Session::replay_conflicts`]) of the project a branch left: they are not
-/// in its folder.
+/// in its files.
 struct Undecided {
     conflicts: Vec<openecraft_core::engine::replay::Conflict>,
     /// The number of their list ([`Session::replay_list`]).
     list: u64,
     /// The project they were left with.
     project: Project,
+    /// They go into the journal as the session ends ([`Session::keep_undecided`]), and went there with the switch: a
+    /// session that ends on the branch leaves them to the next open.
+    keep: bool,
 }
 
 impl Session {
@@ -135,7 +139,7 @@ impl Session {
         let undecided = match &mut self.on_branch {
             Some(on) => on.undecided.take(),
             None if self.replay_conflicts.is_empty() => None,
-            None => Some(Undecided { conflicts: std::mem::take(&mut self.replay_conflicts), list: self.replay_list, project: self.prj.project.clone() }),
+            None => Some(Undecided { conflicts: self.replay_conflicts.clone(), list: self.replay_list, project: self.prj.project.clone(), keep: self.undecided }),
         };
         self.replace_in(None, head, None, None);
         self.on_branch = Some(OnBranch { branch, manifest, fs, written: self.history.state(), failed: None, undecided });
@@ -162,7 +166,10 @@ impl Session {
     /// list keeps its number when nothing changed meanwhile, so that the dialog does not open again.
     fn wait_again(&mut self, left: Undecided) {
         let found = std::mem::take(&mut self.replay_conflicts);
-        if (found.is_empty() || found == left.conflicts) && left.project == self.prj.project {
+        self.undecided = left.keep;
+        // Read back from the journal they have other numbers.
+        let known = |f: &openecraft_core::engine::replay::Conflict| left.conflicts.iter().any(|c| (&c.target, &c.property, &c.line) == (&f.target, &f.property, &f.line));
+        if found.iter().all(known) && left.project == self.prj.project {
             (self.replay_conflicts, self.replay_list) = (left.conflicts, left.list);
         } else {
             self.replay_conflicts = crate::conflicts::join(left.conflicts, found, &left.project, &self.prj.project);

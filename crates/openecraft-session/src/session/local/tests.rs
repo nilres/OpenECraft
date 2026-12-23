@@ -109,6 +109,21 @@ fn another_program_reads_the_files_after_the_fold_it_asked_for() {
 }
 
 #[test]
+fn a_fold_another_program_asks_for_holds_the_change_to_a_file_changed_elsewhere() {
+    let (_dir, manifest) = project_folder("fold-foreign");
+    let mut s = open_folder(&manifest);
+    s.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Edited".into());
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().peek().unwrap().project;
+    theirs.pages[0].description = "Theirs".into();
+    let name = format!("pages/{}.json", theirs.pages[0].id);
+    std::fs::write(manifest.parent().unwrap().join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+    let Answer::Folded { seq } = ask(&mut s, Request::Fold) else { panic!("folded") };
+    assert!(seq >= 1, "the number of the line the files hold");
+    let page = ProjectFolder::open(&manifest).unwrap().peek().unwrap().project.pages[0].clone();
+    assert_eq!((page.name.as_str(), page.description.as_str()), ("Edited", "Theirs"));
+}
+
+#[test]
 fn requests_wait_while_an_edit_is_open() {
     let (_dir, manifest) = project_folder("busy");
     let mut s = open_folder(&manifest);

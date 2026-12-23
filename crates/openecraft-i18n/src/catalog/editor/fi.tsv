@@ -341,7 +341,6 @@ An open electrical CAE editor in the spirit of EPLAN Electric P8.	Avoin sähkös
 Analysing the project	Analysoidaan projektia
 Anew at every corner	Uudelleen jokaisessa kulmassa
 Another gesture for the same function	Toinen ele samalle toiminnolle
-Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them	Toinen ohjelma muutti projektin tiedostoja sillä välin ({}): ne säilytettiin eikä omia muutoksiasi niihin kirjoiteta; avaa projekti uudelleen nähdäksesi ne
 Another program changed the drawings of {} pages since the project was opened: they are shown as their files are now	Toinen ohjelma on muuttanut {} sivun piirustuksia projektin avaamisen jälkeen: ne näytetään nykyisten tiedostojen mukaisina
 Another symbol of the library has this name	Kirjaston toisella symbolilla on tämä nimi
 Another symbol of the library {} is named {}	Kirjaston {} toinen symboli on nimeltään {}

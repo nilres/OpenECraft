@@ -1309,10 +1309,6 @@ impl App {
         if let Some(e) = self.session.take_save_error() {
             self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
         }
-        let foreign = self.session.take_store_foreign();
-        if foreign > 0 {
-            self.notify_warning(ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
-        }
     }
 
     /// A failure told in a plain sentence, the technical `detail` on hover.

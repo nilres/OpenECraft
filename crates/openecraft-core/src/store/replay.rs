@@ -13,9 +13,9 @@
 //! [`ProjectFolder::changed_since_fold`]: crate::store::ProjectFolder::changed_since_fold
 
 use super::journal::{self, segments};
-use crate::engine::journal::Line;
+use crate::engine::journal::{Line, LineOp};
 use crate::engine::replay::{self, Report};
-use crate::engine::Origin;
+use crate::engine::{self, ClientId, Origin, Txn, TypedOp};
 use crate::fsys::FileSystem;
 use crate::model::Project;
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -35,6 +35,10 @@ pub struct Pending {
     /// ([`journal::is_live`]): left to their program, neither replayed nor dropped.
     live: Option<u64>,
 }
+
+/// The command of a line that holds the conflicts the user had not decided when the project was
+/// closed: no step of the history ([`crate::store::journal_history::past`]).
+pub const UNDECIDED: &str = "undecided_conflicts";
 
 /// What [`Pending::replay`] did.
 #[derive(Clone, Debug, Default)]
@@ -139,7 +143,7 @@ impl Replayed {
             });
         }
         if !r.conflicts.is_empty() {
-            notes.push(tr_fmt!("{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values", r.conflicts.len()));
+            notes.push(conflicts_note(r.conflicts.len()));
         }
         if r.lost > 0 {
             notes.push(tr_fmt!("{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values", r.lost));
@@ -150,6 +154,40 @@ impl Replayed {
         notes.extend(self.errors.iter().map(|e| tr_fmt!("A segment of the operation journal cannot be read and stays: {}", e)));
         notes
     }
+}
+
+/// What was changed between `before` and `now` made again over `files`: a host whose fold met
+/// files another program changed reads the project again from them (`files`), and `before` is its
+/// project at the last fold that kept no such file. Gives the project with both changes and what
+/// the replay did; where both changed one value the files keep theirs, a conflict of the line
+/// `seq`. The counter of the ids and the client number are of the working copy: they go on from
+/// `now` and conflict with nothing.
+pub fn redo(files: &Project, before: &Project, now: &Project, seq: u64) -> (Project, Report) {
+    let counts = |op: &TypedOp| matches!(op, TypedOp::SetField { after, .. } if matches!(after.name(), "next_id" | "client"));
+    // The ops themselves, also those of whole fields, which a line of the journal only names.
+    let ops = engine::diff(before, now).into_iter().filter(|op| !counts(op)).map(LineOp::Typed).collect();
+    let line = Line { ops, ..Line::at(seq, 0, "", &Txn::new(ClientId(0), Origin::Editor, "foreign_files", 0, Vec::new()), 0) };
+    let mut next = files.clone();
+    next.next_id = if next.client == now.client { next.next_id.max(now.next_id) } else { now.next_id };
+    next.client = now.client;
+    next.id_floor.0 = next.id_floor.0.max(now.id_floor.0);
+    if let Some(own) = now.clients.get(now.client).filter(|_| next.clients.get(now.client).is_none()) {
+        next.clients.add(own.clone());
+    }
+    let mut report = Report::default();
+    replay::replay(&mut next, &line, &mut report);
+    report.settle(&next);
+    (next, report)
+}
+
+/// The note that the project was read again with `files` files of another program ([`redo`]).
+pub fn redone_note(files: usize) -> String {
+    tr_fmt!("Another program changed files of the project meanwhile ({}): the project was read again with them and the changes made here were made on it again", files)
+}
+
+/// The note of `n` conflicts the files' values won.
+pub fn conflicts_note(n: usize) -> String {
+    tr_fmt!("{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values", n)
 }
 
 /// Removes the segments `names` of the journal of `project_dir` once a fold recorded `seq`

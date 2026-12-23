@@ -309,8 +309,12 @@ when an open or a save elsewhere fails, so that it never writes the files beside
 the journal before the tool answers, also without a guest (once per tool call; the editor still does not wait per
 edit). Amended with PR 5c after the merge with master: a fold that keeps foreign files makes the run's changes
 since the fold before, guests' steps included, again on the project it reads (`Session::read_foreign`); where both
-changed one value the files keep theirs and the answer counts it (the editor host still drops its changes to such
-a file and says so). Kept as decided: tools name a project folder, not a folder above it.
+changed one value the files keep theirs and the answer counts it. Amended after the replay dialog: the editor host
+does the same with the same code (`store::replay::redo`; `Session::settle_foreign`, between two frames and never while
+an edit is open), its steps stay undoable, and where both changed one value the replay dialog asks. A conflict not
+decided when the project closes goes into the journal as a line of its own (`undecided_conflicts`), so the next open
+asks again. Conflicts that wait are settled over the project read (`conflicts::join`, the MCP host too), so a value the
+files change once more can still be taken. Files that cannot be read leave the lines in the journal; the read is tried again. Kept as decided: tools name a project folder, not a folder above it.
 Amended with PR 5c, **staged saves** (left for later by PR 5b): a fold or commit of a folder written under the
 lease of a share (`ProjectFolderStore::stage_under`, `Session::host_under_lease`; `lease::Held` shares the lease
 between the saves and the heartbeat) is staged in the fence `.save/<n>/` of its session (`fold::apply_staged`):
@@ -397,6 +401,8 @@ since one dialog serves the projects of all windows.
 Amended with the branches of a project (roadmap 3.12): the conflicts are the project's and wait with it while a branch
 is worked on. There the list is empty and `take_replayed` is refused; back on the project they are asked for again, over
 the files as they are then (`conflicts::join`), under the same number when nothing changed.
+Those that go into the journal as the session ends go there with the switch too, so that a program that ends on the
+branch leaves them to the next open.
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.
