@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Lägger till en kabelförskruvning i rätt storlek för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Lägger till en kabelgenomföring till grannen till höger: runda urtag mitt emot varandra i båda sidoväggarna; ledningar mellan kapslingarna går genom den
 Adds a configurator rule: insert a page macro when the condition holds	Lägger till en konfiguratorregel: infoga ett sidmakro när villkoret är uppfyllt
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Lägger till en stödpunkt i dragningen av en ledning, kabel eller ett rör där den går närmast den angivna punkten: dragningen går genom sina stödpunkter, behåller sin böjradie och hålls fri från allt
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Lägger till ett monteringsplan i ett skåp: en plåt på distanser, en skiljevägg, en avskärmning eller en svängram som bär apparater, skenor och kabelkanaler på båda sidor (ytor plane1a, plane1b, ...); skiljeväggar och avskärmningar delar det i fack
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Lägger till en nod i kabelvägsnätet (förgrening, genomföring, där en kapsling eller apparat nås)
 Adds a page	Lägger till en sida
@@ -1160,7 +1159,6 @@ Remove the scheme from the project	Ta bort schemat från projektet
 Remove the type: its pages take the built-in type of their kind	Ta bort typen: dess sidor får den inbyggda typen för sitt slag
 Remove unused definitions (default: false)	Ta bort oanvända definitioner (standard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Tar bort en förbindelseklass; dess ledningar och förbindelsedefinitionspunkter förlorar klassen och får åter sina värden från potentialen eller projektets standard
-Removes a control point of the route of a wire, cable or tube, or all of them	Tar bort en stödpunkt i dragningen av en ledning, kabel eller ett rör, eller alla
 Removes a copper bar	Tar bort en kopparskena
 Removes a layer; its items move to the default layer	Tar bort ett lager; dess objekt flyttas till standardlagret
 Removes a library item from a standard other than General	Tar bort ett biblioteksobjekt från en annan standard än General
@@ -1688,7 +1686,6 @@ X of the point in mm from the left of the enclosure	Punktens X i mm från kapsli
 X position in mm	X-position i mm
 Y of the point in mm from the top of the enclosure	Punktens Y i mm från kapslingens överkant
 Y position in mm (downwards)	Y-position i mm (nedåt)
-Z of the point in mm from the rear wall of the enclosure	Punktens Z i mm från kapslingens bakvägg
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)

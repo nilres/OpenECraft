@@ -127,6 +127,11 @@ rápido.
   artículos (pestaña *Puntos de conexión*: tabla, clic en la vista frontal para colocar
   uno); el diseño del armario cablea hasta ellos; columna CSV `Connection points`:
   `A1:22.5/0/55/up|A2:…`.
+  En una borna en ángulo, *Girado* da el ángulo respecto a su dirección en la vista frontal
+  e *Inclinado* el ángulo hacia delante, en grados; así sale el hilo de ella en la vista 3D, también en
+  la puerta. *Abertura* es la profundidad a la que entra el conductor: la longitud de las
+  punteras la sigue. En la columna CSV están detrás de los límites de los hilos:
+  `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
 
 ## Gráficos y modelos 3D
 

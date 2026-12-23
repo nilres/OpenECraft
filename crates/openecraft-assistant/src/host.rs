@@ -435,8 +435,9 @@ pub trait Workspace {
         Err(coded(ErrorKind::Refused, "apply_library_files is not supported by this workspace".to_string()))
     }
 
-    /// Takes back the last step of the undo history: `undo` with whether there was one.
-    fn undo(&mut self) -> Result<Value, String> {
+    /// Takes back the last step of the undo history: `undo` with whether there was one; with
+    /// `rest` what of it no other user changed since.
+    fn undo(&mut self, _rest: bool) -> Result<Value, String> {
         Err(NO_HISTORY.into())
     }
 
@@ -534,7 +535,7 @@ impl<'a> ProjectHost<'a> {
         let a = Args(args);
         let result = match tool.name {
             "undo" | "redo" => {
-                let result = if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
+                let result = if tool.name == "undo" { self.work.undo(a.flag("rest")) } else { self.work.redo() };
                 self.undone |= result.is_ok();
                 result
             }

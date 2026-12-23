@@ -72,6 +72,7 @@ pub enum Cmd {
     SavePageAsTemplate,
     Undo,
     Redo,
+    UndoRest,
     Delete,
     DeleteCompletely,
     Rotate,
@@ -331,6 +332,10 @@ pub enum Cmd {
     LayoutSwingFrame,
     LayoutRoutingPath,
     LayoutReservation,
+    LayoutRouteByHand,
+    LayoutFollowRoute,
+    LayoutSlantRoute,
+    LayoutRouteAutomatically,
     LayoutAccessory,
     Layout3dMacro,
     LayoutWallPart,
@@ -703,6 +708,7 @@ pub static ALL: &[Def] = &[
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),
+    d(C::UndoRest, "undo_rest", tr_const!("Undo the rest"), I::Undo).tip(tr_const!("When another user changed a part of the last step: takes back what nobody else changed")),
     d(C::Delete, "delete", tr_const!("Delete"), I::Delete).keys("Delete|Backspace").canvas(),
     d(C::DeleteCompletely, "delete_completely", tr_const!("Delete completely"), I::Delete)
         .keys("Ctrl+Delete")
@@ -1118,6 +1124,17 @@ pub static ALL: &[Def] = &[
     d(C::LayoutRoutingPath, "layout_routing_path", tr_const!("Routing path"), I::RoutingPath)
         .toggle()
         .tip(tr_const!("Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish")),
+    d(C::LayoutRouteByHand, "layout_route_by_hand", tr_const!("Route by hand"), I::RouteByHand)
+        .toggle()
+        .tip(tr_const!("Lay a wire, cable, hose or pipe by hand: select it (or click it first), then click the surfaces it passes, one after the other. From one control point to the next it runs with two bends at most, keeping its bend radius and clear of everything")),
+    d(C::LayoutFollowRoute, "layout_follow_route", tr_const!("Follow a route"), I::FollowRoute)
+        .toggle()
+        .tip(tr_const!("Lay a wire, cable, hose or pipe beside another one: select it (or click it first), then click the one it follows. It goes along when that one changes")),
+    d(C::LayoutSlantRoute, "layout_slant_route", tr_const!("Slanted"), I::SlantRoute)
+        .toggle()
+        .tip(tr_const!("While a route is laid by hand the next stretches run straight at any angle instead of in right angles, otherwise the stretch to the control point selected does")),
+    d(C::LayoutRouteAutomatically, "layout_route_automatically", tr_const!("Route automatically"), I::RouteAutomatically)
+        .tip(tr_const!("Remove the control points of the wire, cable, hose or pipe selected and what it follows: the automatic routing lays it again")),
     d(C::LayoutReservation, "layout_reservation", tr_const!("Reservation"), I::Reservation)
         .toggle()
         .tip(tr_const!("Space kept free of routes, or for one class only: click two corners")),
@@ -1338,6 +1355,10 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutSwingFrame
             | C::LayoutRoutingPath
             | C::LayoutReservation
+            | C::LayoutRouteByHand
+            | C::LayoutFollowRoute
+            | C::LayoutSlantRoute
+            | C::LayoutRouteAutomatically
             | C::LayoutFloorPlan
             | C::LayoutDrawWalls
             | C::LayoutInnerWalls
