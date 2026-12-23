@@ -153,8 +153,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// (dropped on a save as well, roadmap 3.7), a symbol with inputs or conditions
 /// ([`symlib::SymbolInput`], roadmap 2.48), segment definitions or the hashes of a `refines` link
 /// ([`preplanning::Preplanning::holds_newest`]), a panel item mounted by a pair of points
-/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too) or a PLC station is written in it; every other stays in
-/// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
+/// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too) or a PLC station is written in it, also when only an item of a standard holds them
+/// ([`standards::Shelf::holds_newest`]); every other stays in [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 ///
@@ -4193,11 +4193,11 @@ impl Project {
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a property id
     /// (a value row, a property of its own), a part variant or a PLC station, else [`DATED_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
-    /// [`SymbolInst::newest_format`]; those of revisions and page
-    /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
+    /// [`SymbolInst::newest_format`]; those of revisions and the page
+    /// templates of every standard too, [`standards::Shelf::newest_format`]), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
     /// jumpers as links ([`StripData::links`]), refined planned devices ([`preplanning::Preplanning::newest_format`])
     /// or settings of device tags of its own (formats of the format language),
-    /// else [`REGIONS_FORMAT`] while a page holds regions, else [`STANDARDS_FORMAT`] when a standard
+    /// else [`REGIONS_FORMAT`] while a page or page template holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> FileFormat {
         let holds = |points: &[ConnDef], symbols: &[SymbolInst]| points.iter().any(ConnDef::newest_format) || symbols.iter().any(SymbolInst::newest_format);
@@ -4220,10 +4220,10 @@ impl Project {
         if variants || self.holds_newest() {
             return NEWEST_FORMAT;
         }
-        if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || kept() || keyed || coupled || self.shelves().any(|s| s.newest_format()) {
             return DATED_FORMAT;
         }
-        if self.pages.iter().any(|pg| !pg.regions.is_empty()) {
+        if self.pages.iter().any(|pg| !pg.regions.is_empty()) || self.shelves().any(|s| s.holds_regions()) {
             return REGIONS_FORMAT;
         }
         let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
@@ -4233,7 +4233,7 @@ impl Project {
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
     /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
     /// PLC card with address areas, content of an inactive option, a panel item mounted by a pair of points, a constraint between panel items, a check scheme with trades, a symbol with inputs or conditions or an item number of a symbol or function definition,
-    /// also in the project kept by a revision or a baseline.
+    /// also in the items of a standard ([`standards::Shelf::holds_newest`]) and in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
         // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
@@ -4244,28 +4244,27 @@ impl Project {
         let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
         // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
         // 0.1.7 cannot read the condition of a graphic and drops the inputs of a symbol (roadmap 2.48).
-        // A page template has the symbols it places as copies of its own.
-        let inputs = self.symbols.iter().chain(self.page_templates.iter().flat_map(|t| t.content.symbol_defs.iter())).any(|u| !u.inputs.is_empty() || crate::symlib::inputs::is_conditional(u))
-            || self.places_values();
-        let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
+        let symbols = self.symbols.iter().any(symlib::UserSymbol::holds_newest) || self.places_values();
+        let numbers = self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
         let planning = self.preplanning.holds_newest();
         // 0.1.7 drops the switched-off content of the pages on a save (roadmap 2.23).
         let switched_off = self.holds_switched_off();
         // 0.1.7 drops the mounting pair of a panel item and the constraints of an enclosure on a save (roadmap 2.26).
-        let macros = self.standards.libraries.values().flat_map(|l| &l.macros).chain(&self.layout.macros).flat_map(|m| &m.items);
-        let pairs = self.layout.enclosures.iter().flat_map(|e| &e.items).chain(macros).any(|i| !i.pair.is_empty()) || self.layout.enclosures.iter().any(|e| !e.constraints.is_empty());
-        switched_off || profile_checks || stations || trades || areas || inputs || numbers || planning || pairs || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest() || r.pages.0.iter().any(|pg| !pg.switched_off.is_empty())) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        let pairs = self.layout.enclosures.iter().any(|e| !e.constraints.is_empty() || e.items.iter().any(|i| !i.pair.is_empty()));
+        // The items a standard can hold carry copies of all these.
+        let items = self.shelves().any(|s| s.holds_newest());
+        switched_off || profile_checks || stations || trades || areas || symbols || numbers || planning || pairs || items || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest() || r.pages.0.iter().any(|pg| !pg.switched_off.is_empty())) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether a symbol is placed with values of its inputs, also a parked one or one of a page
-    /// template or of a page kept by a revision: 0.1.7 knows no such key.
+    /// kept by a revision ([`SymbolInst::has_input_values`]).
     fn places_values(&self) -> bool {
-        let valued = |s: &SymbolInst| s.sym.contains('?') && s.library_key() != s.sym;
+        let valued = SymbolInst::has_input_values;
         let on = |pages: &[Page]| pages.iter().flat_map(|pg| &pg.symbols).any(valued);
         let off = |s: &options::SwitchedOff| s.item.symbols().iter().any(valued);
         let parked = self.switched_off().any(|item| item.symbols().iter().any(valued)) || self.revisions.iter().any(|r| r.pages.0.iter().any(|pg| pg.switched_off.iter().any(off)));
-        parked || on(&self.pages) || self.page_templates.iter().any(|t| t.content.symbols.iter().any(valued)) || self.revisions.iter().any(|r| on(&r.pages.0))
+        parked || on(&self.pages) || self.revisions.iter().any(|r| on(&r.pages.0))
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

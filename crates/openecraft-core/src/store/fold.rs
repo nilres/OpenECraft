@@ -362,7 +362,7 @@ fn finish_staged(fs: &dyn FileSystem, dir: &Path, from: &Path, entry: &Entry, re
     Ok(kept)
 }
 
-/// The places in `write` and in `remove` left to do, and the files that stay as they are.
+/// See [`left_to_do`]: the places in `write` and in `remove`, the files that stay.
 type LeftToDo = (Vec<usize>, Vec<usize>, Vec<String>);
 
 /// What a repair of the step `entry` has left to do: the places in `write` and in `remove`, as

@@ -164,15 +164,14 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
 }
 
 /// Devices that are moved on their own snap onto rails.
-fn snap_moved(e: &mut Enclosure, moved: Vec<u64>) {
+fn snap_moved(e: &mut Enclosure, moved: &[u64]) {
     if e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id)) {
         return;
     }
-    let single = moved.len() == 1;
     for id in moved {
-        if let Some(idx) = e.items.iter().position(|i| i.id == id) {
+        if let Some(idx) = e.items.iter().position(|i| i.id == *id) {
             let mut it = e.items[idx].clone();
-            if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
+            if moved.len() == 1 { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
             e.items[idx] = it;
         }
     }
@@ -5159,8 +5158,7 @@ impl PanelUi {
                             it.y = y0 + dy;
                         }
                     }
-                    let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                    snap_moved(e, moved);
+                    snap_moved(e, &drag.originals.iter().map(|o| o.0).collect::<Vec<u64>>());
                     self.status = format!("ΔX {dx:.0}  ΔY {dy:.0} mm");
                 }
             }
