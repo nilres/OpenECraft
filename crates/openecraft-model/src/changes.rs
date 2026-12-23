@@ -135,7 +135,7 @@ impl ChangeSet {
             return self.of_typed(&TypedOp::RenameSegment { id, before: String::new(), after: after.into() });
         };
         let holds = |text: &str| at_or_below(aspect, text, after);
-        let page_holds = |pg: &Page| holds(Dt::of_page(pg).get(aspect)) || pg.area_structures().any(|dt| holds(dt.get(aspect)));
+        let page_holds = |pg: &Page| holds(Dt::of_page(pg).get(aspect)) || pg.held_structures().any(|dt| holds(dt.get(aspect)));
         self.0.extend(prj.pages.iter().filter(|pg| page_holds(pg)).map(|pg| Input::Page(pg.id)));
         self.0.insert(Input::Area("structures"));
         let level = |a: Aspect, text: &str| a == aspect && holds(text);
@@ -145,7 +145,7 @@ impl ChangeSet {
         if prj.preplanning.segments.iter().any(|s| level(Aspect::Function, &s.function) || level(Aspect::Location, &s.location)) {
             self.0.insert(Input::Area("preplanning"));
         }
-        if prj.whole_pages().skip(prj.pages.len()).any(page_holds) {
+        if prj.whole_pages().skip(prj.pages.len()).any(page_holds) || prj.model_options.lost_structures().any(|dt| holds(dt.get(aspect))) {
             self.0.insert(Input::Area("model_options"));
         }
     }
@@ -532,6 +532,7 @@ impl<'a> Switched<'a> {
             });
             // The number of a wire goes with the wire.
             out.items.extend(pg.conn_defs.iter().filter(|c| c.hidden && !members.contains(&c.id) && members.contains(&c.line)).map(|c| ("conn_def", c.id)));
+            out.items.extend(crate::options::macro_boxes_of(pg, members).into_iter().map(|id| ("macro_box", id)));
             out.items.extend(pg.switched_off_items().iter().filter(|s| s.item.is_in(members)).map(|s| (s.item.kind(), s.item.id())));
             let drawn = !all && pg.drawn_ids().iter().any(|id| members.contains(id));
             out.partial |= drawn;

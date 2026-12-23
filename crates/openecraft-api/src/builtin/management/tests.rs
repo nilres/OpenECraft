@@ -472,3 +472,28 @@ fn a_switch_that_changes_nothing_is_no_step_and_one_that_cannot_be_is_refused() 
     options::assign(&mut all, "Page", &ids).unwrap();
     refused(&p, &all, "set_model_option", json!({ "name": "Page", "active": false }));
 }
+
+#[test]
+fn devices_follow_a_structure_box_that_is_switched_off_and_on_again() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{structure::StructureBox, Page, PageKind, SymbolInst};
+    let p2 = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let mut pg = Page::new(prj.new_id(), "2", "Schematic", PageKind::Schematic);
+    let (stays, goes, area) = (prj.new_id(), prj.new_id(), prj.new_id());
+    let motor = |id, tag: &str, x| SymbolInst { id, sym: "motor3_6".into(), tag: tag.into(), pos: p(x, 100.0), ..Default::default() };
+    pg.symbols = vec![motor(stays, "+CAB-M1", 60.0), motor(goes, "+CAB-M2", 120.0)];
+    pg.structure_boxes = vec![StructureBox { id: area, a: p(10.0, 10.0), b: p(210.0, 210.0), structure: openecraft_core::structure::Dt::parse("+CAB"), ..Default::default() }];
+    prj.pages.push(pg);
+    options::define(&mut prj, "Cabinet", "", "").unwrap();
+    options::assign(&mut prj, "Cabinet", &[area, goes]).unwrap();
+    prj.normalize();
+    let tags = |prj: &Project| prj.pages[1].symbols.iter().map(|s| s.tag.clone()).collect::<Vec<_>>();
+    // `step` also undoes and redoes the switch with the tags that follow it.
+    let off = step(&p2, &prj, "set_model_option", json!({ "name": "Cabinet", "active": false }), true, &[]);
+    assert!(off.pages[1].structure_boxes.is_empty());
+    assert_eq!(tags(&off), ["-M1"], "in no box any more");
+    let on = step(&p2, &off, "set_model_option", json!({ "name": "Cabinet", "active": true }), true, &[]);
+    assert_eq!(tags(&on), ["+CAB-M1", "+CAB-M2"]);
+    assert!(on.pages == prj.pages);
+}

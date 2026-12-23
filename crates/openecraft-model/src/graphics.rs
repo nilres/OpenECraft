@@ -459,7 +459,7 @@ fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
         Item::Shape(s) => f(&mut s.layer),
         Item::Dimension(d) => f(&mut d.layer),
         Item::Image(i) => f(&mut i.layer),
-        Item::ConnDef(_) | Item::CableDef(_) | Item::Junction(_) => {}
+        Item::ConnDef(_) | Item::CableDef(_) | Item::Junction(_) | Item::StructureBox(_) | Item::MacroBox(_) | Item::RefDrawing(_) => {}
     });
     for clip in prj.page_templates.iter_mut().map(|t| &mut t.content) {
         clip.texts.iter_mut().for_each(|t| f(&mut t.layer));
