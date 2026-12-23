@@ -409,7 +409,8 @@ peticiones `event`.
 Una entrada de `events` con `"edits": true` permite al plugin responder a un `event` con cambios:
 `{"commands": [{"command": "set_page", "args": {…}}]}`, los pasos de `batch`, incluidos los scripts
 guardados. Se ejecutan después del cambio como un solo paso de deshacer con el origen `plugin`, sobre el proyecto tal
-como está entonces; sus `steps` nombran la causa, `cause`: el `plugin` y el `seq` del paso al que respondió.
+como está entonces; sus `steps` nombran la causa, `cause`: el `plugin` y el `seq` del paso al que respondió
+(en un paso de un script guardado, el `plugin` es su comando `script_<name>`, con el `seq` 0 cuando fue llamado).
 Sin `edits`, una respuesta no tiene efecto. Los comandos no se ejecutan cuando el evento solo tiene pasos
 deshechos o rehechos o los cambios de otro usuario o programa (a los que responde su propio plugin), ni cuando algo se
 deshizo entretanto. El editor espera a que termine un arrastre. Se rigen por los derechos del usuario y los
@@ -1459,7 +1460,7 @@ Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo 
 - `for_each` nombra una lista de un parámetro o de una respuesta anterior, `if` omite una ejecución cuya expresión no es verdadera. Una ejecución de un script llama como máximo a 10.000 comandos, recorre como máximo 100.000 elementos de sus listas y guarda como máximo 32 MB de respuestas.
 - Un paso que falla deshace todo el script. Cada comando se comprueba como si se llamara solo: los derechos del usuario, y la carpeta y las herramientas a las que está limitado un servidor MCP.
 - Un script solo llama a comandos de plugins: ningún otro script, ninguna herramienta de la sesión como `save_project`, ni `machine_translate`, ni `simulate` con un PLC fuera de la simulación.
-- Con `on`, un script se ejecuta solo tras un cambio del proyecto: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, las `areas`, `kinds` y `objects` de una entrada de `events`, `{}` para todo cambio. Sus parámetros reciben según su nombre lo que cambió: `created`, `changed`, `moved`, `deleted`, `objects` (los cuatro), `pages` y `enclosures` los identificadores, `areas` los nombres, `everything` si pudo cambiar todo; cualquier otro necesita un valor predeterminado. Se ejecuta como el cambio de un controlador de eventos: como un paso de deshacer propio, no tras deshacer ni tras el cambio de otro usuario, no tras su propio cambio, y como mucho ocho scripts y plugins seguidos.
+- Con `on`, un script se ejecuta solo tras un cambio del proyecto: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, las `areas`, `kinds` y `objects` de una entrada de `events`, `{}` para todo cambio. Sus parámetros reciben según su nombre lo que cambió: `created`, `changed`, `moved`, `deleted`, `objects` (los cuatro), `pages` y `enclosures` los identificadores, `areas` los nombres, `everything` si pudo cambiar todo; cualquier otro necesita un valor predeterminado. Con un `on` no vacío, `pages`, `enclosures` y `areas` solo contienen lo que nombran sus `areas` (`pages`, `layout`, …). Se ejecuta como el cambio de un controlador de eventos: como un paso de deshacer propio, no tras deshacer ni tras el cambio de otro usuario, no tras su propio cambio, y como mucho ocho scripts y plugins seguidos.
 - Un script viene con el proyecto, quizá de otra persona. Solo se ejecuta por sí mismo donde el usuario lo permite: la línea de comandos y el servidor MCP toman los nombres de la variable de entorno `OPENECRAFT_SCRIPT_TRIGGERS` (separados por comas, `*` para todos). En otro caso un mensaje dice una vez que no se ejecutó; el editor aún no puede permitirlo. Llamado por su nombre se ejecuta como antes.
 
 ### Tipos de página

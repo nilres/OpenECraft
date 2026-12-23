@@ -655,6 +655,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Plugin-Ordner. Relative Pfade liegen in `OPENECRAFT_MCP_ROOT`, auch wenn der Client
   den Server in einem eigenen Ordner startet (Claude Desktop); die Anweisungen des
   Servers nennen dem Agenten den Ordner.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nennt die gespeicherten Skripte eines Projekts, die nach den
+  Änderungen in ihrem `on` von selbst laufen dürfen, durch Kommas getrennt, `*` für alle; ohne
+  sie läuft keines von selbst ([Gespeicherte Skripte](plugins.md#gespeicherte-skripte)).
 - `OPENECRAFT_MCP_TOOLS` wählt die Werkzeuge, die der MCP-Server anbietet. Standardmäßig
   bietet er die Kernwerkzeuge für Schaltpläne (`core`, etwa 50: Projekte, Seiten,
   Symbole, Leiter, Kabel, Artikel, Prüfung, Berichte, Exporte; etwa 30 kB) und erreicht

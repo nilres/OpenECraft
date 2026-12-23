@@ -411,7 +411,8 @@ requests.
 An `events` entry with `"edits": true` lets the plugin answer an `event` with changes: `{"commands":
 [{"command": "set_page", "args": {…}}]}`, the steps of `batch`, stored scripts included. They run after
 the change as one undo step with the origin `plugin`, on the project as it is by then; their `steps`
-name the `cause`: the `plugin` and the `seq` of the step it answered. Without `edits` an answer has no
+name the `cause`: the `plugin` and the `seq` of the step it answered (of a
+step of a stored script the `plugin` is its command `script_<name>`, with the `seq` 0 when it was called). Without `edits` an answer has no
 effect. The commands do not run when the event has only undone or redone steps or the changes of another
 user or program (whose own plugin answers them), and not when something was undone in the meantime. The editor
 waits with them until a drag ends. They are held to the rights of the user and the limits of a stored script; one that
@@ -1356,7 +1357,7 @@ A project keeps scripts: sequences of commands that run as one change with one u
 - `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands, goes through at most 100,000 elements of its lists and keeps at most 32 MB of answers.
 - A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
 - A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
-- With `on` a script runs by itself after a change of the project: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, the `areas`, `kinds` and `objects` of an `events` entry, `{}` for every change. Its parameters get what changed by their names: `created`, `changed`, `moved`, `deleted`, `objects` (all four), `pages` and `enclosures` the ids, `areas` the names, `everything` whether anything may have changed; any other needs a default. It runs like the edit of an event handler: as an undo step of its own, not after an undo or the change of another user, not after its own change, and at most eight scripts and plugins after one another.
+- With `on` a script runs by itself after a change of the project: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, the `areas`, `kinds` and `objects` of an `events` entry, `{}` for every change. Its parameters get what changed by their names: `created`, `changed`, `moved`, `deleted`, `objects` (all four), `pages` and `enclosures` the ids, `areas` the names, `everything` whether anything may have changed; any other needs a default. With an `on` that is not empty `pages`, `enclosures` and `areas` hold only what its `areas` name (`pages`, `layout`, …). It runs like the edit of an event handler: as an undo step of its own, not after an undo or the change of another user, not after its own change, and at most eight scripts and plugins after one another.
 - A script comes with the project, maybe from someone else. It runs by itself only where the user allows it: the command line and the MCP server take the names from the environment variable `OPENECRAFT_SCRIPT_TRIGGERS` (separated by commas, `*` for all). Elsewhere a message says once that it did not run; the editor cannot allow it yet. Called by its name it runs as before.
 
 ### Page types

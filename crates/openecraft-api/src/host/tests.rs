@@ -2177,3 +2177,16 @@ fn a_handler_answers_the_steps_made_here_that_are_not_its_own() {
     assert_eq!(depths(vec![event_step(1, false, Some(("other", MAX_CHAIN))), event_step(2, true, Some(("other", 1)))]), (vec![2], 0));
     assert_eq!(depths(vec![event_step(1, true, Some(("other", MAX_CHAIN)))]), (vec![], 1));
 }
+
+#[test]
+fn a_plugin_with_an_id_like_the_command_of_a_script_is_answered() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Answering("script_tools", json!([{ "command": "list_pages" }])), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let heard = p.project_changed(&prj, &h, told);
+    assert_eq!(heard.answers.len(), 1, "{heard:?}");
+    assert!(p.answered(&heard.answers[0], &h, &prj).unwrap().is_some());
+}

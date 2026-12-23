@@ -649,6 +649,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   plugins. Les chemins relatifs se situent dans `OPENECRAFT_MCP_ROOT`, même lorsque le
   client démarre le serveur dans un dossier à lui (Claude Desktop) ; les instructions du
   serveur nomment le dossier à l'agent.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nomme les scripts enregistrés d'un projet qui peuvent s'exécuter
+  d'eux-mêmes après les modifications de leur `on`, séparés par des virgules, `*` pour tous ;
+  sans elle, aucun ne le fait ([Scripts enregistrés](plugins.md#scripts-enregistrés)).
 - `OPENECRAFT_MCP_TOOLS` choisit les outils que le serveur MCP propose. Par défaut, il
   propose les outils de base pour les schémas (`core`, environ 50 : projets, pages,
   symboles, fils, câbles, articles, contrôle, rapports, exports ; environ 30 kB) et atteint

@@ -638,6 +638,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpetas de plugins. Las rutas relativas están en `OPENECRAFT_MCP_ROOT`, también cuando
   el cliente inicia el servidor en una carpeta propia (Claude Desktop); las instrucciones
   del servidor indican la carpeta al agente.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nombra los scripts guardados de un proyecto que pueden
+  ejecutarse solos tras los cambios de su `on`, separados por comas, `*` para todos; sin ella
+  ninguno lo hace ([Scripts guardados](plugins.md#scripts-guardados)).
 - `OPENECRAFT_MCP_TOOLS` elige las herramientas que ofrece el servidor MCP. Por defecto
   ofrece las herramientas básicas para esquemas (`core`, unas 50: proyectos, páginas,
   símbolos, hilos, cables, artículos, comprobación, informes, exportaciones; unos 30 kB) y

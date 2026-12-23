@@ -585,6 +585,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   projects or plugin folders. Relative paths are in `OPENECRAFT_MCP_ROOT`, also when the
   client starts the server in a folder of its own (Claude Desktop); the instructions of
   the server name the folder to the agent.
+- `OPENECRAFT_SCRIPT_TRIGGERS` names the stored scripts of a project that may run by themselves
+  after the changes their `on` names, separated by commas, `*` for all; without it none does
+  ([Stored scripts](plugins.md#stored-scripts)).
 - `OPENECRAFT_MCP_TOOLS` chooses the tools the MCP server offers. By default it offers
   the core tools for schematics (`core`, about 50: projects, pages, symbols, wires,
   cables, parts, check, reports, exports; about 30 kB) and reaches the others (all of
