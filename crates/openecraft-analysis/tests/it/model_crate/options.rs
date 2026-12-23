@@ -698,6 +698,28 @@ fn a_kept_page_comes_back_after_the_page_named() {
 }
 
 #[test]
+fn another_state_of_switched_off_content_comes_back_switched_off() {
+    let (mut prj, id) = mixed();
+    set_active(&mut prj, "Off", false).unwrap();
+    let symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
+        Item::Symbol(s) => Some(s.clone()),
+        _ => None,
+    });
+    let mut symbol = symbols.last().unwrap();
+    symbol.function_text = "Another state".into();
+    prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Symbol(symbol), order: Vec::new() }]);
+    settle(&mut prj);
+    let kept: Vec<u64> = prj.lost_content().map(|(item, _)| item.id()).collect();
+    assert_eq!(kept.len(), 1);
+    assert!(prj.option_content().get(&kept[0]).is_some_and(|(kind, page)| *kind == "symbol" && page.is_none()), "listed with its option");
+    let symbols = page_of(&prj, id).symbols.len();
+    assert_eq!(restore_lost(&mut prj, id, &[]), Ok(1));
+    let page = page_of(&prj, id);
+    assert_eq!((page.symbols.len(), page.switched_off_items().len()), (symbols, 6));
+    assert_ids_once(&prj, "another state");
+}
+
+#[test]
 fn the_content_of_options_is_listed_with_its_kind_and_page() {
     let (mut on, id) = mixed();
     let listed = |prj: &Project| prj.option_content().into_iter().map(|(id, (kind, pg))| (id, kind, pg.map(|p| p.id))).collect::<Vec<_>>();
@@ -785,6 +807,73 @@ fn a_copied_page_takes_its_switched_off_content_along() {
     assert!(!to.model_options.get("Off").unwrap().active);
     assert_eq!(page_of(&to, copied.pages[0]).switched_off_items().len(), 5);
     assert_ids_once(&to, "transferred");
+}
+
+/// A project whose option is off and holds a symbol, a wire and a text of the first page and the second page,
+/// each with a name of the project nothing else uses.
+fn used_while_off() -> Project {
+    let mut prj = with_pages(2);
+    let (symbol, wire, text) = (prj.new_id(), prj.new_id(), prj.new_id());
+    prj.pages[0].symbols.push(SymbolInst { id: symbol, tag: "-K9".into(), sym: "user:own".into(), scheme: "Own".into(), function_def: "user.own".into(), function_text: "Only here".into(), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: wire, class: "Own".into(), ..Default::default() });
+    prj.pages[0].texts.push(TextItem { id: text, text: "A note".into(), layer: "Own".into(), ..Default::default() });
+    prj.pages[1].location = "OWN".into();
+    prj.pages[1].type_key = "own".into();
+    let page = prj.pages[1].id;
+    define(&mut prj, "Off", "", "").unwrap();
+    assign(&mut prj, "Off", &[symbol, wire, text, page]).unwrap();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty() && prj.pages[0].wires.is_empty() && prj.pages[0].texts.is_empty());
+    prj
+}
+
+#[test]
+fn switched_off_content_follows_the_names_of_the_project() {
+    use openecraft_core::{functions, graphics, props};
+    let mut prj = used_while_off();
+    graphics::rename_layer(&mut prj, "Own", "New");
+    assert_eq!(prj.rename_class_references("Own", "New"), 1);
+    prj.property_db.schemes.push(props::Scheme { name: "Own".into(), ..Default::default() });
+    props::rename_scheme(&mut prj, "Own", "New").unwrap();
+    assert_eq!(functions::remove(&mut prj, "user.own"), 1);
+    let scheme = prj.library_id(props::KIND, "New");
+    set_active(&mut prj, "Off", true).unwrap();
+    let page = &prj.pages[0];
+    assert_eq!((page.texts[0].layer.as_str(), page.wires[0].class.as_str()), ("New", "New"));
+    assert_eq!((page.symbols[0].scheme.as_str(), page.symbols[0].function_def.as_str()), (scheme.as_str(), ""));
+}
+
+#[test]
+fn what_only_switched_off_content_uses_is_in_use() {
+    use openecraft_core::{maintenance, props, structure, symlib, translation};
+    let mut prj = used_while_off();
+    prj.structures.define(structure::Aspect::Location, "OWN", "");
+    prj.structures.define(structure::Aspect::Location, "SPARE", "");
+    for line in ["Only here", "Spare"] {
+        prj.languages.dictionary.insert(line.into(), Default::default());
+    }
+    for name in ["Own", "Spare"] {
+        prj.property_db.schemes.push(props::Scheme { name: name.into(), ..Default::default() });
+    }
+    let plan = maintenance::plan(&prj, &Default::default());
+    assert_eq!(plan.remove.structure, ["+SPARE"]);
+    assert_eq!(plan.remove.translations, ["Spare"]);
+    assert_eq!(plan.remove.schemes, ["Spare"]);
+    assert_eq!((structure::remove_unused(&mut prj), translation::remove_unused(&mut prj)), (1, 1));
+    assert_eq!((symlib::usage(&prj, "user:own"), symlib::usage_counts(&prj).get("user:own")), (1, Some(&1)));
+    // Nothing else of the project is read as switched on by this.
+    assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty());
+}
+
+#[test]
+fn a_deleted_device_keeps_the_data_its_switched_off_function_needs() {
+    let mut prj = used_while_off();
+    prj.devices.insert("-K9".into(), Default::default());
+    openecraft_core::cross_select::delete_device(&mut prj, "-K9");
+    assert!(prj.devices.contains_key("-K9"));
+    set_active(&mut prj, "Off", true).unwrap();
+    openecraft_core::cross_select::delete_device(&mut prj, "-K9");
+    assert!(!prj.devices.contains_key("-K9") && prj.pages[0].symbols.is_empty());
 }
 
 /// The step that switches the option *Off* to `active`.

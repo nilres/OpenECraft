@@ -236,7 +236,8 @@ comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.s
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) son lo que muestran el panel
 Mensajes y la lista del panel Comentarios. Un proyecto guarda vistas
-propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
+propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
+renombrar una propiedad reescribe sus formatos que la leen.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
 `list_views` las lista y `run_view` muestra un grupo de una vista: los grupos que contiene,
@@ -620,6 +621,16 @@ del símbolo) que la colocación automática prueba primero para la designación
 de conexión; si está ocupado, siguen los demás lados. `set_pin_designation_side` acepta
 `symbol`, `pin` y `side` (uno de ellos o `auto`); el editor de símbolos expone los mismos
 lados.
+Los símbolos de usuario pueden declarar `inputs`, una lista de parámetros con `name`, `kind` (`bool`,
+`number` o `text`), `default` y `values` (los valores que admiten; vacío: todos). Un punto de conexión
+con `when` y un gráfico de la forma `{"When": {"when": "outlets >= 2", "draw": {…}}}` solo están
+presentes mientras esta condición del lenguaje de formato se cumple para los valores del símbolo
+colocado, que forman parte de su clave: `user:socket?outlets=3&usb=true`. Una condición que no se puede
+decidir muestra su elemento. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) define
+valores de un símbolo colocado, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) las
+entradas y condiciones de un símbolo de usuario; ambos rechazan quitar un punto de conexión que tiene un
+hilo. La comprobación `symbol_inputs` notifica valores ausentes o erróneos y condiciones que no
+funcionan.
 La propiedad de página `page.explicit_wire_junctions` hace que los cruces de un extremo con
 el interior de un hilo no conduzcan salvo que un nodo de conexión los una, y los puertos de
 dispositivo conectan solo con extremos de hilo dibujados. Las fijaciones internas de
@@ -830,7 +841,13 @@ La característica `explicit_panel_mounts` admite `EnclosureKind::Assembly`, un 
 
 Use `add_enclosure` / `set_enclosure` con `assembly:true`, `place_mounting_plate` y `set_panel_item` con `mounted_on`, las dimensiones, `rail_offset`, `clip_on`, `rail_vertical` y `rail_mount_override`. Los desplazamientos y los cambios de profundidad del elemento padre arrastran a los descendientes una vez, incluidos los soportes anidados. Los elementos separados explícitamente mantienen su posición. Las listas de elementos exponen los campos de montaje. Las copias portables y las copias en patrón reasignan las referencias de montaje internas; eliminar un soporte separa a los hijos que quedan. Tanto los carriles horizontales como los verticales admiten el ajuste y la disposición. Los datos de proyecto originales sin estos campos opcionales conservan el comportamiento heredado.
 
-La característica `individual_panel_terminals` añade `PanelItem.terminal`: una designación no vacía liga una huella y su propio artículo a un borne de una regleta. Vacío conserva la disposición de la regleta completa. Los puntos físicos, las mallas, el cableado virtual y los extremos de cable 3D resuelven cada borne por separado; las colocaciones repetidas ambiguas no seleccionan un elemento arbitrario. Los artículos seleccionados específicos de cada función dirigen también la disposición de las regletas de bornes. `place_panel_device` crea un dispositivo o un borne con dimensiones explícitas; `set_panel_item` puede editar su designación de borne. `get_panel_points` expone los puntos físicos generados o exactos mediante la API compartida.
+`list_mounting_points` lista los puntos de montaje de los carriles (`line`, `start`, `center`, `end`) y los puntos de agarre de los dispositivos (`start`, `center`, `end`, en el clip) con su lugar en la cara. `mount_panel_item` pone un punto de agarre (`handle`) sobre un punto de montaje (`receiver`) de un carril (`rail`, por defecto el más cercano) o sobre su línea (`line`) a una distancia `offset` en mm. El elemento conserva el par (`handle`, `receiver`) cuando se mueve su carril y lo pierde cuando se le aparta del punto; `holds` indica si los dos puntos siguen coincidiendo.
+
+`add_constraint` indica cómo están situados entre sí puntos de dos elementos de un armario: `coincide`, `align`, `distance`, `offset`, `angle`, o `fix` para un elemento que se queda donde está. Un `point` es `origin` (la esquina superior izquierda en la superficie de montaje) o `start`, `center` o `end` de un carril o de un clip de carril; un `axis` es una dirección en el armario. Sin `value` se toma el valor actual. `list_constraints` da el valor medido y el estado `state` (`satisfied`, `broken`). Ningún elemento sigue una restricción: la comprobación `layout_constraints` avisa de una que no se cumple, salvo que `driving` sea false, y de una cuyo elemento se eliminó. `edit_constraint` y `delete_constraint` la cambian y la eliminan.
+
+Un elemento de un dispositivo en el diseño del armario aparece dos veces en `list_placements` (hoja de ruta 2.26), como `panel_2d` y como `layout_3d`, ambos con el mismo `id`: es un solo elemento, y un cambio se ve en los dos. La fila `layout_3d` tiene además su posición `pose` en el armario, su tamaño `size` a lo largo de sus propios ejes, `support` con el `id` del carril, la placa o el dispositivo sobre el que está montado y su posición respecto a él, y `room` con el nombre `name` de la sala donde está el armario y su posición en ella; si no, `support` y `room` son `null`. Una posición es un lugar `at` en mm y un giro `rotation` como cuaternión `[x, y, z, w]`, en las coordenadas de la vista 3D: x hacia la derecha, y hacia arriba desde el fondo del armario, z hacia el frente. Los ejes propios parten de la esquina trasera inferior izquierda; en un carril, x va a lo largo de él. Un cliente que cuenta elementos cuenta cada `id` una vez.
+
+La característica `individual_panel_terminals` añade `PanelItem.terminal`: una designación no vacía liga una huella y su propio artículo a un borne de una regleta. Vacío conserva la disposición de la regleta completa. Los puntos físicos, las mallas, el cableado virtual y los extremos de cable 3D resuelven cada borne por separado; las colocaciones repetidas ambiguas no seleccionan un elemento arbitrario. Los artículos seleccionados específicos de cada función dirigen también la disposición de las regletas de bornes. `place_panel_device` crea un dispositivo o un borne con dimensiones explícitas; `set_panel_item` puede editar su designación de borne. `place_panel_device` rechaza un dispositivo entero o un borne ya colocados; las huellas con `single_part` o sin identificador pueden repetirse. `get_panel_points` expone los puntos físicos generados o exactos mediante la API compartida.
 
 La característica `explicit_panel_geometry` conserva `PanelItem.single_part`: la huella representa solo su propio artículo de catálogo incluso sin designación de borne. Las dimensiones de catálogo que faltan pueden generar puntos de conexión no exactos usando la huella de la instancia, sin reescribir el catálogo. Varias vistas físicas se resuelven por el artículo seleccionado solo cuando es único. `Enclosure.no_implicit_plate` suprime la placa por defecto, mientras que `mounting_origin: [x,y,z]` da una referencia explícita de la cara de montaje en coordenadas de la envolvente. Los montajes abiertos toman por defecto la referencia cero y toda la extensión del lienzo; sus espacios de tendido no tienen paredes de armario. Los comandos de añadir y fijar envolventes exponen `implicit_plate`, `mounting_origin` (objeto con x/y/z; vacío lo restablece), `mounting_size` (objeto con width/height para una placa que no está centrada; vacío lo restablece) y `door_hinge` (`left` o `right`, el borde en el que está abisagrada la puerta vista desde el frente), y los comandos de colocación y edición de dispositivos exponen `single_part`. Las placas explícitas aportan su propio artículo a la lista de materiales.
 
@@ -1136,7 +1153,12 @@ a un identificador libre se renombra y conserva su ID. Unirse a un dispositivo e
 es un paso de deshacer, y las comprobaciones indican lo que no encaja (dos funciones
 principales, funciones auxiliares sin función principal). `rename_device` y
 `rename_symbol_device` renombran el dispositivo: cada función, artículo, lugar en el
-montaje y extremo de cable lo sigue.
+montaje y extremo de cable lo sigue. `rename_device` con `merge` lo une al dispositivo que ya
+tiene el nuevo identificador: este conserva su id, artículo principal, descripción y valores, el
+otro completa lo que falta. Las comprobaciones señalan dos funciones principales. No se unen dos
+regleteros, conectores, tarjetas PLC o cabezas de estación PLC, ni dos equipos que tengan ambos
+resultados en el informe de inspección y ensayo. Sin `merge` se rechaza un identificador
+existente.
 
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario

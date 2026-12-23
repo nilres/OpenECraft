@@ -1105,6 +1105,19 @@ pub fn layer_usable(prj: &Project, layer: &str) -> bool {
     graphics::shown(prj, layer, false) && !graphics::locked(prj, layer)
 }
 
+/// Whether the text `key` of a symbol can be picked: its layer is shown and not locked. Placed cross
+/// references are drawn whatever their layer is.
+fn symbol_text_usable(prj: &Project, s: &SymbolInst, key: FieldKey) -> bool {
+    let layer = match key {
+        FieldKey::Prop(i) => s.props.get(i).filter(|pp| pp.key != openecraft_core::properties::CROSS_REFERENCES).map(|pp| &pp.text.layer),
+        FieldKey::Tag => s.tag_text.as_ref().map(|t| &t.text.layer),
+        FieldKey::Pin(_) | FieldKey::OnlyPin => s.pin_text.as_ref().map(|t| &t.text.layer),
+        FieldKey::ContactImage => s.contact_text.as_ref().map(|t| &t.text.layer),
+        _ => None,
+    };
+    layer.is_none_or(|l| layer_usable(prj, l))
+}
+
 /// Window selection: from left to right the items inside the window, from right to
 /// left (crossing) also the items it touches.
 pub fn box_selects(window: R, crossing: bool, item: R) -> bool {
@@ -1666,7 +1679,7 @@ impl Editor {
     }
 
     /// A text of a wire under `q`, or the tag block, a placed property or another text of a
-    /// selected symbol.
+    /// selected symbol, unless its layer is hidden or locked.
     fn prop_hit(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<PropHandle> {
         let page = &prj.pages[page_i];
         if let Some((id, which, _)) = self.core_label_hits.iter().find(|(_,_,r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) {
@@ -1678,22 +1691,24 @@ impl Editor {
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
             let def = prj.symbol(&s.sym);
             for (i, r) in render::props_bounds(prj, page_i, s, def.as_deref()).into_iter().enumerate() {
-                if r.expand(0.3).contains(q) {
+                if r.expand(0.3).contains(q) && symbol_text_usable(prj, s, FieldKey::Prop(i)) {
                     return Some(PropHandle(s.id, FieldKey::Prop(i)));
                 }
             }
             let Some(def) = def else { continue };
             if let Some(l) = render::pin_label_places(prj, idx, page_i, &def, s).iter().find(|l| l.bounds.expand(0.2).contains(q)) {
                 let pin = if def.pins.len() == 1 { FieldKey::OnlyPin } else { FieldKey::Pin(l.pin) };
-                return Some(PropHandle(s.id, pin));
+                if symbol_text_usable(prj, s, pin) {
+                    return Some(PropHandle(s.id, pin));
+                }
             }
-            if render::tag_block_bounds(prj, idx, page_i, &def, s).is_some_and(|r| r.expand(0.3).contains(q)) {
+            if symbol_text_usable(prj, s, FieldKey::Tag) && render::tag_block_bounds(prj, idx, page_i, &def, s).is_some_and(|r| r.expand(0.3).contains(q)) {
                 return Some(PropHandle(s.id, FieldKey::Tag));
             }
             if let Some((t, _)) = render::interruption_text_bounds(prj, idx, page_i, &def, s).into_iter().find(|(_, r)| r.expand(0.3).contains(q)) {
                 return Some(PropHandle(s.id, FieldKey::Intr(t)));
             }
-            if render::contact_image(prj, idx, page_i, &def, s).is_some_and(|c| c.bounds().expand(0.3).contains(q)) {
+            if symbol_text_usable(prj, s, FieldKey::ContactImage) && render::contact_image(prj, idx, page_i, &def, s).is_some_and(|c| c.bounds().expand(0.3).contains(q)) {
                 return Some(PropHandle(s.id, FieldKey::ContactImage));
             }
         }
@@ -1762,8 +1777,6 @@ impl Editor {
         }
     }
 
-    /// Loads textures of the page's images and of the pictures of its title block
-    /// and report form that are new or changed.
     /// Keeps what inactive options keep on the page for drawing it faint; nothing while it is hidden.
     fn follow_switched_off(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize, analysis: u64) {
         let page = &prj.pages[page_i];
@@ -1785,6 +1798,8 @@ impl Editor {
         Editor { zoom: self.zoom, ..Editor::default() }.hit_for_action(off.project(), 0, q).filter(|id| off.holds(*id))
     }
 
+    /// Loads textures of the page's images and of the pictures of its title block
+    /// and report form that are new or changed.
     fn update_textures(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize) {
         // Nothing to load while the drawn fields are not: drawing never waits on the disk.
         load_images(ctx, &mut self.textures, prj.pages[page_i].graphics_ready().map_or(&[][..], |g| g.images()));
@@ -2201,16 +2216,23 @@ impl Editor {
             let page = &prj.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
             if let Some(s) = page.symbols.iter().find(|s| self.selection.contains(&s.id)) {
-                boxes.extend(render::props_bounds(prj, page_i, s, prj.symbol(&s.sym).as_deref()));
+                let props = render::props_bounds(prj, page_i, s, prj.symbol(&s.sym).as_deref());
+                boxes.extend(props.into_iter().enumerate().filter(|(i, _)| symbol_text_usable(prj, s, FieldKey::Prop(*i))).map(|(_, r)| r));
                 if let Some(def) = prj.symbol(&s.sym) {
-                    boxes.extend(render::tag_block_bounds(prj, idx, page_i, &def, s));
-                    boxes.extend(render::pin_label_places(prj, idx, page_i, &def, s).into_iter().map(|l| l.bounds));
-                    boxes.extend(render::contact_image(prj, idx, page_i, &def, s).map(|c| c.bounds()));
+                    if symbol_text_usable(prj, s, FieldKey::Tag) {
+                        boxes.extend(render::tag_block_bounds(prj, idx, page_i, &def, s));
+                    }
+                    if symbol_text_usable(prj, s, FieldKey::OnlyPin) {
+                        boxes.extend(render::pin_label_places(prj, idx, page_i, &def, s).into_iter().map(|l| l.bounds));
+                    }
+                    if symbol_text_usable(prj, s, FieldKey::ContactImage) {
+                        boxes.extend(render::contact_image(prj, idx, page_i, &def, s).map(|c| c.bounds()));
+                    }
                 }
             }
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
                 boxes.extend(self.core_label_hits.iter().filter(|(id,_,_)| *id == w.id).map(|(_,_,r)| *r));
-                boxes.extend(self.wire_labels.iter().filter(|l| l.wire == w.id).map(render::PlacedWireLabel::bounds));
+                boxes.extend(self.wire_labels.iter().filter(|l| l.wire == w.id && layer_usable(prj, &l.layer)).map(render::PlacedWireLabel::bounds));
             }
             for r in boxes {
                 let sr = Rect::from_min_max(self.w2s(rect, r.min), self.w2s(rect, r.max)).expand(1.0);

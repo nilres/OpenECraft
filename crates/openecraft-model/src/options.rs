@@ -9,6 +9,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, SwitchedOff};
 
@@ -256,6 +257,36 @@ impl Project {
         own.and_then(|s| inactive(&s.item)).or_else(|| {
             self.model_options.switched_off_pages.iter().find(|p| p.item.id() == id || matches!(&p.item, Item::Page(pg) if item_ids(pg).contains(&id))).and_then(|p| inactive(&p.item))
         })
+    }
+
+    /// Every symbol of the project, those of inactive options too, to change it.
+    pub fn each_symbol_mut(&mut self, f: &mut dyn FnMut(&mut SymbolInst)) {
+        for s in self.whole_pages_mut().flat_map(|pg| &mut pg.symbols) {
+            f(s);
+        }
+        self.each_switched_off_mut(&mut |item| {
+            if let Item::Symbol(s) = item {
+                f(s);
+            }
+        });
+    }
+
+    /// The project with the content of all options on its pages, to tell what something is still used by.
+    /// Lost items are on a page of their own. The project itself when nothing is switched off.
+    pub fn whole_project(&self) -> Cow<'_, Project> {
+        if !self.holds_switched_off() {
+            return Cow::Borrowed(self);
+        }
+        let mut lost = Page::new(0, "", "", PageKind::Schematic);
+        let items = self.lost_content().filter(|(item, _)| !matches!(item, Item::Page(_)));
+        lost.switched_off = items.map(|(item, _)| SwitchedOff { index: 0, item: item.clone() }).collect();
+        let mut out = self.without_pages();
+        out.drop_switched_off_pages();
+        out.pages = self.whole_pages().cloned().chain(std::iter::once(lost)).collect();
+        for pg in &mut out.pages {
+            settle_page(pg, &BTreeSet::new());
+        }
+        Cow::Owned(out)
     }
 
     /// The ids of all content that is not in effect.
@@ -869,7 +900,14 @@ fn set_copies_apart(prj: &mut Project) {
         if held_as(prj, item.id()).is_some_and(|held| held == item) {
             continue;
         }
+        let before = whole_ids(&item);
         renew(prj, &mut item);
+        // It belongs to the options of the object it is a copy of.
+        let after = whole_ids(&item);
+        for o in &mut prj.model_options.options {
+            let copied: Vec<u64> = before.iter().zip(&after).filter(|(old, _)| o.members.contains(old)).map(|(_, new)| *new).collect();
+            o.members.extend(copied);
+        }
         prj.model_options.lost.push(Parked { page: 0, index: 0, item, order: Vec::new() });
     }
 }
@@ -896,6 +934,17 @@ fn held_as(prj: &Project, id: u64) -> Option<Item> {
             .or_else(|| of(&pg.junctions, |x| x.id == id))
             .or_else(|| pg.switched_off.iter().find(|s| s.item.id() == id).map(|s| s.item.clone()))
     })
+}
+
+/// The id of `item` and those of all that is on it, in the order of the lists of a page with all of it in effect.
+fn whole_ids(item: &Item) -> Vec<u64> {
+    let mut ids = vec![item.id()];
+    if let Item::Page(pg) = item {
+        let mut pg = pg.clone();
+        pg.switch_all_on();
+        ids.extend(item_ids(&pg));
+    }
+    ids
 }
 
 /// Gives `item` and what is on it new ids.
