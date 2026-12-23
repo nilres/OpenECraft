@@ -529,7 +529,7 @@ fn device_op(prj: &Project, tag: &str, f: impl FnOnce(&mut openecraft_core::mode
     let before = prj.devices.get(tag).cloned().unwrap();
     let mut after = before.clone();
     f(&mut after);
-    openecraft_core::engine::TypedOp::Device { tag: tag.into(), before: Some(Box::new(before)), after: Some(Box::new(after)) }
+    openecraft_core::engine::TypedOp::Device { tag: tag.into(), id: None, before: Some(Box::new(before)), after: Some(Box::new(after)) }
 }
 
 /// A device of the demo with parts and a symbol on a page.
@@ -736,4 +736,20 @@ fn random_edits_give_what_the_legacy_build_gives() {
             }
         }
     }
+}
+
+#[test]
+fn a_deleted_device_row_and_its_undo_reach_the_connections() {
+    let mut prj = k1_of_two_parts();
+    prj.devices.get_mut("-K1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "SECOND.PART".into(), count: 1, ..Default::default() });
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let placed = legacy(&prj).2;
+    let row = prj.devices.get("-K1").cloned().unwrap();
+    let delete = openecraft_core::engine::TypedOp::Device { tag: "-K1".into(), id: None, before: Some(Box::new(row)), after: None };
+    let undo = delete.inverse();
+    apply_same(&mut prj, &mut q, vec![delete], "row deleted");
+    assert_ne!(legacy(&prj).2, placed, "without its row -K1 is placed nowhere");
+    apply_same(&mut prj, &mut q, vec![undo], "deleted row back");
+    assert!(legacy(&prj).2 == placed);
 }

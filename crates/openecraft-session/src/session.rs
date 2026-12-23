@@ -770,6 +770,7 @@ impl Session {
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.restart_history("replace_project");
+        self.resume_history();
         // The folder holds the replacement: no line of the journal.
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.committed_writes = self.prj.writes();
@@ -815,6 +816,14 @@ impl Session {
         self.history.replace(&self.prj, command);
         self.writer.log_restarted();
         self.told = Told::at(&self.history);
+    }
+
+    /// The undo steps of this client in earlier sessions of its project folder, from the history and
+    /// the journal there (roadmap 3.15, D-R4): undo goes on across a reopen or a takeover.
+    fn resume_history(&mut self) {
+        let Some(dir) = self.stored.as_ref().and(self.stored_at.as_deref()).and_then(std::path::Path::parent) else { return };
+        let past = openecraft_core::store::journal_history::past(&*self.file_system(), dir, self.prj.client, self.history.client);
+        self.history.resume(past);
     }
 
     /// The 3D routing of the project as it is now is searched elsewhere (the worker

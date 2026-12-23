@@ -3475,7 +3475,7 @@ fn a_kill_after_an_operation_loses_nothing_on_reopening() {
     assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].name.as_str()), ("Killed", "Killed page"), "replayed from the journal");
     assert!(s.replay_conflicts().is_empty());
     assert_eq!(s.take_notes().len(), 1, "the replay is told");
-    assert!(!s.can_undo(), "the replay is no step to undo");
+    assert!(s.can_undo(), "the steps of the session killed are undone after the takeover");
     // The next fold writes them and drops the replayed segments.
     s.commit(true);
     assert_eq!(stored_name(&manifest), "Killed");
@@ -3486,6 +3486,44 @@ fn a_kill_after_an_operation_loses_nothing_on_reopening() {
     let mut s = open_folder_timed(&manifest);
     assert!(s.take_notes().is_empty());
     assert_eq!(s.prj.info.name, "Killed");
+}
+
+#[test]
+fn an_own_step_of_an_earlier_session_is_undone_after_reopening() {
+    let (_dir, manifest) = project_folder("resume");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    rename_page(&mut s, 0, "Renamed");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    assert_eq!(stored_page_name(&manifest, 0), "Renamed");
+    drop(s);
+    let mut s = open_folder_timed(&manifest);
+    assert!(s.can_undo());
+    s.undo();
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+    assert_eq!(s.prj.pages[0].name, before);
+    assert!(!s.can_undo(), "opening the folder is no step");
+}
+
+#[test]
+fn a_takeover_undoes_the_last_step_of_the_session_killed() {
+    let (_dir, manifest) = project_folder("takeover");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    rename_page(&mut s, 0, "First");
+    rename_page(&mut s, 0, "Second");
+    kill(s);
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[0].name, "Second");
+    s.undo();
+    assert_eq!(s.prj.pages[0].name, "First");
+    s.undo();
+    assert_eq!(s.prj.pages[0].name, before);
+    s.redo();
+    assert_eq!(s.prj.pages[0].name, "First");
 }
 
 #[test]
