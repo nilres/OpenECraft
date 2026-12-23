@@ -511,6 +511,48 @@ fn a_host_that_lost_the_lease_in_the_middle_of_a_repair_removes_nothing() {
     assert_eq!(fs.read(&dir.join(STAGED)).unwrap(), live, "and so does its journal");
 }
 
+/// A staged step with the folded number, stopped after its journal and its first file.
+fn stopped_staged() -> (Arc<MemoryFs>, PathBuf) {
+    let (fs, dir) = leased();
+    let faulty = Faulty::new(&fs);
+    *faulty.fail_after.lock().unwrap() = Some(2);
+    let (mut writes, removes) = step();
+    writes.push(("journal/seq.json".into(), b"7".to_vec()));
+    assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).unwrap_err().journaled);
+    (fs, dir)
+}
+
+#[test]
+fn a_file_changed_after_the_crash_is_not_overwritten_by_the_staged_step() {
+    for by_new_host in [false, true] {
+        let (fs, dir) = stopped_staged();
+        fs.write(&dir.join("project.json"), b"their index").unwrap();
+        fs.write(&dir.join("pages/3.json"), b"their 3").unwrap();
+        let own = if by_new_host { move_aside(&fs, &dir) } else { 1 };
+        let done = recover_as(&*fs, &dir, Some(own), &quick()).unwrap().unwrap();
+        assert_eq!(done.damaged, ["project.json", "pages/3.json"]);
+        assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("their index"));
+        assert_eq!(read(&*fs, &dir, "pages/3.json").as_deref(), Some("their 3"));
+        assert_eq!(read(&*fs, &dir, "data/devices.json").as_deref(), Some("new devices"), "the others are finished");
+        assert_eq!(read(&*fs, &dir, "journal/seq.json"), None, "the lines do not count as folded");
+        assert!(!fs.exists(&dir.join(STAGED)) && entries(&fs, &lease::fence(&dir, own)).is_empty());
+    }
+    // Without changes of others the number follows its files.
+    let (fs, dir) = stopped_staged();
+    assert_eq!(recover_as(&*fs, &dir, Some(1), &quick()).unwrap().map(|done| done.damaged), Some(Vec::new()));
+    assert_eq!(read(&*fs, &dir, "journal/seq.json").as_deref(), Some("7"));
+}
+
+#[test]
+fn a_staged_file_that_lost_its_bytes_keeps_the_folded_number_back() {
+    let (fs, dir) = stopped_staged();
+    fs.write(&lease::fence(&dir, 1).join("w1"), b"new dev").unwrap();
+    assert_eq!(recover_as(&*fs, &dir, Some(1), &quick()).unwrap().map(|done| done.damaged), Some(vec!["data/devices.json".to_string()]));
+    assert_eq!(read(&*fs, &dir, "data/devices.json"), None);
+    assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("new index"));
+    assert_eq!(read(&*fs, &dir, "journal/seq.json"), None, "its line is replayed");
+}
+
 /// A step stopped after its journal and its first file.
 fn stopped() -> (Arc<MemoryFs>, PathBuf) {
     let (fs, dir) = folder();

@@ -365,7 +365,7 @@ pub struct Session {
     save_error: Option<String>,
     /// The lease of a share this session hosts its folder under ([`Session::host_under_lease`]).
     lease: Option<openecraft_core::store::lease::Held>,
-    /// The last folded sequence number, for the heartbeat of the lease.
+    /// The last folded sequence number of the folder of `lease`, for its heartbeat.
     lease_folded: u64,
     /// Files of the folder another program changed that a write would have replaced.
     store_foreign: usize,
@@ -1075,6 +1075,11 @@ impl Session {
             self.guest = Some(*joined);
             self.journal = None;
         }
+        if self.stored_at != manifest {
+            // The lease is of the folder before: this one is hosted under one of its own, or none.
+            self.lease = None;
+            self.lease_folded = 0;
+        }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -1595,7 +1600,10 @@ impl Session {
                 }
                 self.fold_retry = None;
                 self.unfolded_since = None;
-                self.lease_folded = seq.unwrap_or(self.lease_folded);
+                // With files kept as another program's the folded number stayed.
+                if let (Some(seq), 0) = (seq, saved.foreign) {
+                    self.lease_folded = seq;
+                }
                 self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
                 self.store_foreign += saved.foreign;
                 // On a file system that confirms later (the browser's) the folder is saved once it did.

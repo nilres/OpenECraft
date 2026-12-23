@@ -357,6 +357,10 @@ step is `.save/staged.json`: a program before staged saves finishes `.save/fold.
 and would remove the files of a staged step and its journal. Tests: a host stalled in a repair removes nothing of
 the next host, a staged journal never at `.save/fold.json`, a takeover finishes the step before the open, a commit
 that finishes its own step records its files.
+Amended after the third review of PR 5c: the journal of a staged step names the hashes of the files in place before
+it too, as that of a step beside its places does, so that the repair keeps a file another program changed since the
+crash, and it leaves the folded number where it was when a file stays (`fold::left_to_do`, one rule for both). A
+whole save finishes a staged step of its own host first. The lease ends with its folder in a session.
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.

@@ -3302,6 +3302,20 @@ fn a_commit_that_finishes_a_step_of_its_own_records_the_files_the_step_put_in_pl
     assert_eq!(reopened.changed_since_fold(), Some(Vec::new()), "the record holds the files as they are");
 }
 
+#[test]
+fn a_whole_save_finishes_a_staged_step_of_its_own_before_it_writes() {
+    let (fs, dir, mut store, loaded) = crashed_commit("own-repair-save");
+    let mut saved = loaded.clone();
+    saved.pages[0].name = "Saved".into();
+    assert_eq!(store.save_with(&saved, None).unwrap().foreign, 0, "the files of its own step are no other program's");
+    assert!(!fs.exists(&dir.join(fold::STAGED)));
+    // The next commit finds no older step to put over the save.
+    let mut edited = saved.clone();
+    edited.pages[1].name = "Next".into();
+    store.commit_folded(&Changeset::between(Some(&saved), &edited).unwrap(), Some(8), &fold::Retry::default(), None).unwrap();
+    assert_eq!(first_page_name(&fs, &dir), "Saved");
+}
+
 /// Review of PR 9: an archive written beside the window takes the files beside the project as
 /// they were when it started; a save that removes or adds one meanwhile changes nothing of it.
 #[test]
