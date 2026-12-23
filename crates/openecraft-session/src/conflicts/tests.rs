@@ -135,3 +135,24 @@ fn take_ops_takes_a_conflict_that_needs_one_taken_before_it() {
     }
     assert_eq!((next.pages.len(), next.pages[1].texts.len()), (2, 1), "the page taken first holds the text moved onto it");
 }
+
+#[test]
+fn an_edit_of_another_property_of_the_object_leaves_the_conflict_open() {
+    let mut p = project();
+    let before = p.pages[0].texts[0].clone();
+    let after = TextItem { text: "Pump 2".into(), ..before.clone() };
+    p.pages[0].texts[0].text = "Valve".into();
+    let update = TypedOp::Update { object: 17, page: 100, before: Object::Text(Box::new(before)), after: Object::Text(Box::new(after)) };
+    let found = conflicts(&mut p, vec![update]);
+    // The size is edited since: the text can still be taken.
+    p.pages[0].texts[0].size = 9.0;
+    assert!(en(|| rows(&p, &found))[0].takes);
+    let ops = take_ops(&p, &found, &[0]).unwrap();
+    let mut taken = p.clone();
+    ops[0].apply(&mut taken).unwrap();
+    assert_eq!((taken.pages[0].texts[0].text.as_str(), taken.pages[0].texts[0].size), ("Pump 2", 9.0));
+    // The text itself is edited since: it cannot.
+    p.pages[0].texts[0].text = "Fan".into();
+    assert!(!en(|| rows(&p, &found))[0].takes);
+    assert!(take_ops(&p, &found, &[0]).is_err());
+}

@@ -51,6 +51,21 @@ impl Conflict {
         (shown(now), shown(line))
     }
 
+    /// Whether the line's value can be put over `p` as it is now: there is an op for it, and `p`
+    /// holds the value it was built over. An edit of another property of the object since does not count.
+    pub fn fits(&self, p: &mut Project) -> bool {
+        let Some(op) = &self.ours else { return false };
+        if self.property.starts_with('/') {
+            let (now, built_over) = (sides(p, op).0, sides(p, &op.inverse()).1);
+            return now.is_some() && at_paths(now, &self.property) == at_paths(built_over, &self.property);
+        }
+        let fits = op.apply(p).is_ok();
+        if fits {
+            _ = op.inverse().apply(p);
+        }
+        fits
+    }
+
     /// Puts the line's value over `p` as it is now (other conflicts of the object taken
     /// before): the op built over `p` and applied.
     pub fn take(&self, p: &mut Project) -> Retaken {
