@@ -777,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Повна назва сторінки (=A1+CAB1
 Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
+Function definition {} does not fit the symbol {}: it is for another kind of function	Визначення функції {} не підходить до символу {}: воно для іншого виду функції
 Function definition {} has the item number {} of the built-in definition {}	Визначення функції {} має номер елемента {} постачуваного визначення {}
+Function definition {} has {} connection points, the symbol {} only {}	Визначення функції {} має {} точок підключення, символ {} — лише {}
 Function definitions {} and {} have the same item number {}	Визначення функцій {} і {} мають однаковий номер елемента {}
 Function of the page	Функція сторінки
 Function text shown	Показаний текст функції
@@ -1873,6 +1875,8 @@ Routing list (3D)	Перелік прокладання (3D)
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}
+Rule check {}	Перевірка правила {}
+Rule checks	Перевірки правил
 Rule set verification	Перевірка за наборами правил
 Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: {}	Правило {}: {}
@@ -1895,6 +1899,7 @@ Safety integrity level (SIL)	Рівень повноти безпеки (SIL)
 Safety relay	Реле безпеки
 Safety relays need their performance level (ISO 13849-1, 6.3)	Реле безпеки потребують свого рівня ефективності PL (ISO 13849-1, 6.3)
 Safety relevant	Важливо для безпеки
+Safety row {}	Рядок безпеки {}
 Safety-related parts of control systems: reliability data of the safety devices	Пов’язані з безпекою частини систем керування: дані надійності пристроїв безпеки
 Sales area	Торговий зал
 Salinity meter	Солемір

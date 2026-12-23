@@ -750,6 +750,8 @@ Full page name (=A1+CAB1&EFS/3)	完全なページ名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最大充填区間 (mm)
 Function and location	機能と取付場所
 Function category	機能カテゴリ
+Function definition {} does not fit the symbol {}: it is for another kind of function	機能定義 {} はシンボル {} に適合しません：別の種類の機能用です
+Function definition {} has {} connection points, the symbol {} only {}	機能定義 {} の接続点は {} 個ですが、シンボル {} は {} 個だけです
 Function of the page	ページの機能
 Function text shown	表示される機能テキスト
 Function, installation site and location	機能、設置場所、取付場所
@@ -1812,6 +1814,8 @@ Routing list (3D)	配線リスト (3D)
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}
+Rule check {}	ルールチェック {}
+Rule checks	ルールチェック
 Rule set verification	ルールセットの検証
 Rule {}: no macro {}	ルール {}: マクロ {} はありません
 Rule {}: {}	ルール {}: {}
@@ -1834,6 +1838,7 @@ Safety integrity level (SIL)	安全度水準 (SIL)
 Safety relay	安全リレー
 Safety relays need their performance level (ISO 13849-1, 6.3)	安全リレーにはパフォーマンスレベルが必要です (ISO 13849-1、6.3)
 Safety relevant	安全関連
+Safety row {}	安全行 {}
 Safety-related parts of control systems: reliability data of the safety devices	制御システムの安全関連部: 安全機器の信頼性データ
 Sales area	売り場
 Salinity meter	塩分計

@@ -476,7 +476,9 @@ verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación P
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
 predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* cambian el orden de la lista (comando
 `move_layer`; renombrar y eliminar son `rename_layer` y `remove_layer`); el orden solo sirve para
-mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
+mostrarlas y no cambia lo que se dibuja encima. Los textos de símbolos y
+conexiones (designación de dispositivo, propiedades colocadas, designaciones de los puntos de conexión, imagen de contactos, etiquetas de las conexiones) se pueden
+poner en una capa en el modo de texto y toman su color, estilo de texto, transparencia y visibilidad. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
 **Extremos en flecha:** las líneas, arcos, polilíneas y splines abiertos llevan una punta

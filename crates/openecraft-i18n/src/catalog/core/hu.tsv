@@ -777,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Teljes oldalnév (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Legtelibb szakasz (mm)
 Function and location	Funkció és szerelési hely
 Function category	Funkciókategória
+Function definition {} does not fit the symbol {}: it is for another kind of function	A(z) {} funkciódefiníció nem illik a(z) {} szimbólumhoz: másfajta funkcióhoz való
 Function definition {} has the item number {} of the built-in definition {}	A(z) {} funkciódefiníció tételszáma {}, a(z) {} beépített definícióé
+Function definition {} has {} connection points, the symbol {} only {}	A(z) {} funkciódefiníciónak {} csatlakozási pontja van, a(z) {} szimbólumnak csak {}
 Function definitions {} and {} have the same item number {}	A(z) {} és {} funkciódefiníciónak azonos a tételszáma: {}
 Function of the page	Az oldal funkciója
 Function text shown	Megjelenített funkciószöveg
@@ -1873,6 +1875,8 @@ Routing list (3D)	Nyomvonallista (3D)
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
+Rule check {}	{}. szabályellenőrzés
+Rule checks	Szabályellenőrzések
 Rule set verification	Ellenőrzés szabálykészletek alapján
 Rule {}: no macro {}	{}. szabály: nincs {} makró
 Rule {}: {}	{}. szabály: {}
@@ -1895,6 +1899,7 @@ Safety integrity level (SIL)	Biztonsági integritási szint (SIL)
 Safety relay	Biztonsági relé
 Safety relays need their performance level (ISO 13849-1, 6.3)	A biztonsági reléknél meg kell adni a teljesítményszintet (PL) (ISO 13849-1, 6.3)
 Safety relevant	Biztonsági szempontból releváns
+Safety row {}	{}. biztonsági sor
 Safety-related parts of control systems: reliability data of the safety devices	Vezérlések biztonsági vonatkozású részei: a biztonsági készülékek megbízhatósági adatai
 Sales area	Értékesítési tér
 Salinity meter	Sótartalommérő

@@ -2,7 +2,9 @@
 //! (`openecraft-query`, roadmap 2.4, `docs/architecture/queries.md`).
 //!
 //! Inputs are the pages (by key), the list of them, the symbol library, the jumpers of the
-//! terminal strips, the coupled plugs and the rest of the project (everything but the pages). On them:
+//! terminal strips, the coupled plugs, the rows of the device table (by the id of the device) with
+//! the list of their ids and the rest of the project (everything but the pages and the device table).
+//! On them:
 //!
 //! - `page_scan(page, bridge)`: what [`PageScan::new`] finds on one schematic page; reads the
 //!   page, the symbol library and, for a page with terminals on the block of another, the
@@ -13,13 +15,19 @@
 //! - `page_connections(page)`: the page as the connections read it, the placement of the
 //!   symbols none of which connects to anything set aside, so that moving one does not
 //!   change it.
-//! - `connections`: [`connections`] over both netlists, those pages and the rest of the project (the jumpers of the strips among it).
+//! - `device_reads`: what [`connections`] reads of the device table, the parts of each device
+//!   (the part a placed symbol selects, which places it in the panel layout); an edit of a device
+//!   that leaves them equal (its description, its values) stops there.
+//! - `connections`: [`connections`] over both netlists, those pages, `device_reads` and the rest of the project (the jumpers of the strips among it).
 //!
 //! [`Netlist::build`] (every page scanned, nothing kept) stays beside it as the oracle of
 //! the equality tests and the answer when a query is cancelled.
 
 use super::*;
-use crate::changes::ChangeSet;
+use crate::changes::{ChangeSet, Input};
+use crate::model::by_device::{is_pending, ByDevice};
+use crate::model::DeviceData;
+use std::collections::BTreeSet;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::collections::HashMap;
 
@@ -36,6 +44,7 @@ const HOST: Query<(), Host> = Query { name: "scan_host", run: host };
 const SCAN: Query<(u64, u64), PageScan> = Query { name: "page_scan", run: page_scan };
 const NETLIST: Query<u64, Netlist> = Query { name: "netlist", run: netlist };
 const PAGE_CONNECTIONS: Query<(u64, u64), Page> = Query { name: "page_connections", run: page_connections };
+const DEVICE_READS: Query<(), ByDevice<DeviceData>> = Query { name: "device_reads", run: device_reads };
 const CONNECTIONS: Query<(), Vec<Connection>> = Query { name: "connections", run: connections_query };
 
 /// The pages in project order: (key, schematic).
@@ -113,10 +122,23 @@ fn page_connections(db: &Db, (key, schematic): (u64, u64)) -> Result<Page, Error
     Ok(page)
 }
 
+/// The device table as [`connections`] reads it: the parts of each device, through
+/// [`crate::model::SymbolInst::selected_part_number`] (`panel::locate_symbol`); nothing else of a row.
+fn device_reads(db: &Db, (): ()) -> Result<ByDevice<DeviceData>, Error> {
+    let ids = db.input::<(), BTreeSet<u64>>("device_ids", &())?;
+    let mut out = ByDevice::new();
+    for id in ids.iter() {
+        let row = db.input::<u64, (String, DeviceData)>("device", id)?;
+        out.insert(row.0.clone(), DeviceData { parts: row.1.parts.clone(), ..DeviceData::default() });
+    }
+    Ok(out)
+}
+
 fn connections_query(db: &Db, (): ()) -> Result<Vec<Connection>, Error> {
     let (nl, open) = (db.get(&NETLIST, 1)?, db.get(&NETLIST, 0)?);
     let pages = db.input::<(), Pages>("pages", &())?;
     let mut prj = Project::clone(&*db.input::<(), Project>("rest", &())?);
+    prj.devices = ByDevice::clone(&*db.get(&DEVICE_READS, ())?);
     for &(key, schematic) in pages.iter() {
         prj.pages.push(if schematic {
             let held = db.get(&PAGE_CONNECTIONS, (key, 1))?;
@@ -147,6 +169,8 @@ pub struct NetQueries {
     blocks: HashMap<u64, std::collections::BTreeSet<u64>>,
     /// The keys of the pages in project order at the last sync.
     order: Vec<u64>,
+    /// The ids of the device rows held as inputs; `None` before the first sync.
+    devices: Option<BTreeSet<u64>>,
 }
 
 /// Notes the symbols of `page` (key `key`) as held there (`add`) or no longer; their IDs go to `touched`.
@@ -180,13 +204,19 @@ impl NetQueries {
     pub fn sync_changed(&mut self, prj: &Project, changes: Option<&ChangeSet>) {
         self.mark = self.db.recomputed(SCAN.name);
         self.compared = 0;
-        let beyond = changes.is_none_or(ChangeSet::beyond_pages);
+        // The device table is an input of its own (`sync_devices`): an edit of it alone leaves the rest alone.
+        let beyond = changes.is_none_or(|c| c.iter().any(|i| !matches!(i, Input::Page(_) | Input::Pages | Input::Record(..) | Input::Device(_) | Input::Area("devices"))));
         if self.symbols.as_ref().is_none_or(|s| !s.same_snapshot(&prj.symbols)) {
             self.symbols = Some(prj.symbols.clone());
             self.db.set_input("symbols", &(), prj.symbols.clone(), Durability::High);
         }
+        self.sync_devices(prj, changes);
         if beyond {
-            self.db.set_input("rest", &(), prj.without_pages(), Durability::High);
+            let mut rest = prj.without_pages();
+            rest.devices = ByDevice::new();
+            self.db.set_input("rest", &(), rest, Durability::High);
+        }
+        if changes.is_none_or(ChangeSet::beyond_pages) {
             self.db.set_input("plug_mates", &(), crate::model::plugs::coupled(prj), Durability::High);
         }
         // The terminals of a PE rail and the keys of jumpered terminals are on the pages: looked at after every change
@@ -230,6 +260,28 @@ impl NetQueries {
         }
         self.sync_blocks(&list, &left, &fresh);
         self.db.set_input("pages", &(), list, Durability::Low);
+    }
+
+    /// Sets the rows of the device table the change set names (all when there is none, a row not held
+    /// yet or with a pending id) as inputs by the id of their device, and the list of the ids.
+    fn sync_devices(&mut self, prj: &Project, changes: Option<&ChangeSet>) {
+        let named = changes.and_then(|c| c.records("devices"));
+        if self.devices.is_some() && named.as_ref().is_some_and(BTreeSet::is_empty) {
+            return;
+        }
+        let held = self.devices.take().unwrap_or_default();
+        let mut ids = BTreeSet::new();
+        for (tag, row) in prj.devices.iter() {
+            let Some(id) = prj.devices.id_of(tag.as_str()) else { continue };
+            ids.insert(id);
+            if !held.contains(&id) || is_pending(id) || named.as_ref().is_none_or(|n| n.contains(&id)) {
+                self.db.set_input("device", &id, (tag.clone(), row.clone()), Durability::High);
+            }
+        }
+        let gone: Vec<u64> = held.difference(&ids).copied().collect();
+        self.db.remove_inputs("device", &gone);
+        self.db.set_input("device_ids", &(), ids.clone(), Durability::High);
+        self.devices = Some(ids);
     }
 
     /// Gives every page with terminals on the block of another the bottom terminals of those blocks

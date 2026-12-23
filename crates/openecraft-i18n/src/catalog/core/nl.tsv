@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Volledige paginanaam (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Volste gedeelte (mm)
 Function and location	Functie en locatie
 Function category	Functiecategorie
+Function definition {} does not fit the symbol {}: it is for another kind of function	Functiedefinitie {} past niet bij het symbool {}: ze is voor een ander soort functie
 Function definition {} has the item number {} of the built-in definition {}	Functiedefinitie {} heeft het itemnummer {} van de meegeleverde definitie {}
+Function definition {} has {} connection points, the symbol {} only {}	Functiedefinitie {} heeft {} aansluitpunten, het symbool {} slechts {}
 Function definitions {} and {} have the same item number {}	Functiedefinities {} en {} hebben hetzelfde itemnummer {}
 Function of the page	Functie van de pagina
 Function text shown	Getoonde functietekst
@@ -1877,6 +1879,8 @@ Routing list (3D)	Routeringslijst (3D)
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Rule check {}	Regelcontrole {}
+Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
 Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: {}	Regel {}: {}
@@ -1899,6 +1903,7 @@ Safety integrity level (SIL)	Safety integrity level (SIL)
 Safety relay	Veiligheidsrelais
 Safety relays need their performance level (ISO 13849-1, 6.3)	Veiligheidsrelais hebben hun performance level nodig (ISO 13849-1, 6.3)
 Safety relevant	Veiligheidsrelevant
+Safety row {}	Veiligheidsrij {}
 Safety-related parts of control systems: reliability data of the safety devices	Veiligheidsgerelateerde delen van besturingssystemen: betrouwbaarheidsgegevens van de veiligheidsapparaten
 Sales area	Verkoopruimte
 Salinity meter	Zoutgehaltemeter

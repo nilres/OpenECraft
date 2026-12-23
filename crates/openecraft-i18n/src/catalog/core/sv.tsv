@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Fullständigt sidnamn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinitionen {} passar inte symbolen {}: den är för ett annat slags funktion
 Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har objektnummer {} från den medföljande definitionen {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinitionen {} har {} anslutningspunkter, symbolen {} bara {}
 Function definitions {} and {} have the same item number {}	Funktionsdefinitionerna {} och {} har samma objektnummer {}
 Function of the page	Sidans funktion
 Function text shown	Visad funktionstext
@@ -1875,6 +1877,8 @@ Routing list (3D)	Dragningslista (3D)
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
+Rule check {}	Regelkontroll {}
+Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
 Rule {}: no macro {}	Regel {}: inget makro {}
 Rule {}: {}	Regel {}: {}
@@ -1897,6 +1901,7 @@ Safety integrity level (SIL)	Säkerhetsintegritetsnivå (SIL)
 Safety relay	Säkerhetsrelä
 Safety relays need their performance level (ISO 13849-1, 6.3)	Säkerhetsreläer behöver sin prestandanivå (ISO 13849-1, 6.3)
 Safety relevant	Säkerhetsrelevant
+Safety row {}	Säkerhetsrad {}
 Safety-related parts of control systems: reliability data of the safety devices	Säkerhetsrelaterade delar av styrsystem: tillförlitlighetsdata för säkerhetsapparaterna
 Sales area	Försäljningsyta
 Salinity meter	Salthaltsmätare

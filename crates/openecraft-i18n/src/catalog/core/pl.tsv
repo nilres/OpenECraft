@@ -785,7 +785,9 @@ Full page name (=A1+CAB1&EFS/3)	Pełna nazwa strony (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Najbardziej wypełniony odcinek (mm)
 Function and location	Funkcja i miejsce montażu
 Function category	Kategoria funkcji
+Function definition {} does not fit the symbol {}: it is for another kind of function	Definicja funkcji {} nie pasuje do symbolu {}: jest przeznaczona dla innego rodzaju funkcji
 Function definition {} has the item number {} of the built-in definition {}	Definicja funkcji {} ma numer elementu {} dostarczonej definicji {}
+Function definition {} has {} connection points, the symbol {} only {}	Definicja funkcji {} ma {} punktów połączeń, symbol {} tylko {}
 Function definitions {} and {} have the same item number {}	Definicje funkcji {} i {} mają ten sam numer elementu {}
 Function of the page	Funkcja strony
 Function text shown	Wyświetlany tekst funkcji
@@ -1888,6 +1890,8 @@ Routing list (3D)	Lista prowadzenia (3D)
 Row {} not found	Nie znaleziono wiersza {}
 Row {}: no job	Wiersz {}: brak zlecenia
 Row {}: unknown status {}	Wiersz {}: nieznany status {}
+Rule check {}	Kontrola reguły {}
+Rule checks	Kontrole reguł
 Rule set verification	Weryfikacja zgodności z zestawami reguł
 Rule {}: no macro {}	Reguła {}: brak makra {}
 Rule {}: {}	Reguła {}: {}
@@ -1910,6 +1914,7 @@ Safety integrity level (SIL)	Poziom nienaruszalności bezpieczeństwa (SIL)
 Safety relay	Przekaźnik bezpieczeństwa
 Safety relays need their performance level (ISO 13849-1, 6.3)	Przekaźniki bezpieczeństwa wymagają poziomu zapewnienia bezpieczeństwa PL (ISO 13849-1, 6.3)
 Safety relevant	Istotny dla bezpieczeństwa
+Safety row {}	Wiersz bezpieczeństwa {}
 Safety-related parts of control systems: reliability data of the safety devices	Elementy systemów sterowania związane z bezpieczeństwem: dane niezawodnościowe urządzeń bezpieczeństwa
 Sales area	Powierzchnia sprzedaży
 Salinity meter	Miernik zasolenia
