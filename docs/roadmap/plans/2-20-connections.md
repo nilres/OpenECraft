@@ -88,7 +88,8 @@ reconnected to another pin.
 7. **Value precedence**, strongest first: definition point, legacy wire field (until PR 4 removes the writers),
    cable definition line, connection class, potential, project setting. This prepends the point to
    `potentials::net_values`. *(Amendment proposed 2026-12-19, [D-W1](../decisions.md#d-w1): the class is a field of the
-   point, referenced by ID, just below the point's own value; see decision 13.)* With several points on one connection the point nearer the source end `a` wins, the
+   point, referenced by ID, just below the point's own value, and its place relative to the cable definition line is
+   [open](../../adr/0009-connections-on-definition-points.md#amendment-2026-12-19-drawn-wires-embed-their-point); see decision 13.)* With several points on one connection the point nearer the source end `a` wins, the
    lowest point ID on an untraced net, and `conflicting_definition_points` reports it.
 8. **One read funnel, proven equal before it flips.** All readers go through one function (`conndef::effective`,
    PR 3) that first still returns the wire value. An equality test over the demo and every `sample::EXAMPLES`

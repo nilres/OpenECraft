@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Accepted 2026-11-30; amended 2026-12-19 (drawn wires embed their point, classes by id: [Amendment](#amendment-2026-12-19-drawn-wires-embed-their-point), proposed, awaiting sign-off) |
+| **Status** | Accepted 2026-11-30; amendment proposed 2026-12-19, awaiting sign-off (drawn wires embed their point, classes by id: [Amendment](#amendment-2026-12-19-drawn-wires-embed-their-point)) |
 | **Roadmap item** | [D-AG02](../roadmap/decisions.md#d-ag02) (gap [AG-02](../architecture/coverage.md#ag-02-stable-identity-and-stored-data-of-derived-connections-nets-and-potentials-adr)) |
 
 ## Context
@@ -74,6 +74,13 @@ connection class.
   them ([#1231](https://github.com/nilres/OpenECraft/pull/1231)); the number is read from the point. Autoconnected and
   drawn lines are both stored as `Wire` without a mark, and nothing but the page type commands reads the `autoconnect`
   flag of a page type.
+- **Open: how to tell the two kinds of line apart.** The built-in Schematic page type has `autoconnect` on, so by the
+  flag alone no wire on a schematic page would be a drawn wire. This needs a decision before anything is built.
+- **Open: split, join and delete.** This ADR rejects data on the wire segment because a split line loses or duplicates
+  it, and an embedded point meets the same question. Proposed, following decision 5 of plan
+  [2.20](../roadmap/plans/2-20-connections.md): after a split the piece that keeps the wire ID keeps the values and the
+  other piece starts empty; after a join the values nearer the source end win and the check reports a difference;
+  deleting a wire deletes its values, where a placed point would be left and reported.
 - **Migration.** Classes get IDs, and `Wire.class` goes away. Projects since file format 2026.12.20 (release 0.1.7, format
   11 in its development builds) hold hidden points for the numbers of drawn wires
   ([#1014](https://github.com/nilres/OpenECraft/pull/1014)): on load each is copied into its wire and removed; the sheet
