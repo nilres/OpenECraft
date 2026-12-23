@@ -286,7 +286,7 @@ pub fn diff(before: &Project, after: &Project) -> Vec<TypedOp> {
         });
     }
     ops.extend(beside_ops(changed_beside_objects(before, after)));
-    if before.names != after.names {
+    if before.names != after.names || before.cables != after.cables {
         ops.extend(super::op::rebinds(before, after, &ops));
     }
     ops
