@@ -164,6 +164,157 @@ fn objects_pasted_and_deleted_by_the_key_go_in_one_step() {
     assert_eq!(app.session.history.rev, rev + 1, "one undo step");
 }
 
+/// Drags the tab of the tabs of `pane` to `to` in whole frames of the application, with
+/// `modifiers` held, and lets go there.
+fn drag_tab(app: &mut App, ctx: &egui::Context, pane: Pane, to: impl Fn(&App) -> egui::Pos2, modifiers: egui::Modifiers) {
+    let mut time = 0.0;
+    let mut next = |app: &mut App, events: Vec<egui::Event>| {
+        time += 0.1;
+        let mut frame = eframe::Frame::_new_kittest();
+        let events = std::iter::once(egui::Event::ModifiersChanged(modifiers)).chain(events).collect();
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, time: Some(time), ..Default::default() };
+        ctx.run_ui(input, |ui| eframe::App::ui(app, ui, &mut frame)).drop_without_applying_deltas();
+    };
+    app.session.wait_opened(&app.plugins);
+    for _ in 0..3 {
+        next(app, vec![]);
+    }
+    let tabs = dock::find(&app.dock, pane).and_then(|id| app.dock.tiles.parent_of(id)).unwrap();
+    let from = app.dock.tiles.rect(tabs).expect("the tabs drawn").left_top() + egui::vec2(12.0, 12.0);
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers };
+    next(app, vec![egui::Event::PointerMoved(from)]);
+    next(app, vec![button(from, true)]);
+    let end = to(app);
+    for i in 1..=8 {
+        next(app, vec![egui::Event::PointerMoved(from + (end - from) * (i as f32 / 8.0))]);
+    }
+    next(app, vec![egui::Event::PointerMoved(end)]);
+    next(app, vec![button(end, false)]);
+    next(app, vec![]);
+}
+
+#[test]
+fn a_tab_let_go_on_a_marker_of_the_cross_docks_there() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let page_tabs = |app: &App| dock::find(&app.dock, Pane::Page).and_then(|id| app.dock.tiles.parent_of(id)).unwrap();
+    // The right marker of the cross over the page's tabs.
+    let right = |app: &App| app.dock.tiles.rect(page_tabs(app)).unwrap().center() + egui::vec2(dock::MARKER_SIZE + 4.0, 0.0);
+    drag_tab(&mut app, &ctx, Pane::Properties, right, egui::Modifiers::NONE);
+    let page = page_tabs(&app);
+    let props = dock::find(&app.dock, Pane::Properties).and_then(|id| app.dock.tiles.parent_of(id)).unwrap();
+    let row = app.dock.tiles.parent_of(page).unwrap();
+    let Some(egui_tiles::Tile::Container(egui_tiles::Container::Linear(l))) = app.dock.tiles.get(row) else { panic!("a row") };
+    let at = |id| l.children.iter().position(|c| *c == id);
+    assert_eq!(l.dir, egui_tiles::LinearDir::Horizontal);
+    assert_eq!(at(props), at(page).map(|i| i + 1), "the properties right beside the page");
+    assert!(app.shell.windows.is_empty());
+}
+
+#[test]
+fn a_tab_dragged_with_ctrl_undocks() {
+    // The test draws the windows inside the main one (`embed_viewports`), as the browser
+    // does: the pane floats in the editor.
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    drag_tab(&mut app, &ctx, Pane::Library, |_| egui::pos2(700.0, 400.0), egui::Modifiers::COMMAND);
+    assert!(dock::find(&app.dock, Pane::Library).is_none(), "out of the dock");
+    assert!(app.floating.contains(&Pane::Library));
+    assert!(app.shell.windows.is_empty());
+}
+
+#[test]
+fn a_tab_dragged_out_of_the_window_undocks_with_windows_of_their_own_only() {
+    // Without windows of their own (the browser, this test) it stays where it was.
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    drag_tab(&mut app, &ctx, Pane::Library, |_| egui::pos2(1600.0, 400.0), egui::Modifiers::NONE);
+    assert!(dock::find(&app.dock, Pane::Library).is_some());
+    assert!(app.floating.is_empty() && app.shell.windows.is_empty());
+
+    // The drag as the system's windows give it: the pointer right of the window.
+    let (ctx, mut app) = self::app(openecraft_core::sample::demo_project());
+    app.session.wait_opened(&app.plugins);
+    let mut tree = app.dock.clone();
+    let library = dock::find(&tree, Pane::Library).unwrap();
+    let mut time = 100.0;
+    let mut asked = None;
+    let mut next = |app: &mut App, tree: &mut egui_tiles::Tree<Pane>, events: Vec<egui::Event>| {
+        time += 0.1;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, time: Some(time), ..Default::default() };
+        ctx.run_ui(input, |ui| {
+            let idx = Index::default();
+            app.own_windows = true;
+            asked = app.tree_ui(ui, &idx, tree, None).or(asked.take());
+        })
+        .drop_without_applying_deltas();
+    };
+    next(&mut app, &mut tree, vec![]);
+    let tabs = tree.tiles.parent_of(library).unwrap();
+    let from = tree.tiles.rect(tabs).unwrap().left_top() + egui::vec2(12.0, 12.0);
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    next(&mut app, &mut tree, vec![egui::Event::PointerMoved(from)]);
+    next(&mut app, &mut tree, vec![button(from, true)]);
+    for x in [from.x + 40.0, 1300.0, 1600.0, 1600.0] {
+        next(&mut app, &mut tree, vec![egui::Event::PointerMoved(egui::pos2(x, 400.0))]);
+    }
+    next(&mut app, &mut tree, vec![button(egui::pos2(1600.0, 400.0), false)]);
+    assert!(matches!(asked, Some(PaneRequest::Undock(..))), "let go outside the window");
+}
+
+#[test]
+fn the_pane_in_use_opens_in_a_window_of_its_own_by_command() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.session.wait_opened(&app.plugins);
+    app.closed = false;
+    app.own_windows = true;
+    app.active_pane = Some(Pane::Properties);
+    assert!(app.cmd_enabled(Cmd::PaneInWindow));
+    app.run(&ctx, Cmd::PaneInWindow);
+    assert!(app.shell.windows.find(Pane::Properties).is_some());
+    assert!(dock::find(&app.dock, Pane::Properties).is_none());
+    assert!(!app.cmd_enabled(Cmd::PaneInWindow), "alone in its window already");
+    app.own_windows = false;
+    app.active_pane = Some(Pane::Library);
+    assert!(!app.cmd_enabled(Cmd::PaneInWindow), "the browser has no windows of its own");
+}
+
+#[test]
+fn the_properties_in_a_window_of_their_own_are_used_instead_of_a_second_view() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.own_windows = true;
+    app.open_in_window(Pane::Properties);
+    let id = app.shell.windows.find(Pane::Properties);
+    app.raise_window = None;
+    app.active_pane = Some(Pane::Page);
+    app.show_symbol_tool_properties();
+    assert_eq!((app.raise_window, app.active_pane), (None, Some(Pane::Page)), "placing a symbol leaves the page in front");
+    app.open_properties(&ctx);
+    assert!(!app.props_window, "no window over the page");
+    assert_eq!(app.raise_window, id);
+}
+
+#[test]
+fn an_undocked_pane_opens_its_window_where_it_was_let_go() {
+    let (_ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.own_windows = true;
+    let at = crate::pane_windows::Geometry::of([660.0, 386.0], [480.0, 560.0], 1.5);
+    app.pane_request(PaneRequest::Undock(Pane::Properties, at), None);
+    assert!(dock::find(&app.dock, Pane::Properties).is_none(), "out of the dock");
+    let id = app.shell.windows.find(Pane::Properties).expect("a window of its own");
+    assert_eq!(app.shell.windows.get(id).unwrap().geometry, Some(at));
+}
+
+#[test]
+fn ctrl_undocks_what_the_pane_menu_would() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.own_windows = false;
+    let tree = app.dock.clone();
+    assert!(matches!(app.undock_request(&ctx, &tree, Pane::Properties, None), Some(PaneRequest::Float(Pane::Properties))));
+    assert!(app.undock_request(&ctx, &tree, Pane::Page, None).is_none(), "the page stays in the main window");
+    app.own_windows = true;
+    assert!(matches!(app.undock_request(&ctx, &tree, Pane::Page, None), Some(PaneRequest::Undock(Pane::Page, _))));
+    let alone = egui_tiles::Tree::new_tabs(egui::Id::unique("w"), vec![Pane::Library]);
+    assert!(app.undock_request(&ctx, &alone, Pane::Library, Some(2)).is_none(), "alone in its window already");
+}
+
 /// Moves the number of the terminal `id` on the page shown by `d`, as one undo step.
 fn move_number(app: &mut App, id: u64, d: openecraft_core::geom::P) {
     let page = app.session.page;

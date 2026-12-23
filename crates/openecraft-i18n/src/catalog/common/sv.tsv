@@ -110,6 +110,7 @@ Clearance top	Avstånd uppåt
 Clearances	Avstånd
 Client	Beställare
 Close	Stäng
+Closed: nothing is routed along it	Spärrad: inget dras längs den
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access kräver inloggning: använd Logga in med Cloudflare Access
 Code	Kod
 Coding: {}	Kodning: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelstammar
 Heating	Värme
 Height	Höjd
 Height above floor	Höjd över golv
+Height above the mounting plate	Höjd över monteringsplåten
 Highest short-circuit current	Högsta kortslutningsström
 History	Historik
 Hose no.	Slangnr
@@ -357,6 +359,7 @@ Legal and privacy	Juridisk information och integritet
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatörens juridiska information, ansvarsfriskrivning och integritetsmeddelande
 Length	Längd
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Längd i mm som räknas för ledningar och slangar mellan kabelkanaler (0: som ritad)
 Letter-code class	Bokstavskodsklass
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bokstäverna A till Z, fler godtagna koder efter | (QA|FC); tomt: symbolernas bokstäver
 Level	Nivå
@@ -530,6 +533,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Av
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar

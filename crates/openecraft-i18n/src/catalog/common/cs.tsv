@@ -110,6 +110,7 @@ Clearance top	Odstup nahoře
 Clearances	Odstupy
 Client	Objednatel
 Close	Zavřít
+Closed: nothing is routed along it	Uzavřena: nic se po ní nevede
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
 Coding: {}	Kódování: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelové svazky
 Heating	Topení
 Height	Výška
 Height above floor	Výška nad podlahou
+Height above the mounting plate	Výška nad montážní deskou
 Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
@@ -357,6 +359,7 @@ Legal and privacy	Právní informace a ochrana osobních údajů
 Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Délka v mm počítaná pro vodiče a hadice mezi kabelovými kanály (0: jak je nakresleno)
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
@@ -530,6 +533,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Vypnuto
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)

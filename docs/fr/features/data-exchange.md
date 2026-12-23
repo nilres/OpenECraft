@@ -17,11 +17,13 @@ d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
 présentation de l'espace papier par page, nommée d'après la page, avec son format de
-papier, dans un DXF ou un DWG d'AutoCAD 2004 ; chaque symbole est une référence de bloc
+papier, dans un DXF ou un DWG d'AutoCAD 2004, ou les pages choisies en un fichier chacune dans une
+archive ZIP (`dxf_zip`, `dwg_zip`), nommé d'après la page, sur demande dans un dossier par
+identifiant de structure de l'arborescence des pages (`folders`) ; chaque symbole est une référence de bloc
 avec son repère d'appareil, son texte de fonction et ses désignations de connexion en
 attributs (option d'export *Explode*, `explode` : des lignes et des textes isolés à la
-place), SVG par page, pages en images **PNG** (`png` une page, `png_zip` un fichier par page à son nom ; de 100 à 10000
-pixels de large, en couleur, en gris ou en noir et blanc), les pages en dessin **Visio** (`vsdx`, une page du dessin par page, chaque symbole un groupe au nom de son appareil, les symboles répétés placés depuis un modèle commun ; `explode` : formes isolées ; *Fichier › Import* lit les dessins `.vsdx` et `.vdx` avec leurs modèles (gabarits) comme pages de schéma, `visio`), HTML imprimable, liste de fils pour la
+place), SVG par page, pages en images (**PNG**, **JPG**, **BMP**, **GIF** ou **TIFF** : `png`, `jpg`, `bmp`, `gif`, `tiff` une page, `png_zip` un fichier par page à son nom, du type de fichier `type` ; de 100 à 10000
+pixels de large, en couleur, en gris ou en noir et blanc ; `depth` : 24 bits couleur, 8 bits gris ou 1 bit, `quality` d'un JPG), les pages en dessin **Visio** (`vsdx`, une page du dessin par page, chaque symbole un groupe au nom de son appareil, les symboles répétés placés depuis un modèle commun ; `explode` : formes isolées ; *Fichier › Import* lit les dessins `.vsdx` et `.vdx` avec leurs modèles (gabarits) comme pages de schéma, `visio`), HTML imprimable, liste de fils pour la
 production (CSV avec numéros de fil, extrémités, couleur, section, longueur routée,
 longueur de dénudage et terminaison des deux extrémités (embout selon DIN 46228-4,
 embout double, cosse à oeil, à fourche, à broche, languette mâle ou clip femelle)

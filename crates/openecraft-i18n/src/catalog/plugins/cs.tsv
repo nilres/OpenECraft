@@ -12,6 +12,7 @@ A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
 A new page type needs the built-in type it is based on: {}	Nový typ stránky potřebuje vestavěný typ, ze kterého vychází: {}
 A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
+A pipe run keeps its corners: remove it and add it anew	Potrubní trasa si ponechává své rohy: odstraňte ji a přidejte znovu
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
 A segment cannot be moved below itself	Segment nelze přesunout pod sebe sama
 A segment needs two different nodes	Úsek potřebuje dva různé uzly
@@ -67,6 +68,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Všechny body její osy v půdorysu budovy (x, z v mm), od začátku k východu
 Allow renaming onto an identifier in use: both become one	Povolit přejmenování na používaný identifikátor: oba se stanou jedním
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Povolené třídy oddělené čárkou: power, control, signal, fluid (výchozí všechny)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Povolené třídy oddělené čárkou: power, control, signal, fluid (prázdné: všechny)
 Allowed values separated by commas (empty: any value)	Povolené hodnoty oddělené čárkami (prázdné: libovolná hodnota)
 Also create a bus cable for every connection without cable	Vytvořit také sběrnicový kabel pro každé spojení bez kabelu
 Also give the daylight autonomy and the hours of sun at every point of the grid	Uvést také autonomii denního světla a hodiny slunce v každém bodě mřížky
@@ -146,6 +148,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Změní umístěný symbol; při jeho přesunu se připojené konce vodičů posunou s ním
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Mění referenční výkres: název, propojený soubor, umístění (původ, měřítko, úhel), míru vyblednutí a to, které jeho vrstvy se zobrazují a tisknou
 Changes a region (only the given properties); the devices in it follow	Změní oblast (jen zadané vlastnosti); přístroje v ní následují
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Změní trasu vedení: její rohové body, výšku, šířku, druh, třídy, rezervu a název; uzavře ji nebo jí zadá délku
 Changes a text (only the given properties)	Změní text (pouze zadané vlastnosti)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Změní zemnič budovy: místo, délku, vzdálenost od zdí, hloubku, oko, díl nebo přípojnici; přejmenuje ho nebo odstraní
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	Změní únikovou cestu: její název, šířku, všechny její body, nebo jeden bod, který se přesune, přidá nebo odebere
@@ -509,6 +512,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 Hyperlink (URL)	Hypertextový odkaz (URL)
+ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici
 IT system with distributed neutral	Soustava IT s rozvedeným středním vodičem
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Id kusu nábytku, na kterém oblast zrakového úkolu leží: převezme jeho místo, velikost a horní hranu
@@ -875,6 +879,7 @@ No region with id {}	Žádná oblast s id {}
 No report definition named {}	Žádná definice výkazu s názvem {}
 No routed item {}	Žádný vedený prvek {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
+No routing path {}	Žádná trasa vedení {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}
 No rule library or rule set {}	Žádná knihovna pravidel ani sada pravidel {}
 No safety function {}	Žádná bezpečnostní funkce {}

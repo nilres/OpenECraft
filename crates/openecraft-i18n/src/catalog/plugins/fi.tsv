@@ -29,6 +29,7 @@ A new view needs its direction (dir)	Uusi näkymä tarvitsee suuntansa (dir)
 A numbering scheme of the revision index needs a name	Revisioindeksin numerointikaava tarvitsee nimen
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
+A pipe run keeps its corners: remove it and add it anew	Putkireitti säilyttää kulmansa: poista se ja lisää se uudelleen
 A polygon needs at least three points	Monikulmio tarvitsee vähintään kolme pistettä
 A polyline needs at least two points	Murtoviiva tarvitsee vähintään kaksi pistettä
 A project table asks the global table of the same name for the values it does not list; without it a value it lacks stays as it is	Projektitaulukko kysyy samannimisestä yleisestä taulukosta arvot, joita se ei luettele; ilman tätä puuttuva arvo jää ennalleen
@@ -130,6 +131,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Kaikki keskilinjan pisteet rakennuksen pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille
 Allow renaming onto an identifier in use: both become one	Salli uudelleennimeäminen käytössä olevaksi tunnukseksi: molemmista tulee yksi
 Allowed classes, comma separated: power, control, signal, fluid (default all)	Sallitut luokat pilkuin erotettuina: power, control, signal, fluid (oletus kaikki)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Sallitut luokat pilkuin erotettuina: power, control, signal, fluid (tyhjä: kaikki)
 Allowed values separated by commas (empty: any value)	Sallitut arvot pilkuin erotettuina (tyhjä: mikä tahansa arvo)
 Along and across must be at right angles	Pitkittäis- ja poikittaissuunnan on oltava suorassa kulmassa
 Also create a bus cable for every connection without cable	Luo myös väyläkaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
@@ -248,6 +250,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Muuttaa sijoitettua symbolia; kun se siirtyy, liitettyjen johtojen päät seuraavat
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Muuttaa viitepiirustusta: nimeä, linkitettyä tiedostoa, sijoitusta (origo, mittakaava, kulma), kuinka vaaleana se piirretään ja mitkä sen tasoista näytetään ja tulostetaan
 Changes a region (only the given properties); the devices in it follow	Muuttaa aluetta (vain annetut ominaisuudet); sen laitteet seuraavat
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Muuttaa reitityspolkua: sen kulmapisteitä, korkeutta, leveyttä, lajia, luokkia, varausta ja nimeä; sulkee sen tai asettaa sille pituuden
 Changes a setting of many placement schemes at once (all project schemes, or the named ones) and places them again at the symbols using them	Muuttaa useiden sijoituskaavioiden asetusta kerralla (kaikki projektin kaaviot tai nimetyt) ja sijoittaa ne uudelleen niitä käyttäviin symboleihin
 Changes a structure box (only the given properties); the devices in it follow	Muuttaa rakennekehystä (vain annetut ominaisuudet); sen sisällä olevat laitteet seuraavat mukana
 Changes a text (only the given properties)	Muuttaa tekstiä (vain annetut ominaisuudet)
@@ -811,6 +814,7 @@ How strongly it is shown, 0 (hidden) to 1	Näkyvyyden voimakkuus, 0 (piilotettu)
 How the pattern lies on an outline: segment (anew at every corner) or continuous	Miten kuvio kulkee ääriviivalla: segment (uudelleen jokaisesta kulmasta) tai continuous (jatkuva)
 Hyperlink (URL)	Hyperlinkki (URL)
 ID of the object in the other system	Kohteen ID toisessa järjestelmässä
+ID of the routing path	Reitityspolun ID
 IP address or bus address	IP-osoite tai väyläosoite
 IT system with distributed neutral	IT-järjestelmä jaetulla nollajohtimella
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	Sen kalusteen tunnus, jonka päällä tehtäväalue on: se ottaa sen paikan, koon ja yläreunan
@@ -1424,6 +1428,7 @@ No roof {} in {}	Kohteessa {1} ei ole kattoa {0}
 No room named {} on the level of the page	Sivun kerroksessa ei ole huonetta nimeltä {}
 No routed item {}	Ei reititettyä kohdetta {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
+No routing path {}	Ei reitityspolkua {}
 No rule for {} and {}	Ei sääntöä luokille {} ja {}
 No rule library or rule set {}	Ei sääntökirjastoa tai sääntökokoelmaa {}
 No safety function {}	Ei turvatoimintoa {}

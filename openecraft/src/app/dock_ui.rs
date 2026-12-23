@@ -33,12 +33,14 @@ impl App {
         let windows = self.shell.windows.ids();
         let was = self.in_dock;
         self.in_dock = true;
-        let mut behavior = Docked { app: self, idx, request: None, documents, compact: Vec::new(), room: Vec::new(), host, windows };
+        let own_drop = ui.ctx().data(|d| d.get_temp::<bool>(tree.id().with(OWN_DROP))).unwrap_or(false);
+        let mut behavior = Docked { app: self, idx, request: None, documents, compact: Vec::new(), room: Vec::new(), host, windows, own_drop };
         // The frame between the panes: each pane a card of its own.
         let tones = crate::style::tones(ui.visuals());
         egui::Frame::new().fill(tones.frame).inner_margin(PANE_GAP / 2.0).show(ui, |ui| tree.ui(&mut behavior, ui));
         let request = behavior.request.take();
         self.in_dock = was;
+        let request = request.or_else(|| self.drop_aids(ui.ctx(), tree, host));
         // egui_tiles shows the grab hand over tabs, which Windows draws as the move cross.
         ui.ctx().output_mut(|o| {
             if o.cursor_icon == egui::CursorIcon::Grab {
@@ -46,6 +48,95 @@ impl App {
             }
         });
         request
+    }
+
+    /// The docking aids while a tab is dragged (`tree_ui`): the marker cross over the tabs
+    /// under the pointer, where the pane docks when let go on a marker, and with Ctrl
+    /// held, or let go outside the window, the pane undocked into a window of its own
+    /// (with Ctrl floating in the editor without windows of their own). egui_tiles drops the pane first; a drop of the aids moves
+    /// it on from there.
+    pub(super) fn drop_aids(&mut self, ctx: &egui::Context, tree: &mut egui_tiles::Tree<Pane>, host: Option<u32>) -> Option<PaneRequest> {
+        let key = tree.id().with(OWN_DROP);
+        let (Some(dragged), Some(pos)) = (tree.dragged_id(ctx), ctx.input(|i| i.pointer.interact_pos())) else {
+            ctx.data_mut(|d| d.remove::<bool>(key));
+            return None;
+        };
+        let released = ctx.input(|i| i.pointer.any_released());
+        let ctrl = ctx.input(|i| i.modifiers.command);
+        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, key));
+        let visuals = ctx.global_style().visuals.clone();
+        let tones = crate::style::tones(&visuals);
+        let accent = visuals.selection.stroke.color;
+        let pane = tree.tiles.get_pane(&dragged).copied();
+        let mut own = false;
+        let mut request = None;
+        // Dragged out of the window it leaves it, onto another monitor for example.
+        let outside = self.own_windows && !ctx.content_rect().contains(pos);
+        if let Some(undock) = pane.filter(|_| ctrl || outside).and_then(|p| self.undock_request(ctx, tree, p, host)) {
+            // Where the window opens: its title bar under the pointer.
+            own = true;
+            let size = match undock {
+                PaneRequest::Undock(_, g) => egui::vec2(g.size[0], g.size[1]),
+                _ => egui::vec2(480.0, 320.0),
+            };
+            let outline = egui::Rect::from_min_size(pos - egui::vec2(40.0, 14.0), size * 0.5);
+            painter.rect(outline, 4.0, accent.gamma_multiply(0.25), egui::Stroke::new(2.0, accent), egui::StrokeKind::Inside);
+            if released {
+                request = Some(undock);
+            }
+        } else if let Some((target, rect)) = dock::drop_target(tree, dragged, pos).and_then(|t| tree.tiles.rect(t).map(|r| (t, r))) {
+            let hit = dock::marker_at(rect, pos);
+            if let Some(m) = hit {
+                own = true;
+                let room = dock::marker_preview(rect, m);
+                painter.rect(room, 2.0, accent.gamma_multiply(0.3), egui::Stroke::new(2.0, accent), egui::StrokeKind::Inside);
+            }
+            for (m, r) in dock::markers(rect) {
+                let on = hit == Some(m);
+                painter.rect(r, 4.0, if on { tones.accent_soft } else { tones.card }, egui::Stroke::new(1.0, if on { accent } else { tones.card_border }), egui::StrokeKind::Inside);
+                // The room the pane takes, drawn small in the marker.
+                let inner = r.shrink(5.0);
+                painter.rect_stroke(inner, 1.0, egui::Stroke::new(1.0, visuals.weak_text_color()), egui::StrokeKind::Inside);
+                painter.rect_filled(dock::marker_preview(inner, m), 1.0, if on { accent } else { tones.accent_fg.gamma_multiply(0.7) });
+            }
+            if released {
+                if let Some(m) = hit {
+                    dock::dock_at(tree, dragged, target, m);
+                    if let Some(p) = pane {
+                        self.active_pane = Some(p);
+                    }
+                }
+            }
+        }
+        ctx.data_mut(|d| {
+            if released {
+                d.remove::<bool>(key);
+            } else {
+                d.insert_temp(key, own);
+            }
+        });
+        request
+    }
+
+    /// What Ctrl and a drag of `pane` out of `tree` does when let go: a window of its own
+    /// where it was let go, else floating in the editor (the main window); `None` where
+    /// the pane menu offers neither.
+    pub(super) fn undock_request(&self, ctx: &egui::Context, tree: &egui_tiles::Tree<Pane>, pane: Pane, host: Option<u32>) -> Option<PaneRequest> {
+        if self.own_windows && !matches!(pane, Pane::Project(_)) && (host.is_some() || pane == Pane::Page || dock::can_close(tree, pane)) {
+            return can_undock(tree, pane, host).then(|| PaneRequest::Undock(pane, undock_place(ctx, pane)));
+        }
+        (host.is_none() && dock::can_close(tree, pane)).then_some(PaneRequest::Float(pane))
+    }
+
+    /// The pane in use that *Pane in new window* takes out of its window, `None` while there
+    /// is none that may leave it.
+    pub(super) fn pane_for_window(&self) -> Option<Pane> {
+        if let Some(p) = self.active_pane.filter(|p| self.floating.contains(p)) {
+            return Some(p);
+        }
+        let (pane, window) = self.tab_group_pane()?;
+        let host = (window != crate::pane_windows::MAIN_WINDOW).then_some(window);
+        self.pane_tree(window).is_some_and(|tree| can_undock(tree, pane, host)).then_some(pane)
     }
 
     /// Does what the pane menu of the main window (`host` `None`) or of a window of
@@ -87,6 +178,14 @@ impl App {
                 }
             }
             PaneRequest::NewWindow(p) => self.open_in_window(p),
+            PaneRequest::Undock(p, at) => {
+                let before = self.shell.windows.ids();
+                self.open_in_window(p);
+                // A new window opens where the pane was let go.
+                if let Some(w) = self.shell.windows.find(p).filter(|id| !before.contains(id)).and_then(|id| self.shell.windows.get_mut(id)) {
+                    w.geometry = Some(at);
+                }
+            }
             PaneRequest::MoveTo(p, id) => {
                 if self.shell.windows.move_to(&mut self.dock, p, id) {
                     self.raise_window = Some(id);
@@ -934,6 +1033,27 @@ impl App {
 }
 
 
+/// Whether `pane` may leave `tree` for a window of its own: not the window of a project, the
+/// last document of the main window except the page, or what is alone in its window already.
+fn can_undock(tree: &egui_tiles::Tree<Pane>, pane: Pane, host: Option<u32>) -> bool {
+    !matches!(pane, Pane::Project(_)) && if host.is_some() { dock::panes(tree).len() > 1 } else { pane == Pane::Page || dock::can_close(tree, pane) }
+}
+
+/// The place of a window of its own for `pane` with its title bar under the pointer.
+fn undock_place(ctx: &egui::Context, pane: Pane) -> crate::pane_windows::Geometry {
+    let size = match pane {
+        Pane::Tool(t) => t.window_size(),
+        _ => [960.0, 640.0],
+    };
+    let (inner, pos) = ctx.input(|i| (i.viewport().inner_rect.map_or(egui::Pos2::ZERO, |r| r.min), i.pointer.interact_pos().unwrap_or_default()));
+    let at = inner + pos.to_vec2() - egui::vec2(40.0, 14.0);
+    crate::pane_windows::Geometry::of([at.x, at.y], size, ctx.pixels_per_point())
+}
+
+/// Key of whether a drop of the docking aids is shown (`drop_aids`): egui_tiles' preview
+/// gives way to it.
+const OWN_DROP: &str = "own_drop";
+
 /// Size of the icon of a tab and its margin on either side.
 const TAB_ICON: f32 = 14.0;
 const TAB_MARGIN: f32 = 4.0;
@@ -955,6 +1075,9 @@ pub struct Docked<'a> {
     pub host: Option<u32>,
     /// The windows of panes there are.
     pub windows: Vec<u32>,
+    /// A drop of the docking aids is shown (a marker under the pointer, Ctrl held):
+    /// egui_tiles draws no preview of its own.
+    pub own_drop: bool,
 }
 
 impl egui_tiles::Behavior<Pane> for Docked<'_> {
@@ -1135,6 +1258,17 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
                 self.room.push((active, room));
             }
         }
+    }
+
+    fn paint_drag_preview(&self, visuals: &egui::Visuals, painter: &egui::Painter, parent_rect: Option<egui::Rect>, preview_rect: egui::Rect) {
+        if self.own_drop {
+            return;
+        }
+        let stroke = visuals.selection.stroke;
+        if let Some(parent) = parent_rect {
+            painter.rect_stroke(parent, 1.0, stroke, egui::StrokeKind::Inside);
+        }
+        painter.rect(preview_rect, 1.0, stroke.color.gamma_multiply(0.5), stroke, egui::StrokeKind::Inside);
     }
 
     fn gap_width(&self, _style: &egui::Style) -> f32 {

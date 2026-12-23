@@ -66,6 +66,21 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   (revision, id counter, who created and last changed the project) in the data
   directory. A save writes only the files that changed. Project files of earlier versions (`<name>.oec`) are converted at the
   first start and kept as `<name>.oec.bak`.
+- **Projects of an older file format:** the server reads such a project as it is and writes
+  it in the current format at the first save that changes it. From then on older versions of
+  OpenECraft, on the server and on every computer, cannot open the project. Right before
+  that save the server keeps the project as it was, once, in `.backups/<name>/format<N>/` in the
+  data directory (`<N>` is the old format; `format<N>.1` when that name holds another
+  state) and names the place in its log. When the copy cannot be made (disk full, no
+  rights), the save is refused and the project stays as it was. The copies are no projects
+  of the server: no list, page or request shows them, only who can read the data directory
+  reaches them. Deleting a project deletes its copies too. An administrator may delete a
+  copy once nobody needs it.
+- **Restoring such a copy:** stop the server, move `<name>` and `<name>.state.json` out of the
+  data directory, copy the folder `<name>` and the file `<name>.state.json` (if there is one)
+  from `.backups/<name>/format<N>/` into the data directory and start the server version you used
+  before. All changes since the copy are missing then. The current version opens the
+  restored project too and upgrades it again at the next change.
 - With `--token` (or `OPENECRAFT_PROJECT_TOKEN`) every request needs
   `Authorization: Bearer <token>`; without it, user accounts and directories everyone
   who reaches the server can change its projects, but only clients on the server's own

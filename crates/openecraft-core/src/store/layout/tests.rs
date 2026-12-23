@@ -3173,20 +3173,39 @@ impl FileSystem for Recording {
 }
 
 #[test]
+fn a_commit_that_renames_the_project_renames_it_in_the_manifest() {
+    let fs: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/renamed/Plant.oecproj");
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let loaded = store.load().unwrap().project;
+    let before = ProjectFolder::open_in(&fs, &manifest).unwrap().manifest;
+    let mut edited = loaded.clone();
+    edited.info.name = "Renamed".into();
+    store.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    let after = ProjectFolder::open_in(&fs, &manifest).unwrap().manifest;
+    assert_eq!(after, Manifest { name: "Renamed".into(), ..before });
+    // Saved whole, the folder is the same.
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().save(&store.load().unwrap().project).unwrap().changed, 0);
+}
+
+#[test]
 fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
     let recording = std::sync::Arc::new(Recording { fs: fsys::MemoryFs::shared(), written: std::sync::Mutex::new(Vec::new()) });
     let (fs, dir, mut store, _clock) = leased_folder_in(recording.clone(), "fenced-manifest");
     let _ = fs.remove_file(&dir.join(BACKUP));
     let loaded = store.load().unwrap().project;
+    // The first commit of the day takes the backup, and a manifest of an older file format is brought up to date.
+    let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
+    let mut old: serde_json::Value = serde_json::from_slice(&fs.read(&manifest).unwrap()).unwrap();
+    old["format"] = 11.into();
+    fs.write(&manifest, old.to_string().as_bytes()).unwrap();
     recording.written.lock().unwrap().clear();
-    // The first commit of the day takes the backup, and a new name changes the manifest.
     let mut standards = loaded.clone();
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
     standards.info.name = "Renamed".into();
     store.commit_folded(&crate::store::Changeset::between(Some(&loaded), &standards).unwrap(), Some(3), &fold::Retry::default(), None).unwrap();
-    let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
-    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.name, "Renamed");
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.format, crate::model::FORMAT);
     assert!(fs.is_file(&dir.join(BACKUP)), "the backup of the day");
     let written = std::mem::take(&mut *recording.written.lock().unwrap());
     assert!(!written.is_empty());
