@@ -81,6 +81,12 @@ impl SymbolList {
 }
 
 impl UserSymbol {
+    /// Whether it holds what 0.1.7 cannot read (the condition of a graphic) or drops on a save:
+    /// its inputs, the conditions of its points and its item number.
+    pub fn holds_newest(&self) -> bool {
+        !self.inputs.is_empty() || !self.number.is_empty() || crate::symlib::inputs::is_conditional(self)
+    }
+
     /// Becomes `new`, its definition read again, and keeps its place in the library it stays in
     /// and the item number the project gave it when `new` brings none (roadmap 3.7).
     pub fn replace_with(&mut self, mut new: UserSymbol) {
@@ -280,6 +286,23 @@ impl super::Project {
             self.symbol(&s.sym).is_some_and(|d| d.plc_channel.as_ref().is_some_and(|c| c.family == family && c.input == input && c.index == index))
         })
     }
+}
+
+/// What the DXF drawing of a symbol says in its field `PROPERTIES`: the settings with no field of their own.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SymbolProperties {
+    pub default_values: BTreeMap<String, String>,
+    pub auto_number: bool,
+    pub plc_point: Option<crate::symbols::PlcPoint>,
+    pub plc_channel: Option<crate::symbols::PlcChannel>,
+    pub plc_channels: Vec<crate::symbols::PlcChannelDef>,
+    pub based_on: String,
+    pub ema_revision: Option<String>,
+    pub source_data: Option<Shared<serde_json::Value>>,
+    pub inputs: Vec<SymbolInput>,
+    /// The bridges, drawn as lines too: they tell connection points in the same place apart.
+    pub bridges: Vec<(usize, usize)>,
 }
 
 #[cfg(test)]
