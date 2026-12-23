@@ -401,7 +401,7 @@ fn the_rules_belong_to_the_layout() {
             10,
             "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Group electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
              import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Group plugs:Group preplanning:Whole \
-             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Group structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+             property_db:Whole property_rows:Group record_kinds:Whole records:Map report_blocks:Whole review:Whole revisions:Whole strips:Group structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
     ];
     let (layout, expected) = layouts.last().unwrap();
