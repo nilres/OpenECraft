@@ -1663,16 +1663,21 @@ tubo (o haga clic primero en él) y luego haga clic en las superficies por las q
 en el menú contextual) tiende el hilo, cable o tubo seleccionado junto al que se hace
 clic: se acerca a él, va a su lado por el carril libre más cercano y lo deja cerca de su
 propio final. Cuando el otro se tiende de otra manera, lo acompaña. Un recorrido puede
-seguir a uno que a su vez sigue a otro, pero no en círculo; los hilos a la puerta no
-participan. Cuando se elimina el recorrido seguido, el primero de los que lo seguían
+seguir a uno que a su vez sigue a otro, pero no en círculo. Cuando se elimina el recorrido seguido, el primero de los que lo seguían
 hereda sus puntos de paso y los demás siguen a ese; deshacer lo restablece todo. Un hilo
-que sigue a uno en las canaletas toma las mismas canaletas. Un recorrido que sigue a otro
-y recibe un punto de paso propio conserva su camino como puntos de paso y deja de seguir.
+que sigue a uno en las canaletas toma las mismas canaletas. *Seguir desde aquí* y *Seguir
+hasta aquí* en el menú contextual hacen que un recorrido vaya junto al otro solo en una
+parte de su camino. Los dos lugares son puntos de paso que se mueven como los demás; están
+donde el otro recorrido pasa más cerca de ellos, también cuando se tiende de otra manera.
+Los puntos de paso de antes y después son suyos. Uno en el tramo junto al otro recorrido
+pone fin al seguimiento: conserva su camino como puntos de paso. Un hilo a la puerta puede
+seguir a otro en la puerta, en el armario o en ambos; desde dónde y hasta dónde se fija por
+comando.
 
 Comandos: `add_control_point` y `move_control_point` admiten `face` (y `z`, cuánto está
 separado el punto de ella) o `duct` y `side`, `before` y `slant`; `set_route_slant`
-cambia un tramo, `follow_route` tiende un recorrido junto a su `leader` y sin él lo
-suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
+cambia un tramo, `follow_route` tiende un recorrido junto a su `leader`, en todo su
+camino o de `from` a `to`, y sin estos datos lo suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
 canaletas en las que pueden estar sus puntos; `lay_route` lo tiende en un paso por una
 lista de `points`, con `followers` a su lado, en la cuadrícula de los puntos de paso salvo
 con `exact`. Cada una de estas órdenes responde con la `route` resultante: longitud y

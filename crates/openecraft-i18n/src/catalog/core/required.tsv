@@ -3201,7 +3201,7 @@ Wire {}	Leitung {}	Fil {}	Hilo {}
 Wire {} – {} changed after it was wired	Draht {} – {} wurde nach dem Verdrahten geändert	Le fil {} – {} a été modifié après le câblage	El cable {} – {} se modificó después de cablearlo
 Wires at connection points	Leiter an Anschlüssen	Fils aux points de connexion	Cables en los puntos de conexión
 Wires at terminal clamps	Leiter an Klemmstellen	Conducteurs aux points de serrage des bornes	Conductores en los bornes
-Wires to the door cannot follow a route or be followed	Leitungen zur Tür können keiner Verlegung folgen, und ihnen kann keine folgen	Les fils vers la porte ne peuvent ni suivre un parcours ni être suivis	Los hilos a la puerta no pueden seguir un recorrido ni ser seguidos
+Wires from the door into another enclosure cannot follow a route or be followed	Leitungen von der Tür in ein anderes Gehäuse können keiner Verlegung folgen, und ihnen kann keine folgen	Les fils de la porte vers une autre enveloppe ne peuvent ni suivre un parcours ni être suivis	Los hilos de la puerta a otra envolvente no pueden seguir un recorrido ni ser seguidos
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Drähte, Kabelsymbole, Verbindungsdefinitionen, Kabeldefinitionen, Busverbindungen und Feldkabel an das Kabel ihres Kennzeichens gebunden	Fils, symboles de câble, définitions de connexion, définitions de câble, liaisons de bus et câbles de terrain liés au câble de leur repère	Hilos, símbolos de cable, definiciones de conexión, definiciones de cable, conexiones de bus y cables de campo vinculados al cable de su designación
 Wires, cables and tubes	Drähte, Kabel und Schläuche	Fils, câbles et tuyaux	Cables, mangueras y tubos
 Wiring machine	Drahtkonfektionierautomat	Machine de câblage	Máquina de cableado
@@ -3422,6 +3422,7 @@ yellow	gelb	jaune	amarillo
 {} files or folders of the history of the project folder could not be read	{} Dateien oder Ordner des Verlaufs des Projektordners konnten nicht gelesen werden	{} fichiers ou dossiers de l'historique du dossier de projet n'ont pas pu être lus	{} archivos o carpetas del historial de la carpeta de proyecto no se pudieron leer
 {} files were changed by another program and kept as they are	{} Dateien wurden von einem anderen Programm geändert und bleiben unverändert	{} fichiers ont été modifiés par un autre programme et restent tels quels	{} archivos fueron modificados por otro programa y se conservan como están
 {} fits none of the parts of {}	{} passt zu keinem Artikel von {}	{} ne convient à aucun article de {}	{} no es compatible con ningún artículo de {}
+{} follows no other route	{} folgt keiner anderen Verlegung	{} ne suit aucun autre parcours	{} no sigue ningún otro recorrido
 {} follows {} already: two routes cannot follow each other	{} folgt schon {}: Zwei Verlegungen können nicht einander folgen	{} suit déjà {} : deux parcours ne peuvent pas se suivre l'un l'autre	{} ya sigue a {}: dos recorridos no pueden seguirse mutuamente
 {} for {} s	{} für {} s	{} pendant {} s	{} durante {} s
 {} found where {} is expected	{} gefunden, wo {} erwartet wird	{} trouvé là où {} est attendu	Se encontró {} donde se espera {}

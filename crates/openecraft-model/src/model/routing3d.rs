@@ -229,8 +229,10 @@ pub struct RouteControl {
     /// The stretch from the last control point to the end runs straight, at any angle.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub slant_end: bool,
-    /// Key of the route this one runs beside. Its own `points` lead it where that route
-    /// is gone and had no control points it could take over.
+    /// Key of the route this one runs beside: all its way, or from and to where its own
+    /// `points` say ([`ControlPoint::joint`]); those before and after lead it there. Without
+    /// such a point its own ones lead it only where that route is gone and had no control
+    /// points it could take over.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub follow: Option<super::device_ref::RouteText>,
     /// Its layer in the cable ducts: it lies under the routes of higher layers and over those
@@ -255,6 +257,28 @@ pub struct ControlPoint {
     /// The stretch that leads to it runs straight, at any angle, not in right angles.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub slant: bool,
+    /// The route goes over to the one it follows, or leaves it, where that one comes nearest
+    /// to this point ([`RouteControl::follow`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub joint: Option<Joint>,
+}
+
+/// An end of the stretch a route follows another one on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Joint {
+    /// It follows it from here on.
+    From,
+    /// It follows it up to here.
+    To,
+}
+
+impl Joint {
+    fn turned(self) -> Joint {
+        match self {
+            Joint::From => Joint::To,
+            Joint::To => Joint::From,
+        }
+    }
 }
 
 impl ControlPoint {
@@ -554,6 +578,17 @@ impl Laying {
 }
 
 impl RouteControl {
+    /// It follows another route from or to a point of its own, not all its way.
+    pub fn joined(&self) -> bool {
+        self.follow.is_some() && self.points.iter().any(|p| p.joint.is_some())
+    }
+
+    /// The number of the control point where it goes over to the route it follows, or where
+    /// it leaves it.
+    pub fn joint(&self, joint: Joint) -> Option<usize> {
+        self.points.iter().position(|p| p.joint == Some(joint))
+    }
+
     /// Turned round: the last control point first, each stretch as it ran.
     pub fn turn(&mut self) {
         let mut slants: Vec<bool> = self.points.iter().map(|p| p.slant).collect();
@@ -562,6 +597,7 @@ impl RouteControl {
         self.points.reverse();
         for (p, s) in self.points.iter_mut().zip(&slants) {
             p.slant = *s;
+            p.joint = p.joint.map(Joint::turned);
         }
         self.slant_end = slants[slants.len() - 1];
     }

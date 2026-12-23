@@ -230,8 +230,10 @@ fn routed<'a>(routing: &'a Routing, key: &str) -> Result<&'a super::RoutedItem, 
 /// there. The route is no longer frozen. Returns the number of the new point (from 0).
 pub fn add_control(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> Result<usize, String> {
     let it = routed(routing, key)?;
-    super::manual::settle(prj, routing, key);
-    let place = place_on(prj, it, at)?;
+    let mut place = place_on(prj, it, at)?;
+    if !super::manual::beside_joints(&prj.layout, key, place.index) && super::manual::settle(prj, routing, key) {
+        place = place_on(prj, it, at)?;
+    }
     let pos = panel::positions(&prj.layout);
     let point = ControlPoint { enclosure: prj.layout.enclosures[place.enclosure].id, at: sub(place.at, pos[place.enclosure]), ..Default::default() };
     super::manual::insert(prj, routing, key, place.index, point)
@@ -288,7 +290,7 @@ pub fn move_control(prj: &mut Project, key: &str, index: usize, at: V3) -> Resul
         None => ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(at, pos[k]), ..Default::default() },
     };
     if let Some(p) = prj.layout.controls.iter_mut().find(|c| c.key == key).and_then(|c| c.points.get_mut(index)) {
-        *p = ControlPoint { slant: p.slant, ..point };
+        *p = ControlPoint { slant: p.slant, joint: p.joint, ..point };
     }
     Ok(())
 }
@@ -303,6 +305,7 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
         };
     };
     let c = &mut prj.layout.controls[ci];
+    let joined = c.joined();
     let n = match index {
         Some(i) if i < c.points.len() => {
             // The stretches on both of its sides become one: slanted where both were.
@@ -312,6 +315,11 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
                 None => c.slant_end &= slant,
             }
             c.points.remove(i);
+            // Beside the other route all its way again: no points of its own.
+            if joined && !c.joined() {
+                c.points.clear();
+                c.slant_end = false;
+            }
             1
         }
         Some(i) => return Err(tr_fmt!("Route {} has no control point {}", key, i + 1)),

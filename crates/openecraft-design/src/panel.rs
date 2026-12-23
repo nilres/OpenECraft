@@ -2010,6 +2010,15 @@ pub struct Wired {
 
 /// First pass of [`virtual_wiring`]: every connection routed on its own, shortest way.
 pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
+    wire_with(prj, conns, None)
+}
+
+/// [`wire_connections`] for one connection, its wire led along the door by `control`.
+pub fn wire_led(prj: &Project, conn: &Connection, control: &crate::model::routing3d::RouteControl) -> Wired {
+    wire_with(prj, std::slice::from_ref(conn), Some(control))
+}
+
+fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::routing3d::RouteControl>) -> Wired {
     let mut routed = Vec::new();
     let mut ends = Vec::new();
     let mut open = Vec::new();
@@ -2042,7 +2051,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
         if busbar_system(&prj.layout, &pos, ea, ia).is_some_and(|system| busbar_system(&prj.layout, &pos, eb, ib) == Some(system)) {
             continue; // connected by the bars of the busbar system both are mounted on
         }
-        let control = prj.layout.controls.iter().find(|c| c.key.strip_prefix(from.as_str()).and_then(|k| k.strip_prefix('|')) == Some(to.as_str()));
+        let control = led.or_else(|| prj.layout.controls.iter().find(|c| c.key.strip_prefix(from.as_str()).and_then(|k| k.strip_prefix('|')) == Some(to.as_str())));
         let mut end = |ei: usize, it: &PanelItem, s, pin, last: bool| {
             let e = &prj.layout.enclosures[ei];
             let placed = points.entry(it.id).or_insert_with(|| device_points(prj, it));

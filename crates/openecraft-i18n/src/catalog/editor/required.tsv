@@ -1490,6 +1490,8 @@ Flush-mounted lines run in slots in the walls along the installation zones, or d
 Folder containing plugin subfolders with plugin.json files	Ordner mit Plugin-Unterordnern und plugin.json-Dateien	Dossier contenant des sous-dossiers de plugins avec des fichiers plugin.json	Carpeta que contiene subcarpetas de plugins con archivos plugin.json
 Follow a route	Verlegung folgen	Suivre un parcours	Seguir un recorrido
 Follow a route…	Verlegung folgen…	Suivre un parcours…	Seguir un recorrido…
+Follow from here	Ab hier folgen	Suivre à partir d'ici	Seguir desde aquí
+Follow up to here	Bis hier folgen	Suivre jusqu'ici	Seguir hasta aquí
 Follow {}	{} folgen	Suivre {}	Seguir a {}
 Follows its condition: use Apply conditions	Folgt ihrer Bedingung: Verwenden Sie Bedingungen anwenden	Suit sa condition : utilisez Appliquer les conditions	Sigue su condición: use Aplicar condiciones
 Follows the project: pages added and removed with the rows	Folgt dem Projekt: Seiten werden mit den Zeilen angefügt und entfernt	Suit le projet : pages ajoutées et retirées avec les lignes	Sigue el proyecto: páginas añadidas y quitadas con las filas
@@ -1847,7 +1849,9 @@ Invert the direction of panning by scrolling	Richtung des Verschiebens durch Scr
 Invert vertically	Vertikal umkehren	Inverser verticalement	Invertir verticalmente
 Inverter or charge controller (devices with PV input data)	Wechselrichter oder Laderegler (Betriebsmittel mit PV-Eingangsdaten)	Onduleur ou régulateur de charge (appareils avec des données d'entrée PV)	Inversor o regulador de carga (dispositivos con datos de entrada FV)
 Isolines	Isolinien	Isolignes	Isolíneas
+It goes over to the other route here; before that it runs through control points of its own	Hier geht sie zur anderen Verlegung hinüber; davor läuft sie durch eigene Stützpunkte	Il rejoint l'autre parcours ici ; avant, il passe par ses propres points de passage	Aquí pasa al otro recorrido; antes pasa por sus propios puntos de paso
 It keeps its way as control points of its own	Sie behält ihren Weg als eigene Stützpunkte	Il garde son chemin sous forme de points de passage propres	Conserva su camino como puntos de paso propios
+It leaves the other route here; from there on it runs through control points of its own	Hier verlässt sie die andere Verlegung; ab da läuft sie durch eigene Stützpunkte	Il quitte l'autre parcours ici ; ensuite, il passe par ses propres points de passage	Aquí deja el otro recorrido; a partir de ahí pasa por sus propios puntos de paso
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Es läuft mit Ihren Rechten und kann Maschinen im Netzwerk erreichen. Starten Sie es nur, wenn Sie seinem Plugin vertrauen.	Il s'exécute avec vos droits et peut atteindre des machines du réseau. Ne le lancez que si vous faites confiance à son plugin.	Se ejecuta con sus permisos y puede llegar a máquinas de la red. Inícielo solo si confía en su plugin.
 It stands through the working plane: the points in it are no part of the plane	Es steht durch die Nutzebene: die Punkte darin gehören nicht zur Ebene	Il traverse le plan utile : les points qu'il contient ne font pas partie du plan	Atraviesa el plano de trabajo: los puntos que contiene no forman parte del plano
 It takes the place of the bundled template of this name.	Sie tritt an die Stelle der mitgelieferten Vorlage dieses Namens.	Il prend la place du modèle fourni de ce nom.	Ocupa el lugar de la plantilla incluida con este nombre.
@@ -4987,6 +4991,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} {} runs beside {}: {} mm	{} {} verläuft neben {}: {} mm	{} {} passe à côté de {} : {} mm	{} {} pasa junto a {}: {} mm
 {} °C (max. {} °C)	{} °C (max. {} °C)	{} °C (max. {} °C)	{} °C (máx. {} °C)
 {} °C (max.)	{} °C (max.)	{} °C (max.)	{} °C (máx.)
+{} · follows from here	{} · folgt ab hier	{} · suit à partir d'ici	{} · sigue desde aquí
+{} · follows up to here	{} · folgt bis hier	{} · suit jusqu'ici	{} · sigue hasta aquí
 {} × {} = {}, {}	{} × {} = {}, {}	{} × {} = {}, {}	{} × {} = {}, {}
 {} × {} mm	{} × {} mm	{} × {} mm	{} × {} mm
 {} × {} mm, {} walls	{} × {} mm, {} Wände	{} × {} mm, {} murs	{} × {} mm, {} paredes

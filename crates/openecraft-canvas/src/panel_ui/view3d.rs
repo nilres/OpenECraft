@@ -459,7 +459,7 @@ impl PanelUi {
                 self.take_follower(an);
                 self.deselect();
                 self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);
-                let picked = self.control_key(an);
+                let picked = self.follow_key(an);
                 self.follow_3d(prj, an, picked);
                 return;
             }
@@ -488,11 +488,11 @@ impl PanelUi {
                             openecraft_core::geom::dist_to_segment(p(ptr.x, ptr.y), p(pa.0.x, pa.0.y), p(pb.0.x, pb.0.y)) <= PICK
                         })
                     };
-                    if !(self.control_key(an).is_some() && drawn_here(self)) {
+                    if !(self.follow_key(an).is_some() && drawn_here(self)) {
                         self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);
                     }
                     self.ferrule_clicked = self.ferrule_near(an, &scene.ferrules, |v| project_view(v).map(|s| p(s.0.x, s.0.y)), p(ptr.x, ptr.y));
-                    if let Some(key) = self.control_key(an).filter(|_| drawn_here(self)) {
+                    if let Some(key) = self.follow_key(an).filter(|_| drawn_here(self)) {
                         // Onto the route where it runs nearest to the pointer on the screen.
                         let flat = |leg: Option<usize>, v: V3| project_view(to_view(leg, v)).map(|s| p(s.0.x, s.0.y));
                         let near = an.routing.item(&key).and_then(|it| super::routing_ui::nearest_on(it.stretches().into_iter().flat_map(|(leg, pts)| pts.windows(2).map(move |s| (leg, s[0], s[1]))), flat, p(ptr.x, ptr.y)));

@@ -1705,16 +1705,22 @@ d'abord dessus), puis cliquez sur les surfaces où il passe.
 sur lequel on clique : il le rejoint, passe à côté de lui sur la voie libre la plus
 proche et le quitte près de sa propre fin. Quand l'autre est posé autrement, il
 l'accompagne. Un parcours peut en suivre un qui en suit lui-même un autre, mais pas en
-cercle ; les fils vers la porte n'y participent pas. Quand le parcours suivi est supprimé,
+cercle. Quand le parcours suivi est supprimé,
 le premier de ceux qui le suivaient reprend ses points de passage et les autres suivent
 celui-ci ; annuler rétablit tout. Un fil qui en suit un dans les goulottes prend les
-mêmes goulottes. Un parcours qui suit et reçoit un point de passage propre garde son
-chemin sous forme de points de passage et ne suit plus.
+mêmes goulottes. *Suivre à partir d'ici* et *Suivre jusqu'ici* dans le menu contextuel ne
+font passer un parcours à côté de l'autre que sur une partie de son chemin. Ces deux
+endroits sont des points de passage que l'on déplace comme les autres ; ils se trouvent là
+où l'autre parcours en passe le plus près, même quand il est posé autrement. Les points de
+passage placés avant et après sont les siens. Un point placé sur le tronçon à côté de
+l'autre parcours met fin au suivi : il garde son chemin sous forme de points de passage. Un
+fil vers la porte peut en suivre un autre sur la porte, dans l'armoire ou les deux ; à
+partir d'où et jusqu'où se règle par commande.
 
 Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
 combien le point en est écarté) ou `duct` et `side`, `before` et `slant` ;
 `set_route_slant` change un tronçon, `follow_route` pose un parcours à côté de son
-`leader` et, sans lui, l'en détache. `show_route` montre coin par coin comment passe un
+`leader`, sur tout son chemin ou de `from` à `to`, et, sans ces indications, l'en détache. `show_route` montre coin par coin comment passe un
 parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`
 le pose en une étape par une liste de `points`, avec des `followers` à côté, sur la grille
 des points de passage sauf avec `exact`. Chacune de ces commandes répond avec la `route`

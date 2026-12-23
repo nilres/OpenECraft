@@ -330,7 +330,7 @@ fn swing_crossing(prj: &Project, pos: &[V3], ends: &[End; 2]) -> Option<(usize, 
 /// The wire has control points: it is routed in 3D through them from connection point
 /// to connection point.
 pub fn has_controls(layout: &Layout, w: &RoutedWire) -> bool {
-    !layout.controls.is_empty() && manual::in_space(layout, &wire_key(w))
+    !layout.controls.is_empty() && manual::in_cabinet(layout, &wire_key(w), [w.door.0.is_some(), w.door.1.is_some()])
 }
 
 /// The wire runs from connection point to connection point through the space (not
@@ -1162,20 +1162,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         let fixed = (!free).then(|| wire_points(&prj.layout, &pos, w));
         // Straight out of its connection points as far as its ferrules or terminals go.
         let diameter = crate::harness::outer_diameter(&w.cross_section);
-        let mut straight = match (direct, conn) {
-            (true, Some(c)) => [(c.a, c.b), (c.b, c.a)].map(|(at, other)| {
-                let (at, other) = (crate::netlist::pin_designation(prj, at), crate::netlist::pin_designation(prj, other));
-                wire_ends.end(prj, &at, &other, &w.cross_section).map_or(0.0, |e| e.straight(&w.cross_section, diameter))
-            }),
-            (false, Some(c)) if from_door.is_some() => {
-                let [a, b] = [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
-                [(&w.from, w.door.0), (&w.to, w.door.1)].map(|(at, door)| {
-                    let other = if *at == a { &b } else { &a };
-                    wire_ends.end(prj, at, other, &w.cross_section).filter(|_| door.is_none()).map_or(0.0, |e| e.straight(&w.cross_section, diameter))
-                })
-            }
-            _ => [0.0; 2],
-        };
+        let mut straight = conn.map_or([0.0; 2], |c| straight_out(prj, &wire_ends, w, c, direct, from_door.is_some()));
         if direct || from_door.is_some() {
             for (end, straight) in ends.iter_mut().zip(&mut straight) {
                 if at_slant(end, *straight + prj.layout.routing.bend_radius(RouteKind::Wire, diameter)) {
@@ -1228,6 +1215,22 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
     }
     jobs.sort_by(|a, b| a.class.cmp(&b.class).then(order(a.kind).cmp(&order(b.kind))).then(b.diameter.total_cmp(&a.diameter)).then(span(a).total_cmp(&span(b))).then(a.key.cmp(&b.key)));
     jobs
+}
+
+/// How far the wire runs straight out of its connection points: as far as its ferrules or
+/// terminals go; `direct`: it runs from one to the other through the space, `from_door`: from
+/// the door to the one in the cabinet.
+fn straight_out(prj: &Project, wire_ends: &crate::production::Ends, w: &RoutedWire, c: &Connection, direct: bool, from_door: bool) -> [f32; 2] {
+    let diameter = crate::harness::outer_diameter(&w.cross_section);
+    let [a, b] = [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
+    let reach = |at: &str, other: &str| wire_ends.end(prj, at, other, &w.cross_section).map_or(0.0, |e| e.straight(&w.cross_section, diameter));
+    if direct {
+        [reach(&a, &b), reach(&b, &a)]
+    } else if from_door {
+        [(&w.from, w.door.0), (&w.to, w.door.1)].map(|(at, door)| if door.is_some() { 0.0 } else { reach(at, if *at == a { &b } else { &a }) })
+    } else {
+        [0.0; 2]
+    }
 }
 
 /// The enclosure an end of a route comes into through no cable gland although it has
@@ -1649,7 +1652,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             for (number, p) in h.points.iter().enumerate().filter(|(_, p)| !p.on_door()) {
                 let Some(k) = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure) else { continue };
                 match (manual::place(&prj.layout.enclosures[k], p, job.diameter / 2.0, rules.clearance.max(0.0)), lineup_of(k)) {
-                    (Some(q), Some(lu)) => stops.push((lu, manual::Stop { number, at: add(q, pos[k]), slant: p.slant })),
+                    (Some(q), Some(lu)) => stops.push((lu, manual::Stop { number, at: add(q, pos[k]), slant: p.slant, joint: p.joint })),
                     _ => item.missed.push(number),
                 }
             }
@@ -1682,6 +1685,10 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         let mut no_zone = false;
         let mut followed = false;
         let mut tight: Vec<usize> = Vec::new();
+        // The legs on which it runs beside the route it follows.
+        let doors = job.wire.and_then(|wi| wiring.get(wi)).map_or([false; 2], |w| [w.door.0.is_some(), w.door.1.is_some()]);
+        let inside = hand.is_some_and(|h| h.leader.is_some() && manual::follows_inside(&h.points, doors));
+        let beside_on = manual::followed_legs(&legs.iter().map(|l| l.lineup).collect::<Vec<_>>(), &stops);
         for (i, leg) in legs.iter().enumerate() {
             // Flush-mounted through a room: along its installation zones, in its walls or
             // floor (apart from the routes through the room's air).
@@ -1722,12 +1729,14 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 let mut others = others;
                 others.extend(leader.clone());
                 let laying = manual::Laying { space, req: &req, radius, rules, others: &others };
-                let mine: Vec<manual::Stop> = stops.iter().filter(|s| s.0 == leg.lineup).map(|s| s.1).collect();
-                let led = match (&h.leader, leader) {
-                    (Some(_), Some(l)) => laying.beside_route(leg.a, leg.b, &l.points, l.half),
-                    _ if mine.is_empty() && !slant_end => None,
-                    _ => laying.through(leg.a, leg.b, &mine, slant_end && i + 1 == legs.len()),
-                };
+                let mut mine: Vec<manual::Stop> = stops.iter().filter(|s| s.0 == leg.lineup).map(|s| s.1).collect();
+                // Where it goes over to the other route and leaves it: on that one.
+                if let Some(l) = &leader {
+                    mine.iter_mut().filter(|s| s.joint.is_some()).for_each(|s| s.at = manual::nearest_on(&l.points, s.at));
+                }
+                let mut own = mine.clone();
+                let beside = leader.as_ref().filter(|_| inside).and_then(|l| manual::Beside::of(l, h, &mut own, beside_on[i]));
+                let led = if own.is_empty() && beside.is_none() && !slant_end { None } else { laying.through(leg.a, leg.b, &own, slant_end && i + 1 == legs.len(), beside.as_ref()) };
                 match led {
                     Some(led) => {
                         on_legs.extend(mine.iter().map(|s| s.number));
@@ -1735,7 +1744,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                         item.automatic.extend(led.automatic);
                         item.missed.extend(led.missed);
                         tight.extend(led.tight);
-                        followed |= h.leader.is_some();
+                        followed |= led.beside;
                         Some(led.way)
                     }
                     None => None,
@@ -1810,7 +1819,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             let mut told: Vec<String> = item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)).collect();
             told.extend(item.automatic.iter().map(|&n| manual::automatic_message(job.kind, &job.label, n, h.points.len())));
             told.extend(tight.iter().map(|&n| manual::tight_message(job.kind, &job.label, n, radius)));
-            if let Some(l) = h.leader.as_ref().filter(|_| !followed) {
+            if let Some(l) = h.leader.as_ref().filter(|_| inside && !followed) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
             }
             item.control_error = told.first().cloned();

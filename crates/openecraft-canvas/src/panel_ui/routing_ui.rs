@@ -2,6 +2,7 @@
 //! mounting plate, the routed cables and tubes, the routing rules and the freezing of
 //! routes for production.
 
+use openecraft_core::model::routing3d::Joint;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::routing3d::RoutingPathExt;
 use openecraft_core::panel::EnclosureExt;
@@ -382,6 +383,8 @@ pub(super) struct Handle {
     pub pending: bool,
     /// The arrow keys move it.
     pub selected: bool,
+    /// The route goes over to the one it follows there, or leaves it.
+    pub joint: Option<Joint>,
 }
 
 /// A control point being moved: the route, its number, where it is moved to (layout
@@ -449,7 +452,7 @@ pub(super) fn handle_near(handles: &[(Pos2, Handle)], s: Pos2) -> Option<Handle>
 /// views) in its properties: how many, a button to remove them, whether it passes them.
 pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, it: &routing3d::RoutedItem) {
     super::hand_ui::hand_summary(ui, prj, an, it);
-    let set = routing3d::manual::control(&prj.layout, &it.key).filter(|c| c.follow.is_none()).map_or(0, |c| c.points.len());
+    let set = routing3d::manual::control(&prj.layout, &it.key).filter(|c| c.follow.is_none() || c.joined()).map_or(0, |c| c.points.len());
     let controls = set;
     if controls == 0 && it.follows.is_some() {
         if ui.small_button(tr("Route automatically")).clicked() {
@@ -487,7 +490,12 @@ pub(super) fn draw_handle(painter: &egui::Painter, s: Pos2, h: &Handle) {
     let color = if h.ok { wire_highlight() } else { crate::style::error() };
     let fill = if h.moving || h.selected { color } else { Color32::WHITE };
     painter.circle(s, crate::env::grip_size() * 0.8, fill, Stroke::new(2.0, color));
-    painter.text(s + egui::vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, (h.index + 1).to_string(), egui::FontId::proportional(11.0), color);
+    let number = match h.joint {
+        None => (h.index + 1).to_string(),
+        Some(Joint::From) => tr_fmt!("{} · follows from here", h.index + 1),
+        Some(Joint::To) => tr_fmt!("{} · follows up to here", h.index + 1),
+    };
+    painter.text(s + egui::vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, number, egui::FontId::proportional(11.0), color);
     if h.pending {
         let start = painter.ctx().input(|i| i.time) as f32 * 6.0;
         let arc: Vec<Pos2> = (0..=16).map(|k| start + k as f32 * 0.25).map(|a| s + 10.0 * egui::vec2(a.cos(), a.sin())).collect();
@@ -706,8 +714,8 @@ impl PanelUi {
         let key = key.as_str();
         let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
         let item = an.routing.item(key);
-        // One that follows another route is not led by its own.
-        if c.follow.is_some() && item.is_none_or(|i| i.follows.is_some() || i.controls.is_empty()) {
+        // One that follows another route all its way is not led by its own.
+        if c.follow.is_some() && !c.joined() && item.is_none_or(|i| i.follows.is_some() || i.controls.is_empty()) {
             return Vec::new();
         }
         let half = item.map_or(0.0, |i| i.diameter / 2.0);
@@ -723,7 +731,7 @@ impl PanelUi {
                 let moved = self.control_drag.as_ref().filter(|d| d.key == key && d.index == index).map(|d| d.at);
                 let at = moved.or_else(|| (shown && !pending).then(|| passed[index])).or_else(|| routing3d::manual::shown_at(prj, p, half))?;
                 let selected = self.hand.marker == Some(index);
-                Some(Handle { index, at, enclosure, ok: pending || (shown && !missed.contains(&index)), moving: moved.is_some(), pending, selected })
+                Some(Handle { index, at, enclosure, ok: pending || (shown && !missed.contains(&index)), moving: moved.is_some(), pending, selected, joint: p.joint })
             })
             .collect()
     }
@@ -733,6 +741,12 @@ impl PanelUi {
     pub(super) fn control_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
         let Some(menu) = self.route_menu.clone() else { return };
         if self.control_key(an).as_ref() != Some(&menu.key) {
+            // A wire to the door: led by commands, but it can follow another one.
+            if self.follow_key(an).as_ref() == Some(&menu.key) {
+                let follows = routing3d::manual::control(&prj.layout, &menu.key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+                self.follow_menu(ui, prj, an, &menu, follows.as_deref());
+                ui.separator();
+            }
             return;
         }
         let add = ui.button(tr("Add control point")).on_hover_text(tr("Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything"));

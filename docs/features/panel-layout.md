@@ -1469,16 +1469,21 @@ first), then click the surfaces it passes.
 context menu) lays the wire, cable or tube selected beside the one clicked: it goes over
 to it, runs beside it on the nearest free lane and leaves it near its own end. When the
 other one is laid another way, it goes along. A route can follow one that follows
-another one itself, but not in a circle; wires to the door take no part. When the route
+another one itself, but not in a circle. When the route
 followed is deleted, the first of those that followed it takes over its control points
 and the others follow that one; undo brings everything back. A wire that follows one in
-the cable ducts takes the same ducts. A route that follows and gets a control point of its own keeps its way as control points
-and follows no longer.
+the cable ducts takes the same ducts. *Follow from here* and *Follow up to here* in the
+context menu let a route run beside the other one on a part of its way only. The two places
+are control points that can be moved like the others; they lie where the other route comes
+nearest to them, also when it is laid another way. Control points added before and after
+them are its own. One added on the stretch beside the other route ends the following: it
+keeps its way as control points. A wire to the door can follow another one along the door,
+in the cabinet or both; from and to where is set by command.
 
 Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
 point is lifted off it) or `duct` and `side`, `before` and `slant`; `set_route_slant`
-changes a stretch, `follow_route` lays a route beside its `leader` and without one stops
-it. `show_route` tells how one route runs, corner by corner, with the faces and cable
+changes a stretch, `follow_route` lays a route beside its `leader`, all its way or `from` and
+`to` a point, and without any of them stops it. `show_route` tells how one route runs, corner by corner, with the faces and cable
 ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,
 with `followers` beside it, on the control point grid unless `exact`. Each of these
 commands answers with the `route` that came out: its length and way, `missed_points`,

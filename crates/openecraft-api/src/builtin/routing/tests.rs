@@ -407,3 +407,40 @@ fn a_wire_to_the_door_is_laid_through_points_on_the_door_and_the_plate() {
     let shown = run(&mut s, "show_route", json!({ "key": key })).unwrap();
     assert!(shown["surfaces"][0]["faces"].as_array().unwrap().iter().any(|f| f["face"] == json!("door")));
 }
+
+#[test]
+fn wires_to_the_door_follow_each_other_along_the_door_and_in_the_cabinet() {
+    let mut s = demo();
+    let an = Analysis::build(s.project().unwrap());
+    let to_door: Vec<_> = an.wiring.iter().filter(|w| w.door.0.is_some() != w.door.1.is_some() && w.legs.is_empty() && an.routing.item(&routing3d::wire_key(w)).is_some()).collect();
+    let lead = to_door[0];
+    let follower = to_door[1..].iter().find(|w| w.door.0.is_some() == lead.door.0.is_some()).unwrap();
+    let (l, f, first) = (routing3d::wire_key(lead), routing3d::wire_key(follower), lead.door.0.is_some());
+    let mut points = vec![json!({ "face": "door", "x": 250, "y": 640 }), json!({ "face": "door", "x": 90, "y": 600 }), json!({ "face": "plate", "x": 60, "y": 560 }), json!({ "face": "plate", "x": 60, "y": 460 })];
+    if !first {
+        points.reverse();
+    }
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points, "enclosure": "+CAB1" })).unwrap();
+    assert_eq!(out["route"]["problem"], Value::Null, "{}", out["route"]);
+    let hinge = |route: &Value| route["on_door"][0]["way"].as_array().unwrap().last().unwrap().clone();
+    // All its way: beside it over the hinge and in the cabinet.
+    let out = run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    let route = &out["route"];
+    assert_eq!((&route["follows"], &route["problem"]), (&json!(l), &Value::Null), "{route}");
+    let at = hinge(route);
+    let off = (at[1].as_f64().unwrap() - 600.0).abs();
+    assert!(off > 1.0 && off < 8.0 && at[0] == json!(panel::HINGE_RADIUS), "{at}");
+    // On the door only: in the cabinet it is laid as if nothing were set for it.
+    let end = if first { "to" } else { "from" };
+    let out = run(&mut s, "follow_route", json!({ "key": f, end: { "face": "door", "x": 150, "y": 600, "enclosure": "+CAB1" } })).unwrap();
+    let route = &out["route"];
+    assert_eq!((&out["follows"], &out["control_points"][0]["follows"], &route["problem"]), (&json!(l), &json!(end), &Value::Null), "{route}");
+    let status = Analysis::build(s.project().unwrap());
+    let w = status.wiring.iter().find(|w| routing3d::wire_key(w) == f).unwrap();
+    assert!(!routing3d::door_to_plane(&s.project().unwrap().layout, w));
+    // All its way again, and it stops.
+    let out = run(&mut s, "follow_route", json!({ "key": f, end: {} })).unwrap();
+    assert_eq!((&out["control_points"], &out["follows"]), (&json!([]), &json!(l)));
+    assert_eq!(run(&mut s, "follow_route", json!({ "key": f })).unwrap()["follows"], Value::Null);
+    assert!(run(&mut s, "follow_route", json!({ "key": f, "from": { "x": 1, "y": 1 } })).unwrap_err().contains("follows no other route"));
+}

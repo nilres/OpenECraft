@@ -2,7 +2,7 @@ use super::*;
 use crate::model::panel::{MountingPlane, PanelItem};
 
 fn point(x: f32, slant: bool) -> ControlPoint {
-    ControlPoint { enclosure: 1, at: [x, 0.0, 0.0], on: Some(Surface::Face(Face::Plate)), slant }
+    ControlPoint { enclosure: 1, at: [x, 0.0, 0.0], on: Some(Surface::Face(Face::Plate)), slant, joint: None }
 }
 
 fn led(key: &str, xs: &[f32], follow: Option<&str>) -> RouteControl {
@@ -99,7 +99,7 @@ fn a_point_goes_with_the_duct_and_is_gone_with_it() {
 }
 
 fn point_in(prj: &Project, at: V3) -> ControlPoint {
-    ControlPoint { enclosure: prj.layout.enclosures[0].id, at, on: Some(Surface::Face(Face::Plate)), slant: false }
+    ControlPoint { enclosure: prj.layout.enclosures[0].id, at, on: Some(Surface::Face(Face::Plate)), slant: false, joint: None }
 }
 
 #[test]

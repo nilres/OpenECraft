@@ -11,7 +11,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
-use openecraft_core::model::routing3d::{ControlPoint, Surface};
+use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
@@ -221,10 +221,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "follow_route",
-        help: tr_const!("Lays a wire, cable or tube beside another one: it goes along when that one is laid another way, and takes over its control points when that one is deleted. Without a leader it stops following and keeps its way as control points"),
+        help: tr_const!("Lays a wire, cable or tube beside another one: it goes along when that one is laid another way, and takes over its control points when that one is deleted. With from and to it runs beside it only between these places; points added before and after (add_control_point) lead it there and on. Without a leader, from and to it stops following and keeps its way as control points"),
         params: &[
             param("key", Kind::Str, ROUTE_KEY),
-            optional("leader", Kind::Str, tr_const!("Key of the route it follows (stops following if missing)")),
+            optional("leader", Kind::Str, tr_const!("Key of the route it follows (if missing the one it follows already with from or to, otherwise it stops following)")),
+            optional("from", Kind::Object, tr_const!("Where it goes over to the leader: a point as in lay_route, taken where the leader comes nearest to it; {} for the place nearest to its first end")),
+            optional("to", Kind::Object, tr_const!("Where it leaves the leader: a point as in lay_route, taken where the leader comes nearest to it; {} for the place nearest to its last end")),
         ],
         run: follow_route,
     },
@@ -617,6 +619,12 @@ fn point_json(prj: &Project, p: &ControlPoint) -> Value {
     if p.slant {
         v["slant"] = json!(true);
     }
+    if let Some(j) = p.joint {
+        v["follows"] = json!(match j {
+            Joint::From => "from",
+            Joint::To => "to",
+        });
+    }
     v
 }
 
@@ -703,7 +711,7 @@ fn show_route(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 /// The fields of a point of `lay_route`.
-const POINT_FIELDS: [&str; 10] = ["enclosure", "x", "y", "z", "at", "face", "duct", "side", "slant", "in_enclosure"];
+const POINT_FIELDS: [&str; 11] = ["enclosure", "x", "y", "z", "at", "face", "duct", "side", "slant", "in_enclosure", "follows"];
 
 /// The point `v` of `lay_route`, in the enclosure `home` where it names none.
 fn point_of(prj: &Project, v: &Value, home: &str, exact: bool) -> Result<ControlPoint, String> {
@@ -738,7 +746,7 @@ fn point_of(prj: &Project, v: &Value, home: &str, exact: bool) -> Result<Control
     let args = Args(&m);
     let point = control_on(prj, &args)?.unwrap_or_else(|| {
         let at = ["x", "y", "z"].map(|k| args.num(k).unwrap_or(0.0));
-        ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant") }
+        ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant"), joint: None }
     });
     Ok(if exact { point } else { routing3d::manual::on_grid(prj, point, [true; 2]) })
 }
@@ -794,11 +802,11 @@ fn control_on(prj: &Project, a: &Args) -> Result<Option<ControlPoint>, String> {
                 n => return Err(tr_fmt!("A cable duct has the walls 1 and 2, not {}", n)),
             };
             let along = routing3d::manual::slot_near(duct.w.max(duct.h), x);
-            return Ok(Some(ControlPoint { enclosure: e.id, at: [along, y, 0.0], on: Some(Surface::Duct(duct.id, side)), slant: a.flag("slant") }));
+            return Ok(Some(ControlPoint { enclosure: e.id, at: [along, y, 0.0], on: Some(Surface::Duct(duct.id, side)), slant: a.flag("slant"), joint: None }));
         }
         (None, None) => return Ok(None),
     };
-    Ok(Some(ControlPoint { enclosure: e.id, at: [x, y, z], on: Some(on), slant: a.flag("slant") }))
+    Ok(Some(ControlPoint { enclosure: e.id, at: [x, y, z], on: Some(on), slant: a.flag("slant"), joint: None }))
 }
 
 /// The number (from 1) of `index`.
@@ -855,13 +863,25 @@ fn set_route_slant(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     relay(ctx, a, |prj, an, key| {
+        let now = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+        let joints = [(Joint::From, "from"), (Joint::To, "to")].map(|(j, name)| (j, name, a.value(name).filter(|v| !v.is_null())));
+        let some = joints.iter().any(|j| j.2.is_some());
         match a.str("leader") {
+            Some(leader) if some && now.as_deref() == Some(leader) => {}
             Some(leader) => routing3d::manual::follow(prj, &an.routing, &an.wiring, key, leader)?,
+            None if some => {}
             None => {
                 routing3d::manual::settle(prj, &an.routing, key);
             }
         }
-        Ok(json!({ "follows": a.str("leader") }))
+        let home = an.routing.item(key).and_then(|it| it.enclosures.first()).and_then(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.clone()).unwrap_or_default();
+        for (joint, name, v) in joints {
+            let Some(v) = v else { continue };
+            let point = if v.as_object().is_some_and(|m| m.is_empty()) { None } else { Some(point_of(prj, v, &home, true).map_err(|e| format!("{name}: {e}"))?) };
+            routing3d::manual::join(prj, &an.routing, key, joint, point)?;
+        }
+        let follows = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+        Ok(json!({ "follows": follows }))
     })
 }
 

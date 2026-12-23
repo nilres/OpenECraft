@@ -1,5 +1,5 @@
 use openecraft_core::analysis::{Analysis, QueryDb};
-use openecraft_core::model::routing3d::{ControlPoint, RouteKind, Surface};
+use openecraft_core::model::routing3d::{ControlPoint, Joint, RouteKind, Surface};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, EnclosureExt, Face};
 use openecraft_core::parts::vec3::{dist, V3};
@@ -11,7 +11,7 @@ const FIRST: &str = "-K1:4|-X1:2";
 const SECOND: &str = "-K1:6|-X1:3";
 
 fn plate(prj: &Project, x: f32, y: f32) -> ControlPoint {
-    ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [x, y, 0.0], on: Some(Surface::Face(Face::Plate)), slant: false }
+    ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [x, y, 0.0], on: Some(Surface::Face(Face::Plate)), slant: false, joint: None }
 }
 
 fn lay(prj: &mut Project, key: &str, points: &[(f32, f32)]) {
@@ -214,7 +214,7 @@ fn a_hose_in_a_room_is_led_over_its_wall() {
     let (mut prj, r, _) = crate::routing3d_room::pump_room();
     let an = Analysis::build(&prj);
     let key = an.routing.items.iter().find(|i| i.kind == RouteKind::Tube && !i.key.contains("-QM1")).unwrap().key.clone();
-    let on = |x: f32, y: f32| ControlPoint { enclosure: prj.layout.enclosures[r].id, at: [x, y, 0.0], on: Some(Surface::Face(Face::Wall(1))), slant: false };
+    let on = |x: f32, y: f32| ControlPoint { enclosure: prj.layout.enclosures[r].id, at: [x, y, 0.0], on: Some(Surface::Face(Face::Wall(1))), slant: false, joint: None };
     let points = [on(1300.0, 700.0), on(2100.0, 700.0)];
     for (n, p) in points.into_iter().enumerate() {
         manual::insert(&mut prj, &an.routing, &key, n, p).unwrap();
@@ -266,4 +266,67 @@ fn a_connection_that_runs_nowhere_takes_no_control_point() {
     assert!(manual::insert(&mut prj, &an.routing, &loose, 0, p).is_err());
     assert!(manual::insert_near(&mut prj, &an.routing, &loose, [100.0; 3]).is_err());
     assert!(manual::control(&prj.layout, &loose).is_none());
+}
+
+#[test]
+fn a_wire_follows_another_one_between_two_places_only() {
+    let mut prj = followed();
+    let an = Analysis::build(&prj);
+    let whole = beside(an.routing.item(FIRST).unwrap(), an.routing.item(LEAD).unwrap(), 12.0);
+    let from = manual::joint_at(&prj, &an.routing, LEAD, an.routing.item(LEAD).unwrap().controls[0]).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(from)).unwrap();
+    let to = plate(&prj, 300.0, 470.0);
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(to)).unwrap();
+    let an = Analysis::build(&prj);
+    // A point of its own after it leaves the other one.
+    let own = plate(&prj, 340.0, 540.0);
+    assert_eq!(manual::insert(&mut prj, &an.routing, FIRST, 2, own), Ok(2));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let (it, lead) = (an.routing.item(FIRST).unwrap(), an.routing.item(LEAD).unwrap());
+    assert_eq!((it.control_error.as_ref(), it.follows.as_deref(), it.controls.len()), (None, Some(LEAD), 3));
+    assert!(passes(it, it.controls[2]), "{:?}", it.points);
+    let part = beside(it, lead, 12.0);
+    assert!(part > 0.2 && part < whole - 0.1, "{part} of {whole}");
+    // The joints lie on the other route, also when it is laid another way.
+    assert!(passes(lead, it.controls[0]) && passes(lead, it.controls[1]));
+    lay(&mut prj, SECOND, &[]);
+    let moved = plate(&prj, 300.0, 440.0);
+    manual::put(&mut prj, &an.routing, LEAD, 1, moved).unwrap();
+    let an = Analysis::build(&prj);
+    let (it, lead) = (an.routing.item(FIRST).unwrap(), an.routing.item(LEAD).unwrap());
+    assert!(passes(lead, it.controls[1]) && beside(it, lead, 12.0) > 0.2, "{:?}", it.points);
+    // Without the other one its own points lead it; a point on the stretch beside it ends
+    // the following.
+    let mut alone = prj.clone();
+    alone.layout.controls.retain(|c| c.key != LEAD);
+    let kept = manual::hands(&alone.layout, &|k| k != LEAD).remove(FIRST).unwrap();
+    assert!(kept.leader.is_none() && kept.points.len() == 3);
+    let mid = plate(&prj, 220.0, 450.0);
+    manual::insert(&mut prj, &an.routing, FIRST, 1, mid).unwrap();
+    let c = manual::control(&prj.layout, FIRST).unwrap();
+    assert!(c.follow.is_none() && c.points.iter().all(|p| p.joint.is_none()));
+}
+
+#[test]
+fn the_joints_of_a_route_go_with_it() {
+    let mut prj = followed();
+    let an = Analysis::build(&prj);
+    assert!(manual::join(&mut prj, &an.routing, LEAD, Joint::From, None).is_err(), "it follows none");
+    let (a, b, own) = (plate(&prj, 200.0, 460.0), plate(&prj, 300.0, 500.0), plate(&prj, 100.0, 440.0));
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(b)).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(a)).unwrap();
+    manual::insert(&mut prj, &an.routing, FIRST, 0, own).unwrap();
+    let c = manual::control(&prj.layout, FIRST).unwrap().clone();
+    assert_eq!(c.points.iter().map(|p| p.joint).collect::<Vec<_>>(), [None, Some(Joint::From), Some(Joint::To)]);
+    // Turned round it goes over to the other one where it left it.
+    let mut turned = c.clone();
+    turned.turn();
+    assert_eq!(turned.points.iter().map(|p| (p.joint, p.at)).collect::<Vec<_>>(), [(Some(Joint::From), b.at), (Some(Joint::To), a.at), (None, own.at)]);
+    // Moved it stays what it is; without both it follows all its way again.
+    manual::put(&mut prj, &an.routing, FIRST, 1, b).unwrap();
+    assert_eq!(manual::control(&prj.layout, FIRST).unwrap().points[1].joint, Some(Joint::From));
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, None).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, None).unwrap();
+    let c = manual::control(&prj.layout, FIRST).unwrap();
+    assert!(c.points.is_empty() && c.follow.is_some());
 }

@@ -11,7 +11,7 @@ use egui::{Color32, Key, Painter, Pos2, Rect, Shape, Stroke};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::geom::{p, P};
-use openecraft_core::model::routing3d::{ControlPoint, Surface};
+use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Face};
 use openecraft_core::parts::vec3::{dist, dot, sub, V3};
@@ -233,6 +233,16 @@ impl PanelUi {
             (_, false) => tr("Click the wire, cable or tube to lay by hand · Esc: stop"),
             _ => tr("Click surfaces: set the next control point, from either end · on a ray: along this axis · arrow keys: move it · Backspace: back · Enter: finish"),
         }
+    }
+
+    /// The route selected that can follow another one or be followed: also a wire to the door
+    /// that runs on into no other enclosure.
+    pub(super) fn follow_key(&self, an: &Analysis) -> Option<String> {
+        self.control_key(an).or_else(|| {
+            let w = &an.wiring[self.wire_index(an)?];
+            let key = routing3d::wire_key(w);
+            (w.legs.is_empty() && an.routing.item(&key).is_some_and(|i| i.routed())).then_some(key)
+        })
     }
 
     /// Selects the route `key` of the analysis: its wire, or the cable or tube.
@@ -502,7 +512,7 @@ impl PanelUi {
         let (q, tol) = ((f.to_plate)(ptr), 6.0 / self.zoom);
         if matches!(self.tool, Tool::FollowRoute | Tool::LayUnder) {
             if self.hand.follower.is_none() {
-                self.hand.follower = self.control_key(an);
+                self.hand.follower = self.follow_key(an);
             }
             match self.hand.follower.clone() {
                 None => self.hand.follower = self.pick_route_2d(prj, an, f.ei, q, tol),
@@ -641,7 +651,7 @@ impl PanelUi {
     /// chosen.
     pub(super) fn take_follower(&mut self, an: &Analysis) {
         if self.hand.follower.is_none() {
-            self.hand.follower = self.control_key(an);
+            self.hand.follower = self.follow_key(an);
         }
     }
 
@@ -706,7 +716,19 @@ impl PanelUi {
             self.set_tool(Tool::RouteByHand);
             ui.close();
         }
-        if let Some(leader) = self.hand.leader.clone().filter(|l| *l != menu.key && follows.as_ref() != Some(l) && an.routing.item(l).is_some()) {
+        self.follow_menu(ui, prj, an, menu, follows.as_deref());
+        self.stack_menu(ui, prj, an, &menu.key);
+        let any = !points.is_empty() || follows.is_some();
+        if ui.add_enabled(any, egui::Button::new(tr("Route automatically"))).on_hover_text(tr("Remove its control points and what it follows: the automatic routing lays it again")).clicked() {
+            self.lay_automatically(prj.write(), an, &menu.key);
+            ui.close();
+        }
+    }
+
+    /// The menu entries for following another route: all its way, or from and to where it was
+    /// right-clicked (not a wire to the door: its way on the door is no part of its route).
+    pub(super) fn follow_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis, menu: &routing_ui::RouteMenu, follows: Option<&str>) {
+        if let Some(leader) = self.hand.leader.clone().filter(|l| *l != menu.key && follows != Some(l) && an.routing.item(l).is_some()) {
             let label = an.routing.item(&leader).map(|i| i.label.clone()).unwrap_or_default();
             if ui.button(tr_fmt!("Follow {}", label)).on_hover_text(tr("Lay it beside this route: it goes along when that one changes")).clicked() {
                 self.follow(prj.write(), an, &menu.key, &leader);
@@ -717,17 +739,37 @@ impl PanelUi {
             self.set_tool(Tool::FollowRoute);
             ui.close();
         }
-        if follows.is_some() && ui.button(tr("Stop following")).on_hover_text(tr("It keeps its way as control points of its own")).clicked() {
+        let Some(leader) = follows else { return };
+        if self.control_key(an).as_deref() == Some(menu.key.as_str()) {
+            let entries = [
+                (Joint::From, tr("Follow from here"), tr("It goes over to the other route here; before that it runs through control points of its own")),
+                (Joint::To, tr("Follow up to here"), tr("It leaves the other route here; from there on it runs through control points of its own")),
+            ];
+            for (joint, text, hint) in entries {
+                if ui.button(text).on_hover_text(hint).clicked() {
+                    self.join(prj.write(), an, &menu.key, leader, joint, menu.at);
+                    ui.close();
+                }
+            }
+        }
+        if ui.button(tr("Stop following")).on_hover_text(tr("It keeps its way as control points of its own")).clicked() {
             if manual::settle(prj.write(), &an.routing, &menu.key) {
                 self.watch(an, &menu.key);
             }
             ui.close();
         }
-        self.stack_menu(ui, prj, an, &menu.key);
-        let any = !points.is_empty() || follows.is_some();
-        if ui.add_enabled(any, egui::Button::new(tr("Route automatically"))).on_hover_text(tr("Remove its control points and what it follows: the automatic routing lays it again")).clicked() {
-            self.lay_automatically(prj.write(), an, &menu.key);
-            ui.close();
+    }
+
+    /// The route `key` goes over to `leader`, or leaves it, where that one runs nearest to `at`.
+    fn join(&mut self, prj: &mut Project, an: &Analysis, key: &str, leader: &str, joint: Joint, at: V3) {
+        let done = manual::joint_at(prj, &an.routing, leader, at).and_then(|p| manual::join(prj, &an.routing, key, joint, Some(p)));
+        match done {
+            Ok(()) => {
+                self.hand.marker = manual::control(&prj.layout, key).and_then(|c| c.joint(joint));
+                self.control_watch = Some((key.to_string(), an.id));
+                self.status = tr_fmt!("{} follows {}: routing again…", key, leader);
+            }
+            Err(e) => self.status = e,
         }
     }
 

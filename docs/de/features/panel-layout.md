@@ -1661,16 +1661,22 @@ im Kontextmenü) legt die gewählte Leitung, das Kabel oder den Schlauch neben d
 angeklickte Verlegung: Sie geht zu ihr hinüber, läuft auf der nächsten freien Spur neben
 ihr und verlässt sie nahe ihrem eigenen Ende. Wird die andere anders verlegt, geht sie
 mit. Eine Verlegung kann einer folgen, die selbst einer anderen folgt, aber nicht im
-Kreis; Leitungen zur Tür nehmen nicht teil. Wird die Verlegung gelöscht, der gefolgt
+Kreis. Wird die Verlegung gelöscht, der gefolgt
 wird, übernimmt die erste, die ihr folgte, ihre Stützpunkte, und die anderen folgen
 dieser; Rückgängig stellt alles wieder her. Eine Leitung, die einer in den Kabelkanälen
-folgt, nimmt dieselben Kanäle. Bekommt eine folgende Verlegung einen eigenen Stützpunkt,
-behält sie ihren Weg als Stützpunkte und folgt nicht mehr.
+folgt, nimmt dieselben Kanäle. *Ab hier folgen* und *Bis hier folgen* im Kontextmenü lassen
+eine Verlegung nur auf einem Teil ihres Wegs neben der anderen laufen. Die beiden Stellen
+sind Stützpunkte, die sich verschieben lassen wie die übrigen; sie liegen dort, wo ihnen
+die andere Verlegung am nächsten kommt, auch wenn diese anders verlegt wird. Stützpunkte
+davor und danach sind ihre eigenen. Einer auf dem Stück neben der anderen Verlegung
+beendet das Folgen: Sie behält ihren Weg als Stützpunkte. Eine Leitung zur Tür kann einer
+anderen auf der Tür folgen, im Schrank oder beides; ab und bis wo, wird per Befehl
+festgelegt.
 
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
 der Punkt von ihr abgehoben ist) oder `duct` und `side`, `before` und `slant`;
 `set_route_slant` ändert ein Teilstück, `follow_route` legt eine Verlegung neben ihren
-`leader` und löst sie ohne ihn. `show_route` zeigt Ecke für Ecke, wie eine Verlegung
+`leader`, auf dem ganzen Weg oder ab `from` und bis `to`, und löst sie ohne diese Angaben. `show_route` zeigt Ecke für Ecke, wie eine Verlegung
 läuft, dazu die Flächen und Kabelkanäle, auf denen ihre Punkte liegen können;
 `lay_route` verlegt sie in einem Schritt durch eine Liste von `points`, mit `followers`
 daneben, auf dem Raster der Stützpunkte, außer mit `exact`. Jeder dieser Befehle

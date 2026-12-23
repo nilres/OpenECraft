@@ -157,6 +157,7 @@ fn wiring_of(db: &Db, k: u64) -> Result<Raw, Error> {
         return Ok(Raw { wired: Wired { routed: Vec::new(), ends: Vec::new(), routed_at: Vec::new(), open: Vec::new(), open_at: Vec::new() }, overfull: false });
     };
     let mut wired = panel::wire_connections(&prj, &sub);
+    crate::routing3d::manual::follow_doors(&prj, &sub, &mut wired);
     for n in wired.routed_at.iter_mut().chain(&mut wired.open_at) {
         *n = at[*n];
     }
