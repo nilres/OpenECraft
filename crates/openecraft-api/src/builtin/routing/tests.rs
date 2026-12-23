@@ -305,14 +305,14 @@ fn a_drawn_path_joins_ducts_and_routes_and_fill_follow_its_edits() {
         let wires: Vec<_> = an.wiring.iter().map(|w| (w.route.via_ducts, w.route.points.clone(), w.length)).collect();
         (wires, an.duct_fill.iter().map(|f| (f.duct, f.total_wires, f.percent)).collect::<Vec<_>>())
     };
-    let through = |s: &(Vec<(bool, Vec<openecraft_core::geom::P>, f32)>, Vec<(u64, usize, f32)>)| s.0.iter().filter(|w| w.0).count();
+    let through = |wires: &[(bool, Vec<openecraft_core::geom::P>, f32)]| wires.iter().filter(|w| w.0).count();
     let mut c = Chain::new(prj);
     let apart = state(&c.prj);
 
     c.step("add_routing_path", json!({ "enclosure": "+CAB1", "points": [[300, top], [300, bottom]] }));
     let id = c.prj.layout.enclosures[0].paths[0].id;
     let joined = state(&c.prj);
-    assert!(through(&joined) > through(&apart), "{} wires in the ducts, then {}", through(&apart), through(&joined));
+    assert!(through(&joined.0) > through(&apart.0), "{} wires in the ducts, then {}", through(&apart.0), through(&joined.0));
     let more = joined.1.iter().filter(|f| apart.1.iter().find(|x| x.0 == f.0).is_none_or(|x| x.1 < f.1)).count();
     let load = |prj: &Project| Analysis::build(prj).routing.paths.iter().find(|u| u.path == id).map(|u| u.items);
     assert!(load(&c.prj).is_some_and(|n| n > 0), "the wires count in the path");
