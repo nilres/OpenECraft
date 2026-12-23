@@ -17,6 +17,7 @@ use openecraft_api::builtin::management::{page_list};
 
 mod check_merged;
 mod merge_check;
+mod merge_renumber;
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -156,6 +157,7 @@ pub static TOOLS: &[Tool] = &[
         run: resolve_client_clash,
     },
     merge_check::TOOL,
+    merge_renumber::TOOL,
     check_merged::TOOL,
     Tool {
         name: "extract_subproject",

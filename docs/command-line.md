@@ -447,6 +447,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   beside it, as the installers put it). git runs no hook for the commit that ends a merge with conflicts, nor after a
   rebase: run the command yourself after the first, or open the project. For the editor git fetches nothing: in a
   partial clone it says that the project could not be checked when objects are missing, and the command fetches them.
+- **Give automatic values again after a merge**: `openecraft-cli merge_renumber --project plant/plant.oecproj` (also over
+  MCP) finds the tags and wire numbers that both sides of the last git merge gave to different objects, and gives those of
+  the incoming side that were given automatically the next free value: `-K5` of both branches becomes `-K5` and `-K6`.
+  `--dry_run true` lists the new values first; the change is one undo step. `changed` holds the new values, `left` what
+  stays, with the `reason`: values typed on the incoming side, page numbers (nothing says whether one was given
+  automatically), and what is released or protected. `--merge` names another merge commit than the last one of the branch.
+  Run it before other changes are saved to the merged project: two devices with one tag are read as one, and after a
+  save nothing tells them apart any more. An MCP server that has the project open opens it again after the merge first.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
