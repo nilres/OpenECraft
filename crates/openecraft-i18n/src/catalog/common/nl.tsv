@@ -110,6 +110,7 @@ Clearance top	Afstand boven
 Clearances	Afstanden
 Client	Opdrachtgever
 Close	Sluiten
+Closed: nothing is routed along it	Afgesloten: er wordt niets langs gelegd
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vraagt om aanmelding: gebruik Aanmelden met Cloudflare Access
 Code	Code
 Coding: {}	Codering: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelbomen
 Heating	Verwarming
 Height	Hoogte
 Height above floor	Hoogte boven vloer
+Height above the mounting plate	Hoogte boven de montageplaat
 Highest short-circuit current	Hoogste kortsluitstroom
 History	Geschiedenis
 Hose no.	Slangnr.
@@ -357,6 +359,7 @@ Legal and privacy	Juridisch en privacy
 Legal notice	Colofon
 Legal notice of the operator, disclaimer and privacy notice	Colofon van de exploitant, disclaimer en privacyverklaring
 Length	Lengte
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Lengte in mm die telt voor draden en slangen tussen kabelgoten (0: zoals getekend)
 Letter-code class	Lettercodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
@@ -530,6 +533,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Object
 Off	Uit
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links

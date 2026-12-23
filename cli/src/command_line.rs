@@ -79,6 +79,10 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     } else {
         settle(&mut session, &inv.options)?;
     }
+    // A stored script comes with the project: only the ones named here run by themselves after a change.
+    if let Ok(names) = std::env::var("OPENECRAFT_SCRIPT_TRIGGERS") {
+        session.plugins.allow_triggers(&names.split(',').map(str::trim).filter(|n| !n.is_empty()).collect::<Vec<_>>());
+    }
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),
@@ -211,7 +215,7 @@ fn usage(session: &Session) -> String {
         let mark = if SESSION_ONLY.contains(&tool.name()) { format!(" {}", tr("(MCP server only)")) } else { String::new() };
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
     }
-    out.push_str(&format!("\n{}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it")));
+    out.push_str(&format!("\n{}. {}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it"), crate::session::older_versions()));
     out
 }
 

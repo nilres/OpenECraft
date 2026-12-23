@@ -70,6 +70,23 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `<name>.state.json` (révision, compteur d'identifiants, qui a créé et modifié en dernier
   le projet) dans le répertoire de données. Un enregistrement n'écrit que les fichiers qui ont changé. Les fichiers de projet de versions antérieures (`<name>.oec`) sont convertis au
   premier démarrage et conservés comme `<name>.oec.bak`.
+- **Projets d'un ancien format de fichier :** le serveur lit un tel projet tel quel et
+  l'écrit dans le format actuel au premier enregistrement qui le modifie. Dès lors, les
+  versions antérieures d'OpenECraft, sur le serveur comme sur chaque ordinateur, ne peuvent
+  plus ouvrir le projet. Juste avant cet enregistrement, le serveur conserve une fois le
+  projet tel qu'il était, dans `.backups/<name>/format<N>/` dans le répertoire de données
+  (`<N>` est l'ancien format ; `format<N>.1` quand ce nom contient un autre état), et
+  indique l'emplacement dans son journal. Si la copie ne peut pas être faite (disque plein,
+  droits manquants), l'enregistrement est refusé et le projet reste tel qu'il était. Les
+  copies ne sont pas des projets du serveur : aucune liste, page ou requête ne les montre,
+  seul qui peut lire le répertoire de données y accède. Supprimer un projet supprime aussi
+  ses copies. Un administrateur peut supprimer une copie dont personne n'a plus besoin.
+- **Restaurer une telle copie :** arrêtez le serveur, déplacez `<name>` et `<name>.state.json`
+  hors du répertoire de données, copiez le dossier `<name>` et le fichier
+  `<name>.state.json` (s'il existe) de `.backups/<name>/format<N>/` dans le répertoire de
+  données et démarrez la version du serveur utilisée auparavant. Toutes les modifications
+  faites depuis la copie manquent alors. La version actuelle ouvre aussi le projet restauré
+  et le convertit de nouveau à la modification suivante.
 - Avec `--token` (ou `OPENECRAFT_PROJECT_TOKEN`), chaque requête a besoin de
   `Authorization: Bearer <token>` ; sans lui, sans comptes d'utilisateurs et sans annuaires,
   quiconque atteint le serveur peut modifier ses projets, mais seuls les clients de la

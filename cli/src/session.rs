@@ -614,11 +614,12 @@ impl Session {
             return self.raised_from(path).map(|from| not_raised(path, from, self.raised_to()));
         };
         let name = o.path.display();
-        match o.upgrade {
-            Upgrade::Ask => Some(tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
-            Upgrade::Convert => Some(tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT)),
-            Upgrade::Agreed => None,
-        }
+        let why = match o.upgrade {
+            Upgrade::Ask => tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT),
+            Upgrade::Convert => tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT),
+            Upgrade::Agreed => return None,
+        };
+        Some(format!("{why}. {}", older_versions()))
     }
 
     /// The changes of a project folder that [`Session::commit`] could not write for want of
@@ -1540,11 +1541,44 @@ impl Session {
     /// ([`Session::edit_typed`], [`Session::run_command`]), so there is nothing left to record.
     pub fn commit(&mut self) {
         self.write_folder();
-        if let (Some(h), Some(prj)) = (&self.history, &self.project) {
-            let errors = self.plugins.project_changed(prj, h, self.told);
+        // An edit of a handler is a change the handlers are told of too: at most `MAX_CHAIN` rounds.
+        while let (Some(h), Some(prj)) = (&self.history, &self.project) {
+            let heard = self.plugins.project_changed(prj, h, self.told);
             self.told = openecraft_api::Told::at(h);
-            self.warnings.extend(errors);
+            self.warnings.extend(heard.errors);
+            if heard.answers.is_empty() {
+                return;
+            }
+            for answer in heard.answers {
+                if let Err(e) = self.run_answer(&answer) {
+                    self.warnings.push(e);
+                }
+            }
+            // An answer the host refuses is no failure of the tool that was answered.
+            let before = self.refused.take();
+            self.write_folder();
+            match before {
+                Some(e) => self.refused = Some(e),
+                None => self.warnings.extend(self.refused.take()),
+            }
         }
+    }
+
+    /// Runs the edit an event handler asked for as one undo step of its own.
+    fn run_answer(&mut self, answer: &openecraft_api::Answer) -> Result<(), String> {
+        let (Some(h), Some(prj)) = (&mut self.history, &self.project) else { return Ok(()) };
+        let Some(batch) = self.plugins.answered(answer, h, prj)? else { return Ok(()) };
+        h.cause = Some(answer.cause.clone());
+        let own = std::mem::replace(&mut self.origin, openecraft_core::engine::Origin::Plugin);
+        let ran = match batch.as_slice() {
+            [(command, args)] => self.run_command(command, args).map(|_| ()),
+            _ => self.run_batch(&batch).map(|_| ()),
+        };
+        self.origin = own;
+        if let Some(h) = &mut self.history {
+            h.cause = None;
+        }
+        ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
     }
 
     /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`):
@@ -1633,6 +1667,11 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
 /// Why the project at `path`, of the format `from`, is not written in the format `to`.
 fn not_raised(path: &Path, from: openecraft_core::model::FileFormat, to: openecraft_core::model::FileFormat) -> String {
     tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, to)
+}
+
+/// What an upgrade means for others: told wherever consent to it is asked for.
+pub fn older_versions() -> &'static str {
+    tr("Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.")
 }
 
 fn no_project() -> String {

@@ -85,7 +85,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`not_written`), und eine nicht geschriebene Änderung eines Projektordners sagt es auch
   (`warning`). Das erste Schreiben bewahrt das Original als `<file>.format<N>.bak` auf
   (`<folder>.format<N>.bak`, eine Kopie des ganzen Ordners ohne `.git`, bei einem
-  Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format.
+  Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format; ältere
+  Versionen von OpenECraft, auch die von Kollegen, können das konvertierte Projekt nicht
+  öffnen.
   `--project` liest es, schreibt es aber ohne `--upgrade` nicht (`run_script` ebenso):
   Geben Sie das an oder konvertieren Sie es mit `convert_project`, das das Original
   ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
@@ -233,7 +235,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.min_text_height` und `project.text_clearance` sind die Grenzen der Prüfung
   `readability` in mm (0 bis 20): die kleinste Höhe der Großbuchstaben (1 ohne Wert, darunter
   ein Fehler), die Mindesthöhe (1,8 ohne Wert, darunter eine Warnung) und der Abstand zwischen
-  den Texten zweier Elemente (0); `check_settings` zeigt sie. `upgrade_text_heights` übernimmt die Textgrößen eines Projekts,
+  den Texten zweier Elemente (0); `check_settings` zeigt sie. `project.pin_label_side` (`Left` oder
+  `Right`), `project.pin_label_offset_x` und `project.pin_label_offset_y` (mm, -50 bis 50) verschieben die
+  automatisch platzierten Anschlussbezeichnungen; die Seiteneigenschaften gleichen Namens gewinnen. `upgrade_text_heights` übernimmt die Textgrößen eines Projekts,
   das angelegt wurde, bevor sie Höhen der Großbuchstaben waren (`open_project` sagt es). `project.active_representation_types` nennt die Darstellungsarten, die das
   Projekt verwendet, ihre Schlüssel durch Kommas getrennt (`multi_line,single_line`; leer:
   alle): Ein Symbol einer anderen Art lässt sich nicht mit `place_function` oder
@@ -330,6 +334,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   für alle), `matched` wie viele passten. `broken` nennt die Segmente, die fehlen, nach
   dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
   `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
+  Ein Archiv (`archive_project`) enthält `history/`; `--no_history` lässt es weg, zum
+  Beispiel für einen Kunden.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
@@ -659,6 +665,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Plugin-Ordner. Relative Pfade liegen in `OPENECRAFT_MCP_ROOT`, auch wenn der Client
   den Server in einem eigenen Ordner startet (Claude Desktop); die Anweisungen des
   Servers nennen dem Agenten den Ordner.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nennt die gespeicherten Skripte eines Projekts, die nach den
+  Änderungen in ihrem `on` von selbst laufen dürfen, durch Kommas getrennt, `*` für alle; ohne
+  sie läuft keines von selbst ([Gespeicherte Skripte](plugins.md#gespeicherte-skripte)).
 - `OPENECRAFT_MCP_TOOLS` wählt die Werkzeuge, die der MCP-Server anbietet. Standardmäßig
   bietet er die Kernwerkzeuge für Schaltpläne (`core`, etwa 50: Projekte, Seiten,
   Symbole, Leiter, Kabel, Artikel, Prüfung, Berichte, Exporte; etwa 30 kB) und erreicht
@@ -742,7 +751,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Revisionsmarkierungen je Export**: `export --format pdf --options "since=A"`
   markiert die Änderungen seit Revision A nur in dieser Datei, `style=Red` zeichnet sie
   in diesem Revisionsstil des Projekts; ein leerer Wert (`since=`, `style=`) nimmt die
-  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, PNG, HTML, DXF
+  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, PNG, JPG, BMP,
+  GIF, TIFF, HTML, DXF
   und DWG nehmen beide; ohne sie folgt ein Export der Wahl des Projekts
   (`set_revision_marking`), die bleibt, wie sie ist
   ([Revisionen](features/revisions-and-review.md)).
