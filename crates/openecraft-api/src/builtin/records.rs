@@ -61,8 +61,9 @@ impl Plugin for Records {
     }
 }
 
+/// The ID given; 0, which no record has, for one that cannot be an ID.
 fn id_of(a: &Args) -> Option<u64> {
-    a.value("id").and_then(Value::as_u64)
+    a.value("id").filter(|v| !v.is_null()).map(|v| v.as_u64().unwrap_or_default())
 }
 
 fn find(prj: &Project, id: u64) -> Result<&Record, String> {
