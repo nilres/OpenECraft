@@ -20,7 +20,7 @@ pub fn switch(ui: &mut egui::Ui, on: &mut bool) {
 pub fn trust_dialog(ctx: &egui::Context) {
     use openecraft_client::pins;
     let Some(first) = pins::pending() else { return };
-    egui::Modal::new(egui::Id::new("trust_certificate")).show(ctx, |ui| {
+    egui::Modal::new(egui::Id::unique("trust_certificate")).show(ctx, |ui| {
         ui.set_max_width(460.0);
         ui.strong(tr("Trust this server?"));
         ui.label(first.message());
