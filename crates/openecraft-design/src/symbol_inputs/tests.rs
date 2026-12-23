@@ -147,6 +147,25 @@ fn a_scaled_and_turned_symbol_keeps_its_wires() {
 }
 
 #[test]
+fn a_symbol_exchanged_for_itself_with_other_values_keeps_its_points() {
+    let mut prj = project();
+    assert_eq!(crate::ops::replace_symbol(&mut prj, 0, 1, "user:socket?usb=true@0.5"), Ok(vec![]));
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!((s.sym.as_str(), &s.pins[..]), ("user:socket?usb=true@0.5", &["L", "D", "N", "PE"].map(String::from)[..]));
+    assert_eq!((0..4).map(|i| s.point_id(i)).collect::<Vec<_>>(), [1, 4, 2, 3]);
+    for (wire, pin) in [(0, 0), (1, 2), (2, 3)] {
+        assert!(prj.pages[0].wires[wire].a.same(at(&prj, 0, pin)), "wire {wire} follows its point");
+    }
+    assert!(crate::ops::replace_symbol(&mut prj, 0, 1, "user:socket?outlets=9").is_err());
+    let (a, b) = (at(&prj, 0, 1), p(at(&prj, 0, 1).x, 150.0));
+    prj.pages[0].wires.push(Wire { id: 20, a, b, ..Default::default() });
+    assert!(crate::ops::replace_symbol(&mut prj, 0, 1, "user:socket?usb=false").is_err(), "D has a wire");
+    prj.pages[0].wires.pop();
+    assert_eq!(crate::ops::replace_symbol(&mut prj, 0, 1, "user:socket?usb=false"), Ok(vec![(4, "D".to_string())]));
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:socket?usb=false@0.5");
+}
+
+#[test]
 fn a_further_placement_keeps_the_points_of_its_function() {
     let mut prj = project();
     prj.pages[0].wires.clear();
