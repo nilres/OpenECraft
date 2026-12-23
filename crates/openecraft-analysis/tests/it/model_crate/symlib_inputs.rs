@@ -163,6 +163,23 @@ fn a_shipped_symbol_with_values_is_still_that_symbol() {
     assert!(placed.file_format() < NEWEST_FORMAT);
     placed.pages[0].symbols[0].sym = key.into();
     assert_eq!(placed.file_format(), NEWEST_FORMAT);
+    // Nor one that keeps it beside the pages: parked, in a page template or on a page of a revision.
+    use openecraft_core::model::options::{Item, ModelOption, Parked};
+    let page = placed.pages[0].clone();
+    let parked = |item: Item| {
+        let mut prj = Project::default();
+        prj.model_options.options.push(ModelOption { name: "Off".into(), parked: vec![Parked { page: page.id, index: 0, item, order: Vec::new() }], ..Default::default() });
+        prj
+    };
+    assert_eq!(parked(Item::Page(Box::new(page.clone()))).file_format(), NEWEST_FORMAT);
+    assert_eq!(parked(Item::Symbol(Box::new(page.symbols[0].clone()))).file_format(), NEWEST_FORMAT);
+    let mut template = Project::default();
+    template.page_templates.push(openecraft_core::page_templates::PageTemplate::default());
+    template.page_templates[0].content.symbols.push(page.symbols[0].clone());
+    assert_eq!(template.file_format(), NEWEST_FORMAT);
+    let mut revision = Project::default();
+    revision.revisions.push(openecraft_core::revision::Revision { pages: openecraft_core::revision::Snapshot(std::sync::Arc::new(vec![page])), ..Default::default() });
+    assert_eq!(revision.file_format(), NEWEST_FORMAT);
 }
 
 #[test]

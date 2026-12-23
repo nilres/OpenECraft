@@ -4248,11 +4248,24 @@ impl Project {
         // 0.1.7 cannot read the condition of a graphic and drops the inputs of a symbol (roadmap 2.48).
         // A page template has the symbols it places as copies of its own.
         let inputs = self.symbols.iter().chain(self.page_templates.iter().flat_map(|t| t.content.symbol_defs.iter())).any(|u| !u.inputs.is_empty() || crate::symlib::inputs::is_conditional(u))
-            || self.pages.iter().flat_map(|pg| &pg.symbols).any(|s| s.sym.contains('?') && s.library_key() != s.sym);
+            || self.places_values();
         let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
         let planning = self.preplanning.holds_newest();
         profile_checks || stations || trades || areas || inputs || numbers || planning || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+    }
+
+    /// Whether a symbol is placed with values of its inputs, also a parked one or one of a page
+    /// template or of a page kept by a revision: 0.1.7 knows no such key.
+    fn places_values(&self) -> bool {
+        let valued = |s: &SymbolInst| s.sym.contains('?') && s.library_key() != s.sym;
+        let on = |pages: &[Page]| pages.iter().flat_map(|pg| &pg.symbols).any(valued);
+        let parked = self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| match &p.item {
+            options::Item::Page(pg) => pg.symbols.iter().any(valued),
+            options::Item::Symbol(s) => valued(s),
+            _ => false,
+        });
+        parked || on(&self.pages) || self.page_templates.iter().any(|t| t.content.symbols.iter().any(valued)) || self.revisions.iter().any(|r| on(&r.pages.0))
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
