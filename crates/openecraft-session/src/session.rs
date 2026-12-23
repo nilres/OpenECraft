@@ -1423,7 +1423,7 @@ impl Session {
         }
         let (mut recorded, mut refused) = (Vec::new(), false);
         if let Some(dir) = self.arrivals_due.take().filter(|_| self.journal.is_some()) {
-            openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), &dir, self.prj.client);
+            openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), &dir);
         }
         if let Some(journal) = &mut self.journal {
             for (_, txn) in fresh {

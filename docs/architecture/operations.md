@@ -104,9 +104,10 @@ into `Writers` instead of the index of the open cache. The lines of a session th
 computer) count as another client's.
 
 Merge barriers (PR 3c) need no mark in the history: a client undoes only its own steps, so its working copy notes what
-came with a merge or pull. `journal/arrivals.json` (not in git) holds the length of the segments of the other clients as
-the folder last knew them, written before the first line of a session (a folder only shown is not written); what an opening finds beyond that, and no program of the folder wrote, came after the last own
-line of then (`journal_history::arrivals`). `past` places those lines behind the own steps before them, so the check
+came with a merge or pull. `journal/arrivals.json` (not in git) holds the length of the segments of the history as
+the folder last knew them, written before the first line of a session (a folder only shown is not written); what an
+opening finds beyond that, and no program of the folder wrote, came after the last line of then
+(`journal_history::arrivals`). Computers that share a folder share the note. `past` places those lines behind the own steps before them, so the check
 refuses the undo of a property both sides changed and allows the others. A step made after a pull while the folder stayed
 open counts as made before it, and a new clone knows everything it starts with.
 

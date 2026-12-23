@@ -505,10 +505,10 @@ fn what_a_merge_brought_comes_after_the_own_steps_before_it() {
     keep(&fs, dir(), &[line(5, 12, "a1b2", day)]).unwrap();
     journal::write_seq(&fs, dir(), 5).unwrap();
     // Opened: what is there is known. Then this program writes the lines of a guest.
-    arrivals::note(&fs, dir(), 12);
+    arrivals::note(&fs, dir());
     keep(&fs, dir(), &[line(6, 13, "a1b2", day), line(7, 12, "a1b2", day)]).unwrap();
     journal::write_seq(&fs, dir(), 7).unwrap();
-    arrivals::note(&fs, dir(), 12);
+    arrivals::note(&fs, dir());
     let clients = || past(&fs, dir(), 12, ClientId(12)).iter().map(|p| if let Past::Do(t, _) = p { t.client.0 } else { 0 }).collect::<Vec<_>>();
     assert_eq!(clients(), [12, 13, 12], "nothing came with a merge");
     // A pull brings the segment of another working copy, of an earlier day and with a lower number.
@@ -517,12 +517,12 @@ fn what_a_merge_brought_comes_after_the_own_steps_before_it() {
     let rel = segment_path("14", "2026-12-03", "c3d4");
     fs.create_dir_all(dir().join(&rel).parent().unwrap()).unwrap();
     fs.write(&dir().join(&rel), &other.read(&dir().join(&rel)).unwrap()).unwrap();
-    arrivals::note(&fs, dir(), 12);
+    arrivals::note(&fs, dir());
     assert_eq!(clients(), [12, 13, 12, 14]);
     // A step after the merge saw it, also after opening again.
     keep(&fs, dir(), &[line(8, 12, "a1b2", 2 * day)]).unwrap();
     journal::write_seq(&fs, dir(), 8).unwrap();
-    arrivals::note(&fs, dir(), 12);
+    arrivals::note(&fs, dir());
     assert_eq!(clients(), [12, 13, 12, 14, 12]);
     // The property both sides changed is not undone across the merge.
     let mut prj = crate::model::Project::default();
@@ -530,4 +530,26 @@ fn what_a_merge_brought_comes_after_the_own_steps_before_it() {
     let mut engine = crate::engine::Engine::new(prj);
     engine.resume(ClientId(12), past(&fs, dir(), 12, ClientId(12)).into_iter().take(4));
     assert_eq!(engine.undo_conflicts(ClientId(12)).iter().map(|c| c.by).collect::<Vec<_>>(), [ClientId(14)]);
+}
+
+/// Two computers that open a shared folder in turn: what a pull brought stays noted for both.
+#[test]
+fn a_merge_stays_noted_when_another_computer_opens_the_folder() {
+    let fs = MemoryFs::default();
+    let day = 86_400_000;
+    keep(&fs, dir(), &[line(5, 12, "a1b2", day)]).unwrap();
+    journal::write_seq(&fs, dir(), 5).unwrap();
+    arrivals::note(&fs, dir());
+    let other = MemoryFs::default();
+    keep(&other, dir(), &[line(1, 14, "c3d4", 0)]).unwrap();
+    let rel = segment_path("14", "2026-12-03", "c3d4");
+    fs.create_dir_all(dir().join(&rel).parent().unwrap()).unwrap();
+    fs.write(&dir().join(&rel), &other.read(&dir().join(&rel)).unwrap()).unwrap();
+    // The second computer writes first after the pull, then the first one opens the folder again.
+    arrivals::note(&fs, dir());
+    keep(&fs, dir(), &[line(6, 13, "e5f6", 2 * day)]).unwrap();
+    journal::write_seq(&fs, dir(), 6).unwrap();
+    let clients = |own: u16| past(&fs, dir(), own, ClientId(own.into())).iter().map(|p| if let Past::Do(t, _) = p { t.client.0 } else { 0 }).collect::<Vec<_>>();
+    assert_eq!(clients(12), [12, 14, 13]);
+    assert_eq!(clients(13), [14, 12, 13], "its own step was made after the pull");
 }
