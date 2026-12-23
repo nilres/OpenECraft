@@ -43,7 +43,7 @@ fn every_kind_is_measured_on_the_places_of_the_items() {
     // A rail is turned as it runs, not by a rotation set on it.
     prj.layout.enclosures[0].items[0].rotation = Some(PanelRotation::Deg90);
     assert_eq!(measure(&prj, &constraint(Angle, &[(R, ORIGIN), (A, ORIGIN)], 0.0, None)), Some((0.0, 0.0)));
-    let place = point(&prj.layout.enclosures[0], &prj.layout.enclosures[0].items[1], ORIGIN);
+    let place = point(&prj, &prj.layout.enclosures[0], &prj.layout.enclosures[0].items[1], ORIGIN);
     let fix = Constraint { at: place, ..constraint(Fix, &pair[..1], 0.0, None) };
     assert_eq!(measure(&prj, &fix), Some((0.0, 0.0)));
     prj.layout.enclosures[0].items[1].y += 3.0;
@@ -56,7 +56,7 @@ fn places_are_those_in_the_enclosure_whatever_the_face() {
     let e = &mut prj.layout.enclosures[0];
     e.items[2].face = Face::Left;
     let (e, b) = (&prj.layout.enclosures[0], &prj.layout.enclosures[0].items[2]);
-    assert_eq!(point(e, b, ORIGIN), Some(face_point(e, Face::Left, [b.x, b.y, b.z])));
+    assert_eq!(point(&prj, e, b, ORIGIN), Some(face_point(e, Face::Left, [b.x, b.y, b.z])));
 }
 
 #[test]
@@ -105,4 +105,19 @@ fn only_a_project_with_a_constraint_needs_the_newest_format() {
     prj.layout.enclosures[0].constraints = vec![constraint(ConstraintKind::Coincide, &[(A, ORIGIN), (B, ORIGIN)], 0.0, None)];
     assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT, "0.1.7 would drop it on a save");
     assert!(prj.object_ids().contains(&20), "no new object gets its id");
+}
+
+#[test]
+fn a_point_of_the_back_and_a_drill_hole_can_be_named_and_an_end_of_a_rail_stays_on_its_top() {
+    let mut prj = project();
+    let part = crate::parts::Part { number: "P".into(), width: 40.0, height: 90.0, tech_data: "Mounting holes: M4: 5,5; 35,85".into(), ..Default::default() };
+    prj.parts.push(part);
+    prj.layout.enclosures[0].items[1].part = "P".into();
+    let e = &prj.layout.enclosures[0];
+    let at = |id, key: &str| point(&prj, e, e.item(id).unwrap(), key);
+    let depth = |p: Option<[f32; 3]>| p.unwrap()[2];
+    assert_eq!(depth(at(R, "start")) - depth(at(R, "left")), 7.5);
+    let (corner, hole) = (at(A, "top_left").unwrap(), at(A, "hole1").unwrap());
+    assert_eq!([hole[0] - corner[0], hole[1] - corner[1], hole[2] - corner[2]], [5.0, 5.0, 0.0]);
+    assert!(at(A, "hole3").is_none());
 }

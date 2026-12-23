@@ -54,6 +54,7 @@ pub mod rooms;
 pub mod stairs;
 pub mod system;
 pub mod thermal;
+pub mod types;
 pub mod weight;
 pub use assembly::{assembly, mounted, Assembly, Piece};
 pub use clipboard::{copy_items, paste_items, PanelClip};
@@ -530,6 +531,7 @@ pub fn rotate_items(e:&mut Enclosure,ids:&[u64]) {
         if ids.contains(&e.items[i].id) && e.items[i].opening.is_cutout() {
             let mut item=e.items[i].clone();
             item.rotate();
+            pairs::drop_hole(&mut item);
             snap_to_rail(e,&mut item);
             e.items[i]=item;
         }
@@ -1214,8 +1216,11 @@ pub fn place_accessory(prj: &mut Project, enc: usize, part: &str, face: Face, at
 /// Devices whose centre lies on a horizontal rail are centred on it and mounted on
 /// top of it; otherwise they sit directly on the plate (or a wall of a room).
 pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
+    if pairs::on_surface_point(e, item) {
+        return;
+    }
     seat_or_free(e, item);
-    pairs::drop_broken(e, item);
+    pairs::drop_moved(e, item);
 }
 
 fn seat_or_free(e: &Enclosure, item: &mut PanelItem) {

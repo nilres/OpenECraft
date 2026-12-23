@@ -2253,6 +2253,7 @@ The function definition needs a key and a name	A funkciódefinícióhoz kulcs é
 The function shown by {} is in an inactive option or outside this subproject	A(z) {} által mutatott funkció inaktív opcióban vagy ezen az alprojekten kívül van
 The function shown by {} is not in the project	A(z) {} által mutatott funkció nincs a projektben
 The glare from the windows at the seat with the most: DGP {}, {}	Az ablakok okozta káprázás a legerősebb ülésen: DGP {}, {}
+The handle {} does not fit on the mounting point {}	A(z) {} fogópont nem illik a(z) {} szerelési pontra
 The illuminance outside is above 0	A kinti megvilágítás 0 fölött van
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta
 The input {} has no value	A(z) {} bemenetnek nincs értéke
@@ -2277,6 +2278,7 @@ The maintenance factor is above 0 and at most 1	A karbantartási tényező 0 fö
 The median illuminance outside is 0 or above	A kinti megvilágítás mediánja 0 vagy afölött van
 The middle of the device would not be on the rail	A készülék közepe nem lenne a sínen
 The middle of the furniture has to lie in the floor plan of {}	A bútor közepének a(z) {} alaprajzán kell feküdnie
+The middle of the item would not be on its support	Az elem közepe nem lenne az alátámasztásán
 The middle of the task area has to lie in the floor plan of {}	A látási feladat területe közepének a(z) {} alaprajzán kell feküdnie
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai

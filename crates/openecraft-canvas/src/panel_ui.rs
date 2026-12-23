@@ -2108,9 +2108,9 @@ impl PanelUi {
                     ui.end_row();
                     ui.label(tr("Mounted on"));
                     let before = it.face;
-                    // Every face of the cabinet with the sides of its mounting planes; an
+                    // Every face that takes items, with the sides of the mounting planes; an
                     // accessory only where its part allows it.
-                    let faces = part.as_ref().filter(|_| it.kind == ItemKind::Accessory).map(panel::allowed_faces).unwrap_or_else(|| Face::ALL.into_iter().chain(panel::plane_faces(e)).collect());
+                    let faces = part.as_ref().filter(|_| it.kind == ItemKind::Accessory).map(panel::allowed_faces).unwrap_or_else(|| panel::types::mounting_faces(e));
                     egui::ComboBox::from_id_salt("itemface").selected_text(e.face_title(it.face)).show_ui(ui, |ui| {
                         for f in faces {
                             ui.selectable_value(&mut it.face, f, e.face_title(f));
@@ -2330,9 +2330,9 @@ impl PanelUi {
             } else if !it.anchor.is_free() && (it.x, it.y, it.w, it.h) != (before_item.x, before_item.y, before_item.w, before_item.h) {
                 it.anchor = it.anchor.capture(&it, e.face_size(it.face));
             }
-            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h);
+            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h, i.rotation);
             if place(&it) != place(&before_item) {
-                panel::pairs::drop_broken(e, &mut it);
+                panel::pairs::drop_broken(e, &mut it, &prj.parts);
             }
             let group = it.group;
             if self.selection.is_empty() {
@@ -4512,9 +4512,10 @@ impl PanelUi {
         if gesture.touch {
             if let Some(drag) = self.drag.take() {
                 let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                let e = &mut prj.write().layout.enclosures[ei];
+                let prj = prj.write();
+                let e = &mut prj.layout.enclosures[ei];
                 panel::capture_anchors(e, &moved);
-                panel::pairs::release_moved(e, &moved);
+                panel::pairs::release_moved(e, &moved, &prj.parts);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -5180,9 +5181,10 @@ impl PanelUi {
                     .as_ref()
                     .map(|r| vec![r.id])
                     .unwrap_or_else(|| drag.originals.iter().map(|o| o.0).collect());
-                let e = &mut prj.write().layout.enclosures[ei];
+                let prj = prj.write();
+                let e = &mut prj.layout.enclosures[ei];
                 panel::capture_anchors(e, &changed);
-                panel::pairs::release_moved(e, &changed);
+                panel::pairs::release_moved(e, &changed, &prj.parts);
             }
         }
 

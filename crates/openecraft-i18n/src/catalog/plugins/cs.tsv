@@ -475,7 +475,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor na ní přichytává (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, platí velikost mřížky uživatele
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
-Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Úchopový bod přístroje: start (levý nebo horní okraj), center (výchozí) nebo end (pravý nebo dolní okraj)
+Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Úchopový bod prvku: start (levý nebo horní okraj), center (výchozí) nebo end lištového úchytu přístroje; top_left, top, top_right, left, middle, right, bottom_left, bottom nebo bottom_right jeho zadní strany; hole1, hole2 … pro otvory jeho artiklu
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Předá programy skříně do výroby jako zakázku: manifest a programy všech jejích ploch a měděných přípojnic
 Has a divider between power and signal cables	Má přepážku mezi silovými a signálními kabely
 Height above the floor in metres	Výška nad podlahou v metrech
@@ -516,6 +516,7 @@ Id of a symbol on the page: the regions at its insertion point are listed	Id sym
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id jednoho symbolu svorky (viz get_strip): jeho patro se nastaví jen na tomto symbolu, takže svorky se stejným označením na více patrech se mohou lišit; propojka patří ke klíči svorky (označení@patro)
 Id of the cable, for cables that share the tag (old files)	Id kabelu pro kabely se stejným označením (staré soubory)
 Id of the door or window (as listed by list_rooms)	Id dveří nebo okna (jak je uvádí list_rooms)
+Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID prvku, na který se montuje, 0 pro plochu; výchozí je lišta, u úchopového bodu zadní strany to, na čem prvek již je
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
 Id of the region	Id oblasti
@@ -663,7 +664,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Vypíše položky knihovny projektu s druhem, klíčem, ID a hashem obsahu; hash se mění s každou změnou položky, včetně přejmenování, pokud položka obsahuje svůj název
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Vypíše řádky textů projektu bez překladu pro každý cílový jazyk s místy, kde se vyskytují
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
-Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Vypíše montážní body lišt skříně a úchopové body jejích přístrojů s jejich polohou na ploše a dvojici, kterou je každý přístroj namontován
+Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Vypíše montážní body skříně (plochy, lišty, montážní desky), úchopové body lištových úchytů jejích přístrojů a dvojice, kterými jsou prvky namontovány, s polohou na ploše; s id všechny úchopové a montážní body daného prvku
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Vypíše schémata číslování položek knihovny: druh, segmenty a úrovně stromu
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the page types: the built-in ones and those of the project, with their flags	Vypíše typy stránek: vestavěné a typy projektu, s jejich příznaky
@@ -759,9 +760,9 @@ Motions of the simulation	Pohyby simulace
 Mounting height above the floor in mm (default: that of the part)	Montážní výška nad podlahou v mm (výchozí: ta z dílu)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montážní rovina: její název nebo číslo v rozváděči (1 je první)
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
-Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Montážní bod lišty: line (kdekoli, výchozí), start (levý nebo horní konec), center nebo end (pravý nebo dolní konec)
+Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Montážní bod: line (kdekoli, výchozí), start (levý nebo horní konec), center nebo end lišty; top_left až bottom_right plochy nebo přední strany prvku; hole1, hole2 … prvku
 Mounting size must contain a positive width and height	Montážní velikost musí obsahovat kladnou šířku a výšku
-Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Namontuje přístroj na lištu dvojicí bodů: jeho úchopový bod leží na montážním bodu lišty (list_mounting_points)
+Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Namontuje prvek dvojicí bodů: jeho úchopový bod leží na montážním bodu lišty, plochy nebo jiného prvku (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Přesune sloupec schématu popisování před jiný sloupec; exportované popisy mají toto pořadí
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Přesune průchozí bod trasy vodiče, kabelu nebo trubky; vedení hlásí chybu, kde jím trasa nemůže vést
 Moves a core of a cable before another core; wires keep their cores	Přesune žílu kabelu před jinou žílu; vodiče si ponechají své žíly

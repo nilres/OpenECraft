@@ -19,26 +19,32 @@ The panel layout already holds most of these tables. Item 2.26 extends its recor
 | `parent_id` | `PanelItem::mounted_on` | Support and parent are one: an item without a support belongs to its face |
 | `transform` | `face`, `x`, `y`, `z`, `rotation` | In the frame of the face, not relative to the parent; quarter turns only. The pose with a quaternion is a query ([Poses](#poses)), and moving a support writes what it carries |
 | `length` | `w` or `h`, the longer one | |
-| `mounted_on_id`, `handle_key` | `mounted_on` with `pair` (`handle`, `receiver`) | The receiver is named by its key on the support, not by an ID. No `pair`: anywhere along the rail |
+| `mounted_on_id`, `handle_key` | `mounted_on` with `pair` (`handle`, `receiver`) | The receiver is named by its key on the support, not by an ID. A pair without `mounted_on` is one with the face. No `pair`: anywhere on the support |
 | `state` | `panel::outside`, computed | Not stored |
-| `mounting_features` | Computed from the item (`panel::pairs`) | Features of a part come with 4.5 and live in the part's `mounting_data`; features of one placement follow later |
+| `mounting_features` | Computed from the item, its face and the drill holes of its part (`panel::pairs`) | Features of a part come with 4.5 and live in the part's `mounting_data`; features of one placement follow later |
 | Rail handle | `PanelItem::rail_mount`, from `MountingData::rail` of the part | |
-| `plane` features | `Face`, and `MountingPlane` with its two sides | |
+| `plane` features | `Face`, and `MountingPlane` with its two sides; the fronts of items are computed (`panel::types::auto_planes`) | |
 | Locked areas | `MountingData::restricted` of the enclosure's part | On parts only, not drawn by the user |
 | `constraints` | `Enclosure::constraints` | The space is the record's place, so there is no `layout_space_id`; a reference is an item ID and the key of a point |
 | Patterns | `MountingData::holes`, `cutouts`, `patterns` | |
-| `item_types`, `plane_types` | `ItemKind`, `PlaneKind` | A built-in table first, library items when a company type is needed |
+| `item_types`, `plane_types` | `ItemKind`, `PlaneKind`, with their rules in the table `panel::types` | Built in, library items when a company type is needed |
 
 ### Handles and mounting points built in
 
 | Item | Handles | Mounting points |
 | --- | --- | --- |
-| Device | `start`, `center`, `end`: the points of its rail clip at the left (top) edge, in the middle and at the right (bottom) edge | |
-| Mounting rail | | `line` (anywhere along it), `start`, `center`, `end` |
+| Device | `start`, `center`, `end`: the points of its rail clip at the left (top) edge, in the middle and at the right (bottom) edge; the nine points of its back; its drill holes | The nine points of its front, its drill holes |
+| Mounting rail | The nine points of its back | `line` (anywhere along it), `start`, `center`, `end` |
+| Mounting plate, accessory | The nine points of its back, its drill holes | The nine points of its front, its drill holes |
+| Duct, busbar | The nine points of its back | |
+| Cutout | | |
+| Face, side of a mounting plane | | The nine points of the area inside its flanges; a barrier has none |
 
-On a rail that runs down, `start` is the top. The keys are fixed: they are stored in projects.
+The nine points are `top_left`, `top`, `top_right`, `left`, `middle`, `right`, `bottom_left`, `bottom`, `bottom_right`, as the face is seen, whichever way the item is turned. Drill holes are `hole1`, `hole2`, … in the order of the part's data, or of the drilling pattern the item is fitted with. On a rail that runs down, `start` is the top. The keys are fixed: they are stored in projects.
 
-`panel::pairs::candidate_receivers` gives the mounting points within a reach of a position on the face that a handle can be put on, with the place the device would get. Points come before places on lines, each nearest first: a line is never farther than the points of its own rail, so it would always win.
+`panel::types` holds the kinds of items and planes as a table: their handles, their mounting points and what those carry. A clip goes on a rail; a point of a back or a drill hole goes on a point of a surface or on a drill hole. The middle of the item has to be on its support.
+
+`panel::pairs::candidate_receivers` gives the mounting points within a reach of a position on the face that a handle can be put on, with the place the item would get. Points come before places on lines, each nearest first: a line is never farther than the points of its own rail, so it would always win.
 
 ### Poses
 

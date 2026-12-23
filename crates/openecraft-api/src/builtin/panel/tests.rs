@@ -250,7 +250,7 @@ fn a_device_snaps_by_a_pair_of_points_onto_a_rail_and_reloads_as_it_was() {
     assert_eq!((&it["mounted_on"], &it["x"], &it["y"], &it["handle"], &it["receiver"]), (&json!(902), &json!(380.0), &json!(222.5), &json!("end"), &json!("end")));
     let mounted = read(&mut s, 903);
     assert_eq!(mounted["handles"].as_array().unwrap().iter().find(|h| h["key"] == "end").unwrap()["at"], end);
-    assert_eq!(mounted["pair"], json!({ "rail": 902, "handle": "end", "receiver": "end", "holds": true }));
+    assert_eq!(mounted["pair"], json!({ "support": 902, "rail": 902, "handle": "end", "receiver": "end", "holds": true }));
     // As a project folder and as one file.
     let prj = s.project().unwrap().clone();
     let (folder, _) = storage::join(&storage::split(&prj).unwrap()).unwrap();
@@ -493,6 +493,45 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     ];
     c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
+}
+
+#[test]
+fn a_rail_goes_onto_the_corner_of_a_plate_and_an_accessory_by_its_drill_hole() {
+    use openecraft_core::{archive, storage};
+    let mut prj = Project::default();
+    let part = openecraft_core::parts::Part { number: "FAN".into(), width: 60.0, height: 40.0, depth: 20.0, tech_data: "Mounting holes: M4: 5,5; 50,30".into(), ..Default::default() };
+    prj.parts.push(part);
+    let plate = PanelItem { id: 901, kind: panel::ItemKind::MountingPlate, x: 100.0, y: 100.0, w: 300.0, h: 400.0, d: 3.0, ..Default::default() };
+    let rail = PanelItem { id: 902, kind: panel::ItemKind::Rail, x: 20.0, y: 50.0, w: 200.0, h: 35.0, d: 7.5, ..Default::default() };
+    let fan = PanelItem { id: 903, kind: panel::ItemKind::Accessory, part: "FAN".into(), x: 20.0, y: 600.0, w: 60.0, h: 40.0, d: 20.0, ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 600.0, height: 800.0, depth: 300.0, items: vec![plate, rail, fan], ..Default::default() });
+    let mut s = with_project(prj);
+    // Without an item: the faces and plates with their points, of the accessory none.
+    let all = run(&mut s, "list_mounting_points", json!({ "enclosure": "+C1" })).unwrap();
+    let all = all.as_array().unwrap();
+    assert!(all.iter().any(|i| i["id"] == 901 && i["receivers"].as_array().unwrap().len() == 9));
+    assert!(all.iter().any(|i| i["id"] == 0 && i["face"] == "plate" && i["receivers"].as_array().unwrap().len() == 9));
+    assert!(all.iter().all(|i| i["id"] != 903));
+    let mount = |s: &mut Session, id: u64, support: u64, handle: &str, receiver: &str| run(s, "mount_panel_item", json!({ "enclosure": "+C1", "id": id, "support": support, "handle": handle, "receiver": receiver }));
+    let it = mount(&mut s, 902, 901, "left", "top_left").unwrap();
+    assert_eq!((&it["x"], &it["y"], &it["mounted_on"]), (&json!(100.0), &json!(82.5), &json!(901)));
+    let it = mount(&mut s, 903, 901, "hole2", "middle").unwrap();
+    assert_eq!((&it["x"], &it["y"], &it["handle"]), (&json!(200.0), &json!(270.0), &json!("hole2")));
+    let prj = s.project().unwrap().clone();
+    let (folder, _) = storage::join(&storage::split(&prj).unwrap()).unwrap();
+    assert_eq!(folder.layout, prj.layout);
+    let (file, _) = archive::read_project(prj.to_json().as_bytes()).unwrap();
+    assert_eq!(file.layout, prj.layout);
+    let fan = run(&mut s, "list_mounting_points", json!({ "enclosure": "+C1", "id": 903 })).unwrap()[0].clone();
+    assert_eq!(fan["pair"], json!({ "support": 901, "handle": "hole2", "receiver": "middle", "holds": true }));
+    // Another field leaves the pair, a move along the plate ends it.
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": "+C1", "id": 903, "depth": 25 })).unwrap();
+    assert_eq!(it["handle"], "hole2");
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": "+C1", "id": 903, "x": 210 })).unwrap();
+    assert_eq!((&it["mounted_on"], &it["handle"]), (&json!(901), &json!("")));
+    assert!(mount(&mut s, 902, 901, "right", "top_left").is_err());
+    let it = mount(&mut s, 903, 0, "middle", "middle").unwrap();
+    assert_eq!(it["mounted_on"], 0);
 }
 
 #[test]

@@ -1088,8 +1088,9 @@ pub struct PanelItem {
     /// An explicit free placement must not acquire an inferred legacy rail parent.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub mounting_explicit: bool,
-    /// The points of the device and of its rail that lie on each other (roadmap 2.26,
-    /// `crate::panel::pairs`); empty for a device clipped on anywhere along its rail.
+    /// The points of the item and of its support that lie on each other (roadmap 2.26,
+    /// `crate::panel::pairs`); without `mounted_on` the support is the face. Empty for an item
+    /// that lies anywhere on its support, such as a device clipped on along its rail.
     #[serde(skip_serializing_if = "MountPair::is_empty")]
     pub pair: MountPair,
     /// Round cutout (diameter = width).
@@ -1129,8 +1130,8 @@ pub struct PanelItem {
     pub label: ItemLabel,
 }
 
-/// A handle of an item and the mounting point of its support ([`PanelItem::mounted_on`])
-/// it was put on, by their keys (`docs/architecture/layout-3d.md`, "Pairing").
+/// A handle of an item and the mounting point of its support ([`PanelItem::mounted_on`], its
+/// face without one) it was put on, by their keys (`docs/architecture/layout-3d.md`, "Pairing").
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct MountPair {
@@ -1998,7 +1999,8 @@ impl PanelItem {
         (start - 0.01..=start + self.length() + 0.01).contains(&at)
     }
 
-    /// Forgets the mounting pair of an item without a support.
+    /// Forgets the mounting pair of an item without another as its support: of a copy, which is
+    /// not on the point of the face its original was on.
     pub fn unpair_loose(&mut self) {
         if self.mounted_on == 0 {
             self.pair = MountPair::default();

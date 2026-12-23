@@ -631,7 +631,7 @@ fn block_table_budgets() -> bool {
 }
 
 /// An enclosure of [`LAYOUT_ITEMS`] items, a tenth of them rails with nine devices each, over which a device is dragged by
-/// each of its handles: the time of one search, the mean of a hundred.
+/// handles of its rail clip and of its back: the time of one search, the mean of a hundred.
 fn layout_budgets() -> bool {
     use openecraft_core::panel::{pairs, Enclosure, ItemKind, PanelItem};
     const SEARCHES: usize = 100;
@@ -645,11 +645,12 @@ fn layout_budgets() -> bool {
     }
     assert_eq!(e.items.len(), LAYOUT_ITEMS);
     let dragged = e.items[LAYOUT_ITEMS / 2 + 5].clone();
+    let handles = [pairs::START, "top_left", pairs::CENTER, "middle", pairs::END, "bottom"];
     let mut found = 0;
     let ms = median_ms(5, || {
         for i in 0..SEARCHES {
             let at = [(i * 37 % 3_900) as f32, (i * 71 % 7_000) as f32];
-            found += pairs::candidate_receivers(&e, &dragged, pairs::HANDLES[i % 3], at, 100.0).len();
+            found += pairs::candidate_receivers(&e, &[], &dragged, handles[i % handles.len()], at, 100.0).len();
         }
     });
     assert!(found > 0);

@@ -2255,6 +2255,7 @@ The function definition needs a key and a name	Funktionsdefinitionen skal have e
 The function shown by {} is in an inactive option or outside this subproject	Funktionen vist af {} er i en inaktiv option eller uden for dette delprojekt
 The function shown by {} is not in the project	Funktionen vist af {} er ikke i projektet
 The glare from the windows at the seat with the most: DGP {}, {}	Blændingen fra vinduerne på pladsen med den kraftigste: DGP {}, {}
+The handle {} does not fit on the mounting point {}	Grebspunktet {} passer ikke på monteringspunktet {}
 The illuminance outside is above 0	Belysningsstyrken udenfor er over 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
 The input {} has no value	Indgangen {} har ingen værdi
@@ -2279,6 +2280,7 @@ The maintenance factor is above 0 and at most 1	Vedligeholdelsesfaktoren er over
 The median illuminance outside is 0 or above	Medianen af belysningsstyrken udenfor er 0 eller derover
 The middle of the device would not be on the rail	Midten af apparatet ville ikke ligge på skinnen
 The middle of the furniture has to lie in the floor plan of {}	Møblets midte skal ligge i plantegningen for {}
+The middle of the item would not be on its support	Midten af elementet ville ikke ligge på dets underlag
 The middle of the task area has to lie in the floor plan of {}	Synsopgaveområdets midte skal ligge i plantegningen for {}
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger

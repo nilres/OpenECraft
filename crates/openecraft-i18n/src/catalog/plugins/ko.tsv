@@ -471,7 +471,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	페이지의 그리드 크기(mm), 편집기의 그리드 크기 중 하나(보기 › 그리드 크기), 편집기가 이 페이지에서 여기에 스냅합니다 (회로도, 개요 및 그래픽 페이지만). 0: 자체 크기 없음, 사용자의 그리드 크기 적용
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	항목을 함께 선택되고 이동되는 어셈블리로 그룹화합니다. 이름이 없으면 항목이 어셈블리에서 해제됩니다
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	생성할 그룹, 와일드카드 허용(-X*, -W1). 비우면 모두
-Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	기기의 기준점: start (왼쪽 또는 위쪽 끝), center (기본값) 또는 end (오른쪽 또는 아래쪽 끝)
+Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	항목의 기준점: 기기의 레일 장착부의 start (왼쪽 또는 위쪽 끝), center (기본값) 또는 end; 뒷면의 top_left, top, top_right, left, middle, right, bottom_left, bottom 또는 bottom_right; 부품의 구멍은 hole1, hole2 …
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	외함의 프로그램을 작업으로 생산에 인계합니다: 모든 면과 동바의 매니페스트 및 프로그램
 Has a divider between power and signal cables	전력 케이블과 신호 케이블 사이에 구분판이 있음
 Height above the floor in metres	바닥으로부터의 높이(m)
@@ -512,6 +512,7 @@ Id of a symbol on the page: the regions at its insertion point are listed	페이
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	단자 기호 하나의 ID(get_strip 참조): 단은 그 기호에만 설정되므로 같은 이름의 여러 단 단자가 서로 다를 수 있습니다. 점퍼는 단자의 키(이름@단)에 속합니다
 Id of the cable, for cables that share the tag (old files)	같은 식별자를 쓰는 케이블을 위한 케이블 ID (이전 파일)
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
+Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	장착할 항목의 ID, 면은 0. 기본값은 레일이며 뒷면의 기준점은 이미 놓인 항목
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the region	영역의 id
@@ -653,7 +654,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	프로젝트의 라이브러리 항목을 종류, 키, ID, 내용 해시와 함께 나열합니다. 해시는 항목이 이름을 가진 경우 이름 변경을 포함해 항목이 변경될 때마다 달라집니다
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	프로젝트 텍스트 중 번역이 없는 줄을 대상 언어별로 사용 위치와 함께 나열합니다
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
-Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	외함 레일의 장착점과 기기의 기준점을 면에서의 위치와 함께 나열하고, 각 기기가 장착된 점의 쌍을 표시합니다
+Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	외함의 장착점(면, 레일, 장착판), 기기의 레일 장착부의 기준점, 항목이 장착된 점의 쌍을 면에서의 위치와 함께 나열합니다. id를 지정하면 해당 항목의 모든 기준점과 장착점을 표시합니다
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	라이브러리 항목의 번호 체계를 나열합니다: 종류, 세그먼트 및 트리 수준
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the page types: the built-in ones and those of the project, with their flags	페이지 유형을 나열합니다: 기본 제공 유형과 프로젝트의 유형, 그 플래그와 함께
@@ -749,9 +750,9 @@ Motions of the simulation	시뮬레이션의 모션
 Mounting height above the floor in mm (default: that of the part)	바닥에서의 설치 높이 mm(기본값: 부품의 높이)
 Mounting plane: its name or its number in the cabinet (1 is the first)	장착면: 이름 또는 외함 내 번호(1이 첫 번째)
 Mounting plate size as width and height; empty object restores the centred plate	장착 플레이트 크기(너비와 높이). 빈 객체는 가운데 장착 플레이트로 되돌립니다
-Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	레일의 장착점: line (임의의 위치, 기본값), start (왼쪽 또는 위쪽 끝), center 또는 end (오른쪽 또는 아래쪽 끝)
+Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	장착점: 레일의 line (임의의 위치, 기본값), start (왼쪽 또는 위쪽 끝), center 또는 end; 면 또는 항목 앞면의 top_left - bottom_right; 항목의 hole1, hole2 …
 Mounting size must contain a positive width and height	장착 크기에는 양수인 너비와 높이가 있어야 합니다
-Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	점의 쌍으로 기기를 레일에 장착합니다: 기기의 기준점이 레일의 장착점에 놓입니다 (list_mounting_points)
+Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	점의 쌍으로 항목을 장착합니다: 항목의 기준점이 레일, 면 또는 다른 항목의 장착점에 놓입니다 (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	라벨링 스키마의 열을 다른 열 앞으로 옮깁니다. 내보낸 마킹은 이 순서를 따릅니다
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	전선, 케이블 또는 튜브 경로의 경유점을 이동: 경로가 그 점을 지날 수 없으면 배선에서 오류를 보고합니다
 Moves a core of a cable before another core; wires keep their cores	케이블의 심선을 다른 심선 앞으로 옮깁니다. 와이어는 심선을 유지합니다

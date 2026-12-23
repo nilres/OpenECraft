@@ -475,7 +475,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Крок сітки сторінки в мм, один із кроків сітки редактора (Вигляд › Крок сітки), до якого редактор прив'язує на ній (лише сторінки схем, оглядові та графічні сторінки); 0: власного немає, діє крок сітки користувача
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Групує елементи у збірку, яка вибирається й переміщується разом; без назви елементи виходять зі своїх збірок
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Групи для генерування, символи підстановки дозволено (-X*, -W1); порожньо: усі
-Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Точка захоплення пристрою: start (лівий або верхній край), center (типово) або end (правий або нижній край)
+Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Точка захоплення елемента: start (лівий або верхній край), center (типово) або end рейкового кріплення пристрою; top_left, top, top_right, left, middle, right, bottom_left, bottom або bottom_right його задньої сторони; hole1, hole2 … для отворів його виробу
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Передає програми корпусу у виробництво як завдання: маніфест і програми всіх його граней і мідних шин
 Has a divider between power and signal cables	Має розділювальну перегородку між силовими та сигнальними кабелями
 Height above the floor in metres	Висота над підлогою в метрах
@@ -516,6 +516,7 @@ Id of a symbol on the page: the regions at its insertion point are listed	Id с�
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id одного символу клеми (див. get_strip): ярус задається лише на цьому символі, тож клеми з одним позначенням на кількох ярусах можуть різнитися; перемичка належить ключу клеми (позначення@ярус)
 Id of the cable, for cables that share the tag (old files)	Id кабелю для кабелів з однаковим позначенням (старі файли)
 Id of the door or window (as listed by list_rooms)	Id дверей чи вікна (як у list_rooms)
+Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID елемента, на який він монтується, 0 для поверхні; типово рейка, а для точки захоплення задньої сторони те, на чому він уже є
 Id of the panel item (from mounting_list)	Ідентифікатор елемента компонування (з mounting_list)
 Id of the path or reservation	Ідентифікатор траси або резервування
 Id of the region	Id області
@@ -663,7 +664,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Виводить елементи бібліотеки проєкту з видом, ключем, ID та хешем вмісту; хеш змінюється з кожною зміною елемента, зокрема з перейменуванням, якщо елемент містить свою назву
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Виводить рядки текстів проєкту без перекладу для кожної цільової мови з місцями, де вони трапляються
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перелічує монтажні площини шаф з їхніми поверхнями, листами та стійками
-Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Показує точки монтажу рейок шафи та точки захоплення її пристроїв з їхнім місцем на поверхні, а також пару, якою змонтовано кожен пристрій
+Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Показує точки монтажу шафи (поверхні, рейки, монтажні плати), точки захоплення рейкових кріплень її пристроїв і пари, якими змонтовано елементи, з їхнім місцем на поверхні; з id усі точки захоплення й монтажу цього елемента
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Перелічує схеми нумерації елементів бібліотеки: вид, сегменти й рівні дерева
 Lists the page templates (built-in and the project's own)	Перелічує шаблони сторінок (вбудовані та власні шаблони проєкту)
 Lists the page types: the built-in ones and those of the project, with their flags	Виводить типи сторінок: вбудовані та типи проєкту, з їхніми ознаками
@@ -759,9 +760,9 @@ Motions of the simulation	Рухи симуляції
 Mounting height above the floor in mm (default: that of the part)	Висота монтажу над підлогою в mm (за замовчуванням: з виробу)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажна площина: її назва або номер у шафі (1 — перша)
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
-Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Точка монтажу рейки: line (будь-яке місце, типово), start (лівий або верхній кінець), center або end (правий або нижній кінець)
+Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Точка монтажу: line (будь-яке місце, типово), start (лівий або верхній кінець), center або end рейки; від top_left до bottom_right поверхні або передньої сторони елемента; hole1, hole2 … елемента
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
-Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Монтує пристрій на рейку парою точок: його точка захоплення лягає на точку монтажу рейки (list_mounting_points)
+Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Монтує елемент парою точок: його точка захоплення лягає на точку монтажу рейки, поверхні або іншого елемента (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Переміщує стовпець схеми маркування перед іншим стовпцем; експорт маркування дотримується цього порядку
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Переміщує опорну точку траси проводу, кабелю або трубки; прокладання повідомляє про помилку, якщо трасу не можна провести через неї
 Moves a core of a cable before another core; wires keep their cores	Переміщує жилу кабелю перед іншою жилою; проводи зберігають свої жили

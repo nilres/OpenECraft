@@ -2790,6 +2790,7 @@ The function shown by {} is not in the project	Symbolin {} näyttämä toiminto 
 The function test is OK or Not OK, not {}	Toimintatesti on OK tai Ei OK, ei {}
 The glare from the windows at the seat with the most: DGP {}, {}	Ikkunoiden häikäisy paikalla, jossa se on suurin: DGP {}, {}
 The grid operator does not allow {}: {} instead	Verkkoyhtiö ei salli vaihtoehtoa {}: sen sijaan {}
+The handle {} does not fit on the mounting point {}	Tartuntapiste {} ei sovi asennuspisteeseen {}
 The harness tag {} cannot be built from its structure and name; it is kept as written	Johtosarjan tunnusta {} ei voi muodostaa sen rakenteesta ja nimestä; se säilytetään kirjoitetussa muodossa
 The illuminance outside is above 0	Ulkoinen valaistusvoimakkuus on yli 0
 The image is too large ({} × {} pixels)	Kuva on liian suuri ({} × {} pikseliä)
@@ -2827,6 +2828,7 @@ The meter cabinet has no connection point zone (APZ) ({})	Mittarikeskuksessa ei 
 The meter cabinet has no field for control devices ({})	Mittarikeskuksessa ei ole kenttää ohjauslaitteille ({})
 The middle of the device would not be on the rail	Laitteen keskikohta ei olisi kiskolla
 The middle of the furniture has to lie in the floor plan of {}	Kalusteen keskikohdan on oltava tilan {} pohjapiirroksessa
+The middle of the item would not be on its support	Osan keskikohta ei olisi sen alustalla
 The middle of the task area has to lie in the floor plan of {}	Tehtäväalueen keskikohdan on oltava tilan {} pohjapiirroksessa
 The name of a replacement table must not be empty or start or end with a blank	Korvaustaulukon nimi ei saa olla tyhjä eikä alkaa tai päättyä välilyöntiin
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja

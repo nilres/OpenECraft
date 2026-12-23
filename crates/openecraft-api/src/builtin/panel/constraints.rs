@@ -57,10 +57,10 @@ fn set(c: &mut Constraint, a: &Args) -> Result<(), String> {
 }
 
 /// The point an argument pair names: the id of the item and the key of its point.
-fn reference(e: &Enclosure, id: i64, key: Option<&str>) -> Result<(ConstraintRef, [f32; 3]), String> {
+fn reference(prj: &Project, e: &Enclosure, id: i64, key: Option<&str>) -> Result<(ConstraintRef, [f32; 3]), String> {
     let item = e.item(id as u64).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)))?;
     let key = key.unwrap_or(ORIGIN);
-    let at = point(e, item, key).ok_or_else(|| tr_fmt!("Item {} has no point {}", id, key))?;
+    let at = point(prj, e, item, key).ok_or_else(|| tr_fmt!("Item {} has no point {}", id, key))?;
     Ok((ConstraintRef { item: item.id, point: key.into() }, at))
 }
 
@@ -79,14 +79,14 @@ pub(super) fn add(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
         let e = &prj.layout.enclosures[ei];
         let kind = ConstraintKind::ALL.into_iter().find(|k| k.key() == a.req("kind")).ok_or_else(|| tr_fmt!("Unknown kind of constraint: {}", a.req("kind")))?;
-        let (first, at) = reference(e, a.int("item").unwrap_or(0), a.str("point"))?;
+        let (first, at) = reference(prj, e, a.int("item").unwrap_or(0), a.str("point"))?;
         let mut c = Constraint { kind, refs: vec![first], ..Default::default() };
         match (kind, a.int("other")) {
             (ConstraintKind::Fix, None) => c.at = Some(at),
             (ConstraintKind::Fix, Some(_)) => return Err(tr("fix takes one item").into()),
             (_, None) => return Err(tr("The constraint needs a second item").into()),
             (_, Some(other)) => {
-                let (second, _) = reference(e, other, a.str("other_point"))?;
+                let (second, _) = reference(prj, e, other, a.str("other_point"))?;
                 if second.item == c.refs[0].item {
                     return Err(tr("A constraint relates two different items").into());
                 }

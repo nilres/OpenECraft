@@ -2254,6 +2254,7 @@ The function definition needs a key and a name	Для определения ф�
 The function shown by {} is in an inactive option or outside this subproject	Функция, показанная символом {}, находится в неактивной опции или вне этого подпроекта
 The function shown by {} is not in the project	Функции, показанной символом {}, нет в проекте
 The glare from the windows at the seat with the most: DGP {}, {}	Блескость от окон на месте с наибольшим значением: DGP {}, {}
+The handle {} does not fit on the mounting point {}	Точка захвата {} не подходит к точке монтажа {}
 The illuminance outside is above 0	Освещённость снаружи больше 0
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
 The input {} has no value	У входа {} нет значения
@@ -2278,6 +2279,7 @@ The maintenance factor is above 0 and at most 1	Коэффициент эксп�
 The median illuminance outside is 0 or above	Медианная освещённость снаружи равна 0 или больше
 The middle of the device would not be on the rail	Середина устройства оказалась бы вне рейки
 The middle of the furniture has to lie in the floor plan of {}	Середина мебели должна лежать в плане {}
+The middle of the item would not be on its support	Середина элемента оказалась бы вне его опоры
 The middle of the task area has to lie in the floor plan of {}	Середина рабочей зоны должна лежать в плане {}
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы

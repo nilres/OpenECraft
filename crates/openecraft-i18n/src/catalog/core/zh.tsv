@@ -2152,6 +2152,7 @@ The function definition needs a key and a name	功能定义需要键和名称
 The function shown by {} is in an inactive option or outside this subproject	{} 显示的功能位于未激活的选项中或此子项目之外
 The function shown by {} is not in the project	{} 显示的功能不在项目中
 The glare from the windows at the seat with the most: DGP {}, {}	座位最多处的窗户眩光：DGP {}，{}
+The handle {} does not fit on the mounting point {}	固定点 {} 不适合安装点 {}
 The illuminance outside is above 0	室外照度大于 0
 The inputs of a view need names of their own	视图的输入需要各自的名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
@@ -2172,6 +2173,7 @@ The maintenance factor is above 0 and at most 1	维护系数大于 0 且至多�
 The median illuminance outside is 0 or above	室外照度中位数为 0 或更大
 The middle of the device would not be on the rail	设备的中心将不在导轨上
 The middle of the furniture has to lie in the floor plan of {}	家具的中心必须位于 {} 的平面图内
+The middle of the item would not be on its support	元件的中心将不在其支承上
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The next free id is already in use	下一个空闲 ID 已被占用
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}

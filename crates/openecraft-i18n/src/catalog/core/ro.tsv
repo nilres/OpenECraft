@@ -2255,6 +2255,7 @@ The function definition needs a key and a name	Definiția de funcție necesită 
 The function shown by {} is in an inactive option or outside this subproject	Funcția afișată de {} este într-o opțiune inactivă sau în afara acestui subproiect
 The function shown by {} is not in the project	Funcția afișată de {} nu este în proiect
 The glare from the windows at the seat with the most: DGP {}, {}	Orbirea provocată de ferestre la locul cu valoarea cea mai mare: DGP {}, {}
+The handle {} does not fit on the mounting point {}	Punctul de prindere {} nu se potrivește pe punctul de montaj {}
 The illuminance outside is above 0	Iluminarea exterioară este peste 0
 The index of the project names no file layout: it was not written by OpenECraft	Indexul proiectului nu indică nicio structură a fișierelor: nu a fost scris de OpenECraft
 The input {} has no value	Intrarea {} nu are valoare
@@ -2279,6 +2280,7 @@ The maintenance factor is above 0 and at most 1	Factorul de mentenanță este pe
 The median illuminance outside is 0 or above	Mediana iluminării exterioare este 0 sau mai mare
 The middle of the device would not be on the rail	Mijlocul aparatului nu ar fi pe șină
 The middle of the furniture has to lie in the floor plan of {}	Mijlocul mobilierului trebuie să se afle în planul lui {}
+The middle of the item would not be on its support	Mijlocul elementului nu ar fi pe suportul său
 The middle of the task area has to lie in the floor plan of {}	Mijlocul zonei de lucru trebuie să se afle în planul lui {}
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii

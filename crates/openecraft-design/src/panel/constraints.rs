@@ -31,11 +31,12 @@ impl Evaluation {
 }
 
 /// The point `key` of an item in enclosure coordinates: [`ORIGIN`], or one of its handles or
-/// mounting points ([`pairs`]).
-pub fn point(e: &Enclosure, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
+/// mounting points ([`pairs`]). The nine points of a surface and the drill holes are those on
+/// the item's back.
+pub fn point(prj: &Project, e: &Enclosure, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
     let on_face = match key {
         ORIGIN => [item.x, item.y, item.z],
-        _ => pairs::handles(item, item.rail_vertical).into_iter().chain(pairs::receivers(item)).find(|m| m.key == key && m.to.is_none())?.at,
+        _ => pairs::handles(item, item.rail_vertical, &prj.parts).into_iter().chain(pairs::receivers(item, &prj.parts)).find(|m| m.key == key && m.to.is_none())?.at,
     };
     Some(face_point(e, item.face, on_face))
 }
@@ -52,7 +53,7 @@ pub(super) fn turned(prj: &Project, item: &PanelItem) -> f32 {
 /// What the constraint measures now; `None` when an item or a point it names does not exist
 /// (or the record is not complete).
 pub fn evaluate(prj: &Project, e: &Enclosure, c: &Constraint) -> Option<Evaluation> {
-    let at = |r: &ConstraintRef| point(e, e.item(r.item)?, &r.point);
+    let at = |r: &ConstraintRef| point(prj, e, e.item(r.item)?, &r.point);
     let apart = |a: [f32; 3], b: [f32; 3]| [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     let length = |d: [f32; 3]| d.iter().map(|v| v * v).sum::<f32>().sqrt();
     let along = |d: [f32; 3], axis: Axis| d[axis as usize];

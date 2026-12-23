@@ -18,7 +18,7 @@ use serde_json::{json, Value};
 
 mod constraints;
 
-const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), or start, center or end of a device's rail clip or of a rail");
+const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
 const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
 const CONSTRAINT: &str = tr_const!("Constraint id (list_constraints)");
 
@@ -335,19 +335,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_mounting_points",
-        help: tr_const!("Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by"),
+        help: tr_const!("Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), optional("id", Kind::Int, tr_const!("Item id"))],
         run: |c, a| list_mounting_points(c.project(), a),
     },
     CtxSpec {
         name: "mount_panel_item",
-        help: tr_const!("Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)"),
+        help: tr_const!("Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             param("id", Kind::Int, tr_const!("Item id")),
             optional("rail", Kind::Int, tr_const!("Rail id; the nearest rail on the face of the device by default")),
-            optional("handle", Kind::Str, tr_const!("Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)")),
-            optional("receiver", Kind::Str, tr_const!("Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)")),
+            optional("support", Kind::Int, tr_const!("Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already")),
+            optional("handle", Kind::Str, tr_const!("Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part")),
+            optional("receiver", Kind::Str, tr_const!("Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item")),
             optional("offset", Kind::Num, tr_const!("Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default")),
         ],
         run: mount_panel_item,
@@ -633,7 +634,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
     let part = part.as_deref();
     json!({
         "id": it.id,
-        "kind": if it.kind==panel::ItemKind::MountingPlate {"mounting_plate".into()} else {format!("{:?}", it.kind).to_lowercase()},
+        "kind": panel::types::item_type(it.kind).key,
         "tag": it.tag,
         "terminal":it.terminal,
         "single_part":it.single_part,
@@ -1192,7 +1193,7 @@ fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
             it.mounted_on=parent as u64;
             it.mounting_explicit=true;
-            panel::pairs::drop_broken(e,&mut it);
+            panel::pairs::drop_broken(e,&mut it,&prj.parts);
         }
         if let Some(value)=bool_arg(a,"rail_mount_override") {it.rail_mount_override=value;}
         if let Some(value)=bool_arg(a,"rail_vertical") {it.rail_vertical=value;}
@@ -1237,6 +1238,7 @@ fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if a.int("mounted_on").is_none() && (moved || a.num("z").is_some() || face.is_some() || ax.is_some() || ay.is_some()) {panel::snap_to_rail(e, &mut it);}
         e.items[idx] = it;
         panel::carry_mounts(e,&before,&[id]);
+        panel::pairs::release_moved(e,&[id],&prj.parts);
         let part=e.items[idx].part.clone();
         openecraft_core::parts::replace_device_part(prj,&tag,&old_part,&part);
         Ok(item_json(prj, &prj.layout.enclosures[ei].items[idx]))
@@ -1245,38 +1247,50 @@ fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn list_mounting_points(prj: &Project, a: &Args) -> Result<Value, String> {
     use panel::pairs::{self, MountPoint};
+    use panel::types::PointKind;
     let e = &prj.layout.enclosures[enclosure_index(prj, a.req("enclosure"))?];
     let id = a.int("id").map(|id| id as u64);
     if let Some(id) = id.filter(|id| e.item(*id).is_none()) {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)));
     }
-    let points = |list: Vec<MountPoint>| -> Vec<Value> {
+    let points = |list: Vec<MountPoint>, brief: bool| -> Vec<Value> {
         list.into_iter()
+            .filter(|m| !brief || pairs::kind_of(&m.key) == Some(PointKind::Rail))
             .map(|m| match m.to {
                 Some(to) => json!({ "key": m.key, "kind": "line", "at": m.at, "to": to }),
                 None => json!({ "key": m.key, "kind": "point", "at": m.at }),
             })
             .collect()
     };
-    let items: Vec<Value> = e
+    let faces = e.faces().into_iter().filter(|_| id.is_none()).filter_map(|f| {
+        let receivers = points(pairs::face_points(e, f), false);
+        (!receivers.is_empty()).then(|| json!({ "id": 0, "face": e.face_key(f), "handles": [], "receivers": receivers }))
+    });
+    let items = e
         .items
         .iter()
         .filter(|i| id.is_none_or(|id| i.id == id))
         .filter_map(|i| {
             // A loose device is held as on a horizontal rail or on the rail nearest to it.
             let rail = e.item(i.mounted_on).filter(|r| r.kind == panel::ItemKind::Rail).or_else(|| e.item(pairs::nearest_rail(e, i)?));
-            let (handles, receivers) = (pairs::handles(i, rail.is_some_and(|r| !r.horizontal())), pairs::receivers(i));
-            if handles.is_empty() && receivers.is_empty() {
+            // Of all items only what is specific to them: the points of every back are many.
+            let brief = id.is_none();
+            let handles = points(pairs::handles(i, rail.is_some_and(|r| !r.horizontal()), &prj.parts), brief);
+            let receivers = points(pairs::receivers(i, &prj.parts), brief && i.kind != panel::ItemKind::MountingPlate);
+            let holds = pairs::holds(e, i, &prj.parts);
+            if handles.is_empty() && receivers.is_empty() && holds.is_none() {
                 return None;
             }
-            let mut item = json!({ "id": i.id, "tag": i.tag, "part": i.part, "face": item_face_key(prj, i), "handles": points(handles), "receivers": points(receivers) });
-            if let Some(holds) = pairs::holds(e, i) {
-                item["pair"] = json!({ "rail": i.mounted_on, "handle": i.pair.handle, "receiver": i.pair.receiver, "holds": holds });
+            let mut item = json!({ "id": i.id, "tag": i.tag, "part": i.part, "face": item_face_key(prj, i), "handles": handles, "receivers": receivers });
+            if let Some(holds) = holds {
+                item["pair"] = json!({ "support": i.mounted_on, "handle": i.pair.handle, "receiver": i.pair.receiver, "holds": holds });
+                if pairs::kind_of(&i.pair.receiver) == Some(PointKind::Rail) {
+                    item["pair"]["rail"] = json!(i.mounted_on);
+                }
             }
             Some(item)
-        })
-        .collect();
-    Ok(json!(items))
+        });
+    Ok(items.chain(faces).collect())
 }
 
 fn mount_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1284,12 +1298,12 @@ fn mount_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
         let id = a.int("id").unwrap_or(0) as u64;
         let e = &mut prj.layout.enclosures[ei];
-        let rail = a.int("rail").map(|r| r as u64);
-        if let Some(missing) = std::iter::once(id).chain(rail).find(|id| e.item(*id).is_none()) {
+        let support = a.int("support").or(a.int("rail")).map(|s| s as u64);
+        if let Some(missing) = std::iter::once(id).chain(support.filter(|s| *s != 0)).find(|id| e.item(*id).is_none()) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", missing)));
         }
         let offset = num_in(a, "offset", 0.0, NO_MAX)?;
-        panel::pairs::mount(e, id, rail, a.str("handle").unwrap_or(panel::pairs::CENTER), a.str("receiver").unwrap_or(panel::pairs::LINE), offset)?;
+        panel::pairs::mount(e, &prj.parts, id, support, a.str("handle").unwrap_or(panel::pairs::CENTER), a.str("receiver").unwrap_or(panel::pairs::LINE), offset)?;
         let e = &prj.layout.enclosures[ei];
         e.item(id).map(|it| item_json(prj, it)).ok_or_else(|| tr_fmt!("No item {}", id))
     })

@@ -2255,6 +2255,7 @@ The function definition needs a key and a name	Definice funkce potřebuje klíč
 The function shown by {} is in an inactive option or outside this subproject	Funkce zobrazená symbolem {} je v neaktivní volbě nebo mimo tento podprojekt
 The function shown by {} is not in the project	Funkce zobrazená symbolem {} není v projektu
 The glare from the windows at the seat with the most: DGP {}, {}	Oslnění od oken na místě s nejvyšší hodnotou: DGP {}, {}
+The handle {} does not fit on the mounting point {}	Úchopový bod {} nepatří na montážní bod {}
 The illuminance outside is above 0	Venkovní osvětlenost je nad 0
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
 The input {} has no value	Vstup {} nemá hodnotu
@@ -2279,6 +2280,7 @@ The maintenance factor is above 0 and at most 1	Udržovací činitel je nad 0 a 
 The median illuminance outside is 0 or above	Medián venkovní osvětlenosti je 0 nebo vyšší
 The middle of the device would not be on the rail	Střed přístroje by neležel na liště
 The middle of the furniture has to lie in the floor plan of {}	Střed nábytku musí ležet v půdorysu místnosti {}
+The middle of the item would not be on its support	Střed prvku by neležel na jeho podpoře
 The middle of the task area has to lie in the floor plan of {}	Střed oblasti zrakového úkolu musí ležet v půdorysu místnosti {}
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky

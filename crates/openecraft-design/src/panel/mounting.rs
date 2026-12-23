@@ -79,8 +79,8 @@ pub fn carry_mounts(e:&mut Enclosure,before:&[PanelItem],explicit:&[u64]) {
             child.x+=delta[0];child.y+=delta[1];child.z+=delta[2];queue.push_back(child.id);
         }
     }
-    // An item moved along its rail leaves its mounting point.
-    super::pairs::release_moved(e,&explicit.into_iter().collect::<Vec<_>>());
+    // An item moved on its support leaves its mounting point.
+    super::pairs::release_carried(e,before,&explicit);
     super::capture_anchors(e,&seen.into_iter().collect::<Vec<_>>());
 }
 

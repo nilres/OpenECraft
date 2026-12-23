@@ -2256,6 +2256,7 @@ The function definition needs a key and a name	A definição de função precisa
 The function shown by {} is in an inactive option or outside this subproject	A função mostrada por {} está em uma opção inativa ou fora deste subprojeto
 The function shown by {} is not in the project	A função mostrada por {} não está no projeto
 The glare from the windows at the seat with the most: DGP {}, {}	O ofuscamento causado pelas janelas no assento com mais ofuscamento: DGP {}, {}
+The handle {} does not fit on the mounting point {}	O ponto de fixação {} não se encaixa no ponto de montagem {}
 The illuminance outside is above 0	A iluminância externa é maior que 0
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft
 The input {} has no value	A entrada {} não tem valor
@@ -2280,6 +2281,7 @@ The maintenance factor is above 0 and at most 1	O fator de manutenção é maior
 The median illuminance outside is 0 or above	A iluminância externa mediana é 0 ou maior
 The middle of the device would not be on the rail	O meio do dispositivo não ficaria sobre o trilho
 The middle of the furniture has to lie in the floor plan of {}	O centro da mobília precisa ficar na planta baixa de {}
+The middle of the item would not be on its support	O meio do elemento não ficaria sobre o seu suporte
 The middle of the task area has to lie in the floor plan of {}	O centro da área de tarefa precisa ficar na planta baixa de {}
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
