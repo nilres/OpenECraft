@@ -497,3 +497,19 @@ fn enclosures_harnesses_and_bus_cables_taken_from_another_project_follow_their_t
     let (devices, cables, layout, harnesses) = to.refs_agree();
     assert!(devices && cables && layout && harnesses);
 }
+
+#[test]
+fn records_whose_ids_are_taken_get_new_ones_and_none_is_lost() {
+    use crate::model::records::Record;
+    let mut to = demo_project();
+    let mut from = to.clone();
+    // One record has the ID of a page here, the other the next ID given here.
+    let (page, next) = (to.pages[0].id, to.peek_id().0);
+    for (id, name) in [(page, "A"), (next, "B")] {
+        from.records.insert(id, Record { kind: "probe.point".into(), fields: [("name".to_string(), name.into())].into(), ..Default::default() });
+    }
+    take(&mut to, &from, &Item::Section(Section::Records));
+    let names: Vec<&serde_json::Value> = to.records.values().map(|r| &r.fields["name"]).collect();
+    assert_eq!(names, ["B", "A"]);
+    assert!(!to.records.contains_key(&page) && to.records.contains_key(&next));
+}
