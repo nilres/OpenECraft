@@ -563,13 +563,11 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     for p in back {
         match p.item {
             Item::Page(mut pg) => {
-                let taken: HashSet<String> = prj.whole_pages().map(crate::structure::page_full_name).collect();
-                let name = pg.name.clone();
-                for k in 2.. {
-                    if !taken.contains(&crate::structure::page_full_name(&pg)) {
-                        break;
-                    }
-                    pg.name = format!("{name}.{k}");
+                // It is another state of a page that is there: a free name, also among other structures.
+                let taken: HashSet<&str> = prj.whole_pages().map(|x| x.name.as_str()).collect();
+                if taken.contains(pg.name.as_str()) {
+                    let free = (2..).map(|k| format!("{}.{k}", pg.name)).find(|n| !taken.contains(n.as_str()));
+                    pg.name = free.unwrap_or_default();
                 }
                 prj.pages.insert(next, *pg);
                 next += 1;

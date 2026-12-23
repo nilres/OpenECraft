@@ -771,7 +771,8 @@ fn a_copied_page_takes_its_switched_off_content_along() {
     let mut twice = prj.clone();
     let copied = openecraft_core::transfer::duplicate_pages(&mut twice, &[at], None).unwrap();
     let copy = page_of(&twice, copied.pages[0]);
-    assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (before.symbols.len(), 5));
+    // Without the point of the number W99, which the switched-off wire copied from keeps.
+    assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (before.symbols.len(), 4));
     assert!(page_of(&twice, id) == &before);
     assert_ids_once(&twice, "duplicated");
     set_active(&mut twice, "Off", true).unwrap();
