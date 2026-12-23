@@ -62,9 +62,9 @@ fn an_operation_of_a_plugin_is_one_step_that_names_its_kind_and_parameters() {
 
     // Undo and redo take the ops alone: the plugin is not asked again.
     let after = prj.clone();
-    assert!(h.undo(&mut prj).is_some());
+    assert_eq!(h.undo(&mut prj), None);
     assert_eq!(prj.records, before.records);
-    assert!(h.redo(&mut prj).is_some());
+    assert_eq!(h.redo(&mut prj), None);
     assert_eq!(prj.records, after.records);
     assert_eq!(log.lock().unwrap().len(), 1);
 
