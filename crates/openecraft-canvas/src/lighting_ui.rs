@@ -415,6 +415,8 @@ impl LightingUi {
     /// with `routes`, their results, and handles the pointer.
     pub fn show(&mut self, ui: &mut egui::Ui, prj: &Project, maps: &[RoomMap], routes: &[RouteResult]) -> Option<Action> {
         let pal = Palette::new(ui.visuals().dark_mode);
+        // What stands on the canvas instead of the sheet: the notes, the rooms in 3D.
+        let bare = Palette::on_ui(ui.visuals().dark_mode);
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         let rect = resp.rect;
         painter.rect_filled(rect, 0.0, pal.canvas);
@@ -425,7 +427,7 @@ impl LightingUi {
             self.drag = None;
             self.route_drag = None;
             let text = tr("No rooms: draw the rooms in the layout space and place luminaires on their ceilings");
-            painter.text(rect.center(), Align2::CENTER_CENTER, text, FontId::proportional(14.0), pal.text);
+            painter.text(rect.center(), Align2::CENTER_CENTER, text, FontId::proportional(14.0), bare.text);
             return None;
         }
         if self.delete_pressed(ui) {
@@ -434,7 +436,7 @@ impl LightingUi {
             return Some(Action::Delete);
         }
         if self.space {
-            self.show_space(ui, &resp, &painter, &pal, prj, &sheets, maps);
+            self.show_space(ui, &resp, &painter, &bare, prj, &sheets, maps);
             return None;
         }
         if self.fit_pending && rect.width() > 100.0 && rect.height() > 100.0 {
@@ -448,6 +450,14 @@ impl LightingUi {
 
         let origin = rect.min + self.offset;
         let picked = self.picked.and_then(Picked::thing);
+        let drawn = sheets.iter().filter_map(|s| {
+            let (lo, hi) = plan::extent(prj, &s.rooms)?;
+            let top = if self.all { CAPTION * 2.0 } else { 0.0 };
+            Some(Rect::from_two_pos(self.on_screen(rect, s.map.at(lo) - p(0.0, top)), self.on_screen(rect, s.map.at(hi))))
+        });
+        if let Some(sheet) = drawn.reduce(Rect::union) {
+            pal.lay_sheet(&painter, sheet.expand(20.0));
+        }
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
         for sheet in &sheets {
             plan::draw(&mut d, prj, &sheet.rooms, maps, &sheet.map, self.show, picked);
@@ -490,10 +500,10 @@ impl LightingUi {
             let local = poses[drag.room].local([drag.at[0], 0.0, drag.at[1]]);
             self.status = tr_fmt!("x {} mm, z {} mm", format!("{:.0}", local[0]), format!("{:.0}", local[2]));
         } else if let Some(at) = resp.hover_pos() {
-            self.value_under(&painter, &pal, prj, &sheets, maps, rect, at);
+            self.value_under(&painter, &bare, prj, &sheets, maps, rect, at);
         }
         if self.show.colours && !maps.is_empty() {
-            legend(&painter, &pal, rect, self.show.scene);
+            legend(&painter, rect, self.show.scene);
         }
         action
     }
@@ -841,13 +851,15 @@ impl LightingUi {
             let at = resp.hover_pos().unwrap_or_default();
             self.tell(painter, pal, prj, ri, self.show.scene, self.show.scene.written(f64::from(lux)), at);
         }
-        legend(painter, pal, resp.rect, self.show.scene);
+        legend(painter, resp.rect, self.show.scene);
     }
 }
 
 /// The legend of the colours in the lower right corner of the view: the same from above
 /// and in 3D.
-fn legend(painter: &egui::Painter, pal: &Palette, rect: Rect, scene: SceneKind) {
+fn legend(painter: &egui::Painter, rect: Rect, scene: SceneKind) {
+    // On paper of its own, as a sheet.
+    let pal = &Palette::new(painter.ctx().global_style().visuals.dark_mode);
     let (w, h) = plan::legend_size(LEGEND_ROW);
     let mut l = EguiDraw { painter, origin: rect.right_bottom() - vec2(w + 10.0, h + 10.0), zoom: 1.0, pal, force: None, mirror: None, textures: None, links: Vec::new() };
     plan::legend(&mut l, p(0.0, 0.0), LEGEND_ROW, scene);

@@ -510,7 +510,7 @@ impl PanelUi {
         let height = self.path_height;
         let points = self.path_points.drain(..).map(|q| e.plate_point(q, height)).collect();
         let name = format!("P{}", e.paths.len() + 1);
-        e.paths.push(RoutingPath { id, name, kind: self.path_kind, points, width: self.path_width, classes: Vec::new(), reserve: 0.0, face: None });
+        e.paths.push(RoutingPath { id, name, kind: self.path_kind, points, width: self.path_width, ..Default::default() });
         id
     }
 
@@ -1318,6 +1318,14 @@ impl PanelUi {
                     ui.end_row();
                     ui.label(tr("Length"));
                     ui.label(format!("{:.0} mm", path.length()));
+                    ui.end_row();
+                    if path.face.is_none() {
+                        ui.label(tr("Set length"));
+                        ui.add(egui::DragValue::new(&mut path.length).speed(1.0).range(0.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Length counted for wires and hoses between cable ducts, in mm (0: as drawn)"));
+                        ui.end_row();
+                    }
+                    ui.label("");
+                    ui.checkbox(&mut path.closed, tr("Closed: nothing is routed along it"));
                     ui.end_row();
                 });
             }

@@ -819,7 +819,7 @@ fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
 
 /// An event of the steps `seqs`.
 fn stepped(revision: u64, seqs: &[u64]) -> crate::ProjectEvent {
-    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into() }).collect();
+    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause: None, made_here: true }).collect();
     crate::ProjectEvent { revision, pages: vec![revision], steps, ..Default::default() }
 }
 
@@ -1615,4 +1615,29 @@ fn translators_are_read_from_describe_and_answered_by_translate() {
     let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
     assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
     assert_eq!(prj.languages.lookup(&missing[0], "de").as_deref(), Some(missing[0].to_uppercase().as_str()));
+}
+
+#[test]
+fn the_commands_an_external_plugin_answers_run_only_when_it_says_that_it_edits() {
+    let plugin = |entry: Value, answer: Value| {
+        let info = Info { id: "editing".into(), name: Text::Owned("Editing".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "events": [entry] })),
+            _ => Ok(answer.clone()),
+        }))
+    };
+    let steps = json!([{ "command": "list_pages" }]);
+    let ask = |entry: Value, answer: Value| {
+        let mut p = Plugins::default();
+        p.add(&plugin(entry, answer), Origin::External("editing".into())).unwrap();
+        (p.list()[0].registry.events[0].run)(&demo_project(), &crate::ProjectEvent::default())
+    };
+    let edits = json!({ "event": "changed", "edits": true });
+    assert_eq!(ask(edits.clone(), json!({ "commands": steps })).unwrap(), *steps.as_array().unwrap());
+    assert!(ask(edits.clone(), json!({})).unwrap().is_empty());
+    assert!(ask(edits, json!({ "commands": "list_pages" })).unwrap_err().contains("commands"));
+    // Any answer was allowed before: it stays without effect.
+    assert!(ask(json!("changed"), json!({ "commands": steps })).unwrap().is_empty());
+    let both = plugin(json!({ "event": "changed", "edits": true, "interval": 2 }), json!({}));
+    assert!(Plugins::default().add(&both, Origin::External("editing".into())).unwrap_err().contains("interval"));
 }

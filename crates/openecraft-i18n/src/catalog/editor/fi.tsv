@@ -1489,6 +1489,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Osille, joilla ei ole arvoa Stock length; pidemmät profiilit on jatkettava
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
 For the daylight at a moment; the daylight factor is calculated without them	Päivänvaloon hetkellä; päivänvalokerroin lasketaan ilman niitä
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Automaattisesti sijoitetuille merkinnöille: Vasen on vaakasuoran johtimen yläpuolella ja Oikea sen alapuolella. Sivulla voi olla omat arvot ominaisuuksissaan; käsin sijoitettu tai symbolinsa kohdalla siirretty merkintä pysyy paikallaan.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Tuontiin EPLANin osien hallintaan (P_ARTICLE_*-attribuutit, tekstit kielellä en_US)
 For the pages of all sections: . gives C.1, nothing C1	Kaikkien osioiden sivuille: . antaa C.1, tyhjä antaa C1
 For the whole line-up	Koko kaappiriville
@@ -1640,7 +1641,6 @@ Heating elements, heating circuit manifolds and control boxes	Lämmityselementit
 Height (mm)	Korkeus (mm)
 Height above sea level	Korkeus merenpinnasta
 Height above the floor	Korkeus lattiasta
-Height above the mounting plate	Korkeus asennuslevyn yläpuolella
 Height above the plate	Korkeus levyn yläpuolella
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Sen alareunan korkeus lattiasta: hylly seinällä, roikkuva kaappi
 Height of the eyes	Silmien korkeus
@@ -2687,6 +2687,7 @@ Pages: {}	Sivut: {}
 Pairs in schematic order (1-2, 3-4 …)	Parit piirikaavion järjestyksessä (1-2, 3-4 …)
 Pan the 3D view	Panoroi 3D-näkymää
 Pan the page, the panel layout and the plans	Panoroi sivua, kaappiasennusta ja piirroksia
+Pane in new window	Paneeli uudessa ikkunassa
 Pane menu	Ruudun valikko
 Panel wiring report	Kaapin johdotusraportti
 Panes	Ruudut
@@ -3427,6 +3428,7 @@ Service space in front	Huoltotila edessä
 Set base point	Aseta peruspiste
 Set by hand	Aseta käsin
 Set for the project	Asetettu projektille
+Set length	Asetettu pituus
 Set one by one	Aseta yksitellen
 Set scale	Aseta mittakaava
 Set the cable lengths to the planned cut lengths	Aseta kaapelien pituuksiksi suunnitellut katkaisupituudet
@@ -3535,6 +3537,7 @@ Shows the observer in the lighting view	Näyttää tarkkailijan valaistusnäkym�
 Shows the page and the 3D view side by side in this workspace	Näyttää sivun ja 3D-näkymän rinnakkain tässä työtilassa
 Shows the page as a second page in a window of its own, to move to another monitor	Näyttää sivun toisena sivuna omassa ikkunassaan, jonka voi siirtää toiselle näytölle
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Näyttää sivun omassa ikkunassaan valintanauhan kanssa, siirrettäväksi toiselle näytölle; muokkaukset pysyvät pääikkunan tahdissa
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Näyttää viimeksi napsautetun paneelin (ominaisuudet, navigaattori, työkalu, …) omassa ikkunassaan, jonka voi siirtää toiselle näytölle; välilehden vetäminen ulos ikkunasta tekee saman
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Näyttää projektipalvelimelle tallennetut ominaisuudet; muutat niitä tässä, jos sinulla on oikeus eikä kukaan ole lukinnut projektin tietoja
 Shows the room in the lighting view	Näyttää tilan valaistusnäkymässä
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Näyttää tilat päivällä tontin hetkellä, valaisimet pois päältä: valaistusvoimakkuuden niiden työtasoilla auringon alla sen silloisessa asemassa ja sen tunnin taivaalla, lattioiden ja seinien auringonvalolaikkuineen

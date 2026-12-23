@@ -134,6 +134,27 @@ fn moving_an_item_runs_the_wiring_and_ducts_of_its_line_up_only() {
 }
 
 #[test]
+fn a_routing_path_wires_its_line_up_only() {
+    use crate::panel::EnclosureExt;
+    let mut prj = example("building_services");
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let first = q.wiring(&prj, &conns_of(&prj));
+    let runs = q.recomputed("wiring_of");
+    let ei = first.0.iter().find(|w| w.route.via_ducts).unwrap().enclosure;
+    let id = prj.new_id();
+    let e = &mut prj.layout.enclosures[ei];
+    let points = [crate::geom::p(100.0, 0.0), crate::geom::p(100.0, e.plate_size().1)].map(|at| e.plate_point(at, 30.0)).to_vec();
+    e.paths.push(crate::routing3d::RoutingPath { id, points, width: 40.0, ..Default::default() });
+    for (n, closed) in [(1, false), (2, true)] {
+        prj.layout.enclosures[ei].paths[0].closed = closed;
+        assert_queries(&mut q, &prj, "path");
+        assert_eq!(q.recomputed("wiring_of") - runs, n, "the wiring of its line-up only");
+    }
+    assert!(q.wiring(&prj, &conns_of(&prj)) == first, "closed it changes nothing");
+}
+
+#[test]
 fn swapping_a_part_weighs_its_enclosure_again() {
     let mut prj = example("cabinet_lineup");
     let mut q = PanelQueries::default();
