@@ -21,6 +21,7 @@
 //! see, read only (pages, devices), and the administration of the users, the access
 //! rights and the directories (`web`).
 
+mod backup;
 mod cloudflare;
 mod folders;
 mod history;

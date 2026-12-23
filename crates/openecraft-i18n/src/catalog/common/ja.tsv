@@ -525,6 +525,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	オブジェクト
 Off	オフ
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません。
 On	オン
 Only rows containing this text	このテキストを含む行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
