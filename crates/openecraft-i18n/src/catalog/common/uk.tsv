@@ -29,6 +29,10 @@ Add link	Додати посилання
 Add to favorites	Додати до вибраного
 Address	Адреса
 Administrator	Адміністратор
+Align bottom	Вирівняти вниз
+Align left	Вирівняти ліворуч
+Align right	Вирівняти праворуч
+Align top	Вирівняти вгору
 Aluminium	Алюміній
 Ambient temperature	Температура навколишнього середовища
 Angle	Кут
@@ -81,13 +85,16 @@ Catalog id	Ідентифікатор каталогу
 Category	Категорія
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категорія; \" / \" розділяє її рівні, напр. Двигуни / Зірка-трикутник
 Centimetre	Сантиметр
+Centre horizontally	Центрувати по горизонталі
 Centre point	Центр
+Centre vertically	Центрувати по вертикалі
 Centred	По центру
 Certificates	Сертифікати
 Change	Зміна
 Changing the data or the results afterwards takes the signature away.	Подальша зміна даних або результатів знімає підпис.
 Channel	Канал
 Characteristic	Характеристика
+Check	Перевірка
 Check settings	Параметри перевірки
 Check {} failed: {}	Помилка перевірки {}: {}
 Checking the project	Триває перевірка проєкту
@@ -129,6 +136,7 @@ Connection points	Точки підключення
 Connection points: {}	Точки підключення: {}
 Connections	З’єднання
 Connector	Роз’єм
+Contact image	Відображення контактів
 Contact voltage UB (V)	Напруга дотику UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакти брязкотять під час замикання
@@ -225,6 +233,7 @@ Equipotential bonding	Вирівнювання потенціалів
 Error	Помилка
 Errors	Помилки
 Escape route	Евакуаційний шлях
+Export	Експорт
 Export as CSV…	Експортувати як CSV…
 Export as JSON…	Експортувати як JSON…
 Export failed: {}	Помилка експорту: {}
@@ -269,6 +278,7 @@ Functional safety	Функціональна безпека
 Functions	Функції
 Fuse	Запобіжник
 General	Загальні
+Generate	Згенерувати
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
 Gland plate	Фланцева панель
@@ -318,6 +328,7 @@ Integration	Інтеграція
 Internal (bottom)	Внутрішній (знизу)
 Internal separation	Внутрішнє розділення
 Interruption point	Точка розриву
+Invalid item number: {}	Неприпустимий номер елемента: {}
 Invalid segment name: {}	Недійсна назва сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
@@ -329,6 +340,7 @@ Jumper	Перемичка
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
+Label	Мітка
 Language	Мова
 Languages	Мови
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
@@ -395,6 +407,8 @@ Material	Матеріал
 Measured at the origin	Виміряно на вводі
 Median {} %	Медіана {} %
 Medium	Середовище
+Message	Повідомлення
+Messages	Повідомлення
 Metal carriers meeting at a node are connected	Металеві кабельні конструкції, що сходяться у вузлі, з’єднані
 Metre	Метр
 Millimetre	Міліметр
@@ -514,6 +528,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
 OK	OK
+Object	Об’єкт
 Off	Вимк.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
@@ -528,6 +543,7 @@ Orientation	Орієнтація
 Other	Інше
 Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
+Outline	Контур
 Output	Вихід
 Output file; without it the content is returned	Вихідний файл; без нього повертається вміст
 Output voltage (V)	Вихідна напруга (В)
@@ -674,6 +690,7 @@ Reject	Відхилити
 Relative humidity	Відносна вологість
 Relay	Реле
 Relay, time relay, counter	Реле, реле часу, лічильник
+Release	Затвердити
 Released	Затверджено
 Released pages cannot be moved	Затверджені сторінки не можна переміщувати
 Remark	Примітка
@@ -826,6 +843,7 @@ Test instrument	Вимірювальний прилад
 Test instruments (IEC 61557)	Вимірювальні прилади (IEC 61557)
 Tested by	Перевірив
 Text	Текст
+Text height in mm	Висота тексту в мм
 Text to find	Текст для пошуку
 Texts	Тексти
 The PLC plugin is switched off	Плагін ПЛК вимкнено
@@ -885,6 +903,7 @@ Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
 Unknown function definition: {}	Невідоме визначення функції: {}
+Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
 Unknown macro box	Невідома рамка макросу

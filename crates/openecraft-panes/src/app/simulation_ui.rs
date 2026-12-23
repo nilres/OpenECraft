@@ -9,7 +9,7 @@ use super::*;
 use openecraft_canvas::simulation::rgb;
 use openecraft_core::simulation::st::{Type, Value};
 use openecraft_core::simulation::{live, motion, reports, scenario, trace};
-use openecraft_session::simulator::Simulator;
+use openecraft_session::simulator::{PlcChoice, Simulator};
 
 /// The time spans the timing diagram offers, s; 0: everything since the start.
 pub const SPANS: [f64; 4] = [0.0, 60.0, 10.0, 1.0];
@@ -39,6 +39,10 @@ pub struct SimulationUi {
     pub edit: Option<Edit>,
     pub program: ProgramEdit,
     pub motion: Option<MotionEdit>,
+    /// The PLC gateway programs the user allowed (`PlcAsk::key`).
+    pub allowed: Vec<String>,
+    /// A PLC gateway program the user is asked to allow.
+    pub asking: Option<PlcAsk>,
 }
 
 /// A motion in the form of the pane.
@@ -102,6 +106,194 @@ pub enum Chosen {
     New,
 }
 
+/// The key of the editor's storage with the PLC of the simulation: of the computer, not of the project.
+pub const PLC_KEY: &str = "simulation_plc";
+
+/// The PLC of the simulation as the editor stores it: the choice and the gateway programs the user allowed.
+#[derive(Default, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
+pub struct StoredPlc {
+    pub choice: PlcChoice,
+    pub allowed: Vec<String>,
+}
+
+/// What follows when the user allows a PLC gateway program.
+#[derive(Clone, Debug, PartialEq)]
+pub enum PlcThen {
+    Start,
+    Play(String),
+}
+
+/// A PLC gateway program the user is asked to allow.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlcAsk {
+    /// Name of the gateway and the program it starts: asked again when either changes.
+    pub key: String,
+    pub starts: String,
+    pub then: PlcThen,
+}
+
+/// The program the chosen PLC starts, unless the user allowed it before.
+pub fn plc_to_allow(plugins: &openecraft_api::Plugins, st: &SimulationUi, then: PlcThen) -> Option<PlcAsk> {
+    let b = plugins.plc_backend(st.sim.plc.name())?;
+    let starts = b.starts.clone()?;
+    let key = format!("{}\n{}", b.name, starts);
+    (!st.allowed.contains(&key)).then_some(PlcAsk { key, starts, then })
+}
+
+/// The window that asks the user to allow a PLC gateway program: true when allowed, false when not.
+pub fn plc_ask_window(ask: &PlcAsk, ctx: &egui::Context) -> Option<bool> {
+    let mut answer = None;
+    egui::Window::new(tr("Start a PLC gateway?")).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
+        ui.label(tr("The simulation is to start this program to reach a PLC outside it:"));
+        ui.monospace(&ask.starts);
+        ui.label(tr("It runs with your rights and may reach machines on the network. Start it only if you trust its plugin."));
+        ui.horizontal(|ui| {
+            if ui.button(tr("Start the program")).clicked() {
+                answer = Some(true);
+            }
+            if ui.button(tr("Cancel")).clicked() {
+                answer = Some(false);
+            }
+        });
+    });
+    answer
+}
+
+/// The PLC card of the Simulation pane: the PLC the simulation runs with, its settings and what it does. True when
+/// the choice changed, so that a running simulation starts again with it.
+pub fn plc_card(plugins: &openecraft_api::Plugins, sim: &mut Simulator, ui: &mut egui::Ui) -> bool {
+    ui.label(RichText::new(tr("PLC")).strong());
+    let backends: Vec<&openecraft_api::PlcBackend> = plugins.plc_backends().collect();
+    let chosen = sim.plc.name().to_string();
+    let title = |b: &openecraft_api::PlcBackend| openecraft_api::params::text(&b.title).to_string();
+    let shown = backends.iter().find(|b| b.name == chosen).map_or(chosen.clone(), |b| title(b));
+    let mut changed = false;
+    egui::ComboBox::from_id_salt("simulation_plc").selected_text(shown).show_ui(ui, |ui| {
+        for b in &backends {
+            if ui.selectable_label(b.name == chosen, title(b)).clicked() && b.name != chosen {
+                sim.plc.backend = if b.name == openecraft_api::builtin::simulation::STRUCTURED_TEXT { String::new() } else { b.name.clone() };
+                sim.plc.args.clear();
+                changed = true;
+            }
+        }
+    });
+    let Some(backend) = backends.iter().find(|b| b.name == sim.plc.name()) else {
+        ui.colored_label(crate::style::error(), tr_fmt!("No PLC named {}", sim.plc.name()));
+        return changed;
+    };
+    if backend.is_link() {
+        for p in &backend.params {
+            changed |= plc_param(ui, &mut sim.plc.args, p);
+        }
+        ui.horizontal_wrapped(|ui| {
+            use openecraft_core::simulation::plc::Mode;
+            for (mode, label, help) in [
+                (Mode::Lockstep, tr("In step"), tr("Each cycle of the simulation is one cycle of the PLC: the simulation waits for it")),
+                (Mode::Free, tr("On its own clock"), tr("The PLC runs on its own; the simulation follows the clock of the computer in real time")),
+            ] {
+                if ui.selectable_label(sim.plc.mode == mode, label).on_hover_text(help).clicked() && sim.plc.mode != mode {
+                    sim.plc.mode = mode;
+                    changed = true;
+                }
+            }
+        });
+    }
+    if sim.running() {
+        plc_status(ui, sim);
+    }
+    changed
+}
+
+/// A setting of a PLC gateway. True when it changed.
+fn plc_param(ui: &mut egui::Ui, args: &mut Map<String, serde_json::Value>, p: &openecraft_core::params::Param) -> bool {
+    use openecraft_core::params::Kind;
+    let name = p.name.to_string();
+    let mut changed = false;
+    ui.horizontal(|ui| {
+        let label = ui.label(name.as_str());
+        if !p.help.is_empty() {
+            label.on_hover_text(openecraft_api::params::text(&p.help));
+        }
+        match p.kind {
+            Kind::Bool => {
+                let mut on = args.get(&name).and_then(serde_json::Value::as_bool).unwrap_or(false);
+                if ui.checkbox(&mut on, "").changed() {
+                    args.insert(name.clone(), on.into());
+                    changed = true;
+                }
+            }
+            Kind::Int | Kind::Num => {
+                let mut n = args.get(&name).and_then(serde_json::Value::as_f64).unwrap_or(0.0);
+                let speed = if p.kind == Kind::Int { 1.0 } else { 0.1 };
+                if ui.add(egui::DragValue::new(&mut n).speed(speed)).changed() {
+                    let v = if p.kind == Kind::Int { serde_json::Value::from(n.round() as i64) } else { serde_json::Value::from(n) };
+                    args.insert(name.clone(), v);
+                    changed = true;
+                }
+            }
+            _ => {
+                let mut s = args.get(&name).map(|v| v.as_str().map_or_else(|| v.to_string(), str::to_string)).unwrap_or_default();
+                if ui.text_edit_singleline(&mut s).changed() {
+                    let v = if p.kind == Kind::Str { Some(s.clone().into()) } else { serde_json::from_str(&s).ok() };
+                    match v {
+                        _ if s.is_empty() => args.remove(&name),
+                        Some(v) => args.insert(name.clone(), v),
+                        None => None,
+                    };
+                    changed = true;
+                }
+            }
+        }
+    });
+    changed
+}
+
+/// What the PLC of the running simulation does: connecting, answering, waiting, stopped, names it does not know.
+fn plc_status(ui: &mut egui::Ui, sim: &Simulator) {
+    use openecraft_session::simulator::PlcStatus;
+    let info = sim.plc_info();
+    match &info.status {
+        PlcStatus::Program => return,
+        PlcStatus::Connecting => {
+            ui.horizontal(|ui| {
+                ui.spinner();
+                ui.label(tr("Connecting to the PLC"));
+            });
+        }
+        PlcStatus::Running => {
+            let cycles = sim.with_run(|r| r.plc().scans()).unwrap_or(0);
+            ui.colored_label(crate::style::ok(), tr_fmt!("The PLC answers: {} cycles, {} ms each", cycles, scenario::rounded(info.round_trip_ms)));
+            if let Some(waiting) = info.waiting.filter(|w| *w >= 0.5) {
+                ui.colored_label(crate::style::warning(), tr_fmt!("Waiting for the PLC for {} s", scenario::rounded(waiting)));
+            } else if info.behind >= 0.05 {
+                ui.weak(tr_fmt!("The simulation is {} ms behind the clock", scenario::rounded(info.behind * 1000.0)));
+            }
+            if info.mode == openecraft_core::simulation::plc::Mode::Free && sim.paused {
+                ui.weak(tr("The PLC keeps running on its own while the simulation is paused."));
+            }
+        }
+        PlcStatus::Stopped(message) => {
+            ui.colored_label(crate::style::error(), tr_fmt!("The PLC stopped: {}", message));
+        }
+    }
+    if !info.missing.is_empty() {
+        ui.colored_label(crate::style::warning(), tr_fmt!("The PLC does not know: {}", info.missing.join(", ")));
+    }
+}
+
+/// While a scenario plays with a PLC outside: how far it is, and Cancel. True when cancelled.
+pub fn playing_row(ui: &mut egui::Ui, sim: &Simulator) -> bool {
+    let Some((name, fraction)) = sim.playing() else { return false };
+    let mut cancel = false;
+    ui.horizontal(|ui| {
+        ui.add(egui::ProgressBar::new(fraction.clamp(0.0, 1.0)).desired_width(120.0));
+        ui.label(tr_fmt!("Playing {} with the PLC", name));
+        cancel = ui.button(tr("Cancel")).clicked();
+    });
+    cancel
+}
+
 /// What the colours on the page mean.
 pub fn legend(ui: &mut egui::Ui) {
     ui.horizontal_wrapped(|ui| {
@@ -160,10 +352,18 @@ pub fn simulation_plc_pane(session: &Session, plugins: &openecraft_api::Plugins,
                 apply = ui.add_enabled(changed, egui::Button::new(tr("Apply"))).on_hover_text(tr("Writes the program into the project; a running simulation starts at rest with it")).clicked();
                 discard = ui.add_enabled(changed, egui::Button::new(tr("Discard"))).clicked();
             });
-            let plc = st.sim.run().map(|r| r.plc());
+            if st.sim.running() && st.sim.plc_info().status != openecraft_session::simulator::PlcStatus::Program {
+                ui.weak(tr("A PLC outside the simulation runs it: the program shown here is not the one running."));
+            }
+            let run = st.sim.run();
+            let plc = run.as_deref().map(|r| r.plc());
             match (plc, plc.and_then(|p| p.error())) {
                 (_, Some(e)) => {
-                    ui.colored_label(crate::style::error(), tr_fmt!("The PLC stopped in line {}: {}", e.line, e.message));
+                    let text = match e.line {
+                        Some(line) => tr_fmt!("The PLC stopped in line {}: {}", line, e.message),
+                        None => tr_fmt!("The PLC stopped: {}", e.message),
+                    };
+                    ui.colored_label(crate::style::error(), text);
                 }
                 (Some(p), None) if p.running() => {
                     ui.colored_label(crate::style::ok(), tr_fmt!("The PLC runs: {} cycles of {} ms", p.scans(), scenario::rounded(p.cycle() * 1000.0)));

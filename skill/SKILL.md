@@ -27,7 +27,8 @@ what you need, or when you resolve a merge conflict of git.
    `bash skill/scripts/validate.sh <project>` or
    `powershell -File skill/scripts/validate.ps1 <project>`, where `<project>` is the
    `.oecproj` file of a project folder or the `.oecp` index of a split project. It runs
-   `check_files` (each problem with its file and line), `fmt --check true` (the files in
+   `check_files` (each problem with its file and line, values the schema of their kind
+   of file does not allow too), `fmt --check true` (the files in
    the form the editor writes) and `check --fail_on error` (the engineering checks). Set
    `OPENECRAFT_CLI` to the program if `openecraft-cli` is not on the path and
    `OPENECRAFT_FAIL_ON=warning` to fail on warnings too.
@@ -56,16 +57,20 @@ under `data/`) and `library.<kind>` (the folder under `library/general/`). Each 
 the frame of its file (the one key of a map file, the `client.counter` keys of a group
 file, the envelope of a library item) around the record, whose keys and types are learnt
 from the demo and the example projects: a key they never write is allowed, so a schema
-catches a wrong type or frame, not every mistake. Map them in your editor
-(`json.schemas` of VS Code) to check and complete a file while you edit it.
+catches a wrong type or frame, not every mistake. The values of
+`data.property_rows` are keyed by property ID: the schema names each built-in one with
+its key, type, choices and unit. For a project with its own properties run
+`file_schemas --project <folder>`: it writes the schemas with them into
+`<folder>/.cache/schemas/` and, if the folder has none, a `.vscode/settings.json` that
+maps every file to its schema, so VS Code checks and completes a file while you edit it.
 
 ## Commands
 
-- `check_files`: problems of the files with file and line
+- `check_files`: problems of the files with file and line, values against the schemas too
 - `fmt`: write or check the canonical form
 - `check`: the engineering checks of the project
 - `show_file`: a file with the name of every ID in it
 - `find_device`: the files and lines of a device tag
 - `list_examples`: example projects to learn the files from
-- `file_schemas`: write the schemas of the kinds of file (`--path <dir>`)
+- `file_schemas`: write the schemas of the kinds of file (`--path <dir>`, or `--project <folder>` with its own properties)
 - `new_project`: write an example as a project folder (`--example <name> --path <dir>/<name>.oecproj`)

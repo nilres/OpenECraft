@@ -88,7 +88,7 @@ Until functions have connection points of their own, `replace_symbol` compares t
 - `placements_of(function)`, `functions_on(container)`, `placements_of_type(function, type)`.
 - **Cross references.** For a function, its placements of types with `counts_for_cross_reference`, ordered by `sort_key`. "First reference per type" is the first row of each type; a pair reference ([E-07-015](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/07-cross-references.md)) is a placement of the pair type that shows the placements of the other type. They are queries, so moving a placement updates every display.
 - **Analysis.** Net, connection and device queries read only placements whose type is `analysed` on pages that are analysed ([Page kinds](#page-kinds)).
-- **Content per type.** A symbol or macro that holds a drawing for several types is a library item with one drawing per type key; `place_function` picks the drawing of the type. Parameterised macros follow [ADR 0017](../adr/0017-macros-as-component-classes.md) (proposed): a macro is a component class with parameters, and a symbol declares the parameters it reads and shows each element by a condition on them.
+- **Content per type.** A symbol or macro that holds a drawing for several types is a library item with one drawing per type key; `place_function` picks the drawing of the type. Parameterised macros follow [ADR 0017](../adr/0017-macros-as-component-classes.md) (accepted 2026-12-22): a macro is a component class with parameters, and a symbol declares the parameters it reads and shows each element by a condition on them.
 
 **Invariants**
 
@@ -240,7 +240,7 @@ A device has any number of part references and at most one with `role = main`. R
 | `templates` | Function templates, ordered by `sort_key` |
 | `accessories` | Rows of `part_key`, `quantity`, `required` (bool), `placement` (`none`, `beside`, `within`) |
 | `assembly` | Rows of `part_key`, `quantity`, and for a module the `position` it fills ([E-13-026](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/13-parts.md)) |
-| `variants` | `variant_of` (a part key) and the fields that differ; a variant is a part of its own that inherits the rest |
+| `variants` | in the part file of the base: a variant ID, a part key and the fields that differ; in memory a whole part with `variant_of` and `variant` |
 | `patterns` | Connection point patterns and mounting data ([AG-08](coverage.md#ag-08-3d-layout-space-assemblies-mates-mounting-logic-drilling-and-nc-data-adr)) |
 
 **Function templates.** Each has `definition_key` (exact), an optional `designation`, an optional `level`, `is_main` and a `sort_key`.

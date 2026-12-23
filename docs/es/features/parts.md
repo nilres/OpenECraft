@@ -81,12 +81,20 @@ rápido.
   componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
   exportación XML de EPLAN los escribe como `<assemblyposition>`.
 - **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
-  *Portal de datos*, `variant_of` en los datos del artículo). Solo guarda lo que difiere:
-  cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
-  base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
-  campo. Elegir una variante trae su artículo base al proyecto; la comprobación
-  `variant_cycle` informa de un artículo que es una variante de sí mismo. Columna CSV
-  `Variant of`. En los archivos XML de EPLAN y EDZ, cada variante de un artículo
+  *Portal de datos*, `variant_of` en los datos del artículo, con la *ID de variante*
+  `variant`). El archivo del artículo base contiene todas sus variantes, cada una con su ID,
+  su número de artículo y solo los campos que difieren; entre ellos, un campo que una
+  variante tiene vacío o a cero donde su artículo base tiene un valor. En el árbol, en la
+  búsqueda y en el servidor de artículos, cada variante es un artículo completo con su propio
+  número. Cuando cambia el artículo base, lo siguen los campos que eran iguales en la
+  variante. Una variante cuyo artículo base está en otra carpeta de artículos, o eliminado,
+  tiene un archivo de artículo completo propio. Un artículo que nombra un artículo base sin
+  ID de variante (archivos antiguos, un archivo CSV sin la columna `Variant`) toma de su
+  artículo base los campos que deja vacíos; en la base de datos de artículos se convierte en
+  una variante completa al abrirse, y su próximo cambio lo lleva al archivo del artículo
+  base. La comprobación `variant_cycle` informa de un artículo así que es una variante de sí
+  mismo. Columnas CSV `Variant of` y `Variant`. En los archivos XML de EPLAN y EDZ, cada
+  variante de un artículo
   (`<variant>`) pasa a ser un artículo completo propio, no una variante de artículo: la
   variante 1 (o la primera, si ninguna es 1) conserva el número de artículo, otra sin número
   propio se numera `<número de artículo>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …) y una con
@@ -195,6 +203,26 @@ una sala.
   conserva la plantilla con la que se emparejó; `open_templates`, `unpaired_functions` y
   `place_open_template` listan las plantillas libres y las funciones sin ninguna y colocan una
   función a partir de una plantilla libre.
+- **Dispositivos con canales (actuadores KNX y similares):** una plantilla de función puede
+  nombrar el canal que representa (su descripción, `Channel A`); una función colocada a partir
+  de ella, con `place_open_template` o con *Aplicar designaciones*, recibe ese nombre como texto
+  de función, y la lista de funciones sin colocar lo muestra. Así un actuador es un solo
+  dispositivo: su vista general con la conexión al bus en una página, cada canal en la página de
+  su circuito con una referencia cruzada a la vista general y de vuelta, una línea en la lista
+  de materiales. Los artículos genéricos `GEN.KNX-…` (fuentes de alimentación, acoplador de
+  línea, router e interfaz IP, interfaz USB, actuadores de conmutación de 4 a 24 canales,
+  reguladores, actuadores de persianas, calefacción y RGBW, entradas binarias) y los
+  dispositivos KNX de los catálogos incluidos (ABB, Gira, Hager, Jung, MDT, Schneider Electric,
+  Siemens, Theben) llevan tales plantillas.
+- **Bus KNX:** un dispositivo es un dispositivo KNX cuando uno de sus artículos tiene
+  `Bus: KNX` en sus datos técnicos (o su bus de campo es KNX). Su dirección física es la
+  propiedad de dispositivo *Dirección de bus* (`1.1.5`; una fuente de alimentación recibe su
+  línea, `1.1`). La comprobación `knx` informa de direcciones que no lo son o están asignadas dos
+  veces, líneas sin fuente de alimentación KNX, líneas cuyos dispositivos consumen más corriente
+  de bus de la que dan sus fuentes (`Bus current: 10 mA` en los datos técnicos, 10 mA cuando
+  falta) y líneas de más de 64 dispositivos; el informe *Dispositivos KNX* los lista por línea.
+  En la línea de comandos / MCP: `list_knx_devices`, y `number_knx_addresses` numera una línea
+  en el orden del esquema.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 

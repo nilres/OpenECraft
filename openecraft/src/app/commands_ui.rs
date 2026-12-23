@@ -26,7 +26,7 @@ fn step<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) ->
 
 /// Runs the command `name` of a plugin with `args` as one undo step; refused, saying why, when its plugin is switched
 /// off. When it fails nothing changes.
-fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+pub(super) fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
     if plugins.command(name).is_none() {
         return Err(tr("The plugin of this command is switched off").to_string());
     }
@@ -43,8 +43,17 @@ impl App {
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
+    /// The right the user lacks for a command on the open project (roadmap 4.11), as text.
+    pub(super) fn cmd_refusal(&self, cmd: Cmd) -> Option<String> {
+        let layout = matches!(self.active_doc, Pane::LayoutView | Pane::LightingView);
+        missing_right(cmd, layout, self.plugins.rights()).map(openecraft_core::collab::needs)
+    }
+
     /// Whether a command can run now.
     pub(super) fn cmd_enabled(&self, cmd: Cmd) -> bool {
+        if self.cmd_refusal(cmd).is_some() {
+            return false;
+        }
         let has_sel = !self.editor.selection.is_empty();
         let pages = self.session.prj.pages.len();
         let page = self.session.page;
@@ -87,11 +96,13 @@ impl App {
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
+            Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
+            Cmd::CheckLibraryFiles => !self.view_only() && self.session.saves_per_operation() && !self.session.on_own_file_system(),
             Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
@@ -152,6 +163,11 @@ impl App {
             Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
             // The keys reach the page of the main window, as for Enter coordinates.
             Cmd::KeyboardCursor => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none(),
+            Cmd::TextMode if self.active_doc == Pane::LayoutView => {
+                let view = self.panel_ui.view;
+                ((view == crate::panel_ui::View::Front && !self.panel_ui.in_room) || (view == crate::panel_ui::View::Plan && self.panel_ui.in_room)) && !self.closed
+            }
+            Cmd::TextMode => pages > 0 && self.active_doc.is_page() && !self.closed,
             _ => true,
         }
     }
@@ -219,6 +235,8 @@ impl App {
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::GridUnits => self.editor.coords.grid_units,
             Cmd::KeyboardCursor => self.editor.key_cursor.active(),
+            Cmd::TextMode if self.active_doc == Pane::LayoutView => self.panel_ui.text_mode(),
+            Cmd::TextMode => self.editor.text_mode,
             Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
@@ -319,6 +337,57 @@ impl App {
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// Draws a function once more as the canvas asks (Place in another representation), through the command
+    /// `place_function`, so that its refusals and its plugin apply as on the command line.
+    pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
+        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        if let Some(user) = self.function_held_by(&req) {
+            return self.notify_error(ctx, tr_fmt!("Locked by {} on the project server – read only", user));
+        }
+        // Where the pointer snapped, also off the grid of 4 mm.
+        let args = json!({ "id": req.function, "page": page, "symbol": req.symbol, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
+        match command_step(&mut self.session, &self.plugins, "place_function", args) {
+            Ok(v) => {
+                if let Some(id) = v["id"].as_u64() {
+                    self.editor.selection = [id].into();
+                }
+                if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
+                    self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
+                }
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
+    /// only in single-line passes to its multi-line symbol, which changes its other symbols too.
+    fn function_held_by(&self, req: &crate::editor::PlaceFunction) -> Option<String> {
+        use openecraft_core::symbols::Func;
+        let prj = &self.session.prj;
+        let function = prj.function_id(req.function).ok()?;
+        let (_, s) = openecraft_core::properties::find_symbol(prj, function)?;
+        let drawn = prj.symbol(&s.sym).is_some_and(|def| s.func(&def) == Func::Overview);
+        let placed = prj.symbol(&req.symbol).is_some_and(|symbol| symbol.func == Func::Overview);
+        if !drawn || placed || prj.pages[req.page].kind == PageKind::Overview {
+            return None;
+        }
+        (0..prj.pages.len()).filter(|i| prj.pages[*i].symbols.iter().any(|s| s.id == function || s.function == function)).find_map(|i| self.page_holder(i))
+    }
+
+    /// The one selected symbol of a function and the symbol that draws it once more:
+    /// its single-line or multi-line counterpart, otherwise its own (overview pages).
+    pub(super) fn another_representation(&self) -> Option<(u64, &'static str)> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        let mut selected = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id));
+        let s = selected.next().filter(|_| self.editor.selection.len() == 1)?;
+        let prj = &self.session.prj;
+        // The same rule as the operation: a symbol of a device, not of a cable.
+        openecraft_core::placement_ops::drawn(prj, s.id).ok()?;
+        let own = prj.symbol(&s.sym)?;
+        let other = openecraft_core::singleline::single_of(&s.sym).or_else(|| openecraft_core::singleline::multi_of(&s.sym));
+        Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -461,6 +530,9 @@ impl App {
             Cmd::ImportSymbols => self.io.open(ctx, Purpose::Symbols),
             Cmd::ImportPageTemplates => self.io.open(ctx, Purpose::PageTemplates),
             Cmd::PrintAll | Cmd::PrintPage => {
+                if !self.may_export(ctx) {
+                    return;
+                }
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
                 let (prj, an) = (&self.session.prj, &self.session.analysis);
@@ -479,6 +551,7 @@ impl App {
             Cmd::Settings => self.settings.open(),
             Cmd::PartsFolders => self.settings.open_at(settings_ui::Node::PartsFolders),
             Cmd::SyncLibrary => self.start_library_sync(ctx, false),
+            Cmd::CheckLibraryFiles => self.check_library_files(ctx),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
             Cmd::VersionHistory => self.help_version(None),
@@ -619,6 +692,7 @@ impl App {
             }
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
+            Cmd::SelectAll if self.editor.text_mode => self.editor.select_all_texts(),
             Cmd::SelectAll => {
                 let pg = &self.session.prj.pages[page];
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
@@ -676,6 +750,15 @@ impl App {
             }
             Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
             Cmd::KeyboardCursor => self.editor.key_cursor.toggle(),
+            Cmd::TextMode if self.active_doc == Pane::LayoutView => {
+                let on = !self.panel_ui.text_mode();
+                if !self.panel_ui.set_text_mode(&self.session.prj, on) {
+                    self.notify(ctx, tr("Text mode works in the front view of an enclosure and in the floor plan of a room"));
+                }
+            }
+            Cmd::TextMode => {
+                self.editor.set_text_mode(!self.editor.text_mode);
+            }
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
@@ -740,6 +823,12 @@ impl App {
                 }
             }
             Cmd::ReplaceSymbol => self.open_replace_symbol(ctx),
+            Cmd::PlaceInAnotherRepresentation => {
+                if let Some((id, key)) = self.another_representation() {
+                    self.set_tool(Tool::Place(key));
+                    self.editor.place_function = Some(id);
+                }
+            }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
                 if self.page_pick().is_empty() {
@@ -1407,6 +1496,14 @@ impl App {
         }
     }
 
+    /// The tooltip of a command greyed out for a missing right: which one.
+    pub(super) fn refusal_tip(&self, r: egui::Response, cmd: Cmd) -> egui::Response {
+        match self.cmd_refusal(cmd) {
+            Some(why) => r.on_disabled_hover_text(why),
+            None => r,
+        }
+    }
+
     /// A button that runs a command (with its shortcut and tooltip).
     pub(super) fn cmd_button(&mut self, ui: &mut egui::Ui, cmd: Cmd) {
         let def = commands::def(cmd);
@@ -1419,6 +1516,7 @@ impl App {
         };
         let tip = self.cmd_tip(cmd);
         let r = if tip.is_empty() { r } else { r.on_hover_text(tip) };
+        let r = self.refusal_tip(r, cmd);
         if r.clicked() {
             let ctx = ui.ctx().clone();
             self.run(&ctx, cmd);
@@ -1543,7 +1641,13 @@ impl App {
                 }
                 // Plain keys only act on the page (and never while typing).
                 let plain = keys.iter().all(crate::shortcuts::Shortcut::page_only);
-                if (typing && !keys.iter().any(|k| k.command || k.alt)) || (plain && !page_active) {
+                // Alt+arrow moves the texts of text mode in small steps.
+                if (self.editor.text_mode || self.panel_ui.text_mode()) && matches!(d.cmd, Cmd::ViewBack | Cmd::ViewForward) {
+                    continue;
+                }
+                // Text mode also in the front view of the panel layout.
+                let layout_text = d.cmd == Cmd::TextMode && self.active_doc == Pane::LayoutView;
+                if (typing && !keys.iter().any(|k| k.command || k.alt)) || (plain && !page_active && !layout_text) {
                     continue;
                 }
                 // The keys a text field edits with stay with it (Alt+Left, Ctrl+Delete).

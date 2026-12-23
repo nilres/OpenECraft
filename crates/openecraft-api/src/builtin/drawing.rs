@@ -52,6 +52,12 @@ const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name, a
 pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of"));
 pub const EPLAN_REFRESH: Param = optional("refresh", Kind::Bool, tr_const!("Without symbols: also read the project's definitions again, replacing them"));
 
+mod texts;
+use texts::{copy_text_settings, format_text, list_text_fields, move_text, reset_text};
+
+const TEXT_OWNER: Param = param("id", Kind::Int, tr_const!("Id of the symbol or wire the text belongs to"));
+const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core or cable"));
+
 pub struct Drawing;
 
 impl Plugin for Drawing {
@@ -212,6 +218,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ROTATION,
             MIRROR,
+            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to 4 mm")),
             optional("enclosure", Kind::Str, super::panel::ENCLOSURE),
             optional("face", Kind::Str, super::panel::FACE),
         ],
@@ -257,6 +264,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the symbols every one of the given symbols of a page can be exchanged for with update_symbol, with their connection points"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
         run: |c, a| list_symbol_replacements(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_symbol_types",
+        help: tr_const!("Lists the symbols placed in the project with the number of their placements, those on released and generated pages apart: what replace_symbol_for_all can replace"),
+        params: &[optional("query", Kind::Str, tr_const!("Text in the key or name"))],
+        run: |c, a| list_symbol_types(c.project(), a),
     },
     CtxSpec {
         name: "copy_symbol_to_project",
@@ -786,6 +799,47 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions"),
         params: &[PAGE, param("id", Kind::Int, tr_const!("Cable definition id")), optional("before", Kind::Bool, tr_const!("Above or left of the definition line (default: true)")), optional("gap", Kind::Num, tr_const!("Clearance in mm, from 0.5 to 10 (default: 0.8)"))],
         run: |c, a| c.edit(|p| align_core_labels(p, a)),
+    },
+    CtxSpec {
+        name: "list_text_fields",
+        help: tr_const!("Lists the texts of the symbols and wires of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings"),
+        params: &[PAGE, optional("id", Kind::Int, tr_const!("Only the texts of this symbol or wire"))],
+        run: |c, a| list_text_fields(c.project(), a),
+    },
+    CtxSpec {
+        name: "move_text",
+        help: tr_const!("Moves a text of a symbol or wire by an offset in mm, as dragging it in text mode does"),
+        params: &[PAGE, TEXT_OWNER, TEXT_FIELD, optional("dx", Kind::Num, tr_const!("Offset to the right in mm")), optional("dy", Kind::Num, tr_const!("Offset downwards in mm"))],
+        run: |c, a| on_its_page!(c, a, move_text),
+    },
+    CtxSpec {
+        name: "format_text",
+        help: tr_const!("Sets the text height, bold, italic, alignment, angle, layer or box width of a text of a symbol or wire, as far as the text keeps them"),
+        params: &[
+            PAGE,
+            TEXT_OWNER,
+            TEXT_FIELD,
+            optional("size", Kind::Num, tr_const!("Text height in mm, 0.5 to 100")),
+            optional("bold", Kind::Bool, tr_const!("Bold letters")),
+            optional("italic", Kind::Bool, tr_const!("Italic letters")),
+            optional("align", Kind::Str, tr_const!("Alignment: left, center or right")),
+            optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise")),
+            optional("layer", Kind::Str, tr_const!("Layer name, as listed (empty: the default layer)")),
+            optional("box_width", Kind::Num, tr_const!("Width of the text box in mm, the text wraps at it (0: as wide as the text)")),
+        ],
+        run: |c, a| on_its_page!(c, a, format_text),
+    },
+    CtxSpec {
+        name: "reset_text",
+        help: tr_const!("Takes a text of a symbol or wire back to its automatic place and settings"),
+        params: &[PAGE, TEXT_OWNER, TEXT_FIELD],
+        run: |c, a| on_its_page!(c, a, reset_text),
+    },
+    CtxSpec {
+        name: "copy_text_settings",
+        help: tr_const!("Gives symbols of the same kind the places and settings of all texts of one symbol, as Apply to selection in text mode does"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Id of the symbol whose texts are the example")), param("ids", Kind::Ids, tr_const!("Ids of the symbols that take its settings"))],
+        run: |c, a| on_its_page!(c, a, copy_text_settings),
     },
     CtxSpec {
         name: "preview_cable_definition",
@@ -1324,7 +1378,7 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => placed_id(prj, a)?,
     };
     if a.str("enclosure").is_some() {
-        if let Some(name) = ["page", "symbol", "rotation", "mirror"].into_iter().find(|name| given(name)) {
+        if let Some(name) = ["page", "symbol", "rotation", "mirror", "exact"].into_iter().find(|name| given(name)) {
             return Err(tr_fmt!("Parameter {} does not go with {}", name, "enclosure"));
         }
         let (enclosure, face) = super::panel::device_place(prj, a)?;
@@ -1346,7 +1400,8 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let page = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
-    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let pos = if a.flag("exact") { on_paper(prj, page, x, y)? } else { on_page(prj, page, x, y)? };
     let placed = placement_ops::place(prj, id, page, def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
     let mut out = placement_json(prj, placed.id)?;
     if placed.wires_cut > 0 {
@@ -1413,6 +1468,28 @@ fn list_symbol_replacements(prj: &Project, a: &Args) -> Result<Value, String> {
     let list: Vec<Value> = ops::replacements(prj, i, &a.ids("ids"))
         .into_iter()
         .filter_map(|r| prj.symbol(&r.key).map(|d| json!({ "key": r.key, "name": d.name, "category": snake(d.category), "pins": r.pins })))
+        .collect();
+    Ok(Value::Array(list))
+}
+
+fn list_symbol_types(prj: &Project, a: &Args) -> Result<Value, String> {
+    let query = a.str("query").unwrap_or_default().to_lowercase();
+    let list: Vec<Value> = ops::symbol_types(prj, &BTreeSet::new())
+        .into_iter()
+        .filter_map(|(key, found)| prj.symbol(&key).map(|d| (key, d, found)))
+        .filter(|(key, d, _)| query.is_empty() || key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
+        .map(|(key, d, found)| {
+            json!({
+                "key": key,
+                "name": d.name,
+                "category": snake(d.category),
+                "pins": d.pins.len(),
+                "placements": found.total(),
+                "editable": found.placed.len(),
+                "on_released_pages": found.released,
+                "on_generated_pages": found.generated,
+            })
+        })
         .collect();
     Ok(Value::Array(list))
 }

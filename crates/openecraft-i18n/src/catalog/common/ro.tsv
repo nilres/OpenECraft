@@ -29,6 +29,10 @@ Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
+Align bottom	Aliniere jos
+Align left	Aliniere la stânga
+Align right	Aliniere la dreapta
+Align top	Aliniere sus
 Aluminium	Aluminiu
 Ambient temperature	Temperatură ambiantă
 Angle	Unghi
@@ -81,13 +85,16 @@ Catalog id	ID catalog
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
 Centimetre	Centimetru
+Centre horizontally	Centrare pe orizontală
 Centre point	Centru
+Centre vertically	Centrare pe verticală
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
 Changing the data or the results afterwards takes the signature away.	Modificarea ulterioară a datelor sau rezultatelor anulează semnătura.
 Channel	Canal
 Characteristic	Caracteristică
+Check	Verificare
 Check settings	Setări de verificare
 Check {} failed: {}	Verificarea {} a eșuat: {}
 Checking the project	Se verifică proiectul
@@ -129,6 +136,7 @@ Connection points	Puncte de conexiune
 Connection points: {}	Puncte de conexiune: {}
 Connections	Conexiuni
 Connector	Conector
+Contact image	Imaginea contactelor
 Contact voltage UB (V)	Tensiune de atingere UB (V)
 Contactor	Contactor
 Contacts bounce when they close	Contactele vibrează la închidere
@@ -225,6 +233,7 @@ Equipotential bonding	Legătură echipotențială
 Error	Eroare
 Errors	Erori
 Escape route	Cale de evacuare
+Export	Export
 Export as CSV…	Export ca CSV…
 Export as JSON…	Export ca JSON…
 Export failed: {}	Exportul nu a reușit: {}
@@ -269,6 +278,7 @@ Functional safety	Siguranță funcțională
 Functions	Funcții
 Fuse	Siguranță fuzibilă
 General	General
+Generate	Generare
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Cutie de joncțiune a generatorului (aparat) la care merg șirurile, de acolo un cablu principal CC la fiecare invertor; gol: niciuna
 Gives up a subproject: its pages are unlocked again	Renunță la un subproiect: paginile sale sunt deblocate din nou
 Gland plate	Placă pentru presetupe
@@ -318,6 +328,7 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid item number: {}	Număr de element nevalid: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
@@ -329,6 +340,7 @@ Jumper	Punte
 Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
+Label	Etichetă
 Language	Limbă
 Languages	Limbi
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
@@ -395,6 +407,8 @@ Material	Material
 Measured at the origin	Măsurat la origine
 Median {} %	Mediană {} %
 Medium	Mediu
+Message	Mesaj
+Messages	Mesaje
 Metal carriers meeting at a node are connected	Suporturile metalice de cabluri care se întâlnesc într-un nod sunt conectate
 Metre	Metru
 Millimetre	Milimetru
@@ -514,6 +528,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Numărul
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numerotează identificatorii de dispozitiv pe structură și literă de identificare, în ordinea schemei (pagină, coloană, de sus în jos)
 OK	OK
+Object	Obiect
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
@@ -528,6 +543,7 @@ Orientation	Orientare
 Other	Altele
 Other aspect	Alt aspect
 Outer diameter	Diametru exterior
+Outline	Contur
 Output	Ieșire
 Output file; without it the content is returned	Fișier de ieșire; fără el, conținutul este returnat
 Output voltage (V)	Tensiune de ieșire (V)
@@ -674,6 +690,7 @@ Reject	Respingere
 Relative humidity	Umiditate relativă
 Relay	Releu
 Relay, time relay, counter	Releu, releu de timp, contor
+Release	Aprobare
 Released	Aprobat
 Released pages cannot be moved	Paginile aprobate nu pot fi mutate
 Remark	Observație
@@ -826,6 +843,7 @@ Test instrument	Aparat de măsură
 Test instruments (IEC 61557)	Aparate de măsură (IEC 61557)
 Tested by	Verificat de
 Text	Text
+Text height in mm	Înălțimea textului în mm
 Text to find	Text de căutat
 Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
@@ -885,6 +903,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută

@@ -69,11 +69,17 @@ used, so a large database opens quickly.
   and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
   (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
 - **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
-  `variant_of` in the part data). It stores only what differs: every field it leaves
-  empty, at zero or without entries takes the value of its base part when the part is
-  read, along a chain of variants. A field cannot be set back to empty by a variant.
-  Selecting a variant brings its base into the project; the check `variant_cycle`
-  reports a part that is a variant of itself. CSV column `Variant of`. In EPLAN XML and
+  `variant_of` in the part data, with the *Variant ID* `variant`). The file of the base part
+  holds all its variants, each with its ID, its part number and only the fields that differ;
+  a field a variant has empty or at zero where its base has a value is one of them. In the
+  tree, the search and on the parts server every variant is a whole part under its own
+  number. When the base changes, the fields that were the same in the variant follow it.
+  A variant whose base is in another parts folder, or is deleted, is a whole part file of
+  its own. A part that names a base without a variant ID (older files, a CSV file without the
+  column `Variant`) takes the fields it leaves empty from its base; in the parts database it
+  becomes a whole variant when it is opened, and the next change of it puts it into the file
+  of the base. The check `variant_cycle` reports such a part that is a variant of itself.
+  CSV columns `Variant of` and `Variant`. In EPLAN XML and
   EDZ files each variant of a part (`<variant>`) becomes a whole part of its own, not a
   part variant: variant 1 (or the first, when none is 1) keeps the part number, a further
   one without a part number of its own is numbered `<part number>-V<P_ARTICLE_VARIANT>`
@@ -168,6 +174,24 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   the template it was paired with; `open_templates`, `unpaired_functions` and
   `place_open_template` list the open templates and the functions without one and place a
   function from an open template.
+- **Devices with channels (KNX actuators and the like):** a function template can name the
+  channel it stands for (its description, `Channel A`); a function placed from it, by
+  `place_open_template` or by *Apply designations*, takes that name as its function text, and
+  the list of unplaced functions shows it. So one actuator is one device: its overview with the
+  bus connection on one page, each channel on the page of its circuit with a cross reference to
+  the overview and back, one line in the bill of materials. The generic parts `GEN.KNX-…`
+  (power supplies, line coupler, IP router and interface, USB interface, switch actuators with
+  4 to 24 channels, dimmers, blind, heating and RGBW actuators, binary inputs) and the KNX
+  devices of the bundled catalogs (ABB, Gira, Hager, Jung, MDT, Schneider Electric, Siemens,
+  Theben) carry such templates.
+- **KNX bus:** a device is a KNX device when one of its parts has `Bus: KNX` in its technical
+  data (or its fieldbus is KNX). Its individual address is the device property *Bus address*
+  (`1.1.5`; a power supply gets its line, `1.1`). The check `knx` reports addresses that are
+  none or given twice, lines without a KNX power supply, lines whose devices draw more bus
+  current than their supplies give (`Bus current: 10 mA` in the technical data, 10 mA where it
+  is missing) and lines of more than 64 devices; the report *KNX devices* lists them by line.
+  On the command line / MCP: `list_knx_devices`, and `number_knx_addresses` numbers a line in
+  schematic order.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
 

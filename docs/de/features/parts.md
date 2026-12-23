@@ -77,12 +77,20 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   `<assemblyposition>` und `<moduleposition>` (`count`); der EPLAN-XML-Export schreibt sie
   als `<assemblyposition>`.
 - **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
-  Registerkarte *Data Portal*, `variant_of` in den Artikeldaten). Er speichert nur, was
-  abweicht: Jedes Feld, das er leer, auf null oder ohne Einträge lässt, übernimmt beim Lesen
-  den Wert seines Basisartikels, entlang einer Kette von Varianten. Eine Variante kann ein
-  Feld nicht wieder leeren. Die Auswahl einer Variante bringt ihren Basisartikel ins
-  Projekt; die Prüfung `variant_cycle` meldet einen Artikel, der eine Variante seiner selbst ist.
-  CSV-Spalte `Variant of`. In EPLAN-XML- und EDZ-Dateien wird jede Variante eines Artikels
+  Registerkarte *Data Portal*, `variant_of` in den Artikeldaten, mit der *Varianten-ID*
+  `variant`). Die Datei des Basisartikels enthält alle seine Varianten, jede mit ihrer ID,
+  ihrer Artikelnummer und nur den Feldern, die abweichen; dazu gehört auch ein Feld, das eine
+  Variante leer oder auf null hat, wo der Basisartikel einen Wert hat. Im Baum, in der Suche
+  und auf dem Artikelserver ist jede Variante ein ganzer Artikel unter ihrer eigenen Nummer.
+  Ändert sich der Basisartikel, folgen ihm die Felder, die in der Variante gleich waren.
+  Eine Variante, deren Basisartikel in einem anderen Artikelordner liegt oder gelöscht ist,
+  hat eine ganze Artikeldatei für sich. Ein Artikel, der einen Basisartikel ohne
+  Varianten-ID nennt (ältere Dateien, eine CSV-Datei ohne die Spalte `Variant`), übernimmt
+  die Felder, die er leer lässt, von seinem Basisartikel; in der Artikeldatenbank wird er
+  beim Öffnen eine ganze Variante, und seine nächste Änderung bringt ihn in die Datei des
+  Basisartikels. Die Prüfung `variant_cycle` meldet einen solchen Artikel, der eine Variante
+  seiner selbst ist. CSV-Spalten `Variant of` und `Variant`. In EPLAN-XML- und EDZ-Dateien
+  wird jede Variante eines Artikels
   (`<variant>`) ein ganzer Artikel für sich, keine Artikelvariante: Variante 1 (oder die
   erste, wenn keine 1 ist) behält die Artikelnummer, eine weitere ohne eigene Artikelnummer
   wird `<Artikelnummer>-V<P_ARTICLE_VARIANT>` nummeriert (`-V2`, `-V3`, …), eine mit eigener
@@ -188,6 +196,25 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   den Bezeichnungen, die sie hatten. Eine Funktion behält die Vorlage, mit der sie gepaart
   wurde; `open_templates`, `unpaired_functions` und `place_open_template` listen die offenen
   Vorlagen und die Funktionen ohne eine und platzieren eine Funktion aus einer offenen Vorlage.
+- **Geräte mit Kanälen (KNX-Aktoren und ähnliche):** Eine Funktionsvorlage kann den Kanal nennen,
+  für den sie steht (ihre Beschreibung, `Channel A`); eine aus ihr platzierte Funktion, mit
+  `place_open_template` oder mit *Bezeichnungen übernehmen*, erhält diesen Namen als
+  Funktionstext, und die Liste der nicht platzierten Funktionen zeigt ihn. So ist ein Aktor ein
+  Gerät: seine Übersicht mit dem Busanschluss auf einer Seite, jeder Kanal auf der Seite seines
+  Stromkreises mit einem Querverweis zur Übersicht und zurück, eine Zeile in der Stückliste. Die
+  generischen Artikel `GEN.KNX-…` (Spannungsversorgungen, Linienkoppler, IP-Router und
+  -Schnittstelle, USB-Schnittstelle, Schaltaktoren mit 4 bis 24 Kanälen, Dimmer, Jalousie-,
+  Heizungs- und RGBW-Aktoren, Binäreingänge) und die KNX-Geräte der mitgelieferten Kataloge (ABB,
+  Gira, Hager, Jung, MDT, Schneider Electric, Siemens, Theben) tragen solche Vorlagen.
+- **KNX-Bus:** Ein Gerät ist ein KNX-Gerät, wenn einer seiner Artikel `Bus: KNX` in seinen
+  technischen Daten hat (oder sein Feldbus KNX ist). Seine physikalische Adresse ist die
+  Geräteeigenschaft *Busadresse* (`1.1.5`; eine Spannungsversorgung erhält ihre Linie, `1.1`). Die
+  Prüfung `knx` meldet Adressen, die keine sind oder doppelt vergeben, Linien ohne
+  KNX-Spannungsversorgung, Linien, deren Geräte mehr Busstrom ziehen, als ihre Versorgungen
+  liefern (`Bus current: 10 mA` in den technischen Daten, 10 mA, wo er fehlt), und Linien mit
+  mehr als 64 Geräten; die Auswertung *KNX-Geräte* listet sie nach Linie. Auf der Kommandozeile /
+  MCP: `list_knx_devices`, und `number_knx_addresses` nummeriert eine Linie in
+  Schaltplanreihenfolge.
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 

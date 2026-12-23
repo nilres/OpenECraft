@@ -418,7 +418,6 @@ Changes the page order; the name stays	페이지 순서를 바꿉니다. 이름�
 Changes the tag of all functions of this device	이 장치의 모든 기능의 태그를 변경합니다
 Chat with an AI model of your choice that reads the project and changes it with your approval	프로젝트를 읽고 승인을 받아 변경하는, 원하는 AI 모델과 채팅
 Chats	채팅
-Check	검사
 Check ({} errors)	검사(오류 {}개)
 Check again	다시 검사
 Check all	모두 선택
@@ -477,6 +476,7 @@ Click in a room to place {}	방을 클릭하여 {} 배치
 Click in the panel layout: a single item of an assembly	패널 레이아웃에서 클릭: 어셈블리의 단일 항목
 Click into the page to place the image	페이지를 클릭하여 이미지를 배치하세요
 Click into the page to place {}	페이지를 클릭하여 {}을(를) 배치하세요
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	페이지를 클릭하여 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지) · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 취소
 Click on a roof of building {}	건물 {}의 지붕을 클릭하세요
 Click on a wire to place the connection definition point	전선을 클릭하여 연결 정의점 배치
 Click on the 4 mm grid	4mm 그리드를 클릭하세요
@@ -598,7 +598,6 @@ Connectors	커넥터
 Connects free connection points of the selected symbols with facing ones	선택한 심볼의 빈 연결 지점을 마주 보는 연결 지점과 연결합니다
 Connects to the project server and shows its projects, without the project of the last session	프로젝트 서버에 연결하여 프로젝트를 표시합니다. 마지막 세션의 프로젝트는 열지 않습니다
 Consecutive addresses from the start byte, in schematic order	시작 바이트부터 회로도 순서대로 연속된 주소
-Contact image	접점 이미지
 Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
 Contact image placed by hand	수동으로 배치된 접점 이미지
 Contacts with connection points	연결 지점이 있는 접점
@@ -891,6 +890,7 @@ Drawing area {} x {} mm, column width {} mm	도면 영역 {} x {} mm, 열 너비
 Drawing as new page	도면을 새 페이지로
 Drawn as a connection dot; the routing stays	연결점으로 그려집니다. 경로는 유지됩니다
 Drawn form	그린 양식
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	선택한 심볼의 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지). 새 심볼은 해당 기능의 데이터를 표시합니다
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 위에 그립니다
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 아래에 그립니다
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	표 대신 단자와 점퍼가 있는 단자대, 심선이 있는 케이블 또는 작업장용 동바를 그립니다. 양식의 열은 사용되지 않습니다
@@ -987,7 +987,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP, PD
 Explain the selected items and how they are connected.	선택한 항목과 그 연결 방식을 설명해 주십시오.
 Explain this message of the project check and how to fix it: {}	프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
 Explain this message of the project check on page {} and how to fix it: {}	{} 페이지에 있는 프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
-Export	내보내기
 Export AutomationML…	AutomationML 내보내기…
 Export CSV	CSV 내보내기
 Export CSV…	CSV 내보내기…
@@ -1130,7 +1129,6 @@ Further project settings	기타 프로젝트 설정
 Gap	간격
 Gap between devices	장치 간 간격
 Gather windows	창 모으기
-Generate	생성
 Generate all	모두 생성
 Generate pages	페이지 생성
 Generate pages from page macros by options and rules	옵션과 규칙에 따라 페이지 매크로에서 페이지 생성
@@ -1282,6 +1280,7 @@ Import workspaces…	작업 공간 가져오기…
 Imported	가져옴
 Imported {}	{} 가져옴
 Imported {} entries of the property library	속성 라이브러리 항목 {}개를 가져왔습니다
+Imported {} entries of the property library; kept the project's newer revisions of {}	속성 라이브러리 항목 {}개를 가져왔습니다. 프로젝트의 새 리비전 유지: {}
 Imported {} into the parts database	{}을(를) 부품 데이터베이스로 가져옴
 Imported {} macros	매크로 {}개 가져옴
 Imported {} page templates	페이지 템플릿 {}개 가져옴
@@ -1395,7 +1394,6 @@ Keys and gestures	키와 제스처
 Keys of the 3D view	3D 보기 키
 Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
-Label	레이블
 Label (grey)	레이블(회색)
 Label field	레이블 필드
 Labeling scheme	라벨링 스키마
@@ -1553,8 +1551,6 @@ Measures against common cause failure (at least 65 points)	공통 원인 고장�
 Median illuminance outside	바깥 조도의 중앙값
 Merge a symbol library file	심볼 라이브러리 파일 병합
 Merged with the parts already known: {}	이미 알려진 부품과 병합됨: {}
-Message	메시지
-Messages	메시지
 Messages ({})	메시지 ({})
 Messages of this session	이 세션의 메시지
 Middle	가운데
@@ -1796,6 +1792,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not every setting of the settings files of this computer could be read	이 컴퓨터의 설정 파일에 있는 설정을 모두 읽지 못했습니다
 Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
+Not imported, as the project has newer revisions of them: {}	프로젝트에 새 리비전이 있으므로 가져오지 않았습니다: {}
 Not in the project parts – synchronize in parts management	프로젝트 부품에 없음 – 부품 관리에서 동기화하세요
 Not known until the project is checked again	프로젝트를 다시 검사할 때까지 알 수 없음
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
@@ -1822,7 +1819,6 @@ Number wires	전선 번호 지정
 Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
 Numeric	숫자
-Object	개체
 Observer	관찰자
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
@@ -1942,7 +1938,6 @@ Outer walls	외벽
 Outgoing point	나가는 점
 Outlets	콘센트
 Outlets, switches, heating	콘센트, 스위치, 난방
-Outline	외곽선
 Outlines	외곽선
 Output bytes	출력 바이트
 Output failed: {}	출력 실패: {}
@@ -2066,6 +2061,7 @@ Place an enclosure, device or machine location at this node	이 노드에 외함
 Place connection definition point	연결 정의점 배치
 Place connection points	연결 지점 배치
 Place functions of this device	이 장치의 기능 배치
+Place in another representation	다른 표현으로 배치
 Place in schematic	회로도에 배치
 Place in the plant	플랜트 내 위치
 Place in the room	공간 내 위치
@@ -2244,7 +2240,6 @@ Region	영역
 Rejected and closed ones too	거부 및 종료된 항목 포함
 Relative column width	상대 열 너비
 Relative to the project folder where the file lies in it or beside it	파일이 프로젝트 폴더 안이나 그 옆에 있으면 프로젝트 폴더 기준 상대 경로
-Release	릴리스
 Release all	모두 고정 해제
 Release page	릴리스 페이지
 Release route	경로 고정 해제
@@ -2953,6 +2948,7 @@ The name {} is used twice: rename one of them	{} 이름이 두 번 사용되었�
 The names of its pages follow	페이지 이름도 함께 변경됩니다
 The names of the pages follow	페이지 이름도 함께 변경됩니다
 The new features of every version of OpenECraft, one page per version	OpenECraft 각 버전의 새 기능, 버전마다 한 페이지
+The new symbol cuts {} wires	새 심볼이 전선 {}개를 자릅니다
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	다음 클릭이나 입력한 점이 이 페이지의 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다; !x y 는 페이지의 점을 입력합니다
 The object has changed in the meantime	그 사이에 개체가 변경되었습니다
 The open project already has your version	열린 프로젝트에 이미 내 버전이 있습니다

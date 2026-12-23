@@ -419,7 +419,6 @@ Changes the page order; the name stays	ページの順序を変更します。�
 Changes the tag of all functions of this device	このデバイスのすべての機能のタグを変更します
 Chat with an AI model of your choice that reads the project and changes it with your approval	プロジェクトを読み取り、承認を得て変更する、選択した AI モデルとチャット
 Chats	チャット
-Check	チェック
 Check ({} errors)	チェック ({} 件のエラー)
 Check again	再チェック
 Check all	すべて選択
@@ -478,6 +477,7 @@ Click in a room to place {}	部屋をクリックして {} を配置
 Click in the panel layout: a single item of an assembly	盤レイアウトでクリック：アセンブリの単一の項目
 Click into the page to place the image	ページ内をクリックして画像を配置します
 Click into the page to place {}	ページ内をクリックして {} を配置します
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	ページをクリックして機能をもう一度描画します (例: 単線ページや概要ページ) · {} 回転 · {} 反転 · Esc または右クリックでキャンセル
 Click on a roof of building {}	建物 {} の屋根をクリックしてください
 Click on a wall	壁をクリック
 Click on a wire to place the connection definition point	電線をクリックして接続定義ポイントを配置します
@@ -600,7 +600,6 @@ Connectors	コネクター
 Connects free connection points of the selected symbols with facing ones	選択したシンボルの空き接続ポイントを、向かい合う接続ポイントと接続します
 Connects to the project server and shows its projects, without the project of the last session	プロジェクトサーバーに接続してプロジェクトを表示します。前回のセッションのプロジェクトは開きません
 Consecutive addresses from the start byte, in schematic order	開始バイトからの連続アドレス (回路図の順序)
-Contact image	接点イメージ
 Contact image of coils and overload relays	コイルと熱動形過負荷継電器の接点イメージ
 Contact image placed by hand	手動で配置した接点イメージ
 Contacts with connection points	接続ポイント付きの接点
@@ -893,6 +892,7 @@ Drawing area {} x {} mm, column width {} mm	描画領域 {} x {} mm、列幅 {} 
 Drawing as new page	図面を新しいページとして
 Drawn as a connection dot; the routing stays	接続点として描かれます。経路は保たれます
 Drawn form	描画フォーム
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	選択したシンボルの機能をもう一度描画します (例: 単線ページや概要ページ)。新しいシンボルはその機能のデータを表示します
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	選択したシンボル、テキスト、画像、図形を同じ種類の他のものの上に描画します
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	選択したシンボル、テキスト、画像、図形を同じ種類の他のものの下に描画します
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	テーブルの代わりに、端子とジャンパーを含む端子台、心線を含むケーブル、または工場向けの銅バーを図として描画します。フォームの列は使用されません
@@ -989,7 +989,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP、P
 Explain the selected items and how they are connected.	選択した項目と、それらの接続方法を説明してください。
 Explain this message of the project check and how to fix it: {}	プロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
 Explain this message of the project check on page {} and how to fix it: {}	ページ {} のプロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
-Export	エクスポート
 Export AutomationML…	AutomationML をエクスポート…
 Export CSV	CSV をエクスポート
 Export CSV…	CSV をエクスポート…
@@ -1132,7 +1131,6 @@ Further project settings	その他のプロジェクト設定
 Gap	間隔
 Gap between devices	デバイス間の間隔
 Gather windows	ウィンドウを集める
-Generate	生成
 Generate all	すべて生成
 Generate pages	ページを生成
 Generate pages from page macros by options and rules	オプションとルールに基づいてページマクロからページを生成
@@ -1284,6 +1282,7 @@ Import workspaces…	ワークスペースのインポート…
 Imported	インポート済み
 Imported {}	{} をインポートしました
 Imported {} entries of the property library	プロパティライブラリのエントリを {} 件インポートしました
+Imported {} entries of the property library; kept the project's newer revisions of {}	プロパティライブラリのエントリを {} 件インポートしました。プロジェクトの新しいリビジョンを保持: {}
 Imported {} into the parts database	{} を部品データベースにインポートしました
 Imported {} macros	{} 個のマクロをインポートしました
 Imported {} page templates	{} 個のページテンプレートをインポートしました
@@ -1397,7 +1396,6 @@ Keys and gestures	キーとジェスチャー
 Keys of the 3D view	3D ビューのキー
 Keywords: {}	キーワード: {}
 LM Studio (on this computer)	LM Studio (このコンピューター上)
-Label	ラベル
 Label (grey)	ラベル (グレー)
 Label field	ラベルフィールド
 Labeling scheme	ラベリングスキーム
@@ -1555,8 +1553,6 @@ Measures against common cause failure (at least 65 points)	共通原因故障に
 Median illuminance outside	屋外の中央値照度
 Merge a symbol library file	シンボルライブラリファイルをマージ
 Merged with the parts already known: {}	既知の部品と統合: {}
-Message	メッセージ
-Messages	メッセージ
 Messages ({})	メッセージ ({})
 Messages of this session	このセッションのメッセージ
 Middle	中央
@@ -1798,6 +1794,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not every setting of the settings files of this computer could be read	このコンピューターの設定ファイルの設定をすべて読み込むことはできませんでした
 Not found: {}	見つかりません: {}
 Not imported, as a standard of the project has them: {}	プロジェクトの規格にあるため、インポートしませんでした: {}
+Not imported, as the project has newer revisions of them: {}	プロジェクトに新しいリビジョンがあるため、インポートしませんでした: {}
 Not in the project parts – synchronize in parts management	プロジェクト部品にありません – 部品管理で同期してください
 Not known until the project is checked again	プロジェクトを再度チェックするまで不明
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください
@@ -1824,7 +1821,6 @@ Number wires	電線に番号を付ける
 Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
 Numeric	数値
-Object	オブジェクト
 Observer	観測者
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
@@ -1944,7 +1940,6 @@ Outer walls	外壁
 Outgoing point	出力点
 Outlets	コンセント
 Outlets, switches, heating	コンセント、スイッチ、暖房
-Outline	輪郭
 Outlines	輪郭
 Output bytes	出力バイト
 Output failed: {}	出力に失敗しました: {}
@@ -2068,6 +2063,7 @@ Place an enclosure, device or machine location at this node	このノードに�
 Place connection definition point	接続定義ポイントを配置
 Place connection points	接続ポイントを配置
 Place functions of this device	このデバイスの機能を配置
+Place in another representation	別の表現で配置
 Place in schematic	回路図に配置
 Place in the plant	プラント内の位置
 Place in the room	室内の位置
@@ -2247,7 +2243,6 @@ Region	領域
 Rejected and closed ones too	却下済みとクローズ済みも表示
 Relative column width	相対列幅
 Relative to the project folder where the file lies in it or beside it	ファイルがプロジェクトフォルダー内または隣にある場合は、プロジェクトフォルダーからの相対パス
-Release	リリース
 Release all	すべて解除
 Release page	リリースページ
 Release route	ルートの固定を解除
@@ -2956,6 +2951,7 @@ The name {} is used twice: rename one of them	名前 {} が重複しています
 The names of its pages follow	そのページの名前も変わります
 The names of the pages follow	ページの名前も変わります
 The new features of every version of OpenECraft, one page per version	OpenECraft の各バージョンの新機能（バージョンごとに 1 ページ）
+The new symbol cuts {} wires	新しいシンボルは {} 本の配線を切断します
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	次のクリックまたは入力した点がこのページの基点になります：ステータスバーはそこからの座標を表示し、入力した x y はそこから始まります。!x y はページ上の点を入力します
 The object has changed in the meantime	オブジェクトはその間に変更されました
 The open project already has your version	開いているプロジェクトには既にあなたの版があります

@@ -94,6 +94,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("slot", Kind::Int, tr_const!("Slot number")),
             optional("start_byte", Kind::Int, tr_const!("First byte of the inputs (and outputs)")),
             optional("output_byte", Kind::Int, tr_const!("First byte of the outputs if it differs; -1 removes it")),
+            optional("areas", Kind::Str, tr_const!("Address areas as I0:16, Q4:8 (inputs or outputs, start byte, size in bits); they set the start bytes; empty: from the start bytes and the description")),
             optional("device", Kind::Str, tr_const!("Device description id (empty: from the parts)")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
         ],
@@ -196,6 +197,7 @@ pub fn hardware_json(prj: &Project) -> Value {
                         "outputs": [m.outputs_used, m.description.as_ref().map(|d| d.outputs)],
                         "input_range": [m.input_start, m.input_bytes],
                         "output_range": [m.output_start, m.output_bytes],
+                        "areas": m.areas.iter().map(ToString::to_string).collect::<Vec<_>>(),
                     })
                 })
                 .collect();
@@ -317,12 +319,14 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 st.bus = bus;
                 st.network_name.clear();
             }
+            if let Some(v) = a.str("tag").filter(|v| st.tag != *v) {
+                st.tag.set(v);
+            }
             if let Some(c) = controller {
                 st.controller = c;
                 st.controller_name.clear();
             }
             for (key, field) in [
-                ("tag", &mut st.tag),
                 ("device", &mut st.device),
                 ("address", &mut st.address),
                 ("comment", &mut st.comment),
@@ -374,8 +378,10 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device description {}", d)));
             }
         }
+        let areas = a.str("areas").map(plc_hw::AddressArea::parse_list).transpose()?;
         let station = prj.plc.station_id(a.str("station").unwrap_or(""));
         let c = prj.plc_cards.entry(card.clone()).or_default();
+        let old = c.clone();
         if a.str("station").is_some() {
             c.station = station;
             c.station_name.clear();
@@ -396,9 +402,13 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.int("output_byte") {
             c.output_byte = (v >= 0).then_some(v as u32);
         }
+        match areas {
+            Some(areas) => c.set_areas(areas),
+            None => c.follow_starts(&old),
+        }
         // The rack of that number of the card's station, made where it has none.
         prj.settle_racks();
-        let readdress=a.flag("readdress") || a.int("start_byte").is_some() || a.int("output_byte").is_some()
+        let readdress=a.flag("readdress") || a.int("start_byte").is_some() || a.int("output_byte").is_some() || a.str("areas").is_some_and(|t| !t.trim().is_empty())
             || a.int("slot").is_some() && plc_hw::scheme_of(prj,&card)==Scheme::Rockwell;
         let n = if readdress {openecraft_core::plc::readdress(prj, &card)} else {0};
         let mut v = hardware_json(prj);

@@ -52,7 +52,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32).
     // 135: `generate_from_specification_file` reads a specification sheet on disk (roadmap 6.9);
     // 136: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
-    assert!(all().count() <= 136, "the project commands are plugin commands: {}", all().count());
+    // 137: `apply_library_files` reads the library files of a project folder on disk (roadmap 3.5);
+    // 138: `open_shared_project` asks the project server for a project and the rights on it (roadmap 4.11).
+    // 139: `setup_git` writes the git settings of a project folder's repository (roadmap 3.12).
+    assert!(all().count() <= 139, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -321,7 +324,7 @@ fn the_skill_names_only_commands_that_exist() {
 #[test]
 fn the_skill_has_the_schema_of_every_kind_of_file() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skill/schemas");
-    let generated = super::files::schemas().unwrap();
+    let generated = super::files::schemas(&openecraft_core::model::Project::default()).unwrap();
     let mut committed: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
     committed.sort();
     let mut named: Vec<String> = generated.keys().map(|kind| format!("{kind}.schema.json")).collect();
