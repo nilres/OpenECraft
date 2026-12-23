@@ -637,7 +637,7 @@ impl Repo {
         self.git(&["checkout", "-q", "-b", name, "start"]);
         let key = layout::project_key(&self.manifest).unwrap();
         self.work(|s| {
-            s.edit("work", |prj| prj.work_as(&Computer::new(|| computer), &key, 100 * computer)).unwrap();
+            crate::tools::edit_copy(s, "work", |prj| Ok(prj.work_as(&Computer::new(|| computer), &key, 100 * computer))).unwrap();
             edit(s);
         });
         self.commit(name);
