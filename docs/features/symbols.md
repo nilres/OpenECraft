@@ -152,6 +152,12 @@ placement. The symbols that fit all of them are offered as in the picker, and
 **Replace N symbols** draws the checked placements with the chosen one in one undo step;
 placements on released and generated pages and on pages locked by other users are
 counted and stay as they are.
+**Place in another representation** (right-click menu of a selected symbol of a device, or
+the ribbon beside **Replace symbol…**) draws its function once more: the next click on a
+page places the single-line symbol of a multi-line one (or the other way round), on an
+overview page the function's own symbol. The new symbol shows the data of the function
+(`place_function`); a refusal (a type drawn already, a page that does not allow it) is
+shown.
 The value of a row of an attribute block can be computed: a **block property** of the
 project has a format. **Format…** (in the row of the attribute block, in the **Property
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of

@@ -476,7 +476,7 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
         })?,
         Step::PartPicture { key, prim, file } => super::edit_copy(session, "set_part_picture", |prj| {
             let u = prj.symbols.iter_mut().find(|u| u.key == key).ok_or_else(gone)?;
-            let Some(Prim::PartPicture { name, data, .. }) = u.prims.get_mut(prim) else {
+            let Some(Prim::PartPicture { name, data, .. }) = u.prims.get_mut(prim).map(Prim::plain_mut) else {
                 return Err(tr("The part picture is no longer in the symbol").to_string());
             };
             *name = file.name;

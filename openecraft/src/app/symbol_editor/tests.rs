@@ -131,6 +131,22 @@ fn the_fallback_image_goes_to_the_part_picture_chosen_when_the_dialog_opened() {
 }
 
 #[test]
+fn the_fallback_image_goes_to_a_part_picture_with_a_condition() {
+    let (ctx, mut app) = app_with_symbols();
+    let prim = app.session.prj.symbols[1].prims.len() - 1;
+    app.session.edit(openecraft_core::engine::Origin::Editor, "condition", |prj| {
+        let draw = Box::new(prj.symbols[1].prims[prim].clone());
+        prj.symbols[1].prims[prim] = Prim::When { when: "usb".into(), draw };
+    });
+    app.symed.picture_target = Some(("picture".into(), prim));
+    app.symbol_picture_loaded(&ctx, file());
+    let picture = &app.session.prj.symbols[1].prims[prim];
+    assert!(matches!(picture, Prim::When { when, .. } if when == "usb"));
+    let Prim::PartPicture { name, .. } = picture.plain() else { panic!("part picture") };
+    assert_eq!(name, "a.png");
+}
+
+#[test]
 fn a_part_picture_removed_while_the_dialog_was_open_is_refused() {
     let (ctx, mut app) = app_with_symbols();
     let prim = app.session.prj.symbols[1].prims.len() - 1;

@@ -178,6 +178,12 @@ proposés comme dans le sélecteur, et **Remplacer N symboles** dessine les plac
 avec celui choisi en une seule étape d'annulation ; les placements sur les pages libérées et
 générées et sur les pages verrouillées par d'autres utilisateurs sont comptés et restent
 inchangés.
+**Placer dans une autre représentation** (menu contextuel d'un symbole sélectionné d'un
+appareil, ou le ruban à côté de **Remplacer le symbole…**) dessine sa fonction une fois de
+plus : le clic suivant sur une page place le symbole unifilaire d'un symbole multifilaire
+(ou l'inverse), sur une page de vue d'ensemble le propre symbole de la fonction. Le nouveau
+symbole affiche les données de la fonction (`place_function`) ; un refus (un type déjà
+dessiné, une page qui ne l'admet pas) est affiché.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,

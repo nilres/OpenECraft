@@ -4246,7 +4246,8 @@ impl Project {
         let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
         // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
         // 0.1.7 cannot read the condition of a graphic and drops the inputs of a symbol (roadmap 2.48).
-        let inputs = self.symbols.iter().any(|u| !u.inputs.is_empty() || crate::symlib::inputs::is_conditional(u))
+        // A page template has the symbols it places as copies of its own.
+        let inputs = self.symbols.iter().chain(self.page_templates.iter().flat_map(|t| t.content.symbol_defs.iter())).any(|u| !u.inputs.is_empty() || crate::symlib::inputs::is_conditional(u))
             || self.pages.iter().flat_map(|pg| &pg.symbols).any(|s| s.sym.contains('?') && s.library_key() != s.sym);
         let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
