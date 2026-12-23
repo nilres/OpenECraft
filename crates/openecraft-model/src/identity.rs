@@ -598,11 +598,15 @@ impl Project {
             self.name_rowless(rowless);
         }
         let names = &self.names;
-        let tag_of = |id: u64| names.tag_of(id).or_else(|| rowless.devices.get(&id).map(String::as_str));
-        self.devices.resolve_keys(tag_of);
-        self.strips.resolve_keys(tag_of);
-        self.plugs.resolve_keys(tag_of);
-        self.plc_cards.resolve_keys(tag_of);
+        let mut resolve = |tag_of: &dyn Fn(u64) -> Option<String>| {
+            self.devices.resolve_keys(tag_of);
+            self.strips.resolve_keys(tag_of);
+            self.plugs.resolve_keys(tag_of);
+            self.plc_cards.resolve_keys(tag_of);
+        };
+        // The row of the id that has the name first: one of a joined id takes only a tag that is free.
+        resolve(&|id| names.tag_of(id).map(String::from));
+        resolve(&|id| rowless.devices.get(&id).cloned());
         self.refresh_device_tags();
     }
 

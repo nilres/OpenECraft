@@ -210,7 +210,8 @@ impl Changeset {
         let (changed, kept) = storage::split_touched_in(new, old, &pages, present)?;
         let mut fields = storage::other_fields(new, old);
         if !moved.is_empty() {
-            fields.extend(crate::model::Project::REF_FIELDS.into_iter().filter(|field| *field != "pages"));
+            // The tables by device are keyed by the ids: the file of the id a tag had goes.
+            fields.extend(crate::model::Project::REF_FIELDS.into_iter().filter(|field| *field != "pages").chain(storage::BY_DEVICE));
         }
         let before = storage::split_scope(old, &pages, &fields, present)?;
         Ok(Changeset::assemble(Some(old), new, changed, &kept, before, present))

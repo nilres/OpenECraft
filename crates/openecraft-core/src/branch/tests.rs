@@ -283,3 +283,13 @@ fn branches_are_made_once_listed_and_discarded() {
     assert_eq!(branches.names(), ["b"]);
     assert!(fs.list(Path::new("/plant/branches")).unwrap().iter().all(|e| e.name == "b"));
 }
+
+/// The files of the tables by device are named by the id of the device: the conflict names its tag.
+#[test]
+fn a_conflict_in_the_data_of_a_device_names_its_tag() {
+    let tag = demo_project().devices.keys().next().unwrap().clone();
+    let (mut main, b) = branched(|p| p.devices.entry(tag.clone()).or_default().description = "Branch".into());
+    main.devices.entry(tag.clone()).or_default().description = "Project".into();
+    let conflicts = b.merge(&main, &BTreeMap::new()).unwrap_err();
+    assert!(conflicts.iter().any(|c| c.file.starts_with("data/devices/") && c.place.contains(&tag) && !c.place.contains('~')), "{conflicts:?}");
+}

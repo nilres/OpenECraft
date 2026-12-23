@@ -123,7 +123,8 @@ impl Branch {
             theirs.remove(storage::NEXT_ID_FILE);
         }
         let (mut files, found) = storage::merge::merge_files(&base, &ours, &theirs);
-        let conflicts = conflicts_of(&found);
+        let mut conflicts = conflicts_of(&found);
+        name_devices(&mut conflicts, [&ours, &theirs], [main, &head]);
         let open: Vec<Conflict> = conflicts.iter().filter(|c| !take.contains_key(&c.file)).cloned().collect();
         if !open.is_empty() {
             return Err(open);
@@ -255,6 +256,25 @@ fn conflicts_of(found: &[String]) -> Vec<Conflict> {
     }).collect();
     out.sort();
     out
+}
+
+/// Names the device of each conflict in a table by device by its tag: the file and the place name only its id.
+fn name_devices(conflicts: &mut [Conflict], sides: [&Files; 2], projects: [&Project; 2]) {
+    if conflicts.is_empty() {
+        return;
+    }
+    let projects = projects.map(|prj| prj.complete());
+    for c in conflicts {
+        let field = c.file.strip_prefix("data/").and_then(|rest| rest.split_once('/')).map(|(field, _)| field);
+        if !field.is_some_and(|field| storage::BY_DEVICE.contains(&field)) {
+            continue;
+        }
+        let row = |files: &Files| serde_json::from_slice::<BTreeMap<String, serde::de::IgnoredAny>>(files.get(&c.file)?).ok()?.into_keys().next();
+        let Some(key) = sides.into_iter().find_map(row) else { continue };
+        let Some((id, _)) = crate::model::device_ref::key_id(&key) else { continue };
+        let Some(tag) = projects.iter().find_map(|prj| prj.names.tag_of(id)) else { continue };
+        c.place = if c.place.contains(&key) { c.place.replacen(&key, tag, 1) } else { format!("{tag}: {}", c.place) };
+    }
 }
 
 /// The file `name` of `files` alone.

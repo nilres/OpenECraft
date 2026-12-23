@@ -503,8 +503,10 @@ fn a_dated_newest_format_raises_the_files_of_the_format() {
 /// names the old device by id.
 #[test]
 fn a_page_whose_tag_is_another_device_now_is_written_again() {
-    let old = with_cables().complete().into_owned();
+    let mut old = with_cables().complete().into_owned();
     let tag = old.pages[1].symbols.iter().find(|s| !s.tag.is_empty() && !s.is_cable_symbol()).unwrap().tag.clone();
+    old.devices.entry(tag.clone()).or_default();
+    let id = old.names.get(&tag).copied().unwrap();
     let (new, set) = edited(&old, |p| {
         let id = p.names.remove(&tag).unwrap();
         p.names.insert("-K990".into(), id);
@@ -521,4 +523,7 @@ fn a_page_whose_tag_is_another_device_now_is_written_again() {
     assert_eq!(tags(&storage::join(&files).unwrap().0), tags(&new));
     let touched = Changeset::touched_in(&old, &new, &set, &storage::nothing_present).unwrap();
     assert!(touched == Changeset::between(Some(&old), &new).unwrap());
+    // The row of the device is in the file of its new id alone.
+    let row = |id: u64| storage::record_path("data/devices", &storage::file_stem(&crate::model::device_ref::id_key(id, None)), true);
+    assert!(touched.removed.contains(&row(id)) && touched.records.contains_key(&row(new.names.get(&tag).copied().unwrap())), "{:?}", touched.removed);
 }

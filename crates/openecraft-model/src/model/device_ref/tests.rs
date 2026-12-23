@@ -195,3 +195,15 @@ fn the_items_of_a_macro_keep_their_texts() {
     let back = Project::read_json(&prj.to_json()).unwrap();
     assert_eq!(back.layout.macros[0].items[0].tag, "-K1");
 }
+
+/// Two branches that each added a device of one name: its data is that of the id that keeps the name, whatever the
+/// order of the ids as texts; the other row stays under its id for `verify`.
+#[test]
+fn the_row_of_the_id_that_keeps_the_name_is_the_data_of_the_device() {
+    let mut v: serde_json::Value = serde_json::from_str(&held().to_json()).unwrap();
+    v["names"].as_array_mut().unwrap().push(serde_json::json!({ "id": 105, "name": "-K1" }));
+    v["devices"] = serde_json::json!({ "~105": { "description": "Second" }, "~77": { "description": "First" } });
+    let back = Project::read_json(&v.to_string()).unwrap();
+    let description = |tag: &str| back.devices.get(tag).map(|d| d.description.as_str());
+    assert_eq!((description("-K1"), description("?105")), (Some("First"), Some("Second")));
+}

@@ -278,6 +278,12 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   of layout 24 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
   layout 25 by its layout and an archive of it by the archive version 18; a project with scripts is written in the
   newest file format.
+- Keys by ID (split layout 9, folder layout 26, roadmap 2.2b PR 5d): no new kind. The rows of the tables by device
+  (`data/devices/`, `strips/`, `plugs/`, `plc_cards/`) are keyed by the ID of their device (`~17`) and their files named
+  by it, the layings of the routes and the fluid links by the IDs of their devices or cable (`~17:A1|~23:B2`, `~9`), so
+  that a rename changes the name row alone. The first save or commit of an older folder writes them and removes the files
+  named by tags. Older builds refuse a folder of layout 26 by its layout and an archive of it by its file format
+  (2026.12.22), so the archive version stays 18.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own

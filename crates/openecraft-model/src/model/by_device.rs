@@ -176,12 +176,12 @@ impl<T> ByDevice<T> {
 
     /// Moves the rows read under the key of the id of their device (`~17`, read as `?17`:
     /// [`super::device_ref::read_key`]) to the tag `tag_of` gives the id; a row of an id without
-    /// one keeps its `?17`.
-    pub fn resolve_keys<'a>(&mut self, tag_of: impl Fn(u64) -> Option<&'a str>) {
+    /// one, or whose tag has a row already, keeps its `?17` (`verify` lists it).
+    pub fn resolve_keys(&mut self, tag_of: impl Fn(u64) -> Option<String>) {
         let waiting: Vec<(String, u64)> = self.tags.keys().filter_map(|t| Some((t.clone(), t.strip_prefix('?')?.parse().ok()?))).collect();
         for (text, id) in waiting {
             if let Some(tag) = tag_of(id) {
-                self.rename(&text, tag);
+                self.rename(&text, &tag);
             }
         }
     }
