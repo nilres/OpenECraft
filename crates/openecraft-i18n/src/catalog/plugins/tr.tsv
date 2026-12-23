@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Bir panodan çıkan ve boş rakor bulamayan her kablo için kendi boyutunda bir kablo rakoru ekler: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Sağ komşuya bir kablo geçişi ekler: her iki yan duvarda karşılıklı yuvarlak kesimler; panolar arasındaki teller buradan geçer
 Adds a configurator rule: insert a page macro when the condition holds	Bir yapılandırıcı kuralı ekler: koşul sağlandığında bir sayfa makrosu ekle
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Bir telin, kablonun veya tüpün güzergâhına, verilen noktaya en yakın geçtiği yerde bir ara nokta ekler: güzergâh ara noktalarından geçer, bükme yarıçapını korur ve her şeyden uzak kalır
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Bir panoya montaj düzlemi ekler: her iki tarafında cihaz, ray ve kablo kanalı taşıyan mesafe parçalı bir plaka, bir bölme, bir bariyer veya bir döner çerçeve (yüzeyler plane1a, plane1b, ...); bölmeler ve bariyerler onu bölmelere ayırır
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Saha güzergâh ağına bir düğüm ekler (kavşak, geçiş, bir panoya veya cihaza ulaşılan nokta)
 Adds a page	Bir sayfa ekler
@@ -206,7 +205,6 @@ Connection point designations, comma separated, e.g. 13,14	Bağlantı noktası t
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Bağlantı noktası, ör. -K1:13, veya bir cihaz, ör. -K1 (tüm bağlantı noktaları)
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
-Connects two ports of stations with a network cable; connections already on these ports are replaced	İstasyonların iki portunu bir ağ kablosuyla bağlar; bu portlardaki mevcut bağlantılar değiştirilir
 Constraints of the panel layout	Pano yerleşiminin kısıtları
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Bir kütüphane öğesini, projenin şu an çözdüğü haliyle veya başka bir standarttan, General dışındaki bir standarda kopyalar
 Copies function texts between the single-line diagram and the schematic where one side is empty	Bir tarafın boş olduğu yerlerde fonksiyon metinlerini tek hat şeması ile şema arasında kopyalar
@@ -407,7 +405,6 @@ First byte of the outputs if it differs; -1 removes it	Farklıysa çıkışları
 First counter value (default 1)	İlk sayaç değeri (varsayılan 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Önce harfleri projenin harf kodlarına uymayan cihazlara sınıflarının kodunu ver (-K3'ten -QA3'e, tüm işlevleriyle)
 First page number (default 1)	İlk sayfa numarası (varsayılan 1)
-First port as station:port, e.g. PLC1:X1 P2	istasyon:port biçiminde ilk port, ör. PLC1:X1 P2
 First row with the column names	Sütun adlarını içeren ilk satır
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Bir panonun veya her panonun alan ızgarasındaki tüm panellerin plastik kapaklarını takar ya da hepsini çıkarır
 Fix the errors	Hataları düzelt
@@ -1081,7 +1078,6 @@ Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
 Points in between: [[x, y], …]	Aradaki noktalar: [[x, y], …]
 Points in mm: [[x, y], …]	mm cinsinden noktalar: [[x, y], …]
-Port as station:port	istasyon:port biçiminde port
 Port must be given as station:port: {}	Port istasyon:port biçiminde verilmelidir: {}
 Port {} is not connected	Port {} bağlı değil
 Position down in metres	Metre cinsinden aşağı konum
@@ -1160,7 +1156,6 @@ Remove the scheme from the project	Şemayı projeden kaldır
 Remove the type: its pages take the built-in type of their kind	Tipi kaldır: sayfaları türlerinin yerleşik tipini alır
 Remove unused definitions (default: false)	Kullanılmayan tanımları kaldır (varsayılan: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Bir bağlantı sınıfını kaldırır; telleri ve bağlantı tanım noktaları sınıfı kaybeder ve değerlerini yeniden potansiyelden veya proje varsayılanından alır
-Removes a control point of the route of a wire, cable or tube, or all of them	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı ya da tümünü kaldırır
 Removes a copper bar	Bir bakır barayı kaldırır
 Removes a layer; its items move to the default layer	Bir katmanı kaldırır; öğeleri varsayılan katmana taşınır
 Removes a library item from a standard other than General	General dışındaki bir standarttan bir kütüphane öğesini kaldırır
@@ -1240,7 +1235,6 @@ Saves the planned devices of a segment as a template	Bir segmentin planlanmış 
 Saves the properties placed at a symbol as a placement scheme	Bir sembole yerleştirilen özellikleri yerleştirme şeması olarak kaydeder
 Saw cut	Testere kesimi
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Ölçek 1 : n: çizimin milimetresi, sayfanın milimetresi başına (bir seviyenin altında 1)
-Second port as station:port	istasyon:port biçiminde ikinci port
 Seconds for the whole way (default: 1)	Tüm yolun saniye cinsinden süresi (varsayılan: 1)
 Segment path, e.g. Plant/Area 1	Segment yolu, ör. Plant/Area 1
 Segments not to use, comma separated	Kullanılmayacak segmentler, virgülle ayrılmış
@@ -1688,7 +1682,6 @@ X of the point in mm from the left of the enclosure	Noktanın panonun solundan m
 X position in mm	mm cinsinden X konumu
 Y of the point in mm from the top of the enclosure	Noktanın panonun üstünden mm cinsinden Y değeri
 Y position in mm (downwards)	mm cinsinden Y konumu (aşağı doğru)
-Z of the point in mm from the rear wall of the enclosure	Noktanın panonun arka duvarından mm cinsinden Z değeri
 along needs the side auto	along, auto tarafını gerektirir
 any, wires, cables or tubes	any, wires, cables veya tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) veya document (&)

@@ -71,8 +71,8 @@ fn the_double_door_of_a_catalog_cabinet_has_its_leaves_everywhere() {
     let (pw, _) = e.plate_size();
     let device = |x: f32| PanelItem { id: x as u64, face: Face::Door, kind: crate::panel::ItemKind::Device, x, y: 300.0, w: 40.0, h: 40.0, d: 30.0, ..Default::default() };
     let (left, right) = (device(100.0), device(600.0));
-    assert_eq!(wiring_end(&e, &left, None).0.pos.x, 0.0);
-    assert_eq!(wiring_end(&e, &right, None).0.pos.x, pw);
+    assert_eq!(wiring_end(&e, &left, None, false).0.pos.x, 0.0);
+    assert_eq!(wiring_end(&e, &right, None, false).0.pos.x, pw);
     // Over the joint: a warning.
     e.items = vec![left, right, device(260.0)];
     let found: Vec<_> = validate(&prj, &e).into_iter().filter(|f| f.kind == CheckKind::Outside).collect();

@@ -1,10 +1,15 @@
 //! Choosing how wire ends are terminated (bare, ferrule, ring terminal, …) in the
 //! properties of a wire or a cable ([`openecraft_core::production::termination_of`]).
 
+use super::routing_ui::{RouteRef, PICK};
 use super::PanelUi;
 use egui::RichText;
 use openecraft_core::analysis::Analysis;
+use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::model::Project;
+use openecraft_core::geom::{dist_to_segment, P};
+use openecraft_core::parts::opening_depth;
+use openecraft_core::parts::vec3::V3;
 use openecraft_core::production::{self, Termination};
 use openecraft_i18n::{tr, tr_fmt};
 
@@ -57,6 +62,38 @@ pub(super) fn core_ends(prj: &Project, an: &Analysis, cable: &str) -> Vec<(Strin
         .collect()
 }
 
+/// An end of a wire or core: its connection point, its other end and its cross-section.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct EndOf {
+    pub at: String,
+    pub to: String,
+    pub cross_section: String,
+}
+
+/// The lengths of the ferrule at `end` to choose from; the one picked and what it is
+/// shortened to ([`production::set_sleeve`]).
+fn sleeves(ui: &mut egui::Ui, prj: &Project, ends: &production::Ends, end: &EndOf) -> Option<(f32, f32)> {
+    let e = ends.end(prj, &end.at, &end.to, &end.cross_section)?;
+    let f = e.ferrule?;
+    let twin = e.kind == Termination::TwinFerrule;
+    let depth = opening_depth(ends.depth(&end.at));
+    let chosen = prj.layout.terminations.iter().find(|t| t.at == end.at.as_str() && t.to == end.to.as_str()).map_or(0.0, |t| t.sleeve);
+    let mut picked = None;
+    if ui.selectable_label(chosen == 0.0, tr_fmt!("Fitting the terminal ({} mm)", f.fitting(twin, depth))).clicked() {
+        picked = Some((0.0, 0.0));
+    }
+    for l in f.lengths(twin) {
+        let text = if l > depth { tr_fmt!("{} mm, looks out {} mm", l, l - depth) } else { format!("{l} mm") };
+        if ui.selectable_label(chosen == l && !f.cut(), text).clicked() {
+            picked = Some((l, 0.0));
+        }
+    }
+    if f.whole > depth && ui.selectable_label(f.cut(), tr_fmt!("{} mm, shortened to {} mm", f.whole, depth)).clicked() {
+        picked = Some((f.whole, depth));
+    }
+    picked
+}
+
 /// The termination of all wires (or cores) at a connection point or device without a
 /// choice of their own.
 fn default_at(prj: &Project, at: &str) -> Termination {
@@ -64,6 +101,44 @@ fn default_at(prj: &Project, at: &str) -> Termination {
 }
 
 impl PanelUi {
+    /// The menu entries of a ferrule right-clicked in the 3D view: another length, shorten
+    /// it to the depth of its terminal.
+    pub(super) fn ferrule_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
+        let Some(end) = &self.ferrule_clicked.clone() else { return };
+        let Some(e) = an.ends.end(prj, &end.at, &end.to, &end.cross_section) else { return };
+        let Some(f) = e.ferrule else { return };
+        ui.label(RichText::new(format!("{}: {}", end.at, e.describe())).weak());
+        let mut picked = None;
+        ui.menu_button(tr("Ferrule length"), |ui| picked = sleeves(ui, prj, &an.ends, end));
+        let depth = opening_depth(an.ends.depth(&end.at));
+        if e.looks_out(depth) > 0.0 && ui.button(tr_fmt!("Shorten ferrule to {} mm", depth)).on_hover_text(tr("The metal sleeve is longer than the opening of the connection point is deep (8 mm where the part does not tell it): cuts it to that depth, and the wire is stripped as long")).clicked() {
+            picked = Some((f.whole, depth));
+        }
+        if f.cut() && ui.button(tr("Ferrule in full length")).clicked() {
+            picked = Some((f.whole, 0.0));
+        }
+        if let Some((sleeve, cut)) = picked {
+            if let Err(error) = production::set_sleeve(prj.write(), &an.ends, &end.at, &end.to, &end.cross_section, sleeve, cut) {
+                self.status = error;
+            }
+            ui.close();
+        }
+        ui.separator();
+    }
+
+    /// The end of the wire or cable selected whose ferrule (of `ferrules`, seen through
+    /// `on_screen`) lies under the pointer at `ptr`.
+    pub(super) fn ferrule_near(&self, an: &Analysis, ferrules: &[(EndOf, [V3; 2], RouteRef)], on_screen: impl Fn(V3) -> Option<P>, ptr: P) -> Option<EndOf> {
+        let (wire, route) = (self.wire_index(an), self.selected_route.as_deref());
+        let mine = |t: &RouteRef| match t {
+            RouteRef::Wire(wi) => wire == Some(*wi),
+            RouteRef::Item(key) => route == Some(key.as_str()),
+            RouteRef::None => false,
+        };
+        let seen = ferrules.iter().filter(|(_, _, t)| mine(t)).filter_map(|(end, [a, b], _)| Some((dist_to_segment(ptr, on_screen(*a)?, on_screen(*b)?), end)));
+        seen.filter(|(d, _)| *d <= PICK).min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, end)| end.clone())
+    }
+
     /// The two ends of a wire of `cross_section` from `from` to `to`, each with the
     /// choice of its termination and what it gets; a twin ferrule is chosen for both
     /// wires at the connection point ([`production::choose_termination`]).
@@ -83,6 +158,18 @@ impl PanelUi {
                 ui.label("");
                 ui.label(RichText::new(gets(prj, &an.ends, at, other, cross_section)).weak());
                 ui.end_row();
+                let end = EndOf { at: at.into(), to: other.into(), cross_section: cross_section.into() };
+                if let Some(f) = an.ends.end(prj, at, other, cross_section).and_then(|e| e.ferrule) {
+                    ui.label("");
+                    let mut picked = None;
+                    egui::ComboBox::from_id_salt(("ferrule_length", at, other)).selected_text(tr_fmt!("Ferrule {} mm", f.length)).width(150.0).show_ui(ui, |ui| picked = sleeves(ui, prj, &an.ends, &end));
+                    if let Some((sleeve, cut)) = picked {
+                        if let Err(error) = production::set_sleeve(prj, &an.ends, at, other, cross_section, sleeve, cut) {
+                            self.status = error;
+                        }
+                    }
+                    ui.end_row();
+                }
             }
         });
     }

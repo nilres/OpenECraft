@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Přidá kabelovou vývodku příslušné velikosti pro každý kabel, který opouští skříň a nenajde volnou vývodku: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Přidá kabelovou průchodku k pravému sousedovi: kruhové výřezy proti sobě v obou bočních stěnách; vodiče mezi skříněmi jí procházejí
 Adds a configurator rule: insert a page macro when the condition holds	Přidá pravidlo konfigurátoru: vložit makro stránky, je-li splněna podmínka
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Přidá průchozí bod do trasy vodiče, kabelu nebo trubky tam, kde vede nejblíže k zadanému bodu: trasa vede přes průchozí body, drží poloměr ohybu a vyhýbá se všemu
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Přidá do rozváděče montážní rovinu: desku na distančních sloupcích, přepážku, kryt nebo výklopný rám, který na obou stranách nese přístroje, lišty a kabelové žlaby (plochy plane1a, plane1b, ...); přepážky a kryty jej dělí na oddíly
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Přidá uzel sítě tras v poli (odbočení, průchodka, místo, kde trasa dosáhne skříně nebo přístroje)
 Adds a page	Přidá stránku
@@ -205,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Označení přípojn�
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Připojovací bod, např. -K1:13, nebo zařízení, např. -K1 (všechny jeho připojovací body)
 Connector id (required unless removing)	ID konektoru (povinné, pokud se neodebírá)
 Connects two connection points with wires routed around symbols and other wires	Propojí dva přípojné body vodiči vedenými kolem symbolů a jiných vodičů
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Spojí dva porty stanic síťovým kabelem; stávající spojení na těchto portech se nahradí
 Constraints of the panel layout	Vazby rozložení rozvaděče
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Zkopíruje položku knihovny do jiné normy než General, jak ji projekt nyní řeší, nebo z jiné normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Zkopíruje texty funkcí mezi jednopólovým schématem a schématem zapojení tam, kde je jedna strana prázdná
@@ -406,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	První bajt výstupů, po
 First counter value (default 1)	První hodnota čítače (výchozí 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Nejprve dát přístrojům, jejichž písmena neodpovídají písmenným kódům projektu, kód jejich třídy (-K3 na -QA3, se všemi jejich funkcemi)
 First page number (default 1)	Číslo první stránky (výchozí 1)
-First port as station:port, e.g. PLC1:X1 P2	První port jako stanice:port, např. PLC1:X1 P2
 First row with the column names	První řádek s názvy sloupců
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Nasadí plastové kryty všech polí mřížky polí skříně nebo každé skříně, nebo je všechny sejme
 Fix the errors	Opravit chyby
@@ -1078,7 +1075,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]
 Points in mm: [[x, y], …]	Body v mm: [[x, y], …]
-Port as station:port	Port jako stanice:port
 Port must be given as station:port: {}	Port musí být zadán jako stanice:port: {}
 Port {} is not connected	Port {} není připojen
 Position down in metres	Poloha dolů v metrech
@@ -1157,7 +1153,6 @@ Remove the scheme from the project	Odebrat schéma z projektu
 Remove the type: its pages take the built-in type of their kind	Odebrat typ: jeho stránky dostanou vestavěný typ svého druhu
 Remove unused definitions (default: false)	Odebrat nepoužívané definice (výchozí: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Odstraní třídu spojení; její vodiče a body definice spojení třídu ztratí a převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
-Removes a control point of the route of a wire, cable or tube, or all of them	Odstraní průchozí bod trasy vodiče, kabelu nebo trubky, nebo všechny
 Removes a copper bar	Odebere měděnou přípojnici
 Removes a layer; its items move to the default layer	Odstraní vrstvu; její objekty se přesunou do výchozí vrstvy
 Removes a library item from a standard other than General	Odebere položku knihovny z jiné normy než General
@@ -1237,7 +1232,6 @@ Saves the planned devices of a segment as a template	Uloží plánované příst
 Saves the properties placed at a symbol as a placement scheme	Uloží vlastnosti umístěné u symbolu jako schéma umístění
 Saw cut	Řez pilou
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Měřítko 1 : n: milimetry výkresu na milimetr stránky (1 pod hladinou)
-Second port as station:port	Druhý port jako stanice:port
 Seconds for the whole way (default: 1)	Sekundy na celou dráhu (výchozí: 1)
 Segment path, e.g. Plant/Area 1	Cesta segmentu, např. Plant/Area 1
 Segments not to use, comma separated	Úseky, které se nemají použít, oddělené čárkou
@@ -1685,7 +1679,6 @@ X of the point in mm from the left of the enclosure	X bodu v mm od levé strany 
 X position in mm	Poloha X v mm
 Y of the point in mm from the top of the enclosure	Y bodu v mm od horní strany skříně
 Y position in mm (downwards)	Poloha Y v mm (směrem dolů)
-Z of the point in mm from the rear wall of the enclosure	Z bodu v mm od zadní stěny skříně
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) nebo document (&)

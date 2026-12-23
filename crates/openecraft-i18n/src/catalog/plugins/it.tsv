@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Aggiunge un pressacavo della sua misura per ogni cavo che esce da un armadio e non trova un pressacavo libero: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Aggiunge un passaggio cavi verso il vicino a destra: aperture rotonde affacciate in entrambe le pareti laterali; i conduttori tra gli armadi passano attraverso di esso
 Adds a configurator rule: insert a page macro when the condition holds	Aggiunge una regola del configuratore: inserisce una macro di pagina quando la condizione è soddisfatta
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Aggiunge un punto di passaggio al percorso di un conduttore, cavo o tubo dove passa più vicino al punto dato: il percorso passa per i suoi punti di passaggio, mantiene il raggio di curvatura ed è libero da tutto
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Aggiunge un piano di montaggio a un armadio: una piastra su distanziali, un divisorio, una barriera o un telaio girevole che porta dispositivi, guide e canaline su entrambi i lati (facce plane1a, plane1b, ...); divisori e barriere lo dividono in compartimenti
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Aggiunge un nodo della rete dei percorsi cavi (diramazione, attraversamento, punto in cui si raggiunge un armadio o un dispositivo)
 Adds a page	Aggiunge una pagina
@@ -205,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Designazioni dei punt
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punto di connessione, ad es. -K1:13, o un dispositivo, ad es. -K1 (tutti i suoi punti di connessione)
 Connector id (required unless removing)	ID del connettore (obbligatorio tranne che per la rimozione)
 Connects two connection points with wires routed around symbols and other wires	Collega due punti di connessione con conduttori instradati attorno ai simboli e agli altri conduttori
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Collega due porte di stazioni con un cavo di rete; i collegamenti già presenti su queste porte vengono sostituiti
 Constraints of the panel layout	Vincoli della disposizione del quadro
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copia un elemento di libreria in una norma diversa da General, come il progetto lo risolve ora o da un'altra norma
 Copies function texts between the single-line diagram and the schematic where one side is empty	Copia i testi di funzione tra lo schema unifilare e lo schema dove un lato è vuoto
@@ -406,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Primo byte delle uscite, 
 First counter value (default 1)	Primo valore del contatore (predefinito 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dare prima ai dispositivi le cui lettere non corrispondono ai codici letterali del progetto il codice della loro classe (da -K3 a -QA3, con tutte le loro funzioni)
 First page number (default 1)	Primo numero di pagina (predefinito 1)
-First port as station:port, e.g. PLC1:X1 P2	Prima porta come stazione:porta, ad es. PLC1:X1 P2
 First row with the column names	Prima riga con i nomi delle colonne
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monta le coperture in plastica di tutti i campi della griglia di un involucro, o di ogni involucro, o le toglie tutte
 Fix the errors	Correggi gli errori
@@ -1078,7 +1075,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Connettori e relativi pin
 Points in between: [[x, y], …]	Punti intermedi: [[x, y], …]
 Points in mm: [[x, y], …]	Punti in mm: [[x, y], …]
-Port as station:port	Porta come stazione:porta
 Port must be given as station:port: {}	La porta deve essere indicata come stazione:porta: {}
 Port {} is not connected	La porta {} non è collegata
 Position down in metres	Posizione verso il basso in metri
@@ -1157,7 +1153,6 @@ Remove the scheme from the project	Rimuovi lo schema dal progetto
 Remove the type: its pages take the built-in type of their kind	Rimuovi il tipo: le sue pagine assumono il tipo predefinito della loro specie
 Remove unused definitions (default: false)	Rimuovi le definizioni non utilizzate (predefinito: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Rimuove una classe di collegamento; i suoi conduttori e punti di definizione collegamento perdono la classe e riprendono i valori dal potenziale o dal valore predefinito del progetto
-Removes a control point of the route of a wire, cable or tube, or all of them	Rimuove un punto di passaggio del percorso di un conduttore, cavo o tubo, o tutti
 Removes a copper bar	Rimuove una barra di rame
 Removes a layer; its items move to the default layer	Rimuove un livello; i suoi elementi passano al livello predefinito
 Removes a library item from a standard other than General	Rimuove un elemento di libreria da una norma diversa da General
@@ -1237,7 +1232,6 @@ Saves the planned devices of a segment as a template	Salva i dispositivi pianifi
 Saves the properties placed at a symbol as a placement scheme	Salva le proprietà posizionate su un simbolo come schema di posizionamento
 Saw cut	Taglio della sega
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Scala 1 : n: millimetri del disegno per millimetro della pagina (1 sotto un piano)
-Second port as station:port	Seconda porta come stazione:porta
 Seconds for the whole way (default: 1)	Secondi per l'intera corsa (predefinito: 1)
 Segment path, e.g. Plant/Area 1	Percorso del segmento, ad es. Plant/Area 1
 Segments not to use, comma separated	Tratti da non utilizzare, separati da virgola
@@ -1685,7 +1679,6 @@ X of the point in mm from the left of the enclosure	X del punto in mm dalla sini
 X position in mm	Posizione X in mm
 Y of the point in mm from the top of the enclosure	Y del punto in mm dall'alto dell'armadio
 Y position in mm (downwards)	Posizione Y in mm (verso il basso)
-Z of the point in mm from the rear wall of the enclosure	Z del punto in mm dalla parete posteriore dell'armadio
 along needs the side auto	along richiede il lato auto
 any, wires, cables or tubes	any, wires, cables o tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) o document (&)

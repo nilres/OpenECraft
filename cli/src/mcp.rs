@@ -348,7 +348,13 @@ pub(crate) fn only_branch(branch: &str) -> String {
 
 /// The branch from `OPENECRAFT_MCP_BRANCH`, if set.
 pub fn branch_from_env() -> Option<String> {
-    std::env::var("OPENECRAFT_MCP_BRANCH").ok().map(|b| b.trim().to_string()).filter(|b| !b.is_empty())
+    branch_of(std::env::var_os("OPENECRAFT_MCP_BRANCH"))
+}
+
+/// The branch a value of `OPENECRAFT_MCP_BRANCH` names; none for an empty one. One that is not UTF-8 stays a name, which
+/// is none of a branch: a boundary the user asked for fails closed.
+fn branch_of(value: Option<std::ffi::OsString>) -> Option<String> {
+    value.map(|b| b.to_string_lossy().trim().to_string()).filter(|b| !b.is_empty())
 }
 
 /// What the loop of the server hears: a message, the end of the input, or a request of
@@ -499,9 +505,10 @@ pub fn attach(
             .as_ref()
             .and_then(|v| v.pointer("/params/_meta/io.modelcontextprotocol~1protocolVersion").and_then(Value::as_str).map(str::to_string))
             .or_else(|| negotiated.clone());
-        let mut request = openecraft_client::ehttp::Request::post(url, line.into_bytes());
-        request.headers.insert("Content-Type", "application/json");
-        request.headers.insert("Accept", "application/json, text/event-stream");
+        // Not `Request::post`: `insert` would add to its default headers, and the
+        // endpoint refuses a repeated one.
+        let headers = &[("Content-Type", "application/json"), ("Accept", "application/json, text/event-stream")];
+        let mut request = openecraft_client::ehttp::Request::new(openecraft_client::ehttp::Method::POST, url, headers).with_body(line.into_bytes());
         request.headers.insert("Authorization", format!("Bearer {token}"));
         if let Some(version) = &version {
             request.headers.insert("MCP-Protocol-Version", version.clone());
@@ -529,11 +536,16 @@ pub fn attach(
             }
             Ok(r) if r.status == 202 => None,
             Ok(r) => id.map(|id| {
-                let body = String::from_utf8_lossy(&r.bytes).trim().to_string();
-                if body.starts_with('{') {
-                    body
-                } else {
-                    mcp::error(id, -32000, &format!("the editor answered {} {}", r.status, r.status_text)).to_string()
+                match serde_json::from_slice::<Value>(&r.bytes) {
+                    Ok(mut body) if body.is_object() => {
+                        // A request refused before its message was read: the agent
+                        // finds its request by the id.
+                        if body["id"].is_null() {
+                            body["id"] = id;
+                        }
+                        body.to_string()
+                    }
+                    _ => mcp::error(id, -32000, &format!("the editor answered {} {}", r.status, r.status_text)).to_string(),
                 }
             }),
             Err(e) => id.map(|id| mcp::error(id, -32000, &format!("the editor cannot be reached: {e}")).to_string()),

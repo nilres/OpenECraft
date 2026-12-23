@@ -487,6 +487,7 @@ No report block {}	Niciun bloc de raport {}
 No revision {}	Nicio revizie {}
 No room named {}	Nicio încăpere cu numele {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
+No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No rule {}	Nicio regulă {}
 No scenario named {}	Niciun scenariu cu numele {}
 No segment {}	Nu există segmentul {}
@@ -540,6 +541,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web 
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
+Opening	Deschidere
 Operating pressure	Presiune de lucru
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
@@ -737,6 +739,7 @@ Rotation	Rotire
 Round	Rotund
 Route	Traseu
 Routing	Pozare
+Routing rules	Reguli de pozare
 Rows of modules (east-west: rows of pairs)	Rânduri de module (est-vest: rânduri de perechi)
 Rule	Regulă
 Rule set	Set de reguli
@@ -1006,6 +1009,7 @@ yes	da
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
+{} is not a number	{} nu este un număr
 {} is not defined	{} nu este definit
 {} is used by: {}	{} este folosit de: {}
 {} lx	{} lx
