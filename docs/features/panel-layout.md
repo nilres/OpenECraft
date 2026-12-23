@@ -102,7 +102,12 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   of 2.5 mm², 18 AWG the one of 0.75 mm². The check *Ferrule sizes* names the wire ends
   no ferrule fits (above 50 mm², twin ferrules above 16 mm²); terminated bare
   on purpose (*Bare conductor*), such an end is no longer reported; they are not in the bill
-  of materials. A ferrule or crimped terminal does not bend: the wire or core runs
+  of materials. Its length is the longest standard one that goes into the opening of the
+  connection point, as deep as the part tells it (8 mm where it does not); a longer one
+  looks out of it in the 3D view. *Ferrule length*, in the context menu of a ferrule in
+  the 3D view and at the wire ends of the properties, chooses another length, *Shorten
+  ferrule* cuts it to the depth of the opening (`set_ferrule_length`).
+  A ferrule or crimped terminal does not bend: the wire or core runs
   straight out of its connection point as far as it reaches (with its collar or
   insulated sleeve) and bends only behind it. The 3D routing plans that straight way
   out where the space in front of the connection point is free; where it is not (a
@@ -1266,6 +1271,27 @@ it, cables in 3D included. A *set length* counts for the wires and hoses instead
 length drawn; cables routed in 3D keep the length drawn. The command `edit_routing_path`
 changes a path.
 
+**Routing rules for a wire.** A rule leads a wire through chosen cable ducts and routing
+paths of the mounting plate, or round them. The rules are one ordered list in the project
+(roadmap 2.27):
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  wire -K1:4 -> -X1:2    avoid duct A, through path "P1"
+```
+
+The wire runs through the ducts and paths of its rule in their order, and the routing lays
+what is between them; it counts in the duct fill there. The order of the list is the
+priority: rules that do not disagree all apply, and where two disagree the higher one wins.
+Closed paths and the classes a path refuses hold for every wire, whatever a rule says. A
+rule names ducts and paths by their ID and follows a renamed device. A step whose duct is
+deleted, or that no way of the wire passes, is skipped: the other steps still hold and the
+check *Routing rules* names the step and the reason. A wire led by a rule keeps to the ducts
+when wires are routed in 3D, and its control points are not used. Cores of a cable, wires
+on the door alone and wires of a cabinet without cable ducts are not led. The commands
+`add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` and
+`list_route_rules` write and list the rules.
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is
@@ -1407,34 +1433,125 @@ cabinet stays free for the routes. Frozen, such a route keeps its legs.
 **Control points.** A wire, cable or tube is led another way by control points:
 right-click its route over the mounting plate, on a wall of a room (the front view of a
 room shows the routes seen from the face, its wires too) or in the 3D view and choose
-*Add control point*; the point goes onto the route where it was clicked, numbered along
-it. A right click keeps the wire, cable or tube selected where it runs there: in a
-cable duct, where wires lie on top of each other, click the wire first (again for the
-next one), then right-click it. A wire with control points is routed in 3D from connection point to connection
-point like a cable (one laid in the cable ducts leaves them), without them it goes back
-to the ducts; a wire to the door takes none (the routing reports an error for it).
-Drag a control point to move it:
-in the front view on the face shown (it keeps its distance from the face), in the 3D
-view parallel to the screen. Where it is dropped the route is searched again from its
-start through every control point in order to its end: each point is passed at the
-middle of its routing cell, the route runs on out of it the way it came in, keeps half
-its thickness clear of everything and apart from the other routes, bends with its
-radius only and does not come back to itself. Where that is not possible (the point
-lies in a device or outside the enclosure, no way to it keeps clear and bends with the
-radius, the points leave no room for the arcs of the bends between them, the way comes
-back to itself, or the point lies in no cabinet or room the route runs through) the
-routing reports an error naming the control point, draws it in red and lays the route
-without its control points until it is moved; the status line tells whether the route
-is led through its control points or why not. Only the route whose control points
+*Add control point*; the point goes onto the surface the route runs over there (a face
+of the enclosure, a mounting plane, a slot in the wall of a cable duct), numbered along
+it. A right click keeps the wire, cable or tube selected where it runs there: in a cable
+duct, where wires lie on top of each other, click the wire first (again for the next
+one), then right-click it. A wire with control points is routed in 3D from connection
+point to connection point like a cable (one laid in the cable ducts leaves them),
+without them it goes back to the ducts. The wire of a device on the door is led along the
+door by control points there, and through the cabinet by those in it: between them it runs
+in a loop round the hinge, at the height of the last point on the door, long enough for
+the door turned right round. With *Work out the loop at the door hinge* in the routing rules
+(`hinge_loop` of `routing_rules`, off in a new project) every wire to the door runs straight
+out of its connection point there and in such a loop; without it the loop of a wire not
+laid by hand counts as 150 mm. Points in the cabinet are not possible where it runs on into
+another enclosure (the routing reports an error for it). Drag a control point to move it: in the front view on the face
+shown (it keeps its distance from the face), in the 3D view over the surfaces under the
+pointer. A control point free in space (given by a command without a face, or in a
+project from before) moves parallel to the screen, and a route with such points only is
+searched from its start through every control point in order to its end: each point is
+passed at the middle of its routing cell, the route runs on out of it the way it came
+in, keeps half its thickness clear of everything and apart from the other routes, bends
+with its radius only and does not come back to itself. Where that is not possible (the
+point lies in a device or outside the enclosure, no way to it keeps clear and bends with
+the radius, the points leave no room for the arcs of the bends between them, the way
+comes back to itself, or the point lies in no cabinet or room the route runs through)
+the routing reports an error naming the control point, draws it in red and lays the
+route without its control points until it is moved; the status line tells whether the
+route is led through its control points or why not. Only the route whose control points
 changed is searched again at once, among the other routes where they lie (an arc runs
-round its control point meanwhile); the whole routing follows in the background. A
-point given on a corner of the route goes back along it by the bend radius, and the
-way back from a point keeps clear of the way there (in a cable duct it may cross it).
-Right-click a control point to remove it
-or all of them (also in the properties of the route or wire). A route with control
-points is not frozen. Commands `add_control_point`, `move_control_point` and
-`remove_control_point` (points in the coordinates of an enclosure; a wire by
-`from|to`, its connection points); `list_routing` lists them.
+round its control point meanwhile); the whole routing follows in the background. A point
+given on a corner of the route goes back along it by the bend radius, and the way back
+from a point keeps clear of the way there (in a cable duct it may cross it). Right-click
+a control point to remove it or all of them (also in the properties of the route or
+wire). A route with control points is not frozen. Commands `add_control_point`,
+`move_control_point` and `remove_control_point` (points in the coordinates of an
+enclosure; a wire by `from|to`, its connection points); `list_routing` lists them.
+
+**Routes laid by hand.** What has no control point and follows nothing is laid by the
+automatic routing; what is laid by hand goes before it, and the other routes make room.
+This holds for wires, cables, pneumatic hoses and hydraulic pipes, in cabinets and in
+rooms. *Layout space › Routing › Route by hand* sets the control points one after the
+other, in the front view and in the 3D view: select the wire, cable or tube (or click it
+first), then click the surfaces it passes.
+
+- **On a surface:** a control point lies on a face of the enclosure, on a mounting plane,
+  on the floor of a cable duct or in a slot of its wall, and goes along when the plane or
+  the duct is moved. Over the wall of a duct it snaps into the slot nearest. The 3D view
+  draws the route where its control points lie; the routes laid by the program make way
+  for it. Out through the side of a duct it rises over the closed rim of the wall.
+- **Between two control points** the route runs in right angles with two bends at most,
+  keeps its bend radius and stays clear of the devices. With *Layout space › Routing ›
+  Slanted* (or *Slanted stretch* in the context menu) a stretch runs straight at any
+  angle instead. Where a stretch finds no way like that, the automatic routing lays this
+  stretch only, it is drawn in orange and the routing reports it; a control point that
+  lies in something or too near an end of the route is left out and reported.
+- **Rays:** from the control point selected rays go out along the axes of the enclosure.
+  Near one of them the pointer is caught and the point moves exactly along this axis, in
+  the 3D view also away from the surface.
+- **Grid:** control points snap to a grid that all faces of an enclosure and both views
+  share, so routes can be laid parallel to each other. Its distance holds for all routes of
+  the project: 2 mm, or as set under *Routing rules › Control point grid* (0: none). In the wall of a cable duct
+  the slots take its place; along a ray the point stays in line with the one it comes from.
+- **Keys:** the arrow keys move the control point selected by one step of the grid in the
+  plane of its face, with Shift by five, in the wall of a duct from slot to slot. Delete removes it.
+  While laying, Backspace takes the last one back, Enter or Esc ends the tool.
+- **Back to the automatic routing:** *Layout space › Routing › Route automatically*
+  removes the control points and what the route follows.
+
+**Following another route.** *Layout space › Routing › Follow a route* (also in the
+context menu) lays the wire, cable or tube selected beside the one clicked: it goes over
+to it, runs beside it on the nearest free lane and leaves it near its own end. When the
+other one is laid another way, it goes along. A route can follow one that follows
+another one itself, but not in a circle. When the route
+followed is deleted, the first of those that followed it takes over its control points
+and the others follow that one; undo brings everything back. A wire that follows one in
+the cable ducts takes the same ducts. *Follow from here* and *Follow up to here* in the
+context menu let a route run beside the other one on a part of its way only. The two places
+are control points that can be moved like the others; they lie where the other route comes
+nearest to them, also when it is laid another way. Control points added before and after
+them are its own. One added on the stretch beside the other route ends the following: it
+keeps its way as control points. A wire to the door can follow another one along the door,
+in the cabinet or both; from and to where is set by command.
+
+Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
+point is lifted off it) or `duct` and `side`, `add_control_point` also `before` and `slant`; `set_route_slant`
+changes a stretch, `follow_route` lays a route beside its `leader`, all its way or `from` and
+`to` a point (its own control points before and after stay), and without any of them stops it. `show_route` tells how one route runs, corner by corner, with the faces and cable
+ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,
+with `followers` beside it, on the control point grid unless `exact`. Each of these
+commands answers with the `route` that came out: its length and way, `missed_points`,
+`automatic_stretches`, `in_front` (points on a face where a device stands: the route
+passes in front of it) and the `problem`. `list_routing` with `by_hand` lists only the
+routes laid by hand and those that follow another one; `ways` adds the way of each. A
+wire is named by its ends in either order or by its number.
+
+A wire or cable the automatic routing finds no way for can be laid by hand too. Where it
+has no room for its bend radius, or only a long way round, it is laid with a smaller one and a message tells which
+(`laid_radius_mm` in the answers of the commands).
+
+**Stripping a cable.** A cable too thick for the slots of a cable duct can end before the
+device: *Strip the sheath from here* in the context menu of a cable ends its sheath where it
+was right-clicked, at the end of the cable nearer to that place. From there its cores run one by
+one to their connection points, in their colours, through the slots too; each can be laid by hand
+and follow another route like a wire. The same entry at another place moves the end of the sheath, *Sheath up to the
+device* takes it back. The length stripped is that of the longest core with the reserve of a wire,
+rounded up to the cut length step of the wires (1 cm unless set otherwise); it belongs to the cut
+length of the cable. A message names the cables that are thicker than a slot they run through, and
+shielded cables without a clamp rail near the end of their sheath. Command:
+`strip_cable` with `key`, `end` (1 or 2) and `point`; without a point it takes the stripping back.
+
+**Layers in the cable ducts.** The wires lie in a cable duct as high as they come through its
+walls. With *Fill cable ducts from the floor up* in the routing rules (`fill_from_floor` of
+`routing_rules`, off in a new project) they lie on its floor, row on row; where a route goes
+through a wall of the duct, it rises over the closed rim there. *Layer in
+the cable duct* in the context menu of a wire, cable or tube puts it *To the bottom*, *To the top*
+or, *Under another one…*, under the one clicked next; *Automatic* takes that back. A
+duct with such a route in it is always filled from its floor up. Every layer begins a row of its own as long as the duct is deep enough for all of them; in a fuller duct
+only the order stays. The layer applies in all ducts the route goes through and stays when it is
+laid another way. Routes with control points lie where those are and have no layer. Command: `stack_route` with
+`place` (`bottom`, `top`, `under` or `over` with `other`, `automatic`).
 
 **Flush-mounted in rooms.** Every cable, wire and tube is laid in rooms *surface-mounted*
 (as above), *flush-mounted in the wall* or *flush-mounted in the floor*: as the routing

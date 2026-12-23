@@ -1967,7 +1967,6 @@ OpenECraft {} is up to date	Встановлено актуальну версі
 Opened {}	Відкрито {}
 Opened {} from Vault (version {})	{} відкрито з Vault (версія {})
 Opened {} from the project server	{} відкрито із сервера проєктів
-Opening	Проріз
 Opening angle of the door in the 3D view	Кут відчинення дверей у 3D-вигляді
 Opening in the mounting plate / door: click two corners (round: in the properties)	Отвір у монтажній панелі / дверях: клацніть два кути (круглий: у властивостях)
 Opening {}…	Відкриття {}…
@@ -2488,7 +2487,6 @@ Routing around symbols	Обхід символів
 Routing path	Траса прокладання
 Routing path {} mm – double-click or Enter to finish	Траса прокладання {} мм – подвійне клацання або Enter – завершити
 Routing paths	Траси прокладання
-Routing rules	Правила прокладання
 Routing the cables and wires again… the routes shown are from before the last change	Кабелі та проводи прокладаються заново… показано траси до останньої зміни
 Row	Рядок
 Row distance	Відстань між рядами

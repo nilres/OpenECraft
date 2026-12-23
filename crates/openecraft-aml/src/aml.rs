@@ -6,7 +6,7 @@
 
 use crate::model::*;
 use crate::netlist::Netlist;
-use crate::plc_hw::{self, BusKind, BusSystem, DescPort, DeviceDescription, ModuleKind, PortRef, Scheme, Station, StationKind};
+use crate::plc_hw::{self, BusConnection, BusKind, BusSystem, DescPort, DeviceDescription, ModuleKind, PortRef, Scheme, Station, StationKind};
 use crate::xml::{self, Element, Writer};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
 use std::collections::{BTreeSet, HashMap};
@@ -197,7 +197,9 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
             let a = format!("{}:Node", iface_id(st));
             w.empty("InternalLink", &[("Name", &format!("{} - {}", st.name, net.name)), ("RefPartnerSideA", &a), ("RefPartnerSideB", &subnet_node)]);
         }
-        for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).enumerate() {
+        // The file has stations only: a connection to a bus port of another device is left out.
+        let stations_only = |c: &&BusConnection| c.a.device_port == 0 && c.b.device_port == 0;
+        for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).filter(stations_only).enumerate() {
             let side = |p: &PortRef| hw.station_by_id(p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
             let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.to_string() };
             w.empty("InternalLink", &[("Name", &name), ("RefPartnerSideA", &side(&c.a)), ("RefPartnerSideB", &side(&c.b))]);
@@ -526,7 +528,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
     // A bus system of the project keeps its ID, a new one gets one; the stations take them by name.
     for net in p.networks.clone() {
         let id = prj.plc.bus_id(&net.name);
-        prj.plc.connections.retain(|c| id == 0 || c.bus != id);
+        // The connections to bus ports of other devices are not in the file: they stay.
+        prj.plc.connections.retain(|c| id == 0 || c.bus != id || c.a.device_port != 0 || c.b.device_port != 0);
         match prj.plc.networks.iter_mut().find(|n| n.name == net.name) {
             Some(n) => *n = BusSystem { id, ..net },
             None => {

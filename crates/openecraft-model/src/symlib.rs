@@ -71,8 +71,8 @@ pub fn scale_def(def: &SymbolDef, factor: f32, key: &str) -> SymbolDef {
         .map(|prim| match prim {
             Prim::Image { name, data, corners } => Prim::Image { name: name.clone(), data: data.clone(), corners: corners.map(q) },
             Prim::PartPicture { source, name, data, corners } => Prim::PartPicture { source: *source, name: name.clone(), data: data.clone(), corners: corners.map(q) },
-            Prim::Line { a, b, dashed } => Prim::Line { a: q(*a), b: q(*b), dashed: *dashed },
-            Prim::Poly { pts, closed, fill } => Prim::Poly { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill },
+            Prim::Line { a, b, dashed, color, width } => Prim::Line { a: q(*a), b: q(*b), dashed: *dashed, color: *color, width: *width },
+            Prim::Poly { pts, closed, fill, color, width } => Prim::Poly { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill, color: *color, width: *width },
             Prim::Path { pts, closed, fill, color, width, dashed } => {
                 Prim::Path { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill, color: *color, width: *width, dashed: *dashed }
             }
@@ -201,6 +201,14 @@ fn hash_point(q: P, h: &mut impl Hasher) {
     q.y.to_bits().hash(h);
 }
 
+/// A colour and width of its own of a line or polygon. Without them nothing is hashed, so that the
+/// revisions projects were saved with before these existed stay valid ([`legacy_revision`]).
+fn hash_stroke(color: Option<[u8; 3]>, width: f32, h: &mut impl Hasher) {
+    if color.is_some() || width != 0.0 {
+        ("stroke", color, width.to_bits()).hash(h);
+    }
+}
+
 fn hash_prim(prim: &Prim, h: &mut impl Hasher) {
     std::mem::discriminant(prim).hash(h);
     match prim {
@@ -215,16 +223,18 @@ fn hash_prim(prim: &Prim, h: &mut impl Hasher) {
             name.hash(h);
             data.as_str().hash(h);
         }
-        Prim::Line { a, b, dashed } => {
+        Prim::Line { a, b, dashed, color, width } => {
             hash_point(*a, h);
             hash_point(*b, h);
             dashed.hash(h);
+            hash_stroke(*color, *width, h);
         }
-        Prim::Poly { pts, closed, fill } => {
+        Prim::Poly { pts, closed, fill, color, width } => {
             for q in pts {
                 hash_point(*q, h);
             }
             (closed, fill).hash(h);
+            hash_stroke(*color, *width, h);
         }
         Prim::Circle { c, r, fill, color } => {
             color.hash(h);
@@ -776,7 +786,7 @@ pub fn prim_distance(prim: &Prim, q: P) -> f32 {
             }
         }
         Prim::Line { a, b, .. } => dist_to_segment(q, *a, *b),
-        Prim::Poly { pts, closed, fill } | Prim::Path {pts,closed,fill,..} => {
+        Prim::Poly { pts, closed, fill, .. } | Prim::Path {pts,closed,fill,..} => {
             let mut d = pts.windows(2).map(|s| dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min);
             if *closed && pts.len() > 2 {
                 d = d.min(dist_to_segment(q, pts[pts.len() - 1], pts[0]));
