@@ -30,6 +30,7 @@ pub mod bundled;
 pub mod bvh;
 pub mod cabinet;
 mod catalog;
+pub mod certificate;
 pub mod changelog;
 mod connection;
 pub mod connector;

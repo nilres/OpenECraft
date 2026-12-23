@@ -247,43 +247,18 @@ struct Index {
 /// The keys of the items of a kind held as library files, by kind.
 pub(crate) type Filed = BTreeMap<String, BTreeSet<String>>;
 
-/// Calls `f` with the fields of the project that the index `content` holds and returns
-/// the index with them as `f` left them (`storage::library`: the ids and the layers of
-/// the library items).
-pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String, Raw>) -> Result<T, String>) -> Result<(Vec<u8>, T), String> {
-    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    let out = f(&mut index.project)?;
-    Ok((canonical(&index)?, out))
-}
-
 fn is_zero(n: &u32) -> bool {
     *n == 0
 }
 
-/// What the index of a project folder names of its library files.
-#[derive(Default, Deserialize)]
-#[serde(default)]
-struct Named {
-    library: u32,
-    filed: Filed,
-}
-
 /// The version of the library files the index `content` names (none: 0).
 pub(crate) fn index_library(content: &[u8]) -> Result<u32, String> {
-    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
-}
-
-/// The index `content` naming the version `library` of the library files and the items `filed`,
-/// if it names others.
-pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> Result<Option<Vec<u8>>, String> {
-    let named: Named = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    if named.library == library && named.filed == filed {
-        return Ok(None);
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Named {
+        library: u32,
     }
-    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    index.library = library;
-    index.filed = filed;
-    canonical(&index).map(Some)
+    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
 }
 
 /// The index `content` with the version `library` of the library files the folder had before (0: none):
@@ -295,16 +270,13 @@ pub(crate) fn index_unmarked(content: &[u8], library: u32) -> Result<Vec<u8>, St
     canonical(&index)
 }
 
-/// The fields of the project that the index `content` holds, read without writing it again.
-pub(crate) fn index_fields(content: &[u8]) -> Result<BTreeMap<String, Raw>, String> {
-    serde_json::from_slice::<Index>(content).map(|index| index.project).map_err(|e| e.to_string())
-}
-
 /// The files [`split_since`] left out: they are as the project before has them.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Kept {
     pages: BTreeSet<String>,
     fields: Vec<&'static str>,
+    /// The device rows split alone ([`Scope::devices`]): their ids and files; those of the other rows were left out.
+    devices: Option<(BTreeSet<u64>, BTreeSet<String>)>,
     /// Embedded files: those of the pages and data left out are not known.
     embedded: bool,
 }
@@ -316,6 +288,7 @@ impl Kept {
         (self.embedded && name.starts_with(EMBEDDED))
             || self.pages.contains(name)
             || name.strip_prefix("data/").is_some_and(|rest| self.fields.iter().any(|f| rest.strip_prefix(f).is_some_and(|end| end == ".json" || end.starts_with('/'))))
+            || self.devices.as_ref().is_some_and(|(_, files)| name.starts_with("data/devices/") && !files.contains(name))
     }
 }
 
@@ -545,19 +518,29 @@ pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, pres
     crate::model::split_form(|| split_files(prj, last, present, None, None)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
 }
 
-/// [`split_since_in`] of a project whose pages differ from those of `last` only where `pages`
-/// names them (the pages the operations since `last` touched, plan 3.26 PR 2): the other
-/// pages are left out without a comparison, so the cost follows the pages touched. The
-/// rows of the structures must be those of `last` (otherwise every page may name others).
-pub fn split_touched_in(prj: &Project, last: &Project, pages: &BTreeSet<u64>, present: Present) -> Result<(Files, Kept), String> {
-    crate::model::split_form(|| split_files(prj, Some(last), present, None, Some(pages)))
+/// What a fold of the operation journal splits of a project ([`split_scope`], plan 3.26 PR 6); the rest is as
+/// the store has it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Scope {
+    pub pages: BTreeSet<u64>,
+    /// The fields with a rule split whole.
+    pub fields: Vec<&'static str>,
+    /// The ids of the devices whose rows are split alone, `devices` not being among [`Scope::fields`] then.
+    pub devices: Option<BTreeSet<u64>>,
 }
 
-/// The files of the pages `pages` and of the fields `only` of the project and the index, as
-/// [`split`] writes them: what a store held of them, to find the files the changes of those
-/// remove ([`split_touched_in`]).
-pub fn split_scope(prj: &Project, pages: &BTreeSet<u64>, only: &[&str], present: Present) -> Result<Files, String> {
-    crate::model::split_form(|| split_files(prj, None, present, Some(only), Some(pages))).map(|(files, _)| files)
+/// The file of the row of the device `id`, as the split of the whole table names it.
+pub fn device_path(id: u64) -> String {
+    record_path("data/devices", &file_stem(&crate::model::device_ref::id_key(id, None)), true)
+}
+
+/// The files of what `scope` names of the project, as [`split`] writes them, and which were left out: with `last` the
+/// changes of a project that differs from it only there (of the pages named, the sides that differ) and the index, so
+/// that the cost follows what the operations since `last` touched; without it what a store held of them, to find the
+/// files those changes remove, without the index, which every change writes and none removes. The rows of the
+/// structures must be those of `last` (otherwise every page may name others).
+pub fn split_scope(prj: &Project, last: Option<&Project>, scope: &Scope, present: Present) -> Result<(Files, Kept), String> {
+    crate::model::split_form(|| split_files(prj, last, present, Some(&scope.fields), Some(scope)))
 }
 
 /// The files of the project as layout 2 wrote them: one line each, the values at their
@@ -770,21 +753,26 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
     files
 }
 
-/// With `only` the pages and the records of the fields not in `only` are left out.
-fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>, scope: Option<&BTreeSet<u64>>) -> Result<(Files, Kept), String> {
+/// With `only` the pages and the records of the fields not in `only` are left out, but for the pages and the
+/// device rows `scope` names ([`split_scope`]); with `scope` and no `last` the index is left out.
+fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>, scope: Option<&Scope>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
-    let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
-    if let Some(only) = only {
-        kept.fields.extend(RULES.iter().map(|(field, _)| *field).filter(|field| !only.contains(field)));
-    }
+    let device_rows = scope.and_then(|scope| scope.devices.as_ref());
+    let fields = match only {
+        Some(only) => RULES.iter().map(|(field, _)| *field).filter(|field| !only.contains(field) && !(device_rows.is_some() && *field == "devices")).collect(),
+        None => last.map(|last| same_fields(prj, last)).unwrap_or_default(),
+    };
+    let devices = device_rows.map(|ids| (ids.clone(), ids.iter().map(|id| device_path(*id)).collect()));
+    let mut kept = Kept { embedded: last.is_some(), fields, devices, ..Default::default() };
     if let Some(last) = last.filter(|last| last.library_ids != prj.library_ids) {
         let other = library::fields_with_other_ids(&last.library_ids, &prj.library_ids);
         kept.fields.retain(|field| !other.contains(field));
     }
     // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
     // texts with other rows are another file, for the report blocks and pre-planning as for a page.
-    let rows = Rows::of_project(prj);
+    let with_index = scope.is_none() || last.is_some();
+    let rows = if with_index { Rows::of_project(prj) } else { Rows::of_holders(prj) };
     let last_rows = last.filter(|last| last.structures.segments != prj.structures.segments).map(|last| Rows::of(&last.structures));
     if last_rows.as_ref().is_some_and(|last| !rows.agree_blocks(last, prj)) {
         kept.fields.retain(|field| !matches!(*field, "report_blocks" | "preplanning"));
@@ -792,7 +780,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     // The holders name their devices and cables by id, the tables by device are keyed by it: what shows a tag
     // whose id is another now is written again (the tables compare by tag, not by id).
     let moved = last.map(|last| prj.refs_moved_from(last)).unwrap_or_default();
-    if !moved.is_empty() {
+    if !moved.is_empty() && scope.is_none() {
         kept.fields.retain(|field| !crate::model::Project::REF_FIELDS.contains(field) && !BY_DEVICE.contains(field));
     }
     let embedded = Rc::new(RefCell::new(Files::new()));
@@ -811,7 +799,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                     let (name, drawn) = (format!("{PAGES}/{}.json", pg.id), graphics::path(pg.id));
                     let was = before.get(&pg.id);
                     // A page the operations did not touch is as the store has it.
-                    if scope.is_some_and(|scope| !scope.contains(&pg.id)) || was.is_some_and(|was| unchanged(pg, was)) {
+                    if scope.is_some_and(|scope| !scope.pages.contains(&pg.id)) || was.is_some_and(|was| unchanged(pg, was)) {
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
@@ -834,7 +822,13 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                     index.pages.push(pg.id.to_string());
                 }
             }
-            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field);
+            // The device rows named, each in the file the split of the whole table writes of it (`split_map`).
+            for id in device_rows.into_iter().flatten() {
+                if let Some(row) = prj.names.tag_of(*id).and_then(|tag| prj.devices.get(tag)) {
+                    files.insert(device_path(*id), canonical(&BTreeMap::from([(crate::model::device_ref::id_key(*id, None), row)]))?);
+                }
+            }
+            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field) || (device_rows.is_some() && field == "devices") || (!with_index && !RULES.iter().any(|(rule, _)| *rule == field));
             prj.serialize(Capture { skip: &skip }).map_err(unwritable)
         })
     })?;
@@ -894,8 +888,10 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
             }
         }
     }
-    index.project = project;
-    files.insert(INDEX.into(), canonical(&index)?);
+    if with_index {
+        index.project = project;
+        files.insert(INDEX.into(), canonical(&index)?);
+    }
     files.append(&mut embedded.borrow_mut());
     Ok((files, kept))
 }
@@ -1777,8 +1773,11 @@ pub fn emptied_groups<'a>(held: impl IntoIterator<Item = &'a String>, files: &Fi
 /// The group files the store has (`held`) of a kind whose order a commit removes (`removed`)
 /// and does not write (`written`), beside those `removed` names: the kind has no records left
 /// in group files, so the group files kept empty ([`emptied_groups`]), which no split names,
-/// go too.
+/// go too. `held` is not walked when no such order goes.
 pub fn groups_of_emptied_kinds<'a>(held: impl IntoIterator<Item = &'a String>, removed: &BTreeSet<String>, written: &Files) -> BTreeSet<String> {
+    if !removed.iter().any(|name| group_kind(name).is_some_and(|kind| *name == format!("data/{kind}/{ORDER}.json")) && !written.contains_key(name)) {
+        return BTreeSet::new();
+    }
     held.into_iter()
         .filter(|name| {
             range_file(name)
@@ -1807,6 +1806,8 @@ pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> B
     }
     for prj in projects {
         // The rows of the tables by device in files named by their tags (layout 8 and before).
+        let split_alone = kept.devices.iter().flat_map(|(ids, _)| ids).filter_map(|id| prj.names.tag_of(*id));
+        out.extend(split_alone.map(|tag| record_path("data/devices", &file_stem(tag), true)));
         let tables: [(&str, Vec<&String>); 4] = [("devices", prj.devices.keys().collect()), ("strips", prj.strips.keys().collect()), ("plugs", prj.plugs.keys().collect()), ("plc_cards", prj.plc_cards.keys().collect())];
         for (field, tags) in tables {
             let folder = format!("data/{field}");

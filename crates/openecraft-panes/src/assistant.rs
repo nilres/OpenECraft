@@ -277,6 +277,8 @@ impl Assistant {
         self.models_loading.insert(id.to_string());
         self.models_error.remove(id);
         let (inbox, ctx, id) = (self.inbox.clone(), ctx.clone(), id.to_string());
+        name_server(&p.url);
+        openecraft_client::pins::connect_again(&p.url);
         openecraft_client::fetch(request(p.models_request(self.key(&p.id))), move |r| {
             let result = match r {
                 Ok(r) if r.ok => p.parse_models(&r.bytes),
@@ -299,7 +301,9 @@ impl Assistant {
             ctx.request_repaint();
             return;
         }
-        ehttp::streaming::fetch(request(req), move |part| {
+        name_server(&req.url);
+        openecraft_client::pins::connect_again(&req.url);
+        openecraft_client::stream(request(req), move |part| {
             if current.load(Ordering::SeqCst) != gen {
                 return ControlFlow::Break(());
             }
@@ -555,6 +559,18 @@ pub fn refuse(incoming: Incoming, kind: openecraft_api::ErrorKind, text: &str) {
 
 fn chats_key(project: &str) -> String {
     format!("assistant-chats-{}", &openecraft_client::update::sha256(project.as_bytes())[..16])
+}
+
+fn own_service(url: &str) -> bool {
+    !Kind::ALL.iter().any(|k| openecraft_client::same_origin(k.default_url(), url))
+}
+
+/// The certificate of an AI service the user runs may be trusted on first use, that of a
+/// public one not.
+fn name_server(url: &str) {
+    if own_service(url) {
+        openecraft_client::pins::server(url);
+    }
 }
 
 fn request(r: HttpRequest) -> ehttp::Request {

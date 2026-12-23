@@ -133,17 +133,12 @@ pub fn is_idc(prj: &Project, plug: &str) -> bool {
     connector_parts(prj, plug).iter().any(|p| p.tech_value("Termination").is_some_and(|t| t.eq_ignore_ascii_case("IDC")))
 }
 
-/// The cable and core of `w` on page `page`: those its connection reads ([`crate::netlist::wire_cores`]), else its own.
-fn cable_core<'a>(cores: &HashMap<(usize, u64), (&'a str, &'a str)>, page: usize, w: &'a Wire) -> (&'a str, &'a str) {
-    cores.get(&(page, w.id)).copied().unwrap_or((&w.cable, &w.core))
-}
-
 fn end(prj: &Project, nl: &Netlist, open: &Netlist, cores: &HashMap<(usize, u64), (&str, &str)>, pins: &[Pin], side: Side, targets: String) -> End {
     let mut e = End { targets, ..Default::default() };
     let Some((page, w)) = side_points(pins, side).into_iter().find_map(|(p, conn)| Some((p.page, wire_at(prj, p.page, p.sym, conn)?))) else { return e };
     let auto = crate::potentials::props_of_wire(prj, nl, open, w.id);
     e.color = auto.color;
-    let (cable, core) = cable_core(cores, page, w);
+    let (cable, core) = crate::netlist::wire_core(cores, page, w);
     if let Some(c) = prj.cable(cable).filter(|_| !core.is_empty()) {
         e.core = format!("{}:{}", crate::structure::relative(&prj.pages[pins[0].page], &c.tag), core);
         // shortcut: the marking of a ribbon cable shows only here, not on the page; move it into `potentials::net_values` when the page should show it.
@@ -262,7 +257,7 @@ pub fn problems(prj: &Project, connections: &[Connection]) -> Vec<Issue> {
         for pin in &pins {
             for (p, conn) in side_points(std::slice::from_ref(pin), Side::Socket).into_iter().chain(side_points(std::slice::from_ref(pin), Side::Pin)) {
                 let Some(w) = wire_at(prj, p.page, p.sym, conn) else { continue };
-                let (cable, core) = cable_core(&cores, p.page, w);
+                let (cable, core) = crate::netlist::wire_core(&cores, p.page, w);
                 let Some(c) = prj.cable(cable).filter(|c| is_flat(prj, c)) else { continue };
                 if core != pin.label {
                     v.push(crate::issue!(Severity::Warning, Some((p.page, p.id)), "{}: core {} of flat cable {} lands on pin {}", plug, core, c.tag, pin.label));

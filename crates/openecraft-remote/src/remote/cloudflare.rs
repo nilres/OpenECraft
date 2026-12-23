@@ -97,6 +97,7 @@ impl Remote {
     /// Signs in with Cloudflare Access in the web browser; the sign-in is saved for this
     /// Windows user and the projects are listed with it.
     pub fn sign_in_cloudflare(&mut self) {
+        openecraft_client::pins::connect_again(&self.url);
         let url = self.url.trim().to_string();
         let (inbox, ctx) = (self.cloudflare.inbox.clone(), self.ctx.clone());
         let cancel = Arc::new(AtomicBool::new(false));
