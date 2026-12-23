@@ -66,3 +66,28 @@ fn a_text_is_put_on_the_list_and_taken_off_in_one_step_each_and_leaves_the_dicti
     assert_eq!(session.history.rev, rev + 1);
     assert!(shown(&drawn(&mut session, &mut st), "Siemens"));
 }
+
+#[test]
+fn numbered_texts_are_one_line_of_the_grid_and_its_translation_covers_them() {
+    let mut prj = openecraft_core::model::Project::default();
+    prj.languages.targets = vec!["de".into()];
+    for n in 1..=40 {
+        prj.devices.entry(format!("-M{n}")).or_default().description = format!("Motor {n}");
+    }
+    prj.pages[0].description.clear();
+    let mut session = Session::new(prj, None);
+    let mut st = LanguagesUi { untranslated: Some("de".into()), ..Default::default() };
+    languages_step(&mut session, &mut st, Step::Collect).unwrap();
+    let out = drawn(&mut session, &mut st);
+    assert_eq!(out.iter().filter(|t| t.starts_with("Motor ")).collect::<Vec<_>>(), ["Motor %0"], "{out:?}");
+    let open = tr_fmt!("{} ({} open)", language_name("de"), 1);
+    assert!(out.contains(&open), "{out:?}");
+    let mut langs = session.prj.languages.clone();
+    langs.set("Motor %0", "de", "Antrieb %0");
+    open_languages(&mut session, langs).unwrap();
+    session.commit(true);
+    let out = drawn(&mut session, &mut st);
+    assert!(!out.contains(&open) && !out.iter().any(|t| t == "Motor %0"), "{out:?}");
+    session.undo();
+    assert!(drawn(&mut session, &mut st).contains(&open), "one undo step");
+}

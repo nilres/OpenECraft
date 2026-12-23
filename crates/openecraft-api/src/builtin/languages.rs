@@ -158,12 +158,7 @@ fn code(raw: &str) -> Result<String, String> {
 }
 
 pub fn list(prj: &Project) -> Result<Value, String> {
-    let targets: Vec<Value> = prj
-        .languages
-        .targets
-        .iter()
-        .map(|l| json!({ "code": l, "untranslated": translation::missing(prj, l).len() }))
-        .collect();
+    let targets: Vec<Value> = translation::missing_counts(prj).into_iter().map(|(l, n)| json!({ "code": l, "untranslated": n })).collect();
     Ok(json!({ "source": prj.languages.source, "targets": targets, "dictionary_entries": prj.languages.dictionary.len() }))
 }
 

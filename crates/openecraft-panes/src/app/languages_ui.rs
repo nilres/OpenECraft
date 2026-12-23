@@ -81,7 +81,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
     // shortcut: the first translator only, offer a choice when plugins bring several.
     let translator = translators.first();
     let (mut steps, mut errors) = (Vec::new(), Vec::new());
-    let missing: Vec<(String, usize)> = session.prj.languages.targets.iter().map(|l| (l.clone(), translation::missing(&session.prj, l).len())).collect();
+    let missing = translation::missing_counts(&session.prj);
     let mut langs = session.prj.languages.clone();
     ui.scope(|ui| {
         openecraft_ui::ui_kit::toolbar(ui, |ui| {

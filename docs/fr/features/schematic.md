@@ -746,8 +746,9 @@ traduit « Motor 1 » et « Motor 40 », et « 1.3kw » est `%0.%1kw`, un nombre
 deux ; le texte allemand peut ainsi être `%0,%1 kW`. La traduction peut les nommer dans un
 autre ordre ou plusieurs fois. L'entrée du texte lui-même l'emporte, puis celle qui a le
 moins d'espaces réservés. Une traduction qui nomme un espace réservé que sa ligne n'a pas est
-refusée. Ces entrées arrivent dans le dictionnaire par CSV ou par la commande
-`set_translation`.
+refusée. Les textes du projet qui ne diffèrent que par leurs nombres sont une seule ligne à
+traduire, `Motor %0`, pour *Collecter les textes du projet*, les mots manquants et le
+contrôle ; un texte dont aucun autre n'a la forme reste tel quel.
 
 Les noms de produits, références et autres textes qui restent tels quels vont dans la liste
 *Textes qui ne sont pas traduits* de la même fenêtre (ou clic droit sur une ligne du

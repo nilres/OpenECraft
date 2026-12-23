@@ -739,8 +739,10 @@ y su traducción, `%0` a `%99` representan cada uno una serie de dígitos. `Moto
 «Motor 1» y «Motor 40», y «1.3kw» es `%0.%1kw`, pues un número decimal son dos; así el texto
 alemán puede ser `%0,%1 kW`. La traducción puede nombrarlos en otro orden o varias veces. La
 entrada del propio texto gana, después la que tiene menos marcadores. Una traducción que
-nombra un marcador que su línea no tiene se rechaza. Estas entradas llegan al diccionario por
-CSV o con el comando `set_translation`.
+nombra un marcador que su línea no tiene se rechaza. Los textos del proyecto que solo
+se diferencian en sus números son una sola línea por traducir, `Motor %0`, en *Recopilar los
+textos del proyecto*, las palabras que faltan y la comprobación; un texto cuya forma no tiene
+ningún otro queda tal cual.
 
 Los nombres de productos, las referencias y similares que quedan tal cual van a la lista
 *Textos que no se traducen* de la misma ventana (o clic derecho en una línea del diccionario

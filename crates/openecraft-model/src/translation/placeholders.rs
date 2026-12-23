@@ -46,6 +46,23 @@ pub fn has(text: &str) -> bool {
     !numbers(text).is_empty()
 }
 
+/// The entry that fits `line` and every text that differs from it only in its numbers: each run of digits as a
+/// placeholder of its own. None for a line without digits or with more runs than there are placeholders.
+pub fn form(line: &str) -> Option<String> {
+    let (mut out, mut rest, mut n) = (String::new(), line, 0);
+    while let Some(at) = rest.find(|c: char| c.is_ascii_digit()) {
+        out += &format!("{}%{n}", &rest[..at]);
+        rest = &rest[at + digits(&rest[at..]).len()..];
+        n += 1;
+    }
+    (1..=100).contains(&n).then(|| out + rest)
+}
+
+/// Whether `translation` has every placeholder of `line`: a machine that lost one would lose the number in every text.
+pub fn keeps_all(line: &str, translation: &str) -> bool {
+    numbers(line).is_subset(&numbers(translation))
+}
+
 /// Refuses a translation that names a placeholder `line` does not have.
 pub fn check(line: &str, translation: &str) -> Result<(), String> {
     match numbers(translation).difference(&numbers(line)).next() {

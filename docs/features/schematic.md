@@ -666,8 +666,10 @@ translation, `%0` to `%99` each stand for one run of digits. `Motor %0` translat
 "Motor 1" and "Motor 40", and "1.3kw" is `%0.%1kw`, a decimal number being two, so that the
 German text can be `%0,%1 kW`. The translation may name them in another order or more than
 once. The entry of the text itself wins, then the one with the fewest placeholders. A
-translation that names a placeholder its line does not have is refused. Such entries come
-into the dictionary by CSV or the command `set_translation`.
+translation that names a placeholder its line does not have is refused. The project's texts
+that differ only in their numbers are listed as one line to translate, `Motor %0`, by
+*Collect texts from the project*, the missing words and the check; a text whose form no other
+shares stays as it is.
 
 Product names, type numbers and the like that stay as they are go on the list *Texts that
 are not translated* of the same window (or right-click a line of the dictionary and choose
