@@ -1043,6 +1043,8 @@ impl Session {
     fn attach_journal(&mut self, manifest: Option<std::path::PathBuf>) {
         // The journal before writes what waits before the new one counts on.
         self.host = None;
+        // What waits for the end of an edit was asked of the project before.
+        self.requests.clear();
         self.journal = None;
         let open = if self.fs.is_some() { Journal::open_inline } else { Journal::open };
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| open(self.file_system(), dir, self.prj.client).ok());

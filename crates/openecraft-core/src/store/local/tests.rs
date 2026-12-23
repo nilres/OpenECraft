@@ -157,3 +157,27 @@ fn the_drawing_of_a_page_deleted_at_the_host_is_kept_for_the_undo() {
     assert!(serde_json::to_string(&page).is_ok(), "the undo can send it");
     _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_program_waits_for_the_session_file_of_a_host_that_starts_just_now() {
+    let dir = folder("starting");
+    let held = Native.try_hold(&dir.join(LOCK_FILE)).unwrap().expect("nobody hosts it");
+    assert!(Client::join(&Native, &dir).is_err(), "locked, but its file is not written yet");
+    let late = dir.clone();
+    let writing = std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(60));
+        let host = Announcement { v: VERSION, port: 1, key: "k".into(), client: 3, session: "a1b2".into(), app: "editor".into(), pid: 1 };
+        Native.create_dir_all(&late.join(SESSION_DIR)).unwrap();
+        Native.write_atomic(&late.join(SESSION_DIR).join(LOCAL_FILE), &serde_json::to_vec(&host).unwrap()).unwrap();
+    });
+    let Ok(Join::Joined(client)) = Client::join_waiting(&Native, &dir) else { panic!("joins the host") };
+    assert_eq!(client.host.session, "a1b2");
+    writing.join().unwrap();
+    // The host was killed and left its file: the next one has a file of its own.
+    drop(held);
+    let next = host(&dir);
+    let Ok(Join::Joined(client)) = Client::join_waiting(&Native, &dir) else { panic!("joins the host") };
+    assert_eq!(client.host.port, next.port());
+    drop(next);
+    _ = std::fs::remove_dir_all(dir);
+}
