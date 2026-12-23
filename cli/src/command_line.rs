@@ -196,7 +196,7 @@ fn usage(session: &Session) -> String {
         let mark = if SESSION_ONLY.contains(&tool.name()) { format!(" {}", tr("(MCP server only)")) } else { String::new() };
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
     }
-    out.push_str(&format!("\n{}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it")));
+    out.push_str(&format!("\n{}. {}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it"), crate::session::older_versions()));
     out
 }
 
