@@ -67,10 +67,7 @@ pub fn carry_mounts(e:&mut Enclosure,before:&[PanelItem],explicit:&[u64]) {
         }
     }
     // An item moved along its rail leaves its mounting point.
-    for id in &explicit {
-        let Some(at)=e.items.iter().position(|i|i.id==*id && !i.pair.is_empty()) else {continue;};
-        let mut item=e.items[at].clone();super::pairs::drop_broken(e,&mut item);e.items[at]=item;
-    }
+    super::pairs::release_moved(e,&explicit.into_iter().collect::<Vec<_>>());
     super::capture_anchors(e,&seen.into_iter().collect::<Vec<_>>());
 }
 
