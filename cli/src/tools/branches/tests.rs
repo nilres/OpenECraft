@@ -71,6 +71,17 @@ fn names_and_branches_are_checked() {
     assert!(run(&mut file, "branch_create", json!({ "name": "a" })).is_err(), "a project without a folder has no branches");
 }
 
+/// `AGENT` is the folder of `agent` on Windows and macOS: it must not pass as another branch.
+#[test]
+fn the_branch_worked_on_is_not_discarded_in_another_letter_case() {
+    let (mut s, _) = folder("branch-case");
+    run(&mut s, "branch_create", json!({ "name": "agent" })).unwrap();
+    run(&mut s, "branch_switch", json!({ "name": "agent" })).unwrap();
+    assert!(run(&mut s, "branch_discard", json!({ "name": "AGENT" })).is_err());
+    assert!(run(&mut s, "branch_switch", json!({ "name": "AGENT" })).is_err());
+    assert_eq!(run(&mut s, "branch_list", json!({})).unwrap(), json!({ "branches": ["agent"], "current": "agent" }));
+}
+
 #[test]
 fn an_agent_kept_on_a_branch_edits_only_it_and_cannot_merge() {
     let (mut s, page) = folder("branch-agent");
