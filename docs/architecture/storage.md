@@ -505,9 +505,9 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   refresh loads them again only when a side changed.
 - **External plugins (PR 10):** an entry of an external plugin that declares `"graphics": false` (its own, or the
   plugin's in `plugin.json`) gets the project in the engineering form (`graphics_apart` around all of it: also the
-  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages parked by
+  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages switched off by
   model options), so nothing is loaded for it. The pages of a command's answer keep the drawing of the page sent
-  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and parked pages across both, the pages
+  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and switched-off pages across both, the pages
   of a revision or its project with those of the one sent it stands for, by name in order, a renamed one by place
   among those no name took, and those of a revision the command adds with the pages): one answered without a drawing
   in the engineering form, or with the drawing of the page's graphics file by its hash (`DiskCell::hash_of`), takes
@@ -999,7 +999,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   Limits: nothing claims a lease yet (that comes with the guests on a share, 5.11), the heartbeat runs only with
   the folds, a whole save (`ProjectFolder::save`) checks the lease but is not staged, and a folder a staged step
   needs is made before the step (a host that lost the lease meanwhile may leave an empty folder behind).
-  An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`).
+  An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`),
+  but not while it works on a branch: `enter_branch` folds and lets go, `leave_branch` reads what changed and hosts or joins again.
   Limits: a one-shot command line run joins and never hosts; the guests on
   a network share, the hook installed for the user (3.29) and the browser's tabs come later.
 

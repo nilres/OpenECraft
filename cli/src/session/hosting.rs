@@ -76,10 +76,10 @@ impl Session {
     /// Hosts the project folder of the open project when this run may host
     /// ([`Session::hosts`]) and no other program does; `journaled` is the last step of the
     /// history the folder or a host before has. A folder of an older format, which is not
-    /// written without consent, is not hosted. When another program took the folder
+    /// written without consent, is not hosted, nor one while the run works on a branch of it. When another program took the folder
     /// meanwhile, the run joins it as on opening.
     pub(super) fn host_folder(&mut self, journaled: u64) {
-        if !self.hosts || self.hosting.is_some() || self.host.is_some() || self.older.is_some() {
+        if !self.hosts || self.branch.is_some() || self.hosting.is_some() || self.host.is_some() || self.older.is_some() {
             return;
         }
         let Some(manifest) = self.path.clone().filter(|p| layout::is_manifest(p) && p.is_file()) else { return };
@@ -109,6 +109,74 @@ impl Session {
             }
             Err(_) => {}
         }
+    }
+
+    /// Hosts the folder again after the run worked on a branch of it ([`Session::leave_branch`]). Another
+    /// program may have opened and changed the folder meanwhile: it is asked to fold first, as on
+    /// opening, and when the files are not those the run left, or lack lines of a journal, the project is read
+    /// again. Files that cannot be read leave the folder without a host.
+    pub(super) fn host_again(&mut self) {
+        if !self.hosts || self.host.is_some() {
+            return;
+        }
+        let Some(path) = self.path.clone().filter(|p| layout::is_manifest(p)) else { return };
+        let host = match join_host(&path) {
+            Ok(host) => host,
+            // Hosted by a program whose session file cannot be read: nothing is written beside it.
+            Err(why) => {
+                self.warnings.push(why.clone());
+                self.host = Some(Err(why));
+                return;
+            }
+        };
+        match self.files_as_left(&path, host.is_none()) {
+            Ok(true) => {
+                if let Some(host) = host {
+                    if let Err(why) = &host {
+                        self.warnings.push(why.clone());
+                    }
+                    self.host = Some(host);
+                    self.sent = self.last_step();
+                }
+                self.host_folder(self.last_step());
+            }
+            Ok(false) => {
+                let raise = self.raise;
+                match self.open_read(&path.to_string_lossy(), raise.unwrap_or(super::Upgrade::Ask)) {
+                    Ok(_) => {
+                        // The consent to the newest file format is for the folder.
+                        self.raise = raise;
+                        self.hold_fold();
+                        self.warnings.push(tr("Another program changed the project while the tools worked on a branch: it was read again").to_string());
+                    }
+                    Err(why) => {
+                        // The project stays as it was left, beside a host as one that does not answer.
+                        self.host = host.map(|_| Err(why.clone()));
+                        self.warnings.push(why);
+                    }
+                }
+            }
+            Err(why) => {
+                self.host = host.map(|_| Err(why.clone()));
+                self.warnings.push(why);
+            }
+        }
+    }
+
+    /// Whether the files of the folder of `path` hold the project as it was last written here and,
+    /// when no program hosts it (`alone`), no journal lines wait for a replay. What a
+    /// working copy only counts for itself is no difference.
+    fn files_as_left(&self, path: &Path, alone: bool) -> Result<bool, String> {
+        let mut disk = ProjectFolderStore::open(path)?.load()?.project;
+        if alone && super::replay_journal(path, &mut disk).is_some() {
+            return Ok(false);
+        }
+        disk.normalize();
+        openecraft_core::line::migrate(&mut disk);
+        let Some(saved) = &self.saved else { return Ok(false) };
+        disk.go_on_as(&saved.working_copy());
+        let own = |op: &TypedOp| matches!(op, TypedOp::SetField { after, .. } if matches!(after.name(), "client" | "clients" | "next_id" | "format"));
+        Ok(engine::diff(saved, &disk).iter().all(own))
     }
 
     /// Whether this run hosts its project folder for the other programs on this computer.
@@ -464,7 +532,7 @@ impl Session {
         self.fold_hosted(path).transpose().map(|_| ())
     }
 
-    /// Lets go of the folder (the run ends, opens another project or saves elsewhere):
+    /// Lets go of the folder (the run ends, opens another project, works on a branch or saves elsewhere):
     /// answers what guests of this program sent first, folds, then drops the journal and
     /// the lock, so that a guest takes over. A fold that fails leaves the lines in the
     /// journal for the next program, which replays them.

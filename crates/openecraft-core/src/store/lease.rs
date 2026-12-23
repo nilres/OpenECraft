@@ -16,6 +16,10 @@
 //! ([`super::fold::recover_as`]). [`Held`] shares the lease
 //! between the saves of the folder and the heartbeat of its host.
 //!
+//! Every time of the lease (`now`) is the time of the share ([`crate::storage::stamps::now`]),
+//! never the clock of the computer: heartbeats are compared between computers, and clocks
+//! further apart than the lease would take over a host that is alive.
+//!
 //! What is to come with the shared sessions (roadmap 5.11): the guests over the network,
 //! the heartbeat of a host that does not edit, and the tests on Windows Server, Samba and a
 //! NAS that a reader on another computer sees the current listing. The takeover itself works
@@ -138,7 +142,7 @@ pub fn current(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Option<(u6
     Ok(Some((n, file)))
 }
 
-/// Takes over the folder `project_dir` at the time `now` (milliseconds since 1970) for the
+/// Takes over the folder `project_dir` at the time `now` of the share (milliseconds since 1970) for the
 /// session `me` (its number and heartbeat are set here), unless a host renewed its lease
 /// within `times.lease`. The next number is made with an exclusive create; the fences of the
 /// hosts before go to `.save/stale/`, and the new host's is made.
@@ -297,7 +301,7 @@ pub struct Held {
     lease: Arc<Mutex<Lease>>,
     /// The hosts before were cleaned up after ([`Held::clean_once`]).
     cleaned: Arc<std::sync::atomic::AtomicBool>,
-    clock: Arc<dyn Fn() -> u64 + Send + Sync>,
+    clock: Arc<dyn Fn() -> Option<u64> + Send + Sync>,
 }
 
 impl std::fmt::Debug for Held {
@@ -307,14 +311,24 @@ impl std::fmt::Debug for Held {
 }
 
 impl Held {
-    /// The lease on the clock of the system (milliseconds since 1970).
+    /// The lease on the clock of its share (milliseconds since 1970).
     pub fn new(lease: Lease) -> Held {
-        Held::with_clock(lease, crate::uuid::now_ms)
+        let (fs, dir) = (lease.fs.clone(), lease.dir.join(SAVE_DIR));
+        let clock = move || {
+            let now = crate::storage::stamps::now(&*fs, &dir)?;
+            now.duration_since(std::time::UNIX_EPOCH).ok().map(|d| d.as_millis() as u64)
+        };
+        Held { lease: Arc::new(Mutex::new(lease)), cleaned: Arc::default(), clock: Arc::new(clock) }
     }
 
     /// The lease on the clock `clock` (milliseconds; tests).
     pub fn with_clock(lease: Lease, clock: impl Fn() -> u64 + Send + Sync + 'static) -> Held {
-        Held { lease: Arc::new(Mutex::new(lease)), cleaned: Arc::default(), clock: Arc::new(clock) }
+        Held { lease: Arc::new(Mutex::new(lease)), cleaned: Arc::default(), clock: Arc::new(move || Some(clock())) }
+    }
+
+    /// The time now; a share that does not tell it is one the host cannot write.
+    fn now(&self) -> Result<u64, LeaseError> {
+        (self.clock)().ok_or_else(|| self.check().err().unwrap_or(LeaseError::Stale))
     }
 
     fn lease(&self) -> MutexGuard<'_, Lease> {
@@ -328,8 +342,9 @@ impl Held {
 
     /// Whether a save may start now ([`Lease::may_write`]): the session number when it may.
     pub fn may_save(&self) -> Result<u64, LeaseError> {
+        let now = self.now()?;
         let lease = self.lease();
-        lease.may_write((self.clock)())?;
+        lease.may_write(now)?;
         Ok(lease.file.n)
     }
 
@@ -356,7 +371,7 @@ impl Held {
     /// Renews the heartbeat when it is due, with the number of the last folded transaction;
     /// whether it renewed.
     pub fn renew_if_due(&self, folded: u64) -> Result<bool, LeaseError> {
-        let now = (self.clock)();
+        let now = self.now()?;
         let mut lease = self.lease();
         if !lease.due(now) {
             return Ok(false);

@@ -148,6 +148,36 @@ pub struct Session {
     /// Writes a project folder only on [`Session::write_back`], not after every tool: a project of `run_script`, which
     /// a failing step leaves unwritten like a project file.
     pub hold_writes: bool,
+    /// The branch the tools work on (roadmap 3.12): the project of the folder waits beside it, unwritten.
+    pub branch: Option<OnBranch>,
+    /// The branch an MCP session is kept on (`OPENECRAFT_MCP_BRANCH`): made when missing, never left or merged.
+    pub mcp_branch: Option<String>,
+}
+
+/// A branch of the project folder the session works on, with the project it left. Meanwhile the session has no file, so
+/// that nothing it writes goes into those of the project.
+pub struct OnBranch {
+    pub branch: openecraft_core::branch::Stored,
+    /// The manifest of the project folder.
+    pub manifest: PathBuf,
+    main: Main,
+}
+
+/// The project a branch left: what the session keeps of it and its files.
+struct Main {
+    project: Project,
+    history: Option<History>,
+    historied: u64,
+    told: openecraft_api::Told,
+    saved: Option<Project>,
+    tracked: Option<folder::Tracked>,
+    working: Option<(String, bool)>,
+    rows_checked: bool,
+    older: Option<Older>,
+    raise: Option<Upgrade>,
+    replayed: Option<(Vec<String>, u64)>,
+    /// The host of the folder: it gets the steps of the project, never those of a branch.
+    host: Option<Result<local::Client, String>>,
 }
 
 impl Session {
@@ -204,6 +234,8 @@ impl Session {
             author: None,
             dry_run: false,
             hold_writes: false,
+            branch: None,
+            mcp_branch: None,
         }
     }
 
@@ -219,6 +251,7 @@ impl Session {
         run.mcp_tools = self.mcp_tools.clone();
         run.mcp_tools_restricted = self.mcp_tools_restricted;
         run.mcp_root = self.mcp_root.clone();
+        run.mcp_branch = self.mcp_branch.clone();
         run.origin = self.origin;
         run
     }
@@ -291,7 +324,7 @@ impl Session {
 
     /// Whether the project is a project folder (its path is a manifest).
     pub(crate) fn is_folder(&self) -> bool {
-        self.path.as_deref().is_some_and(layout::is_manifest)
+        self.branch.is_some() || self.path.as_deref().is_some_and(layout::is_manifest)
     }
 
     /// Changes the project by `f` on a copy as one undo step named `command` ([`crate::tools::edit_copy`]).
@@ -383,6 +416,7 @@ impl Session {
         self.replayed = None;
         self.host = None;
         self.refused = None;
+        self.branch = None;
         self.raise = Some(Upgrade::Ask);
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
@@ -573,10 +607,125 @@ impl Session {
         }
     }
 
+    /// The project of the folder: the open one, or the one a branch left.
+    pub fn main(&self) -> Result<&Project, String> {
+        self.branch.as_ref().map_or_else(|| self.project(), |on| Ok(&on.main.project))
+    }
+
+    /// The manifest of the project folder, also while the session works on a branch of it.
+    pub fn branch_manifest(&self) -> Option<PathBuf> {
+        self.branch.as_ref().map(|on| on.manifest.clone()).or_else(|| self.path.clone().filter(|p| layout::is_manifest(p) && p.is_file()))
+    }
+
+    /// The branches start from the project as its folder has it: what is not written yet would be lost with a merge.
+    /// The folder this run hosts is folded first: its steps are safe in the journal, but its files lag behind.
+    fn folder_written(&mut self) -> Result<(), String> {
+        if self.hosting.is_some() {
+            self.fold_now()?;
+        }
+        if self.branch.is_none() && self.unsaved() {
+            return Err(self.not_written().unwrap_or_else(|| tr("Save the project first: its folder does not have the last changes").into()));
+        }
+        Ok(())
+    }
+
+    /// Makes the branch `name` of the open project, which gives its ids after those of the branch from then on.
+    pub fn make_branch(&mut self, branches: &openecraft_core::branch::Branches, name: &str) -> Result<(), String> {
+        self.folder_written()?;
+        branches.create(name, self.project.as_mut().ok_or_else(no_project)?)?;
+        // Without the record of the counter the next run would give the ids of the branch again.
+        self.keep_counter().inspect_err(|_| _ = branches.discard(name))
+    }
+
+    /// Works on `branch` from now on: its project replaces the open one, which waits with its files. A failure changes
+    /// nothing. A folder this run hosts is folded and let go: the journal takes no step of a branch, and the other
+    /// programs get no answer from its project; one of them may host the folder meanwhile.
+    pub fn enter_branch(&mut self, branch: openecraft_core::branch::Stored) -> Result<(), String> {
+        self.folder_written()?;
+        let manifest = self.branch_manifest().ok_or_else(|| tr("Branches need a project folder").to_string())?;
+        let head = branch.branch.head(self.main()?)?;
+        self.back_to_project()?;
+        self.leave_hosting();
+        let project = self.project.replace(head).ok_or_else(no_project)?;
+        let mut history = History::new(self.project.as_ref().unwrap());
+        history.limit_by(openecraft_core::settings::undo_steps);
+        let main = Main {
+            project,
+            told: std::mem::replace(&mut self.told, openecraft_api::Told::at(&history)),
+            history: self.history.replace(history),
+            historied: self.historied,
+            saved: std::mem::replace(&mut self.saved, self.project.clone()),
+            tracked: self.tracked.take(),
+            working: self.working.take(),
+            rows_checked: self.rows_checked,
+            older: self.older.take(),
+            raise: self.raise.take(),
+            replayed: self.replayed.take(),
+            host: self.host.take(),
+        };
+        self.path = None;
+        self.simulation = None;
+        self.forget_parts_index();
+        self.branch = Some(OnBranch { branch, manifest, main });
+        Ok(())
+    }
+
+    /// Back on the project the branch left, with its history. Stays on a branch that cannot be written: its last changes
+    /// would be lost. Returns the branch's name. An MCP server hosts the folder again, read anew when another program
+    /// changed it meanwhile, or joins the program that has it open now.
+    pub fn leave_branch(&mut self) -> Result<Option<String>, String> {
+        let left = self.back_to_project()?;
+        if left.is_some() {
+            self.host_again();
+        }
+        Ok(left)
+    }
+
+    /// [`Session::leave_branch`] without a look at the folder.
+    fn back_to_project(&mut self) -> Result<Option<String>, String> {
+        self.write_branch()?;
+        let Some(OnBranch { branch, manifest, main }) = self.branch.take() else { return Ok(None) };
+        self.project = Some(main.project);
+        self.history = main.history;
+        self.historied = main.historied;
+        self.told = main.told;
+        self.saved = main.saved;
+        self.tracked = main.tracked;
+        self.working = main.working;
+        self.rows_checked = main.rows_checked;
+        self.older = main.older;
+        self.raise = main.raise;
+        self.replayed = main.replayed;
+        self.host = main.host;
+        self.path = Some(manifest);
+        self.simulation = None;
+        self.forget_parts_index();
+        Ok(Some(branch.branch.name))
+    }
+
+    /// Writes what the branch changed, if the session works on one.
+    fn write_branch(&mut self) -> Result<(), String> {
+        let (Some(on), Some(prj)) = (&mut self.branch, &self.project) else { return Ok(()) };
+        if self.dry_run || self.saved.as_ref() == Some(prj) {
+            return Ok(());
+        }
+        on.branch.write(prj)?;
+        self.saved = self.project.clone();
+        Ok(())
+    }
+
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         if self.dry_run {
             return Err(tr("A dry run writes no project").into());
+        }
+        if let Some(on) = &self.branch {
+            return Err(tr_fmt!("The branch {} is saved by itself; switch back to the project to save it", on.branch.branch.name));
+        }
+        if let Some(branch) = &self.mcp_branch {
+            if path.map(Path::new).or(self.path.as_deref()).is_some_and(Path::exists) {
+                return Err(crate::mcp::only_branch(branch));
+            }
         }
         let saved = self.save_as(path);
         // Not saved elsewhere: the folder this run let go for it is hosted again (or joined).
@@ -747,6 +896,10 @@ impl Session {
         if self.dry_run || self.hold_writes {
             return;
         }
+        if let Err(e) = self.write_branch() {
+            self.warnings.push(e);
+        }
+        // Not on a branch: the host waits with the project it left.
         if self.host.is_some() {
             if let Err(e) = self.forward() {
                 self.refused = Some(e);
@@ -845,7 +998,16 @@ impl Session {
         let entries = h.log().entries();
         // The log starts anew with a replacement.
         let after = if entries.last().map_or(0, |e| e.seq) < self.sent { 0 } else { self.sent };
-        let steps: Vec<(u64, engine::Txn)> = entries.iter().filter(|e| e.seq > after).map(|e| (e.seq, step_txn(e))).collect();
+        let steps: Vec<(u64, engine::Txn)> = match (entries.first(), entries.last(), &self.saved) {
+            // The log keeps the last steps only and lost some the host lacks (a long script writes
+            // once, after its last step): what they changed together goes as one.
+            (Some(first), Some(last), Some(saved)) if first.seq > after + 1 => {
+                let ops: Vec<Op> = engine::diff(saved, h.committed()).into_iter().map(Op::Typed).collect();
+                let txn = engine::Txn { command: "run_script".into(), ops, ..last.txn.clone() };
+                if txn.ops.is_empty() { Vec::new() } else { vec![(last.seq, txn)] }
+            }
+            _ => entries.iter().filter(|e| e.seq > after).map(|e| (e.seq, step_txn(e))).collect(),
+        };
         let mut sent = after;
         let mut refused = None;
         for (seq, txn) in &steps {
@@ -881,7 +1043,7 @@ impl Session {
     fn rejoin(&mut self, why: String) -> Result<(), String> {
         let Some(Ok(before)) = &self.host else { return Err(why) };
         let Some(dir) = self.path.as_deref().and_then(Path::parent) else { return Err(why) };
-        match local::Client::join(&openecraft_core::fsys::Native, dir) {
+        match local::Client::join_waiting(&openecraft_core::fsys::Native, dir) {
             Ok(local::Join::Alone) => {
                 self.host = None;
                 self.historied = self.sent;
@@ -1183,6 +1345,9 @@ impl Session {
         if !self.unsaved() || self.dry_run {
             return Ok(());
         }
+        if self.branch.is_some() {
+            return self.write_branch();
+        }
         match (&self.path, &self.archive) {
             (Some(_), _) => self.save(None).map(|_| ()),
             (None, Some(a)) => Err(tr_fmt!("{} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)", a.display())),
@@ -1468,7 +1633,7 @@ fn step_txn(e: &engine::log::Entry) -> engine::Txn {
 /// when its session file cannot be read.
 fn join_host(manifest: &Path) -> Result<Option<Result<local::Client, String>>, String> {
     let Some(dir) = manifest.parent() else { return Ok(None) };
-    match local::Client::join(&openecraft_core::fsys::Native, dir)? {
+    match local::Client::join_waiting(&openecraft_core::fsys::Native, dir)? {
         local::Join::Alone => Ok(None),
         local::Join::Joined(client) => Ok(Some(match client.fold() {
             Ok(_) => Ok(client),

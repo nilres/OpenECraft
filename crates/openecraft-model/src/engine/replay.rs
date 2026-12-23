@@ -12,11 +12,12 @@ use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value as Json;
 
+use crate::model::options::ModelOptions;
 use crate::model::Project;
 
 use super::journal::{Line, LineOp};
 use super::object::{find, id_count, key_id, list_len, Object, Place, PropRef, TypedOp, Value};
-use super::op::{on_page, Op};
+use super::op::{on_page, FieldValue, Op};
 
 /// A change of a line that the project holds otherwise: what it addresses, the property and
 /// the op that would put the line's value there (none when the target is gone or the op
@@ -199,6 +200,37 @@ fn put(p: &mut Project, op: &TypedOp, target: &str) -> Outcome {
     }
 }
 
+/// Whether the value is options with content parked in them, as versions before roadmap 2.23 wrote them.
+fn parks(value: &FieldValue) -> bool {
+    matches!(value, FieldValue::model_options(o) if o.parked.0)
+}
+
+/// A change of the options in a line of an older version: the content it parked or put back, then the options.
+fn replay_parked(p: &mut Project, op: &TypedOp, before: &FieldValue, after: &FieldValue) -> Outcome {
+    let (FieldValue::model_options(b), FieldValue::model_options(a)) = (before, after) else {
+        return Outcome::Conflict(format!("field:{}", after.name()), String::new(), None);
+    };
+    let start = (p.pages.clone(), p.model_options.clone());
+    crate::options::follow_parked(p, b, a);
+    // The options alone: their content is where it belongs now.
+    let mut conflict = None;
+    match merge(&b.options, &a.options, &p.model_options.options) {
+        Ok(options) => p.model_options.options = options,
+        Err((paths, _)) => {
+            let now = FieldValue::model_options(p.model_options.clone());
+            let ours = FieldValue::model_options(ModelOptions { options: a.options.clone(), ..p.model_options.clone() });
+            let set = TypedOp::SetField { before: std::sync::Arc::new(now), after: std::sync::Arc::new(ours) };
+            conflict = Some(Outcome::Conflict("field:model_options".into(), paths.join(","), Some(set)));
+        }
+    }
+    crate::options::settle(p);
+    match conflict {
+        Some(conflict) => conflict,
+        None if start.0 == p.pages && start.1 == p.model_options => Outcome::Already,
+        None => Outcome::Applied(op.clone()),
+    }
+}
+
 /// Replays a create of `object` at `at` (`op`).
 fn replay_create(p: &mut Project, op: &TypedOp, at: Place, object: &Object) -> Outcome {
     if id_count(p, object.id()) > 0 {
@@ -325,6 +357,7 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
                 _ => put(p, op, &target),
             }
         }
+        TypedOp::SetField { before, after } if parks(before) || parks(after) => replay_parked(p, op, before, after),
         TypedOp::SetField { before, after } => {
             let target = format!("field:{}", after.name());
             if after.is_in(p) {

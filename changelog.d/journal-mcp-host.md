@@ -16,3 +16,4 @@
   A change that needs the newest file format waits in the journal until `save_project`
   with `upgrade` writes it, which keeps the original beside the folder.
   `save_project` onto a project folder another program has open is refused.
+  While its tools work on a branch the server lets go of the folder, and hosts or joins it again afterwards.

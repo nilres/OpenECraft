@@ -33,6 +33,7 @@ Add link	Link hinzufügen	Ajouter un lien	Añadir enlace
 Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favoritos
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
+Advanced	Erweitert	Avancé	Avanzado
 Align bottom	Unten ausrichten	Aligner en bas	Alinear abajo
 Align left	Links ausrichten	Aligner à gauche	Alinear a la izquierda
 Align right	Rechts ausrichten	Aligner à droite	Alinear a la derecha
@@ -66,6 +67,7 @@ Bold	Fett	Gras	Negrita
 Bottom	Boden	Fond	Fondo
 Bottom with removable gland plate	Boden mit abnehmbarer Flanschplatte	Fond avec plaque passe-câbles amovible	Fondo con placa pasacables desmontable
 Brake	Bremse	Frein	Freno
+Branches need a project folder	Zweige brauchen einen Projektordner	Les branches ont besoin d'un dossier de projet	Las ramas necesitan una carpeta de proyecto
 Breaking capacity	Schaltvermögen	Pouvoir de coupure	Poder de corte
 Breaking capacity of {} below the fault current at the origin	Schaltvermögen von {} unter dem Kurzschlussstrom am Speisepunkt	Pouvoir de coupure de {} inférieur au courant de défaut à l'origine	Poder de corte de {} inferior a la corriente de defecto en el origen
 Bridge	Brücke	Pont	Puente
@@ -144,6 +146,7 @@ Connecting…	Verbinde …	Connexion…	Conectando…
 Connection class	Verbindungsklasse	Classe de liaison	Clase de conexión
 Connection class {} already exists	Verbindungsklasse {} existiert bereits	La classe de liaison {} existe déjà	La clase de conexión {} ya existe
 Connection point	Anschluss	Point de raccordement	Punto de conexión
+Connection point index {} is out of range	Anschlussindex {} liegt außerhalb des Bereichs	L’indice de port {} est hors limites	El índice de puerto {} está fuera de rango
 Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
 Connection points	Anschlusspunkte	Points de connexion	Puntos de conexión
 Connection points: {}	Anschlusspunkte: {}	Points de connexion : {}	Puntos de conexión: {}
@@ -362,6 +365,7 @@ Internal separation	Innere Unterteilung	Séparation interne	Separación interna
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
 Intersection	Schnittpunkt	Intersection	Intersección
 Invalid item number: {}	Ungültige Elementnummer: {}	Numéro d'élément non valide : {}	Número de elemento no válido: {}
+Invalid mounting parent	Ungültiges übergeordnetes Montageelement	Support de montage non valide	Soporte de montaje no válido
 Invalid segment name: {}	Ungültiger Segmentname: {}	Nom de segment non valide : {}	Nombre de segmento no válido: {}
 Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
@@ -811,6 +815,7 @@ SELV	SELV	TBTS	MBTS
 SELV, PELV and separation	SELV, PELV und Schutztrennung	TBTS, TBTP et séparation	MBTS, MBTP y separación
 Safety function	Sicherheitsfunktion	Fonction de sécurité	Función de seguridad
 Save	Speichern	Enregistrer	Guardar
+Save the project first: its folder does not have the last changes	Speichern Sie zuerst das Projekt: Sein Ordner hat die letzten Änderungen nicht	Enregistrez d'abord le projet : son dossier n'a pas les dernières modifications	Guarde primero el proyecto: su carpeta no tiene los últimos cambios
 Saved	Gespeichert	Enregistré	Guardado
 Saved catalog {}	Katalog {} gespeichert	Catalogue {} enregistré	Catálogo {} guardado
 Saved user {}	Benutzer {} gespeichert	Utilisateur {} enregistré	Usuario {} guardado
@@ -1006,6 +1011,7 @@ Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo descon
 Unknown setting: {}	Unbekannte Einstellung: {}	Réglage inconnu : {}	Ajuste desconocido: {}
 Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido {}
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
+Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Update	Aktualisieren	Mettre à jour	Actualizar
 Upload	Hochladen	Envoyer	Subir
@@ -1053,6 +1059,7 @@ X position in mm (window macros)	X-Position in mm (Fenstermakros)	Position X en 
 Y (mm)	Y (mm)	Y (mm)	Y (mm)
 Y position in mm, downwards (window macros)	Y-Position in mm, nach unten (Fenstermakros)	Position Y en mm, vers le bas (macros de fenêtre)	Posición Y en mm, hacia abajo (macros de ventana)
 Yes	Ja	Oui	Sí
+Yes / no	Ja / nein	Oui / non	Sí / no
 Zoom in	Vergrößern	Zoom avant	Acercar
 Zoom out	Verkleinern	Zoom arrière	Alejar
 Zs max (Ω)	Zs max (Ω)	Zs max (Ω)	Zs máx (Ω)

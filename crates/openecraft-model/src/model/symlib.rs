@@ -162,6 +162,9 @@ pub struct UserSymbol {
     pub auto_number: bool,
     pub show_tag: bool,
     pub show_pin_labels: bool,
+    /// The parameters the conditions of its elements read (roadmap 2.48, [`crate::symlib::inputs`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub inputs: Vec<SymbolInput>,
     pub prims: Vec<Prim>,
     pub pins: Vec<UserPin>,
     /// Explicit fluid port functions by zero-based pin index; absent = infer from designation.
@@ -200,6 +203,36 @@ pub struct UserPin {
     /// Internal bridge attachment rather than a physical device connection point.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub internal: bool,
+    /// The condition over the inputs of the symbol it is there on; empty: always.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub when: String,
+}
+
+/// What an input of a symbol takes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum InputKind {
+    /// `true` or `false`.
+    #[default]
+    Bool,
+    /// A number, also with a unit (`16 A`).
+    Number,
+    Text,
+}
+
+/// A parameter a symbol reads (roadmap 2.48, ADR 0017).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SymbolInput {
+    /// The name its conditions read it by.
+    pub name: String,
+    pub kind: InputKind,
+    /// The value of a placement that gives none; missing: every placement has to give one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub default: Option<String>,
+    /// The values it takes; empty: every one of its kind.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub values: Vec<String>,
 }
 
 impl super::Project {
