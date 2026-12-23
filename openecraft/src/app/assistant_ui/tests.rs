@@ -109,10 +109,10 @@ fn the_tools_of_the_headless_server_work_on_the_open_project() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut session = Session::new(demo_project(), None);
     for name in ["undo", "redo", "assign_part", "set_project_info", "add_title_block_image"] {
-        assert_eq!(editor_effect(&plugins, name, &Map::new()), Some(Effect::Change), "{name} waits for the user");
+        assert_eq!(editor_effect(&plugins, &Project::default(), name, &Map::new()), Some(Effect::Change), "{name} waits for the user");
     }
-    assert_eq!(editor_effect(&plugins, "project_info", &Map::new()), Some(Effect::Read));
-    assert_eq!(editor_effect(&plugins, "table_get", &args(json!({ "table": "devices" }))), Some(Effect::Read));
+    assert_eq!(editor_effect(&plugins, &Project::default(), "project_info", &Map::new()), Some(Effect::Read));
+    assert_eq!(editor_effect(&plugins, &Project::default(), "table_get", &args(json!({ "table": "devices" }))), Some(Effect::Read));
     let listed = mcp::handle(&mut EditorHost::new(&plugins, &mut Tools(&mut session, false), 0, Vec::new()), &editor_offer(), &json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" })).unwrap();
     let names: Vec<&str> = listed["result"]["tools"].as_array().unwrap().iter().filter_map(|t| t["name"].as_str()).collect();
     for name in ["undo", "redo", "assign_part", "table_get", "project_info", "set_project_info"] {
@@ -133,7 +133,7 @@ fn the_tools_of_the_headless_server_work_on_the_open_project() {
     // Only an empty logo is none: a blank one is a file name, refused as such.
     let (result, changed) = call(&mut session, &plugins, "set_project_info", json!({ "logo": " " }));
     assert!(result.unwrap_err().contains("no files here") && !changed);
-    assert_eq!(editor_effect(&plugins, "set_project_info", &args(json!({ "logo": "a.png" }))), Some(Effect::Read), "refused at once, nothing to allow");
+    assert_eq!(editor_effect(&plugins, &Project::default(), "set_project_info", &args(json!({ "logo": "a.png" }))), Some(Effect::Read), "refused at once, nothing to allow");
     let (result, changed) = call(&mut session, &plugins, "assign_part", json!({ "tag": tag, "number": number, "count": 1_u64 << 40 }));
     assert!(result.unwrap_err().contains("too large") && !changed, "a quantity beyond u32 does not wrap");
 
@@ -160,7 +160,7 @@ fn the_tools_of_the_headless_server_work_on_the_open_project() {
     assert!(!changed && rows["rows"].as_array().unwrap().iter().any(|r| r["key"] == json!(tag)), "{rows}");
     let (result, changed) = call(&mut session, &plugins, "table_get", json!({ "table": "devices", "path": "devices.csv" }));
     assert!(result.unwrap_err().contains("no files here") && !changed, "the editor writes no files");
-    assert_eq!(editor_effect(&plugins, "table_get", &args(json!({ "table": "devices", "path": "devices.csv" }))), Some(Effect::Read), "refused before the user is asked");
+    assert_eq!(editor_effect(&plugins, &Project::default(), "table_get", &args(json!({ "table": "devices", "path": "devices.csv" }))), Some(Effect::Read), "refused before the user is asked");
     assert_eq!((project(&session), marks(&session)), (before, marked));
 }
 
@@ -436,7 +436,7 @@ fn the_library_tools_read_the_history_with_the_edit_just_made() {
     })
     .unwrap();
     assert!(session.fold_due_in().is_some(), "the edit waits for its fold");
-    assert_eq!(editor_effect(&plugins, "library_history", &args(item.clone())), Some(Effect::Read));
+    assert_eq!(editor_effect(&plugins, &Project::default(), "library_history", &args(item.clone())), Some(Effect::Read));
     let steps = session.history.undo_steps();
     let (answer, changed) = call(&mut session, &plugins, "library_history", item.clone());
     let answer = answer.unwrap();

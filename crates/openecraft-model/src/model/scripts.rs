@@ -25,7 +25,22 @@ pub struct Script {
     pub help: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub params: Vec<Param>,
+    /// The changes of the project it runs after by itself; none: only when it is called.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on: Option<Trigger>,
     pub steps: Vec<Step>,
+}
+
+/// The changes a [`Script`] runs after, named as in the subscription of an event handler; empty for every change.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Trigger {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub areas: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub kinds: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub objects: Vec<String>,
 }
 
 impl Script {

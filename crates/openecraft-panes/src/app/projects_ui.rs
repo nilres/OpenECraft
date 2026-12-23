@@ -70,6 +70,7 @@ pub struct ProjectsUi {
     pub comment: String,
     pub pdf: bool,
     pub compact: bool,
+    pub no_history: bool,
     pub result: Option<verify::Verification>,
     pub repaired: Vec<String>,
     /// What the copies of the selected projects hold.

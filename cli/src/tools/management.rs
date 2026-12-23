@@ -94,6 +94,7 @@ pub static TOOLS: &[Tool] = &[
             optional("comment", Kind::Str, tr_const!("Comment stored in the archive")),
             optional("pdf", Kind::Bool, tr_const!("Add a PDF of all pages")),
             optional("compact", Kind::Bool, tr_const!("Leave out checkpoints, release projects and wiring marks")),
+            optional("no_history", Kind::Bool, tr_const!("Leave out the history of the project folder (who changed what and when)")),
         ],
         needs_project: true,
         run: archive_project,
@@ -562,7 +563,7 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact") };
+    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history") };
     let prj = s.project()?;
     let reports = s.plugins.reports_of(prj);
     // A project folder is archived as the files of the folder.

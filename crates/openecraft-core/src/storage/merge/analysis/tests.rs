@@ -247,7 +247,7 @@ fn a_client_number_two_copies_took_is_a_clash() {
 #[test]
 fn another_format_and_a_newer_one_are_reported() {
     let index = |format: u32, name: &str| Files::from([("project.json".to_string(), format!(r#"{{"layout":{},"pages":[],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT).into_bytes())]);
-    let (old, new) = (crate::model::FORMAT, crate::model::NEWEST_FORMAT);
+    let (old, new) = (crate::model::DATED_FORMAT, crate::model::NEWEST_FORMAT);
     assert!(old < new);
     let (base, upgraded) = (index(old.number(), "A"), index(new.number(), "A"));
     // One side upgraded, the other did not touch the index: git runs no driver.

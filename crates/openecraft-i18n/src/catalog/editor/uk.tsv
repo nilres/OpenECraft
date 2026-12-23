@@ -1227,7 +1227,6 @@ Heating elements, heating circuit manifolds and control boxes	Нагріваль
 Height (mm)	Висота (мм)
 Height above sea level	Висота над рівнем моря
 Height above the floor	Висота над підлогою
-Height above the mounting plate	Висота над монтажною панеллю
 Height above the plate	Висота над панеллю
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Висота його нижнього краю над підлогою: полиця на стіні, підвісна шафа
 Height of the eyes	Висота очей
@@ -2652,6 +2651,7 @@ Servers	Сервери
 Service space in front	Простір для обслуговування спереду
 Set base point	Задати базову точку
 Set by hand	Задати вручну
+Set length	Задана довжина
 Set the cable lengths to the planned cut lengths	Установити довжини кабелів відповідно до запланованих довжин відрізання
 Set value	Установити значення
 Sets the aspects of the pages and adds the template's identifiers	Задає аспекти сторінок і додає позначення шаблону
