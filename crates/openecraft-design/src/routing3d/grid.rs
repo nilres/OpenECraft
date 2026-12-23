@@ -36,7 +36,7 @@ use crate::panel::EnclosureExt;
 use super::{Class, PathKind, ReserveMode, RouteKind, RoutingRules};
 use crate::model::Project;
 use crate::panel::{self, Enclosure, ItemKind, PanelItem, PLATE_Z};
-use crate::parts::vec3::{add, dist, dot, scale, sub, V3};
+use crate::parts::vec3::{add, dist, dot, norm, scale, segment_in_box, sub, V3};
 use std::cell::RefCell;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
@@ -1656,7 +1656,7 @@ impl Space {
     }
 
     /// The axis a direction runs along and which way (±1); `None` for one along no axis.
-    fn axis_of(leave: V3) -> Option<(usize, f32)> {
+    pub fn axis_of(leave: V3) -> Option<(usize, f32)> {
         let axis = (0..3).max_by(|&i, &j| leave[i].abs().total_cmp(&leave[j].abs()))?;
         let along = leave[axis].abs();
         (along >= 1e-3 && along >= 0.9 * dist(leave, [0.0; 3])).then(|| (axis, leave[axis].signum()))
@@ -2297,6 +2297,166 @@ impl Space {
         inner.iter().all(|&i| self.passable(i, req)) && cells.windows(2).all(|w| self.coords(w[0])[0] == self.coords(w[1])[0] || self.crossing_ok(w[0], w[1], req.half))
     }
 
+    /// A route laid by hand along the polyline `points` (at any angle, not along the
+    /// cells) keeps half its thickness clear of what blocks the space: worked out from the
+    /// solids themselves. Near an end of the route the clearance round an item does not
+    /// count; the items the route ends at block it only farther from its ends. `lead`: the
+    /// first and the last stretch come out of an end of the route (through the wall at a
+    /// cable gland, out of the box of the device).
+    pub(super) fn line_clear(&self, points: &[V3], lead: [bool; 2], req: &Request) -> bool {
+        let inside = |q: V3| self.cell_of(q).is_some_and(|i| self.column[self.coords(i)[0]] != usize::MAX);
+        if points.len() < 2 || !points.iter().all(|q| inside(*q)) {
+            return false;
+        }
+        if self.cells_along(points).iter().any(|&i| self.reserved[i] != 0 && self.reserved[i] & req.class.bit() == 0) {
+            return false;
+        }
+        let grown = |lo: V3, hi: V3, by: f32| (lo.map(|v| v - by), hi.map(|v| v + by));
+        let last = points.len() - 2;
+        points.windows(2).enumerate().all(|(k, s)| {
+            let (a, b) = (s[0], s[1]);
+            let length = dist(a, b);
+            if length < 1e-3 {
+                return true;
+            }
+            let at = |t: f32| add(a, scale(sub(b, a), t));
+            let first = lead[0] && k == 0;
+            let end = lead[1] && k == last;
+            let solid = |x: &Solid| match x {
+                Solid::Box { lo, hi, owner } => {
+                    let own = *owner != 0 && req.ignore.contains(owner);
+                    let Some((t0, t1)) = segment_in_box(a, b, grown(*lo, *hi, req.half - 0.05)) else { return true };
+                    // Out of the box of the device it begins or ends at.
+                    if own && ((first && t0 <= 0.0) || (end && t1 >= 1.0)) {
+                        return true;
+                    }
+                    if *owner == 0 {
+                        // Through the wall it comes in by, no farther.
+                        let wall = req.half + self.cell;
+                        return (first && t0 <= 0.0 && t1 * length <= wall) || (end && t1 >= 1.0 && (1.0 - t0) * length <= wall);
+                    }
+                    if !(self.near_point(at(t0), req) && self.near_point(at(t1), req)) {
+                        return false;
+                    }
+                    own || segment_in_box(a, b, grown(*lo, *hi, (req.half - self.clearance - 0.05).min(-0.05))).is_none()
+                }
+                Solid::Room { plan, origin, height } => {
+                    let n = (length / (self.cell * 0.5)).ceil().max(1.0) as usize;
+                    (0..=n).all(|i| {
+                        let q = at(i as f32 / n as f32);
+                        let c = sub(q, *origin);
+                        ((first || end) && self.near_point(q, req)) || c[1].min(height - c[1]).min(plan_distance(plan, [c[0], c[2]])) >= req.half - 0.05
+                    })
+                }
+            };
+            self.solids.iter().all(solid) && self.ducts.iter().enumerate().all(|(i, d)| self.duct_line(i, d, a, b, req))
+        })
+    }
+
+    /// Where a route (half thickness `half`) from `a` to `b` may pass what stands between
+    /// them along `axis`: in front of it or behind it, and in a cable duct over the rim of
+    /// its walls. Nearest to them first.
+    pub(super) fn levels(&self, a: V3, b: V3, axis: usize, half: f32) -> Vec<f32> {
+        let touches = |lo: V3, hi: V3| (0..3).all(|k| k == axis || (a[k].min(b[k]) <= hi[k] + half && a[k].max(b[k]) >= lo[k] - half));
+        let mut out = Vec::new();
+        for x in &self.solids {
+            if let Solid::Box { lo, hi, owner } = x {
+                if *owner != 0 && touches(*lo, *hi) {
+                    out.extend([lo[axis] - half - 0.1, hi[axis] + half + 0.1]);
+                }
+            }
+        }
+        for d in self.ducts.iter().filter(|d| touches(d.lo, d.hi)) {
+            if d.depth == axis {
+                let at = |height: f32| if d.down { d.hi[axis] - height } else { d.lo[axis] + height };
+                out.extend([at(d.rim + half + 0.5), at((d.rim + d.top) / 2.0)]);
+            } else if d.axis != axis {
+                // Along it between its walls.
+                out.push((d.lo[axis] + d.hi[axis]) / 2.0);
+            }
+            out.extend([d.lo[axis] - half - 0.1, d.hi[axis] + half + 0.1]);
+        }
+        let off = |v: &f32| (v - a[axis]).abs().min((v - b[axis]).abs());
+        out.sort_by(|x, y| off(x).total_cmp(&off(y)));
+        out.dedup_by(|x, y| (*x - *y).abs() < 0.5);
+        out.truncate(8);
+        out
+    }
+
+    /// The stretch from `a` to `b` keeps off the cable duct `d` (number `i`), or runs in
+    /// it between its base and its cover, coming in and out through the slots of its walls,
+    /// its ends or another duct that opens into it.
+    fn duct_line(&self, i: usize, d: &DuctBox, a: V3, b: V3, req: &Request) -> bool {
+        const TOLERANCE: f32 = 0.3;
+        let (half, dir) = (req.half, norm(sub(b, a)));
+        let Some((o0, o1)) = segment_in_box(a, b, (d.lo.map(|v| v - half + TOLERANCE), d.hi.map(|v| v + half - TOLERANCE))) else { return true };
+        let at = |t: f32| add(a, scale(sub(b, a), t));
+        let side = 3 - d.axis - d.depth;
+        let in_other = |q: V3| self.ducts.iter().enumerate().any(|(j, o)| j != i && (0..3).all(|k| q[k] >= o.lo[k] - 1.0 && q[k] <= o.hi[k] + 1.0));
+        let Some((u0, u1)) = segment_in_box(a, b, (d.lo.map(|v| v - 1e-3), d.hi.map(|v| v + 1e-3))) else {
+            // Past it: only where the route comes up to its ends, or in another duct.
+            return [o0, o1].iter().all(|t| self.near_point(at(*t), req) || in_other(at(*t)));
+        };
+        if req.kind != RouteKind::Wire && 2.0 * half > (d.hi[side] - d.lo[side]).min(d.top - d.base) {
+            return false;
+        }
+        let within = |q: V3, floor: f32| d.height(q) >= floor + half - TOLERANCE && d.height(q) <= d.top - half + TOLERANCE;
+        [u0, u1].iter().all(|&t| {
+            let q = at(t);
+            let in_wall = (q[side] - d.lo[side]).min(d.hi[side] - q[side]) < 0.5;
+            let at_end = (q[d.axis] - d.lo[d.axis]).min(d.hi[d.axis] - q[d.axis]) < 0.5;
+            if in_wall && !in_other(q) && !at_end {
+                // Through a wall: over its rim and across it.
+                return within(q, d.rim) && dir[side].abs() >= 0.25;
+            }
+            within(q, d.base)
+        })
+    }
+
+    /// The width of the narrowest slot of a duct wall the route along `points` runs through
+    /// (not where another duct opens into the duct there, nor over its ends).
+    pub(super) fn narrowest_slot(&self, points: &[V3]) -> Option<f32> {
+        let mut least: Option<f32> = None;
+        for (i, d) in self.ducts.iter().enumerate() {
+            let side = 3 - d.axis - d.depth;
+            let (finger, step) = panel::duct_fingers(d.hi[d.axis] - d.lo[d.axis]);
+            let in_other = |q: V3| self.ducts.iter().enumerate().any(|(j, o)| j != i && (0..3).all(|k| q[k] >= o.lo[k] - 1.0 && q[k] <= o.hi[k] + 1.0));
+            for s in points.windows(2) {
+                for wall in [d.lo[side], d.hi[side]] {
+                    let (a, b) = (s[0][side] - wall, s[1][side] - wall);
+                    if a * b >= 0.0 {
+                        continue;
+                    }
+                    let q = add(s[0], scale(sub(s[1], s[0]), a / (a - b)));
+                    let along = q[d.axis] > d.lo[d.axis] + 0.5 && q[d.axis] < d.hi[d.axis] - 0.5;
+                    if step > 0.0 && along && d.height(q) > d.base && d.height(q) < d.top && !in_other(q) {
+                        least = Some(least.map_or(step - finger, |l| l.min(step - finger)));
+                    }
+                }
+            }
+        }
+        least
+    }
+
+    /// Cells of the straight ways out of the ends of other routes ([`Space::keep_ways_out`])
+    /// a route along `points` runs through.
+    pub(super) fn in_ways_out(&self, points: &[V3], req: &Request) -> usize {
+        self.cells_along(points).iter().filter(|&&i| self.way_out[i] && !self.channel(i, req) && !self.way_out_of(i, req)).count()
+    }
+
+    /// The way along `points` found by hand, with its cells and its length outside the
+    /// channels.
+    pub(super) fn way_along(&self, points: Vec<V3>, req: &Request) -> Way {
+        let mut free = 0.0;
+        for s in points.windows(2) {
+            let length = dist(s[0], s[1]);
+            let n = (length / (self.cell * 0.5)).ceil().max(1.0) as usize;
+            let out = (0..n).filter(|i| !self.in_channel(add(s[0], scale(sub(s[1], s[0]), (*i as f32 + 0.5) / n as f32)), req)).count();
+            free += length * out as f32 / n as f32;
+        }
+        Way { cells: self.cells_along(&points), points, free }
+    }
+
     /// Registers what runs through the cells: its class (segregation) and its
     /// cross-section in the routing paths it uses.
     pub fn occupy(&mut self, cells: &[usize], class: Class, area: f32) {
@@ -2422,7 +2582,7 @@ pub fn dist_to_segment(q: V3, a: V3, b: V3) -> f32 {
 
 /// The least distance between the segments `a`–`b` and `c`–`d`, and where along each
 /// of them (0 to 1) they come that near.
-fn segment_gap(a: V3, b: V3, c: V3, d: V3) -> (f32, f32, f32) {
+pub(super) fn segment_gap(a: V3, b: V3, c: V3, d: V3) -> (f32, f32, f32) {
     let (u, v, w) = (sub(b, a), sub(d, c), sub(a, c));
     let (uu, uv, vv, uw, vw) = (dot(u, u), dot(u, v), dot(v, v), dot(u, w), dot(v, w));
     let den = uu * vv - uv * uv;

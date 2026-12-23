@@ -4,9 +4,11 @@
 
 use super::{Face, ItemKind, PanelItem};
 use crate::model::{Project, SymbolInst};
-use crate::parts::vec3::{add, norm, sub, V3};
-use crate::parts::{Exit, Part};
+use crate::netlist::Connection;
+use crate::parts::vec3::{add, dot, norm, sub, V3};
+use crate::parts::{ConnectionPoint, Exit, Part};
 use crate::symbols::Func;
+use std::collections::HashMap;
 
 /// A connection point of a placed device.
 #[derive(Clone, Debug, PartialEq)]
@@ -17,9 +19,15 @@ pub struct PlacedPoint {
     pub terminal: String,
     /// Position in the coordinates of the item's face (plate or door), z above it.
     pub pos: V3,
+    /// The way it goes on along the face, the nearest one to `dir`.
     pub exit: Exit,
+    /// The direction its wire leaves in (a unit vector in the coordinates of the face): that
+    /// of `exit`, or slanted ([`crate::parts::ConnectionPoint::direction`]).
+    pub dir: V3,
     /// From the part's own data; false if generated from its function templates.
     pub exact: bool,
+    /// Depth of its opening, mm (0: not known, [`crate::parts::ConnectionPoint::depth`]).
+    pub depth: f32,
 }
 
 /// One part of a device and where it sits in depth (front mounted accessories are
@@ -30,28 +38,32 @@ struct Layer<'a> {
     z: f32,
 }
 
-/// Direction after the quarter turn of a rotated device (the part's top points to the
-/// right, see [`super::place_mesh`]).
-fn turned(mut exit: Exit,rotation:super::PanelRotation) -> Exit {
-    for _ in 0..rotation.degrees()/90 {
-        exit=match exit {
-            Exit::Up => Exit::Right,Exit::Right => Exit::Down,Exit::Down => Exit::Left,
-            Exit::Left => Exit::Up,Exit::Front => Exit::Front,
+/// Direction of a connection point on a rotated device (after a quarter turn the part's top
+/// points to the right, see [`super::place_mesh`]): the way along the face next to it, and
+/// itself.
+fn turned(c: &ConnectionPoint, rotation: super::PanelRotation) -> (Exit, V3) {
+    let (mut exit, mut dir) = (c.exit, c.direction());
+    for _ in 0..rotation.degrees() / 90 {
+        exit = match exit {
+            Exit::Up => Exit::Right,
+            Exit::Right => Exit::Down,
+            Exit::Down => Exit::Left,
+            Exit::Left => Exit::Up,
+            Exit::Front => Exit::Front,
         };
+        dir = [-dir[1], dir[0], dir[2]];
     }
-    exit
+    // Slanted by more than half a quarter turn it is nearer to another one.
+    let near = nearest_exit(dir);
+    if dot(near.vector(), dir) > dot(exit.vector(), dir) + 0.01 {
+        exit = near;
+    }
+    (exit, dir)
 }
 
-/// The direction a wire leaves a connection point in, in the coordinates of its face
-/// (y down, z away from it).
-pub fn exit_vector(exit: Exit) -> V3 {
-    match exit {
-        Exit::Up => [0.0, -1.0, 0.0],
-        Exit::Down => [0.0, 1.0, 0.0],
-        Exit::Left => [-1.0, 0.0, 0.0],
-        Exit::Right => [1.0, 0.0, 0.0],
-        Exit::Front => [0.0, 0.0, 1.0],
-    }
+/// The way along the face or away from it that is next to the direction `dir`.
+pub fn nearest_exit(dir: V3) -> Exit {
+    Exit::ALL.into_iter().max_by(|a, b| dot(a.vector(), dir).total_cmp(&dot(b.vector(), dir))).unwrap_or_default()
 }
 
 /// The nozzles of the model of a fluid device: the connection point each is for, its
@@ -66,6 +78,24 @@ pub fn nozzles(prj: &Project, it: &PanelItem) -> Vec<(String, V3, V3)> {
             (n.pin, a, norm(sub(b, a)))
         })
         .collect()
+}
+
+/// How deep the openings of the connection points `conns` end at are, where the parts of their
+/// devices tell it: by designation (`-X1:3`), mm.
+pub fn opening_depths(prj: &Project, conns: &[Connection]) -> HashMap<String, f32> {
+    let mut out = HashMap::new();
+    if !prj.parts.iter().any(|p| p.connection_points.iter().any(|c| c.depth > 0.0)) {
+        return out;
+    }
+    let mut devices: HashMap<&str, Vec<PlacedPoint>> = HashMap::new();
+    for pin in conns.iter().flat_map(|c| [c.a, c.b]) {
+        let s = &prj.pages[pin.page].symbols[pin.sym];
+        let points = devices.entry(s.tag.as_str()).or_insert_with(|| device_points(prj, &PanelItem { kind: ItemKind::Device, tag: s.tag.clone(), w: 1.0, h: 1.0, d: 1.0, ..Default::default() }));
+        if let Some(p) = point_of(prj, points, s, pin.pin).filter(|p| p.depth > 0.0) {
+            out.insert(crate::netlist::pin_designation(prj, pin), p.depth);
+        }
+    }
+    out
 }
 
 /// Busbar terminals closer to each other than this (mm) along the bars are entered
@@ -115,7 +145,7 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
         // motor) is connected on top, where its terminal box is.
         if it.face == Face::Bottom {
             for p in out.iter_mut().filter(|p| !p.exact) {
-                (p.pos, p.exit) = ([p.pos[0], it.y + it.h / 2.0, it.z + it.d], Exit::Front);
+                (p.pos, p.exit, p.dir) = ([p.pos[0], it.y + it.h / 2.0, it.z + it.d], Exit::Front, Exit::Front.vector());
             }
         }
         return out;
@@ -155,7 +185,7 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
                     _ => None,
                 };
                 if towards.is_some_and(|n| gap_to(n) < TIGHT_TERMINALS) {
-                    p.exit = Exit::Front;
+                    (p.exit, p.dir) = (Exit::Front, Exit::Front.vector());
                 }
             }
         }
@@ -214,11 +244,11 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
                 let fy = c.pos[1] + (ch - layer.size[1]) / 2.0;
                 let z = it.z + (layer.z + c.pos[2]) * sz;
                 let q=super::front_point(it,rotation,start,cell,[fx/cw,fy/ch]);
-                let (pos,exit)=([q.x,q.y,z],turned(c.exit,rotation));
+                let (pos, (exit, dir)) = ([q.x, q.y, z], turned(&c, rotation));
                 // A device standing on the floor without connection points of its own
                 // (a motor) is connected on top, where its terminal box is.
-                let (pos, exit) = if it.face == Face::Bottom && !exact { ([pos[0], it.y + it.h / 2.0, it.z + it.d], Exit::Front) } else { (pos, exit) };
-                out.push(PlacedPoint { pin: c.pin, terminal: terminal.clone(), pos, exit, exact });
+                let (pos, exit, dir) = if it.face == Face::Bottom && !exact { ([pos[0], it.y + it.h / 2.0, it.z + it.d], Exit::Front, Exit::Front.vector()) } else { (pos, exit, dir) };
+                out.push(PlacedPoint { pin: c.pin, terminal: terminal.clone(), pos, exit, dir, exact, depth: c.depth });
             }
         }
     }
@@ -232,8 +262,8 @@ fn piece_points(out: &mut Vec<PlacedPoint>, part: &Part, [pw, ph, pd]: [f32; 3],
         let z = b.z + c.pos[2] * (b.d / pd.max(1e-3));
         let length=if rotation.is_quarter() {b.h} else {b.w};
         let q=super::front_point(b,rotation,0.,length,[c.pos[0]/pw,c.pos[1]/ph]);
-        let (pos,exit)=([q.x,q.y,z],turned(c.exit,rotation));
-        out.push(PlacedPoint { pin: c.pin, terminal: String::new(), pos, exit, exact });
+        let (exit, dir) = turned(&c, rotation);
+        out.push(PlacedPoint { pin: c.pin, terminal: String::new(), pos: [q.x, q.y, z], exit, dir, exact, depth: c.depth });
     }
 }
 
