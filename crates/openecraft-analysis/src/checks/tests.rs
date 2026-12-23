@@ -345,14 +345,19 @@ fn with_a_breaker_without_a_symbol(prj: &mut Project) {
 }
 
 fn with_its_symbol_in_an_inactive_option(prj: &mut Project) {
-    use openecraft_core::model::options::{Item, ModelOption, Parked};
+    use openecraft_core::options;
     let mut symbol = SymbolInst { id: prj.new_id(), sym: "cb3".into(), ..Default::default() };
     symbol.set_tag("-ZZ-Q1");
-    prj.model_options.options.push(ModelOption { parked: vec![Parked { page: 0, index: 0, item: Item::Symbol(Box::new(symbol)), order: Vec::new() }], ..Default::default() });
+    let id = symbol.id;
+    prj.pages[0].symbols.push(symbol);
+    options::define(prj, "ZZ", "", "").unwrap();
+    options::assign(prj, "ZZ", &[id]).unwrap();
+    options::set_active(prj, "ZZ", false).unwrap();
 }
 
 fn with_its_symbol_in_no_option(prj: &mut Project) {
-    prj.model_options.options.pop();
+    openecraft_core::options::set_active(prj, "ZZ", true).unwrap();
+    prj.pages[0].symbols.retain(|s| s.tag != "-ZZ-Q1");
 }
 
 /// The template defines the placeholder of [`with_a_loose_accessory`]: the accessory is not reported.
