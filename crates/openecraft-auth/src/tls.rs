@@ -176,5 +176,33 @@ impl axum::serve::Listener for Listener {
     }
 }
 
+/// An HTTPS server of `app` on a free port of this computer, for tests: its address. It
+/// runs until the program ends.
+#[cfg(feature = "test-support")]
+pub fn test_server(config: Arc<rustls::ServerConfig>, app: axum::Router) -> String {
+    let tcp = std::net::TcpListener::bind("127.0.0.1:0").expect("a free port");
+    let port = tcp.local_addr().expect("its address").port();
+    tcp.set_nonblocking(true).expect("nonblocking");
+    std::thread::spawn(move || {
+        let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().expect("a runtime");
+        runtime.block_on(async move {
+            let listener = Listener::serve(TcpListener::from_std(tcp).expect("the listener"), config).expect("the listener");
+            axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await.expect("the server");
+        });
+    });
+    format!("https://127.0.0.1:{port}")
+}
+
+/// [`test_server`] with a new certificate of `--tls-self-signed`: its address and the
+/// fingerprint of the certificate.
+#[cfg(feature = "test-support")]
+pub fn self_signed_test_server(name: &str, app: axum::Router) -> (String, String) {
+    let folder = std::env::temp_dir().join(format!("oec-tls-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    let config = load(&Source::SelfSigned(folder.clone())).expect("a certificate");
+    let _ = std::fs::remove_dir_all(&folder);
+    (test_server(config.server, app), config.fingerprint)
+}
+
 #[cfg(test)]
 mod tests;

@@ -615,11 +615,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`localhost`, `127.0.0.1`, `::1`) ; tout autre serveur est joint par `https://`.
   `OPENECRAFT_REQUIRE_ENCRYPTION=false` autorise `http://` pour les tests et les réseaux
   de laboratoire fermés ([serveur de projets](project-server.md)).
-- Certificats : un serveur dont aucune autorité publique n'a signé le certificat (auto-signé
-  ou de l'autorité propre d'une entreprise) est refusé à la première connexion avec le code de son certificat ; comparez-le avec le code du journal du serveur et
-  relancez avec `--trust <code>` (ou `OPENECRAFT_TRUST=<code>`). Le certificat est
-  ensuite approuvé pour cette adresse (épinglé, dans `trusted-certificates.json` du
-  dossier de données) ; un certificat modifié est refusé avec l'ancien et le nouveau code.
+- Certificats : un serveur dont aucune autorité publique n'a signé le certificat
+  (auto-signé ou de l'autorité propre d'une entreprise) est refusé à la première connexion
+  avec le code de son certificat ; comparez-le avec le code du journal du serveur et
+  relancez avec `--trust <code>` (ou `OPENECRAFT_TRUST=<code>`). Le certificat est ensuite
+  approuvé pour cette adresse (épinglé, dans `trusted-certificates.json` du dossier de
+  données) ; un certificat modifié est refusé avec l'ancien et le nouveau code. Le code ne
+  vaut que pour les serveurs nommés avec lui : `--server`, `--project-server` ou leurs
+  variables d'environnement, et `OPENECRAFT_VAULT_URL`.
 - Serveur d'articles : `--server` / `--token`, les variables d'environnement
   `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN` ou l'outil `parts_connect` (aussi avec `user` /
   `password`) ; par défaut le serveur d'articles public `https://parts-server.openecraft.org`

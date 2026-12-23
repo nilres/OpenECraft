@@ -624,11 +624,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   geschlossene Labornetze ([Projektserver](project-server.md)).
 - Zertifikate: Ein Server, dessen Zertifikat keine öffentliche Zertifizierungsstelle
   signiert hat (selbstsigniert oder von der eigenen eines Unternehmens), wird bei der
-  ersten Verbindung mit dem Code seines Zertifikats abgelehnt; vergleichen Sie ihn mit dem Code im
-  Protokoll des Servers und rufen Sie erneut mit `--trust <code>` auf (oder
+  ersten Verbindung mit dem Code seines Zertifikats abgelehnt; vergleichen Sie ihn mit dem
+  Code im Protokoll des Servers und rufen Sie erneut mit `--trust <code>` auf (oder
   `OPENECRAFT_TRUST=<code>`). Danach gilt das Zertifikat für diese Adresse (gepinnt, in
-  `trusted-certificates.json` des Datenordners); ein geändertes Zertifikat wird mit
-  altem und neuem Code abgelehnt.
+  `trusted-certificates.json` des Datenordners); ein geändertes Zertifikat wird mit altem
+  und neuem Code abgelehnt. Der Code gilt nur für die dabei genannten Server: `--server`,
+  `--project-server` oder deren Umgebungsvariablen sowie `OPENECRAFT_VAULT_URL`.
 - Artikelserver: `--server` / `--token`, die Umgebungsvariablen `OPENECRAFT_SERVER` /
   `OPENECRAFT_TOKEN` oder das Werkzeug `parts_connect` (auch mit `user` / `password`);
   Standard ist der öffentliche Artikelserver `https://parts-server.openecraft.org`

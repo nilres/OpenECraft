@@ -606,11 +606,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `OPENECRAFT_REQUIRE_ENCRYPTION=false` permite `http://` para pruebas y redes de
   laboratorio cerradas ([servidor de proyectos](project-server.md)).
 - Certificados: un servidor cuyo certificado no firmó ninguna autoridad pública
-  (autofirmado o de la autoridad propia de una empresa) se rechaza en la primera conexión con el código de su certificado; compárelo con el código del registro del
-  servidor y vuelva a ejecutar con `--trust <code>` (o `OPENECRAFT_TRUST=<code>`).
-  Después se confía en el certificado para esa dirección (fijado, en
-  `trusted-certificates.json` de la carpeta de datos); un certificado cambiado se
-  rechaza con el código antiguo y el nuevo.
+  (autofirmado o de la autoridad propia de una empresa) se rechaza en la primera conexión
+  con el código de su certificado; compárelo con el código del registro del servidor y
+  vuelva a ejecutar con `--trust <code>` (o `OPENECRAFT_TRUST=<code>`). Después se confía
+  en el certificado para esa dirección (fijado, en `trusted-certificates.json` de la
+  carpeta de datos); un certificado cambiado se rechaza con el código antiguo y el nuevo.
+  El código solo vale para los servidores indicados junto a él: `--server`,
+  `--project-server` o sus variables de entorno, y `OPENECRAFT_VAULT_URL`.
 - Servidor de artículos: `--server` / `--token`, las variables de entorno
   `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN` o la herramienta `parts_connect` (también con
   `user` / `password`); por defecto el servidor de artículos público

@@ -33,7 +33,8 @@ fn main() -> ExitCode {
     if std::env::var("OPENECRAFT_REQUIRE_ENCRYPTION").is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "false" | "0" | "no" | "off")) {
         openecraft_client::encryption::set_required(false);
     }
-    install_pins();
+    openecraft_client::pins::set_command_line();
+    openecraft_client::pins::install();
     for note in openecraft_client::places::install_settings() {
         eprintln!("{note}");
     }
@@ -47,20 +48,6 @@ fn main() -> ExitCode {
             eprintln!("{}", tr_fmt!("Error: {}", e));
             ExitCode::from(openecraft_api::kind_of(&e).exit_code())
         }
-    }
-}
-
-/// The certificates trusted on first use, kept in the data folder; `OPENECRAFT_TRUST`
-/// trusts one more (as `--trust`).
-fn install_pins() {
-    openecraft_client::pins::set_command_line();
-    if let Some(file) = openecraft_client::places::data_dir("OpenECraft").map(|d| d.join("trusted-certificates.json")) {
-        if let Err(e) = openecraft_client::pins::use_file(file) {
-            eprintln!("{e}");
-        }
-    }
-    if let Ok(code) = std::env::var("OPENECRAFT_TRUST") {
-        openecraft_client::pins::accept(&code);
     }
 }
 

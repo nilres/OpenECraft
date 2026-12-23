@@ -355,7 +355,7 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   un certificado y su clave privada (PEM, p. ej. de Let's Encrypt); los lee al iniciar, así que
   reinícielo después de renovarlos. `--tls-self-signed` (`tls_self_signed = true`) crea en el primer inicio un
   certificado autofirmado y lo guarda en la carpeta `<data>.tls` junto a la base de datos; el servidor escribe su
-  huella en el registro en cada inicio (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`)
+  huella en el registro en cada inicio (`certificate AB12-CD34-EF56-7890-1122-3344 (SHA-256 …)`)
   para que los usuarios la comparen. Sin opción TLS el servidor habla HTTP sin cifrar,
   de modo que los tokens y las contraseñas cruzan la red sin cifrar: manténgalo entonces
   en `127.0.0.1` detrás de un proxy inverso con TLS cuando sea accesible desde otras
@@ -369,18 +369,25 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   también sigue el ajuste, aunque él mismo se abra por `http://`.
 - **Certificados**: los programas de escritorio y la línea de comandos aceptan los
   certificados de las autoridades de certificación públicas. En la primera conexión con un
-  servidor que tiene otro, autofirmado o de la autoridad propia de una empresa, el editor y
-  el gestor de artículos muestran su código (*Primera conexión con … Código del certificado
-  AB12-CD34-EF56-7890*): compárelo con el código del registro del servidor y elija
-  *Confiar*. La línea de comandos lo rechaza indicando el código y acepta `--trust <code>`
-  (o `OPENECRAFT_TRUST`). Después se confía en este certificado, no en la autoridad que lo
-  emitió, para esa dirección (fijado), sea cual sea el nombre para el que se emitió, hasta
-  que caduque. Un certificado cambiado que no avala ninguna autoridad pública, también uno
-  renovado de la autoridad de una empresa, se rechaza con el código antiguo y el nuevo:
-  quite la fijación en *Ajustes › Servidores › Avanzado › Certificados de confianza* (gestor
-  de artículos: *Avanzado*) y vuelva a conectarse, o dé el código nuevo a la línea de
-  comandos. Un navegador, y el editor web en él, confía en lo que confía su equipo, y en un
-  certificado autofirmado tras su aviso.
+  servidor que tiene otro, autofirmado o de la autoridad propia de una empresa, el editor
+  y el gestor de artículos muestran su código (*Primera conexión con … Código del
+  certificado AB12-CD34-EF56-7890-1122-3344*): compárelo con el código del registro del
+  servidor y elija *Confiar*. La línea de comandos lo rechaza indicando el código y acepta
+  `--trust <code>` (o `OPENECRAFT_TRUST`). Después se confía en este certificado, no en la
+  autoridad que lo emitió, para esa dirección (fijado), sea cual sea el nombre para el que
+  se emitió, hasta que caduque. Un certificado cambiado que no avala ninguna autoridad
+  pública, también uno renovado de la autoridad de una empresa, se rechaza con el código
+  antiguo y el nuevo: quite la fijación en *Ajustes › Servidores › Avanzado › Certificados
+  de confianza* (gestor de artículos: *Avanzado*) y vuelva a conectarse, o dé el código
+  nuevo a la línea de comandos. Un navegador, y el editor web en él, confía en lo que
+  confía su equipo, y en un certificado autofirmado tras su aviso. Solo preguntan los
+  servidores que usted introduce (servidor de artículos y de proyectos, Vault, un servicio
+  de IA propio); los servicios públicos integrados en los programas y las actualizaciones
+  necesitan un certificado de una autoridad pública. La pregunta indica también si el
+  certificado se emitió para otro nombre o por una autoridad desconocida. *Cancelar* vale
+  hasta que se cierre el programa o usted mismo vuelva a conectarse (*Iniciar sesión*,
+  *Listar proyectos*). Los programas de un usuario comparten las fijaciones
+  (`trusted-certificates.json` en la carpeta de datos).
 - Detrás de un proxy inverso que pasa la dirección entera, como un Cloudflare Tunnel con
   `https://example.com/parts`, inicie el servidor con `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` en el archivo de configuración): responde bajo la

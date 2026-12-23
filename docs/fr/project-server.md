@@ -82,7 +82,7 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   démarrage, redémarrez-le donc après leur renouvellement. `--tls-self-signed` (`tls_self_signed = true`) crée au premier
   démarrage un certificat auto-signé et le garde dans le dossier `.tls` du répertoire de données ; le serveur
   écrit son empreinte dans le journal à chaque démarrage
-  (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) pour que les utilisateurs la comparent.
+  (`certificate AB12-CD34-EF56-7890-1122-3344 (SHA-256 …)`) pour que les utilisateurs la comparent.
   Sans option TLS, le serveur parle en HTTP simple, les jetons et les mots de passe
   traversent donc le réseau sans chiffrement : gardez-le alors sur `127.0.0.1` derrière un
   proxy inverse TLS lorsqu'il est accessible depuis d'autres machines, p. ex. avec
@@ -98,19 +98,27 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   lui-même ouvert en `http://`.
 - **Certificats** : les programmes de bureau et la ligne de commande acceptent les
   certificats des autorités de certification publiques. À la première connexion à un
-  serveur qui en a un autre, auto-signé ou de l'autorité propre d'une entreprise, l'éditeur
-  et le gestionnaire d'articles affichent son code (*Première connexion à … Code du
-  certificat AB12-CD34-EF56-7890*) : comparez-le avec le code du journal du serveur et
-  choisissez *Faire confiance*. La ligne de commande refuse en indiquant le code et accepte
-  `--trust <code>` (ou `OPENECRAFT_TRUST`). Ce certificat, et non l'autorité qui l'a émis,
-  est ensuite approuvé pour cette adresse (épinglé), quel que soit le nom pour lequel il est
-  établi, jusqu'à son expiration. Un certificat modifié dont aucune autorité publique ne se
-  porte garante, y compris un certificat renouvelé de l'autorité d'une entreprise, est
-  refusé avec l'ancien et le nouveau code : retirez l'épinglage sous *Paramètres › Serveurs
-  › Avancé › Certificats approuvés* (gestionnaire d'articles : *Avancé*) et reconnectez-vous,
-  ou donnez le nouveau code à la ligne de commande. Un navigateur, et l'éditeur web qu'il
-  affiche, fait confiance à ce que son ordinateur accepte, et à un certificat auto-signé
-  après son avertissement.
+  serveur qui en a un autre, auto-signé ou de l'autorité propre d'une entreprise,
+  l'éditeur et le gestionnaire d'articles affichent son code (*Première connexion à … Code
+  du certificat AB12-CD34-EF56-7890-1122-3344*) : comparez-le avec le code du journal du
+  serveur et choisissez *Faire confiance*. La ligne de commande refuse en indiquant le
+  code et accepte `--trust <code>` (ou `OPENECRAFT_TRUST`). Ce certificat, et non
+  l'autorité qui l'a émis, est ensuite approuvé pour cette adresse (épinglé), quel que
+  soit le nom pour lequel il est établi, jusqu'à son expiration. Un certificat modifié
+  dont aucune autorité publique ne se porte garante, y compris un certificat renouvelé de
+  l'autorité d'une entreprise, est refusé avec l'ancien et le nouveau code : retirez
+  l'épinglage sous *Paramètres › Serveurs › Avancé › Certificats approuvés* (gestionnaire
+  d'articles : *Avancé*) et reconnectez-vous, ou donnez le nouveau code à la ligne de
+  commande. Un navigateur, et l'éditeur web qu'il affiche, fait confiance à ce que son
+  ordinateur accepte, et à un certificat auto-signé après son avertissement. Seuls les
+  serveurs que vous saisissez posent la question (serveur d'articles et de projets, Vault,
+  votre propre service d'IA) ; les services publics intégrés aux programmes et les mises à
+  jour exigent un certificat d'une autorité publique. La question indique aussi si le
+  certificat a été émis pour un autre nom ou par une autorité inconnue. *Annuler* vaut
+  jusqu'à la fermeture du programme ou jusqu'à ce que vous vous connectiez vous-même à
+  nouveau (*Se connecter*, *Lister les projets*). Les programmes d'un utilisateur
+  partagent les certificats épinglés (`trusted-certificates.json` dans le dossier de
+  données).
 - Derrière un proxy inverse qui transmet l'adresse entière, comme un Cloudflare Tunnel
   avec `https://example.com/projects`, démarrez le serveur avec `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` dans le fichier de configuration) : il

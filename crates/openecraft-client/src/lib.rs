@@ -32,4 +32,4 @@ pub use endpoint::{check, decode, decode_found, origin, same_origin, text, Endpo
 pub(crate) use endpoint::reason;
 pub use eplan::EplanEndpoint;
 pub use projects::{decode_failure, ProjectEndpoint};
-pub use send::{fetch, prepared, set_prepare};
+pub use send::{fetch, fetch_public, prepared, set_prepare, stream};

@@ -19,16 +19,16 @@ openecraft-integration = { path = "../openecraft-integration" }
 ureq = { version = "3", optional = true }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"], optional = true }
 webpki-roots = { version = "1", optional = true }
+rustls-webpki = { version = "0.103", default-features = false, optional = true }
 
 [dev-dependencies]
-openecraft-auth = { path = "../openecraft-auth" }
+openecraft-auth = { path = "../openecraft-auth", features = ["test-support"] }
 openecraft-client = { path = ".", features = ["pinning"] }
 axum = "0.8"
 rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
-tokio = { version = "1", features = ["rt-multi-thread", "net"] }
 
 [features]
-pinning = ["dep:ureq", "dep:rustls", "dep:webpki-roots"]
+pinning = ["dep:ureq", "dep:rustls", "dep:webpki-roots", "dep:rustls-webpki"]
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials", "Win32_Security_Cryptography", "Win32_System_Threading"] }

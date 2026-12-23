@@ -46,6 +46,7 @@ impl VaultEndpoint {
     }
 
     fn url(&self, path: &str) -> String {
+        crate::pins::server(self.server());
         format!("{}{API_PATH}{path}", self.server())
     }
 

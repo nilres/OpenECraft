@@ -310,7 +310,7 @@ Unknown structure template: {}	未知结构模板：{}
 Unknown template {}: give a built-in one ({}) or a project file	未知模板 {}：请指定内置模板（{}）或项目文件
 Unknown {}: {} (possible: {})	未知的 {}：{}（可能的值：{}）
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	将较旧文件格式的项目升级为当前格式；原文件保留为 <file>.format<N>.bak
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	用法：openecraft-cli [--project <文件>] [--server <url>] [--token <令牌>] [--lang <代码>] [--plugins <文件夹>] <命令> [--<参数> <值>]…\n\nopenecraft-cli mcp        在 stdin / stdout 上运行 Model Context Protocol 服务器\nopenecraft-cli <命令> --help   显示命令的参数\n\n命令：\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	用法：openecraft-cli [--project <文件>] [--server <url>] [--token <令牌>] [--trust <code>] [--lang <代码>] [--plugins <文件夹>] <命令> [--<参数> <值>]…\n\nopenecraft-cli mcp        在 stdin / stdout 上运行 Model Context Protocol 服务器\nopenecraft-cli <命令> --help   显示命令的参数\n\n命令：\n
 User name to sign in with	用于登录的用户名
 User or group name (wildcards; directory groups as directory:group)	用户名或组名（可用通配符；目录服务组写作 directory:group）
 Values of the parameters (name: value); the others keep their default	参数值（名称: 值）；其余参数保持默认值

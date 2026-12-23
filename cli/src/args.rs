@@ -26,7 +26,7 @@ pub struct Options {
     pub project_server: Option<String>,
     /// `--project-token <token>`: the token of the project server.
     pub project_token: Option<String>,
-    /// `--trust <code>`: the certificate with this code is trusted for its server (pinned).
+    /// `--trust <code>`: the certificate with this code is trusted (pinned) for the servers named beside it.
     pub trust: Option<String>,
     /// `--upgrade`: a project of an older file format may be written over.
     pub upgrade: bool,

@@ -274,7 +274,7 @@ impl App {
                 }
                 if backstage_entry(ui, Icon::Server, tr("Project server"), None, self.open_server, false).clicked() {
                     self.open_server = true;
-                    self.remote.list();
+                    self.remote.list_again();
                 }
                 ui.separator();
                 for &c in Page::Open.commands().iter().filter(|c| **c != Cmd::ProjectServer) {

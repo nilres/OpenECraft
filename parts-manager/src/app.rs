@@ -97,8 +97,6 @@ pub struct ManagerApp {
 const URL_KEY: &str = "server_url";
 const LOGOS_KEY: &str = "show_logos";
 const ENCRYPTION_KEY: &str = "require_encryption";
-/// Certificates trusted on first use (`openecraft_client::pins`).
-const PINS_KEY: &str = "trusted_certificates";
 /// Largest logo the server takes.
 const MAX_LOGO: usize = 512 * 1024;
 
@@ -116,7 +114,6 @@ impl ManagerApp {
         }
         let require_encryption = cc.storage.and_then(|s| eframe::get_value::<bool>(s, ENCRYPTION_KEY)).unwrap_or(true);
         openecraft_client::encryption::set_required(require_encryption);
-        openecraft_client::pins::set_all(cc.storage.and_then(|s| eframe::get_value(s, PINS_KEY)).unwrap_or_default());
         ManagerApp {
             client,
             session: Session::default(),
@@ -849,7 +846,6 @@ impl eframe::App for ManagerApp {
         eframe::set_value(storage, URL_KEY, &self.client.url);
         eframe::set_value(storage, LOGOS_KEY, &self.show_logos);
         eframe::set_value(storage, ENCRYPTION_KEY, &self.require_encryption);
-        eframe::set_value(storage, PINS_KEY, &openecraft_client::pins::all());
         eframe::set_value(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::lang().code());
         eframe::set_value(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::lang().code());
     }

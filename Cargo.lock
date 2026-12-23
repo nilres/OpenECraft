@@ -4145,10 +4145,10 @@ dependencies = [
  "openecraft-parts",
  "rcgen",
  "rustls",
+ "rustls-webpki",
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "tokio",
  "ureq",
  "url",
  "webpki-roots",
@@ -4367,6 +4367,7 @@ dependencies = [
 name = "openecraft-panes"
 version = "0.1.7"
 dependencies = [
+ "axum",
  "eframe",
  "egui",
  "egui_tiles",
@@ -4376,6 +4377,7 @@ dependencies = [
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
+ "openecraft-auth",
  "openecraft-base",
  "openecraft-canvas",
  "openecraft-client",
