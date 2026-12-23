@@ -1627,7 +1627,8 @@ Weg geht.
   Verlegung › Schräg* (oder *Schräges Teilstück* im Kontextmenü) läuft ein Teilstück
   stattdessen gerade in beliebigem Winkel. Findet ein Teilstück keinen solchen Weg,
   verlegt die automatische Verlegung nur dieses Teilstück, es wird orange gezeichnet und
-  gemeldet; ein Stützpunkt, der in etwas liegt, wird ausgelassen und gemeldet.
+  gemeldet; ein Stützpunkt, der in etwas oder zu nah an einem Ende der
+  Verlegung liegt, wird ausgelassen und gemeldet.
 - **Strahlen:** Vom gewählten Stützpunkt gehen Strahlen entlang der Achsen des Gehäuses
   aus. In ihrer Nähe wird der Zeiger gefangen, und der Punkt bewegt sich genau entlang
   dieser Achse, in der 3D-Ansicht auch von der Fläche weg.

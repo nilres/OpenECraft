@@ -47,6 +47,8 @@ const MOST_LEAN: f32 = 0.6;
 /// to join it.
 const RINGS: usize = 4;
 const JOINS: usize = 8;
+/// How many of these lanes are compared at most.
+const LANES: usize = 6;
 /// What each lane farther out costs, each mm it does not run beside the route followed
 /// though it could, and leaving right angles to join it.
 const FARTHER_COST: f32 = 40.0;
@@ -386,6 +388,22 @@ pub struct Led {
     pub tight: Vec<usize>,
 }
 
+/// The free part of a lane beside a route: its line and length, and how much (mm) of the
+/// way along the route is not free.
+struct Lane {
+    shared: Vec<V3>,
+    free: f32,
+    apart: f32,
+}
+
+impl Lane {
+    /// What a way from `a` to `b` on it costs at least.
+    fn at_least(&self, a: V3, b: V3) -> f32 {
+        let off = |q: V3| self.shared.windows(2).map(|s| grid::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min);
+        self.free + APART_COST * self.apart + off(a) + off(b)
+    }
+}
+
 /// What a leg is laid with: the space, what is laid, its bend radius and the routes it
 /// keeps apart from.
 pub struct Laying<'a> {
@@ -533,6 +551,7 @@ impl Laying<'_> {
             }
         }
         ways.sort_by(|a, b| a.0.total_cmp(&b.0));
+        ways.dedup();
         // The best ones of every direction it can leave and arrive in, for the bends at the
         // control points.
         let mut found: BTreeMap<([i8; 2], [bool; 2]), usize> = BTreeMap::new();
@@ -687,22 +706,38 @@ impl Laying<'_> {
     /// The leg from `a` to `b` through its control points; the automatic routing lays a
     /// stretch that finds no way. `None` where that finds none either.
     pub fn through(&self, a: V3, b: V3, stops: &[Stop], slant_end: bool) -> Option<Led> {
-        // Points that lie in something are left out.
+        // Points that lie in something are left out, and those too near an end of the route
+        // to come to from its way out.
         let free = |s: &&Stop| self.space.line_clear(&[s.at, add(s.at, [0.02, 0.02, 0.02])], [false; 2], self.req);
-        let kept: Vec<Stop> = stops.iter().filter(free).copied().collect();
-        let missed: Vec<usize> = stops.iter().filter(|s| !kept.iter().any(|k| k.number == s.number)).map(|s| s.number).collect();
-        let last = kept.len();
-        let mut ways: Vec<Vec<Stretch>> = Vec::with_capacity(last + 1);
-        let mut p = a;
-        for (i, (q, slant)) in kept.iter().map(|s| (s.at, s.slant)).chain([(b, slant_end)]).enumerate() {
-            let ends = [i == 0, i == last];
+        let clear_of = |i: usize, end: V3, s: &Stop| {
+            let (d, out) = (sub(s.at, end), self.req.leave[i]);
+            let along = dot(d, out);
+            out == [0.0; 3] || dist(s.at, end) >= self.req.straight[i] + self.radius || (along > 0.0 && length(sub(d, scale(out, along))) < 1.0)
+        };
+        let mut kept: Vec<Stop> = stops.iter().filter(free).filter(|s| clear_of(0, a, s) && clear_of(1, b, s)).copied().collect();
+        let mut ways: Vec<Vec<Stretch>> = Vec::with_capacity(kept.len() + 1);
+        while ways.len() <= kept.len() {
+            let i = ways.len();
+            let last = i == kept.len();
+            let p = if i == 0 { a } else { kept[i - 1].at };
+            let (q, slant) = kept.get(i).map_or((b, slant_end), |s| (s.at, s.slant));
+            let ends = [i == 0, last];
             let mut found = self.stretches(p, q, slant, ends);
             if found.is_empty() {
-                found.push(self.automatic(p, q, ends)?);
+                found.extend(self.automatic(p, q, ends));
             }
-            ways.push(found);
-            p = q;
+            if !found.is_empty() {
+                ways.push(found);
+            } else if last {
+                // No way on from the last one: without it.
+                kept.pop()?;
+                ways.pop();
+            } else {
+                kept.remove(i);
+            }
         }
+        let last = kept.len();
+        let missed: Vec<usize> = stops.iter().filter(|s| !kept.iter().any(|k| k.number == s.number)).map(|s| s.number).collect();
         // The cheapest way through all of them, with the bends at the control points.
         let mut best: Vec<Vec<(f32, usize)>> = vec![ways[0].iter().map(|s| (s.cost, 0)).collect()];
         for i in 1..ways.len() {
@@ -748,15 +783,28 @@ impl Laying<'_> {
         let away = norm(sub(away, scale(first, dot(away, first))));
         let side = cross(first, away);
         let pitch = half + self.req.half + LAID_GAP;
-        let mut best: Option<(f32, Vec<V3>)> = None;
+        let mut lanes: Vec<(f32, f32, Lane)> = Vec::new();
         for ring in 1..=RINGS {
             for (u, v, more) in [(1.0, 0.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 1.0, 1.0), (1.0, 1.0, 2.0), (-1.0, 1.0, 2.0), (0.0, -1.0, 3.0), (1.0, -1.0, 4.0), (-1.0, -1.0, 4.0)] {
                 let aside = scale(add(scale(side, u), scale(away, v)), pitch * ring as f32);
-                if let Some((cost, points)) = self.on_lane(a, b, (from, to), &line, aside) {
-                    let cost = cost + more + FARTHER_COST * ring as f32;
-                    if best.as_ref().is_none_or(|b| cost < b.0) {
-                        best = Some((cost, points));
-                    }
+                if let Some(lane) = self.lane((from, to), &line, aside) {
+                    let more = more + FARTHER_COST * ring as f32;
+                    lanes.push((more + lane.at_least(a, b), more, lane));
+                }
+            }
+        }
+        // The most promising first, until none left can be better or enough are compared.
+        lanes.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let mut best: Option<(f32, Vec<V3>)> = None;
+        let mut found = 0;
+        for (least, more, lane) in &lanes {
+            if found == LANES || best.as_ref().is_some_and(|b| *least >= b.0) {
+                break;
+            }
+            if let Some((cost, points)) = self.on_lane(a, b, lane) {
+                found += 1;
+                if best.as_ref().is_none_or(|b| cost + more < b.0) {
+                    best = Some((cost + more, points));
                 }
             }
         }
@@ -764,16 +812,16 @@ impl Laying<'_> {
             return Some(self.led(points));
         }
         // In a cable duct with no lane left: with the others in it.
-        self.on_lane(a, b, (from, to), &line, [0.0; 3]).map(|(_, points)| self.led(points))
+        self.lane((from, to), &line, [0.0; 3]).and_then(|l| self.on_lane(a, b, &l)).map(|(_, points)| self.led(points))
     }
 
     fn led(&self, points: Vec<V3>) -> Led {
         Led { way: self.space.way_along(points, self.req), automatic: Vec::new(), missed: Vec::new(), tight: Vec::new() }
     }
 
-    /// The way from `a` to `b` (which it leaves through `out`) on the lane `aside` of
-    /// `line`, with its cost.
-    fn on_lane(&self, a: V3, b: V3, out: (V3, V3), line: &[V3], aside: V3) -> Option<(f32, Vec<V3>)> {
+    /// The lane `aside` of `line` where it is free, for a route that leaves its ends
+    /// through `out`.
+    fn lane(&self, out: (V3, V3), line: &[V3], aside: V3) -> Option<Lane> {
         let lane = offset(line, aside)?;
         // The longest stretch of the lane that is free between where both ends lie nearest.
         let (s0, s1) = (nearest_along(&lane, out.0), nearest_along(&lane, out.1));
@@ -800,18 +848,20 @@ impl Laying<'_> {
         }
         let wanted = s1 - s0;
         let (s0, s1) = run?;
-        let least = 2.0 * self.radius + 10.0;
-        if s1 - s0 < least {
-            return None;
-        }
-        let shared = between(&lane, s0, s1);
-        let (cost_in, start, cut_in) = self.join(0, a, &shared, s1 - s0 - least)?;
+        (s1 - s0 >= 2.0 * self.radius + 10.0).then(|| Lane { shared: between(&lane, s0, s1), free: s1 - s0, apart: (wanted - (s1 - s0)).max(0.0) })
+    }
+
+    /// The way from `a` to `b` on the lane, with its cost.
+    fn on_lane(&self, a: V3, b: V3, lane: &Lane) -> Option<(f32, Vec<V3>)> {
+        let Lane { shared, free, apart } = lane;
+        let room = free - 2.0 * self.radius - 10.0;
+        let (cost_in, start, cut_in) = self.join(0, a, shared, room)?;
         let back: Vec<V3> = shared.iter().rev().copied().collect();
-        let (cost_out, end, cut_out) = self.join(1, b, &back, s1 - s0 - least - cut_in)?;
-        let middle = between(&lane, s0 + cut_in, s1 - cut_out);
+        let (cost_out, end, cut_out) = self.join(1, b, &back, room - cut_in)?;
+        let middle = between(shared, cut_in, free - cut_out);
         let points = grid::simplify(start.into_iter().chain(middle).chain(end.into_iter().rev()).collect());
         let shared_cost = self.beside(&points)?;
-        Some((cost_in + cost_out + grid::length(&shared) + shared_cost + APART_COST * (wanted - (s1 - s0) + cut_in + cut_out).max(0.0), points))
+        Some((cost_in + cost_out + free + shared_cost + APART_COST * (apart + cut_in + cut_out), points))
     }
 
     /// From the end `i` of the route at `q` onto `lane` (which leads on from there): the
@@ -828,6 +878,10 @@ impl Laying<'_> {
             let at = between(lane, cut, grid::length(lane));
             let on = Stretch { points: at.clone(), cost: 0.0, automatic: false };
             for slant in [false, true] {
+                let least = dist(q, at[0]) + APART_COST * cut + if slant { SLANT_COST } else { 0.0 };
+                if best.as_ref().is_some_and(|b| least >= b.0 + APART_COST * b.2) {
+                    continue;
+                }
                 let ways = if i == 0 { self.stretches(q, at[0], slant, [true, false]) } else { self.stretches(at[0], q, slant, [false, true]) };
                 for mut way in ways {
                     if i == 1 {
@@ -1029,7 +1083,7 @@ pub fn point_at(prj: &Project, k: usize, q: V3, half: f32, snap: f32) -> Control
 }
 
 fn routed<'a>(routing: &'a Routing, key: &str) -> Result<&'a RoutedItem, String> {
-    routing.item(key).filter(|i| i.routed()).ok_or_else(|| tr_fmt!("No routed wire, cable or tube {}", key))
+    routing.item(key).filter(|i| i.routed() && !i.points.is_empty()).ok_or_else(|| tr_fmt!("No routed wire, cable or tube {}", key))
 }
 
 /// The record of the route `key`, new where it has none.
@@ -1342,7 +1396,7 @@ pub fn tight_message(kind: RouteKind, label: &str, n: usize, radius: f32) -> Str
 }
 
 pub fn missed_message(kind: RouteKind, label: &str, n: usize) -> String {
-    tr_fmt!("Control point {} of {} {} lies in something or what it lay on is gone: the route leaves it out. Move or remove it.", n + 1, kind.title(), label)
+    tr_fmt!("Control point {} of {} {} cannot be reached: it lies in something, too near an end of the route, or what it lay on is gone. The route leaves it out. Move or remove it.", n + 1, kind.title(), label)
 }
 
 pub fn alone_message(kind: RouteKind, label: &str, leader: &str) -> String {

@@ -1670,7 +1670,8 @@ d'abord dessus), puis cliquez sur les surfaces où il passe.
   montage › Cheminement › En biais* (ou *Tronçon en biais* dans le menu contextuel), un
   tronçon va droit sous un angle quelconque. Si un tronçon ne trouve pas un tel chemin,
   le routage automatique pose ce seul tronçon, il est dessiné en orange et signalé ; un
-  point de passage qui est dans quelque chose est omis et signalé.
+  point de passage qui est dans quelque chose ou trop près d'une extrémité du parcours
+  est omis et signalé.
 - **Rayons :** du point de passage sélectionné partent des rayons le long des axes de
   l'enveloppe. Près de l'un d'eux, le pointeur est capté et le point se déplace
   exactement le long de cet axe, dans la vue 3D aussi en s'éloignant de la surface.

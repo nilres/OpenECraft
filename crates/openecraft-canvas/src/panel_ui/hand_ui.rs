@@ -304,7 +304,7 @@ impl PanelUi {
 
     /// Sets the next control point of the route `key`: beside the one selected.
     fn set_marker(&mut self, prj: &mut Project, an: &Analysis, key: &str, point: ControlPoint) {
-        let Some(it) = an.routing.item(key).filter(|i| i.routed()) else { return };
+        let Some(it) = an.routing.item(key).filter(|i| i.routed() && !i.points.is_empty()) else { return };
         let none = manual::control(&prj.layout, key).is_none_or(|c| c.points.is_empty() && c.follow.is_none());
         if none {
             // Laid from the end the first point is nearer to.

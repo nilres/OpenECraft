@@ -239,3 +239,31 @@ fn a_hose_follows_another_one() {
     assert!(a.routed() && b.routed() && a.controls.len() == 1 && a.control_error.is_none(), "{:?}", a.control_error);
     assert!(b.follows.as_deref() == Some(lead.key.as_str()) && b.control_error.is_none(), "{:?}", b.control_error);
 }
+
+#[test]
+fn a_point_too_near_an_end_is_left_out_and_the_others_lead_on() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(LEAD).unwrap();
+    let (e, end) = (&prj.layout.enclosures[0], it.points[it.points.len() - 1]);
+    let v = panel::point_on_face(e, Face::Plate, end);
+    let near = ControlPoint { at: [v[0], v[1] - 6.0, 0.0], ..plate(&prj, 0.0, 0.0) };
+    lay(&mut prj, LEAD, &[(300.0, 460.0), (300.0, 560.0)]);
+    manual::insert(&mut prj, &an.routing, LEAD, 2, near).unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let it = an.routing.item(LEAD).unwrap();
+    assert_eq!(it.missed, [2], "{:?}", it.control_error);
+    assert!(it.automatic.is_empty() && it.controls[..2].iter().all(|q| passes(it, *q)), "{:?}", it.points);
+}
+
+#[test]
+fn a_connection_that_runs_nowhere_takes_no_control_point() {
+    let ex = openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "mounting_planes").unwrap();
+    let mut prj = (ex.build)();
+    let an = Analysis::build(&prj);
+    let loose = an.routing.items.iter().find(|i| i.points.is_empty()).unwrap().key.clone();
+    let p = plate(&prj, 100.0, 100.0);
+    assert!(manual::insert(&mut prj, &an.routing, &loose, 0, p).is_err());
+    assert!(manual::insert_near(&mut prj, &an.routing, &loose, [100.0; 3]).is_err());
+    assert!(manual::control(&prj.layout, &loose).is_none());
+}

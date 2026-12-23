@@ -1632,7 +1632,8 @@ tubo (o haga clic primero en él) y luego haga clic en las superficies por las q
   montaje › Tendido › Inclinado* (o *Tramo inclinado* en el menú contextual) un tramo va
   recto en cualquier ángulo. Donde un tramo no encuentra un camino así, el enrutado
   automático tiende solo ese tramo, se dibuja en naranja y se informa de ello; un punto de
-  paso que está dentro de algo se omite y se informa.
+  paso que está dentro de algo o demasiado cerca de un extremo del recorrido se omite y
+  se informa.
 - **Rayos:** del punto de paso seleccionado salen rayos a lo largo de los ejes de la
   envolvente. Cerca de uno de ellos el puntero queda atrapado y el punto se mueve
   exactamente a lo largo de ese eje, en la vista 3D también alejándose de la superficie.

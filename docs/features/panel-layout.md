@@ -1441,7 +1441,7 @@ first), then click the surfaces it passes.
   Slanted* (or *Slanted stretch* in the context menu) a stretch runs straight at any
   angle instead. Where a stretch finds no way like that, the automatic routing lays this
   stretch only, it is drawn in orange and the routing reports it; a control point that
-  lies in something is left out and reported.
+  lies in something or too near an end of the route is left out and reported.
 - **Rays:** from the control point selected rays go out along the axes of the enclosure.
   Near one of them the pointer is caught and the point moves exactly along this axis, in
   the 3D view also away from the surface.
