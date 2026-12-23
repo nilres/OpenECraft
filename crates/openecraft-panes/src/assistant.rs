@@ -297,6 +297,7 @@ impl Assistant {
             return;
         }
         name_server(&req.url);
+        openecraft_client::pins::connect_again(&req.url);
         openecraft_client::stream(request(req), move |part| {
             if current.load(Ordering::SeqCst) != gen {
                 return ControlFlow::Break(());

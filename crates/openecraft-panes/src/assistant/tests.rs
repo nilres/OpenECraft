@@ -129,6 +129,13 @@ fn the_models_and_the_chat_of_an_own_service_trust_the_same_certificate() {
     a.load_models(&ctx, &id);
     assert!(matches!(event(&a), Event::Models(_, Err(why)) if why.contains("First connection")));
 
+    // After Cancel a message sent asks again.
+    pins::answer(&pins::pending().expect("the question"), false);
+    assert_eq!(pins::pending(), None);
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Failed(..)));
+    assert!(pins::pending().is_some_and(|q| q.origin == site));
+
     pins::trust(&site, &fingerprint);
     a.load_models(&ctx, &id);
     assert!(matches!(event(&a), Event::Models(_, Ok(models)) if models == ["own"]));

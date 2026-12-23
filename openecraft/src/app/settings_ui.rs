@@ -366,7 +366,7 @@ impl App {
                     self.remote.select_server(&p.url);
                 }
             }
-            self.remote.list();
+            self.remote.list_again();
         }
     }
 
