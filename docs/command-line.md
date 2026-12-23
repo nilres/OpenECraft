@@ -316,6 +316,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   latest changes that match (200, `0` for all), `matched` how many matched. `broken`
   names the segments that are missing, were changed after another followed them or
   cannot be read, and `check` warns of them. The editor's MCP endpoint offers it too.
+  An archive (`archive_project`) carries `history/`; `--no_history` leaves it out, for
+  example for a customer.
 - **Project maintenance:** `compress_project` lists what the project no longer uses:
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
@@ -595,6 +597,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   projects or plugin folders. Relative paths are in `OPENECRAFT_MCP_ROOT`, also when the
   client starts the server in a folder of its own (Claude Desktop); the instructions of
   the server name the folder to the agent.
+- `OPENECRAFT_SCRIPT_TRIGGERS` names the stored scripts of a project that may run by themselves
+  after the changes their `on` names, separated by commas, `*` for all; without it none does
+  ([Stored scripts](plugins.md#stored-scripts)).
 - `OPENECRAFT_MCP_TOOLS` chooses the tools the MCP server offers. By default it offers
   the core tools for schematics (`core`, about 50: projects, pages, symbols, wires,
   cables, parts, check, reports, exports; about 30 kB) and reaches the others (all of
@@ -669,7 +674,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Revision marks per export**: `export --format pdf --options "since=A"` marks the
   changes since revision A in this file only, `style=Red` draws them in that revision
   style of the project; an empty value (`since=`, `style=`) takes the last released
-  revision or the built-in style. The PDF, SVG, PNG, HTML, DXF and DWG exports take both;
+  revision or the built-in style. The PDF, SVG, picture (PNG, JPG, BMP, GIF, TIFF), HTML, DXF
+  and DWG exports take both;
   without them an export follows the choice of the project (`set_revision_marking`),
   which stays as it is ([revisions](features/revisions-and-review.md)).
 - **Report blocks by structure level**: `list_report_tree` shows the report blocks as a

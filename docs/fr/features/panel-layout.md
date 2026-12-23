@@ -1452,6 +1452,17 @@ Un chemin de routage ou une réservation sélectionné dans sa liste montre des 
 vue de face de la plaque de montage : les coins d'un chemin, les coins et milieux des bords
 d'une réservation.
 
+Un chemin de routage relie les goulottes de la plaque de montage dans lesquelles il se
+trouve ou dont il s'approche à moins de 5 mm (en hauteur aussi), et les autres chemins qu'il
+rencontre. Goulottes et chemins forment alors un seul réseau : les fils et les tuyaux qui
+passent dans les goulottes empruntent un chemin d'une goulotte à l'autre, là où son type et
+ses classes les admettent, et les longueurs de fils et le remplissage des goulottes suivent
+chaque modification. Ils quittent toujours leurs appareils vers une goulotte, pas vers un
+chemin. Un chemin peut être *bloqué* : rien n'y est routé, pas même les câbles en 3D. Une
+*longueur imposée* compte pour les fils et les tuyaux au lieu de la longueur dessinée ; les
+câbles routés en 3D gardent la longueur dessinée. La commande `edit_routing_path` modifie un
+chemin.
+
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme
 des câbles). Dans une armoire sans goulottes, et dans une salle, il n'y a rien pour

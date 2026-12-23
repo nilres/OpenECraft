@@ -1130,6 +1130,7 @@ Main contacts 4-pole	Главные контакты 4-полюсные
 Main distribution board	Главный распределительный щит
 Main function	Главная функция
 Main function with contact image	Главная функция с зеркалом контактов
+Main functions	Главные функции
 Main switch	Главный выключатель
 Main switch 1-pole	Главный выключатель 1-полюсный
 Main switch 2-pole	Главный выключатель 2-полюсный
@@ -2924,6 +2925,7 @@ yellow	жёлтый
 {}: linked to several fluid devices ({})	{}: связано с несколькими устройствами гидропневматики ({})
 {}: load {} A above the usable {} A	{}: нагрузка {} A выше допустимых {} A
 {}: load {} A above the usable {} A of the power supply	{}: нагрузка {} A выше допустимых {} A блока питания
+{}: main function not placed	{}: главная функция не размещена
 {}: main function placed {} times	{}: главная функция размещена {} раз
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: включающая способность {} kA ниже ударного тока короткого замыкания {} kA
 {}: member of several device groups ({})	{}: входит в несколько групп устройств ({})
