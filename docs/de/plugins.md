@@ -711,6 +711,39 @@ Leiter zeigen standardmäßig Beschriftungen.
 
 Ein vollständiges Beispiel liegt in [`examples/plugins/page_notes`](../../examples/plugins/page_notes).
 
+### WASM-Plugins
+
+Ein Plugin kann auch ein WebAssembly-Modul sein, das in einer Sandbox läuft: Es erreicht keine Dateien, kein Netzwerk, keine Uhr und keine Zufallszahlen, nur die Anfragen, die es bekommt. Es ist eine Datei für alle Betriebssysteme. Seine `plugin.json` hat `wasm` statt `run`:
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` ist der Name einer Datei im Plugin-Ordner. Die Anfragen und Antworten sind die des Protokolls oben. Das Modul exportiert seinen Speicher `memory` und zwei Funktionen: `oec_alloc(len: i32) -> i32` gibt die Adresse, an die der Host eine Anfrage von `len` Bytes schreibt, `oec_request(address: i32, len: i32) -> i64` beantwortet sie mit der Adresse der Antwort in den oberen 32 Bits und ihrer Länge in den unteren 32 Bits. Ein Modul, das irgendetwas importiert, auch WASI, wird mit den verlangten Namen abgelehnt. Jede Anfrage bekommt eine neue Instanz, es bleibt also nichts von einer zur nächsten im Speicher.
+
+`capabilities` nennt, was das Plugin darf:
+
+| Fähigkeit | Nötig für |
+| --- | --- |
+| `read_project` | jeden Eintrag, dessen Anfrage das Projekt enthält: Prüfungen, Auswertungen, Auswertungsschritte, Exporter, Fenster, Prompts, `report_source` und Befehle ohne `"needs_project": false` |
+| `edit_project` | Befehle mit einem anderen `effect` als `read` und Ereignisse mit `edits` |
+
+Ein Plugin, das einen Eintrag ohne die nötige Fähigkeit beschreibt, wird nicht geladen, ebenso eines mit einer Fähigkeit, die der Host nicht kennt. Eine zu importierende Datei hat der Benutzer gewählt, sie braucht keine Fähigkeit.
+
+- **`reads` ist Pflicht** für jede Prüfung, jede Auswertung und jeden Auswertungsschritt (`layout`, `parts`, `pages`, `rest`): Das Plugin bekommt nur diese Teile des Projekts, und sein Ergebnis bleibt erhalten, bis sich einer davon, die Sprache oder das Plugin ändert.
+- **Grenzen:** ein Modul von 16 MB, 512 MB Speicher und 50 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich). Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird.
+- **Nicht verfügbar:** `plc_gateways` und das `interval` von Ereignissen.
+- Der Web-Editor lädt WASM-Plugins noch nicht.
+
+Ein vollständiges Beispiel mit seinem Quelltext in Rust liegt in [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
+
 ### CAD-Zeichnungskoordinaten
 
 Die CLI/MCP-Werkzeuge `import_dxf` und `import_dwg` liefern `source_bounds` (Punkte

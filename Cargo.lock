@@ -4027,8 +4027,10 @@ dependencies = [
  "openecraft-kicad",
  "openecraft-pdf",
  "openecraft-view",
+ "openecraft-wasm",
  "serde",
  "serde_json",
+ "wat",
 ]
 
 [[package]]

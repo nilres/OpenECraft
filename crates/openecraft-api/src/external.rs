@@ -27,6 +27,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 pub mod gateway;
+mod wasm;
 
 pub const MANIFEST: &str = "plugin.json";
 
@@ -50,7 +51,14 @@ struct Manifest {
     info: Info,
     #[serde(default = "api_version")]
     api: u32,
+    #[serde(default)]
     run: Vec<String>,
+    /// A module of the folder instead of a program ([`wasm`]).
+    #[serde(default)]
+    wasm: Option<String>,
+    /// What the module may do ([`wasm::Capability`]).
+    #[serde(default)]
+    capabilities: Vec<String>,
     /// `false`: its entries need no drawings unless one says otherwise (`"graphics"` of an entry).
     #[serde(default = "yes")]
     graphics: bool,
@@ -477,11 +485,13 @@ pub struct External {
     graphics: bool,
     /// Its folder, where its PLC gateways start.
     dir: PathBuf,
+    /// A WASM plugin: its entries never get more of the project than they declared.
+    sandboxed: bool,
 }
 
 impl External {
     pub fn new(info: Info, transport: Transport) -> External {
-        External { info, transport, graphics: true, dir: PathBuf::from(".") }
+        External { info, transport, graphics: true, dir: PathBuf::from("."), sandboxed: false }
     }
 
     /// The plugin in folder `dir`.
@@ -491,6 +501,10 @@ impl External {
         let m: Manifest = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
         if m.api > API_VERSION {
             return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpenECraft (API {})", m.info.id, m.api)));
+        }
+        if let Some(file) = &m.wasm {
+            let transport = wasm::transport(dir, file, &m.run, &m.capabilities).map_err(|e| crate::coded(crate::kind_of(&e), format!("{}: {e}", path.display())))?;
+            return Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), sandboxed: true, ..External::new(m.info, transport) });
         }
         if m.run.is_empty() {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
@@ -1018,6 +1032,9 @@ impl Plugin for External {
         }
         for g in desc.plc_gateways {
             reg.plc_backend(gateway::backend(&self.dir, g));
+        }
+        if self.sandboxed {
+            wasm::narrow(reg);
         }
         Ok(())
     }

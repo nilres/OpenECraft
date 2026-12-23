@@ -1,0 +1,202 @@
+//! WASM plugins (roadmap 2.13): a module in the plugin folder (`"wasm"` of `plugin.json`) that answers the requests of
+//! the external plugins in the sandbox of `openecraft-wasm`. It has no files, no network and no clock; what it may do with
+//! the project it declares as `capabilities`, and its checks, reports and report steps say what they read, so that their
+//! results are kept while that stays.
+
+use super::{decode, project_areas, Description, EventDesc, Transport};
+use crate::{coded, Check, Effect, ErrorKind, Reads, Registry, Report};
+use openecraft_core::ext::cancel;
+use openecraft_core::report_queries::Reader;
+use openecraft_i18n::tr_fmt;
+use openecraft_wasm::{Error, Limits, Sandbox};
+use serde_json::Value;
+use std::collections::HashMap;
+use std::hash::{DefaultHasher, Hash, Hasher};
+use std::path::Path;
+use std::sync::{Arc, Mutex};
+
+/// What a module may do, by its name in `plugin.json`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum Capability {
+    /// Requests carry the project, or the parts of it an entry reads.
+    ReadProject,
+    /// Its commands and its answers to events may change the project.
+    EditProject,
+}
+
+impl Capability {
+    const ALL: [Capability; 2] = [Capability::ReadProject, Capability::EditProject];
+
+    fn name(self) -> &'static str {
+        match self {
+            Capability::ReadProject => "read_project",
+            Capability::EditProject => "edit_project",
+        }
+    }
+}
+
+/// Requests that ended at a limit, kept to answer them at once when they come again.
+const MAX_FAILED: usize = 64;
+
+struct Guest {
+    sandbox: Sandbox,
+    limits: Limits,
+    capabilities: Vec<Capability>,
+    /// The hashes of the requests that ended at a limit: the module would end there again. Held while a request runs, so
+    /// that checks running in parallel do not multiply the memory of the plugin.
+    failed: Mutex<HashMap<u64, Error>>,
+}
+
+/// The transport to the module `file` in the plugin folder `dir`.
+pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
+    if !run.is_empty() {
+        return Err(tr_fmt!("Name either '{}' or '{}', not both", "run", "wasm"));
+    }
+    // A name only: a path could lead out of the folder, to another computer too.
+    if file.contains(['/', '\\', ':']) || file == ".." {
+        return Err(tr_fmt!("'{}' must be the name of a file in the plugin folder", "wasm"));
+    }
+    let known = |name: &String| {
+        let found = Capability::ALL.into_iter().find(|c| c.name() == name);
+        found.ok_or_else(|| coded(ErrorKind::NeedsUpgrade, tr_fmt!("Unknown capability {}: the plugin needs a newer OpenECraft", name)))
+    };
+    let capabilities = capabilities.iter().map(known).collect::<Result<_, _>>()?;
+    let wasm = std::fs::read(dir.join(file)).map_err(|e| tr_fmt!("Cannot read {}: {}", file, openecraft_i18n::io_error(&e)))?;
+    guest(&wasm, Limits::default(), capabilities)
+}
+
+fn guest(wasm: &[u8], limits: Limits, capabilities: Vec<Capability>) -> Result<Transport, String> {
+    let sandbox = Sandbox::open(wasm, limits).map_err(|e| message(&e, &limits))?;
+    let guest = Guest { sandbox, limits, capabilities, failed: Default::default() };
+    Ok(Arc::new(move |request: &Value| guest.ask(request)))
+}
+
+impl Guest {
+    fn ask(&self, request: &Value) -> Result<Value, String> {
+        if !request["project"].is_null() {
+            self.may(Capability::ReadProject)?;
+        }
+        let answer: Value = serde_json::from_slice(&self.answer(request.to_string().as_bytes())?).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+        match request["method"].as_str() {
+            Some("describe") if answer.get("error").is_none() => self.described(&answer)?,
+            Some("list_reports") => {
+                for r in answer["reports"].as_array().into_iter().flatten() {
+                    reads(&r["name"], &r["reads"])?;
+                }
+            }
+            Some("command") if !answer["project"].is_null() => self.may(Capability::EditProject)?,
+            _ => {}
+        }
+        Ok(answer)
+    }
+
+    fn answer(&self, request: &[u8]) -> Result<Vec<u8>, String> {
+        let mut hash = DefaultHasher::new();
+        request.hash(&mut hash);
+        let hash = hash.finish();
+        let mut failed = self.failed.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(e) = failed.get(&hash) {
+            return Err(message(e, &self.limits));
+        }
+        self.sandbox.ask(request, &cancel::cancelled).map_err(|e| {
+            let text = message(&e, &self.limits);
+            if matches!(e, Error::Fuel | Error::Memory) {
+                if failed.len() >= MAX_FAILED {
+                    failed.clear();
+                }
+                failed.insert(hash, e);
+            }
+            text
+        })
+    }
+
+    fn may(&self, capability: Capability) -> Result<(), String> {
+        if self.capabilities.contains(&capability) {
+            return Ok(());
+        }
+        Err(coded(ErrorKind::Refused, tr_fmt!("The plugin must declare the capability {} in plugin.json", capability.name())))
+    }
+
+    /// Whether the plugin may offer what it describes.
+    fn described(&self, answer: &Value) -> Result<(), String> {
+        for list in ["checks", "reports", "report_steps"] {
+            for entry in answer[list].as_array().into_iter().flatten() {
+                reads(&entry["name"], &entry["reads"])?;
+            }
+        }
+        let d: Description = decode(answer.clone())?;
+        let project = d.commands.iter().any(|c| c.needs_project) || d.report_source || !(d.checks.is_empty() && d.reports.is_empty() && d.report_steps.is_empty() && d.exporters.is_empty() && d.panes.is_empty() && d.prompts.is_empty());
+        if project {
+            self.may(Capability::ReadProject)?;
+        }
+        let edits = d.events.iter().any(|e| matches!(e, EventDesc::Of { edits: true, .. }));
+        if edits || d.commands.iter().any(|c| c.effect != Effect::Read) {
+            self.may(Capability::EditProject)?;
+        }
+        // Both need something that goes on between the requests: a program, a thread that waits.
+        if !d.plc_gateways.is_empty() {
+            return Err(tr_fmt!("A WASM plugin cannot offer '{}'", "plc_gateways"));
+        }
+        if d.events.iter().any(|e| matches!(e, EventDesc::Of { interval: Some(_), .. })) {
+            return Err(tr_fmt!("A WASM plugin cannot offer '{}'", "interval"));
+        }
+        Ok(())
+    }
+}
+
+/// Refuses the entry `name` when it does not say what it reads.
+fn reads(name: &Value, reads: &Value) -> Result<(), String> {
+    let names: Vec<String> = serde_json::from_value(reads.clone()).unwrap_or_default();
+    match project_areas(&names) {
+        Some(_) => Ok(()),
+        None => Err(tr_fmt!("'{}' of a WASM plugin must say in 'reads' what it reads: {}", name.as_str().unwrap_or_default(), "layout, parts, pages, rest")),
+    }
+}
+
+/// The error in the language of the user, with its kind.
+fn message(e: &Error, limits: &Limits) -> String {
+    match e {
+        Error::TooLarge => tr_fmt!("The WASM module is larger than {} MB", limits.module >> 20),
+        Error::Invalid(reason) => tr_fmt!("The WASM module cannot be loaded: {}", reason),
+        Error::Imports(names) => coded(ErrorKind::Refused, tr_fmt!("The WASM module asks for {}: plugins in the sandbox reach no files, no network and no clock", names.join(", "))),
+        Error::Interface(name) => tr_fmt!("The WASM module does not follow the plugin interface: {}", name),
+        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within {} billion steps and was stopped", limits.fuel / 1_000_000_000)),
+        Error::Memory => coded(ErrorKind::Cancelled, tr_fmt!("The plugin needs more than {} MB of memory and was stopped", limits.memory >> 20)),
+        Error::Cancelled => coded(ErrorKind::Cancelled, openecraft_i18n::tr("Cancelled").to_string()),
+        Error::Stopped(reason) => tr_fmt!("The plugin stopped with an error: {}", reason),
+    }
+}
+
+/// Has the entries of a WASM plugin get only what they declared also where they run outside the queries (a check of some
+/// pages, a run that keeps nothing), so that both give the same.
+pub(super) fn narrow(reg: &mut Registry) {
+    reg.checks.iter_mut().for_each(narrow_check);
+    reg.reports.iter_mut().for_each(narrow_report);
+    for source in &mut reg.report_sources {
+        let all = source.clone();
+        *source = Arc::new(move |prj, steps| {
+            let mut reports = all(prj, steps);
+            reports.iter_mut().for_each(narrow_report);
+            reports
+        });
+    }
+}
+
+fn narrow_check(c: &mut Check) {
+    let Reads::Declared(d) = &c.reads else { return };
+    let declared = d.run.clone();
+    c.run = Arc::new(move |prj, an| declared(&Reader::plain(prj, an)));
+    if let Some(some) = c.pages.take() {
+        let areas = d.areas.clone();
+        c.pages = Some(Arc::new(move |prj, an, pages| some(&Reader::plain(prj, an).view(&areas), an, pages)));
+    }
+}
+
+fn narrow_report(r: &mut Report) {
+    if let Some(declared) = r.reads.clone() {
+        r.run = Arc::new(move |prj, an| declared(&Reader::plain(prj, an)));
+    }
+}
+
+#[cfg(test)]
+mod tests;

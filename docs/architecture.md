@@ -32,7 +32,7 @@ openecraft-auth (parts) ─► parts-server (core, parts, i18n), project-server 
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
 openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for agents, MCP) ─► editor, cli
-openecraft-wasm (sandbox of WASM plugins; no callers yet, meant for openecraft-api)
+openecraft-wasm (sandbox of WASM plugins) ─► openecraft-api
 ```
 
 - Library crates live under `crates/`; executables are `openecraft/` (editor),
