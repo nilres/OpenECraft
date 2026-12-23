@@ -155,6 +155,30 @@ fn a_routing_path_wires_its_line_up_only() {
 }
 
 #[test]
+fn a_routing_rule_wires_its_line_up_only() {
+    use crate::routing3d::{wire_key, RouteRule, RouteStep, RuleTarget, Take};
+    let mut prj = example("building_services");
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let first = q.wiring(&prj, &conns_of(&prj));
+    let runs = q.recomputed("wiring_of");
+    let w = first.0.iter().find(|w| w.route.runs.len() > 1 && w.cable.is_empty() && w.legs.is_empty()).unwrap();
+    let steps = vec![RouteStep { take: Take::Through, object: w.route.runs[0].duct }];
+    let id = prj.new_id();
+    prj.layout.route_rules.push(RouteRule { id, applies_to: RuleTarget::Wire(wire_key(w).into()), steps });
+    assert_queries(&mut q, &prj, "rule");
+    assert_eq!(q.recomputed("wiring_of") - runs, 1, "the wiring of its line-up only");
+    let ruled = q.wiring(&prj, &conns_of(&prj));
+    let now = ruled.0.iter().find(|x| x.key() == w.key()).unwrap();
+    assert!(now.ruled.led && now.route.runs == w.route.runs, "through the duct it takes anyway");
+    // The second pass, after a duct got overfull, follows the rules too.
+    prj.layout.duct_fill_limit = 0.001;
+    assert_queries(&mut q, &prj, "overfull");
+    let again = q.wiring(&prj, &conns_of(&prj));
+    assert!(again.0.iter().find(|x| x.key() == w.key()).unwrap().route.runs.iter().any(|r| r.duct == w.route.runs[0].duct));
+}
+
+#[test]
 fn swapping_a_part_weighs_its_enclosure_again() {
     let mut prj = example("cabinet_lineup");
     let mut q = PanelQueries::default();

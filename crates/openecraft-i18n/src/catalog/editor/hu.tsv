@@ -1973,7 +1973,6 @@ OpenECraft {} is up to date	Az OpenECraft {} naprakész
 Opened {}	{} megnyitva
 Opened {} from Vault (version {})	{} megnyitva a Vaultból ({} verzió)
 Opened {} from the project server	{} megnyitva a projektszerverről
-Opening	Nyílás
 Opening angle of the door in the 3D view	Az ajtó nyitási szöge a 3D nézetben
 Opening in the mounting plate / door: click two corners (round: in the properties)	Nyílás a szerelőlapon / ajtón: kattintson két sarokra (kerek: a tulajdonságokban)
 Opening {}…	{} megnyitása…
@@ -1988,6 +1987,7 @@ Open…	Megnyitás…
 Operate	Működtetés
 Operations / year	Kapcsolások / év
 Option	Opció
+Option {}	Opció {}
 Optional	Választható
 Options	Opciók
 Orbit direction	Forgatási irány
@@ -2494,7 +2494,6 @@ Routing around symbols	Szimbólumok kikerülése
 Routing path	Fektetési út
 Routing path {} mm – double-click or Enter to finish	Fektetési út {} mm – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Routing paths	Fektetési utak
-Routing rules	Nyomvonalvezetési szabályok
 Routing the cables and wires again… the routes shown are from before the last change	A kábelek és vezetékek újravezetése folyamatban… a látható nyomvonalak az utolsó módosítás előttiek
 Row	Sor
 Row distance	Sortávolság

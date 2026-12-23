@@ -691,3 +691,52 @@ fn a_busbar_system_variant_has_the_bars_and_the_profile_of_its_base() {
     let bar = PanelItem { kind: ItemKind::Busbar, part: "X.BB-185".into(), w: 215.0, h: 400.0, ..Default::default() };
     assert!(openecraft_core::panel::bars_along_x(&parts, &bar));
 }
+
+#[test]
+fn a_ferrule_is_chosen_for_the_opening_it_goes_into() {
+    use openecraft_core::production::{set_sleeve, Ends, FerruleCodeExt};
+    let part = |cs: &str, depth: f32| {
+        let f = FerruleCode::Din.ferrule_for(cross_section_mm2(cs).unwrap(), false).unwrap();
+        f.fitting(false, depth)
+    };
+    // The longest one that goes in, the shortest where none does, 8 mm where it is not known.
+    assert_eq!([0.0, 7.0, 10.0, 12.0, 15.0, 30.0].map(|d| part("1.5", d)), [8.0, 8.0, 10.0, 12.0, 12.0, 18.0]);
+    assert_eq!([0.0, 6.0, 12.0].map(|d| part("4", d)), [10.0, 10.0, 12.0]);
+    // As sold it is the part it was: the length of the opening not known is the usual one.
+    for code in FerruleCode::ALL {
+        for f in code.ferrules() {
+            assert_eq!(f.fitting(false, 0.0), f.length, "{}", f.part);
+            for l in f.lengths(false).into_iter().filter(|l| *l != f.length) {
+                let part = format!("{}-{l}", f.part);
+                assert!(openecraft_core::parts::catalog().iter().any(|p| p.number == part), "{part}");
+                assert_eq!(FerruleCode::of_part(&part).map(|(c, x)| (c, x.cross_section, x.length)), Some((code, f.cross_section, l)));
+            }
+        }
+    }
+    // The part of the device tells the depth: for every wire that ends there.
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.from.starts_with("-K1:") && cross_section_mm2(&w.cross_section) == Some(1.5)).or_else(|| an.wiring.iter().find(|w| w.from.starts_with("-K1:"))).unwrap().clone();
+    let mut p = openecraft_core::panel::part_by_number(&prj, &prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-K1").unwrap().part.clone()).unwrap().into_owned();
+    p.connection_points = openecraft_core::parts::default_connection_points(&p);
+    p.connection_points.iter_mut().for_each(|c| c.depth = 12.5);
+    prj.parts.retain(|x| x.number != p.number);
+    prj.parts.push(p);
+    let an = Analysis::build(&prj);
+    let ends: &Ends = &an.ends;
+    assert_eq!((ends.depth(&w.from), ends.depth(&w.to)), (12.5, 0.0));
+    let end = |prj: &openecraft_core::model::Project| ends.end(prj, &w.from, &w.to, "1.5 mm²").unwrap();
+    assert_eq!((end(&prj).part(), end(&prj).strip), ("GEN.FER-1.5-12".to_string(), 12.0));
+    // Another length, shortened, and the fitting one again.
+    let set = |prj: &mut openecraft_core::model::Project, sleeve, cut| set_sleeve(prj, ends, &w.from, &w.to, "1.5 mm²", sleeve, cut);
+    set(&mut prj, 18.0, 0.0).unwrap();
+    assert_eq!((end(&prj).part(), end(&prj).looks_out(12.5)), ("GEN.FER-1.5-18".to_string(), 5.5));
+    set(&mut prj, 18.0, 12.0).unwrap();
+    assert_eq!((end(&prj).part(), end(&prj).strip, end(&prj).looks_out(12.5)), ("GEN.FER-1.5-18".to_string(), 12.0, 0.0));
+    assert!(end(&prj).describe().contains("shortened to 12 mm"), "{}", end(&prj).describe());
+    assert!(set(&mut prj, 9.0, 0.0).unwrap_err().contains("8, 10, 12, 18"));
+    assert!(set(&mut prj, 0.0, 1.0).is_err());
+    set(&mut prj, 0.0, 0.0).unwrap();
+    assert_eq!(end(&prj).part(), "GEN.FER-1.5-12");
+    assert!(prj.layout.terminations.is_empty(), "{:?}", prj.layout.terminations);
+}

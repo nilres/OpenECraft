@@ -3,7 +3,7 @@
 //! mapping), a preview of imported changes and conflict detection; boards and symbols
 //! of KiCad.
 
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::engine::TypedOp;
@@ -26,9 +26,31 @@ impl Plugin for Integration {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for c in integration::CONNECTORS {
+            reg.own_merger(
+                c.id,
+                c.title,
+                c.reads,
+                vec![PROFILE, DATE],
+                |prj, an, bytes, a| {
+                    let mapping = match a.str("profile").map(str::trim).filter(|n| !n.is_empty()) {
+                        Some(name) => prj.integration.profile(name).ok_or_else(|| tr_fmt!("The project has no integration profile {}", name))?.mapping.clone(),
+                        None => BTreeMap::new(),
+                    };
+                    integration::propose(prj, an, c, bytes, &mapping)
+                },
+                |prj, an, proposal, a| {
+                    integration::apply_proposal(prj, an, c, proposal, a.str("date").unwrap_or_default());
+                    Ok(())
+                },
+            );
+        }
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
+
+const PROFILE: Param = optional("profile", Kind::Str, tr_const!("Integration profile of the project with the column names of the other system, e.g. SAP (empty: the usual names)"));
+const DATE: Param = optional("date", Kind::Str, tr_const!("Date of the import in the exchange log"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.

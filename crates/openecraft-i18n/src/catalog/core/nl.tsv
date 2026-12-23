@@ -1329,7 +1329,6 @@ No report block at or below {}	Geen rapportblok op of onder {}
 No revision style with the ID {}	Geen revisiestijl met ID {}
 No revision style {}	Geen revisiestijl {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
-No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
 No such page or level	Geen zodanige pagina of dergelijk niveau
@@ -2789,7 +2788,6 @@ yellow	geel
 {} is not a column of the scheme	{} is geen kolom van het schema
 {} is not a connection point, e.g. -K1:13	{} is geen aansluitpunt, bijv. -K1:13
 {} is not a name	{} is geen naam
-{} is not a number	{} is geen getal
 {} is not a property of {}	{} is geen eigenschap van {}
 {} is not a time	{} is geen tijd
 {} is not a variable for whole numbers	{} is geen variabele voor gehele getallen

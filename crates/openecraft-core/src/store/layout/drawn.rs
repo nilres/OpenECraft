@@ -57,6 +57,8 @@ pub struct FolderGraphics {
     /// Those of the projects saved into the folder instead of read from it
     /// ([`FolderGraphics::share_ids`]).
     joined: Mutex<Vec<DrawnIds>>,
+    /// Its loads wait for the front end ([`FolderGraphics::defer_loads`]).
+    deferred: AtomicBool,
 }
 
 impl std::fmt::Debug for FolderGraphics {
@@ -89,7 +91,7 @@ impl ProjectFolder {
     /// A source of the folder that no other open shares.
     pub(super) fn new_graphics(&self) -> Arc<FolderGraphics> {
         let (fs, dir, key) = (self.fs.clone(), self.dir().to_path_buf(), self.key());
-        Arc::new(FolderGraphics { fs, dir, key, loads: AtomicUsize::new(0), compared: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), embedded: Mutex::default(), ids: DrawnIds::default(), joined: Mutex::default(), stopped: AtomicBool::new(false) })
+        Arc::new(FolderGraphics { fs, dir, key, loads: AtomicUsize::new(0), compared: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), embedded: Mutex::default(), ids: DrawnIds::default(), joined: Mutex::default(), deferred: AtomicBool::new(false), stopped: AtomicBool::new(false) })
     }
 
     /// Puts the pages of `prj` whose graphics file is in `drawn` (by page: what the file
@@ -148,6 +150,12 @@ impl FolderGraphics {
             }
         }
         out
+    }
+
+    /// Its pages shown load between frames instead of in the frame (`Page::graphics_ready`,
+    /// `page_graphics::load_requested`): a folder of the browser (plan 3.27 PR 12).
+    pub fn defer_loads(&self, on: bool) {
+        self.deferred.store(on, Ordering::Relaxed);
     }
 
     /// From now on the drawn IDs of the files another program changed reach the counter of `prj`
@@ -370,6 +378,10 @@ impl GraphicsSource for FolderGraphics {
             Some(stamp) => stamp == hash && self.fs.is_file(&self.dir.join(rel)),
             None => hash.is_empty(),
         }
+    }
+
+    fn deferred(&self) -> bool {
+        self.deferred.load(Ordering::Relaxed)
     }
 
     fn register(&self, cell: Arc<DiskCell>) -> Arc<DiskCell> {

@@ -15,7 +15,7 @@ use openecraft_core::parts::vec3::{add, manhattan, sub, V3};
 /// its rear wall at x 500. Ball valve -QM1 in the cabinet, -QM2 and -QM3 on the right
 /// wall; hoses -QM1:2 – -QM2:1 and -QM2:2 – -QM3:1. Returns the project, the room and
 /// the cabinet.
-fn pump_room() -> (Project, usize, usize) {
+pub(crate) fn pump_room() -> (Project, usize, usize) {
     let mut k = Kit::new();
     let q1 = k.sym("fl_shutoff", 100.0, 40.0, "-QM1", "");
     let q2 = k.sym("fl_shutoff", 100.0, 80.0, "-QM2", "");

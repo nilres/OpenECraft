@@ -113,6 +113,10 @@ the exchange log is kept in the project. Devices, their places in the panel layo
 pages carry the GUID of the object (`guid`), so an import finds a device or page that
 was renamed since the export by it.
 
+The same files are read by *File › Import › Import into open project* (command line and MCP:
+`import_into`, e.g. `--merger plm --options profile=Name`), which shows what they change in the
+import preview and applies it as one undo step; conflicts stay as they are in the project.
+
 ## KiCad and FreeCAD
 
 OpenECraft exchanges data with the free tools for PCB design, [KiCad](https://www.kicad.org),

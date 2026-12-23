@@ -488,6 +488,7 @@ No report block {}	Nenhum bloco de relatório {}
 No revision {}	Nenhuma revisão {}
 No room named {}	Nenhuma sala chamada {}
 No routed wire {} – {}	Nenhum fio roteado {} – {}
+No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No rule {}	Nenhuma regra {}
 No scenario named {}	Nenhum cenário chamado {}
 No segment {}	Nenhum segmento {}
@@ -541,6 +542,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Somente endereços
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	O OpenECraft é fornecido sem garantia. Seus cálculos e verificações apoiam o projeto; uma pessoa qualificada precisa conferir os resultados com as normas e os regulamentos aplicáveis.
+Opening	Abertura
 Operating pressure	Pressão de operação
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
@@ -738,6 +740,7 @@ Rotation	Rotação
 Round	Redondo
 Route	Rotear
 Routing	Roteamento
+Routing rules	Regras de roteamento
 Rows of modules (east-west: rows of pairs)	Fileiras de módulos (leste-oeste: fileiras de pares)
 Rule	Regra
 Rule set	Conjunto de regras
@@ -1007,6 +1010,7 @@ yes	sim
 {} exists already: pass overwrite to replace it	{} já existe: passe overwrite para substituí-lo
 {} is missing at this revision	{} falta nesta revisão
 {} is not a PNG or JPEG image	{} não é uma imagem PNG ou JPEG
+{} is not a number	{} não é um número
 {} is not defined	{} não está definido
 {} is used by: {}	{} é usado por: {}
 {} lx	{} lx

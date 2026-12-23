@@ -229,6 +229,9 @@ impl App {
             self.pane_content(ui, pane, &own);
             self.session.index = own;
             self.session.commit(!busy);
+            if self.session.drawings_wanted() {
+                ctx.request_repaint();
+            }
         }
         self.activate(before);
     }

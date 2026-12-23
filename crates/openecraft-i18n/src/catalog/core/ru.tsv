@@ -1329,7 +1329,6 @@ No report block at or below {}	Нет блока отчётов на уровн�
 No revision style with the ID {}	Нет стиля ревизии с ID {}
 No revision style {}	Нет стиля ревизии {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
-No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No segment template named {}	Нет шаблона сегмента с именем {}
 No subproject {}	Нет подпроекта {}
 No such page or level	Нет такой страницы или такого уровня
@@ -2786,7 +2785,6 @@ yellow	жёлтый
 {} is not a column of the scheme	{} не является столбцом схемы
 {} is not a connection point, e.g. -K1:13	{} не является точкой подключения, например -K1:13
 {} is not a name	{} не является именем
-{} is not a number	{} не является числом
 {} is not a property of {}	{} не является свойством {}
 {} is not a time	{} не является значением времени
 {} is not a variable for whole numbers	{} не является целочисленной переменной

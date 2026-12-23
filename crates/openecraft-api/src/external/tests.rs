@@ -636,7 +636,8 @@ fn external_plugins_import_into_the_open_project() {
     let merger = p.merger_for("list.ERP").unwrap();
     assert_eq!(merger.name, "erp_list");
     let options = json!({ "system": "sap" }).as_object().unwrap().clone();
-    let incoming = (merger.run)(b"-K1", &Args(&options)).unwrap();
+    let crate::Merge::Records(read) = &merger.run else { panic!("a plugin reads records") };
+    let incoming = read(b"-K1", &Args(&options)).unwrap();
     assert_eq!(log.lock().unwrap().last().unwrap()["method"], "merge");
     assert_eq!((incoming.system.as_str(), incoming.records[0].key.as_str(), incoming.records[0].fields["part"].as_str()), ("sap", "-K1", "3RT2015"));
     let proposal = openecraft_core::interchange::propose(&demo_project(), &incoming).unwrap();
@@ -819,7 +820,7 @@ fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
 
 /// An event of the steps `seqs`.
 fn stepped(revision: u64, seqs: &[u64]) -> crate::ProjectEvent {
-    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause: None, made_here: true }).collect();
+    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause: None, operation: None, made_here: true }).collect();
     crate::ProjectEvent { revision, pages: vec![revision], steps, ..Default::default() }
 }
 

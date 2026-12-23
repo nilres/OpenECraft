@@ -482,6 +482,7 @@ No report block {}	没有报表块 {}
 No revision {}	没有修订 {}
 No room named {}	没有名为 {} 的房间
 No routed wire {} – {}	没有已布线的导线 {} – {}
+No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No rule {}	没有规则 {}
 No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
@@ -535,6 +536,7 @@ Only web and e-mail addresses (http, https, mailto) are links	只有网址和电
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
+Opening	开口
 Operating pressure	工作压力
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
@@ -731,6 +733,7 @@ Rotation	旋转
 Round	圆形
 Route	布线
 Routing	布线
+Routing rules	布线规则
 Rows of modules (east-west: rows of pairs)	组件行数（东西向：成对的行）
 Rule	规则
 Rule set	规则集
@@ -997,6 +1000,7 @@ yes	是
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
+{} is not a number	{} 不是数字
 {} is not defined	{} 未定义
 {} is used by: {}	{} 已被以下项使用：{}
 {} lx	{} lx
