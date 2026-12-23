@@ -1612,9 +1612,18 @@ impl Session {
 
     /// Undoes the last change; false if there is none.
     pub fn undo(&mut self) -> Result<bool, String> {
+        self.undo_step(false)
+    }
+
+    /// [`Session::undo`] of what of the last step no other program or user changed since.
+    pub fn undo_rest(&mut self) -> Result<bool, String> {
+        self.undo_step(true)
+    }
+
+    fn undo_step(&mut self, rest: bool) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
-        let refused = h.undo(prj);
+        let refused = if rest { h.undo_rest(prj) } else { h.undo(prj) };
         self.write_folder();
         refused.map_or(Ok(can), Err).and_then(|can| self.host_refused().map(|()| can))
     }
