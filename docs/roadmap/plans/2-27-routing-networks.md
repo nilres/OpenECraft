@@ -47,9 +47,9 @@ computes the 3D routes of every cabinet again.
 2. **Ducts are edges by themselves.** A duct is a `PanelItem` with an ID. Its edge, its nodes and its junctions follow
    from its place and are never stored, so a moved duct cannot disagree with the network. A mounting rail is no edge:
    wires do not run in it.
-3. **A drawn path is a stored edge.** It joins the ducts where one of its corners or stretches lies in a duct, or within
-   5 mm of one, and joins another path where they meet. Joined paths and ducts are one network. A path that touches no
-   duct changes no duct wire; the 3D router uses it as before.
+3. **A drawn path is a stored edge.** It joins the ducts where one of its stretches lies in a duct, or within 5 mm of
+   one, in height too, and joins another path where they meet. Between them it runs at any height. Joined paths and
+   ducts are one network. A path that touches no duct changes no duct wire; the 3D router uses it as before.
 4. **Wires still enter at ducts.** A path links; it does not collect wires from connection points. So a path drawn past a
    row of devices for a cable does not draw their wires out of the duct above them.
 5. **A path keeps its rules.** Its classes admit or refuse a wire (`class_of_net`), a tube never takes a path for wires, a
@@ -113,7 +113,8 @@ graph once removes the comparison of all pairs of ducts for every wire. PR 1 hol
 - Ducts can be closed too. A duct or path can be preferred: its length counts for less in the search, never in the
   length of the wire.
 - The network goes on over the hinge onto the door and through the passages of a line-up, and holds the ducts and paths
-  on mounting planes and side walls. A path may lie at any depth.
+  on mounting planes and side walls.
+- A set length counts for cables routed in 3D too.
 - Done when: a wire from the plate to a device on the door runs in the ducts of both, and a closed duct is not used on
   either.
 
@@ -177,7 +178,7 @@ Open for the maintainer. The pull requests take the recommended answer.
 5. **What does a closed path stop?** Example: a cable in 3D runs along a path that is then closed. Recommended: everything,
    also the 3D router. A frozen route stays until it is thawed.
 6. **What does a set length change?** Example: a path is drawn 300 mm long and set to 450 mm. Recommended: the search and
-   the wire length count 450 mm; the drawing stays.
+   the length of wires and hoses in ducts count 450 mm; the drawing stays. Cables in 3D count 300 mm until PR 2.
 7. **Do pins wait for 2.43 to change their key?** Example: `-K1` is renamed `-K5` and a wire to it has control points.
    Recommended: yes; the present key follows the rename already. Plan 2.20 names 2.27 as the item that moves them to
    `ConnectionKey`; that would write the files in a new form now and again with 2.43.
