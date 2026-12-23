@@ -923,6 +923,9 @@ pub struct Enclosure {
     /// Rooms: walls inside the room.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub inner_walls: Vec<InnerWall>,
+    /// Rooms: the texts of the floor plan that text mode moved, turned or formatted.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub plan_texts: Vec<RoomText>,
     /// Rooms: id of the level of a building the room is on, 0 for none; `site` is then
     /// measured in the building's floor plan and the room stands on the level's floor.
     #[serde(skip_serializing_if = "is_zero")]
@@ -1125,6 +1128,72 @@ pub struct PanelItem {
     /// while it is wired).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub uncovered: bool,
+    /// Place and look of the item's label (the tag of a device, the cross-section and cut
+    /// length of a rail, duct or busbar, the part number of an accessory) where the user set
+    /// them; by default the drawing places and sizes it.
+    #[serde(skip_serializing_if = "ItemLabel::is_auto")]
+    pub label: ItemLabel,
+}
+
+/// A text of the floor plan of a room as text mode left it: `label.offset` is the point the
+/// text is aligned at from its automatic place (mm of the room), `label.size` its height in mm
+/// of the room (unset: as high on the screen at every zoom as the floor plan draws it); it has
+/// no box width.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RoomText {
+    pub of: RoomTextOf,
+    #[serde(default)]
+    pub label: ItemLabel,
+}
+
+/// Which text of the floor plan of a room a [`RoomText`] is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum RoomTextOf {
+    /// Number and length of the wall with this index.
+    Wall(u16),
+    /// Number and length of the inner wall with this id.
+    Inner(u64),
+    /// The name of the cabinet (enclosure) with this id standing in the room.
+    Cabinet(u64),
+    /// The tag (or part number) of the item with this id standing on the floor.
+    Item(u64),
+}
+
+/// Place and look of the label of a panel item, as far as the user set them; what is not
+/// set the drawing chooses.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ItemLabel {
+    /// Middle of the label from the middle of the item, mm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<P>,
+    /// Angle in degrees, counter-clockwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f32>,
+    /// Text height in mm of the enclosure.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f32>,
+    /// Width of the text box in mm, at which the text wraps (0: as wide as the text).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub width: f32,
+    /// Bold, italic and the other settings of the letters.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub text: super::PropText,
+}
+
+impl ItemLabel {
+    /// Nothing set: the drawing places and sizes the label.
+    pub fn is_auto(&self) -> bool {
+        *self == ItemLabel::default()
+    }
+
+    /// The numbers are usable (a file may hold anything).
+    pub fn is_valid(&self) -> bool {
+        self.offset.is_none_or(|o| o.x.is_finite() && o.y.is_finite())
+            && self.angle.is_none_or(f32::is_finite)
+            && self.size.is_none_or(|s| s.is_finite() && s > 0.0)
+            && self.width.is_finite()
+    }
 }
 
 super::device_ref::ref_pairs!(
@@ -1740,6 +1809,7 @@ impl Default for Enclosure {
             room: 0,
             outline: Vec::new(),
             inner_walls: Vec::new(),
+            plan_texts: Vec::new(),
             level: 0,
             planes: Vec::new(),
             ratings: Default::default(),

@@ -882,6 +882,12 @@ fn check_parts_of_a_folder_and_a_catalog_file() {
     assert_eq!((last["errors"].clone(), last["findings"][0]["check"].clone()), (json!(1), json!("number_case")));
     // One check alone.
     assert_eq!(run(&mut s, "check_parts", json!({ "path": path, "check": "part" })).unwrap()["findings"], json!([]));
+    // Only parts meant for the shared parts of OpenECraft need a licence.
+    let own = temp_dir("check-parts-own");
+    parts_folder::write(&openecraft_core::fsys::Native, &own, &[Part { licence: String::new(), ..good }]).unwrap();
+    let own = own.to_string_lossy().to_string();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": own })).unwrap()["errors"], json!(0));
+    assert!(run(&mut s, "check_parts", json!({ "path": own, "shared": true })).unwrap_err().contains("licence"));
     // A folder without parts/ (one level too deep) and a check that does not exist fail instead
     // of passing with nothing checked.
     let deep = dir.join("parts").to_string_lossy().to_string();

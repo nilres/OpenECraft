@@ -88,6 +88,7 @@ Change	Změna
 Changing the data or the results afterwards takes the signature away.	Pozdější změna údajů nebo výsledků odstraní podpis.
 Channel	Kanál
 Characteristic	Charakteristika
+Check	Kontrola
 Check settings	Nastavení kontroly
 Check {} failed: {}	Kontrola {} selhala: {}
 Checking the project	Probíhá kontrola projektu
@@ -129,6 +130,7 @@ Connection points	Přípojné body
 Connection points: {}	Přípojné body: {}
 Connections	Spojení
 Connector	Konektor
+Contact image	Zrcadlo kontaktů
 Contact voltage UB (V)	Dotykové napětí UB (V)
 Contactor	Stykač
 Contacts bounce when they close	Kontakty při sepnutí zakmitávají
@@ -225,6 +227,7 @@ Equipotential bonding	Ochranné pospojování
 Error	Chyba
 Errors	Chyby
 Escape route	Úniková cesta
+Export	Export
 Export as CSV…	Exportovat jako CSV…
 Export as JSON…	Exportovat jako JSON…
 Export failed: {}	Export se nezdařil: {}
@@ -269,6 +272,7 @@ Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka
 General	Obecné
+Generate	Vytvořit
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
 Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
 Gland plate	Přírubová deska
@@ -318,6 +322,7 @@ Integration	Integrace
 Internal (bottom)	Interní (dole)
 Internal separation	Vnitřní oddělení
 Interruption point	Bod přerušení
+Invalid item number: {}	Neplatné číslo položky: {}
 Invalid segment name: {}	Neplatný název segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
@@ -329,6 +334,7 @@ Jumper	Propojka
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
+Label	Popisek
 Language	Jazyk
 Languages	Jazyky
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
@@ -395,6 +401,8 @@ Material	Materiál
 Measured at the origin	Měřeno v předávacím místě
 Median {} %	Medián {} %
 Medium	Médium
+Message	Zpráva
+Messages	Zprávy
 Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
 Metre	Metr
 Millimetre	Milimetr
@@ -514,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Počet s
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Očísluje označení přístrojů podle struktury a identifikačního písmene v pořadí schématu (stránka, sloupec, shora dolů)
 OK	OK
+Object	Objekt
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
@@ -528,6 +537,7 @@ Orientation	Orientace
 Other	Ostatní
 Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
+Outline	Obrys
 Output	Výstup
 Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
 Output voltage (V)	Výstupní napětí (V)
@@ -674,6 +684,7 @@ Reject	Zamítnout
 Relative humidity	Relativní vlhkost vzduchu
 Relay	Relé
 Relay, time relay, counter	Relé, časové relé, čítač
+Release	Uvolnit
 Released	Uvolněno
 Released pages cannot be moved	Uvolněné stránky nelze přesouvat
 Remark	Poznámka
@@ -826,6 +837,7 @@ Test instrument	Měřicí přístroj
 Test instruments (IEC 61557)	Měřicí přístroje (IEC 61557)
 Tested by	Zkoušel
 Text	Text
+Text height in mm	Výška textu v mm
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
@@ -885,6 +897,7 @@ Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
 Unknown macro box	Neznámý rámeček makra

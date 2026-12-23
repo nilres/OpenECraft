@@ -74,7 +74,7 @@ impl App {
             }
             Use::Save => {
                 let ext = file.name.rsplit_once('.').map(|(_, e)| e.to_string()).unwrap_or_else(|| "bin".into());
-                self.export_bytes(ctx, file.name.clone(), (tr("File"), &ext), &bytes);
+                self.save_bytes(ctx, file.name.clone(), (tr("File"), &ext), &bytes);
             }
         }
     }
@@ -108,6 +108,7 @@ impl App {
 
     /// Content of what is put into the vault.
     fn vault_content(&mut self, what: &What) -> Result<Vec<u8>, String> {
+        self.plugins.may_export()?;
         match what {
             What::Project => self.session.prj.checked_json().map(String::into_bytes),
             What::Export(name) => {
@@ -172,6 +173,7 @@ impl App {
     pub(super) fn check_in_project(&mut self) -> Result<(), String> {
         self.with_main(|app| {
             let Some(o) = app.vault.origin.clone() else { return Ok(()) };
+            app.plugins.may_export()?;
             let data = app.session.prj.checked_json()?.into_bytes();
             app.vault_ui.saving_rev = app.session.history.rev;
             let comment = std::mem::take(&mut app.vault_ui.comment);
