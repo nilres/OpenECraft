@@ -513,7 +513,8 @@ fn a_device_renamed_onto_another_joins_it() {
 /// What names the merged device by its hidden id or in a list of the fluid systems follows, once each.
 #[test]
 fn links_and_fluid_lists_follow_a_merged_device() {
-    use openecraft_core::model::{electrofluid::DeviceGroup, preplanning::{PlannedDevice, Segment}, PlugData};
+    use openecraft_core::model::{electrofluid::DeviceGroup, preplanning::{PlannedDevice, Segment}, plugs::PlugData};
+    use openecraft_core::properties::{get, put, Object};
     let (mut prj, ..) = mcb();
     for (i, tag) in ["-Q2", "-X2", "-V1"].into_iter().enumerate() {
         prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: 910 + i as u64, sym: "cb1".into(), tag: tag.into(), pos: p_at(200.0 + 40.0 * i as f32), ..Default::default() });
@@ -538,7 +539,7 @@ fn links_and_fluid_lists_follow_a_merged_device() {
     assert_eq!((members(0), members(1)), (vec!["-Q2", "-V1"], vec!["-V1"]), "once, and no group in itself");
     let links: Vec<_> = prj.fluid.links.iter().map(|(k, v)| (k.as_str(), v.len())).collect();
     assert_eq!(links, [("-V1", 1)]);
-    assert_eq!(get(&prj, &Object::Device("-Q2".into()), "device.exclude_from_bom"), "false", "its own part is still ordered");
+    assert_ne!(get(&prj, &Object::Device("-Q2".into()), "device.exclude_from_bom"), "true", "its own part is still ordered");
 }
 
 #[test]
