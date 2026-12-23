@@ -31,9 +31,14 @@ const BEND_COST: f32 = 30.0;
 /// What a stretch costs that runs through others in a cable duct, and each cell of the way
 /// out of a connection point of another route it runs through.
 const SHARED_COST: f32 = 60.0;
-const WAY_OUT_COST: f32 = 40.0;
-/// What a bend costs that has no room for its radius.
-const TIGHT_COST: f32 = 2000.0;
+const WAY_OUT_COST: f32 = 8.0;
+/// What a bend costs that has no room for its radius: no more than this is gone round.
+const TIGHT_COST: f32 = 400.0;
+/// What a way of the automatic routing costs more that does not keep the rules here yet.
+const UNFIT_COST: f32 = 1e6;
+/// How much farther (mm) than needed a route may run straight out of its ends to get past
+/// what is beside it.
+const FARTHER_OUT: [f32; 5] = [0.0, 6.0, 14.0, 25.0, 40.0];
 /// How far a stretch in right angles may lean (aside per length) to make up for an offset
 /// too small for two bends.
 const MOST_LEAN: f32 = 0.6;
@@ -350,6 +355,8 @@ pub struct Led {
     pub automatic: Vec<usize>,
     /// The control points that lie in something: the route leaves them out.
     pub missed: Vec<usize>,
+    /// The control points where it has no room for its bend radius.
+    pub tight: Vec<usize>,
 }
 
 /// What a leg is laid with: the space, what is laid, its bend radius and the routes it
@@ -368,6 +375,12 @@ struct Stretch {
     points: Vec<V3>,
     cost: f32,
     automatic: bool,
+}
+
+/// Which way `d` mostly goes: the axis (1 to 3), negative against it.
+fn heading(d: V3) -> i8 {
+    let k = (0..3).max_by(|a, b| d[*a].abs().total_cmp(&d[*b].abs())).unwrap_or(0);
+    (k as i8 + 1) * if d[k] < 0.0 { -1 } else { 1 }
 }
 
 /// How far the polyline turns, in right angles.
@@ -465,8 +478,8 @@ impl Laying<'_> {
         if leave == [0.0; 3] {
             return vec![vec![q]];
         }
-        let out = add(q, scale(leave, self.req.straight[i] + self.radius.max(5.0) + 0.1));
-        let mut v = vec![vec![q, out]];
+        let least = self.req.straight[i] + self.radius.max(5.0) + 0.1;
+        let mut v: Vec<Vec<V3>> = FARTHER_OUT.iter().map(|by| vec![q, add(q, scale(leave, least + by))]).collect();
         // Slanted into a connection point: from in front of it, as far as 60° aside.
         if slant && dot(norm(sub(to, q)), leave) >= 0.5 {
             v.insert(0, vec![q]);
@@ -478,30 +491,36 @@ impl Laying<'_> {
     fn stretches(&self, p: V3, q: V3, slant: bool, ends: [bool; 2]) -> Vec<Stretch> {
         let starts = if ends[0] { self.leads(0, p, q, slant) } else { vec![vec![p]] };
         let goals = if ends[1] { self.leads(1, q, p, slant) } else { vec![vec![q]] };
-        let mut out: Vec<Stretch> = Vec::new();
-        // Straight to it; where nothing goes like that, over what is in the way.
-        for over in [false, true] {
-            for a in &starts {
-                for b in &goals {
-                    let (from, to) = (a[a.len() - 1], b[b.len() - 1]);
-                    let ways = match (slant, over) {
-                        (true, false) => vec![Vec::new()],
-                        (true, true) => self.lifted(from, to, &[Vec::new()]),
-                        (false, false) => corners(from, to, self.radius),
-                        (false, true) => self.lifted(from, to, &corners(from, to, self.radius)),
-                    };
-                    for way in ways {
-                        let points: Vec<V3> = a.iter().copied().chain(way).chain(b.iter().rev().copied()).collect();
-                        out.extend(self.checked(points, ends));
-                    }
+        // Straight to it, or over what is in the way: the cheapest first.
+        let mut ways: Vec<(f32, Vec<V3>)> = Vec::new();
+        for a in &starts {
+            for b in &goals {
+                let (from, to) = (a[a.len() - 1], b[b.len() - 1]);
+                let flat = if slant { vec![Vec::new()] } else { corners(from, to, self.radius) };
+                for way in self.lifted(from, to, &flat).into_iter().chain(flat) {
+                    let points = grid::simplify(a.iter().copied().chain(way).chain(b.iter().rev().copied()).collect());
+                    ways.push((self.cost(&points), points));
                 }
             }
-            if !out.is_empty() {
-                break;
+        }
+        ways.sort_by(|a, b| a.0.total_cmp(&b.0));
+        // The best ones of every direction it can leave and arrive in, for the bends at the
+        // control points.
+        let mut found: BTreeMap<([i8; 2], [bool; 2]), usize> = BTreeMap::new();
+        let mut out: Vec<Stretch> = Vec::new();
+        for (_, points) in ways.into_iter().filter(|w| w.1.len() >= 2) {
+            let n = points.len();
+            // Apart from those with room for a right-angled bend there.
+            let room = [dist(points[0], points[1]), dist(points[n - 2], points[n - 1])].map(|l| l >= 2.0 * self.radius);
+            let class = ([heading(sub(points[1], points[0])), heading(sub(points[n - 1], points[n - 2]))], room);
+            if found.get(&class).is_some_and(|n| *n >= 2) {
+                continue;
+            }
+            if let Some(s) = self.checked(points, ends) {
+                *found.entry(class).or_default() += 1;
+                out.push(s);
             }
         }
-        out.sort_by(|a, b| a.cost.total_cmp(&b.cost));
-        out.truncate(12);
         out
     }
 
@@ -520,7 +539,12 @@ impl Laying<'_> {
                     flat.push(line);
                 }
             }
-            for level in self.space.levels(p, q, axis, self.req.half) {
+            // Out to a level past both of them only where they lie on a level: not there and
+            // back again beside a stretch that goes that way.
+            let level_with = (p[axis] - q[axis]).abs() < 2.0 * self.radius + 1.0;
+            let between = p[axis].min(q[axis])..=p[axis].max(q[axis]);
+            let levels = self.space.levels(p, q, axis, self.req.half).into_iter().filter(|l| level_with || between.contains(l));
+            for level in [p[axis], q[axis]].into_iter().chain(levels) {
                 // How far along a stretch the slant up to the level reaches.
                 let run = |from: V3| {
                     let h = (level - from[axis]).abs();
@@ -547,7 +571,7 @@ impl Laying<'_> {
     /// parts of it replaced by ways of this module where they are clear.
     fn straightened(&self, points: Vec<V3>, ends: [bool; 2]) -> Stretch {
         const ROUNDS: usize = 8;
-        let cost = |points: &[V3]| self.cost(points) + TIGHT_COST;
+        let cost = |points: &[V3]| self.cost(points) + UNFIT_COST;
         let mut best = Stretch { cost: cost(&points), points, automatic: true };
         for _ in 0..ROUNDS {
             let n = best.points.len();
@@ -576,7 +600,7 @@ impl Laying<'_> {
         }
         // As good as one laid by hand: the bend out of an end of the route does not count.
         let most = 2.05 + ends.iter().filter(|e| **e).count() as f32;
-        if best.cost < TIGHT_COST && bends(&best.points) <= most {
+        if best.cost < UNFIT_COST && bends(&best.points) <= most {
             best.automatic = false;
         }
         best
@@ -637,17 +661,16 @@ impl Laying<'_> {
         let kept: Vec<Stop> = stops.iter().filter(free).copied().collect();
         let missed: Vec<usize> = stops.iter().filter(|s| !kept.iter().any(|k| k.number == s.number)).map(|s| s.number).collect();
         let last = kept.len();
-        let at = |i: usize| if i == 0 { a } else { kept[i - 1].at };
         let mut ways: Vec<Vec<Stretch>> = Vec::with_capacity(last + 1);
-        for i in 0..=last {
-            let (p, q) = (at(i), if i == last { b } else { kept[i].at });
-            let slant = if i == last { slant_end } else { kept[i].slant };
+        let mut p = a;
+        for (i, (q, slant)) in kept.iter().map(|s| (s.at, s.slant)).chain([(b, slant_end)]).enumerate() {
             let ends = [i == 0, i == last];
             let mut found = self.stretches(p, q, slant, ends);
             if found.is_empty() {
                 found.push(self.automatic(p, q, ends)?);
             }
             ways.push(found);
+            p = q;
         }
         // The cheapest way through all of them, with the bends at the control points.
         let mut best: Vec<Vec<(f32, usize)>> = vec![ways[0].iter().map(|s| (s.cost, 0)).collect()];
@@ -670,8 +693,9 @@ impl Laying<'_> {
         chosen.reverse();
         let number = |i: usize| kept.get(i).map_or_else(|| stops.last().map_or(0, |s| s.number + 1), |s| s.number);
         let automatic = chosen.iter().enumerate().filter(|(_, s)| s.automatic).map(|(i, _)| number(i)).collect();
+        let tight = (1..chosen.len()).filter(|&i| self.joint(chosen[i - 1], chosen[i]) >= TIGHT_COST).map(|i| kept[i - 1].number).collect();
         let points = grid::simplify(chosen.iter().flat_map(|s| s.points.iter().copied()).collect());
-        Some(Led { way: self.space.way_along(points, self.req), automatic, missed })
+        Some(Led { way: self.space.way_along(points, self.req), automatic, missed, tight })
     }
 
     /// The leg from `a` to `b` beside the route along `leader` (of half thickness `half`):
@@ -713,7 +737,7 @@ impl Laying<'_> {
     }
 
     fn led(&self, points: Vec<V3>) -> Led {
-        Led { way: self.space.way_along(points, self.req), automatic: Vec::new(), missed: Vec::new() }
+        Led { way: self.space.way_along(points, self.req), automatic: Vec::new(), missed: Vec::new(), tight: Vec::new() }
     }
 
     /// The way from `a` to `b` (which it leaves through `out`) on the lane `aside` of
@@ -988,8 +1012,24 @@ fn record<'a>(prj: &'a mut Project, key: &str) -> &'a mut RouteControl {
     &mut controls[i]
 }
 
+/// The corners of the polyline that make its shape: without them it would run more than
+/// `off` mm elsewhere.
+fn main_corners(line: &[V3], off: f32) -> Vec<V3> {
+    let (Some(a), Some(b)) = (line.first(), line.last()) else { return Vec::new() };
+    let far = |q: V3| grid::dist_to_segment(q, *a, *b);
+    match (1..line.len().saturating_sub(1)).max_by(|i, j| far(line[*i]).total_cmp(&far(line[*j]))) {
+        Some(i) if far(line[i]) > off => {
+            let mut v = main_corners(&line[..=i], off);
+            v.pop();
+            v.extend(main_corners(&line[i..], off));
+            v
+        }
+        _ => vec![*a, *b],
+    }
+}
+
 /// The control points that lead a route the way `it` runs: at its corners, but those of the
-/// ways out of its ends.
+/// ways out of its ends and those it bends round at anyway (over the wall of a cable duct).
 fn points_along(prj: &Project, it: &RoutedItem) -> (Vec<ControlPoint>, bool) {
     let pos = panel::positions(&prj.layout);
     let mut out: Vec<ControlPoint> = Vec::new();
@@ -998,6 +1038,7 @@ fn points_along(prj: &Project, it: &RoutedItem) -> (Vec<ControlPoint>, bool) {
     let near = 1.5 * it.bend_radius + 10.0;
     for (leg, points) in it.stretches() {
         let Some(first) = leg.or(it.enclosures.first().copied()) else { continue };
+        let points = main_corners(points, 1.25 * it.bend_radius + 2.0);
         for (i, q) in points.iter().enumerate() {
             if i > 0 {
                 let d = sub(*q, points[i - 1]);
@@ -1058,7 +1099,9 @@ pub fn insert_near(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> R
     let it = routed(routing, key)?;
     settle(prj, routing, key);
     let place = super::controls::place_on(prj, it, at)?;
-    let point = point_at(prj, place.enclosure, place.at, it.diameter / 2.0, prj.layout.routing.grid);
+    // Beside the route it followed it stays where it is, not down on the surface.
+    let snap = if it.follows.is_some() { 0.0 } else { prj.layout.routing.grid };
+    let point = point_at(prj, place.enclosure, place.at, it.diameter / 2.0, snap);
     insert(prj, routing, key, place.index, point)
 }
 
@@ -1129,6 +1172,129 @@ pub fn follow(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire], key: 
     Ok(())
 }
 
+// ---------------------------------------------------------------------- markers in the views
+
+/// Where the control point lies (layout coordinates) for a route `half` thick; `None` where
+/// its enclosure or what it lies on is gone.
+pub fn shown_at(prj: &Project, p: &ControlPoint, half: f32) -> Option<V3> {
+    let k = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)?;
+    let q = place(&prj.layout.enclosures[k], p, half, prj.layout.routing.clearance.max(0.0))?;
+    Some(add(q, panel::positions(&prj.layout)[k]))
+}
+
+/// The control point of the route `it` on the surface at `q` (layout coordinates): not
+/// lifted off it.
+pub fn surface_point(prj: &Project, it: &RoutedItem, q: V3) -> ControlPoint {
+    let k = super::controls::enclosure_at(prj, &panel::positions(&prj.layout), it.enclosures.first().copied().unwrap_or(0), q);
+    point_at(prj, k, q, it.diameter / 2.0, f32::INFINITY)
+}
+
+/// The control point at `x`, `y` of the face shown of the enclosure `k` or of its
+/// neighbour in the line-up there: in the slot of a cable duct where it is `reach` near one
+/// of its side walls, otherwise on the face.
+pub fn face_marker(prj: &Project, k: usize, face: Face, at: [f32; 2], reach: f32) -> ControlPoint {
+    let pos = panel::positions(&prj.layout);
+    let q = add(panel::face_point(&prj.layout.enclosures[k], face, [at[0], at[1], 0.0]), pos[k]);
+    let k = if prj.layout.enclosures[k].is_room() { k } else { super::controls::enclosure_at(prj, &pos, k, q) };
+    let e = &prj.layout.enclosures[k];
+    let v = panel::point_on_face(e, face, sub(q, pos[k]));
+    let ducts = e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == face && e.routes_in_ducts_of(face));
+    let walls = ducts.flat_map(|d| {
+        let (along, across) = if d.w >= d.h { (v[0] - d.x, v[1] - d.y) } else { (v[1] - d.y, v[0] - d.x) };
+        let len = d.w.max(d.h);
+        [(0u8, 0.0), (1, d.w.min(d.h))].into_iter().filter(move |_| (0.0..=len).contains(&along)).map(move |(side, wall)| ((across - wall).abs(), d, side, along))
+    });
+    let wall = walls.filter(|w| w.0 <= reach.min(12.0)).min_by(|a, b| a.0.total_cmp(&b.0));
+    match wall {
+        Some((_, d, side, along)) => {
+            let (rim, top, _) = panel::duct_walls(d);
+            ControlPoint { enclosure: e.id, at: [slot_near(d.w.max(d.h), along), (rim + top) / 2.0, 0.0], on: Some(Surface::Duct(d.id, side)), slant: false }
+        }
+        None => ControlPoint { enclosure: e.id, at: [v[0], v[1], 0.0], on: Some(Surface::Face(face)), slant: false },
+    }
+}
+
+/// The control point `p` moved to `q` (layout coordinates): it stays on its face, lifted
+/// off it as far as `q` lies in front of where a route `half` thick would lie there.
+pub fn moved_to(prj: &Project, p: &ControlPoint, q: V3, half: f32) -> ControlPoint {
+    let Some(k) = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure) else { return *p };
+    let e = &prj.layout.enclosures[k];
+    let local = sub(q, panel::positions(&prj.layout)[k]);
+    match p.on {
+        None => ControlPoint { at: local, ..*p },
+        Some(Surface::Face(face)) => {
+            let v = panel::point_on_face(e, face, local);
+            let lift = v[2] - rest_depth(e, face, v[0], v[1], half, prj.layout.routing.clearance.max(0.0));
+            ControlPoint { at: [v[0], v[1], if lift.abs() < 0.5 { 0.0 } else { lift }], ..*p }
+        }
+        Some(Surface::Duct(..)) => ControlPoint { slant: p.slant, ..point_at(prj, k, q, half, 0.5) },
+    }
+}
+
+/// The control point `p` a step (`by` mm to the right and down, along its face) on; in the
+/// wall of a cable duct to the next slot, across the duct to its other wall.
+pub fn nudged(prj: &Project, p: &ControlPoint, by: [f32; 2]) -> ControlPoint {
+    let mut p = *p;
+    let duct = match p.on {
+        Some(Surface::Duct(id, side)) => prj.layout.enclosures.iter().find(|e| e.id == p.enclosure).and_then(|e| e.item(id)).map(|d| (d.w, d.h, side)),
+        _ => None,
+    };
+    match duct {
+        Some((w, h, side)) => {
+            let (len, along, across) = if w >= h { (w, by[0], by[1]) } else { (h, by[1], by[0]) };
+            if along != 0.0 {
+                let step = panel::duct_fingers(len).1.max(1.0);
+                p.at[0] = slot_near(len, p.at[0] + along.signum() * along.abs().max(step));
+            }
+            let side = if across == 0.0 { side } else { u8::from(across > 0.0) };
+            if let Some(Surface::Duct(_, s)) = &mut p.on {
+                *s = side;
+            }
+        }
+        None => (p.at[0], p.at[1]) = (p.at[0] + by[0], p.at[1] + by[1]),
+    }
+    p
+}
+
+/// Puts a control point into the route `key`: next to the one of number `beside.0` (before
+/// it where `beside.1`: the route is laid from its end), otherwise into the stretch that runs
+/// nearest to it. Returns its number.
+pub fn place_beside(prj: &mut Project, routing: &Routing, key: &str, point: ControlPoint, beside: Option<(usize, bool)>) -> Result<usize, String> {
+    let it = routed(routing, key)?;
+    let settled = settle(prj, routing, key);
+    let count = control(&prj.layout, key).map_or(0, |c| c.points.len());
+    let index = match beside.filter(|b| !settled && b.0 < count) {
+        Some((n, before)) => n + usize::from(!before),
+        None if count == 0 => 0,
+        None => shown_at(prj, &point, it.diameter / 2.0).and_then(|q| super::controls::place_on(prj, it, q).ok()).map_or(count, |p| p.index),
+    };
+    insert(prj, routing, key, index, point)
+}
+
+/// The parts of the way of `it` that the automatic routing laid ([`RoutedItem::automatic`]).
+pub fn automatic_ways(it: &RoutedItem) -> Vec<Vec<V3>> {
+    if it.automatic.is_empty() || it.points.len() < 2 {
+        return Vec::new();
+    }
+    let total = grid::length(&it.points);
+    let mut from = 0.0;
+    let mut out = Vec::new();
+    for n in 0..=it.controls.len() {
+        if it.missed.contains(&n) {
+            continue;
+        }
+        let to = match it.controls.get(n) {
+            Some(q) => from + nearest_along(&between(&it.points, from, total), *q),
+            None => total,
+        };
+        if it.automatic.contains(&n) {
+            out.push(between(&it.points, from, to));
+        }
+        from = to;
+    }
+    out
+}
+
 // ---------------------------------------------------------------------- messages
 
 /// The message about stretch `n` (from 0, of `count` control points) that the automatic
@@ -1138,6 +1304,10 @@ pub fn automatic_message(kind: RouteKind, label: &str, n: usize, count: usize) -
         return tr_fmt!("{} {}: the stretch to its end finds no free way with two bends at most: the automatic routing lays it. Add or move a control point, or let the stretch run slanted.", kind.title(), label);
     }
     tr_fmt!("{} {}: the stretch to control point {} finds no free way with two bends at most: the automatic routing lays it. Add or move a control point, or let the stretch run slanted.", kind.title(), label, n + 1)
+}
+
+pub fn tight_message(kind: RouteKind, label: &str, n: usize, radius: f32) -> String {
+    tr_fmt!("{} {} has no room for its bend radius of {} mm at control point {}: move it or the control points beside it.", kind.title(), label, format!("{radius:.0}"), n + 1)
 }
 
 pub fn missed_message(kind: RouteKind, label: &str, n: usize) -> String {

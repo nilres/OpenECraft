@@ -178,6 +178,10 @@ impl PanelUi {
                 self.start_plane_drag(prj, ei, origin);
             }
         }
+        // The keys of a control point selected or of a tool go first.
+        let marker = self.marker_selected(prj, an).is_some();
+        let keys = (self.keys_active || resp.hovered()) && !ui.ctx().egui_wants_keyboard_input();
+        let taken = keys && self.selection.is_empty() && self.selected_plane.is_none() && matches!(self.tool, Tool::Select | Tool::RouteByHand) && self.hand_keys(ui, prj, an);
         let cam = self.cam.get_or_insert(fitted);
         let mut moved = false;
         // Orbit and pan by the gestures chosen (left button; right or middle button or
@@ -192,7 +196,7 @@ impl PanelUi {
             let origin = ui.input(|i| i.pointer.press_origin());
             let near = origin.and_then(|o| self.handles_3d.iter().filter(|(s, ..)| s.distance(o) <= super::routing_ui::pick()).min_by(|a, b| a.0.distance(o).total_cmp(&b.0.distance(o))));
             if let (Some((_, h, v, z)), Some(key)) = (near.cloned(), control_key) {
-                self.control_drag = Some(ControlDrag { key, index: h.index, at: h.at, from: h.at, view: Some((v, z)) });
+                self.control_drag = Some(ControlDrag { key, index: h.index, at: h.at, from: h.at, view: Some((v, z)), point: None });
             }
         }
         let drag = if gesture.touch || self.control_drag.is_some() || self.plane_drag.is_some() { None } else { gestures.drag_of(&[MouseAction::Pan3d, MouseAction::Orbit3d], &resp, mods) };
@@ -209,7 +213,8 @@ impl PanelUi {
         if (self.keys_active || resp.hovered()) && !ui.ctx().egui_wants_keyboard_input() {
             let sc = crate::shortcuts::get(ui.ctx());
             let ((dir, fast), home, del) = ui.input(|i| (nav3d::held(i, &sc, gestures.modifier(Role::Faster3d)), sc.cmd_pressed(i, Cmd::FitPage), sc.cmd_pressed(i, Cmd::Delete)));
-            delete = del;
+            delete = del && !taken;
+            let dir = if marker { nav3d::without_arrows(&ui.input(|i| i.clone()), dir) } else { dir };
             if dir.iter().any(|d| *d != 0.0) {
                 nav3d::keys(cam, dir, fast, dt, &surface);
                 moved = true;
@@ -261,7 +266,7 @@ impl PanelUi {
             // shown where it would go, for the tool that places a mounting plane and for the
             // sheets of the mounting planes clicked (a click picks through the tree of the boxes).
             let sheets = picking && !prj.layout.enclosures[ei].planes.is_empty();
-            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &tints, &highlight, &camera, rect, opacity, hide_front) } else { Vec::new() }
+            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets || self.hand_needs_faces() { project(&scene, &tints, &highlight, &camera, rect, opacity, hide_front) } else { Vec::new() }
         } else {
             let prims = project(&scene, &tints, &highlight, &camera, rect, opacity, hide_front);
             paint(&painter, &prims);
@@ -401,10 +406,15 @@ impl PanelUi {
         }
         // The control points of the selected wire, cable or tube; one dragged follows the pointer
         // at the depth it had, the route is searched through it where it is dropped.
+        self.hand_asked(prj, an);
         let pos = panel::positions(&prj.layout);
         let to_view = |room: Option<usize>, q: V3| super::scene3d::layout_to_view(prj, &shown, &pos, ei, room, q);
         let room_of = |k: usize| prj.layout.enclosures[k].is_room().then_some(k);
-        if let Some(d) = self.control_drag.as_mut() {
+        let hand_room = room_of(ei);
+        let hand_view = |q: V3| to_view(hand_room, q);
+        let hand_screen = |v: V3| project_view(v);
+        let space = |ptr: Pos2| super::hand_ui::Space3d { to_view: &hand_view, screen: &hand_screen, eye, toward: vec3::norm(sub(camera.unproject(ptr - rect.center(), 1000.0), eye)) };
+        if let Some(d) = self.control_drag.clone() {
             let ptr = ui.input(|i| i.pointer.hover_pos()).or_else(|| resp.interact_pointer_pos());
             let room = prj.layout.controls.iter().find(|c| c.key == d.key).and_then(|c| c.points.get(d.index)).and_then(|p| prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)).and_then(room_of);
             if let (Some((v0, z)), Some(ptr)) = (d.view, ptr) {
@@ -416,9 +426,9 @@ impl PanelUi {
                     q[k] += 1.0;
                     sub(to_view(room, q), base)
                 };
-                d.at = std::array::from_fn(|k| d.from[k] + dot(moved, axis(k)));
-                let shift = sub(d.at, d.from);
-                self.status = format!("ΔX {:.0}  ΔY {:.0}  ΔZ {:.0} mm", shift[0], shift[1], shift[2]);
+                let level = std::array::from_fn(|k| d.from[k] + dot(moved, axis(k)));
+                let view = |q: V3| to_view(room, q);
+                self.drag_marker_3d(prj, an, &super::hand_ui::Space3d { to_view: &view, ..space(ptr) }, ptr, under(ptr), Some(level));
                 ui.ctx().request_repaint();
             }
         }
@@ -429,6 +439,29 @@ impl PanelUi {
             if let Some((s, z)) = project_view(v) {
                 super::routing_ui::draw_handle(&painter, s, &h);
                 self.handles_3d.push((s, h, v, z));
+            }
+        }
+        // Laying a route by hand: a click on a control point selects it, one on a surface or
+        // a ray sets the next one, one on a route picks it.
+        let pointer = resp.hover_pos().or_else(|| resp.interact_pointer_pos());
+        self.draw_hand_3d(&painter, prj, an, &space(pointer.unwrap_or(rect.center())), pointer, pointer.filter(|_| self.hand_needs_faces()).and_then(under));
+        if let Some(ptr) = resp.interact_pointer_pos().filter(|_| picking && placing.is_none()) {
+            let shown: Vec<(Pos2, super::routing_ui::Handle)> = self.handles_3d.iter().map(|(s, h, ..)| (*s, h.clone())).collect();
+            if self.click_marker(super::routing_ui::handle_near(&shown, ptr).as_ref(), prj, an) {
+                return;
+            }
+            if self.tool == Tool::RouteByHand && self.control_key(an).is_some() {
+                let point = self.aimed_3d(prj, an, &space(ptr), ptr, under(ptr));
+                self.hand_3d(prj, an, point.map(|p| p.0));
+                return;
+            }
+            if self.tool == Tool::FollowRoute {
+                self.take_follower(an);
+                self.deselect();
+                self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);
+                let picked = self.control_key(an);
+                self.follow_3d(prj, an, picked);
+                return;
             }
         }
         // A right click selects what is under the pointer for the context menu: a control
@@ -484,7 +517,10 @@ impl PanelUi {
                 self.pick_plane_3d(prj, ei, cab, under(ptr));
             }
         }
-        let help = self.help_3d(ui, &resp, placing.is_some());
+        let help = if self.hand_tool() { self.hand_help(an) } else { self.help_3d(ui, &resp, placing.is_some()) };
+        if (self.hand_tool() || self.hand_marker()) && (resp.hovered() || self.keys_active) && ui.input(|i| i.key_pressed(egui::Key::Escape)) && !egui::Popup::is_any_open(ui.ctx()) {
+            self.stop_hand();
+        }
         painter.text(
             rect.left_bottom() + vec2(10.0, -10.0),
             egui::Align2::LEFT_BOTTOM,
@@ -492,7 +528,7 @@ impl PanelUi {
             egui::FontId::proportional(12.0),
             if dark { Color32::GRAY } else { Color32::DARK_GRAY },
         );
-        if self.selected_wire.is_none() && placing.is_none() {
+        if !self.route_selected() && !self.hand_tool() && placing.is_none() {
             let e = &prj.layout.enclosures[self.enclosure.min(prj.layout.enclosures.len() - 1)];
             // A room as in the list: width × depth × height; an enclosure width × height × depth.
             self.status = if e.is_room() {

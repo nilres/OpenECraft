@@ -2639,6 +2639,8 @@ fn a_control_point_is_added_on_a_cable_and_dragged_in_the_front_view() {
     let menu = ui.route_menu.clone().expect("the cable right-clicked");
     assert_eq!((menu.key.as_str(), menu.handle, ui.selected_route.as_deref()), ("-W1", None, Some("-W1")));
     assert!((menu.at[0] - on[0]).abs() < 1.0 && (menu.at[1] - on[1]).abs() < 1.0, "{:?} {on:?}", menu.at);
+    // The open menu lies over the point: closed first.
+    frame(&ctx, &mut ui, &mut prj, &an, 0.3, vec![egui::Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() }]);
     // Added there (the menu entry), the control point is drawn where the route passes it.
     routing3d::add_control(&mut prj, &an.routing, "-W1", menu.at).unwrap();
     let an = Analysis::build(&prj);
@@ -2747,7 +2749,7 @@ fn a_control_point_goes_on_the_wire_chosen_in_a_duct_and_its_error_is_told() {
     let t1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
     let (lo, hi) = panel::item_box(&prj.layout.enclosures[0], &t1);
     let inside = std::array::from_fn(|k| (lo[k] + hi[k]) / 2.0 + panel::positions(&prj.layout)[0][k]);
-    ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None });
+    ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     ui.control_feedback(&an);
     assert!(ui.status.contains("moved"), "{}", ui.status);
@@ -2768,7 +2770,7 @@ fn a_dropped_control_point_shows_it_is_routed_until_the_routing_has_it() {
     let an = cache.analyse(&prj);
     let at = routing3d::control_points(&prj, "-W1")[0];
     let to = [at[0] + 50.0, at[1] - 60.0, at[2]];
-    ui.control_drag = Some(routing_ui::ControlDrag { key: "-W1".into(), index: 0, at: to, from: at, view: None });
+    ui.control_drag = Some(routing_ui::ControlDrag { key: "-W1".into(), index: 0, at: to, from: at, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     // Dropped: the routing shown does not have it yet.
     assert!(ui.status.contains("routing again"), "{}", ui.status);

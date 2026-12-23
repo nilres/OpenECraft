@@ -1574,39 +1574,86 @@ Verschraubung in seinem Boden verlassen: Unter jeder solchen Verschraubung bleib
 Schacht hinab zum Fußboden und hinaus zur Vorderseite des Schranks für die Wege frei.
 Eingefroren behält ein solcher Weg seine Abschnitte.
 
-**Stützpunkte.** Eine Leitung, ein Kabel oder ein Schlauch wird durch Stützpunkte
-anders geführt: Rechtsklick auf die Verlegung über der Montageplatte, auf einer Wand
-eines Raums (die Vorderansicht eines Raums zeigt die Wege von der Fläche aus gesehen,
-auch seine Leitungen) oder in der 3D-Ansicht und *Stützpunkt hinzufügen* wählen; der
-Punkt kommt dort auf die Verlegung, wo geklickt wurde, nummeriert entlang ihr. Ein
+**Stützpunkte.** Eine Leitung, ein Kabel oder ein Schlauch wird durch Stützpunkte anders
+geführt: Rechtsklick auf die Verlegung über der Montageplatte, auf einer Wand eines
+Raums (die Vorderansicht eines Raums zeigt die Wege von der Fläche aus gesehen, auch
+seine Leitungen) oder in der 3D-Ansicht und *Stützpunkt hinzufügen* wählen; der Punkt
+kommt auf die Fläche, über die die Verlegung dort läuft (eine Fläche des Gehäuses, eine
+Montageebene, ein Schlitz in der Wand eines Kabelkanals), nummeriert entlang ihr. Ein
 Rechtsklick behält die gewählte Leitung, das Kabel oder den Schlauch, wo sie dort
 verlaufen: In einem Kabelkanal, wo Leitungen übereinander liegen, zuerst die Leitung
-anklicken (nochmals für die nächste), dann rechts klicken. Eine
-Leitung mit Stützpunkten wird wie ein Kabel in 3D von Anschlusspunkt zu Anschlusspunkt
-verlegt (eine in den Kabelkanälen verlässt sie), ohne sie kehrt sie in die Kanäle
-zurück; eine Leitung zur Tür nimmt keine (die Verlegung meldet dafür einen Fehler).
-Einen Stützpunkt ziehen, um ihn zu verschieben: in der Vorderansicht auf der gezeigten
-Fläche (er behält seinen Abstand von ihr), in der 3D-Ansicht parallel zum Bildschirm.
-Wo er losgelassen wird, wird der Weg neu gesucht, vom Anfang durch jeden Stützpunkt der
-Reihe nach bis zum Ende: Jeder Punkt wird in der Mitte seiner Verlegezelle passiert, der
-Weg läuft so aus ihm heraus, wie er hineinkam, hält die halbe Dicke Abstand von allem
-und von den anderen Wegen, biegt nur mit seinem Radius und kommt nicht zu sich selbst
-zurück. Wo das nicht geht (der Punkt liegt in einem Gerät oder außerhalb des Gehäuses,
-kein Weg zu ihm bleibt frei und biegt mit dem Radius, die Punkte lassen keinen Platz für
-die Bögen zwischen ihnen, der Weg kommt zu sich selbst zurück, oder der Punkt liegt in
-keinem Schrank und keinem Raum, durch den verlegt wird), meldet die Verlegung einen
-Fehler mit dem Stützpunkt, zeichnet ihn rot und verlegt ohne seine Stützpunkte, bis er
-verschoben wird; die Statuszeile sagt, ob der Weg durch
-seine Stützpunkte geführt wird oder warum nicht. Nur der Weg, dessen Stützpunkte sich
-geändert haben, wird sofort neu gesucht, zwischen den anderen Wegen, wo sie liegen
-(währenddessen läuft ein Bogen um seinen Stützpunkt); die ganze Verlegung folgt im
-Hintergrund. Ein Punkt auf einer Ecke des Wegs rückt um den Biegeradius an ihm zurück,
-und der Weg zurück von einem Punkt hält Abstand vom Weg dorthin (in einem Kabelkanal
-darf er ihn kreuzen). Rechtsklick auf einen Stützpunkt entfernt ihn oder alle (auch in den
-Eigenschaften der Verlegung oder Leitung). Ein Weg mit Stützpunkten ist nicht
-eingefroren. Befehle `add_control_point`, `move_control_point` und
-`remove_control_point` (Punkte in den Koordinaten eines Gehäuses; eine Leitung als
-`from|to`, ihre Anschlusspunkte); `list_routing` listet sie auf.
+anklicken (nochmals für die nächste), dann rechts klicken. Eine Leitung mit Stützpunkten
+wird wie ein Kabel in 3D von Anschlusspunkt zu Anschlusspunkt verlegt (eine in den
+Kabelkanälen verlässt sie), ohne sie kehrt sie in die Kanäle zurück; eine Leitung zur
+Tür nimmt keine (die Verlegung meldet dafür einen Fehler). Einen Stützpunkt ziehen, um
+ihn zu verschieben: in der Vorderansicht auf der gezeigten Fläche (er behält seinen
+Abstand von ihr), in der 3D-Ansicht über die Flächen unter dem Zeiger. Ein Stützpunkt
+frei im Raum (von einem Befehl ohne Fläche oder aus einem früheren Projekt) bewegt sich
+parallel zum Bildschirm, und ein Weg nur mit solchen Punkten wird vom Anfang durch jeden
+Stützpunkt der Reihe nach bis zum Ende gesucht: Jeder Punkt wird in der Mitte seiner
+Verlegezelle passiert, der Weg läuft so aus ihm heraus, wie er hineinkam, hält die halbe
+Dicke Abstand von allem und von den anderen Wegen, biegt nur mit seinem Radius und kommt
+nicht zu sich selbst zurück. Wo das nicht geht (der Punkt liegt in einem Gerät oder
+außerhalb des Gehäuses, kein Weg zu ihm bleibt frei und biegt mit dem Radius, die Punkte
+lassen keinen Platz für die Bögen zwischen ihnen, der Weg kommt zu sich selbst zurück,
+oder der Punkt liegt in keinem Schrank und keinem Raum, durch den verlegt wird), meldet
+die Verlegung einen Fehler mit dem Stützpunkt, zeichnet ihn rot und verlegt ohne seine
+Stützpunkte, bis er verschoben wird; die Statuszeile sagt, ob der Weg durch seine
+Stützpunkte geführt wird oder warum nicht. Nur der Weg, dessen Stützpunkte sich geändert
+haben, wird sofort neu gesucht, zwischen den anderen Wegen, wo sie liegen (währenddessen
+läuft ein Bogen um seinen Stützpunkt); die ganze Verlegung folgt im Hintergrund. Ein
+Punkt auf einer Ecke des Wegs rückt um den Biegeradius an ihm zurück, und der Weg zurück
+von einem Punkt hält Abstand vom Weg dorthin (in einem Kabelkanal darf er ihn kreuzen).
+Rechtsklick auf einen Stützpunkt entfernt ihn oder alle (auch in den Eigenschaften der
+Verlegung oder Leitung). Ein Weg mit Stützpunkten ist nicht eingefroren. Befehle
+`add_control_point`, `move_control_point` und `remove_control_point` (Punkte in den
+Koordinaten eines Gehäuses; eine Leitung als `from|to`, ihre Anschlusspunkte);
+`list_routing` listet sie auf.
+
+**Von Hand verlegen.** Was keinen Stützpunkt hat und nichts folgt, verlegt die
+automatische Verlegung; was von Hand verlegt ist, geht vor, und die anderen Wege machen
+Platz. Das gilt für Leitungen, Kabel, Pneumatikschläuche und Hydraulikrohre, in
+Schränken und in Räumen. *Layoutbereich › Verlegung › Von Hand verlegen* setzt die
+Stützpunkte nacheinander, in der Vorderansicht und in der 3D-Ansicht: Leitung, Kabel
+oder Schlauch auswählen (oder zuerst anklicken), dann die Flächen anklicken, über die der
+Weg geht.
+
+- **Auf einer Fläche:** Ein Stützpunkt liegt auf einer Fläche des Gehäuses, auf einer
+  Montageebene oder in einem Schlitz der Wand eines Kabelkanals und geht mit, wenn die
+  Ebene oder der Kanal verschoben wird. Über der Wand eines Kanals rastet er im nächsten
+  Schlitz ein.
+- **Zwischen zwei Stützpunkten** läuft der Weg rechtwinklig mit höchstens zwei Bögen,
+  hält seinen Biegeradius ein und bleibt frei von den Geräten. Mit *Layoutbereich ›
+  Verlegung › Schräg* (oder *Schräges Teilstück* im Kontextmenü) läuft ein Teilstück
+  stattdessen gerade in beliebigem Winkel. Findet ein Teilstück keinen solchen Weg,
+  verlegt die automatische Verlegung nur dieses Teilstück, es wird orange gezeichnet und
+  gemeldet; ein Stützpunkt, der in etwas liegt, wird ausgelassen und gemeldet.
+- **Strahlen:** Vom gewählten Stützpunkt gehen Strahlen entlang der Achsen des Gehäuses
+  aus. In ihrer Nähe wird der Zeiger gefangen, und der Punkt bewegt sich genau entlang
+  dieser Achse, in der 3D-Ansicht auch von der Fläche weg.
+- **Tasten:** Die Pfeiltasten verschieben den gewählten Stützpunkt um 5 mm in der Ebene
+  seiner Fläche, mit Umschalt um 25 mm, in der Wand eines Kanals von Schlitz zu Schlitz.
+  Entf entfernt ihn. Beim Verlegen nimmt die Rücktaste den letzten zurück, Eingabe oder
+  Esc beendet das Werkzeug.
+- **Zurück zur automatischen Verlegung:** *Layoutbereich › Verlegung › Automatisch
+  verlegen* entfernt die Stützpunkte und die Folge-Beziehung.
+
+**Einer anderen Verlegung folgen.** *Layoutbereich › Verlegung › Verlegung folgen* (auch
+im Kontextmenü) legt die gewählte Leitung, das Kabel oder den Schlauch neben die
+angeklickte Verlegung: Sie geht zu ihr hinüber, läuft auf der nächsten freien Spur neben
+ihr und verlässt sie nahe ihrem eigenen Ende. Wird die andere anders verlegt, geht sie
+mit. Eine Verlegung kann einer folgen, die selbst einer anderen folgt, aber nicht im
+Kreis; Leitungen zur Tür nehmen nicht teil. Wird die Verlegung gelöscht, der gefolgt
+wird, übernimmt die erste, die ihr folgte, ihre Stützpunkte, und die anderen folgen
+dieser; Rückgängig stellt alles wieder her. Eine Leitung, die einer in den Kabelkanälen
+folgt, nimmt dieselben Kanäle. Bekommt eine folgende Verlegung einen eigenen Stützpunkt,
+behält sie ihren Weg als Stützpunkte und folgt nicht mehr.
+
+Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
+der Punkt von ihr abgehoben ist) oder `duct` und `side`, `before` und `slant`;
+`set_route_slant` ändert ein Teilstück, `follow_route` legt eine Verlegung neben ihren
+`leader` und löst sie ohne ihn. `list_routing` zeigt `follows`, die Fläche oder den Kanal
+jedes Punkts und die `automatic_stretches`.
 
 **Unterputz in Räumen.** Jedes Kabel, jeder Draht und jeder Schlauch wird in Räumen
 *Aufputz* (wie oben), *Unterputz in der Wand* oder *Unterputz im Fußboden* verlegt: wie

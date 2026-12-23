@@ -1,0 +1,241 @@
+use openecraft_core::analysis::{Analysis, QueryDb};
+use openecraft_core::model::routing3d::{ControlPoint, RouteKind, Surface};
+use openecraft_core::model::Project;
+use openecraft_core::panel::{self, EnclosureExt, Face};
+use openecraft_core::parts::vec3::{dist, V3};
+use openecraft_core::routing3d::{controls, grid, manual, RoutedItem};
+use openecraft_core::sample::demo_project;
+
+const LEAD: &str = "-K1:2|-X1:1";
+const FIRST: &str = "-K1:4|-X1:2";
+const SECOND: &str = "-K1:6|-X1:3";
+
+fn plate(prj: &Project, x: f32, y: f32) -> ControlPoint {
+    ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [x, y, 0.0], on: Some(Surface::Face(Face::Plate)), slant: false }
+}
+
+fn lay(prj: &mut Project, key: &str, points: &[(f32, f32)]) {
+    let an = Analysis::build(prj);
+    for (n, (x, y)) in points.iter().enumerate() {
+        let p = plate(prj, *x, *y);
+        manual::insert(prj, &an.routing, key, n, p).unwrap();
+    }
+}
+
+/// The demo with a wire laid round a corner of the plate and two that follow it.
+fn followed() -> Project {
+    let mut prj = demo_project();
+    lay(&mut prj, LEAD, &[(140.0, 460.0), (300.0, 460.0), (300.0, 560.0)]);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, FIRST, LEAD).unwrap();
+    manual::follow(&mut prj, &an.routing, &an.wiring, SECOND, FIRST).unwrap();
+    prj
+}
+
+fn passes(it: &RoutedItem, q: V3) -> bool {
+    it.points.windows(2).any(|s| grid::dist_to_segment(q, s[0], s[1]) < 0.1)
+}
+
+/// How much of the way of `it` (share) runs within `by` mm of `other`.
+fn beside(it: &RoutedItem, other: &RoutedItem, by: f32) -> f32 {
+    let (mut near, mut all) = (0, 0);
+    for s in it.points.windows(2) {
+        for k in 0..20 {
+            let q: V3 = std::array::from_fn(|i| s[0][i] + (s[1][i] - s[0][i]) * k as f32 / 20.0);
+            let d = other.points.windows(2).map(|o| grid::dist_to_segment(q, o[0], o[1])).fold(f32::INFINITY, f32::min);
+            let weight = dist(s[0], s[1]) as usize;
+            all += weight;
+            near += if d <= by { weight } else { 0 };
+        }
+    }
+    near as f32 / all.max(1) as f32
+}
+
+#[test]
+fn a_wire_is_led_over_the_plate_and_through_a_duct_wall() {
+    let mut prj = demo_project();
+    lay(&mut prj, LEAD, &[(140.0, 460.0), (300.0, 460.0), (300.0, 560.0)]);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let it = an.routing.item(LEAD).unwrap();
+    assert!(it.control_error.is_none() && it.automatic.is_empty() && it.missed.is_empty(), "{:?}", it.control_error);
+    assert_eq!(it.controls.len(), 3);
+    assert!(it.controls.iter().all(|q| passes(it, *q)), "{:?}", it.points);
+    // On the plate where nothing is in the way, over the rim of the duct walls between the
+    // last two points.
+    let plate_z = prj.layout.enclosures[0].mounting_z();
+    let lowest = it.points.iter().map(|q| q[2]).fold(f32::INFINITY, f32::min);
+    assert!((lowest - plate_z - it.diameter / 2.0 - manual::LAID_GAP).abs() < 0.1, "{lowest}");
+    // The project file keeps it.
+    let back: panel::Layout = serde_json::from_str(&serde_json::to_string(&prj.layout).unwrap()).unwrap();
+    assert_eq!(back.controls, prj.layout.controls);
+}
+
+#[test]
+fn a_slanted_stretch_runs_straight_at_an_angle() {
+    let mut prj = demo_project();
+    lay(&mut prj, LEAD, &[(300.0, 440.0), (400.0, 470.0)]);
+    let an = Analysis::build(&prj);
+    let before = an.routing.item(LEAD).unwrap().clone();
+    assert!(!before.points.windows(2).any(|s| dist(s[0], before.controls[0]) < 0.1 && dist(s[1], before.controls[1]) < 0.1));
+    manual::set_slant(&mut prj, &an.routing, LEAD, 1, true).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(LEAD).unwrap();
+    assert!(it.points.windows(2).any(|s| dist(s[0], it.controls[0]) < 0.1 && dist(s[1], it.controls[1]) < 0.1), "{:?}", it.points);
+    assert!(manual::set_slant(&mut prj, &an.routing, LEAD, 5, true).is_err());
+}
+
+#[test]
+fn a_route_that_follows_nestles_against_the_other_one_and_goes_along() {
+    let mut prj = followed();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let item = |k: &str| an.routing.item(k).unwrap();
+    for (k, l) in [(FIRST, LEAD), (SECOND, FIRST)] {
+        let it = item(k);
+        assert!(it.follows.as_deref() == Some(l) && it.control_error.is_none(), "{k}: {:?}", it.control_error);
+        let pitch = (it.diameter + item(l).diameter) / 2.0 + manual::LAID_GAP;
+        assert!(beside(it, item(l), pitch * 1.6) > 0.7, "{k} beside {l}: {}", beside(it, item(l), pitch * 1.6));
+        // Side by side, not in each other, away from the devices.
+        let far = |q: &V3| [&it.points, &item(l).points].iter().all(|p| dist(*q, p[0]) > 60.0 && dist(*q, p[p.len() - 1]) > 60.0);
+        for q in it.points.iter().filter(|q| far(q)) {
+            let d = item(l).points.windows(2).map(|s| grid::dist_to_segment(*q, s[0], s[1])).fold(f32::INFINITY, f32::min);
+            assert!(d >= (it.diameter + item(l).diameter) / 2.0 - 0.1, "{d}");
+        }
+    }
+    // The first one is moved: both go along.
+    let right = |an: &Analysis, k: &str| an.routing.item(k).unwrap().points.iter().map(|q| q[0]).fold(0.0, f32::max);
+    let before = [FIRST, SECOND].map(|k| right(&an, k));
+    let point = plate(&prj, 400.0, 460.0);
+    manual::put(&mut prj, &an.routing, LEAD, 1, point).unwrap();
+    manual::put(&mut prj, &an.routing, LEAD, 2, ControlPoint { at: [400.0, 560.0, 0.0], ..point }).unwrap();
+    let an = Analysis::build(&prj);
+    for (k, x) in [FIRST, SECOND].iter().zip(before) {
+        assert!((right(&an, k) - x - 100.0).abs() < 10.0, "{k}: {x} {}", right(&an, k));
+    }
+    // Neither can follow the one that follows it.
+    assert!(manual::follow(&mut prj, &an.routing, &an.wiring, LEAD, SECOND).is_err());
+    assert!(manual::follow(&mut prj, &an.routing, &an.wiring, LEAD, LEAD).is_err());
+}
+
+#[test]
+fn the_wire_that_followed_takes_over_the_points_of_a_deleted_one() {
+    let mut prj = followed();
+    // The wire is gone from the schematic, its control points stay with the project.
+    for c in &mut prj.layout.controls {
+        if c.key == *LEAD {
+            c.key = "-OLD:1|-OLD:2".into();
+        }
+        if c.follow.as_ref().is_some_and(|f| *f == *LEAD) {
+            c.follow = Some("-OLD:1|-OLD:2".into());
+        }
+    }
+    let kept = prj.layout.controls.clone();
+    let an = Analysis::build(&prj);
+    let (a, b) = (an.routing.item(FIRST).unwrap(), an.routing.item(SECOND).unwrap());
+    assert!(a.follows.is_none() && a.controls.len() == 3 && a.controls.iter().all(|q| passes(a, *q)), "{:?}", a.controls);
+    assert_eq!(b.follows.as_deref(), Some(FIRST));
+    assert_eq!(prj.layout.controls, kept, "nothing is written: undo brings it back");
+    // Edited, they are its own, and the other one still follows it.
+    manual::settle(&mut prj, &an.routing, FIRST);
+    let c = manual::control(&prj.layout, FIRST).unwrap();
+    assert_eq!((c.points.len(), c.follow.clone()), (3, None));
+}
+
+#[test]
+fn a_route_that_follows_gets_its_way_as_points_when_it_gets_one_of_its_own() {
+    let mut prj = followed();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(SECOND).unwrap();
+    let longest = it.points.windows(2).max_by(|a, b| dist(a[0], a[1]).total_cmp(&dist(b[0], b[1]))).unwrap();
+    let mid: V3 = std::array::from_fn(|k| (longest[0][k] + longest[1][k]) / 2.0);
+    manual::insert_near(&mut prj, &an.routing, SECOND, mid).unwrap();
+    let after = Analysis::build(&prj);
+    let now = after.routing.item(SECOND).unwrap();
+    assert!(now.follows.is_none() && now.controls.len() >= 3);
+    assert!(beside(now, it, 12.0) > 0.8, "it runs as it did: {}", beside(now, it, 12.0));
+    // Removed, the automatic routing lays it again and it follows nothing.
+    controls::remove_control(&mut prj, SECOND, None).unwrap();
+    assert!(manual::control(&prj.layout, SECOND).is_none());
+}
+
+#[test]
+fn only_the_routes_that_change_are_laid_again_and_as_from_scratch() {
+    let mut prj = followed();
+    let mut db = QueryDb::default();
+    let an = db.analyse(&prj);
+    let p = plate(&prj, 350.0, 460.0);
+    manual::put(&mut prj, &an.routing, LEAD, 1, p).unwrap();
+    // The routing shown at once has the one moved and those that follow it.
+    let quick = db.analyse_kept(&prj, &an.routing);
+    for k in [LEAD, FIRST, SECOND] {
+        assert!(quick.routing.rerouted.iter().any(|r| r == k), "{k}: {:?}", quick.routing.rerouted);
+    }
+    let (kept, fresh) = (db.analyse(&prj), Analysis::build(&prj));
+    for it in &fresh.routing.items {
+        assert_eq!(kept.routing.item(&it.key).map(|i| &i.points), Some(&it.points), "{}", it.key);
+    }
+}
+
+#[test]
+fn a_point_in_a_device_is_left_out_and_told() {
+    let mut prj = demo_project();
+    lay(&mut prj, LEAD, &[(300.0, 460.0)]);
+    let an = Analysis::build(&prj);
+    // Pushed down into the plate.
+    let p = ControlPoint { at: [300.0, 460.0, -30.0], ..plate(&prj, 0.0, 0.0) };
+    manual::put(&mut prj, &an.routing, LEAD, 0, p).unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let it = an.routing.item(LEAD).unwrap();
+    assert!(it.routed() && it.missed == [0], "{:?}", it.missed);
+    assert!(an.issues.iter().any(|i| i.message().contains("Control point 1 of Wire")), "{:?}", it.control_error);
+}
+
+#[test]
+fn a_wire_in_the_ducts_follows_another_one_through_its_ducts() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let in_ducts: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Wire && i.routed() && i.wire.is_some_and(|w| an.wiring[w].door == (None, None))).collect();
+    let runs = |an: &Analysis, k: &str| {
+        let w = an.routing.item(k).unwrap().wire.unwrap();
+        an.wiring[w].route.runs.iter().map(|r| r.duct).collect::<Vec<_>>()
+    };
+    let (l, f) = (in_ducts[0].key.clone(), in_ducts[1].key.clone());
+    manual::follow(&mut prj, &an.routing, &an.wiring, &f, &l).unwrap();
+    assert!(manual::control(&prj.layout, &f).unwrap().points.is_empty(), "the ducts lead it");
+    let after = Analysis::build(&prj);
+    let it = after.routing.item(&f).unwrap();
+    assert!(it.routed() && it.controls.is_empty() && !manual::in_space(&prj.layout, &f));
+    let shared = runs(&after, &f).iter().filter(|d| runs(&after, &l).contains(d)).count();
+    let before = runs(&an, &f).iter().filter(|d| runs(&an, &l).contains(d)).count();
+    assert!(shared >= before, "{shared} {before}");
+}
+
+#[test]
+fn a_hose_in_a_room_is_led_over_its_wall() {
+    let (mut prj, r, _) = crate::routing3d_room::pump_room();
+    let an = Analysis::build(&prj);
+    let key = an.routing.items.iter().find(|i| i.kind == RouteKind::Tube && !i.key.contains("-QM1")).unwrap().key.clone();
+    let on = |x: f32, y: f32| ControlPoint { enclosure: prj.layout.enclosures[r].id, at: [x, y, 0.0], on: Some(Surface::Face(Face::Wall(1))), slant: false };
+    let points = [on(1300.0, 700.0), on(2100.0, 700.0)];
+    for (n, p) in points.into_iter().enumerate() {
+        manual::insert(&mut prj, &an.routing, &key, n, p).unwrap();
+    }
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let it = an.routing.item(&key).unwrap();
+    assert!(it.routed() && it.control_error.is_none() && it.missed.is_empty(), "{:?}", it.control_error);
+    assert!(it.controls.len() == 2 && it.controls.iter().all(|q| passes(it, *q)), "{:?}", it.points);
+}
+
+#[test]
+fn a_hose_follows_another_one() {
+    let ex = openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "pump_room").unwrap();
+    let mut prj = (ex.build)();
+    let an = Analysis::build(&prj);
+    let inside: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Tube && i.routed() && i.enclosures.len() == 1).collect();
+    let (lead, next) = (inside[0], inside[1]);
+    manual::insert_near(&mut prj, &an.routing, &lead.key, lead.points[lead.points.len() / 2]).unwrap();
+    manual::follow(&mut prj, &an.routing, &an.wiring, &next.key, &lead.key).unwrap();
+    let after = Analysis::build(&prj);
+    let (a, b) = (after.routing.item(&lead.key).unwrap(), after.routing.item(&next.key).unwrap());
+    assert!(a.routed() && b.routed() && a.controls.len() == 1 && a.control_error.is_none(), "{:?}", a.control_error);
+    assert!(b.follows.as_deref() == Some(lead.key.as_str()) && b.control_error.is_none(), "{:?}", b.control_error);
+}

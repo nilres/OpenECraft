@@ -1623,6 +1623,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         let mut rerouted = false;
         let mut no_zone = false;
         let mut followed = false;
+        let mut tight: Vec<usize> = Vec::new();
         for (i, leg) in legs.iter().enumerate() {
             // Flush-mounted through a room: along its installation zones, in its walls or
             // floor (apart from the routes through the room's air).
@@ -1675,6 +1676,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                         passed.extend(mine.iter().map(|s| (s.number, s.at)));
                         item.automatic.extend(led.automatic);
                         item.missed.extend(led.missed);
+                        tight.extend(led.tight);
                         followed |= h.leader.is_some();
                         Some(led.way)
                     }
@@ -1749,6 +1751,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             item.missed.dedup();
             let mut told: Vec<String> = item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)).collect();
             told.extend(item.automatic.iter().map(|&n| manual::automatic_message(job.kind, &job.label, n, h.points.len())));
+            told.extend(tight.iter().map(|&n| manual::tight_message(job.kind, &job.label, n, radius)));
             if let Some(l) = h.leader.as_ref().filter(|_| !followed) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
             }

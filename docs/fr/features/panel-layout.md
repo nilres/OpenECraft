@@ -1616,41 +1616,87 @@ presse-étoupe dans son fond : sous chacun de ces presse-étoupes, un puits desc
 jusqu'au sol et ressortant vers l'avant de l'armoire reste libre pour les parcours.
 Figé, un tel parcours conserve ses tronçons.
 
-**Points de passage.** Un fil, un câble ou un tube est mené par un autre chemin par
-des points de passage : clic droit sur son parcours au-dessus de la plaque de montage,
-sur un mur d'une salle (la vue de face d'une salle montre les parcours vus depuis la
-face, ses fils aussi) ou dans la vue 3D, puis *Ajouter un point de passage* ; le point
-se place sur le parcours là où l'on a cliqué, numéroté le long de celui-ci. Un
-clic droit garde le fil, le câble ou le tube sélectionné là où il passe : dans une
-goulotte, où les fils se superposent, cliquez d'abord sur le fil (encore pour le
-suivant), puis faites un clic droit. Un fil avec
-des points de passage est routé en 3D d'un point de connexion à l'autre comme un câble
-(un fil dans les goulottes les quitte), sans eux il revient dans les goulottes ; un fil
-vers la porte n'en prend aucun (le routage signale une erreur pour lui). Faites glisser
-un point de passage pour le déplacer : dans la vue de face sur la face affichée (il
-garde sa distance à la face), dans la vue 3D parallèlement à l'écran. Là où il est
-lâché, le parcours est recherché à nouveau depuis son début à travers chaque point de
-passage dans l'ordre jusqu'à sa fin : chaque point est passé au milieu de sa cellule de
-routage, le parcours en ressort comme il y est entré, garde la moitié de son épaisseur
-libre de tout et à l'écart des autres parcours, ne se courbe qu'avec son rayon et ne
-revient pas sur lui-même. Là où ce n'est pas possible (le point est dans un appareil ou
-hors de l'enveloppe, aucun chemin jusqu'à lui ne reste libre en se courbant avec le
-rayon, les points ne laissent pas la place des arcs des courbures entre eux, le chemin
-revient sur lui-même, ou le point n'est dans aucune armoire ni salle que le parcours
-traverse), le routage signale une erreur qui nomme le point de passage, le dessine en
-rouge et pose le parcours sans ses points de passage jusqu'à ce qu'il soit déplacé ; la ligne d'état
-indique si le parcours passe par ses points de passage ou pourquoi pas. Seul le
-parcours dont les points de passage ont changé est recherché tout de suite, parmi les
-autres parcours là où ils sont (un arc tourne autour de son point de passage pendant
-ce temps) ; tout le routage suit en arrière-plan. Un point donné sur un angle du
-parcours recule le long de celui-ci du rayon de courbure, et le chemin de retour
-depuis un point reste à l'écart du chemin aller (dans une goulotte il peut le croiser).
-Un
-clic droit sur un point de passage le supprime, ou tous (aussi dans les propriétés du
-parcours ou du fil). Un parcours avec des points de passage n'est pas figé. Commandes
-`add_control_point`, `move_control_point` et `remove_control_point` (points dans les
-coordonnées d'une enveloppe ; un fil par `from|to`, ses points de connexion) ;
-`list_routing` les liste.
+**Points de passage.** Un fil, un câble ou un tube est mené par un autre chemin par des
+points de passage : clic droit sur son parcours au-dessus de la plaque de montage, sur un
+mur d'une salle (la vue de face d'une salle montre les parcours vus depuis la face, ses
+fils aussi) ou dans la vue 3D, puis *Ajouter un point de passage* ; le point se place sur
+la surface au-dessus de laquelle passe le parcours à cet endroit (une face de
+l'enveloppe, un plan de montage, une fente de la paroi d'une goulotte), numéroté le long
+de celui-ci. Un clic droit garde le fil, le câble ou le tube sélectionné là où il passe :
+dans une goulotte, où les fils se superposent, cliquez d'abord sur le fil (encore pour
+le suivant), puis faites un clic droit. Un fil avec des points de passage est routé en
+3D d'un point de connexion à l'autre comme un câble (un fil dans les goulottes les
+quitte), sans eux il revient dans les goulottes ; un fil vers la porte n'en prend aucun
+(le routage signale une erreur pour lui). Faites glisser un point de passage pour le
+déplacer : dans la vue de face sur la face affichée (il garde sa distance à la face),
+dans la vue 3D sur les surfaces sous le pointeur. Un point de passage libre dans
+l'espace (donné par une commande sans face, ou d'un projet antérieur) se déplace
+parallèlement à l'écran, et un parcours qui n'a que de tels points est recherché depuis
+son début à travers chaque point de passage dans l'ordre jusqu'à sa fin : chaque point
+est passé au milieu de sa cellule de routage, le parcours en ressort comme il y est
+entré, garde la moitié de son épaisseur libre de tout et à l'écart des autres parcours,
+ne se courbe qu'avec son rayon et ne revient pas sur lui-même. Là où ce n'est pas
+possible (le point est dans un appareil ou hors de l'enveloppe, aucun chemin jusqu'à lui
+ne reste libre en se courbant avec le rayon, les points ne laissent pas la place des
+arcs des courbures entre eux, le chemin revient sur lui-même, ou le point n'est dans
+aucune armoire ni salle que le parcours traverse), le routage signale une erreur qui
+nomme le point de passage, le dessine en rouge et pose le parcours sans ses points de
+passage jusqu'à ce qu'il soit déplacé ; la ligne d'état indique si le parcours passe par
+ses points de passage ou pourquoi pas. Seul le parcours dont les points de passage ont
+changé est recherché tout de suite, parmi les autres parcours là où ils sont (un arc
+tourne autour de son point de passage pendant ce temps) ; tout le routage suit en
+arrière-plan. Un point donné sur un angle du parcours recule le long de celui-ci du
+rayon de courbure, et le chemin de retour depuis un point reste à l'écart du chemin
+aller (dans une goulotte il peut le croiser). Un clic droit sur un point de passage le
+supprime, ou tous (aussi dans les propriétés du parcours ou du fil). Un parcours avec
+des points de passage n'est pas figé. Commandes `add_control_point`,
+`move_control_point` et `remove_control_point` (points dans les coordonnées d'une
+enveloppe ; un fil par `from|to`, ses points de connexion) ; `list_routing` les liste.
+
+**Parcours posés à la main.** Ce qui n'a aucun point de passage et ne suit rien est posé
+par le routage automatique ; ce qui est posé à la main passe avant, et les autres
+parcours font de la place. Cela vaut pour les fils, les câbles, les flexibles
+pneumatiques et les tuyaux hydrauliques, dans les armoires et dans les salles. *Espace de
+montage › Cheminement › Router à la main* pose les points de passage l'un après l'autre,
+dans la vue de face et dans la vue 3D : sélectionnez le fil, câble ou tube (ou cliquez
+d'abord dessus), puis cliquez sur les surfaces où il passe.
+
+- **Sur une surface :** un point de passage est sur une face de l'enveloppe, sur un plan
+  de montage ou dans une fente de la paroi d'une goulotte, et suit quand le plan ou la
+  goulotte est déplacé. Au-dessus de la paroi d'une goulotte, il s'accroche à la fente la
+  plus proche.
+- **Entre deux points de passage**, le parcours va à angle droit avec deux courbures au
+  plus, garde son rayon de courbure et reste à l'écart des appareils. Avec *Espace de
+  montage › Cheminement › En biais* (ou *Tronçon en biais* dans le menu contextuel), un
+  tronçon va droit sous un angle quelconque. Si un tronçon ne trouve pas un tel chemin,
+  le routage automatique pose ce seul tronçon, il est dessiné en orange et signalé ; un
+  point de passage qui est dans quelque chose est omis et signalé.
+- **Rayons :** du point de passage sélectionné partent des rayons le long des axes de
+  l'enveloppe. Près de l'un d'eux, le pointeur est capté et le point se déplace
+  exactement le long de cet axe, dans la vue 3D aussi en s'éloignant de la surface.
+- **Touches :** les flèches déplacent le point de passage sélectionné de 5 mm dans le
+  plan de sa face, avec Maj de 25 mm, dans la paroi d'une goulotte de fente en fente.
+  Suppr le supprime. Pendant la pose, Retour arrière annule le dernier, Entrée ou Échap
+  termine l'outil.
+- **Retour au routage automatique :** *Espace de montage › Cheminement › Router
+  automatiquement* supprime les points de passage et ce que suit le parcours.
+
+**Suivre un autre parcours.** *Espace de montage › Cheminement › Suivre un parcours*
+(aussi dans le menu contextuel) pose le fil, câble ou tube sélectionné à côté de celui
+sur lequel on clique : il le rejoint, passe à côté de lui sur la voie libre la plus
+proche et le quitte près de sa propre fin. Quand l'autre est posé autrement, il
+l'accompagne. Un parcours peut en suivre un qui en suit lui-même un autre, mais pas en
+cercle ; les fils vers la porte n'y participent pas. Quand le parcours suivi est supprimé,
+le premier de ceux qui le suivaient reprend ses points de passage et les autres suivent
+celui-ci ; annuler rétablit tout. Un fil qui en suit un dans les goulottes prend les
+mêmes goulottes. Un parcours qui suit et reçoit un point de passage propre garde son
+chemin sous forme de points de passage et ne suit plus.
+
+Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
+combien le point en est écarté) ou `duct` et `side`, `before` et `slant` ;
+`set_route_slant` change un tronçon, `follow_route` pose un parcours à côté de son
+`leader` et, sans lui, l'en détache. `list_routing` montre `follows`, la face ou la
+goulotte de chaque point et les `automatic_stretches`.
 
 **Encastré dans les salles.** Chaque câble, fil et tube est posé dans les salles *en
 saillie* (comme ci-dessus), *encastré dans le mur* ou *encastré dans le sol* : comme

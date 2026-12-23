@@ -1584,35 +1584,79 @@ así conserva sus tramos.
 **Puntos de paso.** Un hilo, cable o tubo se lleva por otro camino mediante puntos de
 paso: clic derecho en su recorrido sobre la placa de montaje, en una pared de una sala
 (la vista frontal de una sala muestra los recorridos vistos desde la cara, también sus
-hilos) o en la vista 3D y elija *Añadir punto de paso*; el punto se pone en el recorrido
-donde se hizo clic, numerado a lo largo de él. Un clic
-derecho mantiene el hilo, cable o tubo seleccionado donde pasa por ahí: en una
-canaleta, donde los hilos se superponen, haga clic primero en el hilo (otra vez para el
-siguiente) y luego clic derecho. Un hilo con puntos de paso se tiende en
-3D de punto de conexión a punto de conexión como un cable (uno en las canaletas sale de
-ellas), sin ellos vuelve a las canaletas; un hilo a la puerta no admite ninguno (el
-enrutado informa de un error para él). Arrastre un punto de paso para moverlo: en la
-vista frontal sobre la cara mostrada (mantiene su distancia a la cara), en la vista 3D
-paralelo a la pantalla. Donde se suelta, el recorrido se busca de nuevo desde su inicio
-a través de cada punto de paso en orden hasta su final: cada punto se pasa por el centro
-de su celda de enrutado, el recorrido sale de él como entró, mantiene la mitad de su
-grosor libre de todo y apartado de los demás recorridos, solo se curva con su radio y no
-vuelve sobre sí mismo. Donde no es posible (el punto está dentro de un aparato o fuera
-de la envolvente, ningún camino hasta él queda libre curvándose con el radio, los puntos
-no dejan sitio para los arcos de las curvas entre ellos, el camino vuelve sobre sí mismo,
-o el punto no está en ningún armario ni sala por los que pasa el recorrido), el enrutado
-informa de un error que nombra el punto de paso, lo dibuja en rojo y tiende el
-recorrido sin sus puntos de paso hasta que se mueva; la línea de estado
-indica si el recorrido pasa por sus puntos de paso o por qué no. Solo el recorrido
-cuyos puntos de paso cambiaron se busca de nuevo enseguida, entre los demás recorridos
-donde están (mientras tanto un arco gira alrededor de su punto de paso); todo el
-enrutado sigue en segundo plano. Un punto dado en una esquina del recorrido retrocede a
-lo largo de él el radio de curvatura, y el camino de vuelta desde un punto se mantiene
-apartado del de ida (en una canaleta puede cruzarlo). Un clic derecho en un punto de paso
-lo elimina, o todos (también en las propiedades del recorrido o del hilo). Un recorrido
-con puntos de paso no está congelado. Comandos `add_control_point`,
+hilos) o en la vista 3D y elija *Añadir punto de paso*; el punto se pone en la
+superficie sobre la que pasa ahí el recorrido (una cara de la envolvente, un plano de
+montaje, una ranura de la pared de una canaleta), numerado a lo largo de él. Un clic
+derecho mantiene el hilo, cable o tubo seleccionado donde pasa por ahí: en una canaleta,
+donde los hilos se superponen, haga clic primero en el hilo (otra vez para el siguiente)
+y luego clic derecho. Un hilo con puntos de paso se tiende en 3D de punto de conexión a
+punto de conexión como un cable (uno en las canaletas sale de ellas), sin ellos vuelve a
+las canaletas; un hilo a la puerta no admite ninguno (el enrutado informa de un error
+para él). Arrastre un punto de paso para moverlo: en la vista frontal sobre la cara
+mostrada (mantiene su distancia a la cara), en la vista 3D sobre las superficies bajo el
+puntero. Un punto de paso libre en el espacio (dado por un comando sin cara, o de un
+proyecto anterior) se mueve paralelo a la pantalla, y un recorrido solo con tales puntos
+se busca desde su inicio a través de cada punto de paso en orden hasta su final: cada
+punto se pasa por el centro de su celda de enrutado, el recorrido sale de él como entró,
+mantiene la mitad de su grosor libre de todo y apartado de los demás recorridos, solo se
+curva con su radio y no vuelve sobre sí mismo. Donde no es posible (el punto está dentro
+de un aparato o fuera de la envolvente, ningún camino hasta él queda libre curvándose
+con el radio, los puntos no dejan sitio para los arcos de las curvas entre ellos, el
+camino vuelve sobre sí mismo, o el punto no está en ningún armario ni sala por los que
+pasa el recorrido), el enrutado informa de un error que nombra el punto de paso, lo
+dibuja en rojo y tiende el recorrido sin sus puntos de paso hasta que se mueva; la línea
+de estado indica si el recorrido pasa por sus puntos de paso o por qué no. Solo el
+recorrido cuyos puntos de paso cambiaron se busca de nuevo enseguida, entre los demás
+recorridos donde están (mientras tanto un arco gira alrededor de su punto de paso); todo
+el enrutado sigue en segundo plano. Un punto dado en una esquina del recorrido retrocede
+a lo largo de él el radio de curvatura, y el camino de vuelta desde un punto se mantiene
+apartado del de ida (en una canaleta puede cruzarlo). Un clic derecho en un punto de
+paso lo elimina, o todos (también en las propiedades del recorrido o del hilo). Un
+recorrido con puntos de paso no está congelado. Comandos `add_control_point`,
 `move_control_point` y `remove_control_point` (puntos en las coordenadas de una
 envolvente; un hilo por `from|to`, sus puntos de conexión); `list_routing` los lista.
+
+**Recorridos tendidos a mano.** Lo que no tiene ningún punto de paso y no sigue a nada lo
+tiende el enrutado automático; lo tendido a mano va antes, y los demás recorridos hacen
+sitio. Esto vale para hilos, cables, mangueras neumáticas y tuberías hidráulicas, en
+armarios y en salas. *Espacio de montaje › Tendido › Enrutar a mano* pone los puntos de
+paso uno tras otro, en la vista frontal y en la vista 3D: seleccione el hilo, cable o
+tubo (o haga clic primero en él) y luego haga clic en las superficies por las que pasa.
+
+- **Sobre una superficie:** un punto de paso está sobre una cara de la envolvente, sobre
+  un plano de montaje o en una ranura de la pared de una canaleta, y la acompaña cuando el
+  plano o la canaleta se mueve. Sobre la pared de una canaleta se ajusta a la ranura más
+  cercana.
+- **Entre dos puntos de paso** el recorrido va en ángulos rectos con dos curvas como
+  máximo, mantiene su radio de curvatura y queda libre de los aparatos. Con *Espacio de
+  montaje › Tendido › Inclinado* (o *Tramo inclinado* en el menú contextual) un tramo va
+  recto en cualquier ángulo. Donde un tramo no encuentra un camino así, el enrutado
+  automático tiende solo ese tramo, se dibuja en naranja y se informa de ello; un punto de
+  paso que está dentro de algo se omite y se informa.
+- **Rayos:** del punto de paso seleccionado salen rayos a lo largo de los ejes de la
+  envolvente. Cerca de uno de ellos el puntero queda atrapado y el punto se mueve
+  exactamente a lo largo de ese eje, en la vista 3D también alejándose de la superficie.
+- **Teclas:** las flechas mueven el punto de paso seleccionado 5 mm en el plano de su
+  cara, con Mayús 25 mm, en la pared de una canaleta de ranura en ranura. Supr lo elimina.
+  Mientras se tiende, Retroceso quita el último, Intro o Esc termina la herramienta.
+- **De vuelta al enrutado automático:** *Espacio de montaje › Tendido › Enrutar
+  automáticamente* elimina los puntos de paso y lo que sigue el recorrido.
+
+**Seguir otro recorrido.** *Espacio de montaje › Tendido › Seguir un recorrido* (también
+en el menú contextual) tiende el hilo, cable o tubo seleccionado junto al que se hace
+clic: se acerca a él, va a su lado por el carril libre más cercano y lo deja cerca de su
+propio final. Cuando el otro se tiende de otra manera, lo acompaña. Un recorrido puede
+seguir a uno que a su vez sigue a otro, pero no en círculo; los hilos a la puerta no
+participan. Cuando se elimina el recorrido seguido, el primero de los que lo seguían
+hereda sus puntos de paso y los demás siguen a ese; deshacer lo restablece todo. Un hilo
+que sigue a uno en las canaletas toma las mismas canaletas. Un recorrido que sigue a otro
+y recibe un punto de paso propio conserva su camino como puntos de paso y deja de seguir.
+
+Comandos: `add_control_point` y `move_control_point` admiten `face` (y `z`, cuánto está
+separado el punto de ella) o `duct` y `side`, `before` y `slant`; `set_route_slant`
+cambia un tramo, `follow_route` tiende un recorrido junto a su `leader` y sin él lo
+suelta. `list_routing` muestra `follows`, la cara o la canaleta de cada punto y los
+`automatic_stretches`.
 
 **Empotrado en las salas.** Cada cable, hilo y tubo se tiende en las salas *en
 superficie* (como arriba), *empotrado en la pared* o *empotrado en el suelo*: como dicen

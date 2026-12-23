@@ -360,6 +360,8 @@ pub(super) struct Handle {
     pub moving: bool,
     /// The route is being searched again through it.
     pub pending: bool,
+    /// The arrow keys move it.
+    pub selected: bool,
 }
 
 /// A control point being moved: the route, its number, where it is moved to (layout
@@ -372,6 +374,8 @@ pub(super) struct ControlDrag {
     pub at: [f32; 3],
     pub from: [f32; 3],
     pub view: Option<([f32; 3], f32)>,
+    /// One on a surface: the control point it becomes.
+    pub point: Option<openecraft_core::model::routing3d::ControlPoint>,
 }
 
 /// A cable or tube right-clicked: its key, the point of it clicked (layout coordinates)
@@ -424,7 +428,18 @@ pub(super) fn handle_near(handles: &[(Pos2, Handle)], s: Pos2) -> Option<Handle>
 /// The control points a wire, cable or tube is led through (added and moved in the
 /// views) in its properties: how many, a button to remove them, whether it passes them.
 pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, it: &routing3d::RoutedItem) {
-    let controls = routing3d::control_points(prj, &it.key).len();
+    super::hand_ui::hand_summary(ui, prj, an, it);
+    let set = routing3d::manual::control(&prj.layout, &it.key).filter(|c| c.follow.is_none()).map_or(0, |c| c.points.len());
+    let controls = set;
+    if controls == 0 && it.follows.is_some() {
+        if ui.small_button(tr("Route automatically")).clicked() {
+            let _ = routing3d::remove_control(prj, &it.key, None);
+        }
+        if let Some(e) = it.control_error.as_ref().filter(|_| !an.routes_pending) {
+            ui.colored_label(crate::style::warning(), e);
+        }
+        return;
+    }
     if controls == 0 {
         ui.label(RichText::new(tr("Right-click the route to add a control point, then drag it")).weak());
         return;
@@ -440,6 +455,8 @@ pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysi
             Some(e) => ui.colored_label(crate::style::error(), e),
             None => ui.colored_label(crate::style::error(), tr("Not led through its control points: see the messages")),
         };
+    } else if let Some(e) = it.control_error.as_ref().filter(|_| !an.routes_pending) {
+        ui.colored_label(crate::style::warning(), e);
     }
 }
 
@@ -448,7 +465,7 @@ pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysi
 /// through it an arc runs round it.
 pub(super) fn draw_handle(painter: &egui::Painter, s: Pos2, h: &Handle) {
     let color = if h.ok { wire_highlight() } else { crate::style::error() };
-    let fill = if h.moving { color } else { Color32::WHITE };
+    let fill = if h.moving || h.selected { color } else { Color32::WHITE };
     painter.circle(s, crate::env::grip_size() * 0.8, fill, Stroke::new(2.0, color));
     painter.text(s + egui::vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, (h.index + 1).to_string(), egui::FontId::proportional(11.0), color);
     if h.pending {
@@ -668,9 +685,15 @@ impl PanelUi {
         let Some(key) = self.control_key(an) else { return Vec::new() };
         let key = key.as_str();
         let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
-        let put = routing3d::control_points(prj, key);
-        let passed = an.routing.item(key).map(|i| i.controls.clone()).unwrap_or_default();
-        let shown = passed.len() == put.len();
+        let item = an.routing.item(key);
+        // One that follows another route is not led by its own.
+        if c.follow.is_some() && item.is_none_or(|i| i.follows.is_some() || i.controls.is_empty()) {
+            return Vec::new();
+        }
+        let half = item.map_or(0.0, |i| i.diameter / 2.0);
+        let passed = item.map(|i| i.controls.clone()).unwrap_or_default();
+        let missed = item.map(|i| i.missed.clone()).unwrap_or_default();
+        let shown = passed.len() == c.points.len();
         let pending = self.control_pending(an, key);
         c.points
             .iter()
@@ -678,8 +701,9 @@ impl PanelUi {
             .filter_map(|(index, p)| {
                 let enclosure = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)?;
                 let moved = self.control_drag.as_ref().filter(|d| d.key == key && d.index == index).map(|d| d.at);
-                let at = moved.or_else(|| shown.then(|| passed[index])).or_else(|| put.get(index).copied())?;
-                Some(Handle { index, at, enclosure, ok: shown || pending, moving: moved.is_some(), pending })
+                let at = moved.or_else(|| (shown && !pending).then(|| passed[index])).or_else(|| routing3d::manual::shown_at(prj, p, half))?;
+                let selected = self.hand.marker == Some(index);
+                Some(Handle { index, at, enclosure, ok: pending || (shown && !missed.contains(&index)), moving: moved.is_some(), pending, selected })
             })
             .collect()
     }
@@ -693,9 +717,10 @@ impl PanelUi {
         }
         let add = ui.button(tr("Add control point")).on_hover_text(tr("Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything"));
         if add.clicked() {
-            self.status = match routing3d::add_control(prj.write(), &an.routing, &menu.key, menu.at) {
+            self.status = match routing3d::manual::insert_near(prj.write(), &an.routing, &menu.key, menu.at) {
                 Ok(n) => {
                     self.control_watch = Some((menu.key.clone(), an.id));
+                    self.hand.marker = Some(n);
                     tr_fmt!("Control point {} added to {}: routing again…", n + 1, menu.key)
                 }
                 Err(e) => e,
@@ -710,11 +735,7 @@ impl PanelUi {
                 ui.close();
             }
         }
-        let any = prj.layout.controls.iter().any(|c| c.key == menu.key);
-        if ui.add_enabled(any, egui::Button::new(tr("Remove all control points"))).clicked() {
-            let _ = routing3d::remove_control(prj.write(), &menu.key, None);
-            ui.close();
-        }
+        self.hand_menu(ui, prj, an, &menu);
         ui.separator();
     }
 
@@ -722,6 +743,11 @@ impl PanelUi {
     /// through it again.
     pub(super) fn drop_control(&mut self, prj: &mut Project, an: &Analysis) {
         let Some(d) = self.control_drag.take() else { return };
+        if let Some(point) = d.point {
+            self.drop_marker(prj, an, &d, point);
+            return;
+        }
+        self.hand.marker = Some(d.index);
         self.status = match routing3d::move_control(prj, &d.key, d.index, d.at) {
             Ok(()) => {
                 self.control_watch = Some((d.key.clone(), an.id));
@@ -751,6 +777,10 @@ impl PanelUi {
         let Some(it) = an.routing.item(&key) else { return };
         self.status = match &it.control_error {
             Some(e) => e.clone(),
+            None if it.follows.is_some() => {
+                let leader = it.follows.as_ref().and_then(|l| an.routing.item(l)).map(|l| l.label.clone()).unwrap_or_default();
+                tr_fmt!("{} {} runs beside {}: {} mm", it.kind.title(), it.label, leader, format!("{:.0}", it.length))
+            }
             None if !it.controls.is_empty() => tr_fmt!("{} {} is led through its control points: {} mm", it.kind.title(), it.label, format!("{:.0}", it.length)),
             None => return,
         };

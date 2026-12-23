@@ -1396,34 +1396,76 @@ cabinet stays free for the routes. Frozen, such a route keeps its legs.
 **Control points.** A wire, cable or tube is led another way by control points:
 right-click its route over the mounting plate, on a wall of a room (the front view of a
 room shows the routes seen from the face, its wires too) or in the 3D view and choose
-*Add control point*; the point goes onto the route where it was clicked, numbered along
-it. A right click keeps the wire, cable or tube selected where it runs there: in a
-cable duct, where wires lie on top of each other, click the wire first (again for the
-next one), then right-click it. A wire with control points is routed in 3D from connection point to connection
-point like a cable (one laid in the cable ducts leaves them), without them it goes back
-to the ducts; a wire to the door takes none (the routing reports an error for it).
-Drag a control point to move it:
-in the front view on the face shown (it keeps its distance from the face), in the 3D
-view parallel to the screen. Where it is dropped the route is searched again from its
-start through every control point in order to its end: each point is passed at the
-middle of its routing cell, the route runs on out of it the way it came in, keeps half
-its thickness clear of everything and apart from the other routes, bends with its
-radius only and does not come back to itself. Where that is not possible (the point
-lies in a device or outside the enclosure, no way to it keeps clear and bends with the
-radius, the points leave no room for the arcs of the bends between them, the way comes
-back to itself, or the point lies in no cabinet or room the route runs through) the
-routing reports an error naming the control point, draws it in red and lays the route
-without its control points until it is moved; the status line tells whether the route
-is led through its control points or why not. Only the route whose control points
+*Add control point*; the point goes onto the surface the route runs over there (a face
+of the enclosure, a mounting plane, a slot in the wall of a cable duct), numbered along
+it. A right click keeps the wire, cable or tube selected where it runs there: in a cable
+duct, where wires lie on top of each other, click the wire first (again for the next
+one), then right-click it. A wire with control points is routed in 3D from connection
+point to connection point like a cable (one laid in the cable ducts leaves them),
+without them it goes back to the ducts; a wire to the door takes none (the routing
+reports an error for it). Drag a control point to move it: in the front view on the face
+shown (it keeps its distance from the face), in the 3D view over the surfaces under the
+pointer. A control point free in space (given by a command without a face, or in a
+project from before) moves parallel to the screen, and a route with such points only is
+searched from its start through every control point in order to its end: each point is
+passed at the middle of its routing cell, the route runs on out of it the way it came
+in, keeps half its thickness clear of everything and apart from the other routes, bends
+with its radius only and does not come back to itself. Where that is not possible (the
+point lies in a device or outside the enclosure, no way to it keeps clear and bends with
+the radius, the points leave no room for the arcs of the bends between them, the way
+comes back to itself, or the point lies in no cabinet or room the route runs through)
+the routing reports an error naming the control point, draws it in red and lays the
+route without its control points until it is moved; the status line tells whether the
+route is led through its control points or why not. Only the route whose control points
 changed is searched again at once, among the other routes where they lie (an arc runs
-round its control point meanwhile); the whole routing follows in the background. A
-point given on a corner of the route goes back along it by the bend radius, and the
-way back from a point keeps clear of the way there (in a cable duct it may cross it).
-Right-click a control point to remove it
-or all of them (also in the properties of the route or wire). A route with control
-points is not frozen. Commands `add_control_point`, `move_control_point` and
-`remove_control_point` (points in the coordinates of an enclosure; a wire by
-`from|to`, its connection points); `list_routing` lists them.
+round its control point meanwhile); the whole routing follows in the background. A point
+given on a corner of the route goes back along it by the bend radius, and the way back
+from a point keeps clear of the way there (in a cable duct it may cross it). Right-click
+a control point to remove it or all of them (also in the properties of the route or
+wire). A route with control points is not frozen. Commands `add_control_point`,
+`move_control_point` and `remove_control_point` (points in the coordinates of an
+enclosure; a wire by `from|to`, its connection points); `list_routing` lists them.
+
+**Routes laid by hand.** What has no control point and follows nothing is laid by the
+automatic routing; what is laid by hand goes before it, and the other routes make room.
+This holds for wires, cables, pneumatic hoses and hydraulic pipes, in cabinets and in
+rooms. *Layout space › Routing › Route by hand* sets the control points one after the
+other, in the front view and in the 3D view: select the wire, cable or tube (or click it
+first), then click the surfaces it passes.
+
+- **On a surface:** a control point lies on a face of the enclosure, on a mounting plane
+  or in a slot of the wall of a cable duct, and goes along when the plane or the duct is
+  moved. Over the wall of a duct it snaps into the slot nearest.
+- **Between two control points** the route runs in right angles with two bends at most,
+  keeps its bend radius and stays clear of the devices. With *Layout space › Routing ›
+  Slanted* (or *Slanted stretch* in the context menu) a stretch runs straight at any
+  angle instead. Where a stretch finds no way like that, the automatic routing lays this
+  stretch only, it is drawn in orange and the routing reports it; a control point that
+  lies in something is left out and reported.
+- **Rays:** from the control point selected rays go out along the axes of the enclosure.
+  Near one of them the pointer is caught and the point moves exactly along this axis, in
+  the 3D view also away from the surface.
+- **Keys:** the arrow keys move the control point selected by 5 mm in the plane of its
+  face, with Shift by 25 mm, in the wall of a duct from slot to slot. Delete removes it.
+  While laying, Backspace takes the last one back, Enter or Esc ends the tool.
+- **Back to the automatic routing:** *Layout space › Routing › Route automatically*
+  removes the control points and what the route follows.
+
+**Following another route.** *Layout space › Routing › Follow a route* (also in the
+context menu) lays the wire, cable or tube selected beside the one clicked: it goes over
+to it, runs beside it on the nearest free lane and leaves it near its own end. When the
+other one is laid another way, it goes along. A route can follow one that follows
+another one itself, but not in a circle; wires to the door take no part. When the route
+followed is deleted, the first of those that followed it takes over its control points
+and the others follow that one; undo brings everything back. A wire that follows one in
+the cable ducts takes the same ducts. A route that follows and gets a control point of its own keeps its way as control points
+and follows no longer.
+
+Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
+point is lifted off it) or `duct` and `side`, `before` and `slant`; `set_route_slant`
+changes a stretch, `follow_route` lays a route beside its `leader` and without one stops
+it. `list_routing` shows `follows`, the face or duct of each point and the
+`automatic_stretches`.
 
 **Flush-mounted in rooms.** Every cable, wire and tube is laid in rooms *surface-mounted*
 (as above), *flush-mounted in the wall* or *flush-mounted in the floor*: as the routing

@@ -36,6 +36,7 @@ pub(crate) mod faces3d;
 mod gpu3d;
 mod instancing;
 mod grips_ui;
+mod hand_ui;
 mod text_mode;
 mod menu_write;
 mod nav3d;
@@ -90,6 +91,11 @@ pub enum Tool {
     /// A mounting plane of this kind: a click on a face of the cabinet (in the 3D view
     /// or on the face shown) puts it in front of that face.
     Plane(panel::PlaneKind),
+    /// The control points of the route selected (or clicked first): click the surfaces it
+    /// passes, one after the other.
+    RouteByHand,
+    /// The route selected (or clicked first) runs beside the one clicked.
+    FollowRoute,
 }
 
 impl Tool {
@@ -788,6 +794,8 @@ pub struct PanelUi {
     pub selected_route: Option<String>,
     /// A control point of the selected cable or tube being moved.
     control_drag: Option<routing_ui::ControlDrag>,
+    /// Laying routes by hand: the control point selected, the route to follow.
+    hand: hand_ui::Hand,
     /// The cable or tube right-clicked, for the entries of its control points in the
     /// context menu.
     route_menu: Option<routing_ui::RouteMenu>,
@@ -1034,6 +1042,7 @@ impl Default for PanelUi {
             reserve_mode: routing3d::ReserveMode::Keepout,
             selected_route: None,
             control_drag: None,
+            hand: Default::default(),
             route_menu: None,
             control_watch: None,
             handles_3d: Vec::new(),
@@ -1476,6 +1485,9 @@ impl PanelUi {
     }
 
     fn select_wire(&mut self, key: (String, String)) {
+        if self.selected_wire.as_ref() != Some(&key) {
+            self.hand.marker = None;
+        }
         self.selected_wire = Some(key);
         self.selection.clear();
         self.selected_route = None;
@@ -1489,6 +1501,7 @@ impl PanelUi {
         self.selected_wire = None;
         self.selected_route = None;
         self.control_drag = None;
+        self.hand.marker = None;
         self.selected_array = None;
         self.selected_earthing = None;
         self.selected_roof = None;
@@ -1524,6 +1537,9 @@ impl PanelUi {
     fn tool_allowed(&self, t: &Tool) -> bool {
         if *t == Tool::PipeRun {
             return self.in_room;
+        }
+        if matches!(t, Tool::RouteByHand | Tool::FollowRoute) {
+            return self.hand_allowed();
         }
         // Mounting planes divide the inside of a cabinet.
         if matches!(t, Tool::Plane(_)) {
@@ -1574,6 +1590,7 @@ impl PanelUi {
         self.start = None;
         self.path_points.clear();
         self.wall_points.clear();
+        self.hand_tool_chosen();
     }
 
     fn enclosure_index(&mut self, prj: &Project) -> Option<usize> {
@@ -3344,8 +3361,9 @@ impl PanelUi {
             if self.view == View::ThreeD || (self.view == View::Front && !matches!(self.face, Face::Wall(_) | Face::Inner(..))) {
                 self.view = View::Plan;
             }
-        } else if matches!(tool, Tool::Plane(_)) {
-            // A mounting plane is placed in the 3D view or on the face shown.
+        } else if matches!(tool, Tool::Plane(_) | Tool::RouteByHand | Tool::FollowRoute) {
+            // A mounting plane is placed in the 3D view or on the face shown, a route is
+            // laid by hand there too.
             if self.view != View::ThreeD {
                 self.view = View::Front;
             }
@@ -4538,7 +4556,9 @@ impl PanelUi {
                     _ => {}
                 }
             }
-            if del && !self.selection.is_empty() {
+            if self.selection.is_empty() && matches!(self.tool, Tool::Select | Tool::RouteByHand) {
+                self.hand_keys(ui, prj, an);
+            } else if del && !self.selection.is_empty() {
                 self.remove_selection(prj.write(), ei);
             }
             // Esc closes an open context menu only.
@@ -4571,6 +4591,7 @@ impl PanelUi {
         let finish = gestures.double_clicked(MouseAction::FinishByDoubleClick, &resp, mods);
         let sc = crate::shortcuts::get(ui.ctx());
         let enter = !ui.ctx().egui_wants_keyboard_input() && ui.input(|i| sc.action_pressed(i, Action::FinishPolyline));
+        self.hand_asked(prj, an);
         self.control_feedback(an);
         if self.tool == Tool::Select && self.double_click_other && gestures.double_clicked(MouseAction::OpenProperties, &resp, mods) && !self.pick().is_empty() {
             self.show_schematic = true;
@@ -4689,6 +4710,8 @@ impl PanelUi {
                     self.set_tool(next.map(|d| Tool::PlaceDevice(d.tag)).unwrap_or(Tool::Select));
                 }
             }
+            Tool::RouteByHand if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
+            Tool::RouteByHand | Tool::FollowRoute => self.with_front(prj, ei, rect, |ui, prj, f| ui.hand_2d(&resp, prj, an, f)),
             Tool::Walls | Tool::InnerWalls => {}
             Tool::Paste => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
@@ -4898,6 +4921,7 @@ impl PanelUi {
                 }
             }
         }
+        self.draw_hand_2d(&painter, prj, an, &hand_ui::Front { ei, rect, to_plate: &|s| unmirror(self.s2w(rect, s)) - fm, to_screen: &to_screen }, ptr);
         // Previews
         let mut g = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror, textures: None, links: Vec::new() };
         let m = fm;
@@ -5000,6 +5024,22 @@ impl PanelUi {
         }
     }
 
+    /// Runs `f` with how points of the face shown lie on the screen.
+    fn with_front(&mut self, prj: &mut CopyOnWrite<'_>, ei: usize, rect: Rect, f: impl FnOnce(&mut Self, &mut CopyOnWrite<'_>, &hand_ui::Front)) {
+        let (offset, zoom) = (self.offset, self.zoom);
+        let fm = prj.layout.enclosures[ei].face_offset(self.face);
+        let mirror = self.mirror(&prj.layout.enclosures[ei]);
+        let to_plate = move |s: Pos2| {
+            let x = (s.x - rect.min.x - offset.x) / zoom;
+            p(mirror.map(|m| m - x).unwrap_or(x) - fm.x, (s.y - rect.min.y - offset.y) / zoom - fm.y)
+        };
+        let to_screen = move |q: P| {
+            let x = q.x + fm.x;
+            Pos2::new(rect.min.x + offset.x + mirror.map(|m| m - x).unwrap_or(x) * zoom, rect.min.y + offset.y + (q.y + fm.y) * zoom)
+        };
+        f(self, prj, &hand_ui::Front { ei, rect, to_plate: &to_plate, to_screen: &to_screen });
+    }
+
     /// The control points of the selected wire, cable or tube on the face shown: a right
     /// click on one or on a wire, cable or tube keeps it for the context menu, a drag
     /// moves one. True where that took the input.
@@ -5034,19 +5074,22 @@ impl PanelUi {
                 }
             }
         }
+        if resp.clicked_by(PointerButton::Primary) && self.control_drag.is_none() {
+            let h = resp.interact_pointer_pos().and_then(handle_at);
+            if self.click_marker(h.as_ref(), prj, an) {
+                return true;
+            }
+        }
         if resp.drag_started_by(PointerButton::Primary) && self.drag.is_none() {
             let origin = ui.input(|i| i.pointer.press_origin()).unwrap_or(rect.center());
             if let (Some(h), Some(key)) = (handle_at(origin), self.control_key(an)) {
-                self.control_drag = Some(routing_ui::ControlDrag { key, index: h.index, at: h.at, from: h.at, view: None });
+                self.control_drag = Some(routing_ui::ControlDrag { key, index: h.index, at: h.at, from: h.at, view: None, point: None });
             }
         }
         if self.control_drag.is_some() {
             let ptr = ui.input(|i| i.pointer.hover_pos()).or_else(|| resp.interact_pointer_pos());
-            if let (Some(d), Some(ptr)) = (self.control_drag.as_mut(), ptr) {
-                let q = to_plate(ptr);
-                d.at = routing_ui::moved_on_face(prj, &pos, ei, face, d.from, p(panel::snap(q.x), panel::snap(q.y)));
-                let shift = routing_ui::face_xy(prj, &pos, ei, face, d.at) - routing_ui::face_xy(prj, &pos, ei, face, d.from);
-                self.status = format!("ΔX {:.0}  ΔY {:.0} mm", shift.x, shift.y);
+            if let Some(ptr) = ptr {
+                self.drag_marker_2d(prj, an, &hand_ui::Front { ei, rect, to_plate: &to_plate, to_screen: &to_screen }, ptr);
             }
             if !ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
                 self.drop_control(prj.write(), an);
