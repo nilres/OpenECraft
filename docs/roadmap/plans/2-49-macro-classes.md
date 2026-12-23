@@ -79,7 +79,7 @@ it was made from.
    3. else the defaults, if one row is left with them.
 
    If no row is left, the values are refused. If several are left, the message names the parameters that must be given.
-   Without rows, a parameter with neither a value nor a default is refused.
+   A parameter the row leaves free, and every parameter without rows, takes its default; without a default it is refused.
 8. **Presets are the value sets of today.** `value_sets` is the field for both: a name with values. No new field, and every
    value set there is shows up as a preset.
 9. **An instance stores the values somebody gave,** not those that follow. A default or a row that changes in the class then
