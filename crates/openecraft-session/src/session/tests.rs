@@ -3714,7 +3714,7 @@ fn a_fold_that_kept_a_file_of_another_program_does_not_count_for_the_lease() {
     let page = s.page;
     std::fs::write(manifest.parent().unwrap().join(format!("pages/{}.json", s.prj.pages[page].id)), "{\"foreign\":true}").unwrap();
     s.edit(openecraft_core::engine::Origin::Editor, "rename_page", |p| p.pages[page].name = "Ours".into());
-    assert_eq!(s.take_store_foreign(), 1);
+    assert_eq!(s.foreign.as_ref().map(|f| f.files), Some(1));
     assert_eq!(s.lease_folded, folded, "its line is not in the files");
 }
 
