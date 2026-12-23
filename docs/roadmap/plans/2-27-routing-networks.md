@@ -50,8 +50,7 @@ cabinet again.
 
 1. **The present records are extended; there is no second network.** The tables `route_node`, `route_segment` and
    `route_pin` of queries.md are held by `Enclosure::paths`, the ducts, `Field`, the list of routing rules (decision 8) and
-   what a user fixed above. Tables beside
-   them would have to be kept equal by every command, import and export, as decided for
+   what a user fixed above. Tables beside them would have to be kept equal by every command, import and export, as decided for
    [2.26](2-26-layout-space.md#design-decisions).
 2. **Ducts are edges by themselves.** A duct is a `PanelItem` with an ID. Its edge, its nodes and its junctions follow
    from its place and are never stored, so a moved duct cannot disagree with the network. A mounting rail is no edge:
@@ -72,7 +71,7 @@ cabinet again.
    PR 1 keeps this, so existing projects get the same routes. PR 4 breaks ties by ID for the plant network, as queries.md
    has it, where the search is replaced anyway.
 8. **One ordered list of routing rules** in the project says which way wires take, instead of a pin for a wire beside its
-   control points ([decided on 23 December 2026](https://github.com/nilres/OpENECraft/issues/1518)). See
+   control points ([decided on 23 December 2026](https://github.com/nilres/OpenECraft/issues/1518)). See
    [Routing rules](#routing-rules).
 9. **A rule for one wire keeps the present key until [2.43](../phase-2-object-model.md#2-43).** Control points, frozen
    routes and rules name a wire by both of its ends, bound to the devices by ID. `ConnectionKey` names it by symbol and pin.
@@ -110,7 +109,7 @@ duct A is the short way and duct B the long one:
 - **Data, not a program.** The routing runs again after every edit, within the time of [Speed](#speed). The editor writes
   a rule on a click; commands and scripts write the same rules.
 - **Control points** load as before. They become steps when the points on surfaces of
-  [#1564](https://github.com/nilres/OpENECraft/issues/1564) are merged. Until then the rule of a wire wins over its control
+  [#1564](https://github.com/nilres/OpenECraft/issues/1564) are merged. Until then the rule of a wire wins over its control
   points where the wire has both, and the check says so.
 
 ### How an edit reaches the routes
@@ -180,9 +179,11 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
 - The rules of a line-up are an input of their own. As a part of `Layout` beside `controls` they would be in the input that
   every line-up reads.
 - `check_files` accepts a rule whose duct or path is gone, as it does for the constraints of 2.26.
-- The check `route_rules` (`routing_rules` is the command for the settings of the 3D routing): a warning for each step that is skipped, with the reason, and for a rule whose wire is gone.
+- The check `route_rules` (`routing_rules` is the command for the settings of the 3D routing): a warning for each step that
+  is skipped, with the reason, for a rule whose wire is gone, and for a wire whose control points give way to its rule.
 - Done when: a wire takes the longer duct by a rule, the fill follows, and deleting that duct lays the wire the short way
-  and reports the rule; of two rules that disagree the higher one wins, and moving the other above it changes the way.
+  and reports the rule; of two rules that disagree the higher one wins, and moving the other above it changes the way; a
+  wire with control points and a rule follows the rule, and the check reports it.
 
 ### PR 4: One search for the networks (M)
 
@@ -202,7 +203,7 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
 ### Further pull requests
 
 - **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires.
-- **Door crossings** (after PR 2 and the hinge loop of [#1564](https://github.com/nilres/OpENECraft/issues/1564)). Today
+- **Door crossings** (after PR 2 and the hinge loop of [#1564](https://github.com/nilres/OpenECraft/issues/1564)). Today
   every wire to a door device crosses the hinge at the height where its own way on the door ends, with a loop of 150 mm
   (`DOOR_LOOP`). A door leaf gets stored crossings that many wires share, several for each leaf. Each has its height at the
   hinge, its width, the length of its loop, what it is used for (wires, cables, tubes or any) and the classes it admits. For
