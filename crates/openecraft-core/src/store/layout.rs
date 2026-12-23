@@ -1444,12 +1444,12 @@ impl ProjectFolder {
         result
     }
 
-    /// A change of the file format (standards that gained or lost their items) goes to the
-    /// manifest too, which older versions read before the project: in the same step.
+    /// A new name of the project and a change of its file format go to the manifest too, which
+    /// older versions read before the project: in the same step.
     /// A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
     /// Under a lease a raised layout goes with it, before the files.
-    fn stage_format(&self, changes: &Changeset, manifest: &mut Option<Manifest>, writes: &mut Vec<(String, Vec<u8>)>, saved: &mut Saved) -> Result<(), String> {
-        if let Some(format) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)) {
+    fn stage_manifest(&self, changes: &Changeset, manifest: &mut Option<Manifest>, writes: &mut Vec<(String, Vec<u8>)>, saved: &mut Saved) -> Result<(), String> {
+        if let Some((format, name)) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index).zip(storage::index_name(index))) {
             let base = match &*manifest {
                 Some(raised) => Ok(Some(raised.clone())),
                 None => self.disk_manifest(),
@@ -1458,8 +1458,8 @@ impl ProjectFolder {
                 Err(_) => saved.foreign += 1,
                 Ok(base) => {
                     let base = base.unwrap_or_else(|| self.manifest.clone());
-                    if base.format != format {
-                        let changed = Manifest { format, ..base };
+                    if base.format != format || base.name != name {
+                        let changed = Manifest { format, name, ..base };
                         if manifest.is_some() {
                             *manifest = Some(changed);
                         } else {
@@ -1585,7 +1585,7 @@ impl ProjectFolder {
         for rel in &gone {
             seen.remove(rel);
         }
-        self.stage_format(changes, &mut manifest, &mut staged.writes, &mut saved)?;
+        self.stage_manifest(changes, &mut manifest, &mut staged.writes, &mut saved)?;
         // The record of the hashes, and the folded number, after the files: in the same step. The
         // record is a cache: a folder of the journal that cannot be made (a file in its place) leaves
         // both out instead of failing the step.

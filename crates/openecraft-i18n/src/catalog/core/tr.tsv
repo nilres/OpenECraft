@@ -578,6 +578,7 @@ Door leaf {}	Kapı kanadı {}
 Door leaf {} (front view)	Kapı kanadı {} (ön görünüm)
 Double socket outlet with PE	Topraklı çift priz
 Downstream	Alt kademe
+Downward shift of the connection point designations	Bağlantı noktası tanımlarının aşağı kaydırılması
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
 Drill	Matkap
@@ -1840,6 +1841,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Sağ kapı kanadı
 Right door leaf (front view)	Sağ kapı kanadı (ön görünüm)
 Right side panel	Sağ yan panel
+Rightward shift of the connection point designations	Bağlantı noktası tanımlarının sağa kaydırılması
 Ring earth electrode	Halka topraklama
 Ring terminal	Halka kablo pabucu
 Rivet nut	Perçin somun
@@ -1988,6 +1990,7 @@ Short circuit between potentials {}	{} potansiyelleri arasında kısa devre
 Short circuit between {} and {}	{} ile {} arasında kısa devre
 Short circuit between {} and {} through {}	{} ile {} arasında {} üzerinden kısa devre
 Shut-off valve	Kesme vanası
+Side of the connection point designations	Bağlantı noktası tanımlarının tarafı
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sinyal
 Signal and operating devices	Sinyal ve kumanda cihazları

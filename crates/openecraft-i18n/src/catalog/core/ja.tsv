@@ -555,6 +555,7 @@ Door leaf {}	扉 {}
 Door leaf {} (front view)	扉 {} (正面図)
 Double socket outlet with PE	接地極付き 2 口コンセント
 Downstream	下位
+Downward shift of the connection point designations	接続ポイントの名称の下への移動
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
 Drill	ドリル
@@ -1779,6 +1780,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	右扉
 Right door leaf (front view)	右扉 (正面図)
 Right side panel	右側板
+Rightward shift of the connection point designations	接続ポイントの名称の右への移動
 Ring earth electrode	環状接地極
 Ring terminal	丸形端子
 Rivet nut	リベットナット
@@ -1926,6 +1928,7 @@ Short circuit between potentials {}	電位 {} の間で短絡しています
 Short circuit between {} and {}	{} と {} の間が短絡しています
 Short circuit between {} and {} through {}	{} と {} の間が {} を経て短絡しています
 Shut-off valve	遮断弁
+Side of the connection point designations	接続ポイントの名称の側
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
 Signal and operating devices	表示機器と操作機器

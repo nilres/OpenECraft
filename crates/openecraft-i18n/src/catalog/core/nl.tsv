@@ -579,6 +579,7 @@ Door leaf {}	Deurvleugel {}
 Door leaf {} (front view)	Deurvleugel {} (vooraanzicht)
 Double socket outlet with PE	Dubbele wandcontactdoos met randaarde
 Downstream	Nageschakeld
+Downward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
 Drill	Boor
@@ -1844,6 +1845,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Rechterdeurvleugel
 Right door leaf (front view)	Rechterdeurvleugel (vooraanzicht)
 Right side panel	Rechterzijwand
+Rightward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar rechts
 Ring earth electrode	Ringaarde
 Ring terminal	Ringkabelschoen
 Rivet nut	Blindklinkmoer
@@ -1992,6 +1994,7 @@ Short circuit between potentials {}	Kortsluiting tussen de potentialen {}
 Short circuit between {} and {}	Kortsluiting tussen {} en {}
 Short circuit between {} and {} through {}	Kortsluiting tussen {} en {} via {}
 Shut-off valve	Afsluiter
+Side of the connection point designations	Zijde van de aansluitbenamingen
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaal
 Signal and operating devices	Meld- en bedieningsapparaten
