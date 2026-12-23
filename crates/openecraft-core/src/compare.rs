@@ -78,13 +78,14 @@ pub enum Section {
     Structures,
     PageTemplates,
     PageTypes,
+    Scripts,
     Layers,
     Workflow,
     Standards,
 }
 
 impl Section {
-    const ALL: [Section; 19] = [
+    const ALL: [Section; 20] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -101,6 +102,7 @@ impl Section {
         Section::Structures,
         Section::PageTemplates,
         Section::PageTypes,
+        Section::Scripts,
         Section::Layers,
         Section::Workflow,
         Section::Standards,
@@ -124,6 +126,7 @@ impl Section {
             Section::Structures => tr("Structure identifiers"),
             Section::PageTemplates => tr("Page templates"),
             Section::PageTypes => tr("Page types"),
+            Section::Scripts => tr("Stored scripts"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
             Section::Standards => tr("Standards"),
@@ -149,6 +152,7 @@ impl Section {
             Section::Structures => a.structures.same_content(&b.structures),
             Section::PageTemplates => a.page_templates == b.page_templates,
             Section::PageTypes => a.page_types == b.page_types,
+            Section::Scripts => a.scripts == b.scripts,
             Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
             Section::Standards => a.standards == b.standards,
@@ -241,6 +245,7 @@ impl Section {
             }
             Section::PageTemplates => to.page_templates = from.page_templates.clone(),
             Section::PageTypes => to.page_types = from.page_types.clone(),
+            Section::Scripts => to.scripts = from.scripts.clone(),
             Section::Layers => {
                 to.layers = from.layers.clone();
                 to.line_types = from.line_types.clone();
@@ -572,6 +577,12 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
                     let mut keep: BTreeSet<u64> = page_ids(&page).into_iter().filter(|id| !used.contains(id) && given(*id)).collect();
                     if let Some(i) = at {
                         keep.extend(page_ids(&to.pages[i]));
+                    }
+                    // The options of `to` say what is in effect. What they switch off stays as `to` has it; a
+                    // page that comes back brings it along.
+                    page.fit_switched_off(&to.model_options, |item| at.is_none() && !used.contains(&item.id()) && given(item.id()));
+                    if let Some(i) = at {
+                        page.take_switched_off_items(&to.pages[i]);
                     }
                     renumber_page(to, &mut page, &mut keep, links);
                     links.pages = true;

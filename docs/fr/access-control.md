@@ -146,8 +146,13 @@ d'Access, de sorte que le serveur prend l'utilisateur de ce jeton :
   de sorte que personne d'autre ne lui envoie de jetons.
 - Derrière cloudflared, chaque requête vient de `127.0.0.1` : démarrez chacun des serveurs avec
   `--trusted-proxy 127.0.0.1` (`trusted_proxies` dans le fichier de configuration) pour que
-  les connexions échouées soient comptées pour le client de `CF-Connecting-IP` (ou la
-  dernière adresse de `X-Forwarded-For`).
+  les connexions échouées soient comptées pour le client, la dernière adresse de
+  `X-Forwarded-For`, que Cloudflare ajoute. Avec un autre proxy entre cloudflared et le
+  serveur, cette adresse est celle de cloudflared : nommez alors l'en-tête de Cloudflare avec
+  `--client-ip-header CF-Connecting-IP` (`client_ip_header`), mais seulement si chaque
+  requête passe par Cloudflare. nginx et Caddy transmettent un `CF-Connecting-IP` tel que
+  le client l'a envoyé : un client qui les atteint directement pourrait donc choisir
+  l'adresse pour laquelle il est compté.
 - Les pages web d'autres sites ne peuvent rien modifier pour un utilisateur d'Access :
   leurs requêtes (`Sec-Fetch-Site` ou `Origin` d'une autre origine) sont refusées, afin
   que le cookie d'Access n'agisse pas pour l'utilisateur. Un proxy qui réécrit `Host`
