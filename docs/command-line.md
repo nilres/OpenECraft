@@ -306,6 +306,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   latest changes that match (200, `0` for all), `matched` how many matched. `broken`
   names the segments that are missing, were changed after another followed them or
   cannot be read, and `check` warns of them. The editor's MCP endpoint offers it too.
+  An archive (`archive_project`) carries `history/`; `--no_history` leaves it out, for
+  example for a customer.
 - **Project maintenance:** `compress_project` lists what the project no longer uses:
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
