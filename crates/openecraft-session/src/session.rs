@@ -457,6 +457,8 @@ pub struct Session {
     /// The checks of the plugins with a kind of message set to prevent errors (F15.2), taken at the last refresh: a commit
     /// that makes a new message of such a kind is refused ([`openecraft_api::prevent::prevented`]).
     prevent_checks: Vec<Check>,
+    /// The checks of the plugins asked before objects are deleted (roadmap 2.47), taken with them.
+    removal_checks: Vec<openecraft_api::RemovalCheck>,
     /// The history revision and language whose checks are to be sent to the worker
     /// ([`Session::check_request`]).
     checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
@@ -758,6 +760,7 @@ impl Session {
             checks_offered: false,
             checks_refused: false,
             prevent_checks: Vec::new(),
+            removal_checks: Vec::new(),
             checks_wanted: None,
             checks_asked: None,
             checks_cancelled: None,
@@ -2132,6 +2135,11 @@ impl Session {
             self.drop_open();
             return Err(reason);
         }
+        let asked = openecraft_api::removal::ask(&self.removal_checks, self.history.committed(), &self.prj);
+        if let Some(reason) = asked.refused {
+            self.drop_open();
+            return Err(reason);
+        }
         let ops = std::mem::take(&mut self.prj.open);
         self.history.set_known(named.is_some());
         let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
@@ -2141,6 +2149,8 @@ impl Session {
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
         self.ids_synced_rev = Some(self.history.rev);
+        // A check that failed refuses nothing and is named (`Session::take_notes`).
+        self.refused.extend(asked.failed);
         // Devices kept out of their structure box are shown for a step that stands only.
         self.structure_kept.extend(kept);
         self.committed_writes = self.prj.writes();
@@ -2357,6 +2367,7 @@ impl Session {
     /// front end that holds the index while it draws (and puts it back afterwards)
     /// has the next `refresh` build it.
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
+        self.removal_checks = plugins.removal_checks().cloned().collect();
         self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
         self.take_opened();
         self.take_routed();

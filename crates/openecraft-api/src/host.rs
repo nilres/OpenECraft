@@ -233,6 +233,7 @@ impl<'a> DynamicBatch<'a> {
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
             .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
             .or_else(|| plugins.rights.refused(self.history.committed(), self.prj))
+            .or_else(|| crate::removal::ask(plugins.removal_checks(), self.history.committed(), self.prj).refused)
         {
             *self.prj = before;
             return Err(reason);
@@ -364,6 +365,9 @@ impl Plugins {
                 return Err(tr_fmt!("Plugin {}: the name '{}' is invalid or already taken", info.id, name));
             }
             seen.push((kind, name));
+        }
+        if let Some(kind) = registry.removal_checks.iter().flat_map(|c| &c.kinds).find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())) {
+            return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", info.id, kind));
         }
         for (name, kind) in &registry.record_kinds {
             let twice = registry.record_kinds.iter().filter(|(n, _)| n == name).count() > 1;
@@ -806,6 +810,10 @@ impl Plugins {
     }
 
     /// The machine translations of the project texts, the built-in ones first.
+    pub fn removal_checks(&self) -> impl Iterator<Item = &crate::RemovalCheck> {
+        self.enabled().flat_map(|r| &r.removal_checks)
+    }
+
     pub fn translators(&self) -> impl Iterator<Item = &Translator> {
         self.enabled().flat_map(|r| &r.translators)
     }
@@ -986,7 +994,14 @@ impl Plugins {
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
         // A command with a context is also asked whether it makes a message set to prevent errors (F15.2); a plain one after its fixups.
         let prevented = || command.ctx.as_ref().and_then(|_| crate::prevent::prevented(self.checks(), history.committed(), prj));
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))) {
+        let mut failed = Vec::new();
+        let mut ask = |prj: &Project, history: &History| {
+            let asked = crate::removal::ask(self.removal_checks(), history.committed(), prj);
+            failed.extend(asked.failed);
+            asked.refused
+        };
+        let mut removal = |r: Option<String>| r.or_else(|| command.ctx.as_ref().and_then(|_| ask(prj, history)));
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))).map(|(v, r)| (v, removal(r))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -1038,11 +1053,14 @@ impl Plugins {
         }
         // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
         let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
-        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
+        if let Some(reason) = command.ctx.is_none().then(|| refused().or_else(|| ask(prj, history))).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
             return Err(reason);
+        }
+        if let (Some(map), false) = (value.as_object_mut(), failed.is_empty()) {
+            map.insert("removal_checks_failed".into(), Value::from(failed));
         }
         // A plain command (`Registry::command`) changed the project in place: its step is the typed ops of what it did with
         // its fixups (`engine::diff`; where old files repeat ids, the pages are set whole, as on a copy).

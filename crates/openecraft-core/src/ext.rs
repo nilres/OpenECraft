@@ -19,7 +19,7 @@ use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::any::Any;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync;
@@ -689,6 +689,20 @@ impl Translator {
     }
 }
 
+/// Why the objects (by kind, [`crate::changes::OBJECT_KINDS`]) must not be deleted from the project given, which still has
+/// them; none: they may. An error refuses nothing and is shown.
+pub type RemovalFn = dyn Fn(&Project, &BTreeMap<&'static str, BTreeSet<u64>>) -> Result<Option<String>, String> + Send + Sync;
+
+/// A check of a plugin asked once for a step that deletes objects, before it is made ([`Registry::before_removal`]).
+#[derive(Clone)]
+pub struct RemovalCheck {
+    pub name: String,
+    pub title: Text,
+    /// The kinds of object it is asked about; empty: all.
+    pub kinds: Vec<String>,
+    pub run: Arc<RemovalFn>,
+}
+
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RibbonButton {
@@ -771,6 +785,8 @@ pub struct Registry {
     pub translators: Vec<Translator>,
     /// Kinds of records the plugin keeps in the project, by name (key in the project: `<plugin>.<name>`).
     pub record_kinds: Vec<(String, crate::model::records::RecordKind)>,
+    /// Checks asked before objects are deleted.
+    pub removal_checks: Vec<RemovalCheck>,
 }
 
 impl Registry {
@@ -1080,6 +1096,19 @@ impl Registry {
         self
     }
 
+    /// A check asked before objects of `kinds` ([`crate::changes::OBJECT_KINDS`], empty: all) are deleted ([`RemovalFn`]).
+    /// It runs while the user waits.
+    pub fn before_removal(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        kinds: &[&str],
+        run: impl Fn(&Project, &BTreeMap<&'static str, BTreeSet<u64>>) -> Result<Option<String>, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.removal_checks.push(RemovalCheck { name: name.into(), title: title.into(), kinds: kinds.iter().map(|k| k.to_string()).collect(), run: Arc::new(run) });
+        self
+    }
+
     /// A machine translation of the project texts ([`Translator`]).
     pub fn translator(
         &mut self,
@@ -1108,7 +1137,8 @@ impl Registry {
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
         let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
         let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b)
+        let d = self.removal_checks.iter().map(|x| ("removal_check", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b).chain(d)
     }
 }
 

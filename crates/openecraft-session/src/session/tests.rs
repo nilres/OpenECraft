@@ -5515,3 +5515,45 @@ fn an_edit_of_another_user_is_told_but_not_answered() {
     assert_eq!(asked.lock().unwrap().len(), 1);
     assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].description.as_str()), ("Theirs", before.as_str()));
 }
+
+/// A plugin with a check that lets no symbol be deleted (`refuse`) or that fails.
+struct Keeper(bool);
+
+impl openecraft_api::Plugin for Keeper {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "keeper".into(), name: "Keeper".into(), version: "1".into(), description: "".into() }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let refuse = self.0;
+        reg.before_removal("keep_symbols", "Symbol keeper", &["symbol"], move |_, _| if refuse { Ok(Some("in use".into())) } else { Err("broken".into()) });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_plugin_refuses_a_deletion_in_the_editor_but_not_its_redo() {
+    for refuse in [true, false] {
+        let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+        let mut plugins = Plugins::new(Vec::<String>::new());
+        plugins.add(&Keeper(refuse), openecraft_api::Origin::BuiltIn).unwrap();
+        s.refresh(&plugins, false);
+        s.take_notes();
+        let (page, id) = s.prj.pages.iter().find_map(|p| p.symbols.first().map(|x| (p.id, x.id))).unwrap();
+        let symbols = |s: &Session| s.prj.pages.iter().find(|p| p.id == page).unwrap().symbols.iter().any(|x| x.id == id);
+        let mut next = s.prj.project.clone();
+        next.pages.iter_mut().find(|p| p.id == page).unwrap().symbols.retain(|x| x.id != id);
+        let ops = openecraft_core::engine::diff(&s.prj, &next);
+        s.apply_typed(ops).unwrap();
+        s.commit(true);
+        let notes = s.take_notes().join("\n");
+        assert_eq!(symbols(&s), refuse, "{notes}");
+        assert!(notes.contains(if refuse { "in use" } else { "broken" }), "{notes}");
+        if !refuse {
+            s.undo();
+            assert!(symbols(&s));
+            s.redo();
+            assert!(!symbols(&s) && s.take_notes().is_empty(), "a redo asks nobody");
+        }
+    }
+}

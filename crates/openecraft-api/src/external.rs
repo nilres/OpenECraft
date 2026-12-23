@@ -36,8 +36,14 @@ pub const TIMEOUT: Duration = Duration::from_secs(300);
 /// Longest it may take for an event, which comes with every change and has no result to wait for.
 const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
 
+/// Longest it may take to check a deletion, for which the user waits.
+const REMOVAL_TIMEOUT: Duration = Duration::from_secs(2);
+
 /// The time a program gets for `request`, with `longest` for a command.
 fn time_for(request: &Value, longest: Duration) -> Duration {
+    if request["method"] == "before_removal" {
+        return longest.min(REMOVAL_TIMEOUT);
+    }
     if request["method"] == "event" || request["method"] == "events" { longest.min(EVENT_TIMEOUT) } else { longest }
 }
 
@@ -95,6 +101,8 @@ struct Description {
     translators: Vec<PaneDesc>,
     /// Data only: kinds of records the plugin keeps in the project ([`Registry::record_kind`]).
     record_kinds: Vec<RecordKindDesc>,
+    /// Checks asked before objects are deleted: answered by `before_removal`.
+    before_removal: Vec<RemovalDesc>,
     /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
     plc_gateways: Vec<gateway::GatewayDesc>,
 }
@@ -229,6 +237,19 @@ impl Drop for Outbox {
     fn drop(&mut self) {
         self.flush();
     }
+}
+
+#[derive(Deserialize)]
+struct RemovalDesc {
+    name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
+    #[serde(default)]
+    title: String,
+    /// The kinds of object it is asked about; empty: all.
+    #[serde(default)]
+    kinds: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -996,6 +1017,14 @@ impl Plugin for External {
         }
         for s in desc.symbols {
             reg.symbol(s);
+        }
+        for c in desc.before_removal {
+            let (t, name, g) = (self.transport.clone(), c.name.clone(), c.graphics.unwrap_or(self.graphics));
+            let kinds: Vec<&str> = c.kinds.iter().map(String::as_str).collect();
+            reg.before_removal(c.name.clone(), text(c.title, &c.name), &kinds, move |prj, removed| {
+                let answer = ask(&t, json!({ "method": "before_removal", "name": name, "removed": removed, "project": project_value(prj, g)? }))?;
+                Ok(answer.get("refuse").and_then(Value::as_str).filter(|r| !r.is_empty()).map(String::from))
+            });
         }
         for k in desc.record_kinds {
             reg.record_kind(k.name, k.kind);
