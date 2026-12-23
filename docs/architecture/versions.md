@@ -56,7 +56,9 @@ the version of its operation format (`"v"`), so a reader knows which upgrade ste
   warns before a pull that brings a newer format.
 - **Same version on a server:** a server, and the host of a shared session, accept only clients of their own
   version, and upgrade every project to their format before anyone opens it. Updating a team means updating server
-  and clients together.
+  and clients together. Built so far: the project server upgrades a project at the first save that changes it, while no
+  other session has it open, and keeps the state before in `.backups/<name>/format<N>/` of its data directory
+  (`project-server/src/backup.rs`); it asks nobody.
 - **Support window:** each release is supported for a fixed period. Local installations get a warning when theirs
   ends, not a lock. Usage counts are anonymous and opt-in.
 
