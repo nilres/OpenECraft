@@ -271,6 +271,7 @@ Ask again before this change	在此更改前再次询问
 Ask or tell the assistant… # names a page or device, / a prompt	向助手提问或下达任务… # 指定页或设备，/ 指定提示词
 Ask the AI assistant	询问 AI 助手
 Ask the AI assistant about the selection	就所选内容询问 AI 助手
+Asks before the two devices are joined	合并两个设备前先询问
 Aspects of the pages	页的方面
 Aspects, identifiers and work areas as a file for other projects	方面、标识符和工作区，作为文件供其他项目使用
 Assembly {}	组件 {}
@@ -775,6 +776,7 @@ Device numbering…	设备编号…
 Device properties	设备属性
 Device selection	设备选择
 Device tags, separated by commas	设备标识符，以逗号分隔
+Device {} exists: {} joins it with its functions, parts and places.	设备 {} 已存在：{} 将连同其功能、部件和位置并入该设备。
 Device, terminal, wire and cable markers for marking software	用于标记软件的设备、端子、导线和电缆标记
 Devices ({})	设备 ({})
 Devices are not copied: a device is placed once.	不复制设备：一个设备只放置一次。
@@ -1279,6 +1281,7 @@ Import workspaces…	导入工作区…
 Imported	已导入
 Imported {}	已导入 {}
 Imported {} entries of the property library	已导入属性库的 {} 个条目
+Imported {} entries of the property library; kept the project's newer revisions of {}	已导入属性库的 {} 个条目；保留了项目中较新的修订：{}
 Imported {} into the parts database	已将 {} 导入部件数据库
 Imported {} macros	已导入 {} 个宏
 Imported {} page templates	已导入 {} 个页模板
@@ -1548,6 +1551,7 @@ Measured	测量值
 Measures against common cause failure (at least 65 points)	防止共因失效的措施（至少 65 分）
 Median illuminance outside	室外照度中位数
 Merge a symbol library file	合并符号库文件
+Merge devices	合并设备
 Merged with the parts already known: {}	已与已知部件合并：{}
 Messages ({})	消息 ({})
 Messages of this session	本次会话的消息
@@ -1789,6 +1793,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not every setting of the settings files of this computer could be read	这台计算机的设置文件中并非所有设置都能读取
 Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
+Not imported, as the project has newer revisions of them: {}	未导入，因为项目中已有较新的修订：{}
 Not in the project parts – synchronize in parts management	不在项目部件中 – 请在部件管理中同步
 Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
@@ -2877,6 +2882,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	房间在场地全年气象下的日光：仅靠日光即达到要求照度的使用小时占比、过暗和过亮的小时数、日照小时数，以及所选房间一年中的每个小时
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	各天从左到右，每天的各小时从下到上，以工作面平均照度的颜色表示；线条标出使用小时
 The definition was changed meanwhile: Save replaces that version	定义在此期间已更改：保存将替换该版本
+The description and the values of the existing device stay; only missing ones are filled in.	保留现有设备的说明和数值；仅添加缺少的内容。
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	下一个设备的电缆所来自的回路设备或接线盒：回路在此分支
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	仿真的设备及其状态、电压和电流，以及项目的场景

@@ -964,6 +964,7 @@ Working plane	Рабочая плоскость
 X position in mm (window macros)	Положение по X в мм (макросы окон)
 Y position in mm, downwards (window macros)	Положение по Y в мм, вниз (макросы окон)
 Yes	Да
+Yes / no	Да / нет
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён
 approved	утверждено

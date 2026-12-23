@@ -239,7 +239,7 @@ Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `is
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) zeigen der Bereich Meldungen
 und die Liste des Bereichs Kommentare. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
-löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
+löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
 `list_views` listet sie auf, und `run_view` zeigt eine Gruppe einer Ansicht: die Gruppen
 darunter, jede mit ihrem `path` und der Anzahl ihrer Objekte, und die Objekte direkt darin
@@ -615,6 +615,16 @@ Ausrichtung des Symbols), die die automatische Platzierung für die Bezeichnung 
 Anschlusspunkts zuerst versucht; ist sie belegt, folgen die anderen Seiten.
 `set_pin_designation_side` nimmt `symbol`, `pin` und `side` an (eine davon oder `auto`);
 der Symboleditor stellt dieselben Seiten bereit.
+Benutzersymbole können `inputs` deklarieren, eine Liste von Parametern mit `name`, `kind` (`bool`,
+`number` oder `text`), `default` und `values` (die Werte, die sie nehmen; leer: alle). Ein Anschluss
+mit `when` und eine Grafik in der Form `{"When": {"when": "outlets >= 2", "draw": {…}}}` sind nur da,
+solange diese Bedingung der Formatsprache für die Werte des platzierten Symbols gilt, die Teil seines
+Schlüssels sind: `user:socket?outlets=3&usb=true`. Eine Bedingung, die sich nicht entscheiden lässt,
+zeigt ihr Element. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) setzt Werte
+eines platzierten Symbols, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) die Eingaben
+und Bedingungen eines Benutzersymbols; beide lehnen es ab, einen Anschluss mit einer Leitung
+wegzunehmen. Die Prüfung `symbol_inputs` meldet fehlende und falsche Werte und Bedingungen, die nicht
+funktionieren.
 Die Seiteneigenschaft `page.explicit_wire_junctions` macht Kreuzungen von Endpunkt zu
 Leiterinnerem nichtleitend, sofern kein Verbindungsknoten sie verbindet, und Anschlüsse
 von Betriebsmitteln verbinden nur mit gezeichneten Leiterendpunkten. Interne
@@ -826,7 +836,13 @@ Das Merkmal `explicit_panel_mounts` unterstützt `EnclosureKind::Assembly`, eine
 
 Verwenden Sie `add_enclosure` / `set_enclosure` mit `assembly:true`, `place_mounting_plate` und `set_panel_item` mit `mounted_on`, Abmessungen, `rail_offset`, `clip_on`, `rail_vertical` und `rail_mount_override`. Verschiebungen und Tiefenänderungen des Trägers nehmen Nachkommen einmal mit, einschließlich verschachtelter Träger. Explizit gelöste Elemente behalten ihre Position. Elementlisten geben die Montagefelder aus. Portable Kopien und Musterkopien ordnen interne Montageverweise neu zu; das Löschen eines Trägers löst überlebende Kinder. Sowohl waagerechte als auch senkrechte Schienen unterstützen Fangen und Anordnen. Ursprüngliche Projektdaten ohne diese optionalen Felder behalten das Verhalten alter Art.
 
-Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
+`list_mounting_points` listet die Montagepunkte der Schienen (`line`, `start`, `center`, `end`) und die Anfasspunkte der Betriebsmittel (`start`, `center`, `end`, an der Rastung) mit ihrer Lage auf der Fläche. `mount_panel_item` legt einen Anfasspunkt (`handle`) auf einen Montagepunkt (`receiver`) einer Schiene (`rail`, standardmäßig die nächste) oder auf ihre Linie (`line`) im Abstand `offset` in mm. Das Element behält das Paar (`handle`, `receiver`), wenn seine Schiene verschoben wird, und verliert es, wenn es selbst vom Punkt weg verschoben wird; `holds` sagt, ob die beiden Punkte noch aufeinander liegen.
+
+`add_constraint` legt fest, wie Punkte zweier Elemente eines Gehäuses zueinander liegen: `coincide`, `align`, `distance`, `offset`, `angle` oder `fix` für ein Element, das bleibt, wo es ist. Ein `point` ist `origin` (die linke obere Ecke auf der Montagefläche) oder `start`, `center` oder `end` einer Schiene oder einer Schienenrastung; eine `axis` ist eine Richtung im Gehäuse. Ohne `value` gilt der jetzige Wert. `list_constraints` gibt den gemessenen Wert und den Zustand `state` (`satisfied`, `broken`). Kein Element folgt einer Bedingung: Die Prüfung `layout_constraints` warnt vor einer nicht erfüllten, außer `driving` ist false, und vor einer, deren Element gelöscht wurde. `edit_constraint` und `delete_constraint` ändern und entfernen sie.
+
+Ein Element eines Betriebsmittels im Schaltschrankaufbau steht in `list_placements` zweimal (Roadmap 2.26), als `panel_2d` und als `layout_3d`, beide mit derselben `id`: Es ist ein Element, und eine Änderung daran zeigt sich in beiden. Die Zeile `layout_3d` hat zusätzlich seine Lage `pose` im Gehäuse, seine Größe `size` entlang der eigenen Achsen, `support` mit der `id` der Schiene, der Platte oder des Betriebsmittels, worauf es montiert ist, und der Lage dazu, und `room` mit dem Namen `name` des Raums, in dem das Gehäuse steht, und der Lage darin; `support` und `room` sind sonst `null`. Eine Lage ist ein Ort `at` in mm und eine Drehung `rotation` als Quaternion `[x, y, z, w]`, in den Koordinaten der 3D-Ansicht: x nach rechts, y vom Boden des Gehäuses nach oben, z nach vorne. Die eigenen Achsen beginnen an der linken unteren hinteren Ecke; bei einer Schiene läuft x an ihr entlang. Ein Client, der Elemente zählt, zählt jede `id` einmal.
+
+Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `place_panel_device` weist ein ganzes Betriebsmittel oder eine Klemme ab, die bereits platziert sind; Grundflächen mit `single_part` oder ohne Kennzeichen dürfen sich wiederholen. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
 
 Das Merkmal `explicit_panel_geometry` behält `PanelItem.single_part`: Die Grundfläche stellt nur ihren eigenen Katalogartikel dar, auch ohne Klemmenbezeichnung. Fehlende Katalogabmessungen können mit der Grundfläche der Instanz nicht exakte Anschlusspunkte erzeugen, ohne den Katalog umzuschreiben. Mehrere physische Ansichten werden nur dann über den gewählten Artikel aufgelöst, wenn er eindeutig ist. `Enclosure.no_implicit_plate` unterdrückt die Standardplatte, während `mounting_origin: [x,y,z]` einen expliziten Bezugspunkt der Montagefläche in Gehäusekoordinaten angibt. Offene Baugruppen haben standardmäßig den Bezugspunkt null und die volle Ausdehnung der Fläche; ihre Verlegeräume haben keine Schaltschrankwände. Die Befehle zum Hinzufügen/Setzen von Gehäusen stellen `implicit_plate`, `mounting_origin` (Objekt mit x/y/z; leer setzt zurück), `mounting_size` (Objekt mit width/height für eine Platte, die nicht zentriert ist; leer setzt zurück) und `door_hinge` (`left` oder `right`, die Kante, an der die Tür von vorn gesehen angeschlagen ist) bereit, und die Befehle zum Platzieren/Bearbeiten von Betriebsmitteln stellen `single_part` bereit. Explizite Platten tragen ihren eigenen Artikel zur Materialliste bei.
 
@@ -1126,7 +1142,12 @@ umbenannt und behält seine ID. Der Beitritt zu einem vorhandenen Betriebsmittel
 Rückgängig-Schritt, und die Prüfungen melden, was nicht passt (zwei Hauptfunktionen,
 Hilfsfunktionen ohne Hauptfunktion). `rename_device` und `rename_symbol_device` benennen
 das Betriebsmittel um: jede Funktion, jeder Artikel, jeder Platz im Aufbau und jedes
-Kabelende folgt ihm.
+Kabelende folgt ihm. `rename_device` mit `merge` führt es mit dem Betriebsmittel zusammen, das
+das neue Kennzeichen schon hat: dieses behält ID, Hauptartikel, Beschreibung und Werte, das andere
+füllt, was fehlt. Zwei Hauptfunktionen melden die Prüfungen. Zwei Klemmleisten, Stecker,
+SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso wenig zwei
+Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
+Kennzeichen abgelehnt.
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine

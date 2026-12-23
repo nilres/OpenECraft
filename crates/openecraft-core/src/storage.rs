@@ -120,6 +120,7 @@ const PARTS_FOLDER: &str = "data/parts/";
 const PART_KEY: &str = "number";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
 const NEXT_ID: &str = "next_id";
+pub(crate) const NEXT_ID_FILE: &str = "data/next_id.json";
 const ORDER: &str = "order";
 /// Folder of the embedded files of the split format, named by their hash.
 pub const EMBEDDED: &str = "files/";
@@ -398,6 +399,15 @@ fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
     let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
     let format = head.project.format.map_or(FileFormat::default(), |f| crate::model::file_format::of_value(&f).unwrap_or(FileFormat::from(u32::MAX)));
     Some((head.layout, format))
+}
+
+/// The page file and the graphics file of the page that `path`, one of the two, belongs to; none for another file.
+pub fn page_files(path: &str) -> Vec<String> {
+    let page = graphics::page_file(path).or_else(|| {
+        let stem = path.strip_prefix(PAGES)?.strip_prefix('/')?.strip_suffix(".json")?;
+        (!stem.contains('/')).then(|| path.to_string())
+    });
+    page.map(|page| { let drawn = format!("{}{}", page.trim_end_matches(".json"), graphics::EXT); vec![page, drawn] }).unwrap_or_default()
 }
 
 /// The files of the project.
