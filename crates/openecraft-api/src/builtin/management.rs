@@ -4,6 +4,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_core::engine::TypedOp;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::Project;
 use openecraft_core::{maintenance, options, subproject, verify};
@@ -630,11 +631,33 @@ fn unassign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// Switches the option `name` to `active` as one [`TypedOp::SwitchOption`], which holds none of the content. Where the
+/// places of switched-off objects are not those a switch gives them (the pages were edited since), they are set first, so
+/// that undo gives the project of now exactly. Returns the number of objects moved.
+fn switch_option(ctx: &mut Ctx, name: &str, active: bool) -> Result<usize, String> {
+    if ctx.project().model_options.get(name).is_some_and(|o| o.active == active) {
+        return Ok(0);
+    }
+    let same = |a: &Project, b: &Project| a.model_options == b.model_options && a.next_id == b.next_id && a.pages == b.pages;
+    let edit = |ctx: &mut Ctx| ctx.edit(|prj| options::set_active(prj, name, active));
+    // A project whose options do not all apply (joined ones that would leave no page) is switched as any edit.
+    let Ok((n, back)) = options::there_and_back(ctx.project(), name) else { return edit(ctx) };
+    if !same(&back, ctx.project()) {
+        if !options::there_and_back(&back, name).is_ok_and(|(_, again)| same(&again, &back)) {
+            return edit(ctx);
+        }
+        ctx.edit(|prj| {
+            (prj.pages, prj.model_options, prj.next_id) = (back.pages, back.model_options, back.next_id);
+            Ok(())
+        })?;
+    }
+    ctx.apply(TypedOp::SwitchOption { option: name.into(), before: !active, after: active })?;
+    Ok(n)
+}
+
 fn set_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
-        let moved = options::set_active(prj, a.req("name"), a.flag("active"))?;
-        Ok(json!({ "moved": moved, "options": options_json(prj) }))
-    })
+    let moved = switch_option(ctx, a.req("name"), a.flag("active"))?;
+    Ok(json!({ "moved": moved, "options": options_json(ctx.project()) }))
 }
 
 fn set_accept_properties_from_macros(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -647,11 +670,12 @@ fn set_accept_properties_from_macros(ctx: &mut Ctx, a: &Args) -> Result<Value, S
 }
 
 fn apply_model_options(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
-        let switched = options::apply_conditions(prj)?;
-        let switched: Vec<Value> = switched.into_iter().map(|(name, active)| json!({ "name": name, "active": active })).collect();
-        Ok(json!({ "switched": switched, "options": options_json(prj) }))
-    })
+    let wanted = options::by_conditions(ctx.project())?;
+    for (name, active) in &wanted {
+        switch_option(ctx, name, *active)?;
+    }
+    let switched: Vec<Value> = wanted.into_iter().map(|(name, active)| json!({ "name": name, "active": active })).collect();
+    Ok(json!({ "switched": switched, "options": options_json(ctx.project()) }))
 }
 
 fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
