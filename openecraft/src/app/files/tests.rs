@@ -801,6 +801,42 @@ fn save_as_onto_the_project_folder_of_another_window_is_refused() {
 }
 
 #[test]
+fn a_form_library_with_an_older_revision_of_a_title_block_keeps_the_projects_in_a_folder() {
+    use openecraft_core::forms::{Form, FormItem, FormLibrary};
+    let block = |width: f32| Form { name: "TB".into(), items: vec![FormItem::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(10.0, 0.0), width, color: None, dashed: false, show: Default::default() }] };
+    let dir = std::env::temp_dir().join(format!("openecraft-forms-older-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.forms.title_blocks.push(block(0.1));
+    openecraft_core::store::ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap();
+    let (mut app, ctx) = app();
+    let loaded = openecraft_core::store::ProjectFolder::open(&manifest).unwrap().load().unwrap();
+    app.session.replace(loaded.project, Some(manifest.display().to_string()), None);
+    step(&mut app.session, "edit_title_block", |prj| {
+        prj.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().items = block(0.2).items;
+        Ok(())
+    })
+    .unwrap();
+    app.session.commit(true);
+    // The edit waits for its fold: the import folds it before it reads the history.
+    assert!(app.session.fold_due_in().is_some());
+    let library = |width: f32| serde_json::to_string(&FormLibrary { title_blocks: vec![block(width)], ..Default::default() }).unwrap();
+    // The first revision: left out and named, as the command line's filter does.
+    app.messages.clear();
+    let before = snapshot(&app);
+    app.import_forms(&ctx, &library(0.1));
+    assert_eq!(app.session.prj.forms.title_blocks, before.forms.title_blocks);
+    let texts: Vec<String> = app.messages.iter().map(|m| m.text.clone()).collect();
+    assert!(texts.contains(&tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", 0, 0, 0)), "{texts:?}");
+    assert!(texts.contains(&tr_fmt!("Not imported, as the project has newer revisions of them: {}", "title_block:TB")), "{texts:?}");
+    // A revision the project does not know: taken as before.
+    app.import_forms(&ctx, &library(0.3));
+    assert_eq!(app.session.prj.forms.title_blocks.iter().find(|f| f.name == "TB").unwrap(), &block(0.3));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
 fn a_folder_opened_in_a_project_window_replaces_that_project_after_the_read() {
     use crate::projects::MAIN;
     let dir = std::env::temp_dir().join(format!("openecraft-open-window-{}", std::process::id()));

@@ -279,6 +279,7 @@ Ask again before this change	Chiedi di nuovo prima di questa modifica
 Ask or tell the assistant… # names a page or device, / a prompt	Chiedi o affida un compito all'assistente… # indica una pagina o un dispositivo, / un prompt
 Ask the AI assistant	Chiedi all'assistente IA
 Ask the AI assistant about the selection	Chiedi all'assistente IA sulla selezione
+Asks before the two devices are joined	Chiede conferma prima di unire i due dispositivi
 Aspects of the pages	Aspetti delle pagine
 Aspects, identifiers and work areas as a file for other projects	Aspetti, identificatori e aree di lavoro come file per altri progetti
 Assembly {}	Assieme {}
@@ -798,6 +799,7 @@ Device numbering…	Numerazione dei dispositivi…
 Device properties	Proprietà del dispositivo
 Device selection	Selezione dispositivi
 Device tags, separated by commas	Sigle dispositivo, separate da virgole
+Device {} exists: {} joins it with its functions, parts and places.	Il dispositivo {} esiste: {} viene unito ad esso con funzioni, articoli e posizioni.
 Device, terminal, wire and cable markers for marking software	Marcatori per dispositivi, morsetti, conduttori e cavi per software di marcatura
 Devices ({})	Dispositivi ({})
 Devices are not copied: a device is placed once.	I dispositivi non vengono copiati: un dispositivo viene posizionato una sola volta.
@@ -1314,6 +1316,7 @@ Import workspaces…	Importa aree di lavoro…
 Imported	Importato
 Imported {}	{} importato
 Imported {} entries of the property library	Importate {} voci della libreria delle proprietà
+Imported {} entries of the property library; kept the project's newer revisions of {}	Importate {} voci della libreria delle proprietà; mantenute le revisioni più recenti del progetto: {}
 Imported {} into the parts database	{} importato nel database articoli
 Imported {} macros	{} macro importate
 Imported {} page templates	{} modelli di pagina importati
@@ -1593,6 +1596,7 @@ Measured	Misurato
 Measures against common cause failure (at least 65 points)	Misure contro i guasti di causa comune (almeno 65 punti)
 Median illuminance outside	Mediana dell'illuminamento esterno
 Merge a symbol library file	Unisci un file di libreria simboli
+Merge devices	Unisci dispositivi
 Merged with the parts already known: {}	Uniti agli articoli già noti: {}
 Messages ({})	Messaggi ({})
 Messages of this session	Messaggi di questa sessione
@@ -1844,6 +1848,7 @@ Not declared	Non dichiarata
 Not every setting of the settings files of this computer could be read	Non è stato possibile leggere tutte le impostazioni dei file di impostazioni di questo computer
 Not found: {}	Non trovato: {}
 Not imported, as a standard of the project has them: {}	Non importati, perché una norma del progetto li contiene: {}
+Not imported, as the project has newer revisions of them: {}	Non importati, perché il progetto ne ha revisioni più recenti: {}
 Not in the project parts – synchronize in parts management	Non presente negli articoli del progetto – sincronizza in Gestione articoli
 Not known until the project is checked again	Non noto finché il progetto non viene verificato di nuovo
 Not led through its control points: see the messages	Non passa per i suoi punti di passaggio: vedere i messaggi
@@ -2970,6 +2975,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	La luce diurna dei locali nell'arco dell'anno meteorologico del lotto: la quota delle ore di utilizzo in cui da sola raggiunge l'illuminamento richiesto, le ore troppo buie e troppo luminose, le ore di sole e ogni ora dell'anno del locale scelto
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	I giorni da sinistra a destra, le ore di ciascuno dal basso verso l'alto, nei colori dell'illuminamento medio sul piano di lavoro; le linee indicano le ore di utilizzo
 The definition was changed meanwhile: Save replaces that version	La definizione è cambiata nel frattempo: Salva sostituisce quella versione
+The description and the values of the existing device stay; only missing ones are filled in.	La descrizione e i valori del dispositivo esistente restano; vengono completati solo quelli mancanti.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	L'apparecchio o la scatola di derivazione del circuito da cui parte il cavo del prossimo apparecchio: lì il circuito si dirama
 The devices do not fit onto the rail	I dispositivi non entrano sulla guida
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	I dispositivi della simulazione con stato, tensione e corrente, e gli scenari del progetto
