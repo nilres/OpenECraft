@@ -261,8 +261,13 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
         }
         TableKind::Connections => {
             let points = crate::model::connection::Index::all(prj);
+            let cored = crate::netlist::cored(prj, nl, open);
+            let cores = crate::netlist::wire_cores(&cored);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
-                let wires = crate::wirenum::wires_of(prj, net);
+                // `wirenum::wires_of` with the page of each wire.
+                let mut on: Vec<(usize, &Wire)> = net.wires.iter().filter_map(|&(pi, id)| Some((pi, prj.pages[pi].wires.iter().find(|w| w.id == id)?))).collect();
+                on.sort_by_key(|(_, w)| w.id);
+                let wires: Vec<&Wire> = on.iter().map(|&(_, w)| w).collect();
                 let mut ends: Vec<String> = net
                     .pins
                     .iter()
@@ -272,6 +277,11 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                 ends.sort_by(|a, b| natural_cmp(a, b));
                 ends.dedup();
                 let first = |f: fn(&Wire) -> &String| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default();
+                // The cable and core as the connections read them from the core rows.
+                let cable_core = |i: usize| {
+                    let read = on.iter().map(|&(pi, w)| cores.get(&(pi, w.id)).copied().unwrap_or((&w.cable, &w.core)));
+                    read.map(|(cable, core)| [cable, core][i]).find(|v| !v.is_empty()).unwrap_or_default().to_string()
+                };
                 let potential = crate::potentials::potential_of(prj, nl, net);
                 let page = net.wires.iter().map(|w| w.0).min().unwrap_or(0);
                 out.push(Row {
@@ -283,8 +293,8 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         crate::wirenum::number_in(prj, &points, net),
                         first(|w| &w.color),
                         first(|w| &w.cross_section),
-                        first(|w| &w.cable),
-                        first(|w| &w.core),
+                        cable_core(0),
+                        cable_core(1),
                         pages_text(prj, net.wires.iter().map(|w| w.0)),
                         first(|w| &w.wire_type),
                     ],

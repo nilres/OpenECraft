@@ -834,3 +834,20 @@ fn text_filters_with_an_operator_character_stay_text() {
     let all = rows_in(&prj, &nl, &open, TableKind::Devices, &ViewUnits::new());
     assert!(filter_rows(&prj, TableKind::Devices, &all, "230V~").unwrap().is_empty());
 }
+
+/// Plan 2.29, PR 3b: the cable and core of a connection are those of the row that carries it, also
+/// where its wires name none.
+#[test]
+fn connections_show_the_core_of_the_row_that_carries_them() {
+    let mut prj = demo_project();
+    let (nl, open) = nets(&prj);
+    let all = crate::netlist::connections(&prj, &nl, &open);
+    let alone = |c: &crate::netlist::Connection| all.iter().filter(|o| o.wires.iter().any(|w| c.wires.contains(w))).count() == 1;
+    let key = all.iter().find(|c| c.cable.is_empty() && !c.wires.is_empty() && alone(c)).unwrap().key;
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: "-W90".into(), cores: "1 2".into(), ..Default::default() });
+    let cored = |prj: &Project| table(prj, TableKind::Connections).into_iter().filter(|r| r.cells[6] == "-W90").map(|r| r.cells[7].clone()).collect::<Vec<_>>();
+    assert!(cored(&prj).is_empty());
+    prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(key);
+    assert_eq!(cored(&prj), ["2"]);
+}

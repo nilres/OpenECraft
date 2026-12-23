@@ -54,10 +54,10 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)).explained(tr_const!("Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.")),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
-        reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_wires(prj, rd.netlist(), rd.open())),
+        reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| check_wires(prj, rd.netlist(), rd.open(), rd.connections())),
         reading("potentials", tr_const!("Potential definitions"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_potentials(prj, rd.netlist(), rd.open())),
         reading("plugs", tr_const!("Plugs"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect()),
-        reading("connectors", tr_const!("Connector pin-outs and flat cables"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::pinout::problems(prj)),
+        reading("connectors", tr_const!("Connector pin-outs and flat cables"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| openecraft_core::pinout::problems(prj, rd.connections())),
         reading("terminal_strips_and_plc", tr_const!("Terminal strips and PLC addresses"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| check_strips_and_plc(prj, rd.netlist())),
         reading("plc_hardware", tr_const!("PLC hardware"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plc_hw::problems(prj)),
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
@@ -880,8 +880,9 @@ pub fn check_moved_lines(prj: &Project) -> Vec<Issue> {
     v
 }
 
-/// Cable assignments, wire numbers and device tags.
-pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
+/// Cable assignments, wire numbers and device tags. The cable and core of a wire are those its
+/// connection reads from the core rows ([`openecraft_core::netlist::wire_cores`]).
+pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut tags: HashMap<&str, usize> = HashMap::new();
     for c in &prj.cables {
@@ -900,22 +901,24 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     }
     // Cable cores: known cable, listed core, one connection per core.
     let mut core_use: BTreeMap<(String, String), Vec<usize>> = BTreeMap::new();
+    let cores = openecraft_core::netlist::wire_cores(connections);
     for (ni, net) in open.nets.iter().enumerate() {
         for (pi, id) in &net.wires {
             let Some(w) = prj.pages[*pi].wires.iter().find(|w| w.id == *id) else { continue };
-            if w.cable.is_empty() {
+            let (cable, core) = cores.get(&(*pi, w.id)).copied().unwrap_or((&w.cable, &w.core));
+            if cable.is_empty() {
                 continue;
             }
             let at = Some((*pi, w.id));
-            match prj.cable(&w.cable) {
-                None => v.push(openecraft_core::issue!(Severity::Error, at, "Wire assigned to unknown cable {}", w.cable)),
-                Some(_) if w.core.is_empty() => v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire without core designation", w.cable).discriminated("")),
-                Some(c) if !c.core_list().contains(&w.core) => {
-                    v.push(openecraft_core::issue!(Severity::Warning, at, "{}: core {} is not a core of the cable ({})", w.cable, w.core, c.cores).discriminated(w.core.clone()))
+            match prj.cable(cable) {
+                None => v.push(openecraft_core::issue!(Severity::Error, at, "Wire assigned to unknown cable {}", cable)),
+                Some(_) if core.is_empty() => v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire without core designation", cable).discriminated("")),
+                Some(c) if !c.core_list().iter().any(|k| k == core) => {
+                    v.push(openecraft_core::issue!(Severity::Warning, at, "{}: core {} is not a core of the cable ({})", cable, core, c.cores).discriminated(core.to_string()))
                 }
                 Some(_) => {}
             }
-            let users = core_use.entry((w.cable.clone(), w.core.clone())).or_default();
+            let users = core_use.entry((cable.to_string(), core.to_string())).or_default();
             if !users.contains(&ni) {
                 users.push(ni);
             }

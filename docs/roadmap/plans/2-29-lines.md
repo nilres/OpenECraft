@@ -95,8 +95,18 @@ Split by reader area (claimed on #1187):
   every reader of `Connection` (the cable reports of `reports.rs`, `reports/diagrams.rs`) reads the
   rows through it. The writes of `.core` are a ratchet (`openecraft/src/conventions/core_text.txt`). Equality test:
   on every sample the connections read from the rows equal those read from the wires.
-- **3b**: the readers of the wire fields themselves (`wires` check, pinout, tables, 3D routing, KBL, harness export,
-  wire list) move to the connections or the funnel; the writers drop the wire fields and the ratchet counts down.
+- **3b** (branch `feat/lines-3b`): the readers of the wire fields themselves move to the funnel. 3D routing, KBL, the
+  harness export and the wire list read `Connection` already (tests prove a row without wire fields shows); the
+  `wires` check, the pin-outs and the flat cable check of `pinout.rs`, the connection table and the core count of the
+  cables pane read `netlist::wire_cores` (the core of each wire as the connections that hold it read it; a wire of
+  connections on different cores keeps its own), of `netlist::cored` (the connections of the nets a core can be on,
+  without the cost of the whole project).
+- **3b-2**: the writers drop the wire fields and the ratchet (`core_text.txt`, writes only) counts down. Below the
+  funnel the wire fields are still read and must move first: `line::sync` / `follow` (the rows are written from
+  them), `connections_of` (the cable of a net and of a pair: `net_core`, `pair_cables`), `paths/core_routes.rs`
+  (cores decide the traced pairs, so the keys), the stale-row filter of `by_core_rows`, the colour named by a core
+  (`potentials.rs`), the core labels of the pages (`render/cable_labels.rs`), the device index (`index.rs`,
+  `index/query.rs`), `get_page` of the API (`builtin/pages.rs`) and the revision compare (`revision.rs`).
 - **3c**: shield rows replace `shielded` / `shield_ends` (migration).
 
 ### PR 4 to 6

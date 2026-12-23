@@ -43,13 +43,18 @@ fn nets(prj: &Project) -> (Netlist, Netlist) {
     (Netlist::build(prj, true), Netlist::build(prj, false))
 }
 
+fn found(prj: &Project) -> Vec<Issue> {
+    let (nl, open) = nets(prj);
+    problems(prj, &crate::netlist::cored(prj, &nl, &open))
+}
+
 #[test]
 fn the_face_shows_the_pins_of_the_part_with_the_spares() {
     let mut prj = Project::default();
     pairs(&mut prj, "-X1", &["1", "4"]);
     assign(&mut prj, "-X1", "GEN.CON-M8-3M");
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X1", &nl, &open);
+    let po = pinout(&prj, "-X1", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(po.layout.as_ref().map(|l| l.text()), Some("circle 4".to_string()));
     assert_eq!(po.coding, "A");
     let v: Vec<(&str, Option<usize>, bool)> = po.pins.iter().map(|p| (p.label.as_str(), p.slot, p.used())).collect();
@@ -59,7 +64,7 @@ fn the_face_shows_the_pins_of_the_part_with_the_spares() {
     let socket = pin_points(&po, Side::Socket, p(0.0, 0.0), 1.0);
     assert_eq!(pin.len(), 3);
     assert!((pin[0].1.x + socket[0].1.x).abs() < 1e-5 && (pin[0].1.y - socket[0].1.y).abs() < 1e-5);
-    assert!(problems(&prj).is_empty());
+    assert!(found(&prj).is_empty());
 }
 
 #[test]
@@ -67,7 +72,7 @@ fn plugs_without_a_pin_layout_get_a_row() {
     let mut prj = Project::default();
     pairs(&mut prj, "-X2", &["1", "2", "3"]);
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X2", &nl, &open);
+    let po = pinout(&prj, "-X2", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(po.layout, None);
     assert_eq!(po.face.slots.len(), 3);
     assert!(po.face.slots.iter().all(|s| s[1] == 0.0));
@@ -80,10 +85,25 @@ fn each_side_shows_its_wire_colour_and_targets() {
     prj.pages[0].wires.iter_mut().find(|w| w.id == below[0]).unwrap().color = "BN".into();
     sym(&mut prj, "coil", 100.0, 124.0, "-K1", "");
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X1", &nl, &open);
+    let po = pinout(&prj, "-X1", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(po.pins[0].pin.color, "BN");
     assert_eq!(po.pins[0].pin.targets, "-K1:A1");
     assert_eq!(po.pins[0].socket.targets, "");
+}
+
+/// Plan 2.29, PR 3b: a side shows the core of the row that carries its connection, also where its
+/// wire names none.
+#[test]
+fn a_side_shows_the_core_of_the_row_that_carries_its_connection() {
+    let mut prj = Project::default();
+    pairs(&mut prj, "-X1", &["1"]);
+    sym(&mut prj, "coil", 100.0, 124.0, "-K1", "");
+    prj.cables.push(Cable { id: 900, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() });
+    let (nl, open) = nets(&prj);
+    let key = crate::netlist::connections(&prj, &nl, &open)[0].key;
+    prj.cables[0].core_row_mut("2", || 901).unwrap().connection = Some(key);
+    let po = pinout(&prj, "-X1", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
+    assert_eq!((po.pins[0].pin.core.as_str(), po.pins[0].socket.core.as_str()), ("-W1:2", ""));
 }
 
 #[test]
@@ -98,23 +118,23 @@ fn a_flat_cable_connected_to_an_idc_connector_puts_core_n_on_pin_n() {
     let core = |id: u64| prj.pages[0].wires.iter().find(|w| w.id == id).map(|w| (w.cable.clone(), w.core.clone())).unwrap();
     assert_eq!(core(below[0]), ("-W20".to_string(), "2".to_string()));
     assert_eq!(core(below[1]).1, "1");
-    assert!(problems(&prj).is_empty(), "{:?}", problems(&prj).iter().map(|i| i.message()).collect::<Vec<_>>());
+    assert!(found(&prj).is_empty(), "{:?}", found(&prj).iter().map(|i| i.message()).collect::<Vec<_>>());
     // Ribbon cables are grey with core 1 marked red.
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X20", &nl, &open);
+    let po = pinout(&prj, "-X20", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     let pin = |l: &str| po.pins.iter().find(|p| p.label == l).unwrap();
     assert_eq!((pin("1").pin.color.as_str(), pin("2").pin.color.as_str()), ("RD", "GY"));
     assert_eq!(pin("3").pin.core, "-W20:3");
     // A colour set on the core wins, as on the page (#1059).
     prj.pages[0].wires.iter_mut().find(|w| w.id == below[1]).unwrap().color = "BU".into();
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X20", &nl, &open);
+    let po = pinout(&prj, "-X20", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(po.pins.iter().find(|p| p.label == "1").unwrap().pin.color, "BU");
     assert_eq!(po.pins.len(), 10);
     // A core on the wrong pin, and a cable of another width.
     prj.pages[0].wires.iter_mut().find(|w| w.id == below[2]).unwrap().core = "5".into();
     prj.cables[0].cores = "1 2 3 4 5 6 7 8".into();
-    let msgs: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();
+    let msgs: Vec<String> = found(&prj).iter().map(|i| i.message()).collect();
     assert!(msgs.contains(&"-X20: core 5 of flat cable -W20 lands on pin 3".to_string()), "{msgs:?}");
     assert!(msgs.contains(&"Flat cable -W20 has 8 cores, the IDC connector -X20 has 10 pins".to_string()), "{msgs:?}");
     assert!(connect_flat_cable(&mut prj, "-W99", "-X20", Side::Pin).is_err());
@@ -125,10 +145,10 @@ fn pins_the_part_does_not_have_are_reported() {
     let mut prj = Project::default();
     pairs(&mut prj, "-X1", &["1", "7"]);
     assign(&mut prj, "-X1", "GEN.CON-M8-3M");
-    let msgs: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();
+    let msgs: Vec<String> = found(&prj).iter().map(|i| i.message()).collect();
     assert_eq!(msgs, ["-X1: pin 7 is not a pin of the part GEN.CON-M8-3M"]);
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X1", &nl, &open);
+    let po = pinout(&prj, "-X1", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(po.pins.last().map(|p| (p.label.as_str(), p.slot)), Some(("7", None)));
 }
 
@@ -155,7 +175,7 @@ fn hermaphroditic_parts_name_both_faces() {
     pairs(&mut prj, "-X5", &["1", "2"]);
     assign(&mut prj, "-X5", "GEN.CON-BAT-50");
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X5", &nl, &open);
+    let po = pinout(&prj, "-X5", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(caption(&po, Side::Pin), format!("{}  GEN.CON-BAT-50", Side::Pin.title()));
     assert_eq!(caption(&po, Side::Socket), format!("{}  GEN.CON-BAT-50", Side::Socket.title()));
     // Free positions of an appliance inlet: earth contact above line and neutral.
@@ -163,8 +183,8 @@ fn hermaphroditic_parts_name_both_faces() {
     assign(&mut prj, "-X6", "GEN.CON-IEC-C14");
     pairs(&mut prj, "-X6", &["L", "N", "PE"]);
     let (nl, open) = nets(&prj);
-    let po = pinout(&prj, "-X6", &nl, &open);
+    let po = pinout(&prj, "-X6", &nl, &open, &crate::netlist::cored(&prj, &nl, &open));
     assert_eq!(po.pins.iter().map(|p| p.slot).collect::<Vec<_>>(), [Some(0), Some(1), Some(2)]);
     assert!(po.face.slots[2][1] < po.face.slots[0][1]);
-    assert!(problems(&prj).is_empty());
+    assert!(found(&prj).is_empty());
 }

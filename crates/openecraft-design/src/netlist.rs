@@ -687,6 +687,37 @@ pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
     }
 }
 
+/// [`connections`] of the nets a cable core can be on: those whose wires name a cable, those of
+/// the pre-planned points and those of the ends of the connections a core row carries. What
+/// [`wire_cores`] needs, without the cost of the connections of the whole project.
+pub fn cored(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
+    let wires = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty()).filter_map(|w| open.wire_net.get(&w.id));
+    let rows = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends()).filter_map(|end| open.pin_net.get(&end));
+    let nets: HashSet<usize> = wires.chain(rows).copied().collect();
+    let mut out = connections_of(prj, nl, open, |i| nets.contains(&i));
+    by_core_rows(prj, &mut out);
+    out
+}
+
+/// The cable and core of each wire (page index, wire id) as the connections that hold it read
+/// them (plan 2.29, PR 3: from the core rows): where all of them name the same core. The
+/// connections of a net without traced routes share its wires, so a wire of several cores, one
+/// of a connection without a core and one of no connection is left out: its own fields are what
+/// is known of it.
+pub fn wire_cores(connections: &[Connection]) -> HashMap<(usize, u64), (&str, &str)> {
+    let mut out: HashMap<(usize, u64), Option<(&str, &str)>> = HashMap::new();
+    for c in connections {
+        let value = (c.cable.as_str(), c.core.as_str());
+        for w in c.wires.iter() {
+            let held = out.entry(*w).or_insert(Some(value));
+            if *held != Some(value) {
+                *held = None;
+            }
+        }
+    }
+    out.into_iter().filter_map(|(w, v)| Some((w, v.filter(|(cable, core)| !cable.is_empty() && !core.is_empty())?))).collect()
+}
+
 /// [`connections`] of the nets of `open` whose index `keep` takes only (and the pre-planned
 /// ones), with the cable and core of their wires: the same connections of those nets, without
 /// the cost of the others.

@@ -55,8 +55,11 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
     let mut out = CablesOut::default();
     let mut steps = Vec::new();
     let mut used: std::collections::HashMap<String, std::collections::BTreeSet<String>> = Default::default();
-    for w in session.prj.pages.iter().flat_map(|pg| pg.wires.iter()).filter(|w| !w.cable.is_empty()) {
-        used.entry(w.cable.clone()).or_default().insert(w.core.clone());
+    // The cable and core of a wire as its connection reads them from the core rows.
+    let cores = openecraft_core::netlist::wire_cores(&session.analysis.connections);
+    let wires = session.prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().map(move |w| ((pi, w.id), w)));
+    for (cable, core) in wires.map(|(at, w)| cores.get(&at).copied().unwrap_or((&w.cable, &w.core))).filter(|(cable, _)| !cable.is_empty()) {
+        used.entry(cable.to_string()).or_default().insert(core.to_string());
     }
     let mut bus_links: std::collections::HashMap<String, usize> = Default::default();
     for l in session.prj.plc.connections.iter().filter(|l| !l.cable.is_empty()) {
