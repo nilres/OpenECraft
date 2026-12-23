@@ -1314,6 +1314,7 @@ Import workspaces…	Importar espaços de trabalho…
 Imported	Importado
 Imported {}	{} importado
 Imported {} entries of the property library	{} entradas da biblioteca de propriedades importadas
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} entradas da biblioteca de propriedades importadas; mantidas as revisões mais recentes do projeto: {}
 Imported {} into the parts database	{} importado para o banco de dados de peças
 Imported {} macros	{} macros importadas
 Imported {} page templates	{} modelos de página importados
@@ -1844,6 +1845,7 @@ Not declared	Não declarada
 Not every setting of the settings files of this computer could be read	Nem todas as configurações dos arquivos de configurações deste computador puderam ser lidas
 Not found: {}	Não encontrado: {}
 Not imported, as a standard of the project has them: {}	Não importados, pois uma norma do projeto os tem: {}
+Not imported, as the project has newer revisions of them: {}	Não importados, pois o projeto tem revisões mais recentes deles: {}
 Not in the project parts – synchronize in parts management	Não está nas peças do projeto – sincronize no gerenciamento de peças
 Not known until the project is checked again	Desconhecido até o projeto ser verificado novamente
 Not led through its control points: see the messages	Não passa pelos seus pontos de passagem: veja as mensagens
