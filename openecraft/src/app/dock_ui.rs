@@ -982,7 +982,6 @@ impl App {
 }
 
 
-/// Size of the icon of a tab and its margin on either side.
 /// The place of a window of its own for `pane` with its title bar under the pointer.
 fn undock_place(ctx: &egui::Context, pane: Pane) -> crate::pane_windows::Geometry {
     let size = match pane {
@@ -998,6 +997,7 @@ fn undock_place(ctx: &egui::Context, pane: Pane) -> crate::pane_windows::Geometr
 /// gives way to it.
 const OWN_DROP: &str = "own_drop";
 
+/// Size of the icon of a tab and its margin on either side.
 const TAB_ICON: f32 = 14.0;
 const TAB_MARGIN: f32 = 4.0;
 /// The frame between the panes.
