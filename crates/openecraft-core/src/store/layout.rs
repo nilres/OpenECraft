@@ -2023,10 +2023,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// values of an object in a record of its own in group files by its id (split layout 7, #1211); 22 the
 /// library files of the numbering schemes of the revision index (roadmap F19.4); 23 the foreign keys
 /// of each system in a file of their own (split layout 8, 3.22 follow-ups PR 4); 24 the library files
-/// of the segment definitions (roadmap 2.28 PR 3). A save or
+/// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
+/// (roadmap 2.44 PR 5). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub const FOLDER_LAYOUT: u32 = 24;
+pub const FOLDER_LAYOUT: u32 = 25;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

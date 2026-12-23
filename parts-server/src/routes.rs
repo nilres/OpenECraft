@@ -106,8 +106,8 @@ impl AppState {
         AppState { cloudflare: Some(Arc::new(verifier)), ..self }
     }
 
-    pub fn with_trusted_proxies(self, proxies: Vec<std::net::IpAddr>) -> AppState {
-        AppState { trusted_proxies: TrustedProxies(proxies), ..self }
+    pub fn with_trusted_proxies(self, trusted_proxies: TrustedProxies) -> AppState {
+        AppState { trusted_proxies, ..self }
     }
 
     pub fn with_registration(self, fixed: Option<bool>) -> AppState {

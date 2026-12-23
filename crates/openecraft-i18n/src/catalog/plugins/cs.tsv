@@ -1243,6 +1243,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selektivní až 
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivita a záložní ochrana dvojic přístrojů z tabulek výrobců podle čísla artiklu; přidá, nahradí nebo odebere položku
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Přesune symboly, texty, obrázky a tvary za ostatní stejného druhu
 Separator: semicolon, comma or tab	Oddělovač: semicolon, comma nebo tab
+Sequences of commands kept in the project, each a command of its own	Posloupnosti příkazů uložené v projektu, každá je samostatným příkazem
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Nastaví nastavení pro projekt; úroveň projektu má přednost před uživatelem, pracovní stanicí a firmou (kromě nastavení tohoto počítače, jako je project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Nastaví, jak se zobrazují křížové odkazy (pouze zadaná nastavení), a zobrazí nastavení
 Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky propojky

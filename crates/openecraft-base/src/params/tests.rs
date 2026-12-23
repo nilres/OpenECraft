@@ -104,3 +104,13 @@ fn values_ranges_and_defaults_are_declared_and_checked() {
     let p: Param = serde_json::from_value(json!({ "name": "format", "kind": "str", "values": ["json"] })).unwrap();
     assert_eq!(p.values.as_ref().map(|v| v.list()), Some(vec!["json"]));
 }
+
+#[test]
+fn a_typed_number_is_finite() {
+    assert_eq!(Kind::Num.parse(" 2.5 "), Some(json!(2.5)));
+    assert_eq!(Kind::Points.parse("1,2 3,4"), Some(json!([[1.0, 2.0], [3.0, 4.0]])));
+    for raw in ["nan", "NaN", "inf", "-inf", "infinity", "1e999"] {
+        assert_eq!(Kind::Num.parse(raw), None, "{raw}");
+        assert_eq!(Kind::Points.parse(&format!("1,{raw}")), None, "{raw}");
+    }
+}
