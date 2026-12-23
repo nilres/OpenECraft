@@ -534,7 +534,12 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     copy_properties(&stage, to, values, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
     let mut at = at.min(to.pages.len());
-    let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).filter(|n| !n.is_empty()).cloned().collect();
+    // Those of switched-off wires too: they come back with their option.
+    let held = to.switched_off().filter_map(|item| match item {
+        crate::options::Item::ConnDef(c) => Some(&c.number),
+        _ => None,
+    });
+    let numbers: BTreeSet<String> = to.whole_pages().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).chain(held).filter(|n| !n.is_empty()).cloned().collect();
     // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
     let mut new = BTreeMap::new();
     // Those of all copied pages, for the placements of a function on another one.
