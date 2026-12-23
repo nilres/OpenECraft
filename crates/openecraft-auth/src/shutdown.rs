@@ -21,5 +21,6 @@ pub async fn stop_requested() {
     tokio::signal::ctrl_c().await.ok();
 }
 
-#[cfg(all(test, unix))]
+#[cfg(unix)]
+#[cfg(test)]
 mod tests;

@@ -530,6 +530,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Объект
 Off	Откл.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)

@@ -107,7 +107,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "convert_project",
-        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive"),
+        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"),
         params: &[
             param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")),
             optional("output", Kind::Str, tr_const!("Project file to write (default: the file itself; archives: next to it as .oec)")),
@@ -294,7 +294,11 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
                 // A file of an older format is not rewritten: say how to upgrade it here.
                 let entry = Entry::load(&name, None);
                 if entry.error.is_empty() && entry.format < openecraft_core::model::FORMAT {
-                    item["upgrade"] = json!(if entry.archive { tr("Convert the archive with convert_project first") } else { tr("Open it with upgrade and save it, or convert it with convert_project") });
+                    item["upgrade"] = if entry.archive {
+                        json!(tr("Convert the archive with convert_project first"))
+                    } else {
+                        json!(format!("{}. {}", tr("Open it with upgrade and save it, or convert it with convert_project"), crate::session::older_versions()))
+                    };
                 }
                 out.push(item);
             }
