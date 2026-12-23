@@ -309,8 +309,11 @@ when an open or a save elsewhere fails, so that it never writes the files beside
 the journal before the tool answers, also without a guest (once per tool call; the editor still does not wait per
 edit). Amended with PR 5c after the merge with master: a fold that keeps foreign files makes the run's changes
 since the fold before, guests' steps included, again on the project it reads (`Session::read_foreign`); where both
-changed one value the files keep theirs and the answer counts it (the editor host still drops its changes to such
-a file and says so). Kept as decided: tools name a project folder, not a folder above it.
+changed one value the files keep theirs and the answer counts it. Amended after the replay dialog: the editor host
+does the same with the same code (`store::replay::redo`; `Session::settle_foreign`, between two frames and never while
+an edit is open), its steps stay undoable, and where both changed one value the replay dialog asks. A conflict not
+decided when the project closes goes into the journal as a line of its own (`undecided_conflicts`), so the next open
+asks again. Files that cannot be read leave the lines in the journal; the read is tried again. Kept as decided: tools name a project folder, not a folder above it.
 Amended with PR 5c, **staged saves** (left for later by PR 5b): a fold or commit of a folder written under the
 lease of a share (`ProjectFolderStore::stage_under`, `Session::host_under_lease`; `lease::Held` shares the lease
 between the saves and the heartbeat) is staged in the fence `.save/<n>/` of its session (`fold::apply_staged`):

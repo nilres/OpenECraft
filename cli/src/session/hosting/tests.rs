@@ -431,6 +431,7 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     s.fold_now().unwrap();
     assert_eq!((stored(&file).info.name.as_str(), s.project().unwrap().info.name.as_str()), ("Their name", "Their name"));
     assert!(s.take_warnings().iter().any(|w| w.contains("1 changes made here were left out")));
+    assert_eq!(s.replay_conflicts().len(), 1, "`take_replayed` can take it");
     // The next step reaches the files.
     rename_in_run(&mut s, "Ours again").unwrap();
     s.fold_now().unwrap();

@@ -438,7 +438,8 @@ pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> 
     waiting.sort_by_key(|l| l.seq);
     let running = running(fs, project_dir);
     let live = |l: &Line| running.iter().any(|(client, session)| *client == l.client && *session == l.session);
-    kept.into_iter().chain(waiting).map(|l| past_of(l, &own, live(l), me)).collect()
+    let steps = kept.into_iter().chain(waiting).filter(|l| l.command != super::replay::UNDECIDED);
+    steps.map(|l| past_of(l, &own, live(l), me)).collect()
 }
 
 /// The lines numbered above `after` in the newest days of the history of `client`: what the

@@ -15,8 +15,7 @@
 //! would only make the next program wait for it ([`Session::hosts`]).
 
 use super::{join_host, step_txn, with_origin, Session};
-use openecraft_core::engine::journal::Line;
-use openecraft_core::engine::{self, replay as replay_line, ClientId, Op, Txn};
+use openecraft_core::engine::{self, Op, Txn};
 use openecraft_core::fsys::{self, Native};
 use openecraft_core::model::Project;
 use openecraft_core::store::journal::{self, Journal};
@@ -282,8 +281,7 @@ impl Session {
     fn read_foreign(&mut self, foreign: usize, before: Option<&Project>) -> Result<(), String> {
         let path = self.path.clone().ok_or_else(super::no_project)?;
         let loaded = ProjectFolderStore::open(&path)?.load()?;
-        let mine = before.zip(self.project.as_ref()).map(|(before, now)| engine::diff(before, now)).unwrap_or_default();
-        let mine = Txn::new(ClientId(0), self.origin, "foreign_files", 0, mine.into_iter().map(Op::Typed).collect());
+        let mine = before.cloned().zip(self.project.clone());
         // The folder stays hosted: the project is replaced under it.
         let (hosting, replayed) = (self.hosting.take(), self.replayed.take());
         // The lines in the journal are the history of the steps so far.
@@ -298,18 +296,18 @@ impl Session {
             h.host.reset(h.journal.seq());
             (h.retry, h.urgent) = (None, false);
         }
-        let mut report = replay_line::Report::default();
-        if let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) {
-            let mut next = prj.clone();
-            replay_line::replay(&mut next, &Line::at(0, 0, "", &mine, 0), &mut report);
+        let seq = self.hosting.as_ref().map_or(0, |h| h.journal.seq());
+        if let (Some(h), Some(prj), Some((before, now))) = (&mut self.history, &mut self.project, mine) {
+            let (next, report) = replay::redo(prj, &before, &now, seq);
+            self.replay_conflicts = report.conflicts.clone();
             if report.changed() && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files")) {
                 *prj = next;
             }
         }
         self.journal_steps();
-        self.warnings.push(tr_fmt!("Another program changed files of the project meanwhile ({}): the project was read again with them and the changes made here were made on it again", foreign));
-        if !report.conflicts.is_empty() {
-            self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", report.conflicts.len()));
+        self.warnings.push(replay::redone_note(foreign));
+        if !self.replay_conflicts.is_empty() {
+            self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", self.replay_conflicts.len()));
         }
         Ok(())
     }
