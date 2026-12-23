@@ -1910,6 +1910,9 @@ pub fn kind_written(kind: &str, files: &Files) -> bool {
     files.contains_key(&format!("{folder}{ORDER}.json")) || (BY_DEVICE.contains(&kind) && files.range(folder.clone()..).next().is_some_and(|(name, _)| name.starts_with(&folder)))
 }
 
+/// The rows of a table by device: tag and id.
+type TagIds<'a> = Vec<(&'a String, Option<u64>)>;
+
 /// The files of the grouped kinds a store may hold for the records of `projects` that `files`
 /// does not write while it writes their kind (it is not `kept`): the group file and the file of
 /// its own of each id, and the record file of a layout before 5; the part files of a layout
@@ -1927,7 +1930,7 @@ pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> B
         // The rows of the tables by device in files named by their tags (layout 8 and before) or ids
         // (layout 9), and in the group files of their ids.
         let id_of = |id: Option<u64>| id.filter(|id| !crate::model::by_device::is_pending(*id) && keyed(*id));
-        let tables: [(&str, Vec<(&String, Option<u64>)>); 4] = [
+        let tables: [(&str, TagIds); 4] = [
             ("devices", prj.devices.keys().map(|tag| (tag, id_of(prj.devices.id_of(tag.as_str())))).collect()),
             ("strips", prj.strips.keys().map(|tag| (tag, id_of(prj.strips.id_of(tag.as_str())))).collect()),
             ("plugs", prj.plugs.keys().map(|tag| (tag, id_of(prj.plugs.id_of(tag.as_str())))).collect()),

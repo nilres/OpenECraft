@@ -1447,6 +1447,8 @@ fn the_device_files_of_a_benchmark_project_are_one_per_16_devices() {
     let groups = files.keys().filter(|name| name.starts_with("data/devices/") && range_file(name)).count();
     assert!(devices > 1000 && row_files(&files).is_empty(), "{devices}");
     assert!(groups <= devices.div_ceil(GROUP as usize) * 5 / 4, "{devices} devices in {groups} group files");
+}
+
 /// Two branches of a project with a record of a plugin, which neither has the plugin for.
 #[test]
 fn records_of_a_plugin_are_stored_and_merged_field_by_field() {
