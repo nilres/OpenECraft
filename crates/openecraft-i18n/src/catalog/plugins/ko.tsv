@@ -12,6 +12,7 @@ A new formula {} needs its formula	새 수식 {}에는 수식이 필요합니다
 A new page type needs the built-in type it is based on: {}	새 페이지 유형에는 기반이 되는 기본 제공 유형이 필요합니다: {}
 A page type key is lower case letters, digits and _: {}	페이지 유형 키는 소문자, 숫자, _로 구성됩니다: {}
 A page type that connects automatically must be analysed	자동으로 연결하는 페이지 유형은 분석되어야 합니다
+A pipe run keeps its corners: remove it and add it anew	배관 경로의 모서리는 변경할 수 없습니다: 제거한 후 다시 추가하십시오
 A report definition named {} exists already	{}라는 이름의 보고서 정의가 이미 있습니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
@@ -64,6 +65,7 @@ Aligns symbols, texts and graphics to a common edge or centre; connected wire en
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	건물 평면도에서 중심선의 모든 점 (x, z, mm), 시작점부터 출구까지
 Allow renaming onto an identifier in use: both become one	사용 중인 식별자로 이름 바꾸기 허용: 둘이 하나가 됩니다
 Allowed classes, comma separated: power, control, signal, fluid (default all)	쉼표로 구분된 허용 클래스: power, control, signal, fluid(기본값 모두)
+Allowed classes, comma separated: power, control, signal, fluid (empty: all)	쉼표로 구분된 허용 클래스: power, control, signal, fluid(비어 있으면 모두)
 Allowed values separated by commas (empty: any value)	쉼표로 구분된 허용 값(비우면 모든 값)
 Also create a bus cable for every connection without cable	케이블이 없는 모든 연결에 버스 케이블도 만들기
 Also give the daylight autonomy and the hours of sun at every point of the grid	그리드의 모든 점에서 주광 자립도와 일조 시간도 제공
@@ -142,6 +144,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	배치된 심볼을 변경합니다. 심볼을 이동하면 연결된 전선 끝이 따라갑니다
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	참조 도면을 변경합니다: 이름, 연결된 파일, 배치(원점, 배율, 각도), 흐리게 그리는 정도, 표시 및 인쇄할 레이어
 Changes a region (only the given properties); the devices in it follow	영역을 변경합니다(지정한 속성만). 안의 장치가 따라갑니다
+Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	배선 경로를 변경합니다: 모서리 점, 높이, 너비, 종류, 클래스, 예비 및 이름; 경로를 닫거나 길이를 지정합니다
 Changes a text (only the given properties)	텍스트를 변경합니다(지정한 속성만)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	건물의 접지극을 변경합니다: 위치, 길이, 벽과의 거리, 깊이, 메시, 부품 또는 부스바; 이름을 바꾸거나 삭제합니다
 Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out	피난 경로를 변경합니다: 이름, 너비, 모든 점, 또는 이동, 추가, 제거할 점 하나
@@ -505,6 +508,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 Hyperlink (URL)	하이퍼링크(URL)
+ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
 IT system with distributed neutral	중성선이 배선된 IT 계통
 Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge	작업 영역이 놓이는 가구의 ID: 가구의 위치, 크기, 윗면을 따릅니다
@@ -863,6 +867,7 @@ No region with id {}	id가 {}인 영역이 없습니다
 No report definition named {}	{}이라는 이름의 보고서 정의가 없습니다
 No routed item {}	배선 경로가 지정된 항목 {} 없음
 No routing path or reservation {}	배선 경로 또는 예약 {} 없음
+No routing path {}	배선 경로 {} 없음
 No rule for {} and {}	{}과(와) {}에 대한 규칙이 없습니다
 No rule library or rule set {}	규칙 라이브러리 또는 규칙 세트 {} 없음
 No safety function {}	안전 기능 {} 없음
