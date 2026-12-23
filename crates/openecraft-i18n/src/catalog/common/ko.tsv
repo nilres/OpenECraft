@@ -996,6 +996,7 @@ yes	예
 {} lx, uniformity {}	{} lx, 균제도 {}
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
+{} on page {}	페이지 {1}의 {0}
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} symbols	심볼 {}개
