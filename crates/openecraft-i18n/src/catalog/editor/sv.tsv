@@ -279,6 +279,7 @@ Ask again before this change	Fråga igen före den här ändringen
 Ask or tell the assistant… # names a page or device, / a prompt	Fråga assistenten eller ge den en uppgift… # anger en sida eller apparat, / en prompt
 Ask the AI assistant	Fråga AI-assistenten
 Ask the AI assistant about the selection	Fråga AI-assistenten om markeringen
+Asks before the two devices are joined	Frågar innan de två apparaterna slås ihop
 Aspects of the pages	Sidornas aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, beteckningar och arbetsområden som en fil för andra projekt
 Assembly {}	Byggrupp {}
@@ -798,6 +799,7 @@ Device numbering…	Apparatnumrering…
 Device properties	Apparategenskaper
 Device selection	Apparatval
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
+Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
 Devices ({})	Apparater ({})
 Devices are not copied: a device is placed once.	Apparater kopieras inte: en apparat placeras en gång.
@@ -1594,6 +1596,7 @@ Measured	Uppmätt
 Measures against common cause failure (at least 65 points)	Åtgärder mot fel med gemensam orsak (minst 65 poäng)
 Median illuminance outside	Median av belysningsstyrkan utomhus
 Merge a symbol library file	Sammanfoga en symbolbiblioteksfil
+Merge devices	Slå ihop apparater
 Merged with the parts already known: {}	Sammanfogade med redan kända artiklar: {}
 Messages ({})	Meddelanden ({})
 Messages of this session	Meddelanden från denna session
@@ -2972,6 +2975,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Rummens dagsljus över tomtens väderår: den andel av användningstimmarna där det ensamt når den krävda belysningsstyrkan, de för mörka och för ljusa timmarna, soltimmarna och varje timme under året för det valda rummet
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagarna från vänster till höger, varje dags timmar nerifrån och upp, i färgerna för medelbelysningsstyrkan över arbetsplanet; linjerna markerar användningstimmarna
 The definition was changed meanwhile: Save replaces that version	Definitionen har ändrats under tiden: Spara ersätter den versionen
+The description and the values of the existing device stay; only missing ones are filled in.	Beskrivningen och värdena för den befintliga apparaten behålls; bara de som saknas fylls i.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier

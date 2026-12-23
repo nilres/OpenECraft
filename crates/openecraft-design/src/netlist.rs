@@ -652,13 +652,44 @@ pub struct Connection {
 /// Terminals on a jumper, a busbar or the mounting rail are connected already
 /// ([`crate::strips::Joints`]): a connection between two of them is that jumper
 /// ([`Connection::joint`]), and a chain takes no second wire to them.
-/// Fluid nets are left out (see [`crate::fluid::hoses`]).
+/// Fluid nets are left out (see [`crate::fluid::hoses`]). The cable and core of a connection
+/// are those of the core row that carries its key ([`by_core_rows`]), else those of its wires.
 pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
-    connections_of(prj, nl, open, |_| true)
+    let mut out = connections_of(prj, nl, open, |_| true);
+    by_core_rows(prj, &mut out);
+    out
+}
+
+/// The cable and core of each connection whose key a core row carries, as that row gives them
+/// (plan 2.29, PR 3); the others keep those of their wires. A row of a core that wires name for
+/// other connections only is out of date (a wire reconnected: [`crate::line::follow`] looks at
+/// the cores of the wires, not at their ends) and is not read.
+// shortcut: parallel cores share a key (plan 2.20, question 9), so connections of a key held twice keep the cores of their wires; read the rows once the key has an occurrence.
+pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
+    if prj.cables.iter().all(|c| c.core_rows.is_empty()) {
+        return;
+    }
+    let rows = {
+        let mut drawn: HashMap<(&str, &str), HashSet<ConnectionKey>> = HashMap::new();
+        for c in connections.iter().filter(|c| !c.core.is_empty()) {
+            drawn.entry((c.cable.as_str(), c.core.as_str())).or_default().insert(c.key);
+        }
+        crate::model::line::carried(&prj.cables, |cable, core, key| drawn.get(&(cable, core)).is_none_or(|keys| keys.contains(&key)))
+    };
+    let mut keys: HashMap<ConnectionKey, usize> = HashMap::new();
+    for c in connections.iter() {
+        *keys.entry(c.key).or_default() += 1;
+    }
+    for c in connections.iter_mut().filter(|c| keys[&c.key] == 1) {
+        if let Some(&(cable, core)) = rows.get(&c.key) {
+            *c = Connection { cable: cable.into(), core: core.into(), ..c.clone() };
+        }
+    }
 }
 
 /// [`connections`] of the nets of `open` whose index `keep` takes only (and the pre-planned
-/// ones): the same connections of those nets, without the cost of the others.
+/// ones), with the cable and core of their wires: the same connections of those nets, without
+/// the cost of the others.
 pub fn connections_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
     let assigned = crate::harness::assigned(prj);
     let tees = junctions::Tees::new(prj);
