@@ -506,7 +506,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("placements", &["engine", "model", "representation", "symbols"]),
     ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
-    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
+    ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
+    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols", "symlib"]),
     ("engine", &["geom", "model", "objectid", "options"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
@@ -536,14 +537,15 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "points", "properties", "units"]),
-    ("props", &["draw", "frame", "geom", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
+    ("props", &["draw", "frame", "geom", "graphics", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
     // 5 feature logic and page editing
-    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
+    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbol_inputs", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
     // panel, installation, electrical, inspection, loads, emc: the kind of a placed symbol by its
     // function definition (`functions::kind_of`, `functions::residual_release`, #1065)
     ("panel", &["climate", "electrofluid", "functions", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
-    ("climate", &["issue", "model", "panel", "parts", "sizing", "table"]),
+    // climate: the power loss of a device is its property `device.power_loss` (#1473)
+    ("climate", &["issue", "model", "panel", "parts", "properties", "sizing", "strips", "table"]),
     ("manufacturing", &["geom", "model", "panel", "parts", "production"]),
     ("routing", &["cabledef", "conndef", "device_boxes", "frame", "geom", "model", "netlist", "ops", "settings", "symbols", "symlib"]),
     ("routing3d", &["fluid", "geom", "harness", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),
@@ -577,7 +579,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("loads", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "rules", "sizing", "symbols"]),
     ("emc", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
     ("safety", &["issue", "model", "sizing"]),
-    ("rules", &["electrical", "issue", "model", "netlist", "parts", "potentials", "production", "routing3d", "sizing", "symbols"]),
+    ("rules", &["climate", "electrical", "issue", "model", "netlist", "parts", "potentials", "production", "routing3d", "sizing", "symbols"]),
     ("singleline", &["fluid", "geom", "index", "issue", "model", "netlist", "ops", "structure", "symbols"]),
     ("simulation", &["analysis", "electrical", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "production", "properties", "protection", "render", "sizing", "svg", "symbols", "table", "electrofluid", "fluid", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
@@ -598,7 +600,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
     ("transfer", &["forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
-    ("graphics", &["document", "geom", "model"]),
+    ("graphics", &["document", "geom", "model", "text"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("text_fields", &["field", "forms", "geom", "index", "model", "netlist", "panel", "properties", "props", "render", "symbols", "tables", "text_height"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
@@ -648,7 +650,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 8 project files, sharing, verification
     ("collab", &["error_kind", "inspection", "model", "options", "placements", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
+    ("storage", &["archive", "document", "error_kind", "format_lang", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
@@ -1206,6 +1208,24 @@ fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
 #[test]
 fn the_cable_text_guard_counts_assignments_and_borrows() {
     assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();\nlet g = &h.cable;", ".cable", true), 3);
+}
+
+/// The ratchet of the core texts (`core_text.txt`, plan 2.29 PR 3): the core a connection runs on
+/// is read from the core row of its cable that carries its key (`netlist::by_core_rows`); the
+/// core of a wire is no longer a place to write it. `.core = …`, `&mut x.core` and
+/// `x.core.clear()` are counted per file, the counts may only fall.
+const CORE_TEXT_WRITES: &str = include_str!("core_text.txt");
+
+#[test]
+fn core_texts_are_not_written_beyond_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".core", true)))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = ratchet_problems(&found, &listed_writes(CORE_TEXT_WRITES, "core_text.txt"));
+    assert!(problems.is_empty(), "core text guard (openecraft/src/conventions/core_text.txt): put the connection on the core row of the cable (`assign_core`, `Cable::core_row_mut`), the wire fields count down:\n{}", problems.join("\n"));
 }
 
 /// The ratchet of the device texts of the cabinet layouts (`layout_text.txt`, plan 2.2b PR 3): the
@@ -1906,18 +1926,21 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 35] = [
+    const READERS: [(&str, &str); 48] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
+        ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
         ("crates/openecraft-api/src/builtin/tables.rs", "the command find, when it is asked for"),
         ("crates/openecraft-canvas/src/editor.rs", "the page shown draws it faint"),
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
+        ("crates/openecraft-core/src/cross_select.rs", "the data of a device with a switched-off function stays"),
         ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
         ("crates/openecraft-core/src/project_copy.rs", "a copy without pages has no switched-off ones"),
         ("crates/openecraft-core/src/render/switched_off.rs", "the faint drawing, for the editor alone"),
+        ("crates/openecraft-core/src/report_blocks.rs", "the pages of a renamed report block"),
         ("crates/openecraft-core/src/revision.rs", "a release covers what is switched off"),
-        ("crates/openecraft-core/src/storage.rs", "the files of a project"),
         ("crates/openecraft-core/src/search.rs", "the search finds it when it is asked for"),
+        ("crates/openecraft-core/src/storage.rs", "the files of a project"),
         ("crates/openecraft-core/src/subproject.rs", "a subproject takes it along"),
         ("crates/openecraft-core/src/transfer.rs", "a copied page takes it along"),
         ("crates/openecraft-core/src/verify.rs", "the integrity of all data"),
@@ -1926,19 +1949,29 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-design/src/ops.rs", "names and references follow a rename"),
         ("crates/openecraft-design/src/strips.rs", "a jumper to a terminal that is switched off is no loose end"),
         ("crates/openecraft-model/src/changes.rs", "what an edit touched"),
+        ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
+        ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),
         ("crates/openecraft-model/src/identity.rs", "ids in use"),
+        ("crates/openecraft-model/src/maintenance.rs", "what only switched-off content uses is in use"),
         ("crates/openecraft-model/src/model.rs", "the field of a page"),
         ("crates/openecraft-model/src/model/jumper_links.rs", "the upgrade of older files"),
         ("crates/openecraft-model/src/model/options.rs", "the lists themselves"),
         ("crates/openecraft-model/src/model/page_graphics.rs", "the drawings of all pages"),
+        ("crates/openecraft-model/src/model/potentials.rs", "connection classes follow a rename"),
         ("crates/openecraft-model/src/model/structure_levels.rs", "the levels of all identifiers"),
         ("crates/openecraft-model/src/model/structure_refs.rs", "the rows of all identifiers"),
         ("crates/openecraft-model/src/options.rs", "the filter"),
         ("crates/openecraft-model/src/placements.rs", "a function that is switched off is not gone"),
         ("crates/openecraft-model/src/properties.rs", "the property values of all symbols"),
+        ("crates/openecraft-model/src/props.rs", "the property arrangement of all symbols"),
+        ("crates/openecraft-model/src/schema.rs", "a renamed property of all symbols"),
+        ("crates/openecraft-model/src/sections.rs", "page names follow the number of their section"),
+        ("crates/openecraft-model/src/structure.rs", "page codes follow a rename, those in use stay"),
         ("crates/openecraft-model/src/structure/segments.rs", "the identifiers in use"),
         ("crates/openecraft-model/src/structure/tag_fields.rs", "the tags of all symbols"),
+        ("crates/openecraft-model/src/symlib.rs", "a symbol in use on switched-off content is in use"),
         ("crates/openecraft-model/src/text_sizes.rs", "the upgrade of older files"),
+        ("crates/openecraft-model/src/translation.rs", "the texts in use"),
         ("crates/openecraft-model/src/working_copy.rs", "new ids for all objects"),
         ("crates/openecraft-panes/src/app/switched_off_ui.rs", "the faint pages of the page list and their window"),
         ("openecraft/src/app/switched_off_ui.rs", "the option of a faint item or page"),
@@ -1956,7 +1989,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 28] = [
+    const NAMES: [&str; 30] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -1967,6 +2000,7 @@ fn reads_switched_off(code: &str) -> bool {
         "switched_off_ids",
         "switched_off_in",
         "each_switched_off_mut",
+        "each_symbol_mut",
         "switched_off_members",
         "carry_switched_off",
         "drop_switched_off_pages",
@@ -1984,6 +2018,7 @@ fn reads_switched_off(code: &str) -> bool {
         "option_content",
         "whole_pages",
         "whole_pages_mut",
+        "whole_project",
         "lost_content",
     ];
     let word = |c: char| c.is_alphanumeric() || c == '_';

@@ -9,6 +9,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, SwitchedOff};
 
@@ -256,6 +257,36 @@ impl Project {
         own.and_then(|s| inactive(&s.item)).or_else(|| {
             self.model_options.switched_off_pages.iter().find(|p| p.item.id() == id || matches!(&p.item, Item::Page(pg) if item_ids(pg).contains(&id))).and_then(|p| inactive(&p.item))
         })
+    }
+
+    /// Every symbol of the project, those of inactive options too, to change it.
+    pub fn each_symbol_mut(&mut self, f: &mut dyn FnMut(&mut SymbolInst)) {
+        for s in self.whole_pages_mut().flat_map(|pg| &mut pg.symbols) {
+            f(s);
+        }
+        self.each_switched_off_mut(&mut |item| {
+            if let Item::Symbol(s) = item {
+                f(s);
+            }
+        });
+    }
+
+    /// The project with the content of all options on its pages, to tell what something is still used by.
+    /// Lost items are on a page of their own. The project itself when nothing is switched off.
+    pub fn whole_project(&self) -> Cow<'_, Project> {
+        if !self.holds_switched_off() {
+            return Cow::Borrowed(self);
+        }
+        let mut lost = Page::new(0, "", "", PageKind::Schematic);
+        let items = self.lost_content().filter(|(item, _)| !matches!(item, Item::Page(_)));
+        lost.switched_off = items.map(|(item, _)| SwitchedOff { index: 0, item: item.clone() }).collect();
+        let mut out = self.without_pages();
+        out.drop_switched_off_pages();
+        out.pages = self.whole_pages().cloned().chain(std::iter::once(lost)).collect();
+        for pg in &mut out.pages {
+            settle_page(pg, &BTreeSet::new());
+        }
+        Cow::Owned(out)
     }
 
     /// The ids of all content that is not in effect.

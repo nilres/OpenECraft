@@ -348,6 +348,7 @@ Compressed air	Сжатый воздух
 Compressed air supply	Подача сжатого воздуха
 Compressor	Компрессор
 Condition '{}' needs OPTION=value	Условию '{}' нужно OPTION=значение
+Condition {}: {}	Условие {}: {}
 Conductor class	Класс проводника
 Conductors selected for current-carrying capacity and voltage drop	Проводники выбраны по допустимому току и падению напряжения
 Conduit	Электромонтажная труба
@@ -776,7 +777,9 @@ Full page name (=A1+CAB1&EFS/3)	Полное имя листа (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Наиболее заполненный участок (мм)
 Function and location	Функциональное назначение и место установки
 Function category	Категория функции
+Function definition {} does not fit the symbol {}: it is for another kind of function	Определение функции {} не подходит к символу {}: оно для другого вида функции
 Function definition {} has the item number {} of the built-in definition {}	Определение функции {} имеет номер элемента {} поставляемого определения {}
+Function definition {} has {} connection points, the symbol {} only {}	Определение функции {} имеет {} точек подключения, символ {} — только {}
 Function definitions {} and {} have the same item number {}	Определения функций {} и {} имеют одинаковый номер элемента {}
 Function of the page	Функциональное назначение листа
 Function text shown	Отображаемый текст функции
@@ -1648,6 +1651,7 @@ Power factor	Коэффициент мощности
 Power factor cos phi	Коэффициент мощности cos phi
 Power factor meter	Измеритель коэффициента мощности
 Power loss (W)	Потери мощности (W)
+Power loss of the parts	Потери мощности деталей
 Power module	Модуль питания
 Power per area (W/m²)	Мощность на площадь (W/m²)
 Power supplies, transformers	Блоки питания, трансформаторы
@@ -1876,6 +1880,8 @@ Routing list (3D)	Список прокладки (3D)
 Row {} not found	Строка {} не найдена
 Row {}: no job	Строка {}: нет задания
 Row {}: unknown status {}	Строка {}: неизвестный статус {}
+Rule check {}	Проверка правила {}
+Rule checks	Проверки правил
 Rule set verification	Проверка по наборам правил
 Rule {}: no macro {}	Правило {}: нет макроса {}
 Rule {}: {}	Правило {}: {}
@@ -1898,6 +1904,7 @@ Safety integrity level (SIL)	Уровень полноты безопаснос�
 Safety relay	Реле безопасности
 Safety relays need their performance level (ISO 13849-1, 6.3)	Реле безопасности нужен их уровень эффективности защиты PL (ISO 13849-1, 6.3)
 Safety relevant	Связано с безопасностью
+Safety row {}	Строка безопасности {}
 Safety-related parts of control systems: reliability data of the safety devices	Связанные с безопасностью части систем управления: данные надёжности устройств безопасности
 Sales area	Торговый зал
 Salinity meter	Солемер
@@ -2246,6 +2253,8 @@ The function shown by {} is not in the project	Функции, показанн�
 The glare from the windows at the seat with the most: DGP {}, {}	Блескость от окон на месте с наибольшим значением: DGP {}, {}
 The illuminance outside is above 0	Освещённость снаружи больше 0
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
+The input {} has no value	У входа {} нет значения
+The input {} is there twice	Вход {} указан дважды
 The inputs of a view need names of their own	Полям ввода представления нужны собственные имена
 The item is no frame in an opening of a side wall	Элемент не является рамкой в проёме боковой стенки
 The key {} is no ID of the form client.counter	Ключ {} не является ID вида client.counter
@@ -2325,6 +2334,7 @@ The separator of join stays its first argument	Разделитель join ос�
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
 The subproject needs a name	Для подпроекта требуется имя
 The symbol has no connection points.	У символа нет точек подключения.
+The symbol has no inputs	У символа нет входов
 The symbol has no name.	У символа нет имени.
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
@@ -2691,7 +2701,9 @@ yellow	жёлтый
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
 {} busbar systems have no short-circuit withstand data	{} систем сборных шин не имеют данных о стойкости к короткому замыканию
 {} cannot be changed	{} нельзя изменить
@@ -2733,6 +2745,7 @@ yellow	жёлтый
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
+{} is a cable or a harness and cannot be merged with a device	{} — кабель или жгут, его нельзя объединить с устройством
 {} is a colour code of IEC 60757	{} — код цвета по IEC 60757
 {} is a further placement of a function with another device tag	{} — дополнительное размещение функции с другим обозначением устройства
 {} is a further placement of a placement, not of a function	{} — дополнительное размещение размещения, а не функции
@@ -2751,7 +2764,9 @@ yellow	жёлтый
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не является ID: ID — целое число из клиента и счётчика
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
+{} is no input of the symbol	{} не является входом символа
 {} is no luminaire for the ceiling	{} не является светильником для потолка
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
 {} is no valid library item of the kind {}: it was not applied	{} не является допустимым элементом библиотеки вида {}: он не применён
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
@@ -2808,6 +2823,7 @@ yellow	жёлтый
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
 {} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
+{} takes a number	{} принимает число
 {} takes a number from {} to {}	{} принимает число от {} до {}
 {} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}

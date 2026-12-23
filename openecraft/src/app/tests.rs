@@ -266,6 +266,15 @@ fn catalog_logos_are_shown_unless_switched_off() {
 }
 
 #[test]
+fn encryption_is_required_unless_switched_off() {
+    let shell = ShellState { require_encryption: false, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert!(!stored.require_encryption);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert!(old.require_encryption, "stores written before require it");
+}
+
+#[test]
 fn the_discord_button_is_shown_until_hidden() {
     let shell = ShellState { discord_button: false, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();

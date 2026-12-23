@@ -786,3 +786,70 @@ fn a_copied_page_takes_its_switched_off_content_along() {
     assert_eq!(page_of(&to, copied.pages[0]).switched_off_items().len(), 5);
     assert_ids_once(&to, "transferred");
 }
+
+/// A project whose option is off and holds a symbol, a wire and a text of the first page and the second page,
+/// each with a name of the project nothing else uses.
+fn used_while_off() -> Project {
+    let mut prj = with_pages(2);
+    let (symbol, wire, text) = (prj.new_id(), prj.new_id(), prj.new_id());
+    prj.pages[0].symbols.push(SymbolInst { id: symbol, tag: "-K9".into(), sym: "user:own".into(), scheme: "Own".into(), function_def: "user.own".into(), function_text: "Only here".into(), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: wire, class: "Own".into(), ..Default::default() });
+    prj.pages[0].texts.push(TextItem { id: text, text: "A note".into(), layer: "Own".into(), ..Default::default() });
+    prj.pages[1].location = "OWN".into();
+    prj.pages[1].type_key = "own".into();
+    let page = prj.pages[1].id;
+    define(&mut prj, "Off", "", "").unwrap();
+    assign(&mut prj, "Off", &[symbol, wire, text, page]).unwrap();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty() && prj.pages[0].wires.is_empty() && prj.pages[0].texts.is_empty());
+    prj
+}
+
+#[test]
+fn switched_off_content_follows_the_names_of_the_project() {
+    use openecraft_core::{functions, graphics, props};
+    let mut prj = used_while_off();
+    graphics::rename_layer(&mut prj, "Own", "New");
+    assert_eq!(prj.rename_class_references("Own", "New"), 1);
+    prj.property_db.schemes.push(props::Scheme { name: "Own".into(), ..Default::default() });
+    props::rename_scheme(&mut prj, "Own", "New").unwrap();
+    assert_eq!(functions::remove(&mut prj, "user.own"), 1);
+    let scheme = prj.library_id(props::KIND, "New");
+    set_active(&mut prj, "Off", true).unwrap();
+    let page = &prj.pages[0];
+    assert_eq!((page.texts[0].layer.as_str(), page.wires[0].class.as_str()), ("New", "New"));
+    assert_eq!((page.symbols[0].scheme.as_str(), page.symbols[0].function_def.as_str()), (scheme.as_str(), ""));
+}
+
+#[test]
+fn what_only_switched_off_content_uses_is_in_use() {
+    use openecraft_core::{maintenance, props, structure, symlib, translation};
+    let mut prj = used_while_off();
+    prj.structures.define(structure::Aspect::Location, "OWN", "");
+    prj.structures.define(structure::Aspect::Location, "SPARE", "");
+    for line in ["Only here", "Spare"] {
+        prj.languages.dictionary.insert(line.into(), Default::default());
+    }
+    for name in ["Own", "Spare"] {
+        prj.property_db.schemes.push(props::Scheme { name: name.into(), ..Default::default() });
+    }
+    let plan = maintenance::plan(&prj, &Default::default());
+    assert_eq!(plan.remove.structure, ["+SPARE"]);
+    assert_eq!(plan.remove.translations, ["Spare"]);
+    assert_eq!(plan.remove.schemes, ["Spare"]);
+    assert_eq!((structure::remove_unused(&mut prj), translation::remove_unused(&mut prj)), (1, 1));
+    assert_eq!((symlib::usage(&prj, "user:own"), symlib::usage_counts(&prj).get("user:own")), (1, Some(&1)));
+    // Nothing else of the project is read as switched on by this.
+    assert!(prj.pages.len() == 1 && prj.pages[0].symbols.is_empty());
+}
+
+#[test]
+fn a_deleted_device_keeps_the_data_its_switched_off_function_needs() {
+    let mut prj = used_while_off();
+    prj.devices.insert("-K9".into(), Default::default());
+    openecraft_core::cross_select::delete_device(&mut prj, "-K9");
+    assert!(prj.devices.contains_key("-K9"));
+    set_active(&mut prj, "Off", true).unwrap();
+    openecraft_core::cross_select::delete_device(&mut prj, "-K9");
+    assert!(!prj.devices.contains_key("-K9") && prj.pages[0].symbols.is_empty());
+}

@@ -349,6 +349,7 @@ Compressed air	Tryckluft
 Compressed air supply	Tryckluftsförsörjning
 Compressor	Kompressor
 Condition '{}' needs OPTION=value	Villkoret '{}' kräver OPTION=värde
+Condition {}: {}	Villkor {}: {}
 Conductor class	Ledarklass
 Conductors selected for current-carrying capacity and voltage drop	Ledare valda efter strömvärde och spänningsfall
 Conduit	Installationsrör
@@ -777,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Fullständigt sidnamn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinitionen {} passar inte symbolen {}: den är för ett annat slags funktion
 Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har objektnummer {} från den medföljande definitionen {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinitionen {} har {} anslutningspunkter, symbolen {} bara {}
 Function definitions {} and {} have the same item number {}	Funktionsdefinitionerna {} och {} har samma objektnummer {}
 Function of the page	Sidans funktion
 Function text shown	Visad funktionstext
@@ -1649,6 +1652,7 @@ Power factor	Effektfaktor
 Power factor cos phi	Effektfaktor cos phi
 Power factor meter	Effektfaktormätare
 Power loss (W)	Effektförlust (W)
+Power loss of the parts	Delarnas effektförlust
 Power module	Kraftmodul
 Power per area (W/m²)	Effekt per yta (W/m²)
 Power supplies, transformers	Nätaggregat, transformatorer
@@ -1877,6 +1881,8 @@ Routing list (3D)	Dragningslista (3D)
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
+Rule check {}	Regelkontroll {}
+Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
 Rule {}: no macro {}	Regel {}: inget makro {}
 Rule {}: {}	Regel {}: {}
@@ -1899,6 +1905,7 @@ Safety integrity level (SIL)	Säkerhetsintegritetsnivå (SIL)
 Safety relay	Säkerhetsrelä
 Safety relays need their performance level (ISO 13849-1, 6.3)	Säkerhetsreläer behöver sin prestandanivå (ISO 13849-1, 6.3)
 Safety relevant	Säkerhetsrelevant
+Safety row {}	Säkerhetsrad {}
 Safety-related parts of control systems: reliability data of the safety devices	Säkerhetsrelaterade delar av styrsystem: tillförlitlighetsdata för säkerhetsapparaterna
 Sales area	Försäljningsyta
 Salinity meter	Salthaltsmätare
@@ -2247,6 +2254,8 @@ The function shown by {} is not in the project	Funktionen som visas av {} finns 
 The glare from the windows at the seat with the most: DGP {}, {}	Bländningen från fönstren vid den plats som har mest: DGP {}, {}
 The illuminance outside is above 0	Belysningsstyrkan utomhus är över 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
+The input {} has no value	Ingången {} har inget värde
+The input {} is there twice	Ingången {} finns två gånger
 The inputs of a view need names of their own	Inmatningarna i en vy behöver egna namn
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
 The key {} is no ID of the form client.counter	Nyckeln {} är inget ID av formen client.counter
@@ -2326,6 +2335,7 @@ The separator of join stays its first argument	Avgränsaren för join förblir d
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
 The subproject needs a name	Delprojektet behöver ett namn
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
+The symbol has no inputs	Symbolen har inga ingångar
 The symbol has no name.	Symbolen har inget namn.
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
@@ -2692,7 +2702,9 @@ yellow	gul
 {} (routed)	{} (dragen)
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} och {} har båda resultat i besiktnings- och provningsprotokollet; ta först bort resultaten för den ena
 {} and {} join more than one connection	{} och {} förenar mer än en förbindelse
 {} busbar systems have no short-circuit withstand data	{} samlingsskensystem saknar uppgifter om kortslutningshållfasthet
 {} cannot be changed	{} kan inte ändras
@@ -2734,6 +2746,7 @@ yellow	gul
 {} is a built-in property	{} är en inbyggd egenskap
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
+{} is a cable or a harness and cannot be merged with a device	{} är en kabel eller ett kablage och kan inte slås ihop med en apparat
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a further placement of a function with another device tag	{} är en ytterligare placering av en funktion med en annan apparatbeteckning
 {} is a further placement of a placement, not of a function	{} är en ytterligare placering av en placering, inte av en funktion
@@ -2752,7 +2765,9 @@ yellow	gul
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
+{} is no input of the symbol	{} är ingen ingång i symbolen
 {} is no luminaire for the ceiling	{} är ingen takarmatur
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
 {} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -2809,6 +2824,7 @@ yellow	gul
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
 {} takes a colour written #rrggbb, not {}	{} tar en färg skriven #rrggbb, inte {}
+{} takes a number	{} tar ett tal
 {} takes a number from {} to {}	{} tar ett tal från {} till {}
 {} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden

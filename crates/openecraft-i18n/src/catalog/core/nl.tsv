@@ -349,6 +349,7 @@ Compressed air	Perslucht
 Compressed air supply	Persluchtvoorziening
 Compressor	Compressor
 Condition '{}' needs OPTION=value	Voorwaarde '{}' heeft OPTION=waarde nodig
+Condition {}: {}	Voorwaarde {}: {}
 Conductor class	Geleiderklasse
 Conductors selected for current-carrying capacity and voltage drop	Geleiders gekozen op stroombelastbaarheid en spanningsval
 Conduit	Installatiebuis
@@ -777,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Volledige paginanaam (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Volste gedeelte (mm)
 Function and location	Functie en locatie
 Function category	Functiecategorie
+Function definition {} does not fit the symbol {}: it is for another kind of function	Functiedefinitie {} past niet bij het symbool {}: ze is voor een ander soort functie
 Function definition {} has the item number {} of the built-in definition {}	Functiedefinitie {} heeft het itemnummer {} van de meegeleverde definitie {}
+Function definition {} has {} connection points, the symbol {} only {}	Functiedefinitie {} heeft {} aansluitpunten, het symbool {} slechts {}
 Function definitions {} and {} have the same item number {}	Functiedefinities {} en {} hebben hetzelfde itemnummer {}
 Function of the page	Functie van de pagina
 Function text shown	Getoonde functietekst
@@ -1651,6 +1654,7 @@ Power factor	Arbeidsfactor
 Power factor cos phi	Arbeidsfactor cos phi
 Power factor meter	Arbeidsfactormeter
 Power loss (W)	Vermogensverlies (W)
+Power loss of the parts	Vermogensverlies van de artikelen
 Power module	Voedingsmodule
 Power per area (W/m²)	Vermogen per oppervlak (W/m²)
 Power supplies, transformers	Voedingen, transformatoren
@@ -1879,6 +1883,8 @@ Routing list (3D)	Routeringslijst (3D)
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Rule check {}	Regelcontrole {}
+Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
 Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: {}	Regel {}: {}
@@ -1901,6 +1907,7 @@ Safety integrity level (SIL)	Safety integrity level (SIL)
 Safety relay	Veiligheidsrelais
 Safety relays need their performance level (ISO 13849-1, 6.3)	Veiligheidsrelais hebben hun performance level nodig (ISO 13849-1, 6.3)
 Safety relevant	Veiligheidsrelevant
+Safety row {}	Veiligheidsrij {}
 Safety-related parts of control systems: reliability data of the safety devices	Veiligheidsgerelateerde delen van besturingssystemen: betrouwbaarheidsgegevens van de veiligheidsapparaten
 Sales area	Verkoopruimte
 Salinity meter	Zoutgehaltemeter
@@ -2249,6 +2256,8 @@ The function shown by {} is not in the project	De functie die {} toont staat nie
 The glare from the windows at the seat with the most: DGP {}, {}	De verblinding door de ramen op de zitplaats met de meeste: DGP {}, {}
 The illuminance outside is above 0	De verlichtingssterkte buiten is boven 0
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
+The input {} has no value	De invoer {} heeft geen waarde
+The input {} is there twice	De invoer {} bestaat twee keer
 The inputs of a view need names of their own	De invoeren van een weergave hebben eigen namen nodig
 The item is no frame in an opening of a side wall	Het element is geen frame in een opening van een zijwand
 The key {} is no ID of the form client.counter	De sleutel {} is geen ID van de vorm client.counter
@@ -2328,6 +2337,7 @@ The separator of join stays its first argument	Het scheidingsteken van join blij
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
 The subproject needs a name	Het deelproject heeft een naam nodig
 The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
+The symbol has no inputs	Het symbool heeft geen invoeren
 The symbol has no name.	Het symbool heeft geen naam.
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
@@ -2694,7 +2704,9 @@ yellow	geel
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} en {} zijn beide een klemmenstrook, stekker of PLC-kaart en kunnen niet worden samengevoegd
 {} and {} are not selective	{} en {} zijn niet selectief
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide
 {} and {} join more than one connection	{} en {} verbinden meer dan één verbinding
 {} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
 {} cannot be changed	{} kan niet worden gewijzigd
@@ -2736,6 +2748,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a cable or a harness and cannot be merged with a device	{} is een kabel of kabelboom en kan niet met een apparaat worden samengevoegd
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a further placement of a function with another device tag	{} is een extra plaatsing van een functie met een andere apparaataanduiding
 {} is a further placement of a placement, not of a function	{} is een extra plaatsing van een plaatsing, niet van een functie
@@ -2754,7 +2767,9 @@ yellow	geel
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
+{} is no input of the symbol	{} is geen invoer van het symbool
 {} is no luminaire for the ceiling	{} is geen armatuur voor het plafond
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} is geen naam van een invoer: kleine letters, cijfers en _, geen woord van de opmaaktaal
 {} is no valid library item of the kind {}: it was not applied	{} is geen geldig bibliotheekitem van de soort {}: het is niet toegepast
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer
 {} is not a busbar machine	{} is geen railbewerkingsmachine
@@ -2811,6 +2826,7 @@ yellow	geel
 {} stands outside the plot boundary	{} staat buiten de perceelgrens
 {} symbols, {} wires, {} texts / graphics	{} symbolen, {} draden, {} teksten / grafieken
 {} takes a colour written #rrggbb, not {}	{} neemt een kleur geschreven als #rrggbb, niet {}
+{} takes a number	{} neemt een getal
 {} takes a number from {} to {}	{} neemt een getal van {} tot {}
 {} takes a whole number from {} to {}	{} neemt een geheel getal van {} tot {}
 {} takes {} values	{} heeft {} waarden nodig
