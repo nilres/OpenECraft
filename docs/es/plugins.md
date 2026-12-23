@@ -385,8 +385,8 @@ OpenECraft más reciente. Un host anterior no envía `steps`; `API_VERSION` sigu
 `objects` contiene los identificadores de los objetos por tipo de cambio, `created`, `changed`,
 `moved` (un símbolo colocado en otro lugar de su página, o un objeto movido a otra página) o
 `deleted`, y por tipo de objeto: `page`, `symbol`, `wire`, `text`, `shape`, `dimension`, `image`,
-`ref_drawing`, `conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region` o
-`device`. Un lote de 1.000 movimientos es un solo evento con 1.000 identificadores. Cuando los
+`ref_drawing`, `conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region`,
+`device` o `record`. Un lote de 1.000 movimientos es un solo evento con 1.000 identificadores. Cuando los
 pasos cambiaron objetos que no nombran (la fusión de un proyecto compartido, un nivel de la
 estructura renombrado), el evento indica `everything`. `kinds` y `objects` de una entrada de
 `events` suscriben a esos tipos de cambio y de objeto (cada uno vacío para todos): el plugin solo

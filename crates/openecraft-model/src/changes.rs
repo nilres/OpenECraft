@@ -348,9 +348,9 @@ impl ObjectChange {
     }
 }
 
-/// The names of the kinds of objects in [`Objects`]: the objects of the pages and the devices.
-pub const OBJECT_KINDS: [&str; 15] = [
-    "page", "symbol", "wire", "text", "shape", "dimension", "image", "ref_drawing", "conn_def", "cable_def", "junction", "structure_box", "macro_box", "region", "device",
+/// The names of the kinds of objects in [`Objects`]: the objects of the pages, the devices and the records of plugins.
+pub const OBJECT_KINDS: [&str; 16] = [
+    "page", "symbol", "wire", "text", "shape", "dimension", "image", "ref_drawing", "conn_def", "cable_def", "junction", "structure_box", "macro_box", "region", "device", "record",
 ];
 
 /// The name of an object kind in [`OBJECT_KINDS`].
@@ -478,5 +478,5 @@ impl Objects {
 
 /// Whether a field of the project holds the objects of [`Objects`].
 fn holds_objects(field: &str) -> bool {
-    matches!(field, "pages" | "devices" | "names")
+    matches!(field, "pages" | "devices" | "names" | "records")
 }

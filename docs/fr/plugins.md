@@ -388,8 +388,8 @@ Un hôte plus ancien n'envoie pas de `steps` ; `API_VERSION` reste le même.
 `objects` contient les identifiants des objets par type de modification, `created`, `changed`,
 `moved` (un symbole placé ailleurs sur sa page, ou un objet déplacé vers une autre page) ou
 `deleted`, et par type d'objet : `page`, `symbol`, `wire`, `text`, `shape`, `dimension`, `image`,
-`ref_drawing`, `conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region` ou
-`device`. Un lot de 1 000 déplacements est un seul événement avec 1 000 identifiants. Lorsque
+`ref_drawing`, `conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region`,
+`device` ou `record`. Un lot de 1 000 déplacements est un seul événement avec 1 000 identifiants. Lorsque
 les étapes ont modifié des objets qu'elles ne nomment pas (la fusion d'un projet partagé, un
 niveau de la structure renommé), l'événement indique `everything`. `kinds` et `objects` d'une
 entrée de `events` abonnent à ces types de modification et d'objet (chacun vide pour tous) :

@@ -389,7 +389,7 @@ so that a host before API 2 says it needs a newer OpenECraft. A host before it s
 `objects` holds the ids of the objects by kind of change, `created`, `changed`, `moved` (a symbol
 placed elsewhere on its page, or an object moved to another page) or `deleted`, and by kind of
 object: `page`, `symbol`, `wire`, `text`, `shape`, `dimension`, `image`, `ref_drawing`,
-`conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region` or `device`. A batch of
+`conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region`, `device` or `record`. A batch of
 1,000 moves is one event with 1,000 ids. When the steps changed objects they do not name (a
 merge of a shared project, a level of the structure renamed), the event says `everything`.
 `kinds` and `objects` of an `events` entry subscribe to those kinds of change and of object

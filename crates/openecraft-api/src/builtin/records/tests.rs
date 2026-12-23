@@ -78,3 +78,16 @@ fn a_kind_with_an_invalid_field_name_refuses_the_plugin() {
     let plugin = External::new(info, Arc::new(|_: &Value| Ok(json!({ "record_kinds": [{ "name": "point", "fields": { "Not snake": {} } }] }))));
     assert!(s.plugins.add(&plugin, Origin::External("bad".into())).unwrap_err().contains("Not snake"));
 }
+
+#[test]
+fn the_ids_of_records_are_in_the_objects_of_a_step() {
+    use openecraft_core::changes::{ObjectChange, Objects, OBJECT_KINDS};
+    let mut s = with_probe();
+    let before = s.project().unwrap().clone();
+    let id = run(&mut s, "set_record", json!({ "kind": "probe.point", "fields": {} })).unwrap()["id"].as_u64().unwrap();
+    let after = s.project().unwrap();
+    let ops: Vec<_> = openecraft_core::engine::diff(&before, after).into_iter().map(openecraft_core::engine::Op::Typed).collect();
+    let objects = Objects::of_ops_in(&ops, after);
+    assert_eq!(objects.ids[&(ObjectChange::Created, "record")], [id].into());
+    assert!(OBJECT_KINDS.contains(&"record"));
+}

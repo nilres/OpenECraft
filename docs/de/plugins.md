@@ -388,7 +388,7 @@ OpenECraft braucht. Ein Host davor sendet keine `steps`; `API_VERSION` bleibt gl
 Symbol an eine andere Stelle seiner Seite gesetzt oder ein Objekt auf eine andere Seite
 verschoben) oder `deleted`, und nach Art des Objekts: `page`, `symbol`, `wire`, `text`, `shape`,
 `dimension`, `image`, `ref_drawing`, `conn_def`, `cable_def`, `junction`, `structure_box`,
-`macro_box`, `region` oder `device`. Ein Stapel von 1.000 Verschiebungen ist ein Ereignis mit
+`macro_box`, `region`, `device` oder `record`. Ein Stapel von 1.000 Verschiebungen ist ein Ereignis mit
 1.000 IDs. Haben die Schritte Objekte geändert, die sie nicht nennen (das Zusammenführen eines
 gemeinsamen Projekts, eine umbenannte Ebene der Struktur), sagt das Ereignis `everything`.
 `kinds` und `objects` eines Eintrags von `events` abonnieren diese Arten der Änderung und des
