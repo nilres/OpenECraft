@@ -707,7 +707,10 @@ impl Session {
         if let Some(j) = self.journal.as_mut().filter(|_| !author.is_empty()) {
             j.set_author(author);
         }
+        // The handlers of the program that made it answer it.
+        (self.history.told_only, self.history.cause) = (true, txn.cause);
         let applied = self.edit_ops(txn.origin, command, txn.ops);
+        (self.history.told_only, self.history.cause) = (false, None);
         if let Some(j) = &mut self.journal {
             j.set_author(&self.writer.author);
         }

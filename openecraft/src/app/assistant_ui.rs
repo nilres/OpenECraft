@@ -295,7 +295,8 @@ impl App {
 
     /// What an approval of a call covers: the tool, or the commands of a batch that change the project.
     fn approval_names(&self, tool: &str, args: &Map<String, Value>) -> Vec<String> {
-        approval_names(tool, args, |n, a| editor_effect(&self.plugins, n, a))
+        let prj = &self.session.prj;
+        approval_names(tool, args, |n, a| editor_effect(&self.plugins, prj, n, a), |n| self.plugins.script_changes(prj, n))
     }
 
     /// The title of a change waiting for the user: the tool, with the commands of a batch that change the project.
@@ -309,7 +310,7 @@ impl App {
 
     /// What a tool of the editor's MCP offer does: read, or change the project.
     fn tool_effect(&self, tool: &str, args: &Map<String, Value>) -> Effect {
-        editor_effect(&self.plugins, tool, args).unwrap_or(Effect::Read)
+        editor_effect(&self.plugins, &self.session.prj, tool, args).unwrap_or(Effect::Read)
     }
 
     /// The calls of the agent program running a request: changes as those of the

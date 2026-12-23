@@ -75,6 +75,21 @@ fn a_transaction_of_another_program_is_a_step_and_a_line_of_the_hosts_journal() 
     assert_eq!(s.prj.pages[0].name, name);
 }
 
+/// The program that made it has the plugins too, and answers it.
+#[test]
+fn a_transaction_of_another_program_is_not_for_the_handlers_of_the_host_to_answer() {
+    let (_dir, manifest) = project_folder("told-only");
+    let mut s = open_folder(&manifest);
+    let cause = openecraft_core::engine::Cause { plugin: "describer".into(), seq: 1, depth: 1 };
+    let txn = Txn { cause: Some(cause.clone()), ..rename_page(&s.prj, &s.prj.pages[0].name, "From the command line") };
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    let last = &s.history.log().entries().last().unwrap().txn;
+    assert_eq!((last.told_only, last.cause.as_ref()), (true, Some(&cause)));
+    s.edit(Origin::Editor, "rename", |p| p.info.name = "Here".into());
+    let last = &s.history.log().entries().last().unwrap().txn;
+    assert_eq!((last.told_only, last.cause.as_ref()), (false, None));
+}
+
 /// Lines of the host and of a run share the journal and the client number: an undo of the run
 /// takes back the run's step after a reopen too, not the last one of the host.
 #[test]
