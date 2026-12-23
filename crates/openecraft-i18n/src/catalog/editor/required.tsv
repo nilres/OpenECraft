@@ -1184,6 +1184,7 @@ Divider	Trennsteg	Séparateur	Separador
 Do not allow	Nicht erlauben	Ne pas autoriser	No permitir
 Do not look for updates	Nicht nach Updates suchen	Ne pas rechercher de mises à jour	No buscar actualizaciones
 Do not take over	Nicht übernehmen	Ne pas reprendre	No adoptar
+Do not translate	Nicht übersetzen	Ne pas traduire	No traducir
 Do the gesture…	Geste ausführen…	Faites le geste…	Haga el gesto…
 Dock	Andocken	Ancrer	Acoplar
 Dock pane	Fenster andocken	Ancrer le panneau	Acoplar panel
@@ -2953,6 +2954,7 @@ Print current page…	Aktuelle Seite drucken…	Imprimer la page actuelle…	Imp
 Printed	Gedruckt	Imprimé	Impreso
 Printing and export	Drucken und Ausgabe	Impression et export	Impresión y exportación
 Priority	Priorität	Priorité	Prioridad
+Product names, type numbers and the like: they stay as they are in every language and are not listed as missing. %0 to %99 stand for numbers.	Produktnamen, Typnummern und Ähnliches: Sie bleiben in jeder Sprache, wie sie sind, und gelten nicht als fehlend. %0 bis %99 stehen für Zahlen.	Noms de produits, références et autres : ils restent tels quels dans chaque langue et ne sont pas comptés comme manquants. %0 à %99 représentent des nombres.	Nombres de productos, referencias y similares: quedan tal cual en todos los idiomas y no se cuentan como pendientes. %0 a %99 representan números.
 Production	Fertigung	Production	Producción
 Production wire list and bill of materials	Fertigungs-Leitungsliste und Stückliste	Liste de câblage de production et nomenclature	Lista de cableado de producción y lista de materiales
 Profile name	Profilname	Nom du profil	Nombre del perfil
@@ -3913,6 +3915,7 @@ Text mode works in the front view of an enclosure and in the floor plan of a roo
 Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode	Textmodus: ein Symbol oder eine Verbindung anklicken rahmt ihre Texte, einen Text anklicken, um ihn zu ziehen, zu drehen oder zu formatieren · Strg+Klick fügt hinzu · Tab geht durch die Texte · Esc oder {} beendet den Textmodus	Mode texte : cliquez sur un symbole ou un fil pour encadrer ses textes, sur un texte pour le faire glisser, le tourner ou le mettre en forme · Ctrl+clic ajoute · Tab parcourt les textes · Échap ou {} termine le mode texte	Modo de texto: haga clic en un símbolo o una conexión para enmarcar sus textos, en un texto para arrastrarlo, girarlo o darle formato · Ctrl+clic añade · Tab recorre los textos · Esc o {} termina el modo de texto
 Text offset	Textversatz	Décalage du texte	Desplazamiento del texto
 Text size	Textgröße	Taille du texte	Tamaño del texto
+Texts that are not translated ({})	Texte, die nicht übersetzt werden ({})	Textes qui ne sont pas traduits ({})	Textos que no se traducen ({})
 That of the symbol	Die des Symbols	Celle du symbole	La del símbolo
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln: Öffnen Sie das Datenportal-Fenster, um seine Artikel zu übernehmen.	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles : ouvrez la fenêtre du portail de données pour ajouter ses articles.	El EPLAN Data Portal solo permite buscar y leer artículos: abra la ventana del portal de datos para añadir sus artículos.
 The EPLAN master data could not be read: {}	Die EPLAN-Stammdaten konnten nicht gelesen werden: {}	Les données de base EPLAN n'ont pas pu être lues : {}	No se pudieron leer los datos maestros de EPLAN: {}
@@ -4349,6 +4352,7 @@ Town	Ort	Ville	Localidad
 Transfer project parts to database	Projektartikel in die Datenbank übernehmen	Transférer les articles du projet dans la base	Transferir los artículos del proyecto a la base de datos
 Translate the project texts; documentation per language	Projekttexte übersetzen; Dokumentation je Sprache	Traduire les textes du projet ; documentation par langue	Traducir los textos del proyecto; documentación por idioma
 Translate the values	Werte übersetzen	Traduire les valeurs	Traducir los valores
+Translate this text again	Diesen Text wieder übersetzen	Traduire de nouveau ce texte	Volver a traducir este texto
 Translation	Übersetzung	Traduction	Traducción
 Translations of texts that are gone ({})	Übersetzungen von Texten, die es nicht mehr gibt ({})	Traductions de textes disparus ({})	Traducciones de textos que ya no existen ({})
 Transmittance	Transmissionsgrad	Facteur de transmission	Transmitancia
@@ -4688,6 +4692,7 @@ e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. I
 e.g. LBU	z. B. LBU	p. ex. LBU	p. ej. LBU
 e.g. Motors / Star-delta	z. B. Motoren / Stern-Dreieck	p. ex. Moteurs / Étoile-triangle	p. ej. Motores / Estrella-triángulo
 e.g. NAME=Pump; POWER={POWER}	z. B. NAME=Pumpe; POWER={POWER}	p. ex. NAME=Pompe; POWER={POWER}	p. ej. NAME=Bomba; POWER={POWER}
+e.g. OEC-%0	z. B. OEC-%0	p. ex. OEC-%0	p. ej. OEC-%0
 e.g. PRD, UTIL	z. B. PRD, UTIL	p. ex. PRD, UTIL	p. ej. PRD, UTIL
 e.g. Q	z. B. Q	p. ex. Q	p. ej. Q
 e.g. S1, OPT2	z. B. S1, OPT2	p. ex. S1, OPT2	p. ej. S1, OPT2
@@ -5147,6 +5152,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}: {} is on	{}: {} ist an	{} : {} est actif	{}: {} está activo
 {}: {} jumpers renumbered	{}: {} Brücken neu nummeriert	{} : {} ponts renumérotés	{}: {} puentes renumerados
 {}: {} slots, ports {}	{}: {} Steckplätze, Ports {}	{} : {} emplacements, ports {}	{}: {} slots, puertos {}
+{}: {} stays, the file has {} (changed on both sides since the last export)	{}: {} bleibt, die Datei hat {} (seit dem letzten Export auf beiden Seiten geändert)	{} : {} reste, le fichier contient {} (modifié des deux côtés depuis le dernier export)	{}: {} se mantiene, el archivo tiene {} (cambiado en ambos lados desde la última exportación)
 {}: {} terminals renumbered	{}: {} Klemmen neu nummeriert	{} : {} bornes renumérotées	{}: {} bornes renumerados
 {}: {} wires, {} m wire in total	{}: {} Leitungen, insgesamt {} m Leitung	{} : {} fils, {} m de fil au total	{}: {} hilos, {} m de hilo en total
 {}: {} °C, limit {} °C	{}: {} °C, Grenze {} °C	{} : {} °C, limite {} °C	{}: {} °C, límite {} °C
