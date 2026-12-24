@@ -107,7 +107,7 @@ impl MessagesView {
                 if matches!(self.def.levels.as_slice(), [l] if l.by == LevelKey::Format("issue.category".into())) {
                     self.groups.iter_mut().filter(|g| g.0 == tr("(none)")).for_each(|g| g.0.clear());
                 }
-                self.error = None;
+                self.error = rows.error.clone();
             }
             Err(e) => {
                 self.groups.clear();

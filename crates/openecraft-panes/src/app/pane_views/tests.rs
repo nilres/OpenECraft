@@ -172,3 +172,96 @@ fn the_panes_draw_a_view_of_the_project_with_its_groups() {
     assert_eq!(check.shown(0).iter().map(|g| (g.0, g.1.len())).collect::<Vec<_>>(), [("message › message", 1)]);
     assert_eq!(review.shown_comments(0, None).iter().map(|c| c.0).collect::<Vec<_>>(), ["user › user"]);
 }
+
+/// The headings of a view hold texts of the program (`(none)`): the panes that ask again only after
+/// a change of the project ask after one of the language too.
+#[test]
+fn the_headings_follow_the_language() {
+    use super::super::{cables_pane::CablesPane, review_ui::ReviewUi};
+    let (mut s, p, ctx) = (session(), plugins(), egui::Context::default());
+    let page = s.prj.pages[0].id;
+    s.edit(openecraft_core::engine::Origin::Editor, "comment", |prj| {
+        openecraft_core::review::add_comment(prj, page, openecraft_core::geom::p(1.0, 1.0), "user", "2026-12-24", "text");
+    });
+    let mut views = PaneViews::default();
+    for (root, name) in [(ReportRoot::Cable, "own_cables"), (ReportRoot::Comment, "own_comments")] {
+        define(&mut s, ViewDef { name: name.into(), root: root.clone(), levels: vec![ViewLevel { by: LevelKey::Format("\"\"".into()) }], ..Default::default() });
+        views.choose(&root, name);
+    }
+    let (mut cables, mut review) = (CablesPane::default(), ReviewUi::default());
+    let mut headings = Vec::new();
+    for lang in [openecraft_i18n::Lang::En, openecraft_i18n::Lang::De] {
+        openecraft_i18n::with_lang(lang, || {
+            let mut texts = Vec::new();
+            for _ in 0..2 {
+                let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() };
+                let out = ctx.run_ui(input, |ui| {
+                    cables.ui(ui, &s, &super::super::cables_pane::CablesCan { add: true, rename: true, target: "" });
+                });
+                texts = out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect();
+                out.drop_without_applying_deltas();
+                review.shown_comments(0, None);
+                cables.update(&mut s, &p, &views);
+                review.update(&mut s, &p, &views);
+            }
+            let none = openecraft_i18n::tr("(none)");
+            assert!(texts.iter().any(|t| t == none), "{none}: {texts:?}");
+            assert_eq!(review.shown_comments(0, None)[0].0, none);
+            headings.push(none);
+        });
+    }
+    assert_ne!(headings[0], headings[1]);
+}
+
+/// A filter that fails keeps no row: the pane says why it is empty.
+#[test]
+fn a_pane_shows_why_a_format_of_its_view_failed() {
+    use super::super::{cables_pane, check_ui, connections_pane, devices_pane, plc_pane, review_ui, strips_pane, unplaced_pane};
+    let (mut s, p, ctx, db) = (session(), plugins(), egui::Context::default(), PartsDb::default());
+    let page = s.prj.pages[0].id;
+    s.edit(openecraft_core::engine::Origin::Editor, "comment", |prj| {
+        openecraft_core::review::add_comment(prj, page, openecraft_core::geom::p(1.0, 1.0), "user", "2026-12-24", "text");
+    });
+    let mut views = PaneViews::default();
+    for (_, root, shipped) in SHIPPED.into_iter().filter(|s| s.1 != ReportRoot::Page) {
+        define(&mut s, ViewDef { name: format!("own_{shipped}"), root: root.clone(), filter: format!("no_name_{shipped}"), ..Default::default() });
+        views.choose(&root, &format!("own_{shipped}"));
+    }
+    s.refresh(&p, false);
+    s.analysis.issues = vec![openecraft_core::issue::Issue::plain(openecraft_core::issue::Severity::Error, "message", None)];
+    let (mut devices, mut connections, mut cables) = (devices_pane::DevicesPane::default(), connections_pane::ConnectionsPane::default(), cables_pane::CablesPane::default());
+    let (mut plc, mut strips, mut unplaced) = (plc_pane::PlcPane::default(), strips_pane::StripsPane::default(), unplaced_pane::UnplacedPane::default());
+    let (mut check, mut review) = (check_ui::CheckUi::default(), review_ui::ReviewUi::default());
+    let mut texts = Vec::new();
+    for _ in 0..2 {
+        devices.update(&ctx, &mut s, &p, &views, "");
+        connections.update(&mut s, &p, &views);
+        cables.update(&mut s, &p, &views);
+        plc.update(&mut s, &p, &views);
+        strips.update(&mut s, &p, &views);
+        unplaced.update(&mut s, &p, &views, &db);
+        check.update(&mut s, &p, &views);
+        review.update(&mut s, &p, &views);
+        texts.clear();
+        let mut draw = |body: &mut dyn FnMut(&mut egui::Ui)| {
+            let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 600.0))), ..Default::default() };
+            let out = ctx.run_ui(input, |ui| body(ui));
+            texts.push(out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect::<Vec<_>>().join("\n"));
+            out.drop_without_applying_deltas();
+        };
+        draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false)));
+        draw(&mut |ui| drop(connections.ui(ui, &s, true)));
+        draw(&mut |ui| drop(cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, target: "" })));
+        draw(&mut |ui| drop(plc.ui(ui, &s)));
+        draw(&mut |ui| drop(strips.ui(ui, &s, true)));
+        draw(&mut |ui| drop(unplaced.ui(ui, &s, &db)));
+        check.shown(0);
+        review.shown_comments(0, None);
+    }
+    texts.extend([check.view.error.clone().unwrap_or_default(), review.comments.error.clone().unwrap_or_default()]);
+    let of = ["devices_by_structure", "connections", "cables", "plc", "terminal_strips", "unplaced", "messages", "comments"];
+    for (name, text) in of.iter().zip(&texts) {
+        assert!(text.contains(&format!("no_name_{name}")), "{name}: {text}");
+    }
+    assert!(s.view(&p, "own_devices_by_structure", &ViewParams::default()).unwrap().1.rows.is_empty());
+}

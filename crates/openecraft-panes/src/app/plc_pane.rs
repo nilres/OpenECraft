@@ -70,7 +70,7 @@ impl PlcPane {
         (self.kept, self.error) = match session.view(plugins, &self.def.name, &ViewParams::default()) {
             Ok((tree, rows)) => {
                 let cards = |at: Vec<usize>| by_tag(at.into_iter().filter_map(|i| rows.rows[i].plc_point().cloned()), PlcPoint::card);
-                (pane_views::groups(&self.def, &tree, &["channel.card"]).into_iter().map(|(heading, at)| (heading, cards(at))).collect(), None)
+                (pane_views::groups(&self.def, &tree, &["channel.card"]).into_iter().map(|(heading, at)| (heading, cards(at))).collect(), rows.error.clone())
             }
             Err(e) => (Vec::new(), Some(e)),
         };

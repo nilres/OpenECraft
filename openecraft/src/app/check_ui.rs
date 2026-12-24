@@ -123,6 +123,9 @@ impl App {
             // The messages follow in the next frame (`CheckUi::update`).
             ui.ctx().request_repaint();
         }
+        if let Some(e) = &self.check_ui.view.error {
+            ui.label(e.as_str());
+        }
         let groups = self.check_ui.shown(page);
         let prj = &self.session.prj;
         let on = commands_on(&self.plugins);

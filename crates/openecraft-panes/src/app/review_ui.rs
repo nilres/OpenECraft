@@ -39,8 +39,8 @@ pub struct ReviewUi {
 pub struct CommentsView {
     /// Drawn since the last [`ReviewUi::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The generation of the project the comments were asked for in; none while hidden.
-    asked: Option<u64>,
+    /// The generation of the project and the language the comments were asked for in; none while hidden.
+    asked: Option<(u64, openecraft_i18n::Lang)>,
     /// The view last asked for.
     def: ViewDef,
     /// The comments below the heading of their group.
@@ -58,16 +58,17 @@ impl ReviewUi {
             return;
         }
         let def = views.shown(plugins, &session.prj, ReportRoot::Comment);
-        if v.def == def && v.asked == Some(session.prj.generation()) {
+        let asked = Some((session.prj.generation(), openecraft_i18n::lang()));
+        if v.def == def && v.asked == asked {
             return;
         }
         v.def = def;
-        v.asked = Some(session.prj.generation());
+        v.asked = asked;
         match session.view(plugins, &v.def.name, &ViewParams::default()) {
             Ok((tree, rows)) => {
                 let comments = |at: Vec<usize>| at.into_iter().filter_map(|i| rows.rows[i].comment().cloned()).collect();
                 v.groups = pane_views::groups(&v.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, comments(at))).collect();
-                v.error = None;
+                v.error = rows.error.clone();
             }
             Err(e) => {
                 v.groups.clear();
@@ -79,7 +80,7 @@ impl ReviewUi {
     /// Whether the comments are those of the project of the moment: if not, the pane asks for
     /// another frame.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.comments.asked == Some(session.prj.generation())
+        self.comments.asked == Some((session.prj.generation(), openecraft_i18n::lang()))
     }
 
     /// The comments the switches keep: those of the page `page` unless all pages are listed, done

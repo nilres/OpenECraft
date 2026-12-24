@@ -106,11 +106,11 @@ impl DevicesPane {
         let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), area: work.as_ref(), ..Default::default() };
         match session.view(plugins, &self.def.name, &params) {
             Ok((tree, rows)) => {
+                self.error = rows.error.clone();
                 let tags = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();
                 let mut kept = Kept { tree, tags, lines: Vec::new() };
                 kept.lines = self.lines(ctx, &session.prj, &session.index, &kept.tree, &kept.tags);
                 self.kept = Some(kept);
-                self.error = None;
             }
             Err(e) => {
                 self.kept = None;

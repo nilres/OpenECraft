@@ -110,6 +110,9 @@ impl App {
             // The comments follow in the next frame (`ReviewUi::update`).
             ui.ctx().request_repaint();
         }
+        if let Some(e) = &self.review_ui.comments.error {
+            ui.label(e.as_str());
+        }
         let comments = self.review_ui.shown_comments(self.session.page, selected);
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("Comments ({} open)", open));

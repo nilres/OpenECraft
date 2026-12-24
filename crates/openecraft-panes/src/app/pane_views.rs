@@ -77,8 +77,12 @@ pub fn copy_to_project(session: &mut Session, plugins: &Plugins, def: &ViewDef) 
     let names = std::iter::once(base.clone()).chain((2..).map(|n| format!("{base}_{n}")));
     let name = names.into_iter().find(|n| plugins.view_of(&session.prj, n).is_none()).unwrap_or(base);
     let copy = ViewDef { name: name.clone(), title: tr_fmt!("{} (copy)", title(def)).to_string().into(), ..def.clone() };
-    let json = serde_json::to_string(&copy).map_err(|e| e.to_string())?;
-    super::plugins_ui::run_named(session, plugins, "define_view", serde_json::json!({ "definition": json }))?;
+    // Not by the command `define_view`, which runs a view once before it stores it: seconds in a large
+    // project, for a view that ran already.
+    super::edit_copy(session, "define_view", |prj| {
+        prj.forms.view_defs.push(copy);
+        Ok(())
+    })?;
     Ok(name)
 }
 

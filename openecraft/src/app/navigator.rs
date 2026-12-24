@@ -11,28 +11,36 @@ pub(super) fn page_icon(kind: PageKind) -> egui::Atom<'static> {
     }
 }
 
+#[cfg(test)]
+thread_local! {
+    /// How many titles the rows of the Pages pane read from the `leaf` of a view on this thread.
+    pub(super) static TITLED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 /// The view of the pages as the pane draws it.
 pub(super) struct PageView {
     def: openecraft_core::forms::ViewDef,
     tree: openecraft_view::TreeNode,
     /// The index of the page of each row.
     pages: Vec<usize>,
+    /// The first message of a format that failed.
+    error: Option<String>,
 }
 
 /// How the Pages pane lists the pages of a view.
 #[derive(Clone, Copy)]
-struct PageList {
+pub(super) struct PageList {
     /// Below the groups of the page tree, which hold the structure: the pages are named without it.
     by_tree: bool,
     /// All pages in their order, in groups that come from the project: those of switched-off options
     /// have their place among them.
     all: bool,
     /// Pages and sections are dragged to move them: only all of them, by section.
-    drag: bool,
+    pub(super) drag: bool,
 }
 
 impl PageList {
-    fn of(def: &openecraft_core::forms::ViewDef) -> PageList {
+    pub(super) fn of(def: &openecraft_core::forms::ViewDef) -> PageList {
         use openecraft_core::forms::LevelKey;
         let by_tree = def.levels.iter().any(|l| l.by == LevelKey::PageTree);
         let all = def.filter.trim().is_empty() && def.sorts.is_empty() && !def.levels.iter().any(|l| matches!(l.by, LevelKey::Format(_)));
@@ -88,7 +96,12 @@ impl App {
                     let mut probe = if list.drag { page_dnd::Probe::new(ui, &self.session.prj) } else { page_dnd::Probe::off() };
                     page_dnd::Probe::scroll_at_edges(ui);
                     match &view {
-                        Ok(view) => action = self.page_node(ui, view, &view.tree, &mut probe),
+                        Ok(view) => {
+                            if let Some(e) = &view.error {
+                                ui.weak(e.as_str());
+                            }
+                            action = self.page_node(ui, view, &view.tree, &mut probe);
+                        }
                         Err(e) => {
                             ui.weak(e.as_str());
                         }
@@ -260,7 +273,8 @@ impl App {
         let params = openecraft_view::ViewParams { area, current, ..Default::default() };
         let (tree, rows) = self.session.view(&self.plugins, &def.name, &params)?;
         let pages = rows.rows.iter().map(|r| if let openecraft_core::properties::Object::Page(id) = r.object { at[&id] } else { usize::MAX }).collect();
-        Ok(PageView { def, tree, pages })
+        let error = rows.error.clone();
+        Ok(PageView { def, tree, pages, error })
     }
 
     /// The pages and groups of a node of the view of the pages, the groups that stand among the
@@ -325,7 +339,14 @@ impl App {
         let dragged = probe.dragged == Some(page_dnd::Dragged::Page(i));
         let color = if dragged { ui.visuals().weak_text_color() } else { ui.visuals().text_color() };
         let style = egui::TextFormat { color, ..Default::default() };
-        let title = if !view.def.leaf.trim().is_empty() {
+        let titled = !view.def.leaf.trim().is_empty();
+        let row = egui::Rect::from_min_size(ui.next_widget_position(), egui::vec2(ui.available_width(), ui.spacing().interact_size.y));
+        let title = if titled && !ui.is_rect_visible(row) {
+            // A format may go through all pages: read only for the rows on screen.
+            String::new()
+        } else if titled {
+            #[cfg(test)]
+            TITLED.with(|n| n.set(n.get() + 1));
             openecraft_view::object_title(&self.session.prj, &view.def, &openecraft_core::properties::Object::Page(pg.id), false)
         } else {
             let name = if PageList::of(&view.def).by_tree { pg.name.clone() } else { structure::page_full_name(pg) };
@@ -338,7 +359,9 @@ impl App {
         let sectioned = !self.session.prj.sections.is_empty();
         self.page_rows_shown.borrow_mut().push(i);
         let marked = i == self.session.page || self.page_marks.is_marked(i);
-        let mut r = ui.add(egui::Button::selectable(marked, (page_icon(pg.kind), text)));
+        let button = egui::Button::selectable(marked, (page_icon(pg.kind), text));
+        // One line whatever the title, so that a row keeps its height when it comes on screen.
+        let mut r = ui.add(if titled { button.truncate() } else { button });
         if probe.enabled {
             r = r.interact(egui::Sense::drag());
             r.dnd_set_drag_payload(page_dnd::Dragged::Page(i));

@@ -42,6 +42,8 @@ pub struct UnplacedPane {
     /// Why the view could not be had, and the analysis of then: switching the plugin of the view on
     /// makes a new one, and the view is asked for again.
     error: Option<(String, u64)>,
+    /// The first message of a format of the view chosen that failed.
+    failed: Option<String>,
 }
 
 impl UnplacedPane {
@@ -73,7 +75,7 @@ impl UnplacedPane {
         let params = ViewParams { parts: Some(db), ..Default::default() };
         let item = |r: &openecraft_view::Row| r.unplaced().map(|u| (u.kind, u.item.clone()));
         let analysis = session.analysis.id;
-        self.error = None;
+        (self.error, self.failed) = (None, None);
         self.kept = match session.view(plugins, VIEW, &params) {
             Ok((_, rows)) => rows.rows.iter().filter_map(item).collect(),
             Err(e) => {
@@ -83,6 +85,7 @@ impl UnplacedPane {
         };
         self.chosen = (self.def.name != VIEW).then(|| match session.view(plugins, &self.def.name, &params) {
             Ok((tree, rows)) => {
+                self.failed = rows.error.clone();
                 let groups = pane_views::groups(&self.def, &tree, &["unplaced.kind", "unplaced.device"]);
                 groups.into_iter().map(|(heading, at)| (heading, at.into_iter().filter_map(|i| item(&rows.rows[i])).collect())).collect()
             }
@@ -114,7 +117,7 @@ impl UnplacedPane {
         self.show(ui.ctx(), session, db);
         ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
         egui::ScrollArea::vertical().id_salt("unplaced").auto_shrink([false, false]).show(ui, |ui| {
-            if let Some((e, _)) = &self.error {
+            if let Some(e) = self.error.as_ref().map(|e| &e.0).or(self.failed.as_ref()) {
                 ui.label(e.as_str());
             }
             // The groups of the shipped view, or those below the headings of the one chosen.

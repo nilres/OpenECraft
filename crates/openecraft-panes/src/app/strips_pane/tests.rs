@@ -109,6 +109,24 @@ fn a_strip_without_terminals_is_listed_and_shows_its_new_spare() {
     assert!(strips.iter().any(|g| g.0 == "-X99" && g.1.len() == 1 && g.1[0].spare));
 }
 
+/// A view with a filter cannot tell whether it keeps a strip that has no row.
+#[test]
+fn a_strip_without_terminals_is_listed_only_in_a_view_without_a_filter() {
+    let mut prj = sample::demo_project();
+    prj.strips.insert("-X99".into(), Default::default());
+    let view = |name: &str, filter: &str| ViewDef { name: name.into(), root: ReportRoot::StripTerminal, filter: filter.into(), ..Default::default() };
+    prj.forms.view_defs = vec![view("all", ""), view("some", "strip.spare")];
+    let mut s = session(prj);
+    for (name, listed) in [("all", true), ("some", false)] {
+        let mut views = PaneViews::default();
+        views.choose(&ReportRoot::StripTerminal, name);
+        let mut pane = StripsPane { shown: true, ..Default::default() };
+        pane.update(&mut s, &plugins(), &views);
+        assert_eq!(pane.error, None);
+        assert_eq!(pane_groups(&pane).0.iter().any(|g| g.0 == "-X99"), listed, "{name}");
+    }
+}
+
 #[test]
 fn an_idle_frame_evaluates_no_terminal_and_an_edit_all_of_them_once() {
     let ctx = egui::Context::default();

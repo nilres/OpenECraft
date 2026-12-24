@@ -171,3 +171,23 @@ fn an_edit_does_not_copy_the_parts_database_again() {
     update(&mut pane, &mut s, &db);
     assert!(s.view_parts(VIEW) == Some(&db));
 }
+
+#[test]
+fn a_view_chosen_shows_in_the_pane_and_the_insert_center_keeps_all_rows() {
+    let mut prj = sample::demo_project();
+    prj.potentials.push(PotentialDef { name: "+48V".into(), ..Default::default() });
+    prj.forms.view_defs = vec![ViewDef { name: "of_devices".into(), root: ReportRoot::Unplaced, filter: "unplaced.device".into(), ..Default::default() }];
+    let (mut s, db) = (Session::new(prj, None), PartsDb::default());
+    let mut pane = UnplacedPane::default();
+    update(&mut pane, &mut s, &db);
+    let all: Vec<Unplaced> = pane.entries().cloned().collect();
+    let mut views = PaneViews::default();
+    views.choose(&ReportRoot::Unplaced, "of_devices");
+    pane.shown = true;
+    pane.update(&mut s, &plugins(), &views, &db);
+    assert_eq!((&pane.error, &pane.failed), (&None, &None));
+    assert!(pane.is_current(&s, &db));
+    assert_eq!(pane.entries().cloned().collect::<Vec<_>>(), all);
+    let shown: Vec<&String> = pane.chosen.iter().flatten().flat_map(|g| &g.1).map(|u| &u.1.tag).collect();
+    assert!(!shown.is_empty() && shown.len() < all.len() && shown.iter().all(|t| !t.is_empty()), "{shown:?} of {}", all.len());
+}

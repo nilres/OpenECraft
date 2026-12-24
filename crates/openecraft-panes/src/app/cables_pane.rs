@@ -18,9 +18,9 @@ pub struct CablesPane {
     def: ViewDef,
     /// Drawn since the last [`CablesPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The generation of the project the view was last asked for, also when it could not be had:
-    /// the error holds until the project changes.
-    asked: Option<u64>,
+    /// The generation of the project and the language the view was last asked for, also when it could
+    /// not be had: the error holds until the project changes.
+    asked: Option<(u64, openecraft_i18n::Lang)>,
     /// The tags of the cables shown, below the heading of their group.
     kept: Option<Vec<(String, Vec<String>)>>,
     /// The wires of each cable, and the project and the analysis they are of.
@@ -57,7 +57,7 @@ pub struct CablesCan<'a> {
 impl CablesPane {
     /// Whether the cables are those of the project of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.asked == Some(session.prj.generation())
+        self.asked == Some((session.prj.generation(), openecraft_i18n::lang()))
     }
 
     /// The tags of the cables shown, in their order.
@@ -75,12 +75,12 @@ impl CablesPane {
             return;
         }
         self.def = def;
-        self.asked = Some(session.prj.generation());
+        self.asked = Some((session.prj.generation(), openecraft_i18n::lang()));
         match session.view(plugins, &self.def.name, &ViewParams::default()) {
             Ok((tree, rows)) => {
                 let tag = |i: usize| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None };
                 self.kept = Some(pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, at.into_iter().filter_map(tag).collect())).collect());
-                self.error = None;
+                self.error = rows.error.clone();
             }
             Err(e) => {
                 self.kept = None;

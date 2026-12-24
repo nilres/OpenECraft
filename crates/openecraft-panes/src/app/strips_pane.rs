@@ -65,7 +65,7 @@ impl StripsPane {
         self.defs = defs;
         self.asked = Some((session.prj.generation(), session.analysis.id));
         (self.kept, self.error) = match kept(session, plugins, &self.defs) {
-            Ok(kept) => (kept, None),
+            Ok(kept) => kept,
             Err(e) => (Kept::default(), Some(e)),
         };
     }
@@ -151,14 +151,17 @@ impl StripsPane {
 
 /// The strips and plugs of the views. A strip without a terminal has no row in the view, but
 /// takes spare terminals: it is listed empty, at its place among the strips of the shipped order,
-/// else after the groups; not in a view with a filter, which cannot tell whether it keeps it.
-fn kept(session: &mut Session, plugins: &Plugins, [of_strips, of_plugs]: &[ViewDef; 2]) -> Result<Kept, String> {
+/// else after the groups; not in a view with a filter, which cannot tell whether it keeps it. With
+/// them the first message of a format that failed.
+fn kept(session: &mut Session, plugins: &Plugins, [of_strips, of_plugs]: &[ViewDef; 2]) -> Result<(Kept, Option<String>), String> {
     let (tree, rows) = session.view(plugins, &of_strips.name, &ViewParams::default())?;
     let groups = pane_views::groups(of_strips, &tree, &["strip.tag"]);
     let mut strips: Groups<_> = groups.into_iter().map(|(heading, at)| (heading, by_tag(at.into_iter().filter_map(|i| rows.rows[i].strip_terminal().cloned()), |t: &StripTerminal| &t.strip))).collect();
+    let failed = rows.error.clone();
     let (tree, rows) = session.view(plugins, &of_plugs.name, &ViewParams::default())?;
     let groups = pane_views::groups(of_plugs, &tree, &["plug.tag"]);
     let plugs = groups.into_iter().map(|(heading, at)| (heading, by_tag(at.into_iter().filter_map(|i| rows.rows[i].plug_contact().cloned()), |p: &PlugContact| &p.plug))).collect();
+    let failed = failed.or_else(|| rows.error.clone());
     if of_strips.filter.trim().is_empty() {
         let listed: std::collections::HashSet<String> = strips.iter().flat_map(|g| &g.1).map(|s| s.0.clone()).collect();
         if strips.last().is_none_or(|g| !g.0.is_empty()) {
@@ -170,7 +173,7 @@ fn kept(session: &mut Session, plugins: &Plugins, [of_strips, of_plugs]: &[ViewD
         }
         strips.retain(|g| !g.1.is_empty());
     }
-    Ok(Kept { strips, plugs })
+    Ok((Kept { strips, plugs }, failed))
 }
 
 #[cfg(test)]

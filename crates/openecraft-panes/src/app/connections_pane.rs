@@ -86,7 +86,7 @@ impl ConnectionsPane {
                     lines.extend(at.into_iter().filter_map(|i| rows.rows[i].unit().cloned().map(Line::Unit)));
                 }
                 self.kept = Some(lines);
-                self.error = None;
+                self.error = rows.error.clone();
             }
             Err(e) => {
                 self.kept = None;
