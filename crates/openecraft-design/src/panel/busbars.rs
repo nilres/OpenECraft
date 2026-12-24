@@ -348,10 +348,11 @@ pub fn section(text: &str) -> Option<Section> {
     None
 }
 
-/// The bars of a busbar part: its data `Bar size`, `Bar` or `Busbars`, else the size after `Cu` in its description.
+/// The bars of a busbar part: its data `Bar size`, `Bar` or `Busbars`, else the size after `Cu` in its description
+/// (`Cu 30 x 10`, `Cu-ETP 30 x 10`, not the `Cu` of `Current`).
 /// `None` when it names none.
 pub fn section_of(part: &crate::parts::Part) -> Option<Section> {
-    let copper = || part.description.match_indices("Cu").find_map(|(i, _)| Some(&part.description[i + 2..]).filter(|r| r.starts_with(|c: char| c == ' ' || c.is_ascii_digit())).and_then(section));
+    let copper = || part.description.match_indices("Cu").find_map(|(i, _)| Some(&part.description[i + 2..]).filter(|r| !r.starts_with(|c: char| c.is_alphabetic())).and_then(section));
     ["Bar size", "Bar", "Busbars"].iter().find_map(|name| part.tech_value(name).and_then(section)).or_else(copper)
 }
 

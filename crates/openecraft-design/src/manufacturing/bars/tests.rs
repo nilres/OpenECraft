@@ -218,6 +218,8 @@ fn bars_of_systems_have_the_profile_of_their_part() {
     for (description, tech_data, n, size) in [
         ("Busbars Cu 30 x 10 mm, 3-pole", "", 3, (30.0, 10.0)),
         ("Busbars Cu 30x10 mm, 3-pole", "", 3, (30.0, 10.0)),
+        ("Current 630 A, Cu-ETP 30 x 10 mm, 3-pole", "", 3, (30.0, 10.0)),
+        ("Busbars, Cu: 20x5 mm", "", 3, (20.0, 5.0)),
         ("Busbars", "Bars: 4\nBar size: 20 x 5", 4, (20.0, 5.0)),
         ("Busbars", "Bars: 2\nBar: Cu 2 x 40 x 10 mm", 4, (40.0, 10.0)),
     ] {
