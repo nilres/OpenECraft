@@ -449,6 +449,25 @@ fn a_save_beside_the_window_finds_the_files_another_program_changed() {
     }
 }
 
+/// The files of another program are read in with nothing open: a Save over them ends the open edit
+/// first, so that none of the changes made here counts as written without being so.
+#[test]
+fn a_save_over_changed_files_ends_the_open_edit() {
+    let (gated, mut s) = gated();
+    rarely(&mut s);
+    let files: Fs = gated.fs.clone();
+    let theirs = manifest().parent().unwrap().join(format!("pages/{}.json", s.prj.pages[0].id));
+    let old = String::from_utf8(files.read(&theirs).unwrap()).unwrap();
+    files.write(&theirs, old.replace(&format!("\"{}\"", s.prj.pages[0].name), "\"Theirs\"").as_bytes()).unwrap();
+    s.edit(Origin::Editor, "describe_page", |p| p.pages[0].description = "Ours".into());
+    let op = TypedOp::set(&s.prj, s.prj.pages[1].id, PropRef::PageName, Value::Text("Typed".into())).unwrap();
+    s.apply_typed(vec![op]).unwrap();
+    s.fold_now();
+    assert!(!s.has_open_ops() && s.foreign.is_none() && !s.dirty());
+    let read = read(&files);
+    assert_eq!((names(&read), read.pages[0].description.as_str()), (["Theirs", "Typed"], "Ours"));
+}
+
 /// The program ends at every change a save makes, with an edit made while it was written.
 #[test]
 fn a_kill_at_any_change_of_a_save_beside_the_window_loses_nothing() {

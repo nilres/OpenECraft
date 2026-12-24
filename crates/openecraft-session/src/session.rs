@@ -1585,6 +1585,11 @@ impl Session {
         (self.raise.held, self.raise.told) = (false, false);
         self.discarded = false;
         self.fold_rest();
+        if self.foreign.is_some() && self.has_open_ops() {
+            // Files of another program are only read in with nothing open, and a whole save over them
+            // would count the changes made here as written: the open edit ends here.
+            self.commit(true);
+        }
         self.settle_foreign();
     }
 

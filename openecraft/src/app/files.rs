@@ -64,6 +64,10 @@ impl App {
         if save_as && !self.may_export(ctx) {
             return;
         }
+        if save_as {
+            // The file changes: a Save of the one before is told first.
+            self.finish_saves(ctx);
+        }
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
         // A branch is written as it is edited; the project waits beside it (Save as writes the branch as a project).
@@ -78,10 +82,12 @@ impl App {
     }
 
     /// Tells what came of the saves beside the window ([`App::save`]) of all open projects. One that
-    /// failed or kept files another program changed is made again here, which tells why.
-    pub(super) fn tell_saves(&mut self, ctx: &egui::Context) {
-        let mut done: Vec<(u32, bool)> = self.session.take_saved().map(|saved| (self.current, saved)).into_iter().collect();
-        done.extend(self.parked.iter_mut().filter_map(|p| p.session.take_saved().map(|saved| (p.project, saved))));
+    /// failed or kept files another program changed is made again here, which tells why; without
+    /// `again` (an edit may be in progress) it waits for a later call.
+    pub(super) fn tell_saves(&mut self, ctx: &egui::Context, again: bool) {
+        let take = |s: &mut crate::session::Session| if again || !s.save_unmade() { s.take_saved() } else { None };
+        let mut done: Vec<(u32, bool)> = take(&mut self.session).map(|saved| (self.current, saved)).into_iter().collect();
+        done.extend(self.parked.iter_mut().filter_map(|p| take(&mut p.session).map(|saved| (p.project, saved))));
         for (project, saved) in done {
             self.with_project(project, |app| {
                 let path = app.session.file_name.clone().filter(|_| saved);
@@ -93,6 +99,12 @@ impl App {
                 app.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&path)));
             });
         }
+    }
+
+    /// Waits for the saves beside the window and tells them: before the project or its file is replaced.
+    pub(super) fn finish_saves(&mut self, ctx: &egui::Context) {
+        self.finish_folds();
+        self.tell_saves(ctx, true);
     }
 
     /// [`App::save`] on the window's thread: done when it returns, but for a server and the browser.
@@ -1634,6 +1646,8 @@ impl App {
                     if new_window {
                         app.open_project_window(prj, file);
                     } else {
+                        // One asked for while the file was read.
+                        app.finish_saves(ctx);
                         app.replace_project(prj, file);
                         if let Some(handle) = handle {
                             app.session.file_name = Some(name);

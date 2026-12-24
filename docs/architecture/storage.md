@@ -1351,7 +1351,9 @@ it runs at once on the calling thread; the command line and the servers do not u
   the project counts as changed again. The question about unsaved changes, a close, an open of another project and
   `save_project` of an agent wait for it. The host of the folder and its journal stay: such a Save no longer attaches the
   folder anew. A job that fails or finds files another program changed is never told as saved: the window
-  saves again on its own thread as before, which takes such files in or tells the error.
+  saves again on its own thread as before, which takes such files in or tells the error. With an edit in progress that
+  waits for its end (`Session::save_unmade`), still shown as "Saving…". A Save that meets such files with an edit still
+  open (`Session::fold_now`) ends the edit first: they are only read in with nothing open.
 - **The state of the app** (eframe, every 30 seconds) waits for no fold where the journal has every change the files lack
   (`Session::keep_committed`): it asks for the flush of the journal and stores the project as one without unsaved changes,
   so that the next start reads the folder and replays the journal. Changes without a line (a restored project, a line the

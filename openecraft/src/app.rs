@@ -1347,7 +1347,7 @@ impl App {
             self.activate(crate::projects::MAIN);
         }
         self.fold_projects();
-        self.tell_saves(ctx);
+        self.tell_saves(ctx, true);
         let close = matches!(r, Replace::Close { .. });
         let dirty = self.session.dirty() || (close && self.parked.iter().any(|p| p.session.dirty()));
         if let Some(r) = self.discard.request(dirty, r) {
@@ -1392,7 +1392,7 @@ impl App {
                 self.activate(crate::projects::MAIN);
                 // The project, not a branch of it, is reopened at the next start.
                 if self.session.branch_name().is_some() {
-                    let _ = self.switch_branch(None);
+                    let _ = self.switch_branch(ctx, None);
                 }
                 self.updater.restart = restart;
                 self.keep_reopen_folder();
@@ -1482,7 +1482,7 @@ impl App {
 
     /// Shows the branch `name` of the project folder, or the project again (roadmap 3.12): the views of the project
     /// shown before are dropped as on opening.
-    pub(super) fn switch_branch(&mut self, name: Option<&str>) -> Result<(), String> {
+    pub(super) fn switch_branch(&mut self, ctx: &egui::Context, name: Option<&str>) -> Result<(), String> {
         self.rename_cable = None;
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1492,6 +1492,7 @@ impl App {
         self.views_reset();
         self.find_ui.clear_results();
         self.editor.cancel();
+        self.finish_saves(ctx);
         match name {
             Some(name) => self.session.enter_branch(name)?,
             None => _ = self.session.leave_branch()?,
@@ -1666,7 +1667,8 @@ impl App {
         for project in raised {
             self.with_project(project, |app| app.ask_raised(ctx));
         }
-        self.tell_saves(ctx);
+        // Nothing is edited behind the question that waits for a save.
+        self.tell_saves(ctx, can_commit || self.discard.saving());
         self.tell_session_notes(ctx);
         can_commit
     }

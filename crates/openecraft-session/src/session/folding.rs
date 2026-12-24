@@ -224,9 +224,14 @@ impl Session {
         self.take_folded();
     }
 
-    /// A save asked for with [`Session::save_beside`] is not over.
+    /// A save asked for with [`Session::save_beside`] is not over, or the caller has yet to make it again.
     pub fn is_saving(&self) -> bool {
-        self.save_due || self.folding.as_ref().is_some_and(Folding::is_save)
+        self.save_due || self.save_unmade() || self.folding.as_ref().is_some_and(Folding::is_save)
+    }
+
+    /// [`Session::take_saved`] has a false to give: the caller saves again itself, best with no edit open.
+    pub fn save_unmade(&self) -> bool {
+        self.saved_beside == Some(false)
     }
 
     /// What came of [`Session::save_beside`], once: true when the files have the project as it was
