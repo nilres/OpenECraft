@@ -362,7 +362,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
-  imágenes y el documento de una página de documento, en cuanto la página los tenga), `data` (un archivo por dispositivo, artículo … y por área de
+  imágenes y el documento de una página de documento, en cuanto la página los tenga), `data` (un archivo para hasta 16 dispositivos, uno por artículo … y por área de
   los datos de todo el proyecto; los archivos de una clase, salvo los artículos, se reparten en 16 carpetas, para
   que ninguna crezca demasiado; los cables y los mazos en archivos por rangos de 16 ID,
   `data/cables/0.16-31.json`, que contienen pocos cables mientras cada clase toma sus ID de un solo contador, y uno de más de 64 KB en un archivo propio; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `data/parts/SIE/3RT2015-1BB41.json`: el archivo contiene el número exacto, el nombre es ASCII: todo carácter que no sea una letra, una cifra o uno de algunos signos se escribe, byte a byte, como `%` y dos dígitos hexadecimales, y un número con minúsculas recibe un hash corto en su nombre, de modo que dos números que solo difieren en mayúsculas y minúsculas tienen dos archivos) y `files` (los documentos e imágenes incrustados como
@@ -663,6 +663,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`localhost`, `127.0.0.1`, `::1`); cualquier otro servidor se alcanza por `https://`.
   `OPENECRAFT_REQUIRE_ENCRYPTION=false` permite `http://` para pruebas y redes de
   laboratorio cerradas ([servidor de proyectos](project-server.md)).
+- Certificados: un servidor cuyo certificado no firmó ninguna autoridad pública
+  (autofirmado o de la autoridad propia de una empresa) se rechaza en la primera conexión
+  con el código de su certificado; compárelo con el código del registro del servidor y
+  vuelva a ejecutar con `--trust <code>` (o `OPENECRAFT_TRUST=<code>`). Después se confía
+  en el certificado para esa dirección (fijado, en `trusted-certificates.json` de la
+  carpeta de datos); un certificado cambiado se rechaza con el código antiguo y el nuevo.
+  El código solo vale para los servidores indicados junto a él: `--server`,
+  `--project-server` o sus variables de entorno, y `OPENECRAFT_VAULT_URL`.
 - Servidor de artículos: `--server` / `--token`, las variables de entorno
   `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN` o la herramienta `parts_connect` (también con
   `user` / `password`); por defecto el servidor de artículos público
