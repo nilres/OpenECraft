@@ -130,9 +130,9 @@ Split by reader area (claimed on #1187):
   connection) does not name; `potentials.rs` likewise; `revision.rs` compares pages without their cables.
   Third part (branch `feat/lines-3b4`): the pairs read the rows below the funnel. A pair a row carries is a core
   (kept beside a jumper, never a jumper) and, without a core wire, takes the colour and cross-section its core names
-  (`potentials::core_props`); traced routes take the connections of the rows of a net first (a row whose connection no
-  route holds, or a second row of one, gets a route through a wire none of them runs over: parallel cores), the wire
-  labels only for cores no row of the net names. `connections_of` stays the wires' reading that `line::sync` writes
+  (`potentials::core_props`); on traced routes a second row of a connection gets a route through a wire none of the
+  others runs over (parallel cores), beside those the wire labels give. Only the rows of cores no wire names are read
+  there (`Paths::rows`), and none makes a connection the drawing lacks: such a row is out of date. `connections_of` stays the wires' reading that `line::sync` writes
   the rows from. A wire that names a cable shows the core its connections read on that cable (`shown_core`). Left:
   the writers (`core_text.txt` unchanged): the connection table cannot write the rows alone while wire fields remain,
   as `line::sync` writes them back from any wire of the project at the next edit, a core cleared in the table falls

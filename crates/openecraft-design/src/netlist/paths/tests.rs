@@ -221,3 +221,17 @@ fn parallel_core_routes_are_read_from_the_rows_without_wire_fields() {
     assert_eq!(routes,[vec![(0,8),(0,10),(0,9)],vec![(0,8),(0,11),(0,12),(0,13),(0,9)]]);
     assert!(connections.iter().all(|c|c.key==key && c.route_traced));
 }
+
+/// A row carries a connection the drawing makes; one left over from other targets makes none.
+#[test]
+fn a_row_of_a_pair_the_junction_does_not_join_adds_no_connection() {
+    let mut prj=star_project();
+    // The connection points of -K2 and -K3 on the junction, as the drawn connections name them.
+    let (nl,open)=(Netlist::build(&prj,true),Netlist::build(&prj,false));
+    let ends:Vec<(u64,usize)>=connections(&prj,&nl,&open).iter().flat_map(|c|c.key.ends()).collect();
+    let end=|id|*ends.iter().find(|e|e.0==id).unwrap();
+    let mut cable=crate::model::Cable {id:90,tag:"-W1".into(),cores:"OG".into(),..Default::default()};
+    cable.core_row_mut("OG",||91).unwrap().connection=Some(ConnectionKey::new(end(2),end(3)));
+    prj.cables.push(cable);
+    assert_eq!(endpoint_pairs(&prj),HashSet::from([(1,2),(1,3)]));
+}

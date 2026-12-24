@@ -658,15 +658,14 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
     read_of(prj, nl, open, |_| true)
 }
 
-/// The cable and core of each connection the core rows carry, unfiltered: what the pairs read
-/// below the funnel ([`by_core_rows`] reads the current ones of the connections found).
-pub(crate) type Rows<'a> = HashMap<ConnectionKey, (&'a str, &'a str)>;
+/// The cable and core of each connection the core rows carry that the pairs read below the
+/// funnel ([`paths::Paths::rows`]).
+type Rows = HashMap<ConnectionKey, (String, String)>;
 
 /// [`connections_of`] read through the core rows: the pairs a row carries keep their core, and
 /// the cable and core of each connection are those of its row ([`by_core_rows`]).
 fn read_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
-    let rows = crate::model::line::carried(&prj.cables, |_, _, _| true);
-    let mut out = connections_with(prj, nl, open, keep, &rows);
+    let mut out = connections_with(prj, nl, open, keep, true);
     by_core_rows(prj, &mut out);
     out
 }
@@ -768,17 +767,19 @@ pub fn wire_core<'a>(cores: &WireCores<'a>, page: usize, w: &'a crate::model::Wi
 /// writes the rows from (load migration). The pairs of traced routes are those of the rows
 /// all the same ([`paths`]).
 pub fn connections_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
-    connections_with(prj, nl, open, keep, &HashMap::new())
+    connections_with(prj, nl, open, keep, false)
 }
 
-/// [`connections_of`] with the core rows `rows` read by the pairs (plan 2.29, PR 3b-2): a pair a
+/// [`connections_of`], with `read` the core rows read by the pairs (plan 2.29, PR 3b-2): a pair a
 /// row carries is a cable core (kept beside a jumper, never a jumper); one without a wire of a
 /// cable takes the colour and cross-section its core names ([`crate::potentials::core_props`]).
 /// A pair with a core wire reads that ([`by_core_rows`] decides whether its row is current).
-fn connections_with(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool, rows: &Rows) -> Vec<Connection> {
+fn connections_with(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool, read: bool) -> Vec<Connection> {
     let assigned = crate::harness::assigned(prj);
     let tees = junctions::Tees::new(prj);
     let paths = paths::Paths::new(prj, open);
+    let unread = Rows::new();
+    let rows = if read { &paths.rows } else { &unread };
     let pos = crate::panel::positions(&prj.layout);
     let points = crate::model::connection::Index::all(prj);
     let joints = crate::strips::Joints::new(prj);
@@ -838,7 +839,7 @@ struct Ctx<'a> {
     joints: &'a crate::strips::Joints,
     place: &'a dyn Fn(PinRef) -> Place,
     /// The core rows the pairs read ([`connections_with`]); none for the wires' reading.
-    rows: &'a Rows<'a>,
+    rows: &'a Rows,
 }
 
 /// The connections of `net` of `open` ([`connections`]), added to `out`; `passed` keeps the passed potentials looked up.
@@ -912,7 +913,7 @@ fn net_connections(cx: &Ctx, net: &Net, passed: &mut HashMap<usize, Option<Strin
         };
         let core_wire=own.as_ref().map_or(first_core,|v|v[i]).filter(|_|route.is_none_or(|r|!r.is_empty()));
         // A row names the connection, not its wires: the core of a pair without a core wire.
-        let row = cx.rows.get(&connection_key(prj, pair[0], pair[1])).copied().filter(|_| core_wire.is_none());
+        let row = cx.rows.get(&connection_key(prj, pair[0], pair[1])).filter(|_| core_wire.is_none());
         let cored = core_wire.is_some() || row.is_some();
         let (cable,core) = core_wire.map(|w| (w.cable.clone(),w.core.clone())).unwrap_or_default();
         // The values of the wire the pair runs on (#1059): its own core or that of its traced route, else the wire at an end, else the core of the connection.

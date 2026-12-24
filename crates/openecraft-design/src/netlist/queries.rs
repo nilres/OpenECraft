@@ -223,8 +223,7 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
     let runs: BTreeSet<usize> = nets.iter().flat_map(|&ni| open.nets[ni].wires.iter().map(|w| w.0)).collect();
     let (tees, points) = (junctions::Tees::of_pages(&prj, &runs), crate::model::connection::Index::new(&prj, runs.iter().copied()));
     let place = |p: PinRef| places[&(p.page, p.sym)];
-    let rows = crate::model::line::carried(&prj.cables, |_, _, _| true);
-    let cx = Ctx { prj: &prj, nl: &nl, open: &open, assigned: &assigned, tees: &tees, paths: &paths, points: &points, joints: &joints, place: &place, rows: &rows };
+    let cx = Ctx { prj: &prj, nl: &nl, open: &open, assigned: &assigned, tees: &tees, paths: &paths, points: &points, joints: &joints, place: &place, rows: &paths.rows };
     let (mut out, mut passed) = (Vec::new(), HashMap::new());
     for &ni in nets {
         let mut conns = Vec::new();
