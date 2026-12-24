@@ -259,7 +259,7 @@ impl Plugin for Statistics {
             Ok(figures(prj, &openecraft_analysis::checked_analysis(prj).issues).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
         })
         .report("project_statistics", tr_const!("Project statistics"), |prj, an| Ok(statistics_table(prj, &an.issues)))
-        .reads(&[Area::Pages, Area::Rest, Area::Issues], None, |rd| Ok(statistics_table(&rd.view(&[Area::Pages, Area::Rest]), rd.issues())))
+        .reads(&[Area::Pages, Area::Rest, Area::Issues], None, |rd| Ok(statistics_table(rd.project(&[Area::Pages, Area::Rest]), rd.issues())))
         .exporter("device_tags", tr_const!("Device tags (text)"), "txt", |prj| Ok(openecraft_core::structure::device_tags(prj).into_iter().map(|t| t + "\n").collect()));
         Ok(())
     }
