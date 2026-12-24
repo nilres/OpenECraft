@@ -17,7 +17,7 @@ use openecraft_core::{ops, structure};
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
 
-/// A core (cable, designation) and the connections it can carry, with their texts.
+/// A core (cable, designation) and the connections it can carry, each with its label.
 type CoreChoices = (String, String, Vec<(ConnectionKey, String)>);
 
 /// The Cables pane: the cables of the view.
