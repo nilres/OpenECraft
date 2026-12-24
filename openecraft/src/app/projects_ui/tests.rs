@@ -369,7 +369,7 @@ fn reading_the_folder_of_an_open_project_waits_for_its_fold() {
     std::fs::create_dir_all(dir.join("to")).unwrap();
     app.copy_projects(&[path], &dir.join("to").display().to_string());
     let copy = openecraft_ui::io::files_in(&dir.join("to").display().to_string(), projects::is_project_file);
-    assert_eq!(copy.iter().map(|p| Entry::load(p, None).name).collect::<Vec<_>>(), ["Copied"], "{:?}", app.projects_ui.log);
+    assert_eq!(copy.iter().map(|p| openecraft_core::projects::Entry::load(p, None).name).collect::<Vec<_>>(), ["Copied"], "{:?}", app.projects_ui.log);
     drop(app);
     let _ = std::fs::remove_dir_all(&dir);
 }
