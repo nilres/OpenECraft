@@ -136,6 +136,9 @@ fn library_history(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn sync_library(s: &mut Session, a: &Args) -> Result<Value, String> {
     let folder = s.folder();
+    if a.str("source").is_none_or(|f| f.trim().is_empty()) {
+        s.may_use_master()?;
+    }
     let outcome = openecraft_api::builtin::library::sync(&openecraft_core::fsys::Native, s.project()?, folder.as_deref(), a)?;
     if let Some((next, notes)) = outcome.taken {
         // The notes before the take: the write of the folder that follows the tool records them.

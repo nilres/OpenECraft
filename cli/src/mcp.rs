@@ -148,14 +148,23 @@ fn anchor(root: &Path, tool: &str, params: &[Param], args: &mut Map<String, Valu
     }
 }
 
-/// The absolute path without `.` and `..`, its existing part with symbolic links
-/// resolved.
+/// The absolute path without `.` and `..`, with symbolic links and junctions resolved, also one whose target does not
+/// exist.
 pub(crate) fn resolve(path: &Path) -> PathBuf {
-    let full = if path.is_absolute() { path.to_path_buf() } else { std::env::current_dir().unwrap_or_default().join(path) };
+    follow(path, &mut 64)
+}
+
+/// [`resolve`], through at most `links` links without a target: links can name each other.
+fn follow(path: &Path, links: &mut u32) -> PathBuf {
+    let full = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
     let mut out = PathBuf::new();
     for c in full.components() {
         match c {
             Component::ParentDir => {
+                // Windows takes `..` out of the text of a path, the others go up from where a link leads.
+                if !cfg!(windows) {
+                    out = follow(&out, links);
+                }
                 out.pop();
             }
             Component::CurDir => {}
@@ -168,6 +177,12 @@ pub(crate) fn resolve(path: &Path) -> PathBuf {
         let (Some(name), Some(parent)) = (existing.file_name(), existing.parent()) else {
             break;
         };
+        if let Some(target) = existing.read_link().ok().filter(|_| *links > 0) {
+            *links -= 1;
+            let mut next = parent.canonicalize().unwrap_or_else(|_| parent.to_path_buf()).join(target);
+            next.extend(missing.iter().rev());
+            return follow(&next, links);
+        }
         missing.push(name.to_owned());
         existing = parent;
     }
@@ -176,15 +191,38 @@ pub(crate) fn resolve(path: &Path) -> PathBuf {
     resolved
 }
 
-/// The file and folder parameters of a call of the tool `tool` lie in `root`.
-fn confine(root: &Path, tool: &str, params: &[Param], args: &Map<String, Value>) -> Result<(), String> {
-    let root = resolve(root);
-    for (_, path) in path_values(tool, params, args) {
-        if !resolve(Path::new(path)).starts_with(&root) {
-            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", shown(Path::new(path)), shown(&root))));
+/// Whether `path` is on a drive or on the network share of the resolved `root`: resolving any other path would already
+/// ask another computer or a device.
+fn on_known_volume(root: &Path, path: &Path) -> bool {
+    use std::path::Prefix::{Disk, VerbatimDisk, VerbatimUNC, UNC};
+    fn prefix(p: &Path) -> Option<std::path::Prefix<'_>> {
+        match p.components().next() {
+            Some(Component::Prefix(p)) => Some(p.kind()),
+            _ => None,
         }
     }
-    Ok(())
+    let full = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+    match (prefix(&full), prefix(root)) {
+        (None | Some(Disk(_) | VerbatimDisk(_)), _) => true,
+        (Some(UNC(host, share) | VerbatimUNC(host, share)), Some(UNC(h, s) | VerbatimUNC(h, s))) => host.eq_ignore_ascii_case(h) && share.eq_ignore_ascii_case(s),
+        _ => false,
+    }
+}
+
+/// Refuses a file or folder outside `root`, the folder this MCP server may use; without one every path is allowed. For
+/// the parameters of a call ([`confine_call`]) and for every path a tool takes from the project
+/// ([`Session::may_use`]), before anything looks at the file: the answer does not tell whether it exists.
+pub(crate) fn within(root: Option<&Path>, path: &Path) -> Result<(), String> {
+    let Some(root) = root.map(resolve) else { return Ok(()) };
+    if on_known_volume(&root, path) && resolve(path).starts_with(&root) {
+        return Ok(());
+    }
+    Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", shown(path), shown(&root))))
+}
+
+/// The file and folder parameters of a call of the tool `tool` lie in `root`.
+fn confine(root: &Path, tool: &str, params: &[Param], args: &Map<String, Value>) -> Result<(), String> {
+    path_values(tool, params, args).into_iter().try_for_each(|(_, path)| within(Some(root), Path::new(path)))
 }
 
 /// Relative file and folder parameters of a call of `tool` in `root` ([`anchor`]), files outside it refused

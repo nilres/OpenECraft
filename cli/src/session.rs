@@ -261,6 +261,18 @@ impl Session {
         }
     }
 
+    /// Refuses a path a tool takes from the project (a linked file, the master library) outside the folder of the MCP
+    /// server ([`crate::mcp::within`]); the parameters of a call are checked before it runs.
+    pub fn may_use(&self, path: &Path) -> Result<(), String> {
+        crate::mcp::within(self.mcp_root.as_deref(), path)
+    }
+
+    /// [`Session::may_use`] for the company library, whose folder the project names.
+    pub fn may_use_master(&self) -> Result<(), String> {
+        let master = self.project()?.standards.master(openecraft_core::model::standards::GENERAL);
+        master.map_or(Ok(()), |m| self.may_use(Path::new(m)))
+    }
+
     /// A session of its own for one project of `run_script`: it has the parts server, the vault and the plugins of
     /// this one until [`Session::give_back`] returns them, and the project open here stays as it is.
     pub fn lend(&mut self) -> Session {

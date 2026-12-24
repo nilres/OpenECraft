@@ -624,6 +624,166 @@ fn the_source_of_a_library_sync_stays_in_the_root_folder() {
     let _ = std::fs::remove_dir_all(&elsewhere);
 }
 
+/// Links the folder `link` to `target`: a junction on Windows, which needs no right.
+fn link_folder(target: &Path, link: &Path) {
+    #[cfg(windows)]
+    assert!(std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).arg(link).arg(target).output().unwrap().status.success());
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+}
+
+#[test]
+fn a_linked_drawing_outside_the_root_folder_is_refused_and_the_others_are_reloaded() {
+    let base = crate::testing::temp_dir("mcp-linked-drawings").canonicalize().unwrap();
+    let (root, elsewhere) = (base.join("root"), base.join("elsewhere"));
+    std::fs::create_dir_all(&root).unwrap();
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    link_folder(&elsewhere, &root.join("linked"));
+    let text = |p: &Path| p.display().to_string();
+    let (inside, outside, project) = (root.join("inside.dxf"), elsewhere.join("outside.dxf"), root.join("plant.oec"));
+    let mut s = session();
+    let ok = |s: &mut Session, name: &str, args: Value| {
+        let r = call_tool(s, name, args);
+        assert_eq!(r["isError"], false, "{name}: {r}");
+        r["structuredContent"].clone()
+    };
+    ok(&mut s, "new_project", json!({ "demo": true }));
+    ok(&mut s, "save_project", json!({ "path": text(&project) }));
+    for file in [&inside, &outside] {
+        ok(&mut s, "export", json!({ "format": "dxf", "page": "2", "path": text(file) }));
+    }
+    for (name, file) in [("in", &inside), ("out", &outside), ("up", &outside), ("junction", &outside)] {
+        ok(&mut s, "add_reference_drawing", json!({ "path": text(file), "page": "1", "name": name }));
+    }
+    // One through `..` out of the folder, one through a link in it.
+    s.edit("", |prj| {
+        for page in &mut prj.pages {
+            for r in page.graphics_mut().ref_drawings_mut() {
+                match r.name.as_str() {
+                    "up" => r.path = "../elsewhere/outside.dxf".into(),
+                    "junction" => r.path = "linked/outside.dxf".into(),
+                    _ => {}
+                }
+            }
+        }
+    })
+    .unwrap();
+    ok(&mut s, "save_project", json!({}));
+    for file in [&inside, &outside] {
+        ok(&mut s, "export", json!({ "format": "dxf", "page": "3", "path": text(file) }));
+    }
+    // Without a root every link is read.
+    let script = json!({ "files": text(&project), "steps": [{ "command": "reload_reference_drawings", "args": {} }] });
+    let free = call_tool(&mut s, "run_script", script.clone()).to_string();
+    assert!(!free.contains("OPENECRAFT_MCP_ROOT") && !free.contains("\"error\""), "{free}");
+
+    s.mcp_root = Some(root.clone());
+    let answers = |s: &mut Session| {
+        let changed = call_tool(s, "reload_reference_drawings", json!({ "changed": true }));
+        ok(s, "undo", json!({}));
+        let all = call_tool(s, "reload_reference_drawings", json!({}));
+        ok(s, "undo", json!({}));
+        [changed, all, call_tool(s, "run_script", script.clone())].map(|r| r.to_string())
+    };
+    let there = answers(&mut s);
+    let rows: Vec<Value> = serde_json::from_str(serde_json::from_str::<Value>(&there[0]).unwrap()["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(rows.len(), 4, "{rows:?}");
+    assert!(rows[0]["elements"].is_number() && rows[0].get("error").is_none(), "{rows:?}");
+    for row in &rows[1..] {
+        assert_eq!(row["code"], "refused", "{row}");
+        assert!(row["error"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{row}");
+    }
+    assert!(there[2].contains("OPENECRAFT_MCP_ROOT"), "{}", there[2]);
+    // The answers do not tell whether the file is there, nor its folder.
+    std::fs::remove_file(&outside).unwrap();
+    assert_eq!(answers(&mut s), there);
+    std::fs::remove_dir_all(&elsewhere).unwrap();
+    assert_eq!(answers(&mut s), there);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// The master library is a folder the project names: a sync without a source, an import scheme and an export profile the
+/// project lacks are read from it.
+#[test]
+fn the_company_library_of_the_project_stays_in_the_root_folder() {
+    let base = crate::testing::temp_dir("mcp-company-library").canonicalize().unwrap();
+    let (root, company) = (base.join("root"), base.join("company"));
+    std::fs::create_dir_all(&root).unwrap();
+    std::fs::create_dir_all(&company).unwrap();
+    let file = root.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
+    let mut s = session();
+    for (name, args) in [
+        ("new_project", json!({})),
+        ("set_import_scheme", json!({ "scheme": { "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } } })),
+        ("set_export_profile", json!({ "profile": { "name": "Wires", "exporter": "wire_list" } })),
+        ("save_project", json!({ "path": company.join("company.oecproj").display().to_string() })),
+        ("new_project", json!({ "demo": true })),
+        ("set_library_master", json!({ "folder": company.display().to_string() })),
+    ] {
+        let r = call_tool(&mut s, name, args);
+        assert_eq!(r["isError"], false, "{name}: {r}");
+    }
+    let calls = [
+        ("sync_library", json!({ "dry_run": true })),
+        ("import_into", json!({ "path": file.display().to_string(), "scheme": "ERP" })),
+        ("export", json!({ "profile": "Wires" })),
+    ];
+    // Without a root, and with one that holds the library too, it is read.
+    for allowed in [None, Some(base.clone())] {
+        s.mcp_root = allowed;
+        for (name, args) in &calls {
+            let r = call_tool(&mut s, name, args.clone());
+            assert_eq!(r["isError"], false, "{name}: {r}");
+        }
+    }
+    s.mcp_root = Some(root.clone());
+    let answers = |s: &mut Session| calls.clone().map(|(name, args)| call_tool(s, name, args));
+    let there = answers(&mut s);
+    for r in &there {
+        assert_eq!((&r["isError"], &r["structuredContent"]["code"]), (&json!(true), &json!("refused")), "{r}");
+        assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    }
+    std::fs::remove_dir_all(&company).unwrap();
+    assert_eq!(answers(&mut s), there);
+    // What the project has itself needs no library.
+    assert_eq!(call_tool(&mut s, "set_export_profile", json!({ "profile": { "name": "Wires", "exporter": "wire_list" } }))["isError"], false);
+    assert_eq!(call_tool(&mut s, "export", json!({ "profile": "Wires" }))["isError"], false);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn a_link_whose_target_is_missing_leads_out_of_the_root_folder_too() {
+    let base = crate::testing::temp_dir("mcp-dangling-link").canonicalize().unwrap();
+    let (root, elsewhere) = (base.join("root"), base.join("elsewhere"));
+    std::fs::create_dir_all(&root).unwrap();
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    link_folder(&elsewhere, &root.join("linked"));
+    let refused = || within(Some(&root), &root.join("linked/new/x.oec")).unwrap_err();
+    let there = refused();
+    std::fs::remove_dir(&elsewhere).unwrap();
+    assert_eq!(refused(), there);
+    assert_eq!(openecraft_api::kind_of(&there).code(), "refused");
+    assert!(within(Some(&root), &root.join("new/x.oec")).is_ok());
+    assert!(within(None, &elsewhere).is_ok());
+    // `..` goes up from where a link leads, but on Windows, which takes it out of the text first.
+    assert_eq!(within(Some(&root), &root.join("linked/../x.oec")).is_ok(), cfg!(windows));
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// Another computer is not asked: resolving the path would already sign in there.
+#[cfg(windows)]
+#[test]
+fn a_network_share_or_device_is_refused_without_a_look() {
+    let root = Path::new(r"C:\projects");
+    for path in [r"\\host\share\x.dxf", "//host/share/x.dxf", r"\\?\UNC\host\share\x.dxf", r"\\.\pipe\x"] {
+        assert!(!on_known_volume(root, Path::new(path)), "{path}");
+        assert!(within(Some(root), Path::new(path)).is_err(), "{path}");
+    }
+    assert!(on_known_volume(Path::new(r"\\?\UNC\Host\share\plant"), Path::new(r"\\host\Share\x.dxf")));
+    assert!(on_known_volume(root, Path::new(r"\\?\C:\projects\x.dxf")));
+}
+
 /// The MCP tool `check` takes the scope and the scheme of a run (roadmap F15.3).
 #[test]
 fn the_check_tool_runs_on_a_scope_with_a_scheme() {

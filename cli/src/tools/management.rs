@@ -658,12 +658,7 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("{} is no project folder (.oecproj)", path.display()));
     }
     // The copy goes beside the folder: an MCP server confined to a folder keeps it inside.
-    if let Some(root) = s.mcp_root.as_deref() {
-        let beside = crate::mcp::resolve(&path).parent().and_then(Path::parent).map(Path::to_path_buf).unwrap_or_default();
-        if !beside.starts_with(crate::mcp::resolve(root)) {
-            return Err(format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", beside.display(), root.display()));
-        }
-    }
+    s.may_use(crate::mcp::resolve(&path).parent().and_then(Path::parent).unwrap_or(Path::new("")))?;
     let open = s.path.as_deref().is_some_and(|p| crate::session::same_file(p, &path));
     // The folder this MCP server hosts gets the steps of its journal first: they are read and kept in the copy.
     s.files_current(&path)?;
@@ -750,16 +745,12 @@ fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The repository can lie around the folder or elsewhere (a linked worktree, a submodule): an MCP server confined to
     // a folder writes no settings outside it.
-    if let Some(root) = s.mcp_root.as_deref() {
+    if s.mcp_root.is_some() {
         let (found, common) = repository_git(&dir, &["rev-parse", "--git-common-dir"])?;
         if !found {
             return Err(tr_fmt!("git {} failed: {}", "rev-parse", common));
         }
-        let config = crate::mcp::resolve(&crate::mcp::resolve(&dir).join(common).join("config"));
-        if !config.starts_with(crate::mcp::resolve(root)) {
-            let config = openecraft_core::fsys::display_path(&config);
-            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{config} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", root.display())));
-        }
+        s.may_use(&crate::mcp::resolve(&crate::mcp::resolve(&dir).join(common).join("config")))?;
     }
     let (program, word) = match given("program") {
         Some(p) => (p.to_string(), ""),
