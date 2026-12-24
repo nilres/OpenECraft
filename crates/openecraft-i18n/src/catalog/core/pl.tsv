@@ -268,7 +268,6 @@ Cannot delete {}: {}	Nie można usunąć {}: {}
 Cannot read the DWG file: {}	Nie można odczytać pliku DWG: {}
 Cannot read the position switch: {}	Nie można odczytać łącznika pozycyjnego: {}
 Cannot read the simulation step: {}	Nie można odczytać kroku symulacji: {}
-Cannot run git: {}	Nie można uruchomić git: {}
 Canteen, break room	Stołówka, pokój socjalny
 Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy

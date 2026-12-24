@@ -266,7 +266,6 @@ Cannot delete {}: {}	Det går inte att ta bort {}: {}
 Cannot read the DWG file: {}	Det går inte att läsa DWG-filen: {}
 Cannot read the position switch: {}	Det går inte att läsa lägesbrytaren: {}
 Cannot read the simulation step: {}	Det går inte att läsa simuleringssteget: {}
-Cannot run git: {}	Kan inte köra git: {}
 Canteen, break room	Matsal, pausrum
 Capacitive sensor, 2-wire	Kapacitiv givare, 2-tråds
 Capacitive sensor, 3-wire	Kapacitiv givare, 3-tråds

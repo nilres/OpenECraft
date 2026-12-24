@@ -266,7 +266,6 @@ Cannot delete {}: {}	{} nu poate fi șters: {}
 Cannot read the DWG file: {}	Fișierul DWG nu poate fi citit: {}
 Cannot read the position switch: {}	Limitatorul de cursă nu poate fi citit: {}
 Cannot read the simulation step: {}	Pasul de simulare nu poate fi citit: {}
-Cannot run git: {}	Nu se poate rula git: {}
 Canteen, break room	Cantină, sală de pauză
 Capacitive sensor, 2-wire	Senzor capacitiv, 2 fire
 Capacitive sensor, 3-wire	Senzor capacitiv, 3 fire

@@ -265,7 +265,6 @@ Cannot delete {}: {}	Не удалось удалить {}: {}
 Cannot read the DWG file: {}	Не удаётся прочитать файл DWG: {}
 Cannot read the position switch: {}	Не удаётся прочитать позиционный выключатель: {}
 Cannot read the simulation step: {}	Не удаётся прочитать шаг симуляции: {}
-Cannot run git: {}	Не удаётся запустить git: {}
 Canteen, break room	Столовая, комната отдыха
 Capacitive sensor, 2-wire	Ёмкостный датчик, 2-проводный
 Capacitive sensor, 3-wire	Ёмкостный датчик, 3-проводный

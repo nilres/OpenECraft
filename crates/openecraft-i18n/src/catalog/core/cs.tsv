@@ -266,7 +266,6 @@ Cannot delete {}: {}	{} nelze odstranit: {}
 Cannot read the DWG file: {}	Soubor DWG nelze přečíst: {}
 Cannot read the position switch: {}	Polohový spínač nelze přečíst: {}
 Cannot read the simulation step: {}	Krok simulace nelze přečíst: {}
-Cannot run git: {}	Nelze spustit git: {}
 Canteen, break room	Jídelna, odpočinková místnost
 Capacitive sensor, 2-wire	Kapacitní senzor, 2vodičový
 Capacitive sensor, 3-wire	Kapacitní senzor, 3vodičový

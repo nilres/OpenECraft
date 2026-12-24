@@ -265,7 +265,6 @@ Cannot delete {}: {}	{} nem törölhető: {}
 Cannot read the DWG file: {}	A DWG-fájl nem olvasható: {}
 Cannot read the position switch: {}	A helyzetkapcsoló nem olvasható: {}
 Cannot read the simulation step: {}	A szimulációs lépés nem olvasható: {}
-Cannot run git: {}	A git nem futtatható: {}
 Canteen, break room	Étkező, pihenőszoba
 Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
