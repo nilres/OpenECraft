@@ -43,6 +43,8 @@ pub struct History {
     pub operation: Option<crate::engine::Operation>,
     /// Set while steps are made that no event handler here answers (`Txn::told_only`).
     pub told_only: bool,
+    /// Set while the step of a transaction another program sent is made (`Txn::sent`).
+    pub sent: String,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
@@ -77,6 +79,7 @@ impl History {
             cause: None,
             operation: None,
             told_only: false,
+            sent: String::new(),
             time_ms: 0,
             known: false,
             limit: MAX_STEPS,
@@ -163,7 +166,7 @@ impl History {
     pub fn try_track_ops(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> Result<bool, crate::engine::EngineError> {
         let known = std::mem::take(&mut self.known);
         let pages = known.then(|| ChangeSet::of_ops_in(&ops, prj).only_pages()).flatten();
-        let txn = Txn { cause: self.cause.clone(), operation: self.operation.clone(), told_only: self.told_only, ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
+        let txn = Txn { cause: self.cause.clone(), operation: self.operation.clone(), sent: self.sent.clone(), told_only: self.told_only, ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
         Ok(self.stepped(done))
     }
