@@ -8,7 +8,7 @@ fn key_of(kind: &str) -> &'static str {
 
 /// An element of a title block that shows `text`.
 fn block_text(text: &str) -> Value {
-    json!({ "Text": { "pos": { "x": 1.0, "y": 2.0 }, "text": text, "size": 2.0, "anchor": "Left" } })
+    json!({ "type": "Text", "pos": { "x": 1.0, "y": 2.0 }, "text": text, "size": 2.0, "anchor": "Left" })
 }
 
 /// A library with one item of every kind a standard holds, `text` telling them apart.

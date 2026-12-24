@@ -321,7 +321,7 @@ fn the_us_conventions_are_a_command() {
 #[test]
 fn title_blocks_of_a_standard_are_used_named_and_not_edited_in_general() {
     let mut s = demo_session();
-    let items = |text: &str| json!({ "items": [{ "Text": { "pos": { "x": 5.0, "y": 9.0 }, "text": text, "size": 4.0, "anchor": "Left" } }] });
+    let items = |text: &str| json!({ "items": [{ "type": "Text", "pos": { "x": 5.0, "y": 9.0 }, "text": text, "size": 4.0, "anchor": "Left" }] });
     run(&mut s, "set_title_block", json!({ "name": "Client", "items": items("general") })).unwrap();
     s.project_mut().unwrap().pages[1].title_block = "Client".into();
     s.project_mut().unwrap().pages[2].title_block = "Client".into();
