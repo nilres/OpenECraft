@@ -2227,6 +2227,7 @@ impl eframe::App for App {
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
         self.tell_refused_copy(&ctx);
+        openecraft_ui::encryption::trust_dialog(&ctx);
         if self.autosave.take_moved() {
             self.notify_ok(&ctx, tr("The project of the last session is now kept in the browser's file system."));
         }

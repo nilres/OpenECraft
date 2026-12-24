@@ -255,7 +255,7 @@ impl App {
             2 => {
                 self.reconnect = None;
                 self.show_pane(crate::dock::Pane::Tool(crate::dock::ToolPane::ProjectServer));
-                self.remote.list();
+                self.remote.list_again();
             }
             _ => self.reconnect = None,
         }
@@ -539,7 +539,7 @@ impl App {
                     if !self.remote.sign_in.preference_error.is_empty() { ui.colored_label(crate::style::error(), &self.remote.sign_in.preference_error); }
                     ui.horizontal_wrapped(|ui| {
                         if ui.add_enabled_ui(!self.remote.busy(), |ui| icons::text_button(ui, Icon::Rotate, tr("List projects"))).inner.clicked() {
-                            self.remote.list();
+                            self.remote.list_again();
                         }
                         if self.remote.busy() {
                             ui.spinner();

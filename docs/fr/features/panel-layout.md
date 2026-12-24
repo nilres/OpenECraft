@@ -1491,6 +1491,27 @@ utilisés. Les conducteurs d'un câble, les fils sur la porte seule et les fils 
 sans goulottes ne sont pas guidés. Les commandes `add_route_rule`, `edit_route_rule`,
 `move_route_rule`, `remove_route_rule` et `list_route_rules` écrivent et listent les règles.
 
+**Règles de routage générales.** Une règle peut aussi s'appliquer à un potentiel, à une classe
+(puissance, commande ou signal), à tous les câbles ou à tous les fils, et vaut alors aussi
+pour ce qui est ajouté plus tard :
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+Elles sont dans la même liste, et son ordre décide ici aussi : le fil de la règle 1 prendrait
+la goulotte A si la règle 1 le disait, bien qu'il porte le 24 V. Une règle concerne ce qui
+passe par la rangée d'armoires (ou la salle) où est sa goulotte ou son chemin, et rien
+ailleurs. Un potentiel est celui que montre le câblage, et un câble en fait partie quand tous
+ses conducteurs le portent. Les câbles suivent ces règles dans le routage 3D. Les fils et
+câbles qui ont des points de passage, ou qui suivent un autre tracé, ne sont pas guidés par
+les règles générales, et une route figée reste telle quelle jusqu'à ce qu'elle soit libérée ;
+les tuyaux ne sont pas guidés du tout. Le contrôle nomme chaque étape ignorée une fois par
+raison, avec les premiers fils et câbles pour lesquels elle l'est.
+
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme
 des câbles). Dans une armoire sans goulottes, et dans une salle, il n'y a rien pour

@@ -469,7 +469,7 @@ fn two_blocks_of_one_report_compute_its_table_once() {
 }
 
 /// The reports of the third batch of E3 that declare their reads (`reads_everything.txt`).
-const E3_REPORTS: [ReportKind; 19] = [
+const E3_REPORTS: [ReportKind; 13] = [
     ReportKind::ElectroFluid,
     ReportKind::PotentialList,
     ReportKind::Marking,
@@ -478,16 +478,10 @@ const E3_REPORTS: [ReportKind; 19] = [
     ReportKind::CableDiagram,
     ReportKind::CableOverview,
     ReportKind::Selectivity,
-    ReportKind::AssemblyRatings,
     ReportKind::TemperatureRise,
     ReportKind::ShortCircuit,
     ReportKind::PanelWiring,
     ReportKind::InstallationCircuits,
-    ReportKind::Inspection,
-    ReportKind::InspectionSummary,
-    ReportKind::InspectionSources,
-    ReportKind::LoadCalculation,
-    ReportKind::PowerSupplyBudget,
     ReportKind::PlugDiagram,
 ];
 
@@ -640,7 +634,7 @@ fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
 }
 
 /// The reports that run from a definition shipped with the program (`report_def::shipped`).
-const SHIPPED: [ReportKind; 11] = [
+const SHIPPED: [ReportKind; 17] = [
     ReportKind::PlcAssignment,
     ReportKind::TubingList,
     ReportKind::PctLoops,
@@ -652,6 +646,12 @@ const SHIPPED: [ReportKind; 11] = [
     ReportKind::TerminalLineup,
     ReportKind::RoutingList,
     ReportKind::BundleList,
+    ReportKind::AssemblyRatings,
+    ReportKind::Inspection,
+    ReportKind::InspectionSummary,
+    ReportKind::InspectionSources,
+    ReportKind::LoadCalculation,
+    ReportKind::PowerSupplyBudget,
 ];
 
 #[test]
@@ -684,6 +684,9 @@ fn the_shipped_definitions_are_kept_by_what_they_do_not_read_and_follow_what_the
             ReportKind::RoutingList => prj.layout.enclosures.iter_mut().for_each(|e| e.name.push('9')),
             // The devices are no longer placed: their routes and bundles are gone.
             ReportKind::BundleList => prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).for_each(|s| s.tag.push('9')),
+            ReportKind::AssemblyRatings | ReportKind::Inspection | ReportKind::InspectionSummary | ReportKind::InspectionSources | ReportKind::LoadCalculation | ReportKind::PowerSupplyBudget => {
+                edit_own_area(k, &mut prj, &before)
+            }
             _ => prj.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() }),
         }
         let an = analysis(&prj, &mut cache, &reports);
@@ -868,6 +871,12 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("bonding", ReportRoot::Bonding, &["from", "kind", "if(point, state, part)"]),
         def("safety", ReportRoot::Safety, &["function", "kind", "pl", "met"]),
         def("rule_checks", ReportRoot::RuleCheck, &["set", "rule", "violations"]),
+        def("inspected_circuits", ReportRoot::InspectionCircuit, &["circuit", "rated", "continuity", "verdict"]),
+        def("inspected_sources", ReportRoot::InspectionSource, &["source", "voltage", "verdict"]),
+        def("inspection_items", ReportRoot::InspectionItem, &["item", "kind", "value"]),
+        def("loads", ReportRoot::Load, &["device", "kind", "power", "current"]),
+        def("power_supply_loads", ReportRoot::PowerSupplyLoad, &["supply", "device", "kind", "utilisation"]),
+        def("assemblies", ReportRoot::Assembly, &["name", "voltage", "load", "ik"]),
     ]
 }
 
@@ -953,6 +962,12 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
                             "bonding" => root_areas(&ReportRoot::Bonding).to_vec(),
                             "safety" => root_areas(&ReportRoot::Safety).to_vec(),
                             "rule_check" => root_areas(&ReportRoot::RuleCheck).to_vec(),
+                            "inspection_circuit" => root_areas(&ReportRoot::InspectionCircuit).to_vec(),
+                            "inspection_source" => root_areas(&ReportRoot::InspectionSource).to_vec(),
+                            "inspection_item" => root_areas(&ReportRoot::InspectionItem).to_vec(),
+                            "load" => root_areas(&ReportRoot::Load).to_vec(),
+                            "power_supply_load" => root_areas(&ReportRoot::PowerSupplyLoad).to_vec(),
+                            "assembly" => root_areas(&ReportRoot::Assembly).to_vec(),
                             other => panic!("{}: a read of an unknown kind {other:?} ({read:?}) on {on}", d.name),
                         };
                         if read.key.starts_with("project.") {

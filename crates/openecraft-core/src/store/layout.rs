@@ -2124,10 +2124,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of each system in a file of their own (split layout 8, 3.22 follow-ups PR 4); 24 the library files
 /// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
 /// (roadmap 2.44 PR 5); 26 the maps keyed by device or route by the ids of the devices and cables
-/// (split layout 9, roadmap 2.2b PR 5d), and the records of plugins (roadmap 2.47). A save or
+/// (split layout 9, roadmap 2.2b PR 5d), and the records of plugins (roadmap 2.47); 27 the rows of the tables by device in group files by the
+/// ids of their devices (split layout 10, plan 3.25 PR 5). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub const FOLDER_LAYOUT: u32 = 26;
+pub const FOLDER_LAYOUT: u32 = 27;
 
 /// Makes the project folder of `manifest`, written by this version for `prj`, one of folder layout 25
 /// (split layout 8, [`storage::to_layout_8`]): the maps keyed by device or route by their texts.
@@ -2147,6 +2148,27 @@ pub(crate) fn as_layout_8(fs: &dyn FileSystem, manifest: &Path, prj: &Project) {
     }
     let mut stamp: serde_json::Value = serde_json::from_slice(&fs.read(manifest).unwrap()).unwrap();
     stamp["layout"] = 25.into();
+    fs.write(manifest, stamp.to_string().as_bytes()).unwrap();
+}
+
+/// Makes the project folder of `manifest`, written by this version, one of folder layout 26 (split
+/// layout 9, [`storage::to_layout_9`]): the rows of the tables by device a file each, keyed by id.
+#[cfg(test)]
+pub(crate) fn as_layout_9(fs: &dyn FileSystem, manifest: &Path, prj: &Project) {
+    let dir = folder_of(manifest);
+    let disk = |name: &str| dir.join(if name == storage::INDEX { INDEX_FILE } else { name });
+    let mut files: storage::Files = storage::split(prj).unwrap().into_keys().filter(|name| name == storage::INDEX || name.starts_with("data/")).filter_map(|name| fs.read(&disk(&name)).ok().map(|content| (name, content))).collect();
+    let before: Vec<String> = files.keys().cloned().collect();
+    storage::to_layout_9(&mut files);
+    for gone in before.iter().filter(|name| !files.contains_key(*name)) {
+        fs.remove_file(&disk(gone)).unwrap();
+    }
+    for (name, content) in &files {
+        fs.create_dir_all(disk(name).parent().unwrap()).unwrap();
+        fs.write(&disk(name), content).unwrap();
+    }
+    let mut stamp: serde_json::Value = serde_json::from_slice(&fs.read(manifest).unwrap()).unwrap();
+    stamp["layout"] = 26.into();
     fs.write(manifest, stamp.to_string().as_bytes()).unwrap();
 }
 
