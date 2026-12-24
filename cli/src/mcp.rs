@@ -11,9 +11,10 @@ use crate::tools;
 use openecraft_api::Effect;
 use openecraft_assistant::host::{Host, Offer, ToolInfo, INSTRUCTIONS};
 use openecraft_assistant::mcp;
+pub(crate) use openecraft_core::fsys::resolved_path as resolve;
 use serde_json::{Map, Value};
 use std::io::{BufRead, Write};
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 
 #[cfg(test)]
 pub use mcp::PROTOCOL_VERSION;
@@ -143,34 +144,6 @@ fn anchor(root: &Path, tool: &str, args: &mut Map<String, Value>) {
             full
         };
     }
-}
-
-/// The absolute path without `.` and `..`, its existing part with symbolic links
-/// resolved.
-pub(crate) fn resolve(path: &Path) -> PathBuf {
-    let full = if path.is_absolute() { path.to_path_buf() } else { std::env::current_dir().unwrap_or_default().join(path) };
-    let mut out = PathBuf::new();
-    for c in full.components() {
-        match c {
-            Component::ParentDir => {
-                out.pop();
-            }
-            Component::CurDir => {}
-            c => out.push(c),
-        }
-    }
-    let mut missing = Vec::new();
-    let mut existing = out.as_path();
-    while !existing.exists() {
-        let (Some(name), Some(parent)) = (existing.file_name(), existing.parent()) else {
-            break;
-        };
-        missing.push(name.to_owned());
-        existing = parent;
-    }
-    let mut resolved = existing.canonicalize().unwrap_or_else(|_| existing.to_path_buf());
-    resolved.extend(missing.iter().rev());
-    resolved
 }
 
 /// The file and folder parameters of a call of the tool `tool` lie in `root`.

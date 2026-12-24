@@ -36,6 +36,34 @@ pub fn display_path(path: &Path) -> String {
     }
 }
 
+/// The absolute path without `.` and `..`, its existing part with symbolic links
+/// resolved.
+pub fn resolved_path(path: &Path) -> PathBuf {
+    let full = if path.is_absolute() { path.to_path_buf() } else { std::env::current_dir().unwrap_or_default().join(path) };
+    let mut out = PathBuf::new();
+    for c in full.components() {
+        match c {
+            Component::ParentDir => {
+                out.pop();
+            }
+            Component::CurDir => {}
+            c => out.push(c),
+        }
+    }
+    let mut missing = Vec::new();
+    let mut existing = out.as_path();
+    while !existing.exists() {
+        let (Some(name), Some(parent)) = (existing.file_name(), existing.parent()) else {
+            break;
+        };
+        missing.push(name.to_owned());
+        existing = parent;
+    }
+    let mut found = existing.canonicalize().unwrap_or_else(|_| existing.to_path_buf());
+    found.extend(missing.iter().rev());
+    found
+}
+
 /// What [`FileSystem::stat`] knows of a file or folder.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Stat {
