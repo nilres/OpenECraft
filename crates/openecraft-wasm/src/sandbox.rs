@@ -1,5 +1,5 @@
-use wasmi::errors::{ErrorKind, InstantiationError, MemoryError};
-use wasmi::{CompilationMode, Config, EnforcedLimits, Engine, Linker, Module, Store, StoreLimits, StoreLimitsBuilder, TrapCode, TypedFunc, TypedResumableCall, WasmParams, WasmResults};
+use wasmi::errors::{ErrorKind, InstantiationError, LimiterError, MemoryError};
+use wasmi::{CompilationMode, Config, EnforcedLimits, Engine, Linker, Module, ResourceLimiter, Store, TrapCode, TypedFunc, TypedResumableCall, WasmParams, WasmResults};
 
 /// What a module may use.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -24,6 +24,9 @@ const PORTION: u64 = 10_000_000;
 /// Entries of the tables of an instance (the functions it calls through pointers).
 const MAX_TABLE: usize = 100_000;
 
+/// Tables of an instance.
+const MAX_TABLES: usize = 100;
+
 /// Why a module is refused or a request has no answer. No text for the user: the caller words it in their language.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Error {
@@ -41,7 +44,7 @@ pub enum Error {
     Memory,
     /// The caller cancelled the request.
     Cancelled,
-    /// The module stopped by itself, as a panic does, with the reason of the runtime.
+    /// The module stopped by itself, as a panic does, or the computer has no memory left, with the reason of the runtime.
     Stopped(String),
 }
 
@@ -49,6 +52,8 @@ pub enum Error {
 pub struct Sandbox {
     module: Module,
     limits: Limits,
+    /// [`PORTION`]; the tests take smaller ones.
+    portion: u64,
 }
 
 impl Sandbox {
@@ -65,7 +70,7 @@ impl Sandbox {
         if !imports.is_empty() {
             return Err(Error::Imports(imports));
         }
-        let sandbox = Sandbox { module, limits };
+        let sandbox = Sandbox { module, limits, portion: PORTION };
         // An instance shows whether the exports have their types.
         sandbox.start()?;
         Ok(sandbox)
@@ -86,8 +91,7 @@ impl Sandbox {
     }
 
     fn start(&self) -> Result<Run, Error> {
-        let limits = StoreLimitsBuilder::new().memory_size(self.limits.memory).table_elements(MAX_TABLE).instances(1).memories(1).trap_on_grow_failure(true).build();
-        let mut store = Store::new(self.module.engine(), limits);
+        let mut store = Store::new(self.module.engine(), Bounds { memory: self.limits.memory });
         store.limiter(|l| l);
         // A start function gets one portion: it cannot be interrupted.
         let portion = self.limits.fuel.min(PORTION);
@@ -96,7 +100,42 @@ impl Sandbox {
         let memory = instance.get_memory(&store, MEMORY).ok_or(Error::Interface(MEMORY))?;
         let alloc = instance.get_typed_func(&store, ALLOC).map_err(|_| Error::Interface(ALLOC))?;
         let request = instance.get_typed_func(&store, REQUEST).map_err(|_| Error::Interface(REQUEST))?;
-        Ok(Run { store, memory, alloc, request, fuel: self.limits.fuel - portion })
+        let left = store.get_fuel().map_err(failure)?;
+        let first = left.min(self.portion);
+        store.set_fuel(first).map_err(failure)?;
+        Ok(Run { store, memory, alloc, request, portion: self.portion, fuel: self.limits.fuel - portion + left - first })
+    }
+}
+
+/// What an instance may grow to. More than that ends the request. Not `StoreLimits` of `wasmi`: with
+/// `trap_on_grow_failure` it takes a growth that waits for the next portion of fuel for one that was refused.
+struct Bounds {
+    memory: usize,
+}
+
+fn within(desired: usize, limit: usize) -> Result<bool, LimiterError> {
+    if desired > limit { Err(LimiterError::ResourceLimiterDeniedAllocation) } else { Ok(true) }
+}
+
+impl ResourceLimiter for Bounds {
+    fn memory_growing(&mut self, _: usize, desired: usize, _: Option<usize>) -> Result<bool, LimiterError> {
+        within(desired, self.memory)
+    }
+
+    fn table_growing(&mut self, _: usize, desired: usize, _: Option<usize>) -> Result<bool, LimiterError> {
+        within(desired, MAX_TABLE)
+    }
+
+    fn instances(&self) -> usize {
+        1
+    }
+
+    fn tables(&self) -> usize {
+        MAX_TABLES
+    }
+
+    fn memories(&self) -> usize {
+        1
     }
 }
 
@@ -106,10 +145,11 @@ const REQUEST: &str = "oec_request";
 
 /// An instance answering one request.
 struct Run {
-    store: Store<StoreLimits>,
+    store: Store<Bounds>,
     memory: wasmi::Memory,
     alloc: TypedFunc<u32, u32>,
     request: TypedFunc<(u32, u32), u64>,
+    portion: u64,
     /// The fuel of the request not yet given to the store.
     fuel: u64,
 }
@@ -128,7 +168,7 @@ impl Run {
                     }
                     let left = self.store.get_fuel().map_err(failure)?;
                     // One instruction may need more than a portion (a large block of memory filled).
-                    let portion = PORTION.max(paused.required_fuel()).min(self.fuel);
+                    let portion = self.portion.max(paused.required_fuel()).min(self.fuel);
                     if left + portion < paused.required_fuel() || portion == 0 {
                         return Err(Error::Fuel);
                     }
@@ -144,8 +184,8 @@ impl Run {
 fn failure(e: wasmi::Error) -> Error {
     match (e.as_trap_code(), e.kind()) {
         (Some(TrapCode::OutOfFuel), _) => Error::Fuel,
-        (Some(TrapCode::GrowthOperationLimited | TrapCode::OutOfSystemMemory), _) => Error::Memory,
-        (_, ErrorKind::Instantiation(InstantiationError::FailedToInstantiateMemory(MemoryError::ResourceLimiterDeniedAllocation | MemoryError::OutOfSystemMemory))) => Error::Memory,
+        (Some(TrapCode::GrowthOperationLimited), _) => Error::Memory,
+        (_, ErrorKind::Instantiation(InstantiationError::FailedToInstantiateMemory(MemoryError::ResourceLimiterDeniedAllocation))) => Error::Memory,
         _ => Error::Stopped(e.to_string()),
     }
 }
