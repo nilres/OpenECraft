@@ -1527,7 +1527,7 @@ impl PanelUi {
     fn select_wire(&mut self, key: (String, String)) {
         if self.selected_wire.as_ref() != Some(&key) {
             self.hand.marker = None;
-            self.rule_pick = None;
+            self.end_rule_pick();
         }
         self.selected_wire = Some(key);
         self.selection.clear();
@@ -1536,7 +1536,7 @@ impl PanelUi {
 
     /// Clears the selection: items, the wire and the cable or tube.
     fn deselect(&mut self) {
-        self.rule_pick = None;
+        self.end_rule_pick();
         self.selection.clear();
         self.selected_plane = None;
         self.plane_drag = None;
@@ -1628,7 +1628,7 @@ impl PanelUi {
     }
 
     fn set_tool(&mut self, tool: Tool) {
-        self.rule_pick = None;
+        self.end_rule_pick();
         self.tool = tool;
         self.start = None;
         self.path_points.clear();
@@ -4631,8 +4631,8 @@ impl PanelUi {
             }
             // Esc closes an open context menu only.
             if esc && !egui::Popup::is_any_open(ui.ctx()) {
-                if self.rule_pick.take().is_some() {
-                    self.status.clear();
+                if self.end_rule_pick() {
+                    // Only the choice ends, the selection stays.
                 } else if self.start.is_some() || !self.path_points.is_empty() {
                     self.start = None;
                     self.path_points.clear();

@@ -173,8 +173,17 @@ fn the_rules_are_listed_moved_and_removed() {
     assert_eq!(b.prj.layout.route_rules.len(), 2, "a general rule waits for its next step");
     // A rule removed while a step for it is chosen: nothing waits any more.
     b.ui.pick_step(RulePick { of: Led::Rule(ids[1]), take: Take::Through });
+    assert!(!b.ui.status.is_empty());
     b.ui.change_rules(&mut b.prj, Some(Asked::Remove(0)));
     assert!(b.ui.rule_pick.is_none() && b.prj.layout.route_rules.len() == 1);
+    assert!(b.ui.status.is_empty(), "nor is a click asked for");
+    // Nor after another tool was chosen, which leaves other messages alone.
+    b.ui.pick_step(RulePick { of: Led::Rule(ids[0]), take: Take::Through });
+    b.ui.set_tool(Tool::RoutingPath);
+    assert!(b.ui.rule_pick.is_none() && b.ui.status.is_empty());
+    b.ui.status = "Placed".into();
+    b.ui.set_tool(Tool::Select);
+    assert_eq!(b.ui.status, "Placed");
 }
 
 #[test]

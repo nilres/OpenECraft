@@ -310,12 +310,21 @@ impl PanelUi {
                 for (id, name) in all {
                     if ui.button(name).clicked() {
                         lead(prj, pick, id);
-                        self.rule_pick = None;
+                        self.end_rule_pick();
                         ui.close();
                     }
                 }
             });
         });
+    }
+
+    /// Waits no longer for a click on a duct or path, nor asks for one. Whether it did.
+    pub(super) fn end_rule_pick(&mut self) -> bool {
+        let waited = self.rule_pick.take().is_some();
+        if waited {
+            self.status.clear();
+        }
+        waited
     }
 
     /// Waits for a click on a duct or path of the mounting plate; the wire stays selected.
@@ -424,7 +433,7 @@ impl PanelUi {
             Some(Asked::Remove(n)) => {
                 let gone = prj.layout.route_rules.remove(n).id;
                 if self.rule_pick.as_ref().is_some_and(|x| x.of == Led::Rule(gone)) {
-                    self.rule_pick = None;
+                    self.end_rule_pick();
                 }
             }
             Some(Asked::RemoveStep(n, k)) => {
