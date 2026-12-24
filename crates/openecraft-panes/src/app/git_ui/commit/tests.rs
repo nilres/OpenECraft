@@ -1,0 +1,218 @@
+use super::super::tests::Pane;
+use super::*;
+use openecraft_core::model::Project;
+use openecraft_core::store::ProjectFolder;
+use openecraft_jobs::{Runner, Work};
+use std::sync::Mutex;
+
+/// A pane on a committed project, with git's hooks in the repository.
+fn pane(tag: &str) -> Option<Pane> {
+    let p = Pane::new(tag);
+    if !p.commit() {
+        return None;
+    }
+    p.git(&["config", "core.hooksPath", &p.folder().join(".git/hooks").display().to_string()]);
+    _ = std::fs::remove_dir_all(p.folder().join(".git/hooks"));
+    Some(p)
+}
+
+fn hook(p: &Pane, name: &str, script: &str) {
+    let hooks = p.folder().join(".git/hooks");
+    std::fs::create_dir_all(&hooks).unwrap();
+    std::fs::write(hooks.join(name), format!("#!/bin/sh\n{script}\n")).unwrap();
+    #[cfg(unix)]
+    std::fs::set_permissions(hooks.join(name), std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+}
+
+/// The user allowed what the repository names now.
+fn allow(p: &mut Pane) {
+    openecraft_git::foreign::foreign(&p.folder(), None).unwrap().allow(&mut p.st.answers);
+}
+
+fn said(p: &Pane, args: &[&str]) -> String {
+    String::from_utf8(openecraft_git::git(&p.folder(), args, None).unwrap()).unwrap().trim().to_string()
+}
+
+fn describe(p: &mut Pane, page: usize, text: &str) {
+    p.edit(|prj: &mut Project| prj.pages[page].description = text.into());
+}
+
+#[test]
+fn an_edit_is_committed_with_the_proposed_message() {
+    let Some(mut p) = pane("commit") else { return };
+    allow(&mut p);
+    std::fs::write(p.folder().join("-other.txt"), "1").unwrap();
+    std::fs::write(p.folder().join("more.txt"), "1").unwrap();
+    describe(&mut p, 1, "Edited");
+    p.click("Refresh");
+    let proposed = p.st.commit.message.clone();
+    assert!(proposed.starts_with("Page ") && proposed.contains("Description"), "{proposed}");
+    // One more edit, which no Save and no reading of the pane has written to the files yet.
+    describe(&mut p, 2, "Edited too");
+    assert!(p.shows("Other files: 0 of 2 ticked"));
+    p.click("-other.txt");
+    assert!(p.shows("Other files: 1 of 2 ticked"));
+    p.click("Commit");
+    assert!(p.shows(&format!("Committed as {}", &said(&p, &["rev-parse", "HEAD"])[..8])));
+    assert_eq!(said(&p, &["log", "-1", "--format=%B"]), proposed);
+    let names = said(&p, &["show", "--format=", "--name-only", "HEAD"]);
+    assert_eq!(names.lines().filter(|name| name.starts_with("pages/")).count(), 2, "{names}");
+    assert!(names.contains("-other.txt") && !names.contains("more.txt"));
+    // What is left has a tick again, and no message.
+    assert!(p.shows("Other files: 0 of 1 ticked") && p.st.commit.message.is_empty());
+    assert_eq!(p.lines().len(), 2, "{:?}", p.lines());
+}
+
+#[test]
+fn a_refused_hook_shows_its_message_and_keeps_the_text() {
+    let Some(mut p) = pane("commit-hook") else { return };
+    hook(&p, "pre-commit", "echo 'not today' >&2\nexit 1");
+    describe(&mut p, 1, "Edited");
+    p.click("Refresh");
+    p.st.commit.message = "mine".into();
+    p.st.commit.edited = true;
+    let head = said(&p, &["rev-parse", "HEAD"]);
+    // The question comes first, and a no changes nothing.
+    p.click("Commit");
+    assert!(p.shows("Allow these programs"));
+    p.click("Cancel");
+    assert!(!p.shows("Allow these programs") && p.st.answers.is_empty() && p.st.commit.result.is_none());
+    p.click("Commit");
+    p.click("Allow these programs");
+    assert!(p.shows("Nothing was committed"));
+    let Some(Err(e)) = &p.st.commit.result else { panic!("an error") };
+    assert!(e.contains("not today"), "{e}");
+    assert_eq!((said(&p, &["rev-parse", "HEAD"]), p.st.commit.message.as_str()), (head, "mine"));
+    assert!(p.s.prj.pages[1].description == "Edited" && !p.lines().is_empty());
+}
+
+#[test]
+fn a_running_commit_can_be_cancelled_and_leaves_the_window_alone() {
+    let Some(mut p) = pane("commit-cancel") else { return };
+    hook(&p, "pre-commit", "echo started > started\nsleep 100");
+    describe(&mut p, 1, "Edited");
+    p.click("Refresh");
+    p.st.runner = Some(Runner::new(|work| _ = std::thread::spawn(work), || {}));
+    allow(&mut p);
+    let head = said(&p, &["rev-parse", "HEAD"]);
+    p.click("Commit");
+    let start = std::time::Instant::now();
+    while !p.folder().join("started").exists() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook starts");
+        // The window goes on, and so does the work in it.
+        assert!(p.shows("Committing"));
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    describe(&mut p, 2, "Edited meanwhile");
+    p.click("Cancel");
+    while p.st.commit.busy() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook is stopped");
+        p.shows("");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(p.shows("The commit was cancelled"), "{:?}", p.st.commit.result);
+    assert_eq!(said(&p, &["rev-parse", "HEAD"]), head);
+}
+
+#[test]
+fn an_edit_after_the_click_is_not_lost() {
+    let Some(mut p) = pane("commit-later") else { return };
+    allow(&mut p);
+    describe(&mut p, 1, "Edited");
+    p.click("Refresh");
+    let queue: Arc<Mutex<Vec<Work>>> = Arc::default();
+    let q = queue.clone();
+    p.st.runner = Some(Runner::new(move |w| q.lock().unwrap().push(w), || {}));
+    p.click("Commit");
+    describe(&mut p, 2, "Edited meanwhile");
+    p.st.runner = None;
+    let work: Vec<Work> = std::mem::take(&mut *queue.lock().unwrap());
+    work.into_iter().for_each(|w| w());
+    // The edit was in no file when git ran.
+    let page = p.s.prj.pages[2].id;
+    assert!(p.shows("Refresh") && matches!(p.st.commit.result, Some(Ok(_))), "{:?}", p.st.commit.result);
+    p.click("Refresh");
+    assert!(p.lines().iter().any(|line| matches!(line, Line::Object(c) if c[0].id == Some(page))), "{:?}", p.lines());
+    assert_eq!(p.s.prj.pages[2].description, "Edited meanwhile");
+}
+
+#[test]
+fn a_project_in_no_commit_yet_is_proposed_with_the_files_it_needs() {
+    let mut p = Pane::new("commit-first");
+    if !openecraft_git::installed() {
+        return;
+    }
+    p.git(&["init", "-q"]);
+    for (key, value) in [("user.name", "Test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.hooksPath", "no-hooks")] {
+        p.git(&["config", key, value]);
+    }
+    allow(&mut p);
+    std::fs::write(p.folder().join("secret.txt"), "1").unwrap();
+    assert!(p.shows("Other files: 2 of 3 ticked"));
+    assert!(p.st.commit.message.starts_with("Add the project "));
+    p.click("Commit");
+    let names = said(&p, &["ls-tree", "-r", "--name-only", "HEAD"]);
+    assert!(names.contains(".gitattributes") && names.contains(".oecproj") && !names.contains("secret.txt"), "{names}");
+}
+
+/// The folder is hosted by another window: its edits and those sent to it are in the commit.
+#[test]
+fn the_host_of_the_folder_writes_the_last_edits_first() {
+    let Some(mut p) = pane("commit-guest") else { return };
+    allow(&mut p);
+    let manifest = p.s.file_name.clone().unwrap();
+    let hour = std::time::Duration::from_secs(3600);
+    p.s.set_fold_times(crate::session::FoldTimes { idle: hour, longest: hour });
+    let mut guest = Session::new(Project::default(), None);
+    guest.replace(ProjectFolder::open(Path::new(&manifest)).unwrap().load().unwrap().project, Some(manifest), None);
+    let mut host = std::mem::replace(&mut p.s, guest);
+    assert!(p.s.follows_host());
+    p.st.runner = Some(Runner::new(|work| _ = std::thread::spawn(work), || {}));
+    let until = |p: &mut Pane, host: &mut Session, what: &str, done: &dyn Fn(&Pane) -> bool| {
+        let start = std::time::Instant::now();
+        while !done(p) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(60), "waited in vain: {what}");
+            host.serve_clients(true);
+            p.s.serve_clients(true);
+            p.shows("");
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    };
+    until(&mut p, &mut host, "the state", &|p| p.st.job.is_none() && matches!(p.st.state, Some(State::Found(_))) && !p.s.dirty());
+    describe(&mut p, 1, "Edited by the guest");
+    p.st.commit.message = "both".into();
+    p.st.act(Act::Commit, &mut p.s);
+    until(&mut p, &mut host, "the commit", &|p| !p.st.commit.busy());
+    assert!(matches!(p.st.commit.result, Some(Ok(_))), "{:?}", p.st.commit.result);
+    assert!(said(&p, &["show", "HEAD"]).contains("Edited by the guest"));
+}
+
+#[test]
+fn a_detached_head_has_no_commit_to_offer() {
+    let Some(mut p) = pane("commit-detached") else { return };
+    describe(&mut p, 1, "Edited");
+    p.git(&["checkout", "-q", "--detach"]);
+    p.click("Refresh");
+    assert!(p.shows("Without a branch a commit would belong to none and get lost: switch to a branch with git, then commit here"));
+    assert!(!p.shows("Commit"));
+}
+
+#[test]
+fn a_long_list_of_objects_makes_a_short_first_line() {
+    let c = |page: u64, name: &str| ObjectChange { kind: openecraft_core::compare::changes::Kind::Added, object: "Symbol", id: Some(page), name: name.into(), page: Some(page), property: String::new(), old: String::new(), new: String::new() };
+    let status = openecraft_git::status::Status { files: BTreeMap::from([("pages/1.json".to_string(), openecraft_git::status::FileChange::Changed)]), ..Default::default() };
+    let mut found = Found { status, in_commit: true, others: Default::default(), set_up: true, notes: Vec::new(), error: None, lines: Vec::new() };
+    assert_eq!(proposal(&found, "P"), "Change the project");
+    found.lines = vec![Line::Heading("1 Motor".into()), Line::Object(vec![c(1, "-K1")])];
+    assert_eq!(proposal(&found, "P"), "Symbol -K1: added");
+    found.lines.push(Line::Object(vec![c(1, "-K2")]));
+    assert_eq!(proposal(&found, "P"), "1 Motor: 2 objects changed\n\n1 Motor\n- Symbol -K1: added\n- Symbol -K2: added");
+    for i in 0..40 {
+        found.lines.extend([Line::Heading(format!("Page {i}")), Line::Object(vec![c(i, "-K3")])]);
+    }
+    let text = proposal(&found, "P");
+    assert!(text.starts_with("42 objects changed\n\n1 Motor\n") && text.ends_with("\n\nand 12 more objects"), "{text}");
+    // Files that are not of the project need words of the user.
+    found.others = found.status.files.keys().cloned().collect();
+    assert_eq!(proposal(&found, "P"), "");
+}

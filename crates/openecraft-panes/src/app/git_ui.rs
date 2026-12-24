@@ -1,8 +1,10 @@
 //! Git pane (roadmap 3.29): the state of the git repository of the open project folder or split project, and the
 //! changes not committed by page and object, read in a job beside the window: when the pane is shown, after the folder
 //! was written, when a window of the editor gets the focus, and on request. It sets the repository up too
-//! (`openecraft_git::setup`). No program the repository itself names is run before the user allowed it
-//! (`openecraft_git::foreign`).
+//! (`openecraft_git::setup`) and commits the project ([`commit`]). No program the repository itself names is run before
+//! the user allowed it (`openecraft_git::foreign`).
+
+mod commit;
 
 use super::compare_ui::{kind_color, record_kind, record_title, same_object};
 use crate::session::Session;
@@ -19,7 +21,7 @@ use openecraft_git::setup::{is_set_up, set_up, Done, HookState, SetUp, WorkflowS
 use openecraft_git::status::{committed, of_project, programs, states, status, unnamed, FileChange, Status, UnderWay};
 use openecraft_i18n::{tr, tr_fmt, Lang};
 use openecraft_jobs::{Handle, Outcome, Runner};
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 
 pub use openecraft_git::foreign::Answers;
@@ -62,6 +64,7 @@ pub struct GitUi {
     asked: f64,
     /// The committed project being read for the Compare pane.
     comparing: Option<Handle<Result<Comparison, String>>>,
+    commit: commit::CommitUi,
     /// Whether a window of the editor had the focus, and the pass the pane was last drawn in.
     focused: bool,
     pass: u64,
@@ -81,6 +84,8 @@ struct Found {
     status: Status,
     /// The commit holds the project, so that it can be compared with it.
     in_commit: bool,
+    /// The files that are not of the project.
+    others: BTreeSet<String>,
     /// The merge driver and the hooks are registered.
     set_up: bool,
     notes: Vec<String>,
@@ -147,8 +152,8 @@ fn read(file: &Path, program: Option<&Program>, answers: &Answers) -> State {
 }
 
 fn found(dir: &Path, entry: &str, status: Status) -> Found {
-    let mut found = Found { status, in_commit: false, set_up: false, notes: Vec::new(), error: None, lines: Vec::new() };
-    let mut named = false;
+    let mut found = Found { status, in_commit: false, others: BTreeSet::new(), set_up: false, notes: Vec::new(), error: None, lines: Vec::new() };
+    let (mut named, mut moved_from) = (false, None);
     // Without a changed file of the project there is nothing to read.
     if found.status.files.keys().any(|path| of_project(entry, path)) {
         match states(dir, entry, &found.status) {
@@ -169,9 +174,14 @@ fn found(dir: &Path, entry: &str, status: Status) -> Found {
                     named = true;
                     found.notes.push(tr("The project is in no commit yet").to_string());
                 }
+                moved_from = both.moved_from;
             }
             Err(e) => found.error = Some(tr_fmt!("The changes are listed as files only: {}", e)),
         }
+    }
+    match openecraft_git::commit::others(dir, entry, &found.status, moved_from.as_deref()) {
+        Ok(others) => found.others = others.into_iter().collect(),
+        Err(e) => _ = found.error.get_or_insert(e),
     }
     let files: Vec<Line> = unnamed(entry, &found.status, named).map(|(path, change)| Line::File(path.to_string(), change)).collect();
     if !files.is_empty() {
@@ -279,6 +289,9 @@ impl GitUi {
             // The folder was written meanwhile: an error can come from half of a save, and it is read again.
             let failed = matches!(&state, State::Failed(_)) || matches!(&state, State::Found(f) if f.error.is_some());
             if self.at == Some(now) || !failed {
+                if let State::Found(found) = &state {
+                    self.commit.propose(found, file);
+                }
                 self.state = Some(state);
             }
         }
@@ -366,6 +379,7 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
     };
     st.follow_set_up();
     st.follow(session, &file, ui);
+    st.follow_commit(session, ui);
     st.compared(&mut out);
     let mut compare = None;
     ui.horizontal(|ui| {
@@ -376,7 +390,7 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
         if matches!(&st.state, Some(State::Found(f)) if f.in_commit) && ui.button(tr("Compare with the last commit")).clicked() {
             compare = Some(None);
         }
-        if st.job.is_some() || st.comparing.is_some() || st.setting_up.is_some() {
+        if st.job.is_some() || st.comparing.is_some() || st.setting_up.is_some() || st.commit.busy() {
             ui.spinner();
         }
     });
@@ -385,7 +399,7 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
     }
     ui.separator();
     set_up_part(st, &file, ui);
-    let mut allowed = None;
+    let (mut allowed, mut act) = (None, None);
     match &st.state {
         None => {}
         Some(State::NoGit) => {
@@ -404,7 +418,9 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
         Some(State::Found(found)) => {
             head(found, ui);
             ui.separator();
-            list(found, session, ui, &mut out, &mut compare);
+            act = commit::part(found, &mut st.commit, ui);
+            ui.separator();
+            list(found, &mut st.commit, session, ui, &mut out, &mut compare);
         }
     }
     if let Some(question) = allowed {
@@ -414,6 +430,10 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
     }
     if let Some(object) = compare {
         st.compare(object);
+    }
+    if let Some(act) = act {
+        st.act(act, session);
+        ui.ctx().request_repaint();
     }
     out
 }
@@ -537,7 +557,7 @@ fn head(found: &Found, ui: &mut egui::Ui) {
     }
 }
 
-fn list(found: &Found, session: &Session, ui: &mut egui::Ui, out: &mut GitOut, compare: &mut Option<Option<Object>>) {
+fn list(found: &Found, commit: &mut commit::CommitUi, session: &Session, ui: &mut egui::Ui, out: &mut GitOut, compare: &mut Option<Option<Object>>) {
     if found.status.files.is_empty() {
         ui.label(tr("Nothing changed since the last commit"));
         return;
@@ -556,7 +576,11 @@ fn list(found: &Found, session: &Session, ui: &mut egui::Ui, out: &mut GitOut, c
                         FileChange::Conflict => (Kind::Removed, tr("not merged")),
                     };
                     ui.label(RichText::new(title).color(kind_color(record_kind(kind))));
-                    ui.label(path);
+                    if found.others.contains(path) {
+                        commit.tick(path, ui);
+                    } else {
+                        ui.label(path);
+                    }
                 }
             });
         }
