@@ -573,6 +573,23 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ab; führen Sie sie nach dem Aufruf erneut aus.
   Solange seine Werkzeuge auf einem Zweig des Projekts arbeiten (`branch_switch`), ist der Server nicht Host: Er
   schreibt die Dateien vorher und ist wieder Host des Ordners oder tritt ihm bei, wenn er zum Projekt zurückkehrt.
+  Programme desselben Benutzers auf diesem Computer treten ohne Rückfrage bei; ein Programm
+  eines anderen Benutzers (ein Terminalserver) wartet, bis der Benutzer des Agenten es
+  zulässt: Der Server nennt dem Agenten jede Anfrage mit ihrem Code, `share_requests` listet
+  sie auf und `share_deny` weist eine ab. `share_approve` lässt eine zu: Ein Agent darf das nur,
+  wenn die Einstellung `OPENECRAFT_AGENTS_APPROVE_JOINS=true` gesetzt ist (standardmäßig aus);
+  sonst tut es der Benutzer in einem Terminal, mit `share_requests --project <folder>` und dann
+  `share_approve --project <folder> --code "123 456"`. Ein Bearbeiter wird jedes
+  Mal erfragt, wenn ein Programm zum Bearbeiten beitritt, ein Leser einmal je Projekt; ein Lauf, der
+  zugelassen werden muss, wartet bis zu zwei Minuten und nennt den Code auf stderr. Der Code ist für jede Anfrage neu. Ein Lauf, der einem Host beitritt, der
+  nicht der zuvor bekannte ist (ein anderer Schlüssel, ein ähnlich
+  aussehender Name, ein bekannter Schlüssel unter anderem Namen), oder der die Liste der bekannten Computer nicht lesen kann, sendet ihm nichts und scheitert mit dem zu vergleichenden Schlüssel des Hosts; nachdem
+  der Benutzer ihn mit dem Schlüssel verglichen hat, den der Host zeigt (`host_key` von
+  `share_requests`, das Fenster Bekannte Computer des Editors), lässt ihn
+  `--confirm-host <key>` (oder die Variable `OPENECRAFT_CONFIRM_HOST`) in der
+  Befehlszeile durch. Das Werkzeug `share_confirm_host` tut dasselbe für einen Agenten nur,
+  wenn die Einstellung `OPENECRAFT_AGENTS_CONFIRM_HOST=true` gesetzt ist (standardmäßig
+  aus); sonst lehnt es ab und fordert den Agenten auf, seinen Benutzer zu fragen.
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
   Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Clientnummer,
