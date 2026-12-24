@@ -400,13 +400,37 @@ pub fn follow_rows(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -
     }
     let named = |p: &Project| -> BTreeSet<(String, String)> { p.pages.iter().flat_map(named_on).filter(|(.., core)| !core.is_empty()).map(|(_, cable, core)| (cable.clone(), core.clone())).collect() };
     let now = named(prj);
-    for (tag, core) in named(before).difference(&now) {
-        if let Some(row) = prj.cables.iter_mut().filter(|c| c.tag == *tag).flat_map(|c| &mut c.core_rows).find(|r| r.name == *core) {
-            row.connection = None;
+    let lost: BTreeSet<(String, String)> = named(before).difference(&now).cloned().collect();
+    if !lost.is_empty() {
+        let keys = named_keys(before, &lost);
+        // Only a row that still carries a connection a lost field named, as before the step: not one that
+        // carries another wire's core, nor one this step wrote (`assign`).
+        let held = |tag: &str, core: &str| before.cables.iter().filter(|c| c.tag == tag).flat_map(|c| &c.core_rows).find(|r| r.name == core).and_then(|r| r.connection);
+        for (tag, core) in &lost {
+            let was = held(tag, core);
+            if let Some(row) = prj.cables.iter_mut().filter(|c| c.tag == *tag).flat_map(|c| &mut c.core_rows).find(|r| r.name == *core) {
+                if row.connection.is_some_and(|k| keys.contains(&k) && was == Some(k)) {
+                    row.connection = None;
+                }
+            }
         }
     }
     sync(prj);
     back
+}
+
+/// The connections of `prj` that the fields of its wires and pre-planned points name with a cable
+/// and core of `lost`.
+fn named_keys(prj: &Project, lost: &BTreeSet<(String, String)>) -> HashSet<ConnectionKey> {
+    let names = |cable: &String, core: &String| lost.contains(&(cable.clone(), core.clone()));
+    let mut keys: HashSet<ConnectionKey> = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|cd| names(&cd.cable, &cd.core)).filter_map(|cd| cd.planned()).map(|(a, b)| ConnectionKey::new((a.0, a.1), (b.0, b.1))).collect();
+    let wires: HashSet<u64> = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| names(&w.cable, &w.core)).map(|w| w.id).collect();
+    if !wires.is_empty() {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let nets: HashSet<usize> = wires.iter().filter_map(|id| open.wire_net.get(id)).copied().collect();
+        keys.extend(crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i)).into_iter().filter(|c| c.wires.iter().any(|w| wires.contains(&w.1))).map(|c| c.key));
+    }
+    keys
 }
 
 /// The fields of [`follow`], after [`follow_rows`]: the cores `back` it returned go onto their wires,
