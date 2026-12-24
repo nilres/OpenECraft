@@ -5,7 +5,7 @@
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::ext::{ReadsFn, Report, StampFn};
+use openecraft_core::ext::{ReadsFn, Registry, Report, ReportSteps, StampFn};
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::index::Index;
 use openecraft_core::panel::{self, OpenWire, RoutedWire};
@@ -14,7 +14,7 @@ use openecraft_core::netlist::{pin_designation, Connection, Net, Netlist, PinRef
 use openecraft_core::params::Text;
 use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 pub(crate) use fluid_reports::tubing_cells;
 
@@ -28,8 +28,36 @@ pub use openecraft_core::analysis::Analysis;
 pub use openecraft_core::issue::{Issue, Severity};
 pub use openecraft_core::table::Table;
 
-/// The table of a built-in report.
+/// The table of a built-in report: that of its definition ([`crate::report_def::shipped`]).
 pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
+    crate::report_def::run_with(prj, an, &crate::report_def::shipped(kind), steps()).unwrap_or_else(crate::report_def::error_table)
+}
+
+/// The code steps of the built-in reports by the names of the reports: the functions of those whose
+/// definition is only its step. They declare the reads of [`reads`]; one that is not in it reads everything.
+pub fn steps() -> &'static ReportSteps {
+    static STEPS: OnceLock<ReportSteps> = OnceLock::new();
+    STEPS.get_or_init(|| {
+        let mut reg = Registry::default();
+        for k in ReportKind::ALL.into_iter().filter(|k| crate::report_def::shipped(*k).is_step()) {
+            let title = Text::Borrowed(k.title_key());
+            match reads(k) {
+                Some((areas, run)) => reg.report_step_reads(k.name(), title, &areas, move |rd, _| run(rd)),
+                None => reg.report_step(k.name(), title, move |prj, an, _| Ok(step_table(prj, an, k))),
+            };
+        }
+        let mut steps = reg.report_steps;
+        for s in &mut steps {
+            // On the project itself: a reader would copy the areas first.
+            let k = ReportId::new(&s.name).builtin().expect("named by its report");
+            s.run = Arc::new(move |prj, an, _| Ok(step_table(prj, an, k)));
+        }
+        steps.into_iter().map(|s| (s.name.clone(), s)).collect()
+    })
+}
+
+/// The table a code step of [`steps`] makes.
+pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
     let (idx, netlist, open, conns) = (&an.index, &an.netlist, &an.open, &an.connections);
     match kind {
         ReportKind::TableOfContents => toc(prj),
@@ -70,7 +98,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
-        k @ (ReportKind::PlcAssignment
+        ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
         | ReportKind::TerminalConnections
@@ -88,7 +116,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         | ReportKind::InspectionSources
         | ReportKind::LoadCalculation
         | ReportKind::PowerSupplyBudget
-        | ReportKind::AssemblyRatings) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
+        | ReportKind::AssemblyRatings => unreachable!("{kind:?} runs from the formats of its definition"),
     }
 }
 
@@ -104,15 +132,13 @@ pub fn builtin() -> Vec<Report> {
         .into_iter()
         .map(|k| {
             // A shipped definition declares its reads as a project definition does.
-            let (areas, reads, key) = match crate::report_def::shipped(k) {
-                Some(d) => {
-                    let (reads, areas, key) = crate::report_def::declared(&d, None);
-                    (areas, Some(reads), Some(key))
-                }
-                None => {
-                    let (areas, reads) = reads(k).unzip();
-                    (areas.unwrap_or_default(), reads, None)
-                }
+            let def = crate::report_def::shipped(k);
+            let step = steps().get(&def.code).and_then(|s| s.reads.clone());
+            let (areas, reads, key) = if def.code.is_empty() || step.is_some() {
+                let (reads, areas, key) = crate::report_def::declared(&def, step);
+                (areas, Some(reads), Some(key))
+            } else {
+                (Vec::new(), None, None)
             };
             Report {
                 name: k.name().into(),
@@ -129,7 +155,7 @@ pub fn builtin() -> Vec<Report> {
         .collect()
 }
 
-/// The built-in reports that declare what they read, with the areas their function takes from the
+/// The built-in reports with a code step ([`steps`]) that declare what they read, with the areas their function takes from the
 /// [`openecraft_core::report_queries::Reader`]; the others are wrapped (see
 /// `openecraft/src/conventions/reads_everything.txt`). A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
