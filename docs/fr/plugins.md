@@ -297,8 +297,8 @@ my_plugin/
 
 Les dossiers contenant des dossiers de plugins sont donnés dans la variable d'environnement
 `OPENECRAFT_PLUGINS` (séparés comme `PATH`) pour l'éditeur et la ligne de commande, ou avec
-`openecraft-cli --plugins <folder>`. Les plugins externes ont besoin de processus et ne sont
-pas disponibles dans le navigateur.
+`openecraft-cli --plugins <folder>`. Les plugins qui sont des programmes ne sont
+pas disponibles dans le navigateur, les [plugins WASM](#plugins-wasm) le sont.
 
 ### Protocole
 
@@ -746,9 +746,9 @@ Un plugin peut aussi être un module WebAssembly, exécuté dans un bac à sable
 Un plugin qui décrit une entrée sans la capacité nécessaire n'est pas chargé, pas plus qu'un plugin avec une capacité que l'hôte ne connaît pas. Un fichier à importer est choisi par l'utilisateur et ne demande aucune capacité.
 
 - **`reads` est obligatoire** pour chaque contrôle, rapport et étape de rapport (`layout`, `parts`, `pages`, `rest`) : le plugin ne reçoit que ces parties du projet, et son résultat est conservé jusqu'à ce que l'une d'elles, la langue ou le plugin change.
-- **Limites :** un module de 16 Mo, 512 Mo de mémoire et 50 milliards de pas par requête (comptés, non chronométrés : le résultat est le même sur chaque ordinateur). Une requête qui atteint une limite échoue avec un message et n'est pas relancée tant qu'elle reste la même. Les contrôles s'arrêtent quand leur exécution est annulée, `before_removal` après 2 secondes.
+- **Limites :** un module de 16 Mo, 512 Mo de mémoire et 50 milliards de pas par requête (comptés, non chronométrés : le résultat est le même sur chaque ordinateur). Une requête qui atteint une limite échoue avec un message et n'est pas relancée tant qu'elle reste la même. Les contrôles s'arrêtent quand leur exécution est annulée, `before_removal` après 2 milliards de pas, environ 2 secondes.
 - **Non disponibles :** `plc_gateways` et l'`interval` des événements.
-- L'éditeur web ne charge pas encore les plugins WASM.
+- L'éditeur web ne charge que des plugins WASM, depuis un fichier (Gérer les plugins › Charger un plugin WASM…) : une archive ZIP avec `plugin.json` et le module. Il les conserve dans le navigateur, et leurs contrôles s'exécutent dans un worker de la page. L'éditeur de bureau charge aussi un tel fichier.
 
 Un exemple complet avec son code source en Rust se trouve dans [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
 

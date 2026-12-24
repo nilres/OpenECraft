@@ -303,8 +303,8 @@ my_plugin/
 
 The folders containing plugin folders are given in the environment variable
 `OPENECRAFT_PLUGINS` (separated like `PATH`) for the editor and the command line, or
-with `openecraft-cli --plugins <folder>`. External plugins need processes and are not
-available in the browser.
+with `openecraft-cli --plugins <folder>`. Plugins that are programs are not
+available in the browser, [WASM plugins](#wasm-plugins) are.
 
 ### Protocol
 
@@ -714,9 +714,9 @@ A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches n
 A plugin that describes an entry without the capability it needs is not loaded, nor is one with a capability the host does not know. A file to import is the one the user chose and needs no capability.
 
 - **`reads` is required** of every check, report and report step (`layout`, `parts`, `pages`, `rest`): the plugin gets only those parts of the project, and its result is kept until one of them, the language or the plugin changes.
-- **Limits:** a module of 16 MB, 512 MB of memory and 50 billion steps per request (counted, not timed: the result is the same on every computer). A request that reaches a limit fails with a message and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
+- **Limits:** a module of 16 MB, 512 MB of memory and 50 billion steps per request (counted, not timed: the result is the same on every computer). A request that reaches a limit fails with a message and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 billion steps, about 2 seconds.
 - **Not available:** `plc_gateways` and the `interval` of events.
-- The web editor does not load WASM plugins yet.
+- The web editor loads WASM plugins only, from a file (Manage plugins › Load WASM plugin…): a ZIP archive with `plugin.json` and the module. It keeps them in the browser, and their checks run in a worker of the page. The desktop editor loads such a file too.
 
 A complete example with its source in Rust is in [`examples/plugins/wasm_sample`](../examples/plugins/wasm_sample).
 

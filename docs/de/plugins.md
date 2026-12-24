@@ -295,8 +295,8 @@ my_plugin/
 
 Die Ordner, die Plugin-Ordner enthalten, werden in der Umgebungsvariable
 `OPENECRAFT_PLUGINS` (getrennt wie `PATH`) für den Editor und die Kommandozeile
-angegeben, oder mit `openecraft-cli --plugins <folder>`. Externe Plugins brauchen
-Prozesse und sind im Browser nicht verfügbar.
+angegeben, oder mit `openecraft-cli --plugins <folder>`. Plugins, die Programme sind, gibt es im Browser
+nicht, [WASM-Plugins](#wasm-plugins) schon.
 
 ### Protokoll
 
@@ -740,9 +740,9 @@ Ein Plugin kann auch ein WebAssembly-Modul sein, das in einer Sandbox läuft: Es
 Ein Plugin, das einen Eintrag ohne die nötige Fähigkeit beschreibt, wird nicht geladen, ebenso eines mit einer Fähigkeit, die der Host nicht kennt. Eine zu importierende Datei hat der Benutzer gewählt, sie braucht keine Fähigkeit.
 
 - **`reads` ist Pflicht** für jede Prüfung, jede Auswertung und jeden Auswertungsschritt (`layout`, `parts`, `pages`, `rest`): Das Plugin bekommt nur diese Teile des Projekts, und sein Ergebnis bleibt erhalten, bis sich einer davon, die Sprache oder das Plugin ändert.
-- **Grenzen:** ein Modul von 16 MB, 512 MB Speicher und 50 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich). Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Sekunden.
+- **Grenzen:** ein Modul von 16 MB, 512 MB Speicher und 50 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich). Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Milliarden Schritten, etwa 2 Sekunden.
 - **Nicht verfügbar:** `plc_gateways` und das `interval` von Ereignissen.
-- Der Web-Editor lädt WASM-Plugins noch nicht.
+- Der Web-Editor lädt nur WASM-Plugins, und zwar aus einer Datei (Plugins verwalten › WASM-Plugin laden…): ein ZIP-Archiv mit `plugin.json` und dem Modul. Er behält sie im Browser, und ihre Prüfungen laufen in einem Worker der Seite. Der Desktop-Editor lädt eine solche Datei auch.
 
 Ein vollständiges Beispiel mit seinem Quelltext in Rust liegt in [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
 

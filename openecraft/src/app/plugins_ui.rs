@@ -89,6 +89,17 @@ impl App {
         self.session.plugins_changed();
     }
 
+    /// Loads the WASM plugin of a file the user chose.
+    pub(super) fn load_plugin_file(&mut self, ctx: &egui::Context, file: &str, bytes: Vec<u8>) {
+        match self.plugins_ui.load_file(&mut self.plugins, file, bytes) {
+            Ok(name) => {
+                self.plugins_changed();
+                self.notify(ctx, tr_fmt!("Plugin {} loaded", name));
+            }
+            Err(e) => self.notify_failure(ctx, tr_fmt!("{} is no plugin that can be loaded.", crate::io::short_name(file)), e),
+        }
+    }
+
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
@@ -121,9 +132,17 @@ impl App {
     pub(super) fn plugins_pane(&mut self, ui: &mut egui::Ui) {
         let mut toggled = Vec::new();
         let mut loaded = false;
+        let (mut open_file, mut removed) = (false, None);
         ui.scope(|ui| {
             card(ui, |ui| {
                 ui.weak(tr_fmt!("Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).", PLUGIN_PATH_VAR));
+                ui.add_space(4.0);
+                ui.weak(tr("A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions."));
+                open_file = ui.button(tr("Load WASM plugin…")).clicked();
+                // The browser has neither folders nor programs.
+                if !openecraft_ui::io::has_file_system() {
+                    return;
+                }
                 ui.add_space(4.0);
                 ui.label(tr("Plugin folder"));
                 row_from_right(ui, |ui| {
@@ -151,6 +170,12 @@ impl App {
                                 Origin::BuiltIn => {
                                     chip(ui, tr("built-in"));
                                 }
+                                Origin::External(_) if l.archive.is_some() => {
+                                    chip(ui, "WASM");
+                                    if ui.button(tr("Remove")).clicked() {
+                                        removed = Some(l.info.id.clone());
+                                    }
+                                }
                                 Origin::External(dir) => {
                                     ui.weak(dir.display().to_string());
                                 }
@@ -169,7 +194,13 @@ impl App {
                 }
             });
         });
-        if loaded || !toggled.is_empty() {
+        if open_file {
+            self.io.open(ui.ctx(), crate::io::Purpose::Plugin);
+        }
+        if let Some(id) = &removed {
+            self.plugins_ui.remove_file(&mut self.plugins, id);
+        }
+        if loaded || removed.is_some() || !toggled.is_empty() {
             for (id, on) in toggled {
                 self.plugins.set_enabled(&id, on);
             }

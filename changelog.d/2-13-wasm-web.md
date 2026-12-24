@@ -1,0 +1,1 @@
+- **Plugins in the web editor:** Manage plugins loads a WASM plugin from a ZIP file with its `plugin.json` and its module, in the browser and on the desktop, and keeps it for the next sessions. In the browser its checks run beside the page.

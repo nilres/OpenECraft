@@ -568,6 +568,10 @@ impl External {
         Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
     }
 
+    pub fn id(&self) -> &str {
+        &self.info.id
+    }
+
     /// The WASM plugin of a ZIP archive: `plugin.json` with its module beside it, in the archive or in a folder of it.
     pub fn from_archive(bytes: &[u8]) -> Result<External, String> {
         let files = openecraft_core::zip::read_zip(bytes)?;

@@ -177,3 +177,42 @@ fn a_click_right_after_the_question_of_a_script_opened_answers_nothing() {
     frame(8.1, vec![]);
     assert_eq!(click(8.2, at), None);
 }
+
+fn sample_archive() -> Vec<u8> {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/plugins/wasm_sample");
+    let mut zip = openecraft_core::zip::ZipWriter::new("2026-01-01");
+    for name in ["plugin.json", "wasm_sample.wasm"] {
+        zip.add(name, &std::fs::read(dir.join(name)).unwrap());
+    }
+    zip.finish()
+}
+
+#[test]
+fn a_plugin_loaded_from_a_file_is_there_in_the_next_session_until_it_is_removed() {
+    let ctx = egui::Context::default();
+    let place = std::env::temp_dir().join(format!("openecraft-wasm-plugins-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&place);
+    let start = |disabled: &[&str]| {
+        let store = openecraft_ui::io::Store::at(place.display().to_string());
+        PluginsUi::default().with_store(store, &ctx, disabled.iter().map(|d| d.to_string()).collect())
+    };
+    let new = || Plugins::new(Vec::<String>::new());
+    let there = |plugins: &Plugins| plugins.list().iter().find(|l| l.info.id == "wasm_sample").map(|l| l.enabled);
+
+    let (mut st, mut plugins) = (start(&[]), new());
+    assert!(!st.load_kept(&mut plugins), "nothing is kept yet");
+    st.load_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
+    assert!(st.load_file(&mut plugins, "broken.zip", b"broken".to_vec()).is_err());
+    assert_eq!(there(&plugins), Some(true));
+
+    let (mut st, mut plugins) = (start(&["wasm_sample"]), new());
+    assert_eq!(st.disabled(&plugins), ["wasm_sample"], "a save before the store answered keeps it switched off");
+    assert!(st.load_kept(&mut plugins) && !st.load_kept(&mut plugins));
+    assert_eq!((there(&plugins), st.disabled(&plugins)), (Some(false), vec!["wasm_sample".to_string()]));
+    st.remove_file(&mut plugins, "wasm_sample");
+    assert_eq!(there(&plugins), None);
+
+    let (mut st, mut plugins) = (start(&[]), new());
+    assert!(!st.load_kept(&mut plugins), "removed for good");
+    std::fs::remove_dir_all(&place).unwrap();
+}

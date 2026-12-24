@@ -455,7 +455,7 @@ impl Plugins {
     /// before, which stays when the new one is refused. Answers its id.
     pub fn load_archive(&mut self, name: &str, bytes: Vec<u8>) -> Result<String, String> {
         let plugin = external::External::from_archive(&bytes)?;
-        let id = crate::Plugin::info(&plugin).id;
+        let id = plugin.id().to_string();
         let at = self.loaded.iter().position(|l| l.info.id == id && l.archive.is_some());
         let before = at.map(|at| self.loaded.remove(at));
         let added = self.add(&plugin, Origin::External(name.into()));

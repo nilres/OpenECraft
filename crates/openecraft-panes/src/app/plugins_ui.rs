@@ -16,6 +16,9 @@ pub const FOLDERS_KEY: &str = "plugin_folders";
 /// Storage key of the stored scripts that may run by themselves on this computer (`openecraft_api::trigger_key`).
 pub const TRIGGERS_KEY: &str = "script_triggers";
 
+/// Key of the plugins loaded from files in the app's store: a ZIP of their archives, too large for the settings.
+const ARCHIVES_KEY: &str = "wasm_plugins";
+
 #[derive(Default)]
 pub struct PluginsUi {
     /// Plugin manager window.
@@ -38,6 +41,10 @@ pub struct PluginsUi {
     /// The tables of the panes shown, and the jobs making them.
     pane_tables: HashMap<PaneKey, (MadeOf, Result<Table, String>)>,
     pane_jobs: HashMap<PaneKey, (MadeOf, Job<Result<Table, String>>)>,
+    /// Where the plugins loaded from files are kept.
+    store: Option<openecraft_ui::io::Store>,
+    /// The plugins switched off, until the store has given those kept there.
+    waiting: Option<Vec<String>>,
 }
 
 impl PluginsUi {
@@ -48,6 +55,75 @@ impl PluginsUi {
     /// With the stored scripts allowed to run by themselves in earlier sessions.
     pub fn with_trusted(self, trusted: Vec<String>) -> Self {
         Self { trusted, ..self }
+    }
+
+    /// Reads the plugins kept in `store`; `disabled`: the ids switched off in the last session.
+    pub fn with_store(self, store: openecraft_ui::io::Store, ctx: &egui::Context, disabled: Vec<String>) -> Self {
+        store.load(ctx, ARCHIVES_KEY);
+        Self { store: Some(store), waiting: Some(disabled), ..self }
+    }
+
+    /// Loads the plugins kept in the store once they are read; true when there are any.
+    pub fn load_kept(&mut self, plugins: &mut openecraft_api::Plugins) -> bool {
+        if self.waiting.is_none() {
+            return false;
+        }
+        let Some((_, kept)) = self.store.as_ref().and_then(|s| s.poll()) else { return false };
+        let disabled = self.waiting.take().unwrap_or_default();
+        let Some(kept) = kept else { return false };
+        let archives = openecraft_core::zip::read_zip(&kept).unwrap_or_else(|e| {
+            plugins.errors.push(e);
+            Vec::new()
+        });
+        let any = !archives.is_empty();
+        for (name, bytes) in archives {
+            // One loaded meanwhile is newer.
+            if plugins.list().iter().any(|l| l.archive.is_some() && l.info.id == name) {
+                continue;
+            }
+            match plugins.load_archive(&name, bytes) {
+                Ok(id) => plugins.set_enabled(&id, !disabled.contains(&id)),
+                Err(e) => plugins.errors.push(format!("{name}: {e}")),
+            }
+        }
+        any
+    }
+
+    /// The ids of the plugins switched off, those not read from the store yet among them.
+    pub fn disabled(&self, plugins: &openecraft_api::Plugins) -> Vec<String> {
+        let mut ids = plugins.disabled();
+        ids.extend(self.waiting.iter().flatten().filter(|id| !plugins.list().iter().any(|l| l.info.id == **id)).cloned());
+        ids
+    }
+
+    /// Loads the WASM plugin of a file (a ZIP archive) and keeps it for the next sessions; its name.
+    pub fn load_file(&mut self, plugins: &mut openecraft_api::Plugins, file: &str, bytes: Vec<u8>) -> Result<String, String> {
+        // Those kept are read first: writing now would lose them.
+        self.load_kept(plugins);
+        if self.waiting.is_some() {
+            return Err(tr("The plugins of the last session are still being read. Try again in a moment.").to_string());
+        }
+        let id = plugins.load_archive(file, bytes)?;
+        self.keep(plugins);
+        Ok(plugins.list().iter().find(|l| l.info.id == id).map(|l| openecraft_api::params::text(&l.info.name).to_string()).unwrap_or(id))
+    }
+
+    /// Takes out the plugin `id` loaded from a file, for the next sessions too.
+    pub fn remove_file(&mut self, plugins: &mut openecraft_api::Plugins, id: &str) {
+        if plugins.remove_archive(id) {
+            self.keep(plugins);
+        }
+    }
+
+    fn keep(&self, plugins: &openecraft_api::Plugins) {
+        let Some(store) = &self.store else { return };
+        let mut zip = openecraft_core::zip::ZipWriter::new("2026-01-01");
+        for l in plugins.list() {
+            if let Some(archive) = &l.archive {
+                zip.add(&l.info.id, archive);
+            }
+        }
+        store.store(ARCHIVES_KEY, zip.finish());
     }
 
     /// Drops what the panes of the plugins showed of the project of a window that was closed.
