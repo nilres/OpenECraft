@@ -729,6 +729,12 @@ pub fn wire_cores(connections: &[Connection]) -> HashMap<(usize, u64), (&str, &s
     out.into_iter().filter_map(|(w, v)| Some((w, v.filter(|(cable, core)| !cable.is_empty() && !core.is_empty())?))).collect()
 }
 
+/// The cable and core of wire `w` on page `page`: those its connections read ([`wire_cores`]),
+/// else its own fields.
+pub fn wire_core<'a>(cores: &HashMap<(usize, u64), (&'a str, &'a str)>, page: usize, w: &'a crate::model::Wire) -> (&'a str, &'a str) {
+    cores.get(&(page, w.id)).copied().unwrap_or((&w.cable, &w.core))
+}
+
 /// [`connections`] of the nets of `open` whose index `keep` takes only (and the pre-planned
 /// ones), with the cable and core of their wires: the same connections of those nets, without
 /// the cost of the others.
