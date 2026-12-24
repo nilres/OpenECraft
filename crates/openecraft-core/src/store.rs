@@ -31,6 +31,7 @@ pub mod parts_folder;
 pub mod parts_index;
 pub mod parts_zip;
 pub mod replay;
+pub mod share;
 
 pub use crate::storage::folder::Saved;
 pub use layout::{ProjectFolder, ProjectFolderStore};
