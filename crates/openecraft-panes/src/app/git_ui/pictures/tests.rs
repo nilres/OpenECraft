@@ -108,3 +108,30 @@ fn no_pictures_before_the_programs_of_the_repository_are_allowed() {
     p.click("Allow these programs");
     assert!(p.shows("Page pictures") && p.shows("Compare") && p.st.pictures.choices.is_some());
 }
+
+#[test]
+fn a_branch_without_a_commit_shows_the_changes_in_place_of_the_pictures() {
+    let mut p = Pane::new("pictures-orphan");
+    if !p.commit() {
+        return;
+    }
+    p.click("Page pictures");
+    assert!(p.shows("Compare"));
+    p.git(&["checkout", "-q", "--orphan", "new"]);
+    p.click("Refresh");
+    assert!(p.shows("Branch new") && !p.shows("Page pictures") && !p.shows("Compare"));
+}
+
+#[test]
+fn the_branch_suggested_is_not_the_tag_of_the_same_name() {
+    let mut p = Pane::new("pictures-tag");
+    if !p.commit() {
+        return;
+    }
+    p.git(&["tag", "start"]);
+    p.commit_edit(1);
+    p.click("Page pictures");
+    assert!(p.shows("Compare") && p.st.pictures.revisions[1] == "heads/start");
+    p.click("Compare");
+    assert!(p.shows(&page_name(&p.s.prj.pages[1])) && !p.names().is_empty());
+}

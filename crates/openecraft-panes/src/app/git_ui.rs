@@ -409,7 +409,8 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
             }
         }
         Some(State::Failed(e)) => _ = ui.colored_label(crate::style::error(), e),
-        Some(State::Found(found)) if st.pictures.open => st.pictures.show(&file, &found.status, &runner, || plugins.report_list(), ui),
+        // Without a commit there is no button that hides them.
+        Some(State::Found(found)) if st.pictures.open && found.status.commit.is_some() => st.pictures.show(&file, &found.status, &runner, || plugins.report_list(), ui),
         Some(State::Found(found)) => {
             head(found, ui);
             ui.separator();

@@ -168,6 +168,7 @@ As built, the pictures only:
   programs (`openecraft_formats::page_image`): the crate depends on core only.
 - *Page pictures* in the pane takes the place of the changes. A revision is typed or chosen from the branches, those of the
   remotes included, and the last 50 commits of HEAD. The pane suggests the last commit but one and the branch checked out.
+  Where a tag has the name of that branch it is suggested as `heads/<name>`: git takes the name alone for the tag.
 - The two states themselves are compared, as `changed_pages` does, not the later one with the common base of two branches.
 - `status::at_revision` reads a project, also from its old place when it was renamed since. No filter is run and nothing
   is fetched. The list of commits is read with `--no-show-signature`: `log.showSignature` of a repository would start the

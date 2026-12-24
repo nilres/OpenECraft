@@ -161,7 +161,12 @@ impl Pictures {
             let choices = choices.flatten();
             if let (Ok(choices), [before, after]) = (&choices, &mut self.revisions) {
                 if before.is_empty() && after.is_empty() {
-                    *after = status.branch.clone().unwrap_or_else(|| "HEAD".into());
+                    *after = match &status.branch {
+                        None => "HEAD".into(),
+                        Some(branch) if choices.branches.contains(branch) => branch.clone(),
+                        // Git takes the name alone for the tag of that name.
+                        Some(branch) => format!("heads/{branch}"),
+                    };
                     *before = choices.commits.get(1).map(|c| c.id.clone()).unwrap_or_default();
                 }
             }
