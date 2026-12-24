@@ -81,6 +81,8 @@ fn every_action_is_one_undo_step() {
     run(&mut session, &mut st, Action::AddDevice(plant));
     let tags = |s: &Session, id| pp::segment(&s.prj, id).unwrap().devices.iter().map(|d| d.tag.clone()).collect::<Vec<_>>();
     assert_eq!(tags(&session, plant), ["-M50", "-M1"]);
+    let marked = |op: &openecraft_core::engine::Op| matches!(op, openecraft_core::engine::Op::Typed(openecraft_core::engine::TypedOp::Allocate { value, .. }) if value == "-M1");
+    assert!(session.history.next_undo().unwrap().ops.iter().any(marked), "marked as given automatically");
     // A tag cleared in its field: the row is still removed.
     let mut pre = session.prj.preplanning.clone();
     pre.segments[0].devices[1].tag.clear();
