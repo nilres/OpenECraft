@@ -31,6 +31,7 @@ pub enum Origin {
     External(PathBuf),
 }
 
+#[derive(Clone)]
 pub struct Loaded {
     pub info: Info,
     pub origin: Origin,
@@ -276,7 +277,8 @@ impl<'a> DynamicBatch<'a> {
     }
 }
 
-#[derive(Default)]
+/// A clone shares the lists the built-in commands read (device models, reports, translators, command names).
+#[derive(Clone, Default)]
 pub struct Plugins {
     loaded: Vec<Loaded>,
     /// Plugins that could not be loaded (message per plugin).

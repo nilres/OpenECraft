@@ -75,7 +75,7 @@ is derived from the operation log, so there is no second source of truth.
 ## Extension tiers
 
 Code that is not part of OpenECraft runs in one of three tiers
-([ADR 0018](../adr/0018-extensions-and-code-mode.md), proposed). All three call the command registry, so a command
+([ADR 0018](../adr/0018-extensions-and-code-mode.md), accepted 2026-12-24). All three call the command registry, so a command
 written once is available to every tier. General features go into OpenECraft itself; the tiers are for what does not
 belong upstream.
 
@@ -177,6 +177,10 @@ model. Code mode builds this on the command registry, so it adds no second API.
 - **One batch.** The whole program is one batch ([2.18](../roadmap/phase-2-object-model.md#2-18)): one recompute,
   one undo step, the author field naming the program. On request it runs as a **dry run** and returns the diff as a
   proposal to accept, like an import.
+- **Asked once, then beside the window.** The editor asks before each program; the commands in it then run without
+  further questions. In the desktop editor it runs on a copy of the project on another thread; the status bar shows it
+  with *Pause program* and *Stop program*, and its result is one undo step
+  ([ADR 0018](../adr/0018-extensions-and-code-mode.md#consequences)).
 - **Rights per command.** Each command inside the program is checked as if it were called alone: the invoker's
   rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11), built) and the tool allowlist of the MCP server.
   Code mode never widens what its caller may do.
