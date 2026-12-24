@@ -1488,7 +1488,8 @@ el centro. Un paso tiene su altura en la bisagra, su ancho, la longitud de su bu
 sirve (hilos, cables, tubos o todos) y las clases que admite. Los comandos
 `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` y `list_door_crossings` los
 escriben y listan, y la comprobación *Pasos de puerta* notifica el que sobresale de su hoja,
-se solapa con otro o cuya hoja ya no existe. Por ahora solo se guardan y se comprueban: los
+se solapa con otro o cuya hoja ya no existe. Cuando cambian las hojas de la
+puerta, un paso conserva su bisagra. Por ahora solo se guardan y se comprueban: los
 hilos, cables y tubos siguen cruzando la bisagra como sin ellos (hoja de ruta 2.27).
 
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas

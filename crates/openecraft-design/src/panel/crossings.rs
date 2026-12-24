@@ -3,7 +3,7 @@
 //! what goes to the door still crosses where its own way on the door ends
 //! ([`super::hinge_loop`]).
 
-use super::{doors, rack, Enclosure};
+use super::{doors, rack, DoorLeaf, Enclosure};
 use crate::issue::{Issue, Severity};
 use crate::model::routing3d::DoorCrossing;
 use crate::model::Project;
@@ -11,9 +11,26 @@ use crate::model::Project;
 /// Edges closer than this touch, mm.
 const TOUCH: f32 = 0.01;
 
-/// The number of door leaves of an enclosure; a room and an open rack have none.
+/// The number of door leaves of an enclosure; a room, an open assembly and
+/// a rack have none.
 pub fn leaf_count(e: &Enclosure) -> usize {
-    if e.is_room() || rack::is_rack(e) { 0 } else { doors::leaves(e).len() }
+    if e.is_room() || e.is_assembly() || rack::is_rack(e) { 0 } else { doors::leaves(e).len() }
+}
+
+/// The door had the leaves `old` and has others now: each crossing goes to the leaf that has its
+/// hinge, also where the joint between the leaves moved. One whose hinge is gone, or that had no
+/// leaf before, gets a place past the last leaf, so that it is reported and never taken for one
+/// of another hinge.
+pub(super) fn carry(e: &mut Enclosure, old: &[DoorLeaf]) {
+    let new = doors::leaves(e);
+    for c in &mut e.door_crossings {
+        let to = old.get(c.leaf).and_then(|was| {
+            let kept = new.len() == old.len() && new[c.leaf].hinge == was.hinge;
+            let same = |l: &DoorLeaf| l.hinge == was.hinge && (l.hinge_x() - was.hinge_x()).abs() < 1.0;
+            if kept { Some(c.leaf) } else { new.iter().position(same) }
+        });
+        c.leaf = to.unwrap_or(c.leaf.max(new.len()));
+    }
 }
 
 /// Where the crossing lies along the hinge, from and to (from the top edge of the door).

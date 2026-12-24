@@ -1518,8 +1518,8 @@ câbles en bas et les fils au milieu. Un passage a sa hauteur à la charnière, 
 longueur de sa boucle, son usage (fils, câbles, tuyaux ou tous) et les classes qu'il admet.
 Les commandes `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` et
 `list_door_crossings` les écrivent et les listent, et le contrôle *Passages de porte* signale
-celui qui dépasse de son vantail, en chevauche un autre ou dont le vantail n'existe plus. Pour
-l'instant, ils sont seulement enregistrés et contrôlés : les fils, les câbles et les tuyaux
+celui qui dépasse de son vantail, en chevauche un autre ou dont le vantail n'existe plus. Quand
+les vantaux de la porte changent, un passage garde sa charnière. Pour l'instant, ils sont seulement enregistrés et contrôlés : les fils, les câbles et les tuyaux
 franchissent encore la charnière comme sans eux (feuille de route 2.27).
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les

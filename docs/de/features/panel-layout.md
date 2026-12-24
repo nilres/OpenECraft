@@ -1483,7 +1483,7 @@ seiner Schlaufe, wofür er ist (Drähte, Kabel, Schläuche oder alles) und die K
 zulässt. Die Befehle `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` und
 `list_door_crossings` schreiben und listen sie, und die Prüfung *Türübergänge* meldet einen,
 der über seinen Flügel hinausreicht, einen anderen überlappt oder dessen Flügel es nicht mehr
-gibt. Bisher werden sie nur gespeichert und geprüft: Drähte, Kabel und Schläuche überqueren
+gibt. Ändern sich die Flügel der Tür, behält ein Übergang sein Scharnier. Bisher werden sie nur gespeichert und geprüft: Drähte, Kabel und Schläuche überqueren
 das Scharnier weiter wie ohne sie (Roadmap 2.27).
 
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die

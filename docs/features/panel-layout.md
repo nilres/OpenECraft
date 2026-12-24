@@ -1317,7 +1317,8 @@ wires in the middle. A crossing has its height at the hinge, its width, the leng
 loop, what it is for (wires, cables, tubes or any) and the classes it admits. The commands
 `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` and `list_door_crossings`
 write and list them, and the check *Door crossings* reports one that reaches beyond its leaf,
-overlaps another one or whose leaf is gone. So far they are only stored and checked: wires,
+overlaps another one or whose leaf is gone. When the leaves of the door change, a crossing
+keeps its hinge. So far they are only stored and checked: wires,
 cables and tubes still cross the hinge as without them (roadmap 2.27).
 
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
