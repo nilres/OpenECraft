@@ -8,11 +8,11 @@ use openecraft_jobs::Work;
 use std::sync::{Arc, Mutex};
 
 /// The pane on a demo project folder in a folder of its own, removed at the end.
-struct Pane {
+pub(super) struct Pane {
     top: PathBuf,
     ctx: egui::Context,
-    s: Session,
-    st: GitUi,
+    pub(super) s: Session,
+    pub(super) st: GitUi,
 }
 
 impl Drop for Pane {
@@ -31,7 +31,7 @@ fn find(shape: &egui::Shape, text: &str, at: &mut Vec<egui::Pos2>) {
 }
 
 impl Pane {
-    fn new(tag: &str) -> Pane {
+    pub(super) fn new(tag: &str) -> Pane {
         let top = std::env::temp_dir().join(format!("openecraft-git-pane-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&top);
         let mut plant = demo_project();
@@ -48,7 +48,7 @@ impl Pane {
     }
 
     /// Makes the folder a repository with the project in its first commit; false on a computer without git.
-    fn commit(&self) -> bool {
+    pub(super) fn commit(&self) -> bool {
         if !openecraft_git::installed() {
             // CI always has git: there the test must run.
             assert!(std::env::var_os("CI").is_none(), "git is needed");
@@ -71,11 +71,11 @@ impl Pane {
         true
     }
 
-    fn git(&self, args: &[&str]) {
+    pub(super) fn git(&self, args: &[&str]) {
         git(&self.top.join("plant"), args, None).unwrap();
     }
 
-    fn edit(&mut self, change: impl Fn(&mut Project)) {
+    pub(super) fn edit(&mut self, change: impl Fn(&mut Project)) {
         self.s
             .edit_typed(openecraft_core::engine::Origin::Editor, "test", |prj| {
                 let mut next = prj.clone();
@@ -91,14 +91,14 @@ impl Pane {
         let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000., 700.))), events, ..Default::default() };
         input.viewports.entry(egui::ViewportId::ROOT).or_default().focused = Some(focused);
         let mut out = GitOut::default();
-        let mut full = self.ctx.clone().run_ui(input, |ui| out = git_pane(&mut self.s, &mut self.st, ui));
+        let mut full = self.ctx.clone().run_ui(input, |ui| out = git_pane(&mut self.s, &Plugins::default(), &mut self.st, ui));
         let mut at = Vec::new();
         full.shapes.iter().for_each(|c| find(&c.shape, text, &mut at));
         full.textures_delta.clear();
         (out, at)
     }
 
-    fn shows(&mut self, text: &str) -> bool {
+    pub(super) fn shows(&mut self, text: &str) -> bool {
         for _ in 0..3 {
             self.frame(Vec::new(), true, text);
         }
@@ -106,7 +106,7 @@ impl Pane {
     }
 
     /// Clicks the first text `text` of the pane; what the pane asks for then or in the next frame.
-    fn click(&mut self, text: &str) -> GitOut {
+    pub(super) fn click(&mut self, text: &str) -> GitOut {
         assert!(self.shows(text), "{text} is in the pane");
         let pos = self.frame(Vec::new(), true, text).1[0];
         let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
