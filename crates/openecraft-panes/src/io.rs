@@ -73,7 +73,7 @@ pub enum Purpose {
     FormImage,
     /// The fallback image of the part picture selected in the symbol editor.
     SymbolPicture,
-    /// A picture or SVG drawing to make a new user symbol of in the symbol editor.
+    /// A picture or drawing (SVG, DXF, DWG) to import into the symbol editor.
     SymbolImage,
     /// The logo of the project.
     Logo,
@@ -143,14 +143,14 @@ impl FileKind for Purpose {
             Purpose::Model(kind) => kind.filter(),
             Purpose::Macros => (tr("Window macros (JSON, EMA, EDZ)"), &["json", "ema", "ems", "edz"]),
             Purpose::PlcTable => ("PLC symbol table (CSV)", &["csv", "txt"]),
-            Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf"]),
+            Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf", "dwg"]),
             Purpose::Forms => (tr("OpenECraft title blocks and report schemes (JSON)"), &["json"]),
             Purpose::StructureTemplate => (tr("OpenECraft structure template (JSON)"), &["json"]),
             Purpose::PageTemplates => (tr("OpenECraft page templates (JSON)"), &["json"]),
             Purpose::RuleSets => (tr("OpenECraft rule sets (JSON)"), &["json"]),
             Purpose::PropertyLibrary => (tr("OpenECraft property library (JSON)"), &["json"]),
             Purpose::Image | Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => (tr("Images (PNG, JPEG)"), &["png", "jpg", "jpeg"]),
-            Purpose::SymbolImage => (tr("Images (PNG, JPEG, SVG)"), &["png", "jpg", "jpeg", "svg"]),
+            Purpose::SymbolImage => (tr("Drawings and images (DXF, DWG, SVG, PNG, JPEG)"), &["dxf", "dwg", "svg", "png", "jpg", "jpeg"]),
             Purpose::Document => (tr("Documents"), &["pdf", "docx", "doc", "xlsx", "xls", "pptx", "odt", "ods", "png", "jpg", "jpeg", "txt", "*"]),
             Purpose::Table(_) => (tr("CSV or Excel"), &["csv", "txt", "xlsx"]),
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),
@@ -223,6 +223,10 @@ pub fn install_computer() {
     use openecraft_core::working_copy::{self, Computer, Store, FILE};
     use openecraft_ui::io::{read_setting, write_setting};
     if openecraft_ui::io::has_file_system() {
+        // The key of this user on this computer for the connections of shares, beside the record.
+        if let Some(dir) = openecraft_client::places::machine_data_dir("OpenECraft") {
+            openecraft_core::store::share::peer::set_device_dir(dir);
+        }
         if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
             log::error!("{e}");
         }
