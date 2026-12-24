@@ -40,8 +40,8 @@ pub enum Severity {
 }
 
 /// The checks of [`check_parts`]: [`problems`] of one part, a number given twice, a number
-/// differing only in case and the [`warnings`].
-pub const CHECKS: &[&str] = &["part", "duplicate", "number_case", "current_power"];
+/// differing only in case, two numbers that would share a file and the [`warnings`].
+pub const CHECKS: &[&str] = &["part", "duplicate", "number_case", "file_clash", "current_power"];
 
 /// The English texts of the findings of [`check_parts`], `{}` for their values: this crate
 /// has no translations, the callers translate them where they show them (catalog of the
@@ -61,8 +61,16 @@ pub const TEXTS: &[&str] = &[
     CURRENT_UNIT,
     POWER_UNIT,
     DATASHEET,
+    ARCHIVE,
     TWICE,
     CASE,
+    FILE_CLASH,
+    BACKSLASH,
+    SLASH_ENDS,
+    EMPTY_SEGMENT,
+    DOT_SEGMENT,
+    CONTROL,
+    BLANKS,
     CURRENT_POWER,
 ];
 const MISSING_NUMBER: &str = "the part number is missing";
@@ -79,8 +87,16 @@ const VOLTAGE_UNIT: &str = "the voltage '{}' needs its unit, e.g. {}";
 const CURRENT_UNIT: &str = "the current '{}' needs its unit, e.g. {}";
 const POWER_UNIT: &str = "the power '{}' needs its unit, e.g. {}";
 const DATASHEET: &str = "the datasheet '{}' is neither a web address nor a file of the part";
+const ARCHIVE: &str = "the archive address '{}' is no web address (http, https)";
 const TWICE: &str = "the part number '{}' is given twice";
 const CASE: &str = "the part number '{}' differs from '{}' only in case";
+const FILE_CLASH: &str = "the part numbers '{}' and '{}' would have the same file";
+const BACKSLASH: &str = "the part number '{}' holds a backslash";
+const SLASH_ENDS: &str = "the part number '{}' starts or ends with '/'";
+const EMPTY_SEGMENT: &str = "the part number '{}' has an empty path segment";
+const DOT_SEGMENT: &str = "the part number '{}' has a path segment '.' or '..'";
+const CONTROL: &str = "the part number '{}' holds a control character";
+const BLANKS: &str = "the part number '{}' starts or ends with blanks";
 const CURRENT_POWER: &str = "the current '{}' is far above power over voltage (about {} A): an inrush current?";
 
 /// One finding of [`check_parts`]: its text in English and, to translate it where it is shown,
@@ -110,7 +126,7 @@ impl Finding {
 }
 
 /// `template` with its `{}` replaced by `args` in order.
-fn fill(template: &str, args: &[String]) -> String {
+pub fn fill(template: &str, args: &[String]) -> String {
     let mut pieces = template.split("{}");
     let mut out = pieces.next().unwrap_or_default().to_string();
     for (i, piece) in pieces.enumerate() {
@@ -128,6 +144,7 @@ fn fill(template: &str, args: &[String]) -> String {
 pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
     let known = spellings(parts);
     let mut seen: BTreeMap<String, (usize, &str)> = BTreeMap::new();
+    let mut files: BTreeMap<String, &str> = BTreeMap::new();
     let mut out = Vec::new();
     for (i, part) in parts.iter().enumerate() {
         out.extend(texts(part, &known, shared).into_iter().map(|(text, args)| (i, Finding::error("part", text, args))));
@@ -138,6 +155,14 @@ pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
                 Some((_, first)) => out.push((i, Finding::error("number_case", CASE, vec![number.to_string(), first.to_string()]))),
                 None => {
                     seen.insert(number.to_lowercase(), (i, number));
+                }
+            }
+            let file = crate::part_file::stem(number).to_lowercase();
+            match files.get(&file) {
+                Some(first) if *first != number => out.push((i, Finding::error("file_clash", FILE_CLASH, vec![first.to_string(), number.to_string()]))),
+                Some(_) => {}
+                None => {
+                    files.insert(file, number);
                 }
             }
         }
@@ -255,6 +280,9 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
             out.push((text, Vec::new()));
         }
     }
+    if !part.number.trim().is_empty() {
+        out.extend(number_problems(&part.number));
+    }
     if shared && part.licence.trim().is_empty() {
         out.push((MISSING_LICENCE, Vec::new()));
     }
@@ -275,6 +303,41 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
     let sheet = part.datasheet.trim();
     if !sheet.is_empty() && !is_web_address(sheet) && !part.attachments.iter().any(|a| a.name == sheet) {
         out.push((DATASHEET, vec![sheet.to_string()]));
+    }
+    for link in &part.links {
+        if let Some(archive) = link.archive() {
+            if !crate::is_http_url(archive) {
+                out.push((ARCHIVE, vec![archive.to_string()]));
+            }
+        }
+    }
+    out
+}
+
+/// Why `number` cannot be a part number, as texts of [`TEXTS`] with the number; empty when
+/// it can. A `/` inside the number is allowed (manufacturer numbers such as `TB.LNPG/M63`);
+/// a `\`, a leading or trailing `/`, an empty segment (`//`), a segment `.` or `..`, a
+/// control character and blanks at the ends are not.
+pub fn number_problems(number: &str) -> Vec<(&'static str, Vec<String>)> {
+    let mut out = Vec::new();
+    let arg = vec![number.to_string()];
+    if number.trim() != number {
+        out.push((BLANKS, arg.clone()));
+    }
+    if number.chars().any(char::is_control) {
+        out.push((CONTROL, arg.clone()));
+    }
+    if number.contains('\\') {
+        out.push((BACKSLASH, arg.clone()));
+    }
+    if number.starts_with('/') || number.ends_with('/') {
+        out.push((SLASH_ENDS, arg.clone()));
+    }
+    if number.contains("//") {
+        out.push((EMPTY_SEGMENT, arg.clone()));
+    }
+    if number.split('/').any(|segment| segment == "." || segment == "..") || number == "." || number == ".." {
+        out.push((DOT_SEGMENT, arg));
     }
     out
 }

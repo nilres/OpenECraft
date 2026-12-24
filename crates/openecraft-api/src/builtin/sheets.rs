@@ -12,10 +12,14 @@ use openecraft_core::frame::{self, ColumnNumbering, Labels, Paper, PlotFrame};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::Project;
 use openecraft_core::page_templates;
+use openecraft_core::report_queries::Area;
 use openecraft_core::ref_drawing::{self, Owner, RefDrawing, RefLayer};
 use super::buildings::{BUILDING, LEVEL};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+
+/// The pages, their plot frames and the title blocks of the project.
+const TITLE_BLOCK_READS: &[Area] = &[Area::Pages, Area::Rest, Area::Forms];
 
 pub struct Sheets;
 
@@ -25,7 +29,8 @@ impl Plugin for Sheets {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.check("title_blocks", tr_const!("Title blocks and plot frames"), |prj, _| Ok(title_block_issues(prj)));
+        reg.check("title_blocks", tr_const!("Title blocks and plot frames"), |prj, _| Ok(title_block_issues(prj)))
+            .check_reads(TITLE_BLOCK_READS, |rd| Ok(title_block_issues(&rd.view(TITLE_BLOCK_READS))));
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }

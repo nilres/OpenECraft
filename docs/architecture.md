@@ -272,7 +272,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    every file); cables and harnesses are `Rule::Group`: 16 records per file by the counter
    of their ID, a record above 64 KB in a file of its own until it shrinks below 48 KB
    (`storage::split_in`, `ProjectStore::changes`); a part is `Rule::Part`, one file per part
-   named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
+   named by its number (`storage::part_file`, the mapping of `openecraft_parts::part_file`: `data/parts/SIE/3RT2015-1BB41.json`, a `/` in the number as `%2F`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::file_check` checks the files
@@ -685,7 +685,8 @@ there each scenario runs a twelfth of these frames and its times are checked by 
 of ten frames. The drag zooms in until a grid step is 16 points (as a user would on a page fitted to the window), and
 its session part is the commit of finished edits and the refresh, the release included. Per frame it takes the
 processor time of the canvas (median and 95th percentile), the bytes the glow painter would upload (vertices, indices, texture updates), its draw calls (the
-tessellated meshes) and the rebuilds of the font atlas. The target is 16 ms per frame (60 fps) and no geometry
+tessellated meshes) and the rebuilds of the font atlas; with `OEC_GPU_PAGES=1` it measures the retained scene (below)
+instead, whose bytes, draw calls and texts laid out it takes from `SceneStats`. The target is 16 ms per frame (60 fps) and no geometry
 uploaded while panning; the limits are the first measurements on a desktop about × 2 for the 1,000 pages, which CI enforces on every push on
 slower runners, and × 1.5 for the big page (seconds per frame: a thousand times the target until the retained scene
 lands); the 5,000 pages take the canvas limits of the 1,000 until the nightly run measures them. They are lowered as
@@ -706,11 +707,14 @@ tessellates only the chunks whose hash changed. Reference drawings tell the size
 the scene drops under half a pixel as `Draw::view` does for the painter. `Scene::expand` is the twin of the vertex
 shader: it places the vertices at a view as egui places the painter's (widths, feathering, miters, dashes, pixel
 snapping of vertical and horizontal lines), which the scene's tests compare vertex by vertex and the picture tests
-pixel by pixel (`the_scene_draws_every_page_as_the_painter` in the nightly sweep); texts and pictures still go to the
-painter. `scene2d/gpu.rs` draws a scene with OpenGL 3 or WebGL 2 through an `egui_glow::CallbackFn`: the chunks in one
+pixel by pixel (`the_scene_draws_every_page_as_the_painter` in the nightly sweep). Texts (`scene2d/texts.rs`) are laid
+out by egui with the rules of the painter (`editor::text_shapes`) and join their chunk as squares in millimetres with
+their places in egui's font atlas: only those within one view of what is shown, once; a zoom scales them and lays them
+out again 150 ms after its last step, a rebuild of the atlas at once; 8 MB of them away from the view are kept.
+Pictures still go to the painter. `scene2d/gpu.rs` draws a scene with OpenGL 3 or WebGL 2 through an `egui_glow::CallbackFn`: the chunks in one
 buffer of the page (a changed chunk rewritten in place when it fits, otherwise appended, compacted when a quarter is
 unused), contiguous ranges as one draw call, the view and the palette as uniforms, so a pan sends no geometry
-(`SceneStats`). The editor (`Editor::gpu_pages`) draws the texts and pictures between the ranges with the painter,
+but texts seen for the first time (`SceneStats`). The editor (`Editor::gpu_pages`) draws the pictures between the ranges with the painter,
 and the whole page with the painter again once the renderer failed.
 
     cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages

@@ -272,6 +272,26 @@ impl PaneWindows {
         true
     }
 
+    /// Adds the new second page `page` to the window `id` (`MAIN_WINDOW`: the main window)
+    /// on the right of the page shown there, else of the document shown there. `false` for
+    /// the window of a project and one that is gone.
+    pub fn add_page(&mut self, main: &mut Tree<Pane>, page: Pane, id: u32) -> bool {
+        let tree = match self.list.iter_mut().find(|w| w.id == id) {
+            Some(w) if w.project().is_none() => &mut w.tree,
+            None if id == MAIN_WINDOW => &mut *main,
+            _ => return false,
+        };
+        let shown = dock::visible(tree);
+        let beside = shown.iter().find(|p| matches!(p, Pane::Page | Pane::PageView(_))).or_else(|| shown.iter().find(|p| p.is_document()));
+        if !beside.is_some_and(|b| dock::split_beside(tree, *b, page, egui_tiles::LinearDir::Horizontal)) {
+            dock::show(tree, page);
+        }
+        if id == MAIN_WINDOW {
+            self.drop_start(main);
+        }
+        true
+    }
+
     /// Puts a pane of a window back into the main window.
     pub fn back(&mut self, main: &mut Tree<Pane>, pane: Pane) {
         if self.find(pane).is_some() && !matches!(pane, Pane::Project(_)) {

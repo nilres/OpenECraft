@@ -161,8 +161,8 @@ impl App {
                     }
                 });
             // Unplaced functions of the project.
-            let prj = &self.session.prj;
-            let unplaced: Vec<_> = self.unplaced_cache.get(prj, &self.parts_db, self.session.history.rev).iter()
+            self.unplaced_pane.show(ui.ctx(), &self.session, &self.parts_db);
+            let unplaced: Vec<_> = self.unplaced_pane.entries()
                 .filter(|u| !searching || self.insert_center.matches(&[&u.tag, &u.title, &u.label])).collect();
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Unplaced ({})", unplaced.len())).strong())
                 .id_salt("ic_unplaced")

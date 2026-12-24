@@ -15,6 +15,7 @@ use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::model::page_graphics::GraphicsSource;
 use openecraft_core::index::Index;
+use openecraft_core::report_queries::Area;
 use openecraft_core::ext::CheckQueries;
 use openecraft_core::model::{Page, PageGraphics, PageKind, Project, ReportId};
 use openecraft_core::table::Table;
@@ -2241,9 +2242,14 @@ impl Session {
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
         let checks = || plugins.checks().map(|c| (c.name.clone(), openecraft_api::params::text(&c.title).to_string())).collect();
-        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), params.parts, history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
+    }
+
+    /// The parts database the rows of the view `name` were last made with ([`Session::view`]).
+    pub fn view_parts(&self, name: &str) -> Option<&openecraft_core::parts::PartsDb> {
+        self.views.parts(name)
     }
 
     /// How many rows the views of [`Session::view`] have evaluated, for tests and benchmarks.
@@ -2418,14 +2424,22 @@ impl Session {
         st.wanted.insert(id);
         let earlier = st.tables.get(&id).cloned();
         let an = self.analysis.id;
+        let of_issues = self.analysis.reports().iter().any(|r| r.name == id.as_str() && r.areas.contains(&Area::Issues));
         if let Some((made_for, table)) = &earlier {
-            if *made_for == an {
+            if *made_for == an && !of_issues {
                 return Some(table.clone());
             }
         }
         // While the analysis is being built, or empty, the build brings the table.
         if !self.rebuilding.is_empty() || !self.analysis_current() || an == 0 {
             return earlier.map(|(_, t)| t);
+        }
+        // The checks end after the build: only the analysis shown has their issues. The queries keep the table until
+        // they change.
+        if of_issues {
+            let table = self.analysis.report(&self.prj, id)?;
+            st.tables.insert(id, (an, table.clone()));
+            return Some(table);
         }
         if st.absent.contains(&(id, an)) {
             return None;
@@ -2604,6 +2618,8 @@ impl Session {
         let (prj, reports) = (self.prj.clone(), plugins.report_list());
         let wanted: Vec<ReportId> = self.reports.lock().map(|r| r.wanted.iter().copied().collect()).unwrap_or_default();
         let drawn = plugin_reports_drawn(&self.prj, self.page, &wanted);
+        // The issues shown until the checks of this build end: the tables that read them are made with them.
+        let issues = if wanted.is_empty() && drawn.is_empty() { Vec::new() } else { self.analysis.issues.clone() };
         let job = move |ctx: &Ctx| -> Option<Rebuilt> {
             // Stops the build at its next step: the unwinding is caught below and is not a failure.
             let progress = |p: Progress| {
@@ -2621,6 +2637,7 @@ impl Session {
                         return None;
                     }
                     let mut analysis = analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress);
+                    analysis.issues = issues;
                     make_tables(&mut analysis, &prj, &drawn, || ctx.cancelled());
                     let shape = shape::of(&prj);
                     // For the checks, which start from the queries as built.
@@ -2674,9 +2691,7 @@ impl Session {
                     self.cache_rev = Some(r.rev);
                     if r.rev == self.history.rev && r.lang == openecraft_i18n::lang() {
                         let mut analysis = r.analysis;
-                        if self.shown_shape == Some(r.shape) {
-                            analysis.issues = std::mem::take(&mut self.analysis.issues);
-                        }
+                        analysis.issues = if self.shown_shape == Some(r.shape) { std::mem::take(&mut self.analysis.issues) } else { Vec::new() };
                         let old = std::mem::replace(&mut self.analysis, analysis);
                         self.discard(old);
                         self.adopt_tables(r.tables);

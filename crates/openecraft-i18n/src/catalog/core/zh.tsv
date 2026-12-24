@@ -2595,6 +2595,7 @@ yellow	黄色
 {} (rear)	{}（后侧）
 {} (routed)	{}（已布线）
 {} (set on another wire of this connection)	{}（在此连接的另一条导线上设置）
+{} (unused)	{}（未使用）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
