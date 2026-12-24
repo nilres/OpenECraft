@@ -764,7 +764,7 @@ fn a_new_block_does_not_take_the_pages_of_a_removed_one() {
     let kept = again.pages.clone();
     again.report_blocks = prj.report_blocks.clone();
     let made = step(&p, &again, "generate_report_blocks", json!({}), true, &[]);
-    assert!(kept.iter().all(|k| made.pages.contains(k)));
+    assert!(kept.iter().all(|k| made.pages.iter().any(|p| p == k)));
     assert_eq!(made.pages.len(), kept.len() + pages_of(&done, "List").len());
 }
 

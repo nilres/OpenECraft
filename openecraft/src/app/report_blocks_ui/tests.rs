@@ -449,7 +449,7 @@ fn freezing_a_block_is_one_step() {
     // Generating all leaves it alone, removing its level takes its pages.
     let held: Vec<_> = report_blocks::report_pages(&session.prj, Some("Devices")).iter().map(|&i| session.prj.pages[i].clone()).collect();
     generate_all(&mut session).unwrap();
-    assert!(held.iter().all(|p| session.prj.pages.contains(p)));
+    assert!(held.iter().all(|p| session.prj.pages.iter().any(|q| q == p)));
     report_blocks_step(&mut session, Step::DeleteLevel(LevelBlocks { designation: String::new(), names: vec!["Devices".into()] })).unwrap();
     assert!(report_blocks::report_pages(&session.prj, Some("Devices")).is_empty());
 }
