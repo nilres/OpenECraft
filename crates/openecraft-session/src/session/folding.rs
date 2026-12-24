@@ -155,7 +155,8 @@ impl Session {
     }
 
     fn start_fold(&mut self, runner: &Runner) {
-        if self.hold_raise() {
+        // A job rewrites the files of the folder: the next fold after it has the changes.
+        if self.files_held() || self.hold_raise() {
             return;
         }
         let (Some(base), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
