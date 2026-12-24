@@ -62,7 +62,7 @@ pub static TOOLS: &[Tool] = &[Tool {
     help: tr_const!("Shows the external plugins of this computer and what they may do, and keeps with digest that the user trusts one, or with decline that not; an update has another digest and asks again"),
     params: &[
         optional("id", Kind::Str, tr_const!("Id of the plugin (default: all)")),
-        optional("digest", Kind::Str, tr_const!("Digest of the plugin as shown: the answer is for these files only")),
+        optional("digest", Kind::Str, tr_const!("Digest of the plugin as shown: the answer is for exactly this content")),
         optional("decline", Kind::Bool, tr_const!("Do not trust the plugin: it is not loaded, and no note asks again")),
     ],
     needs_project: false,
