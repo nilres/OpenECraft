@@ -37,6 +37,14 @@ struct Undecided {
     keep: bool,
 }
 
+impl OnBranch {
+    /// The project the branch left, read from its folder.
+    fn left(&self) -> Result<Project, String> {
+        let fs = self.fs.clone().unwrap_or_else(openecraft_core::fsys::native);
+        Ok(ProjectFolderStore::open_in(&fs, &self.manifest)?.load()?.project)
+    }
+}
+
 impl Session {
     /// The manifest of the project folder, also while a branch of it is shown; none for a project that is not saved
     /// to a folder.
@@ -180,8 +188,7 @@ impl Session {
         self.write_branch()?;
         let Some(on) = &self.on_branch else { return Ok(None) };
         let (name, manifest, fs) = (on.branch.branch.name.clone(), on.manifest.clone(), on.fs.clone());
-        let store = ProjectFolderStore::open_in(&fs.clone().unwrap_or_else(openecraft_core::fsys::native), &manifest)?;
-        let project = store.load()?.project;
+        let project = on.left()?;
         let undecided = self.on_branch.as_mut().and_then(|on| on.undecided.take());
         self.replace_in(fs, project, Some(manifest.display().to_string()), None);
         if let Some(undecided) = undecided {
@@ -261,7 +268,9 @@ impl Session {
             return self.not_shown();
         }
         self.may_edit()?;
-        let holds = self.prj.held_sections().any(|h| h.branch == name);
+        // A branch shown does not tell what the project holds.
+        let left = self.on_branch.as_ref().map(OnBranch::left).transpose()?;
+        let holds = left.as_ref().unwrap_or(&self.prj.project).held_sections().any(|h| h.branch == name);
         if holds {
             self.not_shown()?;
         }

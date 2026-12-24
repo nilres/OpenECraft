@@ -142,7 +142,7 @@ telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre mo
 
 - **Les objets sont fixés** à la création de la branche : les pages, appareils et câbles que la section contient alors, sans les
   pages de rapport. Modifier ou supprimer la section dans le projet ne change rien pour la branche. Les nouvelles pages, les
-  nouveaux appareils et câbles doivent être sélectionnés par le filtre tel qu'il était.
+  nouveaux appareils et câbles doivent être sélectionnés par le filtre tel qu'il était, ou se trouver sur une page de la branche.
 - **À la limite :** sur une page de la section, tout ce qui est dessiné peut être déplacé et connecté, aussi le contact d'un
   appareil extérieur, mais un tel appareil n'y est ni ajouté, ni supprimé, ni renommé. Renommer un appareil de la section
   atteint ses symboles sur les pages extérieures.
@@ -151,7 +151,8 @@ telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre mo
 - **Les données du projet entier** (articles, formulaires, réglages, implantation d'armoire, commentaires) sont refusées sur la
   branche : ajoutez un nouvel article au projet avant de créer la branche. Les pages de rapport suivent de nouveau après la
   fusion.
-- **Deux branches** ne peuvent pas retenir des sections qui ont un objet en commun.
+- **Deux branches** ne peuvent pas retenir des sections qui ont un objet en commun. Une branche du projet entier peut modifier
+  une section retenue, mais une telle modification n'est fusionnée qu'une fois la section rendue.
 - *Libérer la section* rend la section sans fusion. La branche reste et peut encore être fusionnée, avec des conflits là où les
   deux côtés ont modifié une valeur, tant qu'aucune autre branche ne retient la section. Supprimer la branche la libère aussi.
 - La fusion et la restitution de la section sont une seule étape d'annulation.

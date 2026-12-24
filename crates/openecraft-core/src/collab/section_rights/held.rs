@@ -7,8 +7,9 @@
 use super::{judged, Held, Judge, Limit, Scope};
 use crate::error_kind::{coded, ErrorKind};
 use crate::model::Project;
+use crate::properties::keep_device_symbols;
 use crate::structure::page_full_name;
-use crate::working_sections::find;
+use crate::working_sections::{all, find, members, Members};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
 
@@ -24,7 +25,7 @@ const COMMANDS: [&str; 4] = ["branch_create", "branch_merge", "branch_discard", 
 /// branch or a subproject taken out as a file has an object of it.
 pub fn take(prj: &Project, branch: &str, section: &str) -> Result<HeldSection, String> {
     let def = find(prj, section)?;
-    let found = selected(prj, &def.name)?;
+    let found = selected(prj, &def.name, &BTreeSet::new())?;
     let mut objects = found.pages.clone();
     objects.extend(found.devices.iter().filter_map(|tag| prj.device_id(tag)));
     objects.extend(prj.cables.iter().filter(|c| found.cables.contains(&c.tag)).map(|c| c.id));
@@ -90,9 +91,18 @@ fn keep(before: &Project, after: &Project) -> Result<(), String> {
     judged(before, after, |was, now| Ok(Judge::of(was, now, of(was, now), of(was, now), true))).map(|_| ())
 }
 
-/// What the section named `section` selects of `prj` now, without the report pages, which follow the whole project.
-fn selected(prj: &Project, section: &str) -> Result<Held, String> {
-    let mut held = Held::of(prj, prj, &[section.trim().to_string()])?;
+/// What the section named `section` selects of `prj` now, without the report pages, which follow the whole project. A
+/// section of pages holds the pages `fixed` too, with the devices and cables on them, whatever its filter tells of them now.
+fn selected(prj: &Project, section: &str, fixed: &BTreeSet<u64>) -> Result<Held, String> {
+    let _kept = keep_device_symbols(prj);
+    let mut held = Held::default();
+    if let Some(def) = all(prj).find(|d| d.name.trim() == section.trim()) {
+        let mut found = members(prj, def)?;
+        if let Members::Pages(ids) = &mut found {
+            ids.extend(fixed);
+        }
+        held.add(prj, found);
+    }
     prj.pages.iter().filter(|p| p.report.is_some()).for_each(|p| _ = held.pages.remove(&p.id));
     Ok(held)
 }
@@ -110,7 +120,8 @@ fn fixed(prj: &Project, objects: &BTreeSet<u64>) -> Held {
 /// the section selects, but none that was there before outside of it.
 fn states(limit: &HeldSection, was: &Project, now: &Project) -> Result<[Held; 2], String> {
     let with = |prj: &Project| -> Result<Held, String> {
-        let (mut held, found) = (fixed(prj, &limit.objects), selected(prj, &limit.section)?);
+        let mut held = fixed(prj, &limit.objects);
+        let found = selected(prj, &limit.section, &held.pages)?;
         held.pages.extend(found.pages);
         held.devices.extend(found.devices);
         held.cables.extend(found.cables);

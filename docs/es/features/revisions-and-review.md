@@ -134,7 +134,7 @@ que se fusione la rama; ambos rechazan cualquier otro cambio e indican el motivo
 
 - **Los objetos quedan fijados** al crear la rama: las páginas, dispositivos y cables que la sección contiene entonces, sin las
   páginas de informe. Cambiar o eliminar la sección en el proyecto no cambia nada para la rama. Las páginas, los dispositivos y
-  los cables nuevos tiene que seleccionarlos el filtro tal como era.
+  los cables nuevos tiene que seleccionarlos el filtro tal como era, o estar en una página de la rama.
 - **En el límite:** en una página de la sección se puede mover y conectar todo lo dibujado, también el contacto de un dispositivo
   de fuera, pero allí no se añade, elimina ni renombra tal dispositivo. Renombrar un dispositivo de la sección llega a sus
   símbolos en las páginas de fuera.
@@ -142,7 +142,8 @@ que se fusione la rama; ambos rechazan cualquier otro cambio e indican el motivo
   proyecto dio entretanto el mismo identificador a un dispositivo propio, la fusión lo nombra: renombre uno de los dos.
 - **Los datos de todo el proyecto** (artículos, formularios, ajustes, disposición del armario, comentarios) se rechazan en la rama:
   añada un artículo nuevo al proyecto antes de crear la rama. Las páginas de informe siguen de nuevo tras la fusión.
-- **Dos ramas** no pueden retener secciones que compartan un objeto.
+- **Dos ramas** no pueden retener secciones que compartan un objeto. Una rama de todo el proyecto puede cambiar una sección
+  retenida, pero ese cambio solo se fusiona cuando la sección se ha devuelto.
 - *Liberar la sección* devuelve la sección sin fusionar. La rama se queda y aún se puede fusionar, con conflictos donde ambos lados
   cambiaron un valor, mientras ninguna otra rama retenga la sección. Descartar la rama también la libera.
 - La fusión y la devolución de la sección son un solo paso de deshacer.

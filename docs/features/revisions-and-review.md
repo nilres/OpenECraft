@@ -124,7 +124,7 @@ until the branch is merged; both refuse any other edit with the reason.
 
 - **The objects are fixed** when the branch is made: the pages, devices and cables the section holds then, without the report
   pages. Changing or deleting the section in the project changes nothing for the branch. New pages, devices and cables have to
-  be selected by the filter as it was.
+  be selected by the filter as it was, or be on a page of the branch.
 - **Across the border:** on a page of the section everything drawn may be moved and connected, also the contact of a device
   outside, but such a device is not added, deleted or renamed there. Renaming a device of the section reaches its symbols on
   the pages outside.
@@ -132,7 +132,8 @@ until the branch is merged; both refuse any other edit with the reason.
   tag to a device of its own meanwhile, the merge names it: rename one of the two.
 - **Data of the whole project** (parts, forms, settings, panel layout, comments) is refused on the branch: add a new part to the
   project before you make the branch. Report pages follow again after the merge.
-- **Two branches** cannot hold sections that share an object.
+- **Two branches** cannot hold sections that share an object. A branch of the whole project may change a held section, but
+  merges such a change only after the section is given back.
 - *Release section* gives the section back without a merge. The branch stays and can still be merged, with conflicts where both
   sides changed a value, as long as no other branch holds the section. Discarding the branch releases it too.
 - The merge and the return of the section are one undo step.

@@ -336,9 +336,16 @@ fn a_released_or_discarded_subproject_gives_its_section_back() {
     describe(&mut s, "Main");
     assert_eq!(s.prj.pages[0].description, "Main");
     s.create_subproject("other", "front").unwrap();
+    // The branch shown does not tell what is held: the project does, and it cannot take the release meanwhile.
     s.enter_branch("sub").unwrap();
-    // The branch made before knows nothing of the other: the project shows what is held.
+    assert!(s.discard_branch("other").unwrap_err().contains("sub"));
+    assert_eq!(s.branch_names(), ["other", "sub"]);
     s.leave_branch().unwrap();
+    assert_eq!(held_by(&s), ["other"]);
     s.discard_branch("other").unwrap();
     assert!(held_by(&s).is_empty());
+    // One that holds nothing goes while another is shown.
+    s.create_branch("whole").unwrap();
+    s.enter_branch("whole").unwrap();
+    s.discard_branch("sub").unwrap();
 }

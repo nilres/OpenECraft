@@ -196,7 +196,7 @@ fn the_context_commands_of_the_area_are_typed() {
 fn a_held_section_is_listed_with_its_branch_and_released_as_a_step() {
     let (p, mut prj) = with_sections();
     let e = refused(&p, &prj, "release_working_section", json!({ "name": "contactor" }));
-    assert_eq!((e.as_str(), crate::kind_of(&e)), ("No branch holds a working section named contactor", crate::ErrorKind::NotFound));
+    assert_eq!((e.as_str(), crate::kind_of(&e)), ("The open project holds no working section named contactor for a branch; on a branch, switch back to the project first", crate::ErrorKind::NotFound));
     let limit = held::take(&prj, "sub", "contactor").unwrap();
     held::hold(&mut prj.subprojects, limit);
     assert_eq!(listed(&p, &prj)[0]["held_by"], "sub");

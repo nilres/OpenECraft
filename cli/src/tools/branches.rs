@@ -181,7 +181,11 @@ fn branch_merge(s: &mut Session, a: &Args) -> Result<Value, String> {
     let take = sides(a.str("take").unwrap_or_default())?;
     let conflicts = |list: &[Conflict]| list.iter().map(|c| json!({ "file": c.file, "place": c.place })).collect::<Vec<_>>();
     match b.merge(s.project()?, &take) {
-        Ok(_) if a.flag("dry_run") => Ok(json!({ "branch": name, "conflicts": [], "merged_before": b.merged })),
+        // A section another branch holds refuses the merge as well.
+        Ok(merged) if a.flag("dry_run") => match held::refused(s.project()?, &merged, "branch_merge") {
+            Some(reason) => Err(reason),
+            None => Ok(json!({ "branch": name, "conflicts": [], "merged_before": b.merged })),
+        },
         Ok(merged) => {
             super::edit_copy(s, "branch_merge", |prj| {
                 *prj = merged;
@@ -210,7 +214,7 @@ fn branch_discard(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("The tools work on the branch {}; switch back to the project first", name));
     }
     may_write(s)?;
-    let holds = s.project()?.held_sections().any(|h| h.branch == name);
+    let holds = s.main()?.held_sections().any(|h| h.branch == name);
     if holds {
         on_project(s)?;
     }

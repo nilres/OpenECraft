@@ -3,7 +3,7 @@ use super::*;
 use crate::branch::{Branch, Side};
 use crate::forms::ReportRoot;
 use crate::geom::p;
-use crate::model::{Page, PageKind, Part, TextItem, Wire};
+use crate::model::{CableDef, Page, PageKind, Part, TextItem, Wire};
 use crate::ops::rename_device;
 use std::collections::BTreeMap;
 
@@ -152,6 +152,38 @@ fn the_objects_are_fixed_when_the_branch_is_made() {
     let merged = merge(&b, &main).unwrap();
     assert_eq!((merged.pages[1].description.as_str(), merged.pages[2].description.as_str()), ("Moved", "Pumps"));
     assert!(merged.forms.view_defs.is_empty());
+}
+
+/// What is made on a page of the subproject stays its own when the page leaves the filter: what every step allowed merges.
+#[test]
+fn new_objects_stay_inside_when_their_page_leaves_the_filter() {
+    let (main, mut b) = handed_out();
+    let mut head = b.head(&main).unwrap();
+    let (coil, contact, cable) = (head.new_id(), head.new_id(), head.new_id());
+    step(&mut head, |p| page(p, A2).symbols.push(symbol(coil, "coil", "-K3"))).unwrap();
+    step(&mut head, |p| page(p, A2).location = "C1".into()).unwrap();
+    step(&mut head, |p| rename_device(p, "-K3", "-K4")).unwrap();
+    step(&mut head, |p| page(p, A).symbols.push(symbol(contact, "no", "-K4"))).unwrap();
+    step(&mut head, |p| page(p, A2).cable_defs.push(CableDef { id: cable, cable: "-W4".into(), ..Default::default() })).unwrap();
+    names(step(&mut head, |p| page(p, A2).symbols.push(symbol(9000, "no", "-K9"))), "-K9");
+    b.record(&head);
+    let merged = merge(&b, &main).unwrap();
+    assert_eq!((merged.pages[1].symbols[0].tag.as_str(), merged.pages[1].cable_defs[0].cable.as_str()), ("-K4", "-W4"));
+}
+
+/// Only the project tells which sections are held: a branch made meanwhile goes on after the release there.
+#[test]
+fn a_branch_made_while_a_section_is_held_has_no_record_of_it() {
+    let (main, _) = handed_out();
+    let mut whole = Branch::fork("w", &main, 1 << 30);
+    let mut head = whole.head(&main).unwrap();
+    assert_eq!(head.held_sections().count(), 0);
+    step(&mut head, |p| page(p, A).description = "x".into()).unwrap();
+    whole.record(&head);
+    names(merge(&whole, &main), "Cabinet A (a)");
+    let mut released = main.clone();
+    release(&mut released.subprojects, "a");
+    assert_eq!(merge(&whole, &released).unwrap().pages[0].description, "x");
 }
 
 #[test]

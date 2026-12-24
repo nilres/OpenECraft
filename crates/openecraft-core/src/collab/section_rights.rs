@@ -166,18 +166,22 @@ impl Held {
         let mut held = Held::default();
         for name in sections {
             let Some(def) = all(defs).find(|d| d.name.trim() == name) else { continue };
-            let found = members(prj, def)?;
-            held.devices.extend(prj.device_tags().into_iter().filter(|t| found.has_device(prj, t)).map(String::from));
-            match found {
-                Members::Pages(ids) => {
-                    held.cables.extend(first_pages(prj).into_iter().filter(|(_, page)| ids.contains(page)).map(|(tag, _)| tag.to_string()));
-                    held.pages.extend(ids);
-                }
-                Members::Cables(tags) => held.cables.extend(tags),
-                Members::Devices(_) => {}
-            }
+            held.add(prj, members(prj, def)?);
         }
         Ok(held)
+    }
+
+    /// Adds what a section with the members `found` holds of `prj`.
+    fn add(&mut self, prj: &Project, found: Members) {
+        self.devices.extend(prj.device_tags().into_iter().filter(|t| found.has_device(prj, t)).map(String::from));
+        match found {
+            Members::Pages(ids) => {
+                self.cables.extend(first_pages(prj).into_iter().filter(|(_, page)| ids.contains(page)).map(|(tag, _)| tag.to_string()));
+                self.pages.extend(ids);
+            }
+            Members::Cables(tags) => self.cables.extend(tags),
+            Members::Devices(_) => {}
+        }
     }
 }
 

@@ -131,7 +131,7 @@ fn delete(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn release(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let name = a.req("name");
     let branch = ctx.project().held_sections().find(|h| h.section == name).map(|h| h.branch.clone());
-    let branch = branch.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No branch holds a working section named {}", name)))?;
+    let branch = branch.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The open project holds no working section named {} for a branch; on a branch, switch back to the project first", name)))?;
     ctx.edit(|prj| {
         held::release(&mut prj.subprojects, &branch);
         Ok(json!({ "released": name, "branch": branch }))

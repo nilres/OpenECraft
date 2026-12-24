@@ -141,7 +141,7 @@ Abschnitt, wie er ist, bis der Zweig zusammengeführt ist; beide lehnen jede and
 
 - **Die Objekte stehen fest**, sobald der Zweig erzeugt ist: die Seiten, Betriebsmittel und Kabel, die der Abschnitt dann
   enthält, ohne die Auswertungsseiten. Den Abschnitt im Projekt zu ändern oder zu löschen ändert für den Zweig nichts. Neue
-  Seiten, Betriebsmittel und Kabel muss der Filter, wie er war, auswählen.
+  Seiten, Betriebsmittel und Kabel muss der Filter, wie er war, auswählen, oder sie liegen auf einer Seite des Zweigs.
 - **Über die Grenze:** Auf einer Seite des Abschnitts darf alles Gezeichnete verschoben und verbunden werden, auch der Kontakt
   eines Betriebsmittels außerhalb; ein solches wird dort aber nicht hinzugefügt, gelöscht oder umbenannt. Das Umbenennen
   eines Betriebsmittels des Abschnitts erreicht seine Symbole auf den Seiten außerhalb.
@@ -151,7 +151,8 @@ Abschnitt, wie er ist, bis der Zweig zusammengeführt ist; beide lehnen jede and
 - **Daten des ganzen Projekts** (Artikel, Formulare, Einstellungen, Schaltschrankaufbau, Kommentare) werden auf dem Zweig
   abgelehnt: Nehmen Sie einen neuen Artikel ins Projekt auf, bevor Sie den Zweig erzeugen. Auswertungsseiten folgen nach dem
   Zusammenführen wieder.
-- **Zwei Zweige** können keine Abschnitte halten, die ein Objekt gemeinsam haben.
+- **Zwei Zweige** können keine Abschnitte halten, die ein Objekt gemeinsam haben. Ein Zweig des ganzen Projekts darf einen
+  gehaltenen Abschnitt ändern, führt eine solche Änderung aber erst zusammen, wenn der Abschnitt zurückgegeben ist.
 - *Abschnitt freigeben* gibt den Abschnitt ohne Zusammenführen zurück. Der Zweig bleibt und lässt sich weiter zusammenführen, mit
   Konflikten, wo beide Seiten einen Wert geändert haben, solange kein anderer Zweig den Abschnitt hält. Auch das Verwerfen des
   Zweigs gibt ihn frei.

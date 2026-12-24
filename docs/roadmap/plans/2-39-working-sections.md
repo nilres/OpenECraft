@@ -51,7 +51,8 @@ PR 1 gives the second half, PR 4 the first.
   host of a project folder for the programs that edit it with it; `Branch::merge` judges the whole branch against its start.
 - **Commands.** `branch_create --section`, `release_working_section` (plugin `working_sections`), the holders in
   `list_working_sections` and `branch_list`; in the editor the *Project branches* pane and a column of the section table.
-- **Decisions.** Objects are fixed by id at the start and new ones have to match the filter as it was then. Report pages are in no
+- **Decisions.** Objects are fixed by id at the start and new ones have to match the filter as it was then or be on a page of the
+  branch. Only the project tells what is held: a branch starts without that record, and its merge is judged against the project. Report pages are in no
   section here and do not follow on such a branch. The counters of automatic tags stay the project's. A released branch
   may still be merged. Sections that share an object are not held twice.
 - **Not built:** new parts, macros and symbols brought in on such a branch (data of the whole project; add them before the

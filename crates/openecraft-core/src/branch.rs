@@ -79,7 +79,10 @@ impl Branch {
     /// A new branch `name` of `prj` without changes, whose ids start after the counter `above` (of the branches there
     /// are) too. `prj` has to leave its ids free ([`Branch::leave_ids`]).
     pub fn fork(name: &str, prj: &Project, above: u64) -> Branch {
-        Branch { name: name.to_string(), base: prj.complete().into_owned(), ops: Vec::new(), merged: false, first_id: prj.peek_id().1.max(above) + IDS, id: 0 }
+        let mut base = prj.complete().into_owned();
+        // Which sections are held is told in the project alone: a record here would outlive the hold.
+        base.subprojects.held.clear();
+        Branch { name: name.to_string(), base, ops: Vec::new(), merged: false, first_id: prj.peek_id().1.max(above) + IDS, id: 0 }
     }
 
     /// The first counter after the ids of the branch.
