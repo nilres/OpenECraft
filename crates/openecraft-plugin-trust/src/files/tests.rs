@@ -12,6 +12,9 @@ fn the_digest_is_of_names_and_contents_and_leaves_out_only_the_signature() {
     assert!(first.len() == 64 && first.chars().all(|c| c.is_ascii_hexdigit()));
     tmp.write(SIGNATURE, "{}");
     assert_eq!(digest_of(&tmp), first);
+    std::fs::create_dir(tmp.0.join(".git")).unwrap();
+    tmp.write(".git/HEAD", "x");
+    assert_eq!(digest_of(&tmp), first, "never installed");
     // Only the one beside plugin.json is the signature.
     tmp.write(&format!("lib/{SIGNATURE}"), "{}");
     assert_ne!(digest_of(&tmp), first);

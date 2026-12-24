@@ -239,3 +239,12 @@ fn a_signed_plugin_that_was_changed_is_not_loaded() {
     }
     assert!(!dir.join("agent.key").exists());
 }
+
+#[cfg(unix)]
+#[test]
+fn a_key_is_not_written_into_a_plugin_through_a_link() {
+    let (mut s, dir, source) = installing("plugin-key-link");
+    std::os::unix::fs::symlink(&source, dir.join("keys")).unwrap();
+    assert!(run(&mut s, "plugin_key", json!({ "path": dir.join("keys").join("k") })).is_err());
+    assert!(!dir.join("source").join("k").exists());
+}

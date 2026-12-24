@@ -464,7 +464,7 @@ impl Plugins {
         };
         // Read again after the gate looked at the files: what starts is what it judged.
         let external = external::External::open(dir, unchanged)?;
-        if external.info() != plugin.info {
+        if external.info() != plugin.info || external.run != plugin.run {
             return Err(tr_fmt!("Plugin {}: its files changed while it was loaded", plugin.info.id));
         }
         self.add(&external, Origin::External(dir.to_path_buf()))

@@ -28,6 +28,8 @@ pub struct Candidate {
     pub dir: PathBuf,
     pub info: Info,
     pub author: String,
+    /// The command line that starts: its program may lie outside the plugin, where the digest does not reach.
+    pub run: Vec<String>,
     pub abilities: Abilities,
 }
 
@@ -78,7 +80,7 @@ pub struct HeldBack {
 /// Reads the plugin in the folder `dir`, without starting it; an error when it does not run with this API version.
 pub fn candidate(dir: &Path) -> Result<Candidate, String> {
     let m = crate::external::manifest(dir)?;
-    Ok(Candidate { dir: dir.to_path_buf(), info: m.info, author: m.author, abilities: Abilities::Everything })
+    Ok(Candidate { dir: dir.to_path_buf(), info: m.info, author: m.author, run: m.run, abilities: Abilities::Everything })
 }
 
 #[cfg(test)]

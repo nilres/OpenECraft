@@ -32,7 +32,7 @@ pub struct Files {
 }
 
 impl Files {
-    /// Reads every file of the plugin in the folder `dir`, except its signature. What cannot be part of the digest is an
+    /// Reads every file of the plugin in the folder `dir`, except its signature and `.git`. What cannot be part of the digest is an
     /// error, never left out: a symbolic link, a file that cannot be read, names that are the same on some systems.
     pub fn read(dir: &Path) -> Result<Files, String> {
         let stamps = stamps(dir)?;
@@ -85,6 +85,10 @@ fn walk(dir: &Path, below: &str, out: &mut Stamps) -> Result<(), String> {
         let Some(name) = file_name.to_str().filter(|n| !n.contains('\\')) else {
             return Err(tr_fmt!("The plugin has a file whose name is not the same on every system: {}", path.display()));
         };
+        // Installing leaves it out, and it changes with every fetch; no program of a plugin starts from it.
+        if file_name.eq_ignore_ascii_case(".git") {
+            continue;
+        }
         let name = format!("{below}{name}");
         // Of the entry itself: a link is not followed.
         let data = path.symlink_metadata().map_err(unread(&path))?;

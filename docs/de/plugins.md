@@ -366,12 +366,19 @@ openecraft-cli plugin sign my_plugin --key company.key
 `plugin key` schreibt einen neuen geheimen Schlüssel in die Datei und antwortet mit dem öffentlichen Schlüssel. Halten Sie
 den geheimen Schlüssel aus dem Plugin und jedem Repository heraus. `plugin sign` schreibt `plugin.sig.json` in den Ordner
 des Plugins: eine Ed25519-Signatur über die Namen und Inhalte aller seiner Dateien. Signieren Sie zuletzt, nach jeder
-Änderung.
+Änderung. In einem Git-Repository wird der letzte Commit signiert, denn er wird installiert: Committen Sie die Änderungen,
+signieren Sie, committen Sie dann `plugin.sig.json` und setzen Sie das Versions-Tag. Eine Arbeitskopie mit anderen
+Zeilenenden oder ignorierten Dateien passt selbst nicht zu dieser Signatur.
 
 Ein Plugin, dessen Dateien nicht zu seiner Signatur passen, wird nicht geladen, und ein signiertes Plugin, dessen Dateien
 sich ändern, während es geladen ist, hält an, bis es erneut geladen wird; es darf also nicht in seinen eigenen Ordner
 schreiben. Symbolische Links können nicht signiert werden. Ein Plugin ohne Signatur wird wie bisher geladen. Ein KI-Agent
 (MCP) kann weder Schlüssel erzeugen noch signieren.
+
+Der erste Eintrag von `run`, auch bei einem SPS-Gateway, ist das Programm. Als relativer Pfad (`bin/tool`) muss es eine
+Datei im Ordner des Plugins sein, sonst wird das Plugin nicht geladen; `..` führt nicht hinaus. Ein bloßer Name
+(`python3`) wird in `PATH` gesucht, und ein absoluter Pfad gilt, wie er ist: Beide liegen außerhalb des Plugins, seine
+Signatur sagt also nichts über sie. `plugin sign` lehnt eine Befehlszeile mit einem relativen Pfad ab, der `..` enthält.
 
 ### Protokoll
 

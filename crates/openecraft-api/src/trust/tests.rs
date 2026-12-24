@@ -87,3 +87,64 @@ fn a_plugin_json_exchanged_while_the_gate_looks_is_refused() {
     assert!(plugins.list().is_empty() && !tmp.started());
     assert_eq!(plugins.errors.len(), 1);
 }
+
+/// Loads the plugin with the command line `run`; the error.
+fn error_of(tmp: &Temp, run: &str, gateway: &str) -> String {
+    std::fs::write(tmp.0.join(MANIFEST), format!(r#"{{ "id": "notes", "name": "Notes", "run": {run} }}"#)).unwrap();
+    std::fs::write(tmp.0.join("describe.json"), format!(r#"{{ "plc_gateways": [{{ "name": "line", "run": {gateway} }}] }}"#)).unwrap();
+    let mut plugins = Plugins::default();
+    plugins.load_dir(&tmp.0, &|_: &Candidate| Verdict::Load(may_change()));
+    assert_eq!(plugins.list().len() + plugins.errors.len(), 1);
+    plugins.errors.pop().unwrap_or_default()
+}
+
+#[test]
+fn a_program_given_by_path_is_a_file_of_the_plugin() {
+    let tmp = Temp::new("program");
+    let beside = tmp.0.with_extension("beside");
+    std::fs::write(&beside, "").unwrap();
+    let up = format!("../{}", beside.file_name().unwrap().to_str().unwrap());
+    assert!(tmp.0.join(&up).is_file());
+    std::fs::create_dir_all(tmp.0.join(".git")).unwrap();
+    std::fs::write(tmp.0.join(".git/tool"), "").unwrap();
+    // The tests run in the folder of the crate, which has a file of this name.
+    let of_the_host = "src/lib.rs";
+    assert!(Path::new(of_the_host).is_file() && !tmp.0.join(of_the_host).exists());
+    let own = r#"["openecraft-no-such-program"]"#;
+    let answers = if cfg!(windows) { r#"["cmd", "/C", "type describe.json"]"# } else { r#"["cat", "describe.json"]"# };
+    let up_twice = format!("bin/../{up}");
+    for bad in [up.as_str(), &up_twice, of_the_host, "..", "./missing", ".git/tool", "/tool:x/y"] {
+        if Path::new(bad).is_absolute() {
+            continue;
+        }
+        let run = format!("[{bad:?}]");
+        for e in [error_of(&tmp, &run, own), error_of(&tmp, answers, &run)] {
+            assert!(e.contains(bad) && e.contains("no file in the folder of the plugin"), "{bad}: {e}");
+        }
+    }
+    std::fs::remove_file(&beside).unwrap();
+}
+
+#[test]
+fn a_program_of_the_plugin_starts_until_it_is_gone() {
+    let tmp = Temp::new("own-program");
+    if cfg!(windows) {
+        std::fs::create_dir_all(tmp.0.join("bin")).unwrap();
+        std::fs::write(tmp.0.join("bin/tool.cmd"), "@type describe.json\r\n").unwrap();
+    } else {
+        // Written by another process: a file this one has open for writing cannot be started.
+        let made = std::process::Command::new("sh").args(["-c", "mkdir bin && printf '#!/bin/sh\\ncat describe.json\\n' > bin/tool.cmd && chmod +x bin/tool.cmd"]).current_dir(&tmp.0).status();
+        assert!(made.unwrap().success());
+    }
+    for run in [r#"["bin/tool.cmd"]"#, r#"["./lib/../bin/tool.cmd"]"#] {
+        assert_eq!(error_of(&tmp, run, r#"["bin/tool.cmd"]"#), "");
+    }
+    let c = candidate(&tmp.0).unwrap();
+    assert_eq!(c.run, ["./lib/../bin/tool.cmd"]);
+    let mut plugins = Plugins::default();
+    std::fs::write(tmp.0.join("describe.json"), r#"{ "commands": [{ "name": "say_note" }] }"#).unwrap();
+    plugins.load_dir(&tmp.0, &|_: &Candidate| Verdict::Load(may_change()));
+    std::fs::remove_file(tmp.0.join("bin/tool.cmd")).unwrap();
+    let e = plugins.run(plugins.command("say_note").unwrap(), &mut Default::default(), &Default::default()).unwrap_err();
+    assert!(e.contains("no file in the folder of the plugin"), "also at a later start: {e}");
+}

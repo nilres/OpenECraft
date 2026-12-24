@@ -8,7 +8,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
-/// The file of the signature, in the folder of the plugin. It is the only file the digest leaves out.
+/// The file of the signature, in the folder of the plugin. Beside `.git` it is all the digest leaves out.
 pub const SIGNATURE: &str = "plugin.sig.json";
 
 /// Before the digest in what is signed: a signature made for something else never fits a plugin.
@@ -70,10 +70,21 @@ fn message(files: &Files) -> Vec<u8> {
     format!("{PURPOSE}{}", files.digest()).into_bytes()
 }
 
-/// Signs the plugin in the folder `dir` as its files are now; the digest signed.
+/// Whether a relative path in `part` of a command line goes up with `..`.
+fn leaves(part: &str) -> bool {
+    !Path::new(part).is_absolute() && part.split(|c: char| c.is_whitespace() || "/\\=:;,\"'()".contains(c)).any(|name| name == "..")
+}
+
+/// Signs the plugin in the folder `dir`; the digest signed. In a repository its last commit is signed, which is what gets
+/// installed; elsewhere the files as they are now.
 pub fn sign(dir: &Path, key: &SecretKey) -> Result<String, String> {
-    openecraft_api::trust::candidate(dir)?;
-    let files = Files::read(dir)?;
+    let committed = openecraft_api::install::committed(dir, SIGNATURE)?;
+    let from = committed.as_ref().map_or(dir.to_path_buf(), |c| c.dir());
+    let plugin = openecraft_api::trust::candidate(&from)?;
+    if let Some(part) = plugin.run.iter().find(|a| leaves(a)) {
+        return Err(coded(ErrorKind::Refused, tr_fmt!("The command line of the plugin leaves its folder, where the signature does not reach: {}", part)));
+    }
+    let files = Files::read(&from)?;
     let signed = Signed { key: key.public().text(), signature: BASE64_STANDARD.encode(key.0.sign(&message(&files)).to_bytes()) };
     let path = dir.join(SIGNATURE);
     let text = serde_json::to_string_pretty(&signed).unwrap_or_default();

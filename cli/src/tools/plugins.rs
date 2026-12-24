@@ -60,12 +60,11 @@ pub static TOOLS: &[Tool] = &[Tool {
     run: plugin_key,
 }, Tool {
     name: "plugin_sign",
-    help: tr_const!("Signs the plugin in a folder as its files are now (plugin.sig.json); a plugin changed afterwards is refused until it is signed again"),
+    help: tr_const!("Signs the plugin in a folder (plugin.sig.json), in a Git repository as it is committed; a plugin changed afterwards is refused until it is signed again"),
     params: &[param("folder", Kind::Str, tr_const!("Folder of the plugin")), param("key", Kind::Str, tr_const!("File of the secret key (plugin_key)"))],
     needs_project: false,
     run: plugin_sign,
 }];
-
 
 const VERSION: &str = tr_const!("Tag of the Git repository (default: the highest version, without tags the default branch)");
 
@@ -105,7 +104,10 @@ fn signed_by_the_user(s: &Session) -> Result<(), String> {
 fn plugin_key(s: &mut Session, a: &Args) -> Result<Value, String> {
     signed_by_the_user(s)?;
     let path = std::path::absolute(a.req("path")).map_err(|e| e.to_string())?;
-    if path.ancestors().skip(1).any(|d| d.join(openecraft_api::external::MANIFEST).is_file()) {
+    // Where the file will really be, also through a link.
+    let parent = path.parent().unwrap_or(&path);
+    let folder = std::fs::canonicalize(parent).map_err(|e| tr_fmt!("Cannot read {}: {}", parent.display(), openecraft_i18n::io_error(&e)))?;
+    if folder.ancestors().any(|d| d.join(openecraft_api::external::MANIFEST).is_file()) {
         return Err(coded(ErrorKind::Refused, tr("A secret key must not be in the folder of a plugin: it would be passed on with it").to_string()));
     }
     let mut random = [0; 32];
