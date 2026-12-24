@@ -178,8 +178,18 @@ impl PanelUi {
         }
     }
 
-    /// The network of an enclosure in the 3D view, on top of what is in it.
-    pub(super) fn network_lines_3d(&self, prj: &Project, an: &Analysis, ei: usize, g: &dyn Fn([f32; 3]) -> [f32; 3], out: &mut Vec<RouteLine>) {
+    /// The networks of the enclosures `shown` in the 3D view, on top of what is in them.
+    pub(super) fn network_lines_3d(&self, prj: &Project, an: &Analysis, shown: &[usize], to_view: &dyn Fn(Option<usize>, [f32; 3]) -> [f32; 3], out: &mut Vec<RouteLine>) {
+        if !self.show_network {
+            return;
+        }
+        let pos = panel::positions(&prj.layout);
+        for &k in shown.iter().filter(|&&k| !prj.layout.enclosures[k].is_room()) {
+            self.network_of_3d(prj, an, k, &|q| to_view(Some(k), [q[0] + pos[k][0], q[1] + pos[k][1], q[2] + pos[k][2]]), out);
+        }
+    }
+
+    fn network_of_3d(&self, prj: &Project, an: &Analysis, ei: usize, g: &dyn Fn([f32; 3]) -> [f32; 3], out: &mut Vec<RouteLine>) {
         let mut line = |points: Vec<[f32; 3]>, color: Color32, width: f32| {
             out.push(RouteLine { points, color, stripe: None, width, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: true, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
         };
@@ -233,7 +243,7 @@ impl PanelUi {
     fn step_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, text: &str, pick: &RulePick) {
         let on = self.rule_pick.as_ref() == Some(pick);
         ui.menu_button(if on { RichText::new(text).color(wire_highlight()) } else { RichText::new(text) }, |ui| {
-            if icons::text_button(ui, Icon::Target, tr("Choose on the mounting plate")).clicked() {
+            if icons::text_button(ui, Icon::Select, tr("Choose on the mounting plate")).clicked() {
                 self.pick_step(pick.clone());
                 ui.close();
             }

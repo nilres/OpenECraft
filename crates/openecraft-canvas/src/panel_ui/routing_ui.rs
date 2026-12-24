@@ -988,12 +988,7 @@ impl PanelUi {
                 }
             }
         }
-        if self.show_network {
-            for &k in shown.iter().filter(|&&k| !prj.layout.enclosures[k].is_room()) {
-                let g = |q: [f32; 3]| to_view(Some(k), [q[0] + pos[k][0], q[1] + pos[k][1], q[2] + pos[k][2]]);
-                self.network_lines_3d(prj, an, k, &g, &mut out);
-            }
-        }
+        self.network_lines_3d(prj, an, shown, to_view, &mut out);
         // Where lines pass a cable gland or wall penetration: line and point (the one
         // before it, the next one behind it).
         let mut through: Vec<(usize, usize)> = Vec::new();
