@@ -263,8 +263,9 @@ The order of the list, as for every rule. One thing has to be added, because poi
 - **Points on a door only** lead the wire on the door, as today, and the rules for ducts still hold in the cabinet.
 - **Hard limits** (closed ways, refused classes, the bend radius) stay above the list.
 
-A new rule laid by hand is put at the head of the list. A new rule of ducts for a wire that is laid by hand goes above the
-rule that lays it, unless a position is given. Both give what the fixed order gives today.
+A new rule laid by hand is put at the head of the list, but below the rules of ducts the same wire has: they come before its
+points today, and the check says that the points are not used. A new rule of ducts for a wire that is laid by hand goes above
+the rule that lays it, unless a position is given. Both give what the fixed order gives today.
 
 Rules without points keep the present behaviour: those that do not disagree all apply.
 
@@ -279,7 +280,9 @@ beside is gone. A point whose duct is gone is left out today without a word; the
 #### Files that have points
 
 - They are converted when they are opened: each `RouteControl` with points or `follow` becomes a rule with a new ID, in the
-  order of the keys, at the head of the list. If the wire has rules of its own, these move up in front of it.
+  order of the keys, at the head of the list. If the wire has rules of its own, these move up in front of it. Not so for points
+  on a door only: there the general rules hold as well today, and a rule of the wire moved above one that disagrees with it
+  would win where it does not now. Its rules stay where they are.
 - Opening alone writes nothing. The next save of a project folder writes the list, in a format of its own number, which an
   older version refuses instead of dropping the points. `docs/architecture/versions.md` gets its line.
 - **A converted rule gets a normal ID** from `Project::new_id`, as the bus systems and stations of older files do
