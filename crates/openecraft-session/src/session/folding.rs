@@ -194,11 +194,11 @@ impl Session {
     /// the fold being written is over; [`Session::take_saved`] tells what came of it. False, with
     /// nothing done, where the caller has to save itself: without a runner or a folder this session
     /// writes, with an edit still open, and where the project or the user's answer is needed first
-    /// (files another program changed, a newer file format).
+    /// (files another program changed, a newer file format), and while a job reorganises the folder.
     pub fn save_beside(&mut self) -> bool {
         let here = self.runner.is_some() && self.stored.is_some() && self.on_branch.is_none() && self.guest.is_none();
         let own = self.stored_at.as_deref() == self.file_name.as_deref().map(std::path::Path::new);
-        if !here || !own || self.lost || self.foreign.is_some() || self.has_open_ops() || self.raised_from().is_some() {
+        if !here || !own || self.files_held() || self.lost || self.foreign.is_some() || self.has_open_ops() || self.raised_from().is_some() {
             return false;
         }
         (self.raise.held, self.raise.told, self.discarded) = (false, false, false);
@@ -242,7 +242,8 @@ impl Session {
     }
 
     fn start_fold(&mut self, runner: &Runner, save: bool) {
-        if self.hold_raise() {
+        // A job rewrites the files of the folder: the next fold after it has the changes.
+        if self.files_held() || self.hold_raise() {
             return;
         }
         let (Some(base), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
