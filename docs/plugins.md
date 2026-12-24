@@ -361,6 +361,32 @@ message that names the range; the version installed before an update stays. With
 
 Additions that change nothing for an existing plugin do not raise the version; they are described with the data they concern.
 
+### Signatures
+
+`author` in `plugin.json` names who made the plugin; it is only a claim. A signature shows that the files are the ones
+the owner of a key signed:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` writes a new secret key to the file and answers the public key. Keep the secret key out of the plugin and
+of every repository. `plugin sign` writes `plugin.sig.json` into the folder of the plugin: an Ed25519 signature over the
+names and contents of all its files. Sign last, after every
+change. In a Git repository the last commit is signed, because that is what gets installed: commit the changes, sign, then
+commit `plugin.sig.json` and set the version tag. A working copy with other line endings or ignored files does not match
+that signature itself.
+
+A plugin whose files do not match its signature is not loaded, and a signed plugin whose files change while it is loaded
+stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. An unsigned
+plugin is loaded as before. An AI agent (MCP) can neither make keys nor sign.
+
+The first entry of `run`, also of a PLC gateway, is the program. Given by a relative path (`bin/tool`) it must be a file in
+the folder of the plugin, or the plugin is not loaded; `..` does not lead out of it. A bare name (`python3`) is searched in
+`PATH`, and an absolute path is taken as it is: both lie outside the plugin, so its signature says nothing about them.
+`plugin sign` refuses a command line with a relative path that contains `..`.
+
 ### Protocol
 
 For every request OpenECraft starts the program (`run`, in the plugin folder), writes
@@ -1348,6 +1374,8 @@ The symbols and function definitions of the project keep an item number of their
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+The commands `add_door_crossing` (plugin `routing`; `enclosure`, `y`, and optionally `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` and what changes) and `remove_door_crossing` (`enclosure`, `id`) change the crossings of the door leaves, one undo step each; `list_door_crossings` gives them with their problems, which the check `door_crossings` reports too (roadmap 2.27). They are stored only: nothing is routed through them yet. `leaf` counts from 1 in the commands. `door_crossings` is a new field of an enclosure in the project file, left out when empty (it needs format 2026.12.22, in which every project is written), where `leaf` counts from 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) changes a segment of the route network of the plant in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. No cable is laid in a segment that is `closed`; `field_add_segment` takes `closed` too, and `field_plan` shows it. `closed` is a new field of a segment in the project file, left out when it is not set (it needs format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 

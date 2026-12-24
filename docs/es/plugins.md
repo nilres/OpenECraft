@@ -353,6 +353,32 @@ cargarlo, con un mensaje que nombra el intervalo; la versión instalada antes de
 
 Las adiciones que no cambian nada para un plugin existente no suben la versión; se describen con los datos a los que afectan.
 
+### Firmas
+
+`author` en `plugin.json` nombra a quien hizo el plugin; es solo una afirmación. Una firma muestra que los archivos son
+los que firmó el propietario de una clave:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` escribe una nueva clave secreta en el archivo y responde con la clave pública. Mantenga la clave secreta fuera
+del plugin y de todo repositorio. `plugin sign` escribe `plugin.sig.json` en la carpeta del plugin: una firma Ed25519
+sobre los nombres y contenidos de todos sus archivos. Firme al final, después de cada cambio. En un
+repositorio Git se firma el último commit, porque es lo que se instala: confirme los cambios, firme, y después confirme
+`plugin.sig.json` y ponga la etiqueta de versión. Una copia de trabajo con otros finales de línea o con archivos ignorados
+no coincide ella misma con esa firma.
+
+Un plugin cuyos archivos no coinciden con su firma no se carga, y un plugin firmado cuyos archivos cambian mientras está
+cargado se detiene hasta que se carga de nuevo; por eso no debe escribir en su propia carpeta. Los enlaces simbólicos no se
+pueden firmar. Un plugin sin firma se carga como antes. Un agente de IA (MCP) no puede crear claves ni firmar.
+
+La primera entrada de `run`, también en una pasarela de PLC, es el programa. Dado por una ruta relativa (`bin/tool`) debe ser
+un archivo de la carpeta del plugin, o el plugin no se carga; `..` no lleva fuera de ella. Un nombre solo (`python3`) se busca
+en `PATH`, y una ruta absoluta se toma como está: ambos quedan fuera del plugin, así que su firma no dice nada de ellos.
+`plugin sign` rechaza una línea de comandos con una ruta relativa que contenga `..`.
+
 ### Protocolo
 
 Para cada petición OpenECraft inicia el programa (`run`, en la carpeta del plugin), escribe
@@ -1447,6 +1473,8 @@ Los símbolos y definiciones de función del proyecto guardan un número de elem
 El comando `edit_routing_path` (plugin `routing`; `enclosure`, `id` y, opcionalmente, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) cambia una ruta de tendido en un solo paso de deshacer (hoja de ruta 2.27); lo que no se indica se queda, unas `classes` vacías las permiten todas. `closed` y `length` son campos nuevos de una ruta en el archivo del proyecto, omitidos cuando no dicen nada (necesitan el formato 2026.12.22, en el que se escribe todo proyecto). Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 Los comandos `add_route_rule` (plugin `routing`; `wire` como `from|to`, `through` y `avoid` con ID de canaletas y rutas de tendido, opcionalmente `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) y `remove_route_rule` (`id`) cambian la lista ordenada de reglas de tendido, un paso de deshacer cada uno; `list_route_rules` da las reglas con sus pasos y problemas (hoja de ruta 2.27). La primera regla tiene la prioridad más alta. La comprobación `route_rules` notifica cada paso omitido. `route_rules` es un campo nuevo de la disposición en el archivo del proyecto, omitido cuando está vacío (necesita el formato 2026.12.22, en el que se escribe todo proyecto): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. En lugar de `wire`, una regla general tiene `potential` (un nombre), `class` (`power`, `control` o `signal`) o `all` (`cables` o `wires`), exactamente uno de ellos; `list_route_rules` devuelve la misma clave, y el archivo del proyecto tiene `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` o `"Wires"` en `applies_to`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Los comandos `add_door_crossing` (plugin `routing`; `enclosure`, `y` y, opcionalmente, `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` y lo que cambia) y `remove_door_crossing` (`enclosure`, `id`) cambian los pasos de las hojas de puerta, un paso de deshacer cada uno; `list_door_crossings` los da con sus problemas, que también notifica la comprobación `door_crossings` (hoja de ruta 2.27). Solo se guardan: todavía no se tiende nada por ellos. `leaf` cuenta desde 1 en los comandos. `door_crossings` es un campo nuevo de un armario en el archivo del proyecto, omitido cuando está vacío (necesita el formato 2026.12.22, en el que se escribe todo proyecto), donde `leaf` cuenta desde 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 El comando `field_edit_segment` (plugin `field`; `segment` y, opcionalmente, `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) cambia un tramo de la red de recorridos de la planta en un paso de deshacer (hoja de ruta 2.27); lo que no se indica se conserva, `classes` vacío las permite todas. En un tramo con `closed` no se tiende ningún cable; `field_add_segment` también acepta `closed`, y `field_plan` lo muestra. `closed` es un campo nuevo de un tramo en el archivo del proyecto, omitido cuando no está puesto (necesita el formato 2026.12.22, en el que se escribe todo proyecto). Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
