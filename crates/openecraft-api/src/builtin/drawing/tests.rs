@@ -558,6 +558,25 @@ fn a_terminal_on_a_block_is_found_by_its_key_alone() {
     assert_eq!((at("-X1:1:2"), at("-X1:1@2:2")), (Ok(40.0), Ok(80.0)));
 }
 
+/// Plan 2.29, PR 3b-2: a wire shows the cable and core of the row that carries its connection,
+/// also where it names none.
+#[test]
+fn get_page_shows_the_core_of_the_row_that_carries_the_connection_of_a_wire() {
+    let mut s = new_session();
+    let a = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100 })).unwrap();
+    let b = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 160, "y": 100 })).unwrap();
+    let at = |v: &Value| [v["pins"][0]["x"].as_f64().unwrap(), v["pins"][0]["y"].as_f64().unwrap()];
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [at(&a), [at(&a)[0], 40.0], [at(&b)[0], 40.0], at(&b)] })).unwrap();
+    let key = run(&mut s, "list_connections", json!({})).unwrap()[0]["key"].as_str().unwrap().to_string();
+    let prj = s.project_mut().unwrap();
+    prj.cables.push(openecraft_core::model::Cable { id: 900, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() });
+    let wire = &prj.pages[0].wires[0];
+    assert!(wire.cable.is_empty() && wire.core.is_empty());
+    run(&mut s, "assign_core", json!({ "cable": "-W1", "core": "2", "connection": key })).unwrap();
+    let page = run(&mut s, "get_page", json!({ "page": "1" })).unwrap();
+    assert_eq!((page["wires"][0]["cable"].clone(), page["wires"][0]["core"].clone()), (json!("-W1"), json!("2")));
+}
+
 #[test]
 fn items_move_with_their_wires_and_can_be_deleted() {
     let mut s = new_session();

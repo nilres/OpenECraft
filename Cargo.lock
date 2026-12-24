@@ -4152,15 +4152,23 @@ dependencies = [
 name = "openecraft-client"
 version = "0.1.7"
 dependencies = [
+ "axum",
  "ehttp",
+ "openecraft-auth",
+ "openecraft-client",
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-parts",
+ "rcgen",
+ "rustls",
+ "rustls-webpki",
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "ureq",
  "url",
+ "webpki-roots",
  "windows-sys 0.61.2",
  "zeroize",
 ]
@@ -4387,6 +4395,7 @@ dependencies = [
 name = "openecraft-panes"
 version = "0.1.7"
 dependencies = [
+ "axum",
  "eframe",
  "egui",
  "egui_tiles",
@@ -4396,6 +4405,7 @@ dependencies = [
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
+ "openecraft-auth",
  "openecraft-base",
  "openecraft-canvas",
  "openecraft-client",

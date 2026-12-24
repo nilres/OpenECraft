@@ -19,8 +19,8 @@ fn options_choose_files_self_signed_or_plain_http() {
 }
 
 #[test]
-fn short_code_is_the_first_eight_bytes() {
-    assert_eq!(short_code("AB:12:CD:34:EF:56:78:90:11:22"), "AB12-CD34-EF56-7890");
+fn short_code_is_the_first_twelve_bytes() {
+    assert_eq!(short_code("AB:12:CD:34:EF:56:78:90:11:22:33:44:55"), "AB12-CD34-EF56-7890-1122-3344");
     assert_eq!(fingerprint(b"").len(), 32 * 3 - 1);
 }
 

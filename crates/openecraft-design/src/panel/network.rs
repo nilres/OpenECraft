@@ -8,9 +8,9 @@ use crate::model::potentials::PotentialKind;
 use crate::model::routing3d::{Class, RouteKind, RoutingPath};
 use crate::model::Project;
 use crate::parts::vec3::{add, dist, path_length, scale, segment_in_box, segments_closest, sub, V3};
+use crate::shortest::{self, reach, Length};
 use std::cell::OnceCell;
-use std::cmp::Reverse;
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::HashMap;
 
 /// A routing path joins a cable duct or another path it comes this near to, mm.
 pub const JOIN: f32 = 5.0;
@@ -96,13 +96,28 @@ pub struct Steps {
     pub avoid: Vec<u64>,
 }
 
-/// The nodes reached from the start of a part of a way: the weighted and the real length to
-/// each, and the node and edge before it.
-struct Reached {
-    dist: Vec<f32>,
-    real: Vec<f32>,
-    prev: Vec<(usize, Way)>,
+/// The length of a way over the plate: weighted, which decides, and real.
+#[derive(Clone, Copy, Debug)]
+struct Span {
+    weighted: f32,
+    real: f32,
 }
+
+impl Length for Span {
+    type Key = u32;
+    const UNREACHED: Span = Span { weighted: f32::INFINITY, real: 0.0 };
+
+    fn plus(self, step: Span) -> Span {
+        Span { weighted: self.weighted + step.weighted, real: self.real + step.real }
+    }
+
+    /// Not negative: the bits order as the numbers do.
+    fn key(self) -> u32 {
+        self.weighted.to_bits()
+    }
+}
+
+type Reached = shortest::Reached<Span, Way>;
 
 fn axis(duct: &PanelItem, q: P) -> f32 {
     if duct.horizontal() { q.x } else { q.y }
@@ -123,10 +138,7 @@ fn trace(parts: &[Reached], runs_along: &[Along]) -> Option<Vec<(usize, Way)>> {
     for (k, part) in parts.iter().enumerate().rev() {
         loop {
             let last = path.len() - 1;
-            let (before, way) = part.prev[path[last].0];
-            if before == usize::MAX {
-                break;
-            }
+            let Some((before, way)) = part.before[path[last].0] else { break };
             path[last].1 = way;
             path.push((before, Way::Across));
         }
@@ -406,40 +418,18 @@ impl<'a> Network<'a> {
             let fixed = self.edges.get(u).into_iter().flatten().filter(|e| open(e.way));
             fixed.chain(own.get(&u).into_iter().flatten())
         };
-        // Dijkstra on the weighted lengths, the first node among equals; `real` keeps the
-        // real length of the path. `bars` are not run along.
-        let reach = |seeds: &[(usize, f32, f32)], bars: &[Way], last: bool| {
-            let mut r = Reached { dist: vec![f32::INFINITY; n], real: vec![0.0; n], prev: vec![(usize::MAX, Way::Across); n] };
-            let mut done = vec![false; n];
-            let mut queue = BinaryHeap::new();
-            for &(i, dist, real) in seeds {
-                (r.dist[i], r.real[i]) = (dist, real);
-                queue.push(Reverse((dist.to_bits(), i)));
-            }
-            while let Some(Reverse((_, u))) = queue.pop() {
-                if u == 1 {
-                    if last {
-                        break;
-                    }
-                    continue;
-                }
-                if std::mem::replace(&mut done[u], true) {
-                    continue;
-                }
-                for e in edges(u).filter(|e| e.to != 0 && !bars.iter().any(|b| e.way.along(*b))) {
-                    let dist = r.dist[u] + weight(u, e);
-                    if dist < r.dist[e.to] {
-                        (r.dist[e.to], r.real[e.to], r.prev[e.to]) = (dist, r.real[u] + e.len, (u, e.way));
-                        // Not negative: the bits order as the numbers do.
-                        queue.push(Reverse((dist.to_bits(), e.to)));
-                    }
-                }
-            }
-            r
+        // The shortest by the weighted length, of equal ways the one found first. `bars` are not
+        // run along, and no way leads through an end.
+        let part = |seeds: &[(usize, Span)], bars: &[Way], last: bool| {
+            let from = |u: usize| {
+                let on = edges(u).filter(move |e| u != 1 && e.to != 0 && !bars.iter().any(|b| e.way.along(*b)));
+                on.map(move |e| shortest::Edge { to: e.to, length: Span { weighted: weight(u, e), real: e.len }, by: e.way })
+            };
+            reach(n, seeds, last.then_some(1), from, |_, _| false)
         };
         // One part up to each duct or path to take and one after the last; between two parts
         // the way runs along it, from the node it is entered at to the one it is left at.
-        let mut parts = vec![reach(&[(0, 0.0, 0.0)], through.first().map_or(&[], std::slice::from_ref), through.is_empty())];
+        let mut parts = vec![part(&[(0, Span { weighted: 0.0, real: 0.0 })], through.first().map_or(&[], std::slice::from_ref), through.is_empty())];
         let mut runs_along: Vec<Along> = Vec::new();
         for (k, &way) in through.iter().enumerate() {
             let list: &[usize] = match way {
@@ -468,25 +458,24 @@ impl<'a> Network<'a> {
             let mut entered = HashMap::new();
             for j in 0..list.len() {
                 let best = (0..list.len())
-                    .filter(|&i| before.dist[list[i]].is_finite() && at[i].2 == at[j].2 && (at[i].1 - at[j].1).abs() > JOIN)
-                    .map(|i| (i, before.dist[list[i]] + (at[i].0 - at[j].0).abs()))
+                    .filter(|&i| before.length[list[i]].weighted.is_finite() && at[i].2 == at[j].2 && (at[i].1 - at[j].1).abs() > JOIN)
+                    .map(|i| (i, before.length[list[i]].weighted + (at[i].0 - at[j].0).abs()))
                     .min_by(|x, y| x.1.total_cmp(&y.1));
                 if let Some((i, dist)) = best {
-                    seeds.push((list[j], dist, before.real[list[i]] + (at[i].1 - at[j].1).abs()));
+                    seeds.push((list[j], Span { weighted: dist, real: before.length[list[i]].real + (at[i].1 - at[j].1).abs() }));
                     entered.insert(j, i);
                 }
             }
             let bars: Vec<Way> = std::iter::once(way).chain(through.get(k + 1).copied()).collect();
-            let next = reach(&seeds, &bars, k + 1 == through.len());
-            parts.push(next);
+            parts.push(part(&seeds, &bars, k + 1 == through.len()));
             runs_along.push(Along { line, entered });
         }
-        let real = &parts[parts.len() - 1].real;
-        if !parts[parts.len() - 1].dist[1].is_finite() {
+        let end = parts[parts.len() - 1].length[1];
+        if !end.weighted.is_finite() {
             return None;
         }
         let path = trace(&parts, &runs_along)?;
-        Some(self.laid(&path, &pos, real[1]))
+        Some(self.laid(&path, &pos, end.real))
     }
 
     /// The route along the nodes of `path`, each with the way to it, at the places `pos` gives.
