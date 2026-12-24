@@ -381,6 +381,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Belasting
 Loaded circuits bunched together	Gebundelde belaste stroomkringen
 Loading…	Laden…
+Loads	Belastingen
 Location	Locatie
 Location (+)	Plaats (+)
 Locked	Vergrendeld
@@ -1008,6 +1009,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
 {} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
+{} is not a number	{} is geen getal
 {} is not defined	{} is niet gedefinieerd
 {} is used by: {}	{} wordt gebruikt door: {}
 {} lx	{} lx

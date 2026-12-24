@@ -182,8 +182,12 @@ fn a_save_keeps_what_another_program_changed() {
         change(&dir.join(&name), &files[&name]);
     }
     change(&index, &files[INDEX]);
-    let device = list(&fsys::Native, &index).unwrap().0.into_iter().find(|file| file.name.starts_with("data/devices/") && !files.contains_key(&file.name)).unwrap();
-    std::fs::remove_file(&device.path).unwrap();
+    // The group file of the device: without its row, or gone with its last one.
+    let device = list(&fsys::Native, &index).unwrap().0.into_iter().find(|file| file.name.starts_with("data/devices/") && files.get(&file.name) != Some(&std::fs::read(&file.path).unwrap())).unwrap();
+    match files.get(&device.name) {
+        Some(content) => change(&device.path, content),
+        None => std::fs::remove_file(&device.path).unwrap(),
+    }
 
     // We changed another page and removed the document page with its file.
     let mut ours = base.clone();
@@ -1260,6 +1264,65 @@ fn folders_of_every_layout_before_9_are_saved_with_the_maps_by_id() {
         assert_eq!(again.pages[0].description, "Saved", "{layout}");
         let _ = std::fs::remove_dir_all(&dir);
     }
+}
+
+#[test]
+fn folders_of_every_layout_before_10_are_saved_with_the_rows_in_group_files() {
+    let prj = crate::storage::with_keyed_maps(demo_project());
+    // The files of a row each of the tables by device (layouts before 10).
+    let row_files = |files: &Files| -> Vec<String> { files.keys().filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.starts_with(&format!("data/{f}/"))) && p.matches('/').count() == 3).cloned().collect() };
+    type Generator = fn(&Project) -> Files;
+    let layouts: [(&str, Generator); 7] = [
+        ("2", crate::storage::layout_2_files),
+        ("4", crate::storage::layout_4_files),
+        ("5", crate::storage::layout_5_files),
+        ("8", crate::storage::layout_8_files),
+        ("9", crate::storage::layout_9_files),
+        ("folder 8", crate::storage::library::layout_8_files),
+        ("folder 19", crate::storage::library::layout_19_files),
+    ];
+    for (layout, files) in layouts {
+        let dir = temp_dir(&format!("folder-rows-{}", layout.replace(' ', "-")));
+        let index = dir.join("p.oecp");
+        let old = files(&prj);
+        assert!(!row_files(&old).is_empty(), "{layout}");
+        write(&index, &old).unwrap();
+        let (opened, _, tracked) = open_tracked(&index).unwrap();
+        let keyed = |p: &Project| serde_json::json!([p.devices, p.strips, p.plugs, p.plc_cards]);
+        assert_eq!(keyed(&opened), keyed(&prj), "{layout}");
+        let mut ours = opened.clone();
+        ours.pages[0].description = "Saved".into();
+        save_tracked(&index, &ours, &mut Some(tracked)).unwrap();
+        let saved = read(&index).unwrap();
+        assert_eq!(row_files(&saved), Vec::<String>::new(), "{layout}");
+        assert!(saved.keys().any(|p| p.starts_with("data/devices/") && p.matches('/').count() == 2), "{layout}");
+        let (again, _) = open(&index).unwrap();
+        assert_eq!(keyed(&again), keyed(&prj), "{layout}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn a_device_row_another_program_changed_in_a_file_of_layout_9_is_not_lost_at_the_first_save() {
+    let dir = temp_dir("folder-layout-9-device");
+    let index = dir.join("p.oecp");
+    let prj = crate::storage::with_keyed_maps(demo_project());
+    write(&index, &crate::storage::layout_9_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    // A pull changes the row of a device in its file of layout 9; the first save would write it
+    // into its group file and remove that file.
+    let mut theirs = opened.clone();
+    theirs.devices.values_mut().next().unwrap().description = "Theirs".into();
+    let (before, after) = (crate::storage::layout_9_files(&opened), crate::storage::layout_9_files(&theirs));
+    let other = after.keys().find(|name| before.get(*name) != after.get(*name)).unwrap().clone();
+    assert!(other.starts_with("data/devices/") && other.matches('/').count() == 3, "{other}");
+    change(&dir.join(&other), &after[&other]);
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    let err = save_tracked(&index, &ours, &mut Some(tracked)).unwrap_err();
+    assert!(err.contains(&other), "{err}");
+    assert_eq!(read(&index).unwrap()[&other], after[&other], "their file stays");
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

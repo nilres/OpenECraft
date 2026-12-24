@@ -376,6 +376,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	負荷
 Loaded circuits bunched together	束ねられた負荷回路数
 Loading…	読み込み中…
+Loads	負荷
 Location	取付場所
 Location (+)	取付場所 (+)
 Locked	ロック
@@ -999,6 +1000,7 @@ yes	はい
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
+{} is not a number	{} は数値ではありません
 {} is not defined	{} は定義されていません
 {} is used by: {}	{} は次で使用されています: {}
 {} lx	{} lx
