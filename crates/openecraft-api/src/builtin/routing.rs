@@ -377,7 +377,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Adds a shield to a cable: over all cores, over a group of cores or external"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
-            optional("extent", Kind::Str, tr_const!("What the shield covers: all, group or external")),
+            optional("extent", Kind::Str, tr_const!("What the shield covers: all, group, external or none (no shield)")),
             optional("cores", Kind::Str, tr_const!("Core designations a group shield covers, separated by blanks")),
             optional("name", Kind::Str, tr_const!("Name of the shield")),
         ],
@@ -1344,12 +1344,14 @@ fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("cable");
+        let ends = a.str("ends").map(|e| ShieldEnds::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield ends: {}", e)))).transpose()?;
+        let id = prj.new_id();
         let c = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable {}", tag)))?;
         if let Some(v) = a.value("shielded").and_then(Value::as_bool) {
-            c.shielded = Some(v);
+            c.set_shielded(v, || id);
         }
-        if let Some(e) = a.str("ends") {
-            c.shield_ends = ShieldEnds::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield ends: {}", e)))?;
+        if let Some(e) = ends {
+            c.set_shield_ends(e, || id);
         }
         if let Some(d) = num_in(a, "diameter", 0.0, NO_MAX)? {
             c.diameter = d;
@@ -1357,7 +1359,7 @@ fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Ok(json!({
             "cable": c.tag,
             "shielded": routing3d::is_shielded(c),
-            "ends": c.shield_ends.key(),
+            "ends": c.shield_ends().key(),
             "diameter_mm": (routing3d::cable_diameter(c) * 10.0).round() / 10.0,
         }))
     })
@@ -1473,7 +1475,7 @@ fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
     }).collect();
     let shields: Vec<Value> = c.shields.iter().map(|s| {
         let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
-        json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores })
+        json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores, "ends": s.ends.key() })
     }).collect();
     Ok(json!({ "cable": c.tag, "cores": cores, "shields": shields }))
 }
@@ -1536,7 +1538,7 @@ fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let id = prj.new_id();
         let name = a.str("name").map(str::trim).unwrap_or_default().to_string();
-        prj.cables[index].shields.push(Shield { id, name, extent, cores });
+        prj.cables[index].shields.push(Shield { id, name, extent, cores, ..Default::default() });
         Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }))
     })
 }
