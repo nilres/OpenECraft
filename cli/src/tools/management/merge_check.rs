@@ -22,8 +22,8 @@ pub const TOOL: Tool = Tool {
     name: "merge_check",
     help: tr_const!("Lists before a git merge of a project folder or split project what both sides touched since their merge base: properties and objects edited on both sides, objects one side deleted and the other changed, IDs, tags, wire numbers and page numbers given to different objects (a tag or wire number with whether each side gave it automatically or typed it), clashes of client numbers and different file formats. Only reads: the folder, the index and the branches stay as they are"),
     params: &[
-        optional("theirs", Kind::Str, tr_const!("Git revision of the other side (default: the upstream branch of the current one)")),
-        optional("ours", Kind::Str, tr_const!("Git revision of our side (default: the files in the folder, changes not committed included)")),
+        optional("theirs", Kind::Str, tr_const!("Git revision of the other side (default: the upstream branch of the current one)")).no_file(),
+        optional("ours", Kind::Str, tr_const!("Git revision of our side (default: the files in the folder, changes not committed included)")).no_file(),
         optional("path", Kind::Str, tr_const!("Project folder, its .oecproj file or the index of a split project (.oecp); default: the open project, on the command line the current folder")),
     ],
     needs_project: false,

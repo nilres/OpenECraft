@@ -35,7 +35,6 @@ openecraft-git = { path = "../crates/openecraft-git" }
 openecraft-dwg = { path = "../crates/openecraft-dwg" }
 
 [dev-dependencies]
-mimalloc = { version = "0.1", default-features = false }
 sevenz-rust2 = { version = "0.24", default-features = false, features = ["compress"] }
 yaml-rust2 = { version = "0.13", default-features = false }
 # The edits of the editor in the tests of its local host (`Session::edit`).
