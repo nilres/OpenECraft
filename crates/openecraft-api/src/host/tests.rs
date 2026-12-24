@@ -1446,7 +1446,7 @@ fn a_batch_of_a_thousand_symbol_moves_is_one_event_with_their_ids_and_none_for_d
     let mut page = prj.pages[i].clone();
     page.symbols.extend((0..1000).map(|n| openecraft_core::model::SymbolInst { id: first + n, tag: String::new(), ..template.clone() }));
     // The page alone, so that the 1,000 steps stay quick.
-    prj.pages = vec![page];
+    prj.pages = vec![page].into();
     prj.next_id = first + 1000;
     let page = prj.pages[0].id;
     let mut h = History::new(&prj);
@@ -2161,7 +2161,7 @@ fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
         assert!(e.contains(name) && e.contains(heard.answers[i].cause.plugin.as_str()), "{e}");
     }
     assert!(p.answered(&heard.answers[3], &h, &prj).unwrap().is_some());
-    p.step_guard = Some(std::sync::Arc::new(|_, name, _| Err(format!("{name} is not offered"))));
+    p.step_guard = Some(std::sync::Arc::new(|_, command, _| Err(format!("{} is not offered", command.name))));
     assert!(p.answered(&heard.answers[3], &h, &prj).err().unwrap().contains("set_page is not offered"));
     p.step_guard = None;
     // Not for a plugin switched off meanwhile, nor once the edit is undone.
