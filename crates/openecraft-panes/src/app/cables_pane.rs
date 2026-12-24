@@ -17,6 +17,9 @@ use openecraft_core::{ops, structure};
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
 
+/// A core (cable, designation) and the connections it can carry, each with its label.
+type CoreChoices = (String, String, Vec<(ConnectionKey, String)>);
+
 /// The Cables pane: the cables of the view.
 #[derive(Default)]
 pub struct CablesPane {
@@ -35,12 +38,9 @@ pub struct CablesPane {
     /// The cores the drawing names ([`named_cores`]), of the same project.
     named: std::collections::HashSet<(String, String)>,
     /// The choices of the core (cable, designation) whose menu is open, of the same project.
-    choices: Choices,
+    choices: Option<CoreChoices>,
     error: Option<String>,
 }
-
-/// The choices of the core (cable, designation) whose menu is open.
-type Choices = Option<(String, String, Vec<(ConnectionKey, String)>)>;
 
 /// What a click in the pane asks for.
 #[derive(Default)]
@@ -223,7 +223,7 @@ fn core_row(
     named: &std::collections::HashSet<(String, String)>,
     c: &Cable,
     core: &str,
-    choices: &mut Choices,
+    choices: &mut Option<CoreChoices>,
     command: &mut Option<(&'static str, Value)>,
 ) {
     let (prj, connections): (&Project, &[Connection]) = (&session.prj, &session.analysis.connections);

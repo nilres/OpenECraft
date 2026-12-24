@@ -676,3 +676,24 @@ fn a_revision_before_the_cores_moved_onto_the_rows_shows_no_core_change() {
         assert!(wires.is_empty(), "{wires:?}");
     }
 }
+
+/// The changes read with the connections of the analysis are those read with netlists of their own, also of a core
+/// given to another connection since the revision.
+#[test]
+fn the_changes_read_the_cores_from_the_connections_given() {
+    let mut prj = demo_project();
+    crate::line::migrate(&mut prj);
+    create(&mut prj, "A", "2026-12-24", "NS", "first release", false);
+    let at = marked_index(&prj).unwrap();
+    let cored = prj.cables.iter().map(|c| crate::line::cores_of(&prj, &c.tag)).find(|wires| wires.iter().any(|w| !w.2.is_empty())).unwrap();
+    let read = |prj: &Project| {
+        let (nl, open) = (crate::netlist::Netlist::build(prj, true), crate::netlist::Netlist::build(prj, false));
+        let given = pending_with(prj, at, Some(crate::netlist::connections(prj, &nl, &open).as_slice()));
+        assert_eq!(given, pending_since(prj, at));
+        given.into_iter().flat_map(|c| c.changes).filter(|c| c.what == "Wire").count()
+    };
+    assert_eq!(read(&prj), 0);
+    let freed: Vec<(usize, u64, String)> = cored.iter().map(|w| (w.0, w.1, String::new())).collect();
+    crate::line::assign(&mut prj, &freed);
+    assert!(read(&prj) > 0);
+}

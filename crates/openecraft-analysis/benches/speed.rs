@@ -78,6 +78,8 @@ const EDIT_FRAME_INLINE: Budget = Budget { name: "edit frame, analysis inline", 
 const SNAPSHOT: Budget = Budget { name: "snapshot (project + queries)", target_ms: Some(10.0), limit_ms: [40.0, 50_000.0, 50_000.0] };
 const COMMIT: Budget = Budget { name: "commit one edit (tracked)", target_ms: Some(10.0), limit_ms: [1.0, 10_000.0, 10_000.0] };
 const OWN_EDIT: Budget = Budget { name: "own edit (session commit)", target_ms: Some(10.0), limit_ms: [3.0, 10.0, 10.0] };
+/// [`OWN_EDIT`] on a page with a wire of a cable: the limits are those of the other pages, not measured on CI yet.
+const OWN_EDIT_CABLED: Budget = Budget { name: "own edit on a page with a cable", target_ms: Some(10.0), limit_ms: [3.0, 10.0, 10.0] };
 /// How many times the time of the own edit may grow for four times the pages: 4 would be in proportion to the project.
 const OWN_EDIT_GROWTH: f64 = 4.5;
 /// Below this time on 2,000 pages the growth is not judged: the median of a tenth of a millisecond is mostly noise.
@@ -555,7 +557,7 @@ fn view_budgets(pages: usize, size: usize, runs: impl Fn(usize) -> usize) -> boo
 /// it (proposed, applied to a copy, the ops of the difference applied to the project), and the device list written.
 fn reimport_budgets() -> bool {
     let n = REIMPORT_ROWS;
-    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    let mut prj = Project { pages: Default::default(), ..Default::default() };
     for i in 0..n {
         prj.devices.insert(format!("-K{i}"), DeviceData { description: format!("Contactor {i}"), ..Default::default() });
     }
@@ -590,7 +592,7 @@ fn block_budgets() -> bool {
     use openecraft_core::block_format::queries::BlockValues;
     use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
     let user = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, group: Group::User, ..Default::default() };
-    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    let mut prj = Project { pages: Default::default(), ..Default::default() };
     define(&mut prj, user("user.code", ObjectClass::Device)).expect("define");
     define(&mut prj, user("user.prefix", ObjectClass::Project)).expect("define");
     let format = FormatDef { text: "project.user.prefix & \"-\" & user.code".into(), ..Default::default() };
@@ -716,10 +718,11 @@ fn layout_budgets() -> bool {
 const SCALING_SIZES: [usize; 2] = [500, 2000];
 
 /// The time of an own edit as the editor makes it (one symbol moved by a typed op and committed with its fixups by the
-/// session, without the analysis after it) on the benchmark project of `pages` pages.
-fn own_edit_ms(pages: usize) -> f64 {
+/// session, without the analysis after it) on the benchmark project of `pages` pages; `cabled`: on a page with a wire of
+/// a cable, whose core row has to follow the wire (`line::follow`).
+fn own_edit_ms(pages: usize, cabled: bool) -> f64 {
     let mut s = Session::new(bench_project(pages, BENCH_SEED), None);
-    let sym = s.prj.pages[10..].iter().find(|pg| !pg.symbols.is_empty()).expect("a page with symbols").symbols[0].id;
+    let sym = s.prj.pages[10..].iter().find(|pg| !pg.symbols.is_empty() && (!cabled || pg.wires.iter().any(|w| !w.cable.is_empty()))).expect("a page with symbols").symbols[0].id;
     let mut x = 0.0;
     median_ms(9, || {
         x += 2.0;
@@ -731,13 +734,15 @@ fn own_edit_ms(pages: usize) -> f64 {
 /// The own edit on 500 pages and, with `scaling`, on 2,000 pages too: tracked changes (roadmap 1.2) make it cost about
 /// the same on both, where a walk of the project would cost four times as much on the larger one, which fails.
 fn own_edit_budgets(scaling: bool) -> bool {
-    let small = own_edit_ms(SCALING_SIZES[0]);
+    let small = own_edit_ms(SCALING_SIZES[0], false);
     let mut ok = report(SCALING_SIZES[0], 0, &OWN_EDIT, small);
+    ok &= report(SCALING_SIZES[0], 0, &OWN_EDIT_CABLED, own_edit_ms(SCALING_SIZES[0], true));
     if !scaling {
         return ok;
     }
-    let large = own_edit_ms(SCALING_SIZES[1]);
+    let large = own_edit_ms(SCALING_SIZES[1], false);
     ok &= report(SCALING_SIZES[1], 1, &OWN_EDIT, large);
+    ok &= report(SCALING_SIZES[1], 1, &OWN_EDIT_CABLED, own_edit_ms(SCALING_SIZES[1], true));
     let growth = large / small.max(1e-6);
     let judged = large >= OWN_EDIT_GROWTH_FLOOR_MS;
     let note = if !judged { "not judged" } else if growth > OWN_EDIT_GROWTH { "OVER LIMIT" } else { "ok" };

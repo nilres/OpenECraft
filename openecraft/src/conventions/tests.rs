@@ -596,7 +596,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     ("parts", &["model", "symbols"]),
     ("tables", &["electrical", "index", "inspection", "line", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sizing", "strips", "symbols", "wirenum", "xlsx"]),
-    ("revision", &["compare", "geom", "graphics", "line", "model", "properties", "review", "settings", "structure"]),
+    ("revision", &["compare", "geom", "graphics", "line", "model", "netlist", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
     ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "storage", "structure"]),
     ("compare", &["line", "model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
@@ -1999,7 +1999,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 33] = [
+    const NAMES: [&str; 34] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -2028,6 +2028,7 @@ fn reads_switched_off(code: &str) -> bool {
         "option_content",
         "whole_pages",
         "whole_pages_mut",
+        "whole_pages_mut_if",
         "whole_project",
         "lost_content",
         "lost_structures",
