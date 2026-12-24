@@ -908,6 +908,45 @@ fn a_general_rule_leads_the_wires_it_names() {
     assert!(Analysis::build(&c.prj).wiring == start.wiring);
 }
 
+/// Roadmap 2.27, one list: the points of a wire laid by hand are a rule with a place in the list, which decides
+/// between them and the rules for cable ducts.
+#[test]
+fn the_place_of_the_points_in_the_list_decides() {
+    use crate::builtin::step_testing::Chain;
+    let mut prj = demo().project().unwrap().clone();
+    prj.layout.duct_fill_limit = 1000.0;
+    let key = "-Q1:2|-K1:1";
+    let wire = |prj: &Project| Analysis::build(prj).wiring.into_iter().find(|w| routing3d::wire_key(w) == key).unwrap();
+    let potential = wire(&prj).potential.clone();
+    let mut c = Chain::new(prj);
+    c.step("lay_route", json!({ "key": key, "points": [{ "face": "plate", "x": 130, "y": 230 }, { "face": "plate", "x": 130, "y": 310 }] }));
+    let laid = wire(&c.prj);
+    let listed = c.prepare("list_route_rules", json!({}))["rules"][0].clone();
+    let by_hand = listed["id"].as_u64().unwrap();
+    assert_eq!((listed["route"].as_str(), listed.get("wire"), listed["steps"].as_array().unwrap().len()), (Some(key), None, 2), "{listed}");
+    assert!((listed["steps"][0]["point"]["at"][0].as_f64().unwrap() - 130.0).abs() < 0.2, "{listed}");
+    let mut s = with_project(c.prj.clone());
+    assert!(run(&mut s, "edit_route_rule", json!({ "id": by_hand, "all": "wires" })).unwrap_err().to_string().contains("by hand"));
+    // Below the points a general rule changes nothing for the wire, above them it leads it.
+    let duct = c.prj.layout.enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct).nth(5).unwrap().id;
+    c.step("add_route_rule", json!({ "potential": potential, "through": duct.to_string() }));
+    assert_eq!(wire(&c.prj).length, laid.length);
+    let problems = |c: &mut Chain| c.prepare("list_route_rules", json!({}))["problems"].to_string();
+    c.step("move_route_rule", json!({ "id": by_hand, "position": 2 }));
+    let led = wire(&c.prj);
+    assert!(led.ruled.led && led.route.runs.iter().any(|r| r.duct == duct), "{:?}", led.ruled);
+    assert!(problems(&mut c).contains("whose control points are not used"));
+    c.step("move_route_rule", json!({ "id": by_hand, "position": 1 }));
+    assert_eq!((wire(&c.prj).length, wire(&c.prj).ruled.led), (laid.length, false));
+    // Its own rule for a duct goes before its points.
+    c.step("add_route_rule", json!({ "wire": key, "through": duct.to_string() }));
+    assert_eq!(c.prj.layout.route_rules[1].id, by_hand);
+    assert!(wire(&c.prj).ruled.led);
+    // Without its points only the rules are left.
+    c.step("remove_control_point", json!({ "key": key }));
+    assert!(c.prj.layout.route_rules.len() == 2 && c.prj.layout.laid().is_empty());
+}
+
 /// All cables are led through a duct and, when the rule says so, out of it; a frozen route is left as it is.
 #[test]
 fn a_general_rule_leads_the_cables() {
