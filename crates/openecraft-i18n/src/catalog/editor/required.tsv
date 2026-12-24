@@ -160,6 +160,7 @@ A page with the installation plan of this level for printing and the PDF export	
 A picture kept in the form, e.g. the company logo	Ein im Formular gespeichertes Bild, z. B. das Firmenlogo	Une image conservée dans le formulaire, p. ex. le logo de l'entreprise	Una imagen guardada en el formulario, p. ej. el logotipo de la empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Ein Profil ordnet die neutralen Felder den Spaltennamen eines bestimmten Systems zu (z. B. MATNR für die ERP-Nummer in SAP). Ohne Zuordnung werden übliche englische und deutsche Namen erkannt.	Un profil affecte les champs neutres aux noms de colonnes d'un système donné (p. ex. MATNR pour le numéro ERP dans SAP). Sans affectation, les noms courants en anglais et en allemand sont reconnus.	Un perfil asigna los campos neutros a los nombres de columna de un sistema concreto (p. ej. MATNR para el número ERP en SAP). Sin asignación se reconocen los nombres habituales en inglés y alemán.
 A profile needs a name that no other profile has	Ein Profil braucht einen Namen, den kein anderes Profil hat	Un profil a besoin d'un nom qu'aucun autre profil n'a	Un perfil necesita un nombre que ningún otro perfil tenga
+A program of the AI agent made {} changes; Undo takes them back in one step.	Ein Programm des KI-Agenten hat {} Änderungen gemacht; Rückgängig nimmt sie in einem Schritt zurück.	Un programme de l'agent IA a fait {} modifications ; Annuler les reprend en une étape.	Un programa del agente de IA hizo {} cambios; Deshacer los revierte en un solo paso.
 A project definition based on this one, with its own defaults and scheme	Eine Projektdefinition auf Basis dieser, mit eigenen Vorgabewerten und Schema	Une définition de projet basée sur celle-ci, avec ses propres valeurs par défaut et son schéma	Una definición de proyecto basada en esta, con sus propios valores predeterminados y esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Eine aus dem Dateimanager geöffnete Projektdatei öffnet stattdessen. Ungespeicherte Änderungen der letzten Sitzung werden nie ohne Rückfrage verworfen.	Un fichier de projet ouvert depuis le gestionnaire de fichiers s'ouvre à la place. Les modifications non enregistrées de la dernière session ne sont jamais abandonnées sans demander.	En su lugar se abre un archivo de proyecto abierto desde el explorador de archivos. Los cambios sin guardar de la última sesión nunca se descartan sin preguntar.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Ein Projektordner ist ein Ordner mit Dateien: der Browser kann ihn nicht öffnen. Wandeln Sie ihn zuerst in eine Projektdatei (.oec) um.	Un dossier de projet est un dossier de fichiers : le navigateur ne peut pas l'ouvrir. Convertissez-le d'abord en fichier de projet (.oec).	Una carpeta de proyecto es una carpeta de archivos: el navegador no puede abrirla. Conviértala primero en un archivo de proyecto (.oec).
@@ -337,6 +338,7 @@ Always there	Immer da	Toujours présent	Siempre presente
 Ambiguous	Nicht eindeutig	Ambigu	Ambiguo
 An AI agent asks to change the project: see the AI assistant.	Ein KI-Agent möchte das Projekt ändern: siehe KI-Assistent.	Un agent IA demande à modifier le projet : voir l'assistant IA.	Un agente de IA pide cambiar el proyecto: vea el asistente de IA.
 An AI agent connected over MCP wants to change the project: {}	Ein über MCP verbundener KI-Agent möchte das Projekt ändern: {}	Un agent IA connecté par MCP veut modifier le projet : {}	Un agente de IA conectado por MCP quiere cambiar el proyecto: {}
+An AI agent runs a program on a copy of the project; you can go on working. What it changes joins your edits as one undo step when it ends.	Ein KI-Agent führt ein Programm auf einer Kopie des Projekts aus; Sie können weiterarbeiten. Was es ändert, kommt am Ende als ein Rückgängig-Schritt zu Ihren Änderungen hinzu.	Un agent IA exécute un programme sur une copie du projet ; vous pouvez continuer à travailler. Ce qu'il modifie rejoint vos modifications en une seule étape d'annulation à la fin.	Un agente de IA ejecuta un programa en una copia del proyecto; usted puede seguir trabajando. Lo que cambia se une al final a sus ediciones como un solo paso de deshacer.
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Ein Archiv (.oecz) ist eine ZIP-Datei mit dem Projekt, einem Manifest und den eingebetteten Dokumenten und Bildern als eigene Dateien.	Une archive (.oecz) est un fichier ZIP contenant le projet, un manifeste ainsi que les documents et images incorporés sous forme de fichiers distincts.	Un archivo comprimido (.oecz) es un archivo ZIP con el proyecto, un manifiesto y los documentos e imágenes incrustados como archivos propios.
 An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Eine Abschätzung zur Auslegung von Lüftern und Kühlgeräten (lineare Wärmebilanz), nicht der Nachweis der Erwärmung nach IEC 61439-1, 10.10	Une estimation pour dimensionner ventilateurs et climatiseurs (bilan thermique linéaire), pas la vérification de l'échauffement selon la CEI 61439-1, 10.10	Una estimación para dimensionar ventiladores y equipos de refrigeración (balance térmico lineal), no la verificación del calentamiento según IEC 61439-1, 10.10
 An expression of the format language over value, the text of the column, e.g. \"-\" & upper(value); empty: the text as it is	Ein Ausdruck der Formatsprache über value, den Text der Spalte, z. B. \"-\" & upper(value); leer: der Text, wie er ist	Une expression du langage de format sur value, le texte de la colonne, par ex. \"-\" & upper(value) ; vide : le texte tel quel	Una expresión del lenguaje de formato sobre value, el texto de la columna, p. ej. \"-\" & upper(value); vacío: el texto tal cual
@@ -1725,6 +1727,7 @@ Hinge	Scharnier	Charnière	Bisagra
 Holder distance	Halterabstand	Distance des supports	Distancia de soportes
 Holders on the roof	Halter auf dem Dach	Supports sur le toit	Soportes en el tejado
 Holders on the walls	Halter an den Wänden	Supports sur les murs	Soportes en los muros
+Holds the program at its next step until you resume it	Hält das Programm beim nächsten Schritt an, bis Sie es fortsetzen	Suspend le programme à sa prochaine étape jusqu'à ce que vous le repreniez	Detiene el programa en su siguiente paso hasta que lo reanude
 Holds the time of the simulation; devices can still be operated	Hält die Zeit der Simulation an; Betriebsmittel lassen sich weiter betätigen	Arrête le temps de la simulation ; les appareils peuvent toujours être actionnés	Detiene el tiempo de la simulación; los dispositivos se pueden seguir accionando
 Hole to sheet edge	Bohrung zum Blechrand	Perçage au bord de la tôle	Taladro al borde de la chapa
 Home	Start	Accueil	Inicio
@@ -2822,6 +2825,8 @@ Pattern	Muster	Motif	Patrón
 Pattern length	Musterlänge	Longueur du motif	Longitud del patrón
 Pattern…	Muster…	Motif…	Patrón…
 Pause	Pause	Pause	Pausa
+Pause program	Programm pausieren	Mettre le programme en pause	Pausar el programa
+Paused	Pausiert	En pause	En pausa
 Peak power	Spitzenleistung	Puissance crête	Potencia pico
 People cross the room without a marked route: its floor less a border of 500 mm has to keep 0.5 lx in emergency operation	Menschen durchqueren den Raum ohne gekennzeichneten Weg: sein Boden ohne einen Rand von 500 mm muss im Notbetrieb 0.5 lx behalten	On traverse la salle sans chemin balisé : son sol moins une bordure de 500 mm doit garder 0.5 lx en fonctionnement de secours	La gente cruza la sala sin una ruta señalizada: su suelo menos un borde de 500 mm debe conservar 0.5 lx en funcionamiento de emergencia
 Permissible power loss	Zulässige Verlustleistung	Puissance dissipée admissible	Pérdida de potencia admisible
@@ -2971,6 +2976,7 @@ Production wire list and bill of materials	Fertigungs-Leitungsliste und Stückli
 Profile name	Profilname	Nom du profil	Nombre del perfil
 Profiles	Profile	Profils	Perfiles
 Program	Programm	Programme	Programa
+Program of the AI agent	Programm des KI-Agenten	Programme de l'agent IA	Programa del agente de IA
 Project (newer)	Projekt (neuer)	Projet (plus récent)	Proyecto (más reciente)
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
 Project and user settings in one dialog	Projekt- und Benutzereinstellungen in einem Dialog	Paramètres du projet et de l'utilisateur dans une seule boîte de dialogue	Ajustes del proyecto y del usuario en un solo diálogo
@@ -3265,6 +3271,7 @@ Restore down	Verkleinern	Restaurer	Restaurar
 Resulting: {} · {} · {} · {} m	Ergebnis: {} · {} · {} · {} m	Résultat : {} · {} · {} · {} m	Resultado: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Ergebnisse eines früheren Stands: Das Projekt wurde seit der letzten Prüfung geändert	Résultats d'un état antérieur : le projet a changé depuis la dernière vérification	Resultados de un estado anterior: el proyecto cambió desde la última comprobación
 Results of the project check	Ergebnisse der Projektprüfung	Résultats du contrôle du projet	Resultados de la revisión del proyecto
+Resume program	Programm fortsetzen	Reprendre le programme	Reanudar el programa
 Retry connection	Verbindung erneut versuchen	Réessayer la connexion	Reintentar la conexión
 Return path	Rückleiter	Conducteur de retour	Conductor de retorno
 Reverse	Linkslauf	Marche arrière	Marcha inversa
@@ -3777,12 +3784,14 @@ Still reported	Wird noch gemeldet	Encore signalé	Se sigue notificando
 Stock length	Lagerlänge	Longueur de stock	Longitud de stock
 Stop following	Nicht mehr folgen	Ne plus suivre	Dejar de seguir
 Stop placing for this device	Platzieren für dieses Gerät beenden	Arrêter le placement pour cet appareil	Dejar de colocar para este equipo
+Stop program	Programm stoppen	Arrêter le programme	Detener el programa
 Stop request	Anfrage abbrechen	Arrêter la requête	Detener la solicitud
 Stop the check at once; the results shown stay those of an earlier state until the next change	Die Prüfung sofort anhalten; die angezeigten Ergebnisse bleiben bis zur nächsten Änderung die eines früheren Stands	Arrêter la vérification immédiatement ; les résultats affichés restent ceux d'un état antérieur jusqu'à la prochaine modification	Detener la comprobación de inmediato; los resultados mostrados siguen siendo los de un estado anterior hasta el próximo cambio
 Stop this job at its next step	Diesen Auftrag beim nächsten Schritt anhalten	Arrêter cette tâche à la prochaine étape	Detener esta tarea en su siguiente paso
 Stopped	Angehalten	Arrêté	Detenido
 Stopped after {} requests to the model. Send a message to go on.	Nach {} Anfragen an das Modell angehalten. Senden Sie eine Nachricht, um fortzufahren.	Arrêté après {} requêtes au modèle. Envoyez un message pour continuer.	Detenido tras {} solicitudes al modelo. Envíe un mensaje para continuar.
 Stops the calculation of the lighting; Calculate in the Lighting tab starts it again	Hält die Berechnung der Beleuchtung an; Berechnen in der Registerkarte Beleuchtung startet sie wieder	Arrête le calcul de l'éclairage ; Calculer dans l'onglet Éclairage le relance	Detiene el cálculo de la iluminación; Calcular en la pestaña Iluminación lo inicia de nuevo
+Stops the program at once; it changes nothing	Stoppt das Programm sofort; es ändert nichts	Arrête le programme immédiatement ; il ne modifie rien	Detiene el programa de inmediato; no cambia nada
 Store for editing	Zum Bearbeiten speichern	Enregistrer pour modifier	Guardar para editar
 Stored and edited in the harness	Im Kabelbaum gespeichert und bearbeitet	Enregistrée et modifiée dans le faisceau	Guardada y editada en el mazo
 Stores the definition in the project: a report of its name beside the built-in ones	Speichert die Definition im Projekt: eine Auswertung ihres Namens neben den eingebauten	Enregistre la définition dans le projet : un rapport de son nom à côté des rapports intégrés	Guarda la definición en el proyecto: un informe con su nombre junto a los integrados
@@ -4162,6 +4171,8 @@ The postcode suggests {}	Die Postleitzahl deutet auf {}	Le code postal suggère 
 The pre-planning plugin is switched off	Das Vorplanungs-Plugin ist ausgeschaltet	Le plugin de préplanification est désactivé	El plugin de preplanificación está desactivado
 The profile is not there any more	Das Profil ist nicht mehr vorhanden	Le profil n'existe plus	El perfil ya no existe
 The program ended without an answer.	Das Programm wurde ohne Antwort beendet.	Le programme s'est terminé sans réponse.	El programa terminó sin respuesta.
+The program goes on where it was paused	Das Programm läuft dort weiter, wo es pausiert wurde	Le programme reprend là où il a été mis en pause	El programa continúa donde se pausó
+The program of the AI agent was stopped; it changed nothing.	Das Programm des KI-Agenten wurde gestoppt; es hat nichts geändert.	Le programme de l'agent IA a été arrêté ; il n'a rien modifié.	El programa del agente de IA se detuvo; no cambió nada.
 The program reported an error.	Das Programm hat einen Fehler gemeldet.	Le programme a signalé une erreur.	El programa informó de un error.
 The program stopped with an error: {}	Das Programm wurde mit einem Fehler beendet: {}	Le programme s'est arrêté avec une erreur : {}	El programa se detuvo con un error: {}
 The program that had the project open closed: this window writes the project folder now	Das Programm, das das Projekt geöffnet hatte, wurde geschlossen: Dieses Fenster schreibt jetzt den Projektordner	Le programme qui avait ouvert le projet s'est fermé : cette fenêtre écrit désormais le dossier du projet	El programa que tenía abierto el proyecto se ha cerrado: esta ventana escribe ahora la carpeta del proyecto

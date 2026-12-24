@@ -273,7 +273,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    every file); cables and harnesses are `Rule::Group`: 16 records per file by the counter
    of their ID, a record above 64 KB in a file of its own until it shrinks below 48 KB
    (`storage::split_in`, `ProjectStore::changes`); a part is `Rule::Part`, one file per part
-   named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
+   named by its number (`storage::part_file`, the mapping of `openecraft_parts::part_file`: `data/parts/SIE/3RT2015-1BB41.json`, a `/` in the number as `%2F`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::file_check` checks the files

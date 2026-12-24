@@ -4416,6 +4416,7 @@ dependencies = [
 name = "openecraft-parts"
 version = "0.1.7"
 dependencies = [
+ "blake3",
  "ron",
  "serde",
  "serde_json",

@@ -33,12 +33,29 @@ pub(super) fn way(space: &mut Space, places: &Places, [a, b]: [V3; 2], vias: &[(
         let orders = [[vias, &points[..]].concat(), [&points[..], vias].concat()];
         for order in &orders[..if vias.is_empty() { 1 } else { 2 }] {
             let Ok((w, _)) = route_through(space, a, b, order, &req, rules) else { continue };
-            if lines.iter().all(|&(id, line)| space.runs_along(&w.points, id, line, &req) >= (length(line) / 2.0).min(2.0 * space.cell)) {
+            if runs_through(space, &w, &lines, &req) {
                 return Some(w);
             }
         }
     }
     None
+}
+
+/// `way` led straight in to the places where the sheath ends ([`super::sheath::straight_in`]);
+/// as it is where it would not keep `steps` then.
+pub(super) fn straight_in(space: &Space, places: &Places, way: Way, aims: [Option<V3>; 2], steps: &Steps, req: &Request) -> Way {
+    if aims == [None; 2] {
+        return way;
+    }
+    let req = Request { avoid: &steps.avoid, ..*req };
+    let lines: Vec<(u64, &[V3])> = steps.through.iter().filter_map(|&id| Some((id, places.line(id)?))).collect();
+    let led = super::sheath::straight_in(space, way.clone(), aims, &req);
+    if space.keeps_out(&led.points, &req) && runs_through(space, &led, &lines, &req) { led } else { way }
+}
+
+/// The way runs along a stretch of each of the ducts and paths with these middle lines.
+fn runs_through(space: &Space, way: &Way, lines: &[(u64, &[V3])], req: &Request) -> bool {
+    lines.iter().all(|&(id, line)| space.runs_along(&way.points, id, line, req) >= (length(line) / 2.0).min(2.0 * space.cell))
 }
 
 fn length(line: &[V3]) -> f32 {
