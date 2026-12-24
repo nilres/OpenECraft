@@ -302,7 +302,16 @@ fn device_rows(old: &Project, new: &Project, set: &ChangeSet, present: storage::
     fn beside<'a>(prj: &'a Project, ids: &'a BTreeSet<u64>) -> impl Iterator<Item = (Option<u64>, &'a crate::model::DeviceData)> {
         prj.devices.iter().map(|(tag, row)| (prj.devices.id_of(tag.as_str()), row)).filter(|(id, _)| id.is_none_or(|id| !ids.contains(&id)))
     }
-    (beside(old, &ids).eq(beside(new, &ids)) && !present("data/devices.json")).then_some(ids)
+    if !beside(old, &ids).eq(beside(new, &ids)) || present("data/devices.json") {
+        return None;
+    }
+    // The last row of a group file went: a row that stays is written beside it, since a commit that removes
+    // files of the table and writes none has emptied it (`storage::kind_written`).
+    let mut ids = ids;
+    if !storage::has_rows_beside(new, &ids) {
+        ids.extend(new.devices.keys().next().and_then(|tag| new.names.get(tag.as_str()).copied()));
+    }
+    Some(ids)
 }
 
 pub trait ProjectStore {

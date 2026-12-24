@@ -1941,7 +1941,7 @@ impl Editor {
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
-        let cores = openecraft_core::netlist::wire_cores(&an.connections);
+        let cores = openecraft_core::netlist::wire_cores_on_page(&an.connections, page_i);
         self.core_labels = render::core_labels_with_index(prj, idx, &cores, page_i);
         self.core_label_page = Some(prj.pages[page_i].id);
         self.core_label_hits = self.core_labels.iter().map(|l| {

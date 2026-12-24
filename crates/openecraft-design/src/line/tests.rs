@@ -190,6 +190,8 @@ fn a_wire_reads_the_core_of_the_row_that_carries_its_connection() {
     let [first, second] = [0, 1].map(|i| (0, prj.pages[0].wires[i].id));
     assert_eq!(cores.get(&first), Some(&("-W1", "1")));
     assert_eq!(cores.get(&second), Some(&("-W1", "3")));
+    assert_eq!(crate::netlist::wire_cores_on_page(&cored, 0), cores);
+    assert!(crate::netlist::wire_cores_on_page(&cored, 1).is_empty());
     // Without the row the second wire is no cable's and its net not a cored one.
     let mut free = prj.clone();
     free.cables[0].core_rows.retain(|r| r.name != "3");

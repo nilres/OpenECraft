@@ -326,10 +326,9 @@ fn records_in_the_wrong_file_are_named() {
         }
     }
     write(&mut files, INDEX, &index);
-    // A device in the folder of another hash digit.
-    let device = file_with(&files, "data/devices/");
-    let digit = device.split('/').nth(2).unwrap().to_string();
-    let other = device.replacen(&format!("/{digit}/"), if digit == "f" { "/e/" } else { "/f/" }, 1);
+    // A device in the group file of another range.
+    let device = file_with(&files, "data/devices/0.");
+    let other = "data/devices/0.9984-9999.json".to_string();
     let content = files.remove(&device).unwrap();
     files.insert(other.clone(), content);
     // A cable in the group file of another range.
@@ -344,13 +343,16 @@ fn records_in_the_wrong_file_are_named() {
     files.remove("data/clients/0.json");
     write(&mut files, "data/clients/7.json", &client);
     let found = run(&files);
-    let expected = vec![
+    // Every row of the moved group file.
+    let rows: Vec<String> = Reader::read(&files[&other]).unwrap().members().iter().map(|(_, line, _)| format!("{other}:{line}")).collect();
+    assert!(rows.len() > 1, "{rows:?}");
+    let mut expected = vec![
         format!("pages/9201.json:{}", line_of(&files, "pages/9201.json", "\"id\":")),
-        format!("{other}:2"),
         "data/cables/0.9984-9999.json:2".to_string(),
         format!("data/parts/GEN/OTHER.json:{}", line_of(&files, "data/parts/GEN/OTHER.json", "\"number\":")),
         format!("data/clients/7.json:{}", line_of(&files, "data/clients/7.json", "\"number\":")),
     ];
+    expected.extend(rows);
     assert_eq!(sorted(of(&found, Problem::WrongFile)), sorted(expected), "{found:?}");
 }
 
