@@ -300,6 +300,11 @@ pub fn place_on_bars(prj: &mut Project, enc: usize, tag: &str, bar: u64, at: f32
     Some(id)
 }
 
+/// The numbers in a text (`202 x 85` → 202, 85); a bar size is read by [`section`].
+pub(crate) fn numbers(text: &str) -> Vec<f32> {
+    text.split(|c: char| !(c.is_ascii_digit() || c == '.')).filter_map(|s| s.parse().ok()).collect()
+}
+
 /// Cross-section of a pole of a busbar system.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Section {
