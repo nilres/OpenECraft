@@ -936,6 +936,7 @@ Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
 Unknown view: {}	Ismeretlen nézet: {}
+Unplaced	Nincs elhelyezve
 Update	Frissítés
 Upload	Feltöltés
 Uploading {}…	{} feltöltése…
@@ -1006,6 +1007,7 @@ the file exists already	a fájl már létezik
 this is a folder	ez egy mappa
 yes	igen
 {} %	{} %
+{} (spare)	{} (tartalék)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel

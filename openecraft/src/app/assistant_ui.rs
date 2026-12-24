@@ -260,7 +260,6 @@ impl App {
         if changed.project {
             self.session.commit(true);
             self.find_ui.clear_results();
-            self.unplaced_cache = Default::default();
             ctx.request_repaint();
         }
         if !wanted.closed.is_empty() {
@@ -495,7 +494,6 @@ impl App {
         self.assistant.checkpoints.truncate(pos);
         self.assistant.running = false;
         self.find_ui.clear_results();
-        self.unplaced_cache = Default::default();
         self.assistant.input = text;
         self.assistant.keep_chat();
     }

@@ -933,6 +933,7 @@ Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
 Unknown view: {}	Vista sconosciuta: {}
+Unplaced	Non posizionati
 Update	Aggiorna
 Upload	Carica
 Uploading {}…	Caricamento di {}…
@@ -1003,6 +1004,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} %	{} %
+{} (spare)	{} (riserva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano

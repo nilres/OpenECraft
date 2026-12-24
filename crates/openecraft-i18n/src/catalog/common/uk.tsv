@@ -933,6 +933,7 @@ Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
 Unknown view: {}	Невідоме подання: {}
+Unplaced	Не розміщено
 Update	Оновити
 Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
@@ -1003,6 +1004,7 @@ the file exists already	файл уже існує
 this is a folder	це папка
 yes	так
 {} %	{} %
+{} (spare)	{} (резерв)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну
