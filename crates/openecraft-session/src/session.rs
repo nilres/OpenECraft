@@ -3204,8 +3204,9 @@ impl Session {
         let drawn = plugin_reports_drawn(&self.prj, self.page, &[]);
         let mut cache = std::mem::take(&mut self.cache);
         // The results kept in the project folder (roadmap 2.11), read and written by the job; those
-        // of the project after its edits are written when it leaves the folder (`results_write`).
-        let place = self.stored_at.as_deref().and_then(|m| self.folder(m).ok()).and_then(|folder| folder.results());
+        // of the project after its edits are written when it leaves the folder (`results_write`). A
+        // folder of the browser has none, and is not read for it.
+        let place = self.stored_at.as_deref().filter(|_| self.fs.is_none()).and_then(|m| self.folder(m).ok()).and_then(|folder| folder.results());
         let writer = self.cache_writer.clone();
         self.cache_rev = None;
         self.checking.cancel(&());
