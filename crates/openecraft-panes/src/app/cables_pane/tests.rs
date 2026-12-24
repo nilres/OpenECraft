@@ -58,7 +58,7 @@ fn the_pane_lists_the_cables_and_cores_of_before_on_every_sample() {
 fn frame(ctx: &egui::Context, pane: &mut CablesPane, s: &mut Session) {
     pane.update(s, &plugins(), &PaneViews::default());
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-        pane.ui(ui, s, &CablesCan { add: true, rename: true, target: "" });
+        pane.ui(ui, s, &CablesCan { add: true, rename: true, cores: true, target: "" });
     })
     .textures_delta
     .clear();
@@ -103,4 +103,48 @@ fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
     pane.update(&mut s, &plugins, &PaneViews::default());
     assert!(pane.kept.is_some() && pane.error.is_none());
     assert_eq!(pane.tags().cloned().collect::<Vec<_>>(), s.prj.cables.iter().map(|c| c.tag.clone()).collect::<Vec<_>>());
+}
+
+/// Plan 2.29, PR 6: the pane offers the connections of a cable to its cores, and its commands
+/// assign and free a core, mark a spare and add and remove a shield, each one undo step.
+#[test]
+fn the_pane_assigns_cores_marks_spares_and_edits_shields() {
+    let mut s = Session::new(sample::demo_project(), None);
+    s.analysis = openecraft_core::analysis::Analysis::build(&s.prj);
+    let plugins = plugins();
+    let cable = s.prj.cables.iter().find(|c| s.analysis.connections.iter().any(|k| k.cable == c.tag)).expect("a cable with cores").clone();
+    let choices = core_choices(&s.prj, &s.analysis.connections, &cable.tag);
+    let (key, label) = choices.first().cloned().expect("a connection on the cable");
+    assert_eq!(choices.iter().filter(|c| c.0 == key).count(), 1, "each connection once");
+    assert!(label.contains(" - "), "{label}");
+    assert_eq!(connection_label(&s.prj, &s.analysis.connections, key).as_deref(), Some(label.as_str()));
+    let core = cable.core_list().last().cloned().unwrap();
+    let run = |s: &mut Session, (name, args): (&str, Value)| super::super::plugins_ui::run_named(s, &plugins, name, args).unwrap();
+    let row = |s: &Session| s.prj.cable(&cable.tag).unwrap().core_row(&core).cloned();
+    // A connection another core carries is refused; free that core first.
+    if let Some(other) = s.prj.cables.iter().find_map(|c| c.core_of(key).map(|r| (c.tag.clone(), r.name.clone()))) {
+        run(&mut s, assign(&other.0, &other.1, None));
+    }
+    run(&mut s, assign(&cable.tag, &core, Some(key)));
+    assert_eq!(row(&s).unwrap().connection, Some(key));
+    run(&mut s, assign(&cable.tag, &core, None));
+    assert_eq!(row(&s).unwrap().connection, None);
+    run(&mut s, ("set_core_spare", json!({ "cable": cable.tag, "core": core, "spare": true })));
+    assert!(row(&s).unwrap().spare);
+    run(&mut s, ("add_shield", json!({ "cable": cable.tag, "extent": "all" })));
+    let c = s.prj.cable(&cable.tag).unwrap().clone();
+    let shield = c.shields.last().unwrap();
+    assert_eq!(shield_text(&c, shield), tr_fmt!("{}: over all cores", tr("Shield")));
+    run(&mut s, ("remove_shield", json!({ "cable": cable.tag, "shield": shield.id })));
+    assert_eq!(s.prj.cable(&cable.tag).unwrap().shields.len(), cable.shields.len());
+    s.undo();
+    assert_eq!(s.prj.cable(&cable.tag).unwrap().shields.len(), cable.shields.len() + 1);
+}
+
+#[test]
+fn a_group_shield_names_its_cores() {
+    let mut c = Cable { tag: "-W1".into(), cores: "BK BU".into(), ..Default::default() };
+    c.core_rows = vec![openecraft_core::model::line::Core { id: 5, name: "BU".into(), ..Default::default() }];
+    let s = Shield { id: 6, name: "S1".into(), extent: ShieldExtent::Group, cores: vec![5] };
+    assert_eq!(shield_text(&c, &s), tr_fmt!("{}: over the cores {}", "S1", "BU"));
 }

@@ -2,13 +2,19 @@
 //! view chosen ([`PaneViews`]), from [`Session::view`], each with its cores and their wires as the
 //! connections of the analysis read them ([`openecraft_core::render::cable_wires`]). The view is asked again
 //! only when the project changed ([`CablesPane::update`]), so an idle frame evaluates no row.
+//! Each core shows its row (plan 2.29, PR 6): the connection it carries and its spare mark, and
+//! each cable its shield rows; changes go through the commands of the plugin `routing`.
 
 use super::pane_views::{self, PaneViews};
 use super::*;
 use openecraft_api::Plugins;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::properties::Object;
+use openecraft_core::model::connection::ConnectionKey;
+use openecraft_core::model::line::{Shield, ShieldExtent};
+use openecraft_core::netlist::{self, Connection};
 use openecraft_core::{ops, structure};
+use serde_json::{json, Value};
 use openecraft_view::ViewParams;
 
 /// The Cables pane: the cables of the view.
@@ -44,6 +50,8 @@ pub struct CablesOut {
     pub rename: Option<u64>,
     /// A core moved: the cable, the index of the core and whether up.
     pub moved: Option<(String, usize, bool)>,
+    /// A command on a core or shield row and its arguments: one undo step.
+    pub command: Option<(&'static str, Value)>,
 }
 
 /// What the pane may offer: whether the commands are there, and the cable the next definition
@@ -51,6 +59,8 @@ pub struct CablesOut {
 pub struct CablesCan<'a> {
     pub add: bool,
     pub rename: bool,
+    /// The commands on core and shield rows (plugin `routing`).
+    pub cores: bool,
     pub target: &'a str,
 }
 
@@ -157,8 +167,13 @@ impl CablesPane {
                                         ui.weak(core.as_str());
                                     }
                                     rows[i].iter().for_each(|w| link(ui, w));
+                                    // A repeated designation shares the row of its first core.
+                                    if !list[..i].contains(core) {
+                                        ui.add_enabled_ui(can.cores, |ui| core_row(ui, prj, &session.analysis.connections, c, core, &mut out.command));
+                                    }
                                 });
                             }
+                            ui.add_enabled_ui(can.cores, |ui| shield_rows(ui, c, &mut out.command));
                             // Wires with a core the cable does not have come after them.
                             let mut other: Vec<_> = used.iter().filter(|u| !list.contains(&u.0)).collect();
                             other.sort_by(|a, b| natural_cmp(&a.0, &b.0));
@@ -189,6 +204,92 @@ impl CablesPane {
         });
         out
     }
+}
+
+/// The spare mark of the core `core` of `c` and the connection it carries, to change.
+fn core_row(ui: &mut egui::Ui, prj: &Project, connections: &[Connection], c: &Cable, core: &str, command: &mut Option<(&'static str, Value)>) {
+    let row = c.core_row(core);
+    let mut spare = row.is_some_and(|r| r.spare);
+    if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
+        *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
+    }
+    let carried = row.and_then(|r| r.connection);
+    let shown = carried.map_or_else(|| tr("No connection").to_string(), |k| connection_label(prj, connections, k).unwrap_or_else(|| k.to_string()));
+    egui::ComboBox::from_id_salt(("core_connection", &c.tag, core)).selected_text(shown).show_ui(ui, |ui| {
+        if ui.selectable_label(carried.is_none(), tr("No connection")).clicked() {
+            *command = Some(assign(&c.tag, core, None));
+        }
+        for (key, label) in core_choices(prj, connections, &c.tag) {
+            if ui.selectable_label(carried == Some(key), label).clicked() {
+                *command = Some(assign(&c.tag, core, Some(key)));
+            }
+        }
+    });
+}
+
+/// The shield rows of `c`, each to remove, and the shields to add.
+fn shield_rows(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, Value)>) {
+    for s in &c.shields {
+        ui.horizontal_wrapped(|ui| {
+            if icons::button(ui, Icon::Delete, tr("Remove shield")).clicked() {
+                *command = Some(("remove_shield", json!({ "cable": c.tag, "shield": s.id })));
+            }
+            ui.label(shield_text(c, s));
+        });
+    }
+    ui.menu_button(tr("Add shield"), |ui| {
+        for (extent, text) in [(ShieldExtent::All, tr("Over all cores")), (ShieldExtent::External, tr("External"))] {
+            if ui.button(text).clicked() {
+                *command = Some(("add_shield", json!({ "cable": c.tag, "extent": extent.key() })));
+            }
+        }
+    });
+}
+
+/// The command that assigns the core `core` of the cable `tag` to `key`, or frees it.
+pub fn assign(tag: &str, core: &str, key: Option<ConnectionKey>) -> (&'static str, Value) {
+    let mut args = json!({ "cable": tag, "core": core });
+    if let Some(key) = key {
+        args["connection"] = key.to_string().into();
+    }
+    ("assign_core", args)
+}
+
+/// What a shield of `c` covers, as the pane shows it.
+pub fn shield_text(c: &Cable, s: &Shield) -> String {
+    let name = if s.name.is_empty() { tr("Shield").to_string() } else { s.name.clone() };
+    match s.extent {
+        ShieldExtent::All => tr_fmt!("{}: over all cores", name),
+        ShieldExtent::External => tr_fmt!("{}: external", name),
+        ShieldExtent::Group => {
+            let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
+            tr_fmt!("{}: over the cores {}", name, cores.join(" "))
+        }
+    }
+}
+
+/// The ends of the connection `key` (`-K1:13 - -X1:2`); `None` when no connection has it.
+pub fn connection_label(prj: &Project, connections: &[Connection], key: ConnectionKey) -> Option<String> {
+    connections.iter().find(|c| c.key == key).and_then(|c| ends(prj, c))
+}
+
+fn ends(prj: &Project, c: &Connection) -> Option<String> {
+    // A netlist older than the project can name a symbol that is gone.
+    let there = |p: netlist::PinRef| prj.pages.get(p.page).is_some_and(|pg| p.sym < pg.symbols.len());
+    (there(c.a) && there(c.b)).then(|| format!("{} - {}", netlist::pin_designation(prj, c.a), netlist::pin_designation(prj, c.b)))
+}
+
+/// The connections a core of the cable `tag` can carry, with their ends: those on the cable
+/// first, then those on no cable; no jumper, each key once.
+pub fn core_choices(prj: &Project, connections: &[Connection], tag: &str) -> Vec<(ConnectionKey, String)> {
+    let mut seen = std::collections::HashSet::new();
+    let mut out: Vec<(bool, ConnectionKey, String)> = connections
+        .iter()
+        .filter(|c| c.joint.is_empty() && (c.cable == tag || c.cable.is_empty()) && seen.insert(c.key))
+        .filter_map(|c| Some((c.cable != tag, c.key, ends(prj, c)?)))
+        .collect();
+    out.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(&a.2, &b.2)));
+    out.into_iter().map(|(_, key, label)| (key, label)).collect()
 }
 
 /// The wires (core, page, wire id) the pane lists at each core of `list`: a designation the cable
