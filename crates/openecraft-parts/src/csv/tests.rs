@@ -159,6 +159,16 @@ OWN.K1;NaN;inf;-inf;nan;1,5
 }
 
 #[test]
+fn a_slash_in_the_part_number_is_kept_in_csv() {
+    let part = Part { number: "WAGO.750-306/000-005".into(), description: "End module".into(), accessories: vec!["TB.LNPG/M63".into()], ..Default::default() };
+    let csv = to_csv(std::slice::from_ref(&part));
+    assert!(csv.contains("WAGO.750-306/000-005"), "{csv}");
+    let back = from_csv(&csv).unwrap();
+    assert_eq!(back[0].number, "WAGO.750-306/000-005");
+    assert_eq!(back[0].accessories, ["TB.LNPG/M63"]);
+}
+
+#[test]
 fn a_whole_variant_comes_back_whole() {
     let base = Part { number: "OWN.K1".into(), accessories: vec!["OWN.A".into()], weight: 2.0, ..Default::default() };
     let variant = Part { number: "OWN.K1-24V".into(), variant_of: "OWN.K1".into(), variant: "24V".into(), ..Default::default() };

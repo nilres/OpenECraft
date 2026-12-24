@@ -50,6 +50,10 @@ pub mod find_ui;
 pub mod help_pane;
 pub mod insert_center_ui;
 pub mod navigator;
+pub mod plc_pane;
+pub mod strips_pane;
+pub mod pane_views;
+pub mod unplaced_pane;
 pub mod devices_pane;
 pub mod numbering_ui;
 pub mod properties_panel;
@@ -166,10 +170,14 @@ pub struct ShellState {
     pub sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
     pub windows: crate::pane_windows::PaneWindows,
+    /// The views chosen for the navigator panes.
+    pub pane_views: pane_views::PaneViews,
     /// Panes hidden to an edge of the dock (current workspace).
     pub hidden: crate::dock::Hidden,
     /// The wiring and mounting assistants hide the details of the current step.
     pub workbench_details_hidden: bool,
+    /// The checklists of both assistants scroll to what is picked in the 2D or 3D view.
+    pub checklist_follows: bool,
     /// Opacity of the walls in front in the 3D view of the panel layout, 0 … 1.
     pub wall_opacity: f32,
     /// Opening angle of the door and orbit direction of the 3D view.
@@ -252,8 +260,10 @@ impl Default for ShellState {
             open_dialogs: Vec::new(),
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
+            pane_views: Default::default(),
             hidden: crate::dock::Hidden::default(),
             workbench_details_hidden: false,
+            checklist_follows: true,
             wall_opacity: crate::panel_ui::WALL_OPACITY,
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,

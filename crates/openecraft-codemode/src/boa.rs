@@ -3,10 +3,16 @@
 use crate::{BudgetKind, CommandBridge, CommandSpec, ExecError, JsEngine, Limits, ProgramOutput};
 use boa_engine::object::ObjectInitializer;
 use boa_engine::property::Attribute;
-use boa_engine::{js_string, Context, JsArgs, JsError, JsNativeError, JsValue, NativeFunction, Source};
+use boa_engine::{js_string, Context, JsArgs, JsError, JsNativeError, JsValue, NativeFunction, Script, Source};
 use openecraft_base::error_kind::{kind_of, ErrorKind};
 use serde_json::{Map, Value};
 use std::cell::RefCell;
+use std::future::Future;
+use std::pin::pin;
+use std::task::{Poll, Waker};
+
+/// Steps of the engine between two looks at the cancel.
+const STEPS: u32 = 10_000;
 
 /// Ephemeral Boa JavaScript runtime (ADR 0018).
 #[derive(Clone, Copy, Debug, Default)]
@@ -73,7 +79,10 @@ impl JsEngine for BoaEngine {
         install_console(&mut ctx, handle)?;
         install_oec(&mut ctx, commands, handle)?;
 
-        let eval_res = ctx.eval(Source::from_bytes(code));
+        let eval_res = match Script::parse(Source::from_bytes(code), None, &mut ctx) {
+            Ok(script) => run(&script, &mut ctx, cancelled)?,
+            Err(err) => Err(err),
+        };
         let json_res = match eval_res {
             Ok(val) => Ok(js_to_json(&val, &mut ctx, limits.max_result_bytes)?),
             Err(err) => Err(err),
@@ -88,6 +97,21 @@ impl JsEngine for BoaEngine {
         match json_res {
             Ok(result) => Ok(ProgramOutput { result, logs: st.logs, calls: st.calls }),
             Err(err) => Err(classify_js_error(err, st.last_command_error.take())),
+        }
+    }
+}
+
+/// Runs `script`, looking at `cancelled` every [`STEPS`] steps: a loop that calls no command stops too. What runs inside a
+/// native function (the callback of `forEach`) counts as one step; there the next command call stops it.
+fn run(script: &Script, ctx: &mut Context, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<boa_engine::JsResult<JsValue>, ExecError> {
+    let mut running = pin!(script.evaluate_async_with_budget(ctx, STEPS));
+    let mut task = std::task::Context::from_waker(Waker::noop());
+    loop {
+        if let Poll::Ready(result) = running.as_mut().poll(&mut task) {
+            return Ok(result);
+        }
+        if cancelled() {
+            return Err(ExecError::Cancelled);
         }
     }
 }

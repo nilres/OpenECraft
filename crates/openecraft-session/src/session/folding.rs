@@ -246,6 +246,10 @@ impl Session {
             return;
         }
         let (Some(base), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
+        // Neither host nor guest of a folder on a share: no lease fences a write.
+        if let Some(why) = self.unhosted.as_ref().map(local::Unhosted::why) {
+            return self.retry_fold(why);
+        }
         let due = !save || self.unfolded();
         let journal = self.journal.as_mut().filter(|_| due).map(|j| {
             j.new_segment();
@@ -380,6 +384,9 @@ impl Session {
         }
         if let Some(seq) = seq {
             self.lease_folded = seq;
+            if let Some(host) = &self.host {
+                host.set_folded(seq);
+            }
             self.replayed.clear();
         }
         self.folded_line = line;

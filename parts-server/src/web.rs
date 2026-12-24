@@ -102,6 +102,7 @@ const TEXTS: &[&str] = &[
     tr_const!("yes"),
     tr_const!("Links"),
     tr_const!("Kind"),
+    tr_const!("Archived copy"),
     tr_const!("Add link"),
     tr_const!("Every link needs a web address (http, https)"),
     tr_const!("Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current."),

@@ -1176,6 +1176,12 @@ pub enum Object {
     Issue(String),
     /// A comment of the review by its id (root `comment` of a view). It has no properties.
     Comment(u64),
+    /// A place of a PLC card, a terminal strip or a plug, with or without a symbol: the kind, the tag and what the
+    /// place is called there (`plc:-A1:I0.3`, `terminal:-X1:5`, `pin:-XP1:4`), so that a free channel keeps its key
+    /// when it is placed; also a function of a part or a potential not placed yet (`function:-K1:no 13-14`,
+    /// `potential::+48V`). A view keys its rows so (roots `plc_point`, `strip_terminal`, `plug_contact`, `unplaced`).
+    /// It has no properties.
+    Place(String),
     /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check, a circuit, source or item of the inspection and test report, a row of the load calculation or of a power supply, a switchgear assembly): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
@@ -1352,6 +1358,7 @@ impl Object {
             Object::Wire(id) => tr_fmt!("Wire {}", id),
             Object::Issue(key) => tr_fmt!("Message {}", key),
             Object::Comment(id) => tr_fmt!("Comment {}", id),
+            Object::Place(key) => key.clone(),
             Object::Derived(DerivedKind::Net, i) => tr_fmt!("Net {}", i + 1),
             Object::Derived(DerivedKind::PlcChannel, i) => tr_fmt!("PLC channel {}", i + 1),
             Object::Derived(DerivedKind::Hose, i) => tr_fmt!("Hose {}", i + 1),
@@ -1401,7 +1408,7 @@ impl Object {
             Object::Connection(key) => key.ends().iter().all(|&(id, pin)| find_symbol(prj, id).is_some_and(|(_, s)| prj.symbol(&s.sym).is_some_and(|d| pin < d.pins.len()))),
             Object::Wire(id) => prj.pages.iter().any(|p| p.wires.iter().any(|w| w.id == *id)),
             Object::Comment(id) => prj.review.live_comments().any(|c| c.id == *id),
-            Object::Issue(_) | Object::Derived(..) => false,
+            Object::Issue(_) | Object::Place(_) | Object::Derived(..) => false,
         }
     }
 
@@ -1421,7 +1428,7 @@ impl Object {
             }
             Object::Cable(_) => vec![ObjectClass::Cable],
             Object::Part(_) => vec![ObjectClass::Part],
-            Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) => Vec::new(),
+            Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) => Vec::new(),
             Object::Derived(..) => vec![],
         }
     }
@@ -1496,11 +1503,12 @@ fn walked() {
 
 /// The symbols of one project (page, position on it): of every device by tag (an empty list for a
 /// tag with only further placements), main functions first and without further placements, and by id;
-/// the position of its parts by number.
+/// the position of its parts by number. `bound`: the symbols with linked PLC channels by tag.
 struct DeviceSymbols {
     project: *const Project,
     places: HashMap<String, Vec<(usize, usize)>>,
     by_id: HashMap<u64, (usize, usize)>,
+    bound: HashMap<String, Vec<(usize, usize)>>,
     parts: HashMap<String, usize>,
 }
 
@@ -1547,6 +1555,7 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
     let table = prj.symbol_table();
     let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
     let mut by_id: HashMap<u64, (usize, usize)> = HashMap::new();
+    let mut bound: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for (i, s) in pg.symbols.iter().enumerate() {
             let place = places.entry(s.tag.clone()).or_default();
@@ -1554,6 +1563,9 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
                 place.push((pi, i));
             }
             by_id.entry(s.id).or_insert((pi, i));
+            if !s.plc_bindings.is_empty() {
+                bound.entry(s.tag.clone()).or_default().push((pi, i));
+            }
         }
     }
     let mut parts: HashMap<String, usize> = HashMap::new();
@@ -1566,7 +1578,7 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
             !matches!(table.get(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. }))
         });
     }
-    let kept = DeviceSymbols { project: prj, places, by_id, parts };
+    let kept = DeviceSymbols { project: prj, places, by_id, bound, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), again: false, _project: std::marker::PhantomData }
 }
 
@@ -1578,6 +1590,15 @@ pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolI
     }
     walked();
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| s.tag == tag && !s.is_placement()).collect()
+}
+
+/// The symbols of a device with linked PLC channels (page, position on it), further placements included.
+pub(crate) fn plc_bound(prj: &Project, tag: &str) -> Vec<(usize, usize)> {
+    if let Some(places) = kept_symbols(prj, |k| k.bound.get(tag).cloned().unwrap_or_default()) {
+        return places;
+    }
+    walked();
+    prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == tag && !s.plc_bindings.is_empty()).map(move |(i, _)| (pi, i))).collect()
 }
 
 /// The symbols of a device, main functions first.
@@ -1624,7 +1645,7 @@ fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a dyn ValueMap> {
         Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values as &dyn ValueMap),
         Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values as &dyn ValueMap),
         Object::Cable(tag) => prj.cable(tag).map(|c| &c.values as &dyn ValueMap),
-        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1635,7 +1656,7 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn Valu
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
         Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values as &mut dyn ValueMap),
         Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values as &mut dyn ValueMap),
-        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1710,7 +1731,7 @@ pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
         Object::Page(id) | Object::Function(id) => Some(*id),
         Object::Device(tag) => prj.device_id(tag),
         Object::Cable(tag) => prj.cable(tag).map(|c| c.id),
-        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2551,7 +2572,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 _ => return None,
             })
         }
-        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2735,7 +2756,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 _ => return Err(missing()),
             }
         }
-        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => return Err(missing()),
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => return Err(missing()),
     }
     Ok(())
 }

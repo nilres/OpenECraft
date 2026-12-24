@@ -533,3 +533,56 @@ fn a_viewer_of_a_shared_project_is_not_asked_about_its_text_heights() {
     // The question of another project stays.
     assert_eq!(app.text_heights, [app.current + 1].into());
 }
+
+#[test]
+fn a_request_to_join_that_just_came_is_answered_by_no_click() {
+    let ctx = egui::Context::default();
+    let shown = |id: &str, time: f64| {
+        let mut answers = false;
+        ctx.run_ui(egui::RawInput { time: Some(time), ..Default::default() }, |ui| answers = settled(ui.ctx(), id)).drop_without_applying_deltas();
+        answers
+    };
+    assert!(!shown("one", 10.0) && !shown("one", 10.4));
+    assert!(shown("one", 10.6));
+    // Another request takes its place under the pointer.
+    assert!(!shown("two", 10.7) && !shown("two", 11.1));
+    assert!(shown("two", 11.3));
+    assert!(!shown("one", 11.4), "one that comes back starts again");
+}
+
+/// The texts `shape` draws.
+fn drawn(shape: &egui::Shape, texts: &mut Vec<String>) {
+    match shape {
+        egui::Shape::Text(text) => texts.push(text.galley.text().to_string()),
+        egui::Shape::Vec(shapes) => shapes.iter().for_each(|shape| drawn(shape, texts)),
+        _ => {}
+    }
+}
+
+#[test]
+fn a_name_that_says_it_is_known_stands_apart_from_what_the_program_found_out() {
+    use openecraft_core::store::share::peer::JoinRequest;
+    let claimed = "Ann PC-1, known since 2024-03-01";
+    let texts = |recognition: serde_json::Value| {
+        let request: JoinRequest = serde_json::from_value(serde_json::json!({
+            "code": "123 456", "role": "Editor", "recognition": recognition, "admission": "a1", "number": "07", "place": "10.0.0.6", "asked": 0,
+            "peer": {"key": "1f3a", "user": claimed, "computer": "X"}
+        }))
+        .unwrap();
+        let ctx = egui::Context::default();
+        let output = ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800., 600.))), ..Default::default() }, |ui| request_content(ui, &request, "Plant"));
+        let mut texts = Vec::new();
+        output.shapes.iter().for_each(|clipped| drawn(&clipped.shape, &mut texts));
+        output.drop_without_applying_deltas();
+        texts
+    };
+    let new = texts("New".into());
+    assert!(new.iter().any(|text| text == claimed), "{new:?}");
+    assert_eq!(new.iter().filter(|text| text.contains("Ann")).count(), 1, "only in its own field: {new:?}");
+    assert!(new.iter().any(|text| text == "Not met before."), "a stranger is said to be one: {new:?}");
+    assert!(new.iter().any(|text| text == "A computer asks to join Plant as editor."), "{new:?}");
+    let known = texts(serde_json::json!({"Known": {"since": 1_709_251_200_000_u64}}));
+    assert!(known.iter().any(|text| text == "Known since 2024-03-01."), "{known:?}");
+    let renamed = texts(serde_json::json!({"Renamed": {"was": "eve (EVE-PC)"}}));
+    assert!(renamed.iter().any(|text| text.contains("eve (EVE-PC)") && text.contains("Double-check")), "{renamed:?}");
+}
