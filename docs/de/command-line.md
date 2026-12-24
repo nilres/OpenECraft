@@ -368,7 +368,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
-  Bilder und das Dokument einer Dokumentseite, sobald die Seite solche hat), `data` (eine Datei je Betriebsmittel, Artikel … und je Bereich der
+  Bilder und das Dokument einer Dokumentseite, sobald die Seite solche hat), `data` (eine Datei für bis zu 16 Betriebsmittel, eine je Artikel … und je Bereich der
   projektweiten Daten; die Dateien einer Art außer den Artikeln sind auf 16 Ordner verteilt, damit keiner
   zu groß wird; Kabel und Kabelbäume in Dateien nach Bereichen von 16 IDs,
   `data/cables/0.16-31.json`, die wenige Kabel enthalten, solange jede Art ihre IDs aus einem Zähler nimmt, und eines über 64 KB in einer eigenen Datei; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `data/parts/SIE/3RT2015-1BB41.json`: Die Datei enthält die genaue Nummer, der Name ist ASCII: Jedes Zeichen außer Buchstaben, Ziffern und einigen Zeichen wird je Byte als `%` und zwei Hexziffern geschrieben, und eine Nummer mit Kleinbuchstaben erhält einen kurzen Hash im Namen, sodass zwei Nummern, die sich nur in der Groß- und Kleinschreibung unterscheiden, zwei Dateien erhalten) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
@@ -698,6 +698,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Computer (`localhost`, `127.0.0.1`, `::1`); jeder andere Server wird über `https://`
   erreicht. `OPENECRAFT_REQUIRE_ENCRYPTION=false` erlaubt `http://` für Tests und
   geschlossene Labornetze ([Projektserver](project-server.md)).
+- Zertifikate: Ein Server, dessen Zertifikat keine öffentliche Zertifizierungsstelle
+  signiert hat (selbstsigniert oder von der eigenen eines Unternehmens), wird bei der
+  ersten Verbindung mit dem Code seines Zertifikats abgelehnt; vergleichen Sie ihn mit dem
+  Code im Protokoll des Servers und rufen Sie erneut mit `--trust <code>` auf (oder
+  `OPENECRAFT_TRUST=<code>`). Danach gilt das Zertifikat für diese Adresse (gepinnt, in
+  `trusted-certificates.json` des Datenordners); ein geändertes Zertifikat wird mit altem
+  und neuem Code abgelehnt. Der Code gilt nur für die dabei genannten Server: `--server`,
+  `--project-server` oder deren Umgebungsvariablen sowie `OPENECRAFT_VAULT_URL`.
 - Artikelserver: `--server` / `--token`, die Umgebungsvariablen `OPENECRAFT_SERVER` /
   `OPENECRAFT_TOKEN` oder das Werkzeug `parts_connect` (auch mit `user` / `password`);
   Standard ist der öffentliche Artikelserver `https://parts-server.openecraft.org`
