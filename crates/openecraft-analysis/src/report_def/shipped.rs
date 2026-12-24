@@ -2,6 +2,7 @@
 //! from a definition instead of a function.
 
 use openecraft_core::forms::{ReportColumn, ReportDef, ReportRoot};
+use openecraft_core::inspection::{Field, SourceField};
 use openecraft_core::model::ReportKind;
 use openecraft_i18n::tr_const;
 
@@ -35,7 +36,9 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// evaluator's cost of a cell against lists that only copy texts. So do the reports with a total or summary row that says what it sums (hose
 /// list, cable totals, harness data, installation circuits), with a heading row before its
 /// members (fluid device groups) and with columns that the structure settings choose (table
-/// of contents).
+/// of contents), and the distribution board overview: a tree. The PV strings and the rack elevation read the layout and
+/// the parts alone; every definition reads the pages and the project information too, which would compute them again
+/// with each edit of a page.
 pub fn shipped(k: ReportKind) -> Option<ReportDef> {
     let (root, filter, columns) = match k {
         ReportKind::PlcAssignment => (
@@ -192,6 +195,88 @@ pub fn shipped(k: ReportKind) -> Option<ReportDef> {
                 col(tr_const!("Checked"), "checked", 0.5),
                 col(tr_const!("Violations"), "violations", 0.5),
                 col(tr_const!("Items"), "items", 1.6),
+            ],
+        ),
+        ReportKind::Inspection => (
+            ReportRoot::InspectionCircuit,
+            "",
+            vec![
+                col(tr_const!("Circuit"), "circuit", 0.7),
+                col(tr_const!("Description"), "description", 1.4),
+                col(tr_const!("Phases"), "phases", 0.6),
+                col(tr_const!("Cable"), "cables", 1.2),
+                col(tr_const!("Cross-section"), "cross_section", 0.7),
+                col(tr_const!("Protective device"), "protection", 0.8),
+                col(tr_const!("RCD"), "rcd", 1.0),
+                col(tr_const!("Zs max (Ω)"), "zs_max_text", 0.6),
+            ]
+            .into_iter()
+            .chain(Field::ALL.iter().filter(|f| f.is_test()).map(|f| col(f.title_key(), f.key(), 0.6)))
+            .chain([col(tr_const!("Result"), "result", 0.7)])
+            .chain(Field::ALL.iter().filter(|f| !f.is_test()).map(|f| col(f.title_key(), f.key(), if *f == Field::Remark { 1.4 } else { 0.8 })))
+            .collect(),
+        ),
+        ReportKind::InspectionSummary => (
+            ReportRoot::InspectionItem,
+            "",
+            vec![col(tr_const!("Item"), "item", 2.4), col(tr_const!("Value"), "value", 1.6), col(tr_const!("Note"), "note", 1.4)],
+        ),
+        ReportKind::InspectionSources => (
+            ReportRoot::InspectionSource,
+            "",
+            vec![
+                col(tr_const!("Source"), "source", 0.7),
+                col(tr_const!("Description"), "description", 1.4),
+                col(tr_const!("Output voltage (V)"), "voltage_text", 0.7),
+                col(SourceField::Measure.title_key(), "measure", 1.0),
+                col(SourceField::InsulationVoltage.title_key(), "insulation_voltage", 0.7),
+                col(SourceField::Insulation.title_key(), "insulation", 0.7),
+                col(tr_const!("Result"), "result", 0.7),
+                col(SourceField::Remark.title_key(), "remark", 1.4),
+            ],
+        ),
+        ReportKind::LoadCalculation => (
+            ReportRoot::Load,
+            "",
+            vec![
+                col(tr_const!("Device"), "device", 0.8),
+                col(tr_const!("Kind"), "type", 1.0),
+                col(tr_const!("Protective device"), "feeder", 0.8),
+                col(tr_const!("Phases"), "phases", 0.7),
+                col(tr_const!("Power (kW)"), "power_text", 0.6),
+                col(tr_const!("Apparent power (kVA)"), "apparent_text", 0.8),
+                col(tr_const!("Current (A)"), "current_text", 0.6),
+            ],
+        ),
+        ReportKind::PowerSupplyBudget => (
+            ReportRoot::PowerSupplyLoad,
+            "",
+            vec![
+                col(tr_const!("Power supply"), "supply", 0.8),
+                col(tr_const!("Device"), "device", 0.8),
+                col(tr_const!("Current (A)"), "current_text", 0.6),
+                col(tr_const!("Rated current (A)"), "rated_text", 0.7),
+                col(tr_const!("Utilisation (%)"), "utilisation_text", 0.7),
+            ],
+        ),
+        ReportKind::AssemblyRatings => (
+            ReportRoot::Assembly,
+            "",
+            vec![
+                col(tr_const!("Assembly"), "name", 1.0),
+                col(tr_const!("Rated voltage (V)"), "voltage_text", 0.6),
+                col(tr_const!("Frequency (Hz)"), "frequency_text", 0.5),
+                col(tr_const!("InA (A)"), "rated_current_text", 0.5),
+                col(tr_const!("RDF"), "diversity_text", 0.4),
+                col(tr_const!("Icw (kA)"), "icw_text", 0.6),
+                col(tr_const!("Ipk (kA)"), "ipk_text", 0.5),
+                col(tr_const!("Icc (kA)"), "icc_text", 0.6),
+                col(tr_const!("Degree of protection"), "protection", 0.6),
+                col(tr_const!("Form of separation"), "separation", 0.6),
+                col(tr_const!("Incoming"), "incoming", 1.0),
+                col(tr_const!("Outgoing circuits (A)"), "outgoing", 0.8),
+                col(tr_const!("Ik max (kA)"), "ik_text", 0.5),
+                col(tr_const!("ip (kA)"), "ip_text", 0.5),
             ],
         ),
         _ => return None,

@@ -386,3 +386,13 @@ fn the_words_after_plugin_name_the_tool_and_its_plugin() {
     assert_eq!(words(&["plugin", "pane"]).command.as_deref(), Some("plugin"), "only the tools that manage plugins");
     assert!(cli(&["plugin", "install", "--help"]).unwrap().contains("--source"));
 }
+
+#[test]
+fn a_code_to_trust_needs_the_server_it_is_for() {
+    let options = |server: Option<&str>| args::Options { trust: Some("AB12-CD34-EF56-7890-1122-3344".into()), server: server.map(Into::into), ..Default::default() };
+    assert!(trust(&options(None), |_| None).unwrap_err().contains("--project-server"));
+    assert_eq!(trust(&options(Some("https://parts.lan:8090")), |_| None), Ok(()));
+    assert_eq!(trust(&options(None), |k| (k == "OPENECRAFT_PROJECT_SERVER").then(|| "https://projects.lan".into())), Ok(()));
+    // The variable alone may be set for every run, also for one without a server.
+    assert_eq!(trust(&Default::default(), |k| (k == "OPENECRAFT_TRUST").then(|| "AB12-CD34-EF56-7890-1122-3344".into())), Ok(()));
+}

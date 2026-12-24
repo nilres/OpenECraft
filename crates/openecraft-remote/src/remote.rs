@@ -560,6 +560,13 @@ impl Remote {
         openecraft_client::fetch(self.endpoint().folders(), move |result| receive(Reply::Folders(decode(result))));
     }
 
+    /// The user asks for the projects: [`Self::list`], and a certificate answered with
+    /// Cancel is asked about again.
+    pub fn list_again(&mut self) {
+        openecraft_client::pins::connect_again(&self.url);
+        self.list();
+    }
+
     /// Locks are named: by the user name, or by the server, which knows the user.
     pub fn named(&self) -> bool {
         !self.user.trim().is_empty() || self.identity.is_some()
