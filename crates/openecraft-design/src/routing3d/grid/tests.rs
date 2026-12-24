@@ -14,7 +14,7 @@ fn single() -> Enclosure {
 }
 
 fn req(ignore: &[u64]) -> Request<'_> {
-    Request { kind: RouteKind::Cable, class: Class::Signal, ignore, at: [[0.0; 3]; 2], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 50.0, turn: 12.5, half: 3.0 }
+    Request { kind: RouteKind::Cable, class: Class::Signal, ignore, at: [[0.0; 3]; 2], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 50.0, turn: 12.5, half: 3.0, avoid: &[] }
 }
 
 fn space(prj: &Project) -> Space {
@@ -649,7 +649,7 @@ fn a_route_does_not_run_through_itself() {
 
 /// A wire of control voltage, 3 mm thick, between `a` and `b`.
 fn wire(a: V3, b: V3) -> Request<'static> {
-    Request { kind: RouteKind::Wire, class: Class::Control, ignore: &[], at: [a, b], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 7.0, turn: 12.5, half: 1.5 }
+    Request { kind: RouteKind::Wire, class: Class::Control, ignore: &[], at: [a, b], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 7.0, turn: 12.5, half: 1.5, avoid: &[] }
 }
 
 /// The request routed and laid through the space as the routing lays a route: the ones

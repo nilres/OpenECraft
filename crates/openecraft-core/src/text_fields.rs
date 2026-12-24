@@ -946,7 +946,8 @@ pub fn page_fields(prj: &Project, page_i: usize, owners: Option<&BTreeSet<u64>>)
     let owners = owners.unwrap_or(&all);
     let idx = Index::build(prj);
     let (netlist, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-    let cores = render::core_labels_with_index(prj, &idx, page_i);
+    let connections = crate::netlist::cored_on_page(prj, &netlist, &open, page_i);
+    let cores = render::core_labels_with_index(prj, &idx, &crate::netlist::wire_cores(&connections), page_i);
     fields(prj, &idx, (&netlist, &open), page_i, owners, &cores)
 }
 
@@ -954,7 +955,7 @@ pub fn page_fields(prj: &Project, page_i: usize, owners: Option<&BTreeSet<u64>>)
 /// it is now, as a drag of text mode does.
 pub fn move_by(prj: &mut Project, page_i: usize, owner: u64, key: FieldKey, delta: P) {
     let idx = Index::build(prj);
-    let cores = render::core_labels_with_index(prj, &idx, page_i);
+    let cores = render::core_labels_with_index(prj, &idx, &crate::netlist::wire_cores(&render::page_cores(prj, page_i)), page_i);
     let from = origin(prj, &idx, page_i, owner, key, &cores);
     place(prj, &idx, page_i, owner, key, from, delta);
 }
