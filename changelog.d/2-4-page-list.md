@@ -1,1 +1,1 @@
-- **Large projects take less memory and copy faster:** the undo history, the checks and the reports share the pages of the project instead of keeping copies of their own. An edit on a page that holds a value that is no number (from an old import) is no longer refused.
+- **Large projects take less memory and copy faster:** the undo history, the checks and the reports share the pages of the project instead of keeping copies of their own.

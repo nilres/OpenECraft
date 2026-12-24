@@ -4342,17 +4342,18 @@ fn a_project_closed_hands_over_the_write_its_commits_left_due() {
 #[test]
 fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() {
     use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    // A symbol at no finite place (an import before numbers were checked): every op on its page finds the page changed,
+    // as NaN is not equal to itself. Compared as JSON for the same reason.
     let json = |p: &Project| serde_json::to_value(p).unwrap();
-    let prj = demo_project();
+    let mut prj = demo_project();
     let page = prj.pages.iter().position(|p| p.symbols.len() > 1).unwrap();
+    prj.pages[page].symbols[0].pos.x = f32::NAN;
     let opened = json(&prj);
     let mut s = Session::new(prj, None);
     s.mark_saved();
     let other = s.prj.pages[page].symbols[1].id;
     let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(5.0, 7.0))).unwrap();
-    s.apply_ops(vec![Op::Typed(op.clone())]).unwrap();
-    // The op once more: it starts from the place the first one left.
-    s.prj.open.push(Op::Typed(op));
+    s.apply_ops(vec![Op::Typed(op)]).unwrap();
     assert!(s.commit(true), "the refusal is shown");
     assert!(s.take_notes().iter().any(|n| n.contains("was not made")), "the user is told");
     assert!(!s.has_open_ops());
@@ -4364,29 +4365,27 @@ fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() 
     assert_eq!(json(&s.prj), opened, "undo loses nothing");
 }
 
-/// A symbol at no finite place (an import before numbers were checked): its page is not equal to itself when it is
-/// compared, but the history and the session share it.
+/// A symbol at no finite place (an import before numbers were checked) makes the edits of its own page not fit, not
+/// those of the others: the history and the session share the page.
 #[test]
-fn an_edit_beside_a_value_that_is_no_number_is_a_step() {
+fn edits_beside_a_page_with_a_value_that_is_no_number_are_steps() {
     use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
     let json = |p: &Project| serde_json::to_value(p).unwrap();
     let mut prj = demo_project();
-    let page = prj.pages.iter().position(|p| p.symbols.len() > 1).unwrap();
-    prj.pages[page].symbols[0].pos.x = f32::NAN;
+    let pages: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].symbols.len() > 1).collect();
+    prj.pages[pages[0]].symbols[0].pos.x = f32::NAN;
     let opened = json(&prj);
     let mut s = Session::new(prj, None);
-    let other = s.prj.pages[page].symbols[1].id;
-    // The second edit finds a page the first one took out of the shared ones.
+    let other = s.prj.pages[pages[1]].symbols[1].id;
     for x in [5.0, 9.0] {
         let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(x, 7.0))).unwrap();
         s.apply_ops(vec![Op::Typed(op)]).unwrap();
         assert!(s.commit(true));
         assert_eq!(s.take_notes(), Vec::<String>::new());
-        assert_eq!(s.prj.pages[page].symbols[1].pos.x, x);
-        assert_eq!(json(&s.prj), json(s.history.committed()));
+        assert_eq!(s.prj.pages[pages[1]].symbols[1].pos.x, x);
     }
     s.undo();
-    assert_eq!(s.prj.pages[page].symbols[1].pos.x, 5.0);
+    assert_eq!(s.prj.pages[pages[1]].symbols[1].pos.x, 5.0);
     s.undo();
     assert_eq!(json(&s.prj), opened);
 }
@@ -4405,12 +4404,12 @@ fn an_edit_taken_back_tells_of_no_device_kept_out_of_a_structure_box() {
     // Moved into the box, K1 would take the tag of K2 there: it is kept out, which a step that stands tells.
     prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), pos: p(20.0, 20.0), tag: "+CAB1-K2".into(), ..Default::default() });
     prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: id + 100, sym: "coil".into(), pos: p(150.0, 150.0), tag: "+FIELD-K2".into(), ..Default::default() });
+    // A symbol at no finite place on the same page: the step does not fit and is taken back.
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: id + 200, sym: "coil".into(), pos: p(f32::NAN, 20.0), ..Default::default() });
     let mut s = Session::new(prj, None);
     let opened = json(&s.prj);
     let op = TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(150.0, 120.0))).unwrap();
-    s.apply_ops(vec![Op::Typed(op.clone())]).unwrap();
-    // The op once more: the step does not fit and is taken back.
-    s.prj.open.push(Op::Typed(op));
+    s.apply_ops(vec![Op::Typed(op)]).unwrap();
     assert!(s.commit(true), "the refusal is shown");
     let notes = s.take_notes();
     assert_eq!(notes.len(), 1, "only the edit taken back, no device kept out by it: {notes:?}");

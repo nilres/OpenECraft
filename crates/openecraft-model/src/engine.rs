@@ -149,8 +149,7 @@ impl Engine {
         };
         let beyond: Vec<Op> = beyond.into_iter().map(Op::Typed).collect();
         // `diff` checked its ops against the engine's own project, so they fit; a value that is not equal to itself (a NaN)
-        // makes them stale: the step is refused and the ops that ran are taken back. Pages with such a value are set as a
-        // whole list instead, which is equal to itself by the pages it shares.
+        // makes them stale: the step is refused and the ops that ran are taken back.
         if let Err(e) = self.prj.apply_step(&beyond) {
             match snapshot {
                 Some(before) => self.prj = before,

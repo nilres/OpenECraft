@@ -134,6 +134,11 @@ macro_rules! project_fields {
                 if let FieldValue::field(v) = self {
                     return p.field.same(v);
                 }
+                // Page by page, also those both share: a page with a value that is not a number is refused at the first step,
+                // as its undo could not find the page equal again.
+                if let FieldValue::pages(v) = self {
+                    return p.pages.iter().eq(v);
+                }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }
 
