@@ -120,14 +120,14 @@ is updated with every change, and the new `events`, `call` and `when` items need
 
 ## Distribution, rollout, trust and compatibility
 
-What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-51): the command line and the API range are built for process plugins, the
-editor part is not; [2.52](../roadmap/phase-2-object-model.md#2-52): not built yet). A code mode program is shared as a
+What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-51): built for process plugins, in the
+editor and on the command line; [2.52](../roadmap/phase-2-object-model.md#2-52): not built yet). A code mode program is shared as a
 [stored script](#stored-scripts) through the library instead.
 
 - **Distribution.** Install from a folder, a URL or a Git repository (for example
   `openecraft-cli plugin install <repo>[/folder]`), with a version, an update check and uninstall, in the editor and on
-  the command line. An index of public plugins can follow. Today the command line installs
-  process plugins and the editor loads them at its start, without a question
+  the command line. An index of public plugins can follow. Today the command line and the
+  Plugins pane install process plugins and both load them at their start, without a question
   ([plugins.md](../plugins.md#install-update-and-uninstall)).
 - **Company rollout.** A company plugin set (plugins and versions at the company settings level) that every
   workstation loads, so a team gets the same tools without installing them one by one.
