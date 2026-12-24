@@ -547,6 +547,7 @@ Close shared project	Закрыть общий проект
 Closed / filled	Замкнутый / с заливкой
 Closed arrow	Закрытая стрелка
 Closed curve	Замкнутая кривая
+Closed segment	Закрытый участок
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
 Closes the project, asking to save unsaved changes, and shows the welcome page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
@@ -1980,6 +1981,7 @@ Open…	Открыть…
 Operate	Привести в действие
 Operations / year	Срабатываний / год
 Option	Параметр
+Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
 Orbit direction	Направление вращения

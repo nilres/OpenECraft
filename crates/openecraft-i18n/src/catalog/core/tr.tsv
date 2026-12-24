@@ -2789,7 +2789,6 @@ yellow	sarı
 {} is not a column of the scheme	{} düzenin bir sütunu değil
 {} is not a connection point, e.g. -K1:13	{} bir bağlantı noktası değil, ör. -K1:13
 {} is not a name	{} bir ad değil
-{} is not a number	{} bir sayı değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil
 {} is not a time	{} bir süre değil
 {} is not a variable for whole numbers	{} bir tam sayı değişkeni değil

@@ -281,6 +281,18 @@ equals the library's file of the same part, merges of two branches that change d
 
 **PR 5 (M). Device maps grouped** (after plan 2.2 PR 5, which keys them by ID). `devices`, `strips`, `plugs`,
 `plc_cards` as `Rule::Group`. Done-when 1 and 3 are met here.
+- **Result (PR 5):** the four tables are `Rule::Group` (split layout 10, folder layout 27): group files of 16 rows
+  keyed `"client.counter"` by the ID of the device (`storage::split_by_device`, `join_by_device`), without an order
+  file (a map sorted by key); the large-record rule as for the cables; a group file whose last row went stays `{}`
+  while the table writes any file (`storage::kind_written`). **Keys without an ID** (a text another program wrote; the
+  store form writes a device without an ID by its tag) keep a file of their own named by the key, as `Rule::Map`
+  wrote them, beside the group files; only the exact key `~<id>` of an ID is grouped (`~017` stays text). Layout 9 and
+  before are read, the first save or commit writes the groups and removes the old files (a killed upgrade finishes
+  or leaves the older folder, as 2.2 PR 5d). Done-when 1: a rename changes one line of the index (tested).
+  Done-when 3: met where device IDs are contiguous (the benchmark: 2,535 devices of 200 pages in 159 = ceil(2,535 / 16)
+  group files); **kind blocks are not built** (`Project::new_id` still takes every kind from one counter), so devices
+  made one by one between other objects share groups with fewer rows. Kind blocks and the group size setting stay open
+  with the relayout command.
 
 **PR 6 (S). Benchmarks and baseline.** The test of `storage/folder/tests.rs` takes its size from the environment
 (`OEC_PAGES`, `OEC_DEVICES`) and runs at 500, 2,000 and 5,000 pages with group sizes 1, 16, 64 and 256 and records filled with properties, on Linux and

@@ -547,6 +547,7 @@ Close shared project	Stäng delat projekt
 Closed / filled	Sluten / fylld
 Closed arrow	Sluten pil
 Closed curve	Sluten kurva
+Closed segment	Spärrat avsnitt
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
@@ -1981,6 +1982,7 @@ Open…	Öppna…
 Operate	Manövrera
 Operations / year	Manövrer / år
 Option	Alternativ
+Option {}	Alternativ {}
 Optional	Valfri
 Options	Alternativ
 Orbit direction	Rotationsriktning

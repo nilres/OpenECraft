@@ -407,6 +407,36 @@ branch leaves them to the next open.
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.
 
+Amended with PR 6: `cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000` saves a project folder
+one edit at a time, before (the whole project compared, `ProjectStore::changes` and `commit_counted`) and after (the
+journal line, the flush of one transaction and the fold in its parts: segment, `touched`, `commit_folded`,
+`drop_folded`), for nothing changed (before only), one symbol, a macro and ten macros folded at once. Results in
+[storage.md](../../architecture/storage.md#the-operation-journal-plan-326-pr-6): a fold writes only the touched
+files (1 for a symbol, 23 for a macro, 212 for ten), a line costs 0.1 to 0.3 ms and the flush of one transaction 3 to
+7 ms. Run on master at 500 pages on 2026-12-23 (loaded machine): a macro still names 6,414 files to the write. On the
+branch of 2026-12-15 (commit 872bc35c7, all three sizes) the fold of a macro grew with the project: 4.2 s at 500 pages, 15.5 s at
+2,000, 106 s at 5,000. An operation on a device hands every device file to the write, which compares each with the
+disk, and the changeset compares every field beside the pages. Done-when 3 is not met by this pull request.
+
+Follow-up of PR 6: a fold splits and names only the device rows its operations changed, known by the ID of the device
+(`ChangeSet::records`), and the table whole where the rows are not certain. After operations on
+what pages hold alone it compares only their pages; after any other step every page, field and device row is still
+compared in memory, since the end of a step settles texts no operation names. Tests compare a folded folder with one
+saved whole, byte for byte, for every operation on a device, its undo and its redo. At 500 pages on 2026-12-23 (loaded
+machine) the fold of a macro took 0.25 s and named the 23 files it wrote, against 7.3 s for the whole save in the same run
+([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-follow-up-of-pr-6)). Done-when 3 stays open:
+the costs per fold that follow the size of the project are listed there.
+
+PR 7: the fixed cost of a fold made smaller without a change of what it writes. A commit keeps its changes of the stamps
+beside those held instead of copying them all, and a step that fails drops them; the write looks up only the library files
+of the kinds written, parses the index of the changeset once and reads `project.json` once for its checks; the store's
+side of the changeset is split without the index. At 500 pages on 2026-12-23 (loaded machine, before and after run in
+turn) the write of one symbol went from about 86 to about 52 ms; the changeset shows no difference
+([storage.md](../../architecture/storage.md#the-fixed-cost-of-a-fold-made-smaller-plan-326-pr-7)). On Linux the
+fold of a macro takes 79, 253 and 648 ms at 500, 2,000 and 5,000 pages, against 201, 740 and 1,880 ms before both changes
+([storage.md](../../architecture/storage.md#all-three-sizes-before-and-after-2026-12-23)). Done-when 3 stays open: the changeset, the
+parses of the index and the record of the hashes still follow the size of the project.
+
 ## Order and parallelism
 
 - After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25

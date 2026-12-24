@@ -73,3 +73,19 @@ fn tubes_and_sub_polylines() {
     assert_eq!(part, vec![[50.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 50.0, 0.0]]);
     assert_eq!(view([1.0, 2.0, 3.0]), [1.0, -2.0, 3.0]);
 }
+
+/// Plan 2.29, PR 3: a wire of a harness shows the core of the row that carries its connection, also
+/// where its wires name none (the harness reads the connections, as KBL does).
+#[test]
+fn a_harness_wire_shows_the_core_of_the_row_that_carries_it() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let ws = harness::wires(&prj, &an, "-WH1");
+    let w = ws.iter().find(|w| w.cable.is_empty() && an.connections.iter().filter(|c| c.key == w.key).count() == 1).unwrap();
+    let id = prj.new_id();
+    prj.cables.push(openecraft_core::model::Cable { id, tag: "-W90".into(), cores: "1 2".into(), ..Default::default() });
+    prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(w.key);
+    let doc = document(&prj, &Analysis::build(&prj), Some("-WH1")).unwrap();
+    let cored: Vec<_> = doc["harnesses"][0]["wires"].as_array().unwrap().iter().filter(|x| x["cable"] == "-W90").map(|x| (x["number"].clone(), x["core"].clone())).collect();
+    assert_eq!(cored, [(json!(w.number), json!("2"))]);
+}

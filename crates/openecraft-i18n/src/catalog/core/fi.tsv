@@ -3546,7 +3546,6 @@ yellow	keltainen
 {} is not a connection point, e.g. -K1:13	{} ei ole liitäntäpiste, esim. -K1:13
 {} is not a date	{} ei ole päivämäärä
 {} is not a name	{} ei ole nimi
-{} is not a number	{} ei ole luku
 {} is not a picture or PDF file: {}	{} ei ole kuva- tai PDF-tiedosto: {}
 {} is not a position	{} ei ole sijainti
 {} is not a position in {}	{} ei ole sijainti kohteessa {}

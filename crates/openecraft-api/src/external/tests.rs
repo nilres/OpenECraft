@@ -820,7 +820,7 @@ fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
 
 /// An event of the steps `seqs`.
 fn stepped(revision: u64, seqs: &[u64]) -> crate::ProjectEvent {
-    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause: None, made_here: true }).collect();
+    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause: None, operation: None, made_here: true }).collect();
     crate::ProjectEvent { revision, pages: vec![revision], steps, ..Default::default() }
 }
 
