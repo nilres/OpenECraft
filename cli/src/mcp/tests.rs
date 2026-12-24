@@ -869,6 +869,36 @@ fn a_parameter_of_a_stored_script_is_no_file_by_its_name() {
 }
 
 #[test]
+fn the_files_kept_from_agents_are_found_by_another_name_of_their_folder() {
+    let dir = std::env::temp_dir().join(format!("oec-mcp-names-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let data = dir.join("data");
+    std::fs::create_dir_all(data.join("plugins")).unwrap();
+    // The second plugin folder and the answers do not exist yet.
+    let limits = Limits { root: None, plugins: vec![data.join("plugins"), dir.join("more").join("plugins")], answers: Some(data.join("trusted-plugins.json")) };
+    let kept = [data.join("plugins").join("new").join("plugin.json"), dir.join("more").join("plugins").join("a.oec"), data.join("trusted-plugins.json"), data.clone()];
+    let free = [dir.join("plan.oec"), dir.join("more").join("plan.oec"), data.join("plan.oec"), dir.clone()];
+    let mut names: Vec<fn(&Path) -> PathBuf> = vec![Path::to_path_buf];
+    let network: fn(&Path) -> PathBuf = |p| PathBuf::from(format!(r"\\localhost\{}", p.display().to_string().replacen(':', "$", 1)));
+    // The share of the drive is open to administrators only.
+    if cfg!(windows) && network(&dir).exists() {
+        names.push(network);
+    }
+    for name in names {
+        for p in &kept {
+            assert!(limits.keeps(&name(p)), "{}", name(p).display());
+        }
+        for p in &free {
+            assert!(!limits.keeps(&name(p)), "{}", name(p).display());
+        }
+    }
+    std::fs::write(data.join("trusted-plugins.json"), "{}").unwrap();
+    std::fs::hard_link(data.join("trusted-plugins.json"), dir.join("linked.json")).unwrap();
+    assert!(limits.keeps(&dir.join("linked.json")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn an_agent_writes_no_plugin_and_no_answer_for_one_whatever_its_root_is() {
     let dir = std::env::temp_dir().join(format!("oec-mcp-kept-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);

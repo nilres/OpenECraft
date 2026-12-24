@@ -12,6 +12,7 @@ use openecraft_api::params::Param;
 use openecraft_api::Effect;
 use openecraft_assistant::host::{Host, Offer, ToolInfo, INSTRUCTIONS};
 use openecraft_assistant::mcp;
+use same_file::Handle;
 use serde_json::{Map, Value};
 use std::io::{BufRead, Write};
 use std::path::{Component, Path, PathBuf};
@@ -107,15 +108,26 @@ impl Limits {
 
     /// Whether `path` is one of the files no agent touches, whatever its root is.
     fn keeps(&self, path: &Path) -> bool {
-        let path = plain(path);
-        let answers = self.answers.as_deref().map(plain).unwrap_or_default();
         // A tool that writes files into a folder could write this one.
-        let beside = answers.split_last().is_some_and(|(_, folder)| path == folder);
-        beside || (!answers.is_empty() && path.starts_with(&answers)) || self.plugins.iter().any(|dir| path.starts_with(&plain(dir)))
+        let beside = |answers: &Path| answers.parent().is_some_and(|folder| within(path, folder) && within(folder, path));
+        self.answers.as_deref().is_some_and(|answers| within(path, answers) || beside(answers)) || self.plugins.iter().any(|dir| within(path, dir))
     }
 }
 
-/// The names of the resolved path as every file system compares them: without case, and on Windows without the endings it
+/// Whether `path` is `kept` or lies in it, also when it is named another way (`\\localhost\C$`, a network drive of this
+/// computer, a hard link): the folders are compared, not only their names.
+fn within(path: &Path, kept: &Path) -> bool {
+    let (path, kept) = (resolve(path), resolve(kept));
+    if plain(&path).starts_with(&plain(&kept)) {
+        return true;
+    }
+    // What does not exist yet lies in a folder that does.
+    let existing = kept.ancestors().find_map(|a| Some((Handle::from_path(a).ok()?, plain(kept.strip_prefix(a).ok()?))));
+    let Some((folder, rest)) = existing else { return false };
+    path.ancestors().any(|a| Handle::from_path(a).is_ok_and(|h| h == folder) && path.strip_prefix(a).is_ok_and(|p| plain(p).starts_with(&rest)))
+}
+
+/// The names of a path as every file system compares them: without case, and on Windows without the endings it
 /// ignores (`file.`, `file::$DATA`).
 fn plain(path: &Path) -> Vec<String> {
     let name = |c: Component| {
@@ -125,7 +137,7 @@ fn plain(path: &Path) -> Vec<String> {
             _ => text,
         }
     };
-    resolve(path).components().map(name).collect()
+    path.components().map(name).collect()
 }
 
 /// Names of parameters that are files or folders in every tool, unless the tool declares otherwise (`Param::no_file`). A
