@@ -16,10 +16,13 @@ montaje (dimensiones, peso), accesorios y una **plantilla de función** por art�
 (la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
 del sistema de archivos privado en el navegador). Un número de artículo se conserva
 exactamente como se indica, incluido un `/` que los números de fabricante suelen tener
-(`TB.LNPG/M63`, `WAGO.750-306/000-005`). El archivo del artículo escribe ese `/` como
-`%2F` (`parts/TB/LNPG%2FM63.json`); el número se lee del archivo, nunca de su nombre.
-Un número no debe contener `\`, ni empezar o terminar con `/`, ni contener `//` o un
-segmento de ruta `.` o `..`. Cuando el fabricante tiene un código conocido
+(`TB.LNPG/M63`, `WAGO.750-306/000-005`, `PXC.0825670`, `PXC.0825670:/`,
+`FES.5111184`, `HAR.09140060313`, `RIT.3584000`, `SLZ.10.01.29.00396`,
+`PXC.SAC-4P-M12MS-M8FS SH BK/.../.`). El archivo del artículo escribe `/`, `\` y un
+punto al principio o al final como `%2F`, `%5C` y `%2E`
+(`parts/TB/LNPG%2FM63.json`); el número se lee del archivo, nunca de su nombre.
+Un número no debe estar vacío, ni contener un carácter de control, ni empezar o
+terminar con espacios. Cuando el fabricante tiene un código conocido
 (`PXC` para Phoenix Contact, `WAGO`, `SE` para Schneider Electric), el número empieza por
 ese código. El número de pedido y el número de tipo son ambos obligatorios: el número es ese
 prefijo, un punto y el número de pedido. Cada fabricante tiene un número de pedido único,

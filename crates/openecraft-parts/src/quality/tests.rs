@@ -116,13 +116,44 @@ fn numbers_given_twice_or_in_another_case_are_errors() {
     assert_eq!(checks(&parts), vec![(1, "duplicate", Severity::Error), (2, "number_case", Severity::Error)]);
 }
 
+/// Manufacturer numbers that hold `/`, `\`, a leading or trailing `/`, `//` or `.` / `..`.
+const KEPT_NUMBERS: &[&str] = &[
+    "TB.LNPG/M63",
+    "TB.LNPB/M63",
+    "ASS.A-MCSSP-80200/G",
+    "ETN.FAZ-B5/1-NA",
+    "ALPHA.1181/15C",
+    "FAN.R-2000iC/210F",
+    "LUE.A3321/004",
+    "WAGO.750-306/000-005",
+    "PXC.0825670:/",
+    "PXC.IBS RBC-T/",
+    "PXC.SAC-4P-M12MS-M8FS SH BK/.../.",
+    "PXC.SAC-3P-M12Y-2XM12FR-2LB/.../..",
+    "TB.A//B",
+    "TB.A\\B",
+    "/TB.X",
+    ".",
+    "..",
+];
+
 #[test]
 fn a_slash_in_the_part_number_is_kept() {
-    for number in ["TB.LNPG/M63", "TB.LNPB/M63", "ASS.A-MCSSP-80200/G", "ETN.FAZ-B5/1-NA", "ALPHA.1181/15C", "FAN.R-2000iC/210F", "LUE.A3321/004", "WAGO.750-306/000-005"] {
-        let part = numbered(number);
-        assert_eq!(problems(&part, &[], true), Vec::<String>::new(), "{number}");
-        assert_eq!(check_parts(std::slice::from_ref(&part), true), Vec::new(), "{number}");
+    for number in KEPT_NUMBERS {
         assert!(number_problems(number).is_empty(), "{number}");
+        // `.` has an empty rest after the first `.`, so it cannot be a shared catalog number.
+        if number.split_once('.').is_some_and(|(_, rest)| !rest.is_empty()) || !number.contains('.') {
+            let part = numbered(number);
+            assert_eq!(problems(&part, &[], true), Vec::<String>::new(), "{number}");
+            assert_eq!(check_parts(std::slice::from_ref(&part), true), Vec::new(), "{number}");
+        }
+        let stem = crate::part_file::stem(number);
+        let parts: Vec<&str> = stem.split('/').collect();
+        assert_eq!(parts.len(), 2, "{number}: {stem}");
+        for name in parts {
+            assert!(!name.is_empty() && name != "." && name != "..", "{number}: {stem}");
+            assert!(!name.contains('\\') && !name.ends_with('.') && !name.ends_with(' '), "{number}: {stem}");
+        }
     }
     // Two numbers that differ by `/` versus another character keep two files.
     let parts = [numbered("TB.LNPG/M63"), numbered("TB.LNPG_M63"), numbered("TB.LNPG%2FM63")];
@@ -131,31 +162,23 @@ fn a_slash_in_the_part_number_is_kept() {
 
 #[test]
 fn a_malformed_part_number_is_an_error() {
-    for (number, text) in [
-        ("TB.LNPG\\M63", "backslash"),
-        ("/TB.LNPG", "starts or ends with '/'"),
-        ("TB.LNPG/", "starts or ends with '/'"),
-        ("TB.LNPG//M63", "empty path segment"),
-        ("TB.LNPG/../M63", "path segment"),
-        ("TB.LNPG/./M63", "path segment"),
-        ("..", "path segment"),
-        (".", "path segment"),
-        ("TB.LNPG/\nM63", "control character"),
-        (" TB.LNPG/M63", "blanks"),
-        ("TB.LNPG/M63 ", "blanks"),
-    ] {
+    let missing = problems(&Part { number: String::new(), ..good() }, &[], true);
+    assert!(missing.iter().any(|f| f.contains("part number is missing")), "{missing:?}");
+    let blank = problems(&Part { number: "   ".into(), ..good() }, &[], true);
+    assert!(blank.iter().any(|f| f.contains("part number is missing")), "{blank:?}");
+    for (number, text) in [("TB.LNPG/\nM63", "control character"), (" TB.LNPG/M63", "blanks"), ("TB.LNPG/M63 ", "blanks")] {
         let found = problems(&Part { number: number.into(), ..good() }, &[], true);
         assert!(found.iter().any(|f| f.contains(text)), "{number:?}: {found:?}");
         assert!(!number_problems(number).is_empty(), "{number:?}");
     }
-    // Two dots inside a segment are not a path segment `..`.
+    // Two dots inside a segment stay allowed, as they were.
     assert!(number_problems("SIE..A1").is_empty());
 }
 
 #[test]
 fn two_numbers_that_would_share_a_file_are_an_error() {
     // Distinct numbers keep distinct files under the percent-encoding of the stem.
-    let numbers = ["ACME.A/B", "ACME.A_B", "ACME.A%2FB", "TB.LNPG/M63", "WAGO.750-306/000-005"];
+    let numbers = ["ACME.A/B", "ACME.A_B", "ACME.A%2FB", "TB.LNPG/M63", "WAGO.750-306/000-005", "TB.A\\B", "TB.A%5CB"];
     let stems: std::collections::BTreeSet<String> = numbers.iter().map(|n| crate::part_file::stem(n).to_lowercase()).collect();
     assert_eq!(stems.len(), numbers.len(), "{stems:?}");
     // A clash of the 32-bit hash of two different numbers is reported. Long numbers

@@ -17,10 +17,13 @@ conservée dans un **dossier d'articles** : un fichier par article, son image et
 modèle 3D à côté (le dossier `parts/default/` des données de l'application sur le bureau,
 un dossier du système de fichiers privé dans le navigateur). Un numéro d'article est
 conservé exactement tel qu'il est donné, y compris un `/` que les numéros de fabricant
-ont souvent (`TB.LNPG/M63`, `WAGO.750-306/000-005`). Le fichier de l'article écrit ce
-`/` en `%2F` (`parts/TB/LNPG%2FM63.json`) ; le numéro est lu dans le fichier, jamais
-dans son nom. Un numéro ne doit pas contenir de `\`, ni commencer ou finir par `/`,
-ni contenir `//` ou un segment de chemin `.` ou `..`. Lorsque le fabricant a un code connu
+ont souvent (`TB.LNPG/M63`, `WAGO.750-306/000-005`, `PXC.0825670`, `PXC.0825670:/`,
+`FES.5111184`, `HAR.09140060313`, `RIT.3584000`, `SLZ.10.01.29.00396`,
+`PXC.SAC-4P-M12MS-M8FS SH BK/.../.`). Le fichier de l'article écrit `/`, `\` et un
+point au début ou à la fin en `%2F`, `%5C` et `%2E`
+(`parts/TB/LNPG%2FM63.json`) ; le numéro est lu dans le fichier, jamais dans son nom.
+Un numéro ne doit pas être vide, ni contenir de caractère de commande, ni commencer
+ou finir par des espaces. Lorsque le fabricant a un code connu
 (`PXC` pour Phoenix Contact, `WAGO`, `SE` pour Schneider Electric), le numéro commence par
 ce code. Le numéro de commande et le numéro de type sont tous deux requis : le numéro est
 ce préfixe, un point et le numéro de commande. Chaque fabricant a un numéro de commande

@@ -16,10 +16,13 @@ in einem **Artikelordner**: eine Datei je Artikel, sein Bild und 3D-Modell daneb
 Ordner `parts/default/` der App-Daten auf dem Desktop, ein Ordner des privaten
 Dateisystems im Browser). Eine Artikelnummer bleibt genau so, wie sie angegeben ist,
 auch mit einem `/`, das Herstellerartikelnummern oft haben (`TB.LNPG/M63`,
-`WAGO.750-306/000-005`). Die Datei des Artikels schreibt dieses `/` als `%2F`
+`WAGO.750-306/000-005`, `PXC.0825670`, `PXC.0825670:/`, `FES.5111184`,
+`HAR.09140060313`, `RIT.3584000`, `SLZ.10.01.29.00396`,
+`PXC.SAC-4P-M12MS-M8FS SH BK/.../.`). Die Datei des Artikels schreibt `/`, `\` und
+einen Punkt am Anfang oder Ende als `%2F`, `%5C` und `%2E`
 (`parts/TB/LNPG%2FM63.json`); gelesen wird die Nummer aus der Datei, nie aus ihrem
-Namen. Eine Nummer darf keinen `\` enthalten, nicht mit `/` beginnen oder enden, kein
-`//` und kein Pfadsegment `.` oder `..` haben. Hat der Hersteller einen bekannten Code
+Namen. Eine Nummer darf nicht leer sein, kein Steuerzeichen enthalten und nicht mit
+Leerzeichen beginnen oder enden. Hat der Hersteller einen bekannten Code
 (`PXC` für Phoenix Contact, `WAGO`, `SE` für Schneider Electric), beginnt die Nummer mit
 diesem Code. Bestellnummer und Typnummer sind beide erforderlich: die Nummer ist dieses
 Präfix, ein Punkt und die Bestellnummer. Jeder Hersteller hat eine eindeutige Bestellnummer,

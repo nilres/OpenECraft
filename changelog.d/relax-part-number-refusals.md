@@ -1,0 +1,1 @@
+- **Part numbers with `/`, `\` and dots:** a manufacturer part number may end with `/` (`PXC.0825670:/`, `PXC.IBS RBC-T/`), hold `.../.` or `.../..` (`PXC.SAC-4P-M12MS-M8FS SH BK/.../.`), `//`, `\` or be `.` or `..`. The part file writes those characters as `%XX`. An empty number, a control character and blanks at the ends stay refused.

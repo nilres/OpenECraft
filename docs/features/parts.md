@@ -14,10 +14,13 @@ template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is 
 in a **parts folder**: a file for each part, its picture and 3D model beside it (the
 folder `parts/default/` of the app's data on the desktop, a folder of the private file
 system in the browser). A part number is kept exactly as given, including a `/` that
-manufacturer numbers often have (`TB.LNPG/M63`, `WAGO.750-306/000-005`). The file of
-the part writes that `/` as `%2F` (`parts/TB/LNPG%2FM63.json`); readers take the number
-from the file, never from its name. A number must not hold a `\`, start or end with
-`/`, hold `//` or a path segment `.` or `..`. When the manufacturer has a known code
+manufacturer numbers often have (`TB.LNPG/M63`, `WAGO.750-306/000-005`,
+`PXC.0825670`, `PXC.0825670:/`, `FES.5111184`, `HAR.09140060313`, `RIT.3584000`,
+`SLZ.10.01.29.00396`, `PXC.SAC-4P-M12MS-M8FS SH BK/.../.`). The file of the part writes
+`/`, `\` and a leading or trailing `.` as `%2F`, `%5C` and `%2E`
+(`parts/TB/LNPG%2FM63.json`); readers take the number from the file, never from its
+name. A number must not be empty, hold a control character, or start or end with
+blanks. When the manufacturer has a known code
 (`PXC` for Phoenix Contact, `WAGO`, `SE` for Schneider Electric), the number starts with
 that code. The order number and the type number are both required: the number is that
 prefix, a dot and the order number. Every manufacturer has a unique order number, the
