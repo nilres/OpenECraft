@@ -1,6 +1,6 @@
+# English<TAB>Italiano – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenziale {}
   (built-in)	  (integrato)
-# English<TAB>Italiano – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(come il locale)
 (choose a part)	(scegli un articolo)
 (choose)	(scegli)
