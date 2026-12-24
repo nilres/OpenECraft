@@ -104,7 +104,7 @@ pub fn builtin() -> Vec<Check> {
         // The project information: a rule of a profile of the scope Project checks it.
         reading("grid_operator", tr_const!("Grid operator rules"), &[Area::Pages, Area::Rest, Area::Info], |prj, _| openecraft_core::grid::problems(prj)),
         reading("routing_3d", tr_const!("3D routing"), &[Area::Routing], |_, rd| check_routing(rd.routing())),
-        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring], |prj, rd| openecraft_core::routing3d::manual::rule_problems(prj, rd.wiring())).explained(tr_const!("A routing rule leads a wire through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit the wire or lies on no way of it; the other steps still hold. Fix: change or remove the rule, or open the way.")),
+        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring, Area::Routing], |prj, rd| if prj.layout.route_rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, rd.wiring(), rd.routing()) }).explained(tr_const!("A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.")),
         reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));

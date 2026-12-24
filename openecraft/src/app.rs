@@ -648,6 +648,9 @@ impl App {
         // The tools of the AI assistant beside the commands keep their names.
         let mut plugins = openecraft_session::worker::plugins(Some(openecraft_ui::io::today));
         plugins.load_env();
+        if let Some(dir) = openecraft_client::places::plugins_dir().filter(|d| d.is_dir()) {
+            plugins.load_dir(&dir);
+        }
         for folder in &plugin_folders {
             plugins.load_dir(std::path::Path::new(folder));
         }

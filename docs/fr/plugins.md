@@ -300,6 +300,52 @@ Les dossiers contenant des dossiers de plugins sont donnés dans la variable d'e
 `openecraft-cli --plugins <folder>`. Les plugins externes ont besoin de processus et ne sont
 pas disponibles dans le navigateur.
 
+### Installer, mettre à jour et désinstaller
+
+`openecraft-cli plugin install` place un plugin externe dans le dossier des plugins installés, que l'éditeur et la ligne
+de commande chargent à chaque démarrage :
+
+```bash
+openecraft-cli plugin install https://github.com/owner/repo/my_plugin
+openecraft-cli plugin list --check true
+openecraft-cli plugin update my_plugin
+openecraft-cli plugin uninstall my_plugin
+```
+
+- **Source.** Un dépôt Git (`https://`, `ssh://`, `git@host:…` ou un chemin sur cet ordinateur), un dossier ou une
+  archive ZIP (`https://….zip` ou un fichier). Un dossier du dépôt suit son nom sur GitHub, ou `.git/` ; sinon,
+  indiquez-le avec `--folder`. git doit être installé pour un dépôt.
+- **Version.** D'un dépôt, le tag de la version la plus élevée est installé (`v1.2.3` ou `1.2.3`, sans les préversions
+  comme `v2.0-beta`), et sans de tels tags la branche par défaut ; `--version <tag>` choisit un tag. `plugin update`
+  prend le suivant plus élevé, sans identifiant pour tous les plugins ; `--check true` demande seulement. Un dossier ou
+  une archive est plus récent quand la `version` de son `plugin.json` diffère.
+- **Sécurité.** L'installation ne lance rien du plugin : ses fichiers sont copiés, sans hooks ni sous-modules, et son
+  `plugin.json` est lu. À partir du prochain démarrage, il s'exécute avec les droits de l'utilisateur : n'installez que
+  des plugins de confiance. Un identifiant qui n'est pas en snake_case, un chemin qui sort de la source, un lien
+  symbolique et une adresse avec mot de passe sont refusés. Un agent IA (MCP) peut lister les plugins installés, pas les
+  modifier.
+- **Fichiers.** Une mise à jour remplace tout le dossier du plugin : il ne doit pas y garder ses propres données. Le
+  dossier est `plugins` dans le dossier de données de cet ordinateur (Windows : `%LOCALAPPDATA%\OpenECraft\data`), ou
+  celui de la variable d'environnement `OPENECRAFT_INSTALLED_PLUGINS`.
+
+Les outils s'appellent aussi `plugin_install`, `plugin_list`, `plugin_update` et `plugin_uninstall`.
+
+Le volet Plugins de l'éditeur fait de même : saisissez la source et choisissez Installer, Rechercher des mises à jour affiche un bouton pour chaque version plus récente, et Désinstaller retire un plugin. Un plugin qui vient d'être installé démarre avec Charger le plugin ou au prochain démarrage ; la mise à jour d'un plugin chargé charge aussitôt la nouvelle version.
+
+### Versions de l'API
+
+`api` dans `plugin.json` est la version d'API la plus basse avec laquelle le plugin fonctionne, `api_max` (facultatif) la
+plus haute qu'il prend en charge : `"api": 1, "api_max": 2`. Un hôte hors de cette plage refuse le plugin à
+l'installation, à la mise à jour et au chargement, avec un message qui nomme la plage ; la version installée avant une
+mise à jour reste. Sans `api_max`, toute version ultérieure le charge.
+
+| Version d'API | Changements |
+| --- | --- |
+| 2 | L'ordre, les niveaux et les blocs des bornes et des broches sont sur leurs symboles au lieu de `strips[].order`, `strips[].levels` et `plugs[].order` ; les lignes de `plugs` ont `mate`. Un projet renvoyé par un plugin écrit pour l'API 1 est converti. |
+| 1 | La première version |
+
+Les ajouts qui ne changent rien pour un plugin existant n'augmentent pas la version ; ils sont décrits avec les données qu'ils concernent.
+
 ### Protocole
 
 Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier du plugin),
@@ -1386,7 +1432,7 @@ Les symboles et définitions de fonction du projet gardent un numéro d'élémen
 
 La commande `edit_routing_path` (plugin `routing` ; `enclosure`, `id` et, en option, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) modifie un chemin de routage en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, des `classes` vides les autorisent toutes. `closed` et `length` sont de nouveaux champs d'un chemin dans le fichier de projet, omis quand ils ne disent rien (ils demandent le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
-Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Au lieu de `wire`, une règle générale a `potential` (un nom), `class` (`power`, `control` ou `signal`) ou `all` (`cables` ou `wires`), exactement un d'entre eux ; `list_route_rules` rend la même clé, et le fichier de projet a `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` ou `"Wires"` dans `applies_to`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) modifie un tronçon du réseau de cheminement de l'installation en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, `classes` vide les autorise toutes. Aucun câble n'est posé dans un tronçon `closed` ; `field_add_segment` accepte aussi `closed`, et `field_plan` l'indique. `closed` est un nouveau champ d'un tronçon dans le fichier de projet, omis quand il n'est pas mis (il demande le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 

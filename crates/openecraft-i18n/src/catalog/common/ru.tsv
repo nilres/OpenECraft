@@ -78,6 +78,7 @@ Calculate	Рассчитать
 Calculating …	Расчёт …
 Cancel	Отмена
 Cannot read {}: {}	Не удаётся прочитать {}: {}
+Cannot run git: {}	Не удаётся запустить git: {}
 Cannot start {}: {}	Не удаётся запустить {}: {}
 Cannot write {}: {}	Не удаётся записать {}: {}
 Catalog	Каталог
@@ -315,6 +316,7 @@ Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
 Inspection and test report	Протокол осмотра и испытаний
 Inspector	Проверяющий
+Install	Установить
 Installation	Установка
 Installation site	Объект установки
 Installer	Монтажная организация
@@ -978,6 +980,7 @@ access denied	доступ запрещён
 approved	утверждено
 bonded	подключён
 file or folder not found	файл или папка не найдены
+git {} failed: {}	git {} завершился с ошибкой: {}
 landscape	альбомная
 left	влево
 missing	отсутствует

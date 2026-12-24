@@ -78,6 +78,7 @@ Calculate	Calculați
 Calculating …	Se calculează …
 Cancel	Anulare
 Cannot read {}: {}	{} nu poate fi citit: {}
+Cannot run git: {}	Nu se poate rula git: {}
 Cannot start {}: {}	{} nu poate fi pornit: {}
 Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
@@ -315,6 +316,7 @@ Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
 Inspection and test report	Raport de verificare
 Inspector	Verificator
+Install	Instalare
 Installation	Instalare
 Installation site	Amplasament
 Installer	Instalator
@@ -978,6 +980,7 @@ access denied	acces refuzat
 approved	avizat
 bonded	legat
 file or folder not found	fișierul sau folderul nu a fost găsit
+git {} failed: {}	git {} a eșuat: {}
 landscape	vedere
 left	spre stânga
 missing	lipsește
