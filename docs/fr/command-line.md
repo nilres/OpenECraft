@@ -618,6 +618,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   refuse le commit ; relancez-les après l'appel.
   Tant que ses outils travaillent sur une branche du projet (`branch_switch`), le serveur n'est pas l'hôte : il écrit
   les fichiers avant, et redevient l'hôte du dossier ou le rejoint quand il revient au projet.
+  Les programmes du même utilisateur sur cet ordinateur le rejoignent sans question ; un
+  programme d'un autre utilisateur (un serveur de terminaux) attend que l'utilisateur de
+  l'agent l'admette : le serveur signale chaque demande à l'agent avec son code,
+  `share_requests` les liste et `share_deny` en refuse une. `share_approve` en admet une : un
+  agent ne le peut que si le réglage `OPENECRAFT_AGENTS_APPROVE_JOINS=true` est défini
+  (désactivé par défaut) ; sinon l'utilisateur le fait dans un terminal, avec
+  `share_requests --project <folder>` puis
+  `share_approve --project <folder> --code "123 456"`. Un éditeur est
+  demandé chaque fois qu'un programme rejoint le projet pour le modifier, un lecteur une
+  fois par projet ; une exécution qui doit être admise attend jusqu'à deux minutes et indique le
+  code sur stderr. Le code est nouveau pour chaque demande. Une exécution qui rejoint un
+  hôte qui n'est pas celui rencontré auparavant (une autre clé, un nom qui lui
+  ressemble, une clé connue sous un autre nom), ou qui ne peut pas lire la liste des ordinateurs connus, ne lui envoie rien et échoue avec la clé de l'hôte à comparer ; une fois que
+  l'utilisateur l'a comparée avec la clé que montre l'hôte (`host_key` de `share_requests`, la
+  fenêtre Ordinateurs connus de l'éditeur), `--confirm-host <key>` (ou la
+  variable `OPENECRAFT_CONFIRM_HOST`) en ligne de commande la laisse passer. L'outil
+  `share_confirm_host` fait de même pour un agent seulement si le réglage
+  `OPENECRAFT_AGENTS_CONFIRM_HOST=true` est défini (désactivé par défaut) ; sinon il refuse
+  et demande à l'agent d'interroger son utilisateur.
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
