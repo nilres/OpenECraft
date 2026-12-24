@@ -2790,13 +2790,13 @@ fn core_label_json(labels: &[render::CoreLabel]) -> Value {
 
 fn preview_core_labels(prj: &Project, a: &Args) -> Result<Value, String> {
     let (pi,id,before,gap) = core_label_input(prj,a)?;
-    Ok(core_label_json(&render::preview_core_labels(prj,pi,id,before,gap)))
+    Ok(core_label_json(&render::preview_core_labels(prj,pi,&openecraft_core::netlist::wire_cores(&render::page_cores(prj,pi)),id,before,gap)))
 }
 
 fn align_core_labels(prj: &mut Project, a: &Args) -> Result<Value, String> {
     editable(prj,a.req("page"))?;
     let (pi,id,before,gap) = core_label_input(prj,a)?;
-    let preview = render::preview_core_labels(prj,pi,id,before,gap);
+    let preview = render::preview_core_labels(prj,pi,&openecraft_core::netlist::wire_cores(&render::page_cores(prj,pi)),id,before,gap);
     let applied = render::align_core_labels(prj,pi,id,before,gap);
     Ok(json!({"applied":applied, "preview":core_label_json(&preview)}))
 }

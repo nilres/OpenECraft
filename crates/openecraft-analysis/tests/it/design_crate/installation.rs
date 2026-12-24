@@ -727,6 +727,46 @@ fn two_two_way_switches_are_joined_by_their_travellers() {
     assert!(mine.is_empty(), "{mine:?}");
 }
 
+/// Plan 2.29 PR 3b-2: the connections of cables looped from device to device are paired from
+/// the core rows (their cables name source and target), without the cable and core of the wires.
+#[test]
+fn looped_cables_pair_their_connections_from_the_core_rows() {
+    let (mut prj, ri) = room();
+    let f2 = f2(&prj);
+    let a = { let q = before_wall(&prj, ri, 2, 200.0); add_device(&mut prj, &f2, "GEN.SW-2WAY-UP", ri, q, &Options::default()) }.unwrap();
+    let opts = Options { from: Some(a), ..Default::default() };
+    let b = { let q = before_wall(&prj, ri, 3, 200.0); add_device(&mut prj, &f2, "GEN.SW-2WAY-UP", ri, q, &opts) }.unwrap();
+    { let q = inside(&prj, ri, 0.5, 0.5); add_device(&mut prj, &f2, "GEN.LAMP-CEILING-LED", ri, q, &Options { from: Some(b), ..Default::default() }) }.unwrap();
+    openecraft_core::line::sync(&mut prj);
+    let read = |prj: &Project| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let mut v: Vec<_> = openecraft_core::netlist::connections(prj, &nl, &open).into_iter().filter(|c| !c.cable.is_empty()).map(|c| (c.key, c.cable, c.core)).collect();
+        v.sort();
+        v
+    };
+    let before = read(&prj);
+    assert!(before.len() > 2, "{before:?}");
+    // The row of a core a wire elsewhere names is out of date: its cable is none of the net.
+    let mut stale = prj.clone();
+    let mut cable = stale.cables.iter().find(|c| c.core_rows.iter().any(|r| r.connection.is_some_and(|k| before.iter().any(|b| b.0 == k)))).unwrap().clone();
+    cable.core_rows.retain(|r| r.connection.is_some_and(|k| before.iter().any(|b| b.0 == k)));
+    cable.core_rows.truncate(1);
+    (cable.id, cable.tag) = (stale.new_id(), "-WX".into());
+    let id = stale.new_id();
+    let pg = stale.pages.iter_mut().find(|pg| pg.wires.iter().any(|w| !w.cable.is_empty())).unwrap();
+    let mut w = pg.wires.iter().find(|w| !w.cable.is_empty()).unwrap().clone();
+    let far = openecraft_core::geom::p(10_000.0, 10_000.0);
+    (w.id, w.a, w.b, w.cable, w.core) = (id, w.a + far, w.b + far, cable.tag.clone(), cable.core_rows[0].name.clone());
+    (w.bend, w.cable_ref) = (None, Default::default());
+    pg.wires.push(w);
+    stale.cables.push(cable);
+    assert_eq!(read(&stale), before);
+    for w in prj.pages.iter_mut().flat_map(|pg| &mut pg.wires) {
+        (w.cable, w.core) = Default::default();
+    }
+    assert_eq!(read(&prj), before);
+}
+
 #[test]
 fn a_junction_box_passes_on_the_loads_behind_it() {
     let (mut prj, ri) = room();

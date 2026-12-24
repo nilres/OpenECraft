@@ -47,7 +47,7 @@ impl SwitchedOff {
     pub fn draw(&self, d: &mut dyn Draw) {
         let none = Netlist::default();
         let opts = Opts { screen: true, hide_cross_references: true, plain_wires: true, ..Opts::default() };
-        super::draw_sheet(d, &self.prj, &Index::default(), (&none, &none), 0, &opts, &[]);
+        super::draw_sheet(d, &self.prj, &Index::default(), (&none, &none), 0, &opts, (&[], &Default::default()));
     }
 }
 
