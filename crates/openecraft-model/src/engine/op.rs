@@ -190,7 +190,7 @@ fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
 project_fields!(
     format: crate::model::FileFormat,
     info: ProjectInfo,
-    pages: Vec<Page>,
+    pages: crate::model::PageList,
     sections: Vec<Section>,
     parts: Vec<Part>,
     import_sources: BTreeMap<String, openecraft_parts::Shared<serde_json::Value>>,

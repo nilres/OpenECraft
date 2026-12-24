@@ -960,7 +960,7 @@ impl super::Project {
     /// Drops the loaded drawings of the pages on disk for which `keep` is false
     /// ([`Page::unload_graphics`]); returns how many.
     pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
-        self.pages.iter_mut().filter(|pg| !keep(pg.id)).map(|pg| usize::from(pg.unload_graphics(of))).sum()
+        self.pages.iter_mut().filter(|pg| !keep(pg.id) && pg.disk.as_deref().is_some_and(DiskCell::is_loaded)).map(|pg| usize::from(pg.unload_graphics(of))).sum()
     }
 
     /// Puts the drawings the pages hold in memory on disk where `binder` names a file that holds

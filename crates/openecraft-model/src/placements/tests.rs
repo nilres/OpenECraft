@@ -4,7 +4,7 @@ use crate::symbols;
 
 /// A project with the function -Q1 (id 100, "Pump") on page 0 and its placement (id 200) on page 1.
 fn project() -> Project {
-    let mut prj = Project { pages: vec![Page::new(1, "1", "Schematic", PageKind::Schematic), Page::new(2, "2", "Single line", PageKind::Schematic)], ..Project::default() };
+    let mut prj = Project { pages: vec![Page::new(1, "1", "Schematic", PageKind::Schematic), Page::new(2, "2", "Single line", PageKind::Schematic)].into(), ..Project::default() };
     prj.pages[0].symbols.push(symbol(100, "-Q1", 0, "Pump"));
     prj.pages[1].symbols.push(symbol(200, "-Q1", 100, ""));
     prj
@@ -162,7 +162,7 @@ fn auxiliary_changes_main_functions_only() {
 #[test]
 fn a_property_of_a_function_is_read_without_a_search_for_its_placements() {
     use crate::properties::{get, keep_device_symbols, Object};
-    let mut prj = Project { pages: vec![Page::new(1, "1", "", crate::model::PageKind::Schematic)], ..Default::default() };
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", crate::model::PageKind::Schematic)].into(), ..Default::default() };
     for id in 10..13 {
         prj.pages[0].symbols.push(SymbolInst { id, tag: "-K1".into(), function_text: format!("Text {id}"), ..Default::default() });
     }
