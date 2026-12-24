@@ -169,9 +169,40 @@ declare their reads.
 
 PR 7 comes in parts. Part 1 moved the safety functions and the verification (roots `safety` and `rule_check`); the
 rows of the safety functions include a closing row per function (`kind` `function`), which the root gives, so no
-summary row is needed in the evaluator. Next: the inspection reports, the load calculation, the power supply budget,
-the board overview and the assembly ratings (after their reads are declared, #1291, #1297), then the PV strings
-(a total row and a row of the design temperatures: likely PR 8) and the rack elevation.
+summary row is needed in the evaluator. Part 2 moved the inspection, its summary and its sources, the load calculation,
+the power supply budget and the assembly ratings (roots `inspection_circuit`, `inspection_item`, `inspection_source`,
+`load`, `power_supply_load` and `assembly`); the sums of the loads and of a power supply are rows of the root too, told
+apart by `kind`. Three reports of PR 7 move to PR 8 and keep their functions:
+
+- The board overview is a tree (`Table::tree_column` with a depth per row), which the evaluator does not have.
+- The PV strings and the rack elevation read the layout and the parts alone and are kept by every edit of a page
+  (`report_queries.rs`). A definition always reads the pages, the rest of the project and its information, so they
+  would be computed again with each of these edits until a definition reads only what its root and formats name.
+
+PR 8 gives every built-in report a definition. A definition with a code step and nothing else (`ReportDef::is_step`:
+no columns, formats or total row) lists no objects; the step makes the whole table and only its areas are read. The
+reports whose table formats do not give, or not as fast, are such definitions, and their functions are the code steps
+of `project_reports`, by the names of the reports (`reports::steps`). So the reports that were over twice as slow as
+formats take the time of their functions, and the PV strings, the rack elevation and the others that read no pages are
+still kept by an edit of a page. The definitions of a project can name these steps.
+
+These reports have a definition that is only a step, and why:
+
+| Reason | Reports |
+| --- | --- |
+| A calculation or a drawing (decision 4) | structure overview, terminal diagram, plug diagram, cable diagram, cable sizing, duct fill, ducts and rails totals, drilling pattern, climate, temperature rise, short circuit, selectivity, lighting, fluid netlist, electro-fluid |
+| A diff, or a sum over several sources | revision overview, bill of materials |
+| Formats over twice as slow | connection list, panel legend, hose configuration, copper bars, field routing, bonding, marking (2.1 times on 2,000 pages) |
+| A value over the size limit of a format | potential list |
+| A heading, summary or worded total row, or columns that settings choose | table of contents, device list (a column per property defined for devices), cable totals, harness data, installation circuits, fluid device groups, hose list, panel wiring, KNX devices |
+| A tree | board overview |
+| Reads no pages, which every definition by formats does | PV strings, rack elevation |
+| Not tried as formats yet; its ends and used cores come from the connections and the bus links | cable overview |
+
+Left after PR 8: a filter, sorts and columns on top of the table of a step (decision 4 allows them; formats have no
+names for the columns of a table yet, so a definition that names such a step can only show it whole), and the reports
+of the table above that a faster or richer evaluator could take. The lines of `reads_everything.txt` stay: the steps
+declare what their functions declared.
 
 ## Order and parallelism
 

@@ -548,6 +548,7 @@ Close shared project	Megosztott projekt bezárása
 Closed / filled	Zárt / kitöltött
 Closed arrow	Zárt nyíl
 Closed curve	Zárt görbe
+Closed segment	Lezárt szakasz
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the welcome page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
@@ -1527,7 +1528,6 @@ Load template…	Sablon betöltése…
 Loading changes…	Változások betöltése…
 Loading the project access…	A projekthozzáférés betöltése…
 Loading the properties of {}…	{} tulajdonságainak betöltése…
-Loads	Fogyasztók
 Local file	Helyi fájl
 Local file: {}	Helyi fájl: {}
 Local recovery copy of server project: {}	A kiszolgálóprojekt helyi helyreállítási másolata: {}
@@ -1987,6 +1987,7 @@ Open…	Megnyitás…
 Operate	Működtetés
 Operations / year	Kapcsolások / év
 Option	Opció
+Option {}	Opció {}
 Optional	Választható
 Options	Opciók
 Orbit direction	Forgatási irány
@@ -3282,7 +3283,6 @@ Unknown connection	Ismeretlen kapcsolat
 Unknown harness	Ismeretlen kábelköteg
 Unlock all	Összes zárolásának feloldása
 Unpin from the top of the list	Rögzítés feloldása a lista tetején
-Unplaced	Nincs elhelyezve
 Unplaced ({})	Nincs elhelyezve ({})
 Update all	Összes frissítése
 Update part links from Vault items	Alkatrészhivatkozások frissítése Vault-elemekből
@@ -3617,11 +3617,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (project server, revision {})	{} (projektszerver, {}. revízió)
 {} (revision {})	{} ({}. revízió)
-{} (spare)	{} (tartalék)
 {} (standard {})	{} ({} szabvány)
 {} (subproject of {})	{} ({} alprojektje)
 {} (template of the user)	{} (felhasználói sablon)
-{} (unused)	{} (nem használt)
 {} ({} open)	{} ({} nyitott)
 {} / {} mm  (column {})	{} / {} mm  ({}. oszlop)
 {} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-szimbólumdefiníció beolvasva, {} nincs a fájlban. Importáld újra az alkatrészeket, hogy használják őket.

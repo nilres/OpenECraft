@@ -33,7 +33,6 @@ CSV or Excel file	Файл CSV або Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Файл CSV або JSON, список з’єднань KiCad (.net) або документ FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Файл CSV, JSON, BMEcat, EPLAN XML або EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Файл CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP
-Cannot run git: {}	Не вдається запустити git: {}
 Catalog data; without id it is derived from the name	Дані каталогу; без ідентифікатора його буде утворено з назви
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Змінює властивості проєкту в багатьох файлах проєктів одночасно (поля name, description, company, creator, date, revision або властивості проєкту)
 Changes the number of a part on the parts server	Змінює номер виробу на сервері виробів
@@ -330,7 +329,7 @@ Unknown structure template: {}	Невідомий шаблон структур�
 Unknown template {}: give a built-in one ({}) or a project file	Невідомий шаблон {}: вкажіть вбудований ({}) або файл проєкту
 Unknown {}: {} (possible: {})	Невідоме значення {}: {} (можливі: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Перетворити проєкт застарілого формату файлу на поточний; оригінал зберігається як <file>.format<N>.bak; старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Використання: openecraft-cli [--project <файл>] [--server <url>] [--token <токен>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значення>]…\n\nopenecraft-cli mcp        запускає сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показує параметри команди\n\nКоманди:\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Використання: openecraft-cli [--project <файл>] [--server <url>] [--token <токен>] [--trust <код>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значення>]…\n\nopenecraft-cli mcp        запускає сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показує параметри команди\n\nКоманди:\n
 User name to sign in with	Ім’я користувача для входу
 User or group name (wildcards; directory groups as directory:group)	Ім’я користувача або назва групи (символи узагальнення; групи служби каталогів у вигляді каталог:група)
 Values of the parameters (name: value); the others keep their default	Значення параметрів (назва: значення); решта зберігають значення за замовчуванням
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Записує �
 csv (default) or eplan_xml	csv (за замовчуванням) або eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad або freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad або exchange
-git {} failed: {}	git {} завершився з помилкою: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach потрібні адреса й токен редактора (параметри ШІ-помічника): --attach <url> --token <token> або OPENECRAFT_EDITOR_URL і OPENECRAFT_EDITOR_TOKEN
 on page {}	на сторінці {}
 on_error is stop or continue, not {}	on_error — це stop або continue, а не {}

@@ -147,6 +147,11 @@ pub trait Host {
         None
     }
 
+    /// Programs (`run_code`), once allowed, run beside the window, where the user sees and stops them.
+    fn runs_beside(&self) -> bool {
+        false
+    }
+
     /// Tools the host leaves to another server: names or prefixes ending in `*`, each
     /// with why ([`HEADLESS_ONLY`] for the editor).
     fn elsewhere(&self) -> &'static [(&'static str, &'static str)] {
@@ -387,7 +392,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("delete_project_template", MACHINE), ("import_photometry", MACHINE), ("import_weather", MACHINE), ("list_workspaces", MACHINE),
     ("workspace_save", MACHINE), ("workspace_open", MACHINE), ("copy_workspace", MACHINE), ("delete_workspace", MACHINE),
     ("import_workspaces", MACHINE), ("export_workspaces", MACHINE), ("import_system_dictionary", MACHINE), ("system_dictionary", MACHINE),
-    ("plugin_pane", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
+    ("plugin_pane", MACHINE), ("plugin_install", MACHINE), ("plugin_list", MACHINE), ("plugin_update", MACHINE), ("plugin_uninstall", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
 ];
 
 /// The project the tools of a [`ProjectHost`] work on and how their changes are kept: a
@@ -454,6 +459,11 @@ pub trait Workspace {
     /// The user is in the middle of an edit (a drag, a field typed in), which showing another
     /// page or selection would throw away.
     fn editing(&self) -> bool {
+        false
+    }
+
+    /// See [`Host::runs_beside`].
+    fn runs_beside(&self) -> bool {
         false
     }
 
@@ -680,7 +690,7 @@ pub fn project_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<S
         let changes = !approval_names(name, args, |n, a| project_effect(plugins, prj, n, a), |n| plugins.script_changes(prj, n)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
     }
-    // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
+    // A program waits for the user even as a dry run: one approval holds for all the commands in it.
     if name == output::RUN_CODE.name {
         return Some(Effect::Change);
     }
@@ -982,6 +992,10 @@ impl Host for EditorHost<'_> {
 
     fn script_changes(&self, name: &str) -> Option<Vec<String>> {
         self.project.script_changes(name)
+    }
+
+    fn runs_beside(&self) -> bool {
+        self.project.work.runs_beside()
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {

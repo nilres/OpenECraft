@@ -311,6 +311,7 @@ Input	入力
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
 Inspection and test report	点検・試験報告書
 Inspector	点検者
+Install	インストール
 Installation	設置方法
 Installation site	設置場所
 Installer	施工者
@@ -376,6 +377,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	負荷
 Loaded circuits bunched together	束ねられた負荷回路数
 Loading…	読み込み中…
+Loads	負荷
 Location	取付場所
 Location (+)	取付場所 (+)
 Locked	ロック
@@ -924,6 +926,7 @@ Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
 Unknown view: {}	不明なビュー: {}
+Unplaced	未配置
 Update	更新
 Upload	アップロード
 Uploading {}…	{} をアップロードしています…
@@ -991,6 +994,7 @@ the file exists already	ファイルは既に存在します
 this is a folder	これはフォルダーです
 yes	はい
 {} %	{} %
+{} (spare)	{} (予備)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} にはすでに取付面 {} があります
 {} cannot be operated by hand	{} は手動で操作できません
@@ -999,6 +1003,7 @@ yes	はい
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
+{} is not a number	{} は数値ではありません
 {} is not defined	{} は定義されていません
 {} is used by: {}	{} は次で使用されています: {}
 {} lx	{} lx

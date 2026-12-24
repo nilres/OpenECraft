@@ -6,7 +6,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::index::Index;
 use crate::model::*;
-use crate::netlist::{pin_designation, Net, Netlist};
+use crate::netlist::{pin_designation, Connection, Net, Netlist};
 use crate::parts::PartRef;
 use crate::symbols::Func;
 use crate::xlsx::{self, Cell};
@@ -237,8 +237,20 @@ fn net_key(net: &Net) -> String {
 }
 
 /// The rows of a table. `nl`: potentials, `open`: connections (terminal sides apart).
-#[allow(clippy::too_many_lines)]
 pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Row> {
+    rows_of(prj, nl, open, &cored_for(prj, nl, open, kind), kind)
+}
+
+/// The connections [`rows_of`] needs for a table of `kind`: those of the cable cores for the
+/// connection table ([`crate::netlist::cored`]), none for the others.
+pub fn cored_for(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Connection> {
+    if kind == TableKind::Connections { crate::netlist::cored(prj, nl, open) } else { Vec::new() }
+}
+
+/// [`rows`] with the connections of the cable cores at least (an analysis' connections, or
+/// [`cored_for`]): the connection table reads the cable and core of a wire through them.
+#[allow(clippy::too_many_lines)]
+pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
     match kind {
         TableKind::Devices => {
@@ -264,8 +276,12 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
         }
         TableKind::Connections => {
             let points = crate::model::connection::Index::all(prj);
+            let cores = crate::netlist::wire_cores(connections);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
-                let wires = crate::wirenum::wires_of(prj, net);
+                // `wirenum::wires_of` with the page of each wire.
+                let mut on: Vec<(usize, &Wire)> = net.wires.iter().filter_map(|&(pi, id)| Some((pi, prj.pages[pi].wires.iter().find(|w| w.id == id)?))).collect();
+                on.sort_by_key(|(_, w)| w.id);
+                let wires: Vec<&Wire> = on.iter().map(|&(_, w)| w).collect();
                 let mut ends: Vec<String> = net
                     .pins
                     .iter()
@@ -275,6 +291,11 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                 ends.sort_by(|a, b| natural_cmp(a, b));
                 ends.dedup();
                 let first = |f: fn(&Wire) -> &String| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default();
+                // The cable and core as the connections read them from the core rows.
+                let cable_core = |i: usize| {
+                    let read = on.iter().map(|&(pi, w)| cores.get(&(pi, w.id)).copied().unwrap_or((&w.cable, &w.core)));
+                    read.map(|(cable, core)| [cable, core][i]).find(|v| !v.is_empty()).unwrap_or_default().to_string()
+                };
                 let potential = crate::potentials::potential_of(prj, nl, net);
                 let page = net.wires.iter().map(|w| w.0).min().unwrap_or(0);
                 out.push(Row {
@@ -286,8 +307,8 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         crate::wirenum::number_in(prj, &points, net),
                         first(|w| &w.color),
                         first(|w| &w.cross_section),
-                        first(|w| &w.cable),
-                        first(|w| &w.core),
+                        cable_core(0),
+                        cable_core(1),
                         pages_text(prj, net.wires.iter().map(|w| w.0)),
                         first(|w| &w.wire_type),
                     ],
@@ -556,56 +577,89 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 return Err(tr_fmt!("Unknown cable {}", value));
             }
             let mut changed = false;
+            // The cable and core shown may be those of the core rows alone (plan 2.29, PR 3b): the rows
+            // that carry the connections of the net on another value are freed, and wires without a cable
+            // take what the rows showed (`taken`), so that the edit step syncs the rows from the wires
+            // (`line::follow`). A row that has the value stays: no wire changes then, and nothing would sync it.
+            let mut taken = (String::new(), String::new());
+            if matches!(column, 6 | 7) {
+                let pins: std::collections::HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                let mut shown: Vec<(String, String)> = Vec::new();
+                for c in &mut prj.cables {
+                    for r in c.core_rows.iter_mut().filter(|r| r.connection.is_some_and(|k| k.ends().iter().all(|e| pins.contains(e)))) {
+                        shown.push((c.tag.clone(), r.name.clone()));
+                        let held = if column == 6 { &c.tag } else { &r.name };
+                        if held != value {
+                            r.connection = None;
+                            changed = true;
+                        }
+                    }
+                }
+                if let Some((cable, core)) = shown.first() {
+                    // The core only where the net is the one connection of the row.
+                    taken = (cable.clone(), if shown.len() == 1 && net.pins.len() == 2 { core.clone() } else { String::new() });
+                }
+            }
+            // The cable and core after the edit of what has `cable` and `core`, on a wire without a cable (`bare`) or with one.
+            let given = |bare: bool, cable: &str, core: &str| -> (String, String) {
+                let (cable, core) = match bare && cable.is_empty() {
+                    true => (taken.0.as_str(), if core.is_empty() { taken.1.as_str() } else { core }),
+                    false => (cable, core),
+                };
+                let (cable, core) = match (column, value) {
+                    (6, "") => ("", ""),
+                    (6, _) => (value, core),
+                    _ => (cable, value),
+                };
+                (cable.to_string(), core.to_string())
+            };
             // The points placed by hand on the lines that give the value give the new one; the
             // cable and core go onto the wire under every point, so all of them take those.
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
                 let pg = &mut prj.pages[pi];
                 let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
                 for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.lies_on(w)) {
-                    let now = match column {
-                        4 => &c.color,
-                        5 => &c.cross_section,
-                        6 => &c.cable,
-                        _ => &c.core,
-                    };
-                    if (now.is_empty() && column < 6) || now == value {
+                    if matches!(column, 6 | 7) {
+                        let (cable, core) = given(w.cable.is_empty(), &c.cable, &c.core);
+                        if c.cable != cable {
+                            c.set_cable(cable);
+                            changed = true;
+                        }
+                        if c.core != core {
+                            c.core = core;
+                            changed = true;
+                        }
                         continue;
                     }
-                    match column {
-                        4 => c.color = value.to_string(),
-                        5 => c.cross_section = value.to_string(),
-                        6 => {
-                            c.set_cable(value);
-                            if value.is_empty() {
-                                c.core.clear();
-                            }
-                        }
-                        _ => c.core = value.to_string(),
+                    let now = if column == 4 { &mut c.color } else { &mut c.cross_section };
+                    if !now.is_empty() && now != value {
+                        *now = value.to_string();
+                        changed = true;
                     }
-                    changed = true;
                 }
             }
             for (pi, wid) in &net.wires {
                 let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
-                if column == 6 {
-                    if w.cable != value {
-                        w.set_cable(value);
+                if matches!(column, 6 | 7) {
+                    let (cable, core) = given(true, &w.cable, &w.core);
+                    if w.cable != cable {
+                        w.set_cable(cable);
                         changed = true;
                     }
-                } else {
-                    let field = match column {
-                        4 => &mut w.color,
-                        5 => &mut w.cross_section,
-                        9 => &mut w.wire_type,
-                        _ => &mut w.core,
-                    };
-                    if field != value {
-                        *field = value.to_string();
+                    if w.core != core {
+                        w.core = core;
                         changed = true;
                     }
+                    continue;
                 }
-                if column == 6 && value.is_empty() {
-                    w.core.clear();
+                let field = match column {
+                    4 => &mut w.color,
+                    5 => &mut w.cross_section,
+                    _ => &mut w.wire_type,
+                };
+                if field != value {
+                    *field = value.to_string();
+                    changed = true;
                 }
             }
             return Ok(changed);

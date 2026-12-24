@@ -370,3 +370,29 @@ fn a_stored_script_is_a_command_of_its_project() {
         assert_eq!(openecraft_api::kind_of(&cli(words).unwrap_err()), openecraft_api::ErrorKind::NotFound);
     }
 }
+
+#[test]
+fn the_words_after_plugin_name_the_tool_and_its_plugin() {
+    let words = |argv: &[&str]| {
+        let mut inv = args::parse(&argv.iter().map(|s| s.to_string()).collect::<Vec<_>>()).unwrap();
+        plugin_words(&mut inv);
+        inv
+    };
+    let inv = words(&["plugin", "install", "https://example.com/p.git/notes", "--folder", "x"]);
+    assert_eq!((inv.command.as_deref(), inv.words.len()), (Some("plugin_install"), 0));
+    assert_eq!(inv.params, [("source".to_string(), Some("https://example.com/p.git/notes".to_string())), ("folder".to_string(), Some("x".to_string()))]);
+    assert_eq!(words(&["plugin", "uninstall", "notes"]).params, [("id".to_string(), Some("notes".to_string()))]);
+    assert_eq!(words(&["plugin", "list"]).command.as_deref(), Some("plugin_list"));
+    assert_eq!(words(&["plugin", "pane"]).command.as_deref(), Some("plugin"), "only the tools that manage plugins");
+    assert!(cli(&["plugin", "install", "--help"]).unwrap().contains("--source"));
+}
+
+#[test]
+fn a_code_to_trust_needs_the_server_it_is_for() {
+    let options = |server: Option<&str>| args::Options { trust: Some("AB12-CD34-EF56-7890-1122-3344".into()), server: server.map(Into::into), ..Default::default() };
+    assert!(trust(&options(None), |_| None).unwrap_err().contains("--project-server"));
+    assert_eq!(trust(&options(Some("https://parts.lan:8090")), |_| None), Ok(()));
+    assert_eq!(trust(&options(None), |k| (k == "OPENECRAFT_PROJECT_SERVER").then(|| "https://projects.lan".into())), Ok(()));
+    // The variable alone may be set for every run, also for one without a server.
+    assert_eq!(trust(&Default::default(), |k| (k == "OPENECRAFT_TRUST").then(|| "AB12-CD34-EF56-7890-1122-3344".into())), Ok(()));
+}

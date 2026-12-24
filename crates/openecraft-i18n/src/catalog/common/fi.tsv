@@ -90,6 +90,7 @@ Calculate	Laske
 Calculating …	Lasketaan …
 Cancel	Peruuta
 Cannot read {}: {}	Ei voi lukea kohdetta {}: {}
+Cannot run git: {}	gitiä ei voi suorittaa: {}
 Cannot start {}: {}	Kohdetta {} ei voi käynnistää: {}
 Cannot write {}: {}	Ei voi kirjoittaa kohdetta {}: {}
 Catalog	Luettelo
@@ -348,6 +349,7 @@ Input	Tulo
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
 Inspection and test report	Tarkastus- ja testauspöytäkirja
 Inspector	Tarkastaja
+Install	Asenna
 Installation	Sijoitus
 Installation site	Asennuspaikka
 Installer	Asentaja
@@ -422,6 +424,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Kuorma
 Loaded circuits bunched together	Yhteen niputetut kuormitetut piirit
 Loading…	Ladataan…
+Loads	Kuormat
 Location	Sijainti
 Location (+)	Sijainti (+)
 Location along the segment, 0 … 1	Sijainti osuudella, 0 … 1
@@ -1021,6 +1024,7 @@ Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
 Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
+Unplaced	Sijoittamattomat
 Update	Päivitä
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
@@ -1075,6 +1079,7 @@ access denied	pääsy estetty
 approved	hyväksytty
 bonded	liitetty
 file or folder not found	tiedostoa tai kansiota ei löytynyt
+git {} failed: {}	git {} epäonnistui: {}
 k / c / d / x	k / c / d / x
 landscape	vaaka
 left	vasemmalle
@@ -1098,6 +1103,7 @@ the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
 yes	kyllä
 {} %	{} %
+{} (spare)	{} (vara)
 {} ({})	{} ({})
 {} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
 {} cannot be changed for a function definition	Kohdetta {} ei voi muuttaa toimintomäärityksessä
@@ -1112,6 +1118,7 @@ yes	kyllä
 {} is missing at this revision	{} puuttuu tästä revisiosta
 {} is no 19-inch rack	{} ei ole 19 tuuman räkki
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a number	{} ei ole luku
 {} is not a room	{} ei ole huone
 {} is not defined	{} ei ole määritetty
 {} is used by: {}	Kohdetta {} käyttää: {}

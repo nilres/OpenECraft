@@ -535,6 +535,7 @@ Close shared project	共有プロジェクトを閉じる
 Closed / filled	閉じた図形 / 塗りつぶし
 Closed arrow	閉じた矢印
 Closed curve	閉じた曲線
+Closed segment	閉止された区間
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
 Closes the project, asking to save unsaved changes, and shows the welcome page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
@@ -1480,7 +1481,6 @@ Load template…	テンプレートを読み込む…
 Loading changes…	変更を読み込んでいます…
 Loading the project access…	プロジェクトへのアクセスを読み込んでいます…
 Loading the properties of {}…	{} のプロパティを読み込んでいます…
-Loads	負荷
 Local file	ローカルファイル
 Local file: {}	ローカルファイル：{}
 Local recovery copy of server project: {}	サーバープロジェクトのローカル復元コピー：{}
@@ -1925,6 +1925,7 @@ Open…	開く…
 Operate	操作
 Operations / year	動作回数 / 年
 Option	オプション
+Option {}	オプション {}
 Optional	任意
 Options	オプション
 Orbit direction	回転方向
@@ -3176,7 +3177,6 @@ Unknown connection	不明な接続
 Unknown harness	不明なハーネス
 Unlock all	すべてロック解除
 Unpin from the top of the list	リストの先頭への固定を解除
-Unplaced	未配置
 Unplaced ({})	未配置 ({})
 Update all	すべて更新
 Update part links from Vault items	Vault アイテムから部品リンクを更新
@@ -3500,11 +3500,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
 {} (project server, revision {})	{} (プロジェクトサーバー、リビジョン {})
 {} (revision {})	{} (リビジョン {})
-{} (spare)	{} (予備)
 {} (standard {})	{}（規格 {}）
 {} (subproject of {})	{} ({} のサブプロジェクト)
 {} (template of the user)	{} (ユーザーテンプレート)
-{} (unused)	{} (未使用)
 {} ({} open)	{} (未翻訳 {})
 {} / {} mm  (column {})	{} / {} mm  (列 {})
 {} PLC function texts updated	{} 件の PLC 機能テキストを更新しました

@@ -155,7 +155,7 @@ impl App {
                 egui::ScrollArea::vertical().id_salt("review_tab").auto_shrink([false, false]).show(ui, |ui| self.review_tab(ui));
             }
             LeftTab::Connections => self.connections_tab(ui),
-            LeftTab::Cables => self.cables_tab(ui, idx),
+            LeftTab::Cables => self.cables_tab(ui),
             LeftTab::Layers => self.layers_tab(ui),
             LeftTab::Check => self.check_tab(ui),
             LeftTab::Unplaced => self.unplaced_tab(ui),
@@ -353,222 +353,39 @@ impl App {
 }
 
 impl App {
-    /// Unplaced PLC channels and part functions, grouped by device; a click places one.
+    /// The Unplaced pane: a click starts placing an entry.
     fn unplaced_tab(&mut self, ui: &mut egui::Ui) {
-        let prj = &self.session.prj;
-        let channels = openecraft_core::unplaced::plc_channels(prj);
-        let functions = openecraft_core::unplaced::device_functions(prj, Some(&self.parts_db));
-        let potentials = openecraft_core::unplaced::potentials(prj);
-        let mut start = None;
-        ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
-        egui::ScrollArea::vertical().id_salt("unplaced").auto_shrink([false, false]).show(ui, |ui| {
-            for (title, list) in [(tr("PLC channels"), &channels), (tr("Functions of the parts"), &functions), (tr("Defined potentials"), &potentials)] {
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, list.len())).strong()).default_open(true), title, |ui| {
-                    let mut tags: Vec<&String> = list.iter().map(|u| &u.tag).collect();
-                    tags.dedup();
-                    for tag in tags {
-                        let items: Vec<&openecraft_core::unplaced::Unplaced> = list.iter().filter(|u| &u.tag == tag).collect();
-                        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", items.len())).monospace()), (title, tag), |ui| {
-                            for u in items {
-                                let payload = crate::editor::PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                                let r = super::drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload, |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
-                                if r.clicked() {
-                                    start = Some(u.clone());
-                                }
-                            }
-                        });
-                    }
-                    if list.is_empty() {
-                        ui.weak(tr("(no entries)"));
-                    }
-                });
-            }
-        });
-        if let Some(u) = start {
-            self.editor.set_tool(Tool::Place(u.symbol));
-            self.editor.place_tag = Some(u.tag.clone());
-            self.editor.place_once = Some((u.label, u.pins));
-        }
+        let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db);
+        self.places_action(out);
     }
 
-    /// PLC cards with their channels in address order: placed ones with function text
-    /// and connected devices (a click shows the symbol), unplaced ones of cards with a
-    /// device description to drag into the page.
+    /// The PLC pane: a click shows a placed channel or starts placing a free one.
     fn plc_tab(&mut self, ui: &mut egui::Ui) {
-        let prj = &self.session.prj;
-        let points = openecraft_core::plc::points(prj, &self.session.analysis.netlist);
-        let unplaced = openecraft_core::unplaced::plc_channels(prj);
-        let mut cards: Vec<String> = points.iter().map(|p| p.card.clone()).chain(unplaced.iter().map(|u| u.tag.clone())).collect();
-        cards.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b));
-        cards.dedup();
-        let mut jump = None;
-        let mut start = None;
-        egui::ScrollArea::vertical().id_salt("plc_nav").auto_shrink([false, false]).show(ui, |ui| {
-            if cards.is_empty() {
-                ui.weak(tr("No PLC cards in the project."));
-            }
-            for card in &cards {
-                let placed: Vec<&openecraft_core::plc::Point> = points.iter().filter(|p| &p.card == card).collect();
-                let open: Vec<&openecraft_core::unplaced::Unplaced> = unplaced.iter().filter(|u| &u.tag == card).collect();
-                let mut rows: Vec<(openecraft_core::plc::AddressKey, Option<&openecraft_core::plc::Point>, Option<&openecraft_core::unplaced::Unplaced>)> = placed
-                    .iter()
-                    .map(|p| (openecraft_core::plc::address_key(&p.address), Some(*p), None))
-                    .chain(open.iter().map(|u| (openecraft_core::plc::address_key(&u.label), None, Some(*u))))
-                    .collect();
-                rows.sort_by(|a, b| a.0.cmp(&b.0));
-                let title = if open.is_empty() { format!("{card}  ({})", placed.len()) } else { tr_fmt!("{}  ({} placed, {} free)", card, placed.len(), open.len()) };
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(title).monospace()), ("plc_card", card), |ui| {
-                    for (_, p, u) in rows {
-                        if let Some(p) = p {
-                            let kind = p.io_kind();
-                            let mut text = format!("{}  {kind}  {}", p.address, p.function_text);
-                            if p.channel == p.address && !p.channel.is_empty() {
-                                text = format!("{} ({})  {kind}  {}", p.channel, p.terminal, p.function_text);
-                            } else if !p.channel.is_empty() {
-                                text = format!("{} ({})  {text}", p.channel, p.terminal);
-                            }
-                            if !p.connected.is_empty() {
-                                text = format!("{text}  › {}", p.connected);
-                            }
-                            if ui.selectable_label(false, text).on_hover_text(&p.location).clicked() {
-                                jump = Some((p.page, p.id));
-                            }
-                        } else if let Some(u) = u {
-                            let payload = crate::editor::PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                            let r = super::drag_source(ui, ui.make_persistent_id(("plc_free", &u.tag, &u.label)), payload, |ui| {
-                                ui.selectable_label(false, RichText::new(format!("{}  –", u.label)).weak()).on_hover_text(tr("Click, or drag it into the page"))
-                            });
-                            if r.clicked() {
-                                start = Some(u.clone());
-                            }
-                        }
-                    }
-                });
-            }
-        });
-        if let Some((page, id)) = jump {
-            self.goto(page, id);
-        }
-        if let Some(u) = start {
-            self.editor.set_tool(Tool::Place(u.symbol));
-            self.editor.place_tag = Some(u.tag.clone());
-            self.editor.place_once = Some((u.label, u.pins));
-        }
+        let out = self.plc_pane.ui(ui, &self.session);
+        self.places_action(out);
     }
 
-    /// Terminal strips (terminals in rail order, spares) and plugs (pins, unused pins of
-    /// the plug parts): a click shows a placed one, spare ones are dragged into the page.
+    /// The Strips / plugs pane: a click shows a placed terminal or pin or starts placing another one.
     fn strips_tab(&mut self, ui: &mut egui::Ui) {
-        use openecraft_core::strips::{self, ElementKind};
         let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
-        let (mut new_strip, mut spare) = (false, None);
-        let prj = &self.session.prj;
-        let mut jump = None;
-        let mut start: Option<crate::editor::PlacePayload> = None;
-        // Placed terminal symbols by strip and designation.
-        let placed = |tag: &str, label: &str| {
-            prj.pages.iter().enumerate().find_map(|(pi, pg)| {
-                pg.symbols.iter().find(|s| s.tag == tag && s.label == label && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == openecraft_core::symbols::Func::Terminal)).map(|s| (pi, s.id))
-            })
-        };
-        let free = |ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String| -> bool {
-            super::drag_source(ui, ui.make_persistent_id(id), payload, |ui| {
-                ui.selectable_label(false, RichText::new(text).weak()).on_hover_text(tr("Click, or drag it into the page"))
-            })
-            .clicked()
-        };
-        openecraft_ui::ui_kit::toolbar(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.label(RichText::new(tr("Terminal strips")).strong());
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    new_strip = ui.add_enabled_ui(can_add, |ui| icons::button(ui, Icon::Plus, tr("New terminal strip…"))).inner.clicked();
-                });
-            });
-        });
-        egui::ScrollArea::vertical().id_salt("strips_nav").auto_shrink([false, false]).show(ui, |ui| {
-            let tags = strips::strip_tags(prj);
-            if tags.is_empty() {
-                ui.weak(tr("(no entries)"));
-            }
-            for tag in &tags {
-                let layout = strips::strip_layout(prj, tag);
-                let n = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).count();
-                let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({n})")).monospace()), ("strip_nav", tag), |ui| {
-                    for e in &layout {
-                        match &e.kind {
-                            ElementKind::Terminal(label) => {
-                                let levels = e.designations().join(" / ");
-                                let text = if e.levels.is_empty() { label.clone() } else { levels };
-                                match placed(tag, label) {
-                                    Some(at) => {
-                                        if ui.selectable_label(false, text).clicked() {
-                                            jump = Some(at);
-                                        }
-                                    }
-                                    None => {
-                                        ui.weak(text);
-                                    }
-                                }
-                            }
-                            ElementKind::Spare(label) => {
-                                let payload = crate::editor::PlacePayload { symbol: "term", tag: tag.clone(), label: label.clone(), pins: Vec::new() };
-                                if free(ui, ("strip_free", tag, label), payload.clone(), tr_fmt!("{} (spare)", label)) {
-                                    start = Some(payload);
-                                }
-                            }
-                            _ => {}
-                        }
-                    }
-                });
-                header.header_response.context_menu(|ui| {
-                    if ui.add_enabled(can_add, egui::Button::new(tr("Add a spare terminal"))).clicked() {
-                        spare = Some(tag.clone());
-                        ui.close();
-                    }
-                });
-            }
-            ui.add_space(6.0);
-            ui.label(RichText::new(tr("Plugs")).strong());
-            let plugs = openecraft_core::plugs::plug_tags(prj);
-            if plugs.is_empty() {
-                ui.weak(tr("(no entries)"));
-            }
-            for plug in &plugs {
-                let rows = openecraft_core::plugs::rows(prj, plug, &self.session.analysis.netlist, &self.session.analysis.open);
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{plug}  ({})", rows.len())).monospace()), ("plug_nav", plug), |ui| {
-                    for r in &rows {
-                        match r.pins.first() {
-                            Some(p) => {
-                                let targets = [r.socket.as_str(), r.pin.as_str()].iter().filter(|s| !s.is_empty()).copied().collect::<Vec<_>>().join(" | ");
-                                let text = if targets.is_empty() { r.label.clone() } else { format!("{}  › {targets}", r.label) };
-                                if ui.selectable_label(false, text).clicked() {
-                                    jump = Some((p.page, p.id));
-                                }
-                            }
-                            None => {
-                                let payload = crate::editor::PlacePayload { symbol: "plug_pair", tag: plug.clone(), label: r.label.clone(), pins: Vec::new() };
-                                if free(ui, ("plug_free", plug, &r.label), payload.clone(), tr_fmt!("{} (unused)", r.label)) {
-                                    start = Some(payload);
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-        });
-        if let Some((page, id)) = jump {
-            self.goto(page, id);
-        }
-        if new_strip {
+        let out = self.strips_pane.ui(ui, &self.session, can_add);
+        self.places_action(out.places);
+        if out.new_strip {
             self.run(&ui.ctx().clone(), Cmd::NewTerminalStrip);
         }
-        if let Some(tag) = spare {
+        if let Some(tag) = out.spare {
             self.add_spare_terminal(&ui.ctx().clone(), &tag);
         }
-        if let Some(pl) = start {
-            self.editor.set_tool(Tool::Place(pl.symbol));
-            self.editor.place_tag = Some(pl.tag);
-            self.editor.place_once = Some((pl.label, pl.pins));
+    }
+
+    fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
+        if let Some((page, id)) = out.jump {
+            self.goto(page, id);
+        }
+        if let Some(p) = out.place {
+            self.editor.set_tool(Tool::Place(p.symbol));
+            self.editor.place_tag = Some(p.tag);
+            self.editor.place_once = Some((p.label, p.pins));
         }
     }
 }

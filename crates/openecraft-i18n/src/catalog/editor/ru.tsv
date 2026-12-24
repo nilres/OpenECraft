@@ -547,6 +547,7 @@ Close shared project	Закрыть общий проект
 Closed / filled	Замкнутый / с заливкой
 Closed arrow	Закрытая стрелка
 Closed curve	Замкнутая кривая
+Closed segment	Закрытый участок
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
 Closes the project, asking to save unsaved changes, and shows the welcome page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
@@ -1523,7 +1524,6 @@ Load template…	Загрузить шаблон…
 Loading changes…	Загрузка изменений…
 Loading the project access…	Загрузка доступа к проекту…
 Loading the properties of {}…	Загрузка свойств {}…
-Loads	Нагрузки
 Local file	Локальный файл
 Local file: {}	Локальный файл: {}
 Local recovery copy of server project: {}	Локальная копия восстановления проекта сервера: {}
@@ -1981,6 +1981,7 @@ Open…	Открыть…
 Operate	Привести в действие
 Operations / year	Срабатываний / год
 Option	Параметр
+Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
 Orbit direction	Направление вращения
@@ -3276,7 +3277,6 @@ Unknown connection	Неизвестное соединение
 Unknown harness	Неизвестный жгут
 Unlock all	Разблокировать все
 Unpin from the top of the list	Открепить от верха списка
-Unplaced	Неразмещённые
 Unplaced ({})	Неразмещённые ({})
 Update all	Обновить все
 Update part links from Vault items	Обновить связи изделий по элементам Vault
@@ -3611,11 +3611,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (project server, revision {})	{} (сервер проектов, ревизия {})
 {} (revision {})	{} (ревизия {})
-{} (spare)	{} (резерв)
 {} (standard {})	{} (стандарт {})
 {} (subproject of {})	{} (подпроект {})
 {} (template of the user)	{} (пользовательский шаблон)
-{} (unused)	{} (не используется)
 {} ({} open)	{} (открыто: {})
 {} / {} mm  (column {})	{} / {} мм  (столбец {})
 {} PLC function texts updated	Обновлено текстов функций ПЛК: {}

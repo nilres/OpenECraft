@@ -758,6 +758,7 @@ Close shared project	Sulje jaettu projekti
 Closed / filled	Suljettu / täytetty
 Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
+Closed segment	Suljettu osuus
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
@@ -2012,7 +2013,6 @@ Load template…	Lataa malli…
 Loading changes…	Ladataan muutoksia…
 Loading the project access…	Ladataan projektin käyttöoikeuksia…
 Loading the properties of {}…	Ladataan projektin {} ominaisuuksia…
-Loads	Kuormat
 Local file	Paikallinen tiedosto
 Local file: {}	Paikallinen tiedosto: {}
 Local recovery copy of server project: {}	Palvelinprojektin paikallinen palautuskopio: {}
@@ -2584,6 +2584,7 @@ Open…	Avaa…
 Operate	Käytä
 Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
+Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by Windows Credential Manager. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa Windowsin Credential Manager. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
@@ -4273,7 +4274,6 @@ Unknown connection	Tuntematon liitäntä
 Unknown harness	Tuntematon johtosarja
 Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
-Unplaced	Sijoittamattomat
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
 Unresolved placements ({})	Selvittämättömät sijoitukset ({})
@@ -4681,11 +4681,9 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} (project server, revision {})	{} (projektipalvelin, revisio {})
 {} (revision {})	{} (revisio {})
 {} (several pages)	{} (useita sivuja)
-{} (spare)	{} (vara)
 {} (standard {})	{} (standardi {})
 {} (subproject of {})	{} (projektin {} aliprojekti)
 {} (template of the user)	{} (käyttäjän malli)
-{} (unused)	{} (käyttämätön)
 {} ({} of {})	{} ({} / {})
 {} ({} open)	{} ({} avoinna)
 {} / {} mm  (column {})	{} / {} mm  (sarake {})

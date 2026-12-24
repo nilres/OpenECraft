@@ -32,9 +32,10 @@ fn navigator_cables(prj: &Project) -> Vec<(String, Vec<Core>)> {
     prj.cables.iter().map(|c| (c.tag.clone(), cores.get(c.tag.as_str()).cloned().unwrap_or_default())).collect()
 }
 
-/// The cables the pane lists now, with the wires of their cores from the index.
-fn pane_cables(pane: &CablesPane, idx: &Index) -> Vec<(String, Vec<Core>)> {
-    pane.tags().iter().map(|t| (t.clone(), idx.cable_cores.get(t).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect())).collect()
+/// The cables the pane lists now, with the wires of their cores as the connections read them.
+fn pane_cables(pane: &CablesPane, s: &Session) -> Vec<(String, Vec<Core>)> {
+    let wires = openecraft_core::render::cable_wires(&s.prj, &s.analysis.connections);
+    pane.tags().iter().map(|t| (t.clone(), wires.get(t).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect())).collect()
 }
 
 #[test]
@@ -43,11 +44,12 @@ fn the_pane_lists_the_cables_and_cores_of_before_on_every_sample() {
     let samples = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
     for (i, prj) in samples.enumerate() {
         let mut s = Session::new(prj, None);
+        s.analysis = openecraft_core::analysis::Analysis::build(&s.prj);
         let mut pane = CablesPane { shown: true, ..Default::default() };
         pane.update(&mut s, &plugins());
         let before = navigator_cables(&s.prj);
         cabled += usize::from(before.iter().any(|c| !c.1.is_empty()));
-        assert_eq!(pane_cables(&pane, &s.index), before, "sample {i}");
+        assert_eq!(pane_cables(&pane, &s), before, "sample {i}");
     }
     assert!(cabled > 1, "the samples have cables with cores: {cabled}");
 }
@@ -56,9 +58,7 @@ fn the_pane_lists_the_cables_and_cores_of_before_on_every_sample() {
 fn frame(ctx: &egui::Context, pane: &mut CablesPane, s: &mut Session) {
     pane.update(s, &plugins());
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-        let idx = std::mem::take(&mut s.index);
-        pane.ui(ui, s, &idx, &CablesCan { add: true, rename: true, target: "" });
-        s.index = idx;
+        pane.ui(ui, s, &CablesCan { add: true, rename: true, target: "" });
     })
     .textures_delta
     .clear();

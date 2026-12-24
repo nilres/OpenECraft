@@ -4,11 +4,11 @@
 
 The project's data outside the pages, one rule per field of the project:
 
-- **A map, one file per entry** (`devices`, `plugs`, `strips`, `plc_cards`,
-  `import_sources`): `data/<field>/<x>/<key>.json`, the file a JSON object with the one key
-  of its entry (a device's file holds `{"-K1": {…}}`). `<x>` is one of 16 folders that keep
+- **A map, one file per entry** (`import_sources`, `foreign_keys`): `data/<field>/<x>/<key>.json`,
+  the file a JSON object with the one key of its entry. `<x>` is one of 16 folders that keep
   a folder small; the file name is a safe form of the key with a hash, so read the key from
-  the file, never from its name.
+  the file, never from its name. The rows of the devices, plugs, strips and PLC cards are in
+  group files ([record-group.md](record-group.md)).
 - **A list, one file per record** (`baselines` by `name`; `symbols` by `key` in a split
   project, a project folder keeps them in `library/`), with the order of the list in
   `data/<field>/order.json`.

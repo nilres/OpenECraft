@@ -25,6 +25,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
 /// [`run`]; `name` is the command, once it is known.
 fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, String> {
     let mut inv = args::parse(argv)?;
+    plugin_words(&mut inv);
     let lang = inv.options.lang.clone();
     let lang = lang.as_deref();
     if let Some(code) = lang {
@@ -40,11 +41,20 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if lang.is_none() && command != "mcp" {
         openecraft_i18n::init(None);
     }
+    trust(&inv.options, |k| std::env::var(k).ok())?;
     let mut session = Session::new(parts_server::Server::from_options(&inv.options));
     session.vault = vault::Vault::from_env();
-    session.plugins.load_env();
+    session.plugins_dir = openecraft_client::places::plugins_dir();
+    // The tools that install and remove plugins start none, so that a broken one can be updated or removed.
+    let external = !tools::plugins::MANAGE.contains(&command);
+    if external {
+        session.plugins.load_env();
+        if let Some(dir) = session.plugins_dir.clone().filter(|d| d.is_dir()) {
+            session.plugins.load_dir(&dir);
+        }
+    }
     session.templates = inv.options.templates.as_ref().map(std::path::PathBuf::from).or_else(openecraft_client::places::templates_dir);
-    if let Some(dir) = &inv.options.plugins {
+    if let Some(dir) = inv.options.plugins.as_ref().filter(|_| external) {
         session.plugins.load_dir(std::path::Path::new(dir));
     }
     for e in &session.plugins.errors {
@@ -67,6 +77,7 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if let Some(tool) = &tool {
         let names: Vec<String> = tool.params().iter().map(|p| p.name.to_string()).collect();
         inv = args::parse_for(argv, &names.iter().map(String::as_str).collect::<Vec<_>>())?;
+        plugin_words(&mut inv);
         session.server = parts_server::Server::from_options(&inv.options);
     }
     if inv.options.version {
@@ -151,6 +162,35 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     }
 }
 
+/// `plugin install <source>` and the like: the words after `plugin` as the tool `plugin_install` and its first parameter.
+fn plugin_words(inv: &mut args::Invocation) {
+    if inv.command.as_deref() != Some("plugin") {
+        return;
+    }
+    let action = inv.words.first().map(|w| format!("plugin_{w}"));
+    let Some(tool) = action.as_deref().and_then(|a| tools::plugins::MANAGE.iter().find(|t| **t == a)) else { return };
+    inv.words.remove(0);
+    inv.command = Some(tool.to_string());
+    if !inv.words.is_empty() {
+        let name = if *tool == "plugin_install" { "source" } else { "id" };
+        inv.params.insert(0, (name.to_string(), Some(inv.words.remove(0))));
+    }
+}
+
+/// `--trust` / `OPENECRAFT_TRUST`: the code counts for the servers the user named and for no
+/// other one a command reaches.
+fn trust(options: &args::Options, env: impl Fn(&str) -> Option<String>) -> Result<(), String> {
+    let given = |option: &Option<String>, name: &str| option.clone().or_else(|| env(name)).filter(|v| !v.trim().is_empty());
+    let Some(code) = given(&options.trust, "OPENECRAFT_TRUST") else { return Ok(()) };
+    let vault = given(&None, "OPENECRAFT_VAULT_URL");
+    let servers: Vec<String> = [given(&options.server, "OPENECRAFT_SERVER"), given(&options.project_server, "OPENECRAFT_PROJECT_SERVER"), vault].into_iter().flatten().collect();
+    if servers.is_empty() && options.trust.is_some() {
+        return Err(tr("--trust needs the server it is for: --server, --project-server or OPENECRAFT_VAULT_URL").to_string());
+    }
+    openecraft_client::pins::accept(&code, &servers);
+    Ok(())
+}
+
 /// Who works on the project, and the server a shared one is on.
 fn settle(session: &mut Session, options: &args::Options) -> Result<(), String> {
     session.set_author(options.author.clone());
@@ -190,7 +230,7 @@ fn unknown(name: &str) -> String {
 
 fn usage(session: &Session) -> String {
     let mut out = tr(
-        "Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n",
+        "Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n",
     )
     .to_string();
     let entries = tools::entries(session);
