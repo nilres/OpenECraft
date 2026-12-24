@@ -71,7 +71,9 @@ PR 1 gives the second half, PR 4 the first.
   status bar and *Properties*. A page that may not be deleted has *Delete page* off.
 - **Pages open in part.** On a page that is read only *Properties* stays open for an item of which some edit is accepted: the
   texts of a symbol, the data of its device or cable, the harness of a wire. On a page that may be drawn on, *Properties* names
-  the device that is kept, and its texts are off where the judge refuses them.
+  the device that is kept, and its texts are off where the judge refuses them. A further placement is asked about by its
+  function, in which its texts are edited. *Rename device* follows the right on the pages for the symbols of a device and the
+  right on the data for its row; a rename refused for other data that names the device is refused when it is made.
 - **Not built:** the lists beside the pages (devices, cables, parts, panel layout) do not mark what is kept, an edit there is
   refused with the reason; a bulk replacement of symbols does not leave such pages out, it is refused as a whole; grants
   changed while a project is open show once it is opened again.

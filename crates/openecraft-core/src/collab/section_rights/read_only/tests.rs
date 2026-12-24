@@ -54,6 +54,9 @@ fn agrees(prj: &Project, found: &ReadOnly, refused: impl Fn(&Project) -> bool) {
             check(format!("move {}", s.id), found.page(p.id).is_some(), &|n| n.pages[i].symbols[k].rot = 1);
         }
     }
+    for tag in prj.device_tags() {
+        check(format!("rename {tag}"), found.keeps_name(tag), &|n| crate::ops::rename_device(n, tag, "-X77"));
+    }
     for tag in prj.devices.keys() {
         check(format!("data of {tag}"), found.device(tag).is_some(), &|n| n.devices.get_mut(tag).unwrap().description = "new".into());
     }
@@ -129,6 +132,24 @@ fn rights_on_a_section_show_what_the_server_refuses() {
     // Told to the editor as they are.
     let told = serde_json::to_string(&whole).unwrap();
     assert_eq!(serde_json::from_str::<SectionRights>(&told).unwrap(), whole);
+}
+
+#[test]
+fn a_device_without_data_is_renamed_with_the_right_on_its_pages() {
+    let mut prj = wired();
+    ["-K1", "-K9"].iter().for_each(|tag| _ = prj.devices.remove(*tag));
+    let kept = |pages: Option<&str>, data: Option<&str>| {
+        let of = |s: Option<&str>| s.map(|s| if s.is_empty() { vec![] } else { vec![s.to_string()] });
+        let rights = SectionRights { pages: of(pages), data: of(data), review: true };
+        let found = rights.read_only(&prj);
+        agrees(&prj, &found, |next| rights.admit(&prj, &mut next.clone()).is_err());
+        ["-K1", "-K2", "-K9"].map(|tag| found.keeps_name(tag))
+    };
+    // -K2 has data, which needs the other right.
+    assert_eq!(kept(Some("Cabinet A"), Some("")), [false, true, true]);
+    assert_eq!(kept(None, Some("Cabinet A")), [false; 3]);
+    // The symbols are of the pages, whatever right there is on the data.
+    assert_eq!(kept(Some("Cabinet A"), None), [false, false, true]);
 }
 
 #[test]

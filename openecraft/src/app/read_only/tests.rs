@@ -95,6 +95,22 @@ fn a_branch_shows_the_pages_outside_its_section_read_only() {
 }
 
 #[test]
+fn a_placement_outside_the_section_is_edited_in_its_function_inside() {
+    let mut prj = plant();
+    // Further placements outside: of the contact of -K9 on page 1, and of its coil on page 2.
+    for (id, function) in [(23, 12), (24, 21)] {
+        let shown = SymbolInst { id, function, pos: openecraft_core::geom::p(id as f32 * 4.0, 100.0), ..prj.pages[1].symbols[0].clone() };
+        prj.pages[1].symbols.push(shown);
+    }
+    prj.subprojects.limit = Some(held::take(&prj, "sub", "Cabinet A").unwrap());
+    let (mut app, _ctx) = app(prj);
+    assert!(!select(&mut app, 1, 23).unwrap().1, "its text is that of the contact in the section");
+    assert!(app.session.prj.function_place(&app.session.prj.pages[1].symbols[2]).is_some_and(|(page, f)| (page, f.id) == (0, 12)));
+    assert!(text(&mut app, 0, 1), "which the branch may change");
+    assert!(select(&mut app, 1, 24).unwrap().1);
+}
+
+#[test]
 fn the_project_shows_a_held_section_read_only_until_it_is_released() {
     let mut prj = plant();
     let limit = held::take(&prj, "sub", "Cabinet A").unwrap();
@@ -132,6 +148,16 @@ fn a_shared_project_shows_what_the_user_has_no_rights_to() {
     assert!(app.editor.read_only && app.editor.read_only_reason.contains("Cabinet A"), "{}", app.editor.read_only_reason);
     assert_eq!((locks(&page), locks(&list)), (1, 1));
     assert!(select(&mut app, 1, 21).unwrap().1 && !select(&mut app, 1, 22).unwrap().1);
+    // The right on the pages alone renames a device that has no data yet, but selects no part for it.
+    let access = Access { entries: vec![Entry { scope: "plant/Cabinet A".into(), rights: [ProjectRight::EditPages].into(), deny: false }] };
+    app.remote.sections = SectionRights::of(&access, "plant");
+    app.remote.rights = [ProjectRight::EditPages].into();
+    // Opened again, which tells the new rights.
+    app.remote.shared.as_mut().unwrap().session.session = "s2".into();
+    select(&mut app, 0, 11);
+    assert!(app.cmd_enabled(Cmd::RenameDevice) && !app.cmd_enabled(Cmd::PartSelection));
+    select(&mut app, 0, 12);
+    assert!(!app.cmd_enabled(Cmd::RenameDevice), "-K9 is not of the section");
     // A page made here is not judged before it is in the section: its location is still to be set.
     app.session.prj.test_edit().pages.push(Page::new(200, "3", "", PageKind::Schematic));
     app.session.commit(true);

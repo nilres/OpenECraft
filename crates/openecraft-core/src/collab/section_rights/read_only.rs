@@ -18,6 +18,8 @@ pub struct ReadOnly {
     /// The devices and cables whose data may not change, by tag.
     devices: BTreeMap<String, String>,
     cables: BTreeMap<String, String>,
+    /// The devices that may not be renamed.
+    names: BTreeSet<String>,
     /// The data of the whole project may not change.
     project: bool,
 }
@@ -34,7 +36,11 @@ impl ReadOnly {
                 return;
             }
         };
+        let drawn: HashSet<&str> = judge.was.symbols.values().filter(|s| !s.is_cable_symbol()).map(|s| s.tag.as_str()).collect();
         for tag in &judge.was.devices {
+            if judge.renames(tag, drawn.contains(tag)).is_err() {
+                self.names.insert(tag.to_string());
+            }
             if let Err(e) = judge.device(&judge.data, tag) {
                 self.devices.entry(tag.to_string()).or_insert(e);
             }
@@ -91,6 +97,12 @@ impl ReadOnly {
         self.all.as_ref().or_else(|| self.devices.get(tag)).map(String::as_str)
     }
 
+    /// Whether the device `tag` may not be renamed: its symbols and its data decide, each by its own right. A rename that
+    /// also changes other data naming the device is refused only when it is made.
+    pub fn keeps_name(&self, tag: &str) -> bool {
+        self.all.is_some() || self.names.contains(tag)
+    }
+
     /// Why the data of the cable `tag` may not change.
     pub fn cable(&self, tag: &str) -> Option<&str> {
         self.all.as_ref().or_else(|| self.cables.get(tag)).map(String::as_str)
@@ -106,6 +118,7 @@ impl ReadOnly {
 
     /// Why nothing of the item `id` of the page `page` may change; none when some edit of it is accepted: on a page that
     /// is read only the texts of a symbol, the data of its device or cable, or the harness of a wire.
+    /// The label and the text of a further placement are those of its function, which the caller asks about.
     pub fn item(&self, page: &Page, id: u64) -> Option<&str> {
         let why = self.page(page.id)?;
         let cable = |tag: &str| !tag.is_empty() && self.cable(tag).is_none();

@@ -36,9 +36,13 @@ impl App {
         self.page_held_by_other(page) || self.limits().any(|l| l.keeps(id))
     }
 
-    /// Why nothing of the item `id` of the current page may change because of working sections.
+    /// Why nothing of the item `id` of the current page may change because of working sections. The label and the text of a
+    /// further placement are edited in its function, which may be on a page that is open.
     fn item_outside(&self, id: u64) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
+        if page.symbols.iter().any(|s| s.id == id && s.is_placement() && self.function_held(s).is_none()) {
+            return None;
+        }
         self.limits().find_map(|l| l.item(page, id).map(String::from))
     }
 
@@ -51,6 +55,11 @@ impl App {
     /// Working sections keep the data of the device `tag`.
     pub(super) fn device_outside(&self, tag: &str) -> bool {
         self.limits().any(|l| l.device(tag).is_some())
+    }
+
+    /// Working sections keep the name of the device `tag`.
+    pub(super) fn name_outside(&self, tag: &str) -> bool {
+        self.limits().any(|l| l.keeps_name(tag))
     }
 
     /// What working sections keep of the selected items (none: of the page): the reason, and whether nothing of them may
