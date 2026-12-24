@@ -340,3 +340,17 @@ fn feed_through_terminals_pass_the_number_on() {
     renumber(&mut prj, &open, &bridged, true);
     assert_ne!(number_at(&prj, terminal, 0), number_at(&prj, terminal, 1));
 }
+
+#[test]
+fn the_wires_of_a_net_are_found_in_any_order() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut net = openecraft_core::netlist::Net { wires: prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.wires.iter().map(move |w| (i, w.id))).collect(), ..Default::default() };
+    let mut ids: Vec<u64> = net.wires.iter().map(|w| w.1).collect();
+    ids.sort_unstable();
+    // A wire deleted since the netlist was built is left out.
+    net.wires.insert(1, (0, u64::MAX));
+    for _ in 0..2 {
+        assert_eq!(openecraft_core::wirenum::wires_of(&prj, &net).iter().map(|w| w.id).collect::<Vec<_>>(), ids);
+        net.wires.reverse();
+    }
+}

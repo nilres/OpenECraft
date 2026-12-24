@@ -1922,7 +1922,7 @@ fn the_diagonal_takes_the_colour_of_its_wire() {
     prj.wire_colors = true;
     prj.pages[0].wires[1].color = "GNYE".into();
     let an = Analysis::build(&prj);
-    let colors = crate::potentials::wire_colors(&prj, &an.netlist, &an.open);
+    let colors = crate::potentials::wire_colors(&prj, &an.netlist, &an.open, None);
     let parts = crate::potentials::color_parts(&colors[&2]);
     assert_eq!(parts.len(), 2);
     // Both colours of the green-yellow wire, the second dashed over the first.
