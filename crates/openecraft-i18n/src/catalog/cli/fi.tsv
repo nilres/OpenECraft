@@ -224,7 +224,7 @@ Only list what the import would change (default: true)	Luettele vain, mitä tuon
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään
 Only the boxes of this macro (default: of every macro)	Vain tämän makron laatikot (oletus: kaikkien makrojen)
 Only the command line names another program for git to run	Vain komentorivi voi määrittää toisen ohjelman gitin suoritettavaksi
-Only the findings of this check: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash or stray	Vain tämän tarkistuksen havainnot: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash tai stray
+Only the findings of this check: part, duplicate, number_case, file_clash, current_power, read, file_name, canonical, beside, clash or stray	Vain tämän tarkistuksen havainnot: part, duplicate, number_case, file_clash, current_power, read, file_name, canonical, beside, clash tai stray
 Only the pages of this report block; default all report pages	Vain tämän raporttilohkon sivut; oletuksena kaikki raporttisivut
 Only the projects that match these search terms	Vain näitä hakuehtoja vastaavat projektit
 Only this device	Vain tämä laite

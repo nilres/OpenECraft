@@ -37,7 +37,7 @@ fn inks_round_trip_through_their_codes() {
     for ink in [Ink::Line, Ink::Wire, Ink::Text, Ink::Frame, Ink::FrameText, Ink::Selected, Ink::Highlight, Ink::Ghost, Ink::Pin, Ink::CrossRef, Ink::Error, Ink::Plate, Ink::Fill, Ink::Paper, Ink::Color([0, 0, 0]), Ink::Color([1, 200, 255])] {
         assert_eq!(ink_of(ink_code(ink)), ink);
     }
-    assert_eq!(size_of::<Vertex>(), 36);
+    assert_eq!(size_of::<Vertex>(), 40);
 }
 
 #[test]
@@ -137,25 +137,30 @@ fn small_reference_drawing_items_are_dropped_at_a_view() {
     b.line(p(0.0, 0.0), p(10.0, 10.0), 0.18, Ink::Line, false);
     let s = b.finish(None);
     let pal = Palette::with_sheet(false, false);
-    let at = |zoom: f32| s.expand(&View { origin: Pos2::ZERO, zoom, ppp: 1.0, pal: &pal });
+    let at = |zoom: f32| s.expand(&View { origin: Pos2::ZERO, zoom, ppp: 1.0, pal: &pal, atlas: [1, 1] });
     let (far, near) = (at(0.25), at(4.0));
     // Under half a pixel the line and the circle are left out; the plain line stays.
     assert_eq!(far.vertices.len(), 8);
     assert!(near.vertices.len() > 16, "{}", near.vertices.len());
 }
 
+/// One frame of a new window of 400 × 300 points.
+fn frame(ppp: f32, mut f: impl FnMut(&Painter)) -> egui::FullOutput {
+    let viewports = std::iter::once((ViewportId::ROOT, ViewportInfo { native_pixels_per_point: Some(ppp), ..Default::default() })).collect();
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(400.0, 300.0))), viewports, ..Default::default() };
+    let mut out = egui::Context::default().run_ui(input, |ui| f(ui.painter()));
+    out.textures_delta.clear();
+    out
+}
+
 /// What the painter draws for `f` at a view, tessellated by egui (without its prepared discs,
 /// which the scene's circles are not compared with).
 fn painter_mesh(origin: Pos2, zoom: f32, ppp: f32, dark: bool, f: &dyn Fn(&mut dyn Draw)) -> Mesh {
-    let ctx = egui::Context::default();
-    let viewports = std::iter::once((ViewportId::ROOT, ViewportInfo { native_pixels_per_point: Some(ppp), ..Default::default() })).collect();
-    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(400.0, 300.0))), viewports, ..Default::default() };
     let pal = Palette::with_sheet(dark, dark);
-    let mut out = ctx.run_ui(input, |ui| {
-        let mut d = EguiDraw { painter: ui.painter(), origin, zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
+    let out = frame(ppp, |painter| {
+        let mut d = EguiDraw { painter, origin, zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
         f(&mut d);
     });
-    out.textures_delta.clear();
     let options = TessellationOptions { prerasterized_discs: false, ..Default::default() };
     let mut t = Tessellator::new(out.pixels_per_point, options, [1, 1], Vec::new());
     let mut mesh = Mesh::default();
@@ -169,7 +174,13 @@ fn scene_mesh(origin: Pos2, zoom: f32, ppp: f32, dark: bool, f: &dyn Fn(&mut dyn
     let mut b = SceneBuilder::default();
     f(&mut b);
     let pal = Palette::with_sheet(dark, dark);
-    b.finish(None).expand(&View { origin, zoom, ppp, pal: &pal })
+    let (mut scene, mut mesh) = (b.finish(None), Mesh::default());
+    frame(ppp, |painter| {
+        let view = View { atlas: [1, 1], ..View::of(painter, origin, zoom, &pal) };
+        scene.lay_out(&mut texts::Texts::default(), painter, &view);
+        mesh = scene.expand(&view);
+    });
+    mesh
 }
 
 /// The scene's triangles at a view are the painter's: the same vertices, colours and triangles.
@@ -223,6 +234,58 @@ fn outlines_and_fills_are_the_painters() {
         d.circle(p(10.0, 10.0), 3.0, 0.25, Ink::Line, false);
         d.circle(p(20.0, 10.0), 0.4, 0.0, Ink::Wire, true);
     });
+}
+
+#[test]
+fn texts_are_the_painters() {
+    let plain = TextStyle::plain(4.0, Anchor::Left, VAnchor::Bottom);
+    let styles = [
+        ("plain", plain),
+        ("bold", TextStyle { bold: true, ..plain }),
+        ("italic", TextStyle { italic: true, ..plain }),
+        ("underlined", TextStyle { underline: true, ..plain }),
+        ("narrow", TextStyle { width: 0.7, ..plain }),
+        ("mono", TextStyle { font: PropFont::Mono, ..plain }),
+        ("centred", TextStyle { h: Anchor::Center, v: VAnchor::Middle, ..plain }),
+        ("turned", TextStyle { angle: 90.0, h: Anchor::Right, ..plain }),
+        ("all", TextStyle { angle: 30.0, bold: true, italic: true, underline: true, width: 1.2, v: VAnchor::Top, ..plain }),
+    ];
+    for (name, st) in styles {
+        for text in ["Motor -M1", "two\nlines"] {
+            for ink in [Ink::Text, Ink::Color([0, 0, 0]), Ink::Color([200, 30, 30])] {
+                same_as_painter(name, &|d| d.styled_text(p(20.2, 15.1), text, &st, ink));
+            }
+        }
+    }
+    // Under three points the painter draws none, whatever size it was laid out for.
+    let mut b = SceneBuilder::default();
+    b.styled_text(p(20.0, 15.0), "Motor", &plain, Ink::Text);
+    let mut s = b.finish(None);
+    let pal = Palette::with_sheet(false, false);
+    frame(1.0, |painter| {
+        let near = View::of(painter, Pos2::ZERO, 2.0, &pal);
+        assert_eq!(s.lay_out(&mut texts::Texts::default(), painter, &near).texts, 1);
+        assert!(!s.expand(&near).is_empty());
+        assert!(s.expand(&View { zoom: 0.4, ..near }).is_empty());
+    });
+}
+
+#[test]
+fn a_large_drawing_is_cut_into_chunks() {
+    let mut b = SceneBuilder::default();
+    b.item(Some(7));
+    b.detail(Some(1.0));
+    for i in 0..1200 {
+        b.line(p(0.0, i as f32), p(10.0, i as f32), 0.25, Ink::Line, false);
+    }
+    b.item(Some(8));
+    b.line(p(0.0, 0.0), p(10.0, 0.0), 0.25, Ink::Line, false);
+    let s = b.finish(None);
+    let keys: Vec<(Owner, u32)> = s.chunks.iter().map(|c| (c.key.owner, c.key.n)).collect();
+    assert_eq!(keys, [(Owner::Item(7), 0), (Owner::Item(7), 1), (Owner::Item(7), 2), (Owner::Item(8), 0)]);
+    let lines: usize = s.chunks[..3].iter().map(|c| c.geometry.pieces.len()).sum();
+    assert_eq!(lines, 1200);
+    assert!(s.chunks[..3].iter().all(|c| c.geometry.vertices.iter().all(|v| v.detail == 1.0)), "the size of the items goes on");
 }
 
 /// How far a mesh reaches beyond the area from `min` to `max`.

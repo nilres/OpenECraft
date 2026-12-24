@@ -19,6 +19,27 @@ fn the_path_follows_from_the_part_number() {
 }
 
 #[test]
+fn a_slash_in_the_number_is_written_as_percent_two_f() {
+    assert_eq!(stem("TB.LNPG/M63"), "TB/LNPG%2FM63");
+    assert_eq!(stem("TB.LNPB/M63"), "TB/LNPB%2FM63");
+    assert_eq!(stem("ASS.A-MCSSP-80200/G"), "ASS/A-MCSSP-80200%2FG");
+    assert_eq!(stem("ETN.FAZ-B5/1-NA"), "ETN/FAZ-B5%2F1-NA");
+    assert_eq!(stem("ALPHA.1181/15C"), "ALPHA/1181%2F15C");
+    assert_eq!(stem("FAN.R-2000iC/210F"), format!("FAN/R-2000iC%2F210F~{}", hash("FAN.R-2000iC/210F")));
+    assert_eq!(stem("LUE.A3321/004"), "LUE/A3321%2F004");
+    assert_eq!(stem("WAGO.750-306/000-005"), "WAGO/750-306%2F000-005");
+    // The `/` of the number is not a folder: the stem still has one `/`, of the prefix.
+    for number in ["TB.LNPG/M63", "WAGO.750-306/000-005", "ASS.A-MCSSP-80200/G"] {
+        assert_eq!(stem(number).matches('/').count(), 1, "{number}");
+        assert!(!stem(number).contains("/M63") && !stem(number).split('/').nth(1).unwrap().contains('/'), "{number}");
+    }
+    // `%` is escaped too, so a number that already holds `%2F` is another file.
+    assert_eq!(stem("TB.LNPG%2FM63"), "TB/LNPG%252FM63");
+    assert_ne!(stem("TB.LNPG/M63"), stem("TB.LNPG%2FM63"));
+    assert_ne!(stem("TB.LNPG/M63"), stem("TB.LNPG_M63"));
+}
+
+#[test]
 fn each_unsafe_character_is_escaped() {
     for (c, hex) in [('/', "2F"), ('\\', "5C"), (':', "3A"), ('*', "2A"), ('?', "3F"), ('"', "22"), ('<', "3C"), ('>', "3E"), ('|', "7C"), ('%', "25"), ('~', "7E"), ('`', "60"), ('\t', "09"), ('\u{7f}', "7F")] {
         assert_eq!(stem(&format!("A1.B{c}C")), format!("A1/B%{hex}C"), "{c:?}");

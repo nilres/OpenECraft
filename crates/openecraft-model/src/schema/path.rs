@@ -536,6 +536,7 @@ pub fn reference(prj: &Project, obj: &Object) -> String {
         Object::Wire(id) => format!("wire:{id}"),
         Object::Issue(key) => format!("issue:{key}"),
         Object::Comment(id) => format!("comment:{id}"),
+        Object::Place(key) => format!("place:{key}"),
         Object::Derived(kind, i) => format!("{}:{i}", kind.key()),
     }
 }

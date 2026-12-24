@@ -782,8 +782,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   als ein Projekt sie schreibt (`file_name`, `canonical`), ein Bild oder 3D-Modell in der
   Artikeldatei statt daneben (`beside`), eine Artikeldatei an der Stelle eines 3D-Modells
   (`clash`), ein Varianteneintrag, der nicht lesbar ist, oder eine doppelte ID (`variant`), Dateien, die zu keinem Artikel gehören (`stray`), Artikel, die der
-  Artikelserver ablehnen würde (`part`), und Artikelnummern, die doppelt oder in anderer
-  Schreibweise vorkommen (`duplicate`, `number_case`); dann schlägt es fehl, mit den
+  Artikelserver ablehnen würde (`part`), Artikelnummern, die doppelt oder in anderer
+  Schreibweise vorkommen (`duplicate`, `number_case`), und zwei Nummern, die dieselbe
+  Datei hätten (`file_clash`); dann schlägt es fehl, mit den
   Befunden als JSON in der letzten Zeile. Warnungen sind Werte, die nicht zusammenpassen,
   ein Strom weit über Leistung durch Spannung (`current_power`). `--check` zeigt die
   Befunde einer Prüfung allein. Eine fehlende Lizenz ist nur mit `--shared true` ein
@@ -892,7 +893,7 @@ Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` d
 des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
 Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
-`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das jedes Mal auf den Benutzer wartet, auch mit `dry_run`; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
+`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das jedes Mal auf den Benutzer wartet, auch mit `dry_run`, und seine Befehle dann ohne weitere Nachfrage ausführt: Die Statusleiste des Desktop-Editors zeigt es mit *Programm pausieren* und *Programm stoppen*, und *Rückgängig* nimmt es zurück; es ruft keinen ändernden Befehl eines externen Plugins auf, der nicht immer erlaubt ist; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
 nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
 schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das
