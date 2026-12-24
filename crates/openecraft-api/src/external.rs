@@ -14,6 +14,7 @@
 
 use crate::params::{Param, Text};
 use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry, Table};
+use crate::trust::{may_change, Unchanged};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::{graphics_apart, Project};
 use openecraft_core::report_queries::Area;
@@ -54,6 +55,9 @@ pub type Transport = Arc<dyn Fn(&Value) -> Result<Value, String> + Send + Sync>;
 pub(crate) struct Manifest {
     #[serde(flatten)]
     pub(crate) info: Info,
+    /// Who made it, as the plugin says itself.
+    #[serde(default)]
+    pub(crate) author: String,
     /// The lowest API version the plugin runs with.
     #[serde(default = "first_api")]
     api: u32,
@@ -555,17 +559,20 @@ pub struct External {
     graphics: bool,
     /// Its folder, where its PLC gateways start.
     dir: PathBuf,
+    /// Asked before each start of one of its programs.
+    unchanged: Unchanged,
 }
 
 impl External {
     pub fn new(info: Info, transport: Transport) -> External {
-        External { info, transport, graphics: true, dir: PathBuf::from(".") }
+        External { info, transport, graphics: true, dir: PathBuf::from("."), unchanged: may_change() }
     }
 
-    /// The plugin in folder `dir`.
-    pub fn open(dir: &Path) -> Result<External, String> {
+    /// The plugin in folder `dir`, whose programs start only while `unchanged` says so.
+    pub fn open(dir: &Path, unchanged: Unchanged) -> Result<External, String> {
         let m = manifest(dir)?;
-        Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+        let transport = process(dir.to_path_buf(), m.run, TIMEOUT, unchanged.clone());
+        Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), unchanged, ..External::new(m.info, transport) })
     }
 }
 
@@ -612,6 +619,8 @@ fn command(dir: &Path, program: &Path, args: &[String]) -> std::process::Command
         .current_dir(dir)
         .env("PYTHONUTF8", "1")
         .env("PYTHONIOENCODING", "utf-8")
+        // Its cache files would change the folder of the plugin.
+        .env("PYTHONDONTWRITEBYTECODE", "1")
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped());
@@ -625,8 +634,9 @@ fn alternative(program: &Path) -> Option<PathBuf> {
 }
 
 /// Runs the program once per request; stops it after `timeout` (an event sooner: [`time_for`]).
-fn process(dir: PathBuf, run: Vec<String>, timeout: Duration) -> Transport {
+fn process(dir: PathBuf, run: Vec<String>, timeout: Duration, unchanged: Unchanged) -> Transport {
     Arc::new(move |request: &Value| {
+        unchanged()?;
         let timeout = time_for(request, timeout);
         // A program given by path is found in the plugin folder.
         let program = if run[0].contains(['/', '\\']) && dir.join(&run[0]).exists() { dir.join(&run[0]) } else { PathBuf::from(&run[0]) };
@@ -1136,7 +1146,7 @@ impl Plugin for External {
             });
         }
         for g in desc.plc_gateways {
-            reg.plc_backend(gateway::backend(&self.dir, g));
+            reg.plc_backend(gateway::backend(&self.dir, g, self.unchanged.clone()));
         }
         Ok(())
     }

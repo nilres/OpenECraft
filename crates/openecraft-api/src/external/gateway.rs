@@ -59,10 +59,11 @@ impl Default for Timeouts {
 }
 
 /// The PLC backend of a gateway of the plugin in `dir`.
-pub(super) fn backend(dir: &Path, d: GatewayDesc) -> PlcBackend {
+pub(super) fn backend(dir: &Path, d: GatewayDesc, unchanged: crate::trust::Unchanged) -> PlcBackend {
     let starts = Some(format!("{} ({})", d.run.join(" "), dir.display()));
     let (dir, run, name) = (dir.to_path_buf(), d.run, d.name.clone());
     let open = move |setup: &PlcSetup, args: &Args| -> Result<Box<dyn PlcLink>, PlcError> {
+        unchanged().map_err(PlcError::new)?;
         Ok(Box::new(Gateway::open(&dir, &run, &name, setup, args.0, Timeouts::default())?))
     };
     let title = if d.title.is_empty() { d.name.clone() } else { d.title };

@@ -91,7 +91,7 @@ fn a_plugin_installs_from_a_repository_updates_to_a_newer_tag_and_uninstalls() {
     assert!(!installer.plugin_dir("notes").join(".git").exists());
     // The plugin is found where it is loaded from, and was not started until now.
     let mut plugins = Plugins::default();
-    plugins.load_dir(&tmp.0.join("plugins"));
+    plugins.load_dir(&tmp.0.join("plugins"), &|_: &crate::trust::Candidate| crate::trust::Verdict::Load(crate::trust::may_change()));
     assert!(plugins.errors.len() == 1 && plugins.errors[0].contains("openecraft-no-such-program"), "{:?}", plugins.errors);
     assert_eq!(kind_of(&installer.install(&url, "", None).unwrap_err()), ErrorKind::NameConflict);
     assert_eq!((installer.newer("notes").unwrap(), installer.update("notes", None).unwrap()), (None, None));
