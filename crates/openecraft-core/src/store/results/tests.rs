@@ -112,7 +112,7 @@ fn the_keys_name_everything_the_project_holds() {
     assert_eq!(changed(|p| p.pages[1].name.push('x')), [1]);
     assert_eq!(changed(|p| p.pages[1].graphics_mut().shapes_mut().push(Default::default())), [1], "its drawing");
     assert!(changed(|p| p.parts[0].description.push('x')).is_empty(), "a part is not of a page");
-    assert!(changed(|p| p.revisions.push(crate::model::revision::Revision { pages: crate::model::revision::Snapshot(Arc::new(vec![p.pages[0].clone()])), ..Default::default() })).is_empty());
+    assert!(changed(|p| p.revisions.push(crate::model::revision::Revision { pages: crate::model::revision::Snapshot(Arc::new(vec![p.pages[0].clone()].into())), ..Default::default() })).is_empty());
     let other = Keys::of(&prj, "de").unwrap();
     assert!(other.project != keys.project && all.iter().all(|i| other.pages[*i] != keys.pages[*i]));
 }

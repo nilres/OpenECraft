@@ -11,7 +11,7 @@
 use super::cache::{self, Context, Write, CODEC, DIR};
 use super::layout::FOLDER_LAYOUT;
 use crate::fsys::Fs;
-use crate::model::{graphics_apart, Page, Project};
+use crate::model::{graphics_apart, PageList, Project};
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::io::Write as _;
@@ -103,10 +103,10 @@ impl Keys {
 
 /// The hash of each page: what it holds, and its drawing. That of a page on disk is known by the
 /// hash of its graphics file, which is not read; none with one whose file could not be read.
-fn pages(pages: &[Page]) -> Option<Vec<blake3::Hash>> {
-    crate::parallel::par_map(pages, |page| match page.graphics_on_disk().filter(|cell| cell.failed().is_none()) {
-        Some(cell) => graphics_apart(|| hash(&(cell.file_hash(), page))),
-        None => hash(&("", page)),
+fn pages(pages: &PageList) -> Option<Vec<blake3::Hash>> {
+    crate::parallel::par_map(pages.as_arcs(), |page| match page.graphics_on_disk().filter(|cell| cell.failed().is_none()) {
+        Some(cell) => graphics_apart(|| hash(&(cell.file_hash(), &**page))),
+        None => hash(&("", &**page)),
     })
     .into_iter()
     .collect()
