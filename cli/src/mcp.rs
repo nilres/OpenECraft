@@ -220,6 +220,30 @@ pub(crate) fn within(root: Option<&Path>, path: &Path) -> Result<(), String> {
     Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", shown(path), shown(&root))))
 }
 
+/// [`within`] for a library folder or a file in it (`library_sync::folder_of`), with the links in what a sync or the
+/// company library reads there: `library/<standard>/<kind>/<folder>/<file>` and `history/<client>/<segment>`.
+pub(crate) fn library_within(root: Option<&Path>, path: &Path) -> Result<(), String> {
+    within(root, path)?;
+    if root.is_none() {
+        return Ok(());
+    }
+    let dir = if path.is_file() { path.parent().unwrap_or(path) } else { path };
+    let mut folders = vec![dir.join(openecraft_core::storage::library::DIR), dir.join(openecraft_core::store::history::DIR)];
+    folders.iter().try_for_each(|f| within(root, f))?;
+    // Not deeper than what is read: a link can lead to a folder around it.
+    for _ in 0..4 {
+        let mut below = Vec::new();
+        for entry in folders.iter().filter_map(|f| std::fs::read_dir(f).ok()).flatten().flatten() {
+            if !entry.file_type().is_ok_and(|t| t.is_file()) {
+                within(root, &entry.path())?;
+                below.push(entry.path());
+            }
+        }
+        folders = below;
+    }
+    Ok(())
+}
+
 /// The file and folder parameters of a call of the tool `tool` lie in `root`.
 fn confine(root: &Path, tool: &str, params: &[Param], args: &Map<String, Value>) -> Result<(), String> {
     path_values(tool, params, args).into_iter().try_for_each(|(_, path)| within(Some(root), Path::new(path)))

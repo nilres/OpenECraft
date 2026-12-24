@@ -267,10 +267,10 @@ impl Session {
         crate::mcp::within(self.mcp_root.as_deref(), path)
     }
 
-    /// [`Session::may_use`] for the company library, whose folder the project names.
+    /// [`Session::may_use`] for the company library, whose folder the project names, and the links in it.
     pub fn may_use_master(&self) -> Result<(), String> {
         let master = self.project()?.standards.master(openecraft_core::model::standards::GENERAL);
-        master.map_or(Ok(()), |m| self.may_use(Path::new(m)))
+        master.map_or(Ok(()), |m| crate::mcp::library_within(self.mcp_root.as_deref(), Path::new(m)))
     }
 
     /// A session of its own for one project of `run_script`: it has the parts server, the vault and the plugins of

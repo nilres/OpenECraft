@@ -669,8 +669,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   del servidor indican la carpeta al agente. También vale para las rutas que una herramienta
   toma del proyecto: `reload_reference_drawings` rechaza uno por uno los archivos vinculados
   fuera de ella (`code` `refused`) y lee los demás, `sync_library`, `import_into` y `export`
-  no leen ninguna biblioteca maestra (`set_library_master`) fuera de ella. Las carpetas
-  ajustadas en este equipo (`OPENECRAFT_TEMPLATES`, los plugins) pueden estar en otro lugar.
+  no leen ninguna biblioteca maestra (`set_library_master`) fuera de ella ni
+  ninguna con un enlace que lleve fuera. Las carpetas ajustadas en este equipo
+  (`OPENECRAFT_TEMPLATES`, los plugins) pueden estar en otro lugar.
 - `OPENECRAFT_SCRIPT_TRIGGERS` nombra los scripts guardados de un proyecto que pueden
   ejecutarse solos tras los cambios de su `on`, separados por comas, `*` para todos; sin ella
   ninguno lo hace ([Scripts guardados](plugins.md#scripts-guardados)).

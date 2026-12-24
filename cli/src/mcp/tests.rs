@@ -752,6 +752,69 @@ fn the_company_library_of_the_project_stays_in_the_root_folder() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// A library folder in the root folder with a link out of it, at every level a sync or the company library reads.
+#[test]
+fn a_link_in_a_library_folder_does_not_lead_out_of_the_root_folder() {
+    let base = crate::testing::temp_dir("mcp-library-links").canonicalize().unwrap();
+    let (root, elsewhere) = (base.join("root"), base.join("elsewhere"));
+    let company = root.join("company");
+    std::fs::create_dir_all(&company).unwrap();
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    let text = |p: &Path| p.display().to_string();
+    let file = root.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    let manifest = company.join("company.oecproj");
+    for (name, args) in [
+        ("new_project", json!({})),
+        ("set_import_scheme", json!({ "scheme": { "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } } })),
+        ("set_export_profile", json!({ "profile": { "name": "Wires", "exporter": "wire_list" } })),
+        ("save_project", json!({ "path": text(&manifest) })),
+        ("new_project", json!({ "demo": true })),
+        ("set_library_master", json!({ "folder": text(&company) })),
+    ] {
+        let r = call_tool(&mut s, name, args);
+        assert_eq!(r["isError"], false, "{name}: {r}");
+    }
+    std::fs::create_dir_all(company.join("history/client")).unwrap();
+    let calls = [
+        ("sync_library", json!({ "dry_run": true })),
+        ("sync_library", json!({ "source": text(&company), "dry_run": true })),
+        ("sync_library", json!({ "source": text(&manifest), "dry_run": true })),
+        ("import_into", json!({ "path": text(&file), "scheme": "ERP" })),
+        ("export", json!({ "profile": "Wires" })),
+    ];
+    let answers = |s: &mut Session| calls.clone().map(|(name, args)| call_tool(s, name, args));
+    let read = answers(&mut s);
+    assert!(read.iter().all(|r| r["isError"] == false), "{read:?}");
+    // A link that stays in the root folder is followed.
+    let (library, shared) = (company.join("library"), root.join("shared"));
+    std::fs::rename(&library, &shared).unwrap();
+    link_folder(&shared, &library);
+    assert!(answers(&mut s).iter().all(|r| r["isError"] == false));
+    std::fs::remove_file(&library).or_else(|_| std::fs::remove_dir(&library)).unwrap();
+    std::fs::rename(&shared, &library).unwrap();
+
+    for at in ["library", "library/general", "library/general/export_profile", "history", "history/client"] {
+        let (link, target) = (company.join(at), elsewhere.join("target"));
+        std::fs::rename(&link, &target).unwrap();
+        link_folder(&target, &link);
+        let there = answers(&mut s);
+        for r in &there {
+            assert_eq!((&r["isError"], &r["structuredContent"]["code"]), (&json!(true), &json!("refused")), "{at}: {r}");
+        }
+        // The answers do not tell whether the target is there.
+        let away = elsewhere.join("away");
+        std::fs::rename(&target, &away).unwrap();
+        assert_eq!(answers(&mut s), there, "{at}");
+        std::fs::remove_file(&link).or_else(|_| std::fs::remove_dir(&link)).unwrap();
+        std::fs::rename(&away, &link).unwrap();
+    }
+    assert_eq!(answers(&mut s), read);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 #[test]
 fn a_link_whose_target_is_missing_leads_out_of_the_root_folder_too() {
     let base = crate::testing::temp_dir("mcp-dangling-link").canonicalize().unwrap();
