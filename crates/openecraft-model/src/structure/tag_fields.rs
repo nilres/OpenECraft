@@ -71,7 +71,7 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
         Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
         Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
-        Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
+        Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) | Item::StructureBox(_) | Item::MacroBox(_) | Item::RefDrawing(_) => {}
     });
     for c in &mut prj.cables {
         f(Kind::Cable, &mut c.tag);

@@ -276,6 +276,24 @@ fn a_symbol_moved_to_another_page_is_found_on_that_page() {
 }
 
 #[test]
+fn an_op_that_names_another_page_changes_the_page_that_holds_its_object() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value, PROJECT};
+    let (prj, _, page) = setup();
+    let sym = prj.pages[index(&prj, page)].symbols[0].clone();
+    let other = prj.pages.iter().find(|p| p.id != page).map(|p| p.id).unwrap();
+    let text = |s: &str| Value::Text(s.into());
+    let set_prop = |object, on, prop| Op::Typed(TypedOp::SetProp { object, page: on, prop, before: text(""), after: text("x") });
+    let of = |op| ChangeSet::of_ops_in(&[op], &prj);
+    assert_eq!(of(set_prop(sym.id, page, PropRef::SymbolLabel)), set(&[Input::Page(page)]));
+    assert_eq!(of(set_prop(sym.id, other, PropRef::SymbolLabel)), set(&[Input::Page(page), Input::Page(other)]));
+    let object = Object::Symbol(Box::new(sym.clone()));
+    assert!(of(Op::Typed(TypedOp::Update { object: sym.id, page: other, before: object.clone(), after: object })).contains(Input::Page(page)));
+    // A property of a page: the page itself.
+    assert_eq!(of(set_prop(page, PROJECT, PropRef::PageName)), set(&[Input::Page(page)]));
+    assert!(of(set_prop(page, other, PropRef::PageName)).contains(Input::Page(page)));
+}
+
+#[test]
 fn an_applied_device_row_is_named_by_the_id_of_its_device() {
     use openecraft_core::engine::{Op, TypedOp};
     let (mut prj, _, _) = setup();

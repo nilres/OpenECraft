@@ -169,12 +169,19 @@ pub fn size_wires(prj: &mut Project) -> usize {
             *rated = rated.max(o.rated);
         }
     }
+    // The wires of a cable core, as their connections read them from the core rows.
+    let cabled: std::collections::HashSet<(usize, u64)> = {
+        let connections = crate::netlist::cored(prj, &nl, &open);
+        let cores = crate::netlist::wire_cores(&connections);
+        let wires = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().map(move |w| (pi, w)));
+        wires.filter(|&(pi, w)| !crate::netlist::wire_core(&cores, pi, w).0.is_empty()).map(|(pi, w)| (pi, w.id)).collect()
+    };
     let mut changed = 0;
     for (n, rated) in needed {
         let Some(mm2) = cross_section_for(prj, rated) else { continue };
         let cs = format!("{mm2} mm²");
         for &(pi, wid) in &open.nets[n].wires {
-            if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == wid && w.cable.is_empty()) {
+            if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == wid && !cabled.contains(&(pi, wid))) {
                 w.cross_section = cs.clone();
                 changed += 1;
             }

@@ -854,7 +854,7 @@ fn a_general_rule_leads_the_wires_it_names() {
     assert!(Analysis::build(&c.prj).wiring == start.wiring);
 }
 
-/// All cables are led through a routing path, and out of the ducts they run in; a cable laid by hand is left as it is.
+/// All cables are led through a duct and, when the rule says so, out of it; a frozen route is left as it is.
 #[test]
 fn a_general_rule_leads_the_cables() {
     let mut s = demo();
@@ -867,23 +867,32 @@ fn a_general_rule_leads_the_cables() {
         let runs = |i: &routing3d::RoutedItem| i.stretches().iter().any(|(_, pts)| routing3d::duct_runs(&l.enclosures[0], &pts.iter().map(|q| openecraft_core::parts::vec3::sub(*q, pos)).collect::<Vec<_>>()).iter().any(|r| r.duct == duct && r.to - r.from > 60.0));
         cables(an).iter().filter(|i| runs(i)).map(|i| i.key.clone()).collect::<Vec<_>>()
     };
-    let duct = layout(&s).enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct).map(|i| i.id).find(|&d| !in_duct(&start, &layout(&s), d).is_empty()).expect("a duct with a cable");
-    let made = run(&mut s, "add_route_rule", json!({ "all": "cables", "avoid": duct.to_string() })).unwrap();
-    assert_eq!((made["all"].as_str(), made["steps"][0]["take"].as_str()), (Some("cables"), Some("avoid")));
-    let an = Analysis::build(s.project().unwrap());
+    let led = |an: &Analysis| cables(an).iter().filter(|i| i.ruled.led).map(|i| i.key.clone()).collect::<Vec<_>>();
     let skipped = |an: &Analysis| cables(an).iter().filter(|i| !i.ruled.skipped.is_empty()).map(|i| i.key.clone()).collect::<Vec<_>>();
+    let through = |duct: u64| {
+        let mut prj = s.project().unwrap().clone();
+        prj.layout.route_rules.push(RouteRule { id: 1, applies_to: RuleTarget::Cables, steps: vec![RouteStep { take: Take::Through, object: duct }] });
+        Analysis::build(&prj)
+    };
+    let plate = layout(&s).enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect::<Vec<_>>();
+    let duct = plate.into_iter().find(|&d| in_duct(&start, &layout(&s), d).is_empty() && !led(&through(d)).is_empty()).expect("a duct a cable can be led through");
+    let made = run(&mut s, "add_route_rule", json!({ "all": "cables", "through": duct.to_string() })).unwrap();
+    assert_eq!((made["all"].as_str(), made["steps"][0]["take"].as_str()), (Some("cables"), Some("through")));
+    let an = Analysis::build(s.project().unwrap());
     assert_eq!(cables(&an).len(), cables(&start).len(), "every cable still has a way");
-    assert!(cables(&an).iter().any(|i| i.ruled.led));
-    assert!(in_duct(&an, &layout(&s), duct).iter().all(|k| skipped(&an).contains(k)), "only what finds no way round it stays: {:?}", in_duct(&an, &layout(&s), duct));
+    assert!(led(&an).iter().all(|k| in_duct(&an, &layout(&s), duct).contains(k)), "{:?} in the duct, {:?} led", in_duct(&an, &layout(&s), duct), led(&an));
     let problems = run(&mut s, "list_route_rules", json!({})).unwrap()["problems"].as_array().unwrap().len();
     assert_eq!(problems, usize::from(!skipped(&an).is_empty()), "one message, however many cables");
+    run(&mut s, "edit_route_rule", json!({ "id": made["id"], "through": "", "avoid": duct.to_string() })).unwrap();
+    let an = Analysis::build(s.project().unwrap());
+    assert!(in_duct(&an, &layout(&s), duct).is_empty() && !led(&an).is_empty());
 
-    // A frozen route and one with control points stay as they are.
-    let key = cables(&start)[0].key.clone();
+    // A frozen route stays as it is.
+    let key = led(&an)[0].clone();
     let id = made["id"].as_u64().unwrap();
     run(&mut s, "remove_route_rule", json!({ "id": id })).unwrap();
     run(&mut s, "freeze_routes", json!({ "keys": key })).unwrap();
-    run(&mut s, "add_route_rule", json!({ "all": "cables", "avoid": duct.to_string() })).unwrap();
+    run(&mut s, "add_route_rule", json!({ "all": "cables", "through": duct.to_string() })).unwrap();
     let an = Analysis::build(s.project().unwrap());
     let kept = an.routing.item(&key).unwrap();
     assert!(kept.status == routing3d::Status::Frozen && kept.ruled.is_empty(), "{:?}", kept.status);
