@@ -619,8 +619,8 @@ impl Project {
     pub(crate) fn rebound_fields(&self, after: &Project) -> Vec<&'static str> {
         let ids = |prj: &Project, field: &str| {
             let ids = std::cell::RefCell::new(Vec::new());
-            let mut prj = Project { pages: Vec::new(), ..prj.clone() };
-            prj.each_ref_mut(Some(field), |_, _, s| ids.borrow_mut().extend([s.device.0, s.cable_ref.0]), |_, _, r| ids.borrow_mut().push(r.0), |_, _, r| ids.borrow_mut().push(r.0));
+            let mut prj = Project { pages: Default::default(), ..prj.clone() };
+            prj.each_ref_mut(Some(field), false, |_, _, s| ids.borrow_mut().extend([s.device.0, s.cable_ref.0]), |_, _, r| ids.borrow_mut().push(r.0), |_, _, r| ids.borrow_mut().push(r.0));
             ids.into_inner()
         };
         REF_FIELDS.into_iter().filter(|field| *field != "pages" && ids(self, field) != ids(after, field)).collect()
