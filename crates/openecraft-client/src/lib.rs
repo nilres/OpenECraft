@@ -16,6 +16,9 @@ pub mod encryption;
 pub mod project_credentials;
 pub mod eplan;
 pub mod places;
+pub mod pins;
+#[cfg(feature = "pinning")]
+pub mod pinned;
 pub mod workspaces;
 mod endpoint;
 mod projects;
@@ -29,4 +32,4 @@ pub use endpoint::{check, decode, decode_found, origin, same_origin, text, Endpo
 pub(crate) use endpoint::reason;
 pub use eplan::EplanEndpoint;
 pub use projects::{decode_failure, ProjectEndpoint};
-pub use send::{fetch, prepared, set_prepare};
+pub use send::{fetch, fetch_public, prepared, set_prepare, stream};

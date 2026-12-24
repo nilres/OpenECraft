@@ -574,6 +574,18 @@ pub enum ReportRoot {
     Safety,
     /// The rules of the active rule sets with what they checked and what violates them, as the verification lists them.
     RuleCheck,
+    /// The circuits of the inspection and test report, as it lists them.
+    InspectionCircuit,
+    /// The sources of SELV, PELV and separated circuits, as the inspection and test report lists them.
+    InspectionSource,
+    /// The data, the visual inspection and the verdict of the inspection and test report, as its summary lists them.
+    InspectionItem,
+    /// The loads of the mains, the load of each protective device, then the sums, as the load calculation lists them.
+    Load,
+    /// The devices each power supply feeds, each supply closing with its sum, as the load budget lists them.
+    PowerSupplyLoad,
+    /// The switchgear assemblies of the layout, as the assembly ratings list them.
+    Assembly,
     /// The wires, cables and tubes routed in 3D, as the routing list lists them.
     Route,
     /// The bundles of the 3D routing, as the bundle list lists them.
@@ -601,7 +613,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding, ReportRoot::TerminalStrip, ReportRoot::StripElement, ReportRoot::Safety, ReportRoot::RuleCheck];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding, ReportRoot::TerminalStrip, ReportRoot::StripElement, ReportRoot::Safety, ReportRoot::RuleCheck, ReportRoot::InspectionCircuit, ReportRoot::InspectionSource, ReportRoot::InspectionItem, ReportRoot::Load, ReportRoot::PowerSupplyLoad, ReportRoot::Assembly];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -626,6 +638,12 @@ impl ReportRoot {
             ReportRoot::StripElement => tr("Strip elements"),
             ReportRoot::Safety => tr("Safety functions"),
             ReportRoot::RuleCheck => tr("Rule checks"),
+            ReportRoot::InspectionCircuit => tr("Inspection and test report"),
+            ReportRoot::InspectionSource => tr("SELV, PELV and separation"),
+            ReportRoot::InspectionItem => tr("Inspection and test report: summary"),
+            ReportRoot::Load => tr("Loads"),
+            ReportRoot::PowerSupplyLoad => tr("Power supply load budget"),
+            ReportRoot::Assembly => tr("Assembly ratings (IEC 61439)"),
             ReportRoot::Route => tr("Wires, cables and tubes"),
             ReportRoot::Bundle => tr("Bundles"),
             ReportRoot::FieldCable => tr("Field cables"),
@@ -656,6 +674,12 @@ impl ReportRoot {
             | ReportRoot::StripElement
             | ReportRoot::Safety
             | ReportRoot::RuleCheck
+            | ReportRoot::InspectionCircuit
+            | ReportRoot::InspectionSource
+            | ReportRoot::InspectionItem
+            | ReportRoot::Load
+            | ReportRoot::PowerSupplyLoad
+            | ReportRoot::Assembly
             | ReportRoot::WireUnit
             | ReportRoot::Issue
             | ReportRoot::Comment
@@ -686,6 +710,12 @@ impl ReportRoot {
             ReportRoot::StripElement => Some(DerivedKind::StripElement),
             ReportRoot::Safety => Some(DerivedKind::Safety),
             ReportRoot::RuleCheck => Some(DerivedKind::RuleCheck),
+            ReportRoot::InspectionCircuit => Some(DerivedKind::InspectionCircuit),
+            ReportRoot::InspectionSource => Some(DerivedKind::InspectionSource),
+            ReportRoot::InspectionItem => Some(DerivedKind::InspectionItem),
+            ReportRoot::Load => Some(DerivedKind::Load),
+            ReportRoot::PowerSupplyLoad => Some(DerivedKind::PowerSupplyLoad),
+            ReportRoot::Assembly => Some(DerivedKind::Assembly),
             ReportRoot::Route => Some(DerivedKind::Route),
             ReportRoot::Bundle => Some(DerivedKind::Bundle),
             ReportRoot::FieldCable => Some(DerivedKind::FieldCable),
