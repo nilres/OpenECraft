@@ -44,7 +44,7 @@ fn alignment_is_explicit_page_local_serializable_and_undoable() {
     let original = prj.clone();
     let id = prj.pages[0].cable_defs[0].id;
     let mut history = crate::history::History::new(&prj);
-    let preview = preview_core_labels(&prj, 0, id, false, 2.);
+    let preview = preview_core_labels(&prj, 0, &Default::default(), id, false, 2.);
     assert_eq!(preview.len(), 5);
     assert_eq!(prj, original);
     assert_eq!(align_core_labels(&mut prj, 0, id, false, 2.), 5);
@@ -73,7 +73,7 @@ fn crowded_area_reports_conflicts_and_refuses_to_apply() {
     let id = prj.pages[0].cable_defs[0].id;
     let original = prj.clone();
     assert!(core_labels(&prj, 0).iter().any(|l| l.conflict));
-    assert!(preview_core_labels(&prj, 0, id, true, 0.8).iter().any(|l| l.conflict));
+    assert!(preview_core_labels(&prj, 0, &Default::default(), id, true, 0.8).iter().any(|l| l.conflict));
     assert_eq!(align_core_labels(&mut prj, 0, id, true, 0.8), 0);
     assert_eq!(prj, original);
 }
@@ -95,11 +95,11 @@ fn released_pages_keep_data_and_manual_positions_while_automatic_rendering_uses_
     let open = core_labels(&prj, 0);
     prj.pages[0].locked = true;
     let before = prj.clone();
-    let labels = core_labels_with_index(&prj, &Index::build(&prj), 0);
+    let labels = core_labels_with_index(&prj, &Index::build(&prj), &Default::default(), 0);
     assert_eq!(labels.iter().map(|l| l.pos).collect::<Vec<_>>(), open.iter().map(|l| l.pos).collect::<Vec<_>>());
     let w = &prj.pages[0].wires[2];
     let manual = labels.iter().find(|l| l.wire == w.id && l.which == CoreText::Core).unwrap();
-    assert_eq!(manual.pos, wire_text_place(w, crate::cabledef::core_position(&prj.pages[0], w), true).0 + w.core_offset.unwrap());
+    assert_eq!(manual.pos, wire_text_place(w, crate::cabledef::core_position(&prj.pages[0], w, &w.cable), true).0 + w.core_offset.unwrap());
     assert_eq!(prj, before);
 }
 
@@ -120,7 +120,7 @@ fn shared_index_lays_out_a_synthetic_hundred_page_project_without_mutating_it() 
     let start = std::time::Instant::now();
     let mut count = 0;
     for pi in 0..prj.pages.len() {
-        let labels = core_labels_with_index(&prj, &idx, pi);
+        let labels = core_labels_with_index(&prj, &idx, &Default::default(), pi);
         assert_eq!(labels.len(), 6);
         assert!(labels.iter().all(|l| !l.conflict));
         count += labels.len();
@@ -147,15 +147,44 @@ fn new_assignments_take_automatic_layout_and_keep_rejected_offsets() {
     assert_eq!(crate::cabledef::apply(&mut prj, 0, id), 5);
     assert!(prj.pages[0].wires.iter().all(|w| w.core_offset.is_none() && w.cable_offset.is_none()));
     let idx = Index::build(&prj);
-    let labels = core_labels_with_index(&prj, &idx, 0);
+    let labels = core_labels_with_index(&prj, &idx, &Default::default(), 0);
     let cores: Vec<_> = labels.iter().filter(|l| l.which == CoreText::Core).collect();
     assert_eq!(cores.len(), 5);
     assert!(labels.iter().all(|l| !l.conflict));
     assert!(cores.iter().all(|l| (l.pos.x - cores[0].pos.x).abs() < 1e-4));
     let reopened = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(reopened, prj);
-    assert_eq!(core_labels_with_index(&reopened, &Index::build(&reopened), 0).iter().map(|l| l.pos).collect::<Vec<_>>(), labels.iter().map(|l| l.pos).collect::<Vec<_>>());
+    assert_eq!(core_labels_with_index(&reopened, &Index::build(&reopened), &Default::default(), 0).iter().map(|l| l.pos).collect::<Vec<_>>(), labels.iter().map(|l| l.pos).collect::<Vec<_>>());
 }
+/// Plan 2.29 PR 3b-2: the labels show the cores the core rows give, without the wire fields, on
+/// the wires a cable definition line crosses.
+#[test]
+fn core_labels_read_the_core_rows_without_the_wire_fields() {
+    let mut prj = crate::sample::demo_project();
+    crate::line::sync(&mut prj);
+    let pi = prj.pages.iter().position(|pg| pg.wires.iter().any(|w| !w.cable.is_empty() && !w.hide_labels)).unwrap();
+    let cores: Vec<(u64, String)> = {
+        let connections = page_cores(&prj, pi);
+        let read = crate::netlist::wire_cores(&connections);
+        prj.pages[pi].wires.iter().filter(|w| !w.cable.is_empty() && read.get(&(pi, w.id)) == Some(&(w.cable.as_str(), w.core.as_str()))).map(|w| (w.id, w.cable.clone())).collect()
+    };
+    assert!(!cores.is_empty());
+    // A definition line of its cable across the middle of each of those wires.
+    for (id, cable) in &cores {
+        let w = prj.pages[pi].wires.iter().find(|w| w.id == *id).unwrap().clone();
+        let (mid, d) = (w.point_at(0.5), w.b - w.a);
+        let n = p(-d.y, d.x) * (2. / d.x.hypot(d.y));
+        let def = prj.new_id();
+        prj.pages[pi].cable_defs.push(CableDef { id: def, a: mid - n, b: mid + n, cable: cable.clone(), ..Default::default() });
+    }
+    let texts = |prj: &Project| core_labels(prj, pi).into_iter().map(|l| (l.wire, l.which, l.text, l.pos)).collect::<Vec<_>>();
+    let before = texts(&prj);
+    for w in prj.pages[pi].wires.iter_mut().filter(|w| cores.iter().any(|c| c.0 == w.id)) {
+        (w.cable, w.core) = Default::default();
+    }
+    assert_eq!(texts(&prj), before);
+}
+
 /// Makes what `prj` changed since the committed project one step of `h`, as the typed ops of the change.
 fn commit(h: &mut crate::history::History, prj: &Project) -> bool {
     let ops = crate::engine::diff(h.committed(), prj).into_iter().map(crate::engine::Op::Typed).collect();
