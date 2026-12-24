@@ -380,6 +380,11 @@ pub struct Session {
     save_error: Option<String>,
     /// The fold being written beside the window ([`folding`]): at most one.
     folding: Option<folding::Folding>,
+    /// A save beside the window was asked for and waits for the fold being written
+    /// ([`Session::save_beside`]).
+    save_due: bool,
+    /// What came of the last one ([`Session::take_saved`]).
+    saved_beside: Option<bool>,
     /// The lease of a share this session hosts its folder under ([`Session::host_under_lease`]).
     lease: Option<openecraft_core::store::lease::Held>,
     /// The last folded sequence number of the folder of `lease`, for its heartbeat.
@@ -736,6 +741,8 @@ impl Session {
             stored_checked: false,
             save_error: None,
             folding: None,
+            save_due: false,
+            saved_beside: None,
             lease: None,
             lease_folded: 0,
             foreign: None,
@@ -1158,6 +1165,8 @@ impl Session {
         self.folded_line = 0;
         self.confirmed.clear();
         self.discarded = false;
+        // A save beside the window was of the folder before.
+        (self.save_due, self.saved_beside) = (false, None);
         self.unconfirmed = None;
         self.lost = false;
         self.settle_cache();
@@ -1392,6 +1401,7 @@ impl Session {
         }
         self.feed_journal();
         self.take_folded();
+        self.start_save();
         // Files another program changed are read first, where the project may change ([`Session::serve_clients`]).
         if self.folding.is_none() && self.foreign.is_none() && self.unfolded() && self.fold_due((self.clock)()) {
             self.fold_beside();
@@ -1781,7 +1791,35 @@ impl Session {
         if let Some(on) = &self.on_branch {
             return on.written != self.history.state();
         }
-        self.saved != Some(self.history.state()) || self.unconfirmed.is_some() || self.folding.is_some()
+        self.saved != Some(self.history.state()) || self.unconfirmed.is_some() || self.is_folding()
+    }
+
+    /// Whether a copy of the project kept elsewhere has changes the next open of its file lacks: unsaved
+    /// changes, unless the journal of the project folder has all of them (that open replays it).
+    pub fn needs_copy(&self) -> bool {
+        self.dirty() && !self.in_journal()
+    }
+
+    /// Whether the journal has every change the files of the folder lack, while folds are written
+    /// beside the window: not for changes without a line, nor where the folds wait or fail.
+    fn in_journal(&self) -> bool {
+        let fed = self.journaled == self.history.log().entries().last().map_or(0, |e| e.seq);
+        let writes = self.journal.as_ref().is_some_and(|j| !j.is_read_only());
+        let lines = self.in_folder().is_some() && self.unfolded_since != Some(0) && !self.folding.as_ref().is_some_and(folding::Folding::without_lines);
+        let held = self.lost || self.raise.held || self.discarded || self.foreign.is_some() || self.fold_retry.is_some();
+        self.runner.is_some() && self.stored.is_some() && self.on_branch.is_none() && fed && writes && lines && !held
+    }
+
+    /// Before the state of the app is stored: the folder has every committed change, in its journal
+    /// where that is enough ([`Session::needs_copy`]; nothing waits then), else in its files.
+    pub fn keep_committed(&mut self) {
+        self.flush_store();
+        if !self.in_journal() {
+            self.fold_committed();
+        } else if let Some(journal) = &mut self.journal {
+            // Asked for: nothing waits for it.
+            drop(journal.flush_beside());
+        }
     }
 
     pub fn mark_saved(&mut self) {
