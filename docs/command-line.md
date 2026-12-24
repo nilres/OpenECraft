@@ -327,7 +327,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
-  of a document page, once the page has any), `data` (one file per device, part … and per area of the project-wide data; the files of a kind other than the parts
+  of a document page, once the page has any), `data` (one file for up to 16 devices, one per part … and per area of the project-wide data; the files of a kind other than the parts
   are spread over 16 folders, so that none grows too large; cables and harnesses in files by ranges of 16 IDs,
   `data/cables/0.16-31.json`, which hold few cables while every kind takes its IDs from one counter, and one larger than 64 KB in a file of its own; a part in the folder of its manufacturer prefix, named by its part number, `data/parts/SIE/3RT2015-1BB41.json`: the file holds the exact number, the name is ASCII: every character other than letters, digits and a few signs is written as `%` and two hex digits per byte, and a number with lower-case letters gets a short hash in its name, so that two numbers that differ only in case get two files) and `files` (embedded
   documents and images as plain files) next to it. It holds the same project as the

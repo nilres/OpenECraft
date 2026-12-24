@@ -1176,7 +1176,7 @@ pub enum Object {
     Issue(String),
     /// A comment of the review by its id (root `comment` of a view). It has no properties.
     Comment(u64),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check, a circuit, source or item of the inspection and test report, a row of the load calculation or of a power supply, a switchgear assembly): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1208,6 +1208,18 @@ pub enum DerivedKind {
     Safety,
     /// A rule of an active rule set.
     RuleCheck,
+    /// A circuit of the inspection and test report.
+    InspectionCircuit,
+    /// A source of SELV, PELV or separated circuits.
+    InspectionSource,
+    /// A row of the summary of the inspection and test report.
+    InspectionItem,
+    /// A load of the mains, the load of a protective device or a sum of the load calculation.
+    Load,
+    /// A device fed by a power supply, or the supply itself after its devices.
+    PowerSupplyLoad,
+    /// A switchgear assembly: an enclosure or a line-up of them.
+    Assembly,
     /// A wire, cable or tube routed in 3D.
     Route,
     /// A bundle of the 3D routing.
@@ -1237,6 +1249,12 @@ impl DerivedKind {
             DerivedKind::StripElement => "strip_element",
             DerivedKind::Safety => "safety",
             DerivedKind::RuleCheck => "rule_check",
+            DerivedKind::InspectionCircuit => "inspection_circuit",
+            DerivedKind::InspectionSource => "inspection_source",
+            DerivedKind::InspectionItem => "inspection_item",
+            DerivedKind::Load => "load",
+            DerivedKind::PowerSupplyLoad => "power_supply_load",
+            DerivedKind::Assembly => "assembly",
             DerivedKind::Route => "route",
             DerivedKind::Bundle => "bundle",
             DerivedKind::FieldCable => "field_cable",
@@ -1274,6 +1292,24 @@ impl DerivedKind {
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
             DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
             DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
+            // The cells of the report in its order (the tests by the keys of their fields), then the data behind them.
+            DerivedKind::InspectionCircuit => &[
+                "circuit", "description", "phases", "cables", "cross_section", "protection", "rcd", "zs_max_text", "continuity", "insulation_voltage", "insulation",
+                "insulation_n_pe", "insulation_l_n", "loop_impedance", "voltage_drop", "rcd_current", "rcd_time", "rcd_time_5", "rcd_voltage", "polarity", "phase_sequence",
+                "function", "result", "tester", "date", "instrument", "remark", "zs_max", "rated", "rcd_device", "verdict",
+            ],
+            DerivedKind::InspectionSource => &[
+                "source", "description", "voltage_text", "measure", "insulation_voltage", "insulation", "result", "remark", "voltage", "measure_code", "verdict",
+            ],
+            DerivedKind::InspectionItem => &["item", "value", "note", "kind"],
+            DerivedKind::Load => &[
+                "device", "type", "feeder", "phases", "power_text", "apparent_text", "current_text", "kind", "power", "apparent", "current", "rated", "loads",
+            ],
+            DerivedKind::PowerSupplyLoad => &["supply", "device", "current_text", "rated_text", "utilisation_text", "kind", "current", "rated", "utilisation"],
+            DerivedKind::Assembly => &[
+                "name", "voltage_text", "frequency_text", "rated_current_text", "diversity_text", "icw_text", "ipk_text", "icc_text", "protection", "separation",
+                "incoming", "outgoing", "ik_text", "ip_text", "voltage", "frequency", "rated_current", "diversity", "icw", "ipk", "icc", "load", "ik", "ip",
+            ],
             DerivedKind::Route => &[
                 "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
                 "bundles", "routed", "status",
@@ -1331,6 +1367,12 @@ impl Object {
             Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
             Object::Derived(DerivedKind::Safety, i) => tr_fmt!("Safety row {}", i + 1),
             Object::Derived(DerivedKind::RuleCheck, i) => tr_fmt!("Rule check {}", i + 1),
+            Object::Derived(DerivedKind::InspectionCircuit, i) => tr_fmt!("Inspected circuit {}", i + 1),
+            Object::Derived(DerivedKind::InspectionSource, i) => tr_fmt!("Source {}", i + 1),
+            Object::Derived(DerivedKind::InspectionItem, i) => tr_fmt!("Inspection item {}", i + 1),
+            Object::Derived(DerivedKind::Load, i) => tr_fmt!("Load row {}", i + 1),
+            Object::Derived(DerivedKind::PowerSupplyLoad, i) => tr_fmt!("Power supply row {}", i + 1),
+            Object::Derived(DerivedKind::Assembly, i) => tr_fmt!("Switchgear assembly {}", i + 1),
             Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
             Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
             Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),

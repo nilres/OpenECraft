@@ -357,7 +357,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
   (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes
-  et images et le document d'une page de document, dès que la page en a), `data` (un fichier par appareil, article … et par domaine
+  et images et le document d'une page de document, dès que la page en a), `data` (un fichier pour 16 appareils au plus, un par article … et par domaine
   des données communes au projet ; les fichiers d'un même type, sauf les articles, sont répartis sur 16
   dossiers, afin qu'aucun ne devienne trop grand ; les câbles et les faisceaux dans des fichiers par plages de 16 ID,
   `data/cables/0.16-31.json`, qui contiennent peu de câbles tant que chaque type prend ses ID d'un seul compteur, et celui de plus de 64 Ko dans un fichier à lui ; un article dans le dossier de son préfixe de fabricant, nommé d'après sa référence, `data/parts/SIE/3RT2015-1BB41.json` : le fichier contient la référence exacte, le nom est en ASCII : tout caractère autre que les lettres, les chiffres et quelques signes est écrit, octet par octet, `%` suivi de deux chiffres hexadécimaux, et une référence avec des minuscules reçoit un court hachage dans son nom, de sorte que deux références qui ne diffèrent que par la casse ont deux fichiers) et `files` (les documents et images
