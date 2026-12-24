@@ -82,15 +82,14 @@ fn drawing_the_properties_twice_writes_nothing() {
         frame(&ctx, &mut app, |app, ui| app.layers_tab(ui));
         unchanged(&app, &before, rev, writes);
         frame(&ctx, &mut app, |app, ui| app.connections_tab(ui));
-        frame(&ctx, &mut app, |app, ui| app.cables_tab(ui, &openecraft_core::index::Index::build(&app.session.prj)));
+        frame(&ctx, &mut app, |app, ui| app.cables_tab(ui));
         frame(&ctx, &mut app, |app, ui| app.placement_properties(ui, pi, si));
         frame(&ctx, &mut app, |app, ui| app.interruption_texts(ui, pi, &[0]));
-        let idx = openecraft_core::index::Index::build(&app.session.prj);
         for id in [text, point, line] {
             let page = app.session.prj.pages.iter().position(|pg| pg.texts.iter().any(|t| t.id == id) || pg.conn_defs.iter().any(|c| c.id == id) || pg.cable_defs.iter().any(|c| c.id == id)).unwrap();
             app.session.page = page;
             frame(&ctx, &mut app, |app, ui| {
-                assert!(app.graphic_properties(ui, &idx, id));
+                assert!(app.graphic_properties(ui, id));
             });
             unchanged(&app, &before, rev, writes);
         }
@@ -185,13 +184,12 @@ fn drawing_every_kind_of_graphic_and_every_placement_writes_nothing() {
     }
     let before = Project::clone(&app.session.prj);
     let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
-    let idx = openecraft_core::index::Index::build(&app.session.prj);
     for _ in 0..2 {
         for &id in &ids {
             let page = page_of(&app, id);
             app.session.page = page;
             frame(&ctx, &mut app, |app, ui| {
-                assert!(app.graphic_properties(ui, &idx, id), "{id}");
+                assert!(app.graphic_properties(ui, id), "{id}");
             });
             unchanged(&app, &before, rev, writes);
         }
@@ -275,9 +273,8 @@ fn a_typed_region_value_left_without_the_panel_is_dropped_not_stored_later() {
     ctx.data_mut(|m| m.insert_temp(typed, "Z9".to_string()));
     let before = Project::clone(&app.session.prj);
     let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
-    let idx = openecraft_core::index::Index::build(&app.session.prj);
     for _ in 0..2 {
-        frame(&ctx, &mut app, |app, ui| assert!(app.graphic_properties(ui, &idx, id)));
+        frame(&ctx, &mut app, |app, ui| assert!(app.graphic_properties(ui, id)));
         assert_eq!(ctx.data(|m| m.get_temp::<String>(typed)), None);
         unchanged(&app, &before, rev, writes);
     }

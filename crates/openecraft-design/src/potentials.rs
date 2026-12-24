@@ -374,13 +374,7 @@ fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], pas
 /// the same.
 fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     if !w.cable.is_empty() {
-        let cable = prj.cable(&w.cable);
-        if let Some(c) = cable.filter(|_| w.color.is_empty() && Palette::of(prj).knows(&w.core)) {
-            (props.color, props.color_source) = (normalize_color(&w.core), Source::Cable(c.tag.clone()));
-        }
-        if let Some(c) = cable.filter(|c| w.cross_section.is_empty() && !c.cross_section.is_empty()) {
-            (props.cross_section, props.cross_section_source) = (c.cross_section.clone(), Source::Cable(c.tag.clone()));
-        }
+        props = core_props(prj, &w.cable, &w.core, Some(w), props);
     } else {
         let mut class = WireProps::default();
         class_props(prj, w, &mut class);
@@ -396,6 +390,21 @@ fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     }
     if !w.cross_section.is_empty() {
         (props.cross_section, props.cross_section_source) = (w.cross_section.clone(), Source::Manual);
+    }
+    props
+}
+
+/// What core `core` of cable `cable` gives a wire `w` of it (or a connection the core row of it
+/// carries, plan 2.29 PR 3b-2: read through the rows, `w` the wire its values come from): the
+/// colour its designation names (`BN`, `GNYE`, a colour code of the project) and the
+/// cross-section of the cable, where `w` sets none.
+pub fn core_props(prj: &Project, cable: &str, core: &str, w: Option<&Wire>, mut props: WireProps) -> WireProps {
+    let Some(c) = prj.cable(cable) else { return props };
+    if w.is_none_or(|w| w.color.is_empty()) && Palette::of(prj).knows(core) {
+        (props.color, props.color_source) = (normalize_color(core), Source::Cable(c.tag.clone()));
+    }
+    if w.is_none_or(|w| w.cross_section.is_empty()) && !c.cross_section.is_empty() {
+        (props.cross_section, props.cross_section_source) = (c.cross_section.clone(), Source::Cable(c.tag.clone()));
     }
     props
 }
