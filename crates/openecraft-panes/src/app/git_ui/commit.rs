@@ -1,7 +1,7 @@
 //! The commit of the Git pane: a message proposed from the changes, the files ticked beside the project, the questions
 //! before it and what became of it. `openecraft_git::commit` makes it, in a job beside the window.
 
-use super::{ask, place, Found, GitUi, Line, Session, State};
+use super::{ask, place, Found, GitOut, GitUi, Line, Session, State};
 use crate::app::compare_ui::record_title;
 use egui::RichText;
 use openecraft_core::compare::changes::ObjectChange;
@@ -13,7 +13,7 @@ use openecraft_git::setup::WORKFLOW_FILE;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Handle, Outcome};
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -67,14 +67,45 @@ impl CommitUi {
     /// Proposes the message for what was read, unless the user wrote one.
     pub(super) fn propose(&mut self, found: &Found, file: &Path) {
         if !self.edited && !self.busy() {
-            self.message = proposal(found, &file.file_stem().unwrap_or_default().to_string_lossy());
+            self.message = proposal(found, &name(file));
         }
     }
 
     /// Whether the file goes into the commit. Those a project folder needs in git do from the start.
     fn is_ticked(&self, path: &str) -> bool {
-        let needed = || matches!(path, ".gitattributes" | ".gitignore" | WORKFLOW_FILE);
+        let needed = || matches!(path.trim_start_matches("../"), ".gitattributes" | ".gitignore" | WORKFLOW_FILE);
         self.ticks.get(path).copied().unwrap_or_else(needed)
+    }
+
+    /// Another project is opened: what waits for an edit of this one ends, a commit that runs goes on.
+    pub(super) fn leave(&mut self, file: &Path, out: &mut GitOut) {
+        if self.waits.take().is_some() {
+            self.result = Some(Err(not_written()));
+            out.error = Some(not_committed(file));
+        }
+    }
+
+    fn cancel(&mut self) {
+        self.waits = None;
+        self.question = None;
+        if let Some(running) = &self.running {
+            running.stop.store(true, Ordering::Release);
+        }
+    }
+
+    /// Takes what became of a commit; whether one ended.
+    fn finish(&mut self) -> bool {
+        let Some(outcome) = self.running.as_ref().and_then(|running| running.job.take()) else { return false };
+        self.running = None;
+        match outcome {
+            Outcome::Done(Ok(Committed::Asks(question))) => self.question = Some(question),
+            Outcome::Done(Ok(Committed::NoAuthor)) => self.author = Some(Default::default()),
+            Outcome::Done(Ok(Committed::Done(done))) => *self = CommitUi { result: Some(Ok(done)), ..Default::default() },
+            // The message and the ticks stay for the next try.
+            Outcome::Done(Err(e)) | Outcome::Failed(e) => self.result = Some(Err(e)),
+            Outcome::Cancelled => {}
+        }
+        true
     }
 
     /// The tick of a file beside the project.
@@ -142,6 +173,15 @@ fn has_own(found: &Found) -> bool {
     found.status.files.keys().any(|path| !path.ends_with('/') && !found.others.contains(path))
 }
 
+fn name(file: &Path) -> String {
+    file.file_stem().unwrap_or_default().to_string_lossy().into_owned()
+}
+
+/// Told in the window of another project; the reason is kept in the pane of this one.
+fn not_committed(file: &Path) -> String {
+    tr_fmt!("Nothing was committed in {}: open the project to see why", name(file))
+}
+
 fn not_written() -> String {
     tr("The last changes are not in the files of the project: save it, then commit").to_string()
 }
@@ -156,11 +196,7 @@ impl GitUi {
     pub(super) fn act(&mut self, act: Act, session: &mut Session) {
         match act {
             Act::Cancel => {
-                self.commit.waits = None;
-                self.commit.question = None;
-                if let Some(running) = &self.commit.running {
-                    running.stop.store(true, Ordering::Release);
-                }
+                self.commit.cancel();
                 return;
             }
             Act::Allow => {
@@ -214,19 +250,29 @@ impl GitUi {
                 ui.ctx().request_repaint_after(Duration::from_millis(100));
             }
         }
-        let Some(outcome) = self.commit.running.as_ref().and_then(|running| running.job.take()) else { return };
-        self.commit.running = None;
-        match outcome {
-            Outcome::Done(Ok(Committed::Asks(question))) => self.commit.question = Some(question),
-            Outcome::Done(Ok(Committed::NoAuthor)) => self.commit.author = Some(Default::default()),
-            Outcome::Done(Ok(Committed::Done(done))) => self.commit = CommitUi { result: Some(Ok(done)), ..Default::default() },
-            // The message and the ticks stay for the next try.
-            Outcome::Done(Err(e)) | Outcome::Failed(e) => self.commit.result = Some(Err(e)),
-            Outcome::Cancelled => {}
+        if self.commit.finish() {
+            // Read again, also after an error, which can come after the settings were written.
+            self.at = None;
+            ui.ctx().request_repaint();
         }
-        // Read again, also after an error, which can come after the settings were written.
-        self.at = None;
-        ui.ctx().request_repaint();
+    }
+}
+
+/// The commits of projects that were open before: each that runs with its cancel, and word of one that failed.
+pub(super) fn elsewhere(commits: &mut BTreeMap<PathBuf, CommitUi>, ui: &mut egui::Ui, out: &mut GitOut) {
+    for (file, commit) in commits {
+        if commit.finish() && !matches!(commit.result, Some(Ok(_))) {
+            out.error = Some(not_committed(file));
+        }
+        if commit.running.is_some() {
+            ui.horizontal(|ui| {
+                ui.spinner();
+                ui.label(tr_fmt!("The commit of {} is still running", name(file)));
+                if ui.button(tr("Cancel")).clicked() {
+                    commit.cancel();
+                }
+            });
+        }
     }
 }
 

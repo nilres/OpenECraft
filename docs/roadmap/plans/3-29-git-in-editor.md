@@ -149,6 +149,9 @@ As built:
   of a save is never staged: staging starts again while a save is under way or a file differs from what was staged.
 - `.gitattributes`, `.gitignore` and the workflow are ticked from the start, other files are not. What is left of a renamed
   or moved project at its old place goes with it. Paths go to git as they are (`update-index --stdin`, literal pathspecs).
+- A file taken out of git that is in the folder still (`git rm --cached`, then ignored) is removed by the commit as listed.
+- The workflow lies at the top of the repository. The pane lists and commits it also when the project is in a folder below
+  (`status_with_workflow`); no other file outside the folder is listed.
 - Refused with the reason: a merge, squash merge, rebase, cherry-pick or revert under way, files left unmerged, and a
   detached HEAD, where a commit would belong to no branch. The first commit of a repository is one like the others.
 - Without a name or email in the settings of git the pane asks for them and writes them into the settings of the repository,
@@ -156,6 +159,8 @@ As built:
 - A hook or signature has no time limit but a *Cancel*, which ends git with all it started. git writes into files and not
   into pipes, so that a program a hook leaves behind holds nothing up, and it has no input and no console window.
 - An error after the commit was made (a stopped `post-commit`) is told as a note beside the commit.
+- A commit goes on when another project is opened in the window. The pane names it there with its *Cancel* and tells when it
+  failed; its message and the reason are back with its project. One that still waits for the host of the folder ends.
 - A split project with changes since the last Save is not committed before the Save. A window that follows another program
   sends its edits first, then has that program fold, and commits nothing when it does not.
 - The command *Commit to git* shows the pane with the message in focus; only the button there commits.

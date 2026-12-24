@@ -6,7 +6,7 @@
 use crate::foreign::{foreign, Answers, Question};
 use crate::repo::{commit_of, files_at, git, git_command, git_path, git_status, project_paths, rev_parse};
 use crate::setup::Program;
-use crate::status::{at_head, of_project, read, save_under_way, status, FileChange, Status};
+use crate::status::{at_head, of_project, read, save_under_way, status_with_workflow, FileChange, Status};
 use openecraft_core::fsys::display_path;
 use openecraft_core::storage::{self, file_check, snapshots, INDEX};
 use openecraft_core::store::{journal_history, layout, ProjectFolderStore};
@@ -33,7 +33,7 @@ pub struct Order<'a> {
     pub program: Option<&'a Program>,
     pub answers: &'a Answers,
     pub message: &'a str,
-    /// The files beside the project to commit too, by their paths in the folder ([`others`]).
+    /// The files beside the project to commit too, by their paths from the folder ([`others`]).
     pub others: &'a [String],
     /// The name and the email of the author, written into the settings of the repository first.
     pub author: Option<(&'a str, &'a str)>,
@@ -67,7 +67,8 @@ pub fn refusal(status: &Status) -> Option<&'static str> {
     status.branch.is_none().then(|| tr("Without a branch a commit would belong to none and get lost: switch to a branch with git, then commit here"))
 }
 
-/// The files of `status` that are not of the project, by their paths in `dir`: those a commit takes only when asked to.
+/// The files of `status` (`status_with_workflow`) that are not of the project, by their paths from `dir`: those a commit
+/// takes only when asked to.
 /// `moved_from`: `States::moved_from`; what is gone of the project there goes with it.
 pub fn others(dir: &Path, entry: &str, status: &Status, moved_from: Option<&str>) -> Result<Vec<String>, String> {
     let prefix = rev_parse(dir, "--show-prefix")?;
@@ -129,7 +130,7 @@ pub fn commit(order: &Order, cancelled: &dyn Fn() -> bool) -> Result<Committed, 
     let mut note = None;
     if let Err(e) = ran {
         // Also an error can come after the commit, as when a hook that runs after it is stopped.
-        let made = commit_of(dir, "HEAD").ok() != staged.head && rev_parse(dir, "HEAD^{tree}").is_ok_and(|tree| tree == staged.tree);
+        let made = commit_of(dir, "HEAD").ok() != staged.head && work.is_committed();
         if !made {
             return Err(e);
         }
@@ -177,8 +178,15 @@ struct Staged {
     /// The commit it was staged on; none before the first one.
     head: Option<String>,
     tree: String,
-    /// The files, from the top of the repository.
     paths: BTreeSet<String>,
+}
+
+/// The files of a commit, from the top of the repository.
+struct Paths {
+    /// Those to commit as they are in the folder.
+    there: BTreeSet<String>,
+    /// Those to remove: git can have them no longer although they are in the folder still, ignored.
+    gone: BTreeSet<String>,
 }
 
 /// The git commands of one commit, with an index of its own.
@@ -226,11 +234,11 @@ impl Work<'_> {
             if save_under_way(self.dir, order.entry) {
                 continue;
             }
-            let status = status(self.dir)?;
+            let status = status_with_workflow(self.dir)?;
             if let Some(why) = refusal(&status) {
                 return Err(why.into());
             }
-            let paths = self.paths(order, &status)?;
+            let Paths { there, mut gone } = self.paths(order, &status)?;
             // From the index of the repository, which knows the files that did not change without reading them.
             let _ = std::fs::remove_file(&self.base);
             if let Some(head) = &status.commit {
@@ -241,7 +249,10 @@ impl Work<'_> {
                 self.run(self.top, true, &["read-tree", "-i", "-m", head], b"")?;
             }
             // Paths, not patterns.
-            self.run(self.top, true, &["update-index", "--add", "--remove", "--replace", "-z", "--stdin"], &listed(&paths))?;
+            self.run(self.top, true, &["update-index", "--force-remove", "-z", "--stdin"], &listed(&gone))?;
+            self.run(self.top, true, &["update-index", "--add", "--remove", "--replace", "-z", "--stdin"], &listed(&there))?;
+            gone.extend(there);
+            let paths = gone;
             if save_under_way(self.dir, order.entry) || !self.is_as_staged(order.entry)? {
                 continue;
             }
@@ -258,19 +269,28 @@ impl Work<'_> {
         Err(if save_under_way(self.dir, order.entry) { tr("A save of the project was stopped: open the project once, which finishes it") } else { tr("The files of the project are being written: commit again in a moment") }.into())
     }
 
-    /// The files of the commit, from the top of the repository.
-    fn paths(&self, order: &Order, status: &Status) -> Result<BTreeSet<String>, String> {
+    fn paths(&self, order: &Order, status: &Status) -> Result<Paths, String> {
         let prefix = rev_parse(self.dir, "--show-prefix")?;
-        let wanted = status.files.keys().filter(|path| of_project(order.entry, path) || order.others.contains(path));
-        let mut paths: BTreeSet<String> = wanted.map(|path| format!("{prefix}{path}")).collect();
+        let mut paths = Paths { there: BTreeSet::new(), gone: BTreeSet::new() };
+        for (path, change) in status.files.iter().filter(|(path, _)| of_project(order.entry, path) || order.others.contains(path)) {
+            let of = if *change == FileChange::Removed { &mut paths.gone } else { &mut paths.there };
+            // The workflow at the top is the one file outside the folder.
+            of.insert(if path.starts_with("../") { path.trim_start_matches("../").to_string() } else { format!("{prefix}{path}") });
+        }
         let Some(head) = &status.commit else { return Ok(paths) };
         // What is left of the project at its old place, which can lie outside the folder.
         if let Some(old) = at_head(self.dir, order.entry, status, &[], &|_| false)?.and_then(|found| found.moved_from) {
             let listing = git(self.top, &["ls-tree", "-r", "-z", "--name-only", head], None)?;
             let listing = String::from_utf8_lossy(&listing);
-            paths.extend(listing.split('\0').filter(|path| of_old_place(&old, path) && self.top.join(path).symlink_metadata().is_err()).map(str::to_string));
+            paths.gone.extend(listing.split('\0').filter(|path| of_old_place(&old, path) && self.top.join(path).symlink_metadata().is_err()).map(str::to_string));
         }
         Ok(paths)
+    }
+
+    /// Whether HEAD is the index of the commit, with what a hook added to it.
+    fn is_committed(&self) -> bool {
+        let mut git = git_command(self.top, &["diff-index", "--cached", "--quiet", "--no-ext-diff", "HEAD"]);
+        git.env("GIT_INDEX_FILE", &self.base).output().is_ok_and(|out| out.status.success())
     }
 
     /// Whether the files of the project are as the index of the commit has them. With no save under way before the

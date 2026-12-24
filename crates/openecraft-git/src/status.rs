@@ -4,7 +4,8 @@
 //! settings of a repository can have run here is a filter; [`programs`] names them first.
 
 use crate::foreign::own_settings;
-use crate::repo::{files_at, filtered, folder_files, git, git_path, git_status, in_work_tree, offline, project_paths};
+use crate::repo::{files_at, filtered, folder_files, git, git_path, git_status, in_work_tree, offline, project_paths, rev_parse};
+use crate::setup::WORKFLOW_FILE;
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::Project;
 use openecraft_core::storage::{snapshots, Files, EMBEDDED};
@@ -93,9 +94,25 @@ fn status_of(dir: &Path) -> Result<Status, String> {
     // The paths of `git status` start at the top of the work tree.
     let prefix = git(dir, &["rev-parse", "--show-prefix"], None)?.trim_ascii_end().len();
     // Without the locks git writes no index, and with that runs no hook; a submodule's own settings are not used.
-    let args = ["--no-optional-locks", "status", "--porcelain=v2", "--branch", "-z", "--untracked-files=all", "--ignore-submodules=dirty", "--no-renames", "--", "."];
-    let mut found = parse(&git(dir, &args, None)?, prefix);
+    let mut found = parse(&git(dir, &status_args("."), None)?, prefix);
     found.under_way = under_way(dir)?;
+    Ok(found)
+}
+
+fn status_args(path: &str) -> [&str; 10] {
+    ["--no-optional-locks", "status", "--porcelain=v2", "--branch", "-z", "--untracked-files=all", "--ignore-submodules=dirty", "--no-renames", "--", path]
+}
+
+/// [`status`] with the workflow of the set-up, which lies at the top of the repository: a project below the top has it
+/// under a path that starts with `../`.
+pub fn status_with_workflow(dir: &Path) -> Result<Status, String> {
+    let mut found = status(dir)?;
+    let up = "../".repeat(rev_parse(dir, "--show-prefix")?.matches('/').count());
+    if !up.is_empty() {
+        let top = PathBuf::from(rev_parse(dir, "--show-toplevel")?);
+        let workflow = parse(&offline(|| git(&top, &status_args(WORKFLOW_FILE), None))?, 0);
+        found.files.extend(workflow.files.into_iter().map(|(path, change)| (format!("{up}{path}"), change)));
+    }
     Ok(found)
 }
 

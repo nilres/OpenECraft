@@ -1,4 +1,5 @@
 use super::*;
+use crate::setup::WORKFLOW_FILE;
 use crate::testing::Repo;
 use openecraft_core::model::Project;
 use openecraft_core::sample::demo_project;
@@ -166,6 +167,45 @@ fn removed_and_renamed_files_are_committed() {
     assert_eq!(left.lines().filter(|l| l.starts_with("a plant/")).collect::<Vec<_>>(), ["a plant/.gitattributes", "a plant/.gitignore"], "other files are ticked");
 }
 
+/// `git rm --cached`: the file is in the folder still, but git is to have it no longer.
+#[test]
+fn a_file_taken_out_of_git_is_removed_and_stays_in_the_folder() {
+    let Some((repo, entry)) = committed("commit-untracked") else { return };
+    repo.write("secret.env", "1");
+    repo.commit("secret");
+    repo.git(&["rm", "-q", "--cached", "a plant/secret.env"]);
+    let ignored = std::fs::read_to_string(repo.folder().join(".gitignore")).unwrap() + "secret.env\n";
+    repo.write(".gitignore", &ignored);
+    repo.write("secret.env", "2");
+    assert_eq!(repo.files(), [(".gitignore".to_string(), FileChange::Changed), ("secret.env".to_string(), FileChange::Removed)]);
+    commit_ok(&repo, &entry, &["secret.env"]);
+    assert_eq!(repo.git(&["show", "--format=", "--name-status", "HEAD"]), "D\ta plant/secret.env");
+    assert_eq!(repo.git(&["ls-files", "--", "a plant/secret.env"]), "", "not back in the index");
+    assert_eq!(std::fs::read_to_string(repo.folder().join("secret.env")).unwrap(), "2");
+    assert_eq!(repo.files(), [(".gitignore".to_string(), FileChange::Changed)]);
+}
+
+/// The set-up writes the workflow at the top of the repository, outside the folder of the project.
+#[test]
+fn the_workflow_above_the_project_is_listed_and_committed() {
+    let Some((repo, entry)) = committed("commit-workflow") else { return };
+    crate::setup::write_workflow(&repo.folder(), &entry).unwrap();
+    std::fs::write(repo.0.join("outside.txt"), "1").unwrap();
+    let workflow = format!("../{WORKFLOW_FILE}");
+    let listed = || status_with_workflow(&repo.folder()).unwrap();
+    assert_eq!(listed().files.into_iter().collect::<Vec<_>>(), [(workflow.clone(), FileChange::Added)]);
+    assert_eq!(others(&repo.folder(), &entry, &listed(), None).unwrap(), [workflow.as_str()]);
+    commit_ok(&repo, &entry, &[&workflow]);
+    assert_eq!(in_commit(&repo), [WORKFLOW_FILE]);
+    std::fs::remove_file(repo.0.join(WORKFLOW_FILE)).unwrap();
+    assert_eq!(listed().files.into_iter().collect::<Vec<_>>(), [(workflow.clone(), FileChange::Removed)]);
+    commit_ok(&repo, &entry, &[&workflow]);
+    assert_eq!(repo.git(&["status", "--porcelain"]), "?? outside.txt");
+    // At the top itself it is a file of the folder.
+    crate::setup::write_workflow(&repo.folder(), &entry).unwrap();
+    assert_eq!(status_with_workflow(&repo.0).unwrap(), crate::status::status(&repo.0).unwrap());
+}
+
 #[test]
 fn a_broken_file_refuses_the_commit() {
     let Some((repo, entry)) = committed("commit-broken") else { return };
@@ -248,6 +288,21 @@ fn a_hook_that_waits_is_stopped() {
     let start = Instant::now();
     assert!(try_commit(&repo, &entry, "work", &[], &|| false).is_ok());
     assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(15)));
+}
+
+#[test]
+fn a_commit_with_a_file_of_a_hook_is_told_when_it_is_stopped_after_it() {
+    let Some((repo, entry)) = committed("commit-hook-adds") else { return };
+    describe(&repo, &entry, "Edited");
+    let head = repo.git(&["rev-parse", "HEAD"]);
+    hook(&repo, "pre-commit", "echo 1 > made.txt\ngit add made.txt");
+    hook(&repo, "post-commit", "echo started > started\nsleep 100");
+    let started = repo.0.join("started");
+    let done = try_commit(&repo, &entry, "work", &[], &|| started.exists()).unwrap();
+    assert!(done.note.is_some() && repo.git(&["rev-parse", "HEAD^"]) == head);
+    assert!(in_commit(&repo).contains(&"made.txt".to_string()));
+    // The index has the project of the commit.
+    assert_eq!(repo.files(), []);
 }
 
 #[test]

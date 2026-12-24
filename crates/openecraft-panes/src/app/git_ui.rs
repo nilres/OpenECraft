@@ -18,10 +18,10 @@ use openecraft_core::store::local::{Client, Join};
 use openecraft_core::store::{is_split_index, layout};
 use openecraft_git::foreign::{foreign, Question};
 use openecraft_git::setup::{is_set_up, set_up, Done, HookState, SetUp, WorkflowState, WORKFLOW_FILE};
-use openecraft_git::status::{committed, of_project, programs, states, status, unnamed, FileChange, Status, UnderWay};
+use openecraft_git::status::{committed, of_project, programs, states, status_with_workflow, unnamed, FileChange, Status, UnderWay};
 use openecraft_i18n::{tr, tr_fmt, Lang};
 use openecraft_jobs::{Handle, Outcome, Runner};
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 
 pub use openecraft_git::foreign::Answers;
@@ -65,6 +65,8 @@ pub struct GitUi {
     /// The committed project being read for the Compare pane.
     comparing: Option<Handle<Result<Comparison, String>>>,
     commit: commit::CommitUi,
+    /// The commits of the projects that were open before, by their manifest or index: one can run on.
+    elsewhere: BTreeMap<PathBuf, commit::CommitUi>,
     /// Whether a window of the editor had the focus, and the pass the pane was last drawn in.
     focused: bool,
     pass: u64,
@@ -144,7 +146,7 @@ fn read(file: &Path, program: Option<&Program>, answers: &Answers) -> State {
                 return Ok(State::Asks(question));
             }
         }
-        let mut found = found(&dir, &entry, status(&dir)?);
+        let mut found = found(&dir, &entry, status_with_workflow(&dir)?);
         found.set_up = program.map_or(Ok(false), |program| is_set_up(&dir, program))?;
         Ok(State::Found(Box::new(found)))
     });
@@ -246,18 +248,34 @@ impl GitUi {
         GitUi { answers, ..Default::default() }
     }
 
+    /// Turns to the project of the window, with what was left of its commit; none: one git cannot have.
+    fn turn_to(&mut self, file: Option<&Path>, out: &mut GitOut) {
+        if self.of.as_deref() == file {
+            return;
+        }
+        let mut elsewhere = std::mem::take(&mut self.elsewhere);
+        let focus = self.commit.focus;
+        if let Some(old) = self.of.take() {
+            let mut commit = std::mem::take(&mut self.commit);
+            commit.leave(&old, out);
+            elsewhere.insert(old, commit);
+        }
+        let mut commit = file.and_then(|file| elsewhere.remove(file)).unwrap_or_default();
+        commit.focus = focus;
+        *self = GitUi {
+            runner: self.runner.take(),
+            program: self.program.take(),
+            answers: std::mem::take(&mut self.answers),
+            set_up_open: self.set_up_open,
+            of: file.map(Path::to_path_buf),
+            commit,
+            elsewhere,
+            ..Default::default()
+        };
+    }
+
     /// Takes what was read and starts the next reading when one is due.
     fn follow(&mut self, session: &mut Session, file: &Path, ui: &egui::Ui) {
-        if self.of.as_deref() != Some(file) {
-            *self = GitUi {
-                runner: self.runner.take(),
-                program: self.program.take(),
-                answers: std::mem::take(&mut self.answers),
-                set_up_open: self.set_up_open,
-                of: Some(file.to_path_buf()),
-                ..Default::default()
-            };
-        }
         let pass = ui.ctx().cumulative_pass_nr();
         let focused = ui.input(|i| i.raw.viewports.values().any(|v| v.focused == Some(true)));
         let shown_again = pass != self.pass && pass != self.pass + 1;
@@ -369,11 +387,14 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
         ui.label(tr("Git works in the desktop editor only"));
         return out;
     }
+    let file = session.file_name.as_ref().map(PathBuf::from).filter(|f| layout::is_manifest(f) || is_split_index(f));
+    st.turn_to(file.as_deref(), &mut out);
+    commit::elsewhere(&mut st.elsewhere, ui, &mut out);
     if let Err(e) = session.not_shown() {
         ui.label(e);
         return out;
     }
-    let Some(file) = session.file_name.as_ref().map(PathBuf::from).filter(|f| layout::is_manifest(f) || is_split_index(f)) else {
+    let Some(file) = file else {
         ui.label(tr("Git needs a project saved as a project folder or split project"));
         return out;
     };

@@ -115,6 +115,56 @@ fn a_running_commit_can_be_cancelled_and_leaves_the_window_alone() {
 }
 
 #[test]
+fn a_commit_goes_on_beside_another_project_and_can_be_cancelled_there() {
+    let Some(mut p) = pane("commit-left") else { return };
+    hook(&p, "pre-commit", "echo started > started\nsleep 100");
+    describe(&mut p, 1, "Edited");
+    p.click("Refresh");
+    p.st.runner = Some(Runner::new(|work| _ = std::thread::spawn(work), || {}));
+    allow(&mut p);
+    (p.st.commit.message, p.st.commit.edited) = ("mine".into(), true);
+    p.click("Commit");
+    let start = std::time::Instant::now();
+    while !p.folder().join("started").exists() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook starts");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    // Another project, one git cannot have.
+    let file = PathBuf::from(p.s.file_name.clone().unwrap());
+    let first = std::mem::replace(&mut p.s, Session::new(Project::default(), Some("other.oec".into())));
+    let line = tr_fmt!("The commit of {} is still running", name(&file));
+    assert!(p.shows(&line) && !p.st.commit.busy());
+    let mut told = p.click("Cancel").error;
+    while told.is_none() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook is stopped");
+        told = p.draw().error;
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert_eq!(told, Some(not_committed(&file)));
+    assert!(!p.shows(&line));
+    // Back again: the reason and the message are there.
+    p.s = first;
+    p.shows("");
+    assert_eq!(p.st.commit.message, "mine");
+    assert!(matches!(&p.st.commit.result, Some(Err(e)) if e.contains("cancelled")), "{:?}", p.st.commit.result);
+}
+
+#[test]
+fn a_commit_that_waits_for_the_host_ends_with_another_project() {
+    let mut commit = CommitUi { message: "mine".into(), waits: Some(Instant::now()), ..Default::default() };
+    let mut out = GitOut::default();
+    commit.leave(Path::new("a/Plant.oecproj"), &mut out);
+    assert!(!commit.busy() && commit.result == Some(Err(not_written())) && commit.message == "mine");
+    assert_eq!(out.error.unwrap(), "Nothing was committed in Plant: open the project to see why");
+}
+
+#[test]
+fn the_workflow_above_the_project_is_ticked_from_the_start() {
+    let commit = CommitUi::default();
+    assert!(commit.is_ticked(WORKFLOW_FILE) && commit.is_ticked(&format!("../../{WORKFLOW_FILE}")) && !commit.is_ticked("more.txt"));
+}
+
+#[test]
 fn an_edit_after_the_click_is_not_lost() {
     let Some(mut p) = pane("commit-later") else { return };
     allow(&mut p);

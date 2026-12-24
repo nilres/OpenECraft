@@ -102,6 +102,10 @@ impl Pane {
         (out, at)
     }
 
+    pub(super) fn draw(&mut self) -> GitOut {
+        self.frame(Vec::new(), true, "").0
+    }
+
     pub(super) fn shows(&mut self, text: &str) -> bool {
         for _ in 0..3 {
             self.frame(Vec::new(), true, text);
