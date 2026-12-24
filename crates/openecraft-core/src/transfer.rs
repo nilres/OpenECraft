@@ -150,12 +150,12 @@ fn page_layers(pg: &Page) -> impl Iterator<Item = &String> {
         .chain(pg.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
-/// Copies the title block `name` of `from` when `to` has none of that name.
+/// Copies the title block `name`, the one the standards of `from` find, when `to` has none of that name.
 fn copy_title_block(from: &Project, to: &mut Project, name: &str, copied: &mut Copied) {
     if name.is_empty() || crate::forms::names(to).iter().any(|n| n == name) {
         return;
     }
-    if let Some(form) = from.forms.title_blocks.iter().find(|f| f.name == name) {
+    if let Some(form) = from.library_title_block(name) {
         to.forms.title_blocks.push(form.clone());
         copied.title_blocks.push(name.to_string());
     }
@@ -175,8 +175,8 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
     copy_title_block(from, to, &page.title_block, copied);
     if let PageKind::Report(kind) = page.kind {
         let frozen = page.report.as_ref().is_some_and(|r| r.frozen.is_some());
-        if !frozen && !to.forms.report_defs.iter().any(|d| d.name == kind.as_str()) {
-            if let Some(d) = from.forms.report_defs.iter().find(|d| d.name == kind.as_str()) {
+        if !frozen && to.library_report_definition(kind.as_str()).is_none() {
+            if let Some(d) = from.library_report_definition(kind.as_str()) {
                 to.forms.report_defs.push(d.clone());
                 copied.report_defs.push(d.name.clone());
             }
@@ -184,9 +184,8 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
     }
     let scheme = page.report.as_ref().map(|r| r.scheme.as_str()).unwrap_or_default();
     if let (PageKind::Report(kind), false) = (page.kind, scheme.is_empty()) {
-        let of = |s: &&crate::model::forms::ReportScheme| s.kind == kind && s.name == scheme;
-        if !to.forms.schemes.iter().any(|s| of(&s)) {
-            if let Some(s) = from.forms.schemes.iter().find(of) {
+        if to.library_report_scheme(kind, scheme).is_none() {
+            if let Some(s) = from.library_report_scheme(kind, scheme) {
                 to.forms.schemes.push(s.clone());
                 copied.schemes.push(s.name.clone());
             }
@@ -206,7 +205,7 @@ fn copy_page_type(from: &Project, to: &mut Project, page: &Page, copied: &mut Co
 }
 
 /// Copies the symbols the pages use and the parts `parts` that `to` lacks from `from`.
-fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeSet<String>, copied: &mut Copied) {
+fn copy_library(from: &Project, to: &mut Project, pages: &crate::model::PageList, parts: &BTreeSet<String>, copied: &mut Copied) {
     let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::library_key(&s.sym)).collect();
     for key in keys {
         if to.symbol(key).is_some() {
@@ -435,6 +434,7 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
         cable.renew_ids(|_| true, || to.new_id());
         to.cables.push(cable);
     }
+    to.migrate_shields();
     parts
 }
 

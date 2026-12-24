@@ -72,7 +72,7 @@ impl ChangeSet {
         let mut out = BTreeSet::new();
         for c in &patch.changes {
             match (&*c.before, &*c.after) {
-                (FieldValue::pages(a), FieldValue::pages(b)) => by_id(a, b, |p: &Page| p.id, Input::Page, Input::Pages, &mut out),
+                (FieldValue::pages(a), FieldValue::pages(b)) => by_id(a.as_arcs(), b.as_arcs(), |p| p.id, Input::Page, Input::Pages, &mut out),
                 (FieldValue::layout(a), FieldValue::layout(b)) => layout(a, b, &mut out),
                 (FieldValue::devices(a), FieldValue::devices(b)) => {
                     let changed: Vec<(&String, Option<u64>)> = a.iter().filter(|(tag, row)| b.get(tag.as_str()) != Some(*row)).map(|(tag, _)| (tag, a.id_of(tag.as_str()))).chain(b.keys().filter(|tag| a.get(tag.as_str()).is_none()).map(|tag| (tag, b.id_of(tag.as_str())))).collect();
@@ -251,6 +251,11 @@ impl ChangeSet {
     /// counts through the input of its group (`Area("devices")`), which is always beside it.
     pub fn beyond_pages(&self) -> bool {
         self.iter().any(|i| !matches!(i, Input::Page(_) | Input::Pages | Input::Record(..)))
+    }
+
+    /// Whether something beyond the pages and the rows of the device table changed.
+    pub fn beyond_devices(&self) -> bool {
+        self.iter().any(|i| !matches!(i, Input::Page(_) | Input::Pages | Input::Record(..) | Input::Device(_) | Input::Area("devices")))
     }
 
     /// The records of `group` that may differ, by id; `None`: any (everything changed, a row
