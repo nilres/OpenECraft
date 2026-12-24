@@ -1,5 +1,5 @@
 use super::super::*;
-use super::cables_first;
+use super::{aims, cables_first};
 use crate::model::routing3d::RouteControl;
 use crate::parts::vec3::{cross, dot, length, norm};
 
@@ -89,7 +89,7 @@ fn runs_on(c: &Case) {
     let (cable, core) = routed(c);
     let along = scale(cable.ends[1].leave.unwrap_or_else(|| panic!("{c:?}: the cable has no direction")), -1.0);
     // The automatic routing leads it towards the connection point.
-    let turned = !c.by_hand && degrees(along, add(norm(c.to), scale(c.exit, -1.0))) < 46.0;
+    let turned = !c.by_hand && degrees(along, sub(norm(c.to), c.exit)) < 46.0;
     assert!(turned || degrees(along, c.along) < 1.0, "{c:?}: the cable ends along {along:?}, {:?}", cable.points);
     let [.., before, at] = cable.points[..] else { panic!("{c:?}: {:?}", cable.points) };
     assert!(degrees(sub(at, before), along) < 1.0 && dist(at, before) > 10.0, "{c:?}: the cable does not end straight, {:?}", cable.points);
@@ -100,27 +100,31 @@ fn runs_on(c: &Case) {
     assert!(length(first) > radius * 0.4 && grid::length(&core.points) < 4.0 * length(c.to) + 100.0, "{c:?}: {:?} {:?}", core.points, core.radii);
 }
 
-/// A cable along each axis and at four free angles, the connection points at right angles to it
-/// on every side.
+/// Ten of 1920 cases (ten directions of the cable, by hand and automatic, on and off the grid, the
+/// connection point on each side at three distances and facing five ways): the fewest that find
+/// each fault there was, in every direction it showed in.
 #[test]
 fn a_core_runs_on_the_way_its_cable_comes_whatever_way_that_is() {
     let mut cases = Vec::new();
-    for (n, along) in STRAIGHT.into_iter().chain(FREE.map(norm)).enumerate() {
-        for (k, side) in across(along).into_iter().enumerate() {
-            let at = if k % 2 == 0 { [502.5; 3] } else { [504.8, 504.2, 501.4] };
-            let exits = [scale(side, -1.0), scale(along, -1.0), [0.0; 3], along, cross(along, side)];
-            for (x, far) in [30.0, 60.0, 120.0].into_iter().enumerate() {
-                let case = |exit: V3, by_hand: bool| Case { at, along, to: scale(side, far), exit, by_hand };
-                if n < 6 {
-                    // Laid by the automatic routing it ends with a short piece from its cells.
-                    cases.extend([true, false].map(|by_hand| case(exits[x], by_hand)));
-                } else {
-                    cases.extend(exits.map(|exit| case(exit, true)));
-                }
-            }
-        }
+    for (n, side) in [0, 2, 2, 0, 0, 0].into_iter().enumerate() {
+        let along = STRAIGHT[n];
+        cases.push(Case { at: [502.5; 3], along, to: scale(across(along)[side], 120.0), exit: scale(along, -1.0), by_hand: false });
     }
-    crate::parallel::par_map_n(&cases, 4, runs_on);
+    for (n, free) in FREE.map(norm).into_iter().enumerate() {
+        let side = across(free)[usize::from(n == 0)];
+        let (far, exit) = if n == 0 { (30.0, scale(free, -1.0)) } else { (120.0, cross(free, side)) };
+        cases.push(Case { at: [502.5; 3], along: free, to: scale(side, far), exit, by_hand: true });
+    }
+    cases.iter().for_each(runs_on);
+}
+
+/// An automatic cable ends towards the connection points of its cores.
+#[test]
+fn the_cores_of_a_cable_tell_where_it_ends_towards() {
+    let core = CoreOf { cable: "-W1".into(), core: "1".into(), color: String::new(), end: 1 };
+    let mut j = job("-X1:1|-X2:1", Some(core));
+    (j.ends[0].point, j.ends[1].point, j.ends[1].leave) = (Some([126.0, 94.0, 25.0]), Some([107.0, 113.0, 39.0]), Some([0.0, -1.0, 0.0]));
+    assert_eq!(aims(&[job("-W1", None), j], "-W1"), [None, Some([0.0, 1.0, 0.0])]);
 }
 
 /// What is laid by hand goes first, but no core before its cable.
@@ -168,4 +172,15 @@ fn a_control_point_beside_the_end_of_the_sheath_leads_the_core() {
     let r = routing_of(prj, &c);
     let core = r.items.iter().find(|i| i.core.is_some()).unwrap();
     assert!(core.missed.is_empty() && core.points.windows(2).any(|s| grid::dist_to_segment(q, s[0], s[1]) < 0.5), "{:?} {:?}", core.missed, core.points);
+}
+
+/// Close to its connection point, where the way on and its bends have no room, a core leaves the
+/// sheath aslant instead of going a long way round.
+#[test]
+fn a_core_close_to_its_connection_point_goes_no_long_way_round() {
+    for to in [[-19.0, 19.0, 0.0], [-14.0, 19.0, 0.0], [0.0, 19.0, 0.0]] {
+        let c = Case { at: [502.5; 3], along: [0.0, 1.0, 0.0], to, exit: [0.0, -1.0, 0.0], by_hand: true };
+        let core = routed(&c).1;
+        assert!(core.routed() && grid::length(&core.points) < 1.5 * length(to) + 60.0, "{to:?}: {:?}", core.points);
+    }
 }

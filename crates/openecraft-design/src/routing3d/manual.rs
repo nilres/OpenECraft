@@ -1034,6 +1034,18 @@ impl Laying<'_> {
         tighter.or_else(|| full.map(|l| (l, self.radius)))
     }
 
+    /// [`Laying::core`], or that of the request `free` (its first end without a direction) where
+    /// there is none or it is a long way round against that.
+    pub fn core_or(&self, a: V3, b: V3, free: Option<&Request>) -> Option<(Led, f32)> {
+        let straight = self.core(a, b);
+        let Some(req) = free else { return straight };
+        let long = |s: &(Led, f32), f: &(Led, f32)| grid::length(&s.0.way.points) > DETOUR * grid::length(&f.0.way.points) + 4.0 * self.radius;
+        match (straight, Laying { req, ..*self }.core(a, b)) {
+            (Some(s), Some(f)) if long(&s, &f) => Some(f),
+            (s, f) => s.or(f),
+        }
+    }
+
     /// The way of a core from the end of its sheath at `a` to its connection point `b`, and the
     /// bend radius it is laid with. So short a one is bent tighter before the automatic
     /// routing leads it a long way round.
