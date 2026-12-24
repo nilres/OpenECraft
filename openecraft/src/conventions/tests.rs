@@ -1996,7 +1996,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 33] = [
+    const NAMES: [&str; 34] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -2025,6 +2025,7 @@ fn reads_switched_off(code: &str) -> bool {
         "option_content",
         "whole_pages",
         "whole_pages_mut",
+        "whole_pages_mut_if",
         "whole_project",
         "lost_content",
         "lost_structures",
