@@ -176,9 +176,10 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
             e.items.clear();
             e.paths.clear();
             e.reservations.clear();
+            e.door_crossings.clear();
         }
     }
-    v.layout.route_rules.clear(); // followed by the wiring already
+    v.layout.route_rules.clear(); // followed by the wiring already, and in the jobs of the cables
     // The control points of its routes, and of those they follow (one that is gone leaves
     // them to its followers).
     let mut led: BTreeSet<String> = keys.iter().map(|k| k.to_string()).collect();
@@ -228,6 +229,9 @@ impl RouteQueries {
             at.entry(UNPLACED).or_default();
         }
         let lang = openecraft_i18n::lang().code().to_string();
+        let ruled: BTreeSet<u64> = jobs.iter().flat_map(|j| &j.steps).map(|s| s.object).collect();
+        let holder = |id: u64| prj.layout.enclosures.iter().position(|e| e.items.iter().any(|i| i.id == id) || e.paths.iter().any(|p| p.id == id));
+        let steps_at: HashMap<u64, u64> = ruled.into_iter().filter_map(|id| Some((id, of_enclosure[holder(id)?]))).collect();
         // A component that is gone takes its input and the results read from it along.
         let gone: Vec<u64> = self.wires.keys().filter(|k| !at.contains_key(*k)).copied().collect();
         self.db.remove_inputs("component", &gone);
@@ -245,6 +249,8 @@ impl RouteQueries {
             let wires = ids.iter().map(|&wi| wiring[wi].clone()).collect();
             let mut mine: Vec<Job> = list.iter().map(|&n| jobs[n].clone()).collect();
             for j in &mut mine {
+                // What the rules ask in other components changes nothing here.
+                j.steps.retain(|s| steps_at.get(&s.object) == Some(&k));
                 j.wire = j.wire.and_then(|wi| ids.binary_search(&wi).ok());
             }
             self.owner.extend(mine.iter().map(|j| (j.key.clone(), k)));

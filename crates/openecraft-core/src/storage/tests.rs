@@ -153,7 +153,7 @@ fn embedded_files_are_stored_apart_wherever_the_project_holds_them() {
     let mut prj = demo_project();
     let mut page = Page::new(999, "T", "Template", PageKind::Document);
     *page.graphics_mut().document_mut() = Some(Document::new("template.pdf", b"template bytes"));
-    prj.revisions.push(crate::model::revision::Revision { pages: crate::model::revision::Snapshot(vec![page].into()), ..Default::default() });
+    prj.revisions.push(crate::model::revision::Revision { pages: crate::model::revision::Snapshot(std::sync::Arc::new(vec![page].into())), ..Default::default() });
     let files = split(&prj).unwrap();
     let embedded: Vec<&String> = files.keys().filter(|p| p.starts_with("files/")).collect();
     assert_eq!(embedded.len(), 1);
@@ -1380,6 +1380,37 @@ fn a_device_whose_id_changed_gets_its_row_written_again() {
     let (files, _) = split_since(&again, Some(&prj)).unwrap();
     let key = format!("\"{}\"", id_key(new_id));
     assert!(files.iter().any(|(name, content)| name.starts_with("data/devices/") && String::from_utf8_lossy(content).contains(&key)), "the row of {tag} is written under its new id");
+}
+
+/// A project may come from anybody (a file, the change of a guest): no name in it leads a file of its folder elsewhere.
+#[test]
+fn no_name_in_a_project_leads_a_file_out_of_its_folder() {
+    let bad = ["../../evil", "..\\..\\evil", "/etc/evil", "C:\\evil", "\\\\server\\share\\evil", "a/../../evil", "..", ".", "CON", "evil\0", "a:b"];
+    for name in bad {
+        let mut prj = project_with_files();
+        prj.info.name = name.into();
+        for page in &mut prj.pages {
+            (page.name, page.location) = (name.into(), name.into());
+        }
+        let evil = || Document { name: name.into(), ..Document::new(&format!("x.{name}"), name.as_bytes()) };
+        if let Some(doc) = prj.pages.iter_mut().rev().find(|p| p.kind == PageKind::Document) {
+            *doc.graphics_mut().document_mut() = Some(evil());
+        }
+        prj.pages[0].graphics_mut().images_mut()[0].file = evil();
+        prj.info.logo = Some(Picture { file: evil(), px: [1, 1] });
+        prj.cables.push(Cable { tag: name.into(), ..Default::default() });
+        for part in &mut prj.parts {
+            part.number = format!("{name}{}", part.number);
+        }
+        for form in &mut prj.forms.title_blocks {
+            form.name = name.into();
+        }
+        let Ok(files) = split(&prj) else { continue };
+        for rel in files.keys() {
+            let safe = std::path::Path::new(rel).components().all(|c| matches!(c, std::path::Component::Normal(_)));
+            assert!(safe && !rel.contains(['\\', ':', '\0']) && !rel.split('/').any(|part| part.is_empty() || part.trim_matches('.').is_empty()), "{name:?} gave {rel:?}");
+        }
+    }
 }
 
 /// The files of a row each of the tables by device (`data/devices/<x>/<stem>.json`).

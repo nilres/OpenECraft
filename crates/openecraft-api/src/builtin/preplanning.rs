@@ -8,6 +8,7 @@ use crate::{Ctx, Info, Plugin, Registry, Table, Text};
 use openecraft_core::ext::Export;
 use openecraft_core::index::Index;
 use openecraft_core::model::Project;
+use openecraft_core::report_queries::Area;
 use openecraft_core::preplanning::{self as pp, PlannedDevice, PlanningKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -32,6 +33,7 @@ impl Plugin for Preplanning {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.report("preplanning", tr_const!("Pre-planning"), |prj, an| Ok(report(prj, &an.index)))
+            .reads(&[Area::Rest, Area::Index], None, |rd| Ok(report(&rd.view(&[Area::Rest]), rd.index())))
             .exporter_with("preplanning_csv", tr_const!("Pre-planning (CSV)"), "csv", false, vec![], |prj, _, _| Ok(Export::Text(pp::csv(prj))))
             .exporter_with("preplanning_xlsx", tr_const!("Pre-planning (Excel)"), "xlsx", true, vec![], |prj, _, _| {
                 Ok(Export::Binary(openecraft_core::xlsx::write(&[("Preplanning".into(), pp::sheet(prj))])))
@@ -159,7 +161,7 @@ impl Plugin for Preplanning {
             .command_ctx(
                 "apply_segment_template",
                 tr_const!("Adds the devices of a template to a segment"),
-                vec![param("segment", Kind::Str, SEGMENT), param("template", Kind::Str, tr_const!("Name of the template"))],
+                vec![param("segment", Kind::Str, SEGMENT), param("template", Kind::Str, tr_const!("Name of the template")).no_file()],
                 |ctx, a| {
                     ctx.edit(|prj| {
                         let id = find(prj, a.req("segment"))?;

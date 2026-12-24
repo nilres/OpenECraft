@@ -181,7 +181,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Adds a page"),
         params: &[
             optional("kind", Kind::Str, tr_const!("schematic, overview, graphic, cover, mounting, drilling or model_view (with enclosure), installation_plan (with building and level) or a report: table_of_contents, device_list, bill_of_materials, terminal_diagram, terminal_lineup, terminal_strip_overview, terminal_connections, plug_diagram, pin_connections, connection_list, device_connections, plc_assignment, potential_list, panel_wiring, cable_overview, cable_diagram, cable_connections, cable_sizing, revision_overview, harness_data, duct_fill, panel_legend, climate, marking, hose_list, pct_loops, fluid_netlist, hose_configuration, tubing_list, fluid_device_groups, electro_fluid")),
-            optional("template", Kind::Str, tr_const!("Page template (list_page_templates) instead of kind")),
+            optional("template", Kind::Str, tr_const!("Page template (list_page_templates) instead of kind")).no_file(),
             optional("enclosure", Kind::Str, tr_const!("Enclosure of a mounting layout, drilling pattern or model view page")),
             optional("building", Kind::Str, tr_const!("Building of an installation plan page")),
             optional("level", Kind::Str, tr_const!("Level of an installation plan page: its name or number (1 = the lowest)")),
@@ -717,16 +717,23 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         an
     });
     let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
-    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, &def)?;
+    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, None, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;
     let below = |c: &openecraft_view::TreeNode| json!({ "path": path.iter().chain([&c.key]).collect::<Vec<_>>(), "title": c.title, "count": c.count });
     // The titles and the cells of the rows read their properties without a walk through the pages.
     let _kept = (!def.columns.is_empty() || !def.leaf.trim().is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
+    // The wires a cable row leads to, as the connections read them from the core rows.
+    let cables = if found.rows.iter().any(|r| matches!(r.object, openecraft_core::properties::Object::Cable(_))) {
+        let (nl, open) = (openecraft_core::netlist::Netlist::build(prj, true), openecraft_core::netlist::Netlist::build(prj, false));
+        openecraft_core::render::cable_wires(prj, &openecraft_core::netlist::cored(prj, &nl, &open))
+    } else {
+        Default::default()
+    };
     let row = |&i: &usize| {
         let r = &found.rows[i];
-        let target = openecraft_view::target(&idx, r);
+        let target = openecraft_view::target(&idx, &cables, r);
         json!({
             "object": openecraft_core::schema::path::reference(prj, &r.object),
             "title": openecraft_view::row_title(prj, &def, r, group.structured),

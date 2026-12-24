@@ -1292,6 +1292,43 @@ on the door alone and wires of a cabinet without cable ducts are not led. The co
 `add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` and
 `list_route_rules` write and list the rules.
 
+**General routing rules.** A rule can also apply to a potential, a class (power, control or
+signal), all cables or all wires, and then holds for what is added later too:
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+They stand in the same list, and its order decides here as well: the wire of rule 1 would
+take duct A if rule 1 said so, although it carries 24 V. A rule concerns what runs through
+the line-up of cabinets (or the room) its duct or path is in, and nothing elsewhere. A
+potential is the one the wiring shows, and a cable belongs to it when all its cores carry it.
+Cables follow these rules in the 3D routing. Wires and cables with control points, or that
+follow another route, are not led by general rules, and a frozen route stays as it is until
+it is released; hoses are not led at all. The check names each step that is skipped once for
+each reason, with the first wires and cables it is skipped for.
+
+**The network and the rules in the editor.** Layout space › Show › *Routing network* draws the
+cable ducts and routing paths of the mounting plate as a network, in the front view and in the
+3D view: each stretch in the colour of its load, the junctions, and closed paths in red. The
+way of the selected wire is marked in the front view. The properties of a wire say which rule
+decided its way; *Lead through* and *Keep out of* put it on another one: choose a duct or path
+in the menu or click it on the mounting plate, and the wire gets a routing rule at the head of
+the list. The enclosure properties list the *Routing rules* in their order, to be moved,
+removed and given further steps, with what could not be followed; *New rule* adds a general one.
+**Door crossings.** A door leaf can hold crossings: the places where wires, cables and tubes
+are to cross its hinge, several for each leaf, for example the cables at the bottom and the
+wires in the middle. A crossing has its height at the hinge, its width, the length of its
+loop, what it is for (wires, cables, tubes or any) and the classes it admits. The commands
+`add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` and `list_door_crossings`
+write and list them, and the check *Door crossings* reports one that reaches beyond its leaf,
+overlaps another one or whose leaf is gone. When the leaves of the door change, a crossing
+keeps its hinge. So far they are only stored and checked: wires,
+cables and tubes still cross the hinge as without them (roadmap 2.27).
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is
@@ -1478,7 +1515,8 @@ first), then click the surfaces it passes.
 
 - **On a surface:** a control point lies on a face of the enclosure, on a mounting plane,
   on the floor of a cable duct or in a slot of its wall, and goes along when the plane or
-  the duct is moved. Over the wall of a duct it snaps into the slot nearest. The 3D view
+  the duct is moved. The slot a route enters a duct through next to its device goes along
+  when the device is moved along the duct. Over the wall of a duct it snaps into the slot nearest. The 3D view
   draws the route where its control points lie; the routes laid by the program make way
   for it. Out through the side of a duct it rises over the closed rim of the wall.
 - **Between two control points** the route runs in right angles with two bends at most,
@@ -1534,12 +1572,15 @@ has no room for its bend radius, or only a long way round, it is laid with a sma
 **Stripping a cable.** A cable too thick for the slots of a cable duct can end before the
 device: *Strip the sheath from here* in the context menu of a cable ends its sheath where it
 was right-clicked, at the end of the cable nearer to that place. From there its cores run one by
-one to their connection points, in their colours, through the slots too; each can be laid by hand
-and follow another route like a wire. The same entry at another place moves the end of the sheath, *Sheath up to the
+one to their connection points, in their colours, through the slots too. They leave the sheath the
+way the cable comes and bend behind it. Each can be laid by hand and follow another route like a wire. The same entry at another place moves the end of the sheath, *Sheath up to the
 device* takes it back. The length stripped is that of the longest core with the reserve of a wire,
 rounded up to the cut length step of the wires (1 cm unless set otherwise); it belongs to the cut
 length of the cable. A message names the cables that are thicker than a slot they run through, and
-shielded cables without a clamp rail near the end of their sheath. Command:
+shielded cables without a clamp rail near the end of their sheath. Where the cores of a cable go
+to several devices at one end, each runs to its own once the cable is stripped there; not
+stripped, the cable ends at the device most of its cores go to, and a message names the
+connection points of the others. Command:
 `strip_cable` with `key`, `end` (1 or 2) and `point`; without a point it takes the stripping back.
 
 **Layers in the cable ducts.** The wires lie in a cable duct as high as they come through its

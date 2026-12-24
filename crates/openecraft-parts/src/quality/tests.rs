@@ -69,6 +69,19 @@ fn values_need_plausible_numbers_and_units() {
 }
 
 #[test]
+fn an_archive_address_is_an_http_url() {
+    const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://pim.galco.com/Manufacturer/Thomas%20&%20Betts/TechDocument/Catalog%20Page/fittings_condcable_ranger_cp.pdf";
+    let ok = Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/1.pdf").archived(WAYBACK)], ..good() };
+    assert_eq!(problems(&ok, &[], true), Vec::<String>::new());
+    assert_eq!(check_parts(std::slice::from_ref(&ok), true), Vec::new());
+    for bad in ["javascript:alert(1)", "ftp://example.com/a.pdf", "https://example.com/a b", "not-a-url"] {
+        one(Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/1.pdf").archived(bad)], ..good() }, "archive address");
+        let found = check_parts(&[Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/1.pdf").archived(bad)], ..good() }], true);
+        assert!(found.iter().any(|(_, f)| f.check == "part" && f.message.contains("archive address")), "{bad}: {found:?}");
+    }
+}
+
+#[test]
 fn a_datasheet_is_an_address_or_a_file_of_the_part() {
     let part = Part { datasheet: "1.pdf".into(), ..good() };
     one(part.clone(), "datasheet");
@@ -89,6 +102,66 @@ fn a_set_of_good_parts_passes() {
 fn numbers_given_twice_or_in_another_case_are_errors() {
     let parts = [good(), good(), Part { number: "acme.1".into(), ..good() }];
     assert_eq!(checks(&parts), vec![(1, "duplicate", Severity::Error), (2, "number_case", Severity::Error)]);
+}
+
+#[test]
+fn a_slash_in_the_part_number_is_kept() {
+    for number in ["TB.LNPG/M63", "TB.LNPB/M63", "ASS.A-MCSSP-80200/G", "ETN.FAZ-B5/1-NA", "ALPHA.1181/15C", "FAN.R-2000iC/210F", "LUE.A3321/004", "WAGO.750-306/000-005"] {
+        let part = Part { number: number.into(), ..good() };
+        assert_eq!(problems(&part, &[], true), Vec::<String>::new(), "{number}");
+        assert_eq!(check_parts(std::slice::from_ref(&part), true), Vec::new(), "{number}");
+        assert!(number_problems(number).is_empty(), "{number}");
+    }
+    // Two numbers that differ by `/` versus another character keep two files.
+    let parts = [Part { number: "TB.LNPG/M63".into(), ..good() }, Part { number: "TB.LNPG_M63".into(), ..good() }, Part { number: "TB.LNPG%2FM63".into(), ..good() }];
+    assert_eq!(check_parts(&parts, true), Vec::new());
+}
+
+#[test]
+fn a_malformed_part_number_is_an_error() {
+    for (number, text) in [
+        ("TB.LNPG\\M63", "backslash"),
+        ("/TB.LNPG", "starts or ends with '/'"),
+        ("TB.LNPG/", "starts or ends with '/'"),
+        ("TB.LNPG//M63", "empty path segment"),
+        ("TB.LNPG/../M63", "path segment"),
+        ("TB.LNPG/./M63", "path segment"),
+        ("..", "path segment"),
+        (".", "path segment"),
+        ("TB.LNPG/\nM63", "control character"),
+        (" TB.LNPG/M63", "blanks"),
+        ("TB.LNPG/M63 ", "blanks"),
+    ] {
+        let found = problems(&Part { number: number.into(), ..good() }, &[], true);
+        assert!(found.iter().any(|f| f.contains(text)), "{number:?}: {found:?}");
+        assert!(!number_problems(number).is_empty(), "{number:?}");
+    }
+    // Two dots inside a segment are not a path segment `..`.
+    assert!(number_problems("SIE..A1").is_empty());
+}
+
+#[test]
+fn two_numbers_that_would_share_a_file_are_an_error() {
+    // Distinct numbers keep distinct files under the percent-encoding of the stem.
+    let numbers = ["ACME.A/B", "ACME.A_B", "ACME.A%2FB", "TB.LNPG/M63", "WAGO.750-306/000-005"];
+    let stems: std::collections::BTreeSet<String> = numbers.iter().map(|n| crate::part_file::stem(n).to_lowercase()).collect();
+    assert_eq!(stems.len(), numbers.len(), "{stems:?}");
+    // A clash of the 32-bit hash of two different numbers is reported. Long numbers
+    // share the truncated rest, so only those 32 bits keep their files apart.
+    let mut seen = std::collections::BTreeMap::new();
+    let mut clash = None;
+    let pad = "A".repeat(crate::part_file::MAX_REST);
+    for i in 0..250_000 {
+        let number = format!("X.{pad}{i}");
+        let file = crate::part_file::stem(&number).to_lowercase();
+        if let Some(first) = seen.insert(file, number.clone()) {
+            clash = Some((first, number));
+            break;
+        }
+    }
+    let (first, second) = clash.expect("two numbers of a 32-bit hash clash");
+    let parts = [Part { number: first, ..good() }, Part { number: second, ..good() }];
+    assert_eq!(checks(&parts), vec![(1, "file_clash", Severity::Error)]);
 }
 
 #[test]

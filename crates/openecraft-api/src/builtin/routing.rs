@@ -15,7 +15,7 @@ use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
-use openecraft_core::routing3d::{self, Class, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
+use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -171,20 +171,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_route_rules",
-        help: tr_const!("Lists the routing rules in the order of their priority: the wire each applies to, its steps through and round cable ducts and routing paths, and the problems of the rules"),
+        help: tr_const!("Lists the routing rules in the order of their priority: what each applies to, its steps through and round cable ducts and routing paths, and the problems of the rules"),
         params: &[],
         run: |c, a| list_route_rules(c.project(), a),
     },
     CtxSpec {
         name: "add_route_rule",
-        help: tr_const!("Adds a routing rule for a wire: the cable ducts and routing paths it runs through, in this order, and those it avoids. The first rule has the highest priority; a step that cannot be followed is skipped and reported by the check route_rules"),
-        params: &[param("wire", Kind::Str, RULE_WIRE), RULE_THROUGH, RULE_AVOID, optional("position", Kind::Int, tr_const!("Place in the list, from 1 (default: at the end)"))],
+        help: tr_const!("Adds a routing rule for one wire (wire), or a general one for a potential, a class, all cables or all wires (exactly one of wire, potential, class and all): the cable ducts and routing paths they run through, in this order, and those they avoid. A general rule also holds for what is added later, in the line-ups its cable ducts and paths are in. The first rule has the highest priority; a step that cannot be followed is skipped and reported by the check route_rules"),
+        params: &[optional("wire", Kind::Str, RULE_WIRE), RULE_POTENTIAL, RULE_CLASS, RULE_ALL, RULE_THROUGH, RULE_AVOID, optional("position", Kind::Int, tr_const!("Place in the list, from 1 (default: at the end)"))],
         run: add_route_rule,
     },
     CtxSpec {
         name: "edit_route_rule",
-        help: tr_const!("Changes a routing rule: its wire, the cable ducts and routing paths to run through and those to avoid; what is not given stays"),
-        params: &[param("id", Kind::Int, RULE_ID), optional("wire", Kind::Str, RULE_WIRE), RULE_THROUGH, RULE_AVOID],
+        help: tr_const!("Changes a routing rule: what it applies to (one of wire, potential, class and all), the cable ducts and routing paths to run through and those to avoid; what is not given stays"),
+        params: &[param("id", Kind::Int, RULE_ID), optional("wire", Kind::Str, RULE_WIRE), RULE_POTENTIAL, RULE_CLASS, RULE_ALL, RULE_THROUGH, RULE_AVOID],
         run: edit_route_rule,
     },
     CtxSpec {
@@ -198,6 +198,49 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Removes a routing rule"),
         params: &[param("id", Kind::Int, RULE_ID)],
         run: remove_route_rule,
+    },
+    CtxSpec {
+        name: "list_door_crossings",
+        help: tr_const!("Lists the crossings of the door leaves, where wires, cables and tubes cross the hinge, and what is wrong with them. Nothing is routed through them yet"),
+        params: &[optional("enclosure", Kind::Str, tr_const!("Enclosure (all if missing)"))],
+        run: |c, a| list_door_crossings(c.project(), a),
+    },
+    CtxSpec {
+        name: "add_door_crossing",
+        help: tr_const!("Adds a crossing to a door leaf: where wires, cables and tubes are to cross the hinge from the door to the cabinet. It is stored and checked only: nothing is routed through it yet"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("y", Kind::Num, CROSSING_Y),
+            optional("leaf", Kind::Int, tr_const!("Door leaf from the left, from 1 (needed for a door of several leaves)")),
+            optional("width", Kind::Num, tr_const!("Width along the hinge in mm (default 50)")),
+            optional("length", Kind::Num, CROSSING_LENGTH),
+            optional("kind", Kind::Str, tr_const!("any, wires, cables or tubes")),
+            optional("classes", Kind::Str, tr_const!("Allowed classes, comma separated: power, control, signal, fluid (default all)")),
+            optional("name", Kind::Str, tr_const!("Name")),
+        ],
+        run: add_door_crossing,
+    },
+    CtxSpec {
+        name: "edit_door_crossing",
+        help: tr_const!("Changes a crossing of a door leaf; what is not given stays. It is stored and checked only: nothing is routed through it yet"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("id", Kind::Int, CROSSING_ID),
+            optional("y", Kind::Num, CROSSING_Y),
+            optional("leaf", Kind::Int, tr_const!("Door leaf from the left, from 1")),
+            optional("width", Kind::Num, tr_const!("Width along the hinge in mm")),
+            optional("length", Kind::Num, CROSSING_LENGTH),
+            optional("kind", Kind::Str, tr_const!("any, wires, cables or tubes")),
+            optional("classes", Kind::Str, tr_const!("Allowed classes, comma separated: power, control, signal, fluid (empty: all)")),
+            optional("name", Kind::Str, tr_const!("Name")),
+        ],
+        run: edit_door_crossing,
+    },
+    CtxSpec {
+        name: "remove_door_crossing",
+        help: tr_const!("Removes a crossing of a door leaf"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, CROSSING_ID)],
+        run: remove_door_crossing,
     },
     CtxSpec {
         name: "freeze_routes",
@@ -377,7 +420,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Adds a shield to a cable: over all cores, over a group of cores or external"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
-            optional("extent", Kind::Str, tr_const!("What the shield covers: all, group or external")),
+            optional("extent", Kind::Str, tr_const!("What the shield covers: all, group, external or none (no shield)")),
             optional("cores", Kind::Str, tr_const!("Core designations a group shield covers, separated by blanks")),
             optional("name", Kind::Str, tr_const!("Name of the shield")),
         ],
@@ -415,8 +458,14 @@ const DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Descrip
 
 const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 const ROUTE_KEY: &str = tr_const!("Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire (either way round) or its wire number where only one wire has it");
+const CROSSING_ID: &str = tr_const!("ID of the door crossing");
+const CROSSING_Y: &str = tr_const!("Middle of the crossing at the hinge, in mm from the top edge of the door");
+const CROSSING_LENGTH: &str = tr_const!("Length of the loop round the hinge in mm (0: as without a crossing)");
 const RULE_ID: &str = tr_const!("Id of the routing rule");
 const RULE_WIRE: &str = tr_const!("The two ends of the wire, from|to, e.g. -K1:2|-X1:1");
+const RULE_POTENTIAL: Param = optional("potential", Kind::Str, tr_const!("Potential whose wires the rule applies to, e.g. 24V (and the cables all of whose cores carry it)"));
+const RULE_CLASS: Param = optional("class", Kind::Str, tr_const!("Class whose wires and cables the rule applies to: power, control or signal"));
+const RULE_ALL: Param = optional("all", Kind::Str, tr_const!("cables or wires: the rule applies to all of them"));
 const RULE_THROUGH: Param = optional("through", Kind::Str, tr_const!("Ids of the cable ducts and routing paths to run through, in order, comma separated"));
 const RULE_AVOID: Param = optional("avoid", Kind::Str, tr_const!("Ids of the cable ducts and routing paths to avoid, comma separated"));
 const CONTROL_X: &str = tr_const!("X of the point in mm from the left of the enclosure");
@@ -714,12 +763,26 @@ fn rule_json(prj: &Project, n: usize, r: &RouteRule) -> Value {
             })
         })
         .collect();
-    json!({ "position": n + 1, "id": r.id, "wire": r.wire().as_str(), "steps": steps })
+    let mut v = json!({ "position": n + 1, "id": r.id, "steps": steps });
+    let (key, value) = match &r.applies_to {
+        RuleTarget::Wire(wire) => ("wire", wire.as_str()),
+        RuleTarget::Potential(p) => ("potential", p.as_str()),
+        RuleTarget::Class(c) => ("class", c.key()),
+        RuleTarget::Cables => ("all", "cables"),
+        RuleTarget::Wires => ("all", "wires"),
+    };
+    v[key] = json!(value);
+    v
 }
 
 fn list_route_rules(prj: &Project, _a: &Args) -> Result<Value, String> {
     let rules: Vec<Value> = prj.layout.route_rules.iter().enumerate().map(|(n, r)| rule_json(prj, n, r)).collect();
-    let problems: Vec<String> = if rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect() };
+    let problems: Vec<String> = if rules.is_empty() {
+        Vec::new()
+    } else {
+        let an = Analysis::build(prj);
+        routing3d::manual::rule_problems(prj, &an.wiring, &an.routing).iter().map(|i| i.message()).collect()
+    };
     Ok(json!({ "rules": rules, "problems": problems }))
 }
 
@@ -733,6 +796,33 @@ fn rule_wire(prj: &Project, text: &str) -> Result<String, String> {
         return Err(tr_fmt!("The wire {} is a core of the cable {}: a routing rule leads single wires only", text, w.cable));
     }
     Ok(format!("{a}|{b}"))
+}
+
+/// What the rule applies to as `wire`, `potential`, `class` or `all` give it; `None` when none of them is given.
+fn rule_target(prj: &Project, a: &Args) -> Result<Option<RuleTarget>, String> {
+    let given: Vec<(&str, String)> = ["wire", "potential", "class", "all"].into_iter().filter_map(|k| Some((k, a.str(k)?.trim().to_string()))).filter(|g| !g.1.is_empty()).collect();
+    let (name, text) = match given.as_slice() {
+        [] => return Ok(None),
+        [one] => one,
+        _ => return Err(tr("A routing rule applies to one of these: a wire, a potential, a class, all cables or all wires").into()),
+    };
+    Ok(Some(match *name {
+        "wire" => RuleTarget::Wire(rule_wire(prj, text)?.into()),
+        "potential" => {
+            let known = prj.potential(text).is_some() || Analysis::build(prj).connections.iter().any(|c| c.potential == *text);
+            known.then(|| RuleTarget::Potential(text.clone())).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential {}", text)))?
+        }
+        "class" => match Class::from_key(text) {
+            None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown class: {}", text))),
+            Some(Class::Fluid) => return Err(tr("Routing rules lead wires and cables, no hoses").into()),
+            Some(c) => RuleTarget::Class(c),
+        },
+        _ => match text.as_str() {
+            "cables" => RuleTarget::Cables,
+            "wires" => RuleTarget::Wires,
+            _ => return Err(tr_fmt!("Not cables or wires: {}", text)),
+        },
+    }))
 }
 
 /// The steps of `take` given as `name`; none when it is not given.
@@ -771,12 +861,12 @@ fn rule_place(a: &Args, len: usize) -> Result<usize, String> {
 
 fn add_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let wire = rule_wire(prj, a.req("wire"))?;
+        let applies_to = rule_target(prj, a)?.ok_or_else(|| tr("A routing rule applies to one of these: a wire, a potential, a class, all cables or all wires").to_string())?;
         let mut steps = rule_steps(prj, a, "through", Take::Through)?.unwrap_or_default();
         steps.extend(rule_steps(prj, a, "avoid", Take::Avoid)?.unwrap_or_default());
         let steps = checked_steps(steps)?;
         let at = rule_place(a, prj.layout.route_rules.len())?;
-        let rule = RouteRule { id: prj.new_id(), applies_to: RuleTarget::Wire(wire.into()), steps };
+        let rule = RouteRule { id: prj.new_id(), applies_to, steps };
         prj.layout.route_rules.insert(at, rule);
         Ok(rule_json(prj, at, &prj.layout.route_rules[at]))
     })
@@ -786,8 +876,8 @@ fn edit_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let at = rule_index(prj, a)?;
         let mut rule = prj.layout.route_rules[at].clone();
-        if let Some(wire) = a.str("wire") {
-            rule.applies_to = RuleTarget::Wire(rule_wire(prj, wire)?.into());
+        if let Some(applies_to) = rule_target(prj, a)? {
+            rule.applies_to = applies_to;
         }
         for (name, take) in [("through", Take::Through), ("avoid", Take::Avoid)] {
             if let Some(steps) = rule_steps(prj, a, name, take)? {
@@ -817,6 +907,98 @@ fn remove_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let at = rule_index(prj, a)?;
         let rule = prj.layout.route_rules.remove(at);
         Ok(json!({ "removed": rule.id }))
+    })
+}
+
+fn crossing_json(e: &openecraft_core::panel::Enclosure, c: &DoorCrossing) -> Value {
+    let classes: Vec<&str> = c.classes.iter().map(|c| c.key()).collect();
+    json!({ "enclosure": e.name, "id": c.id, "name": c.name, "leaf": c.leaf + 1, "y": c.y, "width": c.width, "length": c.length, "kind": c.kind.key(), "classes": classes })
+}
+
+fn list_door_crossings(prj: &Project, a: &Args) -> Result<Value, String> {
+    let only = a.str("enclosure").map(|name| enclosure_index(prj, name)).transpose()?;
+    let shown = prj.layout.enclosures.iter().enumerate().filter(|(ei, _)| only.is_none_or(|o| o == *ei));
+    let crossings: Vec<Value> = shown.flat_map(|(_, e)| e.door_crossings.iter().map(|c| crossing_json(e, c))).collect();
+    let problems: Vec<String> = openecraft_core::panel::crossings::problems(prj)
+        .iter()
+        .filter(|i| only.is_none_or(|ei| prj.layout.enclosures[ei].door_crossings.iter().any(|c| i.objects.contains(&c.id))))
+        .map(|i| i.message())
+        .collect();
+    Ok(json!({ "crossings": crossings, "problems": problems }))
+}
+
+fn crossing_index(prj: &Project, ei: usize, a: &Args) -> Result<usize, String> {
+    let id = a.int("id").unwrap_or(0);
+    prj.layout.enclosures[ei].door_crossings.iter().position(|c| i64::try_from(c.id) == Ok(id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No door crossing {}", id)))
+}
+
+/// The leaf `leaf` (from 1) of the door as an index.
+fn crossing_leaf(prj: &Project, ei: usize, a: &Args) -> Result<Option<usize>, String> {
+    let Some(leaf) = a.int("leaf") else { return Ok(None) };
+    let e = &prj.layout.enclosures[ei];
+    let index = usize::try_from(leaf).ok().and_then(|n| n.checked_sub(1)).filter(|n| *n < openecraft_core::panel::crossings::leaf_count(e));
+    index.map(Some).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} has no door leaf {}", e.name, leaf)))
+}
+
+fn add_door_crossing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let e = &prj.layout.enclosures[ei];
+        let leaf = match (crossing_leaf(prj, ei, a)?, openecraft_core::panel::crossings::leaf_count(e)) {
+            (Some(leaf), _) => leaf,
+            (None, 0) => return Err(tr_fmt!("{} has no door", e.name)),
+            (None, 1) => 0,
+            (None, n) => return Err(tr_fmt!("The door of {} has {} leaves: name one with leaf", e.name, n)),
+        };
+        // The first name no crossing of the enclosure has: after a removal the number of them may be taken.
+        let free = || (1..).map(|n| format!("C{n}")).find(|name| e.door_crossings.iter().all(|c| &c.name != name)).unwrap_or_default();
+        let name = a.str("name").map(String::from).unwrap_or_else(free);
+        let crossing = DoorCrossing {
+            id: prj.new_id(),
+            name,
+            leaf,
+            y: num_in(a, "y", 0.0, NO_MAX)?.unwrap_or(0.0),
+            width: num_in(a, "width", 1.0, NO_MAX)?.unwrap_or(50.0),
+            length: num_in(a, "length", 0.0, NO_MAX)?.unwrap_or(0.0),
+            kind: kind_arg(a)?.unwrap_or_default(),
+            classes: classes_arg(a)?,
+        };
+        let e = &mut prj.layout.enclosures[ei];
+        let out = crossing_json(e, &crossing);
+        e.door_crossings.push(crossing);
+        Ok(out)
+    })
+}
+
+fn edit_door_crossing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let at = crossing_index(prj, ei, a)?;
+        let mut c = prj.layout.enclosures[ei].door_crossings[at].clone();
+        c.leaf = crossing_leaf(prj, ei, a)?.unwrap_or(c.leaf);
+        c.y = num_in(a, "y", 0.0, NO_MAX)?.unwrap_or(c.y);
+        c.width = num_in(a, "width", 1.0, NO_MAX)?.unwrap_or(c.width);
+        c.length = num_in(a, "length", 0.0, NO_MAX)?.unwrap_or(c.length);
+        c.kind = kind_arg(a)?.unwrap_or(c.kind);
+        if a.value("classes").is_some() {
+            c.classes = classes_arg(a)?;
+        }
+        if let Some(name) = a.str("name") {
+            c.name = name.into();
+        }
+        let e = &mut prj.layout.enclosures[ei];
+        let out = crossing_json(e, &c);
+        e.door_crossings[at] = c;
+        Ok(out)
+    })
+}
+
+fn remove_door_crossing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let at = crossing_index(prj, ei, a)?;
+        let crossing = prj.layout.enclosures[ei].door_crossings.remove(at);
+        Ok(json!({ "removed": crossing.id }))
     })
 }
 
@@ -1100,9 +1282,12 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
 
 /// Where a route bends first out of its ends; a core of a cable out of its connection point
 /// only, its other end lies in the cable duct already.
-fn ways_out(it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
+fn ways_out(prj: &Project, an: &Analysis, it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
     let out = |e: &routing3d::End| e.point.map(|q| std::array::from_fn(|k| q[k] + e.leave.map_or(0.0, |d| d[k]) * it.bend_radius));
-    it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect()
+    match routing3d::wire_ends(prj, &an.connections, &it.key).filter(|_| it.core.is_none()) {
+        Some(ends) => ends.iter().filter_map(out).collect(),
+        None => it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect(),
+    }
 }
 
 fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1115,7 +1300,7 @@ fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let it = an.routing.item(key).ok_or_else(|| no_route(key))?;
         let first = home_of(prj, it);
         let home = a.str("enclosure").unwrap_or(&first);
-        let ends = ways_out(it);
+        let ends = ways_out(prj, an, it);
         let laid = points.iter().enumerate().map(|(n, v)| point_of(prj, v, home, &ends, a.flag("exact")).map_err(|e| tr_fmt!("Point {}: {}", n + 1, e))).collect::<Result<Vec<_>, _>>()?;
         routing3d::manual::lay(prj, &an.routing, key, laid, a.flag("slant_end"))?;
         let beside = followers.iter().map(|f| key_of(an, f.as_str().unwrap_or_default())).collect::<Result<Vec<_>, _>>()?;
@@ -1297,22 +1482,30 @@ fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("cable");
+        let ends = a.str("ends").map(|e| ShieldEnds::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield ends: {}", e)))).transpose()?;
+        // A row made takes the next id; without one the id is not used up.
+        let (id, next) = prj.peek_id();
         let c = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable {}", tag)))?;
+        let rows = c.shields.len();
         if let Some(v) = a.value("shielded").and_then(Value::as_bool) {
-            c.shielded = Some(v);
+            c.set_shielded(v, || id);
         }
-        if let Some(e) = a.str("ends") {
-            c.shield_ends = ShieldEnds::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield ends: {}", e)))?;
+        if let Some(e) = ends {
+            c.set_shield_ends(e, || id);
         }
         if let Some(d) = num_in(a, "diameter", 0.0, NO_MAX)? {
             c.diameter = d;
         }
-        Ok(json!({
+        let answer = json!({
             "cable": c.tag,
             "shielded": routing3d::is_shielded(c),
-            "ends": c.shield_ends.key(),
+            "ends": c.shield_ends().key(),
             "diameter_mm": (routing3d::cable_diameter(c) * 10.0).round() / 10.0,
-        }))
+        });
+        if c.shields.len() > rows {
+            prj.next_id = next;
+        }
+        Ok(answer)
     })
 }
 
@@ -1426,7 +1619,7 @@ fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
     }).collect();
     let shields: Vec<Value> = c.shields.iter().map(|s| {
         let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
-        json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores })
+        json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores, "ends": s.ends.key() })
     }).collect();
     Ok(json!({ "cable": c.tag, "cores": cores, "shields": shields }))
 }
@@ -1487,9 +1680,22 @@ fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let id = prj.new_id();
             cores.push(prj.cables[index].core_row_mut(name, || id).ok_or_else(|| no_core(name, tag))?.id);
         }
-        let id = prj.new_id();
         let name = a.str("name").map(str::trim).unwrap_or_default().to_string();
-        prj.cables[index].shields.push(Shield { id, name, extent, cores });
+        // The first row over all cores or of extent `none` decides: one that says the opposite takes the new extent,
+        // since a row beside it would change nothing.
+        let decides = matches!(extent, ShieldExtent::All | ShieldExtent::None);
+        let opposite = prj.cables[index].overall_shield().filter(|s| decides && s.extent != extent).map(|s| s.id);
+        if let Some(id) = opposite {
+            if let Some(s) = prj.cables[index].shields.iter_mut().find(|s| s.id == id) {
+                s.extent = extent;
+                if !name.is_empty() {
+                    s.name = name;
+                }
+            }
+            return Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }));
+        }
+        let id = prj.new_id();
+        prj.cables[index].shields.push(Shield { id, name, extent, cores, ..Default::default() });
         Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }))
     })
 }

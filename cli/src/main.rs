@@ -5,12 +5,6 @@
 //! Every command is a tool of [`tools`]; the command line ([`command_line`]) and the
 //! MCP server only differ in how they pass the parameters and print the result.
 
-// The tests run on many threads at once, which the allocator of Windows serialises:
-// with mimalloc they run side by side.
-#[cfg(test)]
-#[global_allocator]
-static TEST_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
-
 mod args;
 mod command_line;
 mod log_file;
@@ -27,7 +21,7 @@ use openecraft_i18n::tr_fmt;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv = args::confirm_hosts(std::env::args().skip(1).collect());
     log_file::install_from_env();
     install_computer();
     if std::env::var("OPENECRAFT_REQUIRE_ENCRYPTION").is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "false" | "0" | "no" | "off")) {
@@ -56,6 +50,10 @@ fn main() -> ExitCode {
 /// of this run alone.
 fn install_computer() {
     use openecraft_core::working_copy::{self, FILE};
+    // The key of this user on this computer for the connections of shares, beside the record.
+    if let Some(dir) = openecraft_client::places::machine_data_dir("OpenECraft") {
+        openecraft_core::store::share::peer::set_device_dir(dir);
+    }
     if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
         eprintln!("{e}");
     }

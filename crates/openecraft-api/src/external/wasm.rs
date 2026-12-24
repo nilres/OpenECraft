@@ -3,16 +3,16 @@
 //! the project it declares as `capabilities`, and its checks, reports and report steps say what they read, so that their
 //! results are kept while that stays.
 
-use super::{decode, project_areas, Description, EventDesc, Transport};
+use super::{decode, project_areas, Description, EventDesc, Transport, REMOVAL_TIMEOUT};
 use crate::{coded, Check, Effect, ErrorKind, Reads, Registry, Report};
 use openecraft_core::ext::cancel;
 use openecraft_core::report_queries::Reader;
+use openecraft_core::uuid::now_ms;
 use openecraft_i18n::tr_fmt;
-use openecraft_wasm::{Error, Limits, Sandbox, PORTION};
+use openecraft_wasm::{Error, Limits, Sandbox};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
-use std::cell::Cell;
 use std::sync::{Arc, Mutex};
 
 /// What a module may do, by its name in `plugin.json`.
@@ -27,7 +27,7 @@ pub(super) enum Capability {
 impl Capability {
     const ALL: [Capability; 2] = [Capability::ReadProject, Capability::EditProject];
 
-    fn name(self) -> &'static str {
+    pub(super) fn name(self) -> &'static str {
         match self {
             Capability::ReadProject => "read_project",
             Capability::EditProject => "edit_project",
@@ -38,41 +38,72 @@ impl Capability {
 /// Requests that ended at a limit, kept to answer them at once when they come again.
 const MAX_FAILED: usize = 64;
 
-/// The fuel of a check before a deletion, for which the user waits: about the two seconds a program gets.
-const REMOVAL_FUEL: u64 = 2_000_000_000;
-
 /// A file of the plugin by its name.
 pub(super) type ReadFile<'a> = &'a dyn Fn(&str) -> Result<Vec<u8>, String>;
 
+/// What the requests of a plugin may use. An event comes with every change and a check before a deletion keeps the user
+/// waiting: they get less fuel, for about the time a program has for them. Reading a project takes about 9 billion a
+/// second, an endless loop one: the check before a deletion ends after [`REMOVAL_TIMEOUT`] too.
+#[derive(Clone, Copy)]
+struct Budget {
+    limits: Limits,
+    event: u64,
+    removal: u64,
+}
+
+impl Default for Budget {
+    fn default() -> Self {
+        Budget { limits: Limits::default(), event: 30_000_000_000, removal: 20_000_000_000 }
+    }
+}
+
+impl Budget {
+    /// The limits of a request with the method `method`.
+    fn of(&self, method: &Value) -> Limits {
+        let fuel = match method.as_str() {
+            Some("event" | "events") => self.event,
+            Some("before_removal") => self.removal,
+            _ => u64::MAX,
+        };
+        Limits { fuel: self.limits.fuel.min(fuel), ..self.limits }
+    }
+}
+
 struct Guest {
     sandbox: Sandbox,
-    limits: Limits,
+    budget: Budget,
     capabilities: Vec<Capability>,
     /// The hashes of the requests that ended at a limit: the module would end there again. Held while a request runs, so
     /// that checks running in parallel do not multiply the memory of the plugin.
     failed: Mutex<HashMap<u64, Error>>,
 }
 
-/// The transport to the module `file` of the plugin whose files `read` gives.
-pub(super) fn transport(read: ReadFile, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
+/// The capabilities named in a manifest with the module `file`, refused when it breaks a rule of WASM plugins.
+pub(super) fn rules(file: &str, run: &[String], capabilities: &[String]) -> Result<Vec<Capability>, String> {
     if !run.is_empty() {
         return Err(tr_fmt!("Name either '{}' or '{}', not both", "run", "wasm"));
     }
-    // A name only: a path could lead out of the folder, to another computer too.
-    if file.contains(['/', '\\', ':']) || file == ".." {
-        return Err(tr_fmt!("'{}' must be the name of a file in the plugin folder", "wasm"));
+    // A name only: a path could lead out of the folder, to another computer too. The digest of the plugin leaves out `.git`
+    // and the signature, which the ending rules out.
+    if file.contains(['/', '\\', ':']) || !file.to_ascii_lowercase().ends_with(".wasm") {
+        return Err(tr_fmt!("'{}' must be the name of a .wasm file in the plugin folder", "wasm"));
     }
     let known = |name: &String| {
         let found = Capability::ALL.into_iter().find(|c| c.name() == name);
         found.ok_or_else(|| coded(ErrorKind::NeedsUpgrade, tr_fmt!("Unknown capability {}: the plugin needs a newer OpenECraft", name)))
     };
-    let capabilities = capabilities.iter().map(known).collect::<Result<_, _>>()?;
-    guest(&read(file)?, Limits::default(), capabilities)
+    capabilities.iter().map(known).collect()
 }
 
-fn guest(wasm: &[u8], limits: Limits, capabilities: Vec<Capability>) -> Result<Transport, String> {
-    let sandbox = Sandbox::open(wasm, limits).map_err(|e| message(&e, &limits))?;
-    let guest = Guest { sandbox, limits, capabilities, failed: Default::default() };
+/// The transport to the module `file` of the plugin whose files `read` gives.
+pub(super) fn transport(read: ReadFile, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
+    let capabilities = rules(file, run, capabilities)?;
+    guest(&read(file)?, Budget::default(), capabilities)
+}
+
+fn guest(wasm: &[u8], budget: Budget, capabilities: Vec<Capability>) -> Result<Transport, String> {
+    let sandbox = Sandbox::open(wasm, budget.limits).map_err(|e| message(&e, &budget.limits))?;
+    let guest = Guest { sandbox, budget, capabilities, failed: Default::default() };
     Ok(Arc::new(move |request: &Value| guest.ask(request)))
 }
 
@@ -97,7 +128,8 @@ impl Guest {
     }
 
     fn answer(&self, request: &Value) -> Result<Vec<u8>, String> {
-        let limits = if request["method"] == "before_removal" { Limits { fuel: self.limits.fuel.min(REMOVAL_FUEL), ..self.limits } } else { self.limits };
+        let removal = request["method"] == "before_removal";
+        let limits = self.budget.of(&request["method"]);
         let request = request.to_string();
         let mut hash = DefaultHasher::new();
         request.hash(&mut hash);
@@ -106,16 +138,15 @@ impl Guest {
         if let Some(e) = failed.get(&hash) {
             return Err(message(e, &limits));
         }
-        // Counted, not timed, as the fuel of the sandbox is: the browser has no clock of std.
-        let spent = Cell::new(0);
-        let over = || spent.get() >= limits.fuel;
-        let stop = || {
-            spent.set(spent.get() + PORTION);
-            over() || cancel::cancelled()
-        };
-        self.sandbox.ask(request.as_bytes(), &stop).map_err(|e| {
-            let e = if e == Error::Cancelled && over() { Error::Fuel } else { e };
-            let text = message(&e, &limits);
+        // The user waits for a deletion: the time of a program. Its answer is not kept, so the clock may end it.
+        // Not the one of std, which panics in the browser.
+        let start = now_ms();
+        let late = || removal && now_ms().saturating_sub(start) > REMOVAL_TIMEOUT.as_millis() as u64;
+        self.sandbox.ask_within(request.as_bytes(), limits.fuel, &|| late() || cancel::cancelled()).map_err(|e| {
+            let text = match e {
+                Error::Cancelled if late() => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not answer within {} s and was stopped", REMOVAL_TIMEOUT.as_secs())),
+                _ => message(&e, &limits),
+            };
             if matches!(e, Error::Fuel | Error::Memory) {
                 if failed.len() >= MAX_FAILED {
                     failed.clear();
@@ -171,13 +202,14 @@ fn reads(name: &Value, reads: &Value) -> Result<(), String> {
 
 /// The error in the language of the user, with its kind.
 fn message(e: &Error, limits: &Limits) -> String {
+    let less = || openecraft_i18n::tr("It gets less of the project with fewer 'reads' or with \"graphics\": false.");
     match e {
         Error::TooLarge => tr_fmt!("The WASM module is larger than {} MB", limits.module >> 20),
         Error::Invalid(reason) => tr_fmt!("The WASM module cannot be loaded: {}", reason),
         Error::Imports(names) => coded(ErrorKind::Refused, tr_fmt!("The WASM module asks for {}: plugins in the sandbox reach no files, no network and no clock", names.join(", "))),
         Error::Interface(name) => tr_fmt!("The WASM module does not follow the plugin interface: {}", name),
-        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within {} billion steps and was stopped", limits.fuel / 1_000_000_000)),
-        Error::Memory => coded(ErrorKind::Cancelled, tr_fmt!("The plugin needs more than {} MB of memory and was stopped", limits.memory >> 20)),
+        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within the limit of {} billion steps and was stopped. {}", limits.fuel as f64 / 1e9, less())),
+        Error::Memory => coded(ErrorKind::Cancelled, tr_fmt!("The plugin needs more memory than the limit of {} MB and was stopped. {}", limits.memory >> 20, less())),
         Error::Cancelled => coded(ErrorKind::Cancelled, openecraft_i18n::tr("Cancelled").to_string()),
         Error::Stopped(reason) => tr_fmt!("The plugin stopped with an error: {}", reason),
     }

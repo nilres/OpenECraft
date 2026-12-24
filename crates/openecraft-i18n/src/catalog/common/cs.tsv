@@ -78,6 +78,7 @@ Calculate	Vypočítat
 Calculating …	Počítá se …
 Cancel	Zrušit
 Cannot read {}: {}	Nelze číst {}: {}
+Cannot run git: {}	Nelze spustit git: {}
 Cannot start {}: {}	Nelze spustit {}: {}
 Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
@@ -238,6 +239,7 @@ Export	Export
 Export as CSV…	Exportovat jako CSV…
 Export as JSON…	Exportovat jako JSON…
 Export failed: {}	Export se nezdařil: {}
+External	Externí
 External (top)	Externí (nahoře)
 External loop impedance Ze (Ω)	Vnější impedance smyčky Ze (Ω)
 Face	Plocha
@@ -315,6 +317,7 @@ Input	Vstup
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
 Inspection and test report	Revizní zpráva
 Inspector	Revizní technik
+Install	Nainstalovat
 Installation	Instalace
 Installation site	Místo instalace
 Installer	Montážní firma
@@ -804,6 +807,7 @@ Socket side	Strana zdířek
 Solenoid not linked	Cívka není propojena
 Sort by	Seřadit podle
 Source	Zdroj
+Spare	Rezerva
 Stairs	Schodiště
 Stand-offs	Distanční sloupky
 Standard	Norma
@@ -931,6 +935,7 @@ Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
 Unknown view: {}	Neznámý pohled: {}
+Unplaced	Neumístěné
 Update	Aktualizovat
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
@@ -978,6 +983,7 @@ access denied	přístup odepřen
 approved	schváleno
 bonded	pospojeno
 file or folder not found	soubor nebo složka nenalezeny
+git {} failed: {}	git {} selhal: {}
 landscape	na šířku
 left	doleva
 missing	chybí
@@ -1000,6 +1006,7 @@ the file exists already	soubor již existuje
 this is a folder	toto je složka
 yes	ano
 {} %	{} %
+{} (spare)	{} (rezerva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně

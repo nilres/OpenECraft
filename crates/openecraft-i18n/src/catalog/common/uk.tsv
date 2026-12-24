@@ -78,6 +78,7 @@ Calculate	Обчислити
 Calculating …	Розраховується …
 Cancel	Скасувати
 Cannot read {}: {}	Не вдалося прочитати {}: {}
+Cannot run git: {}	Не вдається запустити git: {}
 Cannot start {}: {}	Не вдається запустити {}: {}
 Cannot write {}: {}	Не вдалося записати {}: {}
 Catalog	Каталог
@@ -238,6 +239,7 @@ Export	Експорт
 Export as CSV…	Експортувати як CSV…
 Export as JSON…	Експортувати як JSON…
 Export failed: {}	Помилка експорту: {}
+External	Зовнішній
 External (top)	Зовнішній (зверху)
 External loop impedance Ze (Ω)	Зовнішній опір петлі Ze (Ом)
 Face	Грань
@@ -315,6 +317,7 @@ Input	Вхід
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)
 Inspection and test report	Протокол огляду та випробувань
 Inspector	Перевіряючий
+Install	Встановити
 Installation	Встановлення
 Installation site	Місце встановлення
 Installer	Монтажна організація
@@ -804,6 +807,7 @@ Socket side	Сторона гнізд
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
 Source	Джерело
+Spare	Резерв
 Stairs	Сходи
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
@@ -931,6 +935,7 @@ Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
 Unknown view: {}	Невідоме подання: {}
+Unplaced	Не розміщено
 Update	Оновити
 Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
@@ -978,6 +983,7 @@ access denied	доступ заборонено
 approved	погоджено
 bonded	підключено
 file or folder not found	файл або папку не знайдено
+git {} failed: {}	git {} завершився з помилкою: {}
 landscape	альбомна
 left	ліворуч
 missing	відсутній
@@ -1000,6 +1006,7 @@ the file exists already	файл уже існує
 this is a folder	це папка
 yes	так
 {} %	{} %
+{} (spare)	{} (резерв)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну

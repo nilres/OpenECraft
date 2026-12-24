@@ -153,7 +153,7 @@ Reports that depend on the project come from `reg.report_source(|prj, _steps| �
 
 A report definition can end in a code step (`ReportDef::code`): `reg.report_step(name, title, |prj, an, table| …)` gets the table of the definition and gives the table shown, for what formats cannot express (diagrams, calculations). The report source of `project_reports` gets the steps of all enabled plugins (`reg.report_source(|prj, steps| …)`), so a step of any plugin serves the definitions of every project; a definition that names a step no enabled plugin has, or whose step fails, gives a table that says so (`Table::failed`: its report blocks keep their pages), never the table without the step. A row with more values than there are columns is refused, a shorter one is filled up. `list_report_steps` lists the steps. An external plugin declares them with `report_steps` in its answer to `describe` and answers the request `report_step`.
 
-A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything.
+A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`, `DuctFill`, `Issues`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything. A definition with a step and nothing else (no columns, formats or total row) lists no objects: the step makes the whole table, and only the areas of the step are read. The built-in reports that formats do not give run this way; their functions are steps by the names of the reports (`short_circuit`, `cable_diagram`), which the definitions of a project can name too.
 
 The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
 project and the language are as they were. A report added with `reg.report(…)` reads
@@ -161,7 +161,7 @@ everything, so its table is computed again for every analysis, as before. A repo
 declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
 (or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
 `Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
-(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout) and `open_wires()` (the connections it could not route) are what the
+(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout), `open_wires()` (the connections it could not route), `duct_fill()` (the fill levels of the cable ducts) and `issues()` (what the checks found) are what the
 analysis derived; its table is then kept while those areas, the language and the optional
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
@@ -170,8 +170,8 @@ everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Page
 (or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
 `Check::declared` compares a slice of the project instead; their issues are kept in the
 `CheckQueries` of the session's `QueryDb` while what they read and the language do not
-change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with) serve
-reports and checks alike. A read of an area a check did not declare is named by
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with, and since which revision changes are marked) serve
+reports and checks alike. `Area::Issues` is for reports only: the issues are there after the checks ran, so a report that reads them is asked again when they change. A read of an area a check did not declare is named by
 `CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. A report of an external plugin declares its reads with `reads` in its entry of `describe`: a list of
 `layout`, `parts`, `pages` and `rest`. The `report` request then carries the project with only those
@@ -247,7 +247,15 @@ check, each the object `issue:<key>` of its finding; names `issue.severity`, `is
 `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) and `comments` (root `comment`:
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
 `comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
-Review pane show. A project keeps views of its own (`forms.view_defs`), which `define_view`
+Review pane show. The views `plc` (root `plc_point`: the channels of the PLC cards, also those no symbol stands
+for; names `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`, `channel.text`,
+`channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (root `strip_terminal`: terminals and
+spare terminals; `strip.tag`, `strip.terminal`, `strip.spare`) and `plugs` (root `plug_contact`: pins and unused
+pins of the plug parts; `plug.tag`, `plug.pin`, `plug.connected`, `plug.placed`) are those of the PLC and the
+Strips / plugs pane, and `unplaced` (root `unplaced`: free channels, functions of the parts and defined potentials
+without a symbol; `unplaced.kind`, `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) that of
+the Unplaced pane and the insert center; each of their rows is the object `place:<kind>:<tag>:<designation>`, the same before and after
+it is placed. A project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
@@ -305,6 +313,76 @@ The folders containing plugin folders are given in the environment variable
 `OPENECRAFT_PLUGINS` (separated like `PATH`) for the editor and the command line, or
 with `openecraft-cli --plugins <folder>`. Plugins that are programs are not
 available in the browser, [WASM plugins](#wasm-plugins) are.
+
+### Install, update and uninstall
+
+`openecraft-cli plugin install` puts an external plugin into the folder of the installed plugins, which the editor and
+the command line load at every start:
+
+```bash
+openecraft-cli plugin install https://github.com/owner/repo/my_plugin
+openecraft-cli plugin list --check true
+openecraft-cli plugin update my_plugin
+openecraft-cli plugin uninstall my_plugin
+```
+
+- **Source.** A Git repository (`https://`, `ssh://`, `git@host:…` or a path on this computer), a folder or a ZIP
+  archive (`https://….zip` or a file). A folder of the repository follows its name on GitHub or after `.git/`;
+  otherwise name it with `--folder`. git must be installed for a repository.
+- **Version.** Of a repository the tag of the highest version is installed (`v1.2.3` or `1.2.3`, no previews such as
+  `v2.0-beta`), without such tags the default branch; `--version <tag>` chooses a tag. `plugin update` takes the next
+  higher one, without an id for all plugins; `--check true` only asks. A folder or an archive counts as newer when the
+  `version` in its `plugin.json` differs.
+- **Safety.** Installing starts nothing of the plugin: its files are copied, without hooks and submodules, and its
+  `plugin.json` is read. From the next start on it runs with the rights of the user: install only plugins you trust.
+  An id that is not snake_case, a path that leaves the source, a symbolic link and an address with a password are
+  refused. An AI agent (MCP) can list the installed plugins, not change them.
+- **Files.** An update replaces the whole folder of the plugin: it must not keep data of its own there. The folder is
+  `plugins` in the data folder of this computer (Windows: `%LOCALAPPDATA%\OpenECraft\data`), or the one in the
+  environment variable `OPENECRAFT_INSTALLED_PLUGINS`.
+
+The tools are also called `plugin_install`, `plugin_list`, `plugin_update` and `plugin_uninstall`.
+
+The Plugins pane of the editor does the same: type the source and choose Install, Check for updates shows a button for each newer version, and Uninstall removes a plugin. A plugin just installed starts with Load plugin or at the next start; an update of a loaded plugin loads the new version at once.
+
+### API versions
+
+`api` in `plugin.json` is the lowest API version the plugin runs with, `api_max` (optional) the highest one it supports:
+`"api": 1, "api_max": 2`. A host outside the range refuses the plugin when it is installed, updated or loaded, with a
+message that names the range; the version installed before an update stays. Without `api_max` every later version loads it.
+
+| API version | Changes |
+| --- | --- |
+| 2 | The order, levels and blocks of the terminals and pins are on their symbols instead of `strips[].order`, `strips[].levels` and `plugs[].order`; the rows of `plugs` have `mate`. A project a plugin written for API 1 answers with is converted. |
+| 1 | The first version |
+
+Additions that change nothing for an existing plugin do not raise the version; they are described with the data they concern.
+
+### Signatures
+
+`author` in `plugin.json` names who made the plugin; it is only a claim. A signature shows that the files are the ones
+the owner of a key signed:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` writes a new secret key to the file and answers the public key. Keep the secret key out of the plugin and
+of every repository. `plugin sign` writes `plugin.sig.json` into the folder of the plugin: an Ed25519 signature over the
+names and contents of all its files. Sign last, after every
+change. In a Git repository the last commit is signed, because that is what gets installed: commit the changes, sign, then
+commit `plugin.sig.json` and set the version tag. A working copy with other line endings or ignored files does not match
+that signature itself.
+
+A plugin whose files do not match its signature is not loaded, and a signed plugin whose files change while it is loaded
+stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. An unsigned
+plugin is loaded as before. An AI agent (MCP) can neither make keys nor sign.
+
+The first entry of `run`, also of a PLC gateway, is the program. Given by a relative path (`bin/tool`) it must be a file in
+the folder of the plugin, or the plugin is not loaded; `..` does not lead out of it. A bare name (`python3`) is searched in
+`PATH`, and an absolute path is taken as it is: both lie outside the plugin, so its signature says nothing about them.
+`plugin sign` refuses a command line with a relative path that contains `..`.
 
 ### Protocol
 
@@ -429,7 +507,12 @@ Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 does not know it). `required` defaults to `true`. A parameter may also declare
 `values` (the fixed set a text may take), `minimum` and `maximum` (of a number)
 and a `default`; the host checks them and shows them in the JSON Schema of the
-tool (`enum`, `minimum`, `maximum`, `default`).
+tool (`enum`, `minimum`, `maximum`, `default`). `file` says whether a `str` parameter
+names a file or folder: the MCP server keeps such a file inside `OPENECRAFT_MCP_ROOT`
+and reads a relative path from there. Without `file` it goes by the name of the
+parameter (`path`, `output`, `folder`, `target`, `base`, `template`, …), so declare
+`"file": true` for a file under another name and `"file": false` for a text that is
+only called like one. A host before it ignores `file`.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
@@ -702,7 +785,7 @@ A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches n
 }
 ```
 
-`wasm` is the name of a file in the plugin folder. The requests and answers are those of the protocol above. The module exports its `memory` and two functions: `oec_alloc(len: i32) -> i32` gives the address the host writes a request of `len` bytes to, `oec_request(address: i32, len: i32) -> i64` answers it with the address of the answer in the upper 32 bits and its length in the lower 32 bits. A module that imports anything, WASI included, is refused with the names it asks for. Every request gets a new instance, so nothing stays in memory from one to the next.
+`wasm` is the name of a file in the plugin folder that ends in `.wasm`; a signature of the plugin covers it. The requests and answers are those of the protocol above. The module exports its `memory` and two functions: `oec_alloc(len: i32) -> i32` gives the address the host writes a request of `len` bytes to, `oec_request(address: i32, len: i32) -> i64` answers it with the address of the answer in the upper 32 bits and its length in the lower 32 bits. A module that imports anything, WASI included, is refused with the names it asks for. Every request gets a new instance, so nothing stays in memory from one to the next.
 
 `capabilities` names what the plugin may do:
 
@@ -714,7 +797,7 @@ A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches n
 A plugin that describes an entry without the capability it needs is not loaded, nor is one with a capability the host does not know. A file to import is the one the user chose and needs no capability.
 
 - **`reads` is required** of every check, report and report step (`layout`, `parts`, `pages`, `rest`): the plugin gets only those parts of the project, and its result is kept until one of them, the language or the plugin changes.
-- **Limits:** a module of 16 MB, 512 MB of memory and 50 billion steps per request (counted, not timed: the result is the same on every computer). A request that reaches a limit fails with a message and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 billion steps, about 2 seconds.
+- **Limits:** a module of 16 MB, 3 GB of memory and 250 billion steps per request (counted, not timed: the result is the same on every computer), 30 billion for an event and 20 billion for `before_removal`. The sample reads a project of 5,000 pages with all drawings in 110 billion steps and 2 GB, without them in 24 billion and 0.4 GB. A request that reaches a limit fails with a message that names it and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
 - **Not available:** `plc_gateways` and the `interval` of events.
 - The web editor loads WASM plugins only, from a file (Manage plugins › Load WASM plugin…): a ZIP archive with `plugin.json` and the module. It keeps them in the browser, and their checks run in a worker of the page. The desktop editor loads such a file too.
 
@@ -798,8 +881,11 @@ another connection.
 The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
 `connection` as the `key` of `list_connections`; without it the core is freed) refuses a
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
-`all`, `group` with the `cores` it covers, or `external`) and `remove_shield` edit the shields,
-and `list_cable_cores` lists cores and shields with their IDs. A pasted cable carries no
+`all`, `group` with the `cores` it covers, `external`, or `none` for a cable without a shield)
+and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
+IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
+shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
+and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
 carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
 their `cable` and `core` until the cores are read instead.
@@ -1325,7 +1411,9 @@ The symbols and function definitions of the project keep an item number of their
 
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
-The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. The additions are backwards compatible; `API_VERSION` is unchanged.
+The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+The commands `add_door_crossing` (plugin `routing`; `enclosure`, `y`, and optionally `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` and what changes) and `remove_door_crossing` (`enclosure`, `id`) change the crossings of the door leaves, one undo step each; `list_door_crossings` gives them with their problems, which the check `door_crossings` reports too (roadmap 2.27). They are stored only: nothing is routed through them yet. `leaf` counts from 1 in the commands. `door_crossings` is a new field of an enclosure in the project file, left out when empty (it needs format 2026.12.22, in which every project is written), where `leaf` counts from 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) changes a segment of the route network of the plant in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. No cable is laid in a segment that is `closed`; `field_add_segment` takes `closed` too, and `field_plan` shows it. `closed` is a new field of a segment in the project file, left out when it is not set (it needs format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 

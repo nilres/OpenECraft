@@ -4,6 +4,7 @@
 //! cells of rows are made one by one for those shown ([`row_title`], [`cells`]).
 
 use crate::messages::{comment_rows, issue_rows, CommentRow, IssueRow};
+use crate::places::{plc_points, plug_contacts, strip_terminals, unplaced_rows, Keys, PlcPoint, PlugContact, StripTerminal, UnplacedRow};
 use crate::project::{device_title, sort_groups, structure_tree, Node};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::block_format::{self, compare, describe, evaluate_text, Dep, ERROR_TEXT};
@@ -11,6 +12,7 @@ use openecraft_core::format_lang::Value;
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
 use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::{keep_device_symbols, Object};
 use openecraft_core::sections;
 use openecraft_core::netlist::pin_designation;
@@ -24,7 +26,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
     pub object: Object,
-    /// What a row of a numbering unit, a message or a comment shows and leads to.
+    /// What a row of a numbering unit, a message, a comment or a place shows and leads to.
     pub item: Option<Box<Item>>,
     /// The group keys of each level; several only for further designations, the own one first.
     keys: Vec<Vec<String>>,
@@ -42,15 +44,29 @@ pub enum Item {
     Issue(IssueRow),
     /// Root `comment`.
     Comment(CommentRow),
+    /// Root `plc_point`.
+    PlcPoint(PlcPoint),
+    /// Root `strip_terminal`.
+    StripTerminal(StripTerminal),
+    /// Root `plug_contact`.
+    PlugContact(PlugContact),
+    /// Root `unplaced`.
+    Unplaced(UnplacedRow),
 }
 
 impl Item {
-    /// The value of one of its names ([`WIRE_NAMES`], [`crate::ISSUE_NAMES`], [`crate::COMMENT_NAMES`]).
+    /// The value of one of its names ([`WIRE_NAMES`], [`crate::ISSUE_NAMES`], [`crate::COMMENT_NAMES`],
+    /// [`crate::CHANNEL_NAMES`], [`crate::TERMINAL_NAMES`], [`crate::CONTACT_NAMES`],
+    /// [`crate::UNPLACED_NAMES`]).
     fn value(&self, text: &str) -> Option<Value> {
         match self {
             Item::Unit(u) => u.value(text),
             Item::Issue(i) => i.value(text),
             Item::Comment(c) => c.value(text),
+            Item::PlcPoint(p) => p.value(text),
+            Item::StripTerminal(t) => t.value(text),
+            Item::PlugContact(c) => c.value(text),
+            Item::Unplaced(u) => u.value(text),
         }
     }
 
@@ -59,6 +75,10 @@ impl Item {
             Item::Unit(u) => u.title(),
             Item::Issue(i) => i.issue.message(),
             Item::Comment(c) => c.title(),
+            Item::PlcPoint(p) => p.title(),
+            Item::StripTerminal(t) => t.title(),
+            Item::PlugContact(c) => c.title(),
+            Item::Unplaced(u) => u.item.title.clone(),
         }
     }
 }
@@ -84,6 +104,38 @@ impl Row {
     pub fn comment(&self) -> Option<&CommentRow> {
         match self.item.as_deref() {
             Some(Item::Comment(c)) => Some(c),
+            _ => None,
+        }
+    }
+
+    /// The channel of a row of the root `plc_point`.
+    pub fn plc_point(&self) -> Option<&PlcPoint> {
+        match self.item.as_deref() {
+            Some(Item::PlcPoint(p)) => Some(p),
+            _ => None,
+        }
+    }
+
+    /// The terminal of a row of the root `strip_terminal`.
+    pub fn strip_terminal(&self) -> Option<&StripTerminal> {
+        match self.item.as_deref() {
+            Some(Item::StripTerminal(t)) => Some(t),
+            _ => None,
+        }
+    }
+
+    /// The pin of a row of the root `plug_contact`.
+    pub fn plug_contact(&self) -> Option<&PlugContact> {
+        match self.item.as_deref() {
+            Some(Item::PlugContact(c)) => Some(c),
+            _ => None,
+        }
+    }
+
+    /// What a row of the root `unplaced` would place.
+    pub fn unplaced(&self) -> Option<&UnplacedRow> {
+        match self.item.as_deref() {
+            Some(Item::Unplaced(u)) => Some(u),
             _ => None,
         }
     }
@@ -168,6 +220,8 @@ pub struct ViewParams<'a> {
     pub area: Option<&'a WorkArea>,
     /// The object of the editor (the page open), shown whatever the work area.
     pub current: Option<Object>,
+    /// The parts database, for the functions of the parts missing in the project (root `unplaced`).
+    pub parts: Option<&'a PartsDb>,
 }
 
 /// A group of a view with the groups below it.
@@ -212,7 +266,11 @@ impl TreeNode {
 
 /// Refuses a definition that no view can show, with the reason.
 pub fn check(def: &ViewDef) -> Result<(), String> {
-    if !matches!(def.root, ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment) {
+    let listed = matches!(
+        def.root,
+        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact | ReportRoot::Unplaced
+    );
+    if !listed {
         return Err(tr("A view cannot list this kind of object yet").into());
     }
     let of_pages = |by: &LevelKey| matches!(by, LevelKey::PageTree | LevelKey::Section | LevelKey::PanelLayout);
@@ -310,24 +368,29 @@ pub fn rows(prj: &Project, idx: &Index, def: &ViewDef) -> Result<ViewRows, Strin
     rows_in(prj, idx, None, def)
 }
 
-/// Whether the rows of the view come from an analysis of the project: the numbering units and the
-/// messages of its check ([`Analysis::issues`]).
+/// Whether the rows of the view come from an analysis of the project: the numbering units, the
+/// channels of the PLC cards and the pins of the plugs (what they are connected to) and the messages
+/// of its check ([`Analysis::issues`]).
 pub fn needs_analysis(def: &ViewDef) -> bool {
-    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue)
+    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::PlcPoint | ReportRoot::PlugContact)
 }
 
-/// [`rows`] with the analysis `an` of `prj`, which a view of numbering units or messages needs.
+/// [`rows`] with the analysis `an` of `prj`, which a view of numbering units, PLC
+/// channels, plug pins or messages needs.
 pub fn rows_in(prj: &Project, idx: &Index, an: Option<&Analysis>, def: &ViewDef) -> Result<ViewRows, String> {
-    rows_with(prj, idx, an, &HashMap::new(), def)
+    rows_with(prj, idx, an, &HashMap::new(), None, def)
 }
 
 /// [`rows_in`] with the titles of the checks by their names (`checks`), which a message shows and
-/// is found by; a check without one shows its name.
-pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, def: &ViewDef) -> Result<ViewRows, String> {
+/// is found by; a check without one shows its name. `db`: the parts database a view of what is not
+/// placed reads ([`ViewParams::parts`]).
+pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, db: Option<&PartsDb>, def: &ViewDef) -> Result<ViewRows, String> {
     check(def)?;
     // The formats of a view read the properties of each object: its symbols are found without a walk through the pages.
     let _kept = reads_formats(def).then(|| keep_device_symbols(prj));
     let item = |i: Item| Some(Box::new(i));
+    let connected = || an.ok_or_else(|| tr("A view of PLC channels or plug pins needs the analysis of the project").to_string());
+    let mut keys = Keys::default();
     let objects: Vec<(Object, Option<Box<Item>>)> = match def.root {
         ReportRoot::WireUnit => {
             let an = an.ok_or_else(|| tr("A view of numbering units needs the analysis of the project").to_string())?;
@@ -338,6 +401,10 @@ pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &Has
             issue_rows(prj, &an.issues, checks).into_iter().map(|i| (Object::Issue(i.issue.finding_key()), item(Item::Issue(i)))).collect()
         }
         ReportRoot::Comment => comment_rows(prj).into_iter().map(|c| (Object::Comment(c.id), item(Item::Comment(c)))).collect(),
+        ReportRoot::PlcPoint => plc_points(prj, connected()?).into_iter().map(|p| (keys.object("plc", p.card(), p.address()), item(Item::PlcPoint(p)))).collect(),
+        ReportRoot::StripTerminal => strip_terminals(prj).into_iter().map(|t| (keys.object("terminal", &t.strip, &t.label), item(Item::StripTerminal(t)))).collect(),
+        ReportRoot::PlugContact => plug_contacts(prj, connected()?).into_iter().map(|c| (keys.object("pin", &c.plug, &c.label), item(Item::PlugContact(c)))).collect(),
+        ReportRoot::Unplaced => unplaced_rows(prj, db).into_iter().map(|u| (u.object(&mut keys), item(Item::Unplaced(u)))).collect(),
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
         ReportRoot::Page => prj.pages.iter().map(|p| (Object::Page(p.id), None)).collect(),
         _ => idx.sorted_tags().into_iter().map(|t| (Object::Device(t.clone()), None)).collect(),
@@ -621,13 +688,19 @@ impl Grouping<'_> {
 
 /// The title of a row in a group ([`TreeNode::structured`]).
 pub fn row_title(prj: &Project, def: &ViewDef, row: &Row, structured: bool) -> String {
+    match &row.item {
+        Some(_) if !def.leaf.trim().is_empty() => shown(value_of(prj, row, &def.leaf)),
+        Some(item) => item.title(),
+        None => object_title(prj, def, &row.object, structured),
+    }
+}
+
+/// [`row_title`] of a row that is its object alone (a device, a page, a cable).
+pub fn object_title(prj: &Project, def: &ViewDef, object: &Object, structured: bool) -> String {
     if !def.leaf.trim().is_empty() {
-        return shown(value_of(prj, row, &def.leaf));
+        return shown(value(prj, object, &def.leaf, &mut true));
     }
-    if let Some(item) = &row.item {
-        return item.title();
-    }
-    match &row.object {
+    match object {
         Object::Device(tag) => device_title(prj, tag, structured),
         other => other.title(prj),
     }
@@ -638,25 +711,33 @@ pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
     def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
 }
 
-/// The value of a format at a row: the names of a numbering unit, a message or a comment from its
-/// [`Item`].
+/// The value of a format at a row: the names of a numbering unit, a message, a comment or a place
+/// from its [`Item`].
 fn value_of(prj: &Project, row: &Row, text: &str) -> Value {
     row.item.as_ref().and_then(|u| u.value(text)).unwrap_or_else(|| value(prj, &row.object, text, &mut true))
 }
 
+/// The wires of each cable by tag: page index, wire id and core.
+pub type CableWires = std::collections::BTreeMap<String, Vec<(usize, u64, String)>>;
+
 /// The place a row leads to, as page and item: the first main function of a device, else its
 /// first auxiliary or other one, its first overview symbol or device box; the first wire of a
-/// numbering unit; the first core of a cable; the target of a message.
-pub fn target(idx: &Index, row: &Row) -> Option<(usize, u64)> {
+/// numbering unit; the first core of a cable (of the wires of each cable, `cables`:
+/// [`openecraft_core::render::cable_wires`]); the target of a message; the symbol of a
+/// channel, a terminal or a pin.
+pub fn target(idx: &Index, cables: &CableWires, row: &Row) -> Option<(usize, u64)> {
     match row.item.as_deref() {
         Some(Item::Unit(unit)) => return unit.wires.first().copied(),
         Some(Item::Issue(i)) => return i.issue.target,
-        Some(Item::Comment(_)) => return None,
+        Some(Item::Comment(_) | Item::Unplaced(_)) => return None,
+        Some(Item::PlcPoint(p)) => return p.place(),
+        Some(Item::StripTerminal(t)) => return t.place,
+        Some(Item::PlugContact(c)) => return c.place,
         None => {}
     }
     let tag = match &row.object {
         Object::Device(tag) => tag,
-        Object::Cable(tag) => return idx.cable_cores.get(tag)?.first().map(|c| (c.0, c.1)),
+        Object::Cable(tag) => return cables.get(tag)?.first().map(|c| (c.0, c.1)),
         _ => return None,
     };
     let dev = idx.devices.get(tag)?;

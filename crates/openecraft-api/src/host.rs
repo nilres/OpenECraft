@@ -2,6 +2,7 @@
 
 use crate::params::{self, Args};
 use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merge, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
+use crate::trust::{self, Gate, HeldBack, Verdict};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Cause, Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -31,6 +32,7 @@ pub enum Origin {
     External(PathBuf),
 }
 
+#[derive(Clone)]
 pub struct Loaded {
     pub info: Info,
     pub origin: Origin,
@@ -41,7 +43,7 @@ pub struct Loaded {
 }
 
 /// Looks at a command of a stored script and its arguments before it runs ([`Plugins::step_guard`]).
-pub type StepGuard = std::sync::Arc<dyn Fn(&Project, &str, &mut Map<String, Value>) -> Result<(), String> + Send + Sync>;
+pub type StepGuard = std::sync::Arc<dyn Fn(&Project, &Command, &mut Map<String, Value>) -> Result<(), String> + Send + Sync>;
 
 /// Commands with their arguments, run as one ([`Plugins::run_batch`]).
 pub type Batch = Vec<(Command, Map<String, Value>)>;
@@ -278,11 +280,14 @@ impl<'a> DynamicBatch<'a> {
     }
 }
 
-#[derive(Default)]
+/// A clone shares the lists the built-in commands read (device models, reports, translators, command names).
+#[derive(Clone, Default)]
 pub struct Plugins {
     loaded: Vec<Loaded>,
     /// Plugins that could not be loaded (message per plugin).
     pub errors: Vec<String>,
+    /// Plugins not loaded until the user answers for them.
+    pub held_plugins: Vec<HeldBack>,
     /// Command names of the front end itself, which plugins must not take.
     reserved: Vec<String>,
     /// Today's date for a revision a command starts (`start_revision`); the front end sets it, this crate reads no clock.
@@ -427,10 +432,10 @@ impl Plugins {
         }
     }
 
-    /// Loads a plugin folder or the plugins in its subfolders (each with a `plugin.json`).
-    pub fn load_dir(&mut self, dir: &Path) {
+    /// Loads a plugin folder or the plugins in its subfolders (each with a `plugin.json`), those `gate` lets in.
+    pub fn load_dir(&mut self, dir: &Path, gate: &dyn Gate) {
         if dir.join(external::MANIFEST).is_file() {
-            self.load_plugin_dir(dir);
+            self.load_plugin_dir(dir, gate);
             return;
         }
         let Ok(entries) = std::fs::read_dir(dir) else {
@@ -440,13 +445,13 @@ impl Plugins {
         let mut dirs: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.join(external::MANIFEST).is_file()).collect();
         dirs.sort();
         for d in dirs {
-            self.load_plugin_dir(&d);
+            self.load_plugin_dir(&d, gate);
         }
     }
 
-    fn load_plugin_dir(&mut self, dir: &Path) {
-        let result = external::External::open(dir).and_then(|plugin| self.add(&plugin, Origin::External(dir.to_path_buf())));
-        if let Err(e) = result {
+    fn load_plugin_dir(&mut self, dir: &Path, gate: &dyn Gate) {
+        self.held_plugins.retain(|h| h.plugin.dir != dir);
+        if let Err(e) = self.try_plugin_dir(dir, gate) {
             self.errors.push(e);
         }
     }
@@ -470,7 +475,7 @@ impl Plugins {
             (Err(_), Some(before)) => self.loaded.insert(at.unwrap_or_default(), before),
             (Err(_), None) => {}
         }
-        self.offered();
+        self.refresh();
         added.map(|()| id)
     }
 
@@ -478,15 +483,33 @@ impl Plugins {
     pub fn remove_archive(&mut self, id: &str) -> bool {
         let count = self.loaded.len();
         self.loaded.retain(|l| l.info.id != id || l.archive.is_none());
-        self.offered();
+        self.refresh();
         self.loaded.len() != count
     }
 
+    fn try_plugin_dir(&mut self, dir: &Path, gate: &dyn Gate) -> Result<(), String> {
+        let plugin = trust::candidate(dir)?;
+        let unchanged = match gate.verdict(&plugin) {
+            Verdict::Load(unchanged) => unchanged,
+            Verdict::Ask(question) => {
+                self.held_plugins.push(HeldBack { plugin, question });
+                return Ok(());
+            }
+            Verdict::Refuse(e) => return Err(e),
+        };
+        // Read again after the gate looked at the files: what starts is what it judged.
+        let external = external::External::open(dir, unchanged)?;
+        if external.info() != plugin.info || external.run != plugin.run || external.abilities != plugin.abilities {
+            return Err(tr_fmt!("Plugin {}: its files changed while it was loaded", plugin.info.id));
+        }
+        self.add(&external, Origin::External(dir.to_path_buf()))
+    }
+
     /// Loads the plugin folders of [`PLUGIN_PATH_VAR`].
-    pub fn load_env(&mut self) {
+    pub fn load_env(&mut self, gate: &dyn Gate) {
         if let Some(var) = std::env::var_os(PLUGIN_PATH_VAR) {
             for dir in std::env::split_paths(&var).filter(|d| !d.as_os_str().is_empty()) {
-                self.load_dir(&dir);
+                self.load_dir(&dir, gate);
             }
         }
     }
@@ -499,11 +522,21 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
-        self.offered();
+        self.refresh();
+    }
+
+    /// Takes the external plugin loaded from the folder `dir` out, as when it is uninstalled or replaced by a newer version;
+    /// whether it was enabled, `None` when none was loaded from there.
+    pub fn unload(&mut self, dir: &Path) -> Option<bool> {
+        self.held_plugins.retain(|h| h.plugin.dir != dir);
+        let at = self.loaded.iter().position(|l| matches!(&l.origin, Origin::External(d) if d == dir))?;
+        let gone = self.loaded.remove(at);
+        self.refresh();
+        Some(gone.enabled)
     }
 
     /// Hands what the enabled plugins offer to the built-in ones that use it.
-    fn offered(&self) {
+    fn refresh(&self) {
         if let Ok(mut known) = self.known.write() {
             *known = self.commands().map(|c| (c.name.clone(), c.params.clone())).collect();
         }
@@ -711,7 +744,7 @@ impl Plugins {
                 return Err(named(tr_fmt!("An event handler cannot call the command {} like this", command.name)));
             }
             if let Some(guard) = self.step_guard.as_ref().filter(|_| command.script.is_none()) {
-                guard(prj, &command.name, args).map_err(named)?;
+                guard(prj, command, args).map_err(named)?;
             }
         }
         Ok(Some(batch))
@@ -1244,6 +1277,7 @@ impl Plugins {
                 if result.is_ok() {
                     let before = history.committed();
                     let mut done = None;
+                    let mut back = Vec::new();
                     // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
                     let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
@@ -1269,8 +1303,13 @@ impl Plugins {
                         openecraft_core::checks::follow(p, before, named.as_deref());
                         // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
                         openecraft_core::model::jumper_links::follow(p, before, named.as_deref());
-                        // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
-                        openecraft_core::line::follow(p, before, named.as_deref());
+                        // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2); the fields they
+                        // take over are cleared below, in a step of the pages, where this one lies beside them.
+                        if named.is_some() {
+                            back = openecraft_core::line::follow_rows(p, before, named.as_deref());
+                        } else {
+                            openecraft_core::line::follow(p, before, None);
+                        }
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();
@@ -1281,6 +1320,13 @@ impl Plugins {
                         done = Some((kept, glands));
                         Ok(())
                     });
+                    let edited = match &named {
+                        Some(pages) if edited.is_ok() => ctx.on_pages(pages).edit(|p| {
+                            openecraft_core::line::settle_given(p, before, Some(pages), &back);
+                            Ok(())
+                        }),
+                        _ => edited,
+                    };
                     if edited.is_ok() {
                         fixups = done;
                     }

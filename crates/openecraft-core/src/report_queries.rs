@@ -14,7 +14,8 @@ use crate::model::project_template::TemplateDefinition;
 use crate::model::standards::Standards;
 use crate::model::graphics::{DefaultLayers, Layer};
 use crate::model::revision::Revision;
-use crate::model::{Layout, Page, Project, ProjectInfo, Section};
+use crate::model::revision_style::RevisionMarking;
+use crate::model::{Layout, Project, ProjectInfo, Section};
 use crate::netlist::{Connection, Netlist};
 use crate::parts::Part;
 use crate::production::Ends;
@@ -56,7 +57,8 @@ pub enum Area {
     /// The project information (`Project::info`), not part of [`Area::Rest`]: a property can show it through its format.
     Info,
     /// What a page is printed with besides its content, not part of [`Area::Rest`]: the layers
-    /// (`Project::layers`, `Project::default_layers`) and the revisions (`Project::revisions`).
+    /// (`Project::layers`, `Project::default_layers`), the revisions (`Project::revisions`) and how changes since one
+    /// are marked (`Project::revision_marking`).
     Printing,
     /// `Analysis::routing`: the wires, cables and tubes routed in 3D and their bundles.
     Routing,
@@ -66,10 +68,15 @@ pub enum Area {
     Wiring,
     /// `Analysis::open_wires`: the connections the virtual wiring could not route.
     OpenWires,
+    /// `Analysis::duct_fill`: the fill levels of the cable ducts.
+    DuctFill,
+    /// `Analysis::issues`: what the checks found, for a report. The host sets it after the analysis was built, so it
+    /// is compared each time a report that declares it is asked for.
+    Issues,
 }
 
 /// The pages, the sections and the page types, one input.
-type Pages = (Vec<Page>, Vec<Section>, Vec<crate::model::page_types::PageType>);
+type Pages = (crate::model::PageList, Vec<Section>, Vec<crate::model::page_types::PageType>);
 
 /// The project of [`Area::Rest`].
 fn rest(prj: &Project) -> Project {
@@ -176,7 +183,8 @@ impl<'a> Reader<'a> {
     /// [`Area::Forms`] or [`Area::Template`], one that reads the project information [`Area::Info`], one that
     /// prints the pages with their layers and revisions [`Area::Printing`]. The areas of
     /// the analysis are read by [`Reader::netlist`], [`Reader::open`], [`Reader::connections`], [`Reader::index`],
-    /// [`Reader::ends`], [`Reader::routing`], [`Reader::field`], [`Reader::wiring`] and [`Reader::open_wires`].
+    /// [`Reader::ends`], [`Reader::routing`], [`Reader::field`], [`Reader::wiring`], [`Reader::open_wires`],
+    /// [`Reader::duct_fill`] and [`Reader::issues`].
     pub fn view(&self, areas: &[Area]) -> Project {
         areas.iter().for_each(|a| self.read(*a));
         let mut view = if areas.contains(&Area::Rest) { rest(self.prj) } else { Project::default() };
@@ -188,8 +196,11 @@ impl<'a> Reader<'a> {
                 Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Info => view.info = self.prj.info.clone(),
-                Area::Printing => (view.layers, view.default_layers, view.revisions) = (self.prj.layers.clone(), self.prj.default_layers.clone(), self.prj.revisions.clone()),
-                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field | Area::Wiring | Area::OpenWires => {}
+                Area::Printing => {
+                    (view.layers, view.default_layers, view.revisions) = (self.prj.layers.clone(), self.prj.default_layers.clone(), self.prj.revisions.clone());
+                    view.revision_marking = self.prj.revision_marking.clone();
+                }
+                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field | Area::Wiring | Area::OpenWires | Area::DuctFill | Area::Issues => {}
             }
         }
         view
@@ -247,6 +258,18 @@ impl<'a> Reader<'a> {
     pub fn open_wires(&self) -> &'a [crate::panel::OpenWire] {
         self.read(Area::OpenWires);
         &self.an.open_wires
+    }
+
+    /// The fill levels of the cable ducts.
+    pub fn duct_fill(&self) -> &'a [crate::panel::DuctFill] {
+        self.read(Area::DuctFill);
+        &self.an.duct_fill
+    }
+
+    /// The issues the checks of the host found.
+    pub fn issues(&self) -> &'a [crate::issue::Issue] {
+        self.read(Area::Issues);
+        &self.an.issues
     }
 
     /// The part of the project a check made with [`crate::ext::Check::declared`] reads.
@@ -352,10 +375,12 @@ struct Copies {
     field: Option<Arc<crate::field::Plan>>,
     wiring: Option<Arc<Vec<crate::panel::RoutedWire>>>,
     open_wires: Option<Arc<Vec<crate::panel::OpenWire>>>,
+    duct_fill: Option<Arc<Vec<crate::panel::DuctFill>>>,
+    issues: Option<Arc<Vec<crate::issue::Issue>>>,
 }
 
-/// What [`Area::Printing`] holds: the layers, the default layers and the revisions.
-type Printing = (Vec<Layer>, DefaultLayers, Vec<Revision>);
+/// What [`Area::Printing`] holds: the layers, the default layers, the revisions and their marking.
+type Printing = (Vec<Layer>, DefaultLayers, Vec<Revision>, RevisionMarking);
 
 /// Takes a new copy when `same` says the held one is not what the project has now; true when it did.
 fn keep<V>(held: &mut Option<Arc<V>>, same: impl FnOnce(&V) -> bool, now: impl FnOnce() -> V) -> bool {
@@ -390,13 +415,14 @@ pub(crate) struct Areas {
 
 impl Areas {
     /// Compares the copies of `areas` with `prj` and `an`, raising the number of each that changed. Each
-    /// area is compared once for each analysis (always for an analysis that was not built): the tables and
+    /// area is compared once for each analysis (always for an analysis that was not built, and always the issues,
+    /// which the host sets later): the tables and
     /// issues of an analysis stay those of the project it was built from, also while report pages are
     /// generated into the project (`report_blocks::follow`).
     pub(crate) fn sync(&mut self, prj: &Project, an: &Analysis, areas: &[Area]) {
         let c = &mut self.copies;
         for area in areas {
-            if an.id != 0 && self.compared.insert(*area, an.id) == Some(an.id) {
+            if an.id != 0 && *area != Area::Issues && self.compared.insert(*area, an.id) == Some(an.id) {
                 continue;
             }
             let new = match area {
@@ -416,11 +442,17 @@ impl Areas {
                 Area::Index => keep(&mut c.index, |v| *v == an.index, || an.index.clone()),
                 Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
                 Area::Info => keep(&mut c.info, |i| *i == prj.info, || prj.info.clone()),
-                Area::Printing => keep(&mut c.printing, |(l, d, r)| *l == prj.layers && *d == prj.default_layers && *r == prj.revisions, || (prj.layers.clone(), prj.default_layers.clone(), prj.revisions.clone())),
+                Area::Printing => keep(
+                    &mut c.printing,
+                    |(l, d, r, m)| *l == prj.layers && *d == prj.default_layers && *r == prj.revisions && *m == prj.revision_marking,
+                    || (prj.layers.clone(), prj.default_layers.clone(), prj.revisions.clone(), prj.revision_marking.clone()),
+                ),
                 Area::Routing => keep(&mut c.routing, |v| *v == an.routing, || an.routing.clone()),
                 Area::Field => keep(&mut c.field, |v| *v == an.field, || an.field.clone()),
                 Area::Wiring => keep(&mut c.wiring, |v| *v == an.wiring, || an.wiring.clone()),
                 Area::OpenWires => keep(&mut c.open_wires, |v| *v == an.open_wires, || an.open_wires.clone()),
+                Area::DuctFill => keep(&mut c.duct_fill, |v| *v == an.duct_fill, || an.duct_fill.clone()),
+                Area::Issues => keep(&mut c.issues, |v| *v == an.issues, || an.issues.clone()),
             };
             if new {
                 *self.numbers.entry(*area).or_default() += 1;

@@ -1,5 +1,5 @@
 use super::*;
-use crate::{cells, row_title, rows, rows_with, shipped, target, tree, ViewParams};
+use crate::{cells, row_title, rows, rows_with, shipped, target, tree, CableWires, ViewParams};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::ViewDef;
 use openecraft_core::geom::p;
@@ -36,7 +36,7 @@ fn the_rows_of_messages_carry_their_texts_and_lead_to_their_target() {
     prj.check_settings.active_mut().change("wires", |e| e.category = "Wiring".into());
     let checks: HashMap<String, String> = [("wires".to_string(), "Wires".to_string()), ("pages".to_string(), String::new())].into();
     let def = view("messages");
-    let found = rows_with(&prj, &idx, Some(&an), &checks, &def).unwrap();
+    let found = rows_with(&prj, &idx, Some(&an), &checks, None, &def).unwrap();
     let issues: Vec<&IssueRow> = found.rows.iter().map(|r| r.issue().unwrap()).collect();
     assert_eq!(issues.len(), 3);
     let first = &found.rows[0];
@@ -45,7 +45,7 @@ fn the_rows_of_messages_carry_their_texts_and_lead_to_their_target() {
     assert_eq!(first.object, Object::Issue(an.issues[0].finding_key()));
     assert_eq!(cells(&prj, &def, first), ["Wires".to_string(), "Short circuit".into(), structure::page_full_name(&prj.pages[page]), tag.clone()]);
     assert_eq!(row_title(&prj, &def, first, false), "Short circuit");
-    assert_eq!(target(&idx, first), Some((page, sym)));
+    assert_eq!(target(&idx, &CableWires::new(), first), Some((page, sym)));
     // A check with an empty title shows the code, one without a title its name.
     assert_eq!((issues[1].check.as_str(), issues[2].check.as_str()), (an.issues[1].code().as_str(), "devices"));
     assert_eq!(issues[0].value("issue.category"), Some(Value::Text("Wiring".into())));

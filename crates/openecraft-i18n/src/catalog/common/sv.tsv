@@ -78,6 +78,7 @@ Calculate	Beräkna
 Calculating …	Beräknar …
 Cancel	Avbryt
 Cannot read {}: {}	Det går inte att läsa {}: {}
+Cannot run git: {}	Kan inte köra git: {}
 Cannot start {}: {}	Det går inte att starta {}: {}
 Cannot write {}: {}	Det går inte att skriva {}: {}
 Catalog	Katalog
@@ -238,6 +239,7 @@ Export	Export
 Export as CSV…	Exportera som CSV…
 Export as JSON…	Exportera som JSON…
 Export failed: {}	Exporten misslyckades: {}
+External	Extern
 External (top)	Extern (ovan)
 External loop impedance Ze (Ω)	Extern slingimpedans Ze (Ω)
 Face	Yta
@@ -315,6 +317,7 @@ Input	Ingång
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll
 Inspector	Besiktningsman
+Install	Installera
 Installation	Uppställning
 Installation site	Uppställningsplats
 Installer	Installatör
@@ -804,6 +807,7 @@ Socket side	Hylssida
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
 Source	Källa
+Spare	Reserv
 Stairs	Trappor
 Stand-offs	Distanser
 Standard	Standard
@@ -931,6 +935,7 @@ Unknown setting: {}	Okänd inställning: {}
 Unknown symbol {}	Okänd symbol {}
 Unknown symbol: {}	Okänd symbol: {}
 Unknown view: {}	Okänd vy: {}
+Unplaced	Oplacerade
 Update	Uppdatera
 Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
@@ -978,6 +983,7 @@ access denied	åtkomst nekad
 approved	godkänd
 bonded	ansluten
 file or folder not found	filen eller mappen hittades inte
+git {} failed: {}	git {} misslyckades: {}
 landscape	liggande
 left	vänster
 missing	saknas
@@ -1000,6 +1006,7 @@ the file exists already	filen finns redan
 this is a folder	detta är en mapp
 yes	ja
 {} %	{} %
+{} (spare)	{} (reserv)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} cannot be operated by hand	{} kan inte manövreras manuellt

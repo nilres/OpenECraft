@@ -64,6 +64,18 @@ fn an_endless_loop_ends_with_the_fuel() {
 }
 
 #[test]
+fn a_request_has_the_fuel_it_is_given() {
+    let sandbox = Sandbox::open(&module("", ENDLESS), Limits { fuel: u64::MAX, ..small() }).unwrap();
+    let portions = Cell::new(0);
+    let asked = || {
+        portions.set(portions.get() + 1);
+        false
+    };
+    assert_eq!(sandbox.ask_within(b"x", 3 * PORTION, &asked), Err(Error::Fuel));
+    assert_eq!(portions.get(), 3);
+}
+
+#[test]
 fn a_cancelled_request_ends_long_before_its_fuel() {
     let sandbox = Sandbox::open(&module("", ENDLESS), Limits { fuel: u64::MAX, ..small() }).unwrap();
     let asked = Cell::new(0);
@@ -153,4 +165,46 @@ fn a_sandbox_is_asked_from_several_threads() {
             s.spawn(move || assert_eq!(sandbox.ask(&[n; 100], &|| false).unwrap(), [n; 100]));
         }
     });
+}
+
+/// Grows its memory page by page, as many pages as the request is long, and answers with the request.
+fn growing() -> String {
+    format!("(local $n i32) (local.set $n (local.get 1)) (block $e (loop $l (br_if $e (i32.eqz (local.get $n))) (if (i32.eq (memory.grow (i32.const 1)) (i32.const -1)) (then (unreachable))) (local.set $n (i32.sub (local.get $n) (i32.const 1))) (br $l))) {ECHO}")
+}
+
+/// Portions around and far below the fuel a page of memory costs: the growth then falls on the end of one.
+const TINY: [u64; 8] = [1, 7, 100, 500, 1_000, 1_023, 1_500, 5_000];
+
+#[test]
+fn memory_grows_where_a_portion_of_fuel_ends_up_to_the_limit_and_no_further() {
+    // One page of 64 KiB is there, the limit is 16.
+    for portion in TINY {
+        let mut sandbox = Sandbox::open(&module("", &growing()), small()).unwrap();
+        sandbox.portion = portion;
+        for pages in 0..=20 {
+            let request = vec![b'x'; pages];
+            let expected = if pages <= 15 { Ok(request.clone()) } else { Err(Error::Memory) };
+            assert_eq!(sandbox.ask(&request, &|| false), expected, "{pages} pages in portions of {portion}");
+        }
+    }
+}
+
+#[test]
+fn a_growth_the_fuel_does_not_reach_for_is_no_lack_of_memory() {
+    let mut sandbox = Sandbox::open(&module("", &growing()), Limits { fuel: 5_000, ..small() }).unwrap();
+    for portion in TINY {
+        sandbox.portion = portion;
+        assert_eq!(sandbox.ask(&[b'x'; 15], &|| false), Err(Error::Fuel), "in portions of {portion}");
+    }
+}
+
+#[test]
+fn a_module_with_a_maximum_of_its_own_is_told_that_it_is_reached() {
+    let own = wat::parse_str(
+        r#"(module (memory (export "memory") 1 2)
+            (func (export "oec_alloc") (param i32) (result i32) (i32.const 0))
+            (func (export "oec_request") (param i32 i32) (result i64) (i32.store (i32.const 0) (memory.grow (i32.const 5))) (i64.const 4)))"#,
+    )
+    .unwrap();
+    assert_eq!(Sandbox::open(&own, small()).unwrap().ask(b"", &|| false).unwrap(), (-1i32).to_le_bytes());
 }

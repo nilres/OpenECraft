@@ -78,6 +78,7 @@ Calculate	Calcola
 Calculating …	Calcolo in corso …
 Cancel	Annulla
 Cannot read {}: {}	Impossibile leggere {}: {}
+Cannot run git: {}	Impossibile eseguire git: {}
 Cannot start {}: {}	Impossibile avviare {}: {}
 Cannot write {}: {}	Impossibile scrivere {}: {}
 Catalog	Catalogo
@@ -238,6 +239,7 @@ Export	Esportazione
 Export as CSV…	Esporta come CSV…
 Export as JSON…	Esporta come JSON…
 Export failed: {}	Esportazione non riuscita: {}
+External	Esterno
 External (top)	Esterno (sopra)
 External loop impedance Ze (Ω)	Impedenza dell'anello esterna Ze (Ω)
 Face	Faccia
@@ -315,6 +317,7 @@ Input	Ingresso
 Insert after this page (default: at the end)	Inserisci dopo questa pagina (predefinito: alla fine)
 Inspection and test report	Rapporto di verifica
 Inspector	Verificatore
+Install	Installa
 Installation	Installazione
 Installation site	Sito di installazione
 Installer	Installatore
@@ -804,6 +807,7 @@ Socket side	Lato femmina
 Solenoid not linked	Bobina non collegata
 Sort by	Ordina per
 Source	Fonte
+Spare	Riserva
 Stairs	Scale
 Stand-offs	Distanziali
 Standard	Norma
@@ -931,6 +935,7 @@ Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
 Unknown view: {}	Vista sconosciuta: {}
+Unplaced	Non posizionati
 Update	Aggiorna
 Upload	Carica
 Uploading {}…	Caricamento di {}…
@@ -978,6 +983,7 @@ access denied	accesso negato
 approved	approvato
 bonded	collegato
 file or folder not found	file o cartella non trovati
+git {} failed: {}	git {} non riuscito: {}
 landscape	orizzontale
 left	verso sinistra
 missing	mancante
@@ -1000,6 +1006,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} %	{} %
+{} (spare)	{} (riserva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano

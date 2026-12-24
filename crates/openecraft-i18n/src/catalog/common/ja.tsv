@@ -234,6 +234,7 @@ Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
 Export as JSON…	JSON としてエクスポート…
 Export failed: {}	エクスポートに失敗しました: {}
+External	外部
 External (top)	外部 (上)
 External loop impedance Ze (Ω)	外部ループインピーダンス Ze (Ω)
 Face	面
@@ -311,6 +312,7 @@ Input	入力
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
 Inspection and test report	点検・試験報告書
 Inspector	点検者
+Install	インストール
 Installation	設置方法
 Installation site	設置場所
 Installer	施工者
@@ -798,6 +800,7 @@ Socket side	ソケット側
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Spare	予備
 Stairs	階段
 Stand-offs	スペーサー
 Standard	規格
@@ -925,6 +928,7 @@ Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
 Unknown view: {}	不明なビュー: {}
+Unplaced	未配置
 Update	更新
 Upload	アップロード
 Uploading {}…	{} をアップロードしています…
@@ -992,6 +996,7 @@ the file exists already	ファイルは既に存在します
 this is a folder	これはフォルダーです
 yes	はい
 {} %	{} %
+{} (spare)	{} (予備)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} にはすでに取付面 {} があります
 {} cannot be operated by hand	{} は手動で操作できません

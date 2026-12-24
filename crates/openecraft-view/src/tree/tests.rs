@@ -60,7 +60,7 @@ fn lines(prj: &Project, def: &ViewDef, rows: &ViewRows, node: &TreeNode) -> Vec<
 /// The lines of the tree with `text` typed into the input `text`.
 fn typed(prj: &Project, idx: &Index, def: &ViewDef, text: &str) -> Vec<String> {
     let rows = rows(prj, idx, def).unwrap();
-    let root = tree(prj, def, &rows, &ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: None, current: None }).unwrap();
+    let root = tree(prj, def, &rows, &ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), ..Default::default() }).unwrap();
     lines(prj, def, &rows, &root)
 }
 
@@ -203,7 +203,7 @@ fn an_input_matches_tags_and_further_designations_without_case() {
     assert_eq!(typed(&prj, &idx, &def, "").len(), 4);
     assert!(typed(&prj, &idx, &def, "nothing").is_empty());
     let rows = rows(&prj, &idx, &def).unwrap();
-    let unknown = ViewParams { inputs: BTreeMap::from([("other".to_string(), String::new())]), area: None, current: None };
+    let unknown = ViewParams { inputs: BTreeMap::from([("other".to_string(), String::new())]), ..Default::default() };
     assert_eq!(tree(&prj, &def, &rows, &unknown).unwrap_err(), tr_fmt!("The view {} has no input named {}", "devices_by_type", "other"));
 }
 
@@ -234,7 +234,7 @@ fn inputs_and_work_area_run_no_format() {
     let before = evaluated();
     let area = WorkArea::default();
     for text in ["", "k", "K1"] {
-        let params = ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: Some(&area), current: None };
+        let params = ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: Some(&area), ..Default::default() };
         assert!(tree(&prj, &def, &all, &params).unwrap().count > 0, "{text}");
     }
     assert_eq!(evaluated(), before);
@@ -279,12 +279,12 @@ fn the_target_of_a_row_is_the_first_place_of_its_device() {
     let (prj, mut idx) = project(&["-K1"]);
     let (rows, _) = whole(&prj, &idx, &view("devices_by_structure"));
     let row = &rows.rows[0];
-    assert_eq!(target(&idx, row), None);
+    assert_eq!(target(&idx, &CableWires::new(), row), None);
     let at = |page: usize, sym_id: u64| vec![Loc { page, sym_id, pos: openecraft_core::geom::p(0.0, 0.0) }];
     let mut entry = DeviceEntry { boxes: at(5, 50), ..Default::default() };
     let mut check = |entry: &DeviceEntry, place: (usize, u64)| {
         idx.devices.insert("-K1".into(), entry.clone());
-        assert_eq!(target(&idx, row), Some(place));
+        assert_eq!(target(&idx, &CableWires::new(), row), Some(place));
     };
     check(&entry, (5, 50));
     entry.overviews = at(4, 40);
@@ -492,7 +492,7 @@ fn the_page_views_equal_the_page_list_of_the_pane_on_every_sample() {
 fn the_panel_layout_stands_among_the_pages_where_its_first_page_is() {
     use openecraft_core::model::Page;
     let prj = Project {
-        pages: vec![Page::new(1, "1", "", PageKind::Cover), Page::new(2, "8", "", PageKind::Mounting(10)), Page::new(3, "2", "", PageKind::Schematic), Page::new(4, "9", "", PageKind::Drilling(20))],
+        pages: vec![Page::new(1, "1", "", PageKind::Cover), Page::new(2, "8", "", PageKind::Mounting(10)), Page::new(3, "2", "", PageKind::Schematic), Page::new(4, "9", "", PageKind::Drilling(20))].into(),
         ..Default::default()
     };
     let def = view("pages");
@@ -535,7 +535,7 @@ fn the_rows_of_numbering_units_read_their_names_and_lead_to_their_first_wire() {
         assert_eq!(row.object, Object::Wire(unit.wires[0].1));
         assert_eq!(row_title(&prj, &def, row, false), unit.number);
         assert_eq!(cells(&prj, &def, row), std::slice::from_ref(&unit.points));
-        assert_eq!(target(&idx, row), Some(unit.wires[0]));
+        assert_eq!(target(&idx, &CableWires::new(), row), Some(unit.wires[0]));
     }
     let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();
     assert_eq!(root.count, units.len());
@@ -544,12 +544,26 @@ fn the_rows_of_numbering_units_read_their_names_and_lead_to_their_first_wire() {
 
 #[test]
 fn a_cable_leads_to_its_first_core() {
-    let prj = sample::demo_project();
+    let mut prj = sample::demo_project();
     let idx = Index::build(&prj);
     let found = rows(&prj, &idx, &view("cables")).unwrap();
     assert_eq!(found.rows.iter().map(|r| r.object.clone()).collect::<Vec<_>>(), prj.cables.iter().map(|c| Object::Cable(c.tag.clone())).collect::<Vec<_>>());
-    let cored = found.rows.iter().find(|r| matches!(&r.object, Object::Cable(t) if idx.cable_cores.contains_key(t))).expect("a cable with cores");
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let cables = openecraft_core::render::cable_wires(&prj, &an.connections);
+    let cored = found.rows.iter().find(|r| matches!(&r.object, Object::Cable(t) if cables.contains_key(t))).expect("a cable with cores");
     let Object::Cable(tag) = &cored.object else { unreachable!() };
-    let first = &idx.cable_cores[tag][0];
-    assert_eq!(target(&idx, cored), Some((first.0, first.1)));
+    let first = cables[tag][0].clone();
+    assert_eq!(target(&idx, &cables, cored), Some((first.0, first.1)));
+    let tag = tag.clone();
+    // The core row leads there without the wire fields, the wire crossed by a definition line
+    // of its cable.
+    openecraft_core::line::sync(&mut prj);
+    let pg = &mut prj.pages[first.0];
+    let w = pg.wires.iter_mut().find(|w| w.id == first.1).unwrap();
+    let (mid, d) = (w.point_at(0.5), w.b - w.a);
+    let n = openecraft_core::geom::p(-d.y, d.x) * (2. / d.x.hypot(d.y));
+    (w.cable, w.core) = (String::new(), String::new());
+    pg.cable_defs.push(openecraft_core::model::CableDef { id: 999_999, a: mid - n, b: mid + n, cable: tag.clone(), ..Default::default() });
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    assert_eq!(openecraft_core::render::cable_wires(&prj, &an.connections)[&tag][0], first);
 }

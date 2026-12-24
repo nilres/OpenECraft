@@ -279,7 +279,7 @@ impl App {
 
     /// Properties of texts, graphics, dimensions, images, definitions and structure
     /// boxes. Returns false if `id` is none of them.
-    pub(super) fn graphic_properties(&mut self, ui: &mut egui::Ui, idx: &openecraft_core::index::Index, id: u64) -> bool {
+    pub(super) fn graphic_properties(&mut self, ui: &mut egui::Ui, id: u64) -> bool {
         let pi = self.session.page;
         if self.session.prj.pages[pi].structure_boxes.iter().any(|b| b.id == id) {
             self.structure_box_properties(ui, pi, id);
@@ -422,7 +422,7 @@ impl App {
             return true;
         }
         if pg.cable_defs.iter().any(|c| c.id == id) {
-            self.cable_def_properties(ui, idx, id, &cables);
+            self.cable_def_properties(ui, id, &cables);
             return true;
         }
         if pg.junctions.iter().any(|j| j.id == id) {
@@ -614,7 +614,7 @@ impl App {
         self.drawing_steps(&ctx, steps);
     }
 
-    fn cable_def_properties(&mut self, ui: &mut egui::Ui, idx: &openecraft_core::index::Index, id: u64, cables: &[(String, Vec<String>)]) {
+    fn cable_def_properties(&mut self, ui: &mut egui::Ui, id: u64, cables: &[(String, Vec<String>)]) {
         let pi = self.session.page;
         ui.label(RichText::new(tr("Cable definition")).strong());
         let Some(before) = self.session.prj.pages[pi].cable_defs.iter().find(|c| c.id == id).cloned() else { return };
@@ -680,7 +680,8 @@ impl App {
                 edits.push(Step::OpenCables(cables));
             }
         }
-        let preview = cabledef::plan_with_uses(&self.session.prj, pi, def.a, def.b, &def.cable, idx.cable_cores.get(&def.cable).map_or(&[][..], Vec::as_slice));
+        let uses = openecraft_core::render::cable_wires(&self.session.prj, &self.session.analysis.connections).remove(&def.cable).unwrap_or_default();
+        let preview = cabledef::plan_with_uses(&self.session.prj, pi, def.a, def.b, &def.cable, &uses);
         ui.label(preview.summary());
         if !preview.can_apply() && preview.unassigned() > 0 {
             ui.colored_label(crate::style::warning(), tr_fmt!("{} additional cores required; {} conflicting assignments. No wire assignments will be changed.", preview.missing.len(), preview.conflicts.len()));
@@ -690,7 +691,8 @@ impl App {
             ui.label(tr("Order follows the line start. Existing assignments stay in place."));
             for (index, wid) in preview.crossed.iter().enumerate() {
                 let Some(wire) = self.session.prj.pages[pi].wires.iter().find(|w| w.id == *wid) else { continue };
-                let core = preview.assignments.iter().find(|(id, _)| id == wid).map(|(_, core)| core.as_str()).unwrap_or(&wire.core);
+                let shown = uses.iter().find(|u| u.0 == pi && u.1 == *wid).map_or(wire.core.as_str(), |u| u.2.as_str());
+                let core = preview.assignments.iter().find(|(id, _)| id == wid).map_or(shown, |(_, core)| core.as_str());
                 ui.horizontal(|ui| {
                     ui.label(format!("{}. {}", index + 1, core));
                     if preview.conflicts.contains(wid) { ui.label(&wire.cable); }
@@ -1131,11 +1133,11 @@ impl App {
         }
     }
 
-    pub(super) fn cables_tab(&mut self, ui: &mut egui::Ui, idx: &openecraft_core::index::Index) {
+    pub(super) fn cables_tab(&mut self, ui: &mut egui::Ui) {
         let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
         let target = self.editor.cable_target.clone();
-        let can = openecraft_panes::app::cables_pane::CablesCan { add: self.plugins.command("add_cable").is_some(), rename: self.can_rename_cable(), target: &target };
-        let out = self.cables_pane.ui(ui, &self.session, idx, &can);
+        let can = openecraft_panes::app::cables_pane::CablesCan { add: self.plugins.command("add_cable").is_some(), rename: self.can_rename_cable(), cores: self.plugins.command("assign_core").is_some(), target: &target };
+        let out = self.cables_pane.ui(ui, &self.session, &can);
         if out.show_cables {
             self.show_cables = true;
         }
@@ -1153,6 +1155,9 @@ impl App {
         let step = out.moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
         if let Some(((core, before), cable)) = step {
             self.named_step(&ui.ctx().clone(), "move_cable_core", super::plugins_ui::move_args(serde_json::json!({ "cable": cable, "core": core }), before));
+        }
+        if let Some((name, args)) = out.command {
+            self.named_step(&ui.ctx().clone(), name, args);
         }
         if let Some((pg, id)) = out.jump {
             self.goto(pg, id);

@@ -56,6 +56,31 @@ fn definition_points_follow_their_wire_in_the_step_that_changes_it() {
     assert!(!s.dirty());
 }
 
+/// Roadmap 2.4, PR E5: the project shown, the committed one and a snapshot share the pages no step changed,
+/// through commits, undo and the rename of a device.
+#[test]
+fn the_session_and_its_history_share_the_pages_no_step_changed() {
+    let mut s = Session::new(demo_project(), None);
+    let copied = |s: &Session| {
+        let (a, b) = (s.prj.pages.as_arcs(), s.history.committed().pages.as_arcs());
+        a.iter().zip(b).filter(|(a, b)| !std::sync::Arc::ptr_eq(a, b)).count()
+    };
+    assert_eq!(copied(&s), 0);
+    s.prj.test_edit().pages[2].description = "Edited".into();
+    s.commit(true);
+    assert!(copied(&s) <= 1, "{}", copied(&s));
+    s.undo();
+    s.redo();
+    assert!(copied(&s) <= 1, "{}", copied(&s));
+    let tag = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|sym| s.prj.names.contains_key(sym.tag.as_str())).unwrap().tag.clone();
+    let named = s.prj.pages.iter().filter(|pg| pg.symbols.iter().any(|sym| sym.tag == tag)).count();
+    openecraft_core::ops::rename_device(&mut s.prj.test_edit(), &tag, "-Q99");
+    s.commit(true);
+    assert!(named < s.prj.pages.len() && copied(&s) <= 1 + named, "{} of {named}", copied(&s));
+    let snapshot = s.snapshot(&openecraft_api::Plugins::default());
+    assert!(snapshot.prj.pages.as_arcs().iter().zip(s.prj.pages.as_arcs()).all(|(a, b)| std::sync::Arc::ptr_eq(a, b)));
+}
+
 /// Roadmap 2.34: an object deleted in the editor takes the accepted message about it along in the same undo step; undo
 /// brings both back.
 #[test]
@@ -300,7 +325,7 @@ fn pages_with_contents_ask_and_released_or_locked_ones_cannot_be_deleted() {
     assert!(!s.may_delete_page(full, true), "locked by another user");
     s.prj.test_edit().pages[full].locked = true;
     assert!(!s.may_delete_page(full, false), "released");
-    let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], ..Default::default() };
+    let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)].into(), ..Default::default() };
     let s = Session::new(empty, None);
     assert_eq!(s.page_items(1), 0, "an empty page is deleted without asking");
     let mut regions = s.prj.clone();
@@ -338,7 +363,7 @@ fn deleting_a_page_counts_its_drawn_items_and_its_document() {
     *pg.graphics_mut().document_mut() = Some(Document::new("a.txt", b"a"));
     let mut only_drawing = Page::new(5, "2", "", PageKind::Schematic);
     only_drawing.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 7, ..Default::default() });
-    let s = Session::new(Project { pages: vec![pg, only_drawing, Page::new(8, "3", "", PageKind::Schematic)], ..Default::default() }, None);
+    let s = Session::new(Project { pages: vec![pg, only_drawing, Page::new(8, "3", "", PageKind::Schematic)].into(), ..Default::default() }, None);
     assert_eq!(s.page_items(0), 5, "a shape, a dimension, an image, a reference drawing and the document");
     assert_eq!(s.page_items(1), 1, "a page holding only a reference drawing asks");
     assert_eq!(s.page_items(2), 0);
@@ -2339,6 +2364,43 @@ fn a_report_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
     assert_eq!(count(), 2);
 }
 
+/// The checks end after the build beside the window: the statistics count what they found, not what the build knew.
+#[test]
+fn the_statistics_made_beside_the_window_count_the_issues_of_the_checks_that_ended_after_them() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let id = openecraft_core::model::ReportId::new("project_statistics");
+    let errors = |s: &Session| s.analysis.issues.iter().filter(|i| i.severity == openecraft_core::issue::Severity::Error).count();
+    let counted = |s: &Session| s.report(id).expect("the statistics").rows[6][1].clone();
+    let before = errors(&s);
+    s.report(id);
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(counted(&s), before.to_string());
+    // An error the checks of the edit find.
+    s.edit(openecraft_core::engine::Origin::default(), "set_grid", |p| {
+        use openecraft_core::model::electrical::Earthing;
+        p.electrical.supply.earthing = Earthing::Tt;
+        (p.grid.country, p.grid.profiles) = (
+            "ZZ".into(),
+            vec![openecraft_core::model::grid::Profile { id: "zz".into(), country: "ZZ".into(), rules: openecraft_core::model::grid::Requirements { network: Some(openecraft_core::model::grid::Network::Tn), ..Default::default() }, ..Default::default() }],
+        );
+    });
+    settle(&mut s, &plugins, &queue);
+    assert!(s.issues_current() && errors(&s) > before, "the checks found the error");
+    assert_eq!(counted(&s), errors(&s).to_string());
+    // Nothing it reads changed since: the build of the next edit keeps the table.
+    let (table, made) = (s.report(id).unwrap(), s.analysis.reports_computed());
+    rename(&mut s, "Edited");
+    settle(&mut s, &plugins, &queue);
+    assert!(Arc::ptr_eq(&table, &s.report(id).unwrap()));
+    assert_eq!(s.analysis.reports_computed(), made);
+}
+
 /// A check that declares that it reads the pages; counts how often it runs.
 struct PagesCheck(Arc<std::sync::atomic::AtomicUsize>);
 
@@ -3819,6 +3881,32 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
     }
 }
 
+#[test]
+fn the_shown_state_is_another_after_a_change_of_the_project_or_the_index() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    let mut seen = vec![s.shown_state()];
+    s.refresh(&plugins, true);
+    assert_eq!(s.shown_state(), seen[0], "an idle frame changes nothing");
+    let mut new = |s: &Session, what: &str| {
+        assert!(!seen.contains(&s.shown_state()), "{what}");
+        seen.push(s.shown_state());
+    };
+    // A drag: written, then in the index, both before the commit.
+    s.prj.test_edit().pages[0].description = "Mains".into();
+    new(&s, "written");
+    s.refresh(&plugins, true);
+    new(&s, "in the index");
+    s.commit(true);
+    s.undo();
+    new(&s, "undone");
+    s.refresh(&plugins, false);
+    new(&s, "the index after the undo");
+    s.replace(demo_project(), None, None);
+    new(&s, "another project");
+}
+
 /// A folder of 40 pages with a line drawn on each, opened in a session (plan 3.27, section 6).
 fn drawn_folder(tag: &str) -> (std::path::PathBuf, std::path::PathBuf, Session) {
     let dir = std::env::temp_dir().join(format!("openecraft-session-{tag}-{}", std::process::id()));
@@ -4301,6 +4389,31 @@ fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() 
     assert!(!s.dirty(), "nothing changed, nothing to save");
     s.undo();
     assert_eq!(json(&s.prj), opened, "undo loses nothing");
+}
+
+/// A symbol at no finite place (an import before numbers were checked) makes the edits of its own page not fit, not
+/// those of the others: the history and the session share the page.
+#[test]
+fn edits_beside_a_page_with_a_value_that_is_no_number_are_steps() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    let json = |p: &Project| serde_json::to_value(p).unwrap();
+    let mut prj = demo_project();
+    let pages: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].symbols.len() > 1).collect();
+    prj.pages[pages[0]].symbols[0].pos.x = f32::NAN;
+    let opened = json(&prj);
+    let mut s = Session::new(prj, None);
+    let other = s.prj.pages[pages[1]].symbols[1].id;
+    for x in [5.0, 9.0] {
+        let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(x, 7.0))).unwrap();
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+        assert!(s.commit(true));
+        assert_eq!(s.take_notes(), Vec::<String>::new());
+        assert_eq!(s.prj.pages[pages[1]].symbols[1].pos.x, x);
+    }
+    s.undo();
+    assert_eq!(s.prj.pages[pages[1]].symbols[1].pos.x, 5.0);
+    s.undo();
+    assert_eq!(json(&s.prj), opened);
 }
 
 #[test]

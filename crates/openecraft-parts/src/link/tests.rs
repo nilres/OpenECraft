@@ -60,6 +60,38 @@ fn only_web_addresses_pass_the_check() {
 }
 
 #[test]
+fn archive_addresses_follow_the_same_web_rules() {
+    const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://pim.galco.com/Manufacturer/Thomas%20&%20Betts/TechDocument/Catalog%20Page/fittings_condcable_ranger_cp.pdf";
+    assert!(is_http_url(WAYBACK));
+    let ok = PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(WAYBACK);
+    assert!(check_links(std::slice::from_ref(&ok)).is_ok());
+    assert!(ok.archive_is_web());
+    for bad in ["javascript:alert(1)", "file:///C:/a.pdf", "ftp://example.com/a.pdf", "mailto:anna@example.com", "https://example.com/a b", "https://"] {
+        let link = PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(bad);
+        assert!(check_links(&[link]).is_err(), "{bad}");
+    }
+    assert!(check_links(&[PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(format!("https://example.com/{}", "a".repeat(MAX_LINK_LEN)))]).is_err());
+}
+
+#[test]
+fn archive_url_is_omitted_when_absent_and_kept_when_set() {
+    let without = PartLink::new(LinkKind::Edz, "https://example.com/a.edz");
+    let json = serde_json::to_string(&without).unwrap();
+    assert_eq!(json, r#"{"kind":"Edz","url":"https://example.com/a.edz"}"#);
+    assert_eq!(serde_json::from_str::<PartLink>(&json).unwrap(), without);
+    // Catalog files written before the field stay readable.
+    let old = serde_json::from_str::<PartLink>(r#"{"kind":"Datasheet","url":"https://example.com/a.pdf","title":"Sheet"}"#).unwrap();
+    assert_eq!(old, PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").titled("Sheet"));
+    assert_eq!(old.archive_url, None);
+
+    const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://example.com/a.pdf";
+    let with = PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(WAYBACK);
+    let json = serde_json::to_string(&with).unwrap();
+    assert!(json.contains(r#""archive_url":"https://web.archive.org/web/20261223194350/https://example.com/a.pdf""#), "{json}");
+    assert_eq!(serde_json::from_str::<PartLink>(&json).unwrap(), with);
+}
+
+#[test]
 fn links_survive_the_text_form() {
     let links = vec![
         PartLink::new(LinkKind::ProductPage, "https://example.com/p/1"),
@@ -70,6 +102,10 @@ fn links_survive_the_text_form() {
     assert_eq!(links_from_text(&text), links);
     // Without a kind the address decides.
     assert_eq!(links_from_text("https://example.com/a.edz\n\n"), vec![PartLink::new(LinkKind::Edz, "https://example.com/a.edz")]);
+    // The text form of Links leaves the archived copy out.
+    let archived = vec![PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived("https://archive.example.com/a.pdf")];
+    assert_eq!(links_to_text(&archived, " | "), "Datasheet https://example.com/a.pdf");
+    assert_eq!(archive_links_to_text(&archived, " | "), "https://example.com/a.pdf https://archive.example.com/a.pdf");
 }
 
 #[test]
@@ -88,6 +124,20 @@ fn the_datasheet_field_is_the_first_datasheet_link() {
     assert_eq!(all.len(), 2);
     assert_eq!(all[0], PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf"));
     assert_eq!(all[1].url, "https://example.com/b.pdf");
+    // The archived copy of a link to the address of the datasheet field is kept.
+    part.links.push(PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived("https://archive.example.com/a.pdf"));
+    let all = part.all_links();
+    assert_eq!((all.len(), all[0].archive()), (2, Some("https://archive.example.com/a.pdf")));
+}
+
+#[test]
+fn an_archived_copy_with_an_empty_field_is_left_out_alone() {
+    let part = Part { order_number: "3RT/1".into(), ..Default::default() };
+    let link = PartLink::new(LinkKind::ProductPage, "https://example.com/{order_number}").archived("https://archive.example.com/{type_number}");
+    assert!(!link.misses_field(&part), "the link itself has its field");
+    assert_eq!(link.expand(&part), PartLink::new(LinkKind::ProductPage, "https://example.com/3RT%2F1"));
+    let part = Part { type_number: "PT 2".into(), ..part };
+    assert_eq!(link.expand(&part).archive(), Some("https://archive.example.com/PT%202"));
 }
 
 #[test]

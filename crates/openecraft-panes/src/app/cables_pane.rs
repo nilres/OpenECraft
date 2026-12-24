@@ -1,27 +1,44 @@
 //! The Cables pane (roadmap 2.41 PR 5, `docs/roadmap/plans/2-41-views.md`): the cables of the
-//! shipped view `cables`, from [`Session::view`], each with its cores and their wires from the
-//! device index ([`Index::cable_cores`]), read only for the cables open. The view is asked again
+//! view chosen ([`PaneViews`]), from [`Session::view`], each with its cores and their wires as the
+//! connections of the analysis read them ([`openecraft_core::render::cable_wires`]). The view is asked again
 //! only when the project changed ([`CablesPane::update`]), so an idle frame evaluates no row.
+//! Each core shows its row (plan 2.29, PR 6): the connection it carries and its spare mark, and
+//! each cable its shield rows; changes go through the commands of the plugin `routing`.
 
+use super::pane_views::{self, PaneViews};
 use super::*;
 use openecraft_api::Plugins;
+use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::properties::Object;
+use openecraft_core::model::connection::ConnectionKey;
+use openecraft_core::model::line::{Shield, ShieldExtent};
+use openecraft_core::netlist::{self, Connection};
 use openecraft_core::{ops, structure};
+use serde_json::{json, Value};
 use openecraft_view::ViewParams;
 
-/// The shipped view the pane shows.
-pub const VIEW: &str = "cables";
+/// A core (cable, designation) and the connections it can carry, each with its label.
+type CoreChoices = (String, String, Vec<(ConnectionKey, String)>);
 
 /// The Cables pane: the cables of the view.
 #[derive(Default)]
 pub struct CablesPane {
+    /// The view last asked for.
+    def: ViewDef,
     /// Drawn since the last [`CablesPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The generation of the project the view was last asked for, also when it could not be had:
-    /// the error holds until the project changes.
-    asked: Option<u64>,
-    /// The tags of the cables shown.
-    kept: Option<Vec<String>>,
+    /// The generation of the project and the language the view was last asked for, also when it could
+    /// not be had: the error holds until the project changes.
+    asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// The tags of the cables shown, below the heading of their group.
+    kept: Option<Vec<(String, Vec<String>)>>,
+    /// The wires of each cable, and the project and the analysis they are of.
+    wires: openecraft_view::CableWires,
+    wires_of: Option<(u64, u64)>,
+    /// The cores the drawing names ([`named_cores`]), of the same project.
+    named: std::collections::HashSet<(String, String)>,
+    /// The choices of the core (cable, designation) whose menu is open, of the same project.
+    choices: Option<CoreChoices>,
     error: Option<String>,
 }
 
@@ -40,6 +57,8 @@ pub struct CablesOut {
     pub rename: Option<u64>,
     /// A core moved: the cable, the index of the core and whether up.
     pub moved: Option<(String, usize, bool)>,
+    /// A command on a core or shield row and its arguments: one undo step.
+    pub command: Option<(&'static str, Value)>,
 }
 
 /// What the pane may offer: whether the commands are there, and the cable the next definition
@@ -47,31 +66,38 @@ pub struct CablesOut {
 pub struct CablesCan<'a> {
     pub add: bool,
     pub rename: bool,
+    /// The commands on core and shield rows (plugin `routing`).
+    pub cores: bool,
     pub target: &'a str,
 }
 
 impl CablesPane {
     /// Whether the cables are those of the project of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.asked == Some(session.prj.generation())
+        self.asked == Some((session.prj.generation(), openecraft_i18n::lang()))
     }
 
     /// The tags of the cables shown, in their order.
-    pub fn tags(&self) -> &[String] {
-        self.kept.as_deref().unwrap_or(&[])
+    pub fn tags(&self) -> impl Iterator<Item = &String> {
+        self.kept.iter().flatten().flat_map(|g| &g.1)
     }
 
     /// Brings the cables up to date, if the pane was drawn since the last call.
-    pub fn update(&mut self, session: &mut Session, plugins: &Plugins) {
-        if !std::mem::take(&mut self.shown) || self.is_current(session) {
+    pub fn update(&mut self, session: &mut Session, plugins: &Plugins, views: &PaneViews) {
+        if !std::mem::take(&mut self.shown) {
             return;
         }
-        self.asked = Some(session.prj.generation());
-        match session.view(plugins, VIEW, &ViewParams::default()) {
+        let def = views.shown(plugins, &session.prj, ReportRoot::Cable);
+        if self.def == def && self.is_current(session) {
+            return;
+        }
+        self.def = def;
+        self.asked = Some((session.prj.generation(), openecraft_i18n::lang()));
+        match session.view(plugins, &self.def.name, &ViewParams::default()) {
             Ok((tree, rows)) => {
-                let tags = tree.rows.iter().filter_map(|&i| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None }).collect();
-                self.kept = Some(tags);
-                self.error = None;
+                let tag = |i: usize| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None };
+                self.kept = Some(pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, at.into_iter().filter_map(tag).collect())).collect());
+                self.error = rows.error.clone();
             }
             Err(e) => {
                 self.kept = None;
@@ -80,8 +106,8 @@ impl CablesPane {
         }
     }
 
-    /// The toolbar and the cables, each open with its cores; `idx` is the index of the project.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, idx: &Index, can: &CablesCan) -> CablesOut {
+    /// The toolbar and the cables, each open with its cores.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, can: &CablesCan) -> CablesOut {
         let mut out = CablesOut::default();
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
@@ -106,61 +132,78 @@ impl CablesPane {
         let defs: std::cell::OnceCell<Vec<(&str, usize, u64)>> = std::cell::OnceCell::new();
         // The cables by tag, the first of a tag as `Project::cable` finds it.
         let by_tag: std::collections::HashMap<&str, _> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
+        // The wires of each cable, as the core rows give them.
+        let state = Some((prj.generation(), session.analysis.id));
+        if self.wires_of != state {
+            (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
+            self.named = named_cores(prj);
+            self.choices = None;
+        }
+        let (wires, named, choices) = (&self.wires, &self.named, &mut self.choices);
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            for c in self.tags().iter().filter_map(|t| by_tag.get(t.as_str()).copied()) {
-                let used: Vec<(String, usize, u64)> = idx.cable_cores.get(&c.tag).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect();
-                let total = c.core_list().len();
-                let head = format!("{}   {}/{}  {}", c.tag, used.len(), total, c.cable_type);
-                let target = can.target == c.tag;
-                let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(head).monospace().strong()), ("cable", &c.tag), |ui| {
-                    if ui.selectable_label(target, tr("Draw cable definition")).on_hover_text(tr("Draw a line across the wires that are cores of this cable")).clicked() {
-                        out.draw = Some(c.tag.clone());
-                    }
-                    let pages = &prj.pages;
-                    let mut link = |ui: &mut egui::Ui, (core, pi, wid): &(String, usize, u64)| {
-                        if ui.link(tr_fmt!("{}  ›  page {}", core, structure::page_full_name(&pages[*pi]))).clicked() {
-                            out.jump = Some((*pi, *wid));
-                        }
-                    };
-                    // The cores in their order, which the next wires take; each with its wires.
-                    let list = c.core_list();
-                    let rows = core_wires(&list, &used);
-                    for (i, core) in list.iter().enumerate() {
-                        ui.horizontal_wrapped(|ui| {
-                            if ui.add_enabled_ui(ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
-                                out.moved = Some((c.tag.clone(), i, true));
+            for (n, (heading, tags)) in self.kept.iter().flatten().enumerate() {
+                pane_views::headed(ui, n, heading, |ui| {
+                    for c in tags.iter().filter_map(|t| by_tag.get(t.as_str()).copied()) {
+                        let used: Vec<(String, usize, u64)> = wires.get(&c.tag).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect();
+                        let total = c.core_list().len();
+                        let head = format!("{}   {}/{}  {}", c.tag, used.len(), total, c.cable_type);
+                        let target = can.target == c.tag;
+                        let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(head).monospace().strong()), ("cable", &c.tag), |ui| {
+                            if ui.selectable_label(target, tr("Draw cable definition")).on_hover_text(tr("Draw a line across the wires that are cores of this cable")).clicked() {
+                                out.draw = Some(c.tag.clone());
                             }
-                            if ui.add_enabled_ui(ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
-                                out.moved = Some((c.tag.clone(), i, false));
+                            let pages = &prj.pages;
+                            let mut link = |ui: &mut egui::Ui, (core, pi, wid): &(String, usize, u64)| {
+                                if ui.link(tr_fmt!("{}  ›  page {}", core, structure::page_full_name(&pages[*pi]))).clicked() {
+                                    out.jump = Some((*pi, *wid));
+                                }
+                            };
+                            // The cores in their order, which the next wires take; each with its wires.
+                            let list = c.core_list();
+                            let rows = core_wires(&list, &used);
+                            for (i, core) in list.iter().enumerate() {
+                                ui.horizontal_wrapped(|ui| {
+                                    if ui.add_enabled_ui(ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                                        out.moved = Some((c.tag.clone(), i, true));
+                                    }
+                                    if ui.add_enabled_ui(ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                                        out.moved = Some((c.tag.clone(), i, false));
+                                    }
+                                    if !used.iter().any(|u| &u.0 == core) {
+                                        ui.weak(tr_fmt!("{}  (free)", core));
+                                    } else if rows[i].is_empty() {
+                                        // A designation the cable has again: its wires are listed at the first one.
+                                        ui.weak(core.as_str());
+                                    }
+                                    rows[i].iter().for_each(|w| link(ui, w));
+                                    // A repeated designation shares the row of its first core.
+                                    if !list[..i].contains(core) {
+                                        ui.add_enabled_ui(can.cores, |ui| core_row(ui, session, named, c, core, choices, &mut out.command));
+                                    }
+                                });
                             }
-                            if !used.iter().any(|u| &u.0 == core) {
-                                ui.weak(tr_fmt!("{}  (free)", core));
-                            } else if rows[i].is_empty() {
-                                // A designation the cable has again: its wires are listed at the first one.
-                                ui.weak(core.as_str());
+                            ui.add_enabled_ui(can.cores, |ui| shield_rows(ui, c, &mut out.command));
+                            // Wires with a core the cable does not have come after them.
+                            let mut other: Vec<_> = used.iter().filter(|u| !list.contains(&u.0)).collect();
+                            other.sort_by(|a, b| natural_cmp(&a.0, &b.0));
+                            other.into_iter().for_each(|w| link(ui, w));
+                            let defs = defs.get_or_init(|| pages.iter().enumerate().flat_map(|(pi, pg)| pg.cable_defs.iter().map(move |d| (d.cable.as_str(), pi, d.id))).collect());
+                            for (_, pi, id) in defs.iter().filter(|d| d.0 == c.tag) {
+                                let page = structure::page_full_name(&pages[*pi]);
+                                if ui.link(tr_fmt!("Cable definition on page {}", page)).clicked() {
+                                    out.jump = Some((*pi, *id));
+                                }
                             }
-                            rows[i].iter().for_each(|w| link(ui, w));
                         });
-                    }
-                    // Wires with a core the cable does not have come after them.
-                    let mut other: Vec<_> = used.iter().filter(|u| !list.contains(&u.0)).collect();
-                    other.sort_by(|a, b| natural_cmp(&a.0, &b.0));
-                    other.into_iter().for_each(|w| link(ui, w));
-                    let defs = defs.get_or_init(|| pages.iter().enumerate().flat_map(|(pi, pg)| pg.cable_defs.iter().map(move |d| (d.cable.as_str(), pi, d.id))).collect());
-                    for (_, pi, id) in defs.iter().filter(|d| d.0 == c.tag) {
-                        let page = structure::page_full_name(&pages[*pi]);
-                        if ui.link(tr_fmt!("Cable definition on page {}", page)).clicked() {
-                            out.jump = Some((*pi, *id));
-                        }
-                    }
-                });
-                header.header_response.context_menu(|ui| {
-                    if ui.add_enabled(can.rename, egui::Button::new(tr("Rename cable…"))).clicked() {
-                        out.rename = Some(c.id);
-                        ui.close();
-                    }
-                    if ui.button(tr("Draw cable definition")).clicked() {
-                        out.draw = Some(c.tag.clone());
+                        header.header_response.context_menu(|ui| {
+                            if ui.add_enabled(can.rename, egui::Button::new(tr("Rename cable…"))).clicked() {
+                                out.rename = Some(c.id);
+                                ui.close();
+                            }
+                            if ui.button(tr("Draw cable definition")).clicked() {
+                                out.draw = Some(c.tag.clone());
+                            }
+                        });
                     }
                 });
             }
@@ -170,6 +213,133 @@ impl CablesPane {
         });
         out
     }
+}
+
+/// The spare mark of the core `core` of `c` and the connection it carries, to change. The connection of a core
+/// the drawing names (`named`) is only shown: its row follows the wires ([`openecraft_core::line`]).
+fn core_row(
+    ui: &mut egui::Ui,
+    session: &Session,
+    named: &std::collections::HashSet<(String, String)>,
+    c: &Cable,
+    core: &str,
+    choices: &mut Option<CoreChoices>,
+    command: &mut Option<(&'static str, Value)>,
+) {
+    let (prj, connections): (&Project, &[Connection]) = (&session.prj, &session.analysis.connections);
+    let row = c.core_row(core);
+    let mut spare = row.is_some_and(|r| r.spare);
+    if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
+        *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
+    }
+    if named.contains(&(c.tag.clone(), core.to_string())) {
+        if let Some(text) = connections.iter().find(|k| k.cable == c.tag && k.core == core).and_then(|k| ends(prj, k)) {
+            ui.weak(text).on_hover_text(tr("The wires of the drawing name this core: change it there"));
+        }
+        return;
+    }
+    let carried = row.and_then(|r| r.connection);
+    let shown = carried.map_or_else(|| tr("No connection").to_string(), |k| connection_label(prj, connections, k).unwrap_or_else(|| k.to_string()));
+    egui::ComboBox::from_id_salt(("core_connection", &c.tag, core)).selected_text(shown).show_ui(ui, |ui| {
+        if ui.selectable_label(carried.is_none(), tr("No connection")).clicked() {
+            *command = Some(assign(&c.tag, core, None));
+        }
+        if !matches!(&*choices, Some((tag, name, _)) if tag == &c.tag && name == core) {
+            *choices = Some((c.tag.clone(), core.to_string(), core_choices(prj, connections, &c.tag, core)));
+        }
+        for (key, label) in choices.iter().flat_map(|c| &c.2) {
+            if ui.selectable_label(carried == Some(*key), label.as_str()).clicked() {
+                *command = Some(assign(&c.tag, core, Some(*key)));
+            }
+        }
+    });
+}
+
+/// The shield rows of `c`, each to remove, and the shields to add.
+fn shield_rows(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, Value)>) {
+    for s in &c.shields {
+        ui.horizontal_wrapped(|ui| {
+            if icons::button(ui, Icon::Delete, tr("Remove shield")).clicked() {
+                *command = Some(("remove_shield", json!({ "cable": c.tag, "shield": s.id })));
+            }
+            ui.label(shield_text(c, s));
+        });
+    }
+    ui.menu_button(tr("Add shield"), |ui| {
+        for (extent, text) in [(ShieldExtent::All, tr("Over all cores")), (ShieldExtent::External, tr("External"))] {
+            if ui.button(text).clicked() {
+                *command = Some(("add_shield", json!({ "cable": c.tag, "extent": extent.key() })));
+            }
+        }
+    });
+}
+
+/// The command that assigns the core `core` of the cable `tag` to `key`, or frees it.
+pub fn assign(tag: &str, core: &str, key: Option<ConnectionKey>) -> (&'static str, Value) {
+    let mut args = json!({ "cable": tag, "core": core });
+    if let Some(key) = key {
+        args["connection"] = key.to_string().into();
+    }
+    ("assign_core", args)
+}
+
+/// What a shield of `c` covers, as the pane shows it.
+pub fn shield_text(c: &Cable, s: &Shield) -> String {
+    let name = if s.name.is_empty() { tr("Shield").to_string() } else { s.name.clone() };
+    match s.extent {
+        ShieldExtent::All => tr_fmt!("{}: over all cores", name),
+        ShieldExtent::External => tr_fmt!("{}: external", name),
+        ShieldExtent::None => tr_fmt!("{}: none", name),
+        ShieldExtent::Group => {
+            let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
+            tr_fmt!("{}: over the cores {}", name, cores.join(" "))
+        }
+    }
+}
+
+/// The ends of the connection `key` (`-K1:13 - -X1:2`); `None` when no connection has it.
+pub fn connection_label(prj: &Project, connections: &[Connection], key: ConnectionKey) -> Option<String> {
+    connections.iter().find(|c| c.key == key).and_then(|c| ends(prj, c))
+}
+
+fn ends(prj: &Project, c: &Connection) -> Option<String> {
+    // A netlist older than the project can name a symbol that is gone.
+    let there = |p: netlist::PinRef| prj.pages.get(p.page).is_some_and(|pg| p.sym < pg.symbols.len());
+    (there(c.a) && there(c.b)).then(|| format!("{} - {}", netlist::pin_designation(prj, c.a), netlist::pin_designation(prj, c.b)))
+}
+
+/// The cores (cable, designation) that a wire or a pre-planned connection of the drawing names. Since
+/// plan 2.29 PR 3b-2 a wire names one only where it keeps its field (`line::settle`: parallel cores of one
+/// key, a core given twice); the step of an edit writes its row from it, so the row is only shown.
+pub fn named_cores(prj: &Project) -> std::collections::HashSet<(String, String)> {
+    let mut out = std::collections::HashSet::new();
+    for pg in &prj.pages {
+        let wires = pg.wires.iter().map(|w| (&w.cable, &w.core));
+        let planned = pg.conn_defs.iter().filter(|d| d.planned().is_some()).map(|d| (&d.cable, &d.core));
+        for (cable, core) in wires.chain(planned) {
+            if !cable.is_empty() && !core.is_empty() {
+                out.insert((cable.clone(), core.clone()));
+            }
+        }
+    }
+    out
+}
+
+/// The connections the core `core` of the cable `tag` can carry, with their ends: those on the cable
+/// first, then those on no cable; no jumper, none another core carries, each key once.
+pub fn core_choices(prj: &Project, connections: &[Connection], tag: &str, core: &str) -> Vec<(ConnectionKey, String)> {
+    let mut taken = std::collections::HashSet::new();
+    for c in &prj.cables {
+        taken.extend(c.core_rows.iter().filter(|r| !(c.tag == tag && r.name == core)).filter_map(|r| r.connection));
+    }
+    let mut seen = std::collections::HashSet::new();
+    let mut out: Vec<(bool, ConnectionKey, String)> = connections
+        .iter()
+        .filter(|c| c.joint.is_empty() && (c.cable == tag || c.cable.is_empty()) && !taken.contains(&c.key) && seen.insert(c.key))
+        .filter_map(|c| Some((c.cable != tag, c.key, ends(prj, c)?)))
+        .collect();
+    out.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(&a.2, &b.2)));
+    out.into_iter().map(|(_, key, label)| (key, label)).collect()
 }
 
 /// The wires (core, page, wire id) the pane lists at each core of `list`: a designation the cable

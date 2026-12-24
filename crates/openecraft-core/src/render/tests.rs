@@ -251,7 +251,7 @@ fn neighbours_keep_the_references_to_their_own_placements() {
     prj.pages = vec![
         page("1", PageKind::Schematic, vec![symbol(7, "coil", 200., 200., 0), symbol(8, "no", 100., 100., 0), symbol(9, "no", 108., 100., 0)]),
         page("2", PageKind::Overview, vec![symbol(18, "no", 100., 60., 8), symbol(19, "no", 100., 100., 9)]),
-    ];
+    ].into();
     let idx = Index::build(&prj);
     let ids = |i: usize| {
         let s = &prj.pages[0].symbols[i];
@@ -301,7 +301,8 @@ fn placed_wire_labels_render_live_values_despite_hidden_automatic_labels_after_r
         prj.pages[0].wires[0].core=value.into();
         prj=Project::from_json(&prj.to_json()).unwrap();
         let an=Analysis::build(&prj);let mut draw=Rec::default();
-        draw_wire_labels(&mut draw,&prj,(&an.netlist,&an.open),0,&core_labels_with_index(&prj,&an.index,0), false);
+        let cores = netlist::wire_cores(&an.connections);
+        draw_wire_labels(&mut draw,&prj,(&an.netlist,&an.open),0,(&core_labels_with_index(&prj,&an.index,&cores,0), &cores), false);
         if value.is_empty() {assert!(draw.styled.is_empty());}
         else {
             assert_eq!(draw.styled.len(),1);
@@ -375,13 +376,14 @@ fn separately_annotated_wires_keep_properties_without_duplicate_labels() {
     let prj = Project::from_json(&prj.to_json()).unwrap();
     let analysis = Analysis::build(&prj);
     let mut hidden = Rec::default();
-    draw_wire_labels(&mut hidden, &prj, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&prj, &analysis.index, 0), false);
+    let cores = netlist::wire_cores(&analysis.connections);
+    draw_wire_labels(&mut hidden, &prj, (&analysis.netlist, &analysis.open), 0, (&core_labels_with_index(&prj, &analysis.index, &cores, 0), &cores), false);
     assert!(hidden.texts.is_empty() && hidden.lines.is_empty(), "nor the point the number moved onto");
     assert_eq!((prj.pages[0].conn_defs[0].number.as_str(), prj.pages[0].conn_defs[0].hidden), ("101", true));
     let mut visible = prj.clone();
     visible.pages[0].wires[0].hide_labels = false;
     let mut draw = Rec::default();
-    draw_wire_labels(&mut draw, &visible, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&visible, &analysis.index, 0), false);
+    draw_wire_labels(&mut draw, &visible, (&analysis.netlist, &analysis.open), 0, (&core_labels_with_index(&visible, &analysis.index, &cores, 0), &cores), false);
     assert_eq!(draw.texts.iter().filter(|(_,text,_,_)| text == "101").count(), 1, "the number once");
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "-W1"));
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "BN"));
@@ -1920,12 +1922,24 @@ fn the_diagonal_takes_the_colour_of_its_wire() {
     prj.wire_colors = true;
     prj.pages[0].wires[1].color = "GNYE".into();
     let an = Analysis::build(&prj);
-    let colors = crate::potentials::wire_colors(&prj, &an.netlist, &an.open);
+    let colors = crate::potentials::wire_colors(&prj, &an.netlist, &an.open, None);
     let parts = crate::potentials::color_parts(&colors[&2]);
     assert_eq!(parts.len(), 2);
     // Both colours of the green-yellow wire, the second dashed over the first.
     let lines = drawn(&prj, &[]);
     assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), parts.iter().map(|c| Ink::Color(*c)).collect::<Vec<_>>());
+}
+
+#[test]
+fn a_page_after_the_first_shows_the_colours_of_its_wires() {
+    let mut prj = Project { wire_colors: true, ..Default::default() };
+    let mut page = Page::new(2, "2", "", PageKind::Schematic);
+    page.wires.push(Wire { id: 1, a: p(60., 60.), b: p(140., 60.), color: "RD".into(), ..Default::default() });
+    prj.pages.push(page);
+    let an = Analysis::build(&prj);
+    let mut draw = Rec::default();
+    draw_page(&mut draw, &prj, &an.index, &an, 1, &Opts::default());
+    assert!(draw.lines.contains(&Ink::Color(crate::potentials::color_parts("RD")[0])));
 }
 
 #[test]
@@ -2615,12 +2629,13 @@ fn resulting_labels_fall_back_to_the_values_of_the_wire() {
     });
     assert!(an.open.net_of_wire(10).is_none());
     let mut draw = Rec::default();
+    let cores = netlist::wire_cores(&an.connections);
     draw_wire_labels(
         &mut draw,
         &prj,
         (&an.netlist, &an.open),
         0,
-        &core_labels_with_index(&prj, &an.index, 0),
+        (&core_labels_with_index(&prj, &an.index, &cores, 0), &cores),
         false,
     );
     assert_eq!(
@@ -2670,7 +2685,8 @@ fn resulting_labels_show_the_values_of_the_connection_class() {
     let an = Analysis::build(&prj);
     assert!(an.open.net_of_wire(10).is_some());
     let mut draw = Rec::default();
-    draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0), false);
+    let cores = netlist::wire_cores(&an.connections);
+    draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, (&core_labels_with_index(&prj, &an.index, &cores, 0), &cores), false);
     assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
 }
 
@@ -2685,7 +2701,8 @@ fn a_placed_number_label_shows_the_number_of_a_definition_point() {
     let drawn = |prj: &Project| {
         let an = Analysis::build(prj);
         let mut draw = Rec::default();
-        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, &core_labels_with_index(prj, &an.index, 0), false);
+        let cores = netlist::wire_cores(&an.connections);
+        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, (&core_labels_with_index(prj, &an.index, &cores, 0), &cores), false);
         draw.styled.iter().map(|s| s.1.clone()).collect::<Vec<_>>()
     };
     assert_eq!(drawn(&prj), ["5"]);

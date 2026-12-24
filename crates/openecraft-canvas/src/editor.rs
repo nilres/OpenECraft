@@ -4,6 +4,7 @@
 use openecraft_core::ops::ClipExt;
 use crate::commands::Cmd;
 use crate::gestures::{MouseAction, Role};
+use crate::scene2d::{state::State, Scene, SceneBuilder};
 use crate::shortcuts::Action;
 use openecraft_ui::part_editor::PartDrag;
 use openecraft_i18n::{tr, tr_fmt};
@@ -32,6 +33,7 @@ use openecraft_core::text_fields::{self, FieldKey, TextField};
 use crate::text_frames;
 use egui::{pos2, vec2, Align2, Color32, FontId, Key, Painter, PointerButton, Pos2, Rect, Sense, Shape as EShape, Stroke, Vec2};
 use openecraft_core::spatial::{Kind, PageIndex, Snap, SnapKind, SnapKinds};
+use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
@@ -478,40 +480,11 @@ impl Draw for EguiDraw<'_> {
     }
 
     fn styled_text(&mut self, pos: P, text: &str, st: &TextStyle, ink: Ink) {
-        use openecraft_core::text_height::{em, HACK_CAP, UBUNTU_LIGHT_CAP};
-        let mono = st.font == openecraft_core::model::PropFont::Mono;
-        // egui's fonts: capitals as high as the size, as in the exports.
-        let px = em(st.size, if mono { HACK_CAP } else { UBUNTU_LIGHT_CAP }) * self.zoom;
-        if px < 3.0 || text.is_empty() {
-            return;
-        }
-        let color = self.color(ink);
-        let family = if mono { FontId::monospace(px) } else { FontId::proportional(px) };
-        let galley = self.painter.layout_no_wrap(text.to_string(), family, color);
-        let size = vec2(galley.size().x * st.width, galley.size().y);
-        // Top left corner of the text relative to its anchor, before the rotation.
-        let off = vec2(
-            match st.h {
-                Anchor::Left => 0.0,
-                Anchor::Center => -size.x / 2.0,
-                Anchor::Right => -size.x,
-            },
-            text_top(&galley, st.size * self.zoom, st.v),
-        );
-        // egui turns clockwise; the text's angle is counter-clockwise.
-        let angle = -st.angle.to_radians();
-        let rot = Rot2::from_angle(angle);
-        let anchor = self.w2s(pos);
-        let underline = if st.underline { Stroke::new((px * 0.06).max(1.0), color) } else { Stroke::NONE };
-        // Bold: a second copy a little to the right.
-        let copies: &[f32] = if st.bold { &[0.0, px * 0.05] } else { &[0.0] };
-        for dx in copies {
-            let shape = TextShape::new(anchor + rot * (off + vec2(*dx, 0.0)), galley.clone(), color).with_angle(angle).with_underline(underline);
-            if st.italic || st.width != 1.0 {
-                self.painter.add(EShape::mesh(skewed(self.painter, &shape, if st.italic { 0.2 } else { 0.0 }, st.width)));
-            } else {
-                self.painter.add(EShape::Text(shape));
-            }
+        for shape in text_shapes(self.painter, self.w2s(pos), self.zoom, text, st, self.color(ink)) {
+            self.painter.add(match lean(st) {
+                Some((k, wide)) => EShape::mesh(skewed(self.painter, &shape, k, wide, self.painter.fonts(|f| f.font_image_resolution()))),
+                None => EShape::Text(shape),
+            });
         }
     }
 
@@ -550,15 +523,62 @@ impl Draw for EguiDraw<'_> {
     }
 }
 
+/// Texts smaller than this on the screen (the em of their font, points) are not drawn.
+pub(crate) const SMALLEST_TEXT: f32 = 3.0;
+
+/// The em of a text in egui's fonts, mm: capitals as high as the size, as in the exports.
+pub(crate) fn text_em(st: &TextStyle) -> f32 {
+    use openecraft_core::text_height::{em, HACK_CAP, UBUNTU_LIGHT_CAP};
+    em(st.size, if st.font == PropFont::Mono { HACK_CAP } else { UBUNTU_LIGHT_CAP })
+}
+
+/// How the glyphs of a text lean and how wide they are ([`skewed`]); none: as egui draws them.
+pub(crate) fn lean(st: &TextStyle) -> Option<(f32, f32)> {
+    (st.italic || st.width != 1.0).then_some((if st.italic { 0.2 } else { 0.0 }, st.width))
+}
+
+/// A text laid out at `zoom` points per millimetre around its `anchor` on the screen, still to be
+/// drawn as [`lean`] says; two shapes when bold, none when too small.
+pub(crate) fn text_shapes(painter: &Painter, anchor: Pos2, zoom: f32, text: &str, st: &TextStyle, color: Color32) -> Vec<TextShape> {
+    let px = text_em(st) * zoom;
+    if px < SMALLEST_TEXT || text.is_empty() {
+        return Vec::new();
+    }
+    let family = if st.font == PropFont::Mono { FontId::monospace(px) } else { FontId::proportional(px) };
+    let galley = painter.layout_no_wrap(text.to_string(), family, color);
+    let size = vec2(galley.size().x * st.width, galley.size().y);
+    // Top left corner of the text relative to its anchor, before the rotation.
+    let off = vec2(
+        match st.h {
+            Anchor::Left => 0.0,
+            Anchor::Center => -size.x / 2.0,
+            Anchor::Right => -size.x,
+        },
+        text_top(&galley, st.size * zoom, st.v),
+    );
+    // egui turns clockwise; the text's angle is counter-clockwise.
+    let angle = -st.angle.to_radians();
+    let rot = Rot2::from_angle(angle);
+    let underline = if st.underline { Stroke::new((px * 0.06).max(1.0), color) } else { Stroke::NONE };
+    // Bold: a second copy a little to the right.
+    let copies: &[f32] = if st.bold { &[0.0, px * 0.05] } else { &[0.0] };
+    copies.iter().map(|dx| TextShape::new(anchor + rot * (off + vec2(*dx, 0.0)), galley.clone(), color).with_angle(angle).with_underline(underline)).collect()
+}
+
+/// Tessellates a text shape for a font atlas of the size `tex`.
+pub(crate) fn text_mesh(painter: &Painter, shape: &TextShape, tex: [usize; 2]) -> Mesh {
+    let options = painter.ctx().tessellation_options(|o| *o);
+    let mut mesh = Mesh::default();
+    Tessellator::new(painter.pixels_per_point(), options, tex, Vec::new()).tessellate_text(shape, &mut mesh);
+    mesh
+}
+
 /// Tessellates a text shape with its glyphs leaning by `k` (italic): a shear along
 /// the baseline, and stretched along it by `wide` (the width factor of the letters),
 /// applied before the shape's rotation.
-fn skewed(painter: &Painter, shape: &TextShape, k: f32, wide: f32) -> Mesh {
-    let tex = painter.fonts(|f| f.font_image_resolution());
-    let options = painter.ctx().tessellation_options(|o| *o);
+pub(crate) fn skewed(painter: &Painter, shape: &TextShape, k: f32, wide: f32, tex: [usize; 2]) -> Mesh {
     let local = TextShape::new(Pos2::ZERO, shape.galley.clone(), shape.fallback_color).with_underline(shape.underline);
-    let mut mesh = Mesh::default();
-    Tessellator::new(painter.pixels_per_point(), options, tex, Vec::new()).tessellate_text(&local, &mut mesh);
+    let mut mesh = text_mesh(painter, &local, tex);
     let h = shape.galley.size().y;
     let rot = Rot2::from_angle(shape.angle);
     for v in &mut mesh.vertices {
@@ -712,6 +732,17 @@ pub const ZOOM_ACTUAL: f32 = 3.78;
 /// How much of its colour what inactive options keep on a page is drawn with.
 const SWITCHED_OFF_OPACITY: f32 = 0.3;
 
+/// Debug builds draw a kept page once more to compare it.
+const STALE: &str = "the page changed by something its state (scene2d::state) does not know";
+
+/// The scene of the page drawn last by the graphics card.
+struct KeptScene {
+    page: u64,
+    /// What it was recorded from; none: not known.
+    from: Option<(State, Opts)>,
+    scene: Scene,
+}
+
 pub struct Editor {
     pub tool: Tool,
     /// Screen offset of page origin relative to the canvas rect.
@@ -825,8 +856,15 @@ pub struct Editor {
     /// and OpenGL), the painter otherwise and once the renderer failed.
     pub gpu_pages: bool,
     page_gpu: crate::scene2d::gpu::PageGpu,
-    /// The scene of the page drawn last by the graphics card, and its page.
-    scene: Option<(u64, crate::scene2d::Scene)>,
+    scene: Option<KeptScene>,
+    /// What `core_labels` were laid out from; none: not known.
+    core_labels_from: Option<State>,
+    /// The state of the project and the device index of the next frame as the front end numbers it
+    /// (`Session::shown_state`): the scene is recorded again when it is another one. Given before every
+    /// frame; without it, and in a frame that writes the project, the page is recorded.
+    pub shown_state: Option<(u64, u64)>,
+    /// How far the texts of the scene are laid out.
+    scene_texts: crate::scene2d::texts::Texts,
     /// What the last frame drawn by the graphics card cost.
     pub scene_stats: Option<crate::scene2d::gpu::SceneStats>,
     /// Wire routing preview: from, to and the path.
@@ -1012,8 +1050,11 @@ impl Default for Editor {
             frame: PlotFrame::default(),
             textures: HashMap::new(),
             gpu_pages: false,
+            scene_texts: Default::default(),
             page_gpu: Default::default(),
             scene: None,
+            core_labels_from: None,
+            shown_state: None,
             scene_stats: None,
             route_cache: None,
             snap_cache: None,
@@ -1860,6 +1901,7 @@ impl Editor {
     #[allow(clippy::too_many_lines)]
     pub fn ui(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, idx: &Index, an: &Analysis) -> CanvasOutput {
         let mut out = CanvasOutput::default();
+        let shown = self.shown_state.take();
         let dark = ui.visuals().dark_mode;
         let pal = Palette::new(dark);
         self.coords.inches = openecraft_core::us::inches(prj);
@@ -1941,7 +1983,16 @@ impl Editor {
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
-        self.core_labels = render::core_labels_with_index(prj, idx, page_i);
+        let cores = OnceCell::new();
+        let cores = || cores.get_or_init(|| openecraft_core::netlist::wire_cores_on_page(&an.connections, page_i));
+        // What this frame wrote has no number yet.
+        let state = shown.filter(|_| self.gpu_pages && !prj.written()).map(|shown| State::of(shown, prj, an, page_i));
+        if state.is_some() && self.core_labels_from == state {
+            debug_assert_eq!(self.core_labels, render::core_labels_with_index(prj, idx, cores(), page_i), "{STALE}");
+        } else {
+            self.core_labels = render::core_labels_with_index(prj, idx, cores(), page_i);
+        }
+        self.core_labels_from = state.clone();
         self.core_label_page = Some(prj.pages[page_i].id);
         self.core_label_hits = self.core_labels.iter().map(|l| {
             let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(openecraft_core::text_height::em(render::SMALL_SIZE, openecraft_core::text_height::UBUNTU_LIGHT_CAP) * self.zoom), Color32::WHITE);
@@ -2122,15 +2173,28 @@ impl Editor {
         }
         let mut links = Vec::new();
         if self.gpu_pages && !self.page_gpu.failed() {
-            let mut b = crate::scene2d::SceneBuilder::default();
-            render::draw_page_with_core_labels(&mut b, prj, idx, an, page_i, &opts, &self.core_labels);
-            links = self.paint_scene(&painter, rect, origin, &pal, prj.pages[page_i].id, b);
+            let page = prj.pages[page_i].id;
+            let from = state.filter(|_| !prj.written()).map(|state| (state, opts.clone()));
+            let record = |prev: Option<&Scene>| {
+                let mut b = SceneBuilder::default();
+                render::draw_page_with_core_labels(&mut b, prj, idx, an, page_i, &opts, (&self.core_labels, cores()));
+                b.finish(prev)
+            };
+            let kept = self.scene.take().filter(|k| k.page == page);
+            let (scene, recorded) = match kept {
+                Some(KeptScene { from: before, scene, .. }) if from.is_some() && before == from => {
+                    debug_assert!(scene.same(&record(Some(&scene))), "{STALE}");
+                    (scene, false)
+                }
+                kept => (record(kept.as_ref().map(|k| &k.scene)), true),
+            };
+            links = self.paint_scene(&painter, rect, origin, &pal, KeptScene { page, from, scene }, recorded);
         } else {
             (self.scene, self.scene_stats) = (None, None);
         }
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() };
         if self.scene.is_none() {
-            render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
+            render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, (&self.core_labels, cores()));
         }
         if let Some(live) = &self.live {
             openecraft_core::simulation::live::draw(&mut d, live, self.live_phase);
@@ -2181,7 +2245,7 @@ impl Editor {
             // While something is dragged in, only it is previewed, not the tool.
             if let (Some(sn), true, false) = (snapped, editable, placement_drag) {
                 let mut g = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror: None, textures: None, links: Vec::new() };
-                self.previews(&mut g, prj, idx, page_i, w, sn);
+                self.previews(&mut g, prj, an, page_i, w, sn);
             }
             if (self.tool != Tool::Select || self.full_crosshair || placement_drag)
                 && (editable || self.tool.is_review() || self.tool == Tool::Select)
@@ -2399,7 +2463,7 @@ impl Editor {
         out
     }
 
-    fn previews(&mut self, g: &mut EguiDraw<'_>, prj: &Project, idx: &Index, page_i: usize, world: P, sn: P) {
+    fn previews(&mut self, g: &mut EguiDraw<'_>, prj: &Project, an: &Analysis, page_i: usize, world: P, sn: P) {
         let page = &prj.pages[page_i];
         match self.tool.clone() {
             Tool::Place(key) => {
@@ -2492,7 +2556,8 @@ impl Editor {
             Tool::CableDef => {
                 if let Some(&a) = self.pts.first() {
                     g.line(a, sn, render::SYMBOL_W, Ink::Ghost, false);
-                    let preview = cabledef::plan_with_uses(prj, page_i, a, sn, &self.cable_target, idx.cable_cores.get(&self.cable_target).map_or(&[][..], Vec::as_slice));
+                    let uses = openecraft_core::render::cable_wires(prj, &an.connections).remove(&self.cable_target).unwrap_or_default();
+                    let preview = cabledef::plan_with_uses(prj, page_i, a, sn, &self.cable_target, &uses);
                     g.text(sn + p(2.0, 3.0), &preview.summary(), render::SMALL_SIZE, Anchor::Left, VAnchor::Top, Ink::Ghost);
                     for id in cabledef::crossed_wires(page, a, sn) {
                         if let Some(w) = page.wires.iter().find(|w| w.id == id) {
@@ -2631,16 +2696,17 @@ impl Editor {
         }
     }
 
-    /// Draws the page recorded in `b` with the graphics card, its texts and pictures between
-    /// with the painter; the areas of its cross references.
-    fn paint_scene(&mut self, painter: &Painter, rect: Rect, origin: Pos2, pal: &Palette, page: u64, b: crate::scene2d::SceneBuilder) -> Vec<(R, usize)> {
-        use crate::scene2d::gpu::{palette_uniform, Step, Uniforms};
-        let prev = self.scene.take().filter(|(id, _)| *id == page);
-        let scene = b.finish(prev.as_ref().map(|(_, s)| s));
-        let (steps, stats) = self.page_gpu.prepare(&scene);
+    /// Draws the scene of a page with the graphics card, its pictures between with the painter,
+    /// and keeps it; the areas of its cross references.
+    fn paint_scene(&mut self, painter: &Painter, rect: Rect, origin: Pos2, pal: &Palette, mut kept: KeptScene, recorded: bool) -> Vec<(R, usize)> {
+        use crate::scene2d::gpu::{palette_uniform, SceneStats, Step, Uniforms};
+        let scene = &mut kept.scene;
+        let view = crate::scene2d::View::of(painter, origin, self.zoom, pal);
+        let texts = scene.lay_out(&mut self.scene_texts, painter, &view);
+        let (steps, stats) = self.page_gpu.prepare(scene);
+        let stats = SceneStats { texts, recorded, ..stats };
         let (palette, dark) = palette_uniform(pal);
         let u = Uniforms { origin, zoom: self.zoom, palette, dark };
-        let view = crate::scene2d::View { origin, zoom: self.zoom, ppp: painter.pixels_per_point(), pal };
         for step in steps {
             match step {
                 Step::Draw(ranges) => {
@@ -2650,7 +2716,7 @@ impl Editor {
             }
         }
         let links = scene.links.clone();
-        (self.scene, self.scene_stats) = (Some((page, scene)), Some(stats));
+        (self.scene, self.scene_stats) = (Some(kept), Some(stats));
         links
     }
 

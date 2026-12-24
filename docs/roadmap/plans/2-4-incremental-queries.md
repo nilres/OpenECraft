@@ -12,7 +12,7 @@ below is from the `objectids` checkout (`fe9b5020`), read-only.
 `openecraft-query` exists, `Session` owns a `QueryDb` (`session.rs`), change sets come from operations
 (`ChangeSet::of_ops`, `history.rs`), and `Scans`, `page_fingerprint` and `build_with` are gone, so the *Current state*
 below describes the code before the work. Still open: `routing3d::Cache` and the `kept`, `rerouted` and
-`routes_pending` fields are not queries yet (B4); 43 checks and 53 reports are on the ratchet `reads_everything.txt`;
+`routes_pending` fields are not queries yet (B4); the ratchet `reads_everything.txt` had 43 checks and 53 reports then (see PR E3 for what is left);
 `Session::refresh` still runs `Index::build` every frame while editing and `refresh_analysis` runs the analysis with
 all checks on the UI thread; D1 to D3 wait. Measured at 2,000 pages and 80,000 devices, a full analysis takes 6.1 to
 6.3 s ([storage.md](../../architecture/storage.md#speed-of-the-storage-layer)). Phase E below (added 2026-12-03) is the
@@ -202,6 +202,8 @@ until the new ones arrive. Test: a slow check does not delay a frame; a newer re
 `bench_project(2000)` and declare the reads of the most expensive first. Until a global check is declared it runs as a
 cancellable background job after the edit, so the edit and the local checks (only for changed pages, through `Scope`)
 are not held up. The ratchet file lists each entry with its measured time and the burn-down follows that order.
+Status (2026-12-23): every check declares its reads, and so does every report but three, `hose_list`, `harness_data` and
+`copper_bar_cutting`, which wait for their shipped definitions ([plan 3.20](3-20-report-definitions.md), PR 8).
 
 **PR E4 (M to L). Split the "rest" input.** The net and panel queries take the project minus its pages as one input
 (`netlist/queries.rs`, `analysis/queries.rs`), and `ChangeSet::of_typed` maps any device edit to `Area("devices")`, so
@@ -216,6 +218,11 @@ edit recomputes the connections of the pages that show that device only.
 first. Today each query database keeps its own copy of every page (net, index, panels), `History`'s engine another and
 the session one more, and `Session::snapshot` deep-clones all of them. Test: a snapshot of 2,000 pages allocates no
 page; an edit copies one page.
+Status (2026-12-24): the pages are built, the record groups (devices, strips) are left. `Project::pages` is a `PageList`
+(`model/page_list.rs`), and the query inputs, `History`, `Session::snapshot`, the release snapshots and `Reader::view` hold
+its pages. On 2,000 pages (`--bench reads`) the pages for a declared check take 0.1 ms instead of a copy of 36 ms, and
+comparing them after an unrelated edit under 0.01 ms instead of 21 ms. A copy of the whole project still takes about 10 ms there:
+that is the tables beside the pages.
 
 **PR E6 (M). Results cache keyed by file hashes** (with 2.11 and 3.27, one cache layer). The results of each page (its
 scan, index entries, local findings) are stored in `.cache/results/` keyed by the hashes of every input the query read (its engineering file from the
@@ -267,7 +274,7 @@ whoever builds them before A1 merges. 2.11 (results cache) needs the stable inpu
   agree owners; 1.3 should build on A1's token rather than invent its own.
 - **WASM.** No threads in the browser until 1.6; queries must run single threaded and without `std::thread`; keep
   `cfg(target_arch)` out of the crate (AGENTS.md rule).
-- **Memory.** Memo tables for 5,000 pages and several copies of each page; Arc sharing (E5) and the eviction rule (E7).
+- **Memory.** Memo tables for 5,000 pages and (until E5) several copies of each page; Arc sharing (E5, pages done) and the eviction rule (E7).
 
 ## Tests per step (summary)
 

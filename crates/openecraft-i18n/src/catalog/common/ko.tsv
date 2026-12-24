@@ -233,6 +233,7 @@ Export	내보내기
 Export as CSV…	CSV로 내보내기…
 Export as JSON…	JSON으로 내보내기…
 Export failed: {}	내보내기 실패: {}
+External	외부
 External (top)	외부(위)
 External loop impedance Ze (Ω)	외부 루프 임피던스 Ze (Ω)
 Face	면
@@ -310,6 +311,7 @@ Input	입력
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
 Inspection and test report	검사 및 시험 보고서
 Inspector	검사자
+Install	설치
 Installation	설치 방식
 Installation site	설치 장소
 Installer	시공자
@@ -797,6 +799,7 @@ Socket side	소켓 측
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Spare	예비
 Stairs	계단
 Stand-offs	스페이서
 Standard	표준
@@ -924,6 +927,7 @@ Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
 Unknown view: {}	알 수 없는 보기: {}
+Unplaced	배치되지 않음
 Update	업데이트
 Upload	업로드
 Uploading {}…	{} 업로드 중…
@@ -992,6 +996,7 @@ the file exists already	파일이 이미 있습니다
 this is a folder	폴더입니다
 yes	예
 {} %	{} %
+{} (spare)	{}(예비)
 {} ({})	{}({})
 {} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다

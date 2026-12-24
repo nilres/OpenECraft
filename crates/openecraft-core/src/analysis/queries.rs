@@ -165,10 +165,10 @@ fn rules_of(db: &Db, k: u64) -> Result<Vec<RouteRule>, Error> {
     let prj = project(db, &pages_of(&sub), None)?;
     let end = |p| crate::netlist::pin_designation(&prj, p);
     let wires: Vec<(String, String)> = sub.iter().map(|c| (end(c.a), end(c.b))).collect();
-    Ok(rules.iter().filter(|r| {
-        let one = WireRules::new(std::slice::from_ref(r));
-        wires.iter().any(|(a, b)| one.applies(a, b))
-    }).cloned().collect())
+    let layout = crate::model::Layout { route_rules: (*rules).clone(), ..Default::default() };
+    let by = WireRules::new(&layout);
+    let applies = |n: usize| sub.iter().zip(&wires).any(|(c, (a, b))| by.applies(n, a, b, &c.potential, || panel::network::class_of_net(&prj, &c.net)));
+    Ok((0..rules.len()).filter(|&n| applies(n)).map(|n| rules[n].clone()).collect())
 }
 
 /// The project as the wiring of line-up `k` reads it and the connections of the line-up
@@ -292,10 +292,14 @@ fn pending(db: &Db, i: u64) -> Result<Vec<PageChanges>, Error> {
     }
     let mut prj = Project::clone(&*db.input::<(), Project>("rest", &())?);
     prj.revisions = (*revisions).clone();
-    for i in 0..count(db, "pages")? {
-        prj.pages.push(Page::clone(&**db.input::<u64, Arc<Page>>("page", &(i as u64))?));
+    prj.pages = (0..count(db, "pages")?).map(|i| Ok(Arc::clone(&*db.input::<u64, Arc<Page>>("page", &(i as u64))?))).collect::<Result<_, Error>>()?;
+    // The cores the wires show are read from the connections, only where a row of a cable carries one.
+    let carried = prj.cables.iter().flat_map(|c| &c.core_rows).any(|r| r.connection.is_some());
+    if !carried {
+        return Ok(crate::revision::pending_since(&prj, i as usize));
     }
-    Ok(crate::revision::pending_since(&prj, i as usize))
+    let conns = db.input::<(), Vec<Connection>>("conns", &())?;
+    Ok(crate::revision::pending_with(&prj, i as usize, Some(conns.as_slice())))
 }
 
 fn duct_fill(db: &Db, ei: u64) -> Result<Vec<DuctFill>, Error> {
@@ -368,17 +372,16 @@ impl PanelQueries {
         }
         // The pages the revision changes are compared on matter with a revision to mark them since only.
         if crate::revision::marked_index(prj).is_some() {
-            for (i, p) in prj.pages.iter().enumerate() {
+            for (i, p) in prj.pages.as_arcs().iter().enumerate() {
                 if self.pages.get(i).is_some() && known.is_some_and(|c| !c.page_may_differ(p.id)) {
                     continue;
                 }
-                if self.pages.get(i).is_none_or(|have| **have != *p) {
-                    let new = Arc::new(p.clone());
+                if self.pages.get(i).is_none_or(|have| !Arc::ptr_eq(have, p) && have != p) {
                     match self.pages.get_mut(i) {
-                        Some(have) => *have = new.clone(),
-                        None => self.pages.push(new.clone()),
+                        Some(have) => *have = p.clone(),
+                        None => self.pages.push(p.clone()),
                     }
-                    self.db.set_input("page", &(i as u64), new, low);
+                    self.db.set_input("page", &(i as u64), p.clone(), low);
                 }
             }
         } else {

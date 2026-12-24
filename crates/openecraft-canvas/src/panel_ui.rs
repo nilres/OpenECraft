@@ -23,7 +23,7 @@ use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::parts::vec3::Orbit;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::routing3d;
+use openecraft_core::routing3d::{self, manual};
 use openecraft_core::potentials::Palette as WireColors;
 use egui::{vec2, Color32, Key, PointerButton, Pos2, Rect, RichText, Sense, Shape, Stroke, Vec2};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -44,6 +44,7 @@ mod new_enclosure;
 mod plan;
 mod planes_ui;
 mod routing_ui;
+mod rules_ui;
 mod scene3d;
 pub mod site_plan;
 mod site_tools;
@@ -142,6 +143,8 @@ struct MoveDrag {
     start: P,
     originals: Vec<(u64, f32, f32)>,
     resize: Option<ProfileResize>,
+    /// How it all stood when the drag began.
+    before: Option<manual::Before>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -168,6 +171,13 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
         Some(ProfileEnd::Start)
     } else {
         Some(ProfileEnd::End)
+    }
+}
+
+/// The routes laid by hand go along with the items dragged ([`manual::go_along`]).
+fn go_along(prj: &mut CopyOnWrite<'_>, an: &Analysis, drag: &MoveDrag) {
+    if let Some(before) = drag.before.as_ref().filter(|b| b.moved(prj)) {
+        manual::go_along(prj.write(), &an.routing, before);
     }
 }
 
@@ -685,6 +695,11 @@ pub struct PanelUi {
     pub prefs_3d: Prefs3d,
     /// Cable ducts coloured by their fill level.
     pub show_fill: bool,
+    /// The routing network is drawn over the mounting plate and in the 3D view.
+    pub show_network: bool,
+    /// The next cable duct or routing path clicked becomes a step of a routing rule.
+    rule_pick: Option<rules_ui::RulePick>,
+    kept: rules_ui::Kept,
     /// Estimated air temperature over the mounting plate.
     pub show_heat: bool,
     /// The 3D view shows the enclosures bayed to the current one as well.
@@ -753,6 +768,8 @@ pub struct PanelUi {
     fit_pending: bool,
     start: Option<P>,
     drag: Option<MoveDrag>,
+    /// How the items stood before a value of theirs is changed in the properties.
+    moved_from: Option<manual::Before>,
     cam: Option<Orbit>,
     /// View the 3D camera glides to, and the camera as this frame left it.
     cam_goal: Option<(Orbit, Orbit)>,
@@ -995,6 +1012,9 @@ impl Default for PanelUi {
             frame_angle: 0.0,
             prefs_3d: Prefs3d::default(),
             show_fill: true,
+            show_network: false,
+            rule_pick: None,
+            kept: Default::default(),
             show_heat: false,
             show_lineup: true,
             show_site: false,
@@ -1029,6 +1049,7 @@ impl Default for PanelUi {
             fit_pending: true,
             start: None,
             drag: None,
+            moved_from: None,
             cam: None,
             cam_goal: None,
             device_filter: String::new(),
@@ -1506,6 +1527,7 @@ impl PanelUi {
     fn select_wire(&mut self, key: (String, String)) {
         if self.selected_wire.as_ref() != Some(&key) {
             self.hand.marker = None;
+            self.end_rule_pick();
         }
         self.selected_wire = Some(key);
         self.selection.clear();
@@ -1514,6 +1536,7 @@ impl PanelUi {
 
     /// Clears the selection: items, the wire and the cable or tube.
     fn deselect(&mut self) {
+        self.end_rule_pick();
         self.selection.clear();
         self.selected_plane = None;
         self.plane_drag = None;
@@ -1605,6 +1628,7 @@ impl PanelUi {
     }
 
     fn set_tool(&mut self, tool: Tool) {
+        self.end_rule_pick();
         self.tool = tool;
         self.start = None;
         self.path_points.clear();
@@ -2032,9 +2056,21 @@ impl PanelUi {
 
     // ------------------------------------------------------------------ properties
 
-    #[allow(clippy::too_many_lines)]
     pub fn properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, db: &PartsDb) {
         let Some(ei) = self.enclosure_index(prj) else { return };
+        let before = manual::Before::of(prj, ei);
+        self.item_properties(ui, prj, ei, an, db);
+        // While a value is dragged or typed the slots go along from where they were before that.
+        if let Some(before) = before.filter(|b| b.moved(prj)) {
+            manual::go_along(prj, &an.routing, self.moved_from.get_or_insert(before));
+        }
+        if !ui.input(|i| i.pointer.any_down()) && !ui.ctx().egui_wants_keyboard_input() {
+            self.moved_from = None;
+        }
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn item_properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, an: &Analysis, db: &PartsDb) {
         if let Some(wi) = self.wire_index(an) {
             ui_kit::card(ui, |ui| self.wire_properties(ui, prj, an, wi));
             return;
@@ -2569,6 +2605,7 @@ impl PanelUi {
         self.planes_section(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
+        self.rules_section(ui, prj, an, ei);
         ui.horizontal(|ui| {
             ui.label(tr("Wire reserve per connection"));
             ui.add(egui::DragValue::new(&mut prj.layout.wire_reserve).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
@@ -3196,6 +3233,7 @@ impl PanelUi {
         if let Some(it) = an.routing.items.iter().find(|i| i.wire == Some(wi) && i.routed()).filter(|_| w.door == (None, None)) {
             routing_ui::control_summary(ui, prj, an, it);
         }
+        self.wire_rules(ui, prj, an, wi);
         ui.separator();
         self.wire_ends(ui, prj, an, &w.from, &w.to, &w.cross_section);
         ui.separator();
@@ -3412,6 +3450,7 @@ impl PanelUi {
         Some(match cmd {
             Cmd::LayoutWires => self.show_wires,
             Cmd::LayoutDuctFill => self.show_fill,
+            Cmd::LayoutNetwork => self.show_network,
             Cmd::LayoutHeat => self.show_heat,
             Cmd::LayoutLineup => self.show_lineup,
             Cmd::LayoutDoorOpen => self.door_open,
@@ -3447,6 +3486,7 @@ impl PanelUi {
             }
             Cmd::LayoutWires => &mut self.show_wires,
             Cmd::LayoutDuctFill => &mut self.show_fill,
+            Cmd::LayoutNetwork => &mut self.show_network,
             Cmd::LayoutHeat => &mut self.show_heat,
             Cmd::LayoutDoorOpen => &mut self.door_open,
             Cmd::LayoutFramesOpen => &mut self.frames_open,
@@ -3471,7 +3511,7 @@ impl PanelUi {
         if self.in_room || self.site {
             &[C::LayoutWires, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutHideCeiling, C::LayoutOpenWalls, C::LayoutZones, C::LayoutHidePvModules, C::LayoutSeeThroughPv, C::LayoutBuilding, C::LayoutSite]
         } else {
-            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutLineup, C::LayoutSite]
+            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutNetwork, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutLineup, C::LayoutSite]
         }
     }
 
@@ -4554,6 +4594,7 @@ impl PanelUi {
                 let e = &mut prj.write().layout.enclosures[ei];
                 panel::capture_anchors(e, &moved);
                 panel::pairs::release_moved(e, &moved);
+                go_along(prj, an, &drag);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -4590,7 +4631,9 @@ impl PanelUi {
             }
             // Esc closes an open context menu only.
             if esc && !egui::Popup::is_any_open(ui.ctx()) {
-                if self.start.is_some() || !self.path_points.is_empty() {
+                if self.end_rule_pick() {
+                    // Only the choice ends, the selection stays.
+                } else if self.start.is_some() || !self.path_points.is_empty() {
                     self.start = None;
                     self.path_points.clear();
                 } else if self.tool != Tool::Select {
@@ -4625,6 +4668,7 @@ impl PanelUi {
         }
         match self.tool.clone() {
             _ if navigating => {}
+            Tool::Select if self.rule_pick.is_some() && self.face == Face::Plate => self.pick_for_rule(&resp, prj, ei, plate),
             Tool::Select if text_on => {
                 let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
                 self.text_input(ui, &resp, prj, ei, rect, kb);
@@ -4858,6 +4902,10 @@ impl PanelUi {
         // pipe runs of a room's face.
         if self.face == Face::Plate {
             self.draw_routing_2d(&painter, prj, ei, &to_screen);
+            if self.show_network {
+                self.draw_network_2d(&painter, prj, an, ei, &to_screen);
+            }
+            self.draw_rule_pick(&painter, prj, ei, plate, &to_screen);
         } else if self.in_room {
             self.draw_pipe_runs(&painter, prj, ei, &to_screen);
         }
@@ -5170,7 +5218,7 @@ impl PanelUi {
                 .and_then(|i| profile_end_hit(i, q, 8.0 / self.zoom).map(|end| ProfileResize { id: i.id, end, original: i.clone() }));
             if let Some(resize) = resize {
                 self.selected_wire = None;
-                self.drag = Some(MoveDrag { start: q, originals: Vec::new(), resize: Some(resize) });
+                self.drag = Some(MoveDrag { start: q, originals: Vec::new(), resize: Some(resize), before: None });
             } else if let Some(id) = hit(e, q) {
                 self.selected_wire = None;
                 if !self.selection.contains(&id) {
@@ -5187,7 +5235,7 @@ impl PanelUi {
                     }
                 }
                 let originals = e.items.iter().filter(|i| ids.contains(&i.id)).map(|i| (i.id, i.x, i.y)).collect();
-                self.drag = Some(MoveDrag { start: q, originals, resize: None });
+                self.drag = Some(MoveDrag { start: q, originals, resize: None, before: manual::Before::of(prj, ei) });
             }
         }
         // The items are put where the pointer is: a frame it did not move in writes nothing.
@@ -5237,6 +5285,7 @@ impl PanelUi {
                 let e = &mut prj.write().layout.enclosures[ei];
                 panel::capture_anchors(e, &changed);
                 panel::pairs::release_moved(e, &changed);
+                go_along(prj, an, &drag);
             }
         }
 

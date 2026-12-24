@@ -22,7 +22,7 @@ mod pages;
 mod panel;
 mod parts;
 mod plc;
-mod plugins;
+pub(crate) mod plugins;
 mod reports;
 pub(crate) mod project;
 mod properties;
@@ -67,10 +67,11 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["plugin_pane", "branch_list", "branch_changes", "project_info", "check_files", "check_parts", "show_file", "find_device", "template_values", "archive_info", "library_history", "project_history", "replay_conflicts", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
+const READ: &[&str] = &["plugin_pane", "plugin_list", "branch_list", "branch_changes", "project_info", "check_files", "check_parts", "show_file", "find_device", "template_values", "archive_info", "library_history", "project_history", "replay_conflicts", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
-/// Tools outside the areas `parts_…` and `vault_…` that ask the parts server or the project server.
-const SERVER: &[&str] = &["assign_part", "open_shared_project"];
+/// Tools outside the areas `parts_…` and `vault_…` that ask the parts server or the project server, or the sources of
+/// installed plugins.
+const SERVER: &[&str] = &["assign_part", "open_shared_project", "plugin_install", "plugin_list", "plugin_update"];
 
 /// Runs `f` on a copy of the open project and makes what it changed one undo step named `command`
 /// ([`Session::edit_typed`]); a failure changes nothing.
@@ -179,6 +180,14 @@ pub fn entries(session: &Session) -> Vec<Entry> {
 /// name, and the commands it calls are held to the limits of the MCP server one by one (`Plugins::step_guard`).
 pub fn is_script(session: &Session, name: &str) -> bool {
     matches!(lookup(session, name), Some(Entry::Plugin(c)) if c.script.is_some())
+}
+
+/// The parameters of the tool or command `name` as [`lookup`] finds it, none for an unknown one: a built-in tool comes
+/// before a plugin command of its name, whose declarations say nothing about the tool.
+pub fn params_of(plugins: &openecraft_api::Plugins, name: &str) -> Vec<Param> {
+    let output = || openecraft_api::output::find(name).map(|t| t.params);
+    let builtin = find(name).map(|t| t.params).or_else(output).map(<[Param]>::to_vec);
+    builtin.or_else(|| plugins.command(name).map(|c| c.params.clone())).unwrap_or_default()
 }
 
 pub fn lookup(session: &Session, name: &str) -> Option<Entry> {

@@ -39,7 +39,7 @@ fn mounting_marks_follow_their_edits_and_ignore_the_rest() {
 #[test]
 fn translations_skips_the_source_language_and_follows_the_dictionary() {
     let (check, mut q) = (declared("translations"), CheckQueries::default());
-    let mut prj = Project { pages: Vec::new(), ..Project::default() };
+    let mut prj = Project { pages: Default::default(), ..Project::default() };
     prj.info.description = "Motor".into();
     // The source changed to a language that is still a target (the Languages pane allows it).
     prj.languages.source = "de".into();
@@ -104,9 +104,9 @@ fn a_changed_language_recomputes_the_texts() {
 
 #[test]
 fn a_check_of_a_plain_function_is_not_asked_and_is_global_unless_said() {
-    let mut q = CheckQueries::default();
-    let all = openecraft_analysis::checks::builtin();
-    let wrapped = all.iter().find(|c| c.name == "safety").unwrap();
+    let (mut q, mut reg) = (CheckQueries::default(), openecraft_core::ext::Registry::default());
+    reg.check("plain", "Plain", |_, _| Ok(Vec::new()));
+    let wrapped = &reg.checks[0];
     assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default(), &Analysis::default()).is_none());
     assert_eq!(wrapped.scope, Scope::Global);
     assert_eq!(declared("climate").scope, Scope::Local);
@@ -205,10 +205,10 @@ fn the_cache_of_the_analysis_keeps_the_declared_checks_through_the_host() {
     let ran = cache.checks_mut().recomputed();
     prj.info.name.push('x');
     assert_eq!(run(&mut cache, &prj), first);
-    // Only the readability and the rule sets read the project information: texts print it
-    // through their placeholders, so a new name can move a text onto another, and rules of
-    // the scope Project check it.
-    assert_eq!(cache.checks_mut().recomputed(), ran + 2, "only the readability and the rule sets ran again");
+    // Only four read the project information: texts print it through their placeholders, so a
+    // new name can move a text onto another (readability), rules of the scope Project check it
+    // (rule sets, grid operator), and it holds the settings of the project (pre-planning).
+    assert_eq!(cache.checks_mut().recomputed(), ran + 4, "only the checks that read the information ran again");
     prj.pages[0].description.push('x');
     run(&mut cache, &prj);
     assert!(cache.checks_mut().recomputed() > ran, "the checks that read the pages ran again");

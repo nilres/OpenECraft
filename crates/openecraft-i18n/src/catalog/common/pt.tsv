@@ -78,6 +78,7 @@ Calculate	Calcular
 Calculating …	Calculando …
 Cancel	Cancelar
 Cannot read {}: {}	Não é possível ler {}: {}
+Cannot run git: {}	Não é possível executar o git: {}
 Cannot start {}: {}	Não é possível iniciar {}: {}
 Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
@@ -238,6 +239,7 @@ Export	Exportação
 Export as CSV…	Exportar como CSV…
 Export as JSON…	Exportar como JSON…
 Export failed: {}	Falha na exportação: {}
+External	Externo
 External (top)	Externo (em cima)
 External loop impedance Ze (Ω)	Impedância de laço externa Ze (Ω)
 Face	Face
@@ -315,6 +317,7 @@ Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
+Install	Instalar
 Installation	Instalação
 Installation site	Local de instalação
 Installer	Instalador
@@ -804,6 +807,7 @@ Socket side	Lado do soquete
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
 Source	Origem
+Spare	Reserva
 Stairs	Escadas
 Stand-offs	Espaçadores
 Standard	Norma
@@ -931,6 +935,7 @@ Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}
 Unknown view: {}	Vista desconhecida: {}
+Unplaced	Não posicionados
 Update	Atualizar
 Upload	Enviar
 Uploading {}…	Enviando {}…
@@ -978,6 +983,7 @@ access denied	acesso negado
 approved	aprovado
 bonded	equipotencializado
 file or folder not found	arquivo ou pasta não encontrado
+git {} failed: {}	git {} falhou: {}
 landscape	paisagem
 left	para a esquerda
 missing	ausente
@@ -1000,6 +1006,7 @@ the file exists already	o arquivo já existe
 this is a folder	isto é uma pasta
 yes	sim
 {} %	{} %
+{} (spare)	{} (reserva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} já tem um plano de montagem {}
 {} cannot be operated by hand	{} não pode ser acionado manualmente

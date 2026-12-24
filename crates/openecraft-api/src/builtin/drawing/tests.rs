@@ -1783,6 +1783,10 @@ fn a_symbol_made_from_a_picture_can_be_placed_and_wired() {
     assert_eq!(boxed["problems"].as_array().map(Vec::len), Some(1), "{boxed}");
     let marked = format!("\u{feff}{svg}");
     assert!(run(&mut s, "create_symbol_from_image", json!({"name": "Box", "file": "box.svg", "data": marked, "width": 20})).is_ok());
+    // A DXF drawing as base64.
+    let dxf = openecraft_core::document::Document::new("a.dxf", b"0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n100\n21\n50\n0\nENDSEC\n0\nEOF\n").data.to_string();
+    let drawn = run(&mut s, "create_symbol_from_image", json!({"name": "Drawn", "file": "a.dxf", "data": dxf, "width": 20})).unwrap();
+    assert_eq!(drawn["graphics"], 1, "{drawn}");
     assert!(run(&mut s, "create_symbol_from_image", json!({"name": "Notes", "file": "notes.txt", "data": "bm90ZXM=", "width": 20})).is_err());
 }
 
@@ -2530,7 +2534,7 @@ fn the_label_of_a_terminals_placement_goes_to_the_terminal_with_its_level() {
 /// and a contact (402).
 fn placements_project() -> Project {
     let page = |id: u64, kind: PageKind| Page::new(id, &id.to_string(), "", kind);
-    let mut prj = Project { pages: vec![page(1, PageKind::Schematic), page(2, PageKind::Schematic), page(3, PageKind::Overview), page(4, PageKind::Graphic), page(5, PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let mut prj = Project { pages: vec![page(1, PageKind::Schematic), page(2, PageKind::Schematic), page(3, PageKind::Overview), page(4, PageKind::Graphic), page(5, PageKind::Schematic)].into(), next_id: 1000, ..Default::default() };
     let symbol = |id: u64, sym: &str, tag: &str, x: f32| {
         let def = symbols::builtin(sym).unwrap();
         let mut s = SymbolInst { id, sym: sym.into(), pos: p(x, 100.0), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() };
@@ -3143,7 +3147,7 @@ fn two_coils() -> Project {
     for (x, sym, tag) in [(60.0, "coil", "-K1"), (120.0, "coil", "-K1"), (180.0, "pot_24", "")] {
         page.symbols.push(SymbolInst { id: prj.new_id(), sym: sym.into(), pos: p(x, 100.0), tag: tag.into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
     }
-    prj.pages = vec![page];
+    prj.pages = vec![page].into();
     prj
 }
 

@@ -25,6 +25,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
 /// [`run`]; `name` is the command, once it is known.
 fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, String> {
     let mut inv = args::parse(argv)?;
+    plugin_words(&mut inv);
     let lang = inv.options.lang.clone();
     let lang = lang.as_deref();
     if let Some(code) = lang {
@@ -43,10 +44,19 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     trust(&inv.options, |k| std::env::var(k).ok())?;
     let mut session = Session::new(parts_server::Server::from_options(&inv.options));
     session.vault = vault::Vault::from_env();
-    session.plugins.load_env();
+    session.plugins_dir = openecraft_client::places::plugins_dir();
+    let gate = openecraft_plugin_trust::Trust::signatures_only();
+    // The tools that install and remove plugins start none, so that a broken one can be updated or removed.
+    let external = !tools::plugins::MANAGE.contains(&command);
+    if external {
+        session.plugins.load_env(&gate);
+        if let Some(dir) = session.plugins_dir.clone().filter(|d| d.is_dir()) {
+            session.plugins.load_dir(&dir, &gate);
+        }
+    }
     session.templates = inv.options.templates.as_ref().map(std::path::PathBuf::from).or_else(openecraft_client::places::templates_dir);
-    if let Some(dir) = &inv.options.plugins {
-        session.plugins.load_dir(std::path::Path::new(dir));
+    if let Some(dir) = inv.options.plugins.as_ref().filter(|_| external) {
+        session.plugins.load_dir(std::path::Path::new(dir), &gate);
     }
     for e in &session.plugins.errors {
         eprintln!("{e}");
@@ -68,6 +78,7 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if let Some(tool) = &tool {
         let names: Vec<String> = tool.params().iter().map(|p| p.name.to_string()).collect();
         inv = args::parse_for(argv, &names.iter().map(String::as_str).collect::<Vec<_>>())?;
+        plugin_words(&mut inv);
         session.server = parts_server::Server::from_options(&inv.options);
     }
     if inv.options.version {
@@ -149,6 +160,26 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
                 value => format!("{}\n", serde_json::to_string_pretty(&value).unwrap_or_default()),
             })
         }
+    }
+}
+
+/// `plugin install <source>` and the like: the words after `plugin` as the tool `plugin_install` and its first parameter.
+fn plugin_words(inv: &mut args::Invocation) {
+    if inv.command.as_deref() != Some("plugin") {
+        return;
+    }
+    let action = inv.words.first().map(|w| format!("plugin_{w}"));
+    let Some(tool) = action.as_deref().and_then(|a| tools::plugins::MANAGE.iter().find(|t| **t == a)) else { return };
+    inv.words.remove(0);
+    inv.command = Some(tool.to_string());
+    if !inv.words.is_empty() {
+        let name = match *tool {
+            "plugin_install" => "source",
+            "plugin_sign" => "folder",
+            "plugin_key" => "path",
+            _ => "id",
+        };
+        inv.params.insert(0, (name.to_string(), Some(inv.words.remove(0))));
     }
 }
 

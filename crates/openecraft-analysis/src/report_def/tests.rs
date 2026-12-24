@@ -575,7 +575,7 @@ fn potential_list() -> ReportDef {
 
 #[test]
 fn the_potential_list_runs_from_a_definition_equal_to_its_function() {
-    assert!(shipped(ReportKind::PotentialList).is_none(), "the potential list keeps its function");
+    assert!(shipped(ReportKind::PotentialList).is_step(), "the potential list keeps its function");
     assert!(assert_same(&potential_list(), ReportKind::PotentialList) > 0, "some project has a potential");
 }
 
@@ -1032,7 +1032,7 @@ fn the_field_routing_and_the_bonding_run_from_definitions_equal_to_their_functio
     let prj = field_plant();
     let an = Analysis::build(&prj);
     for (k, def) in [(ReportKind::FieldRouting, field_routing()), (ReportKind::Bonding, bonding())] {
-        assert!(shipped(k).is_none(), "{k:?} keeps its function");
+        assert!(shipped(k).is_step(), "{k:?} keeps its function");
         assert_same(&def, k);
         for lang in [Lang::En, Lang::De] {
             let (new, old) = with_lang(lang, || (run(&prj, &an, &def).unwrap(), table(&prj, &an, k)));
@@ -1065,7 +1065,7 @@ fn time_the_route_reports_against_their_functions() {
         (p, an)
     }).max_by_key(|(_, an)| an.routing.items.len()).unwrap();
     for k in [ReportKind::RoutingList, ReportKind::BundleList] {
-        let def = shipped(k).unwrap();
+        let def = shipped(k);
         let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| expected(&prj, &an, k)));
         println!("{k:?}: {} rows, definition {new:.1} ms, function {old:.1} ms, {:.2}x", expected(&prj, &an, k).rows.len(), new / old);
     }
@@ -1319,7 +1319,7 @@ fn the_connection_reports_have_the_unused_points_and_leave_the_pages_outside_the
     let prj = connection_values();
     let an = Analysis::build(&prj);
     let rows = |k: ReportKind| {
-        let t = run(&prj, &an, &shipped(k).unwrap()).unwrap();
+        let t = run(&prj, &an, &shipped(k)).unwrap();
         assert_eq!(t, expected(&prj, &an, k), "{k:?}");
         t.rows
     };
@@ -1475,7 +1475,7 @@ fn the_rows_of_the_safety_functions_and_the_rule_checks_filter_the_same_in_every
         assert!(with("strip").is_err() && with("net.name").is_err(), "{root:?}");
     }
     for k in [ReportKind::SafetyFunctions, ReportKind::Verification] {
-        let alone = run_alone(&prj, &shipped(k).unwrap()).unwrap();
+        let alone = run_alone(&prj, &shipped(k)).unwrap();
         assert_eq!(alone, table(&prj, &an, k), "{k:?} runs alone as with its analysis");
     }
 }
@@ -1614,12 +1614,12 @@ fn the_roots_of_the_loads_the_assemblies_and_the_inspection_check_names_and_run_
     }
     let kinds = [ReportKind::Inspection, ReportKind::InspectionSummary, ReportKind::InspectionSources, ReportKind::LoadCalculation, ReportKind::PowerSupplyBudget, ReportKind::AssemblyRatings];
     for k in kinds {
-        let alone = run_alone(&prj, &shipped(k).unwrap()).unwrap();
+        let alone = run_alone(&prj, &shipped(k)).unwrap();
         assert!(!alone.rows.is_empty(), "{k:?}");
         assert_eq!(alone, table(&prj, &an, k), "{k:?} runs alone as with its analysis");
     }
     for k in [ReportKind::BoardOverview, ReportKind::PvStrings, ReportKind::RackElevation] {
-        assert!(shipped(k).is_none(), "{k:?} keeps its function");
+        assert!(shipped(k).is_step(), "{k:?} keeps its function");
     }
 }
 
@@ -1664,7 +1664,7 @@ fn time_the_electrical_reports_against_their_functions() {
         times[1]
     };
     for k in [ReportKind::Inspection, ReportKind::InspectionSummary, ReportKind::InspectionSources, ReportKind::LoadCalculation, ReportKind::PowerSupplyBudget, ReportKind::AssemblyRatings] {
-        let def = shipped(k).unwrap();
+        let def = shipped(k);
         let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| expected(&prj, &an, k)));
         println!("{k:?}: {} rows, definition {new:.2} ms, function {old:.2} ms, {:.2}x", expected(&prj, &an, k).rows.len(), new / old);
     }
@@ -1693,7 +1693,7 @@ fn the_data_of_strips_and_their_elements_compares_as_numbers_and_is_the_same_in_
         }
         assert!(with("side").is_err() && with("net.name").is_err(), "{root:?}");
     }
-    let alone = run_alone(&prj, &shipped(ReportKind::TerminalStripOverview).unwrap()).unwrap();
+    let alone = run_alone(&prj, &shipped(ReportKind::TerminalStripOverview)).unwrap();
     assert_eq!(alone, table(&prj, &an, ReportKind::TerminalStripOverview), "the strips run alone as with their analysis");
 }
 
@@ -1711,7 +1711,10 @@ fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_rea
     let builtin = crate::reports::builtin();
     let mut shipped_kinds = 0;
     for k in ReportKind::ALL {
-        let Some(def) = shipped(k) else { continue };
+        let def = shipped(k);
+        if def.is_step() {
+            continue;
+        }
         shipped_kinds += 1;
         assert_eq!(def.name, k.name());
         let mut rows = 0;
@@ -1733,11 +1736,83 @@ fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_rea
     assert!(shipped_kinds >= 19);
 }
 
+/// The other built-in reports: their definition is only a code step, whose table is that of the report function with
+/// every flag, on the project and through a reader of the areas it declares.
+#[test]
+fn every_report_of_a_code_step_gives_the_table_of_its_function_and_reads_only_what_the_step_does() {
+    use openecraft_i18n::{with_lang, Lang};
+    let values = [demo_project(), typed_values(), connection_values(), strip_values(), safety_values(), supply_values(), inspection_values(), field_plant(), bars_and_bus()];
+    let projects: Vec<(Project, Analysis)> = values.into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())).map(|p| {
+        let an = Analysis::build(&p);
+        (p, an)
+    }).collect();
+    let builtin = crate::reports::builtin();
+    let kinds: Vec<ReportKind> = ReportKind::ALL.into_iter().filter(|k| shipped(*k).is_step()).collect();
+    assert_eq!(kinds.len(), crate::reports::steps().len());
+    let mut without_rows = Vec::new();
+    for k in kinds {
+        let (def, r) = (shipped(k), builtin.iter().find(|r| r.name == k.name()).unwrap());
+        assert_eq!((def.name.as_str(), def.code.as_str()), (k.name(), k.name()));
+        assert!(check(&projects[0].0, &def).is_ok() && areas(&def).is_empty());
+        let step = &crate::reports::steps()[k.name()];
+        assert_eq!(step.reads.as_ref().map(|s| s.areas.clone()).unwrap_or_default(), r.areas, "{k:?}: the areas of its step and no others");
+        assert_eq!(r.reads.is_some(), r.key.is_some(), "{k:?}");
+        let mut rows = 0;
+        for lang in [Lang::En, Lang::De] {
+            with_lang(lang, || {
+                for (prj, an) in &projects {
+                    let old = crate::reports::step_table(prj, an, k);
+                    assert_eq!(table(prj, an, k), old, "{k:?} in {}, {lang:?}", prj.info.name);
+                    if let Some(reads) = &r.reads {
+                        assert_eq!(reads(&Reader::plain(prj, an)).unwrap(), old, "{k:?} read in {}, {lang:?}", prj.info.name);
+                    }
+                    rows += old.rows.len();
+                }
+            });
+        }
+        if rows == 0 {
+            without_rows.push(k);
+        }
+    }
+    assert_eq!(without_rows, [ReportKind::InstallationCircuits], "the others have rows on some project");
+}
+
+/// The demo with a copper bar and two KNX devices, which no example has.
+fn bars_and_bus() -> Project {
+    use openecraft_core::model::{DeviceData, PartRef};
+    let mut prj = demo_project();
+    prj.layout.manufacturing.bars.push(openecraft_core::manufacturing::CopperBar { name: "L1".into(), enclosure: "+CAB1".into(), width: 20.0, thickness: 5.0, count: 1, segments: vec![300.0], ..Default::default() });
+    for (tag, number, address) in [("-T91", "GEN.KNX-PS-320", "1.1"), ("-K91", "GEN.KNX-SA-24-16A", "1.1.1")] {
+        prj.parts.push(openecraft_core::parts::default_catalog().into_iter().find(|p| p.number == number).unwrap());
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: number.into(), count: 1, ..Default::default() }], ..Default::default() });
+        openecraft_core::properties::set(&mut prj, &Object::Device(tag.to_string()), openecraft_core::knx::ADDRESS, address).unwrap();
+    }
+    prj
+}
+
+#[test]
+fn a_definition_of_the_project_that_is_only_a_step_lists_no_objects_and_reads_what_the_step_does() {
+    let mut prj = demo_project();
+    let only = ReportDef { name: "strings".into(), root: ReportRoot::Net, code: "pv_strings".into(), ..ReportDef::default() };
+    assert!(only.is_step());
+    let listing = ReportDef { name: "nets".into(), columns: vec![col("Name", "name", 1.0)], ..only.clone() };
+    for def in [&listing, &ReportDef { filter: "true".into(), ..only.clone() }, &ReportDef { total: true, ..only.clone() }, &ReportDef { code: String::new(), ..only.clone() }] {
+        assert!(!def.is_step(), "{def:?}");
+    }
+    assert_eq!(run_alone(&prj, &only).unwrap(), Table::default());
+    prj.forms.report_defs = vec![only, listing];
+    let found = reports(&prj, crate::reports::steps());
+    assert_eq!(found[0].areas, [Area::Layout, Area::Parts], "no page, no net");
+    assert!([Area::Pages, Area::Netlist, Area::Layout].iter().all(|a| found[1].areas.contains(a)));
+    let an = Analysis::build(&prj);
+    assert_eq!((found[0].run)(&prj, &an).unwrap(), table(&prj, &an, ReportKind::PvStrings));
+}
+
 #[test]
 fn a_plc_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     let prj = demo_project();
     let an = Analysis::build(&prj);
-    let def = ReportDef { columns: vec![col("Address", "plc.address", 1.0), col("Symbolic", "symbolic", 1.0)], ..shipped(ReportKind::PlcAssignment).unwrap() };
+    let def = ReportDef { columns: vec![col("Address", "plc.address", 1.0), col("Symbolic", "symbolic", 1.0)], ..shipped(ReportKind::PlcAssignment) };
     let alone = run_alone(&prj, &def).unwrap();
     assert!(!alone.rows.is_empty(), "the demo has PLC channels");
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
@@ -1784,7 +1859,7 @@ fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers
     assert!(byte < 9, "the second card has several points");
     let an = Analysis::build(&prj);
     let cell = |filter: &str, formats: [&str; 4]| {
-        let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), sorts: vec![ReportSort { format: "byte".into(), descending: true }], ..shipped(ReportKind::PlcAssignment).unwrap() };
+        let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), sorts: vec![ReportSort { format: "byte".into(), descending: true }], ..shipped(ReportKind::PlcAssignment) };
         run(&prj, &an, &def).unwrap().rows
     };
     let second = cell("controller = \"CPU 2\"", ["card", "station", "slot", "address"]);
@@ -1800,7 +1875,7 @@ fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers
 fn an_unconnected_plc_channel_is_a_row_and_one_on_a_page_outside_the_analysis_is_none() {
     use openecraft_core::model::page_types::PageType;
     let mut prj = demo_project();
-    let (page, id) = run_alone(&prj, &shipped(ReportKind::PlcAssignment).unwrap()).unwrap().targets[0].expect("the demo has PLC channels");
+    let (page, id) = run_alone(&prj, &shipped(ReportKind::PlcAssignment)).unwrap().targets[0].expect("the demo has PLC channels");
     let mut copy = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().clone();
     copy.id = prj.new_id();
     copy.label = "I77.0".into();
@@ -1808,7 +1883,7 @@ fn an_unconnected_plc_channel_is_a_row_and_one_on_a_page_outside_the_analysis_is
     (spare.id, spare.name) = (prj.new_id(), "spare".into());
     (spare.symbols, spare.wires) = (vec![copy], Vec::new());
     prj.pages.push(spare);
-    let unused = ReportDef { filter: "connected = \"\" and address = \"I77.0\"".into(), ..shipped(ReportKind::PlcAssignment).unwrap() };
+    let unused = ReportDef { filter: "connected = \"\" and address = \"I77.0\"".into(), ..shipped(ReportKind::PlcAssignment) };
     let rows = |prj: &Project| {
         let an = Analysis::build(prj);
         assert_eq!(table(prj, &an, ReportKind::PlcAssignment), expected(prj, &an, ReportKind::PlcAssignment));
@@ -1883,7 +1958,7 @@ fn a_tubing_length_on_a_rounding_tie_shows_as_its_function_shows_it() {
         w.length = 0.093_75;
     }
     let an = Analysis::build(&prj);
-    let def = shipped(ReportKind::TubingList).unwrap();
+    let def = shipped(ReportKind::TubingList);
     let new = run(&prj, &an, &def).unwrap();
     let mut shown: Vec<String> = new.rows.iter().map(|r| r[5].clone()).collect();
     let mut function: Vec<String> = openecraft_core::fluid::tubing(&prj, &openecraft_core::fluid::hoses(&prj, &an.open)).iter().map(|m| openecraft_core::fluid::length_text(m.length)).collect();
@@ -1963,7 +2038,7 @@ fn the_data_of_a_hose_compares_as_quantities_and_the_same_in_every_language() {
 fn a_loop_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     let prj = openecraft_core::sample::example("building_services").unwrap();
     let an = Analysis::build(&prj);
-    let def = ReportDef { columns: vec![col("Loop", "loop.name", 1.0), col("Status", "status", 1.0)], ..shipped(ReportKind::PctLoops).unwrap() };
+    let def = ReportDef { columns: vec![col("Loop", "loop.name", 1.0), col("Status", "status", 1.0)], ..shipped(ReportKind::PctLoops) };
     let alone = run_alone(&prj, &def).unwrap();
     assert!(!alone.rows.is_empty());
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
@@ -1997,7 +2072,7 @@ fn a_loop_is_found_by_its_status_and_its_devices_in_every_language() {
     let an = Analysis::build(&prj);
     for lang in [Lang::En, Lang::De] {
         let found = |filter: &str, formats: [&str; 3]| {
-            let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), ..shipped(ReportKind::PctLoops).unwrap() };
+            let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), ..shipped(ReportKind::PctLoops) };
             with_lang(lang, || run(&prj, &an, &def)).unwrap()
         };
         let one = found("\"-NIX1\" in devices and status_code = \"planned\"", ["name", "devices", "missing"]);
@@ -2013,7 +2088,7 @@ fn a_loop_is_found_by_its_status_and_its_devices_in_every_language() {
         filter: "\"-NIX10\" in devices".into(),
         groups: vec!["status_code".into()],
         columns: vec![ReportColumn { aggregate: Some(Aggregate::List), ..col("X", "devices", 1.0) }],
-        ..shipped(ReportKind::PctLoops).unwrap()
+        ..shipped(ReportKind::PctLoops)
     };
     assert_eq!(run(&prj, &an, &every).unwrap().rows, [["-NIX1, -NIX10"]], "each device once");
 }
@@ -2125,7 +2200,7 @@ fn connection_list() -> ReportDef {
 
 #[test]
 fn the_connection_list_runs_from_a_definition_equal_to_its_function() {
-    assert!(shipped(ReportKind::ConnectionList).is_none(), "the connection list keeps its function");
+    assert!(shipped(ReportKind::ConnectionList).is_step(), "the connection list keeps its function");
     assert!(assert_same(&connection_list(), ReportKind::ConnectionList) > 0, "some project has connections");
 }
 

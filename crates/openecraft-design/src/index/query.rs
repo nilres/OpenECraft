@@ -43,7 +43,6 @@ impl PartialEq for SymbolsIn {
 pub struct PageIndex {
     devices: BTreeMap<String, DeviceEntry>,
     interruptions: BTreeMap<String, Vec<Loc>>,
-    cable_cores: BTreeMap<String, Vec<(u64, String)>>,
 }
 
 static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
@@ -53,11 +52,6 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
     let symbols = db.input::<_, SymbolsIn>("symbols", &())?;
     let (page, scope) = (&page.0, page.1);
     let mut idx = PageIndex::default();
-    for w in &page.wires {
-        if !w.cable.is_empty() {
-            idx.cable_cores.entry(w.cable.clone()).or_default().push((w.id, w.core.clone()));
-        }
-    }
     if scope == DeviceScope::Nothing {
         return Ok(idx);
     }
@@ -94,9 +88,6 @@ fn merge(parts: &[Arc<PageIndex>]) -> Index {
 fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
     let at = |l: &Loc| Loc { page: pi, ..*l };
     if only.is_none() {
-        for (cable, cores) in &part.cable_cores {
-            idx.cable_cores.entry(cable.clone()).or_default().extend(cores.iter().map(|(id, core)| (pi, *id, core.clone())));
-        }
         for (name, locs) in &part.interruptions {
             idx.interruptions.entry(name.clone()).or_default().extend(locs.iter().map(at));
         }
@@ -137,12 +128,6 @@ fn both<T>(a: &BTreeMap<String, T>, b: &BTreeMap<String, T>) -> BTreeSet<String>
 /// entries differ to `tags`.
 fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mut BTreeSet<String>) {
     let at = |l: &Loc| Loc { page: pi, ..*l };
-    for name in &both(&old.cable_cores, &new.cable_cores) {
-        if old.cable_cores.get(name) != new.cable_cores.get(name) {
-            let cores = new.cable_cores.get(name).into_iter().flatten().map(|(id, core)| (pi, *id, core.clone())).collect();
-            patch_entry(&mut idx.cable_cores, name, |c| c.0, pi, cores);
-        }
-    }
     for name in &both(&old.interruptions, &new.interruptions) {
         if old.interruptions.get(name) != new.interruptions.get(name) {
             let locs = new.interruptions.get(name).into_iter().flatten().map(at).collect();
@@ -223,7 +208,7 @@ impl IndexDb {
             symbols = Some(table.clone());
             self.db.set_input("symbols", &(), SymbolsIn(table), Durability::High);
         }
-        for (pi, (key, page)) in keys.iter().zip(&prj.pages).enumerate() {
+        for (pi, (key, page)) in keys.iter().zip(prj.pages.as_arcs()).enumerate() {
             // The type of a page that did not change may have: its scope is looked at every time.
             let scope = prj.device_scope(page);
             let held = self.pages.get(key);
@@ -231,13 +216,13 @@ impl IndexDb {
                 Some(_) if changes.is_some_and(|c| !c.page_may_differ(page.id)) => true,
                 held => {
                     self.compared += 1;
-                    held.is_some_and(|(have, _)| **have == *page)
+                    held.is_some_and(|(have, _)| Arc::ptr_eq(have, page) || have == page)
                 }
             };
             let copy = match held {
                 Some((_, had)) if kept && *had == scope => continue,
                 Some((have, _)) if kept => have.clone(),
-                _ => Arc::new(page.clone()),
+                _ => page.clone(),
             };
             self.pages.insert(*key, (copy.clone(), scope));
             self.db.set_input("page", key, PageIn(copy, scope), Durability::Low);

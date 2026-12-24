@@ -163,11 +163,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "create_symbol_from_image",
-        help: tr_const!("Adds a user symbol showing a picture (PNG, JPEG) or an SVG drawing, sized in mm, with named connection points over it; its insertion point is the top left corner"),
+        help: tr_const!("Adds a user symbol showing a picture (PNG, JPEG) or an SVG / DXF drawing, sized in mm, with named connection points over it; its insertion point is the top left corner"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the symbol")),
-            param("file", Kind::Str, tr_const!("File name of the picture (.png, .jpg, .svg)")),
-            param("data", Kind::Str, tr_const!("Content of the file in base64; an SVG drawing also as its text")),
+            param("file", Kind::Str, tr_const!("File name of the picture (.png, .jpg, .svg, .dxf)")).no_file(),
+            param("data", Kind::Str, tr_const!("Content of the file in base64; an SVG drawing also as its text")).no_file(),
             param("width", Kind::Num, tr_const!("Width in mm")),
             optional("height", Kind::Num, tr_const!("Height in mm (default: the aspect ratio of the picture)")),
             optional("pins", Kind::Str, tr_const!("Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards")),
@@ -1618,7 +1618,12 @@ fn create_symbol_from_image(prj: &mut Project, a: &Args) -> Result<Value, String
         openecraft_core::document::Document { name: file.into(), data: data.trim().to_string().into() }.bytes()?
     };
     let pins = openecraft_core::symbol_image::parse_pins(a.str("pins").unwrap_or_default())?;
-    let mut u = openecraft_core::symbol_image::symbol(&prj.symbols, a.req("name"), file, &bytes, a.num("width").unwrap_or_default(), a.num("height"), pins)?;
+    let (width, height) = (a.num("width").unwrap_or_default(), a.num("height"));
+    let mut u = if file.to_ascii_lowercase().ends_with(".dxf") {
+        openecraft_core::dxf_geometry::drawing_symbol(&prj.symbols, a.req("name"), &String::from_utf8_lossy(&bytes), width, height, pins)?
+    } else {
+        openecraft_core::symbol_image::symbol(&prj.symbols, a.req("name"), file, &bytes, width, height, pins)?
+    };
     if let Some(library) = a.str("library").map(str::trim).filter(|l| !l.is_empty()) {
         u.library = library.into();
     }
@@ -2095,10 +2100,8 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.str("cable") {
         w.set_cable(v);
     }
-    for (name, field) in [("core", &mut w.core), ("wire_type", &mut w.wire_type)] {
-        if let Some(v) = a.str(name) {
-            *field = v.into();
-        }
+    if let Some(v) = a.str("wire_type") {
+        w.wire_type = v.into();
     }
     for (name, field) in [("core_offset", &mut w.core_offset), ("cable_offset", &mut w.cable_offset)] {
         if a.value(name).is_some_and(|v| !v.is_null()) {
@@ -2123,8 +2126,17 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         w.length = l;
     }
+    // The core goes onto the row of the wire's connection (plan 2.29 PR 3b-2).
+    if let Some(v) = a.str("core") {
+        openecraft_core::line::assign(prj, &[(i, id, v.into())]);
+    }
+    let w = prj.pages[i].wires.iter().find(|w| w.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?;
+    let core = match w.core.is_empty() && !w.cable.is_empty() {
+        true => openecraft_core::netlist::Netlist::build(prj, false).net_of_wire(id).map(|n| openecraft_core::potentials::row_core(prj, n, w)).unwrap_or_default(),
+        false => w.core.clone(),
+    };
     let medium = w.medium.map(|m| m.code()).unwrap_or_default();
-    Ok(json!({ "id": w.id, "number": number, "hide_labels": w.hide_labels,"labels":w.labels,"junction_policy":w.junction_policy(), "color": w.color, "cross_section": w.cross_section, "wire_type": w.wire_type, "class": w.class, "cable": w.cable, "core": w.core, "bezier_offsets": w.bend.map(|b| b.map(xy)), "core_offset": w.core_offset.map(xy), "cable_offset": w.cable_offset.map(xy), "medium": medium, "length": w.length }))
+    Ok(json!({ "id": w.id, "number": number, "hide_labels": w.hide_labels,"labels":w.labels,"junction_policy":w.junction_policy(), "color": w.color, "cross_section": w.cross_section, "wire_type": w.wire_type, "class": w.class, "cable": w.cable, "core": core, "bezier_offsets": w.bend.map(|b| b.map(xy)), "core_offset": w.core_offset.map(xy), "cable_offset": w.cable_offset.map(xy), "medium": medium, "length": w.length }))
 }
 
 /// Takes the style parameters of `add_text` / `update_text` that are given.
@@ -2809,13 +2821,13 @@ fn core_label_json(labels: &[render::CoreLabel]) -> Value {
 
 fn preview_core_labels(prj: &Project, a: &Args) -> Result<Value, String> {
     let (pi,id,before,gap) = core_label_input(prj,a)?;
-    Ok(core_label_json(&render::preview_core_labels(prj,pi,id,before,gap)))
+    Ok(core_label_json(&render::preview_core_labels(prj,pi,&openecraft_core::netlist::wire_cores(&render::page_cores(prj,pi)),id,before,gap)))
 }
 
 fn align_core_labels(prj: &mut Project, a: &Args) -> Result<Value, String> {
     editable(prj,a.req("page"))?;
     let (pi,id,before,gap) = core_label_input(prj,a)?;
-    let preview = render::preview_core_labels(prj,pi,id,before,gap);
+    let preview = render::preview_core_labels(prj,pi,&openecraft_core::netlist::wire_cores(&render::page_cores(prj,pi)),id,before,gap);
     let applied = render::align_core_labels(prj,pi,id,before,gap);
     Ok(json!({"applied":applied, "preview":core_label_json(&preview)}))
 }
@@ -2868,7 +2880,9 @@ fn add_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let cable = a.str("cable").unwrap_or_default();
     let id = cabledef::add(prj, i, from, to, cable);
     let def = prj.pages[i].cable_defs.iter().find(|c| c.id == id).cloned().unwrap_or_default();
-    let cores: Vec<Value> = prj.pages[i].wires.iter().filter(|w| !def.cable.is_empty() && w.cable == def.cable).map(|w| json!({ "wire": w.id, "core": w.core })).collect();
+    // The core each wire shows: its row's (plan 2.29 PR 3b-2), else its own field.
+    let shown = if def.cable.is_empty() { Vec::new() } else { openecraft_core::line::cores_of(prj, &def.cable) };
+    let cores: Vec<Value> = shown.iter().filter(|w| w.0 == i).map(|w| json!({ "wire": w.1, "core": w.2 })).collect();
     let assignment = cabledef::plan(prj, i, def.a, def.b, &def.cable);
     Ok(json!({ "id": id, "cable": def.cable, "cores": cores, "assignment": assignment_json(&assignment) }))
 }
