@@ -136,12 +136,12 @@ fn rules_in_their_order_lead_a_wire_with_points_on_the_door_only() {
     is(&led, 2654.0, &[114, 112, 110, 111], &[]);
     // The general rule above it wins: the wire goes back.
     let general = run(&mut s, "add_route_rule", json!({ "potential": free.4, "avoid": "110", "position": 1 })).unwrap();
-    assert_eq!((general["position"].as_u64(), own["position"].as_u64()), (Some(1), Some(1)));
+    assert_eq!((general["position"].as_u64(), own["position"].as_u64()), (Some(1), Some(2)), "the points are a rule too");
     let above = state(&mut s);
-    is(&above, 1513.0, &[114, 111], &["Routing rule 2: step 1 is overruled by routing rule 1"]);
+    is(&above, 1513.0, &[114, 111], &["Routing rule 3: step 1 is overruled by routing rule 1"]);
     // Below it, its own rule holds.
-    run(&mut s, "move_route_rule", json!({ "id": general["id"], "position": 2 })).unwrap();
+    run(&mut s, "move_route_rule", json!({ "id": general["id"], "position": 3 })).unwrap();
     let below = state(&mut s);
-    is(&below, 2654.0, &[114, 112, 110, 111], &["Routing rule 2: step 1 is overruled by routing rule 1 for -K1:A2 – -P1:X2"]);
+    is(&below, 2654.0, &[114, 112, 110, 111], &["Routing rule 3: step 1 is overruled by routing rule 2 for -K1:A2 – -P1:X2"]);
     assert!([&led, &above, &below].iter().all(|x| x.2 == free.2), "{free:?} {led:?} {above:?} {below:?}");
 }

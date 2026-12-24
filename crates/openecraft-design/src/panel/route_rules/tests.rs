@@ -251,6 +251,8 @@ fn a_general_rule_is_reported_once_for_each_reason() {
     wiring[0].ruled.skipped.push((step(51, 0, Take::Through, 3), Some(50)));
     wiring.push(routed("-K9:1", "-X1:9", "24V", Vec::new()));
     wiring.push(RoutedWire { enclosure: 1, ..routed("-K8:1", "-X1:8", "24V", Vec::new()) });
+    // What lays them by hand leads them, no rule for ducts.
+    wiring[5..].iter_mut().for_each(|w| w.ruled.led = false);
     let refused = Ruled { led: false, skipped: vec![(step(53, 0, Take::Through, 9), None)] };
     let prj = Project { layout, ..Default::default() };
     let cables = [RuledCable { tag: "-W1", class: Class::Power, enclosures: &[0], ruled: &refused }];

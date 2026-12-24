@@ -1942,10 +1942,10 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             // By the steps of the routing rules; a frozen route stays as it is.
             let kept = job.steps.is_empty() || thawed.get(i).is_some_and(|p| thawed_ok(p, leg, space, &req));
             let steps = if kept { Vec::new() } else { places.on_way(&job.steps, leg.lineup, [leg.a, leg.b], &[]) };
-            // A rule above the one that lays it by hand leads it instead of its points.
-            let vias = if steps.iter().any(|s| s.below) || panel::route_rules::by_hand(&prj.layout, &job.key).is_some() { Vec::new() } else { vias };
+            // A rule above the one that lays it by hand leads it instead of its points; they still lead it where none does.
+            let beside_rules = if steps.iter().any(|s| s.below) || panel::route_rules::by_hand(&prj.layout, &job.key).is_some() { &[][..] } else { &vias[..] };
             let (led, by) = panel::route_rules::follow_first(&steps, true, |s| {
-                let way = steps::way(space, &places, [leg.a, leg.b], &vias, s, &req, rules)?;
+                let way = steps::way(space, &places, [leg.a, leg.b], beside_rules, s, &req, rules)?;
                 Some(steps::straight_in(space, &places, way, aims, s, &req))
             });
             item.ruled.led |= by.led;

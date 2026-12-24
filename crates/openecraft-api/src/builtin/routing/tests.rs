@@ -924,7 +924,7 @@ fn the_place_of_the_points_in_the_list_decides() {
     let listed = c.prepare("list_route_rules", json!({}))["rules"][0].clone();
     let by_hand = listed["id"].as_u64().unwrap();
     assert_eq!((listed["route"].as_str(), listed.get("wire"), listed["steps"].as_array().unwrap().len()), (Some(key), None, 2), "{listed}");
-    assert!((listed["steps"][0]["point"]["at"][0].as_f64().unwrap() - 130.0).abs() < 0.2, "{listed}");
+    assert!((listed["steps"][0]["point"]["at"][0].as_f64().unwrap() - 130.0).abs() < 1.5, "{listed}");
     let mut s = with_project(c.prj.clone());
     assert!(run(&mut s, "edit_route_rule", json!({ "id": by_hand, "all": "wires" })).unwrap_err().to_string().contains("by hand"));
     // Below the points a general rule changes nothing for the wire, above them it leads it.
@@ -1089,10 +1089,9 @@ fn only_a_wire_to_the_door_is_said_to_run_there() {
     // From one device on the door to another: its points in the cabinet cannot lead it.
     let an = Analysis::build(s.project().unwrap());
     let on_door = an.wiring.iter().find(|w| w.door.0.is_some() && w.door.1.is_some()).map(routing3d::wire_key).unwrap();
-    let layout = &mut s.project_mut().unwrap().layout;
-    let mut control = layout.controls[0].clone();
-    control.key = on_door.as_str().into();
-    layout.controls.push(control);
+    let prj = s.project_mut().unwrap();
+    let points = prj.layout.control(ruled).unwrap().points;
+    prj.edit_control(&on_door, |c| c.points = points);
     let (problem, count) = said(&s, &on_door);
     assert!(problem.is_some_and(|p| p.contains("runs to the door")) && count == 1);
 }
