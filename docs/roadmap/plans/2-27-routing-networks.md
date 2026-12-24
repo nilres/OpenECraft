@@ -354,17 +354,16 @@ the ways and lengths of today as its numbers, and run again on the converted pro
 4. **P3, the editor (S).** The list of the rules shows points and routes to run beside. Choosing a duct for a wire laid by hand
    puts it between its points instead of writing a second rule.
 
-#### Open for the maintainers
+#### Decided
 
-The pull requests take the recommended answer.
+By the maintainer on 2026-12-24.
 
-1. **May a general rule go above a wire laid by hand?** Example: *all cables through path "cable entry"* is moved to the head of
-   the list, and a cable has points. Recommended: yes, the order decides, and the check names each route whose points are not
-   used. It happens only when someone moves the rule there. The other way is that points always win; then the list shows an
-   order that does not hold.
-2. **Convert, or read both for good?** Recommended: convert. With both, every command, check, merge and export has to look in
-   two places, as today.
-3. **Is `layer` a step?** Recommended: no. As a step it would need a place in the order, and it has none.
+1. **A general rule may go above a wire laid by hand.** Example: *all cables through path "cable entry"* is moved to the head of
+   the list, and a cable has points. The order decides, and the check names each route whose points are not used. It happens
+   only when someone moves the rule there. Were points always to win, the list would show an order that does not hold.
+2. **Files are converted**, not read in both forms for good. With both, every command, check, merge and export would have to
+   look in two places, as today.
+3. **`layer` is no step.** As a step it would need a place in the order, and it has none.
 
 ## What others need from it
 
