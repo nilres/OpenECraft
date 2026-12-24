@@ -196,16 +196,12 @@ pub fn rename_title_block(prj: &mut Project, old: &str, new: &str) -> Result<(),
     }
     let f = prj.forms.title_blocks.iter_mut().find(|f| f.name == old).ok_or_else(|| tr_fmt!("No title block of the project named {}", old))?;
     f.name = new.to_string();
-<<<<<<< HEAD
     if let Some(pins) = prj.standards.pins.get_mut("title_block") {
         if let Some(standard) = pins.remove(old) {
             pins.insert(new.to_string(), standard);
         }
     }
     title_block_refs(prj, old).filter(|r| *r == old).for_each(|r| *r = new.to_string());
-=======
-    title_block_refs(prj, old).filter(|r| *r == old).for_each(|r| *r = new.to_string());
->>>>>>> origin/fix/line-test-wire-colors-computer-d
     Ok(())
 }
 
@@ -216,18 +212,12 @@ pub fn delete_title_block(prj: &mut Project, name: &str) -> Result<bool, String>
     let Some(i) = prj.forms.title_blocks.iter().position(|f| f.name == name) else { return Ok(false) };
     prj.refuse_shadowed("title_block", name)?;
     prj.forms.title_blocks.remove(i);
-<<<<<<< HEAD
     prj.drop_general_pin("title_block", name);
     if prj.shadowed("title_block", name).is_none() {
         title_block_refs(prj, name).filter(|r| *r == name).for_each(String::clear);
         prj.forms.page_type_title_blocks.retain(|_, n| !n.is_empty());
     }
     Ok(true)
-=======
-    title_block_refs(prj, name).filter(|r| *r == name).for_each(String::clear);
-    prj.forms.page_type_title_blocks.retain(|_, n| !n.is_empty());
-    true
->>>>>>> origin/fix/line-test-wire-colors-computer-d
 }
 
 /// Names of the schemes of a report.
