@@ -2623,6 +2623,7 @@ yellow	黄
 {} (rear)	{} (後ろ)
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
+{} (unused)	{} (未使用)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません

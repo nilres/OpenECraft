@@ -78,6 +78,7 @@ Calculate	Berekenen
 Calculating …	Berekenen …
 Cancel	Annuleren
 Cannot read {}: {}	Kan {} niet lezen: {}
+Cannot run git: {}	Kan git niet uitvoeren: {}
 Cannot start {}: {}	Kan {} niet starten: {}
 Cannot write {}: {}	Kan {} niet schrijven: {}
 Catalog	Catalogus
@@ -316,6 +317,7 @@ Input	Ingang
 Insert after this page (default: at the end)	Invoegen na deze pagina (standaard: aan het einde)
 Inspection and test report	Inspectie- en testrapport
 Inspector	Inspecteur
+Install	Installeren
 Installation	Opstelling
 Installation site	Installatieplaats
 Installer	Installateur
@@ -931,6 +933,7 @@ Unknown setting: {}	Onbekende instelling: {}
 Unknown symbol {}	Onbekend symbool {}
 Unknown symbol: {}	Onbekend symbool: {}
 Unknown view: {}	Onbekende weergave: {}
+Unplaced	Niet geplaatst
 Update	Bijwerken
 Upload	Uploaden
 Uploading {}…	{} uploaden…
@@ -978,6 +981,7 @@ access denied	toegang geweigerd
 approved	goedgekeurd
 bonded	aangesloten
 file or folder not found	bestand of map niet gevonden
+git {} failed: {}	git {} mislukt: {}
 landscape	liggend
 left	naar links
 missing	ontbreekt
@@ -1000,6 +1004,7 @@ the file exists already	het bestand bestaat al
 this is a folder	dit is een map
 yes	ja
 {} %	{} %
+{} (spare)	{} (reserve)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} heeft al een montagevlak {}
 {} cannot be operated by hand	{} kan niet handmatig worden bediend

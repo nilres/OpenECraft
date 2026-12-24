@@ -240,26 +240,6 @@ pub fn macro_tree(lib: &openecraft_core::macros::MacroLibrary, center: &InsertCe
     CatalogNode::new(root.prefix, root.title, root.children, items, true)
 }
 
-/// Unplaced functions change with project edits, catalog edits or language, not scrolling.
-#[derive(Default)]
-pub struct UnplacedCache {
-    key: Option<(u64, openecraft_i18n::Lang, PartsDb)>,
-    entries: Vec<openecraft_core::unplaced::Unplaced>,
-}
-
-impl UnplacedCache {
-    pub fn get(&mut self, prj: &Project, db: &PartsDb, revision: u64) -> &[openecraft_core::unplaced::Unplaced] {
-        let lang = openecraft_i18n::lang();
-        if self.key.as_ref().is_none_or(|(rev, language, catalog)| *rev != revision || *language != lang || catalog != db) {
-            self.entries = openecraft_core::unplaced::device_functions(prj, Some(db));
-            self.entries.extend(openecraft_core::unplaced::plc_channels(prj));
-            self.entries.extend(openecraft_core::unplaced::potentials(prj));
-            self.key = Some((revision, lang, db.clone()));
-        }
-        &self.entries
-    }
-}
-
 /// What an entry inserts; its key (`symbol:coil`, `macro:Motor`, `part:3RT2016`) is
 /// stored in the favorites and the recent list.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

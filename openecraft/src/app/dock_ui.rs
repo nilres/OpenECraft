@@ -79,8 +79,7 @@ impl App {
                 PaneRequest::Undock(_, g) => egui::vec2(g.size[0], g.size[1]),
                 _ => egui::vec2(480.0, 320.0),
             };
-            let outline = egui::Rect::from_min_size(pos - egui::vec2(40.0, 14.0), size * 0.5);
-            painter.rect(outline, 4.0, accent.gamma_multiply(0.25), egui::Stroke::new(2.0, accent), egui::StrokeKind::Inside);
+            undock_outline(&painter, pos, size, accent);
             if released {
                 request = Some(undock);
             }
@@ -882,8 +881,13 @@ impl App {
         let mut goto = None;
         let mut close = None;
         let mut second = None;
+        let mut dragged = None;
         let mut freeze = false;
         let (frozen, own_windows) = (self.page_frozen(), self.own_windows);
+        // Dragged out a page opens as a second page, which the main project alone has.
+        let sense = if own_windows && self.current == crate::projects::MAIN { egui::Sense::click_and_drag() } else { egui::Sense::click() };
+        // A finger scrolls the tabs.
+        let touch = ui.input(|i| i.any_touches() || i.events.iter().any(|e| matches!(e, egui::Event::Touch { .. })));
         // The tab of the page shown is scrolled into view when the page changes.
         let seen = ui.scope_id().with(("page_tab_seen", self.current));
         let turned = ui.data(|d| d.get_temp::<Option<u64>>(seen)) != Some(current);
@@ -911,7 +915,7 @@ impl App {
                                 let name = structure::page_full_name(pg);
                                 let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };
                                 let label = dock::truncate_label(&full, 28);
-                                let mut r = ui.selectable_label(Some(id) == current, RichText::new(&label).small());
+                                let mut r = ui.add(egui::Button::selectable(Some(id) == current, RichText::new(&label).small()).sense(sense));
                                 if label != full {
                                     r = r.on_hover_text(&full);
                                 }
@@ -923,6 +927,11 @@ impl App {
                                 }
                                 if r.middle_clicked() {
                                     close = Some(id);
+                                }
+                                if touch && r.dragged() {
+                                    ui.scroll_with_delta_animation(egui::vec2(r.drag_delta().x, 0.0), egui::style::ScrollAnimation::none());
+                                } else if !touch && (r.dragged_by(egui::PointerButton::Primary) || r.drag_stopped_by(egui::PointerButton::Primary)) {
+                                    dragged = Some((id, r.drag_stopped()));
                                 }
                                 r.context_menu(|ui| {
                                     if ui.button(tr("Page properties…")).clicked() {
@@ -964,6 +973,9 @@ impl App {
         if freeze {
             self.toggle_freeze();
         }
+        if let Some((id, released)) = dragged {
+            second = self.page_tab_drag(ui.ctx(), released).map(|place| (place, id));
+        }
         if let Some((place, id)) = second {
             self.open_second_page(place, id);
         }
@@ -974,6 +986,42 @@ impl App {
         if let Some(id) = close {
             self.close_page_tab(id);
         }
+    }
+
+    /// While a page tab is dragged: outside its window, or with Ctrl held, its page opens in a
+    /// window of its own at the pointer, over another window in that one. Where, once `released`.
+    fn page_tab_drag(&mut self, ctx: &egui::Context, released: bool) -> Option<Place> {
+        let (pos, inner, ctrl) = ctx.input(|i| (i.pointer.interact_pos(), i.viewport().inner_rect, i.modifiers.command));
+        let pos = pos?;
+        let place = if ctrl {
+            Some(Place::WindowAt(undock_place(ctx, Pane::Page)))
+        } else if ctx.content_rect().contains(pos) {
+            None
+        } else {
+            let (from, top) = inner.and_then(|r| self.windows_on_top(ctx, r.min + pos.to_vec2())).unwrap_or_default();
+            match top[..] {
+                [] => Some(Place::WindowAt(undock_place(ctx, Pane::Page))),
+                [w] if w == from => None,
+                [None] => Some(Place::Into(crate::pane_windows::MAIN_WINDOW)),
+                // Not into the window of another project.
+                [Some(id)] => self.shell.windows.get(id).filter(|w| w.project().is_none()).map(|w| Place::Into(w.id)),
+                _ => {
+                    if released {
+                        self.notify_error(ctx, tr("Several windows lie under the pointer: click the one to drop the page into and drag the page again.").to_string());
+                    }
+                    None
+                }
+            }
+        };
+        if released {
+            return place;
+        }
+        if let Some(Place::WindowAt(g)) = place {
+            let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("page_tab_drag")));
+            undock_outline(&painter, pos, g.size.into(), ctx.global_style().visuals.selection.stroke.color);
+        }
+        ctx.set_cursor_icon(if place.is_some() { egui::CursorIcon::Grabbing } else { egui::CursorIcon::NoDrop });
+        None
     }
 
     /// Right click on the page: the commands for the selection or the page.
@@ -1059,6 +1107,13 @@ fn undock_place(ctx: &egui::Context, pane: Pane) -> crate::pane_windows::Geometr
     let (inner, pos) = ctx.input(|i| (i.viewport().inner_rect.map_or(egui::Pos2::ZERO, |r| r.min), i.pointer.interact_pos().unwrap_or_default()));
     let at = inner + pos.to_vec2() - egui::vec2(40.0, 14.0);
     crate::pane_windows::Geometry::of([at.x, at.y], size, ctx.pixels_per_point())
+}
+
+/// Where a pane of `size` let go at `pos` opens its window, drawn at half its size with the
+/// title bar under the pointer.
+fn undock_outline(painter: &egui::Painter, pos: egui::Pos2, size: egui::Vec2, accent: egui::Color32) {
+    let outline = egui::Rect::from_min_size(pos - egui::vec2(40.0, 14.0), size * 0.5);
+    painter.rect(outline, 4.0, accent.gamma_multiply(0.25), egui::Stroke::new(2.0, accent), egui::StrokeKind::Inside);
 }
 
 /// Key of whether a drop of the docking aids is shown (`drop_aids`): egui_tiles' preview

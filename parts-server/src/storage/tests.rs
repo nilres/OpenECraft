@@ -718,7 +718,7 @@ pub(crate) fn dashboard_parts() -> Vec<Part> {
         Part { model_2d: front, model_3d: mesh, datasheet: "https://example.com/d3.pdf".into(), ..part("D-3") },
         Part { model_2d: Some(Model2d::default().into()), attachments: vec![file(AttachmentKind::Image, 50), file(AttachmentKind::Other, 7)], ..part("D-4") },
         // A datasheet only as a link.
-        Part { links: vec![openecraft_parts::PartLink { kind: openecraft_parts::LinkKind::Datasheet, url: "https://example.com/d5.pdf".into(), title: String::new() }], ..part("D-5") },
+        Part { links: vec![openecraft_parts::PartLink::new(openecraft_parts::LinkKind::Datasheet, "https://example.com/d5.pdf")], ..part("D-5") },
     ]
 }
 

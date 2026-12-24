@@ -190,3 +190,20 @@ fn commit(h: &mut crate::history::History, prj: &Project) -> bool {
     let ops = crate::engine::diff(h.committed(), prj).into_iter().map(crate::engine::Op::Typed).collect();
     h.track_ops(prj, ops, "")
 }
+
+/// Plan 2.29, PR 3b-2: a wire that names a cable shows the core its connections read on that
+/// cable (the row moved to another core), its own where they read another cable or none.
+#[test]
+fn a_wire_shows_the_core_its_connections_read_on_its_own_cable() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 7, a: p(0., 0.), b: p(40., 0.), cable: "-W1".into(), core: "1".into(), ..Default::default() });
+    let (page, w) = (&prj.pages[0], &prj.pages[0].wires[0]);
+    let shown = |read: Option<(&'static str, &'static str)>| {
+        let cores: netlist::WireCores = read.into_iter().map(|v| ((0, 7), v)).collect();
+        let (cable, core) = shown_core(page, 0, &cores, w);
+        (cable.to_string(), core.to_string())
+    };
+    assert_eq!(shown(Some(("-W1", "2"))), ("-W1".to_string(), "2".to_string()));
+    assert_eq!(shown(Some(("-W2", "2"))), ("-W1".to_string(), "1".to_string()));
+    assert_eq!(shown(None), ("-W1".to_string(), "1".to_string()));
+}
