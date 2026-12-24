@@ -53,6 +53,15 @@ fn templates_dir_from(var: Option<PathBuf>, data: Option<PathBuf>) -> Option<Pat
     var.or_else(|| data.map(|d| d.join("templates")))
 }
 
+/// Environment variable naming the folder of the installed plugins.
+pub const INSTALLED_PLUGINS_VAR: &str = "OPENECRAFT_INSTALLED_PLUGINS";
+
+/// Folder external plugins are installed in, loaded by the editor and the command line: [`INSTALLED_PLUGINS_VAR`],
+/// otherwise `plugins` in the data folder of this computer.
+pub fn plugins_dir() -> Option<PathBuf> {
+    env(INSTALLED_PLUGINS_VAR).or_else(|| machine_data_dir("OpenECraft").map(|d| d.join("plugins")))
+}
+
 /// Environment variable naming the file of the system dictionary (a company's, shared).
 pub const DICTIONARY_VAR: &str = "OPENECRAFT_DICTIONARY";
 

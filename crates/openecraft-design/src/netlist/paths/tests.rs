@@ -196,3 +196,42 @@ fn a_traced_pair_without_wires_keeps_the_properties_of_its_net() {
     assert_eq!((joined.cable.as_str(),joined.core.as_str()),("",""),"no conductor of its own");
     assert!(all.iter().any(|c|*c.wires==[(0,10)] && c.cable=="-W1"));
 }
+
+/// Plan 2.29, PR 3b-2: the parallel cores of a cable are found from its core rows, where the wires
+/// name none: each row of the connection is a route of its own.
+#[test]
+fn parallel_core_routes_are_read_from_the_rows_without_wire_fields() {
+    let mut prj=Project::default();
+    prj.symbols.push(UserSymbol {key:"user:point".into(),pins:vec![UserPin::default()],..Default::default()});
+    for (id,x) in [(1,-10.),(2,50.)] {
+        prj.pages[0].symbols.push(SymbolInst {id,sym:"user:point".into(),tag:format!("-A{id}"),pos:p(x,0.),..Default::default()});
+    }
+    for (id,a,b) in [(8,p(-10.,0.),p(0.,0.)),(9,p(40.,0.),p(50.,0.)),(10,p(0.,0.),p(40.,0.)),(11,p(0.,0.),p(0.,20.)),
+                     (12,p(0.,20.),p(40.,20.)),(13,p(40.,20.),p(40.,0.))] {
+        prj.pages[0].wires.push(Wire {id,a,b,explicit_junctions:Some(true),..Default::default()});
+    }
+    let mut cable=crate::model::Cable {id:90,tag:"-W1".into(),cores:"OG WH".into(),..Default::default()};
+    let key=ConnectionKey::new((1,0),(2,0));
+    for (id,core) in [(91,"OG"),(92,"WH")] {cable.core_row_mut(core,||id).unwrap().connection=Some(key);}
+    let (nl,open)=(Netlist::build(&prj,true),Netlist::build(&prj,false));
+    assert_eq!(crate::netlist::connections(&prj,&nl,&open).len(),1,"without rows one connection");
+    prj.cables.push(cable);
+    let connections=crate::netlist::connections(&prj,&nl,&open);
+    let routes:Vec<Vec<(usize,u64)>>=connections.iter().map(|c|c.wires.to_vec()).collect();
+    assert_eq!(routes,[vec![(0,8),(0,10),(0,9)],vec![(0,8),(0,11),(0,12),(0,13),(0,9)]]);
+    assert!(connections.iter().all(|c|c.key==key && c.route_traced));
+}
+
+/// A row carries a connection the drawing makes; one left over from other targets makes none.
+#[test]
+fn a_row_of_a_pair_the_junction_does_not_join_adds_no_connection() {
+    let mut prj=star_project();
+    // The connection points of -K2 and -K3 on the junction, as the drawn connections name them.
+    let (nl,open)=(Netlist::build(&prj,true),Netlist::build(&prj,false));
+    let ends:Vec<(u64,usize)>=connections(&prj,&nl,&open).iter().flat_map(|c|c.key.ends()).collect();
+    let end=|id|*ends.iter().find(|e|e.0==id).unwrap();
+    let mut cable=crate::model::Cable {id:90,tag:"-W1".into(),cores:"OG".into(),..Default::default()};
+    cable.core_row_mut("OG",||91).unwrap().connection=Some(ConnectionKey::new(end(2),end(3)));
+    prj.cables.push(cable);
+    assert_eq!(endpoint_pairs(&prj),HashSet::from([(1,2),(1,3)]));
+}
