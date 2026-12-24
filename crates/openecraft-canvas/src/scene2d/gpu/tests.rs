@@ -11,7 +11,7 @@ use openecraft_core::render::{self, Draw, Ink, Opts};
 fn record(prj: &Project, prev: Option<&Scene>) -> Scene {
     let (idx, an) = (Index::build(prj), Analysis::build(prj));
     let mut b = SceneBuilder::default();
-    render::draw_page_with_core_labels(&mut b, prj, &idx, &an, 0, &Opts { screen: true, ..Default::default() }, &[]);
+    render::draw_page_with_core_labels(&mut b, prj, &idx, &an, 0, &Opts { screen: true, ..Default::default() }, (&[], &Default::default()));
     b.finish(prev)
 }
 

@@ -383,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Fogyasztó
 Loaded circuits bunched together	Együtt fektetett terhelt áramkörök
 Loading…	Betöltés…
+Loads	Fogyasztók
 Location	Szerelési hely
 Location (+)	Szerelési hely (+)
 Locked	Zárolt
@@ -1012,6 +1013,7 @@ yes	igen
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
+{} is not a number	A(z) {} nem szám
 {} is not defined	{} nincs definiálva
 {} is used by: {}	{} használja: {}
 {} lx	{} lx

@@ -754,6 +754,36 @@ fn two_branches_that_change_different_records_of_one_group_file_merge_cleanly() 
 }
 
 #[test]
+fn two_branches_that_change_different_devices_of_one_group_file_merge_cleanly() {
+    let base = crate::storage::with_keyed_maps(demo_project());
+    let names = base.complete().names.clone();
+    // Two devices whose rows share a group file.
+    let tags: Vec<String> = base.devices.keys().filter(|t| names.get(*t).is_some()).cloned().collect();
+    let group_of = |tag: &String| crate::storage::group_path("data/devices", *names.get(tag).unwrap());
+    let (a, b) = tags.iter().flat_map(|a| tags.iter().map(move |b| (a, b))).find(|(a, b)| a != b && group_of(a) == group_of(b)).unwrap();
+    let group = group_of(a);
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.devices.get_mut(a).unwrap().description = "Ours".into();
+    theirs.devices.get_mut(b).unwrap().description = "Theirs".into();
+    let (bf, of, tf) = (split(&base).unwrap(), split(&ours).unwrap(), split(&theirs).unwrap());
+    assert!(bf[&group] != of[&group] && bf[&group] != tf[&group]);
+    assert!(of.iter().chain(&tf).filter(|(name, content)| bf.get(*name) != Some(content)).all(|(name, _)| *name == group));
+    let m = merge_file(&group, &bf[&group], &of[&group], &tf[&group]).unwrap();
+    assert!(m.conflicts.is_empty(), "{:?}", m.conflicts);
+    let mut both = ours.clone();
+    both.devices.get_mut(b).unwrap().description = "Theirs".into();
+    assert!(m.content == split(&both).unwrap()[&group]);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!((merged.devices.get(a).unwrap().description.as_str(), merged.devices.get(b).unwrap().description.as_str()), ("Ours", "Theirs"));
+    // The same device changed on both sides is a conflict that keeps ours.
+    theirs.devices.get_mut(a).unwrap().description = "Theirs".into();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, [format!("{group}: {}.description", crate::storage::id_key(*names.get(a).unwrap()))]);
+    assert_eq!(merged.devices.get(a).unwrap().description, "Ours");
+}
+
+#[test]
 fn records_added_to_one_group_file_on_two_branches_merge() {
     let base = with_three_cables();
     let (mut ours, mut theirs) = (base.clone(), base.clone());

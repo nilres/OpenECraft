@@ -381,6 +381,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Yük
 Loaded circuits bunched together	Bir arada gruplanmış yüklü devreler
 Loading…	Yükleniyor…
+Loads	Yükler
 Location	Konum
 Location (+)	Konum (+)
 Locked	Kilitli
@@ -1009,6 +1010,7 @@ yes	evet
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is missing at this revision	{} bu revizyonda yok
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
+{} is not a number	{} bir sayı değil
 {} is not defined	{} tanımlı değil
 {} is used by: {}	{} şunlar tarafından kullanılıyor: {}
 {} lx	{} lx

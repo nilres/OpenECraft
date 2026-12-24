@@ -38,6 +38,9 @@ pub struct Line {
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub author: String,
     pub command: String,
+    /// Left out for a step of no operation kind of a plugin (roadmap 2.47), as `author` when empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation: Option<super::Operation>,
     pub ops: Vec<LineOp>,
 }
 
@@ -75,6 +78,7 @@ impl Line {
             front_end: txn.origin,
             author: String::new(),
             command: txn.command.clone(),
+            operation: txn.operation.clone(),
             ops: txn.ops.iter().map(LineOp::of).collect(),
         }
     }

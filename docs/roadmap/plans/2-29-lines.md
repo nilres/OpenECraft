@@ -95,8 +95,39 @@ Split by reader area (claimed on #1187):
   every reader of `Connection` (the cable reports of `reports.rs`, `reports/diagrams.rs`) reads the
   rows through it. The writes of `.core` are a ratchet (`openecraft/src/conventions/core_text.txt`). Equality test:
   on every sample the connections read from the rows equal those read from the wires.
-- **3b**: the readers of the wire fields themselves (`wires` check, pinout, tables, 3D routing, KBL, harness export,
-  wire list) move to the connections or the funnel; the writers drop the wire fields and the ratchet counts down.
+- **3b** (branch `feat/lines-3b`): the readers of the wire fields themselves move to the funnel. 3D routing, KBL, the
+  harness export and the wire list read `Connection` already (tests of KBL, the harness export and the wire list prove
+  a row without wire fields shows; 3D routing has none of its own); the
+  `wires` check, the pin-outs and the flat cable check of `pinout.rs`, the connection table and the core count of the
+  cables pane read `netlist::wire_cores` (the core of each wire as the connections that hold it read it; a wire of
+  connections on different cores keeps its own), of `netlist::cored` (the connections of the nets a core can be on,
+  without the cost of the whole project). An edit of the cable or core cells of the connection table frees the rows
+  of the net's connections that have another value and gives wires without a cable the cable and core of the row, so the
+  step syncs the rows from them.
+- **3b-2**: the writers drop the wire fields and the ratchet (`core_text.txt`, writes only) counts down. Below the
+  funnel the wire fields are still read and must move first: `line::sync` / `follow` (the rows are written from
+  them), `connections_of` (the cable of a net and of a pair: `net_core`, `pair_cables`), `paths/core_routes.rs`
+  (cores decide the traced pairs, so the keys), the stale-row filter of `by_core_rows`, the colour named by a core
+  (`potentials.rs`), the core labels and wire texts of the pages (`render.rs`, `render/cable_labels.rs`), the
+  property panes of a wire (`properties_panel.rs`, `properties_panel/steps.rs`) and `drawing_ui.rs`, the device index
+  (`index.rs`, `index/query.rs`), cross selection (`cross_select.rs`), the 3D scene and harness topology
+  (`panel_ui/scene3d.rs`, `harness/topology.rs`), sizing and installation (`sizing.rs`, `installation.rs`), `get_page`
+  of the API (`builtin/pages.rs`) and the revision compare (`revision.rs`); the tag walks (`identity.rs`,
+  `tag_fields.rs`, `cable_rename.rs`) rename the wire fields with the cable.
+  First part (branch `feat/lines-3b2`): cross selection (`cross_select.rs`), `get_page` and the wire sizing
+  (`sizing.rs`) read `netlist::wire_core` (the core of a wire from `netlist::wire_cores`, else its own fields).
+  Left with `potentials.rs`: `sizing::overloads` takes the cross-section of such a wire from its connection, not from
+  the cable of the row, so the check can still report a wire that `size_wires` rightly leaves alone.
+  Second part (branch `feat/lines-3b3`): `Index` keeps no cable cores (it stays per page); the cables pane, the
+  tree's target of a cable and the previews of a cable definition read `render::cable_wires` of the analysis'
+  connections. The core labels and strokes of a page (`render/cable_labels.rs`, `render.rs`) take the cores of
+  its wires (`render::shown_core`: a wire's own fields while it has them, else the core its connections read
+  where a definition line of that cable crosses it, so a plain wire of a cabled connection gets no label;
+  `netlist::cored_on_page` where no analysis is at hand). Below the funnel the
+  cables of a net looped from device to device (`sourced_pairs`) are those its wires name and those whose rows
+  carry a connection between two of its connection points. Left: the core wire of a pair (`net_core`,
+  `pair_cables`, the values of a pair) and `paths/core_routes.rs` need the core of a wire, which a row (a
+  connection) does not name; `potentials.rs` likewise; `revision.rs` compares pages without their cables.
 - **3c**: shield rows replace `shielded` / `shield_ends` (migration).
 
 ### PR 4 to 6

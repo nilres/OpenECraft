@@ -1,5 +1,4 @@
-//! Reports of the electrical calculations: short circuit, selectivity, loads, power
-//! supply budgets, safety functions and the rule set verification.
+//! Reports of the electrical calculations: short circuit, selectivity and the distribution boards.
 
 use super::Table;
 use openecraft_core::model::*;
@@ -85,50 +84,6 @@ pub(super) fn selectivity(prj: &Project, nl: &Netlist, conns: &[Connection]) -> 
     for s in openecraft_core::shortcircuit::selectivity(prj, nl, conns) {
         let grade = if s.is_total() { tr("Total") } else { tr("Partial") };
         t.push(vec![s.upstream.clone(), s.downstream.clone(), num(s.limit, 0), num(s.ik, 0), grade.into(), s.basis.title().into()], Some(s.target));
-    }
-    t
-}
-
-pub(super) fn load_calculation(prj: &Project, nl: &Netlist) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Device"), 0.8),
-        (tr_const!("Kind"), 1.0),
-        (tr_const!("Protective device"), 0.8),
-        (tr_const!("Phases"), 0.7),
-        (tr_const!("Power (kW)"), 0.6),
-        (tr_const!("Apparent power (kVA)"), 0.8),
-        (tr_const!("Current (A)"), 0.6),
-    ]);
-    let c = openecraft_core::loads::calculate(prj, nl);
-    for l in &c.loads {
-        let phases = l.phases.iter().cloned().collect::<Vec<_>>().join(" ");
-        t.push(vec![l.device.clone(), l.kind.title().into(), l.feeder.clone(), phases, num(l.power, 2), num(l.apparent, 2), num(l.current, 2)], Some(l.target));
-    }
-    for f in &c.feeders {
-        t.push(vec![f.device.clone(), tr_fmt!("Loads behind it: {}", f.loads), String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
-    }
-    let mut row = |label: String, kw: String, kva: String, a: String| t.push(vec![label, String::new(), String::new(), String::new(), kw, kva, a], None);
-    row(tr("Installed").into(), num(c.installed.0, 2), num(c.installed.1, 2), String::new());
-    row(tr_fmt!("Demand (diversity factor {})", num(c.diversity, 2)), String::new(), num(c.demand, 2), num(c.demand_current, 1));
-    for (p, i) in &c.phases {
-        row(tr_fmt!("Phase {}", p), String::new(), String::new(), num(*i, 2));
-    }
-    if c.phases.len() >= 3 {
-        row(tr_fmt!("Unbalance {} %", num(c.unbalance, 0)), String::new(), String::new(), String::new());
-    }
-    t
-}
-
-pub(super) fn power_supply_budget(prj: &Project, nl: &Netlist) -> Table {
-    let mut t = Table::with_widths(&[(tr_const!("Power supply"), 0.8), (tr_const!("Device"), 0.8), (tr_const!("Current (A)"), 0.6), (tr_const!("Rated current (A)"), 0.7), (tr_const!("Utilisation (%)"), 0.7)]);
-    for b in openecraft_core::loads::calculate(prj, nl).budgets {
-        for (tag, i) in &b.loads {
-            t.push(vec![b.device.clone(), tag.clone(), num(*i, 3), String::new(), String::new()], Some(b.target));
-        }
-        for tag in &b.without_data {
-            t.push(vec![b.device.clone(), tag.clone(), "?".into(), String::new(), String::new()], Some(b.target));
-        }
-        t.push(vec![b.device.clone(), tr("Total").into(), num(b.current, 2), num(b.rated, 1), num(b.current / b.rated.max(0.01) * 100.0, 0)], Some(b.target));
     }
     t
 }
