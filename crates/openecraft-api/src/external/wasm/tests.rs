@@ -38,7 +38,7 @@ fn plugin(id: &str, transport: Transport) -> External {
 /// The plugins with the one that answers every request with `answer`, or why it is refused.
 fn loaded(answer: Value, capabilities: &[Capability]) -> Result<Plugins, String> {
     let mut p = Plugins::new(Vec::<String>::new());
-    p.add(&plugin("fixed", guest(&fixed("", "", &answer), Limits::default(), capabilities.to_vec())?), Origin::External("fixed".into()))?;
+    p.add(&plugin("fixed", guest(&fixed("", "", &answer), Budget::default(), capabilities.to_vec())?), Origin::External("fixed".into()))?;
     Ok(p)
 }
 
@@ -50,7 +50,7 @@ fn refused(answer: Value, capabilities: &[Capability]) -> String {
 fn counted() -> (Plugins, Arc<Mutex<Vec<Value>>>) {
     let log: Arc<Mutex<Vec<Value>>> = Default::default();
     let sent = log.clone();
-    let module = guest(&std::fs::read(sample().join("wasm_sample.wasm")).unwrap(), Limits::default(), ANY.to_vec()).unwrap();
+    let module = guest(&std::fs::read(sample().join("wasm_sample.wasm")).unwrap(), Budget::default(), ANY.to_vec()).unwrap();
     let transport: Transport = Arc::new(move |request: &Value| {
         sent.lock().unwrap().push(request.clone());
         module(request)
@@ -232,11 +232,47 @@ fn checks_reports_and_steps_must_say_what_they_read() {
 
 const ENDLESS: &str = "(loop $l (br $l))";
 
+/// Fuel without end for every request.
+fn unlimited() -> Budget {
+    Budget { limits: Limits { fuel: u64::MAX, ..Limits::default() }, event: u64::MAX, removal: u64::MAX }
+}
+
+#[test]
+fn events_and_checks_before_a_deletion_have_a_short_limit() {
+    let budget = Budget::default();
+    let fuel = |method: &str| budget.of(&method.into()).fuel;
+    assert_eq!((fuel("event"), fuel("events"), fuel("before_removal")), (30_000_000_000, 30_000_000_000, 2_000_000_000));
+    assert!(fuel("check") > fuel("event") && fuel("check") == fuel("report"));
+
+    // A module that never ends, with fuel without end but for the one method: only its short limit can stop it.
+    for (methods, budget) in [(vec!["event", "events"], Budget { event: 1_000_000_000, ..unlimited() }), (vec!["before_removal"], Budget { removal: 1_000_000_000, ..unlimited() })] {
+        let endless = guest(&fixed("", ENDLESS, &json!({})), budget, ANY.to_vec()).unwrap();
+        for method in methods {
+            let e = with_lang(Lang::En, || endless(&json!({ "method": method })).unwrap_err());
+            assert!(e.contains("limit of 1 billion steps") && crate::kind_of(&e) == ErrorKind::Cancelled, "{method}: {e}");
+            assert!(e.contains("'reads'") && e.contains("\"graphics\": false"), "it says what the plugin can do: {e}");
+        }
+    }
+}
+
+#[test]
+fn a_check_that_reaches_a_limit_says_so_among_the_issues() {
+    let grow = "(if (i32.eq (memory.grow (i32.const 1000)) (i32.const -1)) (then (unreachable)))";
+    let answer = json!({ "checks": [{ "name": "greedy", "reads": ["parts"] }] });
+    let small = Budget { limits: Limits { memory: 32 << 20, ..Limits::default() }, ..Budget::default() };
+    let (describe, greedy) = (guest(&fixed("", "", &answer), Budget::default(), ANY.to_vec()).unwrap(), guest(&fixed("", grow, &answer), small, ANY.to_vec()).unwrap());
+    let transport: Transport = Arc::new(move |r: &Value| if r["method"] == "describe" { describe(r) } else { greedy(r) });
+    let mut p = Plugins::default();
+    p.add(&plugin("greedy", transport), Origin::External("greedy".into())).unwrap();
+    let issues = with_lang(Lang::En, || p.check(&demo_project(), &Analysis::default()));
+    assert!(issues.iter().any(|i| i.message().contains("limit of 32 MB") && i.message().contains("'reads'")), "{:?}", issues.iter().map(Issue::message).collect::<Vec<_>>());
+}
+
 #[test]
 fn a_request_that_ended_at_a_limit_is_not_run_again() {
-    let limits = Limits { fuel: 30_000_000, ..Limits::default() };
+    let budget = Budget { limits: Limits { fuel: 30_000_000, ..Limits::default() }, ..Budget::default() };
     let failed: Mutex<HashMap<u64, Error>> = Default::default();
-    let guest = Guest { sandbox: Sandbox::open(&fixed("", ENDLESS, &json!({})), limits).unwrap(), limits, capabilities: Vec::new(), failed };
+    let guest = Guest { sandbox: Sandbox::open(&fixed("", ENDLESS, &json!({})), budget.limits).unwrap(), budget, capabilities: Vec::new(), failed };
     let first = guest.ask(&json!({ "method": "x" })).unwrap_err();
     assert_eq!(crate::kind_of(&first), ErrorKind::Cancelled);
     // Now cancelled at once when it runs: the kept answer says that it did not.
@@ -247,7 +283,7 @@ fn a_request_that_ended_at_a_limit_is_not_run_again() {
 
 #[test]
 fn a_deletion_does_not_wait_for_a_plugin_that_does_not_end() {
-    let endless = guest(&fixed("", ENDLESS, &json!({})), Limits { fuel: u64::MAX, ..Limits::default() }, ANY.to_vec()).unwrap();
+    let endless = guest(&fixed("", ENDLESS, &json!({})), unlimited(), ANY.to_vec()).unwrap();
     let e = with_lang(Lang::En, || endless(&json!({ "method": "before_removal" })).unwrap_err());
     assert!(e.contains("within 2 s") && crate::kind_of(&e) == ErrorKind::Cancelled, "{e}");
 }
@@ -255,8 +291,8 @@ fn a_deletion_does_not_wait_for_a_plugin_that_does_not_end() {
 #[test]
 fn a_cancelled_run_ends_a_check_that_does_not_and_keeps_nothing() {
     let answer = json!({ "checks": [{ "name": "slow", "reads": ["parts"] }] });
-    let describe = guest(&fixed("", "", &answer), Limits::default(), ANY.to_vec()).unwrap();
-    let slow = guest(&fixed("", ENDLESS, &answer), Limits { fuel: u64::MAX, ..Limits::default() }, ANY.to_vec()).unwrap();
+    let describe = guest(&fixed("", "", &answer), Budget::default(), ANY.to_vec()).unwrap();
+    let slow = guest(&fixed("", ENDLESS, &answer), unlimited(), ANY.to_vec()).unwrap();
     let transport: Transport = Arc::new(move |r: &Value| if r["method"] == "describe" { describe(r) } else { slow(r) });
     let mut p = Plugins::default();
     p.add(&plugin("slow", transport), Origin::External("slow".into())).unwrap();

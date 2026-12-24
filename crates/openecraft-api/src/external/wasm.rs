@@ -39,9 +39,36 @@ impl Capability {
 /// Requests that ended at a limit, kept to answer them at once when they come again.
 const MAX_FAILED: usize = 64;
 
+/// What the requests of a plugin may use. An event comes with every change and a check before a deletion keeps the user
+/// waiting: they get less fuel, for about the time a program has for them.
+#[derive(Clone, Copy)]
+struct Budget {
+    limits: Limits,
+    event: u64,
+    removal: u64,
+}
+
+impl Default for Budget {
+    fn default() -> Self {
+        Budget { limits: Limits::default(), event: 30_000_000_000, removal: 2_000_000_000 }
+    }
+}
+
+impl Budget {
+    /// The limits of a request with the method `method`.
+    fn of(&self, method: &Value) -> Limits {
+        let fuel = match method.as_str() {
+            Some("event" | "events") => self.event,
+            Some("before_removal") => self.removal,
+            _ => u64::MAX,
+        };
+        Limits { fuel: self.limits.fuel.min(fuel), ..self.limits }
+    }
+}
+
 struct Guest {
     sandbox: Sandbox,
-    limits: Limits,
+    budget: Budget,
     capabilities: Vec<Capability>,
     /// The hashes of the requests that ended at a limit: the module would end there again. Held while a request runs, so
     /// that checks running in parallel do not multiply the memory of the plugin.
@@ -68,12 +95,12 @@ pub(super) fn rules(file: &str, run: &[String], capabilities: &[String]) -> Resu
 pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
     let capabilities = rules(file, run, capabilities)?;
     let wasm = std::fs::read(dir.join(file)).map_err(|e| tr_fmt!("Cannot read {}: {}", file, openecraft_i18n::io_error(&e)))?;
-    guest(&wasm, Limits::default(), capabilities)
+    guest(&wasm, Budget::default(), capabilities)
 }
 
-fn guest(wasm: &[u8], limits: Limits, capabilities: Vec<Capability>) -> Result<Transport, String> {
-    let sandbox = Sandbox::open(wasm, limits).map_err(|e| message(&e, &limits))?;
-    let guest = Guest { sandbox, limits, capabilities, failed: Default::default() };
+fn guest(wasm: &[u8], budget: Budget, capabilities: Vec<Capability>) -> Result<Transport, String> {
+    let sandbox = Sandbox::open(wasm, budget.limits).map_err(|e| message(&e, &budget.limits))?;
+    let guest = Guest { sandbox, budget, capabilities, failed: Default::default() };
     Ok(Arc::new(move |request: &Value| guest.ask(request)))
 }
 
@@ -99,21 +126,22 @@ impl Guest {
 
     fn answer(&self, request: &Value) -> Result<Vec<u8>, String> {
         let removal = request["method"] == "before_removal";
+        let limits = self.budget.of(&request["method"]);
         let request = request.to_string();
         let mut hash = DefaultHasher::new();
         request.hash(&mut hash);
         let hash = hash.finish();
         let mut failed = self.failed.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(e) = failed.get(&hash) {
-            return Err(message(e, &self.limits));
+            return Err(message(e, &limits));
         }
         // The user waits for a deletion: the time of a program. Its answer is not kept, so the clock may end it.
         let start = Instant::now();
         let late = || removal && start.elapsed() > REMOVAL_TIMEOUT;
-        self.sandbox.ask(request.as_bytes(), &|| late() || cancel::cancelled()).map_err(|e| {
+        self.sandbox.ask_within(request.as_bytes(), limits.fuel, &|| late() || cancel::cancelled()).map_err(|e| {
             let text = match e {
                 Error::Cancelled if late() => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not answer within {} s and was stopped", REMOVAL_TIMEOUT.as_secs())),
-                _ => message(&e, &self.limits),
+                _ => message(&e, &limits),
             };
             if matches!(e, Error::Fuel | Error::Memory) {
                 if failed.len() >= MAX_FAILED {
@@ -170,13 +198,14 @@ fn reads(name: &Value, reads: &Value) -> Result<(), String> {
 
 /// The error in the language of the user, with its kind.
 fn message(e: &Error, limits: &Limits) -> String {
+    let less = || openecraft_i18n::tr("It gets less of the project with fewer 'reads' or with \"graphics\": false.");
     match e {
         Error::TooLarge => tr_fmt!("The WASM module is larger than {} MB", limits.module >> 20),
         Error::Invalid(reason) => tr_fmt!("The WASM module cannot be loaded: {}", reason),
         Error::Imports(names) => coded(ErrorKind::Refused, tr_fmt!("The WASM module asks for {}: plugins in the sandbox reach no files, no network and no clock", names.join(", "))),
         Error::Interface(name) => tr_fmt!("The WASM module does not follow the plugin interface: {}", name),
-        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within {} billion steps and was stopped", limits.fuel / 1_000_000_000)),
-        Error::Memory => coded(ErrorKind::Cancelled, tr_fmt!("The plugin needs more than {} MB of memory and was stopped", limits.memory >> 20)),
+        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within the limit of {} billion steps and was stopped. {}", limits.fuel / 1_000_000_000, less())),
+        Error::Memory => coded(ErrorKind::Cancelled, tr_fmt!("The plugin needs more memory than the limit of {} MB and was stopped. {}", limits.memory >> 20, less())),
         Error::Cancelled => coded(ErrorKind::Cancelled, openecraft_i18n::tr("Cancelled").to_string()),
         Error::Stopped(reason) => tr_fmt!("The plugin stopped with an error: {}", reason),
     }

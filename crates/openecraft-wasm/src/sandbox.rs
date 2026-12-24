@@ -72,17 +72,22 @@ impl Sandbox {
         }
         let sandbox = Sandbox { module, limits, portion: PORTION };
         // An instance shows whether the exports have their types.
-        sandbox.start()?;
+        sandbox.start(limits.fuel)?;
         Ok(sandbox)
     }
 
     /// The answer to `request`; `cancelled` is asked again and again while the module runs.
     pub fn ask(&self, request: &[u8], cancelled: &dyn Fn() -> bool) -> Result<Vec<u8>, Error> {
+        self.ask_within(request, self.limits.fuel, cancelled)
+    }
+
+    /// The answer to `request` with the budget `fuel` instead of [`Limits::fuel`], for one that has to be answered soon.
+    pub fn ask_within(&self, request: &[u8], fuel: u64, cancelled: &dyn Fn() -> bool) -> Result<Vec<u8>, Error> {
         if request.len() > self.limits.memory {
             return Err(Error::Memory);
         }
         let len = u32::try_from(request.len()).map_err(|_| Error::Memory)?;
-        let mut run = self.start()?;
+        let mut run = self.start(fuel)?;
         let address = run.call(run.alloc, len, cancelled)?;
         run.memory.write(&mut run.store, address as usize, request).map_err(|_| Error::Interface(ALLOC))?;
         let answer = run.call(run.request, (address, len), cancelled)?;
@@ -90,11 +95,11 @@ impl Sandbox {
         run.memory.data(&run.store).get(start..).and_then(|m| m.get(..len)).map(<[u8]>::to_vec).ok_or(Error::Interface(REQUEST))
     }
 
-    fn start(&self) -> Result<Run, Error> {
+    fn start(&self, fuel: u64) -> Result<Run, Error> {
         let mut store = Store::new(self.module.engine(), Bounds { memory: self.limits.memory });
         store.limiter(|l| l);
         // A start function gets one portion: it cannot be interrupted.
-        let portion = self.limits.fuel.min(PORTION);
+        let portion = fuel.min(PORTION);
         store.set_fuel(portion).map_err(failure)?;
         let instance = Linker::new(self.module.engine()).instantiate_and_start(&mut store, &self.module).map_err(failure)?;
         let memory = instance.get_memory(&store, MEMORY).ok_or(Error::Interface(MEMORY))?;
@@ -103,7 +108,7 @@ impl Sandbox {
         let left = store.get_fuel().map_err(failure)?;
         let first = left.min(self.portion);
         store.set_fuel(first).map_err(failure)?;
-        Ok(Run { store, memory, alloc, request, portion: self.portion, fuel: self.limits.fuel - portion + left - first })
+        Ok(Run { store, memory, alloc, request, portion: self.portion, fuel: fuel - portion + left - first })
     }
 }
 
