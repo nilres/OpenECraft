@@ -129,7 +129,10 @@ fn the_plugins_list_the_areas_their_code_steps_declare() {
     let steps = out["plugins"].as_array().unwrap().iter().find(|p| p["id"] == "steps").unwrap();
     assert_eq!(steps["report_steps"], json!(["with_parts", "as_is"]));
     assert_eq!(steps["report_step_reads"], json!({ "with_parts": ["parts"] }));
-    assert_eq!(run(&mut s, "list_report_steps", json!({})).unwrap(), json!([{ "name": "with_parts", "title": "With parts", "reads": ["parts"] }, { "name": "as_is", "title": "As is" }]));
+    let listed = run(&mut s, "list_report_steps", json!({})).unwrap();
+    let own = openecraft_analysis::reports::steps();
+    let listed: serde_json::Value = listed.as_array().unwrap().iter().filter(|x| !own.contains_key(x["name"].as_str().unwrap())).cloned().collect();
+    assert_eq!(listed, json!([{ "name": "with_parts", "title": "With parts", "reads": ["parts"] }, { "name": "as_is", "title": "As is" }]));
 }
 
 struct Describer;
