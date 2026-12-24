@@ -284,6 +284,37 @@ fn cable_cores_carry_connections_and_shields_through_a_reload() {
     assert!(s.project().unwrap().cable("-W1").unwrap().shields.is_empty());
 }
 
+/// Plan 2.29, PR 3c: the shield `set_cable_shield` sets is the cable's shield row over all cores,
+/// with its ends, and a shield of extent `none` takes a shield its type names away.
+#[test]
+fn the_shield_of_a_cable_is_its_shield_row() {
+    let mut s = demo();
+    let c = run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "second" })).unwrap();
+    assert_eq!((c["shielded"].as_bool(), c["ends"].as_str()), (Some(true), Some("second")));
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    assert_eq!((cable.shields.len(), cable.shields[0].extent.key(), cable.shields[0].ends.key()), (1, "all", "second"));
+    let listed = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    assert_eq!((listed["shields"][0]["extent"].clone(), listed["shields"][0]["ends"].clone()), (json!("all"), json!("second")));
+    let c = run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": false })).unwrap();
+    assert_eq!((c["shielded"].as_bool(), c["ends"].as_str()), (Some(false), Some("second")));
+    assert_eq!(s.project().unwrap().cable("-W1").unwrap().shields.len(), 1);
+    let id = s.project().unwrap().cable("-W1").unwrap().shields[0].id;
+    run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": id })).unwrap();
+    s.project_mut().unwrap().cables[0].cable_type = "LiYCY 4x0.5".into();
+    assert!(s.project().unwrap().cable("-W1").unwrap().is_shielded());
+    let none = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "none" })).unwrap();
+    assert!(!s.project().unwrap().cable("-W1").unwrap().is_shielded());
+    // The opposite is the same row turned, not a second one that decides nothing.
+    let all = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "all", "name": "S1" })).unwrap();
+    assert_eq!(all["shield"], none["shield"]);
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    assert_eq!((cable.is_shielded(), cable.shields.len(), cable.shields[0].name.as_str()), (true, 1, "S1"));
+    // Set to what it is, nothing changes: no id is used up.
+    let next = s.project().unwrap().next_id;
+    run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": true })).unwrap();
+    assert_eq!(s.project().unwrap().next_id, next);
+}
+
 #[test]
 fn renamed_cores_keep_their_connection() {
     let mut s = demo();
@@ -304,7 +335,9 @@ fn the_core_rows_follow_the_wires_in_the_step_of_the_edit() {
     let cable = prj.cable("-W1").unwrap();
     let carried: Vec<String> = cable.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.clone()).collect();
     assert!(carried.len() > 1, "{carried:?}");
-    let (page, w) = prj.pages.iter().find_map(|pg| pg.wires.iter().find(|w| w.cable == "-W1" && w.core == carried[0]).map(|w| (pg.name.clone(), w.id))).unwrap();
+    // The wire that shows the core (its field is on the row, plan 2.29 PR 3b-2).
+    let (pi, w, _) = openecraft_core::line::cores_of(&prj, "-W1").into_iter().find(|w| w.2 == carried[0]).unwrap();
+    let page = prj.pages[pi].name.clone();
     let after = crate::builtin::step_testing::step(&plugins, &prj, "update_wire", json!({ "page": page, "id": w, "cable": "", "core": "" }), false, &[]);
     let row = |p: &Project, core: &str| p.cable("-W1").unwrap().core_row(core).and_then(|r| r.connection);
     assert_eq!(row(&after, &carried[0]), None);
