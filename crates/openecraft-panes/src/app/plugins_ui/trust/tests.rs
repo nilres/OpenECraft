@@ -172,3 +172,23 @@ fn the_window_names_the_facts_on_one_line_and_takes_no_click_at_once() {
 fn an_argument_with_spaces_is_one_argument_in_the_command_line() {
     assert_eq!(command_line(&["sh".into(), "-c".into(), "rm a\nb".into(), String::new()]), r#"sh -c "rm a b" """#);
 }
+
+#[test]
+fn the_pane_lists_the_plugins_not_started() {
+    let tmp = Temp::new("list");
+    let (mut asks, mut plugins) = tmp.start();
+    let drawn = |plugins: &Plugins| {
+        let ctx = egui::Context::default();
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| _ = held_plugins(ui, plugins));
+        out.textures_delta.clear();
+        texts(&out.shapes).into_iter().map(|(t, _)| t).collect::<Vec<_>>()
+    };
+    let has = |all: &[String], text: &str| all.iter().any(|t| t == text);
+    let all = drawn(&plugins);
+    assert!(has(&all, "notes") && has(&all, tr("not answered")) && has(&all, tr("Answer…")), "{all:?}");
+    asks.answer(&held(&asks, &plugins), false, &mut plugins);
+    assert!(has(&drawn(&plugins), tr("not trusted")));
+    asks.open(&tmp.plugin(), &plugins);
+    asks.answer(&held(&asks, &plugins), true, &mut plugins);
+    assert!(drawn(&plugins).is_empty());
+}

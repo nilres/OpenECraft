@@ -39,15 +39,21 @@ impl Drop for Temp {
 /// Does `step` and waits for its answer, with a yes to the question whether the plugin may start; whether the plugins changed.
 fn step(tmp: &Temp, st: &mut Installs, plugins: &mut Plugins, step: Step) -> bool {
     let mut asks = tmp.asks();
-    let mut changed = st.start(step, plugins, &mut asks, &egui::Context::default());
+    let mut changed = unanswered(st, plugins, &mut asks, step);
+    if let Some(held) = asks.asked(plugins).cloned() {
+        changed |= asks.answer(&held, true, plugins);
+    }
+    changed
+}
+
+/// Does `step` and answers nothing.
+fn unanswered(st: &mut Installs, plugins: &mut Plugins, asks: &mut Asks, step: Step) -> bool {
+    let mut changed = st.start(step, plugins, asks, &egui::Context::default());
     let start = std::time::Instant::now();
     while st.busy() {
         assert!(start.elapsed() < std::time::Duration::from_secs(60), "the step does not end");
-        changed |= st.finish(plugins, &mut asks);
+        changed |= st.finish(plugins, asks);
         std::thread::sleep(std::time::Duration::from_millis(5));
-    }
-    if let Some(held) = asks.asked(plugins).cloned() {
-        changed |= asks.answer(&held, true, plugins);
     }
     changed
 }
@@ -137,4 +143,28 @@ fn an_installed_plugin_that_cannot_load_says_why_until_it_is_uninstalled() {
 fn a_browser_without_a_folder_shows_no_installed_plugins() {
     let plugins = Plugins::default();
     assert_eq!(drawn(&mut Installs::in_folder(None), &plugins), "");
+}
+
+#[test]
+fn an_update_of_a_plugin_not_trusted_asks_at_once() {
+    let tmp = Temp::new("held");
+    let (mut st, mut plugins, mut asks) = (tmp.installs(), Plugins::default(), tmp.asks());
+    st.source = tmp.source("1.0", "");
+    unanswered(&mut st, &mut plugins, &mut asks, Step::Install);
+    assert!(!unanswered(&mut st, &mut plugins, &mut asks, Step::Load("notes".into())));
+    let held = asks.asked(&plugins).cloned().expect("asked");
+    assert_eq!(st.source_of(&held.plugin.dir), Some(tmp.source("1.0", "")));
+    asks.answer(&held, false, &mut plugins);
+    assert!(asks.asked(&plugins).is_none());
+    // Load plugin asks also after a no.
+    unanswered(&mut st, &mut plugins, &mut asks, Step::Load("notes".into()));
+    let held = asks.asked(&plugins).cloned().expect("asked again");
+    asks.answer(&held, false, &mut plugins);
+
+    tmp.source("1.1", "");
+    assert!(!unanswered(&mut st, &mut plugins, &mut asks, Step::Update("notes".into())), "{:?}", st.message());
+    let held = asks.asked(&plugins).cloned().expect("the new version asks");
+    assert_eq!(held.plugin.info.version, "1.1");
+    assert!(asks.answer(&held, true, &mut plugins));
+    assert_eq!(version(&plugins), Some(("1.1", true)));
 }

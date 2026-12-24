@@ -360,7 +360,11 @@ plugin rechazado no se pregunta de nuevo. La respuesta se cambia de la misma man
 - **Un agente de IA (MCP)** no puede responder ni nombrar un archivo de las carpetas de los plugins o el archivo de las
   respuestas, diga lo que diga `OPENECRAFT_MCP_ROOT`. A un agente que ejecuta comandos por sí mismo en este equipo no lo detiene.
 
-El panel Plugins del editor todavía no pregunta.
+El editor pregunta en una ventana al iniciarse o cuando usted carga un plugin, con los mismos datos; sus botones aceptan un
+clic solo después de un segundo. Las respuestas están en el mismo archivo: un plugin en el que confía en el editor funciona
+también en la línea de comandos. El panel Plugins muestra los plugins no iniciados: **Responder…** abre la pregunta de nuevo,
+también después de un no, y **Dejar de confiar** retira un plugin cargado. El asistente de IA y otros agentes conectados al
+editor no pueden responder a la pregunta ni abrirla.
 
 ### Versiones de la API
 

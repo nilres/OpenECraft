@@ -181,10 +181,15 @@ impl Installs {
                 });
                 if new.is_some() {
                     self.forget_error(&id, plugins);
-                    if let Some(on) = plugins.unload(&self.folder_of(&id)) {
+                    let dir = self.folder_of(&id);
+                    let held = plugins.held_plugins.iter().any(|h| h.plugin.dir == dir);
+                    if let Some(on) = plugins.unload(&dir) {
                         changed = true;
                         self.load(&id, plugins, asks);
                         asks.keep_switch(&id, on, plugins);
+                    } else if held {
+                        // The new version is another plugin: it asks also after a no to the old one.
+                        changed = self.load(&id, plugins, asks);
                     }
                 }
             }

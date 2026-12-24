@@ -2,7 +2,7 @@
 //! Plugins pane and the answers, which the command line reads too (`openecraft_plugin_trust::answers`). Only the user
 //! answers: no command and no tool of an agent leads here.
 
-use super::{wait_to_answer, TRIGGER_ASK_WAIT};
+use super::wait_to_answer;
 use openecraft_api::trust::{brief, one_line, HeldBack};
 use openecraft_api::{Origin, Plugins};
 use openecraft_i18n::{tr, tr_fmt};
@@ -145,7 +145,7 @@ fn command_line(run: &[String]) -> String {
 }
 
 /// The window that asks whether the plugin `held` may start; `source`: where it was installed from. True when the user
-/// trusts it, false when not. As [`super::trigger_ask_window`] it takes a click only after [`TRIGGER_ASK_WAIT`]. All
+/// trusts it, false when not. As [`super::trigger_ask_window`] it takes a click only after [`super::TRIGGER_ASK_WAIT`]. All
 /// texts of the plugin are on one line and names shortened: they cannot imitate the question.
 pub fn plugin_ask_window(held: &HeldBack, source: Option<&str>, ctx: &egui::Context) -> Option<bool> {
     let (p, q) = (&held.plugin, &held.question);
