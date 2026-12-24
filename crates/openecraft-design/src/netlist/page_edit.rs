@@ -25,7 +25,7 @@ struct Group<'a> {
     /// The connection points of devices its pin views show.
     shown: Vec<(String, String)>,
     /// It has a connection point a pin view can show.
-    device: bool,
+    viewable: bool,
 }
 
 impl Group<'_> {
@@ -35,7 +35,7 @@ impl Group<'_> {
 
     /// Whether more than this group may be on its net; `views`: the project has pin views.
     fn open(&self, views: &dyn Fn() -> bool) -> bool {
-        !self.names.is_empty() || !self.shown.is_empty() || (self.device && views())
+        !self.names.is_empty() || !self.shown.is_empty() || (self.viewable && views())
     }
 
     /// Nothing of it was moved or edited.
@@ -49,7 +49,7 @@ impl Group<'_> {
             && self.ends == now.ends
             && self.names == now.names
             && self.shown == now.shown
-            && self.device == now.device
+            && self.viewable == now.viewable
             && self.symbols.len() == now.symbols.len()
             && self.symbols.iter().zip(&now.symbols).all(|(a, b)| moved_only(a, b))
             && self.wires.len() == now.wires.len()
@@ -98,7 +98,7 @@ fn groups<'a>(prj: &Project, page: &'a Page) -> Option<HashMap<GroupKey, Group<'
         all[v.node].shown.push(v.key.clone());
     }
     for (_, node) in &scan.device_pins {
-        all[*node].device = true;
+        all[*node].viewable = true;
     }
     let mut out = HashMap::new();
     for mut group in all {
