@@ -356,6 +356,33 @@ und Laden ab, mit einer Meldung, die den Bereich nennt; die vor einer Aktualisie
 
 Ergänzungen, die für ein bestehendes Plugin nichts ändern, erhöhen die Version nicht; sie sind bei den Daten beschrieben, die sie betreffen.
 
+### Signaturen
+
+`author` in `plugin.json` nennt, wer das Plugin gemacht hat; das ist nur eine Behauptung. Eine Signatur zeigt, dass die
+Dateien die sind, die der Besitzer eines Schlüssels signiert hat:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` schreibt einen neuen geheimen Schlüssel in die Datei und antwortet mit dem öffentlichen Schlüssel. Halten Sie
+den geheimen Schlüssel aus dem Plugin und jedem Repository heraus. `plugin sign` schreibt `plugin.sig.json` in den Ordner
+des Plugins: eine Ed25519-Signatur über die Namen und Inhalte aller seiner Dateien. Signieren Sie zuletzt, nach jeder
+Änderung. In einem Git-Repository wird der letzte Commit signiert, denn er wird installiert: Committen Sie die Änderungen,
+signieren Sie, committen Sie dann `plugin.sig.json` und setzen Sie das Versions-Tag. Eine Arbeitskopie mit anderen
+Zeilenenden oder ignorierten Dateien passt selbst nicht zu dieser Signatur.
+
+Ein Plugin, dessen Dateien nicht zu seiner Signatur passen, wird nicht geladen, und ein signiertes Plugin, dessen Dateien
+sich ändern, während es geladen ist, hält an, bis es erneut geladen wird; es darf also nicht in seinen eigenen Ordner
+schreiben. Symbolische Links können nicht signiert werden. Ein Plugin ohne Signatur wird wie bisher geladen. Ein KI-Agent
+(MCP) kann weder Schlüssel erzeugen noch signieren.
+
+Der erste Eintrag von `run`, auch bei einem SPS-Gateway, ist das Programm. Als relativer Pfad (`bin/tool`) muss es eine
+Datei im Ordner des Plugins sein, sonst wird das Plugin nicht geladen; `..` führt nicht hinaus. Ein bloßer Name
+(`python3`) wird in `PATH` gesucht, und ein absoluter Pfad gilt, wie er ist: Beide liegen außerhalb des Plugins, seine
+Signatur sagt also nichts über sie. `plugin sign` lehnt eine Befehlszeile mit einem relativen Pfad ab, der `..` enthält.
+
 ### Protokoll
 
 Für jede Anfrage startet OpenECraft das Programm (`run`, im Plugin-Ordner), schreibt ein
@@ -1442,6 +1469,8 @@ Die Symbole und Funktionsdefinitionen des Projekts haben eine eigene Elementnumm
 Der Befehl `edit_routing_path` (Plugin `routing`; `enclosure`, `id` und wahlweise `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) ändert einen Verlegeweg in einem Rückgängig-Schritt (Roadmap 2.27); was nicht angegeben ist, bleibt, leere `classes` erlauben alle. `closed` und `length` sind neue Felder eines Wegs in der Projektdatei, weggelassen, wenn sie nichts sagen (sie brauchen das Format 2026.12.22, in dem jedes Projekt geschrieben wird). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 Die Befehle `add_route_rule` (Plugin `routing`; `wire` als `from|to`, `through` und `avoid` mit IDs von Kabelkanälen und Verlegewegen, wahlweise `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) und `remove_route_rule` (`id`) ändern die geordnete Liste der Verlegeregeln, je ein Rückgängig-Schritt; `list_route_rules` gibt die Regeln mit ihren Schritten und Problemen (Roadmap 2.27). Die erste Regel hat den höchsten Vorrang. Die Prüfung `route_rules` meldet jeden übersprungenen Schritt. `route_rules` ist ein neues Feld des Layouts in der Projektdatei, weggelassen, wenn es leer ist (es braucht das Format 2026.12.22, in dem jedes Projekt geschrieben wird): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Statt `wire` hat eine allgemeine Regel `potential` (ein Name), `class` (`power`, `control` oder `signal`) oder `all` (`cables` oder `wires`), genau eines davon; `list_route_rules` gibt denselben Schlüssel zurück, und in der Projektdatei steht `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` oder `"Wires"` in `applies_to`. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Die Befehle `add_door_crossing` (Plugin `routing`; `enclosure`, `y` und wahlweise `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` und was sich ändert) und `remove_door_crossing` (`enclosure`, `id`) ändern die Übergänge der Türflügel, je ein Rückgängig-Schritt; `list_door_crossings` gibt sie mit ihren Problemen, die auch die Prüfung `door_crossings` meldet (Roadmap 2.27). Sie werden nur gespeichert: Noch wird nichts durch sie verlegt. `leaf` zählt in den Befehlen ab 1. `door_crossings` ist ein neues Feld eines Schranks in der Projektdatei, weggelassen, wenn es leer ist (es braucht das Format 2026.12.22, in dem jedes Projekt geschrieben wird); dort zählt `leaf` ab 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) ändert einen Abschnitt des Trassennetzes der Anlage in einem Rückgängig-Schritt (Roadmap 2.27); was nicht angegeben ist, bleibt, leere `classes` erlauben alle. In einem Abschnitt mit `closed` wird kein Kabel verlegt; auch `field_add_segment` nimmt `closed`, und `field_plan` zeigt es. `closed` ist ein neues Feld eines Abschnitts in der Projektdatei, weggelassen, wenn es nicht gesetzt ist (es braucht das Format 2026.12.22, in dem jedes Projekt geschrieben wird). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
