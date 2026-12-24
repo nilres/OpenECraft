@@ -2966,3 +2966,5 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 … {} more rows – see Reports window / CSV export	… ほか {} 行 – レポートウィンドウ / CSV エクスポートを参照
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} はプロジェクトフォルダーのアーカイブで、読み取り専用です。プロジェクトを変更するには、プロジェクトフォルダーとしてインポートしてください
+{} was changed by another program since it was read: open it again and repeat the changes	{} は読み取り後に別のプログラムによって変更されました。もう一度開いて変更をやり直してください

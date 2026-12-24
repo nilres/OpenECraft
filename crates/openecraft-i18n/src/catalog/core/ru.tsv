@@ -3081,3 +3081,5 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} — архив папки проекта, он только читается: чтобы изменить проект, импортируйте его как папку проекта
+{} was changed by another program since it was read: open it again and repeat the changes	{} изменён другой программой после чтения: откройте его снова и повторите изменения

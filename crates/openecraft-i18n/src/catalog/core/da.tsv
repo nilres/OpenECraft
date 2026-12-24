@@ -3081,3 +3081,5 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 … {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} er arkivet af en projektmappe og læses kun: importér det som projektmappe for at ændre projektet
+{} was changed by another program since it was read: open it again and repeat the changes	{} er ændret af et andet program, siden det blev læst: åbn det igen, og gentag ændringerne

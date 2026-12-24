@@ -3082,3 +3082,5 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} este arhiva unui dosar de proiect și este doar citită: importați-o ca dosar de proiect pentru a modifica proiectul
+{} was changed by another program since it was read: open it again and repeat the changes	{} a fost modificat de alt program de la citire: deschideți-l din nou și repetați modificările

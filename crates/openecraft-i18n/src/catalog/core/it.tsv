@@ -3083,3 +3083,5 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} è l'archivio di una cartella di progetto e viene solo letto: importarlo come cartella di progetto per modificare il progetto
+{} was changed by another program since it was read: open it again and repeat the changes	{} è stato modificato da un altro programma dopo la lettura: aprirlo di nuovo e ripetere le modifiche

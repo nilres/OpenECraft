@@ -3080,3 +3080,5 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 … {} more rows – see Reports window / CSV export	… ще рядків: {} – див. вікно звітів / експорт CSV
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} — архів папки проєкту, він лише читається: щоб змінити проєкт, імпортуйте його як папку проєкту
+{} was changed by another program since it was read: open it again and repeat the changes	{} змінено іншою програмою після читання: відкрийте його знову й повторіть зміни

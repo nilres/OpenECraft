@@ -32,13 +32,10 @@ fn the_storage_folder_module_is_named_only_inside_store() {
 }
 
 /// Files that still call the folder functions through the `store::split_folder` facade:
-/// `is_index` and `place` (paths) and `Tracked` / `save_tracked` / `open_tracked` (a save that
-/// compares with the files read). A project folder (`.oecproj`) goes through `ProjectFolderStore`;
-/// only the split `.oecp` format keeps these callers until it is retired (roadmap 3.2 PR 5), because
-/// `FolderStore` counts no foreign changes yet. This list may only shrink.
+/// `is_index` and `place` (paths) and `Tracked` / `open_tracked`. Everything else goes through
+/// `FolderStore`, which counts the changes of other programs; the editor's session and window
+/// follow (roadmap 3.2). This list may only shrink.
 const SPLIT_FOLDER_CALLERS: &[&str] = &[
-    // split `.oecp` save and open with `Tracked` foreign tracking; also `place` for a new manifest
-    "cli/src/session.rs",
     // split `.oecp` save and open with `Tracked` foreign tracking (the editor-neutral session)
     "crates/openecraft-session/src/session.rs",
     // tests of the split `.oecp` foreign tracking of the session
@@ -47,10 +44,6 @@ const SPLIT_FOLDER_CALLERS: &[&str] = &[
     "openecraft/src/app.rs",
     // opens a split `.oecp` through `open_tracked`; `place` for the manifest of a new project folder
     "openecraft/src/app/files.rs",
-    // split `.oecp` save through `save_tracked`
-    "crates/openecraft-panes/src/io.rs",
-    // the project server stores shared projects in the split format
-    "project-server/src/store.rs",
 ];
 
 #[test]
@@ -108,7 +101,8 @@ fn wire_numbers_are_written_only_by_the_load_migration() {
 /// Files that still read and write a project folder through `ProjectFolder` itself (load,
 /// save, commit, archive, import) instead of the `ProjectStore` trait (`ProjectFolderStore`,
 /// roadmap 3.2). New code goes through the trait; this list may only shrink.
-/// What is left is the archive (`.oecz`) of a folder: it packs the `models/` and `library/`
+/// What is left is the archive (`.oecz`) of a folder (one of a project without a folder is
+/// `ArchiveStore`): it packs the `models/` and `library/`
 /// files of the folder itself, which are no part of a store's project.
 const PROJECT_FOLDER_CALLERS: &[&str] = &["cli/src/tools/management.rs", "openecraft/src/app/projects_ui.rs"];
 
