@@ -1483,8 +1483,10 @@ fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("cable");
         let ends = a.str("ends").map(|e| ShieldEnds::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield ends: {}", e)))).transpose()?;
-        let id = prj.new_id();
+        // A row made takes the next id; without one the id is not used up.
+        let (id, next) = prj.peek_id();
         let c = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable {}", tag)))?;
+        let rows = c.shields.len();
         if let Some(v) = a.value("shielded").and_then(Value::as_bool) {
             c.set_shielded(v, || id);
         }
@@ -1494,12 +1496,16 @@ fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(d) = num_in(a, "diameter", 0.0, NO_MAX)? {
             c.diameter = d;
         }
-        Ok(json!({
+        let answer = json!({
             "cable": c.tag,
             "shielded": routing3d::is_shielded(c),
             "ends": c.shield_ends().key(),
             "diameter_mm": (routing3d::cable_diameter(c) * 10.0).round() / 10.0,
-        }))
+        });
+        if c.shields.len() > rows {
+            prj.next_id = next;
+        }
+        Ok(answer)
     })
 }
 
@@ -1674,8 +1680,21 @@ fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let id = prj.new_id();
             cores.push(prj.cables[index].core_row_mut(name, || id).ok_or_else(|| no_core(name, tag))?.id);
         }
-        let id = prj.new_id();
         let name = a.str("name").map(str::trim).unwrap_or_default().to_string();
+        // The first row over all cores or of extent `none` decides: one that says the opposite takes the new extent,
+        // since a row beside it would change nothing.
+        let decides = matches!(extent, ShieldExtent::All | ShieldExtent::None);
+        let opposite = prj.cables[index].overall_shield().filter(|s| decides && s.extent != extent).map(|s| s.id);
+        if let Some(id) = opposite {
+            if let Some(s) = prj.cables[index].shields.iter_mut().find(|s| s.id == id) {
+                s.extent = extent;
+                if !name.is_empty() {
+                    s.name = name;
+                }
+            }
+            return Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }));
+        }
+        let id = prj.new_id();
         prj.cables[index].shields.push(Shield { id, name, extent, cores, ..Default::default() });
         Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }))
     })

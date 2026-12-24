@@ -302,8 +302,17 @@ fn the_shield_of_a_cable_is_its_shield_row() {
     run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": id })).unwrap();
     s.project_mut().unwrap().cables[0].cable_type = "LiYCY 4x0.5".into();
     assert!(s.project().unwrap().cable("-W1").unwrap().is_shielded());
-    run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "none" })).unwrap();
+    let none = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "none" })).unwrap();
     assert!(!s.project().unwrap().cable("-W1").unwrap().is_shielded());
+    // The opposite is the same row turned, not a second one that decides nothing.
+    let all = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "all", "name": "S1" })).unwrap();
+    assert_eq!(all["shield"], none["shield"]);
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    assert_eq!((cable.is_shielded(), cable.shields.len(), cable.shields[0].name.as_str()), (true, 1, "S1"));
+    // Set to what it is, nothing changes: no id is used up.
+    let next = s.project().unwrap().next_id;
+    run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": true })).unwrap();
+    assert_eq!(s.project().unwrap().next_id, next);
 }
 
 #[test]

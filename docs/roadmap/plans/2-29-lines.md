@@ -162,8 +162,13 @@ Split by reader area (claimed on #1187):
   while a row carries a connection and a page changed holds a wire of a cable). Edit benchmark (`benches/speed.rs
   -- scaling`, own edit, release): netlists built for every edit 62.0 ms on 500 pages and 249.9 ms on 2,000 (CI limits
   3 and 10 ms); without a netlist where the pages changed hold no wire of a cable, and `settle_given` reading the named
-  pages only, 0.1 ms and 0.2 ms. An edit of a page with a wire of a cable still builds the netlists of the whole project
-  (about the first numbers); limiting them to the nets the edit touched needs a netlist of some nets.
+  pages only, 0.1 ms and 0.2 ms. On a page with a wire of a cable the page before and after the edit is compared first
+  (`netlist::same_connections`): where the groups of connection points its cables join are the same, wherever they are
+  drawn, no netlist is built. The netlists of the whole project (about the first numbers) are left for an edit that does
+  change what a cable joins, for a net that is moved while drawn routes are traced on it, and for an edit beyond the
+  pages. The marks of a revision take the cores of the wires from the connections of the analysis and keep the pages of
+  the revision with theirs (`revision::pending_with`). Both are not measured yet (the bench has the case: "own edit on a
+  page with a cable").
   Review of #1658: wires that leave the pages take the core they show into their field (`line::give_shown`: clips,
   saved macros; `rekey`: the wires an option switches off, also with their page); `follow_rows` frees the row of a
   lost field only where it carries a connection that field named and did before the step; `assign` keeps a row while
@@ -181,7 +186,9 @@ Split by reader area (claimed on #1187):
   ends of a cable without a shield, which nothing read, keep a row of extent `none`). Test: every sample with
   the fields of an older file moved onto rows reads each cable shielded and connected the same, finds the same
   and saves byte-stable. Writes of the fields are a ratchet (`openecraft/src/conventions/shield_text.txt`, left:
-  the EMC class flag). No format raise: 2026.12.22 is unreleased and part 4 did not raise either.
+  the EMC class flag). No format raise: 2026.12.22 is unreleased and part 4 did not raise either. Cables that come in
+  from elsewhere (a clip or macro, a subproject, another project) have their fields moved too (`Project::migrate_shields`),
+  and `add_shield` turns a deciding row of the opposite extent instead of adding one that decides nothing.
 
 ### PR 4 to 6
 
