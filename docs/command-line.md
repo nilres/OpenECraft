@@ -578,6 +578,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   changes and the pre-commit hook refuses the commit; run them again after the call.
   While its tools work on a branch of the project (`branch_switch`) the server is not the host: it writes the
   files before, and hosts or joins the folder again when it goes back to the project.
+  Programs of the same user on this computer join without a question; a program of another
+  user (a terminal server) waits until the agent's user lets it in: the server tells the
+  agent of each request with its code, `share_requests` lists them and `share_deny` keeps
+  one out. `share_approve` lets one in: an agent may do it only when the setting
+  `OPENECRAFT_AGENTS_APPROVE_JOINS=true` is set (off by default); otherwise the user does
+  it in a terminal, with `share_requests --project <folder>` and then
+  `share_approve --project <folder> --code "123 456"`. An editor is asked for each time
+  a program joins to edit, a reader once per project; a run that has to be let in waits up to
+  two minutes and tells the code on stderr. The code is new for each request. A run that joins a host that is not the one met before (another
+  key, a lookalike name, a known key under another name), or when the list of known computers cannot be read, sends it nothing and fails with the host's key to compare; after the
+  user compared it with the key the host shows (`host_key` of `share_requests`, the
+  window Known computers of the editor), `--confirm-host <key>` (or the variable
+  `OPENECRAFT_CONFIRM_HOST`) on the command line lets it through. The tool
+  `share_confirm_host` does the same for an agent only when the setting
+  `OPENECRAFT_AGENTS_CONFIRM_HOST=true` is set (off by default); otherwise it refuses and
+  tells the agent to ask its user.
 
 - **Ids of new objects.** Every computer that edits a split project or project folder
   creates its objects under a client number of its own, so two people who add objects

@@ -197,9 +197,10 @@ fn store_modules_call_files_only_through_the_file_system_layer() {
 
 /// Functions of store modules that may read the clock of std: the writer thread of the
 /// operation journal (its batching and flush timers), which runs only where there are
-/// threads (not in the browser, where the journal writes inline). The rest of the file is
+/// threads (not in the browser, where the journal writes inline), and the deadline of the
+/// handshake of a share on its socket (the browser has none). The rest of the file is
 /// checked, its imports too.
-const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run(")];
+const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run("), ("crates/openecraft-core/src/store/share/wire.rs", "fn deadline(")];
 
 /// Modules outside the store that it calls and that must not read the clock of std either:
 /// the record of the computer the working copy keeps (its temporary file).
