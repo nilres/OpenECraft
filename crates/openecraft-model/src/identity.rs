@@ -128,7 +128,7 @@ impl Project {
     }
 
     /// The ids of all objects, and 0 for the project itself.
-    fn live_ids(&self) -> BTreeSet<u64> {
+    pub(crate) fn live_ids(&self) -> BTreeSet<u64> {
         self.object_ids().into_iter().chain([0]).collect()
     }
 
@@ -320,7 +320,7 @@ impl Project {
     /// `only` names the one field of the project to walk ([`REF_FIELDS`]); `None` walks them all.
     /// `unsettled`: a page whose holders are bound as their texts say is left out ([`page_settled`]), as the
     /// walk would change nothing on it and copy it if it is shared.
-    fn each_ref_mut(
+    pub(crate) fn each_ref_mut(
         &mut self,
         only: Option<&str>,
         unsettled: bool,
@@ -903,7 +903,7 @@ pub(crate) struct Cables<'a> {
 }
 
 impl<'a> Cables<'a> {
-    fn of(cables: &'a [crate::model::Cable]) -> Self {
+    pub(crate) fn of(cables: &'a [crate::model::Cable]) -> Self {
         Cables { cables, maps: std::cell::OnceCell::new() }
     }
 
