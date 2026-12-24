@@ -1396,6 +1396,9 @@ impl App {
                 self.updater.restart = restart;
                 self.keep_reopen_folder();
                 if self.shutdown.is_none() {
+                    // The last fold is over before the caches of its folder are written.
+                    self.session.finish_fold();
+                    self.parked.iter_mut().for_each(|p| p.session.finish_fold());
                     // Unsaved changes here were discarded in the dialog.
                     self.shell.discarded = self.session.dirty();
                     // The open caches of the projects of the other windows are written too.

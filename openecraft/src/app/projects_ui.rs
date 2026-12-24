@@ -629,6 +629,7 @@ impl App {
     fn start_archive(&mut self, ctx: &egui::Context, opts: ArchiveOptions) {
         // Those of the project too (its report definitions); asked for by the job, as an export does.
         let reports = self.plugins.report_list();
+        self.session.finish_fold();
         let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
         let folder = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok());
         // The files beside the project are read now: the window's saves go on while the job runs.
