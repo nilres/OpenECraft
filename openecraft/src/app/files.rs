@@ -109,6 +109,10 @@ impl App {
 
     /// [`App::save`] on the window's thread: done when it returns, but for a server and the browser.
     fn save_here(&mut self, ctx: &egui::Context, save_as: bool) {
+        // A job rewrites the files of the folder: the journal keeps the changes, they follow after it.
+        if !save_as && self.session.files_held() {
+            return self.notify(ctx, tr("The project folder is being reorganised: your changes are kept and written when that is done"));
+        }
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();
         // The record of the counter before the files that hold the new ids: without it
@@ -844,6 +848,7 @@ impl App {
                 }
                 Ok(Done::FloorPlan { sheets: Err(e), .. }) => self.notify_error(ctx, tr_fmt!("Floor plan import failed: {}", e)),
                 Ok(Done::RefDrawings(read)) => self.ref_drawings_read(ctx, read),
+                Ok(Done::Reorganized(done)) => self.reorganized(ctx, done),
                 Err(err) => self.notify_error(ctx, tr_fmt!("{} stopped with an error: {}", job.label, err)),
             }
         }
