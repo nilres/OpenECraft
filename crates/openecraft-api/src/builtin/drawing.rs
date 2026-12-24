@@ -166,8 +166,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Adds a user symbol showing a picture (PNG, JPEG) or an SVG / DXF drawing, sized in mm, with named connection points over it; its insertion point is the top left corner"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the symbol")),
-            param("file", Kind::Str, tr_const!("File name of the picture (.png, .jpg, .svg, .dxf)")),
-            param("data", Kind::Str, tr_const!("Content of the file in base64; an SVG drawing also as its text")),
+            param("file", Kind::Str, tr_const!("File name of the picture (.png, .jpg, .svg, .dxf)")).no_file(),
+            param("data", Kind::Str, tr_const!("Content of the file in base64; an SVG drawing also as its text")).no_file(),
             param("width", Kind::Num, tr_const!("Width in mm")),
             optional("height", Kind::Num, tr_const!("Height in mm (default: the aspect ratio of the picture)")),
             optional("pins", Kind::Str, tr_const!("Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards")),
@@ -2880,7 +2880,9 @@ fn add_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let cable = a.str("cable").unwrap_or_default();
     let id = cabledef::add(prj, i, from, to, cable);
     let def = prj.pages[i].cable_defs.iter().find(|c| c.id == id).cloned().unwrap_or_default();
-    let cores: Vec<Value> = prj.pages[i].wires.iter().filter(|w| !def.cable.is_empty() && w.cable == def.cable).map(|w| json!({ "wire": w.id, "core": w.core })).collect();
+    // The core each wire shows: its row's (plan 2.29 PR 3b-2), else its own field.
+    let shown = if def.cable.is_empty() { Vec::new() } else { openecraft_core::line::cores_of(prj, &def.cable) };
+    let cores: Vec<Value> = shown.iter().filter(|w| w.0 == i).map(|w| json!({ "wire": w.1, "core": w.2 })).collect();
     let assignment = cabledef::plan(prj, i, def.a, def.b, &def.cable);
     Ok(json!({ "id": id, "cable": def.cable, "cores": cores, "assignment": assignment_json(&assignment) }))
 }

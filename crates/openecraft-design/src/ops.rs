@@ -1211,6 +1211,8 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
 pub fn copy_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip {
     let mut clip = copy(&prj.pages[page_i], sel);
     clip.include_project_data(prj);
+    // The cores on the rows go with the wires; the step of the paste moves them onto the rows there.
+    crate::line::give_shown(prj, &mut clip.wires);
     clip
 }
 
@@ -2163,13 +2165,16 @@ pub fn apply_project_cable_part(prj:&mut Project,index:usize,part:&Part)->bool {
 /// After the cores of cable `tag` were renamed (a part with other core designations,
 /// `old` the designations before): its wires with a core the cable no longer has take
 /// the free core at the same place of the list, else the next free one, so that
-/// "1 2 3 4" becomes "BN BK GY GNYE". All wires of one core keep sharing it. Returns
-/// the number of wires changed.
+/// "1 2 3 4" becomes "BN BK GY GNYE". All wires of one core keep sharing it, and so does
+/// the row of a core that carries a connection (plan 2.29 PR 3b-2: the core its wires show)
+/// where [`Cable::rename_core_rows`] left it under its old name. Returns the number of wires
+/// and rows changed.
 pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
     let Some(cable)=prj.cables.iter_mut().find(|c|c.tag==tag) else {return 0};
     cable.rename_core_rows(old);
     let new=cable.core_list();
-    let cores:BTreeSet<String>=prj.pages.iter().flat_map(|page|&page.wires).filter(|w|w.cable==tag && !w.core.is_empty()).map(|w|w.core.clone()).collect();
+    let carried:Vec<String>=cable.core_rows.iter().filter(|r|r.connection.is_some()).map(|r|r.name.clone()).collect();
+    let cores:BTreeSet<String>=prj.pages.iter().flat_map(|page|&page.wires).filter(|w|w.cable==tag && !w.core.is_empty()).map(|w|w.core.clone()).chain(carried).collect();
     let mut free:Vec<&String>=new.iter().filter(|c|!cores.contains(*c)).collect();
     let mut gone:Vec<&String>=cores.iter().filter(|c|!new.contains(c)).collect();
     gone.sort_by_key(|c|old.iter().position(|o|o==*c).unwrap_or(usize::MAX));
@@ -2182,6 +2187,17 @@ pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
     let mut changed=0;
     for w in prj.pages.iter_mut().flat_map(|page|&mut page.wires).filter(|w|w.cable==tag) {
         if let Some(core)=map.get(&w.core) {w.core=core.clone();changed+=1;}
+    }
+    if let Some(cable)=prj.cables.iter_mut().find(|c|c.tag==tag) {
+        for (from,to) in &map {
+            let Some(at)=cable.core_rows.iter().position(|r|r.name==*from && r.connection.is_some()) else {continue};
+            // The free core may have a row of its own already, which then takes the connection.
+            match cable.core_rows.iter().position(|r|r.name==*to) {
+                Some(free)=>{cable.core_rows[free].connection=cable.core_rows[at].connection.take();}
+                None=>cable.core_rows[at].name=to.clone(),
+            }
+            changed+=1;
+        }
     }
     changed
 }
