@@ -274,7 +274,10 @@ impl ManagerApp {
             if ui.add_enabled(!self.client.busy(), egui::Button::new(tr("Connect"))).clicked() || enter {
                 self.client.check(&ctx);
             }
-            ui.menu_button(tr("Advanced"), |ui| openecraft_ui::encryption::switch(ui, &mut self.require_encryption));
+            ui.menu_button(tr("Advanced"), |ui| {
+                openecraft_ui::encryption::switch(ui, &mut self.require_encryption);
+                openecraft_ui::encryption::trusted_list(ui);
+            });
             ui.separator();
             match self.client.info.clone() {
                 Some(info) => {
@@ -830,6 +833,7 @@ impl eframe::App for ManagerApp {
         }
         self.dialogs(&ctx);
         self.legal_window(&ctx);
+        openecraft_ui::encryption::trust_dialog(&ctx);
 
         let title = format!("{} – {}{}", tr("OpenECraft parts manager"), self.client.url, if self.session.dirty() { " *" } else { "" });
         if title != self.title {

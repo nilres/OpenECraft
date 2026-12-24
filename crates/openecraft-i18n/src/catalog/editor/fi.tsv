@@ -758,6 +758,7 @@ Close shared project	Sulje jaettu projekti
 Closed / filled	Suljettu / täytetty
 Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
+Closed segment	Suljettu osuus
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
@@ -2012,7 +2013,6 @@ Load template…	Lataa malli…
 Loading changes…	Ladataan muutoksia…
 Loading the project access…	Ladataan projektin käyttöoikeuksia…
 Loading the properties of {}…	Ladataan projektin {} ominaisuuksia…
-Loads	Kuormat
 Local file	Paikallinen tiedosto
 Local file: {}	Paikallinen tiedosto: {}
 Local recovery copy of server project: {}	Palvelinprojektin paikallinen palautuskopio: {}

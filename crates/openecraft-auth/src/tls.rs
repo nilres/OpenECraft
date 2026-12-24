@@ -102,15 +102,10 @@ fn names(host: Option<&str>) -> Vec<String> {
 /// The SHA-256 fingerprint of a certificate: 32 bytes as upper case hex pairs joined by
 /// colons, as browsers show it.
 pub fn fingerprint(cert: &[u8]) -> String {
-    Sha256::digest(cert).iter().map(|b| format!("{b:02X}")).collect::<Vec<_>>().join(":")
+    openecraft_parts::certificate::fingerprint(&Sha256::digest(cert))
 }
 
-/// The first 8 bytes of a [`fingerprint`] in four groups (`AB12-CD34-EF56-7890`): short
-/// enough to read out on the phone, long enough to tell certificates apart.
-pub fn short_code(fingerprint: &str) -> String {
-    let hex: String = fingerprint.chars().filter(|c| c.is_ascii_hexdigit()).take(16).collect();
-    hex.as_bytes().chunks(4).map(|c| String::from_utf8_lossy(c).into_owned()).collect::<Vec<_>>().join("-")
-}
+pub use openecraft_parts::certificate::short_code;
 
 /// Connections that finished the TLS handshake, for `axum::serve`; slow or failed
 /// handshakes do not hold up the others.
@@ -179,6 +174,34 @@ impl axum::serve::Listener for Listener {
     fn local_addr(&self) -> std::io::Result<Self::Addr> {
         Ok(self.local)
     }
+}
+
+/// An HTTPS server of `app` on a free port of this computer, for tests: its address. It
+/// runs until the program ends.
+#[cfg(feature = "test-support")]
+pub fn test_server(config: Arc<rustls::ServerConfig>, app: axum::Router) -> String {
+    let tcp = std::net::TcpListener::bind("127.0.0.1:0").expect("a free port");
+    let port = tcp.local_addr().expect("its address").port();
+    tcp.set_nonblocking(true).expect("nonblocking");
+    std::thread::spawn(move || {
+        let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().expect("a runtime");
+        runtime.block_on(async move {
+            let listener = Listener::serve(TcpListener::from_std(tcp).expect("the listener"), config).expect("the listener");
+            axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await.expect("the server");
+        });
+    });
+    format!("https://127.0.0.1:{port}")
+}
+
+/// [`test_server`] with a new certificate of `--tls-self-signed`: its address and the
+/// fingerprint of the certificate.
+#[cfg(feature = "test-support")]
+pub fn self_signed_test_server(name: &str, app: axum::Router) -> (String, String) {
+    let folder = std::env::temp_dir().join(format!("oec-tls-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    let config = load(&Source::SelfSigned(folder.clone())).expect("a certificate");
+    let _ = std::fs::remove_dir_all(&folder);
+    (test_server(config.server, app), config.fingerprint)
 }
 
 #[cfg(test)]
