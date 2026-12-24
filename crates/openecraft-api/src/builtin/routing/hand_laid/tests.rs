@@ -11,6 +11,41 @@ fn routes_laid_by_hand_run_as_recorded() {
     is_as_recorded("hand_laid.json", include_str!("hand_laid.json"), &result(&read));
 }
 
+/// The routes of [`laid_by_hand`] in the form of format 2026.12.22, the points beside the rules, as the version
+/// before wrote them: opened, saved and opened again, they run as recorded.
+#[test]
+fn routes_of_a_file_of_the_format_before_run_as_recorded() {
+    let old: Value = serde_json::from_str(include_str!("routes_2026.12.22.json")).unwrap();
+    let mut v: Value = serde_json::from_str(&demo_session().project().unwrap().to_json()).unwrap();
+    v["format"] = json!(20261222);
+    let last = old["route_rules"].as_array().unwrap().iter().filter_map(|r| r["id"].as_u64()).max().unwrap();
+    v["next_id"] = json!(v["next_id"].as_u64().unwrap().max(last + 1));
+    for name in ["controls", "route_rules"] {
+        v["layout"][name] = old[name].clone();
+    }
+    // The numbers of the rules depend on where the points were put into the list.
+    let recorded = |of: &Value| {
+        let mut of = of.clone();
+        let mut messages: Vec<String> = of["messages"].as_array().unwrap().iter().map(|m| m.as_str().unwrap().replace(|c: char| c.is_ascii_digit(), "")).collect();
+        messages.sort();
+        of["messages"] = json!(messages);
+        of
+    };
+    let then = recorded(&serde_json::from_str(include_str!("hand_laid.json")).unwrap());
+    let (prj, conv) = openecraft_core::archive::read_project(v.to_string().as_bytes()).unwrap();
+    let laid = old["controls"].as_array().unwrap().iter().filter(|c| c["follow"].is_string() || c["points"].as_array().is_some_and(|p| !p.is_empty())).count();
+    assert!(conv.converted() && prj.layout.route_rules.iter().filter(|r| r.lays()).count() == laid, "{:?}", conv.steps);
+    let same = |prj: &Project| {
+        let mut out = Vec::new();
+        differences("", &then, &recorded(&result(prj)), &mut out);
+        assert!(out.is_empty(), "{}", out.join("\n"));
+    };
+    same(&prj);
+    let (again, conv) = openecraft_core::archive::read_project(prj.to_json().as_bytes()).unwrap();
+    assert!(!conv.converted() && again.layout == prj.layout);
+    same(&again);
+}
+
 #[test]
 fn a_pipe_laid_by_hand_runs_as_recorded() {
     let mut s = with_project(openecraft_core::sample::example("building_services").unwrap());
