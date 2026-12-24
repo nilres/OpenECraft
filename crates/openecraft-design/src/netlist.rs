@@ -701,12 +701,23 @@ pub fn cored(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
     out
 }
 
+/// [`cored`] for the wires of page `pi` alone: the connections of the nets with a wire there,
+/// what [`wire_cores`] needs for the wires of one page.
+pub fn cored_on_page(prj: &Project, nl: &Netlist, open: &Netlist, pi: usize) -> Vec<Connection> {
+    let mut out = connections_of(prj, nl, open, |i| open.nets[i].wires.iter().any(|w| w.0 == pi));
+    by_core_rows(prj, &mut out);
+    out
+}
+
+/// The cable and core of wires (page index, wire id), as [`wire_cores`] gives them.
+pub type WireCores<'a> = HashMap<(usize, u64), (&'a str, &'a str)>;
+
 /// The cable and core of each wire (page index, wire id) as the connections that hold it read
 /// them (plan 2.29, PR 3: from the core rows): where all of them name the same core. The
 /// connections of a net without traced routes share its wires, so a wire of several cores, one
 /// of a connection without a core and one of no connection is left out: its own fields are what
 /// is known of it.
-pub fn wire_cores(connections: &[Connection]) -> HashMap<(usize, u64), (&str, &str)> {
+pub fn wire_cores(connections: &[Connection]) -> WireCores<'_> {
     // The connections of a net share one list of its wires: each list is walked once.
     type Held<'a> = Option<(&'a str, &'a str)>;
     let mut lists: HashMap<*const [(usize, u64)], (&Connection, Held)> = HashMap::new();
@@ -731,7 +742,7 @@ pub fn wire_cores(connections: &[Connection]) -> HashMap<(usize, u64), (&str, &s
 
 /// The cable and core of wire `w` on page `page`: those its connections read ([`wire_cores`]),
 /// else its own fields.
-pub fn wire_core<'a>(cores: &HashMap<(usize, u64), (&'a str, &'a str)>, page: usize, w: &'a crate::model::Wire) -> (&'a str, &'a str) {
+pub fn wire_core<'a>(cores: &WireCores<'a>, page: usize, w: &'a crate::model::Wire) -> (&'a str, &'a str) {
     cores.get(&(page, w.id)).copied().unwrap_or((&w.cable, &w.core))
 }
 
@@ -1019,16 +1030,21 @@ type Sourced<'a> = (Vec<[PinRef; 2]>, Vec<Option<&'a crate::model::Wire>>);
 /// its target. The connection points no cable runs to (a device wired on another page,
 /// a target whose sources have no connection point in the net) are chained in
 /// schematic order first, each connection with the cable at its later connection point.
-/// `None` when a cable of the net names none.
+/// `None` when a cable of the net names none. The cables of the net are those its wires name and
+/// those whose core rows carry a connection between two of its connection points (plan 2.29,
+/// PR 3b-2: below the funnel, so read from the rows themselves).
 fn sourced_pairs<'a>(prj: &'a Project, net: &Net) -> Option<Sourced<'a>> {
     if !per_connection(prj, net) {
         return None;
     }
     let wires = crate::wirenum::wires_of(prj, net);
+    let ends: HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+    let carried = |c: &crate::model::Cable| c.core_rows.iter().filter_map(|r| r.connection).any(|k| k.ends().iter().all(|e| ends.contains(e)));
+    let rows = prj.cables.iter().filter(|c| carried(c)).map(|c| c.tag.as_str());
     let mut tags: Vec<&str> = Vec::new();
-    for w in &wires {
-        if !w.cable.is_empty() && !tags.contains(&w.cable.as_str()) {
-            tags.push(w.cable.as_str());
+    for tag in wires.iter().map(|w| w.cable.as_str()).filter(|t| !t.is_empty()).chain(rows) {
+        if !tags.contains(&tag) {
+            tags.push(tag);
         }
     }
     if tags.is_empty() {

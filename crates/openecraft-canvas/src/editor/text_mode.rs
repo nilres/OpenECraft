@@ -454,6 +454,7 @@ impl Editor {
             computed = text_fields::fields(prj, idx, (&an.netlist, &an.open), page_i, &owners, &self.core_labels);
             &computed
         };
+        let cores = openecraft_core::netlist::wire_cores(&an.connections);
         let mut out = Vec::new();
         for (h, _) in moving {
             let Some(f) = fields.iter().find(|f| f.owner == h.0 && f.key == h.1) else { continue };
@@ -463,14 +464,15 @@ impl Editor {
                 p(middle.x.clamp(b.min.x, b.max.x), middle.y.clamp(b.min.y, b.max.y))
             } else if let Some(w) = page.wires.iter().find(|w| w.id == h.0) {
                 // The core where it crosses its cable definition line, the cable tag on that line.
-                let crossing = w.point_at(cabledef::core_position(page, w));
+                let cable = openecraft_core::netlist::wire_core(&cores, page_i, w).0;
+                let crossing = w.point_at(cabledef::core_position(page, w, cable));
                 match h.1 {
                     // The middle of the straight wire of the connection the label goes to when dropped.
                     FieldKey::Label(i) => w.labels.get(i).and_then(|l| text_fields::label_segment(prj, page_i, w.id, l.position(w))).map_or(w.a, |(_, mid)| mid),
                     FieldKey::Core(render::CoreText::Cable) => page
                         .cable_defs
                         .iter()
-                        .filter(|d| d.cable == w.cable && cabledef::wire_crossing(w, d.a, d.b).is_some())
+                        .filter(|d| d.cable == cable && cabledef::wire_crossing(w, d.a, d.b).is_some())
                         .map(|d| text_frames::nearest_on(d.a, d.b, middle))
                         .min_by(|a, b| a.dist(middle).total_cmp(&b.dist(middle)))
                         .unwrap_or(crossing),

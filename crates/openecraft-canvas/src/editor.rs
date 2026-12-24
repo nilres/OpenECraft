@@ -1941,7 +1941,8 @@ impl Editor {
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
-        self.core_labels = render::core_labels_with_index(prj, idx, page_i);
+        let cores = openecraft_core::netlist::wire_cores(&an.connections);
+        self.core_labels = render::core_labels_with_index(prj, idx, &cores, page_i);
         self.core_label_page = Some(prj.pages[page_i].id);
         self.core_label_hits = self.core_labels.iter().map(|l| {
             let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(openecraft_core::text_height::em(render::SMALL_SIZE, openecraft_core::text_height::UBUNTU_LIGHT_CAP) * self.zoom), Color32::WHITE);
@@ -2123,14 +2124,14 @@ impl Editor {
         let mut links = Vec::new();
         if self.gpu_pages && !self.page_gpu.failed() {
             let mut b = crate::scene2d::SceneBuilder::default();
-            render::draw_page_with_core_labels(&mut b, prj, idx, an, page_i, &opts, &self.core_labels);
+            render::draw_page_with_core_labels(&mut b, prj, idx, an, page_i, &opts, (&self.core_labels, &cores));
             links = self.paint_scene(&painter, rect, origin, &pal, prj.pages[page_i].id, b);
         } else {
             (self.scene, self.scene_stats) = (None, None);
         }
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() };
         if self.scene.is_none() {
-            render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
+            render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, (&self.core_labels, &cores));
         }
         if let Some(live) = &self.live {
             openecraft_core::simulation::live::draw(&mut d, live, self.live_phase);
@@ -2181,7 +2182,7 @@ impl Editor {
             // While something is dragged in, only it is previewed, not the tool.
             if let (Some(sn), true, false) = (snapped, editable, placement_drag) {
                 let mut g = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror: None, textures: None, links: Vec::new() };
-                self.previews(&mut g, prj, idx, page_i, w, sn);
+                self.previews(&mut g, prj, an, page_i, w, sn);
             }
             if (self.tool != Tool::Select || self.full_crosshair || placement_drag)
                 && (editable || self.tool.is_review() || self.tool == Tool::Select)
@@ -2399,7 +2400,7 @@ impl Editor {
         out
     }
 
-    fn previews(&mut self, g: &mut EguiDraw<'_>, prj: &Project, idx: &Index, page_i: usize, world: P, sn: P) {
+    fn previews(&mut self, g: &mut EguiDraw<'_>, prj: &Project, an: &Analysis, page_i: usize, world: P, sn: P) {
         let page = &prj.pages[page_i];
         match self.tool.clone() {
             Tool::Place(key) => {
@@ -2492,7 +2493,8 @@ impl Editor {
             Tool::CableDef => {
                 if let Some(&a) = self.pts.first() {
                     g.line(a, sn, render::SYMBOL_W, Ink::Ghost, false);
-                    let preview = cabledef::plan_with_uses(prj, page_i, a, sn, &self.cable_target, idx.cable_cores.get(&self.cable_target).map_or(&[][..], Vec::as_slice));
+                    let uses = openecraft_core::render::cable_wires(prj, &an.connections).remove(&self.cable_target).unwrap_or_default();
+                    let preview = cabledef::plan_with_uses(prj, page_i, a, sn, &self.cable_target, &uses);
                     g.text(sn + p(2.0, 3.0), &preview.summary(), render::SMALL_SIZE, Anchor::Left, VAnchor::Top, Ink::Ghost);
                     for id in cabledef::crossed_wires(page, a, sn) {
                         if let Some(w) = page.wires.iter().find(|w| w.id == id) {

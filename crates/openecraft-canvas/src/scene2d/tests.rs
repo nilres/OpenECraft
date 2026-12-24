@@ -16,7 +16,7 @@ fn screen() -> Opts {
 fn record(prj: &Project, page: usize, opts: &Opts, prev: Option<&Scene>) -> Scene {
     let (idx, an) = (Index::build(prj), Analysis::build(prj));
     let mut b = SceneBuilder::default();
-    render::draw_page_with_core_labels(&mut b, prj, &idx, &an, page, opts, &[]);
+    render::draw_page_with_core_labels(&mut b, prj, &idx, &an, page, opts, (&[], &Default::default()));
     b.finish(prev)
 }
 
@@ -119,7 +119,7 @@ fn the_links_are_those_the_painter_collects() {
     let mut linked = 0;
     for page in 0..prj.pages.len() {
         let mut links = Links::default();
-        render::draw_page_with_core_labels(&mut links, &prj, &idx, &an, page, &screen(), &[]);
+        render::draw_page_with_core_labels(&mut links, &prj, &idx, &an, page, &screen(), (&[], &Default::default()));
         let scene = record(&prj, page, &screen(), None);
         assert_eq!(scene.links, links.0, "page {page}");
         linked += usize::from(!links.0.is_empty());
@@ -264,7 +264,7 @@ fn a_model_view_page_stays_on_its_sheet() {
     let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
     for dir in [ViewDir::Front, ViewDir::Left, ViewDir::Top, ViewDir::Iso] {
         prj.pages[at].model.dir = dir;
-        let draw = |d: &mut dyn Draw| render::draw_page_with_core_labels(d, &prj, &idx, &an, at, &screen(), &[]);
+        let draw = |d: &mut dyn Draw| render::draw_page_with_core_labels(d, &prj, &idx, &an, at, &screen(), (&[], &Default::default()));
         let sheet = openecraft_core::frame::of_page(&prj, at).area();
         for m in [painter_mesh(Pos2::ZERO, 1.0, 1.0, false, &draw), scene_mesh(Pos2::ZERO, 1.0, 1.0, false, &draw)] {
             let over = overshoot(&m, pos2(sheet.min.x, sheet.min.y), pos2(sheet.max.x, sheet.max.y));

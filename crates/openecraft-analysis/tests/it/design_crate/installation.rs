@@ -727,6 +727,31 @@ fn two_two_way_switches_are_joined_by_their_travellers() {
     assert!(mine.is_empty(), "{mine:?}");
 }
 
+/// Plan 2.29 PR 3b-2: the connections of cables looped from device to device are paired from
+/// the core rows (their cables name source and target), without the cable and core of the wires.
+#[test]
+fn looped_cables_pair_their_connections_from_the_core_rows() {
+    let (mut prj, ri) = room();
+    let f2 = f2(&prj);
+    let a = { let q = before_wall(&prj, ri, 2, 200.0); add_device(&mut prj, &f2, "GEN.SW-2WAY-UP", ri, q, &Options::default()) }.unwrap();
+    let opts = Options { from: Some(a), ..Default::default() };
+    let b = { let q = before_wall(&prj, ri, 3, 200.0); add_device(&mut prj, &f2, "GEN.SW-2WAY-UP", ri, q, &opts) }.unwrap();
+    { let q = inside(&prj, ri, 0.5, 0.5); add_device(&mut prj, &f2, "GEN.LAMP-CEILING-LED", ri, q, &Options { from: Some(b), ..Default::default() }) }.unwrap();
+    openecraft_core::line::sync(&mut prj);
+    let read = |prj: &Project| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let mut v: Vec<_> = openecraft_core::netlist::connections(prj, &nl, &open).into_iter().filter(|c| !c.cable.is_empty()).map(|c| (c.key, c.cable, c.core)).collect();
+        v.sort();
+        v
+    };
+    let before = read(&prj);
+    assert!(before.len() > 2, "{before:?}");
+    for w in prj.pages.iter_mut().flat_map(|pg| &mut pg.wires) {
+        (w.cable, w.core) = Default::default();
+    }
+    assert_eq!(read(&prj), before);
+}
+
 #[test]
 fn a_junction_box_passes_on_the_loads_behind_it() {
     let (mut prj, ri) = room();
