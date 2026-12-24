@@ -953,7 +953,7 @@ impl PanelUi {
     /// they are selected are `selected_wire` and `selected_route`.
     pub(super) fn routing_lines_3d(&self, prj: &Project, an: &Analysis, shown: &[usize], to_view: &dyn Fn(Option<usize>, [f32; 3]) -> [f32; 3], selected_wire: Option<usize>, selected_route: Option<&str>) -> Vec<RouteLine> {
         let pos = openecraft_core::panel::positions(&prj.layout);
-        let mut out = Vec::new();
+        let mut out = self.network_lines_3d(prj, an, shown, to_view);
         for &k in shown {
             let e = &prj.layout.enclosures[k];
             let g = |q: [f32; 3]| to_view(Some(k), [q[0] + pos[k][0], q[1] + pos[k][1], q[2] + pos[k][2]]);
@@ -988,7 +988,6 @@ impl PanelUi {
                 }
             }
         }
-        self.network_lines_3d(prj, an, shown, to_view, &mut out);
         // Where lines pass a cable gland or wall penetration: line and point (the one
         // before it, the next one behind it).
         let mut through: Vec<(usize, usize)> = Vec::new();

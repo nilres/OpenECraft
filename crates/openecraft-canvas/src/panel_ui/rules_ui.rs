@@ -179,14 +179,16 @@ impl PanelUi {
     }
 
     /// The networks of the enclosures `shown` in the 3D view, on top of what is in them.
-    pub(super) fn network_lines_3d(&self, prj: &Project, an: &Analysis, shown: &[usize], to_view: &dyn Fn(Option<usize>, [f32; 3]) -> [f32; 3], out: &mut Vec<RouteLine>) {
+    pub(super) fn network_lines_3d(&self, prj: &Project, an: &Analysis, shown: &[usize], to_view: &dyn Fn(Option<usize>, [f32; 3]) -> [f32; 3]) -> Vec<RouteLine> {
+        let mut out = Vec::new();
         if !self.show_network {
-            return;
+            return out;
         }
         let pos = panel::positions(&prj.layout);
         for &k in shown.iter().filter(|&&k| !prj.layout.enclosures[k].is_room()) {
-            self.network_of_3d(prj, an, k, &|q| to_view(Some(k), [q[0] + pos[k][0], q[1] + pos[k][1], q[2] + pos[k][2]]), out);
+            self.network_of_3d(prj, an, k, &|q| to_view(Some(k), [q[0] + pos[k][0], q[1] + pos[k][1], q[2] + pos[k][2]]), &mut out);
         }
+        out
     }
 
     fn network_of_3d(&self, prj: &Project, an: &Analysis, ei: usize, g: &dyn Fn([f32; 3]) -> [f32; 3], out: &mut Vec<RouteLine>) {
