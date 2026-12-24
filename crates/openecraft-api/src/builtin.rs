@@ -176,6 +176,8 @@ impl Plugin for ProjectReports {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.reports.extend(openecraft_analysis::reports::builtin());
+        // The definitions of a project can name the steps of the built-in reports too.
+        reg.report_steps.extend(openecraft_analysis::reports::steps().values().cloned());
         reg.report_source(openecraft_analysis::report_def::reports);
         Ok(())
     }
