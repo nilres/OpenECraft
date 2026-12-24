@@ -83,8 +83,10 @@ const OWN_EDIT_CABLED: Budget = Budget { name: "own edit on a page with a cable"
 /// How many times the time of an own edit may grow for four times the pages: 1 is an edit that costs what it changes, 4
 /// one that walks the project.
 const OWN_EDIT_GROWTH: f64 = 2.0;
-/// The growth in milliseconds that is noise however many times the time it is: a shorter walk of 1,500 pages is not seen.
-const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 0.5;
+/// The growth in milliseconds that is let pass however many times the time it is. Short scans are left: the search for the
+/// page, and for a created object that its id is new (up to 0.8 ms for the 1,500 pages more, measured on a desktop computer on
+/// 2026-12-24; three times that for slower ones). A walk that syncs the ids of the project adds 80 ms and more.
+const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 2.5;
 /// How often each own edit is timed; the median counts.
 const OWN_EDIT_ROUNDS: usize = 25;
 /// A device list of [`REIMPORT_ROWS`] rows imported again by the foreign keys of its system, as `import_into` applies
@@ -778,7 +780,7 @@ fn own_edits_ms(pages: usize, cabled: bool) -> [f64; 4] {
 }
 
 /// The own edits on 500 pages and, with `scaling`, on 2,000 pages too: tracked changes (roadmap 1.2) make each cost the
-/// same on both, where a walk of the project costs four times as much on the larger one, which fails.
+/// same on both but for short scans ([`OWN_EDIT_GROWTH_FLOOR_MS`]); one that syncs or compares the whole project fails.
 fn own_edit_budgets(scaling: bool) -> bool {
     let mut ok = true;
     for (budgets, cabled) in OWN_EDITS.iter().zip([false, true]) {
