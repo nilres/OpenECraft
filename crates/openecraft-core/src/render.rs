@@ -153,7 +153,7 @@ fn drawing_of<'a>(page: &'a Page, opts: &Opts) -> Option<PageGraphics<'a>> {
 /// disk is read for the call and not kept loaded (`Page::with_graphics`, plan 3.27 / 3.3), so
 /// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
-    let cores = netlist::wire_cores(&an.connections);
+    let cores = netlist::wire_cores_on_page(&an.connections, page_i);
     let labels = core_labels_with_index(prj, idx, &cores, page_i);
     if opts.drawing_ready {
         return draw_page_with_core_labels(d, prj, idx, an, page_i, opts, (&labels, &cores));

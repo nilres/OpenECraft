@@ -22,6 +22,9 @@ pub struct CablesPane {
     asked: Option<u64>,
     /// The tags of the cables shown.
     kept: Option<Vec<String>>,
+    /// The wires of each cable, and the project and the analysis they are of.
+    wires: openecraft_view::CableWires,
+    wires_of: Option<(u64, u64)>,
     error: Option<String>,
 }
 
@@ -107,7 +110,11 @@ impl CablesPane {
         // The cables by tag, the first of a tag as `Project::cable` finds it.
         let by_tag: std::collections::HashMap<&str, _> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
         // The wires of each cable, as the core rows give them.
-        let wires = openecraft_core::render::cable_wires(prj, &session.analysis.connections);
+        let state = Some((prj.generation(), session.analysis.id));
+        if self.wires_of != state {
+            (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
+        }
+        let wires = &self.wires;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for c in self.tags().iter().filter_map(|t| by_tag.get(t.as_str()).copied()) {
                 let used: Vec<(String, usize, u64)> = wires.get(&c.tag).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect();

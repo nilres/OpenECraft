@@ -746,6 +746,21 @@ fn looped_cables_pair_their_connections_from_the_core_rows() {
     };
     let before = read(&prj);
     assert!(before.len() > 2, "{before:?}");
+    // The row of a core a wire elsewhere names is out of date: its cable is none of the net.
+    let mut stale = prj.clone();
+    let mut cable = stale.cables.iter().find(|c| c.core_rows.iter().any(|r| r.connection.is_some_and(|k| before.iter().any(|b| b.0 == k)))).unwrap().clone();
+    cable.core_rows.retain(|r| r.connection.is_some_and(|k| before.iter().any(|b| b.0 == k)));
+    cable.core_rows.truncate(1);
+    (cable.id, cable.tag) = (stale.new_id(), "-WX".into());
+    let id = stale.new_id();
+    let pg = stale.pages.iter_mut().find(|pg| pg.wires.iter().any(|w| !w.cable.is_empty())).unwrap();
+    let mut w = pg.wires.iter().find(|w| !w.cable.is_empty()).unwrap().clone();
+    let far = openecraft_core::geom::p(10_000.0, 10_000.0);
+    (w.id, w.a, w.b, w.cable, w.core) = (id, w.a + far, w.b + far, cable.tag.clone(), cable.core_rows[0].name.clone());
+    (w.bend, w.cable_ref) = (None, Default::default());
+    pg.wires.push(w);
+    stale.cables.push(cable);
+    assert_eq!(read(&stale), before);
     for w in prj.pages.iter_mut().flat_map(|pg| &mut pg.wires) {
         (w.cable, w.core) = Default::default();
     }
