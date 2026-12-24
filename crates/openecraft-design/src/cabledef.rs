@@ -64,9 +64,9 @@ pub fn crossed_wires(page: &Page, a: P, b: P) -> Vec<u64> {
 }
 
 /// Position along wire `w` (0..1) of its core stroke and designation: where a cable
-/// definition line of its cable crosses it, else at 30 %.
-pub fn core_position(page: &Page, w: &Wire) -> f32 {
-    page.cable_defs.iter().filter(|d| d.cable == w.cable).find_map(|d| wire_crossing(w, d.a, d.b).map(|(_, t)| t)).unwrap_or(0.3)
+/// definition line of `cable` crosses it, else at 30 %.
+pub fn core_position(page: &Page, w: &Wire, cable: &str) -> f32 {
+    page.cable_defs.iter().filter(|d| d.cable == cable).find_map(|d| wire_crossing(w, d.a, d.b).map(|(_, t)| t)).unwrap_or(0.3)
 }
 
 /// Core designations "1 2 … n", with a protective earth core "GNYE" at the end.

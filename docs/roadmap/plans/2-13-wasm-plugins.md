@@ -19,7 +19,7 @@ A WASM plugin runs as an incremental query, cannot reach files or network, and a
   from request to answer. Every extension point is built on it. The only transport is a process per request
   (`process`). A `check`, `report` or `report_step` with `reads` (`layout`, `parts`, `pages`, `rest`) gets the project
   with only those parts and is such a query.
-- **Limits:** a process has 5 minutes and the rights of the user. Nothing passes a cancel on to it.
+- **Limits:** a process has 5 minutes (an event 30 seconds, a `before_removal` check 2 seconds) and the rights of the user. Nothing passes a cancel on to it.
 - **The browser** has no external plugins: they need processes and a folder. Its worker checks with the built-in plugins
   only (`openecraft-session/src/worker.rs`) and refuses a project whose editor has other checks.
 - **Code mode** (`openecraft-codemode`) runs JavaScript in Boa, for programs written on the spot. It loads no module.
@@ -42,7 +42,7 @@ Missing: a sandbox that runs a WASM module, a way to load one, and the browser.
 | | Desktop | Browser | Budget | Against |
 | --- | --- | --- | --- | --- |
 | **`wasmi` 2.0.6** | Yes | Yes, compiled into the editor | Fuel, memory, stack; a call that ran out of fuel can go on, so it can be cancelled | Slower than compiled code |
-| `wasmtime` 52.0.1 | Yes, fast | Not in a page | Fuel, epochs, memory | Needs Rust 1.98, CI has 1.97.0; a second runtime for the browser |
+| `wasmtime` 52.0.1 | Yes, fast | Not in a page | Fuel, epochs, memory | Needs Rust 1.98, CI has 1.97.0 (51.0.2 still builds with 1.97.0); a second runtime for the browser |
 | WebAssembly of the browser | No | Yes, fast | None: an endless loop ends only with its worker | Synchronous compiling is limited on the page's thread; other limits than the desktop |
 | `tinywasm` 0.12 beta | Yes | Yes | | A beta that needs Rust 1.100 |
 
@@ -104,6 +104,8 @@ that describes one is refused.
 | Module | 16 MiB | Refused when opened |
 | Memory of an instance, request and answer included | 512 MiB | The request fails and says so |
 | Fuel of a request | 50 billion, about 50 s of an endless loop on the desktop | The same |
+| Fuel of an `event` or `events` request | 30 billion, for the 30 s of a process | The same |
+| Fuel of a `before_removal` request | 2 billion, for the 2 s of a process: the user waits for it | The same as for a process that takes too long |
 | Cancel | Asked every 10 million fuel, about 10 ms | The request ends, nothing is kept |
 
 One request of a plugin runs at a time, so checks that run in parallel do not multiply its memory. A failed check shows
@@ -158,7 +160,11 @@ PR 2 needs PR 1; PR 3, 4 and 5 need PR 2 and nothing of each other.
   requests small. PR 2 measures the generated 2,000-page project; if that is too slow, the desktop can get a compiled
   runtime behind `Sandbox`, with fuel counted differently.
 - **Fuel is part of the runtime.** A new version of `wasmi` may count differently, so a request near the limit may pass in
-  one release and fail in the next. The limit is far above normal use.
+  one release and fail in the next.
+- **The largest projects may not fit.** The measured 2,000-page project takes up to half of the fuel and up to all of the
+  memory of a request. In proportion, one of 5,000 pages, which the nightly benchmark covers (D-R8), needs 40 to 60 billion
+  fuel and 640 MB to 1.3 GB when an entry reads `pages` with the drawings. PR 2 measures it too, with and without
+  drawings, and sets the limits from that.
 - **Large plugins.** `EnforcedLimits::strict` allows 10,000 functions and 32 parameters. Languages that bring a runtime of
   their own (Go, C#) may not fit.
 - **Browser memory.** The page has 4 GB for everything; PR 3 decides whether the worker needs a lower limit for all.

@@ -204,7 +204,8 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
 
 ### Further pull requests
 
-- **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires.
+- **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires. Built: a step concerns the line-up
+  or room its duct or path is in; cables follow the rules in the 3D routing; what is led by hand is left alone.
 - **Door crossings** (after PR 2 and the hinge loop of [#1564](https://github.com/nilres/OpenECraft/issues/1564)). Today
   every wire to a door device crosses the hinge at the height where its own way on the door ends, with a loop of 150 mm
   (`DOOR_LOOP`). A door leaf gets stored crossings that many wires share, several for each leaf. Each has its height at the
