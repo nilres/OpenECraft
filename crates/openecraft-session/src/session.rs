@@ -2152,8 +2152,9 @@ impl Session {
         let ops = std::mem::take(&mut self.prj.open);
         self.history.set_known(named.is_some());
         let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
-            // The ops do not fit the committed project (a value that is not equal to itself, a NaN, makes every op on
-            // it stale): an edit kept without a step would be lost by the next undo and never saved, so it is taken back.
+            // The ops do not fit the committed project (one no longer starts from what is there, or a value beside the
+            // pages is not equal to itself, a NaN): an edit kept without a step would be lost by the next undo and never
+            // saved, so it is taken back.
             self.drop_open();
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };

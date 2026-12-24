@@ -4376,11 +4376,17 @@ fn an_edit_beside_a_value_that_is_no_number_is_a_step() {
     let opened = json(&prj);
     let mut s = Session::new(prj, None);
     let other = s.prj.pages[page].symbols[1].id;
-    let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(5.0, 7.0))).unwrap();
-    s.apply_ops(vec![Op::Typed(op)]).unwrap();
-    assert!(s.commit(true));
+    // The second edit finds a page the first one took out of the shared ones.
+    for x in [5.0, 9.0] {
+        let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(x, 7.0))).unwrap();
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+        assert!(s.commit(true));
+        assert_eq!(s.take_notes(), Vec::<String>::new());
+        assert_eq!(s.prj.pages[page].symbols[1].pos.x, x);
+        assert_eq!(json(&s.prj), json(s.history.committed()));
+    }
+    s.undo();
     assert_eq!(s.prj.pages[page].symbols[1].pos.x, 5.0);
-    assert_eq!(json(&s.prj), json(s.history.committed()));
     s.undo();
     assert_eq!(json(&s.prj), opened);
 }

@@ -85,3 +85,43 @@ fn binding_the_devices_copies_only_the_pages_it_changes() {
     assert_eq!(copied(&before.pages, &prj.pages), [6]);
     assert_eq!((prj.pages[6].symbols[0].tag.as_str(), prj.pages[6].symbols[0].device.0), ("-K70", id));
 }
+
+/// `page_settled` leaves out no page that still has a holder to bind or to name, whichever kind of holder it is.
+#[test]
+fn every_kind_of_holder_is_bound_and_named_on_a_page_of_its_own() {
+    use crate::model::options::{Item, SwitchedOff};
+    use crate::model::{Cable, CableDef, ConnDef, Wire};
+    let symbol = SymbolInst { id: 101, tag: "-K1".into(), ..Default::default() };
+    let mut cable_symbol = SymbolInst { id: 102, tag: "-W1".into(), ..Default::default() };
+    cable_symbol.values.set_cable("-W1");
+    let wire = Wire { id: 103, cable: "-W1".into(), ..Default::default() };
+    let point = ConnDef { id: 104, cable: "-W1".into(), ..Default::default() };
+    let line = CableDef { id: 105, cable: "-W1".into(), ..Default::default() };
+    let off = |item: Item| Page { switched_off: vec![SwitchedOff { index: 0, item }], ..Default::default() };
+    let kinds = [
+        Page { symbols: vec![symbol.clone()], ..Default::default() },
+        Page { symbols: vec![cable_symbol.clone()], ..Default::default() },
+        Page { wires: vec![wire.clone()], ..Default::default() },
+        Page { conn_defs: vec![point.clone()], ..Default::default() },
+        Page { cable_defs: vec![line.clone()], ..Default::default() },
+        off(Item::Symbol(Box::new(symbol))),
+        off(Item::Symbol(Box::new(cable_symbol))),
+        off(Item::Wire(Box::new(wire))),
+        off(Item::ConnDef(point)),
+        off(Item::CableDef(line)),
+    ];
+    for (kind, page) in kinds.into_iter().enumerate() {
+        let mut prj = Project { pages: vec![Page { id: 1, ..page }].into(), cables: vec![Cable { id: 7, tag: "-W1".into(), ..Default::default() }], next_id: 1000, ..Project::default() };
+        prj.names.insert("-K1".into(), 8);
+        prj.bind_devices();
+        let ids = prj.bound_ids();
+        assert!(ids.contains(&7) || ids.contains(&8), "kind {kind} is bound: {ids:?}");
+        let id = prj.names.remove("-K1").unwrap();
+        prj.names.insert("-K2".into(), id);
+        prj.cables[0].tag = "-W2".into();
+        prj.settle_device_refs();
+        assert_eq!(prj.bound_ids(), ids, "kind {kind} keeps its id");
+        let text = serde_json::to_string(&prj.pages).unwrap();
+        assert!(!text.contains("-K1") && !text.contains("-W1"), "kind {kind} takes the new name: {text}");
+    }
+}

@@ -26,6 +26,21 @@ fn a_placement_reads_its_function_and_a_function_itself() {
     assert_eq!((prj.function_id(200), prj.function_id(100)), (Ok(100), Ok(100)));
 }
 
+/// The walk that follows new ids leaves out the pages without a link: one with a link of any kind is not one of them.
+#[test]
+fn new_ids_reach_a_block_and_a_switched_off_placement_alone_on_their_page() {
+    use crate::model::options::{Item, SwitchedOff};
+    let mut prj = project();
+    prj.pages[1].symbols[0] = SymbolInst { block: 100, ..symbol(200, "-Q1", 0, "") };
+    let parked = Item::Symbol(Box::new(symbol(300, "-Q1", 100, "")));
+    prj.pages.push(Page::new(3, "3", "", PageKind::Schematic));
+    prj.pages[2].switched_off.push(SwitchedOff { index: 0, item: parked });
+    prj.pages[0].symbols[0].id = 500;
+    renumbered(&mut prj, &BTreeMap::from([(100, 500)]));
+    assert_eq!(prj.pages[1].symbols[0].block, 500);
+    assert!(matches!(&prj.pages[2].switched_off[0].item, Item::Symbol(s) if s.function == 500));
+}
+
 #[test]
 fn a_dangling_chained_or_retagged_link_resolves_to_the_symbol_itself() {
     for (name, function, tag) in [("missing", 999, "-Q1"), ("itself", 200, "-Q1"), ("a chain", 300, "-Q1"), ("another device", 100, "-Q2")] {

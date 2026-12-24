@@ -648,6 +648,26 @@ fn a_drawing_in_memory_goes_on_disk_and_stays_equal() {
     assert_eq!(source.loads(), 0);
 }
 
+/// Roadmap 2.4, PR E5: after a save the project, its history and the copy of the folder each bind and drop
+/// drawings: a page whose drawing stays where it is stays shared.
+#[test]
+fn drawings_bound_and_dropped_copy_only_their_own_pages() {
+    let (source, other) = (Arc::new(Counted::default()), Arc::new(Counted::default()));
+    let page = |id: u64, pg: Page| Page { id, ..pg };
+    let mut prj = super::super::Project { pages: vec![page(1, Page::default()), page(2, drawn()), page(3, on_disk(&source)), page(4, on_disk(&other))].into(), ..Default::default() };
+    prj.pages.iter().for_each(|pg| _ = pg.graphics());
+    let copied = |a: &super::super::Project, b: &super::super::Project| {
+        a.pages.as_arcs().iter().zip(b.pages.as_arcs()).filter(|(a, b)| !Arc::ptr_eq(a, b)).map(|(a, _)| a.id).collect::<Vec<_>>()
+    };
+    let of: Arc<dyn GraphicsSource> = source.clone();
+    let before = prj.clone();
+    assert_eq!(prj.bind_graphics(&|pg: &Page| (pg.id == 2).then(|| (of.clone(), "h".to_string(), true))), 1);
+    assert_eq!(copied(&before, &prj), [2]);
+    let before = prj.clone();
+    assert_eq!(prj.unload_graphics(&of, |id| id == 2), 1);
+    assert_eq!(copied(&before, &prj), [3], "neither the page kept nor one of another folder");
+}
+
 #[test]
 fn a_page_on_disk_and_one_in_memory_compare_by_the_hash_of_the_file_first() {
     let source = Arc::new(Hashed::default());

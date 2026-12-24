@@ -237,19 +237,22 @@ fn counting_pages(key: u64) -> Report {
 fn the_queries_and_the_view_of_a_report_share_the_pages() {
     use crate::report_queries::{Area, Reader};
     let mut prj = crate::sample::demo_project();
+    // A draft the changes are marked since: the panel queries read the pages too.
+    prj.revisions.push(crate::model::revision::Revision { name: "A".into(), ..Default::default() });
+    prj.revision_marking.since = "A".into();
     let mut cache = QueryDb::default();
     let holders = |prj: &Project| prj.pages.as_arcs().iter().map(Arc::strong_count).min().unwrap();
     assert_eq!(holders(&prj), 1);
-    // The netlists and the index each keep a page beside their input.
+    // The netlists, the index and the panel queries each keep a page beside their input.
     let first = cache.analyse(&prj);
-    assert!(holders(&prj) >= 5, "{}", holders(&prj));
+    assert!(holders(&prj) >= 7, "{}", holders(&prj));
     let view = Reader::plain(&prj, &first).view(&[Area::Pages]);
     assert!(view.pages.as_arcs().iter().zip(prj.pages.as_arcs()).all(|(a, b)| Arc::ptr_eq(a, b)));
     drop(view);
     prj.pages[1].description = "Edited".into();
     assert_eq!(Arc::strong_count(&prj.pages.as_arcs()[1]), 1);
     cache.analyse(&prj);
-    assert!(holders(&prj) >= 5, "{}", holders(&prj));
+    assert!(holders(&prj) >= 7, "{}", holders(&prj));
 }
 
 #[test]
