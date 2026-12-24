@@ -552,6 +552,12 @@ fn a_device_edit_the_connections_do_not_read_computes_no_connections() {
     apply_same(&mut prj, &mut q, vec![op], "description");
     assert_eq!(q.recomputed("device_reads"), reads + 1, "the row is read again");
     assert_eq!(q.recomputed("connections"), conns, "the connections are not computed again");
+    // The parts of a device placed whole beside it.
+    let places = q.recomputed("places");
+    let other = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|i| !i.single_part && prj.devices.get(&i.tag).is_some_and(|d| !d.parts.is_empty())).unwrap().tag.clone();
+    let op = device_op(&prj, &other, |d| d.parts[0].count += 1);
+    apply_same(&mut prj, &mut q, vec![op], "parts of another device");
+    assert_eq!((q.recomputed("places"), q.recomputed("connections")), (places, conns), "no place is looked up again");
     assert_eq!(q.scanned(), 0);
 }
 

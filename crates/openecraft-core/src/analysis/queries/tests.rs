@@ -247,12 +247,25 @@ fn an_edit_in_one_hall_lays_the_cables_of_that_hall_only() {
     let (longer, runs) = plan(&mut q, &prj, "name and drop");
     assert_eq!((runs, longer.cable(&near).unwrap().length), (5, first.cable(&near).unwrap().length + 3.0));
 
+    // The rows of the devices at the ends are not read.
+    let jobs = q.recomputed("field_jobs");
+    prj.devices.values_mut().for_each(|d| d.parts.push(Default::default()));
+    assert_eq!((plan(&mut q, &prj, "parts of the devices").1, q.recomputed("field_jobs")), (5, jobs));
+
+    // The diameter of a cable is.
+    let i = prj.cables.iter().position(|c| c.tag == near).unwrap();
+    let diameter = std::mem::replace(&mut prj.cables[i].diameter, 77.0);
+    let (thick, runs) = plan(&mut q, &prj, "diameter");
+    assert_eq!((runs, thick.cable(&near).unwrap().diameter), (6, 77.0));
+    prj.cables[i].diameter = diameter;
+    assert_eq!(plan(&mut q, &prj, "diameter back").1, 7);
+
     // Joined by a segment the halls are one part, laid together.
     let id = prj.new_id();
     let (a, b) = (prj.field.nodes[0].id, prj.field.nodes[2].id);
     prj.field.segments.push(Segment { id, a, b, ..Default::default() });
     let (joined, runs) = plan(&mut q, &prj, "joined halls");
-    assert_eq!((runs, joined.islands), (6, 1));
+    assert_eq!((runs, joined.islands), (8, 1));
 }
 
 #[test]
@@ -376,6 +389,102 @@ fn an_edit_of_what_the_panels_do_not_read_computes_nothing() {
         assert_becomes(&mut q, &mut prj, after, what);
         assert_eq!(names.map(|n| q.recomputed(n)), ran, "{what}");
     }
+}
+
+/// The parts of a device placed part by part tell where its symbols are.
+#[test]
+fn a_part_that_places_its_symbols_wires_them() {
+    let mut prj = crate::sample::demo_project();
+    let (ei, base) = prj.layout.find_device("-K1").map(|(ei, it)| (ei, it.clone())).unwrap();
+    let items = &mut prj.layout.enclosures[ei].items;
+    items.retain(|i| i.id != base.id);
+    items.push(PanelItem { single_part: true, ..base.clone() });
+    let id = prj.new_id();
+    prj.layout.enclosures[ei].items.push(PanelItem { id, single_part: true, x: base.x + 100.0, part: "SECOND.PART".into(), ..base.clone() });
+    let part = panel::part_by_number(&prj, &base.part).unwrap().into_owned();
+    prj.parts.push(crate::parts::Part { number: "SECOND.PART".into(), ..part });
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == "-K1") {
+        s.values.insert("function.part_number".into(), "SECOND.PART".into());
+    }
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "part not in the row");
+    let wires = |q: &PanelQueries, prj: &Project| q.wiring(prj, &[]).0.iter().filter(|w| [w.items.0, w.items.1].contains(&id)).count();
+    assert_eq!(wires(&q, &prj), 0);
+    let mut after = prj.clone();
+    after.devices.get_mut("-K1").unwrap().parts.push(crate::parts::PartRef { number: "SECOND.PART".into(), count: 1, ..Default::default() });
+    assert_becomes(&mut q, &mut prj, after, "part in the row");
+    assert!(wires(&q, &prj) > 0, "wired to the second part");
+}
+
+/// The openings of the connection points are those of the parts in the rows, placed or not.
+#[test]
+fn the_depth_of_an_opening_follows_the_parts_of_the_device() {
+    let mut prj = crate::sample::demo_project();
+    let mut deep = panel::part_by_number(&prj, &prj.devices["-K1"].parts[0].number).unwrap().into_owned();
+    deep.number = "DEEP".into();
+    deep.connection_points = deep.connection_points_or_default().0;
+    deep.connection_points.iter_mut().for_each(|c| c.depth = 11.0);
+    prj.parts.push(deep);
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let before = q.ends(&prj, &[]);
+    let mut after = prj.clone();
+    after.devices.get_mut("-K1").unwrap().parts[0].number = "DEEP".into();
+    assert_becomes(&mut q, &mut prj, after, "deep openings");
+    assert!(q.ends(&prj, &[]) != before, "the depths are read");
+}
+
+/// A strip weighs its end brackets unless they are left to the parts list, and only the terminals of analysed pages.
+#[test]
+fn a_strip_weighs_what_its_row_and_its_pages_say() {
+    let mut prj = crate::sample::demo_project();
+    let on_pages = |prj: &Project, tag: &str| prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == tag);
+    let (ei, tag) = prj.layout.enclosures.iter().enumerate().find_map(|(ei, e)| e.items.iter().find(|i| i.kind == ItemKind::Device && i.terminal.is_empty() && on_pages(&prj, &i.tag) && crate::strips::is_strip(&prj, &i.tag)).map(|i| (ei, i.tag.clone()))).unwrap();
+    for r in prj.devices[&tag].parts.clone() {
+        let part = panel::part_by_number(&prj, &r.number).unwrap().into_owned();
+        prj.parts.retain(|p| p.number != r.number);
+        prj.parts.push(crate::parts::Part { weight: 1.0, ..part });
+    }
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let before = q.weights(&prj)[ei].clone();
+    let mut after = prj.clone();
+    after.strips.entry(tag.clone()).or_default().spares += 3;
+    assert_becomes(&mut q, &mut prj, after, "spare terminals");
+    let spares = q.weights(&prj)[ei].clone();
+    assert!(spares != before, "the row is read");
+    let mut after = prj.clone();
+    for p in after.pages.iter_mut().filter(|p| p.symbols.iter().any(|s| s.tag == tag)) {
+        p.kind = crate::model::PageKind::Overview;
+    }
+    assert_becomes(&mut q, &mut prj, after, "overview pages");
+    assert!(q.weights(&prj)[ei] != spares, "the kind of the page is read");
+}
+
+/// Of the property values the changes since a revision read those of the pages and their symbols, not those of the devices.
+#[test]
+fn a_value_of_a_symbol_is_a_change_of_its_page_and_one_of_a_device_is_none() {
+    use crate::properties::{define, set, Object, ObjectClass, PropDef};
+    let mut prj = crate::sample::demo_project();
+    for (key, class) in [("user.fn", ObjectClass::Function), ("user.dev", ObjectClass::Device)] {
+        define(&mut prj, PropDef { key: key.into(), name: key.into(), class, ..Default::default() }).unwrap();
+    }
+    prj.sync_device_ids();
+    crate::revision::create(&mut prj, "A", "2026-12-24", "ann", "first", false);
+    prj.revision_marking.since = "A".into();
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let (before, runs) = (q.changes(&prj), q.recomputed("pending"));
+    let mut after = prj.clone();
+    set(&mut after, &Object::Device("-K1".into()), "user.dev", "x").unwrap();
+    assert!(after.property_rows != prj.property_rows);
+    assert_becomes(&mut q, &mut prj, after, "value of a device");
+    assert_eq!(q.recomputed("pending"), runs);
+    let mut after = prj.clone();
+    let id = after.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-K1").unwrap().id;
+    set(&mut after, &Object::Function(id), "user.fn", "x").unwrap();
+    assert_becomes(&mut q, &mut prj, after, "value of a symbol");
+    assert!(q.changes(&prj) != before, "the page changed");
 }
 
 /// Rows, strips, cables, items, enclosures and pages changed at random, some steps taken back.

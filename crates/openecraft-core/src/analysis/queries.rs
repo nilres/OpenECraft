@@ -301,8 +301,8 @@ fn field_jobs(db: &Db, (): ()) -> Result<Vec<Job>, Error> {
         return Ok(Vec::new());
     }
     let conns = db.input::<(), Conns>("conns", &())?;
+    // Where the ends are placed depends on the layout alone (`field::place_of`): no device row is read.
     let mut prj = project(db, &pages_of(&conns), Some(&|_| true))?;
-    all_rows(db, &mut prj)?;
     prj.field.places = tags.iter().map(|t| Place { tag: t.clone(), ..Default::default() }).collect();
     Ok(routes::jobs(&prj, &conns))
 }
