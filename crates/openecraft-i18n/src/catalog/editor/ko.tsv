@@ -1,6 +1,6 @@
+# English<TAB>한국어 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  전위 {}
   (built-in)	  (기본 제공)
-# English<TAB>한국어 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(방과 같음)
 (choose a part)	(부품 선택)
 (choose)	(선택)
