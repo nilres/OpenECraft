@@ -39,7 +39,7 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// list, cable totals, harness data, installation circuits), with a heading row before its
 /// members (fluid device groups) and with columns that the structure settings choose (table
 /// of contents), and the distribution board overview: a tree. The PV strings and the rack elevation read the layout and
-/// the parts alone; every definition reads the pages and the project information too, which would compute them again
+/// the parts alone; every definition by formats reads the pages and the project information too, which would compute them again
 /// with each edit of a page.
 pub fn shipped(k: ReportKind) -> ReportDef {
     let (root, filter, columns) = match k {
