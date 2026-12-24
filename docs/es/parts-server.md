@@ -219,7 +219,8 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   máximo 128 caracteres, los demás campos como máximo 256 (descripción, nota, datos
   técnicos, certificados y hoja de datos 20000), el catálogo que nombra un artículo debe
   existir, y una importación rechaza un archivo que contiene dos veces un número de
-  artículo. Las comprobaciones de archivos del control de calidad se aplican en cada
+  artículo. Un `/` en el número se conserva (`TB.LNPG/M63`); un `\`, un `/` al principio
+  o al final, `//` y un segmento de ruta `.` o `..` se rechazan. Las comprobaciones de archivos del control de calidad se aplican en cada
   importación: un artículo cuya imagen no está en base64 o cuyo archivo tendría el nombre
   de un modelo 3D se omite y se lista en la respuesta (`failed`), los demás se importan.
   Un artículo propuesto se comprueba de nuevo al aprobarlo, con las comprobaciones de

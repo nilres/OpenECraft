@@ -691,8 +691,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ou écrits autrement qu'un projet les écrit (`file_name`, `canonical`), une image ou un
   modèle 3D dans le fichier d'article au lieu d'à côté (`beside`), un fichier d'article à
   la place d'un modèle 3D (`clash`), une entrée de variante illisible ou un ID en double (`variant`), les fichiers qui n'appartiennent à aucun article
-  (`stray`), les articles que le serveur d'articles refuserait (`part`) et les numéros
-  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) ; il
+  (`stray`), les articles que le serveur d'articles refuserait (`part`), les numéros
+  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) et
+  deux numéros qui auraient le même fichier (`file_clash`) ; il
   échoue s'il y en a, avec les constats en JSON sur la dernière ligne. Les avertissements
   sont des valeurs qui ne vont pas ensemble, un courant très supérieur à la puissance
   divisée par la tension (`current_power`). `--check` montre les constats d'un seul

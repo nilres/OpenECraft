@@ -624,8 +624,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`read`), named or written otherwise than a project writes them (`file_name`,
   `canonical`), a picture or 3D model inside a part file instead of beside it (`beside`),
   a part file in the place of a 3D model (`clash`), a variant entry that does not read or an ID used twice (`variant`), files that belong to no part
-  (`stray`), parts the parts server would refuse (`part`) and part numbers given twice or
-  in another case (`duplicate`, `number_case`); it fails if there are any, with the
+  (`stray`), parts the parts server would refuse (`part`), part numbers given twice or
+  in another case (`duplicate`, `number_case`) and two numbers that would share a file
+  (`file_clash`); it fails if there are any, with the
   findings as JSON on the last line. Warnings are values that do not fit together, a
   current far above power over voltage (`current_power`). `--check` shows the findings of
   one check alone. A missing licence is an error only with `--shared true`, for parts

@@ -14,7 +14,12 @@ Produkthauptgruppe / Gruppe / Untergruppe, Filter), mit allgemeinen, kaufmännis
 A1/A2, Hauptkontakte, 13/14 Schließer). Die Datenbank liegt
 in einem **Artikelordner**: eine Datei je Artikel, sein Bild und 3D-Modell daneben (der
 Ordner `parts/default/` der App-Daten auf dem Desktop, ein Ordner des privaten
-Dateisystems im Browser). *Einstellungen › Artikeldatenbank* listet die Artikelordner:
+Dateisystems im Browser). Eine Artikelnummer bleibt genau so, wie sie angegeben ist,
+auch mit einem `/`, das Herstellerartikelnummern oft haben (`TB.LNPG/M63`,
+`WAGO.750-306/000-005`). Die Datei des Artikels schreibt dieses `/` als `%2F`
+(`parts/TB/LNPG%2FM63.json`); gelesen wird die Nummer aus der Datei, nie aus ihrem
+Namen. Eine Nummer darf keinen `\` enthalten, nicht mit `/` beginnen oder enden, kein
+`//` und kein Pfadsegment `.` oder `..` haben. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,

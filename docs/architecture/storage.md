@@ -578,7 +578,7 @@ refuse the result by its index layout, archives included, so the archive version
 text before the first `.` of the number, in upper case; `_` for a number without one). The file holds the number
 exactly as its second line; the name is only a safe form of it and readers never take the number from it. The name
 is ASCII: every byte of the UTF-8 number outside letters, digits and `` -_+=.#()[]{},;'!@$&^`` is written `%` and two
-hex digits (`%` and `~` too), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
+hex digits (`%` and `~` too, `/` as `%2F`), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
 and the browser's file access takes every name; a leading dot, a leading or trailing space and a trailing dot are
 written so as well (hidden files, names Windows trims). A reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`,
 `COM0` to `COM9`, `LPT0` to `LPT9`, and `CONIN$`, `CONOUT$`, which git for Windows refuses, also with an extension)
@@ -644,7 +644,7 @@ the one of `catalog.json`. `check` is the quality gate over a folder: a file tha
 (`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
 a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
 refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
-parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). A missing licence is an error only for
+parts as read (`part`, `duplicate`, `number_case`, `file_clash`, the warning `current_power`). A missing licence is an error only for
 the shared parts of OpenECraft (its argument `shared`: the bundled catalogs and what is offered to them). The command line runs it as
 `check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
 `build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files

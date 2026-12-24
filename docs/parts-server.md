@@ -205,7 +205,8 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Parts are checked before they are stored: part numbers have at most 128 characters, the
   other fields at most 256 (description, note, technical data, certificates and data sheet
   20000), the catalog a part names must exist, and an import refuses a file that has a
-  part number twice. The file checks of the quality gate run on every import: a part whose
+  part number twice. A `/` in the number is kept (`TB.LNPG/M63`); a `\`, a leading or
+  trailing `/`, `//` and a path segment `.` or `..` are refused. The file checks of the quality gate run on every import: a part whose
   picture is no base64 or whose file would have the name of a 3D model is left out and
   listed in the answer (`failed`), the others are imported. A suggested part is checked
   again when it is approved, with the file checks.
