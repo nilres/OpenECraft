@@ -355,6 +355,33 @@ mise à jour reste. Sans `api_max`, toute version ultérieure le charge.
 
 Les ajouts qui ne changent rien pour un plugin existant n'augmentent pas la version ; ils sont décrits avec les données qu'ils concernent.
 
+### Signatures
+
+`author` dans `plugin.json` nomme l'auteur du plugin ; ce n'est qu'une affirmation. Une signature montre que les fichiers
+sont ceux que le propriétaire d'une clé a signés :
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` écrit une nouvelle clé secrète dans le fichier et répond avec la clé publique. Gardez la clé secrète hors du
+plugin et de tout dépôt. `plugin sign` écrit `plugin.sig.json` dans le dossier du plugin : une signature Ed25519 sur les
+noms et les contenus de tous ses fichiers. Signez en dernier, après chaque modification.
+Dans un dépôt Git, c'est le dernier commit qui est signé, car c'est lui qui est installé : validez les modifications,
+signez, puis validez `plugin.sig.json` et posez l'étiquette de version. Une copie de travail avec d'autres fins de ligne ou
+des fichiers ignorés ne correspond pas elle-même à cette signature.
+
+Un plugin dont les fichiers ne correspondent pas à sa signature n'est pas chargé, et un plugin signé dont les fichiers
+changent pendant qu'il est chargé s'arrête jusqu'à son prochain chargement ; il ne doit donc pas écrire dans son propre
+dossier. Les liens symboliques ne peuvent pas être signés. Un plugin sans signature est chargé comme avant. Un agent IA
+(MCP) ne peut ni créer de clés ni signer.
+
+La première entrée de `run`, aussi pour une passerelle d'automate, est le programme. Donné par un chemin relatif
+(`bin/tool`), il doit être un fichier du dossier du plugin, sinon le plugin n'est pas chargé ; `..` n'en fait pas sortir. Un
+simple nom (`python3`) est cherché dans `PATH`, et un chemin absolu est pris tel quel : tous deux sont hors du plugin, sa
+signature n'en dit donc rien. `plugin sign` refuse une ligne de commande avec un chemin relatif qui contient `..`.
+
 ### Protocole
 
 Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier du plugin),
@@ -487,7 +514,12 @@ antérieur ne le connaît pas). `required` vaut `true` par défaut. Un paramètr
 peut aussi déclarer `values` (l'ensemble fixe qu'un texte peut prendre),
 `minimum` et `maximum` (d'un nombre) et un `default` ; l'hôte les vérifie et
 les montre dans le JSON Schema de l'outil (`enum`, `minimum`, `maximum`,
-`default`).
+`default`). `file` indique si un paramètre `str` nomme un fichier ou un dossier : le
+serveur MCP garde un tel fichier dans `OPENECRAFT_MCP_ROOT` et lit un chemin relatif à
+partir de là. Sans `file`, il se fie au nom du paramètre (`path`, `output`, `folder`,
+`target`, `base`, `template`, …) ; déclarez donc `"file": true` pour un fichier sous un
+autre nom et `"file": false` pour un texte qui en porte seulement le nom. Un hôte
+antérieur ignore `file`.
 
 Un modèle d'appareil de `device_models` est fait de données : les `symbols` (clés) qu'il
 représente, le `kind` de la fonction comme dans les articles (`Coil`, `Signal`, `No`, …),
@@ -1445,6 +1477,8 @@ Les symboles et définitions de fonction du projet gardent un numéro d'élémen
 La commande `edit_routing_path` (plugin `routing` ; `enclosure`, `id` et, en option, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) modifie un chemin de routage en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, des `classes` vides les autorisent toutes. `closed` et `length` sont de nouveaux champs d'un chemin dans le fichier de projet, omis quand ils ne disent rien (ils demandent le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Au lieu de `wire`, une règle générale a `potential` (un nom), `class` (`power`, `control` ou `signal`) ou `all` (`cables` ou `wires`), exactement un d'entre eux ; `list_route_rules` rend la même clé, et le fichier de projet a `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` ou `"Wires"` dans `applies_to`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+
+Les commandes `add_door_crossing` (plugin `routing` ; `enclosure`, `y` et, en option, `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` et ce qui change) et `remove_door_crossing` (`enclosure`, `id`) modifient les passages des vantaux, une étape d'annulation chacune ; `list_door_crossings` les donne avec leurs problèmes, que le contrôle `door_crossings` signale aussi (feuille de route 2.27). Ils sont seulement enregistrés : rien n'y est encore routé. `leaf` compte à partir de 1 dans les commandes. `door_crossings` est un nouveau champ d'une armoire dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit), où `leaf` compte à partir de 0 : `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) modifie un tronçon du réseau de cheminement de l'installation en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, `classes` vide les autorise toutes. Aucun câble n'est posé dans un tronçon `closed` ; `field_add_segment` accepte aussi `closed`, et `field_plan` l'indique. `closed` est un nouveau champ d'un tronçon dans le fichier de projet, omis quand il n'est pas mis (il demande le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 

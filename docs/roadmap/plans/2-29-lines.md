@@ -159,8 +159,16 @@ Split by reader area (claimed on #1187):
   walks (`macros.rs`, `ops.rs` renames), the draft of the properties pane and the samples; `revision.rs`;
   `render::shown_core` keeps the wire's own field first for the wires that keep it. A row moves with its wires only
   in the step of an edit (`rekey` builds the netlists before and after an edit of the wires or symbols of a page
-  while a row carries a connection); its cost in the edit benchmark (`benches/speed.rs`, own edit) is not measured
-  yet: the release build of the benchmark did not fit the disk of this branch's build.
+  while a row carries a connection and a page changed holds a wire of a cable). Edit benchmark (`benches/speed.rs
+  -- scaling`, own edit, release): netlists built for every edit 62.0 ms on 500 pages and 249.9 ms on 2,000 (CI limits
+  3 and 10 ms); without a netlist where the pages changed hold no wire of a cable, and `settle_given` reading the named
+  pages only, 0.1 ms and 0.2 ms. An edit of a page with a wire of a cable still builds the netlists of the whole project
+  (about the first numbers); limiting them to the nets the edit touched needs a netlist of some nets.
+  Review of #1658: wires that leave the pages take the core they show into their field (`line::give_shown`: clips,
+  saved macros; `rekey`: the wires an option switches off, also with their page); `follow_rows` frees the row of a
+  lost field only where it carries a connection that field named and did before the step; `assign` keeps a row while
+  another wire of its connection names the cable; `remap_cable_cores` moves a row left under a gone designation; the
+  revision marks and the comparison of projects read the cores the wires show (`line::with_shown_cores`).
 - **3c** (branch `feat/lines-3c`): shield rows replace `shielded` / `shield_ends`. Both fields are gone from
   `Cable`; a `Shield` row carries the ends it is connected at (`ends`, left out at both) and a new extent `none`
   (no shield, whatever the type names). The first row of extent `all` or `none` decides
@@ -179,6 +187,16 @@ Split by reader area (claimed on #1187):
 
 As in the table. PR 4 asks the maintainer whether harness units are lines of their harness or stay `Harness` rows
 (AG-26).
+
+**PR 6** (branch `feat/lines-6`, #1689): the Cables pane of the navigator
+(`crates/openecraft-panes/src/app/cables_pane.rs`) shows at each core its spare mark and the connection its row
+carries, chosen from the connections on the cable and on no cable that no other core carries (`core_choices`; a core the
+wires name is only shown while its row follows them, `named_cores`), and at each cable its shield
+rows with a button to remove one and a menu to add one over all cores or external. Each change is a command of
+the plugin `routing` (`assign_core`, `set_core_spare`, `add_shield`, `remove_shield`), one undo step, and the
+controls are off while that plugin is. Left: a group shield is added by the command only (the pane has no core
+picker), and `shielded` / `shield_ends` stay in the cable dialog until PR 3c; core colour and cross-section
+follow with the core values of PR 5.
 
 ## Risks
 

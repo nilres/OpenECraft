@@ -417,7 +417,10 @@ pub fn pending_since(prj: &Project, i: usize) -> Vec<PageChanges> {
             cache.len() - 1
         }
     };
-    compare_drawn(&r.pages.0, &crate::properties::pages_with_rows(prj), &mut cache[at].1)
+    // The cores each wire shows (plan 2.29 PR 3b-2): a revision of a file before keeps them on its wires.
+    let kept: &Project = if r.project.is_default() { prj } else { &r.project.0 };
+    let (old, now) = (crate::line::with_shown_cores(kept, &r.pages.0), crate::properties::pages_with_rows(prj));
+    compare_drawn(&old, &crate::line::with_shown_cores(prj, &now), &mut cache[at].1)
 }
 
 /// What [`pending_since`] keeps of each revision it compared with, while the revision lives.
