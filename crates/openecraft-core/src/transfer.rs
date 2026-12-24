@@ -434,6 +434,7 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
         cable.renew_ids(|_| true, || to.new_id());
         to.cables.push(cable);
     }
+    to.migrate_shields();
     parts
 }
 
