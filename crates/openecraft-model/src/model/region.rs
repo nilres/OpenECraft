@@ -323,9 +323,15 @@ impl Page {
         self.structure_boxes.iter().map(|b| &b.structure).chain(self.regions.iter().map(|r| &r.assigns))
     }
 
-    /// [`Page::area_structures`] to change them.
-    pub fn area_structures_mut(&mut self) -> impl Iterator<Item = &mut Dt> {
-        self.structure_boxes.iter_mut().map(|b| &mut b.structure).chain(self.regions.iter_mut().map(|r| &mut r.assigns))
+    /// [`Page::area_structures`] and those of the switched-off structure boxes: every one the page stores.
+    pub fn held_structures(&self) -> impl Iterator<Item = &Dt> {
+        self.area_structures().chain(self.switched_off.iter().filter_map(|s| s.item.structure()))
+    }
+
+    /// [`Page::held_structures`] to change them.
+    pub fn held_structures_mut(&mut self) -> impl Iterator<Item = &mut Dt> {
+        let areas = self.structure_boxes.iter_mut().map(|b| &mut b.structure).chain(self.regions.iter_mut().map(|r| &mut r.assigns));
+        areas.chain(self.switched_off.iter_mut().filter_map(|s| s.item.structure_mut()))
     }
 }
 

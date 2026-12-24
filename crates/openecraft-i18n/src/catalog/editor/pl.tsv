@@ -547,6 +547,7 @@ Close shared project	Zamknij projekt współdzielony
 Closed / filled	Zamknięty / wypełniony
 Closed arrow	Strzałka zamknięta
 Closed curve	Krzywa zamknięta
+Closed segment	Zamknięty odcinek
 Closed {} on the project server	Zamknięto {} na serwerze projektów
 Closes OpenECraft, installs the downloaded update and starts it again	Zamyka OpenECraft, instaluje pobraną aktualizację i uruchamia program ponownie
 Closes the project, asking to save unsaved changes, and shows the welcome page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
@@ -1982,6 +1983,7 @@ Open…	Otwórz…
 Operate	Przełącz
 Operations / year	Cykle łączeniowe / rok
 Option	Opcja
+Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
 Orbit direction	Kierunek obrotu

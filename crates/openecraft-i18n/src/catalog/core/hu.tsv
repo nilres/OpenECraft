@@ -2790,7 +2790,6 @@ yellow	sárga
 {} is not a column of the scheme	{} nem oszlopa a sémának
 {} is not a connection point, e.g. -K1:13	{} nem csatlakozási pont, pl. -K1:13
 {} is not a name	{} nem név
-{} is not a number	A(z) {} nem szám
 {} is not a property of {}	{} nem tulajdonsága ennek: {}
 {} is not a time	A(z) {} nem időérték
 {} is not a variable for whole numbers	A(z) {} nem egész típusú változó

@@ -2668,7 +2668,6 @@ yellow	노랑
 {} is not a column of the scheme	{}은(는) 스키마의 열이 아닙니다
 {} is not a connection point, e.g. -K1:13	{}은(는) 연결점이 아닙니다. 예: -K1:13
 {} is not a name	{}은(는) 이름이 아닙니다
-{} is not a number	{}은(는) 숫자가 아닙니다
 {} is not a property of {}	{}은(는) {}의 속성이 아닙니다
 {} is not a time	{}은(는) 시간이 아닙니다
 {} is not a variable for whole numbers	{}은(는) 정수 변수가 아닙니다

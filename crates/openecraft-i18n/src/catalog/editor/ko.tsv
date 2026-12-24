@@ -533,6 +533,7 @@ Close shared project	공유 프로젝트 닫기
 Closed / filled	닫힘 / 채움
 Closed arrow	닫힌 화살표
 Closed curve	닫힌 곡선
+Closed segment	닫힌 구간
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
 Closes the project, asking to save unsaved changes, and shows the welcome page	프로젝트를 닫고, 저장하지 않은 변경 사항을 저장할지 묻고, 시작 페이지를 표시합니다
@@ -1922,6 +1923,7 @@ Open…	열기…
 Operate	조작
 Operations / year	동작 횟수 / 년
 Option	옵션
+Option {}	옵션 {}
 Optional	선택 사항
 Options	옵션
 Orbit direction	회전 방향

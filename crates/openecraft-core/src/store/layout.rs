@@ -34,7 +34,7 @@ use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 mod drawn;
 pub use drawn::{hold_drawings, Adopted, FolderGraphics};
@@ -78,11 +78,6 @@ struct Seen {
 }
 
 impl Seen {
-    /// The file `rel` holds `content` as it was seen.
-    fn holds(&self, rel: &str, content: &[u8]) -> bool {
-        self.stamps.get(rel).is_some_and(|s| !s.hash.is_empty() && s.hash == stamps::hash(content))
-    }
-
     /// The file `rel` seen with `content` (read or written) as `stamp`. Its SHA-256 hash is
     /// the one the record `recorded` or this has for it while its BLAKE3 hash is the same,
     /// so that an unchanged file is not hashed twice.
@@ -116,7 +111,95 @@ type Key = (u64, PathBuf);
 
 /// `Seen` of every opened manifest. A front end opens the folder again for every
 /// save, so the files read must outlive a `ProjectFolder`.
-static SEEN: Mutex<BTreeMap<Key, Seen>> = Mutex::new(BTreeMap::new());
+static SEEN: Mutex<BTreeMap<Key, Arc<Seen>>> = Mutex::new(BTreeMap::new());
+
+/// `Seen` of a folder while a save or commit changes it: as it was when that began, and beside it
+/// the files changed since. Nothing of it is in [`SEEN`] before [`Step::finish`], so a step that
+/// fails or panics has nothing to take back.
+struct Step {
+    before: Arc<Seen>,
+    /// The stamp and the SHA-256 hash (none: known by its name) of each file changed; none for one removed.
+    changed: BTreeMap<String, Option<(Stamp, Option<String>)>>,
+}
+
+impl Step {
+    fn new(before: Arc<Seen>) -> Step {
+        Step { before, changed: BTreeMap::new() }
+    }
+
+    fn stamp(&self, rel: &str) -> Option<&Stamp> {
+        self.changed.get(rel).map_or_else(|| self.before.stamps.get(rel), |now| now.as_ref().map(|(stamp, _)| stamp))
+    }
+
+    fn sha256(&self, rel: &str) -> Option<&String> {
+        self.changed.get(rel).map_or_else(|| self.before.sha256.get(rel), |now| now.as_ref().and_then(|(_, sha256)| sha256.as_ref()))
+    }
+
+    /// The file `rel` holds `content` as it was seen.
+    fn holds(&self, rel: &str, content: &[u8]) -> bool {
+        self.stamp(rel).is_some_and(|s| !s.hash.is_empty() && s.hash == stamps::hash(content))
+    }
+
+    /// As [`Seen::insert`].
+    fn insert(&mut self, rel: String, stamp: Stamp, content: &[u8]) {
+        let same = self.stamp(&rel).is_some_and(|s| s.hash == stamp.hash);
+        let sha256 = self.sha256(&rel).filter(|_| same).cloned().unwrap_or_else(|| storage::sha256(content));
+        self.changed.insert(rel, Some((stamp, Some(sha256))));
+    }
+
+    /// As [`Seen::name`].
+    fn name(&mut self, rel: String) {
+        self.changed.insert(rel, Some((Stamp::default(), None)));
+    }
+
+    fn remove(&mut self, rel: &str) {
+        self.changed.insert(rel.to_string(), None);
+    }
+
+    /// The files whose path begins with `start`, in no order.
+    fn below<'a>(&'a self, start: &'a str) -> impl Iterator<Item = &'a String> {
+        let before = self.before.stamps.range(start.to_string()..).map(|(rel, _)| rel).take_while(move |rel| rel.starts_with(start));
+        let changed = self.changed.range(start.to_string()..).take_while(move |(rel, _)| rel.starts_with(start));
+        before.filter(move |rel| !self.changed.contains_key(*rel)).chain(changed.filter(|(_, now)| now.is_some()).map(|(rel, _)| rel))
+    }
+
+    /// The record of the hashes ([`integrity::HASHES`]).
+    fn record_json(&self) -> String {
+        let mut sha256: BTreeMap<&str, &str> = self.before.sha256.iter().map(|(rel, hash)| (rel.as_str(), hash.as_str())).collect();
+        let mut blake3: BTreeMap<&str, &str> = self.before.stamps.iter().map(|(rel, stamp)| (rel.as_str(), stamp.hash.as_str())).collect();
+        for (rel, now) in &self.changed {
+            sha256.remove(rel.as_str());
+            blake3.remove(rel.as_str());
+            if let Some((stamp, hash)) = now {
+                blake3.insert(rel, &stamp.hash);
+                sha256.extend(hash.iter().map(|hash| (rel.as_str(), hash.as_str())));
+            }
+        }
+        integrity::hashes_json(sha256, blake3)
+    }
+
+    /// Remembers the files as the step left them for the folder `key`: the changes go into the
+    /// stamps held, which are copied only while something else still holds them.
+    fn finish(self, key: Key) -> Arc<Seen> {
+        let Step { mut before, changed } = self;
+        let mut all = SEEN.lock().ok();
+        if let Some(all) = &mut all {
+            all.remove(&key);
+        }
+        let seen = Arc::make_mut(&mut before);
+        for (rel, now) in changed {
+            seen.remove(&rel);
+            if let Some((stamp, sha256)) = now {
+                seen.sha256.extend(sha256.map(|hash| (rel.clone(), hash)));
+                seen.stamps.insert(rel, stamp);
+            }
+        }
+        if let Some(all) = &mut all {
+            all.insert(key, before.clone());
+        }
+        before
+    }
+}
 
 /// The day the daily backup of each manifest was last taken or found not due, so a
 /// commit opens the backup once a day at most, and when a backup that failed that day is
@@ -619,6 +702,13 @@ impl ProjectFolder {
         folder_of(&self.manifest_path)
     }
 
+    /// The files of the folder for a save or commit that begins: as this process last read or wrote
+    /// them, otherwise as they are now.
+    fn step(&self) -> Step {
+        let seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned());
+        Step::new(seen.unwrap_or_else(|| Arc::new(hash_disk(&*self.fs, self.dir()))))
+    }
+
     /// The manifest in the caches of the process.
     fn key(&self) -> Key {
         (self.fs.id(), self.manifest_path.clone())
@@ -682,10 +772,8 @@ impl ProjectFolder {
     /// as this process last read or wrote them, otherwise as they are now: the hash check of
     /// a replay of the journal (plan 3.26 PR 3). None without a record: nothing is known.
     pub fn changed_since_fold(&self) -> Option<Vec<String>> {
-        let (dir, fs) = (self.dir(), &*self.fs);
-        let recorded = integrity::read_hashes(fs, dir)?;
-        let seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
-        Some(integrity::changed(Some(&recorded), &seen.folded()))
+        let recorded = integrity::read_hashes(&*self.fs, self.dir())?;
+        Some(integrity::changed(Some(&recorded), &self.step().before.folded()))
     }
 
     /// Finishes a step that stopped after its journal was written ([`fold::recover`]): returns how
@@ -1199,9 +1287,9 @@ impl ProjectFolder {
 
     /// Records the hashes of the files as this save or commit left them; a record that
     /// did not change is not written (nor read) again.
-    fn record(&self, seen: &Seen) -> Result<(), String> {
+    fn record(&self, seen: &Step) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        let json = seen.record_json();
         let hash = stamps::hash(json.as_bytes());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
@@ -1219,9 +1307,9 @@ impl ProjectFolder {
 
     /// The record of the hashes of the files `seen` with its key, when it is to be written:
     /// none when this process last wrote or found the same record ([`ProjectFolder::record`]).
-    fn record_change(&self, seen: &Seen) -> Option<(Key, String)> {
+    fn record_change(&self, seen: &Step) -> Option<(Key, String)> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        let json = seen.record_json();
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&stamps::hash(json.as_bytes())) {
@@ -1262,6 +1350,14 @@ impl ProjectFolder {
         }
     }
 
+    /// The version of the library files the index on disk names (`library::restore`; none: 0); an
+    /// error when it is of a newer format ([`storage::refuse_newer_index`]).
+    fn index_marked(&self) -> Result<u32, String> {
+        let index = self.fs.read(&self.dir().join(INDEX_FILE)).ok();
+        storage::refuse_newer_index(index.as_deref())?;
+        Ok(index.and_then(|index| storage::index_library(&index).ok()).unwrap_or_default())
+    }
+
     fn save_touching(&self, prj: &Project, touched: &mut Touched) -> Result<Saved, String> {
         let under = self.lease.as_ref().map(lease::Held::may_save).transpose().map_err(|e| e.to_string())?;
         // A step a crash or a refused rename stopped is finished first, also a staged one of this
@@ -1269,7 +1365,7 @@ impl ProjectFolder {
         let repaired = fold::recover_as(&*self.fs, self.dir(), under, &fold::Retry::default())?;
         self.step_finished();
         let theirs = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
-        storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
+        let marked = self.index_marked()?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
         prj.format = prj.file_format();
@@ -1296,7 +1392,7 @@ impl ProjectFolder {
         files.extend(emptied);
         let items: Vec<String> = walk(fs, &dir.join(LIBRARY)).iter().map(|path| rel_path(dir, path)).collect();
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
-        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        let mut seen = self.step();
         // The files of the step finished are no other program's.
         if let Some(done) = &repaired {
             see_again(fs, dir, &mut seen, &done.changed);
@@ -1304,7 +1400,6 @@ impl ProjectFolder {
         let mut saved = Saved { foreign: theirs, ..Saved::default() };
         let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
         files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
-        let marked = index_marked(fs, dir);
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
@@ -1346,7 +1441,7 @@ impl ProjectFolder {
                 if (top == DOCUMENTS || rel.ends_with(".json")) && !files.contains_key(&named) && !stay_drawn.contains(&rel) {
                     let mut old = None;
                     let known = same.contains(&rel)
-                        || match seen.stamps.get(&rel) {
+                        || match seen.stamp(&rel) {
                             Some(s) if top == DOCUMENTS => s.hash.is_empty(),
                             Some(_) => {
                                 old = fs.read(&path).ok();
@@ -1390,13 +1485,13 @@ impl ProjectFolder {
         }
         // The record is a cache: a failure to write it does not fail the save.
         let _ = self.record(&seen);
+        let seen = seen.finish(self.key());
         // The open cache shows the folder as this save left it: not when files of another
         // program stayed, nor a file of the project that could not be removed.
         if let Some(ctx) = self.cache.context().filter(|_| saved.foreign == 0 && !stayed) {
-            let (fs, dir, seen, source) = (self.fs.clone(), dir.to_path_buf(), seen.clone(), self.graphics());
+            let (fs, dir, seen, source) = (self.fs.clone(), dir.to_path_buf(), Seen::clone(&seen), self.graphics());
             self.hand_over(move |stop| write_saved(&*fs, &dir, &ctx, prj, seen, &source, stop));
         }
-        remember(self.key(), seen);
         Ok(saved)
     }
 
@@ -1479,7 +1574,7 @@ impl ProjectFolder {
         let repaired = fold::recover_as(fs, dir, under, retry)?;
         self.step_finished();
         let theirs = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
-        storage::refuse_newer_index(self.fs.read(&dir.join(INDEX_FILE)).ok().as_deref())?;
+        let marked = self.index_marked()?;
         // Under a lease nothing is written outside the fence: the backup of the day, the
         // manifest and the own files of git are files of the staged step.
         let mut first: Vec<(String, Vec<u8>)> = Vec::new();
@@ -1495,7 +1590,7 @@ impl ProjectFolder {
                 })
                 .unwrap_or(false),
         };
-        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        let mut seen = self.step();
         // The files the repair put in place or removed are seen as they are now: they are no
         // other program's, and the record of this commit names their hashes.
         if let Some(done) = &repaired {
@@ -1506,16 +1601,16 @@ impl ProjectFolder {
         // (a folder written before) go with them.
         let mut records = changes.records.clone();
         let mut removed = changes.removed.clone();
-        let on_disk = |dir: &str| seen.stamps.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
+        let on_disk = |dir: &str| seen.below(dir).next().is_some();
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
         // The baselines of an older layout went into the revisions (#1178): they go with the revisions written.
         if records.contains_key("data/revisions.json") {
-            removed.extend(seen.stamps.keys().filter(|rel| rel.starts_with("data/baselines/")).cloned());
+            removed.extend(seen.below("data/baselines/").cloned());
         }
-        removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.stamps.keys()));
+        removed.extend(library::stale(&records, &changes.records, &changes.removed, |start| seen.below(start).cloned().collect()));
         // The empty group files of a kind that has no records left go with its order.
-        removed.extend(storage::groups_of_emptied_kinds(seen.stamps.keys(), &changes.removed, &records));
+        removed.extend(storage::groups_of_emptied_kinds(seen.below("data/"), &changes.removed, &records));
         // Record files of an older layout another program changed (`ungrouped_foreign`).
         let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
         let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
@@ -1524,7 +1619,6 @@ impl ProjectFolder {
         let all = [&changes.pages, &records, &changes.files];
         // The record files of an older layout with items of the library: all written, or the index stays unmarked.
         let complete = library::record_files().into_iter().all(|name| records.contains_key(name) || removed.contains(name) || !fs.is_file(&dir.join(name)));
-        let marked = index_marked(fs, dir);
         let mut manifest = None;
         if FOLDER_LAYOUT > self.manifest.layout {
             match under {
@@ -1622,7 +1716,7 @@ impl ProjectFolder {
             // The next commit or save finishes a step with a journal before it looks at the
             // files: they are known as the step leaves them, not as another program's.
             if stopped.journaled {
-                remember(self.key(), seen);
+                seen.finish(self.key());
                 drawing.set_stopped(true);
             }
             return Err(stopped);
@@ -1631,9 +1725,9 @@ impl ProjectFolder {
         // The stamps of the files written, with the times they have now.
         for (rel, hash, content) in staged.written {
             let stamp = fs.stat(&dir.join(&rel)).map_or_else(|_| Stamp { hash: hash.clone(), ..Stamp::default() }, |stat| Stamp::written(&stat, hash.clone()));
-            seen.insert(rel, stamp, &content, None);
+            seen.insert(rel, stamp, &content);
         }
-        remember(self.key(), seen);
+        seen.finish(self.key());
         Ok(saved)
     }
 
@@ -2030,10 +2124,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of each system in a file of their own (split layout 8, 3.22 follow-ups PR 4); 24 the library files
 /// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
 /// (roadmap 2.44 PR 5); 26 the maps keyed by device or route by the ids of the devices and cables
-/// (split layout 9, roadmap 2.2b PR 5d). A save or
+/// (split layout 9, roadmap 2.2b PR 5d), and the records of plugins (roadmap 2.47); 27 the rows of the tables by device in group files by the
+/// ids of their devices (split layout 10, plan 3.25 PR 5). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub const FOLDER_LAYOUT: u32 = 26;
+pub const FOLDER_LAYOUT: u32 = 27;
 
 /// Makes the project folder of `manifest`, written by this version for `prj`, one of folder layout 25
 /// (split layout 8, [`storage::to_layout_8`]): the maps keyed by device or route by their texts.
@@ -2056,17 +2151,33 @@ pub(crate) fn as_layout_8(fs: &dyn FileSystem, manifest: &Path, prj: &Project) {
     fs.write(manifest, stamp.to_string().as_bytes()).unwrap();
 }
 
+/// Makes the project folder of `manifest`, written by this version, one of folder layout 26 (split
+/// layout 9, [`storage::to_layout_9`]): the rows of the tables by device a file each, keyed by id.
+#[cfg(test)]
+pub(crate) fn as_layout_9(fs: &dyn FileSystem, manifest: &Path, prj: &Project) {
+    let dir = folder_of(manifest);
+    let disk = |name: &str| dir.join(if name == storage::INDEX { INDEX_FILE } else { name });
+    let mut files: storage::Files = storage::split(prj).unwrap().into_keys().filter(|name| name == storage::INDEX || name.starts_with("data/")).filter_map(|name| fs.read(&disk(&name)).ok().map(|content| (name, content))).collect();
+    let before: Vec<String> = files.keys().cloned().collect();
+    storage::to_layout_9(&mut files);
+    for gone in before.iter().filter(|name| !files.contains_key(*name)) {
+        fs.remove_file(&disk(gone)).unwrap();
+    }
+    for (name, content) in &files {
+        fs.create_dir_all(disk(name).parent().unwrap()).unwrap();
+        fs.write(&disk(name), content).unwrap();
+    }
+    let mut stamp: serde_json::Value = serde_json::from_slice(&fs.read(manifest).unwrap()).unwrap();
+    stamp["layout"] = 26.into();
+    fs.write(manifest, stamp.to_string().as_bytes()).unwrap();
+}
+
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
 fn write_order<'a>(files: impl Iterator<Item = (&'a String, &'a Vec<u8>)>) -> Vec<(&'a String, &'a Vec<u8>)> {
     let mut files: Vec<_> = files.collect();
     files.sort_by_key(|(name, _)| if name.starts_with("library/") { 0 } else if *name == storage::INDEX { 2 } else { 1 });
     files
-}
-
-/// The version of the library files the index of the folder names (`library::restore`); none: 0.
-fn index_marked(fs: &dyn FileSystem, dir: &Path) -> u32 {
-    fs.read(&dir.join(INDEX_FILE)).ok().and_then(|index| storage::index_library(&index).ok()).unwrap_or_default()
 }
 
 /// The file `name` with `content` as a write leaves it, if otherwise: the index names the version
@@ -2090,7 +2201,7 @@ fn gone_link(fs: &dyn FileSystem, path: &Path) -> bool {
 /// Writes one file of the split format into the folder unless it holds the content
 /// already; a file another program changed since it was read is kept and counted, also a
 /// link whose target is gone.
-fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Seen, saved: &mut Saved, touched: &mut Touched) -> Result<(), String> {
+fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Step, saved: &mut Saved, touched: &mut Touched) -> Result<(), String> {
     let rel = disk_name(name);
     let path = dir.join(&rel);
     if name.starts_with(EMBEDDED) {
@@ -2113,7 +2224,7 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
             return Ok(());
         }
         // Unchanged: the stamp it has, or one without a time (hashed at the next check).
-        Ok(old) if old == content => match seen.stamps.get(&rel) {
+        Ok(old) if old == content => match seen.stamp(&rel) {
             Some(kept) if kept.hash == hash => kept.clone(),
             _ => Stamp { hash, ..Stamp::default() },
         },
@@ -2131,7 +2242,7 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
             }
         }
     };
-    seen.insert(rel, stamp, content, None);
+    seen.insert(rel, stamp, content);
     Ok(())
 }
 
@@ -2145,7 +2256,7 @@ struct Staged<'a> {
 }
 
 /// [`write_file`] for a commit: a file to write is staged instead of written.
-fn stage_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Seen, saved: &mut Saved, staged: &mut Staged) {
+fn stage_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Step, saved: &mut Saved, staged: &mut Staged) {
     let rel = disk_name(name);
     let path = dir.join(&rel);
     if name.starts_with(EMBEDDED) {
@@ -2166,11 +2277,11 @@ fn stage_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
         Err(_) if gone_link(fs, &path) => saved.foreign += 1,
         // Unchanged: the stamp it has, or one without a time (hashed at the next check).
         Ok(old) if old == content => {
-            let stamp = match seen.stamps.get(&rel) {
+            let stamp = match seen.stamp(&rel) {
                 Some(kept) if kept.hash == hash => kept.clone(),
                 _ => Stamp { hash, ..Stamp::default() },
             };
-            seen.insert(rel, stamp, content, None);
+            seen.insert(rel, stamp, content);
         }
         Ok(old) if !seen.holds(&rel, &old) => saved.foreign += 1,
         old => {
@@ -2178,7 +2289,7 @@ fn stage_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
             staged.writes.push((rel.clone(), content.to_vec()));
             saved.changed += 1;
             // Known by its hash for the record now, by its stamp once it is in place.
-            seen.insert(rel.clone(), Stamp { hash: hash.clone(), ..Stamp::default() }, content, None);
+            seen.insert(rel.clone(), Stamp { hash: hash.clone(), ..Stamp::default() }, content);
             staged.written.push((rel, hash, content.to_vec()));
         }
     }
@@ -2193,7 +2304,7 @@ fn stage_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
 /// the new file would leave the record in two files), and the files that hold what their new
 /// file holds (removed as if they were known). The files of the kinds held back count as foreign
 /// in `saved`.
-fn ungrouped_foreign<'a>(fs: &dyn FileSystem, dir: &Path, seen: &Seen, names: impl Iterator<Item = &'a String>, files: &Files, saved: &mut Saved) -> (BTreeSet<&'static str>, BTreeSet<String>) {
+fn ungrouped_foreign<'a>(fs: &dyn FileSystem, dir: &Path, seen: &Step, names: impl Iterator<Item = &'a String>, files: &Files, saved: &mut Saved) -> (BTreeSet<&'static str>, BTreeSet<String>) {
     let (mut held, mut same) = (BTreeSet::new(), BTreeSet::new());
     for name in names.filter(|name| storage::ungrouped_file(name) || storage::old_part_file(name) || library::old_part_file(name)) {
         let Ok(content) = fs.read(&dir.join(disk_name(name))) else { continue };
@@ -2224,7 +2335,7 @@ fn held_kind(name: &str) -> Option<&'static str> {
 /// it since this process saw it: ours (`content`) and theirs (on disk) from `base` (the file as
 /// the store held it). None: not changed by another program, or one record changed on both sides
 /// (the file is kept as theirs and counted, as every file of another program).
-fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &Seen, base: Option<&Vec<u8>>) -> Option<Vec<u8>> {
+fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &Step, base: Option<&Vec<u8>>) -> Option<Vec<u8>> {
     storage::group_kind(name)?;
     let rel = disk_name(name);
     let theirs = fs.read(&dir.join(&rel)).ok()?;
@@ -2238,7 +2349,7 @@ fn merged_group(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], see
 /// Whether `name` is the graphics file of a page whose file another program changed (and the
 /// project does not write as they did): that page file stays theirs, and one of an older layout
 /// holds the graphics of the page too, so its graphics file is not written beside it.
-fn beside_their_page<'a>(fs: &dyn FileSystem, dir: &Path, name: &str, seen: &Seen, ours: impl Fn(&str) -> Option<&'a Vec<u8>>) -> bool {
+fn beside_their_page<'a>(fs: &dyn FileSystem, dir: &Path, name: &str, seen: &Step, ours: impl Fn(&str) -> Option<&'a Vec<u8>>) -> bool {
     let Some(page) = storage::graphics::page_file(name) else { return false };
     let rel = disk_name(&page);
     fs.read(&dir.join(&rel)).is_ok_and(|old| ours(&page) != Some(&old) && !seen.holds(&rel, &old))
@@ -2268,7 +2379,7 @@ fn folder_of(manifest: &Path) -> &Path {
 
 fn remember(manifest: Key, seen: Seen) {
     if let Ok(mut all) = SEEN.lock() {
-        all.insert(manifest, seen);
+        all.insert(manifest, Arc::new(seen));
     }
 }
 
@@ -2286,7 +2397,7 @@ pub(super) fn seen_library(fs: &Fs, manifest: &Path) -> Option<BTreeMap<String, 
 pub(super) fn see_library(fs: &Fs, manifest: &Path, files: &Files, gone: &BTreeSet<String>, forget: bool) {
     let dir = folder_of(manifest);
     let Ok(mut all) = SEEN.lock() else { return };
-    let Some(seen) = all.get_mut(&(fs.id(), manifest.to_path_buf())) else { return };
+    let Some(seen) = all.get_mut(&(fs.id(), manifest.to_path_buf())).map(Arc::make_mut) else { return };
     for (rel, content) in files {
         let path = dir.join(rel);
         match fs.stat(&path) {
@@ -2347,7 +2458,7 @@ fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
 }
 
 /// `seen` with the files `rels` of the folder as they are now, of those [`hash_disk`] reads.
-fn see_again(fs: &dyn FileSystem, dir: &Path, seen: &mut Seen, rels: &[String]) {
+fn see_again(fs: &dyn FileSystem, dir: &Path, seen: &mut Step, rels: &[String]) {
     let library = format!("{LIBRARY}/");
     for rel in rels {
         let hashed = rel == INDEX_FILE || rel.starts_with("pages/") || rel.starts_with("data/") || (rel.starts_with(&library) && library::is_file(rel));
@@ -2356,11 +2467,8 @@ fn see_again(fs: &dyn FileSystem, dir: &Path, seen: &mut Seen, rels: &[String]) 
         }
         let path = dir.join(rel);
         match fs.stat(&path).and_then(|stat| fs.read(&path).map(|content| (stat, content))) {
-            Ok((stat, content)) => seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, None),
-            Err(_) => {
-                seen.stamps.remove(rel);
-                seen.sha256.remove(rel);
-            }
+            Ok((stat, content)) => seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content),
+            Err(_) => seen.remove(rel),
         }
     }
 }

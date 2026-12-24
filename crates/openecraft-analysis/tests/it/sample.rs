@@ -36,7 +36,7 @@ fn cabinets_stand_in_a_line_up() {
 fn connectors_show_their_pin_outs_and_the_ribbon_cable() {
     let (prj, an) = checked("connector_handling");
     assert_eq!(openecraft_core::plugs::plug_tags(&prj), ["-X2", "-X3", "-X11", "-X12", "-X13", "-X14", "-X15", "-X20", "-X21"]);
-    let po = |plug: &str| openecraft_core::pinout::pinout(&prj, plug, &an.netlist, &an.open);
+    let po = |plug: &str| openecraft_core::pinout::pinout(&prj, plug, &an.netlist, &an.open, &an.connections);
     // M12: the field cable's core colours on the socket side, pins 2 and 3 spare.
     let m12 = po("-X11");
     assert_eq!(m12.layout.as_ref().map(|l| l.text()), Some("circle 4".to_string()));
