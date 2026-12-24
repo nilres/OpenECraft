@@ -365,6 +365,10 @@ server does not give agents; the headless server runs it on a project file";
 const PARTS_SERVER: &str = "it works on the parts server, which the editor's MCP server does not reach for agents; assign_part takes \
 parts of the project and the built-in catalog";
 const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server does not reach for agents";
+const JOIN: &str = "the editor's user approves or denies the computers that ask to join a project folder it hosts in a dialog; \
+an agent does not let anyone in";
+
+const CONFIRM: &str = "the editor's user confirms a host of a share the keys met warn of in a dialog; an agent does not";
 
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
@@ -373,6 +377,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("clean_history", PROJECT_FILES), ("setup_git", PROJECT_FILES),
     ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
     ("branch_*", PROJECT_FILES),
+    ("share_requests", JOIN), ("share_approve", JOIN), ("share_deny", JOIN), ("share_confirm_host", CONFIRM),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
@@ -392,7 +397,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("delete_project_template", MACHINE), ("import_photometry", MACHINE), ("import_weather", MACHINE), ("list_workspaces", MACHINE),
     ("workspace_save", MACHINE), ("workspace_open", MACHINE), ("copy_workspace", MACHINE), ("delete_workspace", MACHINE),
     ("import_workspaces", MACHINE), ("export_workspaces", MACHINE), ("import_system_dictionary", MACHINE), ("system_dictionary", MACHINE),
-    ("plugin_pane", MACHINE), ("plugin_install", MACHINE), ("plugin_list", MACHINE), ("plugin_update", MACHINE), ("plugin_uninstall", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
+    ("plugin_pane", MACHINE), ("plugin_install", MACHINE), ("plugin_list", MACHINE), ("plugin_update", MACHINE), ("plugin_uninstall", MACHINE), ("plugin_key", MACHINE), ("plugin_sign", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
 ];
 
 /// The project the tools of a [`ProjectHost`] work on and how their changes are kept: a

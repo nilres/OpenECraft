@@ -33,6 +33,9 @@ pub(super) fn command_step(session: &mut Session, plugins: &openecraft_api::Plug
     run_named(session, plugins, name, args)
 }
 
+/// The key of the open state of the window of [`Cmd::KnownComputers`] in egui's memory.
+pub(super) const KNOWN_COMPUTERS: &str = "known_computers";
+
 impl App {
     /// The ends of the connection of the selected wire on the current page, as (source, target).
     pub(super) fn selected_connection(&self) -> Option<[String; 2]> {
@@ -518,6 +521,9 @@ impl App {
             Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
+            Cmd::KnownComputers => {
+                ctx.data_mut(|d| d.insert_temp(egui::Id::unique(KNOWN_COMPUTERS), true));
+            }
             Cmd::CheckInVault => {
                 if let Err(e) = self.check_in_project() {
                     self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));

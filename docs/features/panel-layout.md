@@ -1311,6 +1311,24 @@ follow another route, are not led by general rules, and a frozen route stays as 
 it is released; hoses are not led at all. The check names each step that is skipped once for
 each reason, with the first wires and cables it is skipped for.
 
+**The network and the rules in the editor.** Layout space › Show › *Routing network* draws the
+cable ducts and routing paths of the mounting plate as a network, in the front view and in the
+3D view: each stretch in the colour of its load, the junctions, and closed paths in red. The
+way of the selected wire is marked in the front view. The properties of a wire say which rule
+decided its way; *Lead through* and *Keep out of* put it on another one: choose a duct or path
+in the menu or click it on the mounting plate, and the wire gets a routing rule at the head of
+the list. The enclosure properties list the *Routing rules* in their order, to be moved,
+removed and given further steps, with what could not be followed; *New rule* adds a general one.
+**Door crossings.** A door leaf can hold crossings: the places where wires, cables and tubes
+are to cross its hinge, several for each leaf, for example the cables at the bottom and the
+wires in the middle. A crossing has its height at the hinge, its width, the length of its
+loop, what it is for (wires, cables, tubes or any) and the classes it admits. The commands
+`add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` and `list_door_crossings`
+write and list them, and the check *Door crossings* reports one that reaches beyond its leaf,
+overlaps another one or whose leaf is gone. When the leaves of the door change, a crossing
+keeps its hinge. So far they are only stored and checked: wires,
+cables and tubes still cross the hinge as without them (roadmap 2.27).
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is

@@ -124,6 +124,7 @@ A template of this name is replaced.	Een sjabloon met deze naam wordt vervangen.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Een sjabloon bepaalt het paginatype, het plotkader, het titelblok, de structuur en de beschrijving van een nieuwe pagina en plaatst de inhoud ervan.
 A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Een klemmenstrook zonder klemmen: voeg reserveklemmen toe of plaats klemmen met zijn kenmerk
 A way through free air costs this many times the way in a duct or routing path	Een weg vrij door de lucht kost zoveel keer de weg in een goot of routeringspad
+A wire or component clicked in the 2D or 3D view of the panel layout is brought into view in the checklist of the Wiring workspace	Een draad of component die in de 2D- of 3D-weergave van de kast wordt aangeklikt, wordt zichtbaar in de checklist
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Een werkgebied beperkt de pagina's en apparaten in de navigator tot een deel van het project. Filters: leeg = alles, * = willekeurige tekens; A1 omvat ook A1.2.
 AI agents on this computer (MCP)	AI-agents op deze computer (MCP)
 AI assistant	AI-assistent
@@ -485,6 +486,7 @@ Clearance	Vrije ruimte
 Click	Klik
 Click a text or a cross reference: follow its link	Klik op een tekst of een kruisverwijzing: de koppeling volgen
 Click an element in the drawing to edit it.	Klik op een element in de tekening om het te bewerken.
+Click both ends of the diameter, then the side of the semicircle	Klik op beide uiteinden van de diameter en daarna op de kant van de halve cirkel
 Click centre, then a point on the circle	Klik op het middelpunt en daarna op een punt van de cirkel
 Click in a room to place {}	Klik in een ruimte om {} te plaatsen
 Click in the panel layout: a single item of an assembly	Klik in de kastlay-out: één onderdeel van een samenstelling
@@ -501,7 +503,9 @@ Click on the wall: the part goes there at its mounting height	Klik op de wand: h
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klik of typ het basispunt waarop de coördinaten betrekking hebben (getypte x y vanaf het huidige basispunt, !x y op de pagina) · Esc om te annuleren
 Click or window: add to the selection or take out of it	Klik of venster: aan de selectie toevoegen of eruit halen
 Click start and end point	Klik op begin- en eindpunt
+Click start and end point, then a point on the arc	Klik op begin- en eindpunt en daarna op een punt op de boog
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Klik op het middelpunt, het beginpunt en het eindpunt van de sector (tegen de klok in) · Esc of rechtsklik om te beëindigen
+Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Klik op de hoekpunten; dubbelklik, Enter of rechtermuisklik beëindigt de lijn, een klik op het eerste punt sluit haar
 Click the corners of a machine or building, double-click to finish	Klik op de hoeken van een machine of gebouw, dubbelklik om te voltooien
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik op de hoeken van de perceelgrens · klik op de eerste, dubbelklik of Enter: sluiten · Backspace: terug · Esc: stoppen
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik op de uiteinden van de binnenwanden; elke klik begint de volgende, uiteinden bij een wand klikken daarop vast. Esc, Enter of een dubbelklik beëindigt de reeks, nogmaals Esc het gereedschap.
@@ -918,6 +922,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Draden 
 Drawing (DXF, DWG)	Tekening (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Tekengebied {} x {} mm, kolombreedte {} mm
 Drawing as new page	Tekening als nieuwe pagina
+Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Tekeningen en afbeeldingen (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Getekend als verbindingspunt; de routering blijft
 Drawn form	Getekend formulier
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Tekent gekozen plaatsingen van een symbool in het hele project met een ander symbool in één ongedaanmaakstap, zonder ze op de pagina's te selecteren
@@ -1139,6 +1144,7 @@ Freeze route	Route bevriezen
 From / to	Van / naar
 From a region that contains it	Van een gebied dat het bevat
 From a template file…	Uit een sjabloonbestand…
+From drawing or image…	Uit tekening of afbeelding…
 From row to row; 0: free of shade in winter	Van rij tot rij; 0: schaduwvrij in de winter
 From the 3D routing	Uit de 3D-routering
 From the arrow	Volgens de pijl
@@ -1331,6 +1337,7 @@ Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses a
 Imported {} title blocks, {} report schemes and {} report definitions	{} titelblokken, {} rapportschema's en {} rapportdefinities geïmporteerd
 Imported {}. Not imported: {}	{} geïmporteerd. Niet geïmporteerd: {}
 Importing {} from the parts server…	{} wordt van de artikelserver geïmporteerd…
+Imports a drawing (DXF, DWG, SVG) or a picture (PNG, JPEG) in the size you choose, as a new symbol or into the open one; its connection points are added afterwards	Importeert een tekening (DXF, DWG, SVG) of een afbeelding (PNG, JPEG) in de gekozen grootte, als nieuw symbool of in het geopende; de aansluitpunten worden daarna toegevoegd
 Import…	Importeren…
 In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	In een keten verwijst een inkomend punt naar de vorige pagina, een uitgaand punt naar de volgende. Volgens de pijl: naar rechts of naar beneden is uitgaand.
 In development: not released yet	In ontwikkeling: nog niet uitgebracht
@@ -2579,6 +2586,7 @@ Scheme name	Naam van het schema
 Scheme placed again at {} symbols	Schema opnieuw geplaatst bij {} symbolen
 Scheme {}	Schema {}
 Screws, nuts, washers and rivet nuts of the fixing points	Schroeven, moeren, ringen en blindklinkmoeren van de bevestigingspunten
+Scroll to the selected wire or component	Naar de geselecteerde draad of component scrollen
 Scrolling	Scrollen
 Scrolling pans in every direction; pinch or Ctrl + scroll to zoom.	Scrollen verschuift in elke richting; knijpen of Ctrl + scrollen om te zoomen.
 Scrolling up and down pans sideways	Op en neer scrollen verschuift zijwaarts
@@ -2638,6 +2646,7 @@ Select wires on this page	Draden op deze pagina selecteren
 Selection ({})	Selectie ({})
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
+Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
 Send to back	Naar achtergrond
@@ -2887,7 +2896,7 @@ Switches the options with a condition by the configurator options	Schakelt de op
 Switches to this workspace with its panes at their default places	Schakelt naar deze werkruimte met de deelvensters op hun standaardplaats
 Switches, push buttons and room thermostats	Schakelaars, drukknoppen en ruimtethermostaten
 Symbol editor	Symbooleditor
-Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)	Symboolbibliotheek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Symboolbibliotheek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)
 Symbol table import failed: {}	Symbooltabel importeren mislukt: {}
 Symbol to replace	Te vervangen symbool
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbolen en draden op deze pagina worden getekend maar niet geëvalueerd (geen apparaten, verbindingen of rapporten).

@@ -1,5 +1,9 @@
 use super::*;
 
+fn open_gate(_: &trust::Candidate) -> Verdict {
+    Verdict::Load(trust::may_change())
+}
+
 #[test]
 fn a_direct_plugin_folder_is_loaded_instead_of_scanning_its_children() {
     let dir = std::env::temp_dir().join(format!("openecraft-direct-plugin-{}", std::process::id()));
@@ -7,7 +11,7 @@ fn a_direct_plugin_folder_is_loaded_instead_of_scanning_its_children() {
     std::fs::write(dir.join(external::MANIFEST), r#"{ "id": "direct", "name": "Direct", "api": 99, "run": ["unused"] }"#).unwrap();
     std::fs::write(dir.join("unrelated").join(external::MANIFEST), "{").unwrap();
     let mut plugins = Plugins::default();
-    plugins.load_dir(&dir);
+    plugins.load_dir(&dir, &open_gate);
     assert_eq!(plugins.errors.len(), 1);
     assert!(plugins.errors[0].contains("API 99"), "read the requested manifest: {:?}", plugins.errors);
     std::fs::remove_dir_all(dir).unwrap();
@@ -291,8 +295,8 @@ fn plugin_folders_without_manifest_are_skipped() {
     std::fs::create_dir_all(dir.join("broken")).unwrap();
     std::fs::write(dir.join("broken").join(external::MANIFEST), "{").unwrap();
     let mut p = Plugins::default();
-    p.load_dir(&dir);
-    p.load_dir(&dir.join("missing"));
+    p.load_dir(&dir, &open_gate);
+    p.load_dir(&dir.join("missing"), &open_gate);
     assert!(p.list().is_empty());
     assert_eq!(p.errors.len(), 2, "{:?}", p.errors);
     std::fs::remove_dir_all(&dir).unwrap();
@@ -2157,7 +2161,7 @@ fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
         assert!(e.contains(name) && e.contains(heard.answers[i].cause.plugin.as_str()), "{e}");
     }
     assert!(p.answered(&heard.answers[3], &h, &prj).unwrap().is_some());
-    p.step_guard = Some(std::sync::Arc::new(|_, name, _| Err(format!("{name} is not offered"))));
+    p.step_guard = Some(std::sync::Arc::new(|_, command, _| Err(format!("{} is not offered", command.name))));
     assert!(p.answered(&heard.answers[3], &h, &prj).err().unwrap().contains("set_page is not offered"));
     p.step_guard = None;
     // Not for a plugin switched off meanwhile, nor once the edit is undone.

@@ -403,6 +403,220 @@ is worked on. There the list is empty and `take_replayed` is refused; back on th
 the files as they are then (`conflicts::join`), under the same number when nothing changed.
 Those that go into the journal as the session ends go there with the switch too, so that a program that ends on the
 branch leaves them to the next open.
+Amended with PR 5d: **the guests on a network share** (left for later by PR 5b, 5c and the staged saves). A program
+that opens a folder on a share claims the lease instead of `.lock` (`store::share::open`); a share is told by its
+path (`\\server\share`, which the canonical path of a mapped drive is too, a network mount of `/proc/self/mounts`;
+`Session::set_share` for any folder, as the tests and a front end with a setting do). The first hosts: it listens
+on every address of its computer and writes the address, a new key, its program and process into its session file,
+renews the heartbeat on a thread of its own while it runs (`share::Hosting`, also when nobody edits) and hands the
+lease over when it closes. The next joins it with the requests and answers of one computer (`local::Request`,
+`Answer`, the same listener and guest), sealed (`share::wire`). **Decided: a key instead of a certificate.** The ADR
+names an encrypted connection whose certificate guests check against a fingerprint in the session file; no crate
+of the workspace makes a certificate (`rustls` and `ring` are in the lock file through the HTTP clients, `rcgen`
+is not, and `ring` does not build for the browser that core builds for), so host and guest prove the key of the
+session file to each other with a keyed BLAKE3 hash of two random numbers, never sending it, and every message is
+then encrypted with a BLAKE3 key stream and carries a keyed hash of its number (the simplest secure option of the
+ADR: only who reads the share joins, and no other machine poses as the host). Unlike a certificate it gives no
+forward secrecy; the random numbers come from the hash seeds of std (`uuid::random`), as the keys of one computer
+do. Per transaction the host checks the lease before it applies a guest's transaction, flushes the line to the
+share, and checks again before it confirms or publishes it (`Host::confirm`, `share::confirmed`), and so before it publishes a line to a guest; a host
+that finds a higher number refuses and writes nothing more (`Host::lost`). The takeover is `lease::claim` once the
+heartbeat is older than the lease (at once after a hand-over): the next number, the old fence to `.save/stale/`,
+and the old host's lines replayed up to its last complete one though its program may still hold them as live
+(`replay::pending_taken_over`, `share::taken_over_lines`). Tests (the file system in memory, loopback, an injected
+clock per program): a guest follows the host over the network (one journal, on the share before the answer), a
+refused authentication (a guest with another key, and a request of the protocol of one computer, reach nothing),
+a takeover after the heartbeat stopped whose old host wakes, writes nothing and rejoins the new host as a guest,
+the heartbeat of a host that does not edit and a lost host noticing it, two guests taking over at once with one
+winner, the sealed messages (no key and no text on the wire, a changed message refused); in the session (a folder
+on the disk told to be a share): a second editor follows the host over the network and takes over when it closes,
+a host that lost the lease confirms nothing. Still left for later: a session whose host lost the lease rejoins the
+new host by itself (done after the review, below); a guest whose host went without a
+hand-over asks again at every frame until the lease runs out; the fold of a new host still stops below the lines of
+an old host whose program holds them as live (done after the review, below); guests that cannot reach the host opening
+read-only, the permanent owner and the check-out; an MCP server or command line run on a share (they keep the
+lock); the lease times as project settings; macOS mounts not told as shares; 5.11's tests on the servers and NAS of
+ADR 0008.
+
+Amended after the review of PR 5d: **a host that lost the lease.** The new host records how far it read the old
+host's journal, as ADR 0008 says (`journal/<client>-<session>.cut`, `journal::write_cut`, written by
+`share::taken_over_lines`); the lines of that session after the cut are never read (`journal::segments`,
+`replay::drop_replayed`, which drops the segment and the cut with the last segment of its session), and
+`journal::live_floor` leaves a session with a cut to the new host, so its fold no longer stops below the lines it
+took over. A session that opens a folder on a share and takes it over (not only a guest whose host went) replays
+those lines too (`Session::replay_taken_over`). The old host, once its heartbeat or a check of the lease finds the
+higher number, gives a request it holds no answer (a guest hears none, `Failed::Unanswered`, and sends its
+transaction to the new host instead of dropping it as refused), closes its listener, drops its journal and follows
+the new host by itself, sending it its own steps journaled after the cut (`Session::leave_lost_host`; without a
+cut the new host has not read the journal yet and reads them all). A check of the lease that fails after the line
+is written answers nothing either (whether the new host read it is not known; sent again, a transaction already in
+the project is refused as stale and the guest reads the files). A check that fails for a moment before a line is
+published (the share) makes the guests read the files again instead of leaving a gap. **The two guards exclude each
+other:** a program that would take `.lock` joins a host that holds the lease within it (`lease::holder`,
+`Client::join`, `Host::start`), and a program that would claim the lease joins the program that holds `.lock`; each
+looks for the other after it took its own, so of two that start at once one sees the other (where the lock of the
+operating system reaches across the share). The lease names the host it took over from as `claim` read it
+(`Lease::previous`), not as read before. Only a host that has not written where it is reached is asked again
+(`share::Unopened`); a share that cannot be read is not. The listener serves at most 64 connections at once and
+closes one idle for a minute, also in the middle of a message; the debug form of a session file hides its key; the
+name of a Linux computer comes from `/proc/sys/kernel/hostname` or `/etc/hostname` when the environment has none, and
+a host of a computer without a name is never taken for one of this program. Tests: in the session a guest of a host
+that lost the lease reaches the new host, a lease check that fails for a moment makes the guest read the files, a
+lost host sends its later step and leaves nothing to replay, a share that cannot be read is not asked again; in
+core the cut, the fold past the lines taken over, both guards joining each other, the bound of connections, the
+name of the computer, the previous host and the hidden key. Still left for later: the claim and the connection on a
+job thread instead of the session's; the moment between the new host reading the old host's journal and writing the
+cut (a line written then is neither read nor sent again).
+
+Amended after the second review of PR 5d: **no write without the lease, and no line left behind.** An editor whose
+folder lies on a share and that can neither host nor join it (`share::open` fails, the retries for a host that has
+not announced itself run out, the journal cannot be opened) no longer goes on alone, which wrote the files without
+a lease or a fence beside the host: it drops its journal, refuses its folds with the reason, says so once and tries
+again every 2 s from `serve_clients` (`session::local::Unhosted`; `fold_due_in` wakes the window for it), then hosts
+and journals, or joins and sends, what no host confirmed and the steps made meanwhile. A new host that cannot read
+the old host's journal or write the cut no longer hosts (`share::taken_over_lines` fails on a cut not written,
+`Session::give_up_share` hands the lease back and becomes unhosted), and `lease::claim` reads an expired session
+file the share did not give once more and fails on an error of the share instead of taking over without the host
+before (`Lease::previous` none only for a file that does not parse). The lost host without a cut sends all its
+steps journaled after the folded number (a new host that read them refuses them as stale). **Decided: the cut
+stays.** `replay::drop_replayed` no longer removes a cut with the last segment of its session: whether the program
+of a session still runs is told by the lock of the operating system, which ADR 0008 does not trust on a share, and
+a removed cut would let its later lines be replayed; a cut is a few bytes per takeover. The check, write and check
+of a guest's transaction is one function the session uses (`share::confirmed`, which replaces the test-only
+`share::record`), and a check that fails for a moment (`LeaseError::Stale`, `Io`) answers nothing instead of
+refusing, so the guest sends it again instead of losing it. A guest on a share bounds its waits (handshake 10 s,
+`Since` 6 s, `Apply` 80 s, a fold as on one computer) and a guest that closes waits for its sender at most 5 s, since
+over a network a host whose computer went sends no reset (no TCP keepalive in std). The listener takes at most 8
+connections of one address before they prove the key (`local::HANDSHAKES_PER_ADDRESS`). The session file names the
+lease of its host (`SessionFile::lease`), which `lease::claim` and `lease::holder` wait for when it is longer than
+their own. The debug form of `local::Announcement` hides its key. **Not changed: the random numbers of the key.**
+`uuid::random` hashes with keys std seeds from the random numbers of the operating system per thread, and the key is
+a BLAKE3 hash of eight of them; a fixed `uuid::set_source` is mixed in by XOR, which takes nothing from them, and
+the targets without random numbers of the system (the browser) have no sockets; `getrandom` would be a dependency of
+core with a branch per target. Tests: in core a session file the share fails to give is not taken over, a shorter
+lease waits for the host's, the cut stays and the old host's lines after it stay unread when its segment is written
+again, the outcomes of `confirmed` (a check that fails for a moment, a takeover while the line is written), a guest
+whose host goes silent hears it within seconds and closes at once, a flood of one address holds 8 connections, the
+hidden key of an announcement; in the session a folder that can be neither hosted nor joined is not written until it
+can, a new host that cannot write the cut does not host and the old host sends its steps, and a lease check that
+fails for a moment answers a guest nothing.
+
+Amended after the security review of PR 5d: **the key from the operating system, and writing needs more than
+reading** ([collaboration.md, Security of the connections](../../architecture/collaboration.md#security-of-the-connections)).
+The decision of the second review on the random numbers is reversed: the key and the random numbers of the handshake
+come from the operating system (`getrandom` 0.4 with `wasm_js`, already in the lock file, which builds for the
+browser without a branch per target; `wire::fresh`), and nothing is hosted when it gives none; `uuid::random` (the
+hash seeds of std, not promised to be unpredictable) stays for names that are not secret. The handshake is
+`OECSHARE/2`: the host sends its random number first and proves the key last, after the guest's proof, so it gives a
+machine without the key no hash of the key to guess against; both proofs and all keys hash the transcript (protocol,
+both numbers), so a changed version fails. The handshake has one deadline (10 s) instead of a wait per read, which a
+peer sending a byte now and then stretched to minutes; at most 16 connections in all (`local::MAX_HANDSHAKES`) and 8
+of one address have not proved the key, so a few machines no longer fill the 64. A frame carries a keyed hash of
+its number and length, checked before the message is read, and the message is read as it arrives, so a changed
+length costs neither 512 MiB nor a minute. **Decided: an admission for writing.** The key lies in a file every
+reader of the share reads; a guest writes `.session/guests-<n>/<id>` (the hash of a secret of its own) and sends
+the id and the secret with an `Apply` or `Fold` (`share::Admission`, `share::Admit`); `Since` needs none, so who
+may only read follows. The host listens on the address it names (`share::reached`) instead of every network. Handing
+over empties the key of the session file, and a released file is not joined; `Lease::clean` removes the admissions
+of the hosts before. **One computer uses the same handshake** with the key of `.session/local.json` (a key of the
+operating system too), which now names its computer: a program no longer sends its key to whatever listens at the
+port (another user, or nothing of a host of another computer whose lock a share shows), believes no answer without
+the host's proof, and joins no session file of another computer (`Client::local`). The key is overwritten when it
+goes and the requests a host has not answered are counted by its name (`Secret::name`). **Not changed, with the
+reason:** a certificate or an exchange of keys (X25519, Ed25519) for forward secrecy and a host only the host can
+be: no crate of the lock file does it for every target of core; until one does, a share must be encrypted where the
+network is not trusted (written in collaboration.md). The session number is not hashed into the transcript (the key
+is new for every session); an end of the connection between two messages is not authenticated (one request and one
+answer per connection: a cut answer is no answer, and the request is sent again). Tests: in core the bytes of the
+operating system and no key without them, a peer that proves nothing gets no proof of the host, a trickled handshake
+cut off at its deadline, a guest of version 1 refused, a changed length refused before the message is read, the
+bound of handshakes in all, a reader of the share that follows but changes nothing while a guest that wrote its
+admission changes the project (a copied hash and a name with a path are refused), a handed-over session file without
+the key and not joined, a session file of another computer and an older program not joined, a program at the
+host's port gets no key and is not believed, a request of the protocol before refused.
+
+Amended after the third review of PR 5d: **a flood of handshakes does not keep a guest out, and a reader follows.**
+With 16 places for handshakes shared by all, a machine holding 16 slow ones (8 of each of two addresses, opened again
+at the deadline) made the host drop every guest, which took the drop for a refusal: its sender threw its
+transactions away and its follower stopped for good. Now a new handshake beyond the bound of its address (2) or of
+all (16) cuts off the oldest instead of being refused (`local::Shaking`; the cut thread ends within 50 ms, as a
+shutdown does not wake a read on every system), the deadline is 3 s, a host that refuses a guest's proof answers with
+random bytes in place of its own, so a dropped connection is no refusal (`Failed::Unanswered`, only a proof that
+fails is `PermissionDenied`), a client tries a handshake that was cut off again with a growing wait
+(`Client::handshake`), and a follower that is refused asks again later instead of stopping. Write admission had made
+a guest without one (a reader, or one whose `Admission::write` failed) loop for ever: its first reload asked a fold
+that was refused. A fold needs no admission now (it writes only what the host journaled); a transaction without one
+is answered `Answer::NotAdmitted` (`Failed::NotAdmitted`, `Event::NotAdmitted`), which the session tells once and
+takes back by reading the files, never sending it again; the admission is written up to three times. One computer
+checks the same admission (`.session/guests-local/`, emptied by each host that starts): a user of a terminal server
+who may only read the folder reads `local.json` too. A program keeps its admission for the joins of one session
+(`Admission::of`), and the host reads an admission again after 5 s, so one removed from the folder admits nothing
+more. Tests: in core 16 slow handshakes present and a guest's transaction applied, the bounds cut off the oldest, a
+host that cuts the handshake off is no refusal, a guest without an admission (through `Guest::start`) reads the
+files, follows the host and is told its changes are not taken, a program of this computer without an admission
+cannot apply, one admission for the joins of a session and a removed one admits no more.
+
+Amended after the fourth review of PR 5d: **the handshakes are counted before a place, and nothing young is cut.**
+The places of the listener were taken before the handshake was counted, and a handshake cut off kept its place until
+its thread noticed: one address reconnecting fast filled all 64 and kept every guest out. Now `Shaking::start` runs
+first and may close a new connection at once; one cut off counts until its thread ends (an address at most 4, all at
+most 32); a handshake younger than `HANDSHAKE_GRACE` (500 ms) is never cut off, a new one when all are younger is
+closed, and IPv6 addresses count by their network of 64 bits. A flood of more than 8 addresses still keeps new
+connections out while it lasts (a limit in `collaboration.md`): what it no longer does is cut off a handshake that
+began. The host's check of an admission takes only a file that is gone (or holds another hash) for no admission: a
+read that fails otherwise keeps what it read before, or answers nothing, so a share that reconnects no longer throws
+a guest's edits away (`Admit::admits` is `Option<bool>`). A wrong key at the handshake is `Failed::OtherKey`, not a
+refusal: the sender takes the host for gone at once, keeping the transaction, and the follower and the fold of a
+reload after three in a row, so a guest whose host's port was taken by another rejoins instead of waiting forever.
+A join writes its admission only for a program that changes the project (`Client::join_to_read`, `Client::admit`): a
+commit of git and a command line run that only reads leave none. Tests: one address reconnecting as fast as it can
+holds at most 4 places, the bounds of one address and of all with the grace and those cut off, a guest's handshake
+not cut off by nine reconnecting addresses, an admission the share cannot read for a moment still admits, a guest
+whose host's address answers with another key hears Gone and keeps its transaction, a commit leaves no admission.
+
+**Security review of PR 5d (2026-12-22).** The names of the session files are checked before they name a cut file
+(no path); a request is a head and a body, and before its admission holds the host reads no more than 64 KiB, each
+message under one deadline; an address holds at most 4 proved connections; the host confirms no guest's transaction
+while its clock and the share's differ by more than a quarter of the lease; every listener bounds its handshakes; the
+keys of a connection are overwritten when they go. **Decided: the host's user approves each computer** (trust model:
+share access lets a computer ask to join; the host approves every join to edit and each new reader; comparing the
+code is optional).
+`OECSHARE/4` adds an X25519 exchange per connection to the keys (forward secrecy) and an Ed25519 device key of each
+user on each computer, proved by both sides over the transcript (`store::share::peer`); an admission names that key
+instead of holding the hash of a secret, so nothing secret crosses the network. A request of a computer not let in
+waits (`Answer::Waiting` with a code of six digits both screens show; `Answer::Denied` for a minute after a denial):
+an editor each time it joins, a reader once per project (remembered, removable), at most 4 shown; the same user on the
+host's computer is never asked. Both sides keep the keys they met by user (several per user) and warn of another key
+under a name met or one that looks like it. The editor shows an Approve / Deny dialog and Collaboration > Known
+computers; an MCP server that hosts tells the agent and takes `share_approve` / `share_deny`. Tested: the
+recognition of a known key, a new computer, a changed key and a lookalike name, an unknown peer; approvals (the same
+user, an editor each time, a reader remembered per project, a denial, at most 4); a proof of a device made for
+another connection refused; another user of the computer waiting, approved, asked again to edit, an admission shown
+over another key's connection refused, a denied one kept out.
+
+**Second security review of PR 5d (2026-12-23).** The session file names the device key of its host, compared on every
+connection (`Failed::OtherKey`). The code of a request is made by commitment and reveal of a random number of each side
+(`share::peer::join_code`), computed by both and never sent, new for each request and the same while it waits; the host
+gives at most 6 numbers in a minute. Approving, denying and ending act on the exact request. The host answers the head of
+a request before the rest is sent (`local::Word`). `share_approve` is off for agents (`OPENECRAFT_AGENTS_APPROVE_JOINS`);
+the user of a host without a window approves on the command line, which the host knows by its own device key. A host is
+confirmed by its whole key, no longer by a code. An editor's approval ends after 5 minutes of silence or by the host's
+user. Links planted under `.session` and `.save` are removed, never followed. The journal names the proved device beside
+the author. The sentences above on `Answer::Waiting` with a code and on the code of a warned host are replaced by this.
+
+**Review of these fixes (2026-12-23).** The host deletes only files of the names it makes and never goes into a folder
+(`lease::remove_known`), and every file it writes beside its place or in a fence is made anew (`fsys::write_new`); a file
+in the place of a folder it needs is moved aside (`fsys::move_aside`). Before
+`Word::Go` a guest takes no answer but waiting, denied, not admitted or refused, and meets no host. Its 6 numbers a minute
+count for the whole program (`local::BEGUN`). A denied address answers `Later` to the other keys there, so their guests
+keep their changes. An address may hold 32 proved connections, and one closed before the first word is tried again
+(`local::Busy`). Requests begun and not finished count among the 4.
+
+**PR 5d on master (2026-12-23).** The lease keeps the time of the share since it was reworked on master, so the host of
+a share takes its heartbeat from there (`share::Options::share_time`) and looks every 5 seconds whether a renewal is due;
+the check of the clock above stays as a second line. The author of a step crosses the connection in the head of its
+request. The approval of an editor is for its device key and admission together: a guest that closes the project or
+starts again is asked for again, one that only connects again is not (`share::Stay`).
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.
@@ -436,6 +650,15 @@ turn) the write of one symbol went from about 86 to about 52 ms; the changeset s
 fold of a macro takes 79, 253 and 648 ms at 500, 2,000 and 5,000 pages, against 201, 740 and 1,880 ms before both changes
 ([storage.md](../../architecture/storage.md#all-three-sizes-before-and-after-2026-12-23)). Done-when 3 stays open: the changeset, the
 parses of the index and the record of the hashes still follow the size of the project.
+
+Amended before the release of PR 5d: **no edit lost or doubled at a takeover.** The point a new host records is at least
+the folded number (a cut of 0 for a host whose lines were all folded made it send them again over newer values), is
+recorded for every host before whose session file is still there, and is never moved. The lines of a session with
+a cut are replayed though its program still runs, so those a host took over and did not fold reach the next one.
+Lines after the cut no longer reach the history. A program that took the number of a session and cannot host hands
+it back. A transaction sent to a host has a name (`sent`, an optional key of the line, left out when empty), by which a
+host knows one sent again (`Answer::AppliedBefore`): the transactions behind it go on, where before the refusal as
+stale dropped them. A host that journals steps it kept while the share failed keeps them to send to the next host.
 
 ## Order and parallelism
 
