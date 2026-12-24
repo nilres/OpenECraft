@@ -266,6 +266,7 @@ Export as CSV…	Als CSV exportieren…	Exporter en CSV…	Exportar como CSV…
 Export as JSON…	Als JSON exportieren…	Exporter en JSON…	Exportar como JSON…
 Export failed: {}	Export fehlgeschlagen: {}	Échec de l'export : {}	Error al exportar: {}
 Extension	Erweiterung	Extension	Extensión
+External	Extern	Externe	Externo
 External (top)	Extern (oben)	Externe (haut)	Externo (arriba)
 External loop impedance Ze (Ω)	Externe Schleifenimpedanz Ze (Ω)	Impédance de boucle externe Ze (Ω)	Impedancia de bucle externa Ze (Ω)
 Face	Fläche	Face	Cara
@@ -834,6 +835,7 @@ SELV	SELV	TBTS	MBTS
 SELV, PELV and separation	SELV, PELV und Schutztrennung	TBTS, TBTP et séparation	MBTS, MBTP y separación
 Safety function	Sicherheitsfunktion	Fonction de sécurité	Función de seguridad
 Save	Speichern	Enregistrer	Guardar
+Save the open project first	Zuerst das geöffnete Projekt speichern	Enregistrez d'abord le projet ouvert	Guarde primero el proyecto abierto
 Save the project first: its folder does not have the last changes	Speichern Sie zuerst das Projekt: Sein Ordner hat die letzten Änderungen nicht	Enregistrez d'abord le projet : son dossier n'a pas les dernières modifications	Guarde primero el proyecto: su carpeta no tiene los últimos cambios
 Saved	Gespeichert	Enregistré	Guardado
 Saved catalog {}	Katalog {} gespeichert	Catalogue {} enregistré	Catálogo {} guardado
@@ -894,6 +896,7 @@ Socket side	Buchsenseite	Côté douille	Lado hembra
 Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinculada
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
+Spare	Reserve	Réserve	Reserva
 Stairs	Treppen	Escaliers	Escaleras
 Stand-offs	Abstandsbolzen	Entretoises	Separadores
 Standard	Norm	Norme	Norma

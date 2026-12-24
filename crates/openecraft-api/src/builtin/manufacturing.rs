@@ -28,7 +28,8 @@ const DATE: &str = tr_const!("Date (YYYY-MM-DD)");
 
 pub struct PanelManufacturing;
 
-/// What the CNC programs are made from: the enclosures, machines, copper bars and jobs, and the parts with their holes.
+/// What the CNC programs and the cutting list are made from: the enclosures, machines, copper bars and jobs, and the
+/// parts with their holes and bar profiles.
 const PROGRAM_READS: &[Area] = &[Area::Layout, Area::Parts];
 
 impl Plugin for PanelManufacturing {
@@ -49,6 +50,7 @@ impl Plugin for PanelManufacturing {
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
             .reads(PROGRAM_READS, None, |rd| operations_report(&rd.view(PROGRAM_READS)))
             .report("copper_bar_cutting", tr_const!("Copper bar cutting list"), |prj, _| Ok(cutting_report(prj)))
+            .reads(PROGRAM_READS, None, |rd| Ok(cutting_report(&rd.view(PROGRAM_READS))))
             .report("production_status", tr_const!("Production status"), |prj, _| Ok(status_report(prj)))
             .reads(&[Area::Layout], None, |rd| Ok(status_report(&rd.view(&[Area::Layout]))))
             .exporter("manufacturing_package", tr_const!("Manufacturing package (CNC programs, JSON)"), "json", |prj| {
@@ -278,7 +280,7 @@ fn issues(prj: &Project) -> Vec<Issue> {
             Err(e) => v.push(warn(e)),
         }
     }
-    let bar_problems: Vec<String> = if m.bars.is_empty() { Vec::new() } else { bars::problems(prj) };
+    let bar_problems: Vec<String> = if m.bars.is_empty() { bars::unsized_systems(prj, None) } else { bars::problems(prj) };
     v.extend(bar_problems.into_iter().map(warn));
     v.extend(handoff::changed(prj).into_iter().map(|(job, file)| warn(tr_fmt!("{} of job {} changed since the hand-off", file, job))));
     v.extend(feedback::problems(prj).into_iter().map(warn));
@@ -619,7 +621,8 @@ fn bar_json(prj: &Project, b: &CopperBar) -> Value {
 
 fn bars_json(prj: &Project) -> Value {
     let m = &prj.layout.manufacturing;
-    let (stock, too_long) = bars::cutting(&bars::pieces(prj), &m.bar_rules);
+    let pieces = bars::pieces(prj);
+    let (stock, too_long) = bars::cutting(&pieces, &m.bar_rules);
     json!({
         "bars": m.bars.iter().map(|b| bar_json(prj, b)).collect::<Vec<_>>(),
         "stock_bars": stock.iter().map(|s| json!({
@@ -628,6 +631,7 @@ fn bars_json(prj: &Project) -> Value {
             "rest": r1(s.rest),
         })).collect::<Vec<_>>(),
         "too_long": too_long.iter().map(|p| p.label.clone()).collect::<Vec<_>>(),
+        "unknown_profile": pieces.iter().filter(|p| !p.sized()).map(|p| p.label.clone()).collect::<Vec<_>>(),
     })
 }
 
@@ -748,7 +752,8 @@ fn operations_report(prj: &Project) -> Result<Table, String> {
 fn cutting_report(prj: &Project) -> Table {
     let m = &prj.layout.manufacturing;
     let mut t = Table::new([tr_const!("Profile"), tr_const!("Stock bar"), tr_const!("Pieces"), tr_const!("Used (mm)"), tr_const!("Rest (mm)")]);
-    let (stock, too_long) = bars::cutting(&bars::pieces(prj), &m.bar_rules);
+    let pieces = bars::pieces(prj);
+    let (stock, too_long) = bars::cutting(&pieces, &m.bar_rules);
     for (i, s) in stock.iter().enumerate() {
         let used: f32 = s.pieces.iter().map(|p| p.length).sum();
         let list = s.pieces.iter().map(|p| format!("{} ({})", p.label, mf::num(r1(p.length)))).collect::<Vec<_>>().join(", ");
@@ -756,6 +761,9 @@ fn cutting_report(prj: &Project) -> Table {
     }
     for p in too_long {
         t.push(vec![format!("{}x{}", mf::num(p.width), mf::num(p.thickness)), tr("too long").to_string(), p.label, mf::num(r1(p.length)), String::new()], None);
+    }
+    for p in pieces.iter().filter(|p| !p.sized()) {
+        t.push(vec![tr("Unknown").to_string(), String::new(), format!("{} ({})", p.label, mf::num(r1(p.length))), String::new(), String::new()], None);
     }
     t
 }
