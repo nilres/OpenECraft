@@ -362,3 +362,113 @@ fn leaving_text_mode_drops_what_is_as_the_symbol_gives_it_without_a_step_of_its_
     app.session.redo();
     assert_eq!(app.session.prj, left);
 }
+
+/// The demo project with windows of their own and the 3D view in one, right of the main
+/// window on a monitor of 100 % (the main window's has 150 %); the number of that window.
+fn app_with_window() -> (egui::Context, App, u32) {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.closed = false;
+    app.own_windows = true;
+    app.page_tabs = app.session.prj.pages.iter().take(2).map(|p| p.id).collect();
+    app.open_in_window(Pane::LayoutView);
+    let id = app.shell.windows.find(Pane::LayoutView).unwrap();
+    app.raise_window = None;
+    (ctx, app, id)
+}
+
+/// Drags the tab of the first page to `to` (points of the main window) in frames of the
+/// page pane and lets go there; `held` come with every frame of the drag and the release.
+fn drag_page_tab(app: &mut App, ctx: &egui::Context, to: egui::Pos2, modifiers: egui::Modifiers, held: &[egui::Event]) {
+    let page = &app.session.prj.pages[0];
+    let label = dock::truncate_label(&format!("{}  {}", openecraft_core::structure::page_full_name(page), page.description), 28);
+    let window = app.shell.windows.find(Pane::LayoutView).unwrap();
+    let mut tab = None;
+    let mut next = |app: &mut App, events: Vec<egui::Event>| {
+        let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() };
+        input.events = std::iter::once(egui::Event::ModifiersChanged(modifiers)).chain(events).collect();
+        // Pixels 0..2100 and 2400..3400.
+        let info = |x: f32, w: f32, scale: f32| egui::ViewportInfo { inner_rect: Some(egui::Rect::from_min_size(egui::pos2(x, 0.0), egui::vec2(w, 900.0))), native_pixels_per_point: Some(scale), ..Default::default() };
+        input.viewports.insert(egui::ViewportId::ROOT, info(0.0, 1400.0, 1.5));
+        input.viewports.insert(crate::app::pane_windows_ui::viewport_id(window), info(2400.0, 1000.0, 1.0));
+        let out = ctx.run_ui(input, |ui| {
+            let idx = std::mem::take(&mut app.session.index);
+            app.page_pane(ui, &idx);
+            app.session.index = idx;
+        });
+        tab = out.shapes.iter().find_map(|s| match &s.shape {
+            egui::Shape::Text(t) if t.galley.text() == label => Some(t.pos + t.galley.size() / 2.0),
+            _ => None,
+        });
+        out.drop_without_applying_deltas();
+        tab
+    };
+    next(app, vec![]);
+    let from = next(app, vec![]).expect("the tab of the page");
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers };
+    next(app, vec![egui::Event::PointerMoved(from)]);
+    next(app, vec![button(from, true)]);
+    for at in [from + egui::vec2(20.0, 0.0), to, to] {
+        next(app, std::iter::once(egui::Event::PointerMoved(at)).chain(held.iter().cloned()).collect());
+    }
+    next(app, std::iter::once(button(to, false)).chain(held.iter().cloned()).collect());
+    next(app, vec![]);
+}
+
+#[test]
+fn a_page_tab_let_go_outside_the_window_opens_its_page_in_a_window_there() {
+    let (ctx, mut app, _) = app_with_window();
+    drag_page_tab(&mut app, &ctx, egui::pos2(700.0, 1000.0), egui::Modifiers::NONE, &[]);
+    let id = app.shell.windows.find(Pane::PageView(1)).expect("a window of its own");
+    let w = app.shell.windows.get(id).unwrap();
+    assert_eq!(w.panes(), [Pane::PageView(1)]);
+    assert_eq!(w.geometry.unwrap().pixels, [660.0 * 1.5, 986.0 * 1.5], "its title bar under the pointer");
+    assert_eq!(app.raise_window, Some(id));
+    assert_eq!(app.views_to_store(), [(1, app.session.prj.pages[0].id)]);
+    assert_eq!(app.session.page, 1, "the page worked in stays");
+    assert_eq!(app.page_tabs.len(), 2, "and the tab");
+    // Both windows show the one project: an edit is seen in the other window.
+    app.session.prj.test_edit().pages[0].name = "Renamed".into();
+    assert!(app.view_page_name(1).ends_with("Renamed"));
+}
+
+#[test]
+fn a_page_tab_let_go_over_another_window_opens_its_page_there() {
+    let (ctx, mut app, id) = app_with_window();
+    // Pixel 2700: in points of the main window (1800) left of the other window's 2400.
+    drag_page_tab(&mut app, &ctx, egui::pos2(1800.0, 300.0), egui::Modifiers::NONE, &[]);
+    assert_eq!(app.shell.windows.find(Pane::PageView(1)), Some(id));
+    assert_eq!(app.shell.windows.list.len(), 1, "no new window");
+    assert_eq!(dock::visible(&app.shell.windows.get(id).unwrap().tree), [Pane::LayoutView, Pane::PageView(1)]);
+    assert_eq!(app.raise_window, Some(id));
+}
+
+#[test]
+fn a_page_tab_dragged_in_its_window_opens_a_window_with_ctrl_only() {
+    let (ctx, mut app, _) = app_with_window();
+    let over_page = egui::pos2(700.0, 400.0);
+    drag_page_tab(&mut app, &ctx, over_page, egui::Modifiers::NONE, &[]);
+    assert_eq!((app.shell.windows.list.len(), app.session.page), (1, 1), "nothing happens, no click either");
+    drag_page_tab(&mut app, &ctx, over_page, egui::Modifiers::COMMAND, &[]);
+    assert_eq!(app.shell.windows.list.len(), 2);
+    assert!(app.shell.windows.find(Pane::PageView(1)).is_some());
+}
+
+#[test]
+fn a_page_tab_is_not_dragged_out_by_escape_a_finger_or_without_windows_of_their_own() {
+    let outside = egui::pos2(700.0, 1000.0);
+    let (ctx, mut app, _) = app_with_window();
+    let escape = egui::Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    drag_page_tab(&mut app, &ctx, outside, egui::Modifiers::NONE, &[escape]);
+    assert_eq!(app.shell.windows.list.len(), 1);
+
+    let (ctx, mut app, _) = app_with_window();
+    let finger = egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase: egui::TouchPhase::End, pos: outside, force: None };
+    drag_page_tab(&mut app, &ctx, outside, egui::Modifiers::NONE, &[finger]);
+    assert_eq!(app.shell.windows.list.len(), 1);
+
+    let (ctx, mut app, _) = app_with_window();
+    app.own_windows = false;
+    drag_page_tab(&mut app, &ctx, outside, egui::Modifiers::NONE, &[]);
+    assert_eq!(app.shell.windows.list.len(), 1);
+    assert!(dock::find(&app.dock, Pane::PageView(1)).is_none());
+}
