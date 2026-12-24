@@ -187,8 +187,8 @@ below the last row (with the unit of their values) and shaded every second row.
 (other kinds of objects follow) that a filter keeps, grouped level by level: by `structure`, with a device also
 below its further designations, by `type`, or by the value of a format such as `{"format": "device.location"}`.
 Without levels the view is a list. `leaf` gives the title of an object, `sorts` the order and `columns` further
-texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Ten views are
-built in, `devices_by_structure`, `devices_by_type`, `connections` (the numbering units of the connections, root
+texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Twelve views are
+built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (the numbering units of the connections, root
 `wire_unit`, made from the analysis), `cables`, `messages` (the messages of the check, root `issue`), `comments`
 (the comments of the review, root `comment`), `plc` (the channels of the PLC cards, placed and free, root
 `plc_point`), `terminal_strips` (terminals and spare terminals, root `strip_terminal`), `plugs` (pins and unused
