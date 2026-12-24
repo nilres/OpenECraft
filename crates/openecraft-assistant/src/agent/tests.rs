@@ -255,7 +255,7 @@ fn a_dry_batch_needs_no_approval_and_answers_with_the_changes() {
     assert!(prj == before, "a dry run changes nothing");
 }
 
-/// A program runs on the open project without a limit of time or memory: it waits for the user even as a dry run.
+/// One approval of a program holds for all the commands in it: it waits for the user even as a dry run.
 #[test]
 fn a_program_waits_for_the_user_even_as_a_dry_run() {
     let plugins = Plugins::new(Vec::<String>::new());
@@ -375,27 +375,37 @@ impl Host for Beside {
 }
 
 #[test]
-fn a_program_beside_the_window_needs_no_approval_and_holds_the_request_until_it_ends() {
+fn a_program_beside_the_window_waits_for_approval_and_holds_the_request_until_it_ends() {
     let provider = Provider::new(Kind::Anthropic, "a");
-    let (offer, approvals) = (Offer::core(), Approvals::default());
+    let (offer, mut approvals) = (Offer::core(), Approvals::default());
     let asked = |mode| {
         let (mut agent, mut host) = (Agent::new(mode), Beside(0));
         agent.ask(None, "Count".into());
         round(&mut agent, &provider, &mut host, &offer, &answer("", &[("t1", "run_code", json!({ "code": "7" }))]));
-        agent.advance(&mut host, &offer, &approvals);
+        agent.advance(&mut host, &offer, &Approvals::default());
         (agent, host)
     };
     let (mut agent, mut host) = asked(Mode::Agent);
+    assert!(agent.waiting().is_some_and(|c| c.needs == ["run_code"]) && agent.beside().is_none(), "it waits for the user");
+    // Also "always" holds for this program alone.
+    assert!(!agent.decide(Allow::Always, &mut host, &offer, &mut approvals));
+    assert!(approvals.always.is_empty() && !agent.allowed("run_code"));
     assert!(agent.waiting().is_none() && agent.beside().is_some() && agent.busy());
     assert!(!agent.advance(&mut host, &offer, &approvals) && host.0 == 0, "nothing goes on before the program ended");
     agent.finish_beside(&mut host, &offer);
     agent.advance(&mut host, &offer, &approvals);
     assert_eq!(host.0, 1);
     assert!(agent.result("t1").is_some_and(|(text, error)| !error && text.contains('7')));
+    // Not allowed: nothing runs.
+    let (mut agent, mut host) = asked(Mode::Agent);
+    agent.decide(Allow::Skip, &mut host, &offer, &mut approvals);
+    assert!(agent.beside().is_none() && host.0 == 0 && agent.result("t1").is_some_and(|(_, error)| error));
     // Stopped by the user: the call has its answer.
-    let (mut agent, host) = asked(Mode::Agent);
+    let (mut agent, mut host) = asked(Mode::Agent);
+    agent.decide(Allow::Once, &mut host, &offer, &mut approvals);
+    assert!(agent.beside().is_some());
     agent.stop();
     assert!(!agent.busy() && host.0 == 0 && agent.result("t1").is_some_and(|(_, error)| error));
     let (agent, host) = asked(Mode::Ask);
-    assert!(agent.beside().is_none() && host.0 == 0, "Ask mode runs no program");
+    assert!(agent.waiting().is_none() && agent.beside().is_none() && host.0 == 0, "Ask mode runs no program");
 }

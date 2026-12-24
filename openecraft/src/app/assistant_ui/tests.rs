@@ -582,19 +582,43 @@ fn editor_host_runs_code_mode_as_one_undo_step_with_dry_run_and_file_block() {
     assert!(!session.prj.strips.contains_key("-X2"), "file refusal inside editor rolls back prior commands");
 }
 
-/// An editor with the demo project whose agent asked for the program `code`, and where its answer goes.
-fn app_running(code: &str) -> (App, egui::Context, std::sync::mpsc::Receiver<Option<Value>>) {
+/// An editor with the demo project whose agent asked for the program `code`, which waits for the user, and where its answer
+/// goes.
+fn app_asked(code: &str) -> (App, egui::Context, std::sync::mpsc::Receiver<Option<Value>>) {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
     app.session = Session::new(demo_project(), None);
     app.closed = false;
     let call = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": "run_code", "arguments": { "code": code } } });
     let (inc, answer) = openecraft_assistant::endpoint::Incoming::new(call);
-    let mut view = app.agent_view();
-    app.run_external(&ctx, inc, &mut view, Asker::Agent);
-    app.programs_frame(&ctx, &mut view);
-    assert!(app.assistant.programs.is_running() && app.assistant.external.is_empty(), "it runs without asking");
+    let args = args(json!({ "code": code }));
+    assert_eq!(app.approval_names("run_code", &args), ["run_code"], "the user is asked");
+    app.assistant.external.push_back(External { incoming: inc, tool: "run_code".into(), args });
     (app, ctx, answer)
+}
+
+/// The program of [`app_asked`], allowed by the user.
+fn app_running(code: &str) -> (App, egui::Context, std::sync::mpsc::Receiver<Option<Value>>) {
+    let (mut app, ctx, answer) = app_asked(code);
+    let mut view = app.agent_view();
+    app.programs_frame(&ctx, &mut view);
+    assert!(!app.assistant.programs.is_running(), "it waits for the user");
+    app.decide_external(&ctx, Allow::Once);
+    app.programs_frame(&ctx, &mut view);
+    assert!(app.assistant.programs.is_running() && app.assistant.external.is_empty());
+    (app, ctx, answer)
+}
+
+#[test]
+fn a_program_the_user_does_not_allow_never_runs() {
+    let (mut app, ctx, answer) = app_asked("oec.add_strip({ strip: '-X9' }); 7");
+    app.decide_external(&ctx, Allow::Skip);
+    let result = answer.try_recv().unwrap().unwrap()["result"].clone();
+    assert_eq!((result["isError"].clone(), result["structuredContent"]["code"].clone()), (json!(true), json!("refused")), "{result}");
+    let mut view = app.agent_view();
+    app.programs_frame(&ctx, &mut view);
+    assert!(!app.assistant.programs.is_running() && !app.session.prj.strips.contains_key("-X9"));
+    assert_eq!((super::remembered("run_code", "Chat"), super::remembered("set_page", "Chat")), (None, Some("Chat")), "each program is asked for");
 }
 
 fn finish(app: &mut App, ctx: &egui::Context, answer: &std::sync::mpsc::Receiver<Option<Value>>) -> Value {

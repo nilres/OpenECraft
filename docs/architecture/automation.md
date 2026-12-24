@@ -75,7 +75,7 @@ is derived from the operation log, so there is no second source of truth.
 ## Extension tiers
 
 Code that is not part of OpenECraft runs in one of three tiers
-([ADR 0018](../adr/0018-extensions-and-code-mode.md), accepted 2026-12-23). All three call the command registry, so a command
+([ADR 0018](../adr/0018-extensions-and-code-mode.md), accepted 2026-12-24). All three call the command registry, so a command
 written once is available to every tier. General features go into OpenECraft itself; the tiers are for what does not
 belong upstream.
 
@@ -120,22 +120,23 @@ is updated with every change, and the new `events`, `call` and `when` items need
 
 ## Distribution, rollout, trust and compatibility
 
-What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-51),
-[2.52](../roadmap/phase-2-object-model.md#2-52), not built yet). A code mode program is shared as a
+What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-51): built for process plugins, in the
+editor and on the command line; [2.52](../roadmap/phase-2-object-model.md#2-52): not built yet). A code mode program is shared as a
 [stored script](#stored-scripts) through the library instead.
 
 - **Distribution.** Install from a folder, a URL or a Git repository (for example
   `openecraft-cli plugin install <repo>[/folder]`), with a version, an update check and uninstall, in the editor and on
-  the command line. An index of public plugins can follow. Today a process plugin is loaded from a folder on the computer, without a question
-  ([plugins.md](../plugins.md#external-plugins)).
+  the command line. An index of public plugins can follow. Today the command line and the
+  Plugins pane install process plugins and both load them at their start, without a question
+  ([plugins.md](../plugins.md#install-update-and-uninstall)).
 - **Company rollout.** A company plugin set (plugins and versions at the company settings level) that every
   workstation loads, so a team gets the same tools without installing them one by one.
 - **Trust.** Before a plugin first loads, the editor shows its author and what it may do: a process plugin everything
   the user may, a WASM plugin the capabilities it declares. Plugins of the company set, or signed by a key the company
   trusts, load without the question.
-- **Compatibility.** `plugin.json` names the highest `API_VERSION` the plugin supports beside the lowest (`api`, see
-  **Versions** above). A plugin outside the range is refused at load with a message, not at its first call; today only
-  the lowest is checked.
+- **Compatibility.** `plugin.json` names the highest `API_VERSION` the plugin supports (`api_max`) beside the lowest
+  (`api`, see **Versions** above). A plugin outside the range is refused at load with a message that names the range, not
+  at its first call ([plugins.md](../plugins.md#api-versions)).
 
 ## Stored scripts
 
@@ -176,9 +177,10 @@ model. Code mode builds this on the command registry, so it adds no second API.
 - **One batch.** The whole program is one batch ([2.18](../roadmap/phase-2-object-model.md#2-18)): one recompute,
   one undo step, the author field naming the program. On request it runs as a **dry run** and returns the diff as a
   proposal to accept, like an import.
-- **Beside the window.** In the desktop editor a program runs without asking, on a copy of the project on another
-  thread; the status bar shows it with *Pause program* and *Stop program*, and its result is one undo step
-  ([ADR 0018](../adr/0018-extensions-and-code-mode.md#consequences)). The web editor, without threads, asks first.
+- **Asked once, then beside the window.** The editor asks before each program; the commands in it then run without
+  further questions. In the desktop editor it runs on a copy of the project on another thread; the status bar shows it
+  with *Pause program* and *Stop program*, and its result is one undo step
+  ([ADR 0018](../adr/0018-extensions-and-code-mode.md#consequences)).
 - **Rights per command.** Each command inside the program is checked as if it were called alone: the invoker's
   rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11), built) and the tool allowlist of the MCP server.
   Code mode never widens what its caller may do.

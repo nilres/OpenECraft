@@ -35,7 +35,7 @@ fn texts(prj: &Project, idx: &Index, tags: &[String], lines: &[Line]) -> Vec<Str
 /// The lines of the pane for the view, the groups open and the devices open when `devices`.
 fn pane_lines(s: &mut Session, by_type: bool, filter: &str, devices: bool) -> Vec<String> {
     let pane = DevicesPane { by_type, ..Default::default() };
-    let params = ViewParams { inputs: [("text".to_string(), filter.to_string())].into(), area: None, current: None };
+    let params = ViewParams { inputs: [("text".to_string(), filter.to_string())].into(), ..Default::default() };
     let (tree, rows) = s.view(&plugins(), pane.view_name(), &params).unwrap();
     let tags: Vec<String> = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();
     let mut out = Vec::new();

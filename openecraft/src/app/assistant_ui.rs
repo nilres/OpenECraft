@@ -197,6 +197,11 @@ fn program_of(args: &Map<String, Value>) -> Option<(String, bool)> {
     Some((args.get("code")?.as_str()?.to_string(), args.get("dry_run").and_then(Value::as_bool).unwrap_or_default()))
 }
 
+/// The button that allows `tool` for longer than this call; none for a program, which the user allows each time.
+fn remembered<'a>(tool: &str, label: &'a str) -> Option<&'a str> {
+    (tool != RUN_CODE.name).then_some(label)
+}
+
 /// The chat field of the assistant: typing there is no edit of the project (`viewport_busy`).
 pub(super) fn chat_input() -> egui::Id {
     egui::Id::unique("assistant_input")
@@ -292,7 +297,6 @@ impl App {
         if changed.project {
             self.session.commit(true);
             self.find_ui.clear_results();
-            self.unplaced_cache = Default::default();
             ctx.request_repaint();
         }
         if !wanted.closed.is_empty() {
@@ -336,10 +340,6 @@ impl App {
 
     /// What an approval of a call covers: the tool, or the commands of a batch that change the project.
     fn approval_names(&self, tool: &str, args: &Map<String, Value>) -> Vec<String> {
-        // A program runs beside the window, where the user sees and stops it.
-        if tool == RUN_CODE.name && openecraft_ui::io::threads() {
-            return Vec::new();
-        }
         let prj = &self.session.prj;
         approval_names(tool, args, |n, a| editor_effect(&self.plugins, prj, n, a), |n| self.plugins.script_changes(prj, n))
     }
@@ -383,7 +383,10 @@ impl App {
     fn run_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, view: &mut (usize, Vec<u64>), from: fn(openecraft_assistant::endpoint::Incoming) -> Asker) {
         let program = mcp::called(&inc.message).filter(|(tool, _)| tool == RUN_CODE.name && openecraft_ui::io::threads());
         match program.and_then(|(_, args)| program_of(&args)) {
-            Some((code, dry_run)) => self.assistant.programs.push(Program { from: from(inc), project: self.current, code, dry_run }),
+            Some((code, dry_run)) => {
+                self.assistant.programs.push(Program { from: from(inc), project: self.current, code, dry_run });
+                ctx.request_repaint();
+            }
             None => self.answer_external(ctx, inc, view, None),
         }
     }
@@ -629,7 +632,6 @@ impl App {
         self.assistant.checkpoints.truncate(pos);
         self.assistant.running = false;
         self.find_ui.clear_results();
-        self.unplaced_cache = Default::default();
         self.assistant.input = text;
         self.assistant.keep_chat();
     }
@@ -692,6 +694,8 @@ impl App {
                 outcome(&mut host)
             };
             self.assistant_changed(&ui.ctx().clone(), changed, wanted);
+            // A program allowed starts in the next frame.
+            ui.ctx().request_repaint();
         }
         if let Some(allow) = external {
             self.decide_external(&ui.ctx().clone(), allow);
@@ -857,19 +861,19 @@ impl App {
     /// The change waiting for the user's approval.
     fn approval_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let call = self.assistant.agent.waiting()?;
-        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&call.tool, &call.args)), &call.args, tr("Allow in this chat"))
+        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&call.tool, &call.args)), &call.args, remembered(&call.tool, tr("Allow in this chat")))
     }
 
     /// The first change of the agent program of a subscription waiting for the user.
     fn program_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let e = self.assistant.program_waiting.front()?;
-        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, tr("Allow in this chat"))
+        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, remembered(&e.tool, tr("Allow in this chat")))
     }
 
     /// The first change of an agent through the endpoint waiting for the user.
     fn external_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let e = self.assistant.external.front()?;
-        change_card(ui, &tr_fmt!("An AI agent connected over MCP wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, tr("Allow until the editor closes"))
+        change_card(ui, &tr_fmt!("An AI agent connected over MCP wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, remembered(&e.tool, tr("Allow until the editor closes")))
     }
 
     fn decide_program(&mut self, ctx: &egui::Context, allow: Allow) {
@@ -887,7 +891,7 @@ impl App {
             Allow::Once => {}
         }
         let mut view = self.agent_view();
-        self.answer_external(ctx, e.incoming, &mut view, None);
+        self.run_external(ctx, e.incoming, &mut view, Asker::ChatProgram);
     }
 
     fn decide_external(&mut self, ctx: &egui::Context, allow: Allow) {
@@ -908,7 +912,7 @@ impl App {
             Allow::Once => {}
         }
         let mut view = self.agent_view();
-        self.answer_external(ctx, e.incoming, &mut view, None);
+        self.run_external(ctx, e.incoming, &mut view, Asker::Agent);
     }
 
     fn assistant_input(&mut self, ui: &mut egui::Ui) {

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Accepted (2026-12-23) |
+| **Status** | Accepted (2026-12-24) |
 | **Roadmap item** | [2.50](../roadmap/phase-2-object-model.md#2-50) (#1068, #1128); [D-C3](../roadmap/decisions.md#d-c3) with [2.51](../roadmap/phase-2-object-model.md#2-51) and [2.52](../roadmap/phase-2-object-model.md#2-52) |
 
 ## Context
@@ -73,20 +73,21 @@ Tiers 1 and 2 also get what a team needs to use them; a code mode program is sha
   loop iterations per call frame, with no limit inside native callbacks (`Array.prototype.forEach`, `sort`, regular
   expressions). The loop iteration, recursion, stack, host-call, log and output byte budgets bound ordinary programs,
   but a hostile one can still run for hours or exhaust memory.
-- In the desktop editor a program needs no approval: it runs on a copy of the project on another thread, the status
-  bar shows it with **Pause program** and **Stop program**, and what it changed becomes one undo step when it ends.
+- In the editor every `run_code` call waits for the user's approval, `dry_run` too, unless the user lets every change run
+  without asking; an approval holds for that program alone. The commands in it then run without further questions, also
+  one the user would be asked for as a single call (decided 2026-12-24). Commands of external plugins that change
+  something are refused inside a program unless the user always allows them, since undo does not take back what they do
+  outside the project. In Ask mode programs stay refused.
+- In the desktop editor an approved program runs on a copy of the project on another thread, the status bar shows it with **Pause program** and **Stop program**, and what it changed becomes one undo step when it ends.
   Stop answers the agent at once and drops the copy; the thread ends at its next check (every 10,000 engine steps and
   every command call, but not inside a native callback without commands). The user goes on working meanwhile: edits
   made while the program ran are merged with its result as a branch is
   ([3.12](../roadmap/phase-3-project-file.md#3-12)). Where both changed the same value nothing of the program is
-  applied, and the agent is told what clashed. This widens what an agent may do unasked: a program may call every
-  built-in command, also one the user would be asked for as a single call. Commands of external plugins that change
-  something are refused inside a program unless the user always allows them, since undo does not take back what they
-  do outside the project. In Ask mode programs stay refused.
+  applied, and the agent is told what clashed.
 - Later ([5.19](../roadmap/phase-5-co-authoring.md#5-19)) a program works live on the open project as a co-author, which
   replaces the merge at the end.
-- The web editor has no threads, so a program still waits for the approval there. The command line and its MCP server
-  run it to its end or its limits; nothing cancels it there yet.
+- The web editor has no threads: an approved program runs in its window. The command line and its MCP server run it to
+  its end or its limits; nothing cancels it there yet.
 - Rules out: generic REST/OpenAPI wrappers inside JS, `async` event loops in the sandbox, and separate desktop vs
   browser JS engines.
 

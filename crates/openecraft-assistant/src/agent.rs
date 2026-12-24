@@ -78,9 +78,6 @@ impl Call {
 
 /// What an approval of a call of `tool` covers in the project of `host` as it is now.
 fn needs(host: &dyn Host, tool: &str, args: &Map<String, Value>) -> Vec<String> {
-    if tool == RUN_CODE.name && host.runs_beside() {
-        return Vec::new();
-    }
     host::approval_names(tool, args, |n, a| host.effect(n, a), |n| host.script_changes(n))
 }
 
@@ -311,11 +308,8 @@ impl Agent {
             } else if self.mode == Mode::Ask {
                 let e = "This tool changes the project, which the assistant may not do in Ask mode; the user can switch to Agent mode.".to_string();
                 self.results.push(Block::ToolResult { id, content: e, is_error: true });
-            } else if call.tool == RUN_CODE.name && host.runs_beside() && call.args.get("code").is_some_and(Value::is_string) {
-                self.beside = Some(call);
             } else if call.allowed_by(approvals, |n| self.allowed.contains(n)) {
-                self.run(host, offer, call);
-                ran = true;
+                ran |= self.start(host, offer, call);
             } else {
                 self.waiting = Some(call);
             }
@@ -342,6 +336,16 @@ impl Agent {
         Ok(Call { id: id.into(), tool, args, effect, needs })
     }
 
+    /// Runs an allowed call; a program (`run_code`) is left to the host that runs it beside the window. Whether it ran.
+    fn start(&mut self, host: &mut dyn Host, offer: &Offer, call: Call) -> bool {
+        if call.tool == RUN_CODE.name && host.runs_beside() && call.args.get("code").is_some_and(Value::is_string) {
+            self.beside = Some(call);
+            return false;
+        }
+        self.run(host, offer, call);
+        true
+    }
+
     fn run(&mut self, host: &mut dyn Host, offer: &Offer, call: Call) {
         let result = match host::meta(&*host, offer, &call.tool, &call.args) {
             Some(r) if host::is_meta(offer, &call.tool) => r,
@@ -354,7 +358,7 @@ impl Agent {
         self.results.push(Block::ToolResult { id: call.id, content, is_error });
     }
 
-    /// The answer of the user to the change waiting for it.
+    /// The answer of the user to the change waiting for it. Returns whether the tool ran.
     pub fn decide(&mut self, allow: Allow, host: &mut dyn Host, offer: &Offer, approvals: &mut Approvals) -> bool {
         let Some(mut call) = self.waiting.take() else { return false };
         // As its card shows them: a script may have been defined anew while the call waited.
@@ -377,8 +381,7 @@ impl Agent {
             }
             Allow::Once => {}
         }
-        self.run(host, offer, call);
-        true
+        self.start(host, offer, call)
     }
 
     /// Stops the request: the calls not run get results that say so.

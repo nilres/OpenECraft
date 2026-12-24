@@ -147,7 +147,7 @@ pub trait Host {
         None
     }
 
-    /// Programs (`run_code`) run beside the window, where the user sees and stops them: they need no approval.
+    /// Programs (`run_code`), once allowed, run beside the window, where the user sees and stops them.
     fn runs_beside(&self) -> bool {
         false
     }
@@ -392,7 +392,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("delete_project_template", MACHINE), ("import_photometry", MACHINE), ("import_weather", MACHINE), ("list_workspaces", MACHINE),
     ("workspace_save", MACHINE), ("workspace_open", MACHINE), ("copy_workspace", MACHINE), ("delete_workspace", MACHINE),
     ("import_workspaces", MACHINE), ("export_workspaces", MACHINE), ("import_system_dictionary", MACHINE), ("system_dictionary", MACHINE),
-    ("plugin_pane", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
+    ("plugin_pane", MACHINE), ("plugin_install", MACHINE), ("plugin_list", MACHINE), ("plugin_update", MACHINE), ("plugin_uninstall", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
 ];
 
 /// The project the tools of a [`ProjectHost`] work on and how their changes are kept: a
@@ -690,7 +690,7 @@ pub fn project_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<S
         let changes = !approval_names(name, args, |n, a| project_effect(plugins, prj, n, a), |n| plugins.script_changes(prj, n)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
     }
-    // A program may change the project, also as a dry run, which is not offered in Ask mode.
+    // A program waits for the user even as a dry run: one approval holds for all the commands in it.
     if name == output::RUN_CODE.name {
         return Some(Effect::Change);
     }

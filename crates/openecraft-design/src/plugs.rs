@@ -62,10 +62,15 @@ fn store_order(prj: &mut Project, order: &[Pin], moved: &[bool]) {
 
 /// Pin designations in plug order (each once).
 pub fn designations(prj: &Project, plug: &str) -> Vec<String> {
+    labels(&pins(prj, plug))
+}
+
+/// The designations of `pins` in their order (each once).
+fn labels(pins: &[Pin]) -> Vec<String> {
     let mut v: Vec<String> = Vec::new();
-    for p in pins(prj, plug) {
+    for p in pins {
         if !v.contains(&p.label) {
-            v.push(p.label);
+            v.push(p.label.clone());
         }
     }
     v
@@ -196,12 +201,42 @@ fn targets(prj: &Project, open: &Netlist, ends: &[(u64, usize)], own: &[(usize, 
 /// Plug diagram rows: one per pin designation in plug order, then the unused pins of
 /// the plug parts. `nl`: potentials, `open`: plug sides apart.
 pub fn rows(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
-    let all = pins(prj, plug);
-    // The pins of a counterpart coupled both ways mate with those of the same designation.
-    let mates: Vec<Pin> = coupled(prj).into_iter().find_map(|(a, b)| if a == plug { Some(b) } else if b == plug { Some(a) } else { None }).map(|o| pins(prj, &o)).unwrap_or_default();
-    let own: Vec<(usize, usize)> = all.iter().chain(&mates).map(|p| (p.page, p.sym)).collect();
+    let mates = mate(&coupled(prj), plug).map(|o| pins(prj, o)).unwrap_or_default();
+    rows_of(prj, plug, &pins(prj, plug), &mates, nl, open)
+}
+
+/// The rows of every plug by tag, each as [`rows`] gives them: the pages are read once for all plugs.
+pub fn all_rows(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(String, Vec<Row>)> {
+    let mut by_plug: std::collections::HashMap<&str, Vec<Pin>> = std::collections::HashMap::new();
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for (si, s) in pg.symbols.iter().enumerate() {
+            if let Some(kind) = pin_kind(prj, s) {
+                by_plug.entry(s.tag.as_str()).or_default().push(Pin { page: pi, sym: si, id: s.id, label: s.label.clone(), kind });
+            }
+        }
+    }
+    by_plug.values_mut().for_each(|v| sort_pins(prj, v));
+    let coupled = coupled(prj);
+    let of = |plug: &str| by_plug.get(plug).map(Vec::as_slice).unwrap_or_default();
+    plug_tags(prj)
+        .into_iter()
+        .map(|plug| {
+            let rows = rows_of(prj, &plug, of(&plug), mate(&coupled, &plug).map(of).unwrap_or_default(), nl, open);
+            (plug, rows)
+        })
+        .collect()
+}
+
+/// The plug coupled with `plug` both ways, of the pairs `coupled`: its pins mate with those of the same designation.
+fn mate<'a>(coupled: &'a [(String, String)], plug: &str) -> Option<&'a str> {
+    coupled.iter().find_map(|(a, b)| if a == plug { Some(b.as_str()) } else if b == plug { Some(a.as_str()) } else { None })
+}
+
+/// [`rows`] of a plug with the pins `all` and those of its counterpart (`mates`), both in plug order.
+fn rows_of(prj: &Project, plug: &str, all: &[Pin], mates: &[Pin], nl: &Netlist, open: &Netlist) -> Vec<Row> {
+    let own: Vec<(usize, usize)> = all.iter().chain(mates).map(|p| (p.page, p.sym)).collect();
     let mut out = Vec::new();
-    for label in designations(prj, plug) {
+    for label in labels(all) {
         let pins: Vec<Pin> = all.iter().filter(|p| p.label == label).cloned().collect();
         let (mut socket, mut pin) = (Vec::new(), Vec::new());
         for p in pins.iter().chain(mates.iter().filter(|p| p.label == label)) {

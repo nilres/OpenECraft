@@ -314,44 +314,6 @@ fn catalog_scrolling_reuses_groups_and_edits_refresh_search_results() {
 }
 
 #[test]
-fn unplaced_results_are_reused_and_invalidated_by_edits_undo_replacement_and_catalog() {
-    use openecraft_core::{history::History, model::potentials::PotentialDef};
-    let mut prj = Project::default();
-    let mut history = History::new(&prj);
-    let mut db = PartsDb::new(vec![]);
-    let mut cache = UnplacedCache::default();
-    let original = cache.get(&prj, &db, history.rev).to_vec();
-    let allocation = cache.entries.as_ptr();
-    assert_eq!(cache.get(&prj, &db, history.rev).as_ptr(), allocation);
-    prj.potentials.push(PotentialDef { name: "+48V".into(), ..Default::default() });
-    commit(&mut history, &prj);
-    assert!(cache.get(&prj, &db, history.rev).iter().any(|u| u.label == "+48V"));
-    history.undo(&mut prj);
-    assert_eq!(cache.get(&prj, &db, history.rev), original);
-    history.redo(&mut prj);
-    assert!(cache.get(&prj, &db, history.rev).iter().any(|u| u.label == "+48V"));
-    // Session::replace advances the history revision even for a new project.
-    assert_eq!(cache.get(&Project::default(), &db, history.rev + 1), original);
-    prj.devices.insert("-K99".into(), openecraft_core::model::DeviceData {
-        parts: vec![openecraft_core::parts::PartRef { number: "catalog-relay".into(), ..Default::default() }],
-        ..Default::default()
-    });
-    commit(&mut history, &prj);
-    assert!(!cache.get(&prj, &db, history.rev).iter().any(|u| u.tag == "-K99"));
-    db.push(openecraft_core::parts::Part {
-        number: "catalog-relay".into(),
-        functions: vec![openecraft_core::parts::FunctionTemplate::new(openecraft_core::parts::FnKind::No, "13 14")],
-        ..Default::default()
-    });
-    assert!(cache.get(&prj, &db, history.rev).iter().any(|u| u.tag == "-K99" && u.pins == ["13", "14"]));
-    assert_eq!(cache.key.as_ref().unwrap().2, db);
-    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || {
-        cache.get(&prj, &db, history.rev);
-        assert_eq!(cache.key.as_ref().unwrap().1, openecraft_i18n::Lang::De);
-    });
-}
-
-#[test]
 fn card_variants_form_one_loose_entry_or_one_catalog_device() {
     use openecraft_core::{
         parts::Part,
@@ -504,12 +466,6 @@ fn favorites_step_over_the_shown_ones_and_the_hidden_ones_keep_their_place() {
     assert!(ic.move_favorite(&key, before.as_deref()));
     assert_eq!(shown(&ic), ["symbol:A", "symbol:B"]);
     assert!(ic.favorites.contains(&"symbol:X".to_string()));
-}
-
-/// Makes what `prj` changed since the committed project one step of `h`, as the typed ops of the change.
-fn commit(h: &mut openecraft_core::history::History, prj: &Project) -> bool {
-    let ops = openecraft_core::engine::diff(h.committed(), prj).into_iter().map(openecraft_core::engine::Op::Typed).collect();
-    h.track_ops(prj, ops, "")
 }
 
 #[test]

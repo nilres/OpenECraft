@@ -10,6 +10,7 @@
 
 pub mod builtin;
 pub mod external;
+pub mod install;
 mod host;
 pub mod output;
 pub mod prevent;
