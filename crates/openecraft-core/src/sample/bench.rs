@@ -124,7 +124,7 @@ fn bench(pages: usize, seed: u64, structured: bool) -> Project {
         crate::line::put_cores(&mut prj, &cores);
     }
     number_wires(&mut prj);
-    crate::line::sync(&mut prj);
+    crate::line::migrate(&mut prj);
     prj
 }
 

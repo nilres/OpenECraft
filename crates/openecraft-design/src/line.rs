@@ -12,7 +12,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// Writes the key of every connection whose wires name a cable and a core into the row of
 /// that core, made where it is missing; a row that carried the key before for another core
-/// is freed. Rows of cores no wire names are kept (assigned by a command), and so is the
+/// is freed, also where the row of the core named cannot take it. Rows of cores no wire names are kept (assigned by a command), and so is the
 /// connection of a row no wire names a core for. Whether a row changed.
 pub fn sync(prj: &mut Project) -> bool {
     if !prj.pages.iter().flat_map(|pg| &pg.wires).any(|w| !w.cable.is_empty() && !w.core.is_empty()) {
@@ -33,17 +33,25 @@ pub fn sync(prj: &mut Project) -> bool {
     };
     let mut changed = false;
     let named: HashSet<ConnectionKey> = carried.iter().map(|c| c.2).collect();
+    let naming: HashSet<(String, String, ConnectionKey)> = carried.iter().cloned().collect();
     for (tag, core, key) in carried {
         let Some(i) = prj.cables.iter().position(|c| c.tag == tag) else { continue };
-        let cable = &prj.cables[i];
-        // A row that carries a drawn connection no wire names a core for (its field moved onto the row) keeps it:
-        // the wire keeps its field, and both read the core (`cable_cores` reports it).
-        let taken = cable.core_row(&core).and_then(|r| r.connection).is_some_and(|k| k != key && !named.contains(&k) && drawn.contains(&k));
-        if cable.core_row(&core).is_some_and(|r| r.connection == Some(key)) || !cable.core_list().contains(&core) || taken {
+        if prj.cables[i].core_row(&core).is_some_and(|r| r.connection == Some(key)) {
             continue;
         }
+        // The core a wire names replaces that of the rows carrying its connection.
         for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection == Some(key)) {
             r.connection = None;
+            changed = true;
+        }
+        let cable = &prj.cables[i];
+        // A row that carries a drawn connection no wire names a core for (its field moved onto the row), or whose
+        // wire names the same core, keeps it: the wire keeps its field, and both read the core (`cable_cores` reports it).
+        let taken = cable.core_row(&core).and_then(|r| r.connection).is_some_and(|k| {
+            k != key && drawn.contains(&k) && (!named.contains(&k) || naming.contains(&(tag.clone(), core.clone(), k)))
+        });
+        if !cable.core_list().contains(&core) || taken {
+            continue;
         }
         let id = if prj.cables[i].core_row(&core).is_some() { 0 } else { prj.new_id() };
         if let Some(row) = prj.cables[i].core_row_mut(&core, || id) {
@@ -208,11 +216,14 @@ fn settle(prj: &mut Project, mut wires: Vec<(usize, u64)>) -> bool {
 /// After an edit since `before` that changed the wires or symbols of a page: a row whose
 /// connection was drawn by wires of its cable there and is drawn by none any more takes the
 /// one connection those wires are on now (a wire reconnected), or is freed where none of them
-/// is a wire of the cable any more (deleted, or given another cable or none). Rows of
-/// connections no wire of their cable draws (`assign_core`) stay. Whether a row changed.
-fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> bool {
+/// is a wire of the cable any more (deleted, or given another cable or none). Where they are on
+/// several connections now (a pin placed twice) the row is freed and the core goes back onto
+/// those wires: what is returned (page index, wire id, core) for [`settle_given`]. Rows of
+/// connections no wire of their cable draws (`assign_core`) stay.
+fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, u64, String)> {
+    let mut back = Vec::new();
     if !prj.cables.iter().flat_map(|c| &c.core_rows).any(|r| r.connection.is_some()) {
-        return false;
+        return back;
     }
     let changed: HashSet<u64> = before
         .pages
@@ -222,14 +233,14 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> bool {
         .map(|o| o.id)
         .collect();
     if changed.is_empty() {
-        return false;
+        return back;
     }
     let records: Vec<(u64, String, ConnectionKey, Vec<u64>)> = {
         let (nl, open) = (Netlist::build(before, true), Netlist::build(before, false));
         let cabled = before.pages.iter().filter(|pg| changed.contains(&pg.id)).flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty());
         let nets: HashSet<usize> = cabled.filter_map(|w| open.wire_net.get(&w.id)).copied().collect();
         if nets.is_empty() {
-            return false;
+            return back;
         }
         let rows = crate::model::line::carried(&before.cables, |_, _, _| true);
         let cable: HashMap<u64, &str> = before.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, w.cable.as_str())).collect();
@@ -244,13 +255,12 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> bool {
             .collect()
     };
     if records.is_empty() {
-        return false;
+        return back;
     }
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let nets: HashSet<usize> = records.iter().flat_map(|r| r.3.iter().filter_map(|w| open.wire_net.get(w)).chain(r.2.ends().into_iter().filter_map(|e| open.pin_net.get(&e)))).copied().collect();
     let now = crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i));
     let cable: HashMap<u64, String> = prj.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, w.cable.clone())).collect();
-    let mut moved = false;
     for (id, core, key, wires) in records {
         let Some(i) = prj.cables.iter().position(|c| c.id == id) else { continue };
         let tag = prj.cables[i].tag.clone();
@@ -264,7 +274,12 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> bool {
         let target = match to[..] {
             [] => None,
             [k] => Some(k),
-            _ => continue,
+            _ => {
+                for (pi, pg) in prj.pages.iter().enumerate() {
+                    back.extend(pg.wires.iter().filter(|w| wires.contains(&w.id) && w.cable == tag && w.core.is_empty()).map(|w| (pi, w.id, core.clone())));
+                }
+                None
+            }
         };
         if let Some(k) = target {
             for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection == Some(k)) {
@@ -273,10 +288,9 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> bool {
         }
         if let Some(row) = prj.cables[i].core_rows.iter_mut().find(|r| r.name == core) {
             row.connection = target;
-            moved = true;
         }
     }
-    moved
+    back
 }
 
 /// The id, cable and core of the wires and pre-planned points of `page` that name one.
@@ -290,10 +304,18 @@ fn named_on(page: &Page) -> impl Iterator<Item = (u64, &String, &String)> {
 /// wire or of a pre-planned point, the rows follow ([`sync`]), and the row of a core none names any more is freed.
 /// `pages`: the change touched these pages only.
 pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
+    let back = follow_rows(prj, before, pages);
+    settle_given(prj, before, pages, &back);
+}
+
+/// The rows of [`follow`]: changes the cables only, not the pages. The cores to put back onto
+/// wires (page index, wire id, core), for [`settle_given`].
+#[must_use]
+pub fn follow_rows(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, u64, String)> {
     if prj.cables.is_empty() {
-        return;
+        return Vec::new();
     }
-    rekey(prj, before, pages);
+    let back = rekey(prj, before, pages);
     let assigned = |p: &Project| -> BTreeSet<(u64, u64, String, String)> {
         p.pages
             .iter()
@@ -302,7 +324,7 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
             .collect()
     };
     if assigned(prj) == assigned(before) {
-        return;
+        return back;
     }
     let named = |p: &Project| -> BTreeSet<(String, String)> { p.pages.iter().flat_map(named_on).filter(|(.., core)| !core.is_empty()).map(|(_, cable, core)| (cable.clone(), core.clone())).collect() };
     let now = named(prj);
@@ -312,7 +334,18 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
         }
     }
     sync(prj);
-    // The cores the edit gave wires are on the rows now: their fields go where the rows read the same.
+    back
+}
+
+/// The fields of [`follow`], after [`follow_rows`]: the cores `back` it returned go onto their wires,
+/// and the cores the edit gave wires on `pages` are on the rows now: their fields go where the rows
+/// read the same. Changes those pages only.
+pub fn settle_given(prj: &mut Project, before: &Project, pages: Option<&[u64]>, back: &[(usize, u64, String)]) {
+    if prj.cables.is_empty() {
+        return;
+    }
+    let back: Vec<(usize, u64, String)> = back.iter().filter(|w| pages.is_none_or(|ids| prj.pages.get(w.0).is_some_and(|pg| ids.contains(&pg.id)))).cloned().collect();
+    put_cores(prj, &back);
     let old: HashMap<u64, (&String, &String)> = before.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, (&w.cable, &w.core))).collect();
     let given = prj
         .pages
