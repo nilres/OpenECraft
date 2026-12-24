@@ -126,8 +126,9 @@ fn a_reconnected_core_is_read_from_its_wire() {
         let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
         (crate::netlist::connections(prj, &nl, &open), crate::netlist::connections_of(prj, &nl, &open, |_| true))
     };
-    // The two wires change places, both with a core, then the second without one: the edit names
-    // no other core, so the rows stay as they were.
+    // The two wires change places, both with a core: each connection is still drawn by a wire of
+    // the cable, so the rows stay as they were. Then the second without one: the row of the first
+    // follows its wire to the other connection (PR 3b-2).
     for cores in [2, 1] {
         let mut prj = project();
         if cores == 1 {
@@ -140,7 +141,7 @@ fn a_reconnected_core_is_read_from_its_wire() {
         (prj.pages[0].wires[0].a, prj.pages[0].wires[0].b) = (second.a, second.b);
         (prj.pages[0].wires[1].a, prj.pages[0].wires[1].b) = (first.a, first.b);
         follow(&mut prj, &before, None);
-        assert_eq!(prj.cables, before.cables);
+        assert_eq!(prj.cables == before.cables, cores == 2);
         let (connections, wires) = read(&prj);
         assert_eq!(connections, wires);
         assert_eq!(connections.iter().filter(|c| !c.core.is_empty()).count(), cores);
@@ -258,4 +259,101 @@ fn a_pair_a_row_carries_takes_the_colour_its_core_names_without_wire_fields() {
         w.color = "OG".into();
     }
     assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "OG".to_string())]);
+}
+
+/// What a project shows of its cores: the connections, the cable and core each wire shows and
+/// the colour each wire is drawn in.
+fn shown(prj: &Project) -> (Vec<crate::netlist::Connection>, Vec<(u64, String, String)>, Vec<(u64, String)>) {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let connections = crate::netlist::connections(prj, &nl, &open);
+    let cores = crate::netlist::wire_cores(&connections);
+    let labels = prj.pages[0].wires.iter().map(|w| {
+        let (cable, core) = crate::netlist::wire_core(&cores, 0, w);
+        (w.id, cable.to_string(), core.to_string())
+    });
+    let labels = labels.collect();
+    let mut colors: Vec<_> = crate::potentials::wire_colors(prj, &nl, &open).into_iter().collect();
+    colors.sort();
+    (connections, labels, colors)
+}
+
+/// Plan 2.29, PR 3b-2: a project read with the cores on its wires moves them onto the rows and
+/// clears the wire fields, and shows the same connections, core labels and colours; saved, it
+/// holds no core on a wire and saves again the same.
+#[test]
+fn a_loaded_project_moves_the_cores_of_its_wires_onto_the_rows() {
+    let mut old = project();
+    old.cables[0].cores = "BN BU GNYE".into();
+    old.pages[0].wires[0].core = "BN".into();
+    old.pages[0].wires[1].core = "BU".into();
+    let mut prj = Project::from_json(&old.to_json()).unwrap();
+    assert!(migrate(&mut prj));
+    assert!(prj.pages[0].wires.iter().all(|w| w.core.is_empty() && w.cable == "-W1"));
+    assert_eq!(shown(&prj), shown(&old));
+    assert_eq!(shown(&prj).2.iter().map(|c| c.1.as_str()).collect::<Vec<_>>(), ["BN", "BU"]);
+    let saved = prj.to_json();
+    assert!(!saved.contains("\"core\":\"BN\""));
+    let mut back = Project::from_json(&saved).unwrap();
+    assert!(!migrate(&mut back));
+    assert_eq!(back.to_json(), saved);
+}
+
+/// Parallel cores between the same two points share a key (plan 2.20, question 9): one row
+/// carries it, so the wires keep their fields and read as before.
+#[test]
+fn parallel_cores_keep_their_wire_fields() {
+    let mut old = project();
+    old.pages[0].wires[1].a = p(60.0, 66.0);
+    old.pages[0].wires[1].b = p(140.0, 66.0);
+    old.pages[0].wires[1].bend = Some([p(0.0, -10.0), p(0.0, -10.0)]);
+    let mut prj = old.clone();
+    migrate(&mut prj);
+    assert_eq!(shown(&prj), shown(&old));
+}
+
+/// Plan 2.29, PR 3b-2: with the core on its row, the row follows a wire reconnected to other
+/// connection points, and is freed when the wire loses its cable.
+#[test]
+fn a_row_follows_its_wire_once_the_wire_field_is_cleared() {
+    let mut prj = project();
+    coil(&mut prj, 220.0, "-K3");
+    migrate(&mut prj);
+    assert!(prj.pages[0].wires.iter().all(|w| w.core.is_empty()));
+    // The wire of core 1 now runs from -K2 to -K3.
+    let before = prj.clone();
+    (prj.pages[0].wires[0].a, prj.pages[0].wires[0].b) = (p(140.0, 66.0), p(220.0, 66.0));
+    follow(&mut prj, &before, None);
+    let (k2, k3) = (prj.pages[0].symbols[1].id, prj.pages[0].symbols[2].id);
+    let key = prj.cables[0].core_row("1").and_then(|r| r.connection).unwrap();
+    assert_eq!(key.ends().map(|e| e.0), [k2, k3]);
+    let read = shown(&prj).0;
+    assert!(read.iter().any(|c| c.key == key && c.core == "1"));
+    // Without a cable the wire's connection is on no core.
+    let before = prj.clone();
+    prj.pages[0].wires[0].set_cable("");
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.cables[0].core_row("1").and_then(|r| r.connection), None);
+    assert!(shown(&prj).0.iter().all(|c| c.core != "1"));
+}
+
+/// Plan 2.29, PR 3b-2: a core given to a wire by an edit goes onto its row in the step, and a row
+/// edit is not undone by the next edit.
+#[test]
+fn a_core_given_to_a_wire_goes_onto_its_row() {
+    let mut prj = project();
+    migrate(&mut prj);
+    let before = prj.clone();
+    prj.pages[0].wires[1].core = "3".into();
+    follow(&mut prj, &before, None);
+    assert!(prj.pages[0].wires[1].core.is_empty());
+    assert!(prj.cables[0].core_row("3").and_then(|r| r.connection).is_some());
+    assert_eq!(prj.cables[0].core_row("2").and_then(|r| r.connection), None);
+    // The row moved back to core 2 by hand stays through an edit of the wires.
+    let key = prj.cables[0].core_row("3").unwrap().connection;
+    prj.cables[0].core_row_mut("3", || 0).unwrap().connection = None;
+    prj.cables[0].core_row_mut("2", || 0).unwrap().connection = key;
+    let before = prj.clone();
+    prj.pages[0].wires[0].color = "RD".into();
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.cables[0].core_row("2").unwrap().connection, key);
 }

@@ -43,11 +43,12 @@ fn the_pane_lists_the_cables_and_cores_of_before_on_every_sample() {
     let mut cabled = 0;
     let samples = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
     for (i, prj) in samples.enumerate() {
+        // As built, with the cores on the wires: the session moves them onto the rows (plan 2.29 PR 3b-2).
+        let before = navigator_cables(&prj);
         let mut s = Session::new(prj, None);
         s.analysis = openecraft_core::analysis::Analysis::build(&s.prj);
         let mut pane = CablesPane { shown: true, ..Default::default() };
         pane.update(&mut s, &plugins());
-        let before = navigator_cables(&s.prj);
         cabled += usize::from(before.iter().any(|c| !c.1.is_empty()));
         assert_eq!(pane_cables(&pane, &s), before, "sample {i}");
     }

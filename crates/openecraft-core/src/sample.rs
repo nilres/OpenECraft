@@ -558,7 +558,8 @@ fn add_motor_cable(prj: &mut Project, db: &PartsDb) {
     crate::parts::ensure_in_project(prj, db, "GEN.CBL-4G1.5");
     let page = prj.pages.iter().position(|p| p.name == "2").expect("page 2");
     let wires = prj.pages[page].wires.iter().filter(|w| w.a.y == 144.0 && w.b.y == 168.0).map(|w| w.id).collect();
-    crate::ops::assign_cores(prj, page, &wires, "-W1");
+    let cores = crate::ops::cores_for(prj, page, &wires, "-W1");
+    crate::line::put_cores(prj, &cores);
 }
 
 /// Enclosure +CAB1: cable duct frame, three mounting rails and the cabinet devices.

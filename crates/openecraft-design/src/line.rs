@@ -1,36 +1,45 @@
-//! The core rows of the cables written from the wires (plan 2.29, PR 2): until the readers
-//! move to the rows (PR 3) the cable and core of a wire are what the drawing says, and the
-//! row of that core holds the key of the connection the wire belongs to. Every edit that
-//! changes the cable or core of a wire syncs the rows in its step ([`follow`]); a project
-//! read from files without rows gets them when it is opened ([`migrate`]).
+//! The core rows of the cables written from the wires (plan 2.29, PR 2): the row of a core
+//! holds the key of the connection it carries. A core given to a wire (its `core` field) is
+//! moved onto the row in the step of the edit ([`follow`]), and a project read from files when
+//! it is opened ([`migrate`]): the field is then cleared where the rows read the same
+//! ([`settle`], PR 3b-2), so that the rows are what the core of a connection is read from.
 
 use crate::model::connection::ConnectionKey;
 use crate::model::{Page, Project};
-use crate::netlist::Netlist;
+use crate::netlist::{Connection, Netlist};
+use crate::potentials::WireProps;
 use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// Writes the key of every connection whose wires name a cable and a core into the row of
 /// that core, made where it is missing; a row that carried the key before for another core
-/// is freed. Rows of cores no wire names are kept (assigned by a command). Whether a row
-/// changed.
+/// is freed. Rows of cores no wire names are kept (assigned by a command), and so is the
+/// connection of a row no wire names a core for. Whether a row changed.
 pub fn sync(prj: &mut Project) -> bool {
     if !prj.pages.iter().flat_map(|pg| &pg.wires).any(|w| !w.cable.is_empty() && !w.core.is_empty()) {
         return false;
     }
-    let carried: Vec<(String, String, ConnectionKey)> = {
+    let (carried, drawn): (Vec<(String, String, ConnectionKey)>, HashSet<ConnectionKey>) = {
         let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-        // Only the nets of the wires that name a core, and of the pre-planned points that may name
-        // a drawn one: the connections of a whole large project cost minutes and gigabytes.
+        // Only the nets of the wires that name a core, of the pre-planned points that may name a
+        // drawn one and of the connections of the rows: the connections of a whole large project
+        // cost minutes and gigabytes.
         let wires = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty() && !w.core.is_empty()).filter_map(|w| open.wire_net.get(&w.id));
         let planned = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter_map(|cd| cd.planned()).filter_map(|(from, _)| open.pin_net.get(&(from.0, from.1)));
-        let nets: HashSet<usize> = wires.chain(planned).copied().collect();
-        crate::netlist::connections_of(prj, &nl, &open, |i| nets.contains(&i)).into_iter().filter(|c| !c.cable.is_empty() && !c.core.is_empty()).map(|c| (c.cable, c.core, c.key)).collect()
+        let rows = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends()).filter_map(|end| open.pin_net.get(&end));
+        let nets: HashSet<usize> = wires.chain(planned).chain(rows).copied().collect();
+        let all = crate::netlist::connections_of(prj, &nl, &open, |i| nets.contains(&i));
+        let drawn = all.iter().map(|c| c.key).collect();
+        (all.into_iter().filter(|c| !c.cable.is_empty() && !c.core.is_empty()).map(|c| (c.cable, c.core, c.key)).collect(), drawn)
     };
     let mut changed = false;
+    let named: HashSet<ConnectionKey> = carried.iter().map(|c| c.2).collect();
     for (tag, core, key) in carried {
         let Some(i) = prj.cables.iter().position(|c| c.tag == tag) else { continue };
         let cable = &prj.cables[i];
-        if cable.core_row(&core).is_some_and(|r| r.connection == Some(key)) || !cable.core_list().contains(&core) {
+        // A row that carries a drawn connection no wire names a core for (its field moved onto the row) keeps it:
+        // the wire keeps its field, and both read the core (`cable_cores` reports it).
+        let taken = cable.core_row(&core).and_then(|r| r.connection).is_some_and(|k| k != key && !named.contains(&k) && drawn.contains(&k));
+        if cable.core_row(&core).is_some_and(|r| r.connection == Some(key)) || !cable.core_list().contains(&core) || taken {
             continue;
         }
         for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection == Some(key)) {
@@ -46,13 +55,228 @@ pub fn sync(prj: &mut Project) -> bool {
 }
 
 /// Once, for a project read from files: [`sync`] when a wire names a core of a cable whose
-/// row carries no connection. Whether a row changed.
+/// row carries no connection, then the core fields of the wires are cleared where the rows
+/// read the same ([`settle`]). Whether a row or a wire changed.
 pub fn migrate(prj: &mut Project) -> bool {
     let cables: HashMap<&str, &crate::model::Cable> = prj.cables.iter().map(|c| (c.tag.as_str(), c)).collect();
     let unsynced = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.core.is_empty()).any(|w| {
         cables.get(w.cable.as_str()).is_some_and(|c| !c.core_row(&w.core).is_some_and(|r| r.connection.is_some()) && c.core_list().contains(&w.core))
     });
-    unsynced && sync(prj)
+    let synced = unsynced && sync(prj);
+    let cored = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().filter(|w| !w.cable.is_empty() && !w.core.is_empty()).map(move |w| (pi, w.id))).collect();
+    settle(prj, cored) || synced
+}
+
+/// The wires of cable `tag` (page index, wire id, core) with the core each shows: that of the
+/// rows of its connections, else its own field (as `render::cable_wires` gives them).
+pub fn cores_of(prj: &Project, tag: &str) -> Vec<(usize, u64, String)> {
+    let own = |prj: &Project| prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().filter(|w| w.cable == tag).map(move |w| (pi, w.id, w.core.clone()))).collect();
+    // Without a row that carries a connection the wires show their own fields.
+    if !prj.cables.iter().filter(|c| c.tag == tag).flat_map(|c| &c.core_rows).any(|r| r.connection.is_some()) {
+        return own(prj);
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let connections = crate::netlist::cored(prj, &nl, &open);
+    let cores = crate::netlist::wire_cores(&connections);
+    let shown = |pi: usize, w: &crate::model::Wire| match cores.get(&(pi, w.id)) {
+        Some(&(cable, core)) if w.cable == cable => core.to_string(),
+        _ => w.core.clone(),
+    };
+    prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().filter(|w| w.cable == tag).map(move |w| (pi, w.id, shown(pi, w)))).collect()
+}
+
+/// The core field of wire `id` of page `pi`: written here only, by [`assign`], [`put_cores`] and [`settle`].
+fn put_core(prj: &mut Project, (pi, id): (usize, u64), core: &str) {
+    if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == id) {
+        w.core = core.to_string();
+    }
+}
+
+/// Writes the core fields of the wires `wires` (page index, wire id, core) as a file of an older
+/// format has them, without the rows: for the samples, which [`sync`] gives their rows (a project
+/// read from files moves them onto the rows, [`migrate`]).
+pub fn put_cores(prj: &mut Project, wires: &[(usize, u64, String)]) {
+    for (pi, id, core) in wires {
+        put_core(prj, (*pi, *id), core);
+    }
+}
+
+/// Gives the wires `wires` (page index, wire id, core) a core of the cable they name: the row
+/// of that core carries their connection ([`sync`]); an empty core frees the rows of their
+/// connections. The field is cleared again where the rows read the same ([`settle`]). Whether
+/// a row or a wire changed.
+pub fn assign(prj: &mut Project, wires: &[(usize, u64, String)]) -> bool {
+    let fields = |prj: &Project| -> Vec<Option<String>> { wires.iter().map(|&(pi, id, _)| prj.pages[pi].wires.iter().find(|w| w.id == id).map(|w| w.core.clone())).collect() };
+    let was = (prj.cables.clone(), fields(prj));
+    let freed: HashSet<u64> = wires.iter().filter(|w| w.2.is_empty()).map(|w| w.1).collect();
+    if !freed.is_empty() {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let nets: HashSet<usize> = freed.iter().filter_map(|id| open.wire_net.get(id)).copied().collect();
+        let keys: HashSet<ConnectionKey> = crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i)).into_iter().filter(|c| c.wires.iter().any(|w| freed.contains(&w.1))).map(|c| c.key).collect();
+        for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection.is_some_and(|k| keys.contains(&k))) {
+            r.connection = None;
+        }
+    }
+    for (pi, id, core) in wires {
+        put_core(prj, (*pi, *id), core);
+    }
+    sync(prj);
+    settle(prj, wires.iter().map(|w| (w.0, w.1)).collect());
+    (prj.cables.clone(), fields(prj)) != was
+}
+
+/// What the core field of a wire decides on the nets `nets` of `open`: their connections, the
+/// cable and core each wire shows ([`crate::netlist::wire_core`]) and its core label
+/// ([`crate::potentials::row_core`]), and the values of each wire.
+struct Read {
+    connections: Vec<Connection>,
+    shown: HashMap<(usize, u64), (String, String, String)>,
+    props: HashMap<u64, WireProps>,
+}
+
+fn read(prj: &Project, nl: &Netlist, open: &Netlist, nets: &HashSet<usize>) -> Read {
+    let connections = crate::netlist::read_of(prj, nl, open, |i| nets.contains(&i));
+    let (mut shown, mut props, mut passed) = (HashMap::new(), HashMap::new(), HashMap::new());
+    {
+        let cores = crate::netlist::wire_cores(&connections);
+        for net in nets.iter().map(|&i| &open.nets[i]) {
+            for &(pi, id) in &net.wires {
+                if let Some(w) = prj.pages[pi].wires.iter().find(|w| w.id == id) {
+                    let (cable, core) = crate::netlist::wire_core(&cores, pi, w);
+                    shown.insert((pi, id), (cable.to_string(), core.to_string(), crate::potentials::row_core(prj, net, w)));
+                }
+            }
+            if !net.fluid {
+                props.extend(crate::potentials::net_values(prj, nl, net, &mut passed));
+            }
+        }
+    }
+    Read { connections, shown, props }
+}
+
+/// Clears the core field of the wires `wires` (page index, id) that name a cable and a core,
+/// where the connections, the core each wire shows and the values of the wires read the same
+/// without it: their rows carry it. The others keep it (parallel cores of one key, a net of
+/// several cores of the cable): the loaded project reads as before. Whether a field was cleared.
+fn settle(prj: &mut Project, mut wires: Vec<(usize, u64)>) -> bool {
+    let core_of = |prj: &Project, (pi, id): (usize, u64)| prj.pages[pi].wires.iter().find(|w| w.id == id && !w.cable.is_empty()).map(|w| w.core.clone()).filter(|c| !c.is_empty());
+    let cores: HashMap<(usize, u64), String> = wires.iter().filter_map(|&w| Some((w, core_of(prj, w)?))).collect();
+    wires.retain(|w| cores.contains_key(w));
+    if wires.is_empty() {
+        return false;
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let nets: HashSet<usize> = wires.iter().filter_map(|w| open.wire_net.get(&w.1)).copied().collect();
+    let was = read(prj, &nl, &open, &nets);
+    for &w in &wires {
+        put_core(prj, w, "");
+    }
+    // Each round puts the field back on the wires of what reads otherwise, until all reads as before.
+    for _ in 0..4 {
+        let now = read(prj, &nl, &open, &nets);
+        let mut differ: HashSet<(usize, u64)> = HashSet::new();
+        let changed: Vec<&Connection> = if was.connections.len() == now.connections.len() {
+            was.connections.iter().zip(&now.connections).filter(|(a, b)| a != b).flat_map(|(a, b)| [a, b]).collect()
+        } else {
+            let gone = was.connections.iter().filter(|c| !now.connections.contains(c));
+            gone.chain(now.connections.iter().filter(|c| !was.connections.contains(c))).collect()
+        };
+        differ.extend(changed.iter().flat_map(|c| c.wires.iter().copied()));
+        differ.extend(was.shown.iter().filter(|(k, v)| now.shown.get(k) != Some(v)).map(|(k, _)| *k));
+        let ids: HashSet<u64> = was.props.iter().filter(|(k, v)| now.props.get(k) != Some(v)).map(|(k, _)| *k).collect();
+        let back: Vec<(usize, u64)> = wires.iter().copied().filter(|w| differ.contains(w) || ids.contains(&w.1)).collect();
+        if back.is_empty() {
+            if differ.is_empty() && ids.is_empty() {
+                return true;
+            }
+            break;
+        }
+        for w in back {
+            put_core(prj, w, &cores[&w]);
+            wires.retain(|x| *x != w);
+        }
+        if wires.is_empty() {
+            return false;
+        }
+    }
+    for w in wires {
+        put_core(prj, w, &cores[&w]);
+    }
+    false
+}
+
+/// After an edit since `before` that changed the wires or symbols of a page: a row whose
+/// connection was drawn by wires of its cable there and is drawn by none any more takes the
+/// one connection those wires are on now (a wire reconnected), or is freed where none of them
+/// is a wire of the cable any more (deleted, or given another cable or none). Rows of
+/// connections no wire of their cable draws (`assign_core`) stay. Whether a row changed.
+fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> bool {
+    if !prj.cables.iter().flat_map(|c| &c.core_rows).any(|r| r.connection.is_some()) {
+        return false;
+    }
+    let changed: HashSet<u64> = before
+        .pages
+        .iter()
+        .filter(|o| pages.is_none_or(|ids| ids.contains(&o.id)))
+        .filter(|o| prj.pages.iter().find(|p| p.id == o.id).is_none_or(|p| p.wires != o.wires || p.symbols != o.symbols))
+        .map(|o| o.id)
+        .collect();
+    if changed.is_empty() {
+        return false;
+    }
+    let records: Vec<(u64, String, ConnectionKey, Vec<u64>)> = {
+        let (nl, open) = (Netlist::build(before, true), Netlist::build(before, false));
+        let cabled = before.pages.iter().filter(|pg| changed.contains(&pg.id)).flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty());
+        let nets: HashSet<usize> = cabled.filter_map(|w| open.wire_net.get(&w.id)).copied().collect();
+        if nets.is_empty() {
+            return false;
+        }
+        let rows = crate::model::line::carried(&before.cables, |_, _, _| true);
+        let cable: HashMap<u64, &str> = before.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, w.cable.as_str())).collect();
+        crate::netlist::read_of(before, &nl, &open, |i| nets.contains(&i))
+            .into_iter()
+            .filter_map(|c| {
+                let &(tag, core) = rows.get(&c.key)?;
+                let id = before.cables.iter().find(|x| x.tag == tag)?.id;
+                let wires: Vec<u64> = c.wires.iter().map(|w| w.1).filter(|w| cable.get(w) == Some(&tag)).collect();
+                (c.cable == tag && c.core == core && !wires.is_empty()).then(|| (id, core.to_string(), c.key, wires))
+            })
+            .collect()
+    };
+    if records.is_empty() {
+        return false;
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let nets: HashSet<usize> = records.iter().flat_map(|r| r.3.iter().filter_map(|w| open.wire_net.get(w)).chain(r.2.ends().into_iter().filter_map(|e| open.pin_net.get(&e)))).copied().collect();
+    let now = crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i));
+    let cable: HashMap<u64, String> = prj.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, w.cable.clone())).collect();
+    let mut moved = false;
+    for (id, core, key, wires) in records {
+        let Some(i) = prj.cables.iter().position(|c| c.id == id) else { continue };
+        let tag = prj.cables[i].tag.clone();
+        let names = |w: &(usize, u64)| cable.get(&w.1) == Some(&tag);
+        if now.iter().any(|c| c.key == key && c.wires.iter().any(names)) {
+            continue;
+        }
+        let mut to: Vec<ConnectionKey> = now.iter().filter(|c| c.wires.iter().any(|w| wires.contains(&w.1) && names(w))).map(|c| c.key).collect();
+        to.sort();
+        to.dedup();
+        let target = match to[..] {
+            [] => None,
+            [k] => Some(k),
+            _ => continue,
+        };
+        if let Some(k) = target {
+            for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection == Some(k)) {
+                r.connection = None;
+            }
+        }
+        if let Some(row) = prj.cables[i].core_rows.iter_mut().find(|r| r.name == core) {
+            row.connection = target;
+            moved = true;
+        }
+    }
+    moved
 }
 
 /// The id, cable and core of the wires and pre-planned points of `page` that name one.
@@ -69,6 +293,7 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
     if prj.cables.is_empty() {
         return;
     }
+    rekey(prj, before, pages);
     let assigned = |p: &Project| -> BTreeSet<(u64, u64, String, String)> {
         p.pages
             .iter()
@@ -87,6 +312,16 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
         }
     }
     sync(prj);
+    // The cores the edit gave wires are on the rows now: their fields go where the rows read the same.
+    let old: HashMap<u64, (&String, &String)> = before.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, (&w.cable, &w.core))).collect();
+    let given = prj
+        .pages
+        .iter()
+        .enumerate()
+        .filter(|(_, pg)| pages.is_none_or(|ids| ids.contains(&pg.id)))
+        .flat_map(|(pi, pg)| pg.wires.iter().filter(|w| !w.core.is_empty() && old.get(&w.id) != Some(&(&w.cable, &w.core))).map(move |w| (pi, w.id)))
+        .collect();
+    settle(prj, given);
 }
 
 #[cfg(test)]

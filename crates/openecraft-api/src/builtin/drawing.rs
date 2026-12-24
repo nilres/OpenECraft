@@ -2095,10 +2095,8 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.str("cable") {
         w.set_cable(v);
     }
-    for (name, field) in [("core", &mut w.core), ("wire_type", &mut w.wire_type)] {
-        if let Some(v) = a.str(name) {
-            *field = v.into();
-        }
+    if let Some(v) = a.str("wire_type") {
+        w.wire_type = v.into();
     }
     for (name, field) in [("core_offset", &mut w.core_offset), ("cable_offset", &mut w.cable_offset)] {
         if a.value(name).is_some_and(|v| !v.is_null()) {
@@ -2123,8 +2121,17 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         w.length = l;
     }
+    // The core goes onto the row of the wire's connection (plan 2.29 PR 3b-2).
+    if let Some(v) = a.str("core") {
+        openecraft_core::line::assign(prj, &[(i, id, v.into())]);
+    }
+    let w = prj.pages[i].wires.iter().find(|w| w.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?;
+    let core = match w.core.is_empty() && !w.cable.is_empty() {
+        true => openecraft_core::netlist::Netlist::build(prj, false).net_of_wire(id).map(|n| openecraft_core::potentials::row_core(prj, n, w)).unwrap_or_default(),
+        false => w.core.clone(),
+    };
     let medium = w.medium.map(|m| m.code()).unwrap_or_default();
-    Ok(json!({ "id": w.id, "number": number, "hide_labels": w.hide_labels,"labels":w.labels,"junction_policy":w.junction_policy(), "color": w.color, "cross_section": w.cross_section, "wire_type": w.wire_type, "class": w.class, "cable": w.cable, "core": w.core, "bezier_offsets": w.bend.map(|b| b.map(xy)), "core_offset": w.core_offset.map(xy), "cable_offset": w.cable_offset.map(xy), "medium": medium, "length": w.length }))
+    Ok(json!({ "id": w.id, "number": number, "hide_labels": w.hide_labels,"labels":w.labels,"junction_policy":w.junction_policy(), "color": w.color, "cross_section": w.cross_section, "wire_type": w.wire_type, "class": w.class, "cable": w.cable, "core": core, "bezier_offsets": w.bend.map(|b| b.map(xy)), "core_offset": w.core_offset.map(xy), "cable_offset": w.cable_offset.map(xy), "medium": medium, "length": w.length }))
 }
 
 /// Takes the style parameters of `add_text` / `update_text` that are given.

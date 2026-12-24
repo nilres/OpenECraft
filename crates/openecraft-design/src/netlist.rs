@@ -664,7 +664,7 @@ pub(crate) type Rows<'a> = HashMap<ConnectionKey, (&'a str, &'a str)>;
 
 /// [`connections_of`] read through the core rows: the pairs a row carries keep their core, and
 /// the cable and core of each connection are those of its row ([`by_core_rows`]).
-fn read_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
+pub(crate) fn read_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
     let rows = crate::model::line::carried(&prj.cables, |_, _, _| true);
     let mut out = connections_with(prj, nl, open, keep, &rows);
     by_core_rows(prj, &mut out);

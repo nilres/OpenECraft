@@ -138,6 +138,26 @@ Split by reader area (claimed on #1187):
   as `line::sync` writes them back from any wire of the project at the next edit, a core cleared in the table falls
   back to the wire's and points re-apply theirs (`conndef::apply_all`); that needs a migration that clears the wire
   fields first. `revision.rs` keeps comparing the wire fields: its snapshots hold the pages without the cables.
+  Fourth part (branch `feat/lines-3b5`): the core field of a wire is moved onto the rows. Opening a project
+  (`line::migrate`) and the step of an edit that gives a wire a core (`line::follow`) write the rows from the fields
+  and clear a field where the connections, the core each wire shows, the core labels and the wire colours read the
+  same without it (`line::settle`); parallel cores of one key and a net with several cores of the cable keep theirs.
+  A wire keeps its `cable`: the core labels, the cables pane and the pairs read it. `follow` moves a row with its
+  wires (`line::rekey`): a row whose connection is no longer drawn by a wire of its cable takes the one connection
+  those wires are on now (a wire reconnected, a symbol moved), and is freed where none of them is a wire of the
+  cable any more; rows of connections no wire of their cable draws (`assign_core`) stay. `line.rs` is the one writer
+  of the field: `line::assign` writes the rows at once (the connection table, `conndef::apply` / `apply_all`,
+  `ops::assign_cores`, the flat cable of `pinout.rs`, a typed core label, `update_wire`, the properties of a wire and
+  Leave cable), `line::put_cores` writes the field for the step or the load to move (`cabledef::apply`, the EPJ core
+  names, the samples, many at a time without a netlist each). They read the cores the wires show (`line::cores_of`,
+  `potentials::row_core`). The colour and the core label of a cabled wire without a field are those of the one row
+  of its cable in its net (`potentials::row_core`). The samples and `testkit` keep building projects with the fields
+  as an older file has them, so the test of the load migration reads each sample both ways. Left (`core_text.txt`):
+  the core of a connection definition point (`ConnDef::core`, its own value, which `apply` gives the wire), the tag
+  walks (`macros.rs`, `ops.rs` renames), the draft of the properties pane and the samples; `revision.rs`;
+  `render::shown_core` keeps the wire's own field first for the wires that keep it. A row moves with its wires only
+  in the step of an edit (`rekey` builds the netlists before and after an edit of the wires or symbols of a page
+  while a row carries a connection).
 - **3c**: shield rows replace `shielded` / `shield_ends` (migration).
 
 ### PR 4 to 6

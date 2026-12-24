@@ -2219,27 +2219,32 @@ pub fn core_step(cores: &[String], i: usize, up: bool) -> Option<(String, Option
 /// also one they already have of the cable. Returns the number of wires that got a
 /// core.
 pub fn assign_cores(prj: &mut Project, page: usize, wires: &BTreeSet<u64>, cable: &str) -> usize {
-    let Some(c) = prj.cable(cable) else { return 0 };
+    let given = cores_for(prj, page, wires, cable);
+    crate::line::assign(prj, &given);
+    given.len()
+}
+
+/// [`assign_cores`] but for the cores: the wires get the cable, and their cores (page index,
+/// wire id, core) are returned for [`crate::line::assign`].
+pub fn cores_for(prj: &mut Project, page: usize, wires: &BTreeSet<u64>, cable: &str) -> Vec<(usize, u64, String)> {
+    let Some(c) = prj.cable(cable) else { return Vec::new() };
     let cores = c.core_list();
-    let used: Vec<String> = prj
-        .pages
-        .iter()
-        .enumerate()
-        .flat_map(|(pi, pg)| pg.wires.iter().map(move |w| (pi, w)))
-        .filter(|(pi, w)| w.cable == cable && !(*pi == page && wires.contains(&w.id)))
-        .map(|(_, w)| w.core.clone())
-        .collect();
+    // The cores the wires show (plan 2.29 PR 3b-2: on the rows); none of a cable no wire and no row has yet.
+    let fresh = !c.core_rows.iter().any(|r| r.connection.is_some()) && !prj.pages.iter().flat_map(|pg| &pg.wires).any(|w| w.cable == cable);
+    let shown = if fresh { Vec::new() } else { crate::line::cores_of(prj, cable) };
+    let used: Vec<String> = shown.iter().filter(|(pi, id, _)| !(*pi == page && wires.contains(id))).map(|s| s.2.clone()).collect();
     let mut free = cores.into_iter().filter(|c| !used.contains(c));
     let group = wire_groups(&prj.pages[page].wires);
     let mut core_of: HashMap<usize, String> = HashMap::new();
     for (i, w) in prj.pages[page].wires.iter().enumerate() {
-        if w.cable == cable && !w.core.is_empty() && !wires.contains(&w.id) {
-            core_of.entry(group[i]).or_insert_with(|| w.core.clone());
+        let core = shown.iter().find(|s| s.0 == page && s.1 == w.id).map_or("", |s| s.2.as_str());
+        if w.cable == cable && !core.is_empty() && !wires.contains(&w.id) {
+            core_of.entry(group[i]).or_insert_with(|| core.to_string());
         }
     }
     let mut sel: Vec<(usize, &mut Wire)> = prj.pages[page].wires.iter_mut().enumerate().filter(|(_, w)| wires.contains(&w.id)).collect();
     sel.sort_by(|(_, a), (_, b)| a.a.x.min(a.b.x).total_cmp(&b.a.x.min(b.b.x)).then(a.a.y.min(a.b.y).total_cmp(&b.a.y.min(b.b.y))));
-    let mut n = 0;
+    let mut given = Vec::new();
     for (i, w) in sel {
         let core = match core_of.get(&group[i]) {
             Some(core) => core.clone(),
@@ -2250,10 +2255,9 @@ pub fn assign_cores(prj: &mut Project, page: usize, wires: &BTreeSet<u64>, cable
             }
         };
         w.set_cable(cable);
-        w.core = core;
-        n += 1;
+        given.push((page, w.id, core));
     }
-    n
+    given
 }
 
 /// Connection of each wire: wires joined at an end or ending on another one share
