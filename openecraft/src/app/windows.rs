@@ -3,6 +3,44 @@ use crate::shortcuts::Shortcut;
 use openecraft_core::analysis::{Progress, Step};
 pub(crate) use openecraft_panes::app::windows::*;
 
+/// How long a request to join is on screen before its buttons answer, in seconds.
+const ANSWER_AFTER: f64 = 0.5;
+
+/// Whether the request `id` is on screen for [`ANSWER_AFTER`]; called once a frame with the one shown.
+fn settled(ctx: &egui::Context, id: &str) -> bool {
+    let (key, now) = (egui::Id::unique("join_request_shown"), ctx.input(|i| i.time));
+    let since = ctx.data(|d| d.get_temp::<(String, f64)>(key)).filter(|(last, _)| last == id).map_or(now, |(_, since)| since);
+    ctx.data_mut(|d| d.insert_temp(key, (id.to_string(), since)));
+    now - since >= ANSWER_AFTER
+}
+
+/// Who asks to join `project` and what the keys met say of it. What the other computer says of
+/// itself stands in fields of its own, each cut to one line, never in a sentence of this program:
+/// a name like "Ann, known since 2024" is not taken for what the program found out.
+fn request_content(ui: &mut egui::Ui, request: &openecraft_core::store::share::peer::JoinRequest, project: &str) {
+    use openecraft_core::store::share::peer::{Recognition, Role};
+    ui.label(match request.role {
+        Role::Editor => tr_fmt!("A computer asks to join {} as editor.", project),
+        Role::Reader => tr_fmt!("A computer asks to join {} as reader.", project),
+    });
+    for (field, claimed) in [(tr("User, as it says:"), &request.peer.user), (tr("Computer, as it says:"), &request.peer.computer)] {
+        ui.horizontal(|ui| {
+            ui.weak(field);
+            ui.add(egui::Label::new(RichText::new(claimed).strong()).truncate());
+        });
+    }
+    let error = crate::style::error();
+    if let Some(warning) = request.recognition.request_warning() {
+        ui.colored_label(error, warning);
+    }
+    match &request.recognition {
+        Recognition::Known { since } => ui.label(tr_fmt!("Known since {}.", openecraft_parts::date_from_unix(since / 1000))),
+        Recognition::New => ui.label(tr("Not met before.")),
+        Recognition::NewComputer => ui.label(tr("The user is known, the computer was not met before. Compare the code if unsure.")),
+        Recognition::DoubleCheck { .. } | Recognition::Renamed { .. } | Recognition::Unread => return,
+    };
+}
+
 impl App {
     /// Asks what becomes of the text sizes of a project made before they were heights of the
     /// capitals (ISO 3098): the command `upgrade_text_heights`, one undoable step.
@@ -80,6 +118,9 @@ impl App {
         self.upgrade_window(ctx);
         self.text_heights_window(ctx);
         self.raised_window(ctx);
+        self.join_request_window(ctx);
+        self.confirm_host_window(ctx);
+        self.known_computers_window(ctx);
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
         self.delete_page_window(ctx);
@@ -298,6 +339,182 @@ impl App {
             }
             None => {}
         }
+    }
+
+    /// The requests of computers to join the project this window hosts, one at a time: approve
+    /// or deny. The code shows on both screens; comparing it is optional
+    /// ([`openecraft_core::store::share::peer::Approvals`]). A window beside the work, which goes on:
+    /// anybody who can read the share can ask.
+    fn join_request_window(&mut self, ctx: &egui::Context) {
+        let Some(request) = self.session.join_requests().into_iter().next() else { return };
+        // A request goes when its guest stops asking.
+        ctx.request_repaint_after(std::time::Duration::from_secs(1));
+        // A click meant for what was there before answers no request that just came.
+        let ready = settled(ctx, request.id());
+        let mut answer = None;
+        egui::Window::new(tr("Request to join")).id(egui::Id::unique(("join_request", request.id()))).collapsible(false).resizable(false).show(ctx, |ui| {
+            ui.set_width(420.0);
+            request_content(ui, &request, &self.session.prj.info.name);
+            ui.add_space(4.0);
+            ui.label(RichText::new(&request.code).monospace().size(22.0).strong());
+            ui.weak(tr("The other computer shows the same code. Comparing it is optional."));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Approve")).clicked() {
+                    answer = Some(true);
+                }
+                if ui.button(tr("Deny")).clicked() {
+                    answer = Some(false);
+                }
+            });
+        });
+        match answer.filter(|_| ready) {
+            Some(true) => _ = self.session.approve_join(&request),
+            Some(false) => _ = self.session.deny_join(&request),
+            None => {}
+        }
+    }
+
+    /// Asks this program's user before a joined project sends anything to a host whose key the
+    /// keys met warn of ([`openecraft_core::store::share::peer::Recognition::host_warning`]). Only then: a
+    /// host known or new is joined without a click. Cancel keeps it waiting.
+    fn confirm_host_window(&mut self, ctx: &egui::Context) {
+        let Some(((host, recognition, code), edits)) = self.session.host_to_confirm() else { return };
+        let id = egui::Id::unique(("confirm_host", &host.key));
+        if ctx.data(|d| d.get_temp::<bool>(id)).unwrap_or(false) {
+            return;
+        }
+        let mut answer = None;
+        let modal = egui::Modal::new(id.with("modal")).show(ctx, |ui| {
+            ui.set_width(420.0);
+            ui.label(match (edits, code.is_empty()) {
+                (true, false) => tr_fmt!("Join {} ({}) as editor? Compare the code {} first.", host.user, host.computer, code),
+                (false, false) => tr_fmt!("Join {} ({}) as reader? Compare the code {} first.", host.user, host.computer, code),
+                (true, true) => tr_fmt!("Join {} ({}) as editor? Compare the host's key first: {}", host.user, host.computer, host.key),
+                (false, true) => tr_fmt!("Join {} ({}) as reader? Compare the host's key first: {}", host.user, host.computer, host.key),
+            });
+            if let Some(warning) = recognition.host_warning() {
+                ui.colored_label(crate::style::error(), warning);
+            }
+            ui.add_space(4.0);
+            if code.is_empty() {
+                ui.weak(tr("The host shows its key in the window Known computers."));
+            } else {
+                ui.label(RichText::new(&code).monospace().size(22.0).strong());
+            }
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Join")).clicked() {
+                    answer = Some(true);
+                }
+                if ui.button(tr("Cancel")).clicked() {
+                    answer = Some(false);
+                }
+            });
+        });
+        if answer.is_none() && modal.should_close() {
+            answer = Some(false);
+        }
+        match answer {
+            Some(true) => self.session.confirm_host(&host.key),
+            Some(false) => ctx.data_mut(|d| {
+                d.insert_temp(id, true);
+            }),
+            None => {}
+        }
+    }
+
+    /// The users and computers met over a project folder on a share and the readers the hosted
+    /// project lets in without asking, each removable ([`Cmd::KnownComputers`]).
+    fn known_computers_window(&mut self, ctx: &egui::Context) {
+        use openecraft_core::store::share::peer::{self, KnownPeers};
+        let id = egui::Id::unique(super::commands_ui::KNOWN_COMPUTERS);
+        let mut open = ctx.data(|d| d.get_temp::<bool>(id)).unwrap_or(false);
+        if !open {
+            return;
+        }
+        let dir = peer::device_dir();
+        let known = dir.map_or(Ok(KnownPeers::default()), KnownPeers::load);
+        let (mut remove, mut forget, mut end) = (None, None, None);
+        egui::Window::new(tr("Known computers")).id(id).open(&mut open).collapsible(false).show(ctx, |ui| {
+            if let Ok(device) = peer::device() {
+                ui.label(tr("The key of this computer, for others to compare:"));
+                ui.add(egui::Label::new(RichText::new(device.public()).monospace()).selectable(true));
+                if let Some(why) = peer::device_problem() {
+                    ui.colored_label(crate::style::error(), tr_fmt!("The key of this computer cannot be kept, so it is another one in each run: {}", why));
+                }
+                ui.separator();
+            }
+            match &known {
+                Ok(known) if known.users.is_empty() => _ = ui.weak(tr("No computer was met yet.")),
+                Ok(_) => {}
+                Err(e) => _ = ui.colored_label(crate::style::error(), tr_fmt!("The list of known computers cannot be read: {}", openecraft_i18n::io_error(e))),
+            }
+            for user in known.iter().flat_map(|known| &known.users) {
+                ui.horizontal(|ui| {
+                    ui.strong(&user.user);
+                    if ui.small_button(tr("Remove user")).clicked() {
+                        remove = Some((user.user.clone(), None));
+                    }
+                });
+                for key in &user.keys {
+                    ui.horizontal(|ui| {
+                        ui.label(tr_fmt!("{}, met {} to {}", key.computer, openecraft_parts::date_from_unix(key.first / 1000), openecraft_parts::date_from_unix(key.last / 1000)));
+                        ui.weak(RichText::new(key.key.get(..16).unwrap_or_default()).monospace()).on_hover_text(&key.key);
+                        if ui.small_button(tr("Remove key")).clicked() {
+                            remove = Some((user.user.clone(), Some(key.key.clone())));
+                        }
+                    });
+                }
+            }
+            let editors = self.session.editors();
+            if !editors.is_empty() {
+                ui.separator();
+                ui.strong(tr("Editors let in now"));
+                for editor in editors {
+                    ui.push_id(editor.id(), |ui| {
+                        ui.horizontal(|ui| {
+                            ui.label(format!("{} ({})", editor.peer.user, editor.peer.computer));
+                            ui.weak(RichText::new(editor.peer.key.get(..16).unwrap_or_default()).monospace()).on_hover_text(&editor.peer.key);
+                            if ui.small_button(tr("End editing")).on_hover_text(tr("The program changes the project no more until you let it in again")).clicked() {
+                                end = Some(editor.clone());
+                            }
+                        });
+                    });
+                }
+            }
+            let readers = self.session.remembered_readers();
+            if !readers.is_empty() {
+                ui.separator();
+                ui.strong(tr("Readers let in without asking"));
+                for reader in readers {
+                    ui.horizontal(|ui| {
+                        ui.label(format!("{} ({})", reader.user, reader.computer));
+                        if ui.small_button(tr("Forget")).clicked() {
+                            forget = Some(reader.key.clone());
+                        }
+                    });
+                }
+            }
+        });
+        if let (Some((user, key)), Some(dir)) = (remove, dir) {
+            let changed = KnownPeers::change(dir, |known| match key {
+                Some(key) => known.remove_key(&key),
+                None => known.remove_user(&user),
+            });
+            if let Err(e) = changed {
+                self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+            }
+        }
+        if let Some(key) = forget {
+            if let Err(e) = self.session.forget_reader(&key) {
+                self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+            }
+        }
+        if let Some(editor) = end {
+            self.session.end_editor(&editor);
+        }
+        ctx.data_mut(|d| d.insert_temp(id, open));
     }
 
     /// Asks for the folder of a split project whose index was picked in the browser

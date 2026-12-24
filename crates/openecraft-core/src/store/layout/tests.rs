@@ -3157,13 +3157,9 @@ impl Recording {
     fn shared() -> Arc<Recording> {
         Arc::new(Recording { fs: fsys::MemoryFs::shared(), written: Default::default(), fault: Default::default() })
     }
-}
 
-impl FileSystem for Recording {
-    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
-        self.fs.read(path)
-    }
-    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    /// Records the write of `path`, or fails it: a new temporary file is one too.
+    fn note(&self, path: &Path) -> std::io::Result<()> {
         if path.components().any(|part| part.as_os_str() == "pages") {
             match self.fault.load(std::sync::atomic::Ordering::Relaxed) {
                 0 => {}
@@ -3172,10 +3168,20 @@ impl FileSystem for Recording {
             }
         }
         self.written.lock().unwrap().push(path.to_path_buf());
+        Ok(())
+    }
+}
+
+impl FileSystem for Recording {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.note(path)?;
         self.fs.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
-        self.written.lock().unwrap().push(path.to_path_buf());
+        self.note(path)?;
         self.fs.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {

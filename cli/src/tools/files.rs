@@ -72,7 +72,109 @@ pub static TOOLS: &[Tool] = &[
         needs_project: false,
         run: file_schemas,
     },
+    Tool {
+        name: "share_requests",
+        help: tr_const!("Lists the computers that ask to join the project folder this MCP server hosts, or on the command line the folder of --project that another program of yours hosts (an MCP server without a window), with the code each shows on its screen: answer with share_approve or share_deny. The names are what the other computer claims, not checked. host_key is the key of this computer, for a guest that is warned of it. An editor is asked for each time a program joins to edit, a reader once per project; programs of the same user on this computer are never asked"),
+        params: &[],
+        needs_project: false,
+        run: share_requests,
+    },
+    Tool {
+        name: "share_approve",
+        help: tr_const!("Lets in the computer whose request to join shows the code (share_requests). An AI agent asks its user first, each time; it is refused unless the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true lets agents approve: the user then approves in a terminal, with this command and --project"),
+        params: &[param("code", Kind::Str, JOIN_CODE)],
+        needs_project: false,
+        run: share_approve,
+    },
+    Tool {
+        name: "share_deny",
+        help: tr_const!("Keeps out the computer whose request to join shows the code (share_requests); it may ask again after a minute"),
+        params: &[param("code", Kind::Str, JOIN_CODE)],
+        needs_project: false,
+        run: share_deny,
+    },
+    Tool {
+        name: "share_confirm_host",
+        help: tr_const!("Confirms the host of a project folder on a share whose key differs from the one met before, by the key its error showed: ask your user to compare it with the key the host's program shows first (host_key of share_requests, the window Known computers). Refused unless the setting OPENECRAFT_AGENTS_CONFIRM_HOST=true lets agents confirm"),
+        params: &[param("key", Kind::Str, tr_const!("The device key of the host, 64 hexadecimal digits"))],
+        needs_project: false,
+        run: share_confirm_host,
+    },
 ];
+
+const JOIN_CODE: &str = tr_const!("The code of the request, such as 123 456");
+
+/// The requests to join the folder this run hosts ([`Session::join_requests`]).
+fn share_requests(s: &mut Session, _: &Args) -> Result<Value, String> {
+    use openecraft_core::store::share::peer::{Recognition, Role};
+    let requests: Vec<Value> = s
+        .join_requests()?
+        .into_iter()
+        .map(|r| {
+            let met = match &r.recognition {
+                Recognition::Known { .. } => "known",
+                Recognition::Renamed { .. } => "renamed",
+                Recognition::NewComputer => "new_computer",
+                Recognition::DoubleCheck { .. } => "double_check",
+                Recognition::New => "new",
+                Recognition::Unread => "unreadable",
+            };
+            let met_as = match &r.recognition {
+                Recognition::Renamed { was: name } | Recognition::DoubleCheck { like: name } => Some(name),
+                _ => None,
+            };
+            json!({"code": r.code, "claimed_user": r.peer.user, "claimed_computer": r.peer.computer, "key": r.peer.key, "role": if r.role == Role::Editor { "editor" } else { "reader" }, "met": met, "met_as": met_as})
+        })
+        .collect();
+    let host_key = openecraft_core::store::share::peer::device().map(|device| device.public()).unwrap_or_default();
+    let mut answer = json!({ "requests": requests, "host_key": host_key });
+    if let Some(why) = openecraft_core::store::share::peer::device_problem() {
+        answer["host_key_problem"] = tr_fmt!("The key of this computer cannot be kept, so it is another one in each run: {}", why).into();
+    }
+    Ok(answer)
+}
+
+fn share_approve(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let agent = s.origin == openecraft_core::engine::Origin::Mcp;
+    if agent && !is_on(std::env::var("OPENECRAFT_AGENTS_APPROVE_JOINS").ok().as_deref()) {
+        return Err(tr("AI agents may not let a computer in. Ask your user to do it in a terminal (openecraft-cli share_approve with --project and --code), or to turn on the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true.").to_string());
+    }
+    answer_join(s, a, true)
+}
+
+fn share_deny(s: &mut Session, a: &Args) -> Result<Value, String> {
+    answer_join(s, a, false)
+}
+
+fn answer_join(s: &mut Session, a: &Args, approve: bool) -> Result<Value, String> {
+    let code = a.str("code").unwrap_or_default().trim();
+    if !s.answer_join(code, approve)? {
+        return Err(tr_fmt!("No computer waits with the code {}", code));
+    }
+    Ok(json!({ "code": code, "approved": approve }))
+}
+
+/// Confirms the host of the device key for this run ([`openecraft_core::store::share::peer::confirm_host_key`]),
+/// when the setting `OPENECRAFT_AGENTS_CONFIRM_HOST` lets agents do it.
+fn share_confirm_host(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let allowed = is_on(std::env::var("OPENECRAFT_AGENTS_CONFIRM_HOST").ok().as_deref());
+    confirm_host_by_agent(a.str("key").unwrap_or_default(), allowed)
+}
+
+/// Whether the value of a setting that lets agents do what their user should decide is on: off unless set.
+fn is_on(value: Option<&str>) -> bool {
+    matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("true" | "1" | "yes"))
+}
+
+fn confirm_host_by_agent(key: &str, allowed: bool) -> Result<Value, String> {
+    if !allowed {
+        return Err(tr("AI agents may not confirm a host whose key differs from the one met before. Ask your user to confirm it with --confirm-host or OPENECRAFT_CONFIRM_HOST, or to turn on the setting OPENECRAFT_AGENTS_CONFIRM_HOST=true.").to_string());
+    }
+    if !openecraft_core::store::share::peer::confirm_host_key(key) {
+        return Err(tr_fmt!("{} is not the key of a host: 64 hexadecimal digits, as the host's program shows it", key));
+    }
+    Ok(json!({ "key": key, "confirmed": true }))
+}
 
 /// Folds the journal of a project folder before a commit of git ([`openecraft_core::store::local::fold_before_commit`]).
 fn fold_journal(s: &mut Session, a: &Args) -> Result<Value, String> {

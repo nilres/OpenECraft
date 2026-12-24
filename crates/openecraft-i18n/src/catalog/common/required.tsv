@@ -382,6 +382,10 @@ Item ids (default: the whole page as a page macro)	Element-IDs (Standard: die ga
 Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP (entrée), à partir de 1	Su seguidor MPP (entrada), desde 1
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
+Join {} ({}) as editor? Compare the code {} first.	{} ({}) als Bearbeiter beitreten? Vergleichen Sie zuerst den Code {}.	Rejoindre {} ({}) en tant qu'éditeur ? Comparez d'abord le code {}.	¿Unirse a {} ({}) como editor? Compare primero el código {}.
+Join {} ({}) as editor? Compare the host's key first: {}	{} ({}) als Bearbeiter beitreten? Vergleichen Sie zuerst den Schlüssel des Hosts: {}	Rejoindre {} ({}) comme éditeur ? Comparez d'abord la clé de l'hôte : {}	¿Unirse a {} ({}) como editor? Compare antes la clave del anfitrión: {}
+Join {} ({}) as reader? Compare the code {} first.	{} ({}) als Leser beitreten? Vergleichen Sie zuerst den Code {}.	Rejoindre {} ({}) en tant que lecteur ? Comparez d'abord le code {}.	¿Unirse a {} ({}) como lector? Compare primero el código {}.
+Join {} ({}) as reader? Compare the host's key first: {}	{} ({}) als Leser beitreten? Vergleichen Sie zuerst den Schlüssel des Hosts: {}	Rejoindre {} ({}) comme lecteur ? Comparez d'abord la clé de l'hôte : {}	¿Unirse a {} ({}) como lector? Compare antes la clave del anfitrión: {}
 Jumper	Brücke	Pont	Puente
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
 Key	Schlüssel	Clé	Clave
@@ -826,6 +830,7 @@ Rotation	Drehung	Rotation	Rotación
 Round	Rund	Rond	Redondo
 Route	Führen	Router	Trazar
 Routing	Verlegung	Cheminement	Tendido
+Routing rule {}: step {} is overruled by routing rule {}	Verlegeregel {}: Schritt {} wird von Verlegeregel {} überstimmt	Règle de routage {0} : la règle de routage {2} l'emporte sur l'étape {1}	Regla de tendido {}: el paso {} queda anulado por la regla de tendido {}
 Routing rules	Verlegeregeln	Règles de routage	Reglas de tendido
 Rows of modules (east-west: rows of pairs)	Modulreihen (Ost-West: Reihen von Paaren)	Rangées de modules (est-ouest : rangées de paires)	Filas de módulos (este-oeste: filas de pares)
 Rule	Regel	Règle	Regla
@@ -961,6 +966,7 @@ The glare rating UGR {} is above its limit of {}	Die Blendungsbewertung UGR {} l
 The history segment {} fails its hash chain or cannot be read; project_history lists the details	Das Verlaufssegment {} verletzt seine Hash-Kette oder kann nicht gelesen werden; project_history listet die Einzelheiten	Le segment d'historique {} rompt sa chaîne de hachage ou ne peut pas être lu ; project_history en donne le détail	El segmento del historial {} rompe su cadena de hash o no se puede leer; project_history muestra los detalles
 The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identificateur ne doit pas être vide	El identificador no debe estar vacío
 The import {} takes no import scheme	Der Import {} verwendet kein Importschema	L'import {} n'utilise pas de schéma d'importation	La importación {} no usa ningún esquema de importación
+The key of this computer cannot be kept, so it is another one in each run: {}	Der Schlüssel dieses Computers kann nicht gespeichert werden und ist daher bei jedem Programmlauf ein anderer: {}	La clé de cet ordinateur ne peut pas être conservée, elle est donc différente à chaque exécution : {}	No se puede guardar la clave de este equipo, por lo que es otra en cada ejecución: {}
 The long side of the modules along the rows	Die lange Seite der Module entlang der Reihen	Le grand côté des modules le long des rangées	El lado largo de los módulos a lo largo de las filas
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre
 The month is 1 to 12 and the day one of that month	Der Monat ist 1 bis 12 und der Tag einer dieses Monats	Le mois va de 1 à 12 et le jour est un jour de ce mois	El mes va de 1 a 12 y el día es uno de ese mes
