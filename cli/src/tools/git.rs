@@ -9,7 +9,7 @@ use openecraft_core::compare::changes::unlisted;
 use openecraft_core::fsys;
 use openecraft_core::model::Project;
 use openecraft_core::store::replay;
-use openecraft_git::status::{of_project, states, status, FileChange, States};
+use openecraft_git::status::{of_project, states, status, unnamed, States};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -30,9 +30,8 @@ fn git_status(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let entry = on.opener.file_name().unwrap_or_default().to_string_lossy();
     let found = status(&on.dir)?;
-    let of_project = |path: &str| of_project(&entry, path);
     // Without a changed file of the project there is nothing to read.
-    let compared = if found.files.keys().any(|path| of_project(path)) { states(&on.dir, &entry, &found) } else { Ok(States { before: Some(Project::default()), after: Project::default(), moved_from: None }) };
+    let compared = if found.files.keys().any(|path| of_project(&entry, path)) { states(&on.dir, &entry, &found) } else { Ok(States { before: Some(Project::default()), after: Project::default(), moved_from: None }) };
     let (ahead, behind) = found.ahead_behind.unzip();
     let mut out = json!({ "branch": found.branch, "commit": found.commit, "upstream": found.upstream, "ahead": ahead, "behind": behind, "under_way": found.under_way.map(|u| u.key()), "changed_files": found.files.len() });
     let mut notes = Vec::new();
@@ -69,8 +68,7 @@ fn git_status(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
     }
     // What nothing above names: other files, those git left unmerged and, where no change is named, all of them.
-    let files = found.files.iter().filter(|(path, change)| !named || **change == FileChange::Conflict || !of_project(path));
-    out["files"] = files.take(PREVIEW_LIMIT).map(|(path, change)| json!({ "file": path, "change": change.key() })).collect();
+    out["files"] = unnamed(&entry, &found, named).take(PREVIEW_LIMIT).map(|(path, change)| json!({ "file": path, "change": change.key() })).collect();
     out["notes"] = json!(notes);
     Ok(out)
 }
