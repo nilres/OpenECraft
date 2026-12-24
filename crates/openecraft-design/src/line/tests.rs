@@ -377,3 +377,33 @@ fn a_core_given_to_a_wire_goes_onto_its_row() {
     follow(&mut prj, &before, None);
     assert_eq!(prj.cables[0].core_row("2").unwrap().connection, key);
 }
+
+/// The core each wire of cable `tag` shows, by wire id.
+fn showing(prj: &Project, tag: &str) -> Vec<(u64, String)> {
+    let mut v: Vec<_> = cores_of(prj, tag).into_iter().map(|w| (w.1, w.2)).collect();
+    v.sort();
+    v
+}
+
+/// Plan 2.29, PR 3b-2: copied wires take the cores they show from the rows with them, and the step of
+/// the paste puts them onto the rows of the pasted cable; a saved macro holds them too.
+#[test]
+fn copied_wires_take_their_cores_from_the_rows_with_them() {
+    let mut prj = project();
+    migrate(&mut prj);
+    let all: BTreeSet<u64> = crate::ops::all_ids(&prj.pages[0]).into_iter().collect();
+    let clip = crate::ops::copy_with_data(&prj, 0, &all);
+    let mut cores: Vec<&str> = clip.wires.iter().map(|w| w.core.as_str()).collect();
+    cores.sort_unstable();
+    assert_eq!(cores, ["1", "2"]);
+    let m = crate::macros::capture(&prj, 0, None, "m").unwrap();
+    assert!(m.clip.wires.iter().all(|w| !w.core.is_empty()));
+    let before = prj.clone();
+    crate::ops::paste(&mut prj, 0, &clip, p(0.0, 100.0));
+    follow(&mut prj, &before, None);
+    let tag = prj.cables.iter().map(|c| c.tag.clone()).find(|t| t != "-W1").unwrap();
+    let pasted: Vec<String> = showing(&prj, &tag).into_iter().map(|w| w.1).collect();
+    assert_eq!(pasted, ["1", "2"]);
+    assert!(prj.pages[0].wires.iter().all(|w| w.core.is_empty()));
+    assert_eq!(showing(&prj, "-W1"), showing(&before, "-W1"));
+}

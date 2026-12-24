@@ -1211,6 +1211,8 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
 pub fn copy_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip {
     let mut clip = copy(&prj.pages[page_i], sel);
     clip.include_project_data(prj);
+    // The cores on the rows go with the wires; the step of the paste moves them onto the rows there.
+    crate::line::give_shown(prj, &mut clip.wires);
     clip
 }
 

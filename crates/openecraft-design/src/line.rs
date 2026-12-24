@@ -5,9 +5,10 @@
 //! ([`settle`], PR 3b-2), so that the rows are what the core of a connection is read from.
 
 use crate::model::connection::ConnectionKey;
-use crate::model::{Page, Project};
+use crate::model::{Page, Project, Wire};
 use crate::netlist::{Connection, Netlist};
 use crate::potentials::WireProps;
+use std::borrow::Cow;
 use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// Writes the key of every connection whose wires name a cable and a core into the row of
@@ -93,11 +94,62 @@ pub fn cores_of(prj: &Project, tag: &str) -> Vec<(usize, u64, String)> {
     prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().filter(|w| w.cable == tag).map(move |w| (pi, w.id, shown(pi, w)))).collect()
 }
 
-/// The core field of wire `id` of page `pi`: written here only, by [`assign`], [`put_cores`] and [`settle`].
+/// The core field of a wire: written here only, by [`assign`], [`put_cores`], [`settle`] and for
+/// the wires that leave the pages ([`give_shown`], [`rekey`]).
+fn field(w: &mut Wire, core: &str) {
+    w.core = core.to_string();
+}
+
+/// The core field of wire `id` of page `pi` ([`field`]).
 fn put_core(prj: &mut Project, (pi, id): (usize, u64), core: &str) {
     if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == id) {
-        w.core = core.to_string();
+        field(w, core);
     }
+}
+
+/// The cable and core each wire of the pages of `prj` shows from a row while its own field is empty:
+/// by wire id.
+fn shown_cores(prj: &Project) -> HashMap<u64, (String, String)> {
+    if !prj.cables.iter().flat_map(|c| &c.core_rows).any(|r| r.connection.is_some()) {
+        return HashMap::new();
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let connections = crate::netlist::cored(prj, &nl, &open);
+    let bare: HashSet<u64> = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty() && w.core.is_empty()).map(|w| w.id).collect();
+    crate::netlist::wire_cores(&connections).into_iter().filter(|((_, id), (_, core))| bare.contains(id) && !core.is_empty()).map(|((_, id), (cable, core))| (id, (cable.to_string(), core.to_string()))).collect()
+}
+
+/// Gives the wires `wires`, copies of wires of `prj` that leave its pages (a clip, a macro), the core
+/// each shows from a row in its field, as a file before PR 3b-2 has it: the rows stay behind, and the
+/// step that puts the wires on a page moves the core onto the row of their cable there ([`follow`]).
+pub fn give_shown(prj: &Project, wires: &mut [Wire]) {
+    if !wires.iter().any(|w| !w.cable.is_empty() && w.core.is_empty()) {
+        return;
+    }
+    fill(&shown_cores(prj), wires);
+}
+
+/// The cores `shown` ([`shown_cores`]) in the empty fields of `wires`.
+fn fill<'a>(shown: &HashMap<u64, (String, String)>, wires: impl IntoIterator<Item = &'a mut Wire>) {
+    for w in wires.into_iter().filter(|w| w.core.is_empty()) {
+        if let Some((_, core)) = shown.get(&w.id).filter(|s| s.0 == w.cable) {
+            field(w, core);
+        }
+    }
+}
+
+/// The pages `pages`, read with the rows of `prj` (its own pages or those a revision keeps), with the
+/// core each wire shows in its field ([`give_shown`]): a comparison with pages of a file before
+/// PR 3b-2, which hold the cores on the wires, reads the same where the core is the same.
+pub fn with_shown_cores<'a>(prj: &Project, pages: &'a [Page]) -> Cow<'a, [Page]> {
+    if !prj.cables.iter().flat_map(|c| &c.core_rows).any(|r| r.connection.is_some()) || !pages.iter().flat_map(|pg| &pg.wires).any(|w| !w.cable.is_empty() && w.core.is_empty()) {
+        return Cow::Borrowed(pages);
+    }
+    let mut read = prj.without_pages();
+    read.pages = pages.to_vec();
+    let shown = shown_cores(&read);
+    fill(&shown, read.pages.iter_mut().flat_map(|pg| &mut pg.wires));
+    Cow::Owned(read.pages)
 }
 
 /// Writes the core fields of the wires `wires` (page index, wire id, core) as a file of an older
