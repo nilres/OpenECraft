@@ -27,6 +27,44 @@ fn a_folder_written_as_a_project_writes_its_parts_passes() {
 }
 
 #[test]
+fn a_slash_in_the_part_number_is_kept_and_escaped_in_the_file_name() {
+    let numbers = ["TB.LNPG/M63", "ASS.A-MCSSP-80200/G", "WAGO.750-306/000-005"];
+    let parts: Vec<Part> = numbers.iter().map(|n| part(n)).collect();
+    let (fs, dir) = folder(&parts);
+    assert!(fs.exists(&dir.join("parts/TB/LNPG%2FM63.json")));
+    assert!(fs.exists(&dir.join("parts/ASS/A-MCSSP-80200%2FG.json")));
+    assert!(fs.exists(&dir.join("parts/WAGO/750-306%2F000-005.json")));
+    assert!(!fs.exists(&dir.join("parts/TB/LNPG/M63.json")));
+    let read = read(&fs, dir);
+    let mut got: Vec<&str> = read.iter().map(|p| p.number.as_str()).collect();
+    got.sort();
+    let mut want = numbers.to_vec();
+    want.sort();
+    assert_eq!(got, want);
+    for part in &read {
+        let bytes = fs.read(&dir.join(format!("parts/{}.json", part_file::stem(&part.number)))).unwrap();
+        let stored = library::read_parts(&bytes).unwrap().remove(0);
+        assert_eq!(stored.number, part.number);
+    }
+    assert_eq!(check(&fs, dir, true), Vec::new());
+}
+
+#[test]
+fn a_malformed_part_number_and_an_unescaped_slash_path_are_errors() {
+    let (fs, dir) = folder(&[part("ACME.K1"), part("TB.LNPG/M63")]);
+    // A file whose path takes the `/` of the number as a folder is not the file of that number.
+    let nested = fs.read(&dir.join("parts/TB/LNPG%2FM63.json")).unwrap();
+    fs.create_dir_all(&dir.join("parts/TB/LNPG")).unwrap();
+    fs.write(&dir.join("parts/TB/LNPG/M63.json"), &nested).unwrap();
+    let found = checks(&fs, dir);
+    assert!(found.iter().any(|(file, check)| file == "parts/TB/LNPG/M63.json" && *check == "file_name"), "{found:?}");
+    // Traversal-like numbers are refused by the gate even when a file can be written for them.
+    let bad = folder(&[part("TB.LNPG/../M63"), part("TB.LNPG\\M63"), part("/TB.LNPG"), part("TB.LNPG//M63")]);
+    let found = check(&bad.0, bad.1, true);
+    assert!(found.iter().filter(|f| f.finding.check == "part").count() >= 4, "{found:?}");
+}
+
+#[test]
 fn a_file_that_is_no_part_or_not_named_by_its_number_is_an_error() {
     let (fs, dir) = folder(&[part("ACME.K1"), part("ACME.K2")]);
     fs.rename(&dir.join("parts/ACME/K2.json"), &dir.join("parts/ACME/K9.json")).unwrap();
