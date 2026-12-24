@@ -2716,6 +2716,7 @@ yellow	sárga
 {} (rear)	{} (hátul)
 {} (routed)	{} (fektetve)
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
+{} (unused)	{} (nem használt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív

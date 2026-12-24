@@ -75,13 +75,13 @@ fn the_buffer_holds_the_scene_as_drawn() {
 }
 
 #[test]
-fn contiguous_pieces_are_one_draw_call_and_texts_split_them() {
+fn contiguous_pieces_are_one_draw_call_and_pictures_split_them() {
     let mut b = SceneBuilder::default();
     b.line(p(0.0, 0.0), p(10.0, 0.0), 0.25, Ink::Line, false);
     b.line(p(0.0, 5.0), p(10.0, 5.0), 0.25, Ink::Line, true);
     b.item(Some(1));
     b.circle(p(5.0, 5.0), 2.0, 0.25, Ink::Line, false);
-    b.text(p(0.0, 0.0), "A", 2.5, openecraft_core::symbols::Anchor::Left, VAnchor::Bottom, Ink::Text);
+    b.image(&ImageItem::default());
     b.poly(&[p(0.0, 0.0), p(5.0, 0.0), p(5.0, 5.0)], true, 0.0, Ink::Fill, true);
     let s = b.finish(None);
     let mut buf = PageBuffer::default();
@@ -92,6 +92,28 @@ fn contiguous_pieces_are_one_draw_call_and_texts_split_them() {
     assert_eq!(first.len(), 1, "the lines and the circle are one call");
     assert_eq!(steps[1], Step::Painter(1, 1));
     assert!(matches!(&steps[2], Step::Draw(r) if r.len() == 1));
+}
+
+#[test]
+fn texts_are_drawn_in_the_calls_of_the_lines() {
+    let mut b = SceneBuilder::default();
+    b.line(p(0.0, 0.0), p(10.0, 0.0), 0.25, Ink::Line, false);
+    b.text(p(5.0, 5.0), "A", 5.0, openecraft_core::symbols::Anchor::Left, VAnchor::Bottom, Ink::Text);
+    b.item(Some(1));
+    b.line(p(0.0, 5.0), p(10.0, 5.0), 0.25, Ink::Line, false);
+    let mut s = b.finish(None);
+    let without = total(&s);
+    let pal = Palette::with_sheet(false, false);
+    let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() };
+    egui::Context::default().run_ui(input, |ui| {
+        let view = crate::scene2d::View::of(ui.painter(), egui::Pos2::ZERO, 2.0, &pal);
+        s.lay_out(&mut Default::default(), ui.painter(), &view);
+    }).textures_delta.clear();
+    let mut buf = PageBuffer::default();
+    // One letter: four vertices and six indices.
+    assert_eq!(buf.update(&s), without + 4 * size_of::<Vertex>() + 6 * 4);
+    let steps = buf.plan(&s);
+    assert!(matches!(steps.as_slice(), [Step::Draw(r)] if r.len() == 1), "{steps:?}");
 }
 
 /// Items 1 to `n`, each a line.
@@ -122,10 +144,11 @@ fn the_buffer_is_compacted_when_a_quarter_is_unused() {
 
 #[test]
 fn vertices_are_sent_as_the_shader_reads_them() {
-    let v = Vertex { pos: [1.0, 2.0], normal: [0.0, 1.0], width: 0.5, radius: 3.0, detail: 0.0, ink: ink_code_of(Ink::Wire), role: role::OUT_L, flags: flag::DASHED };
+    let v = Vertex { pos: [1.0, 2.0], normal: [0.0, 1.0], width: 0.5, radius: 3.0, detail: 0.0, ink: ink_code_of(Ink::Wire), role: role::OUT_L, flags: flag::DASHED, uv: [7, 300] };
     let b = vertex_bytes(&[v, v]);
     assert_eq!(b.len(), 2 * size_of::<Vertex>());
     assert_eq!(&b[16..20], &0.5f32.to_le_bytes());
+    assert_eq!(b[36..40], [7, 0, 44, 1]);
     assert_eq!(u32::from_le_bytes(b[32..36].try_into().unwrap()), u32::from(role::OUT_L) | u32::from(flag::DASHED) << 16);
 }
 

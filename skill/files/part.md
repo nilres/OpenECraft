@@ -10,8 +10,10 @@ alone in `data/parts/<prefix>/<rest>.json`.
 
 The name is a safe form of the number: `<prefix>` is the text before the first `.` of the
 number (`_` without one), in upper case; `<rest>` the text after it, characters a file system
-refuses escaped as `%` and two hex digits, and `~` with eight hex digits of a hash when the
+refuses escaped as `%` and two hex digits (`/` as `%2F`, so `TB.LNPG/M63` is
+`TB/LNPG%2FM63.json`), and `~` with eight hex digits of a hash when the
 number has lower-case letters or is long. Read the number from the file, never from its name.
+The number itself keeps every `/`.
 The order of the parts is `library/<standard>/part.order.json` (`<prefix>/<rest>` per part).
 
 ## Rules
@@ -23,7 +25,7 @@ The order of the parts is `library/<standard>/part.order.json` (`<prefix>/<rest>
 
 ## Code
 
-`crates/openecraft-core/src/storage/part_file.rs`, `crates/openecraft-parts/src/lib.rs`.
+`crates/openecraft-parts/src/part_file.rs` (re-exported as `openecraft_core::storage::part_file`), `crates/openecraft-parts/src/quality.rs`, `crates/openecraft-parts/src/lib.rs`.
 
 ## Commands
 

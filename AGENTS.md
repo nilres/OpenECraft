@@ -48,8 +48,9 @@ and the plan (`docs/roadmap/`). `docs/archive/` holds finished plans: do not rea
   when you add or layer a crate.
 - Code needed by more than one executable belongs in a library crate under `crates/`,
   never duplicated.
-  - `openecraft-parts` stays free of UI and platform dependencies (only `serde` /
-    `serde_json`); pure logic such as 3D math (`vec3`) goes here.
+  - `openecraft-parts` stays free of UI and platform dependencies (`serde`,
+    `serde_json`, and `blake3` for the file name of a part); pure logic such as 3D
+    math (`vec3`) goes here.
   - `openecraft-core` holds everything about a project that needs no window, with the crates it is
     split into below it (`openecraft-model`: the data; `openecraft-design`: the design functions on
     it) and the format crates above it; the editor only adds the UI. None of them may depend on egui

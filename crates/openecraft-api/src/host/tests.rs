@@ -2206,3 +2206,16 @@ fn a_plugin_with_an_id_like_the_command_of_a_script_is_answered() {
     assert_eq!(heard.answers.len(), 1, "{heard:?}");
     assert!(p.answered(&heard.answers[0], &h, &prj).unwrap().is_some());
 }
+
+#[test]
+fn an_unloaded_plugin_offers_nothing_and_can_be_added_again() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let (dir, built_in) = (std::path::Path::new("plugins/works"), p.list().len());
+    p.add(&Answering("works", json!([])), Origin::External(dir.to_path_buf())).unwrap();
+    p.set_enabled("works", false);
+    assert_eq!(p.unload(std::path::Path::new("plugins/other")), None);
+    assert_eq!(p.unload(dir), Some(false));
+    assert_eq!((p.list().len(), p.disabled().len()), (built_in, 0));
+    p.add(&Answering("works", json!([])), Origin::External(dir.to_path_buf())).unwrap();
+    assert_eq!(p.unload(dir), Some(true));
+}

@@ -3278,7 +3278,6 @@ Unknown connection	Ukendt forbindelse
 Unknown harness	Ukendt ledningsnet
 Unlock all	Lås alle op
 Unpin from the top of the list	Frigør fra toppen af listen
-Unplaced	Ikke placeret
 Unplaced ({})	Ikke placeret ({})
 Update all	Opdater alle
 Update part links from Vault items	Opdater artikellinks fra Vault-elementer
@@ -3613,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
 {} (project server, revision {})	{} (projektserver, revision {})
 {} (revision {})	{} (revision {})
-{} (spare)	{} (reserve)
 {} (standard {})	{} (standard {})
 {} (subproject of {})	{} (delprojekt af {})
 {} (template of the user)	{} (brugerens skabelon)
-{} (unused)	{} (ubrugt)
 {} ({} open)	{} ({} åbne)
 {} / {} mm  (column {})	{} / {} mm  (kolonne {})
 {} PLC function texts updated	{} PLC-funktionstekster opdateret

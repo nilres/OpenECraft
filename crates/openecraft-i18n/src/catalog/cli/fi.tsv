@@ -36,7 +36,6 @@ CSV or Excel file	CSV- tai Excel-tiedosto
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- tai JSON-tiedosto, KiCad-netlista (.net) tai FreeCAD-dokumentti (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- tai EDZ-tiedosto
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- tai ZIP-tiedosto
-Cannot run git: {}	gitiä ei voi suorittaa: {}
 Catalog data; without id it is derived from the name	Luettelon tiedot; ilman ID:tä se muodostetaan nimestä
 Category of the Insert center, e.g. coils, contacts, loads or fluid (default: that of the symbol)	Lisäyskeskuksen luokka, esim. coils, contacts, loads tai fluid (oletus: symbolin oma)
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Muuttaa projektin ominaisuuksia monessa projektitiedostossa kerralla (kentät name, description, company, creator, date, revision tai projektiominaisuudet)
@@ -226,7 +225,7 @@ Only list what the import would change (default: true)	Luettele vain, mitä tuon
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään
 Only the boxes of this macro (default: of every macro)	Vain tämän makron laatikot (oletus: kaikkien makrojen)
 Only the command line names another program for git to run	Vain komentorivi voi määrittää toisen ohjelman gitin suoritettavaksi
-Only the findings of this check: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash or stray	Vain tämän tarkistuksen havainnot: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash tai stray
+Only the findings of this check: part, duplicate, number_case, file_clash, current_power, read, file_name, canonical, beside, clash or stray	Vain tämän tarkistuksen havainnot: part, duplicate, number_case, file_clash, current_power, read, file_name, canonical, beside, clash tai stray
 Only the pages of this report block; default all report pages	Vain tämän raporttilohkon sivut; oletuksena kaikki raporttisivut
 Only the projects that match these search terms	Vain näitä hakuehtoja vastaavat projektit
 Only this device	Vain tämä laite
@@ -453,7 +452,6 @@ csv (default) or eplan_xml	csv (oletus) tai eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad tai freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad tai exchange
 forms (default) or grid_operators: the grid operator profiles the project brings along	forms (oletus) tai grid_operators: projektin mukana tulevat verkkoyhtiöprofiilit
-git {} failed: {}	git {} epäonnistui: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach tarvitsee editorin osoitteen ja tokenin (tekoälyavustajan asetukset): --attach <url> --token <token> tai OPENECRAFT_EDITOR_URL ja OPENECRAFT_EDITOR_TOKEN
 on page {}	sivulla {}
 on_error is stop or continue, not {}	on_error on stop tai continue, ei {}

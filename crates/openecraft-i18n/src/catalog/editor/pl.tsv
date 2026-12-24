@@ -3280,7 +3280,6 @@ Unknown connection	Nieznane połączenie
 Unknown harness	Nieznana wiązka
 Unlock all	Odblokuj wszystko
 Unpin from the top of the list	Odepnij z góry listy
-Unplaced	Nieumieszczone
 Unplaced ({})	Nieumieszczone ({})
 Update all	Aktualizuj wszystkie
 Update part links from Vault items	Aktualizuj powiązania artykułów z elementów Vault
@@ -3618,11 +3617,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (project server, revision {})	{} (serwer projektów, rewizja {})
 {} (revision {})	{} (rewizja {})
 {} (several pages)	{} (kilka stron)
-{} (spare)	{} (rezerwa)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (podprojekt projektu {})
 {} (template of the user)	{} (szablon użytkownika)
-{} (unused)	{} (nieużywane)
 {} ({} open)	{} (otwarte: {})
 {} / {} mm  (column {})	{} / {} mm  (kolumna {})
 {} PLC function texts updated	Zaktualizowano teksty funkcji PLC: {}
