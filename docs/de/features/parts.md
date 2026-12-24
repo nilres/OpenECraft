@@ -104,6 +104,15 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   (`Adresse Archiv`, ` | ` dazwischen, nur Links mit einer archivierten Kopie); BMEcat-Dokumente mit
   Webadresse und die externen Dokumente von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …)
   werden als Links gelesen und geschrieben.
+- **Quellenabweichungen**: Hersteller und Händler veröffentlichen zum selben Artikel
+  mitunter widersprüchliche Angaben. Der Artikel behält den maßgeblichen Wert in
+  seinem üblichen Feld (`description`, `tech_data`, `mounting_data.hole_thread`, …)
+  und kann zusätzlich `discrepancies` führen: jeder Eintrag nennt das Feld, warum
+  dieser Wert gilt (`reason`) und was jede Quelle sagt (`sources`: `value`, `source`,
+  `url`, optional `archive_url`, `retrieved` als `YYYY-MM-DD`). Die Artikeldetails,
+  das Datenportal und die Webseite des Artikelservers zeigen sie unter den Links.
+  JSON-Artikeldateien tragen sie; CSV nicht. Ältere Katalogdateien ohne
+  `discrepancies` bleiben lesbar.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
   sie unter der Baugruppe auf (verschachtelte Baugruppen in jeder Tiefe aufgelöst, im Preis

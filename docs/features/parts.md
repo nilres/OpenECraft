@@ -93,6 +93,14 @@ used, so a large database opens quickly.
   them) and CSV column `Archive links` (`address archive`, ` | ` between them, only
   links that have an archived copy); BMEcat documents with a web address and the EPLAN external documents
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
+- **Source discrepancies**: manufacturers and distributors sometimes publish
+  contradictory specs for the same part. The part keeps the canonical value in its
+  usual field (`description`, `tech_data`, `mounting_data.hole_thread`, …) and may
+  also list `discrepancies`: each names the field, why that value is kept (`reason`)
+  and what each source says (`sources`: `value`, `source`, `url`, optional
+  `archive_url`, `retrieved` as `YYYY-MM-DD`). The part details, the data portal and
+  the parts server's web page show them under the links. JSON part files carry them;
+  CSV does not. Older catalog files without `discrepancies` stay readable.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved at any depth, priced as included).

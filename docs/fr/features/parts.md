@@ -110,6 +110,16 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   les documents BMEcat avec une adresse web
   et les documents externes d'EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et
   écrits comme liens.
+- **Écarts entre sources** : fabricants et distributeurs publient parfois des
+  spécifications contradictoires pour le même article. L'article conserve la valeur
+  retenue dans son champ habituel (`description`, `tech_data`,
+  `mounting_data.hole_thread`, …) et peut aussi lister des `discrepancies` : chacune
+  nomme le champ, pourquoi cette valeur est conservée (`reason`) et ce que dit
+  chaque source (`sources` : `value`, `source`, `url`, `archive_url` facultatif,
+  `retrieved` au format `YYYY-MM-DD`). Les détails de l'article, le portail de
+  données et la page web du serveur d'articles les montrent sous les liens. Les
+  fichiers d'article JSON les portent ; le CSV non. Les anciens fichiers de
+  catalogue sans `discrepancies` restent lisibles.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
   liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré

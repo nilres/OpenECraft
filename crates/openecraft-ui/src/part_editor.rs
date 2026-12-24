@@ -10,7 +10,7 @@ use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     AccessoryList, default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    CategoryOrder, Component, Cutout, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
@@ -848,6 +848,10 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             crate::links::link(ui, tr("Open datasheet"), &part.datasheet);
             ui.add_space(6.0);
             links_editor(ui, "plinks", &mut part.links);
+            if !part.discrepancies.is_empty() {
+                ui.add_space(8.0);
+                discrepancies_list(ui, &part.discrepancies);
+            }
         }
         PartTab::Technical => {
             egui::Grid::new("pt").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
@@ -2098,6 +2102,48 @@ pub fn links_list(ui: &mut egui::Ui, links: &[PartLink]) {
     }
 }
 
+/// Conflicting source claims of a part, read only: the field, why its value is kept,
+/// and what each source says.
+pub fn discrepancies_list(ui: &mut egui::Ui, discrepancies: &[Discrepancy]) {
+    if discrepancies.is_empty() {
+        return;
+    }
+    ui.strong(tr("Source discrepancies"));
+    for d in discrepancies {
+        ui.add_space(4.0);
+        ui.label(RichText::new(d.field.trim()).monospace().weak());
+        if !d.reason.trim().is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(tr("Reason")).weak());
+                ui.add(egui::Label::new(d.reason.trim()).wrap());
+            });
+        }
+        if !d.sources.is_empty() {
+            ui.label(RichText::new(tr("Sources")).weak());
+            for s in &d.sources {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(s.value.trim());
+                    if !s.source.trim().is_empty() {
+                        ui.label(RichText::new(s.source.trim()).weak());
+                    }
+                    let url = s.url.trim();
+                    if openecraft_parts::is_http_url(url) {
+                        ui.hyperlink_to(url, url).on_hover_text(url);
+                    } else if !url.is_empty() {
+                        ui.label(RichText::new(url).weak());
+                    }
+                    if let Some(archive) = s.archive().filter(|u| openecraft_parts::is_http_url(u)) {
+                        ui.hyperlink_to(tr("Archived copy"), archive).on_hover_text(archive);
+                    }
+                    if !s.retrieved.trim().is_empty() {
+                        ui.label(RichText::new(s.retrieved.trim()).weak());
+                    }
+                });
+            }
+        }
+    }
+}
+
 /// Read only summary of a part, top down whatever the layout of `ui` (in a row, its
 /// texts would not wrap and widen the window).
 pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
@@ -2143,6 +2189,10 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
             ui.add_space(4.0);
             ui.strong(tr("Links"));
             links_list(ui, &links);
+        }
+        if !p.discrepancies.is_empty() {
+            ui.add_space(4.0);
+            discrepancies_list(ui, &p.discrepancies);
         }
     });
 }

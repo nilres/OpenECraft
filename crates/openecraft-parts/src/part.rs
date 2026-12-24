@@ -483,6 +483,10 @@ pub struct Part {
     /// models, … ([`crate::LinkKind`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub links: Vec<crate::PartLink>,
+    /// Conflicting claims of several sources about a field; the part keeps the
+    /// canonical value in that field ([`crate::Discrepancy`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub discrepancies: Vec<crate::Discrepancy>,
     // Mounting
     pub width: f32,
     pub height: f32,
@@ -678,6 +682,7 @@ impl Default for Part {
             certificates: String::new(),
             datasheet: String::new(),
             links: Vec::new(),
+            discrepancies: Vec::new(),
             width: 0.0,
             height: 0.0,
             depth: 0.0,

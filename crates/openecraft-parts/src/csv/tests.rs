@@ -140,6 +140,19 @@ fn links_in_csv() {
 }
 
 #[test]
+fn csv_does_not_carry_discrepancies() {
+    let part = Part {
+        number: "L.1".into(),
+        description: "Receptacle".into(),
+        discrepancies: vec![crate::Discrepancy { field: "description".into(), reason: "kept".into(), sources: vec![crate::PartSource { value: "A".into(), ..Default::default() }] }],
+        ..Default::default()
+    };
+    let csv = to_csv(std::slice::from_ref(&part));
+    assert!(!csv.to_lowercase().contains("discrepanc"), "{csv}");
+    assert!(from_csv(&csv).unwrap()[0].discrepancies.is_empty());
+}
+
+#[test]
 fn archive_links_in_csv() {
     const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://example.com/l1.pdf";
     let mut part = Part { number: "L.1".into(), ..Default::default() };

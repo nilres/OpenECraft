@@ -780,6 +780,7 @@ Rated voltage	Mitoitusjännite
 Read only	Vain luku
 Rear	Takaa
 Rear wall	Takaseinä
+Reason	Syy
 Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
 Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)	Nimiön suorakulmio piirustusyksiköissä: x1,y1,x2,y2 (oletus: luetun alueen rajat)
