@@ -578,7 +578,6 @@ Key figures of the project and a list of its device tags	Indicatorii proiectului
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatorii proiectului: pagini, simboluri, conductoare, dispozitive, articole, cabluri și rezultatele verificărilor
 Key of a project symbol (list_symbols)	Cheia unui simbol al proiectului (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Cheia tipului încorporat ale cărui pagini îl pot primi (list_page_types)
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme	Cheia elementului: numele său; project pentru tabelul stilurilor de plotare; cheia unui simbol; numele raportului pentru formularul său, <report>/<scheme> pentru o schemă de raport
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Cheia elementului pozat: marcajul cablului, hose:de la|la pentru un tub, de la|la pentru un conductor
 Key of the type	Cheia tipului
 Key of the type (list_page_types)	Cheia tipului (list_page_types)
@@ -668,7 +667,6 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Listează liniile textelor proiectului fără traducere, pentru fiecare limbă țintă, cu locurile în care apar
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listează planurile de montaj ale dulapurilor cu fețele, tablele și distanțierele lor
 Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Listează punctele de montaj ale șinelor unui dulap și punctele de prindere ale aparatelor sale, cu locul lor pe față, și perechea prin care este montat fiecare aparat
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Listează schemele de numerotare ale elementelor de bibliotecă: tip, segmente și nivelurile arborelui
 Lists the page templates (built-in and the project's own)	Listează șabloanele de pagină (cele integrate și cele proprii ale proiectului)
 Lists the page types: the built-in ones and those of the project, with their flags	Listează tipurile de pagină: cele încorporate și cele ale proiectului, cu indicatorii lor
 Lists the pages of the project	Listează paginile proiectului

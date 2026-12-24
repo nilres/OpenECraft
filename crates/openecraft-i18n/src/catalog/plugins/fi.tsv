@@ -937,7 +937,6 @@ Key figures of the project: pages, symbols, wires, devices, parts, cables and ch
 Key of a project symbol (list_symbols)	Projektisymbolin avain (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Sen sisäänrakennetun tyypin avain, jonka sivut voivat ottaa sen (list_page_types)
 Key of the connection as list_connections gives it; without it the core is freed	Yhteyden avain komennon list_connections mukaisesti; ilman tätä johdin vapautetaan
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme	Kohteen avain: sen nimi; piirtotyylitaulukolle project; symbolin avain; raportin nimi sen lomakkeelle, <report>/<scheme> raporttimallille
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Reititetyn kohteen avain: kaapelin tunnus, putken hose:mistä|mihin, johdon mistä|mihin
 Key of the segment definition to make it from	Sen segmenttimäärityksen avain, josta se luodaan
 Key of the symbol or function definition	Symbolin tai toimintomäärittelyn avain
@@ -1088,7 +1087,6 @@ Lists the lines of the project and system dictionaries that match a typed text, 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Luettelee projektin tekstien rivit, joilla ei ole käännöstä, kullekin kohdekielelle käyttöpaikkoineen
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Luettelee kaappien asennustasot pintoineen, levyineen ja välitappeineen
 Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Luettelee kotelon kiskojen asennuspisteet ja laitteiden tartuntapisteet paikkoineen pinnalla sekä parin, jolla kukin laite on asennettu
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Luettelee kirjaston nimikkeiden numerointikaaviot: laji, segmentit ja puun tasot
 Lists the page sections in tree order; the page names start with the section number	Luettelee sivuosioita puujärjestyksessä; sivujen nimet alkavat osion numerolla
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
 Lists the page types: the built-in ones and those of the project, with their flags	Luettelee sivutyypit: sisäänrakennetut ja projektin omat lippuineen

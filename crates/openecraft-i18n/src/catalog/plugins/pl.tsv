@@ -579,7 +579,6 @@ Key figures of the project and a list of its device tags	Wskaźniki projektu i l
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Wskaźniki projektu: strony, symbole, przewody, urządzenia, artykuły, kable i wyniki kontroli
 Key of a project symbol (list_symbols)	Klucz symbolu projektu (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Klucz wbudowanego typu, którego strony mogą go przyjąć (list_page_types)
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme	Klucz elementu: jego nazwa; project dla tabeli stylów wydruku; klucz symbolu; nazwa raportu dla jego formularza, <report>/<scheme> dla wzorca raportu
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Klucz poprowadzonego elementu: oznaczenie kabla, hose:od|do węża, od|do przewodu
 Key of the type	Klucz typu
 Key of the type (list_page_types)	Klucz typu (list_page_types)
@@ -669,7 +668,6 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Wyświetla wiersze tekstów projektu bez tłumaczenia dla każdego języka docelowego wraz z miejscami ich użycia
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Wyświetla płaszczyzny montażowe szaf z ich powierzchniami, blachami i kołkami dystansowymi
 Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Wyświetla punkty montażowe szyn obudowy i punkty chwytu jej urządzeń z ich położeniem na płaszczyźnie oraz parę, którą zamontowano każde urządzenie
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Wyświetla schematy numeracji elementów biblioteki: rodzaj, segmenty i poziomy drzewa
 Lists the page templates (built-in and the project's own)	Wyświetla listę szablonów stron (wbudowanych i własnych projektu)
 Lists the page types: the built-in ones and those of the project, with their flags	Wyświetla typy stron: wbudowane i projektu, z ich flagami
 Lists the pages of the project	Wyświetla listę stron projektu

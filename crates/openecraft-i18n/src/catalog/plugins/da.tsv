@@ -578,7 +578,6 @@ Key figures of the project and a list of its device tags	Projektets nøgletal og
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nøgletal: sider, symboler, forbindelser, enheder, artikler, kabler og kontrolresultater
 Key of a project symbol (list_symbols)	Nøgle for et projektsymbol (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Nøgle for den indbyggede type, hvis sider må tage den (list_page_types)
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme	Elementets nøgle: dets navn; project for plotstiltabellen; nøglen til et symbol; rapportens navn for dens formular, <report>/<scheme> for et rapportskema
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Nøgle for det førte element: kablets betegnelse, hose:fra|til for et rør, fra|til for en ledning
 Key of the type	Typens nøgle
 Key of the type (list_page_types)	Typens nøgle (list_page_types)
@@ -668,7 +667,6 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Viser linjerne i projektteksterne uden oversættelse for hvert målsprog med de steder, hvor de bruges
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
 Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Viser monteringspunkterne på skinnerne i et skab og grebspunkterne på dets apparater med deres plads på fladen, og det par hvert apparat er monteret med
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Viser nummereringsskemaerne for bibliotekselementerne: type, segmenter og træets niveauer
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
 Lists the page types: the built-in ones and those of the project, with their flags	Viser sidetyperne: de indbyggede og projektets, med deres flag
 Lists the pages of the project	Viser projektets sider

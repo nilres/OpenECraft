@@ -135,6 +135,7 @@ fn report_forms_are_read_through_the_standards() {
 /// through the standards of the project too (`tables::lookup`, `marking::schemes`, `interchange::schemes`,
 /// `interchange::profiles`, `Project::library_*`). Only these files name the fields that hold General's own.
 const GENERAL_NAMED_KINDS: &[&str] = &[
+    "crates/openecraft-api/src/builtin/numbering.rs",
     "crates/openecraft-api/src/builtin/wiring.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/storage/merge.rs",
@@ -146,7 +147,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -155,7 +156,7 @@ fn kinds_chosen_by_name_are_read_through_the_standards() {
         .filter(|n| !GENERAL_NAMED_KINDS.contains(&n.as_str()))
         .collect();
     assert_pins_in_use(GENERAL_NAMED_KINDS, names);
-    assert!(found.is_empty(), "read these kinds with tables::lookup, marking::schemes, interchange::schemes, interchange::profiles or Project::library_* in: {found:?}");
+    assert!(found.is_empty(), "read these kinds with tables::lookup, marking::schemes, interchange::schemes, interchange::profiles, item_numbers::schemes or Project::library_* in: {found:?}");
 }
 
 /// Plan 2.20 PR 4: the number of a connection is on its definition points. `Wire::number` and

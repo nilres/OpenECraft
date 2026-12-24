@@ -578,7 +578,6 @@ Key figures of the project and a list of its device tags	Indicadores do projeto 
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicadores do projeto: páginas, símbolos, fios, dispositivos, peças, cabos e resultados de verificação
 Key of a project symbol (list_symbols)	Chave de um símbolo do projeto (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Chave do tipo integrado cujas páginas podem recebê-lo (list_page_types)
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme	Chave do item: o seu nome; project para a tabela de estilos de plotagem; a chave de um símbolo; o nome do relatório para o seu formulário, <report>/<scheme> para um esquema de relatório
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Chave do item roteado: a identificação do cabo, hose:de|para de um tubo, de|para de um fio
 Key of the type	Chave do tipo
 Key of the type (list_page_types)	Chave do tipo (list_page_types)
@@ -668,7 +667,6 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Lista as linhas dos textos do projeto sem tradução, para cada idioma de destino, com os lugares onde aparecem
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Lista os planos de montagem dos armários com suas faces, chapas e espaçadores
 Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Lista os pontos de montagem dos trilhos de um painel e os pontos de fixação dos seus dispositivos, com a posição na face, e o par pelo qual cada dispositivo está montado
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Lista os esquemas de numeração dos itens de biblioteca: tipo, segmentos e os níveis da árvore
 Lists the page templates (built-in and the project's own)	Lista os modelos de página (integrados e os próprios do projeto)
 Lists the page types: the built-in ones and those of the project, with their flags	Lista os tipos de página: os integrados e os do projeto, com os seus indicadores
 Lists the pages of the project	Lista as páginas do projeto

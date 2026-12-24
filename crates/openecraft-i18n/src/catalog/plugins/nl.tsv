@@ -578,7 +578,6 @@ Key figures of the project and a list of its device tags	Kengetallen van het pro
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Kengetallen van het project: pagina's, symbolen, draden, apparaten, artikelen, kabels en controleresultaten
 Key of a project symbol (list_symbols)	Sleutel van een projectsymbool (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Sleutel van het ingebouwde type waarvan de pagina's het mogen aannemen (list_page_types)
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme	Sleutel van het item: de naam; project voor de plotstijltabel; de sleutel van een symbool; de naam van het rapport voor het formulier, <report>/<scheme> voor een rapportschema
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Sleutel van het gerouteerde element: de kabelaanduiding, hose:van|naar van een buis, van|naar van een draad
 Key of the type	Sleutel van het type
 Key of the type (list_page_types)	Sleutel van het type (list_page_types)
@@ -668,7 +667,6 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Toont de regels van de projectteksten zonder vertaling, per doeltaal, met de plaatsen waar ze staan
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
 Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Toont de montagepunten van de rails van een kast en de grijppunten van de apparaten met hun plaats op het vlak, en het paar waarmee elk apparaat is gemonteerd
-Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Toont de nummeringsschema's van de bibliotheekitems: soort, segmenten en de niveaus van de boom
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the page types: the built-in ones and those of the project, with their flags	Toont de paginatypes: de ingebouwde en die van het project, met hun kenmerken
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
