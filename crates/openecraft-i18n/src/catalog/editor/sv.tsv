@@ -547,6 +547,7 @@ Close shared project	Stäng delat projekt
 Closed / filled	Sluten / fylld
 Closed arrow	Sluten pil
 Closed curve	Sluten kurva
+Closed segment	Spärrat avsnitt
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
@@ -1524,7 +1525,6 @@ Load template…	Läs in mall…
 Loading changes…	Läser in ändringar…
 Loading the project access…	Läser in projektåtkomsten…
 Loading the properties of {}…	Läser in egenskaperna för {}…
-Loads	Laster
 Local file	Lokal fil
 Local file: {}	Lokal fil: {}
 Local recovery copy of server project: {}	Lokal återställningskopia av serverprojekt: {}

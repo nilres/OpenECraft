@@ -504,8 +504,11 @@ fn find_device(s: &mut Session, a: &Args) -> Result<Value, String> {
         let key = &quoted[1..quoted.len() - 1];
         let mut places = Vec::new();
         for (file, lines) in &files {
+            // The rows of a table by device in a group file are keyed by the id of their device (`"0.17"`).
+            let rows = storage::group_kind(file).is_some_and(|kind| storage::BY_DEVICE.contains(&kind));
             for (i, line) in lines.iter().enumerate() {
-                let names_device = pairs(line).iter().any(|&(k, value)| k == key || k == "tag" && value.starts_with(&quoted) || k == "id" && numbers(value).first() == Some(id) || key_ids(k).contains(id));
+                let row = |k: &str, value: &str| rows && value.trim_start().starts_with('{') && storage::parse_id_key(k) == Some(*id);
+                let names_device = pairs(line).iter().any(|&(k, value)| k == key || k == "tag" && value.starts_with(&quoted) || k == "id" && numbers(value).first() == Some(id) || key_ids(k).contains(id) || row(k, value));
                 if names_device {
                     let shown: Vec<String> = lines[record(lines, i)].iter().map(|l| named_line(l, &names)).collect();
                     places.push(json!({ "file": file, "line": i + 1, "record": shown.join("\n") }));
