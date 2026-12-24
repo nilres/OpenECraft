@@ -30,8 +30,8 @@ what it may do; a signature that does not match is refused; covered by tests.
   the program. A plugin held back is kept in a list for the front end to show.
 - **What it may do** is a type of its own (`Abilities`), today only *everything the user may* for a process plugin. The
   capabilities of a WASM plugin (#1604) become its second case in the last pull request.
-- **Order.** A signature that does not match: refuse. In the company set with the same digest: load. Signed by a company
-  key: load. Trusted by the user with the same digest: load. Declined by the user with the same digest: held back without
+- **Order.** A signature that does not match: refuse. Signed by a company key: load. In the company set: load with
+  the same digest, otherwise refuse. Trusted by the user with the same digest: load. Declined by the user with the same digest: held back without
   asking. Anything else: ask.
 
 | Plugin | Result |
@@ -66,8 +66,8 @@ what it may do; a signature that does not match is refused; covered by tests.
 - **The author is a claim.** The question says "names as its author", and only a company key counts as proof.
 - **Asked once:** yes and no are both kept, in `trusted-plugins.json` in the data folder of this computer, beside the
   plugins folder and not in it. The Plugins pane lists plugins held back and lets the user change the answer.
-- **Command line:** it never waits for an answer. A plugin held back gives a note on stderr and is not loaded; `plugin
-  trust <id>` shows author, source, what it may do and the digest, and trusts it with `--digest <digest>`, so the answer names
+- **Command line:** it never waits for an answer. A plugin held back gives a note on stderr and is not loaded;
+  `plugin trust <id>` shows author, source, what it may do and the digest, and trusts it with `--digest <digest>`, so the answer names
   the content that was shown.
 - **Plugin folders:** `OPENECRAFT_PLUGINS`, the installed plugins and the folders kept by the editor go through the gate.
   `--plugins <folder>` counts as the answer for that one run: the user names the folder in the command itself. This changes
@@ -102,7 +102,9 @@ Stacked on #1636, in this order.
 
 1. **Digest, signature and gate** (`openecraft-plugin-trust`, `openecraft-api`). `load_dir` takes the gate, the check before
    every start, `plugin sign` and `plugin key` for authors (the private key goes to a file the user names, never into the
-   plugin folder). *Done when:* tests show that a changed, an added and a removed file are refused, an unknown key and a
+   plugin folder). The front ends pass a gate that refuses a
+   signature that does not match and loads everything else as today; asking starts with PR 2 and 3, so that no state in
+   between holds a plugin back without a way to answer. *Done when:* tests show that a changed, an added and a removed file are refused, an unknown key and a
    missing signature ask, a file changed after loading stops the plugin, and a plugin held back was never started (its
    program would leave a file).
 2. **The answer on the command line.** `trusted-plugins.json`, `plugin trust`, notes, refusals for MCP and the protected
