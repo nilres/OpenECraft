@@ -87,8 +87,6 @@ pub struct Answer {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Heard {
     pub errors: Vec<String>,
-    /// Plugins not loaded until the user answers for them.
-    pub held_plugins: Vec<HeldBack>,
     pub answers: Vec<Answer>,
 }
 
@@ -284,6 +282,8 @@ pub struct Plugins {
     loaded: Vec<Loaded>,
     /// Plugins that could not be loaded (message per plugin).
     pub errors: Vec<String>,
+    /// Plugins not loaded until the user answers for them.
+    pub held_plugins: Vec<HeldBack>,
     /// Command names of the front end itself, which plugins must not take.
     reserved: Vec<String>,
     /// Today's date for a revision a command starts (`start_revision`); the front end sets it, this crate reads no clock.
