@@ -1390,8 +1390,6 @@ Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to
 
 La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) modifie un tronçon du réseau de cheminement de l'installation en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, `classes` vide les autorise toutes. Aucun câble n'est posé dans un tronçon `closed` ; `field_add_segment` accepte aussi `closed`, et `field_plan` l'indique. `closed` est un nouveau champ d'un tronçon dans le fichier de projet, omis quand il n'est pas mis (il demande le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
-La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) modifie un tronçon du réseau de cheminement de l'installation en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, `classes` vide les autorise toutes. Aucun câble n'est posé dans un tronçon `closed` ; `field_add_segment` accepte aussi `closed`, et `field_plan` l'indique. `closed` est un nouveau champ d'un tronçon dans le fichier de projet, omis quand il n'est pas mis (il demande le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
-
 ### Empreintes des éléments de bibliothèque
 
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque

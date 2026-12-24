@@ -1387,8 +1387,6 @@ Die Befehle `add_route_rule` (Plugin `routing`; `wire` als `from|to`, `through` 
 
 Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) ändert einen Abschnitt des Trassennetzes der Anlage in einem Rückgängig-Schritt (Roadmap 2.27); was nicht angegeben ist, bleibt, leere `classes` erlauben alle. In einem Abschnitt mit `closed` wird kein Kabel verlegt; auch `field_add_segment` nimmt `closed`, und `field_plan` zeigt es. `closed` ist ein neues Feld eines Abschnitts in der Projektdatei, weggelassen, wenn es nicht gesetzt ist (es braucht das Format 2026.12.22, in dem jedes Projekt geschrieben wird). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
-Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) ändert einen Abschnitt des Trassennetzes der Anlage in einem Rückgängig-Schritt (Roadmap 2.27); was nicht angegeben ist, bleibt, leere `classes` erlauben alle. In einem Abschnitt mit `closed` wird kein Kabel verlegt; auch `field_add_segment` nimmt `closed`, und `field_plan` zeigt es. `closed` ist ein neues Feld eines Abschnitts in der Projektdatei, weggelassen, wenn es nicht gesetzt ist (es braucht das Format 2026.12.22, in dem jedes Projekt geschrieben wird). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
-
 ### Hashes der Bibliothekselemente
 
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des

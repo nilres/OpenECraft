@@ -119,7 +119,7 @@ fn leads_inside(layout: &Layout, w: &RoutedWire) -> bool {
 
 /// The problems of the routing rules ([`panel::route_rules::problems`]).
 pub fn rule_problems(prj: &Project, wiring: &[RoutedWire], routing: &super::Routing) -> Vec<Issue> {
-    let cables: Vec<_> = routing.items.iter().filter(|i| i.kind == super::RouteKind::Cable).map(|i| panel::route_rules::RuledCable { tag: &i.key, class: i.class, ruled: &i.ruled }).collect();
+    let cables: Vec<_> = routing.items.iter().filter(|i| i.kind == super::RouteKind::Cable).map(|i| panel::route_rules::RuledCable { tag: &i.key, class: i.class, enclosures: &i.enclosures, ruled: &i.ruled }).collect();
     panel::route_rules::problems(prj, wiring, &cables, &|w| leads_inside(&prj.layout, w))
 }
 
