@@ -147,6 +147,11 @@ pub trait Host {
         None
     }
 
+    /// Programs (`run_code`), once allowed, run beside the window, where the user sees and stops them.
+    fn runs_beside(&self) -> bool {
+        false
+    }
+
     /// Tools the host leaves to another server: names or prefixes ending in `*`, each
     /// with why ([`HEADLESS_ONLY`] for the editor).
     fn elsewhere(&self) -> &'static [(&'static str, &'static str)] {
@@ -360,6 +365,10 @@ server does not give agents; the headless server runs it on a project file";
 const PARTS_SERVER: &str = "it works on the parts server, which the editor's MCP server does not reach for agents; assign_part takes \
 parts of the project and the built-in catalog";
 const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server does not reach for agents";
+const JOIN: &str = "the editor's user approves or denies the computers that ask to join a project folder it hosts in a dialog; \
+an agent does not let anyone in";
+
+const CONFIRM: &str = "the editor's user confirms a host of a share the keys met warn of in a dialog; an agent does not";
 
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
@@ -368,6 +377,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("reorganize_project", PROJECT_FILES), ("repair_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("merge_renumber", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("clean_history", PROJECT_FILES), ("setup_git", PROJECT_FILES), ("changed_pages", PROJECT_FILES),
     ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
     ("branch_*", PROJECT_FILES),
+    ("share_requests", JOIN), ("share_approve", JOIN), ("share_deny", JOIN), ("share_confirm_host", CONFIRM),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
@@ -387,7 +397,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("delete_project_template", MACHINE), ("import_photometry", MACHINE), ("import_weather", MACHINE), ("list_workspaces", MACHINE),
     ("workspace_save", MACHINE), ("workspace_open", MACHINE), ("copy_workspace", MACHINE), ("delete_workspace", MACHINE),
     ("import_workspaces", MACHINE), ("export_workspaces", MACHINE), ("import_system_dictionary", MACHINE), ("system_dictionary", MACHINE),
-    ("plugin_pane", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
+    ("plugin_pane", MACHINE), ("plugin_install", MACHINE), ("plugin_list", MACHINE), ("plugin_update", MACHINE), ("plugin_uninstall", MACHINE), ("plugin_key", MACHINE), ("plugin_sign", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
 ];
 
 /// The project the tools of a [`ProjectHost`] work on and how their changes are kept: a
@@ -454,6 +464,11 @@ pub trait Workspace {
     /// The user is in the middle of an edit (a drag, a field typed in), which showing another
     /// page or selection would throw away.
     fn editing(&self) -> bool {
+        false
+    }
+
+    /// See [`Host::runs_beside`].
+    fn runs_beside(&self) -> bool {
         false
     }
 
@@ -680,7 +695,7 @@ pub fn project_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<S
         let changes = !approval_names(name, args, |n, a| project_effect(plugins, prj, n, a), |n| plugins.script_changes(prj, n)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
     }
-    // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
+    // A program waits for the user even as a dry run: one approval holds for all the commands in it.
     if name == output::RUN_CODE.name {
         return Some(Effect::Change);
     }
@@ -982,6 +997,10 @@ impl Host for EditorHost<'_> {
 
     fn script_changes(&self, name: &str) -> Option<Vec<String>> {
         self.project.script_changes(name)
+    }
+
+    fn runs_beside(&self) -> bool {
+        self.project.work.runs_beside()
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {

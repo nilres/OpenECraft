@@ -19,7 +19,7 @@ use crate::engine::{self, ClientId, Origin, Txn, TypedOp};
 use crate::fsys::FileSystem;
 use crate::model::Project;
 use openecraft_i18n::{io_error, tr, tr_fmt};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::Path;
 
@@ -31,6 +31,11 @@ pub struct Pending {
     segments: Vec<String>,
     /// Segments, or lines of them, that cannot be read: they stay.
     errors: Vec<String>,
+    /// The first segment that could not be read at all, as an error for the user.
+    unread: Option<io::Error>,
+    /// The highest number of the lines of each host taken over ([`pending_taken_over`]): how
+    /// far the new host read them ([`journal::write_cut`]).
+    taken_over: BTreeMap<(u16, String), u64>,
     /// The lowest number not folded of the segments of sessions that run now
     /// ([`journal::is_live`]): left to their program, neither replayed nor dropped.
     live: Option<u64>,
@@ -57,15 +62,32 @@ pub struct Replayed {
 
 /// The lines of the journal of the project folder `project_dir` after the folded number; none without a journal.
 pub fn pending(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Pending> {
+    pending_taken_over(fs, project_dir, &[])
+}
+
+/// [`pending`] for the new host of a share that took over from the hosts of `from` (client
+/// and session of their journals): their lines are replayed though their program still holds
+/// them as live (a host stalled or asleep on another computer; the lease, not the lock, says
+/// who writes), up to the last complete line.
+pub fn pending_taken_over(fs: &dyn FileSystem, project_dir: &Path, from: &[(u16, &str)]) -> io::Result<Pending> {
     let folded = journal::folded_seq(fs, project_dir)?;
     let read = segments(fs, project_dir)?;
-    let mut pending = Pending { errors: read.unreadable.iter().map(|(name, e)| format!("{name}: {}", io_error(e))).collect(), ..Pending::default() };
+    let mut pending = Pending { errors: read.unreadable.iter().map(|(name, e)| format!("{name}: {}", io_error(e))).collect(), unread: read.unreadable.first().map(|(name, e)| journal::unread(name, e)), ..Pending::default() };
+    let taken_over = |name: &str| {
+        let (other, client, _, session, _, _) = journal::segment_key(name);
+        (!other && from.contains(&(client, session.as_str()))).then_some((client, session))
+    };
     for segment in read.segments {
-        if journal::is_live(fs, project_dir, &segment.name) {
+        let host = taken_over(&segment.name);
+        if host.is_none() && journal::is_left(fs, project_dir, &segment.name) {
             // Another program has the folder open: its lines are not in the files yet, and its fold puts them there.
             let first = segment.lines.iter().map(|l| l.seq).filter(|&seq| seq > folded).min();
             pending.live = pending.live.into_iter().chain(first).min();
             continue;
+        }
+        if let Some(host) = host {
+            let read = pending.taken_over.entry(host).or_default();
+            *read = segment.lines.iter().map(|l| l.seq).fold(*read, u64::max);
         }
         match &segment.error {
             Some(e) => pending.errors.push(format!("{} ({}): {}", segment.name, e.line, e.message)),
@@ -102,6 +124,17 @@ impl Pending {
         } else {
             (!self.is_empty()).then(|| tr("The operation journal holds changes of a program that ended before they reached the files"))
         }
+    }
+
+    /// The highest number of the lines of `session` of `client`, a host taken over, that were
+    /// read ([`pending_taken_over`]); 0 without one.
+    pub fn taken_over_seq(&self, client: u16, session: &str) -> u64 {
+        self.taken_over.get(&(client, session.to_string())).copied().unwrap_or(0)
+    }
+
+    /// The error of a segment that could not be read, its lines not among those to replay.
+    pub(crate) fn take_unread(&mut self) -> Option<io::Error> {
+        self.unread.take()
     }
 
     /// The highest number of the lines to replay; 0 without one.
@@ -204,8 +237,14 @@ pub fn conflicts_note(n: usize) -> String {
 /// history first ([`crate::store::journal_history::keep`]). Returns how many went.
 pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], seq: u64) -> usize {
     let dir = project_dir.join(journal::DIR);
-    let read = |name: &String| Some((name.clone(), fs.read(&dir.join(name)).ok()?));
-    let folded: Vec<(String, Vec<u8>)> = names.iter().filter_map(read).filter(|(_, bytes)| crate::engine::journal::max_seq(bytes) <= seq).collect();
+    let read = |name: &String| {
+        let path = dir.join(name);
+        // A named pipe put in its place since: reading it would not end.
+        fs.stat(&path).ok().filter(|s| !s.is_special)?;
+        Some((name.clone(), fs.read(&path).ok()?))
+    };
+    // A segment's lines after its cut are never read (a host that lost the folder of a share wrote them).
+    let folded: Vec<(String, Vec<u8>)> = names.iter().filter_map(read).filter(|(name, bytes)| journal::counted_max_seq(fs, project_dir, name, bytes) <= seq).collect();
     if journal::remove_kept(fs, project_dir, &folded) == 0 {
         return 0;
     }
@@ -217,6 +256,8 @@ pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], 
 }
 
 /// Removes the lock file a killed program left with the segment `name`: no other holder has it.
+/// The cut of its session (a host that lost the folder of a share) stays: a share is not trusted to
+/// show the lock of a program asleep on another computer, which may still write.
 fn drop_lock(fs: &dyn FileSystem, dir: &Path, name: &str) {
     let (other, client, _, session, _, _) = journal::segment_key(name);
     let live = dir.join(journal::live_name(client, &session));

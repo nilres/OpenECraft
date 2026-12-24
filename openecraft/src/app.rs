@@ -181,6 +181,12 @@ pub struct App {
     connections_pane: openecraft_panes::app::connections_pane::ConnectionsPane,
     /// The Cables pane (roadmap 2.41 PR 5).
     cables_pane: openecraft_panes::app::cables_pane::CablesPane,
+    /// The PLC pane (roadmap 2.41 PR 6).
+    plc_pane: openecraft_panes::app::plc_pane::PlcPane,
+    /// The Strips / plugs pane (roadmap 2.41 PR 6).
+    strips_pane: openecraft_panes::app::strips_pane::StripsPane,
+    /// The Unplaced pane (roadmap 2.41 PR 7), whose rows the insert center lists too.
+    unplaced_pane: openecraft_panes::app::unplaced_pane::UnplacedPane,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
@@ -304,8 +310,6 @@ pub struct App {
     arrange_ui: arrange_ui::ArrangeUi,
     show_xref: bool,
     find_ui: find_ui::FindUi,
-    /// Pages tab grouped by structure.
-    page_tree: bool,
     /// A page or section dragged in the Pages tab.
     page_drag: page_dnd::DragState,
     /// Macros, terminal strips, PLC overview, revisions.
@@ -419,7 +423,6 @@ pub struct App {
     settings: settings_ui::SettingsUi,
     search: command_search::SearchUi,
     insert_center: crate::insert_center::InsertCenter,
-    unplaced_cache: crate::insert_center::UnplacedCache,
     insert_catalog: crate::insert_center::CatalogCache,
     /// The symbols of a part put into the project to place it, while nothing is placed: the redo steps before them
     /// and the state of the history after them (`App::end_symbol_trial`).
@@ -652,9 +655,13 @@ impl App {
             shell.docks.iter().filter_map(|(k, json)| Some((Workspace::from_key(k)?, crate::dock::from_json(json)?))).filter(|(w, _)| *w != workspace).collect();
         // The tools of the AI assistant beside the commands keep their names.
         let mut plugins = openecraft_session::worker::plugins(Some(openecraft_ui::io::today));
-        plugins.load_env();
+        let gate = openecraft_plugin_trust::Trust::signatures_only();
+        plugins.load_env(&gate);
+        if let Some(dir) = openecraft_client::places::plugins_dir().filter(|d| d.is_dir()) {
+            plugins.load_dir(&dir, &gate);
+        }
         for folder in &plugin_folders {
-            plugins.load_dir(std::path::Path::new(folder));
+            plugins.load_dir(std::path::Path::new(folder), &gate);
         }
         for id in &disabled_plugins {
             plugins.set_enabled(id, false);
@@ -702,6 +709,9 @@ impl App {
             devices_pane: Default::default(),
             connections_pane: Default::default(),
             cables_pane: Default::default(),
+            plc_pane: Default::default(),
+            strips_pane: Default::default(),
+            unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
@@ -773,7 +783,6 @@ impl App {
             arrange_ui: Default::default(),
             show_xref: false,
             find_ui: Default::default(),
-            page_tree: false,
             page_drag: Default::default(),
             eng: Default::default(),
             macro_lib: macro_lib.unwrap_or_default(),
@@ -847,7 +856,6 @@ impl App {
             settings: Default::default(),
             search: Default::default(),
             insert_center,
-            unplaced_cache: Default::default(),
             insert_catalog: Default::default(),
             symbol_trial: None,
             plugin_cmds,
@@ -1493,6 +1501,7 @@ impl App {
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
+        self.assistant.programs.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1524,6 +1533,7 @@ impl App {
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
+        self.assistant.programs.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -2284,11 +2294,14 @@ impl eframe::App for App {
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
         // While the index is in the session: the panes drawn last frame ask for their views.
-        self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
-        self.connections_pane.update(&mut self.session, &self.plugins);
-        self.cables_pane.update(&mut self.session, &self.plugins);
-        self.check_ui.update(&mut self.session, &self.plugins);
-        self.review_ui.update(&mut self.session, &self.plugins);
+        self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.shell.pane_views, &self.work_area);
+        self.connections_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.cables_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.plc_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.strips_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.unplaced_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views, &self.parts_db);
+        self.check_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.review_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);

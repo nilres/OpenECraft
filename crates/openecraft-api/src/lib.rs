@@ -10,12 +10,14 @@
 
 pub mod builtin;
 pub mod external;
+pub mod install;
 mod host;
 pub mod output;
 pub mod prevent;
 pub mod removal;
 pub mod operations;
 pub mod scripts;
+pub mod trust;
 
 /// Typed parameters of commands (`openecraft_core::params`).
 pub mod params {

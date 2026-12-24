@@ -10,6 +10,8 @@ use openecraft_i18n::{tr, tr_fmt, Lang};
 use serde_json::{Map, Value};
 use std::collections::HashMap;
 
+pub mod installs;
+
 /// Storage key of the disabled plugin ids.
 pub const STORAGE_KEY: &str = "disabled_plugins";
 pub const FOLDERS_KEY: &str = "plugin_folders";
@@ -22,6 +24,8 @@ pub struct PluginsUi {
     pub open: bool,
     pub folder: String,
     pub folders: Vec<String>,
+    /// The plugins installed on this computer.
+    pub installs: installs::Installs,
     /// The stored scripts the user allowed to run by themselves, and those not allowed in this session, by their key.
     pub trusted: Vec<String>,
     pub declined: Vec<String>,
@@ -67,7 +71,7 @@ impl PluginsUi {
         }
         let errors = plugins.errors.len();
         let loaded = plugins.list().len();
-        plugins.load_dir(std::path::Path::new(folder));
+        plugins.load_dir(std::path::Path::new(folder), &openecraft_plugin_trust::Trust::signatures_only());
         if plugins.errors.len() != errors && plugins.list().len() == loaded {
             return false;
         }

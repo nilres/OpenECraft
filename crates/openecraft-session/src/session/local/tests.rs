@@ -44,6 +44,7 @@ fn ask(s: &mut Session, request: Request) -> Answer {
             Request::Fold => client.fold().map(|seq| Answer::Folded { seq }),
             Request::Apply(txn) => client.apply(&txn).map(|seq| Answer::Applied { seq }),
             Request::Since { after, epoch } => client.since(after, epoch),
+            _ => unreachable!("answered by the listener"),
         }
         .unwrap_or_else(|e| Answer::Refused(e.to_string()))
     });
@@ -711,6 +712,317 @@ fn a_change_of_others_that_meets_another_place_puts_it_before_the_next_op_of_its
     assert_eq!(ids(&s), [c, b, a]);
 }
 
+/// The project of a folder opened as on a network share, with the guests on 127.0.0.1.
+fn open_on_share(manifest: &Path) -> Session {
+    let mut s = Session::new(Project::default(), None);
+    s.set_share(Some(share::Options::loopback()));
+    let loaded = ProjectFolder::open(manifest).unwrap().load().unwrap();
+    s.replace(loaded.project, Some(manifest.display().to_string()), None);
+    s.set_fold_times(FoldTimes { idle: std::time::Duration::from_secs(3600), longest: std::time::Duration::from_secs(3600) });
+    s
+}
+
+#[test]
+fn a_second_editor_on_a_share_follows_the_host_over_the_network_and_takes_over_when_it_closes() {
+    use openecraft_core::store::lease;
+    let (_dir, manifest) = project_folder("share");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let mut first = open_on_share(&manifest);
+    let mut second = open_on_share(&manifest);
+    assert!(first.is_host() && first.host.as_ref().is_some_and(local::Host::on_share) && first.lease.is_some());
+    assert!(second.follows_host() && second.journal.is_none(), "one journal per folder");
+    assert!(!local::is_hosted(&openecraft_core::fsys::Native, &dir), "the lease, not the lock of the operating system");
+    assert_eq!(lease::numbers(&openecraft_core::fsys::Native, &dir).unwrap(), [1]);
+    // The guest's edit goes to the host over the network; the host's comes back.
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the second".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "From the second" && !s[1].dirty());
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the first".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[0].name == "From the first");
+    let host_session = first.journal.as_ref().unwrap().session().to_string();
+    // The host flushes its own lines before it publishes them while it saw a guest ask lately.
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let sessions = journal_sessions(&manifest);
+    assert!(sessions.len() == 2 && sessions.iter().all(|s| *s == host_session), "only the host journals: {sessions:?}");
+    // The host closes: it folds and hands the lease over, and the guest takes over at once.
+    drop(first);
+    assert_eq!(stored_page_name(&manifest), "From the first");
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    assert_eq!(lease::numbers(&openecraft_core::fsys::Native, &dir).unwrap().last(), Some(&2));
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "After the close".into());
+    second.fold_now();
+    assert_eq!(stored_page_name(&manifest), "After the close", "the new host writes the folder, staged in its fence");
+    assert!(dir.join(lease::SAVE_DIR).join("2").is_dir());
+}
+
+#[test]
+fn a_guest_keeps_its_admission_and_a_host_its_editors_until_they_leave_the_folder() {
+    use share::peer::Device;
+    let (_dir, manifest) = project_folder("share-stay");
+    let session_dir = manifest.parent().unwrap().join(local::SESSION_DIR);
+    let mut first = open_on_share(&manifest);
+    let mut second = open_on_share(&manifest);
+    let admissions = |n: u64| std::fs::read_dir(session_dir.join(format!("guests-{n}"))).map_or(0, |files| files.count());
+    assert!(second.follows_host() && admissions(1) == 1);
+    follow_first(&mut first, &mut second);
+    second.attach_store();
+    assert!(second.follows_host() && admissions(1) == 1, "saved to its folder: the same admission");
+    drop(second);
+    let third = open_on_share(&manifest);
+    assert!(third.follows_host() && admissions(1) == 2, "closed and opened again: a new one, which the host is asked for");
+    drop(third);
+    // An editor of another user, let in by the host's user.
+    let file = openecraft_core::store::lease::current(&openecraft_core::fsys::Native, manifest.parent().unwrap()).unwrap().unwrap().1.unwrap();
+    assert_eq!(file.device, share::peer::device().unwrap().public());
+    let local::Join::Joined(bob) = local::Client::join_to_read(&openecraft_core::fsys::Native, manifest.parent().unwrap()).unwrap() else { panic!("joins") };
+    let mut bob = bob.with_device(Arc::new(Device::generate("bob", "PC-2").unwrap()));
+    bob.admit(&openecraft_core::fsys::Native);
+    // Answered by the listener, so the session needs no turn.
+    let let_in = |bob: &local::Client| !matches!(bob.since(0, 0), Err(local::Failed::Waiting(..)));
+    assert!(!let_in(&bob));
+    let request = first.join_requests().pop().unwrap();
+    assert!(first.approve_join(&request) && !first.approve_join(&request) && !first.deny_join(&request));
+    assert!(let_in(&bob) && first.editors().len() == 1);
+    // The host's user ends its stay.
+    let editor = first.editors().pop().unwrap();
+    first.end_editor(&editor);
+    assert!(first.editors().is_empty() && matches!(bob.since(0, 0), Err(local::Failed::Denied(_))));
+}
+
+#[test]
+fn a_host_on_a_share_that_another_program_took_over_confirms_nothing() {
+    use openecraft_core::store::lease::{self, Claim, SessionFile, Times};
+    let (_dir, manifest) = project_folder("share-lost");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let mut first = open_on_share(&manifest);
+    let name = first.prj.pages[0].name.clone();
+    // Another computer took over after the lease (its clock says the heartbeat is old).
+    let later = openecraft_core::uuid::now_ms() + 10 * 60_000;
+    let Claim::Host(_taken) = lease::claim(openecraft_core::fsys::native(), &dir, SessionFile::default(), later, Times::default()).unwrap() else { panic!("takes over") };
+    // No answer: the guest hears none and takes its transaction to the new host.
+    assert_eq!(first.apply_for_client(rename_page(&first.prj, &name, "Too late"), ""), None);
+    assert_eq!(first.prj.pages[0].name, name, "nothing applied");
+    assert!(first.lease_lost() && first.host.as_ref().is_some_and(local::Host::lost));
+}
+
+/// [`open_on_share`] with the clock `clock` (milliseconds): another computer, or one that sleeps.
+fn open_on_share_with(manifest: &Path, clock: impl Fn() -> u64 + Send + Sync + 'static) -> Session {
+    let mut s = Session::new(Project::default(), None);
+    s.set_share(Some(share::Options::loopback()));
+    s.set_clock(clock);
+    let loaded = ProjectFolder::open(manifest).unwrap().load().unwrap();
+    s.replace(loaded.project, Some(manifest.display().to_string()), None);
+    s.set_fold_times(FoldTimes { idle: std::time::Duration::from_secs(3600), longest: std::time::Duration::from_secs(3600) });
+    s
+}
+
+/// Ten minutes ahead of the system's clock: a computer that takes the folder over after the lease.
+fn after_the_lease() -> u64 {
+    openecraft_core::uuid::now_ms() + 10 * 60_000
+}
+
+#[test]
+fn a_host_on_a_share_that_lost_the_lease_sends_its_guest_on_to_the_new_host() {
+    let (_dir, manifest) = project_folder("share-moved");
+    let mut first = open_on_share(&manifest);
+    let mut guest = open_on_share(&manifest);
+    assert!(guest.follows_host());
+    // The first computer slept past the lease, and another one took the folder over.
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(third.is_host());
+    // The first has not noticed yet: it gets the guest's edit, answers nothing and closes its
+    // listener; the guest takes the edit to the new host instead of throwing it away.
+    guest.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Sent on".into());
+    serve_until(&mut [&mut first, &mut guest, &mut third], |s| s[2].prj.pages[0].name == "Sent on" && !s[1].dirty() && s[1].follows_host());
+    assert_eq!(guest.prj.pages[0].name, "Sent on", "not refused and taken back");
+    assert!(!first.is_host() && first.follows_host(), "the old host follows the new one");
+    serve_until(&mut [&mut first, &mut guest, &mut third], |s| s[0].prj.pages[0].name == "Sent on");
+}
+
+#[test]
+fn a_host_on_a_share_whose_lease_check_fails_for_a_moment_makes_its_guests_read_the_files_again() {
+    let (_dir, manifest) = project_folder("share-hiccup");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let mut first = open_on_share(&manifest);
+    let mut second = open_on_share(&manifest);
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Seen".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[0].name == "Seen");
+    // The share fails for a moment: the folder of the sessions cannot be listed.
+    let sessions = dir.join(openecraft_core::store::local::SESSION_DIR);
+    let away = dir.join("sessions-away");
+    std::fs::rename(&sessions, &away).unwrap();
+    std::fs::write(&sessions, b"").unwrap();
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "During the hiccup".into());
+    std::fs::remove_file(&sessions).unwrap();
+    std::fs::rename(&away, &sessions).unwrap();
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "After it".into());
+    // The guest gets the step in the middle too: it reads the files again.
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[0].name == "After it" && s[1].prj.pages[1].name == "During the hiccup");
+}
+
+#[test]
+fn a_host_on_a_share_that_lost_the_lease_sends_its_later_steps_to_the_new_host_and_leaves_none_to_replay() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let (_dir, manifest) = project_folder("share-late");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let time = std::sync::Arc::new(AtomicU64::new(openecraft_core::uuid::now_ms()));
+    let clock = std::sync::Arc::clone(&time);
+    let mut first = open_on_share_with(&manifest, move || clock.load(Ordering::SeqCst));
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before the sleep".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    // While the first sleeps another computer takes the folder over and replays its lines.
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(third.is_host());
+    assert_eq!(third.prj.pages[0].name, "Before the sleep", "the lines of the host asleep are replayed");
+    // The first wakes and edits before its heartbeat notices.
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "After the wake".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    time.store(openecraft_core::uuid::now_ms() + 60_000, Ordering::SeqCst);
+    serve_until(&mut [&mut first, &mut third], |s| s[0].follows_host() && s[1].prj.pages[1].name == "After the wake");
+    assert!(first.journal.is_none(), "it journals no more");
+    third.fold_now();
+    drop(first);
+    drop(third);
+    let pending = replay::pending(&openecraft_core::fsys::Native, &dir).unwrap();
+    assert!(pending.is_empty() && !pending.has_live(), "the line written after the takeover is never replayed");
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.pages[1].name, "After the wake");
+}
+
+/// A host on a share that slept past the lease and wrote a step after the wake, the program that
+/// took its folder over meanwhile, and the session of the journal of the first.
+fn taken_over_in_the_sleep(manifest: &Path) -> (Session, Session, String) {
+    let mut first = open_on_share(manifest);
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before the sleep".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let third = open_on_share_with(manifest, after_the_lease);
+    assert!(third.is_host() && third.prj.pages[0].name == "Before the sleep");
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "After the wake".into());
+    let session = first.journal.as_ref().unwrap().session().to_string();
+    (first, third, session)
+}
+
+#[test]
+fn a_host_on_a_share_that_lost_the_lease_and_closes_before_it_noticed_writes_nothing_and_sends_its_last_steps() {
+    let (_dir, manifest) = project_folder("share-closed-late");
+    let before = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let (first, mut third, _) = taken_over_in_the_sleep(&manifest);
+    drop(first);
+    let files = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!((&files.pages[0].name, &files.pages[1].name), (&before.pages[0].name, &before.pages[1].name), "the new host alone writes the files");
+    serve_until(&mut [&mut third], |s| s[0].prj.pages[1].name == "After the wake");
+}
+
+#[test]
+fn a_host_on_a_share_that_follows_the_new_one_folds_nothing_when_it_closes() {
+    let (_dir, manifest) = project_folder("share-follows");
+    let before = stored_page_name(&manifest);
+    let (mut first, mut third, _) = taken_over_in_the_sleep(&manifest);
+    first.leave_lost_host(ANNOUNCE_TRIES);
+    assert!(first.follows_host() && first.unfolded_since.is_some());
+    assert!(!first.fold_committed());
+    drop(first);
+    assert_eq!(stored_page_name(&manifest), before);
+    serve_until(&mut [&mut third], |s| s[0].prj.pages[1].name == "After the wake");
+}
+
+#[test]
+fn discarding_on_a_share_another_program_took_over_takes_none_of_its_lines() {
+    let (_dir, manifest) = project_folder("share-discard-late");
+    let (mut first, mut third, session) = taken_over_in_the_sleep(&manifest);
+    let name = third.prj.pages[1].name.clone();
+    first.discard_unfolded();
+    drop(first);
+    assert!(journal_sessions(&manifest).contains(&session), "the new host has not folded what it read there");
+    for _ in 0..20 {
+        third.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert_eq!((third.prj.pages[0].name.as_str(), &third.prj.pages[1].name), ("Before the sleep", &name), "the discarded step is not sent");
+}
+
+#[test]
+fn a_folder_on_a_share_that_cannot_be_read_is_not_asked_for_again_and_again() {
+    let (dir, manifest) = project_folder("share-unreadable");
+    let mut s = open_on_share(&manifest);
+    assert!(s.is_host());
+    let missing = dir.join("gone").join(manifest.file_name().unwrap());
+    let start = std::time::Instant::now();
+    assert!(matches!(s.host_or_join(&missing, Vec::new(), ANNOUNCE_TRIES), Found::Unhosted));
+    assert!(start.elapsed() < std::time::Duration::from_secs(2), "asked again: {:?}", start.elapsed());
+}
+
+#[test]
+fn a_folder_on_a_share_that_can_be_neither_hosted_nor_joined_is_not_written_until_it_can() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let (_dir, manifest) = project_folder("share-unhosted");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let before = stored_page_name(&manifest);
+    // The share fails for a moment: the folder of the sessions cannot be listed.
+    let sessions = dir.join(openecraft_core::store::local::SESSION_DIR);
+    _ = std::fs::remove_dir_all(&sessions);
+    std::fs::write(&sessions, b"").unwrap();
+    let time = std::sync::Arc::new(AtomicU64::new(openecraft_core::uuid::now_ms()));
+    let clock = std::sync::Arc::clone(&time);
+    let mut s = open_on_share_with(&manifest, move || clock.load(Ordering::SeqCst));
+    assert!(!s.is_host() && !s.follows_host());
+    s.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Held back".into());
+    s.fold_now();
+    assert_eq!(stored_page_name(&manifest), before, "no lease fences a write: nothing is written");
+    assert!(s.journal.is_none() && s.take_save_error().is_some());
+    // The share is back: it hosts and writes what it held back.
+    std::fs::remove_file(&sessions).unwrap();
+    time.fetch_add(60_000, Ordering::SeqCst);
+    s.serve_clients(true);
+    assert!(s.is_host() && s.lease.is_some());
+    s.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Held back");
+}
+
+#[test]
+fn a_new_host_on_a_share_that_cannot_record_how_far_it_read_does_not_host_and_the_old_host_sends_its_steps() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let (_dir, manifest) = project_folder("share-uncut");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let time = std::sync::Arc::new(AtomicU64::new(openecraft_core::uuid::now_ms()));
+    let clock = std::sync::Arc::clone(&time);
+    let mut first = open_on_share_with(&manifest, move || clock.load(Ordering::SeqCst));
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before the sleep".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let journal = first.journal.as_ref().unwrap();
+    // While the first sleeps another computer takes the folder over but cannot record how far
+    // it read the first one's journal.
+    let cut = dir.join(openecraft_core::store::journal::DIR).join(openecraft_core::store::journal::cut_name(journal.client(), journal.session()).unwrap());
+    std::fs::create_dir_all(&cut).unwrap();
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(!third.is_host() && !third.follows_host(), "it does not host what it could not take over");
+    std::fs::remove_dir(&cut).unwrap();
+    // The first wakes and edits before its heartbeat notices.
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "After the wake".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    // It wakes as late as the other computer.
+    time.store(after_the_lease(), Ordering::SeqCst);
+    serve_until(&mut [&mut first, &mut third], |s| {
+        s.iter().all(|s| s.prj.pages[0].name == "Before the sleep" && s.prj.pages[1].name == "After the wake") && s.iter().any(|s| s.is_host()) && s.iter().any(|s| s.follows_host())
+    });
+}
+
+#[test]
+fn a_host_on_a_share_that_cannot_check_its_lease_for_a_moment_does_not_refuse_the_guests_transaction() {
+    let (_dir, manifest) = project_folder("share-io");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let mut first = open_on_share(&manifest);
+    let name = first.prj.pages[0].name.clone();
+    let sessions = dir.join(openecraft_core::store::local::SESSION_DIR);
+    let away = dir.join("sessions-away");
+    std::fs::rename(&sessions, &away).unwrap();
+    std::fs::write(&sessions, b"").unwrap();
+    // No answer: the guest sends it again instead of taking its step back.
+    assert_eq!(first.apply_for_client(rename_page(&first.prj, &name, "Sent again"), ""), None);
+    assert_eq!(first.prj.pages[0].name, name, "nothing applied");
+    std::fs::remove_file(&sessions).unwrap();
+    std::fs::rename(&away, &sessions).unwrap();
+    assert!(matches!(first.apply_for_client(rename_page(&first.prj, &name, "Sent again"), ""), Some(Answer::Applied { .. })));
+}
+
 /// The page `id` named `name`.
 fn named_page(id: u64, name: &str) -> openecraft_core::model::Page {
     let mut page = openecraft_core::model::Page::default();
@@ -794,7 +1106,7 @@ fn the_undo_of_a_page_a_guest_deleted_has_its_drawing() {
                         taken.push(txn.clone());
                         Answer::Applied { seq: 5 + taken.len() as u64 }
                     }
-                    Request::Since { .. } => unreachable!("answered by the listener"),
+                    _ => unreachable!("answered by the listener"),
                 };
                 incoming.answer(answer);
             }
@@ -1081,4 +1393,173 @@ fn a_guest_asked_to_fold_writes_no_file_and_sees_the_fold_of_the_host() {
     first.fold_now();
     let (after, lacks) = second.written();
     assert!(after != before && !lacks);
+}
+
+#[test]
+fn a_step_the_host_took_without_an_answer_is_known_when_it_is_sent_again_and_those_behind_it_stay() {
+    let (_dir, manifest) = project_folder("sent-again");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    let steps = |s: &Session| s.history.log().entries().len();
+    let before = steps(&first);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Taken".into());
+    let start = std::time::Instant::now();
+    while first.prj.pages[0].name != "Taken" {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30));
+        first.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    // The host goes on from there; its answer never reached the guest, which made a step meanwhile.
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "The host's".into());
+    let mut joined = second.guest.take().unwrap();
+    let taken = joined.unconfirmed[0].clone();
+    joined.settle();
+    second.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Behind it".into());
+    let behind = second.history.log().entries().last().map(|e| (e.seq, step_txn(e))).unwrap();
+    joined.unconfirmed = vec![taken, behind];
+    joined.mine.clear();
+    joined.held.clear();
+    joined.waiting = vec![Event::Gone(String::new())];
+    second.guest = Some(joined);
+    let names = |s: &Session| [s.prj.pages[0].name.clone(), s.prj.pages[1].name.clone()];
+    serve_until(&mut [&mut first, &mut second], |s| s.iter().all(|s| names(s) == ["The host's", "Behind it"]) && !s[1].dirty());
+    assert!(second.follows_host() && second.refused.is_empty());
+    assert_eq!(steps(&first), before + 3, "each step once");
+}
+
+#[test]
+fn a_host_on_a_share_answers_the_same_transaction_again_without_a_second_step() {
+    let (_dir, manifest) = project_folder("share-known");
+    let mut first = open_on_share(&manifest);
+    let name = first.prj.pages[0].name.clone();
+    let sent = named(rename_page(&first.prj, &name, "Once"));
+    let Some(Answer::Applied { seq }) = first.apply_for_client(sent.clone(), "") else { panic!("applied") };
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Since".into());
+    assert_eq!(first.apply_for_client(sent.clone(), ""), Some(Answer::AppliedBefore { seq }));
+    assert_eq!(first.prj.pages[0].name, "Since");
+    // The undo of the step is a step of its own.
+    first.undo();
+    first.undo();
+    assert_eq!(first.prj.pages[0].name, name);
+    let entries = first.history.log().entries().iter().filter(|e| e.txn.command == "rename_page").map(|e| step_txn(e).sent).collect::<Vec<_>>();
+    assert_eq!(entries, [sent.sent.as_str(), ""]);
+    // The program that takes over replayed the line and knows it too.
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(third.is_host());
+    assert_eq!(third.apply_for_client(sent.clone(), ""), Some(Answer::AppliedBefore { seq }));
+}
+
+#[test]
+fn a_host_on_a_share_that_wakes_does_not_send_what_it_folded_before_the_takeover() {
+    let (_dir, manifest) = project_folder("share-folded");
+    let mut first = open_on_share(&manifest);
+    let name = first.prj.pages[0].name.clone();
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Folded".into());
+    first.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Folded");
+    // Another computer takes the folder over and sets the value back.
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(third.is_host());
+    third.edit(Origin::Editor, "rename", |p| p.pages[0].name = name.clone());
+    first.leave_lost_host(ANNOUNCE_TRIES);
+    assert!(first.guest.as_ref().is_some_and(|joined| joined.unconfirmed.is_empty()), "nothing to send again");
+    serve_until(&mut [&mut first, &mut third], |s| s[0].prj.pages[0].name == name);
+    assert_eq!(third.prj.pages[0].name, name);
+}
+
+#[test]
+fn a_step_kept_while_the_share_failed_is_sent_to_the_next_host_that_did_not_read_it() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let (_dir, manifest) = project_folder("share-kept");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let sessions = dir.join(openecraft_core::store::local::SESSION_DIR);
+    _ = std::fs::remove_dir_all(&sessions);
+    std::fs::write(&sessions, b"").unwrap();
+    let time = std::sync::Arc::new(AtomicU64::new(openecraft_core::uuid::now_ms()));
+    let clock = std::sync::Arc::clone(&time);
+    let mut first = open_on_share_with(&manifest, move || clock.load(Ordering::SeqCst));
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Kept".into());
+    std::fs::remove_file(&sessions).unwrap();
+    time.fetch_add(60_000, Ordering::SeqCst);
+    first.serve_clients(true);
+    assert!(first.is_host());
+    // Another computer read its journal just before that line.
+    let journal = first.journal.as_mut().unwrap();
+    journal.flush().unwrap();
+    journal::write_cut(&openecraft_core::fsys::Native, &dir, journal.client(), journal.session(), journal.seq() - 1).unwrap();
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(third.is_host() && third.prj.pages[0].name != "Kept");
+    first.leave_lost_host(ANNOUNCE_TRIES);
+    serve_until(&mut [&mut first, &mut third], |s| s[1].prj.pages[0].name == "Kept" && !s[0].dirty());
+}
+
+/// A step that sets the pages whole, the first one renamed to `name`: its line does not hold them.
+fn rename_whole(prj: &Project, name: &str) -> Txn {
+    use openecraft_core::engine::FieldValue;
+    let mut pages = prj.pages.clone();
+    pages[0].name = name.into();
+    let op = TypedOp::set_field(FieldValue::pages(prj.pages.clone()), FieldValue::pages(pages));
+    assert!(op.is_whole_objects());
+    named(Txn::new(ClientId(u64::from(prj.client)), Origin::Editor, "rename", 0, vec![Op::Typed(op)]))
+}
+
+#[test]
+fn a_transaction_whose_line_lacks_its_values_is_applied_by_the_new_host_when_it_is_sent_again() {
+    let (_dir, manifest) = project_folder("share-whole");
+    let mut first = open_on_share(&manifest);
+    let txn = rename_whole(&first.prj, "Whole");
+    // The answer never reaches the guest, and the host goes before its fold.
+    assert!(matches!(first.apply_for_client(txn.clone(), ""), Some(Answer::Applied { .. })));
+    let mut third = open_on_share_with(&manifest, after_the_lease);
+    assert!(third.is_host() && third.prj.pages[0].name != "Whole", "the replay does not have it");
+    assert!(matches!(third.apply_for_client(txn.clone(), ""), Some(Answer::Applied { .. })));
+    assert_eq!(third.prj.pages[0].name, "Whole");
+    assert!(matches!(third.apply_for_client(txn, ""), Some(Answer::AppliedBefore { .. })), "it has it now");
+}
+
+#[test]
+fn a_guest_that_takes_over_keeps_its_step_whose_line_lacks_its_values() {
+    let (_dir, manifest) = project_folder("whole-kept");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    first.fold_now();
+    let txn = rename_whole(&first.prj, "Whole");
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Whole".into());
+    // The host goes after its line and before its fold.
+    let journal = first.journal.as_mut().unwrap();
+    journal.record(&txn).unwrap();
+    journal.flush().unwrap();
+    kill(first);
+    assert_ne!(stored_page_name(&manifest), "Whole");
+    let mut joined = second.guest.take().unwrap();
+    joined.settle();
+    joined.unconfirmed = vec![(second.history.log().entries().last().unwrap().seq, txn)];
+    (joined.mine, joined.held, joined.waiting) = (Default::default(), Default::default(), vec![Event::Gone(String::new())]);
+    joined.recent.clear();
+    second.guest = Some(joined);
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    assert_eq!(second.prj.pages[0].name, "Whole");
+    second.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Whole");
+}
+
+#[cfg(windows)]
+#[test]
+fn the_user_is_told_which_segment_keeps_the_project_on_the_share_from_being_hosted() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let (_dir, manifest) = project_folder("share-segment-held");
+    let dir = manifest.parent().unwrap().join(journal::DIR);
+    std::fs::create_dir_all(&dir).unwrap();
+    let segment = dir.join("9-2026-12-03-a1b2.jsonl");
+    std::fs::write(&segment, "").unwrap();
+    let held = std::fs::OpenOptions::new().read(true).share_mode(0).open(&segment).unwrap();
+    let mut s = open_on_share(&manifest);
+    assert!(!s.is_host());
+    assert!(s.replay_notes.iter().any(|n| n.contains("9-2026-12-03-a1b2.jsonl")), "{:?}", s.replay_notes);
+    drop(held);
+    s.unhosted.as_mut().unwrap().at = 0;
+    assert!(s.retry_hosting() && s.is_host());
 }

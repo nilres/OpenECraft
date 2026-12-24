@@ -266,7 +266,6 @@ Cannot delete {}: {}	Kan ikke slette {}: {}
 Cannot read the DWG file: {}	Kan ikke læse DWG-filen: {}
 Cannot read the position switch: {}	Kan ikke læse positionsafbryderen: {}
 Cannot read the simulation step: {}	Kan ikke læse simuleringstrinnet: {}
-Cannot run git: {}	Kan ikke køre git: {}
 Canteen, break room	Kantine, pauserum
 Capacitive sensor, 2-wire	Kapacitiv sensor, 2-leder
 Capacitive sensor, 3-wire	Kapacitiv sensor, 3-leder
@@ -2721,6 +2720,7 @@ yellow	gul
 {} (rear)	{} (bag)
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
+{} (unused)	{} (ubrugt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive

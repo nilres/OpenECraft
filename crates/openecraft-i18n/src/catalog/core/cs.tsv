@@ -266,7 +266,6 @@ Cannot delete {}: {}	{} nelze odstranit: {}
 Cannot read the DWG file: {}	Soubor DWG nelze přečíst: {}
 Cannot read the position switch: {}	Polohový spínač nelze přečíst: {}
 Cannot read the simulation step: {}	Krok simulace nelze přečíst: {}
-Cannot run git: {}	Nelze spustit git: {}
 Canteen, break room	Jídelna, odpočinková místnost
 Capacitive sensor, 2-wire	Kapacitní senzor, 2vodičový
 Capacitive sensor, 3-wire	Kapacitní senzor, 3vodičový
@@ -2722,6 +2721,7 @@ yellow	žlutá
 {} (rear)	{} (vzadu)
 {} (routed)	{} (vedeno)
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
+{} (unused)	{} (nepoužito)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} a {} jsou svorkovnice, konektor nebo karta PLC a nelze je sloučit
 {} and {} are not selective	{} a {} nejsou selektivní

@@ -23,6 +23,8 @@ use openecraft_parts::api::{PartQuery, SearchResult};
 use openecraft_session::copies::{self, CopyNotice};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::time::Duration;
 
 mod hosting;
 
@@ -96,8 +98,17 @@ pub struct Session {
     /// (`store::local`): it folds before the run reads the files, and takes the run's steps
     /// instead of the files; an error: it does not answer, and the folder is not written.
     host: Option<Result<local::Client, String>>,
+    /// This run changed the project of `host`, until it opens another: the next time it joins to
+    /// edit, the host's user is asked again.
+    stay: Option<openecraft_core::store::share::Stay>,
+    /// The folder this run hosted last and the computers its user let in: not asked for again when it
+    /// hosts the folder again (after a branch).
+    approvals_before: Option<(PathBuf, Arc<openecraft_core::store::share::peer::Approvals>)>,
     /// The number of the last step of the log of `history` the host took.
     sent: u64,
+    /// The step last sent to the host without an answer, by its number: sent again under the
+    /// same name ([`engine::Txn::sent`]), the host knows it.
+    asked: Option<(u64, engine::Txn)>,
     /// Why the host refused the last steps, for the answer of the tool ([`Session::commit`]).
     refused: Option<String>,
     /// Whether this run hosts a project folder no other program hosts ([`hosting`]): the MCP
@@ -134,6 +145,8 @@ pub struct Session {
     /// `OPENECRAFT_TEMPLATES`, otherwise in the data folder of the editor); `None` in
     /// the tests.
     pub templates: Option<PathBuf>,
+    /// The folder plugins are installed in (`plugin_install`).
+    pub plugins_dir: Option<PathBuf>,
     /// Where the changes of `edit` come from; the MCP server sets `Mcp`.
     pub origin: openecraft_core::engine::Origin,
     /// The running simulation of the open project (`simulation_step`).
@@ -215,7 +228,10 @@ impl Session {
             replayed: None,
             replay_conflicts: Vec::new(),
             host: None,
+            stay: None,
+            approvals_before: None,
             sent: 0,
+            asked: None,
             refused: None,
             hosts: false,
             hosting: None,
@@ -232,6 +248,7 @@ impl Session {
             mcp_tools_restricted: false,
             mcp_root: None,
             templates: None,
+            plugins_dir: None,
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
             parts_index: RefCell::new(None),
@@ -457,6 +474,7 @@ impl Session {
         self.replayed = None;
         self.replay_conflicts.clear();
         self.host = None;
+        self.asked = None;
         self.refused = None;
         self.branch = None;
         self.raise = Some(Upgrade::Ask);
@@ -517,6 +535,8 @@ impl Session {
         // that took it meanwhile, so that it never writes the files beside a host.
         if opened.is_err() {
             self.host_folder(self.last_step());
+        } else {
+            self.stay = None;
         }
         opened
     }
@@ -531,7 +551,7 @@ impl Session {
             (conv, false)
         } else if layout::is_manifest(&file) {
             // A program that has the folder open folds first: the files then hold its changes.
-            let host = join_host(&file)?;
+            let host = join_host(&file, let_in_wait(self.origin))?;
             let Loaded { mut project, conversion: conv, changed } = ProjectFolderStore::open(&file)?.load()?;
             let replayed = if host.is_some() { None } else { replay_journal(&file, &mut project) };
             self.replace(project, Some(file.clone()));
@@ -1042,7 +1062,7 @@ impl Session {
         if let Some(Ok(client)) = &mut self.host {
             client.author.clone_from(&self.writer.author);
         }
-        let client = match &self.host {
+        let client = match &mut self.host {
             None => return Ok(()),
             Some(Err(why)) => return Err(why.clone()),
             Some(Ok(client)) => client,
@@ -1056,16 +1076,31 @@ impl Session {
             // once, after its last step): what they changed together goes as one.
             (Some(first), Some(last), Some(saved)) if first.seq > after + 1 => {
                 let ops: Vec<Op> = engine::diff(saved, h.committed()).into_iter().map(Op::Typed).collect();
-                let txn = engine::Txn { command: "run_script".into(), ops, ..last.txn.clone() };
+                let txn = engine::Txn { command: "run_script".into(), sent: String::new(), ops, ..last.txn.clone() };
                 if txn.ops.is_empty() { Vec::new() } else { vec![(last.seq, txn)] }
             }
             _ => entries.iter().filter(|e| e.seq > after).map(|e| (e.seq, step_txn(e))).collect(),
         };
+        // A run that changes the project shows its admission; one that only reads leaves none in the folder.
+        if !steps.is_empty() {
+            client.admit(&openecraft_core::fsys::Native);
+            if let Some(dir) = self.path.as_deref().and_then(Path::parent) {
+                self.stay.take_if(|stay| !stay.is_in(dir));
+                self.stay.get_or_insert_with(|| openecraft_core::store::share::Stay::new(dir));
+            }
+        }
         let mut sent = after;
         let mut refused = None;
+        let wait = let_in_wait(self.origin);
         for (seq, txn) in &steps {
-            match client.apply(txn) {
-                Ok(_) => sent = *seq,
+            let again = self.asked.take().filter(|(step, asked)| step == seq && engine::Txn { sent: txn.sent.clone(), ..asked.clone() } == *txn);
+            let txn = again.map_or_else(|| engine::Txn { sent: format!("{:016x}", openecraft_core::uuid::random()), ..txn.clone() }, |(_, asked)| asked);
+            self.asked = Some((*seq, txn.clone()));
+            match until_let_in(client, wait, || client.apply(&txn)) {
+                Ok(_) => {
+                    sent = *seq;
+                    self.asked = None;
+                }
                 Err(e) => {
                     refused = Some(e);
                     break;
@@ -1079,11 +1114,17 @@ impl Session {
         };
         // Not answered: nothing taken, tried again with the next write. Refused: the host has the steps before it, and its own changes.
         let (e, path) = match (e, self.path.clone()) {
-            (local::Failed::Unanswered(why), _) if sent == after => return self.rejoin(why),
+            (local::Failed::Unanswered(why) | local::Failed::OtherKey(why), _) if sent == after => return self.rejoin(why),
+            // Not let in yet: the steps wait for the next write.
+            (local::Failed::Waiting(_, why), _) => return Err(why),
             (e, None) => return Err(e.to_string()),
             (e, Some(path)) => (e.to_string(), path),
         };
-        match self.open(&path.to_string_lossy()) {
+        // Read again in the same stay.
+        let stay = self.stay.take();
+        let opened = self.open(&path.to_string_lossy());
+        self.stay = stay;
+        match opened {
             Ok(_) => Err(tr_fmt!("{}: the project was read again from the program that has it open", e)),
             Err(again) => Err(format!("{e}\n{again}")),
         }
@@ -1540,6 +1581,7 @@ impl Session {
         if self.project.is_some() && self.state() != state && !self.can_undo() {
             if let Some(h) = &mut self.history {
                 h.replace(&before, "take_back");
+                self.asked = None;
                 // The project is as the plugins know it.
                 self.told = openecraft_api::Told::at(h);
             }
@@ -1722,23 +1764,48 @@ fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>
 fn step_txn(e: &engine::log::Entry) -> engine::Txn {
     match e.kind {
         engine::Kind::Do => e.txn.clone(),
-        engine::Kind::Undo => engine::Txn { command: "undo".into(), ..e.txn.clone() },
-        engine::Kind::Redo => engine::Txn { command: "redo".into(), ..e.txn.clone() },
+        engine::Kind::Undo => engine::Txn { command: "undo".into(), sent: String::new(), ..e.txn.clone() },
+        engine::Kind::Redo => engine::Txn { command: "redo".into(), sent: String::new(), ..e.txn.clone() },
     }
 }
 
 /// The program that hosts the project folder of `manifest` on this computer, which has
 /// folded its journal into the files (`store::local`); none when no program hosts it. One
 /// that does not answer gives why: the run reads the files and writes nothing. An error
-/// when its session file cannot be read.
-fn join_host(manifest: &Path) -> Result<Option<Result<local::Client, String>>, String> {
+/// when its session file cannot be read. It waits up to `wait` for the host's user to let this computer in.
+fn join_host(manifest: &Path, wait: Duration) -> Result<Option<Result<local::Client, String>>, String> {
     let Some(dir) = manifest.parent() else { return Ok(None) };
     match local::Client::join_waiting(&openecraft_core::fsys::Native, dir)? {
         local::Join::Alone => Ok(None),
-        local::Join::Joined(client) => Ok(Some(match client.fold() {
+        local::Join::Joined(client) => Ok(Some(match until_let_in(&client, wait, || client.fold()) {
             Ok(_) => Ok(client),
             Err(e) => Err(tr_fmt!("{}: the project is read as its files are, and its changes are not written", e)),
         })),
+    }
+}
+
+/// How long a run waits for the host's user to let its computer in: a command, whose next run
+/// would have to ask again, longer than a tool call of an agent.
+fn let_in_wait(origin: openecraft_core::engine::Origin) -> Duration {
+    Duration::from_secs(if origin == openecraft_core::engine::Origin::Cli { 120 } else { 45 })
+}
+
+/// Asks the host by `ask` until its user let this computer in, at most `wait`; the code to compare
+/// is told on the error output at once. A host this program's user has to confirm first is not
+/// waited for: that takes another run or another tool.
+fn until_let_in<T>(client: &local::Client, wait: Duration, ask: impl Fn() -> Result<T, local::Failed>) -> Result<T, local::Failed> {
+    let start = std::time::Instant::now();
+    let mut told = None;
+    loop {
+        match ask() {
+            Err(local::Failed::Waiting(code, why)) if start.elapsed() < wait && client.host_to_confirm().is_none() => {
+                if told.replace(code.clone()) != Some(code) {
+                    eprintln!("{why}");
+                }
+                std::thread::sleep(Duration::from_millis(500));
+            }
+            done => return done,
+        }
     }
 }
 

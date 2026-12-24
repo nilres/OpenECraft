@@ -58,15 +58,20 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 140 to 145: the branch tools read and write `branches/` of a project folder and switch the session's project (roadmap 3.12);
     // 146: `fold_journal` asks the program that hosts a project folder to fold (roadmap 3.26);
     // 147: `replay_conflicts` reads the conflicts of the replay that opening the project folder kept in the session;
-    // 148: `take_replayed` takes the journal's values of those conflicts;
+    // 148: `take_replayed` takes the journal's values of those conflicts.
     // 149: `clean_history` drops old segments of the history of a project folder on disk (roadmap 3.15);
-    // 150: `repair_project` repairs the files of a project folder from its backup on disk (roadmap 3.17);
-    // 151: `changed_pages` reads another state of a project folder from git (roadmap 3.17);
-    // 152: `merge_check` reads both sides of a merge from git and the project folder on disk (roadmap 3.31);
-    // 153: `merge_renumber` reads the sides of a merge from git and the merged files on disk (roadmap 3.31);
-    // 154: `check_merged` reads the sides of the last merge from git (roadmap 3.31);
-    // 155: `git_status` reads the repository of a project folder and its files on disk (roadmap 3.29).
-    assert!(all().count() <= 155, "the project commands are plugin commands: {}", all().count());
+    // 150 to 152: `share_requests`, `share_approve` and `share_deny` answer the computers that ask to
+    // join the project folder this server hosts (roadmap 3.26);
+    // 153: `share_confirm_host` confirms a host of a share the keys met warn of (roadmap 3.26);
+    // 154 to 157: the tools that install, list, update and remove external plugins in a folder of this computer (roadmap 2.51).
+    // 158 and 159: the tools that make a key and sign a plugin with it, files of this computer too (roadmap 2.52);
+    // 160: `repair_project` repairs the files of a project folder from its backup on disk (roadmap 3.17);
+    // 161: `merge_check` reads both sides of a merge from git and the project folder on disk (roadmap 3.31);
+    // 162: `changed_pages` reads another state of a project folder from git (roadmap 3.17);
+    // 163: `merge_renumber` reads the sides of a merge from git and the merged files on disk (roadmap 3.31);
+    // 164: `check_merged` reads the sides of the last merge from git (roadmap 3.31);
+    // 165: `git_status` reads the repository of a project folder and its files on disk (roadmap 3.29).
+    assert!(all().count() <= 165, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

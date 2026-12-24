@@ -234,3 +234,49 @@ fn all_faces_of_an_enclosure_have_the_same_grid() {
     prj.layout.routing.point_grid = 0.0;
     assert_eq!((laid(&prj), x(&prj, 1.0)), (321.0, 322.0));
 }
+
+/// A cabinet 1600 x 700 x 400 with five cable ducts round a terminal block.
+fn duct_frame() -> Project {
+    let mut prj = Project::default();
+    let mut e = panel::new_enclosure(&mut prj, "", "+CAB1");
+    (e.width, e.height, e.depth) = (1600.0, 700.0, 400.0);
+    (e.mounting_origin, e.mounting_size) = (Some([15.0, 36.0, 20.0]), Some([1570.0, 630.0]));
+    let ducts = [(302.5, 348.0, 279.8, 31.0), (261.9, 217.5, 320.4, 31.0), (28.0, 523.5, 1520.0, 66.4), (256.3, 248.5, 46.2, 275.0), (582.3, 55.5, 46.2, 468.0)];
+    for (n, (x, y, w, h)) in ducts.into_iter().enumerate() {
+        e.items.push(PanelItem { id: 101 + n as u64, kind: ItemKind::Duct, x, y, z: 2.5, w, h, d: 83.2, ..Default::default() });
+    }
+    e.items.push(PanelItem { id: 200, kind: ItemKind::Device, tag: "-K1".into(), x: 315.0, y: 266.9, z: 17.5, w: 47.2, h: 72.2, d: 35.3, ..Default::default() });
+    prj.layout.enclosures.push(e);
+    prj
+}
+
+fn laid(ends: [V3; 2], leave: [V3; 2], straight: f32, half: f32, radius: f32, stops: &[V3]) -> (Led, f32) {
+    let prj = duct_frame();
+    let rules = RoutingRules::default();
+    let mut space = Space::build(&prj, &[0], &panel::positions(&prj.layout), &rules);
+    let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[200], at: ends, leave, out: [0.0; 2], straight: [0.0, straight], area: 9.6, turn: radius, half, avoid: &[] };
+    space.keep_ways_out(ends[0], ends[1], &req);
+    let stops: Vec<Stop> = stops.iter().enumerate().map(|(number, at)| Stop { number, at: *at, slant: false, joint: None }).collect();
+    Laying { space: &space, req: &req, radius, rules: &rules, others: &[] }.best_through(ends[0], ends[1], &stops, false, None).unwrap()
+}
+
+/// From a slot to a terminal beside it: where the bend has no room for its radius behind the
+/// ferrule it is bent tighter, not led past the terminal and back.
+#[test]
+fn a_long_wire_goes_no_long_way_round_from_its_last_point_to_its_terminal() {
+    for h in 66..82 {
+        let (l, radius) = laid([[15.0, 277.9, 368.0], [582.5, 367.7, 72.8]], [[0.0; 3], [0.0, 0.0, 1.0]], 15.0, 1.5, 11.8, &[[535.0, 394.0, 85.0], [587.8, 384.0, 22.5 + h as f32]]);
+        assert!(!l.round && l.way.points.iter().rev().take(4).all(|q| q[1] > 367.0), "{h}: {:?}", l.way.points);
+        assert!(radius >= 0.75 * 11.8 - 0.01, "{h}: {radius}");
+    }
+}
+
+/// The bend before a slot takes as much of the short stretch to it as the one behind leaves.
+#[test]
+fn a_wire_runs_straight_through_the_duct_to_a_slot_beside_its_terminal() {
+    for z in [78.0, 82.0, 87.0, 88.0, 96.0] {
+        let (l, _) = laid([[294.0, 346.0, 96.0], [347.3, 367.7, 72.8]], [[0.0; 3], [0.0, 0.0, 1.0]], 0.0, 1.75, 14.0, &[[299.0, 368.0, z], [299.0, 402.0, z], [354.0, 402.0, z], [353.1, 384.0, z]]);
+        assert!(l.way.points.iter().all(|q| q[1] < 402.1), "z {z}: {:?}", l.way.points);
+        assert!(l.tight.is_empty() && l.missed.is_empty(), "z {z}: {l:?}");
+    }
+}

@@ -291,6 +291,7 @@ pub enum Cmd {
     PartsFolders,
     DataPortal,
     ProjectServer,
+    KnownComputers,
     Vault,
     ManagePlugins,
     PluginCommands,
@@ -360,6 +361,7 @@ pub enum Cmd {
     Layout3d,
     LayoutWires,
     LayoutDuctFill,
+    LayoutNetwork,
     LayoutHeat,
     LayoutLineup,
     LayoutDoorOpen,
@@ -457,6 +459,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::PartsFolders,
     Cmd::DataPortal,
     Cmd::ProjectServer,
+    Cmd::KnownComputers,
     Cmd::Vault,
     Cmd::ManagePlugins,
     Cmd::Help,
@@ -1053,6 +1056,8 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::DataPortal)
         .tip(tr_const!("Search the parts server by catalog, product group and technical data, add parts and check the database for updates")),
     d(C::ProjectServer, "project_server", tr_const!("Project server"), I::Server).tool(ToolPane::ProjectServer).tip(tr_const!("Open and save shared projects, lock pages")),
+    d(C::KnownComputers, "known_computers", tr_const!("Known computers"), I::Lock)
+        .tip(tr_const!("The users and computers met over a project folder on a share, with their keys, and the readers this computer lets in without asking: remove a key, a user or a reader")),
     d(C::Vault, "vault", tr_const!("Autodesk Vault"), I::Vault)
         .tool(ToolPane::Vault)
         .tip(tr_const!("Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault")),
@@ -1216,6 +1221,7 @@ pub static ALL: &[Def] = &[
     d(C::Layout3d, "layout_3d", tr_const!("3D view"), I::Cube).toggle(),
     d(C::LayoutWires, "layout_wires", tr_const!("Wires"), I::Wire).toggle(),
     d(C::LayoutDuctFill, "layout_duct_fill", tr_const!("Duct fill"), I::Duct).toggle().tip(tr_const!("Colour the cable ducts by their fill level")),
+    d(C::LayoutNetwork, "layout_network", tr_const!("Routing network"), I::RoutingPath).toggle().tip(tr_const!("Show the cable ducts and routing paths as a network: junctions, load and closed paths")),
     d(C::LayoutHeat, "layout_heat_map", tr_const!("Heat map"), I::Heat)
         .toggle()
         .tip(tr_const!("Estimated air temperature in front of the mounting plate (power loss of the devices, climate)")),
@@ -1380,6 +1386,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::Layout3d
             | C::LayoutWires
             | C::LayoutDuctFill
+            | C::LayoutNetwork
             | C::LayoutHeat
             | C::LayoutLineup
             | C::LayoutDoorOpen

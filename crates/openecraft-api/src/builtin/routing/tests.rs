@@ -184,6 +184,10 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("edit_route_rule", json!({ "id": id, "through": ducts[1], "avoid": ducts[2] }));
     c.step("move_route_rule", json!({ "id": id, "position": 2 }));
     c.step("remove_route_rule", json!({ "id": id }));
+    c.step("add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300, "kind": "wires" }));
+    let id = c.prepare("list_door_crossings", json!({}))["crossings"][0]["id"].as_u64().unwrap();
+    c.step("edit_door_crossing", json!({ "enclosure": "+CAB1", "id": id, "y": 400, "length": 250 }));
+    c.step("remove_door_crossing", json!({ "enclosure": "+CAB1", "id": id }));
     c.step("freeze_routes", json!({ "keys": "-W1" }));
     c.step("add_control_point", json!({ "key": "-W1", "enclosure": "+CAB1", "x": 200, "y": 200, "z": 50 }));
     c.step("move_control_point", json!({ "key": "-W1", "index": 1, "enclosure": "+CAB1", "x": 250, "y": 220, "z": 50 }));
@@ -493,6 +497,36 @@ fn the_routing_commands_take_either_end_first_and_refuse_what_lies_nowhere() {
     assert_eq!((&out["route"]["in_front"][0]["point"], &out["route"]["in_front"][0]["device"]), (&json!(1), &json!("-T1")), "{}", out["route"]);
 }
 
+/// The slots a route enters and leaves the cable duct through go along with the device next to
+/// them, when it is moved along the duct.
+#[test]
+fn the_slots_a_wire_is_laid_through_go_along_with_its_devices() {
+    let mut s = demo();
+    let l = "-K1:2|-X1:1";
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let duct = e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).min_by(|a, b| a.y.total_cmp(&b.y)).unwrap().clone();
+    let k1 = e.items.iter().find(|i| i.tag == "-K1").unwrap().clone();
+    let points = json!([{ "duct": duct.id, "side": 1, "x": 80 }, { "x": 200, "y": 460 }, { "duct": duct.id, "side": 1, "x": 280 }]);
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points })).unwrap();
+    let at = |v: &Value| v["control_points"].as_array().unwrap().iter().map(|p| p["at"][0].as_f64().unwrap()).collect::<Vec<_>>();
+    let before = at(&out);
+    let step = f64::from(panel::duct_fingers(duct.w).1);
+    let shown = |s: &mut Session| {
+        let listed = run(s, "list_routing", json!({})).unwrap();
+        at(listed["items"].as_array().unwrap().iter().find(|i| i["key"] == json!(l)).unwrap())
+    };
+    let moved = |s: &mut Session, x: f32, y: f32| run(s, "set_panel_item", json!({ "enclosure": "+CAB1", "id": k1.id, "x": x, "y": y })).unwrap();
+    // Three slots to the right: only the one at this device goes along.
+    moved(&mut s, k1.x + 3.0 * step as f32, k1.y);
+    let after = shown(&mut s);
+    assert!((after[0] - before[0] - 3.0 * step).abs() < 0.6 && after[1..] == before[1..], "{before:?} {after:?}");
+    // Back again, and across the duct: they stay.
+    moved(&mut s, k1.x, k1.y);
+    moved(&mut s, k1.x, k1.y - 5.0);
+    let after = shown(&mut s);
+    assert!(before.iter().zip(&after).all(|(a, b)| (a - b).abs() < 0.6), "{before:?} {after:?}");
+}
+
 #[test]
 fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
     let mut s = demo();
@@ -514,6 +548,26 @@ fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
         (x(0) - x(1)).abs() > 100.0 && [0, 1].iter().all(|&k| y(k) > o[1] + 2.0 && y(k) < o[1] + duct.h - 2.0)
     });
     assert!(inside, "{} {route}", o[1]);
+}
+
+/// The height of a point in a slot comes from the connection points, not from how the wire is
+/// laid just now.
+#[test]
+fn the_same_points_lay_a_wire_the_same_way_whatever_it_had_before() {
+    let l = "-K1:2|-X1:1";
+    let duct = {
+        let s = demo();
+        let e = &s.project().unwrap().layout.enclosures[0];
+        e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).min_by(|a, b| a.y.total_cmp(&b.y)).unwrap().id
+    };
+    for points in [json!([{ "duct": duct, "side": 1, "x": 60 }, { "face": "plate", "x": 300, "y": 560 }]), json!([{ "duct": duct, "side": 1, "x": 80 }, { "duct": duct, "side": 1, "x": 280 }])] {
+        let mut s = demo();
+        let mut lay = |points: &Value| run(&mut s, "lay_route", json!({ "key": l, "points": points })).unwrap();
+        let first = lay(&points);
+        assert_eq!(first, lay(&points), "laid once more");
+        lay(&json!([{ "face": "plate", "x": 400, "y": 300 }]));
+        assert_eq!(first, lay(&points), "with other points before");
+    }
 }
 
 #[test]
@@ -913,4 +967,65 @@ fn a_general_rule_names_one_thing_that_exists() {
     refused(json!({ "class": "mains" }), "Unknown class");
     refused(json!({ "class": "fluid" }), "no hoses");
     refused(json!({ "all": "hoses" }), "Not cables or wires");
+}
+
+#[test]
+fn door_crossings_are_stored_listed_and_change_no_route() {
+    let mut s = demo();
+    let before = Analysis::build(s.project().unwrap());
+    let c = run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 700 })).unwrap();
+    assert_eq!(c, json!({ "enclosure": "+CAB1", "id": c["id"], "name": "C1", "leaf": 1, "y": 700.0, "width": 50.0, "length": 0.0, "kind": "any", "classes": [] }));
+    let d = run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 400, "leaf": 1, "width": 30, "length": 200, "kind": "wires", "classes": "signal, control", "name": "Signals" })).unwrap();
+    assert_eq!((&d["name"], &d["kind"], &d["classes"], d["length"].as_f64()), (&json!("Signals"), &json!("wires"), &json!(["signal", "control"]), Some(200.0)));
+    // Wires and cables run as before: the crossings are stored only.
+    let after = Analysis::build(s.project().unwrap());
+    let wiring = |an: &Analysis| an.wiring.iter().map(|w| (routing3d::wire_key(w), w.length)).collect::<Vec<_>>();
+    let routes = |an: &Analysis| an.routing.items.iter().map(|i| (i.key.clone(), i.length)).collect::<Vec<_>>();
+    assert_eq!((wiring(&after), routes(&after)), (wiring(&before), routes(&before)));
+
+    let edit = |s: &mut Session, args: Value| {
+        let mut all = json!({ "enclosure": "+CAB1", "id": d["id"] });
+        all.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "edit_door_crossing", all)
+    };
+    let e = edit(&mut s, json!({ "y": 690, "classes": "" })).unwrap();
+    assert_eq!((e["y"].as_f64(), &e["classes"], &e["name"], &e["width"]), (Some(690.0), &json!([]), &d["name"], &d["width"]));
+    let list = run(&mut s, "list_door_crossings", json!({ "enclosure": "+CAB1" })).unwrap();
+    assert_eq!((list["crossings"].as_array().unwrap().len(), &list["problems"]), (2, &json!(["+CAB1: the door crossings C1 and Signals of door leaf 1 overlap"])));
+
+    assert!(edit(&mut s, json!({ "leaf": 2 })).unwrap_err().contains("no door leaf 2"));
+    assert!(edit(&mut s, json!({ "leaf": 0 })).is_err() && edit(&mut s, json!({ "width": 0 })).is_err() && edit(&mut s, json!({ "kind": "pipes" })).is_err());
+    assert!(edit(&mut s, json!({ "id": 0 })).unwrap_err().contains("No door crossing 0"));
+    run(&mut s, "set_enclosure", json!({ "enclosure": "+CAB1", "door_leaves": "2" })).unwrap();
+    assert!(run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 100 })).unwrap_err().contains("2 leaves"));
+    edit(&mut s, json!({ "leaf": 2 })).unwrap();
+    assert_eq!(run(&mut s, "list_door_crossings", json!({})).unwrap()["problems"], json!([]));
+    run(&mut s, "remove_door_crossing", json!({ "enclosure": "+CAB1", "id": c["id"] })).unwrap();
+    assert_eq!(s.project().unwrap().layout.enclosures[0].door_crossings.len(), 1);
+}
+
+#[test]
+fn a_new_door_crossing_takes_a_free_name() {
+    let mut s = demo();
+    let first = run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 100 })).unwrap();
+    run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 200 })).unwrap();
+    run(&mut s, "remove_door_crossing", json!({ "enclosure": "+CAB1", "id": first["id"] })).unwrap();
+    let third = run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300 })).unwrap();
+    assert_eq!(third["name"], "C1", "C2 is still there");
+}
+
+#[test]
+fn a_door_crossing_keeps_its_hinge_when_hinge_and_leaves_change_in_one_step() {
+    let mut s = demo();
+    let set = |s: &mut Session, leaves: &str, hinge: &str| {
+        run(s, "set_enclosure", json!({ "enclosure": "+CAB1", "door_leaves": leaves, "door_hinge": hinge })).unwrap();
+        s.project().unwrap().layout.enclosures[0].door_crossings.iter().map(|c| c.leaf).collect::<Vec<_>>()
+    };
+    set(&mut s, "1", "left");
+    run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300 })).unwrap();
+    // On the left hinge, which is that of the left one of two leaves.
+    assert_eq!(set(&mut s, "2", "right"), [0]);
+    run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300, "leaf": 2 })).unwrap();
+    // One leaf hinged on the right: the crossing of the right leaf stays, that of the left one has no hinge.
+    assert_eq!(set(&mut s, "1", "right"), [1, 0]);
 }

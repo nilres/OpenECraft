@@ -119,6 +119,7 @@ impl App {
                 self.parked.retain(|p| p.project != n);
                 self.forms_ui.forget_typed(n);
                 self.plugins_ui.forget_project(n);
+                self.assistant.programs.forget_project(n);
                 self.report_designer_ui.forget_project(n);
                 self.projects.close(n);
             }

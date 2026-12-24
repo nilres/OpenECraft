@@ -15,8 +15,23 @@ PR 4 (GL renderer) built: `crates/openecraft-canvas/src/scene2d/gpu.rs`, drawn b
 (`OEC_GPU_PAGES=1` and `frame.gl()`). Circles are quads finished by the fragment shader's distance, dashes cut by the
 distance along the line (`flag::DASHED`, the distance in `radius`); texts and pictures between the ranges stay the
 painter's, so a page is as many callbacks as runs between them. Still open of PR 4: the GL test in both contexts
-(EGL, Mesa in the Linux job) and the GPU time in `frame_stats`; nothing records only on change yet (the scene is
-recorded every frame, its unchanged chunks keep their geometry and send nothing).
+(EGL, Mesa in the Linux job) and the GPU time in `frame_stats`.
+PR 3 (texts) built after PR 4: `crates/openecraft-canvas/src/scene2d/texts.rs`, `Scene::lay_out`. Texts are quads of
+their chunk in drawing order, so only pictures still split the draw calls. The assumption of
+[5](#5-glyph-atlas) holds, by another sign than expected: egui clears its cache of laid out texts together with the
+atlas, so a small text laid out in every frame that is another `Galley` than before says that the atlas was rebuilt
+(or the scale changed), in the same pass and before anything is drawn. The atlas coordinates are kept in texels, so a
+growing atlas voids nothing; the shader divides by the size of the texture. Every window has an editor and a scene of
+its own, so quads are kept per scale without a key for it. A run of more than 512 calls is cut into chunks, so that a
+large reference drawing is laid out and sent in parts. A vertex has 40 bytes (4 for the place in the atlas).
+Recording only on change built after PR 3: `crates/openecraft-canvas/src/scene2d/state.rs` (what a page is recorded
+from). Recording was nearly the whole frame (82 of 87 ms in a pan, hash, texts and buffer 0.1 ms). Now a pan or zoom
+records nothing: the median pan frame of the 1,000 pages takes 0.4 ms instead of 57 ms, that of the 100,000 entities
+0.6 ms instead of 31 s (the painter: 51 ms and 34 s, on a busy desktop). A drag still records the whole page in every
+frame (49 to 60 ms, the painter 58 to 60 ms).
+PR 5 is not built: a pan and a zoom record no symbols any more, and in a drag the time goes into recording the page,
+not into the geometry instancing saves. The drag budget needs PR 7 (record only what moves); PR 5 is left for the
+memory of many cached pages, if PR 6 measures a need.
 
 ## Goal and done-when
 
@@ -187,7 +202,8 @@ and `skewed` do; texts under 3 points are dropped in the shader.
   size in pixels changed are laid out again (changed chunks only).
 - When egui rebuilds its atlas (cleared when full, new fonts), the laid-out texts are laid out again, at most once per
   resting period; the zoom benchmark counts rebuilds. **Assumption:** the rebuild is visible to the canvas
-  (`Fonts::font_image_size` or a full `TexturesDelta` of `TextureId::default()`); checked in PR 3.
+  (`Fonts::font_image_size` or a full `TexturesDelta` of `TextureId::default()`); checked in PR 3: it is, by the cache
+  of laid out texts (see the status).
 - Text quads are kept per `pixels_per_point`: two windows of different scale showing one page each keep theirs,
   laid out at their scale, instead of rebuilding each other's.
 - The GL texture comes from `egui_glow::Painter::texture(TextureId::default())`.
