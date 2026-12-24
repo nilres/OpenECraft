@@ -538,7 +538,7 @@ impl PanelUi {
         let (q, axis) = self.aimed_2d(f, Some(from), ptr);
         let [x, y] = manual::face_grid(&prj.layout.enclosures[f.ei], self.face, [q.x, q.y], prj.layout.routing.point_grid, grid_axes(axis));
         let half = an.routing.item(&d.key).map_or(0.0, |i| i.diameter / 2.0);
-        let old = manual::control(&prj.layout, &d.key).and_then(|c| c.points.get(d.index)).copied();
+        let old = manual::control(&prj.layout, &d.key).and_then(|c| c.points.get(d.index).copied());
         d.at = routing_ui::moved_on_face(prj, &pos, f.ei, self.face, d.from, p(x, y));
         // One on the face shown (or in a cable duct on it) moves on it.
         let here = |on: Surface| match on {
@@ -643,7 +643,7 @@ impl PanelUi {
     /// it was (`level`).
     pub(super) fn drag_marker_3d(&mut self, prj: &Project, an: &Analysis, space: &Space3d, ptr: Pos2, under: Option<V3>, level: Option<V3>) {
         let Some(mut d) = self.control_drag.take() else { return };
-        let old = manual::control(&prj.layout, &d.key).and_then(|c| c.points.get(d.index)).copied();
+        let old = manual::control(&prj.layout, &d.key).and_then(|c| c.points.get(d.index).copied());
         if let (Some(it), Some(old)) = (an.routing.item(&d.key), old) {
             let half = it.diameter / 2.0;
             let k = prj.layout.enclosures.iter().position(|e| e.id == old.enclosure).unwrap_or(0);
@@ -855,7 +855,7 @@ impl PanelUi {
 /// How a route laid by hand is laid, in its properties: what it follows, and what the
 /// routing could not do as asked.
 pub(super) fn hand_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, it: &RoutedItem) {
-    let Some(leader) = manual::control(&prj.layout, &it.key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string()) else { return };
+    let Some(leader) = manual::control(&prj.layout, &it.key).and_then(|c| c.follow).map(|f| f.to_string()) else { return };
     let shown = an.routing.item(&leader).map(|i| i.label.clone());
     ui.horizontal(|ui| {
         match &shown {

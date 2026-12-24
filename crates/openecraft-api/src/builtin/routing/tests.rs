@@ -338,7 +338,7 @@ fn control_points_on_surfaces_and_following_routes_by_command() {
     let out = run(&mut s, "follow_route", json!({ "key": f })).unwrap();
     assert!(!out["control_points"].as_array().unwrap().is_empty() && out["follows"].is_null());
     run(&mut s, "remove_control_point", json!({ "key": f })).unwrap();
-    assert!(s.project().unwrap().layout.controls.iter().all(|c| c.key != f));
+    assert!(s.project().unwrap().layout.laid().iter().all(|c| c.key != f));
 }
 
 #[test]
@@ -364,7 +364,7 @@ fn a_route_is_laid_in_one_step_and_tells_how_it_came_out() {
     let by_hand = run(&mut s, "list_routing", json!({ "by_hand": true })).unwrap();
     assert_eq!(by_hand["items"].as_array().unwrap().len(), 2);
     // Nothing changes where something is wrong.
-    let before = s.project().unwrap().layout.controls.clone();
+    let before = s.project().unwrap().layout.laid();
     for (args, says) in [
         (json!({ "key": l, "points": [] }), "at least one point"),
         (json!({ "key": l, "points": [{ "x": 1 }] }), "Point 1"),
@@ -378,7 +378,7 @@ fn a_route_is_laid_in_one_step_and_tells_how_it_came_out() {
         let e = run(&mut s, "lay_route", args).unwrap_err();
         assert!(e.contains(says), "{e}");
     }
-    assert_eq!(s.project().unwrap().layout.controls, before);
+    assert_eq!(s.project().unwrap().layout.laid(), before);
 }
 
 #[test]
@@ -404,7 +404,7 @@ fn routes_are_stacked_in_the_cable_ducts() {
     for key in [a, b] {
         run(&mut s, "stack_route", json!({ "key": key, "place": "automatic" })).unwrap();
     }
-    assert!(s.project().unwrap().layout.controls.is_empty());
+    assert!(s.project().unwrap().layout.laid().is_empty());
 }
 
 #[test]
@@ -618,7 +618,7 @@ fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
     // Taken back it is as before.
     let back = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1 })).unwrap();
     assert_eq!((&back["route"]["way"], &back["route"]["length_mm"], &back["route"]["cores"]), (&shown["way"], &shown["length_mm"], &json!([])));
-    assert!(s.project().unwrap().layout.controls.is_empty());
+    assert!(s.project().unwrap().layout.laid().is_empty());
     for args in [json!({ "key": "-W1", "end": 3 }), json!({ "key": "-K1:2|-X1:1", "end": 1, "point": point })] {
         assert!(run(&mut s, "strip_cable", args).is_err());
     }
@@ -754,8 +754,8 @@ fn a_rule_leads_a_wire_and_a_deleted_duct_is_reported() {
         .filter(|(w, d)| w.route.runs.iter().all(|r| r.duct != *d))
         .find_map(|(w, d)| {
             let mut led = prj.clone();
-            let applies_to = RuleTarget::Wire(routing3d::wire_key(w).into());
-            led.layout.route_rules.push(RouteRule { id: 1, applies_to, steps: vec![RouteStep { take: Take::Through, object: d }] });
+            let applies_to = RuleTarget::Route(routing3d::wire_key(w).into());
+            led.layout.route_rules.push(RouteRule { id: 1, applies_to, steps: vec![RouteStep::Object { take: Take::Through, object: d }], ..Default::default() });
             let key = routing3d::wire_key(w);
             Analysis::build(&led).wiring.iter().any(|x| routing3d::wire_key(x) == key && x.ruled.led).then_some((key, d))
         })
@@ -853,9 +853,9 @@ fn a_routing_rule_comes_before_what_is_set_by_hand() {
     assert!(!through(&s));
     run(&mut s, "add_route_rule", json!({ "wire": f, "through": duct.to_string() })).unwrap();
     assert!(through(&s), "not along the ducts of the wire it follows");
-    let layout = &mut s.project_mut().unwrap().layout;
-    let point = routing3d::ControlPoint { enclosure: layout.enclosures[0].id, at: [130.0, 310.0, 50.0], ..Default::default() };
-    layout.controls = vec![routing3d::RouteControl { key: f.into(), points: vec![point], ..Default::default() }];
+    let prj = s.project_mut().unwrap();
+    let point = routing3d::ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [130.0, 310.0, 50.0], ..Default::default() };
+    prj.edit_control(f, |c| (c.points, c.follow) = (vec![point], None));
     assert!(through(&s), "not through its control point");
     let listed = run(&mut s, "list_route_rules", json!({})).unwrap();
     assert!(listed["problems"][0].as_str().unwrap().contains("control points are not used"), "{listed}");
@@ -874,7 +874,7 @@ fn a_general_rule_leads_the_wires_it_names() {
     let ducts: Vec<u64> = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect();
     let ruled = |applies_to: RuleTarget, take: Take, object: u64| {
         let mut led = prj.clone();
-        led.layout.route_rules.push(RouteRule { id: 1, applies_to, steps: vec![RouteStep { take, object }] });
+        led.layout.route_rules.push(RouteRule { id: 1, applies_to, steps: vec![RouteStep::Object { take, object }], ..Default::default() });
         Analysis::build(&led)
     };
     let (duct, potential) = ducts
@@ -925,7 +925,7 @@ fn a_general_rule_leads_the_cables() {
     let skipped = |an: &Analysis| cables(an).iter().filter(|i| !i.ruled.skipped.is_empty()).map(|i| i.key.clone()).collect::<Vec<_>>();
     let through = |duct: u64| {
         let mut prj = s.project().unwrap().clone();
-        prj.layout.route_rules.push(RouteRule { id: 1, applies_to: RuleTarget::Cables, steps: vec![RouteStep { take: Take::Through, object: duct }] });
+        prj.layout.route_rules.push(RouteRule { id: 1, applies_to: RuleTarget::Cables, steps: vec![RouteStep::Object { take: Take::Through, object: duct }], ..Default::default() });
         Analysis::build(&prj)
     };
     let plate = layout(&s).enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect::<Vec<_>>();

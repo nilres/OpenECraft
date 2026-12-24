@@ -93,7 +93,7 @@ fn a_wire_is_led_over_the_plate_and_through_a_duct_wall() {
     assert!((lowest - plate_z - it.diameter / 2.0 - manual::LAID_GAP).abs() < 0.1, "{lowest}");
     // The project file keeps it.
     let back: panel::Layout = serde_json::from_str(&serde_json::to_string(&prj.layout).unwrap()).unwrap();
-    assert_eq!(back.controls, prj.layout.controls);
+    assert_eq!(back.laid(), prj.layout.laid());
 }
 
 #[test]
@@ -146,20 +146,13 @@ fn a_route_that_follows_nestles_against_the_other_one_and_goes_along() {
 fn the_wire_that_followed_takes_over_the_points_of_a_deleted_one() {
     let mut prj = followed();
     // The wire is gone from the schematic, its control points stay with the project.
-    for c in &mut prj.layout.controls {
-        if c.key == *LEAD {
-            c.key = "-OLD:1|-OLD:2".into();
-        }
-        if c.follow.as_ref().is_some_and(|f| *f == *LEAD) {
-            c.follow = Some("-OLD:1|-OLD:2".into());
-        }
-    }
-    let kept = prj.layout.controls.clone();
+    prj.layout.route_rules.iter_mut().flat_map(|r| r.keys_mut()).filter(|k| **k == *LEAD).for_each(|k| *k = "-OLD:1|-OLD:2".into());
+    let kept = prj.layout.laid();
     let an = Analysis::build(&prj);
     let (a, b) = (an.routing.item(FIRST).unwrap(), an.routing.item(SECOND).unwrap());
     assert!(a.follows.is_none() && a.controls.len() == 3 && a.controls.iter().all(|q| passes(a, *q)), "{:?}", a.controls);
     assert_eq!(b.follows.as_deref(), Some(FIRST));
-    assert_eq!(prj.layout.controls, kept, "nothing is written: undo brings it back");
+    assert_eq!(prj.layout.laid(), kept, "nothing is written: undo brings it back");
     // Edited, they are its own, and the other one still follows it.
     manual::settle(&mut prj, &an.routing, FIRST);
     let c = manual::control(&prj.layout, FIRST).unwrap();
@@ -400,7 +393,7 @@ fn a_wire_follows_another_one_between_two_places_only() {
     // Without the other one its own points lead it; a point on the stretch beside it ends
     // the following.
     let mut alone = prj.clone();
-    alone.layout.controls.retain(|c| c.key != LEAD);
+    alone.layout.route_rules.retain(|r| r.route().is_none_or(|k| *k != *LEAD));
     let kept = manual::hands(&alone.layout, &|k| k != LEAD).remove(FIRST).unwrap();
     assert!(kept.leader.is_none() && kept.points.len() == 3);
     let mid = plate(&prj, 220.0, 450.0);

@@ -699,7 +699,7 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
         .iter()
         .enumerate()
         .filter(|(_, i)| kind.as_deref().is_none_or(|k| i.kind.key() == k))
-        .filter(|(_, i)| !a.flag("by_hand") || prj.layout.controls.iter().any(|c| c.key == i.key && (!c.points.is_empty() || c.follow.is_some())))
+        .filter(|(_, i)| !a.flag("by_hand") || prj.layout.laying_rule(&i.key).is_some())
         .map(|(idx, i)| {
             let mut v = json!({
                 "key": i.key,
@@ -719,7 +719,7 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
                 "bundles": r.bundles_of(idx),
                 "control_points": control_list(prj, &i.key),
                 "through_control_points": !i.controls.is_empty(),
-                "follows": prj.layout.controls.iter().find(|c| c.key == i.key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string()),
+                "follows": prj.layout.control(&i.key).and_then(|c| c.follow).map(|f| f.to_string()),
                 "layer": routing3d::manual::layer(&prj.layout, &i.key),
                 "automatic_stretches": i.automatic.iter().map(|n| n + 1).collect::<Vec<_>>(),
                 "missed_points": i.missed.iter().map(|n| n + 1).collect::<Vec<_>>(),
@@ -753,19 +753,26 @@ fn rule_json(prj: &Project, n: usize, r: &RouteRule) -> Value {
     let steps: Vec<Value> = r
         .steps
         .iter()
-        .map(|s| {
-            let found = openecraft_core::panel::route_rules::object_name(&prj.layout, s.object);
-            json!({
-                "take": if s.take == Take::Through { "through" } else { "avoid" },
-                "object": s.object,
-                "enclosure": found.as_ref().map(|f| prj.layout.enclosures[f.0].name.clone()),
-                "name": found.map(|f| f.1),
-            })
+        .map(|s| match s {
+            RouteStep::Object { take, object } => {
+                let found = openecraft_core::panel::route_rules::object_name(&prj.layout, *object);
+                json!({
+                    "take": if *take == Take::Through { "through" } else { "avoid" },
+                    "object": object,
+                    "enclosure": found.as_ref().map(|f| prj.layout.enclosures[f.0].name.clone()),
+                    "name": found.map(|f| f.1),
+                })
+            }
+            RouteStep::Point { point } => json!({ "point": point_json(prj, point) }),
+            RouteStep::Beside { beside } => json!({ "beside": beside.route.as_str(), "from": beside.from.map(|p| point_json(prj, &p)), "to": beside.to.map(|p| point_json(prj, &p)) }),
         })
         .collect();
     let mut v = json!({ "position": n + 1, "id": r.id, "steps": steps });
+    if r.slant_end {
+        v["slant_end"] = json!(true);
+    }
     let (key, value) = match &r.applies_to {
-        RuleTarget::Wire(wire) => ("wire", wire.as_str()),
+        RuleTarget::Route(key) => (if r.lays() { "route" } else { "wire" }, key.as_str()),
         RuleTarget::Potential(p) => ("potential", p.as_str()),
         RuleTarget::Class(c) => ("class", c.key()),
         RuleTarget::Cables => ("all", "cables"),
@@ -807,7 +814,7 @@ fn rule_target(prj: &Project, a: &Args) -> Result<Option<RuleTarget>, String> {
         _ => return Err(tr("A routing rule applies to one of these: a wire, a potential, a class, all cables or all wires").into()),
     };
     Ok(Some(match *name {
-        "wire" => RuleTarget::Wire(rule_wire(prj, text)?.into()),
+        "wire" => RuleTarget::Route(rule_wire(prj, text)?.into()),
         "potential" => {
             let known = prj.potential(text).is_some() || Analysis::build(prj).connections.iter().any(|c| c.potential == *text);
             known.then(|| RuleTarget::Potential(text.clone())).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential {}", text)))?
@@ -830,7 +837,7 @@ fn rule_steps(prj: &Project, a: &Args, name: &str, take: Take) -> Result<Option<
     let Some(list) = a.value(name).and_then(Value::as_str) else { return Ok(None) };
     let step = |w: &str| {
         let object = w.parse::<u64>().ok().filter(|&id| openecraft_core::panel::route_rules::object_name(&prj.layout, id).is_some());
-        object.map(|object| RouteStep { take, object }).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable duct or routing path {}", w)))
+        object.map(|object| RouteStep::Object { take, object }).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable duct or routing path {}", w)))
     };
     crate::builtin::common::words(list).into_iter().map(step).collect::<Result<_, _>>().map(Some)
 }
@@ -839,8 +846,9 @@ fn checked_steps(steps: Vec<RouteStep>) -> Result<Vec<RouteStep>, String> {
     if steps.is_empty() {
         return Err(tr("A routing rule needs a cable duct or routing path to run through or to avoid").into());
     }
-    match steps.iter().enumerate().find(|(n, s)| steps[..*n].iter().any(|x| x.object == s.object)) {
-        Some((_, s)) => Err(tr_fmt!("The routing rule names {} twice", s.object)),
+    let objects: Vec<u64> = steps.iter().filter_map(|s| if let RouteStep::Object { object, .. } = s { Some(*object) } else { None }).collect();
+    match objects.iter().enumerate().find(|(n, o)| objects[..*n].contains(o)) {
+        Some((_, o)) => Err(tr_fmt!("The routing rule names {} twice", o)),
         None => Ok(steps),
     }
 }
@@ -865,8 +873,13 @@ fn add_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let mut steps = rule_steps(prj, a, "through", Take::Through)?.unwrap_or_default();
         steps.extend(rule_steps(prj, a, "avoid", Take::Avoid)?.unwrap_or_default());
         let steps = checked_steps(steps)?;
-        let at = rule_place(a, prj.layout.route_rules.len())?;
-        let rule = RouteRule { id: prj.new_id(), applies_to, steps };
+        let mut at = rule_place(a, prj.layout.route_rules.len())?;
+        // The ducts of a wire come before the points it is laid through by hand.
+        if let (None, RuleTarget::Route(key)) = (a.int("position"), &applies_to) {
+            let lays = |r: &RouteRule| r.stands_alone() && r.route().is_some_and(|k| openecraft_core::model::routing3d::same_wire(k.as_str(), key.as_str()));
+            at = prj.layout.route_rules.iter().position(lays).unwrap_or(at);
+        }
+        let rule = RouteRule { id: prj.new_id(), applies_to, steps, ..Default::default() };
         prj.layout.route_rules.insert(at, rule);
         Ok(rule_json(prj, at, &prj.layout.route_rules[at]))
     })
@@ -876,12 +889,15 @@ fn edit_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let at = rule_index(prj, a)?;
         let mut rule = prj.layout.route_rules[at].clone();
+        if rule.lays() {
+            return Err(tr_fmt!("Routing rule {} lays a route by hand: change its control points instead", at + 1));
+        }
         if let Some(applies_to) = rule_target(prj, a)? {
             rule.applies_to = applies_to;
         }
         for (name, take) in [("through", Take::Through), ("avoid", Take::Avoid)] {
             if let Some(steps) = rule_steps(prj, a, name, take)? {
-                rule.steps.retain(|s| s.take != take);
+                rule.steps.retain(|s| !matches!(s, RouteStep::Object { take: t, .. } if *t == take));
                 let from = if take == Take::Through { 0 } else { rule.steps.len() };
                 rule.steps.splice(from..from, steps);
             }
@@ -1020,7 +1036,7 @@ fn freeze_routes(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 /// The control points of route `key`: the enclosure each is relative to and where.
 fn control_list(prj: &Project, key: &str) -> Vec<Value> {
-    let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
+    let Some(c) = prj.layout.control(key) else { return Vec::new() };
     c.points.iter().map(|p| point_json(prj, p)).collect()
 }
 
@@ -1060,7 +1076,7 @@ fn way_json(prj: &Project, it: &routing3d::RoutedItem) -> Vec<Value> {
 
 /// The control points of the route on a face where something stands: it passes in front.
 fn in_front(prj: &Project, it: &routing3d::RoutedItem) -> Vec<Value> {
-    let points = prj.layout.controls.iter().find(|c| c.key == it.key).map_or(&[][..], |c| &c.points);
+    let points = prj.layout.control(&it.key).map_or(Vec::new(), |c| c.points);
     let (half, clearance) = (it.diameter / 2.0, prj.layout.routing.clearance.max(0.0));
     let shown = |(n, p): (usize, &ControlPoint)| {
         let e = prj.layout.enclosures.iter().find(|e| e.id == p.enclosure)?;
@@ -1414,12 +1430,12 @@ fn set_route_slant(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     relay(ctx, a, |prj, an, key| {
-        let now = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+        let now = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow).map(|f| f.to_string());
         let joints = [(Joint::From, "from"), (Joint::To, "to")].map(|(j, name)| (j, name, a.value(name).filter(|v| !v.is_null())));
         let some = joints.iter().any(|j| j.2.is_some());
         let leader = a.str("leader").map(|l| key_of(an, l)).transpose()?;
         // Its own points stay before and after the stretch beside the other route.
-        let own = routing3d::manual::control(&prj.layout, key).filter(|c| some && leader.is_some() && leader != now && (now.is_none() || c.joined())).cloned();
+        let own = routing3d::manual::control(&prj.layout, key).filter(|c| some && leader.is_some() && leader != now && (now.is_none() || c.joined()));
         match leader.as_deref() {
             Some(leader) if some && now.as_deref() == Some(leader) => {}
             Some(leader) => routing3d::manual::follow(prj, &an.routing, &an.wiring, key, leader)?,
@@ -1437,7 +1453,7 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(own) = own {
             routing3d::manual::keep_own(prj, &an.routing, key, &own);
         }
-        let follows = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+        let follows = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow).map(|f| f.to_string());
         Ok(json!({ "follows": follows }))
     })
 }

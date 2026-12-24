@@ -10,7 +10,9 @@ fn led(key: &str, xs: &[f32], follow: Option<&str>) -> RouteControl {
 }
 
 fn layout(controls: Vec<RouteControl>) -> Layout {
-    Layout { controls, ..Default::default() }
+    let mut l = Layout::default();
+    controls.into_iter().zip(1..).for_each(|(c, id)| l.set_control(c, id));
+    l
 }
 
 fn xs(h: &Hand) -> Vec<f32> {

@@ -140,7 +140,7 @@ impl<'a> WireRules<'a> {
     pub fn applies(&self, n: usize, from: &str, to: &str, potential: &str, class: impl FnOnce() -> Class) -> bool {
         let r = &self.layout.route_rules[n];
         match &r.applies_to {
-            RuleTarget::Route(_) => self.of.get(&ends(from, to)).is_some_and(|of| of.contains(&n)) ,
+            RuleTarget::Route(_) => self.of.get(&ends(from, to)).is_some_and(|of| of.contains(&n)),
             RuleTarget::Class(_) => names(r, RouteKind::Wire, potential, class()),
             _ => names(r, RouteKind::Wire, potential, Class::default()),
         }
@@ -178,7 +178,7 @@ impl<'a> WireRules<'a> {
     }
 }
 
-/ Marks the steps whose rule is below the one that lays the route `key` by hand ([`Step::below`]).
+/// Marks the steps whose rule is below the one that lays the route `key` by hand ([`Step::below`]).
 fn mark_below(layout: &Layout, key: &str, steps: &mut [Step]) {
     let Some(hand) = by_hand(layout, key).filter(|_| !steps.is_empty()) else { return };
     let above: Vec<u64> = layout.route_rules[..hand].iter().map(|r| r.id).collect();
@@ -283,8 +283,8 @@ pub fn follow<T>(steps: &[Step], usable: bool, mut attempt: impl FnMut(&Steps) -
     (found, ruled)
 }
 
-/ [`follow`] for a route that may be laid by hand: the steps below the rule that does it ([`Step::below`]) hold only
-/ where one above it leads the route.
+/// [`follow`] for a route that may be laid by hand: the steps below the rule that does it ([`Step::below`]) hold only
+/// where one above it leads the route.
 pub fn follow_first<T>(steps: &[Step], usable: bool, mut attempt: impl FnMut(&Steps) -> Option<T>) -> (Option<T>, Ruled) {
     let before = steps.iter().position(|s| s.below).unwrap_or(steps.len());
     let first = follow(&steps[..before], usable, &mut attempt);

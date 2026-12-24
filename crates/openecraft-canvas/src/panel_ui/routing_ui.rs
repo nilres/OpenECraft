@@ -763,7 +763,7 @@ impl PanelUi {
     pub(super) fn control_handles(&self, prj: &Project, an: &Analysis) -> Vec<Handle> {
         let Some(key) = self.control_key(an) else { return Vec::new() };
         let key = key.as_str();
-        let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
+        let Some(c) = prj.layout.control(key) else { return Vec::new() };
         let item = an.routing.item(key);
         // One that follows another route all its way is not led by its own.
         if c.follow.is_some() && !c.joined() && item.is_none_or(|i| i.follows.is_some() || i.controls.is_empty()) {
@@ -794,7 +794,7 @@ impl PanelUi {
         if self.control_key(an).as_ref() != Some(&menu.key) {
             // A wire to the door: led by commands, but it can follow another one.
             if self.follow_key(an).as_ref() == Some(&menu.key) {
-                let follows = routing3d::manual::control(&prj.layout, &menu.key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+                let follows = routing3d::manual::control(&prj.layout, &menu.key).and_then(|c| c.follow).map(|f| f.to_string());
                 self.follow_menu(ui, prj, an, &menu, follows.as_deref());
                 ui.separator();
             }

@@ -1942,7 +1942,7 @@ pub fn follow(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire], key: 
     let along_ducts = |i: &RoutedItem| wire(i).is_some_and(|w| !super::wire_in_3d(&prj.layout, w) && !super::door_to_plane(&prj.layout, w));
     // What leads it where the route it follows is gone.
     let (mut points, slant_end) = match control(&prj.layout, leader).filter(|c| !c.points.is_empty()) {
-        Some(c) => (c.points.clone(), c.slant_end),
+        Some(c) => (c.points, c.slant_end),
         None if it.kind == RouteKind::Wire && along_ducts(lead) => Default::default(),
         None => points_along(prj, lead),
     };
@@ -1954,8 +1954,7 @@ pub fn follow(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire], key: 
             points.push(point_at(prj, k, q, lead.diameter / 2.0, 0.0));
         }
     }
-    let c = record(prj, key);
-    (c.points, c.slant_end, c.follow) = (without_joints(points), slant_end, Some(leader.into()));
+    prj.edit_control(key, |c| (c.points, c.slant_end, c.follow) = (without_joints(points), slant_end, Some(leader.into())));
     prj.layout.frozen.retain(|f| f.key != key);
     Ok(())
 }

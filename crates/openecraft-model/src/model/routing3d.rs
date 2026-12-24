@@ -458,6 +458,8 @@ impl super::Project {
     pub fn upgrade_route_points(&mut self) {
         let mut layout = std::mem::take(&mut self.layout);
         layout.upgrade_points(&mut |_| self.new_id());
+        // The merge driver leaves the rule of a route no side had converted without one.
+        layout.route_rules.iter_mut().filter(|r| r.id == 0).for_each(|r| r.id = self.new_id());
         self.layout = layout;
         let ids: std::collections::BTreeMap<String, u64> = self.layout.route_rules.iter().filter(|r| r.lays()).filter_map(|r| Some((r.route()?.to_string(), r.id))).collect();
         let mut baselines = std::mem::take(&mut self.baselines);
