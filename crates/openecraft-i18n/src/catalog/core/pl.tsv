@@ -974,9 +974,11 @@ Input voltage	Napięcie wejściowe
 Inputs from	Wejścia z
 Inrush current	Prąd załączania
 Inside (°C)	Wewnątrz (°C)
+Inspected circuit {}	Sprawdzany obwód {}
 Inspection and test report: SELV, PELV and separation	Protokół z badań odbiorczych: SELV, PELV i separacja
 Inspection and test report: data	Protokół z badań odbiorczych: dane
 Inspection and test report: summary	Protokół z badań odbiorczych: podsumowanie
+Inspection item {}	Pozycja protokołu badań {}
 Installation altitude	Wysokość ustawienia
 Installation date	Data montażu
 Installation device	Aparat instalacyjny
@@ -1103,6 +1105,7 @@ Litre per minute	Litr na minutę
 Litre per second	Litr na sekundę
 Living room	Pokój dzienny
 Load calculation	Obliczenie obciążenia
+Load row {}	Wiersz obciążenia {}
 Loads and power supplies	Odbiorniki i zasilacze
 Loads behind it: {}	Odbiorniki za nim: {}
 Location of the page	Miejsce montażu strony
@@ -1677,6 +1680,7 @@ Power supply	Zasilanie
 Power supply AC/DC	Zasilacz AC/DC
 Power supply and transformers	Zasilanie i transformatory
 Power supply load budget	Bilans obciążenia zasilaczy
+Power supply row {}	Wiersz zasilacza {}
 Power supply system (feeders as levels)	System zasilania (odpływy jako poziomy)
 PowerPoint presentation	Prezentacja programu PowerPoint
 Pre-arcing energy	Energia przedłukowa
@@ -2172,6 +2176,7 @@ Switch-disconnector 4-pole, automatic tripping	Rozłącznik 4-biegunowy, wyzwala
 Switch-disconnector 4-pole, rotary operated	Rozłącznik 4-biegunowy, z napędem obrotowym
 Switches / Sensors	Łączniki / czujniki
 Switches, pushbuttons	Łączniki, przyciski
+Switchgear assembly {}	Rozdzielnica {}
 Switching frequency	Częstość łączeń
 Switching output	Wyjście łączeniowe
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nie należy do żadnego urządzenia: nie jest umieszczeniem funkcji

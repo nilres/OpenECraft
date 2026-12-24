@@ -232,6 +232,7 @@ impl Remote {
     }
 
     pub fn sign_in(&mut self) {
+        openecraft_client::pins::connect_again(&self.url);
         let password = std::mem::take(&mut self.password);
         let remember = self.sign_in.remember && self.can_remember();
         self.reset_sign_in(self.shared.is_some() && self.link == Link::SignedOut);
@@ -370,7 +371,7 @@ impl Remote {
     pub fn use_saved_sign_in(&mut self) {
         if self.shared.is_some() && self.link == Link::SignedOut { self.reset_sign_in(true); }
         self.sign_in.checked = false;
-        self.list();
+        self.list_again();
     }
 
     pub fn has_saved_sign_in(&self) -> bool {

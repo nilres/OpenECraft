@@ -206,6 +206,7 @@ impl Vault {
 
     /// Signs in with the Vault account, or takes the session of the access token.
     pub fn sign_in(&mut self) {
+        openecraft_client::pins::connect_again(&self.url);
         let endpoint = self.endpoint();
         let req = if self.user.trim().is_empty() && !self.token.trim().is_empty() {
             endpoint.session()
