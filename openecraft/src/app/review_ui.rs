@@ -113,7 +113,12 @@ impl App {
         let comments = self.review_ui.shown_comments(self.session.page, selected);
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("Comments ({} open)", open));
-            for c in &comments {
+            let mut above = "";
+            for (heading, c) in &comments {
+                if *heading != above {
+                    ui.strong(*heading);
+                    above = heading;
+                }
                 let this = selected == Some(Target::Comment { id: c.id, row: c.row });
                 let mut job = egui::text::LayoutJob::default();
                 let normal = egui::TextFormat { color: ui.visuals().text_color(), ..Default::default() };

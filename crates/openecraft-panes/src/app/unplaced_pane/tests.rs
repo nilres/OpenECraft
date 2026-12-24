@@ -35,13 +35,13 @@ fn device_functions(prj: &Project, db: &PartsDb) -> Vec<Unplaced> {
 }
 
 fn pane_groups(pane: &UnplacedPane) -> Vec<(&'static str, Devices<Unplaced>)> {
-    pane.groups().into_iter().map(|(title, devices)| (title, devices.into_iter().map(|(tag, items)| (tag, items.into_iter().cloned().collect())).collect())).collect()
+    UnplacedPane::groups(&pane.kept).into_iter().map(|(title, devices)| (title, devices.into_iter().map(|(tag, items)| (tag, items.into_iter().cloned().collect())).collect())).collect()
 }
 
 /// Shows the pane and brings it up to date.
 fn update(pane: &mut UnplacedPane, s: &mut Session, db: &PartsDb) {
     pane.shown = true;
-    pane.update(s, &plugins(), db);
+    pane.update(s, &plugins(), &PaneViews::default(), db);
 }
 
 #[test]
@@ -69,7 +69,7 @@ fn the_rows_are_reused_and_follow_edits_undo_the_catalog_and_the_language() {
     let mut s = Session::new(sample::demo_project(), None);
     let mut db = PartsDb::new(vec![]);
     let mut pane = UnplacedPane::default();
-    pane.update(&mut s, &plugins(), &db);
+    pane.update(&mut s, &plugins(), &PaneViews::default(), &db);
     assert_eq!(s.views_evaluated(), 0, "not shown: nothing");
     update(&mut pane, &mut s, &db);
     let original: Vec<Unplaced> = pane.entries().cloned().collect();
@@ -119,7 +119,7 @@ fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
     off.set_enabled("project_views", false);
     let db = PartsDb::default();
     let mut pane = UnplacedPane { shown: true, ..Default::default() };
-    pane.update(&mut s, &off, &db);
+    pane.update(&mut s, &off, &PaneViews::default(), &db);
     assert!(pane.entries().next().is_none() && pane.error.is_some());
     assert!(pane.is_current(&s, &db), "the error holds: no repaint and no new request every frame");
 }
@@ -130,7 +130,7 @@ fn a_frame_draws_the_pane() {
     let mut s = Session::new(sample::demo_project(), None);
     let (mut pane, db) = (UnplacedPane::default(), PartsDb::default());
     for _ in 0..4 {
-        pane.update(&mut s, &plugins(), &db);
+        pane.update(&mut s, &plugins(), &PaneViews::default(), &db);
         ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
             pane.ui(ui, &s, &db);
         })
@@ -147,7 +147,7 @@ fn the_rows_come_back_when_the_plugin_of_the_view_is_switched_on_again() {
     let (mut pane, db) = (UnplacedPane { shown: true, ..Default::default() }, PartsDb::default());
     let mut off = plugins();
     off.set_enabled("project_views", false);
-    pane.update(&mut s, &off, &db);
+    pane.update(&mut s, &off, &PaneViews::default(), &db);
     assert!(pane.error.is_some());
     s.plugins_changed();
     s.refresh(&plugins(), false);
