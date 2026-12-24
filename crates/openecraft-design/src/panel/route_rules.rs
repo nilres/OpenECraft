@@ -438,6 +438,8 @@ pub fn problems(prj: &Project, wiring: &[RoutedWire], cables: &[RuledCable], lea
 pub struct RuledCable<'a> {
     pub tag: &'a str,
     pub class: Class,
+    /// The enclosures it runs through.
+    pub enclosures: &'a [usize],
     pub ruled: &'a Ruled,
 }
 
@@ -483,8 +485,11 @@ fn general_problems(prj: &Project, (n, r): (usize, &RouteRule), number: &HashMap
     if !known {
         say(crate::issue!(Severity::Warning, None, "Routing rule {}: it applies to nothing in the panel layout ({})", n, target_text(r)), "nothing".into());
     }
-    let mut hand: Vec<String> = wires.iter().filter(|w| by_hand(layout, &format!("{}|{}", w.from, w.to))).map(|w| format!("{} – {}", w.from, w.to)).collect();
-    hand.extend(cables.iter().filter(|c| names(r, RouteKind::Cable, "", c.class) && by_hand(layout, c.tag)).map(|c| c.tag.to_string()));
+    // Only in the line-ups the ducts and paths of the rule are in: it has nothing to do with the others.
+    let lineups = lineups(layout);
+    let near: Vec<usize> = r.steps.iter().filter_map(|s| object(layout, s.object)).filter_map(|(ei, _)| lineups.iter().find(|l| l.contains(&ei))).flatten().copied().collect();
+    let mut hand: Vec<String> = wires.iter().filter(|w| near.contains(&w.enclosure) && by_hand(layout, &format!("{}|{}", w.from, w.to))).map(|w| format!("{} – {}", w.from, w.to)).collect();
+    hand.extend(cables.iter().filter(|c| names(r, RouteKind::Cable, "", c.class) && c.enclosures.iter().any(|ei| near.contains(ei)) && by_hand(layout, c.tag)).map(|c| c.tag.to_string()));
     if !hand.is_empty() {
         say(crate::issue!(Severity::Info, None, "Routing rule {}: what has control points or follows another route is not led by it: {}", n, some(&hand)), "by hand".into());
     }

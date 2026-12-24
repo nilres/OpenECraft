@@ -195,7 +195,7 @@ impl Edit {
 fn preview(prj: &Project, def: &ReportDef, steps: &ReportSteps, known: Option<Arc<DerivedRows>>, keep: &dyn Fn(Arc<DerivedRows>), cancelled: &dyn Fn() -> bool) -> Result<Preview, String> {
     report_def::check(prj, def)?;
     openecraft_core::frame::with_column_offsets(prj, || {
-        let needed = known.is_none() && def.root.analysed();
+        let needed = known.is_none() && def.root.analysed() && !def.is_step();
         let an = needed.then(|| openecraft_analysis::builtin_analysis(prj));
         let made = an.as_ref().and_then(|an| DerivedRows::of(prj, an, &def.root)).map(Arc::new);
         if let Some(rows) = &made {

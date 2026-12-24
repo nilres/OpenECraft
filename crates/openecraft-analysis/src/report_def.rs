@@ -57,8 +57,12 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
     }
 }
 
-/// The areas a definition without a code step declares ([`Report::areas`]).
+/// The areas a definition declares without those of its code step ([`Report::areas`]): none when the step makes the
+/// whole table.
 pub fn areas(def: &ReportDef) -> Vec<Area> {
+    if def.is_step() {
+        return Vec::new();
+    }
     PROJECT.iter().chain(root_areas(&def.root)).copied().collect()
 }
 
@@ -181,7 +185,7 @@ fn fitted(step: &str, mut t: Table, pages: usize) -> Result<Table, String> {
 
 /// [`run`] on a project without its analysis: it is built only when the root needs it.
 pub fn run_alone(prj: &Project, def: &ReportDef) -> Result<Table, String> {
-    let an = if def.root.analysed() { Analysis::build(prj) } else { Analysis::default() };
+    let an = if def.root.analysed() && !def.is_step() { Analysis::build(prj) } else { Analysis::default() };
     run(prj, &an, def)
 }
 
@@ -189,22 +193,37 @@ pub fn run_alone(prj: &Project, def: &ReportDef) -> Result<Table, String> {
 /// the objects of the root do not have is refused. `an` is the analysis of `prj`, read by roots that are
 /// [`ReportRoot::analysed`].
 pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, String> {
-    run_until(prj, DerivedRows::of(prj, an, &def.root).as_ref(), def, &|| false)
+    let derived = if def.is_step() { None } else { DerivedRows::of(prj, an, &def.root) };
+    run_until(prj, derived.as_ref(), def, &|| false)
 }
 
 /// [`run`] through a reader of the queries: the project as [`PROJECT`] has it and the areas of
 /// the analysis the root reads.
 fn run_in(rd: &Reader, def: &ReportDef) -> Result<Table, String> {
+    if def.is_step() {
+        return Ok(Table::default());
+    }
     let prj = rd.view(&PROJECT);
     // Found by the address of the project: the scope of the caller is not that of the view.
     with_column_offsets(&prj, || run_until(&prj, DerivedRows::read(&prj, rd, &def.root).as_ref(), def, &|| false))
+}
+
+/// What checking the targets of the rows of `step` reads: the pages, but nothing for a definition that is only a step
+/// that does not read them. Its targets come from the analysis (the index has the pages of the devices), which is
+/// another when these pages move, and the definition is not to be computed again for the other edits of a page.
+fn target_reads(def: &ReportDef, step: &StepReads) -> &'static [Area] {
+    if def.is_step() && !step.areas.contains(&Area::Pages) { &[] } else { &[Area::Pages] }
 }
 
 /// [`run_in`] and its code step `step`, as [`run_with`] runs them.
 fn run_stepped(rd: &Reader, def: &ReportDef, step: Option<&StepReads>) -> Result<Table, String> {
     let table = run_in(rd, def)?;
     match step {
-        Some(step) => fitted(&def.code, (step.run)(rd, table)?, rd.project(&[Area::Pages]).pages.len()),
+        Some(step) => {
+            let table = (step.run)(rd, table)?;
+            let pages = rd.project(target_reads(def, step)).pages.len();
+            fitted(&def.code, table, pages)
+        }
         None => Ok(table),
     }
 }
@@ -233,6 +252,9 @@ pub fn check(prj: &Project, def: &ReportDef) -> Result<(), String> {
 /// the project and the language are the same.
 pub fn run_until(prj: &Project, derived: Option<&DerivedRows>, def: &ReportDef, cancelled: &dyn Fn() -> bool) -> Result<Table, String> {
     check(prj, def)?;
+    if def.is_step() {
+        return Ok(Table::default());
+    }
     // The rows of an analysis reach no device.
     let _kept = (!def.root.analysed()).then(|| keep_device_symbols(prj));
     // A format that only names a property of a row is its value: most columns of the shipped definitions, for which the

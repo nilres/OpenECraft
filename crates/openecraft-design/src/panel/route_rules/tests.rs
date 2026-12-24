@@ -219,14 +219,16 @@ fn a_general_rule_is_reported_once_for_each_reason() {
         general(53, RuleTarget::Cables, &[(Take::Through, 9)]),
     ]);
     layout.enclosures[0].paths.push(RoutingPath { id: 9, name: "P1".into(), kind: PathKind::Wires, ..Default::default() });
-    layout.controls = vec![RouteControl { key: "-K9:1|-X1:9".into(), points: vec![ControlPoint::default()], ..Default::default() }];
+    // The second one is in the other cabinet, which the rules have nothing to do with.
+    layout.controls = ["-K9:1|-X1:9", "-K8:1|-X1:8"].map(|key| RouteControl { key: key.into(), points: vec![ControlPoint::default()], ..Default::default() }).into();
     let step = |rule: u64, index: usize, take: Take, object: u64| Step { rule, index, take, object, at: 0.0 };
     let mut wiring: Vec<RoutedWire> = (1..=5).map(|n| routed(&format!("-K{n}:2"), &format!("-X1:{n}"), "24V", vec![(step(51, 1, Take::Avoid, 1), None)])).collect();
     wiring[0].ruled.skipped.push((step(51, 0, Take::Through, 3), Some(50)));
     wiring.push(routed("-K9:1", "-X1:9", "24V", Vec::new()));
+    wiring.push(RoutedWire { enclosure: 1, ..routed("-K8:1", "-X1:8", "24V", Vec::new()) });
     let refused = Ruled { led: false, skipped: vec![(step(53, 0, Take::Through, 9), None)] };
     let prj = Project { layout, ..Default::default() };
-    let cables = [RuledCable { tag: "-W1", class: Class::Power, ruled: &refused }];
+    let cables = [RuledCable { tag: "-W1", class: Class::Power, enclosures: &[0], ruled: &refused }];
     let said: Vec<String> = problems(&prj, &wiring, &cables, &|_| false).iter().map(|i| i.message()).filter(|m| !m.starts_with("Routing rule 1:")).collect();
     let name = prj.layout.enclosures[0].name.clone();
     assert_eq!(said, [
