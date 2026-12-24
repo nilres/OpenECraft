@@ -6,8 +6,8 @@ use crate::{Ctx, Effect, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
 use openecraft_core::collab::FunctionRight;
-use openecraft_core::analysis::Analysis;
-use openecraft_core::issue::Severity;
+use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::report_queries::Area;
 use openecraft_i18n::tr_const;
 use serde_json::Value;
 
@@ -40,6 +40,7 @@ pub mod process;
 pub mod properties;
 pub mod prompts;
 pub mod racks;
+pub mod records;
 pub mod regions;
 pub mod reports;
 pub mod rooms;
@@ -148,14 +149,15 @@ pub fn check_names() -> Vec<String> {
 }
 
 pub fn plugins() -> Vec<Box<dyn Plugin>> {
-    plugins_with(simulation::Models::default(), reports::Reports::default(), languages::Translators::default(), scripts::Commands::default())
+    plugins_with(simulation::Models::default(), reports::Reports::default(), languages::Translators::default(), scripts::Commands::default(), records::Kinds::default())
 }
 
 /// The built-in plugins of a host: the simulation reads the device models of all
 /// its plugins from `models`, the report blocks their reports from `reports`, `machine_translate` their
-/// translators from `translators`, the stored scripts the commands they may call from `commands`.
-pub fn plugins_with(models: simulation::Models, reports: reports::Reports, translators: languages::Translators, commands: scripts::Commands) -> Vec<Box<dyn Plugin>> {
-    vec![Box::new(ProjectChecks), Box::new(ProjectReports), Box::new(ProjectExports), Box::new(ProjectImports), Box::new(Statistics), Box::new(PanelChecks), Box::new(PanelManufacturing), Box::new(PartLifecycle), Box::new(buildings::Buildings), Box::new(check_settings::CheckSettings), Box::new(config::Configurator), Box::new(device_boxes::DeviceBoxes), Box::new(devices::Devices), Box::new(drawing::Drawing), Box::new(electrical::Electrical), Box::new(engineering::Engineering), Box::new(field::FieldWiring), Box::new(grid::GridOperator), Box::new(harnesses::Harnesses), Box::new(installation::Installation), Box::new(integration::Integration), Box::new(languages::Languages::new(translators)), Box::new(library::Library), Box::new(lighting::Lighting), Box::new(management::Management), Box::new(numbering::Numbering), Box::new(pages::Pages), Box::new(panel::Panel), Box::new(plc::Plc), Box::new(plugs::Plugs), Box::new(potentials::Potentials), Box::new(preplanning::Preplanning), Box::new(process::Process), Box::new(properties::Properties), Box::new(prompts::Prompts), Box::new(racks::Racks), Box::new(regions::Regions), Box::new(reports::ReportBlocks::new(reports)), Box::new(rooms::Rooms), Box::new(routing::Routing), Box::new(scripts::Scripts::new(commands)), Box::new(settings::Settings), Box::new(sheets::Sheets), Box::new(simulation::Simulation::new(models)), Box::new(singleline::SingleLine), Box::new(standards::StandardsPlugin), Box::new(structure::Structure), Box::new(tables::Tables), Box::new(templates::Templates), Box::new(terminals::Terminals), Box::new(views::ProjectViews), Box::new(wiring::Wiring)]
+/// translators from `translators`, the stored scripts the commands they may call from `commands`,
+/// the records of plugins their kinds from `kinds`.
+pub fn plugins_with(models: simulation::Models, reports: reports::Reports, translators: languages::Translators, commands: scripts::Commands, kinds: records::Kinds) -> Vec<Box<dyn Plugin>> {
+    vec![Box::new(ProjectChecks), Box::new(ProjectReports), Box::new(ProjectExports), Box::new(ProjectImports), Box::new(Statistics), Box::new(PanelChecks), Box::new(PanelManufacturing), Box::new(PartLifecycle), Box::new(buildings::Buildings), Box::new(check_settings::CheckSettings), Box::new(config::Configurator), Box::new(device_boxes::DeviceBoxes), Box::new(devices::Devices), Box::new(drawing::Drawing), Box::new(electrical::Electrical), Box::new(engineering::Engineering), Box::new(field::FieldWiring), Box::new(grid::GridOperator), Box::new(harnesses::Harnesses), Box::new(installation::Installation), Box::new(integration::Integration), Box::new(languages::Languages::new(translators)), Box::new(library::Library), Box::new(lighting::Lighting), Box::new(management::Management), Box::new(numbering::Numbering), Box::new(pages::Pages), Box::new(panel::Panel), Box::new(plc::Plc), Box::new(plugs::Plugs), Box::new(potentials::Potentials), Box::new(preplanning::Preplanning), Box::new(process::Process), Box::new(properties::Properties), Box::new(prompts::Prompts), Box::new(racks::Racks), Box::new(records::Records::new(kinds)), Box::new(regions::Regions), Box::new(reports::ReportBlocks::new(reports)), Box::new(rooms::Rooms), Box::new(routing::Routing), Box::new(scripts::Scripts::new(commands)), Box::new(settings::Settings), Box::new(sheets::Sheets), Box::new(simulation::Simulation::new(models)), Box::new(singleline::SingleLine), Box::new(standards::StandardsPlugin), Box::new(structure::Structure), Box::new(tables::Tables), Box::new(templates::Templates), Box::new(terminals::Terminals), Box::new(views::ProjectViews), Box::new(wiring::Wiring)]
 }
 
 /// The built-in reports of `openecraft_analysis::reports` as a plugin, so that the Reports
@@ -174,6 +176,8 @@ impl Plugin for ProjectReports {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.reports.extend(openecraft_analysis::reports::builtin());
+        // The definitions of a project can name the steps of the built-in reports too.
+        reg.report_steps.extend(openecraft_analysis::reports::steps().values().cloned());
         reg.report_source(openecraft_analysis::report_def::reports);
         Ok(())
     }
@@ -256,23 +260,26 @@ impl Plugin for Statistics {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.command_ctx("project_statistics", tr_const!("Key figures of the project: pages, symbols, wires, devices, parts, cables and check results"), vec![], |c, _| {
             let prj = c.project();
-            Ok(figures(prj, &openecraft_analysis::checked_analysis(prj)).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
+            Ok(figures(prj, &openecraft_analysis::checked_analysis(prj).issues).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
         })
-        .report("project_statistics", tr_const!("Project statistics"), |prj, an| {
-            let mut table = Table::new([tr_const!("Figure"), tr_const!("Count")]);
-            for (_, title, n) in figures(prj, an) {
-                table.push(vec![openecraft_i18n::tr(title).to_string(), n.to_string()], None);
-            }
-            Ok(table)
-        })
+        .report("project_statistics", tr_const!("Project statistics"), |prj, an| Ok(statistics_table(prj, &an.issues)))
+        .reads(&[Area::Pages, Area::Rest, Area::Issues], None, |rd| Ok(statistics_table(rd.project(&[Area::Pages, Area::Rest]), rd.issues())))
         .exporter("device_tags", tr_const!("Device tags (text)"), "txt", |prj| Ok(openecraft_core::structure::device_tags(prj).into_iter().map(|t| t + "\n").collect()));
         Ok(())
     }
 }
 
+fn statistics_table(prj: &Project, issues: &[Issue]) -> Table {
+    let mut table = Table::new([tr_const!("Figure"), tr_const!("Count")]);
+    for (_, title, n) in figures(prj, issues) {
+        table.push(vec![openecraft_i18n::tr(title).to_string(), n.to_string()], None);
+    }
+    table
+}
+
 /// (JSON key, title, value) of each figure.
-fn figures(prj: &Project, an: &Analysis) -> Vec<(&'static str, &'static str, usize)> {
-    let count = |s: Severity| an.issues.iter().filter(|i| i.severity == s).count();
+fn figures(prj: &Project, issues: &[Issue]) -> Vec<(&'static str, &'static str, usize)> {
+    let count = |s: Severity| issues.iter().filter(|i| i.severity == s).count();
     vec![
         ("pages", tr_const!("Pages"), prj.pages.len()),
         ("symbols", tr_const!("Symbols"), prj.pages.iter().map(|p| p.symbols.len()).sum()),
@@ -379,7 +386,7 @@ pub const TYPED: &[&str] = &[
     "open_templates", "unpaired_functions", "place_open_template",
     // electrical, field, grid, installation
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
-    "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_place", "field_add_outline", "field_route",
+    "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_edit_segment", "field_place", "field_add_outline", "field_route",
     "field_add_bond", "field_add_accessory", "field_remove", "field_rules", "field_plan", "grid_settings", "import_grid_profiles",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "generate_meter_cabinet",
     "add_installation_plan_pages", "place_circuit_device", "write_circuit_cables", "set_plan_symbol", "list_knx_devices", "number_knx_addresses",
@@ -412,6 +419,8 @@ pub const TYPED: &[&str] = &[
     "exchange_connection_ends", "set_connection_point_end",
     // views
     "define_view", "delete_view",
+    // records of plugins
+    "list_record_kinds", "list_records", "set_record", "delete_record",
     // stored scripts
     "list_scripts", "define_script", "delete_script",
     // statistics

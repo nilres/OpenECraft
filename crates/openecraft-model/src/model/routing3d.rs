@@ -285,6 +285,14 @@ pub struct RouteRule {
 pub enum RuleTarget {
     /// One wire by its two ends (`-K1:2|-X1:1`, `crate::routing3d::wire_key`), either way round.
     Wire(super::device_ref::RouteText),
+    /// Every wire of the potential (as the wiring shows it), and a cable all of whose cores carry it.
+    Potential(String),
+    /// Every wire and cable of the class.
+    Class(Class),
+    /// Every cable.
+    Cables,
+    /// Every wire that is no core of a cable.
+    Wires,
 }
 
 impl Default for RuleTarget {
@@ -294,15 +302,19 @@ impl Default for RuleTarget {
 }
 
 impl RouteRule {
-    /// The key of the wire it applies to, bound to its devices by id in memory.
-    pub fn wire(&self) -> &super::device_ref::RouteText {
-        let RuleTarget::Wire(key) = &self.applies_to;
-        key
+    /// The key of the one wire it applies to, bound to its devices by id in memory; `None` for a general rule.
+    pub fn wire(&self) -> Option<&super::device_ref::RouteText> {
+        match &self.applies_to {
+            RuleTarget::Wire(key) => Some(key),
+            _ => None,
+        }
     }
 
-    pub fn wire_mut(&mut self) -> &mut super::device_ref::RouteText {
-        let RuleTarget::Wire(key) = &mut self.applies_to;
-        key
+    pub fn wire_mut(&mut self) -> Option<&mut super::device_ref::RouteText> {
+        match &mut self.applies_to {
+            RuleTarget::Wire(key) => Some(key),
+            _ => None,
+        }
     }
 }
 

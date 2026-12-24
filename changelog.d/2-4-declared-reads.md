@@ -1,0 +1,1 @@
+- **Project statistics follow the checks:** the errors and warnings counted by the report "Project statistics" are those of the checks that ended last, also when the report was opened while they were still running.

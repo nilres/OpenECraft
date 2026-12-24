@@ -670,8 +670,15 @@ impl App {
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
             T::PluginPanes => {
-                if let Some((pg, id)) = super::plugins_ui::plugin_panes(ui, &mut self.plugins_ui, &self.plugins, self.current, &self.session.prj, self.session.prj.generation()) {
-                    self.goto(pg, id);
+                use super::plugins_ui::{plugin_panes, run_named, PaneAnswer};
+                match plugin_panes(ui, &mut self.plugins_ui, &self.plugins, self.current, &self.session.prj, self.session.prj.generation()) {
+                    Some(PaneAnswer::Goto(pg, id)) => self.goto(pg, id),
+                    Some(PaneAnswer::Record(step)) => {
+                        if let Err(e) = step.and_then(|(name, args)| run_named(&mut self.session, &self.plugins, name, args)) {
+                            self.notify_error(ui.ctx(), e);
+                        }
+                    }
+                    None => {}
                 }
             }
             T::Assistant => self.assistant_pane(ui),

@@ -78,6 +78,7 @@ Calculate	Beräkna
 Calculating …	Beräknar …
 Cancel	Avbryt
 Cannot read {}: {}	Det går inte att läsa {}: {}
+Cannot run git: {}	Kan inte köra git: {}
 Cannot start {}: {}	Det går inte att starta {}: {}
 Cannot write {}: {}	Det går inte att skriva {}: {}
 Catalog	Katalog
@@ -315,6 +316,7 @@ Input	Ingång
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll
 Inspector	Besiktningsman
+Install	Installera
 Installation	Uppställning
 Installation site	Uppställningsplats
 Installer	Installatör
@@ -381,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Last
 Loaded circuits bunched together	Belastade kretsar förlagda tillsammans
 Loading…	Läser in…
+Loads	Laster
 Location	Placering
 Location (+)	Placering (+)
 Locked	Låst
@@ -977,6 +980,7 @@ access denied	åtkomst nekad
 approved	godkänd
 bonded	ansluten
 file or folder not found	filen eller mappen hittades inte
+git {} failed: {}	git {} misslyckades: {}
 landscape	liggande
 left	vänster
 missing	saknas
@@ -1009,6 +1013,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
 {} is missing at this revision	{} saknas i denna revision
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
+{} is not a number	{} är inget tal
 {} is not defined	{} är inte definierad
 {} is used by: {}	{} används av: {}
 {} lx	{} lx

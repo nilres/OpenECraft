@@ -23,6 +23,7 @@ fn main() -> eframe::Result {
     env_logger::init();
     io::install_computer();
     io::install_ids();
+    openecraft_client::pins::install();
     io::install_settings();
     // `--system-title-bar` keeps the title bar of the system from the start and turns its
     // setting on: for graphics drivers that draw the window shifted without it (#339).

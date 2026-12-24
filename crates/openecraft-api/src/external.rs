@@ -36,8 +36,14 @@ pub const TIMEOUT: Duration = Duration::from_secs(300);
 /// Longest it may take for an event, which comes with every change and has no result to wait for.
 const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
 
+/// Longest it may take to check a deletion, for which the user waits.
+const REMOVAL_TIMEOUT: Duration = Duration::from_secs(2);
+
 /// The time a program gets for `request`, with `longest` for a command.
 fn time_for(request: &Value, longest: Duration) -> Duration {
+    if request["method"] == "before_removal" {
+        return longest.min(REMOVAL_TIMEOUT);
+    }
     if request["method"] == "event" || request["method"] == "events" { longest.min(EVENT_TIMEOUT) } else { longest }
 }
 
@@ -45,19 +51,42 @@ fn time_for(request: &Value, longest: Duration) -> Duration {
 pub type Transport = Arc<dyn Fn(&Value) -> Result<Value, String> + Send + Sync>;
 
 #[derive(Deserialize)]
-struct Manifest {
+pub(crate) struct Manifest {
     #[serde(flatten)]
-    info: Info,
-    #[serde(default = "api_version")]
+    pub(crate) info: Info,
+    /// The lowest API version the plugin runs with.
+    #[serde(default = "first_api")]
     api: u32,
+    /// The highest one; without it every later version.
+    #[serde(default)]
+    api_max: Option<u32>,
     run: Vec<String>,
     /// `false`: its entries need no drawings unless one says otherwise (`"graphics"` of an entry).
     #[serde(default = "yes")]
     graphics: bool,
 }
 
-fn api_version() -> u32 {
-    API_VERSION
+fn first_api() -> u32 {
+    1
+}
+
+/// The manifest of the plugin in folder `dir`, refused when it does not run with this API version.
+pub(crate) fn manifest(dir: &Path) -> Result<Manifest, String> {
+    let path = dir.join(MANIFEST);
+    let text = std::fs::read_to_string(&path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+    let m: Manifest = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    match m.api_max {
+        Some(max) if max < API_VERSION || m.api > API_VERSION => {
+            let kind = if m.api > API_VERSION { crate::ErrorKind::NeedsUpgrade } else { crate::ErrorKind::Refused };
+            return Err(crate::coded(kind, tr_fmt!("Plugin {} supports API {} to {}, this OpenECraft has API {}", m.info.id, m.api, max, API_VERSION)));
+        }
+        None if m.api > API_VERSION => return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpenECraft (API {})", m.info.id, m.api))),
+        _ => {}
+    }
+    if m.run.is_empty() {
+        return Err(tr_fmt!("{}: the program to run is missing", path.display()));
+    }
+    Ok(m)
 }
 
 /// Answer to `describe`: what the plugin offers.
@@ -93,6 +122,12 @@ struct Description {
     report_steps: Vec<StepDesc>,
     /// Machine translations of the project texts: answered by `translate` with one translation per line.
     translators: Vec<PaneDesc>,
+    /// Data only: kinds of records the plugin keeps in the project ([`Registry::record_kind`]).
+    record_kinds: Vec<RecordKindDesc>,
+    /// Kinds of operations ([`Registry::operation_kind`]): answered by `apply`.
+    operations: Vec<OperationDesc>,
+    /// Checks asked before objects are deleted: answered by `before_removal`.
+    before_removal: Vec<RemovalDesc>,
     /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
     plc_gateways: Vec<gateway::GatewayDesc>,
 }
@@ -128,6 +163,9 @@ fn event_value(ev: &crate::ProjectEvent) -> Value {
         let mut v = json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command });
         if let Some(c) = &s.cause {
             v["cause"] = json!({ "plugin": c.plugin, "seq": c.seq });
+        }
+        if let Some(o) = &s.operation {
+            v["operation"] = json!(o);
         }
         v
     };
@@ -227,6 +265,46 @@ impl Drop for Outbox {
     fn drop(&mut self) {
         self.flush();
     }
+}
+
+#[derive(Deserialize)]
+struct RemovalDesc {
+    name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
+    #[serde(default)]
+    title: String,
+    /// The kinds of object it is asked about; empty: all.
+    #[serde(default)]
+    kinds: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct OperationDesc {
+    #[serde(flatten)]
+    command: CommandDesc,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    changes: Vec<String>,
+}
+
+/// The answer of `apply`: records to set and to delete, then a changed project; all of it optional.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Applied {
+    records: Vec<Value>,
+    deleted_records: Vec<u64>,
+    project: Option<Value>,
+    result: Value,
+}
+
+#[derive(Deserialize)]
+struct RecordKindDesc {
+    name: String,
+    #[serde(flatten)]
+    kind: openecraft_core::model::records::RecordKind,
 }
 
 #[derive(Deserialize)]
@@ -486,16 +564,42 @@ impl External {
 
     /// The plugin in folder `dir`.
     pub fn open(dir: &Path) -> Result<External, String> {
-        let path = dir.join(MANIFEST);
-        let text = std::fs::read_to_string(&path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-        let m: Manifest = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-        if m.api > API_VERSION {
-            return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpenECraft (API {})", m.info.id, m.api)));
-        }
-        if m.run.is_empty() {
-            return Err(tr_fmt!("{}: the program to run is missing", path.display()));
-        }
+        let m = manifest(dir)?;
         Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+    }
+}
+
+impl External {
+    fn add_operation(&self, reg: &mut Registry, o: OperationDesc, own: &crate::builtin::records::Kinds) {
+        let (c, t, kinds, id) = (o.command, self.transport.clone(), own.clone(), self.info.id.clone());
+        let (name, g) = (c.name.clone(), c.graphics.unwrap_or(self.graphics));
+        let changes: Vec<&str> = o.changes.iter().map(String::as_str).collect();
+        reg.operation_kind(c.name.clone(), (text(o.title, &c.name), text(c.help, &c.name)), c.params, &changes, move |ctx, args| {
+            let a: Applied = decode(ask(&t, json!({ "method": "apply", "name": name, "params": args.0, "project": project_value(ctx.project(), g)? }))?)?;
+            if let Some(changed) = a.project {
+                crate::host::edit_copy(ctx, |p| {
+                    *p = answered_project(p, changed, g)?;
+                    Ok(())
+                })?;
+            }
+            for record in a.records {
+                let mut record: serde_json::Map<String, Value> = decode(record)?;
+                // The kind by its name in the plugin.
+                if let Some(kind) = record.get("kind").and_then(Value::as_str).filter(|k| !k.contains('.')) {
+                    let key = format!("{id}.{kind}");
+                    record.insert("kind".into(), key.into());
+                }
+                crate::builtin::records::set_record(ctx, &crate::params::Args(&record), &kinds)?;
+            }
+            for id in a.deleted_records {
+                crate::builtin::records::delete_record(ctx, id, &kinds)?;
+            }
+            Ok(a.result)
+        })
+        .effect(c.effect);
+        if let Some(right) = &c.right {
+            reg.right(right);
+        }
     }
 }
 
@@ -987,6 +1091,21 @@ impl Plugin for External {
         }
         for s in desc.symbols {
             reg.symbol(s);
+        }
+        for c in desc.before_removal {
+            let (t, name, g) = (self.transport.clone(), c.name.clone(), c.graphics.unwrap_or(self.graphics));
+            let kinds: Vec<&str> = c.kinds.iter().map(String::as_str).collect();
+            reg.before_removal(c.name.clone(), text(c.title, &c.name), &kinds, move |prj, removed| {
+                let answer = ask(&t, json!({ "method": "before_removal", "name": name, "removed": removed, "project": project_value(prj, g)? }))?;
+                Ok(answer.get("refuse").and_then(Value::as_str).filter(|r| !r.is_empty()).map(String::from))
+            });
+        }
+        let own: crate::builtin::records::Kinds = Arc::new(std::sync::RwLock::new(desc.record_kinds.iter().map(|k| (format!("{}.{}", self.info.id, k.name), k.kind.clone())).collect()));
+        for o in desc.operations {
+            self.add_operation(reg, o, &own);
+        }
+        for k in desc.record_kinds {
+            reg.record_kind(k.name, k.kind);
         }
         for p in desc.panes {
             let (t, name, g) = (self.transport.clone(), p.name.clone(), self.graphics);

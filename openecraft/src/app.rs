@@ -648,6 +648,9 @@ impl App {
         // The tools of the AI assistant beside the commands keep their names.
         let mut plugins = openecraft_session::worker::plugins(Some(openecraft_ui::io::today));
         plugins.load_env();
+        if let Some(dir) = openecraft_client::places::plugins_dir().filter(|d| d.is_dir()) {
+            plugins.load_dir(&dir);
+        }
         for folder in &plugin_folders {
             plugins.load_dir(std::path::Path::new(folder));
         }
@@ -2218,6 +2221,7 @@ impl eframe::App for App {
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
         self.tell_refused_copy(&ctx);
+        openecraft_ui::encryption::trust_dialog(&ctx);
         if self.autosave.take_moved() {
             self.notify_ok(&ctx, tr("The project of the last session is now kept in the browser's file system."));
         }

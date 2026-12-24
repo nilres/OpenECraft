@@ -78,6 +78,7 @@ Calculate	Oblicz
 Calculating …	Obliczanie …
 Cancel	Anuluj
 Cannot read {}: {}	Nie można odczytać {}: {}
+Cannot run git: {}	Nie można uruchomić git: {}
 Cannot start {}: {}	Nie można uruchomić {}: {}
 Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
@@ -319,6 +320,7 @@ Input	Wejście
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych
 Inspector	Sprawdzający
+Install	Zainstaluj
 Installation	Ustawienie
 Installation site	Miejsce instalacji
 Installer	Instalator
@@ -385,6 +387,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Odbiornik
 Loaded circuits bunched together	Obciążone obwody ułożone wspólnie
 Loading…	Ładowanie…
+Loads	Odbiorniki
 Location	Miejsce montażu
 Location (+)	Miejsce montażu (+)
 Locked	Zablokowana
@@ -981,6 +984,7 @@ access denied	odmowa dostępu
 approved	zatwierdzona
 bonded	przyłączone
 file or folder not found	nie znaleziono pliku ani folderu
+git {} failed: {}	git {} nie powiódł się: {}
 landscape	poziomo
 left	w lewo
 missing	brak
@@ -1013,6 +1017,7 @@ yes	tak
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
+{} is not a number	{} nie jest liczbą
 {} is not defined	{} nie jest zdefiniowany
 {} is used by: {}	{} jest używany przez: {}
 {} lx	{} lx

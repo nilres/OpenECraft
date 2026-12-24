@@ -17,7 +17,6 @@
     },
     "type": "object"
   },
-  "minProperties": 1,
   "title": "data.plc_cards",
   "type": "object"
 }

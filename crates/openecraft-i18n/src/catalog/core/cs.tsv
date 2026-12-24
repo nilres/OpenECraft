@@ -965,9 +965,11 @@ Input voltage	Vstupní napětí
 Inputs from	Vstupy z
 Inrush current	Zapínací proud
 Inside (°C)	Uvnitř (°C)
+Inspected circuit {}	Kontrolovaný obvod {}
 Inspection and test report: SELV, PELV and separation	Revizní zpráva: SELV, PELV a oddělení
 Inspection and test report: data	Revizní zpráva: údaje
 Inspection and test report: summary	Revizní zpráva: souhrn
+Inspection item {}	Položka revizní zprávy {}
 Installation altitude	Nadmořská výška instalace
 Installation date	Datum instalace
 Installation device	Instalační přístroj
@@ -1094,6 +1096,7 @@ Litre per minute	Litr za minutu
 Litre per second	Litr za sekundu
 Living room	Obývací pokoj
 Load calculation	Výpočet zatížení
+Load row {}	Řádek zatížení {}
 Loads and power supplies	Spotřebiče a napájecí zdroje
 Loads behind it: {}	Následné spotřebiče: {}
 Location of the page	Umístění stránky
@@ -1665,6 +1668,7 @@ Power supply	Napájení
 Power supply AC/DC	Napájecí zdroj AC/DC
 Power supply and transformers	Napájení a transformátory
 Power supply load budget	Bilance zatížení napájecích zdrojů
+Power supply row {}	Řádek napájecího zdroje {}
 Power supply system (feeders as levels)	Napájecí soustava (vývody jako úrovně)
 PowerPoint presentation	Prezentace PowerPoint
 Pre-arcing energy	Energie předoblouku
@@ -2157,6 +2161,7 @@ Switch-disconnector 4-pole, automatic tripping	Odpínač 4pólový, samočinné 
 Switch-disconnector 4-pole, rotary operated	Odpínač 4pólový, s otočným pohonem
 Switches / Sensors	Spínače / snímače
 Switches, pushbuttons	Spínače, tlačítka
+Switchgear assembly {}	Rozváděč {}
 Switching frequency	Četnost spínání
 Switching output	Spínací výstup
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nepatří k žádnému přístroji: není umístěním funkce
@@ -2787,7 +2792,6 @@ yellow	žlutá
 {} is not a column of the scheme	{} není sloupec schématu
 {} is not a connection point, e.g. -K1:13	{} není přípojný bod, např. -K1:13
 {} is not a name	{} není název
-{} is not a number	{} není číslo
 {} is not a property of {}	{} není vlastností {}
 {} is not a time	{} není čas
 {} is not a variable for whole numbers	{} není proměnná pro celá čísla

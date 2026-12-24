@@ -1,7 +1,7 @@
 //! Drawing of the plant layout (canvas and SVG export): outlines, the route network
-//! with fill and kind of every segment, nodes, placed enclosures and devices, and the
-//! route of one cable highlighted. Plant coordinates are metres; `scale` gives the
-//! drawing units per metre.
+//! with fill and kind of every segment (a closed one faint and dashed), nodes, placed
+//! enclosures and devices, and the route of one cable highlighted. Plant coordinates are
+//! metres; `scale` gives the drawing units per metre.
 
 use super::{Field, FieldText, Plan, SegmentKind};
 use crate::geom::{p, P};
@@ -158,6 +158,8 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, plan: &Plan, origin: P, scale: f32,
             Ink::Highlight
         } else if over {
             Ink::Error
+        } else if s.closed {
+            Ink::Ghost
         } else if s.kind == SegmentKind::DragChain {
             Ink::CrossRef
         } else {
@@ -168,7 +170,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, plan: &Plan, origin: P, scale: f32,
             SegmentKind::DragChain => 1.6,
             _ => 0.5,
         } * if route.contains(&s.id) { 1.8 } else { 1.0 };
-        d.line(qa, qb, width, ink, matches!(s.kind, SegmentKind::Buried | SegmentKind::Free));
+        d.line(qa, qb, width, ink, s.closed || matches!(s.kind, SegmentKind::Buried | SegmentKind::Free));
     }
     for n in &f.nodes {
         d.circle(at(n.x, n.y), (scale * 0.08).clamp(0.4, 1.5), 0.25, Ink::Line, false);

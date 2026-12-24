@@ -78,6 +78,7 @@ Calculate	Beregn
 Calculating …	Beregner …
 Cancel	Annuller
 Cannot read {}: {}	{} kan ikke læses: {}
+Cannot run git: {}	Kan ikke køre git: {}
 Cannot start {}: {}	Kan ikke starte {}: {}
 Cannot write {}: {}	{} kan ikke skrives: {}
 Catalog	Katalog
@@ -315,6 +316,7 @@ Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
 Inspector	Kontrollant
+Install	Installér
 Installation	Opstilling
 Installation site	Opstillingssted
 Installer	Installatør
@@ -381,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Belastning
 Loaded circuits bunched together	Belastede kredse samlet i bundt
 Loading…	Indlæser…
+Loads	Belastninger
 Location	Placering
 Location (+)	Placering (+)
 Locked	Låst
@@ -976,6 +979,7 @@ access denied	adgang nægtet
 approved	godkendt
 bonded	tilsluttet
 file or folder not found	filen eller mappen blev ikke fundet
+git {} failed: {}	git {} mislykkedes: {}
 landscape	liggende
 left	venstre
 missing	mangler
@@ -1008,6 +1012,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not a number	{} er ikke et tal
 {} is not defined	{} er ikke defineret
 {} is used by: {}	{} bruges af: {}
 {} lx	{} lx

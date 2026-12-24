@@ -50,6 +50,7 @@ impl Project {
         ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
         ids.extend(self.preplanning.ids());
+        ids.extend(self.records.keys());
         // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
         ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
         // The bus ports of other devices (PR 5) and the racks (PR 3).
@@ -362,7 +363,7 @@ impl Project {
             let mut route = |t: &mut crate::model::device_ref::RouteText| route_ref(t, &mut held, &mut |text, r| cable(&cables, text, r));
             l.frozen.iter_mut().for_each(|f| route(&mut f.key));
             l.controls.iter_mut().flat_map(|c| std::iter::once(&mut c.key).chain(&mut c.follow)).for_each(&mut route);
-            l.route_rules.iter_mut().for_each(|r| route(r.wire_mut()));
+            l.route_rules.iter_mut().filter_map(|r| r.wire_mut()).for_each(&mut route);
             rebuild(&mut l.laying, |k| route(k), |_, _| {});
         }
         if walks("fluid") {
@@ -796,7 +797,7 @@ impl Project {
     /// The keys of the frozen routes, the control points, the routing rules and the layings with their references.
     fn route_keys(&self) -> impl Iterator<Item = (&str, crate::model::device_ref::RouteRef)> {
         let l = &self.layout;
-        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().flat_map(|c| std::iter::once(&c.key).chain(&c.follow))).chain(l.route_rules.iter().map(|r| r.wire())).chain(l.laying.keys());
+        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().flat_map(|c| std::iter::once(&c.key).chain(&c.follow))).chain(l.route_rules.iter().filter_map(|r| r.wire())).chain(l.laying.keys());
         keys.map(|k| (k.as_str(), k.reference()))
     }
 

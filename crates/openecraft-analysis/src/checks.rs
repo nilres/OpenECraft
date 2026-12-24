@@ -14,13 +14,9 @@ use crate::reports::{fill_spot, loc_str};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::harness::Wired;
 use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::sync::Arc;
-
-fn entry(name: &'static str, title: &'static str, run: impl Fn(&Project, &Analysis) -> Vec<Issue> + Send + Sync + 'static) -> Check {
-    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None, explanation: None, trade: String::new() }
-}
 
 /// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
 /// areas among them ([`Reader::view`]) and the reader for the rest.
@@ -32,7 +28,7 @@ fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run:
 /// languages, settings), else the trade of what it checks.
 pub fn trade_of(check: &str) -> &'static str {
     match check {
-        "assembly_cycle" | "variant_cycle" | "part_number_case" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "structure" | "irregular_tags"
+        "assembly_cycle" | "variant_cycle" | "part_number_case" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
         | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "symbol_inputs" => "",
         "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" => "mechanical",
@@ -53,16 +49,16 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), assembly_components(prj, p))).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
         Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), if p.inherits() { p.variant_of.clone() } else { String::new() })).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)).explained(tr_const!("Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.")),
-        entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
+        reading("mounting_pages", tr_const!("Mounting layout pages"), &[Area::Pages, Area::Rest], |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
-        reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_wires(prj, rd.netlist(), rd.open())),
+        reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| check_wires(prj, rd.netlist(), rd.open(), rd.connections())),
         reading("potentials", tr_const!("Potential definitions"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_potentials(prj, rd.netlist(), rd.open())),
         reading("plugs", tr_const!("Plugs"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect()),
-        reading("connectors", tr_const!("Connector pin-outs and flat cables"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::pinout::problems(prj)),
+        reading("connectors", tr_const!("Connector pin-outs and flat cables"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| openecraft_core::pinout::problems(prj, rd.connections())),
         reading("terminal_strips_and_plc", tr_const!("Terminal strips and PLC addresses"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| check_strips_and_plc(prj, rd.netlist())),
         reading("plc_hardware", tr_const!("PLC hardware"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plc_hw::problems(prj)),
-        entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
-        entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
+        reading("duct_fill", tr_const!("Duct fill levels"), &[Area::Layout, Area::DuctFill], |prj, rd| check_duct_fill(prj, rd.duct_fill())),
+        reading("climate", tr_const!("Enclosure climate"), &[Area::Pages, Area::Rest], |prj, _| check_climate(prj)).local(),
         reading("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::climate::rise::problems(prj)),
         Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page::new(0, "1", "", *k)).collect(), ..Project::default() })).local(),
         reading("conflicting_definition_points", tr_const!("Definition points that contradict each other"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| {
@@ -72,8 +68,8 @@ pub fn builtin() -> Vec<Check> {
         }),
         reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Rest, Area::Connections], |prj, rd| check_cable_cores(prj, rd.connections())),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
-        entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
-        entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
+        reading("connection_symbols", tr_const!("Connection symbols"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| openecraft_core::netlist::junctions::problems(prj, rd.open())),
+        reading("cable_definitions", tr_const!("Cable definitions"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::cabledef::problems(prj)),
         reading("cable_sizing", tr_const!("Cable sizing"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| openecraft_core::sizing::problems(prj, rd.netlist(), rd.open(), rd.connections())),
         reading("short_circuit", tr_const!("Short circuit and disconnection"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::shortcircuit::problems(prj, rd.netlist(), rd.connections())),
         reading("separation", tr_const!("Internal separation"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::separation::problems(prj, rd.netlist())),
@@ -83,29 +79,32 @@ pub fn builtin() -> Vec<Check> {
         }),
         reading("loads", tr_const!("Loads and power supplies"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::loads::problems(prj, rd.netlist())),
         reading("emc", tr_const!("EMC"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::emc::problems(prj, rd.netlist(), rd.connections())),
-        entry("safety", tr_const!("Safety functions"), |prj, _| openecraft_core::safety::problems(prj)),
+        reading("safety", tr_const!("Safety functions"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::safety::problems(prj)),
         // The project information: rules of the scope Project check it.
         reading("rule_sets", tr_const!("Rule set verification"), &[Area::Pages, Area::Rest, Area::Info, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::rules::problems(prj, rd.netlist(), rd.connections())),
         reading("fluid_and_process", tr_const!("Fluid power and process"), &[Area::Pages, Area::Rest, Area::Index, Area::Open], |prj, rd| check_fluid_and_process(prj, rd.index(), rd.open())),
         reading("single_line", tr_const!("Single-line / multi-line"), &[Area::Pages, Area::Rest, Area::Index, Area::Netlist], |prj, rd| {
             openecraft_core::singleline::problems(prj, rd.index(), rd.netlist()).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect()
         }),
-        entry("wiring_marks", tr_const!("Wiring marks"), |prj, an| check_wiring_marks(prj, &an.wiring)),
+        reading("wiring_marks", tr_const!("Wiring marks"), &[Area::Rest, Area::Wiring], |prj, rd| check_wiring_marks(prj, rd.wiring())),
         reading("twin_ferrules", tr_const!("Twin ferrules"), &[Area::Layout, Area::Ends], |prj, rd| check_twin_ferrules(prj, rd.ends())),
-        entry("ferrule_sizes", tr_const!("Ferrule sizes"), |prj, an| check_ferrule_sizes(prj, &an.ends, &an.wiring)),
+        reading("ferrule_sizes", tr_const!("Ferrule sizes"), &[Area::Layout, Area::Ends, Area::Wiring], |prj, rd| check_ferrule_sizes(prj, rd.ends(), rd.wiring())),
         reading("clamp_wires", tr_const!("Wires at connection points"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| check_clamp_wires(prj, rd.connections())),
         reading("terminal_clamps", tr_const!("Wires at terminal clamps"), &[Area::Pages, Area::Rest, Area::Connections, Area::Ends], |prj, rd| check_terminal_clamps(prj, rd.connections(), rd.ends())),
         Check::declared("mounting_marks", tr_const!("Mounting marks"), |prj| (prj.layout.enclosures.clone(), prj.mounting_marks.clone()), |(enclosures, marks)| check_mounting_marks(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, mounting_marks: marks.clone(), ..Project::default() })),
-        entry("preplanning", tr_const!("Pre-planning"), |prj, an| openecraft_core::preplanning::issues(prj, &an.index, openecraft_core::settings::max_planning_level(prj))),
+        // The highest level is a setting: of the project (its information) or of this computer.
+        reading("preplanning", tr_const!("Pre-planning"), &[Area::Rest, Area::Info, Area::Index], |prj, rd| openecraft_core::preplanning::issues(prj, rd.index(), openecraft_core::settings::max_planning_level(prj))).comparing(openecraft_core::settings::max_planning_level),
         Check::declared("integration", tr_const!("Enterprise integration"), |prj| (prj.integration.clone(), prj.devices.iter().map(|(t, d)| (t.clone(), d.parts.iter().map(|r| r.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>()), |(integration, devices)| openecraft_integration::integration::problems(&Project { integration: integration.clone(), devices: devices.iter().map(|(t, nums)| (t.clone(), openecraft_core::model::DeviceData { parts: nums.iter().map(|n| openecraft_core::model::PartRef { number: n.clone(), count: 1, total: false, ..Default::default() }).collect(), ..Default::default() })).collect(), ..Project::default() })),
         Check::declared("foreign_keys", tr_const!("Foreign keys"), foreign_keys_without_object, |keys| check_foreign_keys(keys)),
-        entry("field_wiring", tr_const!("Field wiring"), |_, an| an.field.issues.clone()),
-        entry("buildings", tr_const!("Buildings, levels and shafts"), |prj, _| openecraft_core::panel::buildings::problems(prj)),
+        Check::declared("record_references", tr_const!("Objects of records"), records_without_object, |fields| check_record_references(fields)).explained(tr_const!("A plugin keeps a record in the project that names an object, and that object was deleted. The record keeps the ID, so that undoing the deletion makes it whole again. Fix: undo the deletion, let the record name another object, or delete the record.")),
+        reading("field_wiring", tr_const!("Field wiring"), &[Area::Field], |_, rd| rd.field().issues.clone()),
+        reading("buildings", tr_const!("Buildings, levels and shafts"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::panel::buildings::problems(prj)),
         reading("installation", tr_const!("Installation circuits"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections, Area::Routing], |prj, rd| openecraft_core::installation::problems(prj, rd.netlist(), rd.connections(), Some(&|k: &str| rd.routing().routed_length(k)))),
         reading("knx", tr_const!("KNX bus: individual addresses, lines and bus current"), &[Area::Pages, Area::Rest, Area::Parts], |prj, _| openecraft_core::knx::problems(prj)).explained(tr_const!("Every KNX device needs an individual address of its own (area.line.device), and every line a KNX power supply that gives at least the bus current its devices draw (10 mA where the part data states none). A line segment takes 64 devices. Fix: set the bus address of the device (the command number_knx_addresses numbers a line), add a power supply or a line repeater.")),
-        entry("grid_operator", tr_const!("Grid operator rules"), |prj, _| openecraft_core::grid::problems(prj)),
-        entry("routing_3d", tr_const!("3D routing"), |_, an| check_routing(&an.routing)),
-        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring], |prj, rd| openecraft_core::routing3d::manual::rule_problems(prj, rd.wiring())).explained(tr_const!("A routing rule leads a wire through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit the wire or lies on no way of it; the other steps still hold. Fix: change or remove the rule, or open the way.")),
+        // The project information: a rule of a profile of the scope Project checks it.
+        reading("grid_operator", tr_const!("Grid operator rules"), &[Area::Pages, Area::Rest, Area::Info], |prj, _| openecraft_core::grid::problems(prj)),
+        reading("routing_3d", tr_const!("3D routing"), &[Area::Routing], |_, rd| check_routing(rd.routing())),
+        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring, Area::Routing], |prj, rd| if prj.layout.route_rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, rd.wiring(), rd.routing()) }).explained(tr_const!("A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.")),
         reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -127,7 +126,7 @@ pub fn builtin() -> Vec<Check> {
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
         Check::declared("translations", tr_const!("Project languages"), openecraft_core::translation::missing_counts, |counts| check_translations(counts)),
-        entry("harnesses", tr_const!("Harnesses"), check_harnesses),
+        reading("harnesses", tr_const!("Harnesses"), &[Area::Pages, Area::Rest, Area::Connections, Area::Open, Area::Wiring, Area::Routing], |prj, rd| check_harnesses(prj, rd)),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)).explained(tr_const!("A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.")),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
             check_readability(prj, rd.index(), rd.netlist(), rd.open())
@@ -137,7 +136,7 @@ pub fn builtin() -> Vec<Check> {
             Ok(pages.iter().flat_map(|p| readability_on(prj, &an.index, &an.netlist, &an.open, *p, limits)).collect())
         })
         .comparing(readability_limits),
-        entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
+        reading("moved_lines", tr_const!("Lines left by a move"), &[Area::Pages, Area::Rest], |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
         Check::declared("item_numbers", tr_const!("Item numbers of the project's symbols and function definitions"), openecraft_core::item_numbers::stored, |found| openecraft_core::item_numbers::problems(found)).explained(tr_const!("A symbol or function definition of the project keeps an item number that does not fit the numbering scheme of its kind, that another item of its kind has, or whose connection points segment differs from its connection points. Fix: give it another number with set_item_number, or correct its connection points.")),
@@ -443,6 +442,31 @@ fn foreign_keys_without_object(prj: &Project) -> Vec<(String, String, u64)> {
     }
     let ids: std::collections::HashSet<u64> = prj.object_ids().into_iter().collect();
     prj.foreign_keys.iter().filter(|k| !ids.contains(&k.object)).map(|k| (k.system.to_string(), k.foreign.to_string(), k.object)).collect()
+}
+
+fn check_record_references(fields: &[(String, u64, String)]) -> Vec<Issue> {
+    fields.iter().map(|(kind, id, field)| openecraft_core::issue!(Severity::Warning, None, "Record {} ({}): the object of the field {} does not exist", id, kind, field)).collect()
+}
+
+/// The fields of records of plugins that name an object the project does not have: kind, record, field.
+fn records_without_object(prj: &Project) -> Vec<(String, u64, String)> {
+    use openecraft_core::model::records::FieldKind;
+    if prj.records.is_empty() {
+        return Vec::new();
+    }
+    let ids: std::collections::HashSet<u64> = prj.object_ids().into_iter().collect();
+    let mut found = Vec::new();
+    for (id, record) in &prj.records {
+        let Some(kind) = prj.record_kinds.get(&record.kind) else { continue };
+        for (name, value) in &record.fields {
+            let object = value.as_u64().filter(|o| *o != 0 && kind.fields.get(name).is_some_and(|f| f.kind == FieldKind::Object));
+            if object.is_some_and(|o| !ids.contains(&o)) {
+                let title = if kind.title.is_empty() { &record.kind } else { &kind.title };
+                found.push((title.clone(), *id, name.clone()));
+            }
+        }
+    }
+    found
 }
 
 /// A key without its object is kept, so that the next import from the system knows the
@@ -941,8 +965,9 @@ pub fn check_moved_lines(prj: &Project) -> Vec<Issue> {
     v
 }
 
-/// Cable assignments, wire numbers and device tags.
-pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
+/// Cable assignments, wire numbers and device tags. The cable and core of a wire are those its
+/// connection reads from the core rows ([`openecraft_core::netlist::wire_cores`]).
+pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut tags: HashMap<&str, usize> = HashMap::new();
     for c in &prj.cables {
@@ -961,22 +986,24 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     }
     // Cable cores: known cable, listed core, one connection per core.
     let mut core_use: BTreeMap<(String, String), Vec<usize>> = BTreeMap::new();
+    let cores = openecraft_core::netlist::wire_cores(connections);
     for (ni, net) in open.nets.iter().enumerate() {
         for (pi, id) in &net.wires {
             let Some(w) = prj.pages[*pi].wires.iter().find(|w| w.id == *id) else { continue };
-            if w.cable.is_empty() {
+            let (cable, core) = cores.get(&(*pi, w.id)).copied().unwrap_or((&w.cable, &w.core));
+            if cable.is_empty() {
                 continue;
             }
             let at = Some((*pi, w.id));
-            match prj.cable(&w.cable) {
-                None => v.push(openecraft_core::issue!(Severity::Error, at, "Wire assigned to unknown cable {}", w.cable)),
-                Some(_) if w.core.is_empty() => v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire without core designation", w.cable).discriminated("")),
-                Some(c) if !c.core_list().contains(&w.core) => {
-                    v.push(openecraft_core::issue!(Severity::Warning, at, "{}: core {} is not a core of the cable ({})", w.cable, w.core, c.cores).discriminated(w.core.clone()))
+            match prj.cable(cable) {
+                None => v.push(openecraft_core::issue!(Severity::Error, at, "Wire assigned to unknown cable {}", cable)),
+                Some(_) if core.is_empty() => v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire without core designation", cable).discriminated("")),
+                Some(c) if !c.core_list().iter().any(|k| k == core) => {
+                    v.push(openecraft_core::issue!(Severity::Warning, at, "{}: core {} is not a core of the cable ({})", cable, core, c.cores).discriminated(core.to_string()))
                 }
                 Some(_) => {}
             }
-            let users = core_use.entry((w.cable.clone(), w.core.clone())).or_default();
+            let users = core_use.entry((cable.to_string(), core.to_string())).or_default();
             if !users.contains(&ni) {
                 users.push(ni);
             }
@@ -1478,7 +1505,7 @@ fn check_mounting_marks(prj: &Project) -> Vec<Issue> {
 }
 
 /// Assigned connections that no longer exist, harnesses without wires.
-fn check_harnesses(prj: &Project, an: &Analysis) -> Vec<Issue> {
+fn check_harnesses(prj: &Project, an: &dyn Wired) -> Vec<Issue> {
     let mut v = Vec::new();
     // The harness and the arguments after its tag, the first one: the key stays when the harness is renamed.
     let named = |i: Issue, id: Option<u64>| {
@@ -1490,7 +1517,7 @@ fn check_harnesses(prj: &Project, an: &Analysis) -> Vec<Issue> {
         v.push(named(openecraft_core::issue!(Severity::Warning, None, "Harness {}: connection {} – {} does not exist in the schematic", tag, a, b), id));
     }
     for h in &prj.harnesses {
-        if !an.connections.iter().any(|c| c.harness == h.tag) {
+        if !an.connections().iter().any(|c| c.harness == h.tag) {
             v.push(named(openecraft_core::issue!(Severity::Info, None, "Harness {} has no wires", h.tag), Some(h.id)));
         }
         use openecraft_core::harness::topology::Problem;

@@ -803,6 +803,16 @@ impl Verdict {
             Verdict::Failed => tr("Not passed"),
         }
     }
+
+    /// The verdict as it is stored, the same in every language.
+    pub fn key(self) -> &'static str {
+        match self {
+            Verdict::NotTested => "not_tested",
+            Verdict::Incomplete => "incomplete",
+            Verdict::Passed => "passed",
+            Verdict::Failed => "failed",
+        }
+    }
 }
 
 /// The residual current device protecting a circuit.
@@ -997,6 +1007,24 @@ impl Circuit {
             f.display(&self.result).replace('\n', " ")
         }
     }
+
+    /// The cells of the circuit in the report ([`circuit_table`]).
+    pub fn cells(&self) -> Vec<String> {
+        let mut row = vec![
+            self.circuit.clone(),
+            or_missing(self.description.clone()),
+            self.phases.join(" "),
+            if self.cables.is_empty() { "–".into() } else { self.cables.join(", ") },
+            or_missing(self.cross_section.clone()),
+            self.device_text(),
+            self.rcd_text(),
+            or_missing(self.zs_max.map(|v| format!("{v:.2}"))),
+        ];
+        row.extend(Field::ALL.iter().filter(|f| f.is_test()).map(|f| self.cell(*f)));
+        row.push(self.verdict.title().into());
+        row.extend(Field::ALL.iter().filter(|f| !f.is_test()).map(|f| self.cell(*f)));
+        row
+    }
 }
 
 /// A power supply or transformer that may feed SELV, PELV or separated circuits.
@@ -1046,6 +1074,22 @@ impl Source {
             Verdict::Incomplete
         };
         self.failed = failed;
+    }
+
+    /// The cells of the source in the report ([`source_table`]).
+    pub fn cells(&self) -> [String; 8] {
+        let r = &self.result;
+        let voltage = self.voltage.map(|v| format!("{} {}", fmt(v), if self.transformer { "AC" } else { "DC" }));
+        [
+            self.device.clone(),
+            or_missing(self.description.clone()),
+            or_missing(voltage),
+            SourceField::Measure.display(r),
+            SourceField::InsulationVoltage.display(r),
+            SourceField::Insulation.display(r),
+            self.verdict.title().into(),
+            SourceField::Remark.display(r),
+        ]
     }
 }
 
@@ -1422,20 +1466,7 @@ pub fn circuit_table(circuits: &[Circuit]) -> Table {
     cols.extend(Field::ALL.iter().filter(|f| !f.is_test()).map(|f| (f.title_key(), if *f == Field::Remark { 1.4 } else { 0.8 })));
     let mut t = Table::with_widths(&cols);
     for c in circuits {
-        let mut row = vec![
-            c.circuit.clone(),
-            or_missing(c.description.clone()),
-            c.phases.join(" "),
-            if c.cables.is_empty() { "–".into() } else { c.cables.join(", ") },
-            or_missing(c.cross_section.clone()),
-            c.device_text(),
-            c.rcd_text(),
-            or_missing(c.zs_max.map(|v| format!("{v:.2}"))),
-        ];
-        row.extend(Field::ALL.iter().filter(|f| f.is_test()).map(|f| c.cell(*f)));
-        row.push(c.verdict.title().into());
-        row.extend(Field::ALL.iter().filter(|f| !f.is_test()).map(|f| c.cell(*f)));
-        t.push(row, Some(c.target));
+        t.push(c.cells(), Some(c.target));
     }
     t
 }
@@ -1454,19 +1485,7 @@ pub fn source_table(sources: &[Source]) -> Table {
         (SourceField::Remark.title_key(), 1.4),
     ]);
     for s in sources {
-        let r = &s.result;
-        let voltage = s.voltage.map(|v| format!("{} {}", fmt(v), if s.transformer { "AC" } else { "DC" }));
-        let row = vec![
-            s.device.clone(),
-            or_missing(s.description.clone()),
-            or_missing(voltage),
-            SourceField::Measure.display(r),
-            SourceField::InsulationVoltage.display(r),
-            SourceField::Insulation.display(r),
-            s.verdict.title().into(),
-            SourceField::Remark.display(r),
-        ];
-        t.push(row, Some(s.target));
+        t.push(s.cells().into(), Some(s.target));
     }
     t
 }
@@ -1475,32 +1494,42 @@ pub fn source_table(sources: &[Source]) -> Table {
 /// value and the limit or a note.
 pub fn summary_table(r: &Report) -> Table {
     let mut t = Table::with_widths(&[(tr_const!("Item"), 2.4), (tr_const!("Value"), 1.6), (tr_const!("Note"), 1.4)]);
+    for (_, cells) in summary_rows(r) {
+        t.push(cells.into(), None);
+    }
+    t
+}
+
+/// The rows of the summary: what each is (`supply`, `data`, `insulation`, `check`, `source`, `breaking`, `limit`,
+/// `circuits` or `result`, the same in every language) and its cells ([`summary_table`]).
+pub fn summary_rows(r: &Report) -> Vec<(&'static str, [String; 3])> {
+    let mut rows = Vec::new();
     let h = &r.header;
-    t.push(vec![tr("Supply system").into(), format!("U0 {} V, {}", fmt(r.u0.round()), r.earthing), String::new()], None);
+    rows.push(("supply", [tr("Supply system").into(), format!("U0 {} V, {}", fmt(r.u0.round()), r.earthing), String::new()]));
     for f in r.header_fields() {
-        t.push(vec![f.title().into(), f.display(h), r.limit(f.key()).map(KeyLimit::text).unwrap_or_default()], None);
+        rows.push(("data", [f.title().into(), f.display(h), r.limit(f.key()).map(KeyLimit::text).unwrap_or_default()]));
     }
     let min_insulation = r.settings.iter().find(|s| s.key == "min_insulation").map_or(1.0, |s| s.value);
-    t.push(vec![Field::InsulationVoltage.title().into(), fmt(r.insulation_voltage), format!("≥ {} MΩ", fmt(min_insulation))], None);
+    rows.push(("insulation", [Field::InsulationVoltage.title().into(), fmt(r.insulation_voltage), format!("≥ {} MΩ", fmt(min_insulation))]));
     for c in &r.checks {
         let title = CHECKS.iter().find(|x| format!("check.{}", x.0) == c.key).map_or(c.title.as_str(), |x| tr(x.1));
-        t.push(vec![title.into(), if c.answer.is_empty() { String::new() } else { answer_text(&c.answer) }, String::new()], None);
+        rows.push(("check", [title.into(), if c.answer.is_empty() { String::new() } else { answer_text(&c.answer) }, String::new()]));
     }
     for s in &r.sources {
-        t.push(vec![tr_fmt!("Source {}", s.device), SourceField::Measure.display(&s.result), s.verdict.title().into()], None);
+        rows.push(("source", [tr_fmt!("Source {}", s.device), SourceField::Measure.display(&s.result), s.verdict.title().into()]));
     }
     for (key, failed) in r.failed.iter().map(|k| (k, true)).chain(r.notes.iter().map(|k| (k, false))) {
         let Some(c) = key.strip_prefix("breaking.").and_then(|c| r.circuits.iter().find(|x| x.circuit == c)) else { continue };
         let note = if failed { Verdict::Failed.title().to_string() } else { tr("To check").to_string() };
-        t.push(vec![tr_fmt!("Breaking capacity of {} below the fault current at the origin", c.circuit), c.breaking.map(|b| format!("{} kA", fmt(b))).unwrap_or_default(), note], None);
+        rows.push(("breaking", [tr_fmt!("Breaking capacity of {} below the fault current at the origin", c.circuit), c.breaking.map(|b| format!("{} kA", fmt(b))).unwrap_or_default(), note]));
     }
     for l in r.settings.iter().filter(|l| (l.value - l.default).abs() > f32::EPSILON) {
-        t.push(vec![tr(LIMITS.iter().find(|x| x.0 == l.key).map_or("", |x| x.1)).into(), fmt(l.value), tr_fmt!("instead of {}", fmt(l.default))], None);
+        rows.push(("limit", [tr(LIMITS.iter().find(|x| x.0 == l.key).map_or("", |x| x.1)).into(), fmt(l.value), tr_fmt!("instead of {}", fmt(l.default))]));
     }
     let passed = r.circuits.iter().filter(|c| c.verdict == Verdict::Passed).count();
-    t.push(vec![tr("Circuits").into(), tr_fmt!("{} of {} passed", passed, r.circuits.len()), String::new()], None);
-    t.push(vec![tr("Result").into(), r.verdict.title().into(), String::new()], None);
-    t
+    rows.push(("circuits", [tr("Circuits").into(), tr_fmt!("{} of {} passed", passed, r.circuits.len()), String::new()]));
+    rows.push(("result", [tr("Result").into(), r.verdict.title().into(), String::new()]));
+    rows
 }
 
 #[cfg(test)]

@@ -153,7 +153,7 @@ Reports that depend on the project come from `reg.report_source(|prj, _steps| �
 
 A report definition can end in a code step (`ReportDef::code`): `reg.report_step(name, title, |prj, an, table| …)` gets the table of the definition and gives the table shown, for what formats cannot express (diagrams, calculations). The report source of `project_reports` gets the steps of all enabled plugins (`reg.report_source(|prj, steps| …)`), so a step of any plugin serves the definitions of every project; a definition that names a step no enabled plugin has, or whose step fails, gives a table that says so (`Table::failed`: its report blocks keep their pages), never the table without the step. A row with more values than there are columns is refused, a shorter one is filled up. `list_report_steps` lists the steps. An external plugin declares them with `report_steps` in its answer to `describe` and answers the request `report_step`.
 
-A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything.
+A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`, `DuctFill`, `Issues`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything. A definition with a step and nothing else (no columns, formats or total row) lists no objects: the step makes the whole table, and only the areas of the step are read. The built-in reports that formats do not give run this way; their functions are steps by the names of the reports (`short_circuit`, `cable_diagram`), which the definitions of a project can name too.
 
 The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
 project and the language are as they were. A report added with `reg.report(…)` reads
@@ -161,7 +161,7 @@ everything, so its table is computed again for every analysis, as before. A repo
 declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
 (or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
 `Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
-(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout) and `open_wires()` (the connections it could not route) are what the
+(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout), `open_wires()` (the connections it could not route), `duct_fill()` (the fill levels of the cable ducts) and `issues()` (what the checks found) are what the
 analysis derived; its table is then kept while those areas, the language and the optional
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
@@ -170,8 +170,8 @@ everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Page
 (or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
 `Check::declared` compares a slice of the project instead; their issues are kept in the
 `CheckQueries` of the session's `QueryDb` while what they read and the language do not
-change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with) serve
-reports and checks alike. A read of an area a check did not declare is named by
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with, and since which revision changes are marked) serve
+reports and checks alike. `Area::Issues` is for reports only: the issues are there after the checks ran, so a report that reads them is asked again when they change. A read of an area a check did not declare is named by
 `CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. A report of an external plugin declares its reads with `reads` in its entry of `describe`: a list of
 `layout`, `parts`, `pages` and `rest`. The `report` request then carries the project with only those
@@ -306,6 +306,50 @@ The folders containing plugin folders are given in the environment variable
 with `openecraft-cli --plugins <folder>`. External plugins need processes and are not
 available in the browser.
 
+### Install, update and uninstall
+
+`openecraft-cli plugin install` puts an external plugin into the folder of the installed plugins, which the editor and
+the command line load at every start:
+
+```bash
+openecraft-cli plugin install https://github.com/owner/repo/my_plugin
+openecraft-cli plugin list --check true
+openecraft-cli plugin update my_plugin
+openecraft-cli plugin uninstall my_plugin
+```
+
+- **Source.** A Git repository (`https://`, `ssh://`, `git@host:…` or a path on this computer), a folder or a ZIP
+  archive (`https://….zip` or a file). A folder of the repository follows its name on GitHub or after `.git/`;
+  otherwise name it with `--folder`. git must be installed for a repository.
+- **Version.** Of a repository the tag of the highest version is installed (`v1.2.3` or `1.2.3`, no previews such as
+  `v2.0-beta`), without such tags the default branch; `--version <tag>` chooses a tag. `plugin update` takes the next
+  higher one, without an id for all plugins; `--check true` only asks. A folder or an archive counts as newer when the
+  `version` in its `plugin.json` differs.
+- **Safety.** Installing starts nothing of the plugin: its files are copied, without hooks and submodules, and its
+  `plugin.json` is read. From the next start on it runs with the rights of the user: install only plugins you trust.
+  An id that is not snake_case, a path that leaves the source, a symbolic link and an address with a password are
+  refused. An AI agent (MCP) can list the installed plugins, not change them.
+- **Files.** An update replaces the whole folder of the plugin: it must not keep data of its own there. The folder is
+  `plugins` in the data folder of this computer (Windows: `%LOCALAPPDATA%\OpenECraft\data`), or the one in the
+  environment variable `OPENECRAFT_INSTALLED_PLUGINS`.
+
+The tools are also called `plugin_install`, `plugin_list`, `plugin_update` and `plugin_uninstall`.
+
+The Plugins pane of the editor does the same: type the source and choose Install, Check for updates shows a button for each newer version, and Uninstall removes a plugin. A plugin just installed starts with Load plugin or at the next start; an update of a loaded plugin loads the new version at once.
+
+### API versions
+
+`api` in `plugin.json` is the lowest API version the plugin runs with, `api_max` (optional) the highest one it supports:
+`"api": 1, "api_max": 2`. A host outside the range refuses the plugin when it is installed, updated or loaded, with a
+message that names the range; the version installed before an update stays. Without `api_max` every later version loads it.
+
+| API version | Changes |
+| --- | --- |
+| 2 | The order, levels and blocks of the terminals and pins are on their symbols instead of `strips[].order`, `strips[].levels` and `plugs[].order`; the rows of `plugs` have `mate`. A project a plugin written for API 1 answers with is converted. |
+| 1 | The first version |
+
+Additions that change nothing for an existing plugin do not raise the version; they are described with the data they concern.
+
 ### Protocol
 
 For every request OpenECraft starts the program (`run`, in the plugin folder), writes
@@ -327,7 +371,7 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"], "interval", "edits", "own"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"], "interval", "edits", "own"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "record_kinds": [{"name", "title", "version", "fields": {"<name>": {"title", "type", "merge"}}}], "operations": [{"name", "title", "help", "params", "effect", "graphics", "right", "changes": ["…"]}], "before_removal": [{"name", "title", "kinds": ["…"], "graphics"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` optional; `page` alone points at the page, a page the project does not have at nothing. `objects` names further objects of the message and `discriminator` tells messages about the same objects apart: both make its key, by which an accepted message is found again (without `discriminator` the text tells them apart). `fix` offers a quick fix: the command `command` of the plugins with its `args`, offered as `title` in the Messages pane and given by the tool `check`. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
@@ -336,6 +380,8 @@ project; using a separate updated CLI does not give an older editor these featur
 | `{"method": "pane", "name", "project"}` | like `report`: the table the pane shows |
 | `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"seq", "kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | `{"commands": [{"command", "args"}]}` of a plugin that `edits`, otherwise any answer; an `error` is shown, the change stays |
 | `{"method": "events", "event": "changed", "since", "events": [{"revision", "pages", "enclosures", "areas", "everything", "steps", "objects"}]}` | any answer; an `error` comes with the next event, and the events are sent again with the next request |
+| `{"method": "before_removal", "name", "removed": {"<object>": [<id>, …]}, "project"}` | `{"refuse": "…"}` when the objects must not be deleted, anything else when they may |
+| `{"method": "apply", "name", "params": {…}, "project"}` | `{"records": [{"id", "kind", "fields": {…}}], "deleted_records": [<id>, …], "project": {…}, "result": <any JSON>}` – changes to records of its kinds and, if it changed more, the project; all of it optional |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
@@ -389,7 +435,7 @@ so that a host before API 2 says it needs a newer OpenECraft. A host before it s
 `objects` holds the ids of the objects by kind of change, `created`, `changed`, `moved` (a symbol
 placed elsewhere on its page, or an object moved to another page) or `deleted`, and by kind of
 object: `page`, `symbol`, `wire`, `text`, `shape`, `dimension`, `image`, `ref_drawing`,
-`conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region` or `device`. A batch of
+`conn_def`, `cable_def`, `junction`, `structure_box`, `macro_box`, `region`, `device` or `record`. A batch of
 1,000 moves is one event with 1,000 ids. When the steps changed objects they do not name (a
 merge of a shared project, a level of the structure renamed), the event says `everything`.
 `kinds` and `objects` of an `events` entry subscribe to those kinds of change and of object
@@ -683,7 +729,7 @@ are already drawn as separate annotations. Electrical properties and reports sta
 available. The wire properties panel and `update_wire` command can restore the
 automatic labels; new wires show labels by default.
 
-A complete example is in [`examples/plugins/page_notes`](../examples/plugins/page_notes).
+A complete example is in [`examples/plugins/page_notes`](../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../examples/plugins/measuring_points) keeps records of its own, adds an operation and refuses a deletion.
 
 ### CAD drawing coordinates
 
@@ -1290,7 +1336,9 @@ The symbols and function definitions of the project keep an item number of their
 
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
-The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. The additions are backwards compatible; `API_VERSION` is unchanged.
+The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) changes a segment of the route network of the plant in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. No cable is laid in a segment that is `closed`; `field_add_segment` takes `closed` too, and `field_plan` shows it. `closed` is a new field of a segment in the project file, left out when it is not set (it needs format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Library item hashes
 
@@ -1367,6 +1415,36 @@ A project keeps scripts: sequences of commands that run as one change with one u
 - A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
 - With `on` a script runs by itself after a change of the project: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, the `areas`, `kinds` and `objects` of an `events` entry, `{}` for every change. Its parameters get what changed by their names: `created`, `changed`, `moved`, `deleted`, `objects` (all four), `pages` and `enclosures` the ids, `areas` the names, `everything` whether anything may have changed; any other needs a default. With an `on` that is not empty `pages`, `enclosures` and `areas` hold only what its `areas` name (`pages`, `layout`, …). It runs like the edit of an event handler: as an undo step of its own, not after an undo or the change of another user, not after its own change, and at most eight scripts and plugins after one another.
 - A script comes with the project, maybe from someone else. It runs by itself only where the user allows it: the command line and the MCP server take the names from the environment variable `OPENECRAFT_SCRIPT_TRIGGERS` (separated by commas, `*` for all). The editor asks the first time a script is to run, and remembers on this computer the script as it is: one that was changed is asked for again. Where it is not allowed, a message on the command line says once that it did not run. Called by its name it runs as before.
+
+### Records of plugins
+
+A plugin can keep data of its own in the project: records of a kind it declares, in Rust with `reg.record_kind(name, kind)`, as an external plugin under `record_kinds` of `describe` (data only, no request follows). The key of a kind in the project is `<plugin>.<name>`.
+
+```json
+{"record_kinds": [{"name": "point", "title": "Measuring point", "version": 1, "fields": {
+  "name": {"title": "Name"},
+  "limit": {"title": "Limit", "type": "number", "merge": "max"},
+  "tags": {"title": "Tags", "type": "list", "merge": "union"},
+  "device": {"title": "Device", "type": "object"}}}]}
+```
+
+The `type` of a field is `text` (default), `number`, `flag`, `list` (of texts) or `object` (the ID of an object of the project). `merge` says what a merge of two branches, or the replay of changes, takes where both sides changed the field differently: `conflict` (default: it is reported), `ours`, `max`, `min` or `union` (a list with what either side added). Raise `version` with every change of the fields: a project keeps the definition of the highest version it has seen.
+
+`list_record_kinds` lists the kinds, `list_records` (`kind`) the records, `set_record` (`id` or `kind`, `fields`) creates one or changes the fields given, and `delete_record` (`id`) deletes one. A command of the plugin may also change `records` of the project it answers. Each change is an undo step, and an undo takes back only the fields it set. The definition is stored in the project with the first record, so undo, comparison and merging work without the plugin; only editing needs it. The addition is backwards compatible; `API_VERSION` is unchanged.
+
+### Operations of plugins
+
+A plugin can name what it does to the project: an operation of a kind it declares is a command whose steps carry the kind (`<plugin>.<name>`) and the parameters, in the log, in the lines of the journal and the history (`operation`) and in the `steps` of an event. In Rust it is `reg.operation_kind(name, (title, help), params, changes, run)`, as an external plugin an entry of `operations` in `describe`, answered by the request `apply`. The front ends offer it like any command of the plugin.
+
+`changes` lists what the operation may change: record kinds of the plugin by their name, and parts of the project by the name of their field (`pages`, `layout`, `devices`, …). An operation that changes something else fails and changes nothing. The steps hold what was changed, so undo, redo, a merge and the replay of a journal do not ask the plugin again and work without it.
+
+In the answer `records` creates records (`kind`, `fields`) or changes them (`id`, `fields`), like `set_record`, and `deleted_records` deletes them by their ids. A `kind` without a dot is one of the plugin itself. A changed `project` is taken first. The addition is backwards compatible; `API_VERSION` is unchanged.
+
+### Before a deletion
+
+A plugin can look at a deletion before it is made and refuse it: in Rust with `reg.before_removal(name, title, kinds, |prj, removed| …)`, as an external plugin under `before_removal` of `describe`, answered by the request `before_removal`. `kinds` names the kinds of object it is asked about (as in `objects` of an event, empty: all).
+
+The check is asked once per step, with the ids of everything the step deletes by kind and the project before it. A command, the editor and the tools of the command line take a refused step back and show the message. An external program has 2 seconds, because the user waits; one that fails or takes longer refuses nothing, and its error is shown (`removal_checks_failed` in the answer of a command). Undo, redo and merges do not ask. The addition is backwards compatible; `API_VERSION` is unchanged.
 
 ### Page types
 
