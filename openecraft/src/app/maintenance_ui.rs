@@ -119,7 +119,7 @@ impl App {
                 reorganize = ui
                     .add_enabled(folder && !held, egui::Button::new(tr("Reorganise project folder")))
                     .on_hover_text(tr("Keeps a copy of the folder beside it, writes every file again in the current layout, removes files of pages and records the project no longer has and checks the data. The project itself and the undo steps stay as they are."))
-                    .on_disabled_hover_text(tr("Only a project saved in a project folder on this computer can be reorganised"))
+                    .on_disabled_hover_text(if held { tr("The project folder is being reorganised") } else { tr("Only a project saved in a project folder on this computer can be reorganised") })
                     .clicked();
                 if held {
                     ui.spinner();
