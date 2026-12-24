@@ -1003,3 +1003,29 @@ fn door_crossings_are_stored_listed_and_change_no_route() {
     run(&mut s, "remove_door_crossing", json!({ "enclosure": "+CAB1", "id": c["id"] })).unwrap();
     assert_eq!(s.project().unwrap().layout.enclosures[0].door_crossings.len(), 1);
 }
+
+#[test]
+fn a_new_door_crossing_takes_a_free_name() {
+    let mut s = demo();
+    let first = run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 100 })).unwrap();
+    run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 200 })).unwrap();
+    run(&mut s, "remove_door_crossing", json!({ "enclosure": "+CAB1", "id": first["id"] })).unwrap();
+    let third = run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300 })).unwrap();
+    assert_eq!(third["name"], "C1", "C2 is still there");
+}
+
+#[test]
+fn a_door_crossing_keeps_its_hinge_when_hinge_and_leaves_change_in_one_step() {
+    let mut s = demo();
+    let set = |s: &mut Session, leaves: &str, hinge: &str| {
+        run(s, "set_enclosure", json!({ "enclosure": "+CAB1", "door_leaves": leaves, "door_hinge": hinge })).unwrap();
+        s.project().unwrap().layout.enclosures[0].door_crossings.iter().map(|c| c.leaf).collect::<Vec<_>>()
+    };
+    set(&mut s, "1", "left");
+    run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300 })).unwrap();
+    // On the left hinge, which is that of the left one of two leaves.
+    assert_eq!(set(&mut s, "2", "right"), [0]);
+    run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300, "leaf": 2 })).unwrap();
+    // One leaf hinged on the right: the crossing of the right leaf stays, that of the left one has no hinge.
+    assert_eq!(set(&mut s, "1", "right"), [1, 0]);
+}

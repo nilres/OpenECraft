@@ -950,7 +950,9 @@ fn add_door_crossing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             (None, 1) => 0,
             (None, n) => return Err(tr_fmt!("The door of {} has {} leaves: name one with leaf", e.name, n)),
         };
-        let name = a.str("name").map(String::from).unwrap_or_else(|| format!("C{}", e.door_crossings.len() + 1));
+        // The first name no crossing of the enclosure has: after a removal the number of them may be taken.
+        let free = || (1..).map(|n| format!("C{n}")).find(|name| e.door_crossings.iter().all(|c| &c.name != name)).unwrap_or_default();
+        let name = a.str("name").map(String::from).unwrap_or_else(free);
         let crossing = DoorCrossing {
             id: prj.new_id(),
             name,
