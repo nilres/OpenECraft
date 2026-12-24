@@ -58,6 +58,10 @@ pub struct Txn {
     pub cause: Option<Cause>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub operation: Option<Operation>,
+    /// The name a program gave the transaction to send it to the host of its project folder: the host
+    /// knows one sent again by it. Empty for one that is not sent.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub sent: String,
     /// Not for the event handlers here to answer: taken over from another program, whose own handlers answer it, or
     /// following from the step before. Only of the running program.
     #[serde(skip)]
@@ -67,7 +71,7 @@ pub struct Txn {
 
 impl Txn {
     pub fn new(client: ClientId, origin: Origin, command: &str, time_ms: u64, ops: Vec<Op>) -> Txn {
-        Txn { client, origin, command: command.to_string(), time_ms, cause: None, operation: None, told_only: false, ops }
+        Txn { client, origin, command: command.to_string(), time_ms, cause: None, operation: None, sent: String::new(), told_only: false, ops }
     }
 
     /// Takes this transaction back: the inverse ops in reverse order.
