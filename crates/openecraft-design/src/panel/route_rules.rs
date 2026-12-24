@@ -324,15 +324,29 @@ pub fn set_step(layout: &mut Layout, id: u64, take: Take, object: u64) {
     }
 }
 
-/// Leads the wire `key` through or round the duct or path `object`: a step of its first rule, or
-/// a new one at the head of the list, before the general rules. Returns the id of the rule.
-pub fn lead_wire(prj: &mut Project, key: &str, take: Take, object: u64) -> u64 {
-    let own = prj.layout.route_rules.iter().find(|r| r.wire().is_some_and(|k| same_wire(k.as_str(), key))).map(|r| r.id);
-    let id = own.unwrap_or_else(|| {
-        let id = prj.new_id();
-        prj.layout.route_rules.insert(0, RouteRule { id, applies_to: RuleTarget::Wire(key.to_string().into()), steps: Vec::new() });
-        id
-    });
+/// Leads the wire `key` (of this potential and class) through or round the duct or path `object`:
+/// a step of its first rule, or a new one at the head of the list, before the general rules. Where
+/// a rule above disagrees about the object, its rule moves to the head too. Returns the id of the rule.
+pub fn lead_wire(prj: &mut Project, key: &str, (potential, class): (&str, Class), take: Take, object: u64) -> u64 {
+    let own = prj.layout.route_rules.iter().position(|r| r.wire().is_some_and(|k| same_wire(k.as_str(), key)));
+    let id = match own {
+        Some(n) => {
+            let hand = by_hand(&prj.layout, key);
+            let rules = &mut prj.layout.route_rules;
+            let against = |r: &RouteRule| !hand && names(r, RouteKind::Wire, potential, class) && r.steps.iter().any(|s| s.object == object && s.take != take);
+            if rules[..n].iter().any(against) {
+                rules[..=n].rotate_right(1);
+                rules[0].id
+            } else {
+                rules[n].id
+            }
+        }
+        None => {
+            let id = prj.new_id();
+            prj.layout.route_rules.insert(0, RouteRule { id, applies_to: RuleTarget::Wire(key.to_string().into()), steps: Vec::new() });
+            id
+        }
+    };
     set_step(&mut prj.layout, id, take, object);
     id
 }

@@ -128,14 +128,14 @@ fn a_wire_is_put_onto_another_way_by_a_click_on_a_duct() {
     // A wire and a duct of its way it can keep out of.
     let avoids = |id: u64, key: &str| {
         let mut prj = b.prj.clone();
-        route_rules::lead_wire(&mut prj, key, Take::Avoid, id);
+        route_rules::lead_wire(&mut prj, key, ("", Class::Control), Take::Avoid, id);
         Analysis::build(&prj).wiring.iter().any(|w| routing3d::wire_key(w) == key && w.ruled.led)
     };
     let mut led = b.an.wiring.iter().filter(|w| w.enclosure == 0 && w.cable.is_empty() && w.legs.is_empty()).flat_map(|w| w.route.runs.iter().map(move |r| (w.key(), routing3d::wire_key(w), r.duct)));
     let (wire, key, id) = led.find(|(_, key, id)| avoids(*id, key)).expect("a wire with another way");
     drop(led);
     b.ui.selected_wire = Some(wire.clone());
-    b.ui.pick_step(RulePick { of: Led::Wire(key.clone()), take: Take::Avoid });
+    b.ui.pick_step(RulePick { of: Led::Wire(key.clone(), String::new(), Class::Control), take: Take::Avoid });
     // Beside the ducts nothing happens, and it still waits.
     let spot = b.prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Device && i.face == Face::Plate).unwrap().center();
     b.click(spot.x, spot.y);
@@ -191,4 +191,50 @@ fn the_network_is_a_part_of_the_3d_view() {
     assert!(lines(false).is_empty());
     let shown = lines(true);
     assert!(shown.len() > 10 && shown.contains(&crate::style::error()), "{shown:?}");
+}
+
+/// 100 ducts, 500 wires and 20 rules: what a frame costs with the network and the rules shown.
+#[test]
+fn the_network_and_the_rules_of_a_large_cabinet_are_shown_in_time() {
+    let mut prj = demo_project();
+    let mut an = Analysis::build(&prj);
+    let wires: Vec<_> = an.wiring.iter().filter(|w| w.enclosure == 0 && w.cable.is_empty()).cloned().collect();
+    an.wiring = (0..500).map(|n| panel::RoutedWire { from: format!("-K{n}:1"), ..wires[n % wires.len()].clone() }).collect();
+    let e = &mut prj.layout.enclosures[0];
+    e.items.retain(|i| i.kind != ItemKind::Duct);
+    e.items.extend((0..100u64).map(|n| if n < 50 { duct(9100 + n, 0.0, n as f32 * 60.0, 3000.0, 30.0) } else { duct(9100 + n, (n - 50) as f32 * 60.0, 0.0, 30.0, 3000.0) }));
+    let potentials: Vec<String> = wires.iter().map(|w| w.potential.clone()).collect();
+    prj.layout.route_rules = (0..20u64)
+        .map(|n| {
+            let applies_to = match n % 4 {
+                0 => RuleTarget::Wires,
+                1 => RuleTarget::Class(Class::Control),
+                2 => RuleTarget::Potential(potentials[n as usize % potentials.len()].clone()),
+                _ => RuleTarget::Wire(format!("{}|{}", an.wiring[n as usize].from, an.wiring[n as usize].to).into()),
+            };
+            RouteRule { id: 9500 + n, applies_to, steps: vec![routing3d::RouteStep { take: Take::Avoid, object: 9100 + n }] }
+        })
+        .collect();
+    let mut ui = PanelUi { show_network: true, ..Default::default() };
+    ui.selected_wire = Some(an.wiring[0].key());
+    // Kept from frame to frame, until the selection, the layout or the analysis changes.
+    let (drawing, problems) = (ui.drawing(&prj, &an, 0), ui.kept.problems(&prj, &an));
+    assert!(drawing.0.len() > 5000 && drawing.0.iter().any(|l| l.load.is_none()) && !problems.is_empty());
+    let start = std::time::Instant::now();
+    for _ in 0..20 {
+        assert!(Rc::ptr_eq(&drawing, &ui.drawing(&prj, &an, 0)) && Rc::ptr_eq(&problems, &ui.kept.problems(&prj, &an)));
+    }
+    let took = start.elapsed();
+    println!("a frame: {:.3} ms", took.as_secs_f64() * 50.0);
+    assert!(took < openecraft_base::timing::limit(std::time::Duration::from_millis(100)), "{took:?}");
+    ui.selected_wire = None;
+    let unselected = ui.drawing(&prj, &an, 0);
+    assert!(!Rc::ptr_eq(&drawing, &unselected) && Rc::ptr_eq(&problems, &ui.kept.problems(&prj, &an)));
+    // A duct deleted: gone from both before the wires are laid again.
+    prj.layout.enclosures[0].items.retain(|i| i.id != 9100);
+    assert!(ui.drawing(&prj, &an, 0).0.len() < unselected.0.len());
+    assert!(ui.kept.problems(&prj, &an).iter().any(|i| i.message().contains("is gone")));
+    let (before, id) = (ui.drawing(&prj, &an, 0), an.id);
+    an.id = id + 1;
+    assert!(!Rc::ptr_eq(&before, &ui.drawing(&prj, &an, 0)));
 }

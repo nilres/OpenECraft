@@ -8,12 +8,12 @@ use egui::{Color32, Pos2, Rect, RichText, Shape, Stroke};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::geom::{dist_to_segment, p, P};
-use openecraft_core::issue::Severity;
+use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::Project;
 use openecraft_core::panel::route_rules::{self, Laid};
-use openecraft_core::panel::{self, DuctRuns, EnclosureExt, Face, ItemKind, Network};
+use openecraft_core::panel::{self, DuctRuns, Enclosure, EnclosureExt, Face, ItemKind, Layout, Network};
 use openecraft_core::routing3d::{self, Class, RoutedItem, RouteKind, RouteRule, RuleTarget, Take};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{tr, tr_fmt, Lang};
 use openecraft_ui::icons::{self, Icon};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -22,8 +22,8 @@ use std::rc::Rc;
 /// Which rule gets a step.
 #[derive(Clone, Debug, PartialEq)]
 pub(super) enum Led {
-    /// The one of the wire with this key, a new one if it has none.
-    Wire(String),
+    /// The one of the wire with this key (and its potential and class), a new one if it has none.
+    Wire(String, String, Class),
     Rule(u64),
 }
 
@@ -36,19 +36,39 @@ pub(super) struct RulePick {
 
 type Runs = Rc<BTreeMap<usize, Vec<DuctRuns>>>;
 
-/// What runs through the ducts, by the analysis it was read from.
+/// What is worked out of an analysis and shown in every frame, kept until something it was read
+/// from changes: the analysis, or the layout edited since.
 #[derive(Clone, Default)]
-pub(super) struct Loads(RefCell<Option<(u64, Runs)>>);
+pub(super) struct Kept {
+    /// What runs through the ducts, by the analysis.
+    runs: RefCell<Option<(u64, Runs)>>,
+    /// The network of the front view, with the selected wire it is for.
+    drawing: RefCell<Option<(u64, Option<usize>, f32, Enclosure, Drawing)>>,
+    /// The problems of the rules; they name ducts and paths in the language.
+    problems: RefCell<Option<(u64, Lang, Layout, Rc<Vec<Issue>>)>>,
+}
 
-impl Loads {
-    fn of(&self, prj: &Project, an: &Analysis) -> Runs {
-        let mut kept = self.0.borrow_mut();
+impl Kept {
+    fn runs(&self, prj: &Project, an: &Analysis) -> Runs {
+        let mut kept = self.runs.borrow_mut();
         match &*kept {
             Some((id, runs)) if *id == an.id => runs.clone(),
             _ => {
                 let runs = Rc::new(panel::duct_runs(&an.wiring, &routing3d::duct_contents(prj, &an.routing)));
                 *kept = Some((an.id, runs.clone()));
                 runs
+            }
+        }
+    }
+
+    fn problems(&self, prj: &Project, an: &Analysis) -> Rc<Vec<Issue>> {
+        let mut kept = self.problems.borrow_mut();
+        match &*kept {
+            Some((id, lang, layout, problems)) if *id == an.id && *lang == openecraft_i18n::lang() && *layout == prj.layout => problems.clone(),
+            _ => {
+                let problems = Rc::new(routing3d::manual::rule_problems(prj, &an.wiring, &an.routing));
+                *kept = Some((an.id, openecraft_i18n::lang(), prj.layout.clone(), problems.clone()));
+                problems
             }
         }
     }
@@ -63,15 +83,25 @@ const EMPTY: Color32 = Color32::from_rgb(120, 130, 145);
 /// A stretch of the network as it is drawn.
 struct Line {
     ends: [[f32; 3]; 2],
-    color: Color32,
+    /// Its load and the load allowed, percent; `None`: nothing runs along it.
+    load: Option<(f32, f32)>,
     /// The selected wire runs along it.
     chosen: bool,
 }
 
+impl Line {
+    fn color(&self) -> Color32 {
+        self.load.map_or(EMPTY, |(percent, limit)| fill_color(percent, limit))
+    }
+}
+
+/// The stretches of a network and its junctions.
+type Drawing = Rc<(Vec<Line>, Vec<[f32; 3]>)>;
+
 fn lead(prj: &mut Project, pick: &RulePick, object: u64) {
     match &pick.of {
-        Led::Wire(key) => {
-            route_rules::lead_wire(prj, key, pick.take, object);
+        Led::Wire(key, potential, class) => {
+            route_rules::lead_wire(prj, key, (potential, *class), pick.take, object);
         }
         Led::Rule(id) => route_rules::set_step(&mut prj.layout, *id, pick.take, object),
     }
@@ -139,14 +169,28 @@ enum Asked {
 }
 
 impl PanelUi {
+    /// The network of the front view, kept while nothing it shows changes.
+    fn drawing(&self, prj: &Project, an: &Analysis, ei: usize) -> Drawing {
+        let (wire, limit, e) = (self.wire_index(an), prj.layout.duct_fill_limit, &prj.layout.enclosures[ei]);
+        let mut kept = self.kept.drawing.borrow_mut();
+        match &*kept {
+            Some((id, w, l, of, drawing)) if (*id, *w, *l) == (an.id, wire, limit) && of == e => drawing.clone(),
+            _ => {
+                let drawing = Rc::new(self.network(prj, an, ei));
+                *kept = Some((an.id, wire, limit, e.clone(), drawing.clone()));
+                drawing
+            }
+        }
+    }
+
     fn network(&self, prj: &Project, an: &Analysis, ei: usize) -> (Vec<Line>, Vec<[f32; 3]>) {
         let e = &prj.layout.enclosures[ei];
         let net = Network::new(e);
         let (lines, junctions) = net.drawn();
-        let runs = self.loads.of(prj, an);
+        let runs = self.kept.runs(prj, an);
         let limit = prj.layout.duct_fill_limit;
         let wire = self.wire_index(an).map(|i| &an.wiring[i]);
-        let color = |s: &panel::Drawn| {
+        let load = |s: &panel::Drawn| {
             let (area, room, limit) = if s.path {
                 let used = an.routing.paths.iter().find(|u| u.enclosure == ei && u.path == s.object);
                 used.map_or((0.0, 0.0, 100.0), |u| (u.area, u.capacity, 100.0))
@@ -154,10 +198,10 @@ impl PanelUi {
                 let area = runs.get(&ei).and_then(|r| r.iter().find(|r| r.duct == s.object)).map_or(0.0, |r| r.load_between(s.span.0, s.span.1));
                 (area, e.item(s.object).map_or(0.0, panel::duct_capacity), limit)
             };
-            if area > 0.0 && room > 0.0 { fill_color(area / room * 100.0, limit) } else { EMPTY }
+            (area > 0.0 && room > 0.0).then(|| (area / room * 100.0, limit))
         };
         let chosen = |s: &panel::Drawn| wire.is_some_and(|w| w.stretches().any(|(k, r)| k == ei && net.carries(s, r)));
-        (lines.iter().map(|s| Line { ends: s.ends, color: color(s), chosen: chosen(s) }).collect(), junctions)
+        (lines.iter().map(|s| Line { ends: s.ends, load: load(s), chosen: chosen(s) }).collect(), junctions)
     }
 
     /// The network over the mounting plate: its stretches in the colour of their load, the way of
@@ -165,15 +209,16 @@ impl PanelUi {
     pub(super) fn draw_network_2d(&self, painter: &egui::Painter, prj: &Project, an: &Analysis, ei: usize, to_screen: &dyn Fn(P) -> Pos2) {
         let e = &prj.layout.enclosures[ei];
         let at = |q: [f32; 3]| to_screen(e.over_plate(q).0);
-        let (lines, junctions) = self.network(prj, an, ei);
+        let drawing = self.drawing(prj, an, ei);
+        let (lines, junctions) = &*drawing;
         for l in lines.iter().filter(|l| l.chosen) {
             painter.line_segment(l.ends.map(at), Stroke::new(9.0, wire_highlight().gamma_multiply(0.35)));
         }
-        for l in &lines {
-            painter.line_segment(l.ends.map(at), Stroke::new(2.5, l.color));
+        for l in lines {
+            painter.line_segment(l.ends.map(at), Stroke::new(2.5, l.color()));
         }
         for q in junctions {
-            painter.circle(at(q), 4.0, Color32::WHITE, Stroke::new(1.5, EMPTY));
+            painter.circle(at(*q), 4.0, Color32::WHITE, Stroke::new(1.5, EMPTY));
         }
         for path in e.paths.iter().filter(|x| x.closed && x.face.is_none()) {
             let pts: Vec<Pos2> = path.points.iter().map(|q| at(*q)).collect();
@@ -200,7 +245,7 @@ impl PanelUi {
         };
         let (lines, junctions) = self.network(prj, an, ei);
         for l in lines {
-            line(l.ends.map(g).to_vec(), l.color, 3.0);
+            line(l.ends.map(g).to_vec(), l.color(), 3.0);
         }
         for q in junctions {
             for axis in 0..3 {
@@ -289,10 +334,11 @@ impl PanelUi {
         }
         let key = routing3d::wire_key(w);
         let enclosures: Vec<usize> = w.stretches().map(|(k, _)| k).collect();
-        decided(ui, prj, &Laid { kind: RouteKind::Wire, key: &key, potential: &w.potential, class: panel::network::class_of_net(prj, &w.net), enclosures: &enclosures, ruled: &w.ruled });
+        let class = panel::network::class_of_net(prj, &w.net);
+        decided(ui, prj, &Laid { kind: RouteKind::Wire, key: &key, potential: &w.potential, class, enclosures: &enclosures, ruled: &w.ruled });
         ui.horizontal(|ui| {
             for (take, text) in [(Take::Through, tr("Lead through")), (Take::Avoid, tr("Keep out of"))] {
-                self.step_menu(ui, prj, w.enclosure, text, &RulePick { of: Led::Wire(key.clone()), take });
+                self.step_menu(ui, prj, w.enclosure, text, &RulePick { of: Led::Wire(key.clone(), w.potential.clone(), class), take });
             }
         })
         .response
@@ -303,7 +349,7 @@ impl PanelUi {
     pub(super) fn rules_section(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, ei: usize) {
         egui::CollapsingHeader::new(tr("Routing rules")).id_salt("routerules").default_open(!prj.layout.route_rules.is_empty()).show(ui, |ui| {
             ui.weak(tr("Where two rules disagree, the higher one wins."));
-            let problems = routing3d::manual::rule_problems(prj, &an.wiring, &an.routing);
+            let problems = self.kept.problems(prj, an);
             let rules: Vec<RouteRule> = prj.layout.route_rules.clone();
             let mut asked = None;
             for (n, r) in rules.iter().enumerate() {

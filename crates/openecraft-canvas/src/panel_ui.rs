@@ -690,7 +690,7 @@ pub struct PanelUi {
     pub show_network: bool,
     /// The next cable duct or routing path clicked becomes a step of a routing rule.
     rule_pick: Option<rules_ui::RulePick>,
-    loads: rules_ui::Loads,
+    kept: rules_ui::Kept,
     /// Estimated air temperature over the mounting plate.
     pub show_heat: bool,
     /// The 3D view shows the enclosures bayed to the current one as well.
@@ -1003,7 +1003,7 @@ impl Default for PanelUi {
             show_fill: true,
             show_network: false,
             rule_pick: None,
-            loads: Default::default(),
+            kept: Default::default(),
             show_heat: false,
             show_lineup: true,
             show_site: false,
