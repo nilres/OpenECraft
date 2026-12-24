@@ -5283,3 +5283,18 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Trust this plugin?	Diesem Plugin vertrauen?	Faire confiance à ce plugin ?	¿Confiar en este plugin?
+This plugin is not started before you allow it. What it says about itself is not proven.	Dieses Plugin wird erst gestartet, wenn Sie es erlauben. Was es über sich selbst sagt, ist nicht belegt.	Ce plugin n'est pas lancé avant votre accord. Ce qu'il dit de lui-même n'est pas prouvé.	Este plugin no se inicia hasta que usted lo permita. Lo que dice de sí mismo no está demostrado.
+Plugin	Plugin	Plugin	Plugin
+Names as its author	Nennt als Autor	Nomme comme auteur	Nombra como autor
+No signature	Keine Signatur	Aucune signature	Sin firma
+Signed with a key that nobody here confirmed: {}	Mit einem Schlüssel signiert, den hier niemand bestätigt hat: {}	Signé avec une clé que personne ici n'a confirmée : {}	Firmado con una clave que nadie aquí ha confirmado: {}
+Digest	Digest	Condensat	Resumen
+Trust it only if you know who made it. This computer remembers the answer for exactly these files: after an update it asks again.	Vertrauen Sie ihm nur, wenn Sie wissen, wer es gemacht hat. Dieser Rechner merkt sich die Antwort für genau diese Dateien: Nach einer Aktualisierung fragt er erneut.	Ne lui faites confiance que si vous savez qui l'a créé. Cet ordinateur retient la réponse pour exactement ces fichiers : après une mise à jour, il demande de nouveau.	Confíe en él solo si sabe quién lo hizo. Este equipo recuerda la respuesta para exactamente estos archivos: tras una actualización pregunta de nuevo.
+Trust and start	Vertrauen und starten	Faire confiance et lancer	Confiar e iniciar
+Do not trust	Nicht vertrauen	Ne pas faire confiance	No confiar
+Do not trust any more	Nicht mehr vertrauen	Ne plus faire confiance	Dejar de confiar
+Plugins not started	Nicht gestartete Plugins	Plugins non lancés	Plugins no iniciados
+not trusted	nicht vertraut	pas de confiance	sin confianza
+not answered	nicht beantwortet	sans réponse	sin respuesta
+Answer…	Antworten…	Répondre…	Responder…
