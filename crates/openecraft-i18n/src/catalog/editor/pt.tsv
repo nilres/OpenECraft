@@ -547,6 +547,7 @@ Close shared project	Fechar projeto compartilhado
 Closed / filled	Fechado / preenchido
 Closed arrow	Seta fechada
 Closed curve	Curva fechada
+Closed segment	Trecho bloqueado
 Closed {} on the project server	{} fechado no servidor de projetos
 Closes OpenECraft, installs the downloaded update and starts it again	Fecha o OpenECraft, instala a atualização baixada e o inicia novamente
 Closes the project, asking to save unsaved changes, and shows the welcome page	Fecha o projeto, perguntando se deseja salvar as alterações não salvas, e mostra a página inicial
@@ -1524,7 +1525,6 @@ Load template…	Carregar modelo…
 Loading changes…	Carregando alterações…
 Loading the project access…	Carregando o acesso ao projeto…
 Loading the properties of {}…	Carregando as propriedades de {}…
-Loads	Cargas
 Local file	Arquivo local
 Local file: {}	Arquivo local: {}
 Local recovery copy of server project: {}	Cópia de recuperação local do projeto do servidor: {}

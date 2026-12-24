@@ -14,7 +14,7 @@
 //! with the type of its value, its choices and its unit. The rows are keyed by object ID alone,
 //! so the definitions of every object kind share one schema; the title of each names its kind.
 
-use super::{graphics, library, Files, Rule, INDEX, ORDER, PAGES, RULES};
+use super::{graphics, library, Files, Rule, BY_DEVICE, INDEX, ORDER, PAGES, RULES};
 use crate::model::properties::{DataType, PropDef};
 use crate::model::Project;
 use serde_json::{json, Map, Value};
@@ -127,7 +127,7 @@ pub fn values<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &P
             // The whole list in `data/<field>.json`: its records.
             (Frame::List | Frame::Group, Value::Array(list)) => list.iter().for_each(|record| shape.add(record)),
             (Frame::Whole | Frame::Order | Frame::List, _) => shape.add(&value),
-            (Frame::Map | Frame::Group, _) => value.as_object().into_iter().flatten().for_each(|(_, record)| shape.add(record)),
+            (Frame::Map | Frame::Group | Frame::ByDevice, _) => value.as_object().into_iter().flatten().for_each(|(_, record)| shape.add(record)),
             (Frame::Envelope(_), _) => shape.add(value.get("item").unwrap_or(&Value::Null)),
         }
     }
@@ -146,6 +146,10 @@ enum Frame {
     Map,
     /// An object of records keyed by their IDs (`client.counter`).
     Group,
+    /// The file of a table by device (`storage::BY_DEVICE`): a group file of rows keyed by the IDs of
+    /// their devices (`client.counter`), kept empty when its last row went, or the file of one row keyed
+    /// by its text (or by `~17`, layout 9 and before).
+    ByDevice,
     /// The envelope of a library item of this kind.
     Envelope(String),
 }
@@ -157,11 +161,12 @@ fn frame_of(kind: &str) -> Frame {
     if let Some(kind) = kind.strip_prefix("library.") {
         return Frame::Envelope(kind.to_string());
     }
-    let rule = kind.strip_prefix("data.").and_then(|field| RULES.iter().find(|(f, _)| *f == field)).map(|(_, rule)| rule);
+    let rule = kind.strip_prefix("data.").and_then(|field| RULES.iter().find(|(f, _)| *f == field));
     match rule {
-        Some(Rule::Map) => Frame::Map,
-        Some(Rule::Group) => Frame::Group,
-        Some(Rule::List(_) | Rule::Numbered(_) | Rule::Part) => Frame::List,
+        Some((field, Rule::Group)) if BY_DEVICE.contains(field) => Frame::ByDevice,
+        Some((_, Rule::Map)) => Frame::Map,
+        Some((_, Rule::Group)) => Frame::Group,
+        Some((_, Rule::List(_) | Rule::Numbered(_) | Rule::Part)) => Frame::List,
         _ => Frame::Whole,
     }
 }
@@ -189,6 +194,7 @@ fn schema(kind: &str, shape: Shape, defs: &Project) -> Value {
         Frame::Order => json!({ "type": "array", "items": { "type": "string" } }).as_object().cloned().unwrap_or_default(),
         Frame::List => json!({ "anyOf": [record, list] }).as_object().cloned().unwrap_or_default(),
         Frame::Map => json!({ "type": "object", "minProperties": 1, "additionalProperties": record }).as_object().cloned().unwrap_or_default(),
+        Frame::ByDevice => json!({ "type": "object", "additionalProperties": record }).as_object().cloned().unwrap_or_default(),
         Frame::Group => {
             // The record file of layout 4 and before: the record alone (`data/cables/<x>/<stem>.json`).
             let mut alone = record.as_object().cloned().unwrap_or_default();

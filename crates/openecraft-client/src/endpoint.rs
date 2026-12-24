@@ -22,6 +22,7 @@ impl Default for Endpoint {
 
 impl Endpoint {
     fn url(&self, path: &str) -> String {
+        crate::pins::server(&self.url);
         api::url(&self.url, path)
     }
 

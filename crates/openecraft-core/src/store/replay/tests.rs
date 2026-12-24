@@ -187,6 +187,6 @@ fn lines_of_version_1_pending_at_the_upgrade_of_a_folder_of_layout_8_are_replaye
     assert!(!store.pages_stale(&read).unwrap());
     assert_eq!(read.devices.get(&tag).unwrap().description, "Replayed");
     let id = read.names.get(&tag).copied().unwrap();
-    let key = format!("\"~{id}\"");
+    let key = format!("\"{}\"", crate::storage::id_key(id));
     assert!(mem.files().iter().any(|p| p.to_string_lossy().replace('\\', "/").contains("/data/devices/") && String::from_utf8(mem.read(p).unwrap()).unwrap().contains(&key)));
 }
