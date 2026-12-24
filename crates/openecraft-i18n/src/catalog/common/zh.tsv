@@ -310,6 +310,7 @@ Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
 Inspection and test report	检验和测试报告
 Inspector	检验员
+Install	安装
 Installation	安装方式
 Installation site	安装地点
 Installer	安装单位
@@ -375,6 +376,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	负载
 Loaded circuits bunched together	成束敷设的带负载回路数
 Loading…	正在加载…
+Loads	负载
 Location	位置
 Location (+)	位置 (+)
 Locked	已锁定
@@ -923,6 +925,7 @@ Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
 Unknown view: {}	未知视图：{}
+Unplaced	未放置
 Update	更新
 Upload	上传
 Uploading {}…	正在上传 {}…
@@ -991,6 +994,7 @@ the file exists already	文件已存在
 this is a folder	这是一个文件夹
 yes	是
 {} %	{} %
+{} (spare)	{}（备用）
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} 已有安装平面 {}
 {} cannot be operated by hand	{} 无法手动操作
@@ -999,6 +1003,7 @@ yes	是
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
+{} is not a number	{} 不是数字
 {} is not defined	{} 未定义
 {} is used by: {}	{} 已被以下项使用：{}
 {} lx	{} lx

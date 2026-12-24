@@ -316,17 +316,17 @@ fn every_page_draws_the_same_twice() {
 }
 
 /// The page alone on its paper, drawn by the painter or recorded into the retained scene and
-/// drawn from it (plan step 2: its texts and pictures still go to the painter).
+/// drawn from it as the graphics card draws it (its pictures go to the painter).
 fn page_picture(s: &Shown, page: usize, view: View, scene: bool) -> Picture {
     use crate::editor::{EguiDraw, Palette};
-    use crate::scene2d::{SceneBuilder, View as SceneView};
+    use crate::scene2d::{texts::Texts, SceneBuilder, View as SceneView};
     use openecraft_core::render::{draw_page_with_core_labels, Opts};
     let Shown { prj, idx, an } = s;
     let opts = Opts { screen: true, ..Default::default() };
-    let recorded = scene.then(|| {
+    let mut recorded = scene.then(|| {
         let mut b = SceneBuilder::default();
-        draw_page_with_core_labels(&mut b, prj, idx, an, page, &opts, &[]);
-        b.finish(None)
+        draw_page_with_core_labels(&mut b, prj, idx, an, page, &opts, (&[], &Default::default()));
+        (b.finish(None), Texts::default())
     });
     let ctx = egui::Context::default();
     openecraft_ui::fonts::install(&ctx, &[]);
@@ -341,11 +341,15 @@ fn page_picture(s: &Shown, page: usize, view: View, scene: bool) -> Picture {
             let painter = ui.painter();
             painter.rect_filled(Rect::from_min_size(Pos2::ZERO, SCREEN), 0.0, pal.paper);
             let origin = Pos2::ZERO + view.origin;
-            match &recorded {
-                Some(scene) => scene.paint(painter, &SceneView { origin, zoom: view.zoom, ppp: view.ppp, pal: &pal }, None),
+            match &mut recorded {
+                Some((scene, texts)) => {
+                    let view = SceneView::of(painter, origin, view.zoom, &pal);
+                    scene.lay_out(texts, painter, &view);
+                    scene.paint(painter, &view, None);
+                }
                 None => {
                     let mut d = EguiDraw { painter, origin, zoom: view.zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
-                    draw_page_with_core_labels(&mut d, prj, idx, an, page, &opts, &[]);
+                    draw_page_with_core_labels(&mut d, prj, idx, an, page, &opts, (&[], &Default::default()));
                 }
             }
         });

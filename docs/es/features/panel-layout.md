@@ -1461,6 +1461,27 @@ solo en la puerta y los hilos de un armario sin canaletas no se guían. Los coma
 `add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` y
 `list_route_rules` escriben y listan las reglas.
 
+**Reglas de tendido generales.** Una regla también puede aplicarse a un potencial, a una clase
+(potencia, control o señal), a todos los cables o a todos los hilos, y entonces vale también
+para lo que se añada después:
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+Están en la misma lista, y su orden decide también aquí: el hilo de la regla 1 tomaría la
+canaleta A si la regla 1 lo dijera, aunque lleve 24 V. Una regla afecta a lo que pasa por la
+fila de armarios (o la sala) donde está su canaleta o ruta, y a nada en otra parte. Un
+potencial es el que muestra el cableado, y un cable pertenece a él cuando todos sus
+conductores lo llevan. Los cables siguen estas reglas en el tendido 3D. Los hilos y cables con
+puntos de paso, o que siguen otro recorrido, no los guían las reglas generales, y una ruta
+congelada se queda como está hasta que se libera; las mangueras no se guían. La comprobación
+nombra cada paso omitido una vez por motivo, con los primeros hilos y cables para los que se
+omite.
+
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un
 armario sin canaletas, y en una sala, no hay nada donde alojarlos: cada hilo se tiende en
@@ -1670,7 +1691,9 @@ tubo (o haga clic primero en él) y luego haga clic en las superficies por las q
 
 - **Sobre una superficie:** un punto de paso está sobre una cara de la envolvente, sobre
   un plano de montaje, sobre el fondo de una canaleta o en una ranura de su pared, y la
-  acompaña cuando el plano o la canaleta se mueve. Sobre la pared de una canaleta se ajusta a
+  acompaña cuando el plano o la canaleta se mueve. La ranura por la que un recorrido entra en
+  una canaleta junto a su aparato lo acompaña cuando el aparato se mueve a lo largo de la
+  canaleta. Sobre la pared de una canaleta se ajusta a
   la ranura más cercana. La vista 3D dibuja el recorrido donde están sus puntos de paso; los
   recorridos tendidos por el programa le dejan sitio. Al salir por el lado de una canaleta
   sube por encima del borde cerrado de la pared.
@@ -1731,12 +1754,15 @@ un mensaje lo indica (`laid_radius_mm` en las respuestas de los comandos).
 puede terminar antes del aparato: *Quitar la cubierta desde aquí* en el menú contextual de un
 cable termina su cubierta donde se hizo clic derecho, en el extremo del cable más cercano a ese
 lugar. Desde ahí sus conductores van uno a uno a sus conexiones, en sus colores, también por
-las ranuras; cada uno se puede tender a mano y seguir otro recorrido como un hilo. La misma
+las ranuras. Salen de la cubierta en la dirección en que llega el cable y se doblan después. Cada uno se puede tender a mano y seguir otro recorrido como un hilo. La misma
 entrada en otro lugar desplaza el final de la cubierta, *Cubierta hasta el aparato* lo deshace.
 La longitud pelada es la del conductor más largo con la reserva de un hilo, redondeada hacia
 arriba al paso de corte de los hilos (1 cm si no se ajusta otra cosa); forma parte de la
 longitud de corte del cable. Un mensaje nombra los cables más gruesos que una ranura por la que
-pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Comando:
+pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Si los
+conductores de un cable van a varios aparatos en un extremo, cada uno va al suyo en cuanto el
+cable está pelado ahí; sin pelar, el cable termina en el aparato al que va la mayoría de sus
+conductores, y un mensaje nombra las conexiones de los demás. Comando:
 `strip_cable` con `key`, `end` (1 o 2) y `point`; sin punto deshace el pelado.
 
 **Capas en las canaletas.** Los hilos están en una canaleta a la altura a la que

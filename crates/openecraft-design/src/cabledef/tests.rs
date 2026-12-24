@@ -79,11 +79,11 @@ fn indexed_previews_follow_other_pages_edits_and_undo() {
     prj.pages.push(other);
     let mut history = openecraft_model::history::History::new(&prj);
     let check = |prj: &Project| {
-        let idx = crate::index::Index::build(prj);
+        let uses: Vec<_> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().filter(|w| w.cable == "-W1").map(move |w| (pi, w.id, w.core.clone()))).collect();
         for b in [p(32., 50.), p(56., 50.)] {
-            assert_eq!(plan_with_uses(prj, 0, p(16., 50.), b, "-W1", idx.cable_cores.get("-W1").unwrap()), plan(prj, 0, p(16., 50.), b, "-W1"));
+            assert_eq!(plan_with_uses(prj, 0, p(16., 50.), b, "-W1", &uses), plan(prj, 0, p(16., 50.), b, "-W1"));
         }
-        plan_with_uses(prj, 0, p(16., 50.), p(32., 50.), "-W1", idx.cable_cores.get("-W1").unwrap()).free_cores
+        plan_with_uses(prj, 0, p(16., 50.), p(32., 50.), "-W1", &uses).free_cores
     };
     assert!(!check(&prj).contains(&"BN".into()));
     prj.pages[1].wires[0].core = "BK".into();
@@ -231,13 +231,13 @@ fn cores_sit_where_the_cable_definition_line_crosses() {
     add(&mut prj, 0, p(16.0, 50.0), p(40.0, 35.0), "");
     let page = &prj.pages[0];
     for w in &page.wires {
-        let t = core_position(page, w);
+        let t = core_position(page, w, &w.cable);
         let y = w.a.y + (w.b.y - w.a.y) * t;
         let on_line = 50.0 + (w.a.x - 16.0) * (35.0 - 50.0) / 24.0;
         assert!((y - on_line).abs() < 1e-3, "{} {y} {on_line}", w.id);
     }
     let other = Wire { id: 99, a: p(60.0, 20.0), b: p(60.0, 80.0), cable: page.wires[0].cable.clone(), ..Default::default() };
-    assert_eq!(core_position(page, &other), 0.3, "not crossed: at 30 %");
+    assert_eq!(core_position(page, &other, &other.cable), 0.3, "not crossed: at 30 %");
 }
 
 #[test]

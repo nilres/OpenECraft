@@ -539,7 +539,7 @@ fn view_budgets(pages: usize, size: usize, runs: impl Fn(usize) -> usize) -> boo
     let (mut k, evaluated) = (0, s.views_evaluated());
     ok &= report(pages, size, &VIEW_FILTER, median_ms(9, || {
         k += 1;
-        let typed = ViewParams { inputs: [("text".to_string(), format!("-k{k}"))].into(), area: None, current: None };
+        let typed = ViewParams { inputs: [("text".to_string(), format!("-k{k}"))].into(), ..Default::default() };
         s.view(&plugins, name, &typed).expect("view");
     }));
     assert_eq!(s.views_evaluated(), evaluated, "typing evaluates no row");
@@ -659,7 +659,7 @@ fn block_table_budgets() -> bool {
     let plain = |s: &Session| tables::rows_in(&s.prj, &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units);
     let kept = |s: &Session| {
         let values = s.values();
-        tables::rows_with(&s.prj, &|o, k| values.get(o, k), &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units)
+        tables::rows_with(&s.prj, &|o, k| values.get(o, k), &s.analysis.netlist, &s.analysis.open, &s.analysis.connections, TableKind::Devices, &units)
     };
     assert_eq!(kept(&s), plain(&s));
     let (mut a, mut b) = (Vec::new(), Vec::new());

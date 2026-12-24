@@ -139,3 +139,18 @@ fn an_export_marks_the_changes_as_its_arguments_say_and_leaves_the_project() {
     assert_eq!(prj, before);
     assert!(an.changes.is_empty(), "the analysis keeps its changes");
 }
+
+/// Plan 2.29, PR 3: the wire list shows the core of the row that carries a connection, also where
+/// its wires name none (it reads the connections, [`crate::netlist::by_core_rows`]).
+#[test]
+fn the_wire_list_shows_the_core_of_the_row_that_carries_a_connection() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let c = an.connections.iter().find(|c| c.cable.is_empty() && c.joint.is_empty() && an.connections.iter().filter(|o| o.key == c.key).count() == 1).unwrap();
+    let id = prj.new_id();
+    prj.cables.push(crate::model::Cable { id, tag: "-W90".into(), cores: "1 2".into(), ..Default::default() });
+    prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(c.key);
+    let t = wire_list::production_wire_list(&prj, &Analysis::build(&prj));
+    let cored: Vec<_> = t.rows.iter().filter(|r| r[10] == "-W90").map(|r| r[11].as_str()).collect();
+    assert_eq!(cored, ["2"]);
+}

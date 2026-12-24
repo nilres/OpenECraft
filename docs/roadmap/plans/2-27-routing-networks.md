@@ -191,6 +191,8 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
   component of the plant network. The present function is the oracle of its tests.
 - Done when: the plan of every example is equal to the present one, except for ties if an example has one, and an edit in
   one hall does not compute the cables of another.
+- Compared when built: neither the demo nor an example has a plant network, so their plans are empty before and after. The
+  test therefore lays a network under each of them and compares routes, lengths, fill and problems with the search before.
 
 ### PR 5: The network in the editor (M)
 
@@ -202,7 +204,8 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
 
 ### Further pull requests
 
-- **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires.
+- **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires. Built: a step concerns the line-up
+  or room its duct or path is in; cables follow the rules in the 3D routing; what is led by hand is left alone.
 - **Door crossings** (after PR 2 and the hinge loop of [#1564](https://github.com/nilres/OpenECraft/issues/1564)). Today
   every wire to a door device crosses the hinge at the height where its own way on the door ends, with a loop of 150 mm
   (`DOOR_LOOP`). A door leaf gets stored crossings that many wires share, several for each leaf. Each has its height at the

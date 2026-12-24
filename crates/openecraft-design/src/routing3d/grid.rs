@@ -155,6 +155,7 @@ pub struct PathCells {
 /// it and what runs through it, mm².
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Section {
+    duct: u64,
     capacity: f32,
     used: f32,
 }
@@ -184,6 +185,7 @@ enum Solid {
 /// between the rim and the top, never through its base or its cover.
 #[derive(Clone, Debug, PartialEq)]
 struct DuctBox {
+    id: u64,
     lo: V3,
     hi: V3,
     axis: usize,
@@ -236,6 +238,8 @@ pub struct Request<'a> {
     pub turn: f32,
     /// Half the outer diameter: the room the route keeps from what blocks the cells.
     pub half: f32,
+    /// Cable ducts and routing paths a routing rule keeps the route out of, by id.
+    pub avoid: &'a [u64],
 }
 
 /// The room of a route taken for now ([`Space::hold`]): the cells and what they held.
@@ -646,7 +650,7 @@ impl Space {
                     let last = inner.iter().map(|&i| self.coords(i)[axis]).max().unwrap_or(0);
                     let base = self.sections.len();
                     let capacity = panel::duct_capacity(it) * limit / 100.0;
-                    self.sections.extend((first..=last).map(|_| Section { capacity, used: 0.0 }));
+                    self.sections.extend((first..=last).map(|_| Section { duct: it.id, capacity, used: 0.0 }));
                     for idx in inner {
                         self.section[idx] = (base + self.coords(idx)[axis] - first) as u32 + 1;
                     }
@@ -655,7 +659,7 @@ impl Space {
                     if !e.is_room() {
                         let (rim, top, base) = panel::duct_walls(it);
                         let depth = across(frame[3]);
-                        self.ducts.push(DuctBox { lo: bx.0, hi: bx.1, axis, depth, down: frame[3][depth] < 0.0, base, rim, top });
+                        self.ducts.push(DuctBox { id: it.id, lo: bx.0, hi: bx.1, axis, depth, down: frame[3][depth] < 0.0, base, rim, top });
                         let mark = self.ducts.len() as u16;
                         cells.iter().for_each(|&idx| self.duct_of[idx] = mark);
                     }
@@ -1451,6 +1455,9 @@ impl Space {
         };
         // A cable only through ducts it fits into, in a cabinet's duct between its base
         // and its cover; only classes a reservation is for.
+        if !req.avoid.is_empty() && self.ducts_at(idx).any(|d| req.avoid.contains(&d)) {
+            return NO;
+        }
         if !free || (req.kind != RouteKind::Wire && self.duct[idx] > 0.0 && self.duct[idx] < 2.0 * req.half) || (self.reserved[idx] != 0 && self.reserved[idx] & req.class.bit() == 0) || (apart && !self.apart(idx, req)) {
             return NO;
         }
@@ -1500,7 +1507,41 @@ impl Space {
     /// The path a cell belongs to, if the request may use it as a channel.
     fn path_for(&self, idx: usize, req: &Request) -> Option<&PathCells> {
         let p = self.paths.get((self.path[idx] as usize).checked_sub(1)?)?;
-        (p.kind.accepts(req.kind) && (p.classes == 0 || p.classes & req.class.bit() != 0)).then_some(p)
+        (p.kind.accepts(req.kind) && (p.classes == 0 || p.classes & req.class.bit() != 0) && (p.implied || !req.avoid.contains(&p.id))).then_some(p)
+    }
+
+    /// The cable ducts a cell lies in: of its stretch, and of the cabinet's duct that reaches into it.
+    fn ducts_at(&self, idx: usize) -> impl Iterator<Item = u64> + '_ {
+        let of_box = (self.duct_of[idx] as usize).checked_sub(1).map(|d| self.ducts[d].id);
+        self.section_of(idx).map(|s| s.duct).into_iter().chain(of_box)
+    }
+
+    /// The way `points` touches none of the cable ducts the request avoids.
+    pub fn keeps_out(&self, points: &[V3], req: &Request) -> bool {
+        req.avoid.is_empty() || !self.cells_along(points).into_iter().any(|idx| self.ducts_at(idx).any(|d| req.avoid.contains(&d)))
+    }
+
+    /// The point lies in the cable duct or routing path `id`, which the request may run along.
+    pub fn holds(&self, q: V3, id: u64, req: &Request) -> bool {
+        self.cell_of(q).is_some_and(|idx| (req.kind != RouteKind::Tube && self.ducts_at(idx).any(|d| d == id)) || self.path_for(idx, req).is_some_and(|p| !p.implied && p.id == id))
+    }
+
+    /// How far the way `points` runs in the cable duct or routing path `id` along its middle line `line`, mm.
+    pub fn runs_along(&self, points: &[V3], id: u64, line: &[V3], req: &Request) -> f32 {
+        let axis = |a: V3, b: V3| (0..3).max_by(|&i, &j| (b[i] - a[i]).abs().total_cmp(&(b[j] - a[j]).abs()));
+        let mut along = 0.0;
+        for s in points.windows(2) {
+            let (far, own) = (dist(s[0], s[1]), axis(s[0], s[1]));
+            let n = (2.0 * far / self.cell).ceil().max(1.0) as usize;
+            for k in 0..n {
+                let q = add(s[0], scale(sub(s[1], s[0]), (k as f32 + 0.5) / n as f32));
+                let near = line.windows(2).min_by(|x, y| dist_to_segment(q, x[0], x[1]).total_cmp(&dist_to_segment(q, y[0], y[1])));
+                if near.is_some_and(|l| axis(l[0], l[1]) == own) && self.holds(q, id, req) {
+                    along += far / n as f32;
+                }
+            }
+        }
+        along
     }
 
     /// The stretch of a cable duct a cell lies in.
@@ -2436,6 +2477,11 @@ impl Space {
             }
         }
         least
+    }
+
+    /// The point is the middle of a cell.
+    pub(super) fn is_centre(&self, q: V3) -> bool {
+        self.cell_of(q).is_some_and(|i| dist(self.centre(i), q) < 0.01)
     }
 
     /// Cells of the straight ways out of the ends of other routes ([`Space::keep_ways_out`])

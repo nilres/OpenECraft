@@ -22,7 +22,7 @@ mod pages;
 mod panel;
 mod parts;
 mod plc;
-mod plugins;
+pub(crate) mod plugins;
 mod reports;
 pub(crate) mod project;
 mod properties;
@@ -67,10 +67,11 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["plugin_pane", "branch_list", "branch_changes", "project_info", "check_files", "check_parts", "show_file", "find_device", "template_values", "archive_info", "library_history", "project_history", "replay_conflicts", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
+const READ: &[&str] = &["plugin_pane", "plugin_list", "branch_list", "branch_changes", "project_info", "check_files", "check_parts", "show_file", "find_device", "template_values", "archive_info", "library_history", "project_history", "replay_conflicts", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
-/// Tools outside the areas `parts_…` and `vault_…` that ask the parts server or the project server.
-const SERVER: &[&str] = &["assign_part", "open_shared_project"];
+/// Tools outside the areas `parts_…` and `vault_…` that ask the parts server or the project server, or the sources of
+/// installed plugins.
+const SERVER: &[&str] = &["assign_part", "open_shared_project", "plugin_install", "plugin_list", "plugin_update"];
 
 /// Runs `f` on a copy of the open project and makes what it changed one undo step named `command`
 /// ([`Session::edit_typed`]); a failure changes nothing.
@@ -93,7 +94,7 @@ pub enum Entry {
     Tool(&'static Tool),
     /// Check, reports, exports and prompts (shared with the editor).
     Output(&'static openecraft_api::output::Tool),
-    Plugin(Command),
+    Plugin(Box<Command>),
 }
 
 impl From<&'static Tool> for Entry {
@@ -172,7 +173,7 @@ impl Entry {
 pub fn entries(session: &Session) -> Vec<Entry> {
     let output = openecraft_api::output::TOOLS.iter().map(Entry::Output);
     let scripts = session.project().ok().into_iter().flat_map(|prj| session.plugins.script_commands(prj));
-    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().chain(scripts).map(Entry::Plugin)).collect()
+    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().chain(scripts).map(|c| Entry::Plugin(Box::new(c)))).collect()
 }
 
 /// Whether `name` is a stored script of the open project: its parameters are named by its author, so none is a file by its
@@ -185,7 +186,7 @@ pub fn lookup(session: &Session, name: &str) -> Option<Entry> {
     find(name)
         .map(Entry::Tool)
         .or_else(|| openecraft_api::output::find(name).map(Entry::Output))
-        .or_else(|| session.plugins.command(name).cloned().or_else(|| session.plugins.command_of(session.project().ok()?, name)).map(Entry::Plugin))
+        .or_else(|| session.plugins.command(name).cloned().or_else(|| session.plugins.command_of(session.project().ok()?, name)).map(|c| Entry::Plugin(Box::new(c))))
 }
 
 /// Checks the parameters against the tool and runs it. Changes of the project become

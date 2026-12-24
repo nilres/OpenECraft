@@ -592,3 +592,88 @@ fn the_counter_of_the_ids_never_goes_back() {
     let report = replay_all(&mut p, &[line(1, vec![count(10, 11)])]);
     assert_eq!((p.next_id, report.already, report.conflicts.len()), (20, 1, 0));
 }
+
+/// A project with a record of a plugin.
+fn with_record() -> Project {
+    use crate::model::records::{MergeRule, Record};
+    let mut prj = Project::default();
+    let fields = [("a", 1), ("b", 1), ("limit", 1)].map(|(k, v)| (k.to_string(), v.into())).into();
+    prj.records.insert(500, Record { kind: "probe.point".into(), fields, merge: [("limit".to_string(), MergeRule::Max)].into() });
+    prj
+}
+
+/// The op that sets `fields` of the record as `prj` holds it.
+fn set_record(prj: &Project, fields: &[(&str, i64)]) -> TypedOp {
+    let before = prj.records[&500].clone();
+    let mut after = before.clone();
+    fields.iter().for_each(|(f, v)| after.put(f, Some(&(*v).into())));
+    TypedOp::Record { id: 500, before: Some(Box::new(before)), after: Some(Box::new(after)) }
+}
+
+#[test]
+fn a_record_change_is_taken_back_past_a_change_of_another_field() {
+    use crate::engine::writes::writes;
+    let mut prj = with_record();
+    let a = set_record(&prj, &[("a", 2)]);
+    a.apply(&mut prj).unwrap();
+    let b = set_record(&prj, &[("b", 3)]);
+    b.apply(&mut prj).unwrap();
+    assert!(writes(&Op::Typed(a.clone())).iter().all(|w| writes(&Op::Typed(b.clone())).iter().all(|x| x.target != w.target)));
+    a.inverse().apply(&mut prj).unwrap();
+    assert_eq!((&prj.records[&500].fields["a"], &prj.records[&500].fields["b"]), (&1.into(), &3.into()));
+    assert!(a.inverse().apply(&mut prj).is_err(), "the field is not what the op left");
+    // The difference of two projects is one op per record; a delete comes back whole.
+    let mut gone = prj.clone();
+    gone.records.clear();
+    let ops = diff(&prj, &gone);
+    assert!(matches!(ops.as_slice(), [TypedOp::Record { id: 500, after: None, .. }]), "{ops:?}");
+    let before = prj.clone();
+    ops[0].apply(&mut prj).unwrap();
+    assert!(prj.records.is_empty());
+    ops[0].inverse().apply(&mut prj).unwrap();
+    assert_eq!(prj.records, before.records);
+}
+
+#[test]
+fn a_record_change_is_replayed_by_the_merge_rules_of_its_fields() {
+    let base = with_record();
+    let mut prj = base.clone();
+    set_record(&base, &[("b", 3), ("limit", 9)]).apply(&mut prj).unwrap();
+    // Another field, and one whose rule takes the greater value.
+    let op = set_record(&base, &[("a", 2), ("limit", 5)]);
+    let read: TypedOp = serde_json::from_str(&serde_json::to_string(&op).unwrap()).unwrap();
+    assert_eq!(read, op, "as the journal keeps it");
+    assert!(matches!(replay_op(&mut prj, &read), Outcome::Applied(_)));
+    assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 3, "limit": 9 }));
+    // A field without a rule: a conflict whose op sets the other value and nothing else.
+    match replay_op(&mut prj, &set_record(&base, &[("b", 4)])) {
+        Outcome::Conflict(target, property, Some(op)) => {
+            assert_eq!((target.as_str(), property.as_str()), ("record:500", "b"));
+            op.apply(&mut prj).unwrap();
+            assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 4, "limit": 9 }));
+        }
+        _ => panic!("no conflict"),
+    }
+    // Beside a conflict the rule of another field still holds.
+    match replay_op(&mut prj, &set_record(&base, &[("b", 7), ("limit", 5)])) {
+        Outcome::Conflict(_, property, Some(op)) => {
+            assert_eq!(property, "b");
+            op.apply(&mut prj).unwrap();
+            assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 7, "limit": 9 }));
+        }
+        _ => panic!("no conflict"),
+    }
+}
+
+#[test]
+fn new_merge_rules_of_a_record_are_replayed() {
+    use crate::model::records::MergeRule;
+    let base = with_record();
+    let mut after = base.records[&500].clone();
+    after.merge.insert("a".into(), MergeRule::Min);
+    let op = TypedOp::Record { id: 500, before: Some(Box::new(base.records[&500].clone())), after: Some(Box::new(after.clone())) };
+    let mut prj = base.clone();
+    set_record(&base, &[("b", 3)]).apply(&mut prj).unwrap();
+    assert!(matches!(replay_op(&mut prj, &op), Outcome::Applied(_)));
+    assert_eq!((&prj.records[&500].merge, &prj.records[&500].fields["b"]), (&after.merge, &3.into()));
+}

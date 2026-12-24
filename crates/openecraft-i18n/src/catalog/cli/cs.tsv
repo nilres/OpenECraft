@@ -33,7 +33,6 @@ CSV or Excel file	Soubor CSV nebo Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Soubor CSV nebo JSON, seznam sítí KiCad (.net) nebo dokument FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Soubor CSV, JSON, BMEcat, EPLAN XML nebo EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Soubor CSV, JSON, BMEcat, EPLAN XML, EDZ nebo ZIP
-Cannot run git: {}	Nelze spustit git: {}
 Catalog data; without id it is derived from the name	Data katalogu; bez ID se odvodí z názvu
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Změní vlastnosti projektu v mnoha projektových souborech najednou (pole name, description, company, creator, date, revision nebo vlastnosti projektu)
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
@@ -330,7 +329,7 @@ Unknown structure template: {}	Neznámá šablona struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Neznámá šablona {}: zadejte vestavěnou ({}) nebo projektový soubor
 Unknown {}: {} (possible: {})	Neznámá hodnota pro {}: {} (možné: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Převést projekt ve starším formátu souboru na aktuální; originál zůstane zachován jako <file>.format<N>.bak; starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Použití: openecraft-cli [--project <soubor>] [--server <url>] [--token <token>] [--lang <kód>] [--plugins <složka>] <příkaz> [--<parametr> <hodnota>]…\n\nopenecraft-cli mcp        spustí server Model Context Protocol na stdin / stdout\nopenecraft-cli <příkaz> --help   zobrazí parametry příkazu\n\nPříkazy:\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Použití: openecraft-cli [--project <soubor>] [--server <url>] [--token <token>] [--trust <kód>] [--lang <kód>] [--plugins <složka>] <příkaz> [--<parametr> <hodnota>]…\n\nopenecraft-cli mcp        spustí server Model Context Protocol na stdin / stdout\nopenecraft-cli <příkaz> --help   zobrazí parametry příkazu\n\nPříkazy:\n
 User name to sign in with	Uživatelské jméno pro přihlášení
 User or group name (wildcards; directory groups as directory:group)	Název uživatele nebo skupiny (zástupné znaky; skupiny adresářové služby jako adresář:skupina)
 Values of the parameters (name: value); the others keep their default	Hodnoty parametrů (název: hodnota); ostatní si ponechají výchozí hodnotu
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Zapíše pracovn
 csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad nebo exchange
-git {} failed: {}	git {} selhal: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach potřebuje adresu a token editoru (nastavení asistenta AI): --attach <url> --token <token> nebo OPENECRAFT_EDITOR_URL a OPENECRAFT_EDITOR_TOKEN
 on page {}	na stránce {}
 on_error is stop or continue, not {}	on_error je stop nebo continue, ne {}

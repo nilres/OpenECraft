@@ -78,6 +78,7 @@ Calculate	Calculați
 Calculating …	Se calculează …
 Cancel	Anulare
 Cannot read {}: {}	{} nu poate fi citit: {}
+Cannot run git: {}	Nu se poate rula git: {}
 Cannot start {}: {}	{} nu poate fi pornit: {}
 Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
@@ -315,6 +316,7 @@ Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
 Inspection and test report	Raport de verificare
 Inspector	Verificator
+Install	Instalare
 Installation	Instalare
 Installation site	Amplasament
 Installer	Instalator
@@ -381,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Consumator
 Loaded circuits bunched together	Circuite încărcate grupate împreună
 Loading…	Se încarcă…
+Loads	Consumatori
 Location	Loc de montare
 Location (+)	Loc de montare (+)
 Locked	Blocat
@@ -930,6 +933,7 @@ Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
 Unknown view: {}	Vizualizare necunoscută: {}
+Unplaced	Neplasate
 Update	Actualizare
 Upload	Încărcare
 Uploading {}…	Se încarcă {}…
@@ -977,6 +981,7 @@ access denied	acces refuzat
 approved	avizat
 bonded	legat
 file or folder not found	fișierul sau folderul nu a fost găsit
+git {} failed: {}	git {} a eșuat: {}
 landscape	vedere
 left	spre stânga
 missing	lipsește
@@ -999,6 +1004,7 @@ the file exists already	fișierul există deja
 this is a folder	acesta este un folder
 yes	da
 {} %	{} %
+{} (spare)	{} (rezervă)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} are deja un plan de montaj {}
 {} cannot be operated by hand	{} nu poate fi acționat manual
@@ -1009,6 +1015,7 @@ yes	da
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
+{} is not a number	{} nu este un număr
 {} is not defined	{} nu este definit
 {} is used by: {}	{} este folosit de: {}
 {} lx	{} lx

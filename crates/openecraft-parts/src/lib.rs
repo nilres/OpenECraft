@@ -20,6 +20,7 @@
 //! - pin layouts and mating faces of plug connectors ([`connector`])
 //! - light distributions of luminaires from LDT and IES files ([`photometry`])
 //! - the version history of `CHANGELOG.md` ([`changelog`])
+//! - the file name of a part ([`part_file`]) and the quality gate of parts ([`quality`])
 
 pub mod access;
 pub mod accessory;
@@ -30,6 +31,7 @@ pub mod bundled;
 pub mod bvh;
 pub mod cabinet;
 mod catalog;
+pub mod certificate;
 pub mod changelog;
 mod connection;
 pub mod connector;
@@ -47,6 +49,7 @@ pub mod legal;
 mod link;
 mod mounting;
 mod part;
+pub mod part_file;
 mod parts_db;
 pub mod photometry;
 pub mod portal;

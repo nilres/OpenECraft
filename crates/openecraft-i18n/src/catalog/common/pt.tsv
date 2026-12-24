@@ -78,6 +78,7 @@ Calculate	Calcular
 Calculating …	Calculando …
 Cancel	Cancelar
 Cannot read {}: {}	Não é possível ler {}: {}
+Cannot run git: {}	Não é possível executar o git: {}
 Cannot start {}: {}	Não é possível iniciar {}: {}
 Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
@@ -315,6 +316,7 @@ Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
+Install	Instalar
 Installation	Instalação
 Installation site	Local de instalação
 Installer	Instalador
@@ -381,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Carga
 Loaded circuits bunched together	Circuitos carregados agrupados
 Loading…	Carregando…
+Loads	Cargas
 Location	Localização
 Location (+)	Localização (+)
 Locked	Bloqueada
@@ -930,6 +933,7 @@ Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}
 Unknown view: {}	Vista desconhecida: {}
+Unplaced	Não posicionados
 Update	Atualizar
 Upload	Enviar
 Uploading {}…	Enviando {}…
@@ -977,6 +981,7 @@ access denied	acesso negado
 approved	aprovado
 bonded	equipotencializado
 file or folder not found	arquivo ou pasta não encontrado
+git {} failed: {}	git {} falhou: {}
 landscape	paisagem
 left	para a esquerda
 missing	ausente
@@ -999,6 +1004,7 @@ the file exists already	o arquivo já existe
 this is a folder	isto é uma pasta
 yes	sim
 {} %	{} %
+{} (spare)	{} (reserva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} já tem um plano de montagem {}
 {} cannot be operated by hand	{} não pode ser acionado manualmente
@@ -1009,6 +1015,7 @@ yes	sim
 {} exists already: pass overwrite to replace it	{} já existe: passe overwrite para substituí-lo
 {} is missing at this revision	{} falta nesta revisão
 {} is not a PNG or JPEG image	{} não é uma imagem PNG ou JPEG
+{} is not a number	{} não é um número
 {} is not defined	{} não está definido
 {} is used by: {}	{} é usado por: {}
 {} lx	{} lx

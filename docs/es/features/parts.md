@@ -14,7 +14,12 @@ montaje (dimensiones, peso), accesorios y una **plantilla de función** por art�
 (p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
 **carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
 (la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
-del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+del sistema de archivos privado en el navegador). Un número de artículo se conserva
+exactamente como se indica, incluido un `/` que los números de fabricante suelen tener
+(`TB.LNPG/M63`, `WAGO.750-306/000-005`). El archivo del artículo escribe ese `/` como
+`%2F` (`parts/TB/LNPG%2FM63.json`); el número se lee del archivo, nunca de su nombre.
+Un número no debe contener `\`, ni empezar o terminar con `/`, ni contener `//` o un
+segmento de ruta `.` o `..`. *Ajustes › Base de datos de artículos*
 lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
 compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
 empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una

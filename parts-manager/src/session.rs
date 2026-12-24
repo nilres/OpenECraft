@@ -112,6 +112,8 @@ impl Session {
         let d = self.draft.as_ref()?;
         if d.part.number.trim().is_empty() {
             Some("The part number must not be empty")
+        } else if !openecraft_parts::quality::number_problems(&d.part.number).is_empty() {
+            Some("The part number is not allowed")
         } else if self.number_taken() {
             Some("Part number already exists")
         } else if d.part.links.iter().any(|l| !l.is_web() || !l.archive_is_web()) {

@@ -327,7 +327,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
-  of a document page, once the page has any), `data` (one file per device, part … and per area of the project-wide data; the files of a kind other than the parts
+  of a document page, once the page has any), `data` (one file for up to 16 devices, one per part … and per area of the project-wide data; the files of a kind other than the parts
   are spread over 16 folders, so that none grows too large; cables and harnesses in files by ranges of 16 IDs,
   `data/cables/0.16-31.json`, which hold few cables while every kind takes its IDs from one counter, and one larger than 64 KB in a file of its own; a part in the folder of its manufacturer prefix, named by its part number, `data/parts/SIE/3RT2015-1BB41.json`: the file holds the exact number, the name is ASCII: every character other than letters, digits and a few signs is written as `%` and two hex digits per byte, and a number with lower-case letters gets a short hash in its name, so that two numbers that differ only in case get two files) and `files` (embedded
   documents and images as plain files) next to it. It holds the same project as the
@@ -565,6 +565,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`localhost`, `127.0.0.1`, `::1`); every other server is reached over `https://`.
   `OPENECRAFT_REQUIRE_ENCRYPTION=false` allows `http://` for tests and closed lab
   networks ([project server](project-server.md)).
+- Certificates: a server whose certificate no public authority signed (self-signed, or of
+  a company's own authority) is refused at the first connection with its code; compare it
+  with the code the server logged and run again with `--trust <code>` (or
+  `OPENECRAFT_TRUST=<code>`). The certificate is then trusted for that address (pinned, in
+  `trusted-certificates.json` of the data folder); a changed certificate is refused with
+  the old and the new code. The code counts only for the servers named beside it:
+  `--server`, `--project-server` or their environment variables, and
+  `OPENECRAFT_VAULT_URL`.
 - Parts server: `--server` / `--token`, the `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN`
   environment variables or the `parts_connect` tool (also with `user` / `password`);
   default the public parts server `https://parts-server.openecraft.org`
@@ -624,8 +632,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`read`), named or written otherwise than a project writes them (`file_name`,
   `canonical`), a picture or 3D model inside a part file instead of beside it (`beside`),
   a part file in the place of a 3D model (`clash`), a variant entry that does not read or an ID used twice (`variant`), files that belong to no part
-  (`stray`), parts the parts server would refuse (`part`) and part numbers given twice or
-  in another case (`duplicate`, `number_case`); it fails if there are any, with the
+  (`stray`), parts the parts server would refuse (`part`), part numbers given twice or
+  in another case (`duplicate`, `number_case`) and two numbers that would share a file
+  (`file_clash`); it fails if there are any, with the
   findings as JSON on the last line. Warnings are values that do not fit together, a
   current far above power over voltage (`current_power`). `--check` shows the findings of
   one check alone. A missing licence is an error only with `--shared true`, for parts
@@ -724,7 +733,7 @@ run without asking* is on; each is one undo step. The editor offers the tools
 of the project, here and to its built-in *AI assistant*, also `undo` and `redo` of the agent's
 own steps in the editor's history (never over a step of the user or an edit still open), `assign_part` (parts of the project
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
-`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make), and `run_code`, a program of the agent as one undo step, which waits for the user each time, with `dry_run` too; it reads and writes no files for the agent. It also steers the editor:
+`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make), and `run_code`, a program of the agent as one undo step, which waits for the user each time, with `dry_run` too, and then runs its commands without further questions: the status bar of the desktop editor shows it with *Pause program* and *Stop program*, and *Undo* takes it back; it calls no command of an external plugin that changes something unless that command is always allowed; it reads and writes no files for the agent. It also steers the editor:
 `open_page` opens a page by name, by device (the page of its main function) or by position,
 `close_page` closes the tab of a page (by default the page shown; `others` closes every other tab
 instead, the last tab stays open), `save_project` saves the project to its own file as *File › Save*

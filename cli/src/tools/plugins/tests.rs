@@ -129,7 +129,10 @@ fn the_plugins_list_the_areas_their_code_steps_declare() {
     let steps = out["plugins"].as_array().unwrap().iter().find(|p| p["id"] == "steps").unwrap();
     assert_eq!(steps["report_steps"], json!(["with_parts", "as_is"]));
     assert_eq!(steps["report_step_reads"], json!({ "with_parts": ["parts"] }));
-    assert_eq!(run(&mut s, "list_report_steps", json!({})).unwrap(), json!([{ "name": "with_parts", "title": "With parts", "reads": ["parts"] }, { "name": "as_is", "title": "As is" }]));
+    let listed = run(&mut s, "list_report_steps", json!({})).unwrap();
+    let own = openecraft_analysis::reports::steps();
+    let listed: serde_json::Value = listed.as_array().unwrap().iter().filter(|x| !own.contains_key(x["name"].as_str().unwrap())).cloned().collect();
+    assert_eq!(listed, json!([{ "name": "with_parts", "title": "With parts", "reads": ["parts"] }, { "name": "as_is", "title": "As is" }]));
 }
 
 struct Describer;
@@ -162,4 +165,46 @@ fn the_edit_of_an_event_handler_follows_a_tool_as_a_step_of_its_own() {
     run(&mut s, "undo", serde_json::json!({}));
     assert_ne!(s.project().unwrap().pages[0].description, "Answered");
     assert!(s.project().unwrap().layout.enclosures.iter().any(|e| e.name == "+E1"), "the edit of the user stays");
+}
+
+/// A session whose plugins are installed in a folder of the test, and a plugin to install.
+fn installing(name: &str) -> (crate::session::Session, std::path::PathBuf, String) {
+    let dir = temp_dir(name);
+    let source = dir.join("source");
+    std::fs::create_dir_all(&source).unwrap();
+    std::fs::write(source.join("plugin.json"), r#"{ "id": "notes", "name": "Notes", "version": "1", "run": ["openecraft-no-such-program"] }"#).unwrap();
+    let mut s = new_session();
+    s.plugins_dir = Some(dir.join("plugins"));
+    (s, dir, source.display().to_string())
+}
+
+#[test]
+fn a_plugin_is_installed_listed_updated_and_removed() {
+    let (mut s, dir, source) = installing("plugin-install");
+    let out = run(&mut s, "plugin_install", json!({ "source": source })).unwrap();
+    assert_eq!((out["id"].as_str(), out["version"].as_str()), (Some("notes"), Some("1")));
+    assert!(std::path::Path::new(out["path"].as_str().unwrap()).join("plugin.json").is_file());
+    assert_eq!(run(&mut s, "plugin_list", json!({ "check": true })).unwrap()["plugins"][0]["newer"], json!(null));
+    std::fs::write(dir.join("source").join("plugin.json"), r#"{ "id": "notes", "name": "Notes", "version": "2", "run": ["openecraft-no-such-program"] }"#).unwrap();
+    assert_eq!(run(&mut s, "plugin_list", json!({ "check": true })).unwrap()["plugins"][0]["newer"], "2");
+    assert!(run(&mut s, "plugin_update", json!({ "version": "v2" })).is_err());
+    assert_eq!(run(&mut s, "plugin_update", json!({})).unwrap()["updated"][0]["version"], "2");
+    // A version for another OpenECraft on disk is listed with why it is not loaded.
+    std::fs::write(dir.join("plugins").join("notes").join("plugin.json"), r#"{ "id": "notes", "name": "Notes", "api": 1, "api_max": 1, "run": ["x"] }"#).unwrap();
+    assert!(run(&mut s, "plugin_list", json!({})).unwrap()["plugins"][0]["error"].as_str().unwrap().contains("API 1 to 1"));
+    assert_eq!(run(&mut s, "plugin_uninstall", json!({ "id": "notes" })).unwrap()["removed"], "notes");
+    assert_eq!(run(&mut s, "plugin_list", json!({})).unwrap(), json!({ "plugins": [] }));
+}
+
+#[test]
+fn an_agent_installs_and_removes_no_plugin_and_built_in_ids_are_taken() {
+    let (mut s, dir, source) = installing("plugin-install-agent");
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    for (tool, args) in [("plugin_install", json!({ "source": source })), ("plugin_update", json!({})), ("plugin_uninstall", json!({ "id": "notes" }))] {
+        assert_eq!(openecraft_api::kind_of(&run(&mut s, tool, args).unwrap_err()), openecraft_api::ErrorKind::Refused, "{tool}");
+    }
+    assert!(!dir.join("plugins").exists());
+    s.origin = openecraft_core::engine::Origin::Cli;
+    std::fs::write(dir.join("source").join("plugin.json"), r#"{ "id": "statistics", "name": "Mine", "run": ["x"] }"#).unwrap();
+    assert_eq!(openecraft_api::kind_of(&run(&mut s, "plugin_install", json!({ "source": source })).unwrap_err()), openecraft_api::ErrorKind::NameConflict);
 }

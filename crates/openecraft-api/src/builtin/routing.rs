@@ -171,20 +171,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_route_rules",
-        help: tr_const!("Lists the routing rules in the order of their priority: the wire each applies to, its steps through and round cable ducts and routing paths, and the problems of the rules"),
+        help: tr_const!("Lists the routing rules in the order of their priority: what each applies to, its steps through and round cable ducts and routing paths, and the problems of the rules"),
         params: &[],
         run: |c, a| list_route_rules(c.project(), a),
     },
     CtxSpec {
         name: "add_route_rule",
-        help: tr_const!("Adds a routing rule for a wire: the cable ducts and routing paths it runs through, in this order, and those it avoids. The first rule has the highest priority; a step that cannot be followed is skipped and reported by the check route_rules"),
-        params: &[param("wire", Kind::Str, RULE_WIRE), RULE_THROUGH, RULE_AVOID, optional("position", Kind::Int, tr_const!("Place in the list, from 1 (default: at the end)"))],
+        help: tr_const!("Adds a routing rule for one wire (wire), or a general one for a potential, a class, all cables or all wires (exactly one of wire, potential, class and all): the cable ducts and routing paths they run through, in this order, and those they avoid. A general rule also holds for what is added later, in the line-ups its cable ducts and paths are in. The first rule has the highest priority; a step that cannot be followed is skipped and reported by the check route_rules"),
+        params: &[optional("wire", Kind::Str, RULE_WIRE), RULE_POTENTIAL, RULE_CLASS, RULE_ALL, RULE_THROUGH, RULE_AVOID, optional("position", Kind::Int, tr_const!("Place in the list, from 1 (default: at the end)"))],
         run: add_route_rule,
     },
     CtxSpec {
         name: "edit_route_rule",
-        help: tr_const!("Changes a routing rule: its wire, the cable ducts and routing paths to run through and those to avoid; what is not given stays"),
-        params: &[param("id", Kind::Int, RULE_ID), optional("wire", Kind::Str, RULE_WIRE), RULE_THROUGH, RULE_AVOID],
+        help: tr_const!("Changes a routing rule: what it applies to (one of wire, potential, class and all), the cable ducts and routing paths to run through and those to avoid; what is not given stays"),
+        params: &[param("id", Kind::Int, RULE_ID), optional("wire", Kind::Str, RULE_WIRE), RULE_POTENTIAL, RULE_CLASS, RULE_ALL, RULE_THROUGH, RULE_AVOID],
         run: edit_route_rule,
     },
     CtxSpec {
@@ -417,6 +417,9 @@ const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 const ROUTE_KEY: &str = tr_const!("Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire (either way round) or its wire number where only one wire has it");
 const RULE_ID: &str = tr_const!("Id of the routing rule");
 const RULE_WIRE: &str = tr_const!("The two ends of the wire, from|to, e.g. -K1:2|-X1:1");
+const RULE_POTENTIAL: Param = optional("potential", Kind::Str, tr_const!("Potential whose wires the rule applies to, e.g. 24V (and the cables all of whose cores carry it)"));
+const RULE_CLASS: Param = optional("class", Kind::Str, tr_const!("Class whose wires and cables the rule applies to: power, control or signal"));
+const RULE_ALL: Param = optional("all", Kind::Str, tr_const!("cables or wires: the rule applies to all of them"));
 const RULE_THROUGH: Param = optional("through", Kind::Str, tr_const!("Ids of the cable ducts and routing paths to run through, in order, comma separated"));
 const RULE_AVOID: Param = optional("avoid", Kind::Str, tr_const!("Ids of the cable ducts and routing paths to avoid, comma separated"));
 const CONTROL_X: &str = tr_const!("X of the point in mm from the left of the enclosure");
@@ -714,12 +717,26 @@ fn rule_json(prj: &Project, n: usize, r: &RouteRule) -> Value {
             })
         })
         .collect();
-    json!({ "position": n + 1, "id": r.id, "wire": r.wire().as_str(), "steps": steps })
+    let mut v = json!({ "position": n + 1, "id": r.id, "steps": steps });
+    let (key, value) = match &r.applies_to {
+        RuleTarget::Wire(wire) => ("wire", wire.as_str()),
+        RuleTarget::Potential(p) => ("potential", p.as_str()),
+        RuleTarget::Class(c) => ("class", c.key()),
+        RuleTarget::Cables => ("all", "cables"),
+        RuleTarget::Wires => ("all", "wires"),
+    };
+    v[key] = json!(value);
+    v
 }
 
 fn list_route_rules(prj: &Project, _a: &Args) -> Result<Value, String> {
     let rules: Vec<Value> = prj.layout.route_rules.iter().enumerate().map(|(n, r)| rule_json(prj, n, r)).collect();
-    let problems: Vec<String> = if rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect() };
+    let problems: Vec<String> = if rules.is_empty() {
+        Vec::new()
+    } else {
+        let an = Analysis::build(prj);
+        routing3d::manual::rule_problems(prj, &an.wiring, &an.routing).iter().map(|i| i.message()).collect()
+    };
     Ok(json!({ "rules": rules, "problems": problems }))
 }
 
@@ -733,6 +750,33 @@ fn rule_wire(prj: &Project, text: &str) -> Result<String, String> {
         return Err(tr_fmt!("The wire {} is a core of the cable {}: a routing rule leads single wires only", text, w.cable));
     }
     Ok(format!("{a}|{b}"))
+}
+
+/// What the rule applies to as `wire`, `potential`, `class` or `all` give it; `None` when none of them is given.
+fn rule_target(prj: &Project, a: &Args) -> Result<Option<RuleTarget>, String> {
+    let given: Vec<(&str, String)> = ["wire", "potential", "class", "all"].into_iter().filter_map(|k| Some((k, a.str(k)?.trim().to_string()))).filter(|g| !g.1.is_empty()).collect();
+    let (name, text) = match given.as_slice() {
+        [] => return Ok(None),
+        [one] => one,
+        _ => return Err(tr("A routing rule applies to one of these: a wire, a potential, a class, all cables or all wires").into()),
+    };
+    Ok(Some(match *name {
+        "wire" => RuleTarget::Wire(rule_wire(prj, text)?.into()),
+        "potential" => {
+            let known = prj.potential(text).is_some() || Analysis::build(prj).connections.iter().any(|c| c.potential == *text);
+            known.then(|| RuleTarget::Potential(text.clone())).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential {}", text)))?
+        }
+        "class" => match Class::from_key(text) {
+            None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown class: {}", text))),
+            Some(Class::Fluid) => return Err(tr("Routing rules lead wires and cables, no hoses").into()),
+            Some(c) => RuleTarget::Class(c),
+        },
+        _ => match text.as_str() {
+            "cables" => RuleTarget::Cables,
+            "wires" => RuleTarget::Wires,
+            _ => return Err(tr_fmt!("Not cables or wires: {}", text)),
+        },
+    }))
 }
 
 /// The steps of `take` given as `name`; none when it is not given.
@@ -771,12 +815,12 @@ fn rule_place(a: &Args, len: usize) -> Result<usize, String> {
 
 fn add_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let wire = rule_wire(prj, a.req("wire"))?;
+        let applies_to = rule_target(prj, a)?.ok_or_else(|| tr("A routing rule applies to one of these: a wire, a potential, a class, all cables or all wires").to_string())?;
         let mut steps = rule_steps(prj, a, "through", Take::Through)?.unwrap_or_default();
         steps.extend(rule_steps(prj, a, "avoid", Take::Avoid)?.unwrap_or_default());
         let steps = checked_steps(steps)?;
         let at = rule_place(a, prj.layout.route_rules.len())?;
-        let rule = RouteRule { id: prj.new_id(), applies_to: RuleTarget::Wire(wire.into()), steps };
+        let rule = RouteRule { id: prj.new_id(), applies_to, steps };
         prj.layout.route_rules.insert(at, rule);
         Ok(rule_json(prj, at, &prj.layout.route_rules[at]))
     })
@@ -786,8 +830,8 @@ fn edit_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let at = rule_index(prj, a)?;
         let mut rule = prj.layout.route_rules[at].clone();
-        if let Some(wire) = a.str("wire") {
-            rule.applies_to = RuleTarget::Wire(rule_wire(prj, wire)?.into());
+        if let Some(applies_to) = rule_target(prj, a)? {
+            rule.applies_to = applies_to;
         }
         for (name, take) in [("through", Take::Through), ("avoid", Take::Avoid)] {
             if let Some(steps) = rule_steps(prj, a, name, take)? {
@@ -1100,9 +1144,12 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
 
 /// Where a route bends first out of its ends; a core of a cable out of its connection point
 /// only, its other end lies in the cable duct already.
-fn ways_out(it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
+fn ways_out(prj: &Project, an: &Analysis, it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
     let out = |e: &routing3d::End| e.point.map(|q| std::array::from_fn(|k| q[k] + e.leave.map_or(0.0, |d| d[k]) * it.bend_radius));
-    it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect()
+    match routing3d::wire_ends(prj, &an.connections, &it.key).filter(|_| it.core.is_none()) {
+        Some(ends) => ends.iter().filter_map(out).collect(),
+        None => it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect(),
+    }
 }
 
 fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1115,7 +1162,7 @@ fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let it = an.routing.item(key).ok_or_else(|| no_route(key))?;
         let first = home_of(prj, it);
         let home = a.str("enclosure").unwrap_or(&first);
-        let ends = ways_out(it);
+        let ends = ways_out(prj, an, it);
         let laid = points.iter().enumerate().map(|(n, v)| point_of(prj, v, home, &ends, a.flag("exact")).map_err(|e| tr_fmt!("Point {}: {}", n + 1, e))).collect::<Result<Vec<_>, _>>()?;
         routing3d::manual::lay(prj, &an.routing, key, laid, a.flag("slant_end"))?;
         let beside = followers.iter().map(|f| key_of(an, f.as_str().unwrap_or_default())).collect::<Result<Vec<_>, _>>()?;
