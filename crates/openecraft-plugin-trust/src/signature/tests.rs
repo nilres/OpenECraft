@@ -1,10 +1,5 @@
 use super::*;
-use crate::files::tests::Temp;
-
-/// A key of the tests, made of a number.
-pub(crate) fn test_key(n: u8) -> SecretKey {
-    SecretKey::new([n; 32])
-}
+use crate::testing::{test_key, Temp};
 
 fn signer_of(tmp: &Temp) -> Result<Option<PublicKey>, String> {
     signer(&tmp.0, &Files::read(&tmp.0).unwrap())

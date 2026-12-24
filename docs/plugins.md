@@ -350,6 +350,24 @@ message that names the range; the version installed before an update stays. With
 
 Additions that change nothing for an existing plugin do not raise the version; they are described with the data they concern.
 
+### Signatures
+
+`author` in `plugin.json` names who made the plugin; it is only a claim. A signature shows that the files are the ones
+the owner of a key signed:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` writes a new secret key to the file and answers the public key. Keep the secret key out of the plugin and
+of every repository. `plugin sign` writes `plugin.sig.json` into the folder of the plugin: an Ed25519 signature over the
+names and contents of all its files. Sign last, after every change.
+
+A plugin whose files do not match its signature is not loaded, and a signed plugin whose files change while it is loaded
+stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. An unsigned
+plugin is loaded as before. An AI agent (MCP) can neither make keys nor sign.
+
 ### Protocol
 
 For every request OpenECraft starts the program (`run`, in the plugin folder), writes

@@ -102,4 +102,4 @@ pub fn signer(dir: &Path, files: &Files) -> Result<Option<PublicKey>, String> {
 }
 
 #[cfg(test)]
-pub(crate) mod tests;
+mod tests;

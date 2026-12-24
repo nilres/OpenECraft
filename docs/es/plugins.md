@@ -342,6 +342,24 @@ cargarlo, con un mensaje que nombra el intervalo; la versión instalada antes de
 
 Las adiciones que no cambian nada para un plugin existente no suben la versión; se describen con los datos a los que afectan.
 
+### Firmas
+
+`author` en `plugin.json` nombra a quien hizo el plugin; es solo una afirmación. Una firma muestra que los archivos son
+los que firmó el propietario de una clave:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` escribe una nueva clave secreta en el archivo y responde con la clave pública. Mantenga la clave secreta fuera
+del plugin y de todo repositorio. `plugin sign` escribe `plugin.sig.json` en la carpeta del plugin: una firma Ed25519
+sobre los nombres y contenidos de todos sus archivos. Firme al final, después de cada cambio.
+
+Un plugin cuyos archivos no coinciden con su firma no se carga, y un plugin firmado cuyos archivos cambian mientras está
+cargado se detiene hasta que se carga de nuevo; por eso no debe escribir en su propia carpeta. Los enlaces simbólicos no se
+pueden firmar. Un plugin sin firma se carga como antes. Un agente de IA (MCP) no puede crear claves ni firmar.
+
 ### Protocolo
 
 Para cada petición OpenECraft inicia el programa (`run`, en la carpeta del plugin), escribe

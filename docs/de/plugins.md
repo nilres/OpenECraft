@@ -344,6 +344,26 @@ und Laden ab, mit einer Meldung, die den Bereich nennt; die vor einer Aktualisie
 
 Ergänzungen, die für ein bestehendes Plugin nichts ändern, erhöhen die Version nicht; sie sind bei den Daten beschrieben, die sie betreffen.
 
+### Signaturen
+
+`author` in `plugin.json` nennt, wer das Plugin gemacht hat; das ist nur eine Behauptung. Eine Signatur zeigt, dass die
+Dateien die sind, die der Besitzer eines Schlüssels signiert hat:
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` schreibt einen neuen geheimen Schlüssel in die Datei und antwortet mit dem öffentlichen Schlüssel. Halten Sie
+den geheimen Schlüssel aus dem Plugin und jedem Repository heraus. `plugin sign` schreibt `plugin.sig.json` in den Ordner
+des Plugins: eine Ed25519-Signatur über die Namen und Inhalte aller seiner Dateien. Signieren Sie zuletzt, nach jeder
+Änderung.
+
+Ein Plugin, dessen Dateien nicht zu seiner Signatur passen, wird nicht geladen, und ein signiertes Plugin, dessen Dateien
+sich ändern, während es geladen ist, hält an, bis es erneut geladen wird; es darf also nicht in seinen eigenen Ordner
+schreiben. Symbolische Links können nicht signiert werden. Ein Plugin ohne Signatur wird wie bisher geladen. Ein KI-Agent
+(MCP) kann weder Schlüssel erzeugen noch signieren.
+
 ### Protokoll
 
 Für jede Anfrage startet OpenECraft das Programm (`run`, im Plugin-Ordner), schreibt ein

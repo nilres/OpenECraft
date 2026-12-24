@@ -4,5 +4,7 @@
 pub mod files;
 pub mod gate;
 pub mod signature;
+#[cfg(test)]
+mod testing;
 
 pub use gate::{Entry, Trust, Unanswered};

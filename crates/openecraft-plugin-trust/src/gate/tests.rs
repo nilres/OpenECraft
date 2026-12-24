@@ -1,6 +1,6 @@
 use super::*;
-use crate::files::tests::Temp;
-use crate::signature::{sign, tests::test_key};
+use crate::signature::sign;
+use crate::testing::{test_key, Temp};
 use openecraft_api::trust::candidate;
 
 #[derive(Debug, PartialEq)]

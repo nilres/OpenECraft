@@ -346,6 +346,25 @@ mise à jour reste. Sans `api_max`, toute version ultérieure le charge.
 
 Les ajouts qui ne changent rien pour un plugin existant n'augmentent pas la version ; ils sont décrits avec les données qu'ils concernent.
 
+### Signatures
+
+`author` dans `plugin.json` nomme l'auteur du plugin ; ce n'est qu'une affirmation. Une signature montre que les fichiers
+sont ceux que le propriétaire d'une clé a signés :
+
+```bash
+openecraft-cli plugin key company.key
+openecraft-cli plugin sign my_plugin --key company.key
+```
+
+`plugin key` écrit une nouvelle clé secrète dans le fichier et répond avec la clé publique. Gardez la clé secrète hors du
+plugin et de tout dépôt. `plugin sign` écrit `plugin.sig.json` dans le dossier du plugin : une signature Ed25519 sur les
+noms et les contenus de tous ses fichiers. Signez en dernier, après chaque modification.
+
+Un plugin dont les fichiers ne correspondent pas à sa signature n'est pas chargé, et un plugin signé dont les fichiers
+changent pendant qu'il est chargé s'arrête jusqu'à son prochain chargement ; il ne doit donc pas écrire dans son propre
+dossier. Les liens symboliques ne peuvent pas être signés. Un plugin sans signature est chargé comme avant. Un agent IA
+(MCP) ne peut ni créer de clés ni signer.
+
 ### Protocole
 
 Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier du plugin),

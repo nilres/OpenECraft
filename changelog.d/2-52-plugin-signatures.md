@@ -1,0 +1,1 @@
+- **Signed plugins:** `openecraft-cli plugin key` makes a key and `plugin sign` signs an external plugin with it. A plugin whose files were changed after it was signed is refused, and `author` in `plugin.json` names who made it.

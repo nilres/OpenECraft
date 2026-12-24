@@ -126,4 +126,4 @@ fn digest<'a>(dir: &Path, names: impl Iterator<Item = &'a String>) -> Result<Str
 }
 
 #[cfg(test)]
-pub(crate) mod tests;
+mod tests;
