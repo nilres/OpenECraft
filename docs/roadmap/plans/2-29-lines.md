@@ -128,6 +128,16 @@ Split by reader area (claimed on #1187):
   carry a connection between two of its connection points. Left: the core wire of a pair (`net_core`,
   `pair_cables`, the values of a pair) and `paths/core_routes.rs` need the core of a wire, which a row (a
   connection) does not name; `potentials.rs` likewise; `revision.rs` compares pages without their cables.
+  Third part (branch `feat/lines-3b4`): the pairs read the rows below the funnel. A pair a row carries is a core
+  (kept beside a jumper, never a jumper) and, without a core wire, takes the colour and cross-section its core names
+  (`potentials::core_props`); traced routes take the connections of the rows of a net first (a row whose connection no
+  route holds, or a second row of one, gets a route through a wire none of them runs over: parallel cores), the wire
+  labels only for cores no row of the net names. `connections_of` stays the wires' reading that `line::sync` writes
+  the rows from. A wire that names a cable shows the core its connections read on that cable (`shown_core`). Left:
+  the writers (`core_text.txt` unchanged): the connection table cannot write the rows alone while wire fields remain,
+  as `line::sync` writes them back from any wire of the project at the next edit, a core cleared in the table falls
+  back to the wire's and points re-apply theirs (`conndef::apply_all`); that needs a migration that clears the wire
+  fields first. `revision.rs` keeps comparing the wire fields: its snapshots hold the pages without the cables.
 - **3c**: shield rows replace `shielded` / `shield_ends` (migration).
 
 ### PR 4 to 6

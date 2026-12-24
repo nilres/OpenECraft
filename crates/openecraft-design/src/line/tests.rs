@@ -230,3 +230,32 @@ fn a_drawn_pre_planned_point_is_no_cored_connection_of_its_own() {
     assert_eq!(cored.len(), 2);
     assert!(cored.iter().all(|c| all.contains(c)));
 }
+
+/// Plan 2.29, PR 3b-2: below the funnel a pair a row carries is a core of its own, with the colour
+/// its core names (`potentials::core_props`), where its wires name no cable; a colour set on the
+/// wire stays.
+#[test]
+fn a_pair_a_row_carries_takes_the_colour_its_core_names_without_wire_fields() {
+    let mut prj = project();
+    prj.cables[0].cores = "BN BU".into();
+    for w in &mut prj.pages[0].wires {
+        w.cable.clear();
+        w.core.clear();
+    }
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let keys: Vec<ConnectionKey> = crate::netlist::connections_of(&prj, &nl, &open, |_| true).iter().map(|c| c.key).collect();
+    assert_eq!(keys.len(), 2);
+    prj.cables[0].core_row_mut("BN", || 98).unwrap().connection = Some(keys[0]);
+    let read = |prj: &Project| -> Vec<(String, String, String)> {
+        let mut v: Vec<_> = crate::netlist::connections(prj, &nl, &open).into_iter().filter(|c| c.key == keys[0]).map(|c| (c.cable, c.core, c.color)).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "BN".to_string())]);
+    // The wires' reading (the load migration's) has no core.
+    assert!(crate::netlist::connections_of(&prj, &nl, &open, |_| true).iter().all(|c| c.cable.is_empty()));
+    for w in &mut prj.pages[0].wires {
+        w.color = "OG".into();
+    }
+    assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "OG".to_string())]);
+}
