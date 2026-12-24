@@ -423,3 +423,30 @@ fn the_base_of_a_used_variant_is_no_unused_part() {
     assert_eq!(find_part(&prj, None, "T.VAR").unwrap().variant_of, "T.BASE");
     assert!(prj.parts.iter().any(|p| p.number == "T.BASE"));
 }
+
+#[test]
+fn the_reserve_of_all_devices_reads_the_pages_a_fixed_number_of_times() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.K".into(), functions: vec![FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22")], ..Default::default() });
+    let walks = |prj: &Project| {
+        let before = WALKS.with(|n| n.get());
+        let all = all_reserve_functions(prj, None);
+        let walks = WALKS.with(|n| n.get()) - before;
+        let each: Vec<_> = prj.devices.keys().map(|tag| (tag.as_str(), reserve_functions(prj, None, tag))).collect();
+        assert_eq!(all, each);
+        walks
+    };
+    let add = |prj: &mut Project, i: u64| {
+        let tag = format!("-K{i}");
+        prj.devices.entry(tag.clone()).or_default().parts.push(PartRef { number: "T.K".into(), count: 1, ..Default::default() });
+        prj.pages[0].symbols.push(SymbolInst { id: i, sym: "no".into(), tag, pos: crate::geom::p(i as f32, 0.0), ..Default::default() });
+    };
+    add(&mut prj, 1);
+    let one = walks(&prj);
+    assert_eq!(one, 1);
+    for i in 2..12 {
+        add(&mut prj, i);
+    }
+    assert_eq!(walks(&prj), one);
+    assert_eq!(all_reserve_functions(&prj, None)[4].1, vec![FunctionTemplate::new(FnKind::Nc, "21 22")]);
+}

@@ -1772,15 +1772,16 @@ fn clearance_summary(md: &MountingData) -> String {
     sides.join(", ")
 }
 
-/// The links of a part or a catalog to edit: kind, address and name; a new address
-/// without a kind gets the kind it suggests ([`LinkKind::guess`]).
+/// The links of a part or a catalog to edit: kind, address, archived copy and name; a
+/// new address without a kind gets the kind it suggests ([`LinkKind::guess`]).
 pub fn links_editor(ui: &mut egui::Ui, id: &str, links: &mut Vec<PartLink>) {
     let hint = "https://…";
     let mut remove = None;
     if !links.is_empty() {
-        egui::Grid::new(id).num_columns(4).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+        egui::Grid::new(id).num_columns(5).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
             ui.label(RichText::new(tr("Kind")).strong());
             ui.label(RichText::new(tr("Address")).strong());
+            ui.label(RichText::new(tr("Archived copy")).strong());
             ui.label(RichText::new(tr("Name")).strong());
             ui.label("");
             ui.end_row();
@@ -1793,12 +1794,23 @@ pub fn links_editor(ui: &mut egui::Ui, id: &str, links: &mut Vec<PartLink>) {
                 if ui.add(crate::ui_kit::text_field(ui, &mut l.url, 280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
                     l.kind = LinkKind::guess(&l.url);
                 }
+                let mut archive = l.archive_url.clone().unwrap_or_default();
+                if ui.add(crate::ui_kit::text_field(ui, &mut archive, 220.0).hint_text(hint)).changed() {
+                    l.archive_url = if archive.trim().is_empty() { None } else { Some(archive) };
+                }
                 ui.add(crate::ui_kit::text_field(ui, &mut l.title, 150.0).hint_text(tr(l.kind.title())));
                 ui.horizontal(|ui| {
                     if l.is_web() {
                         ui.hyperlink_to("🔗", l.url.trim()).on_hover_text(tr("Open in the browser"));
                     } else if !l.url.trim().is_empty() {
                         ui.colored_label(ui.visuals().warn_fg_color, "⚠").on_hover_text(tr("Only web and e-mail addresses (http, https, mailto) are links"));
+                    }
+                    if let Some(archive) = l.archive() {
+                        if openecraft_parts::is_http_url(archive) {
+                            ui.hyperlink_to(tr("Archived copy"), archive).on_hover_text(archive);
+                        } else {
+                            ui.colored_label(ui.visuals().warn_fg_color, "⚠").on_hover_text(tr("The archived copy needs a web address (http, https)"));
+                        }
                     }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
@@ -1823,6 +1835,9 @@ pub fn links_list(ui: &mut egui::Ui, links: &[PartLink]) {
             ui.label(RichText::new(tr(l.kind.title())).weak());
             let text = if l.title.trim().is_empty() { l.site().to_string() } else { l.title.trim().to_string() };
             ui.hyperlink_to(text, l.url.trim()).on_hover_text(l.url.trim());
+            if let Some(archive) = l.archive().filter(|u| openecraft_parts::is_http_url(u)) {
+                ui.hyperlink_to(tr("Archived copy"), archive).on_hover_text(archive);
+            }
         });
     }
 }
