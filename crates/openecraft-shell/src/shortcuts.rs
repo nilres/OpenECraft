@@ -358,6 +358,11 @@ impl Shortcuts {
         self.text(commands::def(cmd).id)
     }
 
+    /// A command or a key of the page editor has `key` without modifier keys.
+    pub fn uses_key(&self, key: Key) -> bool {
+        binding_ids().into_iter().flat_map(|id| self.keys(id)).any(|s| s.key == key && s.modifiers().is_none())
+    }
+
     pub fn pressed(&self, i: &InputState, id: &str) -> bool {
         self.keys(id).iter().any(|s| s.pressed(i))
     }
