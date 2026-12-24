@@ -169,7 +169,8 @@ PR 2 needs PR 1; PR 3, 4 and 5 need PR 2 and nothing of each other.
   their own (Go, C#) may not fit.
 - **Browser memory.** The page has 4 GB for everything; PR 3 decides whether the worker needs a lower limit for all.
 
-## Open questions for the maintainer
+## Decided by the maintainer (2026-12-24)
 
-- Is one interpreter everywhere right, instead of `wasmtime` on the desktop as #1128 sketched?
-- Shall `reads` be required of WASM plugins, as planned, or only recommended?
+- One interpreter, `wasmi`, everywhere, instead of `wasmtime` on the desktop as #1128 sketched: results and limits are the
+  same on the desktop and in the browser.
+- `reads` is required of WASM plugins, not only recommended: a kept result is never out of date.
