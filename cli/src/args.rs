@@ -130,5 +130,25 @@ pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation,
     Ok(inv)
 }
 
+/// Takes the device keys of the hosts the user confirmed although the keys met warn of them
+/// (`--confirm-host <key>`, the variable `OPENECRAFT_CONFIRM_HOST`) out of the arguments.
+pub fn confirm_hosts(mut argv: Vec<String>) -> Vec<String> {
+    let confirm = |key: &str| {
+        if !openecraft_core::store::share::peer::confirm_host_key(key) {
+            eprintln!("{}", tr_fmt!("{} is not the key of a host: 64 hexadecimal digits, as the host's program shows it", key));
+        }
+    };
+    if let Ok(key) = std::env::var("OPENECRAFT_CONFIRM_HOST") {
+        confirm(&key);
+    }
+    while let Some(i) = argv.iter().position(|a| a == "--confirm-host") {
+        argv.remove(i);
+        // Without a key the user is told, too.
+        let key = if i < argv.len() { argv.remove(i) } else { String::new() };
+        confirm(&key);
+    }
+    argv
+}
+
 #[cfg(test)]
 mod tests;
