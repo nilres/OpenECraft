@@ -459,7 +459,10 @@ fn with_what_the_checks_of_the_layout_and_the_plugs_find() -> Vec<(String, Proje
     let mut distribution = openecraft_core::sample::example("industrial_main_distribution").unwrap();
     [with_assemblies_rated_1_a, with_busbars_without_withstand_data].iter().for_each(|edit| edit(&mut distribution));
     let mut plugs = openecraft_core::sample::example("connector_handling").unwrap();
+    let built = plugs.clone();
     [with_a_pin_placed_twice, with_a_pin_the_part_lacks, with_a_loose_accessory].iter().for_each(|edit| edit(&mut plugs));
+    // As an edit step: the core of the connection the second pin splits goes back onto its wire.
+    openecraft_core::line::follow(&mut plugs, &built, None);
     vec![
         ("building services with busbars apart and separated, partitioned cabinets".into(), cabinets),
         ("connector handling with a pin twice, a pin the part lacks and a loose accessory".into(), plugs),
@@ -540,6 +543,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "open_wire_ends" => check_open_wire_ends(prj),
         "orphan_definition_point" => openecraft_core::conndef::orphans(prj),
         "cable_cores" => check_cable_cores(prj, &an.connections),
+        "core_count_mismatch" => check_core_count(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
         "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open),
         "structure" => {
@@ -623,10 +627,14 @@ fn odd_demo() -> Project {
     odd.pages[page].frame = "Odd".into();
     let twice = odd.cables[0].clone();
     odd.cables.push(twice);
+    // A cable with a core more than its part names.
+    odd.parts.push(openecraft_core::parts::Part { number: "ODD.CBL".into(), group: "Cables".into(), tech_data: "Cores: 1 2".into(), ..Default::default() });
+    let id = odd.new_id();
+    odd.cables.push(openecraft_core::model::Cable { id, tag: "-W98".into(), cores: "1 2 3".into(), part: "ODD.CBL".into(), ..Default::default() });
     // A core that carries a connection not drawn.
     let core = odd.new_id();
     let name = odd.cables[0].core_list()[0].clone();
-    odd.cables[0].core_rows.push(openecraft_core::model::line::Core { id: core, name, connection: "999999:0-999998:0".parse().ok(), spare: false });
+    odd.cables[0].core_rows.push(openecraft_core::model::line::Core { id: core, name, connection: "999999:0-999998:0".parse().ok(), ..Default::default() });
     let strip = openecraft_core::strips::strip_tags(&odd).into_iter().next().expect("a terminal strip");
     odd.strips.entry(strip).or_default().links.push(openecraft_core::model::JumperLink::new(999_999, 999_998, Default::default()));
     odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network_name: "NO-SUCH-BUS".into(), ..Default::default() });
@@ -685,6 +693,20 @@ fn the_core_rows_of_the_samples_equal_the_cores_of_their_wires() {
     }
 }
 
+/// `prj` with the core each wire shows in `connections` on the wire again, as files before PR 3b-2 held it.
+fn fielded(prj: &Project, connections: &[openecraft_core::netlist::Connection]) -> Project {
+    let mut fielded = prj.clone();
+    let cores: BTreeMap<(usize, u64), (String, String)> = openecraft_core::netlist::wire_cores(connections).into_iter().map(|(w, (c, k))| (w, (c.to_string(), k.to_string()))).collect();
+    for (pi, pg) in fielded.pages.iter_mut().enumerate() {
+        for w in pg.wires.iter_mut().filter(|w| !w.cable.is_empty() && w.core.is_empty()) {
+            if let Some((_, core)) = cores.get(&(pi, w.id)).filter(|(cable, _)| *cable == w.cable) {
+                w.core = core.clone();
+            }
+        }
+    }
+    fielded
+}
+
 /// Plan 2.29, PR 3: on every sample the connections read from the core rows are those read from the wires,
 /// and so is the wires check (PR 3b).
 #[test]
@@ -693,16 +715,18 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
     for (key, mut prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
         openecraft_core::line::sync(&mut prj);
         let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
-        let wires = openecraft_core::netlist::connections_of(&prj, &nl, &open, |_| true);
         let connections = openecraft_core::netlist::connections(&prj, &nl, &open);
+        // PR 3b-2: a wire whose core went onto its row gets it back for the wires' reading.
+        let fielded = fielded(&prj, &connections);
+        let wires = openecraft_core::netlist::connections_of(&fielded, &nl, &open, |_| true);
         assert_eq!(connections, wires, "{key}");
         carried += openecraft_core::model::line::carried(&prj.cables, |_, _, _| true).len();
         // PR 3b: the readers of the cores of the wires read them through the connections, the
         // cored ones enough; without any they read the wires' own.
         let cored = openecraft_core::netlist::cored(&prj, &nl, &open);
         assert_eq!(openecraft_core::netlist::wire_cores(&cored), openecraft_core::netlist::wire_cores(&connections), "{key}");
-        assert_eq!(check_wires(&prj, &nl, &open, &connections), check_wires(&prj, &nl, &open, &[]), "{key}");
-        assert_eq!(openecraft_core::pinout::problems(&prj, &cored), openecraft_core::pinout::problems(&prj, &[]), "{key}");
+        assert_eq!(check_wires(&prj, &nl, &open, &connections), check_wires(&fielded, &nl, &open, &[]), "{key}");
+        assert_eq!(openecraft_core::pinout::problems(&prj, &cored), openecraft_core::pinout::problems(&fielded, &[]), "{key}");
         // A pin-out shows the core of the wire at the pin, and now that of its connection where a
         // plain wire runs from the pin to the core.
         for plug in openecraft_core::plugs::plug_tags(&prj) {
@@ -715,11 +739,115 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
     assert!(carried > 0);
 }
 
+/// Plan 2.29, PR 3b-2: every sample read as a file with the cores on its wires (as written before)
+/// moves them onto the rows and shows the same connections, core labels, wire colours and findings;
+/// saved, it holds no core on a wire the rows read and saves again the same.
+#[test]
+fn the_samples_load_the_same_with_the_cores_of_their_wires_on_the_rows() {
+    let mut cleared = 0;
+    for (key, prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
+        let old = fielded(&prj, &Analysis::build(&prj).connections);
+        let mut moved = openecraft_core::model::Project::from_json(&old.to_json()).unwrap();
+        openecraft_core::line::migrate(&mut moved);
+        let cored = |p: &openecraft_core::model::Project| p.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.core.is_empty()).count();
+        cleared += cored(&old) - cored(&moved);
+        let (a, b) = (Analysis::build(&prj), Analysis::build(&moved));
+        assert_eq!(a.connections, b.connections, "{key}");
+        let shown = |p: &openecraft_core::model::Project, an: &Analysis| -> Vec<(String, String)> {
+            let cores = openecraft_core::netlist::wire_cores(&an.connections);
+            p.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().map(move |w| (pi, pg, w))).map(|(pi, pg, w)| {
+                let (cable, core) = openecraft_core::render::shown_core(pg, pi, &cores, w);
+                (cable.to_string(), core.to_string())
+            }).collect()
+        };
+        assert_eq!(shown(&prj, &a), shown(&moved, &b), "{key}");
+        let colors = |p: &openecraft_core::model::Project, an: &Analysis| openecraft_core::potentials::wire_colors(p, &an.netlist, &an.open, None).into_iter().collect::<BTreeMap<_, _>>();
+        assert_eq!(colors(&prj, &a), colors(&moved, &b), "{key}");
+        let findings = |p: &openecraft_core::model::Project, an: &Analysis| run_builtin(p, an).into_iter().map(|i| i.message()).collect::<Vec<_>>();
+        assert_eq!(findings(&prj, &a), findings(&moved, &b), "{key}");
+        let saved = moved.to_json();
+        let mut again = openecraft_core::model::Project::from_json(&saved).unwrap();
+        openecraft_core::line::migrate(&mut again);
+        assert_eq!(again.to_json(), saved, "{key}");
+    }
+    assert!(cleared > 0);
+}
+
+/// A project as a file written before the shield rows holds it (plan 2.29, PR 3c): every
+/// cable gets the `shielded` and `shield_ends` of such a file, in turns its type's shield
+/// switched, ends at the first or second end only, both, or nothing; and the project with
+/// the rows they are read as.
+fn shield_fielded(prj: &Project) -> (String, Project) {
+    use openecraft_core::model::routing3d::ShieldEnds;
+    // Read as a file, so that the ids the rows take are those a load gives.
+    let mut rows = Project::from_json(&prj.to_json()).unwrap();
+    let mut file: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    for (i, c) in rows.cables.iter().enumerate() {
+        let json = &mut file["cables"][i];
+        let (shielded, ends) = match i % 4 {
+            0 => (Some(!c.is_shielded()), ShieldEnds::Both),
+            1 => (None, ShieldEnds::First),
+            2 => (Some(true), ShieldEnds::Second),
+            _ => (None, ShieldEnds::Both),
+        };
+        if let Some(on) = shielded {
+            json["shielded"] = on.into();
+        }
+        if !ends.is_both() {
+            json["shield_ends"] = serde_json::to_value(ends).unwrap();
+        }
+    }
+    // What the migration gives them, by the setters, ids in the same order.
+    for i in 0..rows.cables.len() {
+        let mut c = std::mem::take(&mut rows.cables[i]);
+        let json = &file["cables"][i];
+        if let Some(on) = json.get("shielded").and_then(serde_json::Value::as_bool) {
+            c.set_shielded(on, || rows.new_id());
+        }
+        if let Some(ends) = json.get("shield_ends").map(|e| serde_json::from_value::<ShieldEnds>(e.clone()).unwrap()) {
+            c.set_shield_ends(ends, || rows.new_id());
+        }
+        rows.cables[i] = c;
+    }
+    (file.to_string(), rows)
+}
+
+/// Plan 2.29, PR 3c: every sample read as a file with the shields of its cables in `shielded` and
+/// `shield_ends` (as written before) moves them onto the shield rows and reads the same: each
+/// cable shielded and connected at the same ends, the same findings; saved, it writes no such
+/// field and saves again the same. A sample whose file has none of them loads unchanged.
+#[test]
+fn the_samples_load_the_same_with_the_shields_of_their_cables_on_the_rows() {
+    let mut moved_any = 0;
+    for (key, prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
+        // The rows of the cores may still move on a load (a pin placed twice); the shields may not.
+        let shields = |p: &Project| p.cables.iter().map(|c| (c.tag.clone(), c.shields.clone(), c.extra.clone())).collect::<Vec<_>>();
+        let mut plain = openecraft_core::model::Project::from_json(&prj.to_json()).unwrap();
+        openecraft_core::line::migrate(&mut plain);
+        assert_eq!(shields(&plain), shields(&prj), "{key}");
+        let (old, rows) = shield_fielded(&prj);
+        let mut moved = openecraft_core::model::Project::from_json(&old).unwrap();
+        openecraft_core::line::migrate(&mut moved);
+        let read = |p: &Project| p.cables.iter().map(|c| (c.tag.clone(), c.is_shielded(), c.shield_ends())).collect::<Vec<_>>();
+        assert_eq!(read(&moved), read(&rows), "{key}");
+        moved_any += moved.cables.iter().filter(|c| !c.shields.is_empty()).count();
+        let findings = |p: &Project| run_builtin(p, &Analysis::build(p)).into_iter().map(|i| i.message()).collect::<Vec<_>>();
+        assert_eq!(findings(&moved), findings(&rows), "{key}");
+        assert_eq!(shields(&moved), shields(&rows), "{key}");
+        let saved = moved.to_json();
+        assert!(!saved.contains("\"shielded\"") && !saved.contains("\"shield_ends\""), "{key}");
+        let mut again = openecraft_core::model::Project::from_json(&saved).unwrap();
+        openecraft_core::line::migrate(&mut again);
+        assert_eq!(again.to_json(), saved, "{key}");
+    }
+    assert!(moved_any > 0);
+}
+
 #[test]
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
+    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -1352,11 +1480,27 @@ fn cable_cores_report_stale_rows_keys_and_shields_and_a_connection_carried_twice
     assert!(check_cable_cores(&prj, &connections).is_empty());
     let c = prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap();
     c.core_row_mut(&names[1], || 90003).unwrap().connection = Some(key);
-    c.core_rows.push(line::Core { id: 90004, name: "ZZ".into(), connection: Some("999:0-998:0".parse().unwrap()), spare: false });
+    c.core_rows.push(line::Core { id: 90004, name: "ZZ".into(), connection: Some("999:0-998:0".parse().unwrap()), ..Default::default() });
     c.shields[0].cores.push(90004);
     let found: Vec<String> = check_cable_cores(&prj, &connections).iter().map(|i| i.message()).collect();
     assert_eq!(found.len(), 4, "{found:?}");
     assert!(found.iter().any(|m| m.contains("is carried by 2 cores")) && found.iter().any(|m| m.contains("is not drawn")), "{found:?}");
+}
+
+/// Plan 2.29, PR 5: a cable with another number of cores than its part names is reported, one without
+/// a part or whose part names no cores is not.
+#[test]
+fn a_cable_with_other_cores_than_its_part_is_reported() {
+    let mut prj = demo_project();
+    assert!(check_core_count(&prj).is_empty());
+    prj.parts.push(openecraft_core::parts::Part { number: "TWO".into(), group: "Cables".into(), tech_data: "Cores: BN BU".into(), ..Default::default() });
+    prj.parts.push(openecraft_core::parts::Part { number: "BARE".into(), group: "Cables".into(), ..Default::default() });
+    let c = prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap();
+    (c.part, c.cores) = ("TWO".into(), "BN BU GNYE".into());
+    let found: Vec<String> = check_core_count(&prj).iter().map(|i| i.message()).collect();
+    assert_eq!(found, ["-W1: 3 cores, its part TWO has 2"]);
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().part = "BARE".into();
+    assert!(check_core_count(&prj).is_empty());
 }
 
 #[test]

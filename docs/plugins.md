@@ -873,11 +873,24 @@ another connection.
 The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
 `connection` as the `key` of `list_connections`; without it the core is freed) refuses a
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
-`all`, `group` with the `cores` it covers, or `external`) and `remove_shield` edit the shields,
-and `list_cable_cores` lists cores and shields with their IDs. A pasted cable carries no
+`all`, `group` with the `cores` it covers, `external`, or `none` for a cable without a shield)
+and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
+IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
+shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
+and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
 carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
 their `cable` and `core` until the cores are read instead.
+`set_core_values` gives a core its own `color` and `cross_section`, which the connection it carries
+reads where its wires set none (empty: the colour its designation names and the cross-section of
+the cable). `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
+the part of a cable from a preselection list (`parts`, in order; without it the cable parts
+with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
+core whose designation the part lacks takes a free one. `generate_lines` makes a cable with the
+next free tag and one core per connection for each pair of devices whose connections have no
+cable (the `connections` given, else those between devices of different locations that are in no harness), with
+`dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
+the cores its part names.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
