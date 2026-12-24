@@ -257,13 +257,17 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
             let [flag, mount, fits] = accessory_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());
             part.accessory = matches!(flag.to_ascii_lowercase().as_str(), "yes" | "true" | "1" | "x");
             part.accessory_mount = crate::AccessoryMount::from_key(mount).unwrap_or_default();
-            if let Some(c) = links_col {
-                for l in crate::links_from_text(r.get(c).map(|s| s.as_str()).unwrap_or_default()) {
+            let [links, archives] = [links_col, archive_links_col].map(|c| c.and_then(|c| r.get(c)).map(|s| s.as_str()).unwrap_or_default());
+            let mut links = crate::links_from_text(links);
+            crate::apply_archive_links(&mut links, archives);
+            for l in links {
+                // A link to the address of the datasheet field stays only for its archived copy ([`Part::all_links`]).
+                let of_datasheet = l.archive().is_some() && l.url.trim() == part.datasheet.trim();
+                if of_datasheet && !part.links.iter().any(|x| x.url.trim() == l.url.trim()) {
+                    part.links.push(l);
+                } else {
                     part.add_link(l);
                 }
-            }
-            if let Some(c) = archive_links_col {
-                crate::apply_archive_links(&mut part.links, r.get(c).map(|s| s.as_str()).unwrap_or_default());
             }
             part.fits = numbers_from_text(fits);
             let [required, base, variant] = variant_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());

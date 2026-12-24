@@ -164,6 +164,28 @@ fn archive_links_match_by_address_when_links_are_reordered() {
     assert_eq!(back.links[1].archive(), Some("https://archive.example.com/a.pdf"));
 }
 
+/// A link to the address of the datasheet field holds the archived copy of the datasheet: import keeps it.
+#[test]
+fn the_archived_copy_of_the_datasheet_field_survives_csv() {
+    const SHEET: &str = "https://example.com/a.pdf";
+    let link = crate::PartLink::new(crate::LinkKind::Datasheet, SHEET).titled("Data").archived("https://archive.example.com/a.pdf");
+    let part = Part { number: "L.6".into(), datasheet: SHEET.into(), links: vec![link], ..Default::default() };
+    let back = &from_csv(&to_csv(std::slice::from_ref(&part))).unwrap()[0];
+    assert_eq!((back.datasheet.as_str(), &back.links), (SHEET, &part.links));
+    assert_eq!(back.all_links()[0].archive(), Some("https://archive.example.com/a.pdf"));
+    // Without an archived copy the link says nothing the field does not.
+    let plain = Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, SHEET)], ..part };
+    assert!(from_csv(&to_csv(std::slice::from_ref(&plain))).unwrap()[0].links.is_empty());
+}
+
+#[test]
+fn a_bar_in_an_archive_address_does_not_cut_it() {
+    let link = crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/a.pdf").archived("https://archive.example.com/?q=a|b");
+    let part = Part { number: "L.7".into(), links: vec![link], ..Default::default() };
+    let back = &from_csv(&to_csv(std::slice::from_ref(&part))).unwrap()[0];
+    assert_eq!(back.links[0].archive(), Some("https://archive.example.com/?q=a%7Cb"));
+}
+
 #[test]
 fn csv_without_archive_links_leaves_them_empty() {
     let old = from_csv("Part number;Links\nL.3;Datasheet https://example.com/a.pdf\n").unwrap();

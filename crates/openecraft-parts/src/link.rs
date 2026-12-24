@@ -273,9 +273,10 @@ pub fn links_to_text(links: &[PartLink], separator: &str) -> String {
 }
 
 /// Archived copies as text: `<address> <archive>` of every link that has one, joined
-/// by `separator` (the CSV column `Archive links` with ` | `).
+/// by `separator` (the CSV column `Archive links` with ` | `). A `|` in an archive address, which would
+/// end the entry, is written as `%7C`.
 pub fn archive_links_to_text(links: &[PartLink], separator: &str) -> String {
-    links.iter().filter_map(|l| l.archive().map(|a| format!("{} {a}", l.url.trim()))).collect::<Vec<_>>().join(separator)
+    links.iter().filter_map(|l| l.archive().map(|a| format!("{} {}", l.url.trim(), a.replace('|', "%7C")))).collect::<Vec<_>>().join(separator)
 }
 
 /// Puts the archived copies of [`archive_links_to_text`] onto `links`: entries split at
