@@ -124,7 +124,7 @@ impl Finding {
 }
 
 /// `template` with its `{}` replaced by `args` in order.
-fn fill(template: &str, args: &[String]) -> String {
+pub fn fill(template: &str, args: &[String]) -> String {
     let mut pieces = template.split("{}");
     let mut out = pieces.next().unwrap_or_default().to_string();
     for (i, piece) in pieces.enumerate() {
@@ -142,7 +142,7 @@ fn fill(template: &str, args: &[String]) -> String {
 pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
     let known = spellings(parts);
     let mut seen: BTreeMap<String, (usize, &str)> = BTreeMap::new();
-    let mut files: BTreeMap<String, (usize, &str)> = BTreeMap::new();
+    let mut files: BTreeMap<String, &str> = BTreeMap::new();
     let mut out = Vec::new();
     for (i, part) in parts.iter().enumerate() {
         out.extend(texts(part, &known, shared).into_iter().map(|(text, args)| (i, Finding::error("part", text, args))));
@@ -157,10 +157,10 @@ pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
             }
             let file = crate::part_file::stem(number).to_lowercase();
             match files.get(&file) {
-                Some((_, first)) if *first != number => out.push((i, Finding::error("file_clash", FILE_CLASH, vec![first.to_string(), number.to_string()]))),
+                Some(first) if *first != number => out.push((i, Finding::error("file_clash", FILE_CLASH, vec![first.to_string(), number.to_string()]))),
                 Some(_) => {}
                 None => {
-                    files.insert(file, (i, number));
+                    files.insert(file, number);
                 }
             }
         }

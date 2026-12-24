@@ -450,12 +450,8 @@ fn check_number(number: &str) -> Result<()> {
     if number.trim() != number || number.chars().any(char::is_control) {
         return Err(bad(format!("part number '{}' must not start or end with blanks", number.escape_debug())));
     }
-    if let Some((text, args)) = openecraft_parts::quality::number_problems(number).into_iter().next() {
-        let mut message = text.to_string();
-        for arg in args {
-            message = message.replacen("{}", &arg, 1);
-        }
-        return Err(bad(message));
+    if let Some((text, args)) = quality::number_problems(number).into_iter().next() {
+        return Err(bad(quality::fill(text, &args)));
     }
     if number.chars().count() > MAX_NUMBER_LEN {
         let start: String = number.chars().take(20).collect();
