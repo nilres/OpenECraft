@@ -47,6 +47,17 @@ impl Faulty {
     fn new(fs: &Arc<MemoryFs>) -> Faulty {
         Faulty { fs: fs.clone(), fail_after: Mutex::new(None), held: Mutex::new((String::new(), 0)), writes_fail_from: Mutex::new(None), renames: Mutex::new(0) }
     }
+
+    /// Counts a write of `writes_fail_from`.
+    fn room(&self) -> io::Result<()> {
+        if let Some(n) = self.writes_fail_from.lock().unwrap().as_mut() {
+            if *n == 0 {
+                return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
+            }
+            *n -= 1;
+        }
+        Ok(())
+    }
 }
 
 impl FileSystem for Faulty {
@@ -54,15 +65,14 @@ impl FileSystem for Faulty {
         self.fs.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
-        if let Some(n) = self.writes_fail_from.lock().unwrap().as_mut() {
-            if *n == 0 {
-                return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
-            }
-            *n -= 1;
-        }
+        self.room()?;
         self.fs.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        // The file the time of the folder is taken from is empty.
+        if !bytes.is_empty() {
+            self.room()?;
+        }
         self.fs.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {

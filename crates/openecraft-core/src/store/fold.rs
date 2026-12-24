@@ -40,6 +40,12 @@ const JOURNAL_NAME: &str = "fold.json";
 /// The suffix of a file written beside its place.
 const TMP: &str = ".tmp";
 
+/// Whether `name` is that of a file a step makes in the fence of its host: a file to write
+/// (`w<i>`), one to remove (`r<i>`) or its journal.
+pub(crate) fn is_staged_name(name: &str) -> bool {
+    name == JOURNAL_NAME || name.strip_prefix(['w', 'r']).is_some_and(|i| !i.is_empty() && i.bytes().all(|b| b.is_ascii_digit()))
+}
+
 /// How often a rename or a removal refused by another program is tried, and the first wait,
 /// doubled after every try.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -137,7 +143,7 @@ pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], remo
     let staged: Vec<(&PathBuf, &Vec<u8>)> = paths.iter().zip(writes.iter().map(|(_, content)| content)).collect();
     let written = par_map(&staged, |(path, content)| {
         let tmp = tmp_path(path);
-        fs.write(&tmp, content).and_then(|()| fs.flush(&tmp)).map_err(|e| cannot_write(path, &e))
+        fsys::write_new(fs, &tmp, content).and_then(|()| fs.flush(&tmp)).map_err(|e| cannot_write(path, &e))
     });
     if let Some(error) = written.into_iter().find_map(Result::err) {
         return Err(unstage(error));
@@ -193,7 +199,7 @@ pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, 
             let _ = fs.remove_file(at);
         }
     };
-    let written = par_map(&staged, |(at, content)| fs.write(at, content).and_then(|()| fs.flush(at)).map_err(|e| cannot_write(at, &e)));
+    let written = par_map(&staged, |(at, content)| fsys::write_new(fs, at, content).and_then(|()| fs.flush(at)).map_err(|e| cannot_write(at, &e)));
     if let Some(error) = written.into_iter().find_map(Result::err) {
         unstage();
         return Err(fenced(error).into());
@@ -213,7 +219,7 @@ pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, 
             }
         }
         let json = serde_json::to_vec(&entry).map_err(|e| Stopped::from(e.to_string()))?;
-        let placed = fs.write(&kept, &json).and_then(|()| fs.flush(&kept)).and_then(|()| retry.run(|| fs.rename(&kept, &path)));
+        let placed = fsys::write_new(fs, &kept, &json).and_then(|()| fs.flush(&kept)).and_then(|()| retry.run(|| fs.rename(&kept, &path)));
         if let Err(e) = placed {
             unstage();
             let _ = fs.remove_file(&kept);
