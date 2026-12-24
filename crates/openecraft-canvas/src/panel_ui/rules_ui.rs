@@ -36,16 +36,20 @@ pub(super) struct RulePick {
 
 type Runs = Rc<BTreeMap<usize, Vec<DuctRuns>>>;
 
+/// What the network of the front view was drawn for: the analysis, the selected wire, the fill
+/// limit and the enclosure.
+type DrawnFor = (u64, Option<usize>, f32, Enclosure);
+/// What the problems were told for: the analysis, the language (they name ducts and paths) and the layout.
+type ToldFor = (u64, Lang, Layout);
+
 /// What is worked out of an analysis and shown in every frame, kept until something it was read
 /// from changes: the analysis, or the layout edited since.
 #[derive(Clone, Default)]
 pub(super) struct Kept {
     /// What runs through the ducts, by the analysis.
     runs: RefCell<Option<(u64, Runs)>>,
-    /// The network of the front view, with the selected wire it is for.
-    drawing: RefCell<Option<(u64, Option<usize>, f32, Enclosure, Drawing)>>,
-    /// The problems of the rules; they name ducts and paths in the language.
-    problems: RefCell<Option<(u64, Lang, Layout, Rc<Vec<Issue>>)>>,
+    drawing: RefCell<Option<(DrawnFor, Drawing)>>,
+    problems: RefCell<Option<(ToldFor, Rc<Vec<Issue>>)>>,
 }
 
 impl Kept {
@@ -64,10 +68,10 @@ impl Kept {
     fn problems(&self, prj: &Project, an: &Analysis) -> Rc<Vec<Issue>> {
         let mut kept = self.problems.borrow_mut();
         match &*kept {
-            Some((id, lang, layout, problems)) if *id == an.id && *lang == openecraft_i18n::lang() && *layout == prj.layout => problems.clone(),
+            Some(((id, lang, layout), problems)) if *id == an.id && *lang == openecraft_i18n::lang() && *layout == prj.layout => problems.clone(),
             _ => {
                 let problems = Rc::new(routing3d::manual::rule_problems(prj, &an.wiring, &an.routing));
-                *kept = Some((an.id, openecraft_i18n::lang(), prj.layout.clone(), problems.clone()));
+                *kept = Some(((an.id, openecraft_i18n::lang(), prj.layout.clone()), problems.clone()));
                 problems
             }
         }
@@ -174,10 +178,10 @@ impl PanelUi {
         let (wire, limit, e) = (self.wire_index(an), prj.layout.duct_fill_limit, &prj.layout.enclosures[ei]);
         let mut kept = self.kept.drawing.borrow_mut();
         match &*kept {
-            Some((id, w, l, of, drawing)) if (*id, *w, *l) == (an.id, wire, limit) && of == e => drawing.clone(),
+            Some(((id, w, l, of), drawing)) if (*id, *w, *l) == (an.id, wire, limit) && of == e => drawing.clone(),
             _ => {
                 let drawing = Rc::new(self.network(prj, an, ei));
-                *kept = Some((an.id, wire, limit, e.clone(), drawing.clone()));
+                *kept = Some(((an.id, wire, limit, e.clone()), drawing.clone()));
                 drawing
             }
         }
