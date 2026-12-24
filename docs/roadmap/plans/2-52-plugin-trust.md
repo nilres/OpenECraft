@@ -30,17 +30,26 @@ what it may do; a signature that does not match is refused; covered by tests.
   the program. A plugin held back is kept in a list for the front end to show.
 - **What it may do** is a type of its own (`Abilities`), today only *everything the user may* for a process plugin. The
   capabilities of a WASM plugin (#1604) become its second case in the last pull request.
-- **Order.** A signature that does not match: refuse. Signed by a company key: load. In the company set: load with
-  the same digest, otherwise refuse. Trusted by the user with the same digest: load. Declined by the user with the same digest: held back without
-  asking. Anything else: ask.
+- **Order.** The first rule that fits decides:
+  1. The signature does not match the files: refuse.
+  2. The id is in the company set: load when it is what the entry names, otherwise refuse. An entry with `digest` needs
+     exactly that digest, signed or not. An entry without `digest` needs the signature of a company key and the entry's
+     `version` in `plugin.json`. The company's choice wins over a signature, so an older version that the company once
+     signed does not load in place of the one in the set.
+  3. The signature of a company key: load.
+  4. The user's answer for this digest: load, or held back without asking.
+  5. Anything else: ask.
 
 | Plugin | Result |
 | --- | --- |
 | Signature does not match the files (a file changed, added or removed) | Refused; the question is not offered |
-| No signature | Asks |
-| Valid signature, key not trusted by the company | Asks, and says that the key is unknown |
-| Valid signature of a company key | Loads |
-| Id in the company set, other digest, no company signature | Refused: it is not the plugin the company chose |
+| Id in the set, the entry's digest | Loads, signed or not |
+| Id in the set, another digest, also with a company signature | Refused: it is not the plugin the company chose |
+| Id in the set without `digest`, company signature, the entry's version | Loads |
+| Id in the set without `digest`, another version, or no company signature | Refused |
+| Id not in the set, valid signature of a company key | Loads |
+| Id not in the set, valid signature, key not trusted by the company | Asks, and says that the key is unknown |
+| Id not in the set, no signature | Asks |
 
 ### Digest and signature
 
@@ -54,10 +63,10 @@ what it may do; a signature that does not match is refused; covered by tests.
   in the file.
 - **Its own crate**, `openecraft-plugin-trust`, for the digest, the signature, the files and the gate: `openecraft-api` keeps
   its short list of dependencies, and the web pages do not get the cryptography.
-- **Checked again before every start.** The gate gives the loaded plugin a check that compares names, sizes and times of
-  the files with those at the time of the digest and computes the digest again when they differ. A plugin whose files
-  changed stops answering until it is loaded again. Python is started with `PYTHONDONTWRITEBYTECODE=1`, since its
-  cache files would change the folder.
+- **Checked again before every start** of its program or of a PLC gateway: names and sizes of the files, and the digest again
+  up to 16 MB in all; for a larger plugin the times of the files stand for their content. A plugin whose files changed
+  stops answering until it is loaded again. Python is started with `PYTHONDONTWRITEBYTECODE=1`, since its cache files
+  would change the folder.
 
 ### The answer of the user
 
@@ -70,15 +79,16 @@ what it may do; a signature that does not match is refused; covered by tests.
   `plugin trust <id>` shows author, source, what it may do and the digest, and trusts it with `--digest <digest>`, so the answer names
   the content that was shown.
 - **Plugin folders:** `OPENECRAFT_PLUGINS`, the installed plugins and the folders kept by the editor go through the gate.
-  `--plugins <folder>` counts as the answer for that one run: the user names the folder in the command itself. This changes
+  `--plugins <folder>` counts as the user's answer (rule 4) for that one run: the user names the folder in the command
+  itself. Rules 1 to 3 still apply to it. This changes
   today's behaviour of `OPENECRAFT_PLUGINS`; the changelog says so.
 
 ### The company set
 
 - **`plugins.json` beside the company settings file**, so it is at the company level, and older versions of OpENECraft do
   not report an unknown setting: `{ "plugins": [{ "id", "source", "folder", "version", "digest" }], "keys": [{ "name", "key" }] }`.
-- **An entry without `digest` needs a company signature.** A tag in a repository can be moved, a digest cannot.
-- **Installed like any other plugin** (2.51) into the plugins folder of the computer when missing or when the digest differs,
+- **An entry without `digest` needs a company signature and its exact `version`.** A tag in a repository can be moved, a digest cannot.
+- **Installed like any other plugin** (2.51) into the plugins folder of the computer when missing or when it is not what the entry names,
   as a background job in the editor and before the first command on the command line. Without a network the plugins already
   there load; an entry that cannot be installed gives a note and stops nothing.
 - **Who may write it** is decided by the rights on the company's folder. A workstation that can be made to read another
@@ -93,8 +103,15 @@ what it may do; a signature that does not match is refused; covered by tests.
 - **A plugin**, by its texts: id, author and description are shown shortened and on one line, so that they cannot imitate the
   question.
 
-What this does not do: a process plugin that was trusted has all rights of the user, also to these files. Trust decides
-who may start, it is no sandbox.
+### Limits
+
+- **Trust is no sandbox.** It decides who may start. A process plugin that was trusted has all rights of the user, also to
+  these files.
+- **A signature has no end date.** For an id outside the set an old version signed by the company still loads. The company
+  withdraws it by naming the plugin in the set, or by taking the key out, which ends the trust in everything the key signed.
+- **The check before a start guards against accidental and simple changes.** A program that already runs with the user's
+  rights can change a file between the check and the start, and for a plugin over 16 MB it can set the times back
+  unnoticed.
 
 ## Pull requests
 
@@ -102,11 +119,11 @@ Stacked on #1636, in this order.
 
 1. **Digest, signature and gate** (`openecraft-plugin-trust`, `openecraft-api`). `load_dir` takes the gate, the check before
    every start, `plugin sign` and `plugin key` for authors (the private key goes to a file the user names, never into the
-   plugin folder). The front ends pass a gate that refuses a
-   signature that does not match and loads everything else as today; asking starts with PR 2 and 3, so that no state in
-   between holds a plugin back without a way to answer. *Done when:* tests show that a changed, an added and a removed file are refused, an unknown key and a
-   missing signature ask, a file changed after loading stops the plugin, and a plugin held back was never started (its
-   program would leave a file).
+   plugin folder). The gate has all five rules, the set before the signature; the front ends pass it without a set, keys or
+   answers and let rule 5 load as today, because asking starts with PR 2 and 3 and no state in between may hold a plugin
+   back without a way to answer. *Done when:* tests show that a changed, an added and a removed file are refused, an
+   unknown key and a missing signature ask, a file changed after loading stops the plugin and its gateway, and a plugin
+   held back was never started (its program would leave a file).
 2. **The answer on the command line.** `trusted-plugins.json`, `plugin trust`, notes, refusals for MCP and the protected
    files. *Done when:* tests show that an unknown plugin asks once and names what it may do, an update asks again, and an
    agent can neither answer nor write the files.
@@ -115,7 +132,8 @@ Stacked on #1636, in this order.
    shows the plugins held back. *Done when:* tests of the pane cover yes, no and a changed answer.
 4. **The company set.** `plugins.json`, installing at the start, company keys. *Done when:* a set with two plugins from
    local repositories loads in an empty data folder without a question, one by digest and one by signature; an entry with
-   another digest is refused; a project file with the same entries changes nothing.
+   another digest is refused, and so is an older version of a plugin of the set that a company key signed, for an entry with
+   `digest` and for one without; a project file with the same entries changes nothing.
 5. **WASM wording**, after #1604 is merged: the question lists the capabilities a module declares.
 
 Each has texts in four languages, `docs/plugins.md` with its translations and a changelog fragment.
@@ -126,5 +144,5 @@ Each has texts in four languages, `docs/plugins.md` with its translations and a 
   is slow, the names, sizes and times of the last check are kept.
 - **Plugins that write into their own folder** stop after the first write. 2.51 already says that they must not.
 - **#1604 changes `external.rs` too:** PR 1 touches the start of the program and `load_plugin_dir` only.
-- **A lost company key:** taking it out of `plugins.json` ends its trust at the next start; every plugin it signed then asks
-  unless it is in the set by digest.
+- **A lost company key:** taking it out of `plugins.json` ends its trust at the next start; every plugin it signed then
+  asks, or is refused when the set names it without a digest.
