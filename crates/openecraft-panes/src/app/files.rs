@@ -19,6 +19,19 @@ pub enum Done {
     RefDrawings(Vec<super::ref_drawings_ui::Reading>),
     /// What both sides of the last git merge of the folder opened touched, as `openecraft-cli check_merged` lists it.
     Merged(String),
+    /// The files of the open project folder were rewritten.
+    Reorganized(Result<Reorganized, String>),
+}
+
+/// What a reorganisation of the project folder did.
+pub struct Reorganized {
+    /// The copy of the folder as it was.
+    pub backup: std::path::PathBuf,
+    /// Files written or removed.
+    pub changed: usize,
+    /// The errors and warnings of the data check of the files written.
+    pub findings: usize,
+    pub passed: bool,
 }
 
 /// Runs the exporter `e` on the project with its texts in `lang` (and an analysis in
