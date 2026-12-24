@@ -848,12 +848,15 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
         }
     }
     // The kept pages take the block's report, scheme and groups.
-    for p in prj.pages.iter_mut().filter(|p| mine(p)) {
+    let kind = PageKind::Report(b.kind);
+    let groups = if b.per_group { "" } else { &b.groups };
+    let other = |p: &&Page| mine(p) && (p.kind != kind || p.report.as_ref().is_some_and(|r| r.scheme != b.scheme || r.groups != groups));
+    for p in prj.pages.iter_mut().filter(other) {
         let Some(r) = p.report.as_mut() else { continue };
         r.scheme = b.scheme.clone();
-        r.groups = if b.per_group { String::new() } else { b.groups.clone() };
-        if p.kind != PageKind::Report(b.kind) {
-            p.kind = PageKind::Report(b.kind);
+        r.groups = groups.to_string();
+        if p.kind != kind {
+            p.kind = kind;
             p.description = describe(&r.group);
         }
     }
@@ -990,7 +993,7 @@ pub fn rename_block(prj: &mut Project, old: &str, new: &str) -> bool {
     }
     let Some(b) = prj.report_blocks.iter_mut().find(|b| b.name == old) else { return false };
     b.name = new.to_string();
-    for r in prj.whole_pages_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(old)) {
+    for r in prj.whole_pages_mut_if(|p| p.report.as_ref().is_some_and(|r| r.is_of(old))).filter_map(|p| p.report.as_mut()) {
         r.block = new.to_string();
     }
     true
