@@ -3355,17 +3355,20 @@ impl Kept {
     }
 }
 
-/// Two coils, one drawn by a symbol of the library, wires with a core of a cable, a contact of the first
-/// coil on a second page, a line on a layer, a macro box and a text that shows a setting.
+/// Two coils with two wires in a row between them, a symbol of the library, a cable, a contact of the first coil
+/// on a second page, a line on a layer, a macro box and a text that shows a setting.
 fn kept_page() -> Project {
     use openecraft_core::{symbols::Prim, symlib::UserSymbol};
     let mut prj = Project::default();
     prj.layers.push(openecraft_core::model::graphics::Layer { name: "Notes".into(), ..Default::default() });
     prj.symbols.push(UserSymbol { key: "user:box".into(), prims: vec![Prim::Line { a: p(0., 0.), b: p(20., 0.), dashed: false, color: None, width: 0.0 }], ..Default::default() });
     prj.cables.push(Cable { id: 90, tag: "-W1".into(), cores: "BN BU".into(), ..Default::default() });
+    let top = |x: f32| prj.symbol("coil").unwrap().pin_world(0, p(x, 100.), 0, false);
+    let (a, b) = (top(60.), top(140.));
     let pg = &mut prj.pages[0];
     pg.symbols.extend([coil(10, p(60., 100.), "-K1"), coil(11, p(140., 100.), "-K2"), SymbolInst { id: 12, sym: "user:box".into(), pos: p(180., 100.), ..Default::default() }]);
-    pg.wires.push(Wire { id: 20, a: p(60., 40.), b: p(140., 40.), ..Default::default() });
+    let middle = p(100., a.y);
+    pg.wires.extend([Wire { id: 20, a, b: middle, ..Default::default() }, Wire { id: 21, a: middle, b, ..Default::default() }]);
     pg.graphics_mut().shapes_mut().push(Shape { id: 30, kind: ShapeKind::Line, a: p(20., 150.), b: p(200., 170.), layer: "Notes".into(), width: 0.5, ..Default::default() });
     pg.texts.push(TextItem { id: 40, pos: p(200., 60.), text: "{page.type} {prop:project.warn_moved}".into(), size: 5.0, ..Default::default() });
     pg.macro_boxes.push(openecraft_core::model::macro_box::MacroBox { id: 50, name: "Starter".into(), items: vec![10, 11], ..Default::default() });
@@ -3377,16 +3380,31 @@ fn kept_page() -> Project {
     prj
 }
 
+/// Defines the cable of [`kept_page`] across both wires: the first takes its first core, the second shows
+/// that of the connection once it is analysed.
+fn define_cable(prj: &mut Project) {
+    let y = prj.pages[0].wires[0].a.y;
+    let def = |id, x| CableDef { id, a: p(x, y - 10.), b: p(x, y + 10.), cable: "-W1".into(), ..Default::default() };
+    prj.pages[0].cable_defs.extend([def(60, 80.), def(61, 120.)]);
+    assert_eq!(openecraft_core::cabledef::apply(prj, 0, 60), 1);
+}
+
+/// The wires of the page that show a core.
+fn cores(k: &Kept) -> Vec<u64> {
+    k.scene.ed.core_labels.iter().filter(|l| l.text == "BN").map(|l| l.wire).collect()
+}
+
 #[test]
 fn a_kept_scene_draws_every_change_of_the_project() {
     let mut k = Kept::new(kept_page());
+    assert!(k.shows("the core of a cable", |k| k.edit(define_cable)));
+    assert_eq!(cores(&k), [20, 21]);
     assert!(k.shows("a symbol moved", |k| k.edit(|prj| prj.pages[0].symbols[1].pos = p(150., 110.))));
     let diagonal = openecraft_core::symbols::Prim::Line { a: p(0., 0.), b: p(20., 20.), dashed: false, color: None, width: 0.0 };
     assert!(k.shows("a symbol of the library", |k| k.edit(|prj| prj.symbols[0].prims = vec![diagonal])));
     assert!(k.shows("the colour of a layer", |k| k.edit(|prj| prj.layers[0].color = Some([200, 40, 40]))));
     assert!(k.shows("a hidden layer", |k| k.edit(|prj| prj.layers[0].visible = false)));
     assert!(k.shows("a contact on another page", |k| k.edit(|prj| prj.pages[1].symbols[0].pos = p(300., 100.))));
-    assert!(k.shows("the core of a cable", |k| k.edit(|prj| prj.pages[0].cable_defs.push(CableDef { id: 60, a: p(100., 30.), b: p(100., 50.), cable: "-W1".into(), ..Default::default() }))));
     assert!(k.shows("the title block", |k| k.edit(|prj| prj.info.name = "Another name of the project".into())));
     openecraft_core::revision::create(&mut k.prj, "A", "2026-12-24", "", "", false);
     k.edit(|_| {});
@@ -3448,6 +3466,20 @@ fn a_kept_scene_draws_changes_that_leave_project_and_analysis_as_they_are() {
     prj.pages[0].put_on_disk(Arc::new(Deferred::default()), "h".into(), page_graphics::Summary::default());
     let mut k = Kept::new(prj);
     assert!(k.shows("the drawing loaded", |_| assert_eq!(page_graphics::load_requested(), 1)));
+}
+
+#[test]
+fn a_kept_scene_draws_an_edit_before_and_after_it_is_analysed() {
+    let mut k = Kept::new(kept_page());
+    // The project alone: the analysis is built beside the window.
+    assert!(k.shows("the project", |k| {
+        define_cable(&mut k.prj);
+        k.state.0 += 1;
+    }));
+    assert_eq!(cores(&k), [20]);
+    // Then the analysis alone, which knows the core of the second wire.
+    assert!(k.shows("the analysis", |k| k.an = openecraft_analysis::builtin_analysis(&k.prj)));
+    assert_eq!(cores(&k), [20, 21]);
 }
 
 #[test]
