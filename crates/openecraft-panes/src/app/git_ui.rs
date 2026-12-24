@@ -30,8 +30,8 @@ pub struct GitUi {
     job: Option<Handle<State>>,
     /// The state of the folder (`Session::in_folder`) and the language the last reading was started for; none: read again.
     at: Option<(Option<u64>, Lang)>,
-    /// The committed project being read for the Compare pane, and the object to show there.
-    comparing: Option<(Handle<Result<Comparison, String>>, Option<Object>)>,
+    /// The committed project being read for the Compare pane.
+    comparing: Option<Handle<Result<Comparison, String>>>,
     /// Whether a window of the editor had the focus, and the pass the pane was last drawn in.
     focused: bool,
     pass: u64,
@@ -243,17 +243,17 @@ impl GitUi {
         let ((dir, entry), status) = (place(file), found.status.clone());
         let name = tr_fmt!("Commit {}", short(&status));
         let read = move |_: &openecraft_jobs::Ctx| match committed(&dir, &entry, &status)? {
-            Some(project) => Ok(Comparison { name, project, object: None }),
+            Some(project) => Ok(Comparison { name, project, object }),
             None => Err(tr("The project is in no commit yet").to_string()),
         };
-        self.comparing = Some((self.runner().start(tr("Reading the git repository"), read), object));
+        self.comparing = Some(self.runner().start(tr("Reading the git repository"), read));
     }
 
     fn compared(&mut self, out: &mut GitOut) {
-        let Some(outcome) = self.comparing.as_ref().and_then(|(job, _)| job.take()) else { return };
-        let object = self.comparing.take().and_then(|(_, object)| object);
+        let Some(outcome) = self.comparing.as_ref().and_then(Handle::take) else { return };
+        self.comparing = None;
         match outcome {
-            Outcome::Done(Ok(found)) => out.compare = Some(Comparison { object, ..found }),
+            Outcome::Done(Ok(found)) => out.compare = Some(found),
             Outcome::Done(Err(e)) | Outcome::Failed(e) => out.error = Some(e),
             Outcome::Cancelled => {}
         }
