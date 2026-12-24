@@ -730,9 +730,16 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     let below = |c: &openecraft_view::TreeNode| json!({ "path": path.iter().chain([&c.key]).collect::<Vec<_>>(), "title": c.title, "count": c.count });
     // The titles and the cells of the rows read their properties without a walk through the pages.
     let _kept = (!def.columns.is_empty() || !def.leaf.trim().is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
+    // The wires a cable row leads to, as the connections read them from the core rows.
+    let cables = if found.rows.iter().any(|r| matches!(r.object, openecraft_core::properties::Object::Cable(_))) {
+        let (nl, open) = (openecraft_core::netlist::Netlist::build(prj, true), openecraft_core::netlist::Netlist::build(prj, false));
+        openecraft_core::render::cable_wires(prj, &openecraft_core::netlist::cored(prj, &nl, &open))
+    } else {
+        Default::default()
+    };
     let row = |&i: &usize| {
         let r = &found.rows[i];
-        let target = openecraft_view::target(&idx, r);
+        let target = openecraft_view::target(&idx, &cables, r);
         json!({
             "object": openecraft_core::schema::path::reference(prj, &r.object),
             "title": openecraft_view::row_title(prj, &def, r, group.structured),

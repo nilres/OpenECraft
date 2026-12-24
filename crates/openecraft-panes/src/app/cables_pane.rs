@@ -1,6 +1,6 @@
 //! The Cables pane (roadmap 2.41 PR 5, `docs/roadmap/plans/2-41-views.md`): the cables of the
-//! shipped view `cables`, from [`Session::view`], each with its cores and their wires from the
-//! device index ([`Index::cable_cores`]), read only for the cables open. The view is asked again
+//! shipped view `cables`, from [`Session::view`], each with its cores and their wires as the
+//! connections of the analysis read them ([`openecraft_core::render::cable_wires`]). The view is asked again
 //! only when the project changed ([`CablesPane::update`]), so an idle frame evaluates no row.
 
 use super::*;
@@ -22,6 +22,9 @@ pub struct CablesPane {
     asked: Option<u64>,
     /// The tags of the cables shown.
     kept: Option<Vec<String>>,
+    /// The wires of each cable, and the project and the analysis they are of.
+    wires: openecraft_view::CableWires,
+    wires_of: Option<(u64, u64)>,
     error: Option<String>,
 }
 
@@ -80,8 +83,8 @@ impl CablesPane {
         }
     }
 
-    /// The toolbar and the cables, each open with its cores; `idx` is the index of the project.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, idx: &Index, can: &CablesCan) -> CablesOut {
+    /// The toolbar and the cables, each open with its cores.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, can: &CablesCan) -> CablesOut {
         let mut out = CablesOut::default();
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
@@ -106,9 +109,15 @@ impl CablesPane {
         let defs: std::cell::OnceCell<Vec<(&str, usize, u64)>> = std::cell::OnceCell::new();
         // The cables by tag, the first of a tag as `Project::cable` finds it.
         let by_tag: std::collections::HashMap<&str, _> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
+        // The wires of each cable, as the core rows give them.
+        let state = Some((prj.generation(), session.analysis.id));
+        if self.wires_of != state {
+            (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
+        }
+        let wires = &self.wires;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for c in self.tags().iter().filter_map(|t| by_tag.get(t.as_str()).copied()) {
-                let used: Vec<(String, usize, u64)> = idx.cable_cores.get(&c.tag).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect();
+                let used: Vec<(String, usize, u64)> = wires.get(&c.tag).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect();
                 let total = c.core_list().len();
                 let head = format!("{}   {}/{}  {}", c.tag, used.len(), total, c.cable_type);
                 let target = can.target == c.tag;

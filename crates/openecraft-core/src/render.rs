@@ -72,7 +72,7 @@ pub mod ref_drawing;
 pub mod installation_plan;
 pub mod lighting_plan;
 pub mod lighting_report;
-pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
+pub use cable_labels::{cable_wires, core_labels, core_labels_with_index, core_text_bounds, page_cores, shown_core, preview_core_labels, align_core_labels, CoreLabel};
 mod wire_labels;
 pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
 mod item_labels;
@@ -153,24 +153,26 @@ fn drawing_of<'a>(page: &'a Page, opts: &Opts) -> Option<PageGraphics<'a>> {
 /// disk is read for the call and not kept loaded (`Page::with_graphics`, plan 3.27 / 3.3), so
 /// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
-    let labels = core_labels_with_index(prj, idx, page_i);
+    let cores = netlist::wire_cores_on_page(&an.connections, page_i);
+    let labels = core_labels_with_index(prj, idx, &cores, page_i);
     if opts.drawing_ready {
-        return draw_page_with_core_labels(d, prj, idx, an, page_i, opts, &labels);
+        return draw_page_with_core_labels(d, prj, idx, an, page_i, opts, (&labels, &cores));
     }
-    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, Some(g))));
+    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, (&labels, &cores), Some(g))));
 }
 
 /// The editor shares one page layout between drawing, hit testing and dragging. The page shown
 /// keeps its drawing loaded (`Page::graphics`), or is drawn without it while it loads
-/// ([`Opts::drawing_ready`]).
-pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, drawing_of(&prj.pages[page_i], opts)));
+/// ([`Opts::drawing_ready`]). `core_text`: the core labels and the cores of the wires they are
+/// laid out with ([`core_labels_with_index`]).
+pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, core_text: CoreTexts<'_>) {
+    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, core_text, drawing_of(&prj.pages[page_i], opts)));
 }
 
 /// [`draw_page_with_core_labels`] with the column offsets of the pages computed once and the
 /// drawn fields `g` of the page (none while they load).
 #[allow(clippy::too_many_arguments)]
-fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel], g: Option<PageGraphics<'_>>) {
+fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, core_text: CoreTexts<'_>, g: Option<PageGraphics<'_>>) {
     let page = &prj.pages[page_i];
     if !opts.hide_ref_drawings {
         for r in g.map_or(&[][..], |g| g.ref_drawings()) {
@@ -204,10 +206,10 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
     // The items changed since the last revision as the revision style marks them.
     let marks = if opts.hide_revision_marks { Default::default() } else { revision_marks::item_marks(&prj.revision_style(), an, page_i) };
     if marks.is_empty() {
-        draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, g.filter(|_| !opts.hide_drawing));
+        draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, core_text, g.filter(|_| !opts.hide_drawing));
     } else {
         let mut marked = revision_marks::Restyled::new(d, &marks, prj);
-        draw_sheet_drawn(&mut marked, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, g.filter(|_| !opts.hide_drawing));
+        draw_sheet_drawn(&mut marked, prj, idx, (&an.netlist, &an.open), page_i, opts, core_text, g.filter(|_| !opts.hide_drawing));
     }
     if !opts.hide_revision_marks {
         revision_marks::draw_deleted_and_clouds(d, prj, idx, an, page_i, opts);
@@ -233,20 +235,20 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
 /// each item announced with [`Draw::item`] or [`Draw::begin_symbol`]. Needs of the analysis
 /// only the two netlists (`nets`, `open`: wire colours and numbers). A drawing on disk is read
 /// for the call and not kept loaded, as by [`draw_page`]; none at all with [`Opts::hide_drawing`].
-pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, core_text: CoreTexts<'_>) {
     if opts.hide_drawing {
-        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, core_text, None);
     }
     if opts.drawing_ready {
-        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, drawing_of(&prj.pages[page_i], opts));
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, core_text, drawing_of(&prj.pages[page_i], opts));
     }
-    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)));
+    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, core_text, Some(g)));
 }
 
 /// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves
 /// them out or while they load.
 #[allow(clippy::too_many_arguments)]
-fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel], g: Option<PageGraphics<'_>>) {
+fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, core_text: CoreTexts<'_>, g: Option<PageGraphics<'_>>) {
     let page = &prj.pages[page_i];
     let shown = |layer: &str| graphics::shown(prj, layer, !opts.screen);
     let item_ink = |id: u64, own: Option<[u8; 3]>, layer: &str, normal: Ink| {
@@ -321,7 +323,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         let links: Vec<(usize, Option<Ink>)> = if ink == Ink::Selected { Vec::new() } else { bent.iter().filter(|b| b.junction == ji).map(|b| (b.link, b.ink)).collect() };
         draw_junction_with(d, prj, page, j, ink, &links);
     }
-    draw_wire_labels(d, prj, (nets, open), page_i, labels, !opts.screen);
+    draw_wire_labels(d, prj, (nets, open), page_i, core_text, !opts.screen);
     d.item(None);
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     for s in &page.symbols {
@@ -1381,20 +1383,23 @@ impl CoreText {
     }
 }
 
-/// Cabled wires of a page in drawing order, each with whether it shows the cable tag
-/// (the first wire of its cable).
-fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
-    let mut cabled: Vec<&Wire> = page.wires.iter().filter(|w| !w.cable.is_empty() && !w.hide_labels).collect();
-    cabled.sort_by(|a, b| a.a.x.min(a.b.x).total_cmp(&b.a.x.min(b.b.x)).then(a.a.y.total_cmp(&b.a.y)));
+/// The core labels of a page and the cores of the wires they are laid out with.
+pub type CoreTexts<'a> = (&'a [CoreLabel], &'a netlist::WireCores<'a>);
+
+/// Cabled wires of page `pi` in drawing order, each with its cable and core (`cores`:
+/// [`netlist::wire_core`]) and whether it shows the cable tag (the first wire of its cable).
+fn cabled_wires<'a>(page: &'a Page, pi: usize, cores: &netlist::WireCores<'a>) -> Vec<(&'a Wire, &'a str, &'a str, bool)> {
+    let mut cabled: Vec<(&Wire, &str, &str)> = page.wires.iter().filter(|w| !w.hide_labels).map(|w| { let (cable, core) = shown_core(page, pi, cores, w); (w, cable, core) }).filter(|c| !c.1.is_empty()).collect();
+    cabled.sort_by(|(a, ..), (b, ..)| a.a.x.min(a.b.x).total_cmp(&b.a.x.min(b.b.x)).then(a.a.y.total_cmp(&b.a.y)));
     let mut tagged: Vec<&str> = Vec::new();
     cabled
         .into_iter()
-        .map(|w| {
-            let first = !tagged.contains(&w.cable.as_str());
+        .map(|(w, cable, core)| {
+            let first = !tagged.contains(&cable);
             if first {
-                tagged.push(&w.cable);
+                tagged.push(cable);
             }
-            (w, first)
+            (w, cable, core, first)
         })
         .collect()
 }
@@ -1402,7 +1407,7 @@ fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
 /// Wire numbers (once per connection, or per wire when numbered per wire, and page,
 /// on its longest wire) and cable cores (a stroke across the wire, the core and once
 /// per page the cable tag).
-fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, labels: &[CoreLabel], export: bool) {
+fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, (labels, cores): CoreTexts<'_>, export: bool) {
     let page = &prj.pages[page_i];
     wire_labels::draw(d, prj, (nets, open), page_i, export);
     let on_page: Vec<_> = open.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == page_i)).collect();
@@ -1416,8 +1421,9 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             // the cable stroke, clear of the ends with the connection point
             // designations.
             let len = (w.b.x - w.a.x).hypot(w.b.y - w.a.y);
-            let core = crate::cabledef::core_position(page, w);
-            let (from, to) = if w.cable.is_empty() {
+            let cable = shown_core(page, page_i, cores, w).0;
+            let core = crate::cabledef::core_position(page, w, cable);
+            let (from, to) = if cable.is_empty() {
                 (END_CLEARANCE, len - END_CLEARANCE)
             } else if core <= 0.5 {
                 (core * len + CORE_LABEL, len - END_CLEARANCE)
@@ -1426,7 +1432,7 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             };
             let t = if to > from && len > 0.0 {
                 (from + to) / 2.0 / len
-            } else if w.cable.is_empty() {
+            } else if cable.is_empty() {
                 0.5
             } else if core <= 0.5 {
                 (core + 1.0) / 2.0 + 0.07
@@ -1436,9 +1442,9 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             wire_text(d, w, t.clamp(0.0, 1.0), &number, false, Ink::Text);
         }
     }
-    for (w, _) in cabled_wires(page) {
+    for (w, cable, ..) in cabled_wires(page, page_i, cores) {
         d.item(Some(w.id));
-        let t = crate::cabledef::core_position(page, w);
+        let t = crate::cabledef::core_position(page, w, cable);
         let q = w.point_at(t);
         d.line(q + p(-1.0, 0.8), q + p(1.0, -0.8), SYMBOL_W, Ink::Line, false);
     }
