@@ -3,27 +3,26 @@
 //! holds the route network of cable trays, ladders, trunking, conduits and drag
 //! chains; enclosures and field devices are placed at its nodes. Cables are planned
 //! through the network along the shortest allowed path (segregation classes, fill,
-//! forced via points and avoided segments of their route definition), which gives
-//! their length, the fill of every segment and the topology problems. Equipotential
-//! bonding ([`bonding`]) and the accessories at the cable ends ([`accessories`])
-//! belong to the field side as well.
+//! forced via points and avoided segments of their route definition; a closed segment is
+//! never used), which gives their length, the fill of every segment and the topology
+//! problems. Equipotential bonding ([`bonding`]) and the accessories at the cable ends
+//! ([`accessories`]) belong to the field side as well.
 
 use crate::model::Project;
 use crate::netlist::Connection;
 use crate::issue::{Issue, Severity};
-use crate::routing3d::{self, Class};
+use crate::routing3d::Class;
 use openecraft_i18n::{tr, tr_fmt};
-use std::cmp::Reverse;
-use std::collections::{BTreeMap, BinaryHeap, HashMap};
+use std::collections::{BTreeMap, HashSet};
+use std::sync::Arc;
 
 pub mod accessories;
 pub mod bonding;
 pub mod draw;
+pub(crate) mod routes;
 pub use accessories::{Accessory, AccessoryKind};
 pub use bonding::{Bond, BondKind};
 pub use crate::model::field::{Field, FieldRules, FieldText, Node, Outline, Place, RouteDef, Segment, SegmentKind};
-
-// ---------------------------------------------------------------------- model
 
 // ---------------------------------------------------------------------- planning
 
@@ -136,125 +135,36 @@ pub fn place_of(prj: &Project, tag: &str) -> Option<(usize, bool)> {
     Some((i, prj.layout.enclosures.iter().any(|e| same_location(&e.name, &location))))
 }
 
-/// Number of connected parts of the network (nodes without segments count alone).
+/// Number of connected parts of the network (nodes without segments count alone); a closed
+/// segment connects nothing.
 fn islands(f: &Field) -> usize {
-    let idx: HashMap<u64, usize> = f.nodes.iter().enumerate().map(|(i, n)| (n.id, i)).collect();
-    let mut parent: Vec<usize> = (0..f.nodes.len()).collect();
-    fn root(p: &mut [usize], mut i: usize) -> usize {
-        while p[i] != i {
-            p[i] = p[p[i]];
-            i = p[i];
-        }
-        i
-    }
-    for s in &f.segments {
-        if let (Some(&a), Some(&b)) = (idx.get(&s.a), idx.get(&s.b)) {
-            let (ra, rb) = (root(&mut parent, a), root(&mut parent, b));
-            parent[ra] = rb;
-        }
-    }
-    (0..f.nodes.len()).filter(|&i| root(&mut parent, i) == i).count()
-}
-
-/// Shortest path from `a` to `b` over the allowed segments; `cost` of a segment or
-/// `None` if it may not be used. Returns nodes and segments.
-fn shortest(f: &Field, a: u64, b: u64, cost: &dyn Fn(&Segment) -> Option<f32>) -> Option<(Vec<u64>, Vec<u64>)> {
-    if a == b {
-        return Some((vec![a], Vec::new()));
-    }
-    let mut adj: HashMap<u64, Vec<(u64, u64, f32)>> = HashMap::new();
-    for s in &f.segments {
-        let Some(c) = cost(s) else { continue };
-        adj.entry(s.a).or_default().push((s.b, s.id, c));
-        adj.entry(s.b).or_default().push((s.a, s.id, c));
-    }
-    // Costs in micrometres keep the heap ordered on integers.
-    let mut dist: HashMap<u64, u64> = HashMap::from([(a, 0)]);
-    let mut prev: HashMap<u64, (u64, u64)> = HashMap::new();
-    let mut heap = BinaryHeap::from([Reverse((0u64, a))]);
-    while let Some(Reverse((d, n))) = heap.pop() {
-        if n == b {
-            break;
-        }
-        if dist.get(&n).is_some_and(|&x| x < d) {
-            continue;
-        }
-        for &(m, sid, c) in adj.get(&n).map(Vec::as_slice).unwrap_or(&[]) {
-            let nd = d + (c * 1e6) as u64;
-            if dist.get(&m).is_none_or(|&x| nd < x) {
-                dist.insert(m, nd);
-                prev.insert(m, (n, sid));
-                heap.push(Reverse((nd, m)));
-            }
-        }
-    }
-    let mut nodes = vec![b];
-    let mut segs = Vec::new();
-    let mut n = b;
-    while n != a {
-        let &(p, s) = prev.get(&n)?;
-        nodes.push(p);
-        segs.push(s);
-        n = p;
-    }
-    nodes.reverse();
-    segs.reverse();
-    Some((nodes, segs))
+    let known: HashSet<u64> = f.nodes.iter().map(|n| n.id).collect();
+    let links = f.segments.iter().filter(|s| !s.closed && known.contains(&s.a) && known.contains(&s.b)).map(|s| (s.a, s.b));
+    let groups = routes::groups(links);
+    known.iter().map(|n| groups.get(n).unwrap_or(n)).collect::<HashSet<_>>().len()
 }
 
 /// Plans the field cables: every cable with at least one end placed in the plant
 /// layout is routed through the network, power first and thick cables before thin
 /// ones; segments that would be overfilled are avoided while there is another way.
+/// The queries of the analysis run the same steps, each part of the network by itself.
 pub fn plan(prj: &Project, conns: &[Connection]) -> Plan {
+    let f = &prj.field;
+    if f.is_empty() {
+        return Plan { islands: islands(f), ..Default::default() };
+    }
+    let jobs = routes::jobs(prj, conns);
+    let split = routes::split(f, &jobs);
+    let laid = split.parts.iter().map(|(key, part)| (*key, Arc::new(routes::lay(part)))).collect();
+    joined(prj, &jobs, &split, &laid)
+}
+
+/// The plan from the cables and the routes of every part of the network.
+pub(crate) fn joined(prj: &Project, jobs: &[routes::Job], split: &routes::Split, laid: &BTreeMap<u64, Arc<routes::Laid>>) -> Plan {
     let f = &prj.field;
     let rules = &f.rules;
     let mut out = Plan { islands: islands(f), ..Default::default() };
-    if f.is_empty() {
-        return out;
-    }
-    struct Job {
-        cable: String,
-        class: Class,
-        ends: [String; 2],
-        places: [Option<(usize, bool)>; 2],
-        diameter: f32,
-        shielded: bool,
-    }
-    let mut jobs: Vec<Job> = Vec::new();
-    for c in &prj.cables {
-        let cores: Vec<&Connection> = conns.iter().filter(|x| x.cable == c.tag).collect();
-        let Some((a, b)) = routing3d::cable_end_tags(prj, c, &cores) else { continue };
-        let places = [place_of(prj, &a), place_of(prj, &b)];
-        if places == [None, None] {
-            continue;
-        }
-        jobs.push(Job {
-            cable: c.tag.clone(),
-            class: routing3d::class_of_cable(prj, c, &cores),
-            ends: [a, b],
-            places,
-            diameter: routing3d::cable_diameter(c),
-            shielded: routing3d::is_shielded(c),
-        });
-    }
-    jobs.sort_by(|a, b| a.class.cmp(&b.class).then(b.diameter.total_cmp(&a.diameter)).then(crate::model::natural_cmp(&a.cable, &b.cable)));
-
-    let mut used: BTreeMap<u64, SegmentUse> = BTreeMap::new();
-    for job in jobs {
-        let area = std::f32::consts::PI * (job.diameter / 2.0).powi(2);
-        let def = f.routes.iter().find(|r| r.cable == job.cable);
-        let avoid: &[u64] = def.map(|d| d.avoid.as_slice()).unwrap_or(&[]);
-        let cost = |s: &Segment| {
-            if !s.accepts(job.class) || avoid.contains(&s.id) {
-                return None;
-            }
-            let full = match (s.capacity(rules.fill), used.get(&s.id)) {
-                (Some(cap), Some(u)) => u.area + area > cap,
-                (Some(cap), None) => area > cap,
-                _ => false,
-            };
-            Some(f.segment_length(s).max(0.001) * s.kind.factor() * if full { 20.0 } else { 1.0 })
-        };
+    for (job, at) in jobs.iter().zip(&split.at) {
         let mut fc = FieldCable {
             cable: job.cable.clone(),
             class: job.class,
@@ -268,56 +178,26 @@ pub fn plan(prj: &Project, conns: &[Connection]) -> Plan {
             diameter: job.diameter,
             shielded: job.shielded,
             in_enclosure: job.places.map(|p| p.is_some_and(|x| x.1)),
-            status: Status::Routed,
+            status: Status::NoPath,
         };
-        let (Some((pa, _)), Some((pb, _))) = (job.places[0], job.places[1]) else {
-            let missing = if job.places[0].is_none() { &job.ends[0] } else { &job.ends[1] };
-            fc.status = Status::NotPlaced(missing.clone());
-            out.cables.push(fc);
-            continue;
-        };
-        let mut stops = vec![f.places[pa].node];
-        stops.extend(def.map(|d| d.via.clone()).unwrap_or_default());
-        stops.push(f.places[pb].node);
-        let mut route: Option<(Vec<u64>, Vec<u64>)> = Some((vec![stops[0]], Vec::new()));
-        for w in stops.windows(2) {
-            route = route.and_then(|(mut nodes, mut segs)| {
-                let (n, s) = shortest(f, w[0], w[1], &cost)?;
-                nodes.extend(n.into_iter().skip(1));
-                segs.extend(s);
-                Some((nodes, segs))
-            });
-        }
-        let Some((nodes, segs)) = route else {
-            fc.status = Status::NoPath;
-            out.cables.push(fc);
-            continue;
-        };
-        fc.network = segs.iter().filter_map(|&s| f.segment(s)).map(|s| f.segment_length(s)).sum();
-        let drops = f.places[pa].drop + f.places[pb].drop;
-        let cabinets = fc.in_enclosure.iter().filter(|e| **e).count() as f32 * rules.cabinet;
-        fc.length = fc.network + drops + cabinets + 2.0 * rules.reserve;
-        fc.cut = if rules.cut > 0.0 { (fc.length / rules.cut - 1e-4).ceil() * rules.cut } else { fc.length };
-        for &s in &segs {
-            let u = used.entry(s).or_insert_with(|| SegmentUse {
-                segment: s,
-                cables: Vec::new(),
-                area: 0.0,
-                capacity: f.segment(s).and_then(|x| x.capacity(rules.fill)),
-                classes: 0,
-            });
-            if !u.cables.contains(&job.cable) {
-                u.cables.push(job.cable.clone());
-                u.area += area;
-                u.classes |= job.class.bit();
+        if let [Some((pa, _)), Some((pb, _))] = job.places {
+            if let Some((nodes, segments)) = at.and_then(|(key, i)| laid.get(&key)?.routes.get(i)?.clone()) {
+                fc.network = segments.iter().filter_map(|&s| f.segment(s)).map(|s| f.segment_length(s)).sum();
+                let drops = f.places[pa].drop + f.places[pb].drop;
+                let cabinets = fc.in_enclosure.iter().filter(|e| **e).count() as f32 * rules.cabinet;
+                fc.length = fc.network + drops + cabinets + 2.0 * rules.reserve;
+                fc.cut = if rules.cut > 0.0 { (fc.length / rules.cut - 1e-4).ceil() * rules.cut } else { fc.length };
+                (fc.nodes, fc.segments, fc.status) = (nodes, segments, Status::Routed);
             }
+        } else {
+            let missing = usize::from(job.places[0].is_some());
+            fc.status = Status::NotPlaced(job.ends[missing].clone());
         }
-        fc.nodes = nodes;
-        fc.segments = segs;
         out.cables.push(fc);
     }
     out.cables.sort_by(|a, b| crate::model::natural_cmp(&a.cable, &b.cable));
-    out.segments = used.into_values().collect();
+    out.segments = laid.values().flat_map(|l| l.segments.iter().cloned()).collect();
+    out.segments.sort_by_key(|u| u.segment);
     out.issues = problems(prj, &out);
     out
 }
@@ -416,17 +296,6 @@ pub fn material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
         e.1.extend(used);
     }
     m.into_iter().map(|(k, (q, u))| (k, (q * 100.0).round() / 100.0, u)).collect()
-}
-
-/// Behaviour of [`Segment`] that needs more than the model.
-pub trait SegmentExt {
-    fn accepts(&self, class: Class) -> bool;
-}
-
-impl SegmentExt for Segment {
-    fn accepts(&self, class: Class) -> bool {
-        self.classes == 0 || self.classes & class.bit() != 0
-    }
 }
 
 #[cfg(test)]

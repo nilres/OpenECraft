@@ -423,3 +423,17 @@ fn unknown_keys_of_the_installation_file_are_told() {
         assert_eq!(read.unknown.len(), 1, "{text}");
     }
 }
+
+/// What an update downloads is run: a certificate the user trusted does not count.
+#[test]
+fn updates_take_no_certificate_the_user_trusted() {
+    use openecraft_client::pins;
+    let app = axum::Router::new().route("/", axum::routing::get(|| async { "setup" }));
+    let (site, fingerprint) = openecraft_auth::tls::self_signed_test_server("updater", app);
+    pins::server(&site);
+    let ask = || super::fetch(&ehttp::Request::get(format!("{site}/")));
+    assert!(ask().is_err());
+    assert!(pins::pending().is_none_or(|q| q.origin != site), "no question");
+    pins::trust(&site, &fingerprint);
+    assert!(ask().is_err());
+}

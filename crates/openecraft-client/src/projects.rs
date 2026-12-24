@@ -62,6 +62,7 @@ impl ProjectEndpoint {
     }
 
     fn request(&self, mut req: ehttp::Request) -> ehttp::Request {
+        crate::pins::server(&self.url);
         if !self.token.trim().is_empty() {
             req.headers.insert("Authorization", format!("Bearer {}", self.token.trim()));
         }
