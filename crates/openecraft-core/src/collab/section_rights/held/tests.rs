@@ -74,7 +74,8 @@ fn a_subproject_merges_back_with_only_its_section_changed() {
 
 #[test]
 fn a_merge_refuses_what_is_outside_the_section() {
-    let outside: [(&str, fn(&mut Project)); 5] = [
+    type Edit = fn(&mut Project);
+    let outside: [(&str, Edit); 5] = [
         ("9", |p| page(p, B).texts.push(TextItem { id: 5001, ..Default::default() })),
         ("-K9", |p| p.devices.get_mut("-K9").unwrap().description = "x".into()),
         ("parts", |p| p.parts.push(Part { number: "X1".into(), ..Default::default() })),

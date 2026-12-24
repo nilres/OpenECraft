@@ -5,7 +5,7 @@
 
 use super::*;
 use openecraft_core::branch::{Branch, Branches, Conflict, Side, Stored};
-use openecraft_core::collab::Right as _;
+use openecraft_core::collab::{held, Right as _};
 use openecraft_core::compare::changes::ObjectChange;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeMap;
@@ -95,14 +95,41 @@ impl Session {
 
     /// Makes the branch `name` of the project shown (not of a branch) and stores it.
     pub fn create_branch(&mut self, name: &str) -> Result<(), String> {
+        self.make_branch(name, None)
+    }
+
+    /// Makes the branch `name` limited to the working section `section` (a subproject, roadmap 2.39), which the project
+    /// holds for it from then on, as an undo step.
+    pub fn create_subproject(&mut self, name: &str, section: &str) -> Result<(), String> {
+        self.make_branch(name, Some(section))
+    }
+
+    fn make_branch(&mut self, name: &str, section: Option<&str>) -> Result<(), String> {
         self.not_shown()?;
         self.may_edit()?;
         let branches = self.branches()?;
         self.folder_written()?;
         // Only the floor of the ids changes, which is never compared.
-        branches.create(name, &mut self.prj.project)?;
+        let limit = section.map(|section| held::take(&self.prj, name, section)).transpose()?;
+        branches.create(name, &mut self.prj.project, limit.clone())?;
         // Without the record of the counter the next session would give the ids of the branch again.
-        self.keep_counter().inspect_err(|_| _ = branches.discard(name))
+        let made = self.keep_counter().and_then(|()| limit.map_or(Ok(()), |limit| self.edit_held("branch_create", |prj| held::hold(prj, limit))));
+        made.inspect_err(|_| _ = branches.discard(name))
+    }
+
+    /// Changes which working sections branches hold, as an undo step.
+    fn edit_held(&mut self, command: &str, edit: impl FnOnce(&mut Project)) -> Result<(), String> {
+        self.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
+            let mut next = prj.clone();
+            edit(&mut next);
+            Ok(openecraft_core::engine::diff(prj, &next))
+        })
+    }
+
+    /// Gives back the working section the branch `branch` holds, as an undo step: the project may change it again.
+    pub fn release_section(&mut self, branch: &str) -> Result<(), String> {
+        self.not_shown()?;
+        self.edit_held(held::RELEASE, |prj| held::release(prj, branch))
     }
 
     /// The branch `name` as stored, or the one shown with its latest changes.
@@ -228,13 +255,18 @@ impl Session {
         Ok(())
     }
 
-    /// Removes the branch `name` (not the one shown).
+    /// Removes the branch `name` (not the one shown) and gives back the working section it holds, as an undo step.
     pub fn discard_branch(&mut self, name: &str) -> Result<(), String> {
         if self.branch_name() == Some(name) {
             return self.not_shown();
         }
         self.may_edit()?;
-        self.branches()?.discard(name)
+        let holds = self.prj.held_sections().any(|h| h.branch == name);
+        if holds {
+            self.not_shown()?;
+        }
+        self.branches()?.discard(name)?;
+        if holds { self.edit_held("branch_discard", |prj| held::release(prj, name)) } else { Ok(()) }
     }
 }
 
