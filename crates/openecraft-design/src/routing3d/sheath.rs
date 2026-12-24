@@ -21,18 +21,32 @@ pub(super) fn direction(space: &Space, points: &[V3], end: usize) -> Option<V3> 
     Some(norm(sub(to, *before)))
 }
 
+/// Where the cores of the cable `key` go from the place where its sheath ends at each of its ends:
+/// the axis nearest to the way to their connection points and into them.
+pub(super) fn aims(jobs: &[Job], key: &str) -> [Option<V3>; 2] {
+    [0, 1].map(|end| {
+        let cores = jobs.iter().filter(|j| j.core.as_ref().is_some_and(|c| c.cable == key && c.end == end));
+        let to = cores.filter_map(|j| Some((j.ends[0].point?, j.ends[1].point?, j.ends[1].leave.unwrap_or_default())));
+        let sum = to.map(|(at, q, leave)| sub(norm(sub(q, at)), leave)).reduce(add)?;
+        let k = (0..3).max_by(|&x, &y| sum[x].abs().total_cmp(&sum[y].abs()))?;
+        Some(std::array::from_fn(|i| if i == k { sum[k].signum() } else { 0.0 }))
+    })
+}
+
 /// The way of a cable laid by the automatic routing led straight in to the places where its sheath
-/// ends (at its ends `ends`), instead of aslant from the middle of a cell; as it is where there
-/// is no room for that.
-pub(super) fn straight_in(space: &Space, way: Way, ends: [bool; 2], req: &Request) -> Way {
+/// ends, instead of aslant from the middle of a cell: towards the connection points of its cores
+/// ([`aims`]) or, where that is a long way round, as it comes; as it is where there is no room.
+pub(super) fn straight_in(space: &Space, way: Way, aims: [Option<V3>; 2], req: &Request) -> Way {
     let mut points = way.points.clone();
-    for end in (0..2).filter(|&e| ends[e]) {
-        let Some(d) = direction(space, &points, end) else { continue };
+    for (end, aim) in aims.into_iter().enumerate() {
+        let (Some(aim), Some(d)) = (aim, direction(space, &points, end)) else { continue };
         if end == 0 {
             points.reverse();
         }
-        if let Some(led) = led_in(space, &points, d, req) {
-            points = led;
+        let [aimed, on] = [aim, d].map(|d| led_in(space, &points, d, req));
+        let near = |a: &(f32, Vec<V3>)| on.as_ref().is_none_or(|o| a.0 <= o.0 + 6.0 * req.turn);
+        if let Some(led) = aimed.filter(near).or(on) {
+            points = led.1;
         }
         if end == 0 {
             points.reverse();
@@ -44,8 +58,9 @@ pub(super) fn straight_in(space: &Space, way: Way, ends: [bool; 2], req: &Reques
     space.way_along(grid::simplify(points), req)
 }
 
-/// `points` with a last stretch along `d`: the way with the least bends that has room.
-fn led_in(space: &Space, points: &[V3], d: V3, req: &Request) -> Option<Vec<V3>> {
+/// `points` with a last stretch along `d`: the way with the least bends that has room, and what
+/// it costs.
+fn led_in(space: &Space, points: &[V3], d: V3, req: &Request) -> Option<(f32, Vec<V3>)> {
     let at = *points.last()?;
     // Longer than the piece from the middle of a cell (see [`direction`]).
     let least = space.cell / 2.0 + 1.0;
@@ -79,7 +94,7 @@ fn led_in(space: &Space, points: &[V3], d: V3, req: &Request) -> Option<Vec<V3>>
             break;
         }
     }
-    best.map(|b| b.1)
+    best
 }
 
 /// `order` (indices of `jobs`, [`super::manual::order`]) with each cable before its cores: what is

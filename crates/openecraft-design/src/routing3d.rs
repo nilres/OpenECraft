@@ -1814,7 +1814,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 slant_end = slants[slants.len() - 1];
             }
         }
-        let stripped = [0, 1].map(|e| jobs.iter().any(|j| j.core.as_ref().is_some_and(|c| c.cable == job.key && c.end == e)));
+        let aims = sheath::aims(&jobs, &job.key);
         let mut ways: Vec<(usize, Vec<V3>, f32, Vec<f32>)> = Vec::new();
         let mut rerouted = false;
         let mut no_zone = false;
@@ -1955,7 +1955,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                     let entry = ahead.remove(&(n, i));
                     finish_ahead(space,&req,area,rules.reuse_failed_searches,entry,|costs|space.route_with(leg.a,leg.b,&req,rules,costs).0)
                     .or_else(|| along.filter(|_| i == 0).and_then(|_| space.route_with(leg.a, leg.b, &free, rules, None).0))
-                    .map(|w| if stripped == [false; 2] { w } else { sheath::straight_in(space, w, [i == 0 && stripped[0], i + 1 == legs.len() && stripped[1]], &req) })
+                    .map(|w| sheath::straight_in(space, w, [aims[0].filter(|_| i == 0), aims[1].filter(|_| i + 1 == legs.len())], &req))
                     .map(|w| (w.points, w.cells, w.free))
                 }
             };
