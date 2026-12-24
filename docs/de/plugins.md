@@ -795,7 +795,7 @@ Ein Plugin kann auch ein WebAssembly-Modul sein, das in einer Sandbox läuft: Es
 Ein Plugin, das einen Eintrag ohne die nötige Fähigkeit beschreibt, wird nicht geladen, ebenso eines mit einer Fähigkeit, die der Host nicht kennt. Eine zu importierende Datei hat der Benutzer gewählt, sie braucht keine Fähigkeit.
 
 - **`reads` ist Pflicht** für jede Prüfung, jede Auswertung und jeden Auswertungsschritt (`layout`, `parts`, `pages`, `rest`): Das Plugin bekommt nur diese Teile des Projekts, und sein Ergebnis bleibt erhalten, bis sich einer davon, die Sprache oder das Plugin ändert.
-- **Grenzen:** ein Modul von 16 MB, 512 MB Speicher und 50 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich). Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Sekunden.
+- **Grenzen:** ein Modul von 16 MB, 3 GB Speicher und 250 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich), 30 Milliarden für ein Ereignis und 20 Milliarden für `before_removal`. Das Beispiel liest ein Projekt mit 5.000 Seiten und allen Zeichnungen in 110 Milliarden Schritten und 2 GB, ohne sie in 24 Milliarden und 0,4 GB. Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl, die sie nennt, und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Sekunden.
 - **Nicht verfügbar:** `plc_gateways` und das `interval` von Ereignissen.
 - Der Web-Editor lädt WASM-Plugins noch nicht.
 

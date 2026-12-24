@@ -801,7 +801,7 @@ Un plugin peut aussi être un module WebAssembly, exécuté dans un bac à sable
 Un plugin qui décrit une entrée sans la capacité nécessaire n'est pas chargé, pas plus qu'un plugin avec une capacité que l'hôte ne connaît pas. Un fichier à importer est choisi par l'utilisateur et ne demande aucune capacité.
 
 - **`reads` est obligatoire** pour chaque contrôle, rapport et étape de rapport (`layout`, `parts`, `pages`, `rest`) : le plugin ne reçoit que ces parties du projet, et son résultat est conservé jusqu'à ce que l'une d'elles, la langue ou le plugin change.
-- **Limites :** un module de 16 Mo, 512 Mo de mémoire et 50 milliards de pas par requête (comptés, non chronométrés : le résultat est le même sur chaque ordinateur). Une requête qui atteint une limite échoue avec un message et n'est pas relancée tant qu'elle reste la même. Les contrôles s'arrêtent quand leur exécution est annulée, `before_removal` après 2 secondes.
+- **Limites :** un module de 16 Mo, 3 Go de mémoire et 250 milliards de pas par requête (comptés, non chronométrés : le résultat est le même sur chaque ordinateur), 30 milliards pour un événement et 20 milliards pour `before_removal`. L'exemple lit un projet de 5 000 pages avec tous les dessins en 110 milliards de pas et 2 Go, sans eux en 24 milliards et 0,4 Go. Une requête qui atteint une limite échoue avec un message qui la nomme et n'est pas relancée tant qu'elle reste la même. Les contrôles s'arrêtent quand leur exécution est annulée, `before_removal` après 2 secondes.
 - **Non disponibles :** `plc_gateways` et l'`interval` des événements.
 - L'éditeur web ne charge pas encore les plugins WASM.
 

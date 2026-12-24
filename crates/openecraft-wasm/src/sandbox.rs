@@ -14,7 +14,9 @@ pub struct Limits {
 
 impl Default for Limits {
     fn default() -> Self {
-        Limits { module: 16 << 20, memory: 512 << 20, fuel: 50_000_000_000 }
+        // A benchmark project of 5,000 pages with 200 drawn lines each, read as a whole with `serde_json`, takes 112
+        // billion fuel and 1,959 MiB (plan 2.13, "Limits").
+        Limits { module: 16 << 20, memory: 3 << 30, fuel: 250_000_000_000 }
     }
 }
 

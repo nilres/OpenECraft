@@ -766,7 +766,7 @@ A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches n
 A plugin that describes an entry without the capability it needs is not loaded, nor is one with a capability the host does not know. A file to import is the one the user chose and needs no capability.
 
 - **`reads` is required** of every check, report and report step (`layout`, `parts`, `pages`, `rest`): the plugin gets only those parts of the project, and its result is kept until one of them, the language or the plugin changes.
-- **Limits:** a module of 16 MB, 512 MB of memory and 50 billion steps per request (counted, not timed: the result is the same on every computer). A request that reaches a limit fails with a message and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
+- **Limits:** a module of 16 MB, 3 GB of memory and 250 billion steps per request (counted, not timed: the result is the same on every computer), 30 billion for an event and 20 billion for `before_removal`. The sample reads a project of 5,000 pages with all drawings in 110 billion steps and 2 GB, without them in 24 billion and 0.4 GB. A request that reaches a limit fails with a message that names it and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
 - **Not available:** `plc_gateways` and the `interval` of events.
 - The web editor does not load WASM plugins yet.
 

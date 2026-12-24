@@ -40,7 +40,8 @@ impl Capability {
 const MAX_FAILED: usize = 64;
 
 /// What the requests of a plugin may use. An event comes with every change and a check before a deletion keeps the user
-/// waiting: they get less fuel, for about the time a program has for them.
+/// waiting: they get less fuel, for about the time a program has for them. Reading a project takes about 9 billion a
+/// second, an endless loop one: the check before a deletion ends after [`REMOVAL_TIMEOUT`] too.
 #[derive(Clone, Copy)]
 struct Budget {
     limits: Limits,
@@ -50,7 +51,7 @@ struct Budget {
 
 impl Default for Budget {
     fn default() -> Self {
-        Budget { limits: Limits::default(), event: 30_000_000_000, removal: 2_000_000_000 }
+        Budget { limits: Limits::default(), event: 30_000_000_000, removal: 20_000_000_000 }
     }
 }
 
@@ -204,7 +205,7 @@ fn message(e: &Error, limits: &Limits) -> String {
         Error::Invalid(reason) => tr_fmt!("The WASM module cannot be loaded: {}", reason),
         Error::Imports(names) => coded(ErrorKind::Refused, tr_fmt!("The WASM module asks for {}: plugins in the sandbox reach no files, no network and no clock", names.join(", "))),
         Error::Interface(name) => tr_fmt!("The WASM module does not follow the plugin interface: {}", name),
-        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within the limit of {} billion steps and was stopped. {}", limits.fuel / 1_000_000_000, less())),
+        Error::Fuel => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not finish within the limit of {} billion steps and was stopped. {}", limits.fuel as f64 / 1e9, less())),
         Error::Memory => coded(ErrorKind::Cancelled, tr_fmt!("The plugin needs more memory than the limit of {} MB and was stopped. {}", limits.memory >> 20, less())),
         Error::Cancelled => coded(ErrorKind::Cancelled, openecraft_i18n::tr("Cancelled").to_string()),
         Error::Stopped(reason) => tr_fmt!("The plugin stopped with an error: {}", reason),

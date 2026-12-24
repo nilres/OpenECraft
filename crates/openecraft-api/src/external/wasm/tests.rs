@@ -241,15 +241,15 @@ fn unlimited() -> Budget {
 fn events_and_checks_before_a_deletion_have_a_short_limit() {
     let budget = Budget::default();
     let fuel = |method: &str| budget.of(&method.into()).fuel;
-    assert_eq!((fuel("event"), fuel("events"), fuel("before_removal")), (30_000_000_000, 30_000_000_000, 2_000_000_000));
+    assert_eq!((fuel("event"), fuel("events"), fuel("before_removal")), (30_000_000_000, 30_000_000_000, 20_000_000_000));
     assert!(fuel("check") > fuel("event") && fuel("check") == fuel("report"));
 
     // A module that never ends, with fuel without end but for the one method: only its short limit can stop it.
-    for (methods, budget) in [(vec!["event", "events"], Budget { event: 1_000_000_000, ..unlimited() }), (vec!["before_removal"], Budget { removal: 1_000_000_000, ..unlimited() })] {
+    for (methods, budget) in [(vec!["event", "events"], Budget { event: 100_000_000, ..unlimited() }), (vec!["before_removal"], Budget { removal: 100_000_000, ..unlimited() })] {
         let endless = guest(&fixed("", ENDLESS, &json!({})), budget, ANY.to_vec()).unwrap();
         for method in methods {
             let e = with_lang(Lang::En, || endless(&json!({ "method": method })).unwrap_err());
-            assert!(e.contains("limit of 1 billion steps") && crate::kind_of(&e) == ErrorKind::Cancelled, "{method}: {e}");
+            assert!(e.contains("limit of 0.1 billion steps") && crate::kind_of(&e) == ErrorKind::Cancelled, "{method}: {e}");
             assert!(e.contains("'reads'") && e.contains("\"graphics\": false"), "it says what the plugin can do: {e}");
         }
     }
