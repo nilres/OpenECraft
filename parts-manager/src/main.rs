@@ -20,6 +20,7 @@ fn install_settings() {
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result {
     env_logger::init();
+    openecraft_client::pins::install();
     install_settings();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()

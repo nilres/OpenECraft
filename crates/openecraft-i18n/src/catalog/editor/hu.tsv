@@ -548,6 +548,7 @@ Close shared project	Megosztott projekt bezárása
 Closed / filled	Zárt / kitöltött
 Closed arrow	Zárt nyíl
 Closed curve	Zárt görbe
+Closed segment	Lezárt szakasz
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the welcome page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
@@ -1527,7 +1528,6 @@ Load template…	Sablon betöltése…
 Loading changes…	Változások betöltése…
 Loading the project access…	A projekthozzáférés betöltése…
 Loading the properties of {}…	{} tulajdonságainak betöltése…
-Loads	Fogyasztók
 Local file	Helyi fájl
 Local file: {}	Helyi fájl: {}
 Local recovery copy of server project: {}	A kiszolgálóprojekt helyi helyreállítási másolata: {}

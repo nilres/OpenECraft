@@ -33,6 +33,8 @@ fn main() -> ExitCode {
     if std::env::var("OPENECRAFT_REQUIRE_ENCRYPTION").is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "false" | "0" | "no" | "off")) {
         openecraft_client::encryption::set_required(false);
     }
+    openecraft_client::pins::set_command_line();
+    openecraft_client::pins::install();
     for note in openecraft_client::places::install_settings() {
         eprintln!("{note}");
     }
