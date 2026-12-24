@@ -1,6 +1,6 @@
-# English<TAB>Deutsch<TAB>Français<TAB>Español – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenzial {}	   |  Potentiel {}	   |  Potencial {}
   (built-in)	  (eingebaut)	  (intégré)	  (integrado)
+# English<TAB>Deutsch<TAB>Français<TAB>Español – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(wie der Raum)	(comme la salle)	(como la sala)
 (choose a part)	(Artikel wählen)	(choisir un article)	(elegir un artículo)
 (choose)	(auswählen)	(choisir)	(elegir)
@@ -2996,8 +2996,8 @@ Production wire list and bill of materials	Fertigungs-Leitungsliste und Stückli
 Profile name	Profilname	Nom du profil	Nombre del perfil
 Profiles	Profile	Profils	Perfiles
 Program	Programm	Programme	Programa
-Programs in your own git settings (git config --global) are used	Programme in Ihren eigenen git-Einstellungen (git config --global) werden verwendet	Les programmes de vos propres réglages git (git config --global) sont utilisés	Los programas de sus propios ajustes de git (git config --global) sí se usan
 Program of the AI agent	Programm des KI-Agenten	Programme de l'agent IA	Programa del agente de IA
+Programs in your own git settings (git config --global) are used	Programme in Ihren eigenen git-Einstellungen (git config --global) werden verwendet	Les programmes de vos propres réglages git (git config --global) sont utilisés	Los programas de sus propios ajustes de git (git config --global) sí se usan
 Project (newer)	Projekt (neuer)	Projet (plus récent)	Proyecto (más reciente)
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
 Project and user settings in one dialog	Projekt- und Benutzereinstellungen in einem Dialog	Paramètres du projet et de l'utilisateur dans une seule boîte de dialogue	Ajustes del proyecto y del usuario en un solo diálogo
