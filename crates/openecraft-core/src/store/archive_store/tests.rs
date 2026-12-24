@@ -1,6 +1,6 @@
 use super::*;
 use crate::archive::{archive_with, FOLDER_ARCHIVE};
-use crate::fsys::{FileSystem as _, MemoryFs};
+use crate::fsys::MemoryFs;
 use crate::sample::demo_project;
 use crate::store::{conformance, ProjectFolder};
 use crate::zip::{read_zip, ZipWriter};
