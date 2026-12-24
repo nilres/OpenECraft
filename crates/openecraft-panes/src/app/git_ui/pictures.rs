@@ -107,7 +107,7 @@ fn compared(file: &Path, names: Sides<String>, reports: &ReportList, ctx: &Ctx) 
             return Err(String::new());
         }
         // A new project has a page.
-        let prj = prj.unwrap_or_else(|| Project { pages: Vec::new(), ..Default::default() });
+        let prj = prj.unwrap_or_else(|| Project { pages: Default::default(), ..Default::default() });
         Ok(Drawn::new(&prj, |prj| reports.of(prj)))
     };
     let [before, after] = projects;

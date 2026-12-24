@@ -31,6 +31,10 @@ fn find(shape: &egui::Shape, text: &str, at: &mut Vec<egui::Pos2>) {
 }
 
 impl Pane {
+    pub(super) fn folder(&self) -> PathBuf {
+        self.top.join("plant")
+    }
+
     pub(super) fn new(tag: &str) -> Pane {
         let top = std::env::temp_dir().join(format!("openecraft-git-pane-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&top);
@@ -98,6 +102,10 @@ impl Pane {
         (out, at)
     }
 
+    pub(super) fn draw(&mut self) -> GitOut {
+        self.frame(Vec::new(), true, "").0
+    }
+
     pub(super) fn shows(&mut self, text: &str) -> bool {
         for _ in 0..3 {
             self.frame(Vec::new(), true, text);
@@ -118,7 +126,7 @@ impl Pane {
         self.frame(Vec::new(), true, text).0
     }
 
-    fn lines(&self) -> &[Line] {
+    pub(super) fn lines(&self) -> &[Line] {
         match &self.st.state {
             Some(State::Found(found)) => &found.lines,
             _ => panic!("no state"),
