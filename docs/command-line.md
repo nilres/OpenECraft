@@ -632,8 +632,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`read`), named or written otherwise than a project writes them (`file_name`,
   `canonical`), a picture or 3D model inside a part file instead of beside it (`beside`),
   a part file in the place of a 3D model (`clash`), a variant entry that does not read or an ID used twice (`variant`), files that belong to no part
-  (`stray`), parts the parts server would refuse (`part`) and part numbers given twice or
-  in another case (`duplicate`, `number_case`); it fails if there are any, with the
+  (`stray`), parts the parts server would refuse (`part`), part numbers given twice or
+  in another case (`duplicate`, `number_case`) and two numbers that would share a file
+  (`file_clash`); it fails if there are any, with the
   findings as JSON on the last line. Warnings are values that do not fit together, a
   current far above power over voltage (`current_power`). `--check` shows the findings of
   one check alone. A missing licence is an error only with `--shared true`, for parts
@@ -732,7 +733,7 @@ run without asking* is on; each is one undo step. The editor offers the tools
 of the project, here and to its built-in *AI assistant*, also `undo` and `redo` of the agent's
 own steps in the editor's history (never over a step of the user or an edit still open), `assign_part` (parts of the project
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
-`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make), and `run_code`, a program of the agent as one undo step, which waits for the user each time, with `dry_run` too; it reads and writes no files for the agent. It also steers the editor:
+`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make), and `run_code`, a program of the agent as one undo step, which waits for the user each time, with `dry_run` too, and then runs its commands without further questions: the status bar of the desktop editor shows it with *Pause program* and *Stop program*, and *Undo* takes it back; it calls no command of an external plugin that changes something unless that command is always allowed; it reads and writes no files for the agent. It also steers the editor:
 `open_page` opens a page by name, by device (the page of its main function) or by position,
 `close_page` closes the tab of a page (by default the page shown; `others` closes every other tab
 instead, the last tab stays open), `save_project` saves the project to its own file as *File › Save*

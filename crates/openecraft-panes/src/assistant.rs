@@ -4,6 +4,8 @@
 //! endpoint for other agents. The loop of a request is
 //! `openecraft_assistant::agent`, the tools are `openecraft_assistant::host`.
 
+pub mod programs;
+
 use openecraft_assistant::agent::{Agent, Approvals, Mode};
 use openecraft_assistant::chat::Message;
 use openecraft_assistant::endpoint::{Endpoint, Incoming};
@@ -177,6 +179,8 @@ pub struct Assistant {
     pub program_endpoint: Option<Endpoint>,
     program_token: String,
     pub program_waiting: VecDeque<External>,
+    /// The programs of agents (`run_code`).
+    pub programs: programs::Programs,
     /// Programs being checked, and what the check found.
     pub checking: BTreeSet<String>,
     pub versions: HashMap<String, Result<String, String>>,
@@ -214,6 +218,7 @@ impl Assistant {
             program_endpoint: None,
             program_token: String::new(),
             program_waiting: VecDeque::new(),
+            programs: Default::default(),
             checking: BTreeSet::new(),
             versions: HashMap::new(),
         }
@@ -320,6 +325,7 @@ impl Assistant {
     pub fn stop(&mut self) {
         self.generation.fetch_add(1, Ordering::SeqCst);
         self.agent.stop();
+        self.programs.stop_chat();
         self.run = None;
         for e in self.program_waiting.drain(..) {
             refuse(e.incoming, openecraft_api::ErrorKind::Cancelled, "The user stopped the request.");

@@ -423,5 +423,24 @@ impl crate::harness::Wired for Analysis {
     }
 }
 
+/// The harness functions run in a report or a check that declares its reads: what they take is recorded.
+impl crate::harness::Wired for Reader<'_> {
+    fn connections(&self) -> &[Connection] {
+        Reader::connections(self)
+    }
+
+    fn open(&self) -> &Netlist {
+        Reader::open(self)
+    }
+
+    fn wiring(&self) -> &[RoutedWire] {
+        Reader::wiring(self)
+    }
+
+    fn routing(&self) -> &crate::routing3d::Routing {
+        Reader::routing(self)
+    }
+}
+
 #[cfg(test)]
 mod tests;

@@ -310,6 +310,7 @@ Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
 Inspection and test report	检验和测试报告
 Inspector	检验员
+Install	安装
 Installation	安装方式
 Installation site	安装地点
 Installer	安装单位
@@ -924,6 +925,7 @@ Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
 Unknown view: {}	未知视图：{}
+Unplaced	未放置
 Update	更新
 Upload	上传
 Uploading {}…	正在上传 {}…
@@ -992,6 +994,7 @@ the file exists already	文件已存在
 this is a folder	这是一个文件夹
 yes	是
 {} %	{} %
+{} (spare)	{}（备用）
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} 已有安装平面 {}
 {} cannot be operated by hand	{} 无法手动操作
