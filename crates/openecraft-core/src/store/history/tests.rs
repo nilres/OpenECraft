@@ -606,6 +606,9 @@ impl FileSystem for PagesFail {
         self.inner.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        if self.at_once && self.refuses(path) {
+            return Err(ErrorKind::PermissionDenied.into());
+        }
         self.inner.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
