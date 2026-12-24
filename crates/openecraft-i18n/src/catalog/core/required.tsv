@@ -1227,9 +1227,11 @@ Inputs from	Eingänge von	Entrées de	Entradas de
 Inputs of symbols	Eingaben von Symbolen	Entrées des symboles	Entradas de símbolos
 Inrush current	Einschaltstrom	Courant d'appel	Corriente de arranque
 Inside (°C)	Innen (°C)	Intérieur (°C)	Interior (°C)
+Inspected circuit {}	Geprüfter Stromkreis {}	Circuit vérifié {}	Circuito inspeccionado {}
 Inspection and test report: SELV, PELV and separation	Prüfprotokoll: SELV, PELV und Schutztrennung	Rapport de vérification : TBTS, TBTP et séparation	Informe de inspección y ensayo: MBTS, MBTP y separación
 Inspection and test report: data	Prüfprotokoll: Daten	Rapport de vérification : données	Informe de inspección y ensayo: datos
 Inspection and test report: summary	Prüfprotokoll: Zusammenfassung	Rapport de vérification : synthèse	Informe de inspección y ensayo: resumen
+Inspection item {}	Punkt des Prüfprotokolls {}	Élément du rapport de vérification {}	Elemento del informe de inspección {}
 Installation altitude	Aufstellhöhe	Altitude d'installation	Altitud de instalación
 Installation circuits	Installationsstromkreise	Circuits d'installation	Circuitos de instalación
 Installation circuits (cable lengths, voltage drop)	Installationsstromkreise (Kabellängen, Spannungsfall)	Circuits d'installation (longueurs de câble, chute de tension)	Circuitos de instalación (longitudes de cable, caída de tensión)
@@ -1390,6 +1392,7 @@ Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
 Living room	Wohnzimmer	Séjour	Salón
 Load calculation	Lastberechnung	Bilan de puissance	Cálculo de cargas
+Load row {}	Lastzeile {}	Ligne de charge {}	Fila de carga {}
 Load tag '{}': letters and digits, not SUP or PLC	Kennzeichen des Verbrauchers '{}': Buchstaben und Ziffern, nicht SUP oder PLC	Repère de la charge « {} » : lettres et chiffres, pas SUP ni PLC	Identificador de la carga '{}': letras y cifras, no SUP ni PLC
 Load tag {} is used twice	Kennzeichen des Verbrauchers {} kommt zweimal vor	Le repère de charge {} est utilisé deux fois	El identificador de carga {} se usa dos veces
 Load {}: power {} kW is not above 0 and up to {} kW	Verbraucher {}: Leistung {} kW liegt nicht über 0 und bis {} kW	Charge {} : la puissance {} kW n'est pas supérieure à 0 et jusqu'à {} kW	Carga {}: la potencia {} kW no es mayor que 0 y hasta {} kW
@@ -2109,6 +2112,7 @@ Power supply (mA)	Spannungsversorgung (mA)	Alimentation (mA)	Fuente de alimentac
 Power supply AC/DC	Netzteil AC/DC	Alimentation AC/DC	Fuente de alimentación AC/DC
 Power supply and transformers	Stromversorgung und Transformatoren	Alimentation et transformateurs	Alimentación y transformadores
 Power supply load budget	Lastbilanz der Netzgeräte	Bilan de charge des alimentations	Balance de carga de las fuentes de alimentación
+Power supply row {}	Netzteilzeile {}	Ligne d'alimentation {}	Fila de la fuente de alimentación {}
 Power supply system (feeders as levels)	Energieversorgungssystem (Abgänge als Ebenen)	Réseau d'alimentation électrique (départs comme niveaux)	Sistema de suministro eléctrico (salidas como niveles)
 PowerPoint presentation	PowerPoint-Präsentation	Présentation PowerPoint	Presentación de PowerPoint
 Pre-arcing energy	Schmelzenergie	Énergie de préarc	Energía de prearco
@@ -2679,6 +2683,7 @@ Switch-disconnector 4-pole, automatic tripping	Lasttrennschalter 4-polig, selbst
 Switch-disconnector 4-pole, rotary operated	Lasttrennschalter 4-polig, Drehantrieb	Interrupteur-sectionneur 4 pôles, à commande rotative	Interruptor-seccionador 4 polos, de mando giratorio
 Switches / Sensors	Schalter / Sensoren	Interrupteurs / capteurs	Interruptores / sensores
 Switches, pushbuttons	Schalter, Taster	Interrupteurs, boutons-poussoirs	Interruptores, pulsadores
+Switchgear assembly {}	Schaltgerätekombination {}	Ensemble d'appareillage {}	Conjunto de aparamenta {}
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
