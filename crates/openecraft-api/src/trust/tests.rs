@@ -1,6 +1,7 @@
 use super::*;
 use crate::external::MANIFEST;
 use crate::Plugins;
+use openecraft_core::simulation::plc::{Mode, PlcSetup};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 struct Temp(PathBuf);
@@ -64,12 +65,13 @@ fn a_loaded_plugin_and_its_gateway_start_no_more_when_the_files_changed() {
     assert!(tmp.started(), "{:?}", plugins.errors);
     std::fs::remove_file(tmp.0.join("started")).unwrap();
     same.store(false, Ordering::Relaxed);
-    let run = |plugins: &Plugins| plugins.run_read(plugins.command("say_note").unwrap(), &Default::default(), &Default::default());
+    let run = |plugins: &Plugins| plugins.run(plugins.command("say_note").unwrap(), &mut Default::default(), &Default::default());
     assert!(run(&plugins).unwrap_err().contains("changed"));
     assert!(!tmp.started());
     let crate::PlcKind::Link(open) = &plugins.plc_backend("line").unwrap().kind else { panic!("a gateway is a link") };
-    let e = open(&Default::default(), &crate::Args(&Default::default())).err().unwrap();
-    assert!(e.to_string().contains("changed"), "{e}");
+    let setup = PlcSetup { points: Vec::new(), program: String::new(), cycle: 0.01, mode: Mode::Lockstep };
+    let e = open(&setup, &crate::Args(&Default::default())).err().unwrap();
+    assert!(e.message.contains("changed"), "{e:?}");
 }
 
 #[test]
