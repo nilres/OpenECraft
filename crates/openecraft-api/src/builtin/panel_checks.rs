@@ -20,6 +20,13 @@ const CLASS: &str = tr_const!("Collision class: power, drive, control, signal, t
 /// What evaluating constraints reads: the items, and the parts and devices that tell how an item is turned.
 const CONSTRAINT_READS: &[Area] = &[Area::Layout, Area::Parts, Area::Rest];
 
+/// What the layout checks read: the layout with the devices, parts and macros of its items, and the pages.
+const LAYOUT_READS: &[Area] = &[Area::Pages, Area::Rest];
+
+fn layout_issues(prj: &Project) -> Vec<Issue> {
+    prj.layout.enclosures.iter().flat_map(|e| panel::validate(prj, e)).map(|f| Issue::plain(f.severity, f.message, None)).collect()
+}
+
 pub struct PanelChecks;
 
 impl Plugin for PanelChecks {
@@ -33,10 +40,9 @@ impl Plugin for PanelChecks {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.check("panel_layout", tr_const!("Panel layout checks"), |prj, _| {
-            Ok(prj.layout.enclosures.iter().flat_map(|e| panel::validate(prj, e)).map(|f| Issue::plain(f.severity, f.message, None)).collect())
-        })
-        .check_trade("mechanical");
+        reg.check("panel_layout", tr_const!("Panel layout checks"), |prj, _| Ok(layout_issues(prj)))
+            .check_reads(LAYOUT_READS, |rd| Ok(layout_issues(&rd.view(LAYOUT_READS))))
+            .check_trade("mechanical");
         reg.check("layout_constraints", tr_const!("Constraints of the panel layout"), |prj, _| Ok(panel::constraints::problems(prj)))
             .check_reads(CONSTRAINT_READS, |rd| Ok(panel::constraints::problems(&rd.view(CONSTRAINT_READS))))
             .check_trade("mechanical")

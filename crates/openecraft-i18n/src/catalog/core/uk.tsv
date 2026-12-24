@@ -2716,6 +2716,7 @@ yellow	жовтий
 {} (rear)	{} (ззаду)
 {} (routed)	{} (прокладено)
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
+{} (unused)	{} (не використовується)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не підключено до системи вирівнювання потенціалів
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні

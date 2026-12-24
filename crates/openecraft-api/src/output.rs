@@ -723,7 +723,7 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         an
     });
     let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
-    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, &def)?;
+    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, None, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;

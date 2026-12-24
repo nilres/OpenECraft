@@ -566,6 +566,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   refuse le commit ; relancez-les après l'appel.
   Tant que ses outils travaillent sur une branche du projet (`branch_switch`), le serveur n'est pas l'hôte : il écrit
   les fichiers avant, et redevient l'hôte du dossier ou le rejoint quand il revient au projet.
+  Les programmes du même utilisateur sur cet ordinateur le rejoignent sans question ; un
+  programme d'un autre utilisateur (un serveur de terminaux) attend que l'utilisateur de
+  l'agent l'admette : le serveur signale chaque demande à l'agent avec son code,
+  `share_requests` les liste et `share_deny` en refuse une. `share_approve` en admet une : un
+  agent ne le peut que si le réglage `OPENECRAFT_AGENTS_APPROVE_JOINS=true` est défini
+  (désactivé par défaut) ; sinon l'utilisateur le fait dans un terminal, avec
+  `share_requests --project <folder>` puis
+  `share_approve --project <folder> --code "123 456"`. Un éditeur est
+  demandé chaque fois qu'un programme rejoint le projet pour le modifier, un lecteur une
+  fois par projet ; une exécution qui doit être admise attend jusqu'à deux minutes et indique le
+  code sur stderr. Le code est nouveau pour chaque demande. Une exécution qui rejoint un
+  hôte qui n'est pas celui rencontré auparavant (une autre clé, un nom qui lui
+  ressemble, une clé connue sous un autre nom), ou qui ne peut pas lire la liste des ordinateurs connus, ne lui envoie rien et échoue avec la clé de l'hôte à comparer ; une fois que
+  l'utilisateur l'a comparée avec la clé que montre l'hôte (`host_key` de `share_requests`, la
+  fenêtre Ordinateurs connus de l'éditeur), `--confirm-host <key>` (ou la
+  variable `OPENECRAFT_CONFIRM_HOST`) en ligne de commande la laisse passer. L'outil
+  `share_confirm_host` fait de même pour un agent seulement si le réglage
+  `OPENECRAFT_AGENTS_CONFIRM_HOST=true` est défini (désactivé par défaut) ; sinon il refuse
+  et demande à l'agent d'interroger son utilisateur.
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
@@ -699,8 +718,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ou écrits autrement qu'un projet les écrit (`file_name`, `canonical`), une image ou un
   modèle 3D dans le fichier d'article au lieu d'à côté (`beside`), un fichier d'article à
   la place d'un modèle 3D (`clash`), une entrée de variante illisible ou un ID en double (`variant`), les fichiers qui n'appartiennent à aucun article
-  (`stray`), les articles que le serveur d'articles refuserait (`part`) et les numéros
-  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) ; il
+  (`stray`), les articles que le serveur d'articles refuserait (`part`), les numéros
+  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) et
+  deux numéros qui auraient le même fichier (`file_clash`) ; il
   échoue s'il y en a, avec les constats en JSON sur la dernière ligne. Les avertissements
   sont des valeurs qui ne vont pas ensemble, un courant très supérieur à la puissance
   divisée par la tension (`current_power`). `--check` montre les constats d'un seul
@@ -809,7 +829,7 @@ les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `r
 de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
 modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
-`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient), et `run_code`, un programme de l'agent en une seule étape d'annulation, qui attend l'utilisateur à chaque fois, même avec `dry_run` ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
+`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient), et `run_code`, un programme de l'agent en une seule étape d'annulation, qui attend l'utilisateur à chaque fois, même avec `dry_run`, puis exécute ses commandes sans autre question : la barre d'état de l'éditeur de bureau l'affiche avec *Mettre le programme en pause* et *Arrêter le programme*, et *Annuler* le reprend ; il n'appelle aucune commande d'un plugin externe qui modifie quelque chose, sauf si elle est toujours autorisée ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
 l'éditeur : `open_page` ouvre une page par nom, par appareil (la page de sa fonction principale)
 ou par position, `close_page` ferme l'onglet d'une page (par défaut la page affichée ; `others` ferme
 plutôt tous les autres onglets, le dernier onglet reste ouvert), `save_project` enregistre le projet

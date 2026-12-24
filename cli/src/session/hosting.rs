@@ -14,11 +14,12 @@
 //! A one-shot command line run never hosts: it writes the folder before it ends, so a host
 //! would only make the next program wait for it ([`Session::hosts`]).
 
-use super::{join_host, step_txn, with_origin, Session};
+use super::{join_host, let_in_wait, step_txn, with_origin, Session};
 use openecraft_core::engine::{self, Op, Txn, TypedOp};
 use openecraft_core::fsys::{self, Native};
 use openecraft_core::model::Project;
 use openecraft_core::store::journal::{self, Journal};
+use openecraft_core::store::share::{self, peer::{JoinRequest, Role}};
 use openecraft_core::store::{fold, layout, local, replay, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_fmt};
 use std::path::{Path, PathBuf};
@@ -61,6 +62,8 @@ pub(crate) struct Hosting {
     held: bool,
     /// The original is beside the folder already: the fold that raises it failed after the copy.
     kept: bool,
+    /// The requests to join the agent was told of: it answers these, no others.
+    told: Vec<JoinRequest>,
 }
 
 impl Session {
@@ -80,17 +83,20 @@ impl Session {
         let wake = self.wake.clone().unwrap_or_else(|| Arc::new(|| {}));
         match local::Host::start(fsys::native(), &dir, journal.client(), journal.session(), journal.seq(), "mcp", wake) {
             Ok(Some(host)) => {
+                if let Some((_, before)) = self.approvals_before.take().filter(|(of, _)| *of == dir) {
+                    host.approvals().take_editors(&before);
+                }
                 // The files lack what was replayed or registered on reading: the first fold writes it.
                 let unfolded = self.project != self.saved;
                 let now = Instant::now();
-                self.hosting = Some(Hosting { journal, host, dir, journaled, unfolded_since: unfolded.then_some(now), last_edit: now, retry: None, urgent: false, held: false, kept: false });
+                self.hosting = Some(Hosting { journal, host, dir, journaled, unfolded_since: unfolded.then_some(now), last_edit: now, retry: None, urgent: false, held: false, kept: false, told: Vec::new() });
                 if unfolded {
                     self.hold_fold();
                 }
             }
             Ok(None) => {
                 drop(journal);
-                if let Ok(Some(host)) = join_host(&manifest) {
+                if let Ok(Some(host)) = join_host(&manifest, let_in_wait(self.origin)) {
                     if let Err(why) = &host {
                         self.warnings.push(why.clone());
                     }
@@ -111,7 +117,7 @@ impl Session {
             return;
         }
         let Some(path) = self.path.clone().filter(|p| layout::is_manifest(p)) else { return };
-        let host = match join_host(&path) {
+        let host = match join_host(&path, let_in_wait(self.origin)) {
             Ok(host) => host,
             // Hosted by a program whose session file cannot be read: nothing is written beside it.
             Err(why) => {
@@ -264,12 +270,55 @@ impl Session {
     pub fn between_calls(&mut self) -> Vec<String> {
         let before = self.warnings.len();
         self.serve_clients();
+        // A computer of another user waits for the agent's user: told once.
+        if let Some(h) = &mut self.hosting {
+            let pending = h.host.approvals().pending(openecraft_core::uuid::now_ms());
+            // One answered and asked again, or as an editor after a reader, is told again.
+            h.told.retain(|told| pending.iter().any(|r| r.is(told)));
+            for request in pending {
+                if h.told.iter().any(|told| request.is(told)) {
+                    continue;
+                }
+                self.warnings.push(join_notice(&request));
+                h.told.push(request);
+            }
+        }
         if self.fold_due_in() == Some(Duration::ZERO) {
             if let Err(why) = self.fold() {
                 self.warnings.push(tr_fmt!("The changes are kept in the operation journal and written to the files of the project later: {}", why));
             }
         }
         self.warnings.drain(before..).collect()
+    }
+
+    /// The requests to join the folder this run hosts that wait for the user
+    /// ([`share::peer::Approvals`]), or the one another program of this user hosts (an MCP server,
+    /// which has no window: its user answers here). The agent is told of them with it.
+    pub fn join_requests(&mut self) -> Result<Vec<JoinRequest>, String> {
+        if let Some(h) = &mut self.hosting {
+            h.told = h.host.approvals().pending(openecraft_core::uuid::now_ms());
+            return Ok(h.told.clone());
+        }
+        match &self.host {
+            Some(Ok(client)) => client.join_requests().map_err(|e| e.to_string()),
+            Some(Err(why)) => Err(why.clone()),
+            None => Ok(Vec::new()),
+        }
+    }
+
+    /// Lets in (`approve`) or keeps out the computer whose request shows `code`; false when none
+    /// waits with it. The code only finds the request, which is answered itself: never one that
+    /// came after the agent was told.
+    pub fn answer_join(&mut self, code: &str, approve: bool) -> Result<bool, String> {
+        let found = |requests: &[JoinRequest]| requests.iter().find(|r| share::peer::same_code(&r.code, code)).cloned();
+        let now = openecraft_core::uuid::now_ms();
+        if let Some(h) = &self.hosting {
+            let approvals = h.host.approvals();
+            return Ok(found(&h.told).is_some_and(|shown| if approve { approvals.approve(&shown, now) } else { approvals.deny(&shown, now) }));
+        }
+        let Some(shown) = found(&self.join_requests()?) else { return Ok(false) };
+        let Some(Ok(client)) = &self.host else { return Ok(false) };
+        client.answer_join(shown, approve).map_err(|e| e.to_string())
     }
 
     /// Folds what the files lack now; the last folded number. Nothing to fold writes nothing. A
@@ -454,7 +503,7 @@ impl Session {
                 },
                 local::Request::Apply(txn) => self.apply_for_client(txn, &author),
                 // Answered by the listener.
-                local::Request::Since { .. } => local::Answer::Refused(String::new()),
+                _ => local::Answer::Refused(String::new()),
             };
             changed |= matches!(answer, local::Answer::Applied { .. });
             reply.answer(answer);
@@ -467,6 +516,10 @@ impl Session {
     /// line names `author`.
     fn apply_for_client(&mut self, txn: Txn, author: &str) -> local::Answer {
         let command = if txn.command.is_empty() { "client" } else { txn.command.as_str() };
+        // Sent again because no answer came: it is in the project.
+        if let Some(seq) = self.hosting.as_ref().and_then(|h| h.journal.number_of(&txn.sent)) {
+            return local::Answer::AppliedBefore { seq };
+        }
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return local::Answer::Refused(super::no_project()) };
         let mut next = h.committed().clone();
         if let Err(e) = next.apply_step(&txn.ops) {
@@ -476,12 +529,12 @@ impl Session {
             return local::Answer::Refused(reason);
         }
         // The handlers of the program that made it answer it.
-        (h.told_only, h.cause, h.operation) = (true, txn.cause.clone(), txn.operation.clone());
+        (h.told_only, h.cause, h.operation, h.sent) = (true, txn.cause.clone(), txn.operation.clone(), txn.sent.clone());
         let done = with_origin(h, txn.origin, |h| {
             h.set_known(true);
             h.track_ops(&next, txn.ops.clone(), command)
         });
-        (h.told_only, h.cause, h.operation) = (false, None, None);
+        (h.told_only, h.cause, h.operation, h.sent) = (false, None, None, String::new());
         if !done {
             return local::Answer::Refused(tr("The change could not be made an undo step and was not made").to_string());
         }
@@ -527,7 +580,7 @@ impl Session {
         if !layout::is_manifest(path) || !path.is_file() || self.path.as_deref().is_some_and(|own| super::same_file(own, path)) {
             return false;
         }
-        folder_of(path).is_some_and(|dir| local::is_hosted(&Native, &dir))
+        folder_of(path).is_some_and(|dir| local::is_hosted(&Native, &dir) || local::is_leased(&Native, &dir))
     }
 
     /// The next lines of the journal name the author the revision lines name now ([`Session::follow_author`]).
@@ -561,7 +614,8 @@ impl Session {
             self.warnings.push(e);
         }
         // The journal before the lock: a program that takes over sees its lines as left.
-        if let Some(Hosting { journal, host, .. }) = self.hosting.take() {
+        if let Some(Hosting { journal, host, dir, .. }) = self.hosting.take() {
+            self.approvals_before = Some((dir, Arc::clone(host.approvals())));
             drop(journal);
             drop(host);
         }
@@ -611,6 +665,16 @@ impl Session {
         self.project = None;
         self.path = None;
     }
+}
+
+/// What the agent is told of `request`, with what the keys met before warn of.
+fn join_notice(request: &JoinRequest) -> String {
+    let (user, computer, code) = (&request.peer.user, &request.peer.computer, &request.code);
+    let asks = match request.role {
+        Role::Editor => tr_fmt!("A computer that calls itself \"{}\" (\"{}\") asks to change the project, with the code {}. Ask your user before share_approve; share_deny keeps it out.", user, computer, code),
+        Role::Reader => tr_fmt!("A computer that calls itself \"{}\" (\"{}\") asks to follow the project, with the code {}. Ask your user before share_approve; share_deny keeps it out.", user, computer, code),
+    };
+    [Some(asks), request.recognition.request_warning()].into_iter().flatten().collect::<Vec<_>>().join(" ")
 }
 
 #[cfg(test)]

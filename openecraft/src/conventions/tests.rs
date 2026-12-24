@@ -197,9 +197,10 @@ fn store_modules_call_files_only_through_the_file_system_layer() {
 
 /// Functions of store modules that may read the clock of std: the writer thread of the
 /// operation journal (its batching and flush timers), which runs only where there are
-/// threads (not in the browser, where the journal writes inline). The rest of the file is
+/// threads (not in the browser, where the journal writes inline), and the deadline of the
+/// handshake of a share on its socket (the browser has none). The rest of the file is
 /// checked, its imports too.
-const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run(")];
+const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run("), ("crates/openecraft-core/src/store/share/wire.rs", "fn deadline(")];
 
 /// Modules outside the store that it calls and that must not read the clock of std either:
 /// the record of the computer the working copy keeps (its temporary file).
@@ -616,7 +617,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("checks", &["issue", "model", "options"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "field", "index", "model", "netlist", "panel", "parts", "production", "routing3d", "table"]),
+    // the issues of an analysis are an area a report can declare (`Area::Issues`, roadmap 2.4 E3)
+    ("report_queries", &["analysis", "ext", "field", "index", "issue", "model", "netlist", "panel", "parts", "production", "routing3d", "table"]),
     ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "svg", "table", "translation", "working_sections", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "settings", "structure", "structure_boxes", "symbols", "symlib", "text", "text_height", "wirenum"]),

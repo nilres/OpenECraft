@@ -263,7 +263,6 @@ Imports the parts of a parts folder (ZIP) into the catalog; parts that fail the 
 In use by	In Bearbeitung von	Utilisé par	En uso por
 In use by {}	In Bearbeitung von {}	Utilisé par {}	En uso por {}
 Inductors	Induktivitäten	Inductances	Inductividades
-Install	Installieren	Installer	Instalar
 Install again	Erneut installieren	Réinstaller	Volver a instalar
 Intermediate plates	Zwischenplatten	Plaques intermédiaires	Placas intermedias
 Isolating valves	Sperrventile	Soupapes d'arrêt	Válvulas de bloqueo
@@ -593,6 +592,7 @@ The last administrator cannot lose the right to manage users	Der letzte Administ
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Das Logo des Unternehmens: PNG, JPEG, GIF, WebP oder SVG, höchstens 512 kB	Le logo de l'entreprise : PNG, JPEG, GIF, WebP ou SVG, 512 Ko au plus	El logotipo de la empresa: PNG, JPEG, GIF, WebP o SVG, como máximo 512 kB
 The macro {} was not read completely: {}	Das Makro {} wurde nicht vollständig gelesen: {}	La macro {} n'a pas été lue entièrement : {}	La macro {} no se leyó por completo: {}
 The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Download-Seiten, Online-Katalog und EPLAN-Daten des Herstellers zu den Artikeln des Katalogs	Pages de téléchargement, catalogue en ligne et données EPLAN du fabricant pour les articles du catalogue	Páginas de descarga, catálogo en línea y datos EPLAN del fabricante para los artículos del catálogo
+The part number is not allowed	Die Artikelnummer ist nicht erlaubt	Le numéro d'article n'est pas autorisé	El número de artículo no está permitido
 The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
 The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
 The project changed while loading. Its changes will be loaded again.	Das Projekt wurde während des Ladens geändert. Die Änderungen werden erneut geladen.	Le projet a changé pendant le chargement. Ses modifications seront rechargées.	El proyecto cambió durante la carga. Se volverán a cargar sus cambios.

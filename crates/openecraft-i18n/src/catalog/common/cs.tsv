@@ -78,6 +78,7 @@ Calculate	Vypočítat
 Calculating …	Počítá se …
 Cancel	Zrušit
 Cannot read {}: {}	Nelze číst {}: {}
+Cannot run git: {}	Nelze spustit git: {}
 Cannot start {}: {}	Nelze spustit {}: {}
 Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
@@ -316,6 +317,7 @@ Input	Vstup
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
 Inspection and test report	Revizní zpráva
 Inspector	Revizní technik
+Install	Nainstalovat
 Installation	Instalace
 Installation site	Místo instalace
 Installer	Montážní firma
@@ -932,6 +934,7 @@ Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
 Unknown view: {}	Neznámý pohled: {}
+Unplaced	Neumístěné
 Update	Aktualizovat
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
@@ -979,6 +982,7 @@ access denied	přístup odepřen
 approved	schváleno
 bonded	pospojeno
 file or folder not found	soubor nebo složka nenalezeny
+git {} failed: {}	git {} selhal: {}
 landscape	na šířku
 left	doleva
 missing	chybí
@@ -1001,6 +1005,7 @@ the file exists already	soubor již existuje
 this is a folder	toto je složka
 yes	ano
 {} %	{} %
+{} (spare)	{} (rezerva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně

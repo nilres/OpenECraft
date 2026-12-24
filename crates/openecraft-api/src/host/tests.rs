@@ -1,5 +1,9 @@
 use super::*;
 
+fn open_gate(_: &trust::Candidate) -> Verdict {
+    Verdict::Load(trust::may_change())
+}
+
 #[test]
 fn a_direct_plugin_folder_is_loaded_instead_of_scanning_its_children() {
     let dir = std::env::temp_dir().join(format!("openecraft-direct-plugin-{}", std::process::id()));
@@ -7,7 +11,7 @@ fn a_direct_plugin_folder_is_loaded_instead_of_scanning_its_children() {
     std::fs::write(dir.join(external::MANIFEST), r#"{ "id": "direct", "name": "Direct", "api": 99, "run": ["unused"] }"#).unwrap();
     std::fs::write(dir.join("unrelated").join(external::MANIFEST), "{").unwrap();
     let mut plugins = Plugins::default();
-    plugins.load_dir(&dir);
+    plugins.load_dir(&dir, &open_gate);
     assert_eq!(plugins.errors.len(), 1);
     assert!(plugins.errors[0].contains("API 99"), "read the requested manifest: {:?}", plugins.errors);
     std::fs::remove_dir_all(dir).unwrap();
@@ -291,8 +295,8 @@ fn plugin_folders_without_manifest_are_skipped() {
     std::fs::create_dir_all(dir.join("broken")).unwrap();
     std::fs::write(dir.join("broken").join(external::MANIFEST), "{").unwrap();
     let mut p = Plugins::default();
-    p.load_dir(&dir);
-    p.load_dir(&dir.join("missing"));
+    p.load_dir(&dir, &open_gate);
+    p.load_dir(&dir.join("missing"), &open_gate);
     assert!(p.list().is_empty());
     assert_eq!(p.errors.len(), 2, "{:?}", p.errors);
     std::fs::remove_dir_all(&dir).unwrap();
@@ -2205,4 +2209,17 @@ fn a_plugin_with_an_id_like_the_command_of_a_script_is_answered() {
     let heard = p.project_changed(&prj, &h, told);
     assert_eq!(heard.answers.len(), 1, "{heard:?}");
     assert!(p.answered(&heard.answers[0], &h, &prj).unwrap().is_some());
+}
+
+#[test]
+fn an_unloaded_plugin_offers_nothing_and_can_be_added_again() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let (dir, built_in) = (std::path::Path::new("plugins/works"), p.list().len());
+    p.add(&Answering("works", json!([])), Origin::External(dir.to_path_buf())).unwrap();
+    p.set_enabled("works", false);
+    assert_eq!(p.unload(std::path::Path::new("plugins/other")), None);
+    assert_eq!(p.unload(dir), Some(false));
+    assert_eq!((p.list().len(), p.disabled().len()), (built_in, 0));
+    p.add(&Answering("works", json!([])), Origin::External(dir.to_path_buf())).unwrap();
+    assert_eq!(p.unload(dir), Some(true));
 }

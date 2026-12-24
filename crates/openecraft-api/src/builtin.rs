@@ -6,8 +6,8 @@ use crate::{Ctx, Effect, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
 use openecraft_core::collab::FunctionRight;
-use openecraft_core::analysis::Analysis;
-use openecraft_core::issue::Severity;
+use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::report_queries::Area;
 use openecraft_i18n::tr_const;
 use serde_json::Value;
 
@@ -261,23 +261,26 @@ impl Plugin for Statistics {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.command_ctx("project_statistics", tr_const!("Key figures of the project: pages, symbols, wires, devices, parts, cables and check results"), vec![], |c, _| {
             let prj = c.project();
-            Ok(figures(prj, &openecraft_analysis::checked_analysis(prj)).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
+            Ok(figures(prj, &openecraft_analysis::checked_analysis(prj).issues).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
         })
-        .report("project_statistics", tr_const!("Project statistics"), |prj, an| {
-            let mut table = Table::new([tr_const!("Figure"), tr_const!("Count")]);
-            for (_, title, n) in figures(prj, an) {
-                table.push(vec![openecraft_i18n::tr(title).to_string(), n.to_string()], None);
-            }
-            Ok(table)
-        })
+        .report("project_statistics", tr_const!("Project statistics"), |prj, an| Ok(statistics_table(prj, &an.issues)))
+        .reads(&[Area::Pages, Area::Rest, Area::Issues], None, |rd| Ok(statistics_table(rd.project(&[Area::Pages, Area::Rest]), rd.issues())))
         .exporter("device_tags", tr_const!("Device tags (text)"), "txt", |prj| Ok(openecraft_core::structure::device_tags(prj).into_iter().map(|t| t + "\n").collect()));
         Ok(())
     }
 }
 
+fn statistics_table(prj: &Project, issues: &[Issue]) -> Table {
+    let mut table = Table::new([tr_const!("Figure"), tr_const!("Count")]);
+    for (_, title, n) in figures(prj, issues) {
+        table.push(vec![openecraft_i18n::tr(title).to_string(), n.to_string()], None);
+    }
+    table
+}
+
 /// (JSON key, title, value) of each figure.
-fn figures(prj: &Project, an: &Analysis) -> Vec<(&'static str, &'static str, usize)> {
-    let count = |s: Severity| an.issues.iter().filter(|i| i.severity == s).count();
+fn figures(prj: &Project, issues: &[Issue]) -> Vec<(&'static str, &'static str, usize)> {
+    let count = |s: Severity| issues.iter().filter(|i| i.severity == s).count();
     vec![
         ("pages", tr_const!("Pages"), prj.pages.len()),
         ("symbols", tr_const!("Symbols"), prj.pages.iter().map(|p| p.symbols.len()).sum()),
@@ -360,6 +363,7 @@ pub const TYPED: &[&str] = &[
     "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "list_mounting_planes", "list_mounting_points", "list_constraints",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "edit_routing_path", "add_routing_reservation", "remove_routing_object",
     "list_route_rules", "add_route_rule", "edit_route_rule", "move_route_rule", "remove_route_rule",
+    "list_door_crossings", "add_door_crossing", "edit_door_crossing", "remove_door_crossing",
     "freeze_routes", "show_route", "lay_route", "add_control_point", "move_control_point", "remove_control_point", "set_route_slant", "follow_route", "stack_route", "strip_cable", "set_cable_shield", "add_cable", "set_cable", "move_cable_core", "list_cable_cores", "assign_core", "set_core_spare", "add_shield", "remove_shield",
     // process, rooms, harnesses, sheets, plc
     "get_plc_points", "get_plc_hardware", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates", "list_reference_drawings",

@@ -557,6 +557,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   pre-commit rechaza el commit; vuelva a ejecutarlos después de la llamada.
   Mientras sus herramientas trabajan en una rama del proyecto (`branch_switch`), el servidor no es el host: escribe
   los archivos antes y vuelve a ser host de la carpeta, o se une a ella, cuando regresa al proyecto.
+  Los programas del mismo usuario en este equipo se unen sin preguntar; un programa de otro
+  usuario (un servidor de terminales) espera a que el usuario del agente lo admita: el
+  servidor comunica al agente cada solicitud con su código, `share_requests` las enumera y
+  `share_deny` rechaza una. `share_approve` admite una: un agente solo puede hacerlo cuando el
+  ajuste `OPENECRAFT_AGENTS_APPROVE_JOINS=true` está definido (desactivado por defecto); si no,
+  lo hace el usuario en un terminal, con `share_requests --project <folder>` y después
+  `share_approve --project <folder> --code "123 456"`. Un editor se pregunta cada
+  vez que un programa se une para editar, un lector una vez por proyecto; una ejecución que hay que
+  admitir espera hasta dos minutos e indica el código en stderr. El código es nuevo para cada solicitud. Una ejecución que se une a un anfitrión que no es
+  el conocido antes (otra clave, un nombre parecido, una clave conocida con otro nombre), o que no puede leer la lista de equipos conocidos, no le envía nada y falla con la
+  clave del anfitrión que comparar; cuando el usuario la ha comparado con la clave que muestra el
+  anfitrión (`host_key` de `share_requests`, la ventana Equipos conocidos del editor),
+  `--confirm-host <key>` (o la variable `OPENECRAFT_CONFIRM_HOST`) en la línea de
+  comandos la deja pasar. La herramienta `share_confirm_host` hace lo mismo para un agente
+  solo cuando el ajuste `OPENECRAFT_AGENTS_CONFIRM_HOST=true` está definido (desactivado
+  por defecto); si no, se niega y pide al agente que pregunte a su usuario.
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido
   o una carpeta de proyecto crea sus objetos con un número de cliente propio, de modo que
@@ -688,8 +704,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `canonical`), una imagen o un modelo 3D dentro del archivo de artículo en lugar de al
   lado (`beside`), un archivo de artículo en el lugar de un modelo 3D (`clash`), una entrada de variante que no se puede leer o una ID repetida (`variant`), los
   archivos que no pertenecen a ningún artículo (`stray`), los artículos que el servidor de
-  artículos rechazaría (`part`) y los números de artículo dados dos veces o con otras
-  mayúsculas (`duplicate`, `number_case`); falla si hay alguno, con los hallazgos en JSON
+  artículos rechazaría (`part`), los números de artículo dados dos veces o con otras
+  mayúsculas (`duplicate`, `number_case`) y dos números que compartirían un archivo
+  (`file_clash`); falla si hay alguno, con los hallazgos en JSON
   en la última línea. Son avisos los valores que no encajan entre sí, una corriente muy
   superior a la potencia dividida por la tensión (`current_power`). `--check` muestra solo
   los hallazgos de una comprobación. Una licencia ausente solo es un error con
@@ -796,7 +813,7 @@ herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `u
 propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
 edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
-`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que espera al usuario cada vez, también con `dry_run`; no lee ni escribe archivos para el agente. También dirige el editor:
+`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que espera al usuario cada vez, también con `dry_run`, y luego ejecuta sus comandos sin más preguntas: la barra de estado del editor de escritorio lo muestra con *Pausar el programa* y *Detener el programa*, y *Deshacer* lo revierte; no llama a ningún comando de un complemento externo que cambie algo salvo que esté siempre permitido; no lee ni escribe archivos para el agente. También dirige el editor:
 `open_page` abre una página por nombre, por equipo (la página de su función principal) o por
 posición, `close_page` cierra la pestaña de una página (por defecto la página mostrada; `others` cierra
 en su lugar todas las demás pestañas, la última pestaña queda abierta), `save_project` guarda el
