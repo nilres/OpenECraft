@@ -2339,6 +2339,43 @@ fn a_report_that_declares_its_reads_is_kept_by_the_builds_beside_the_window() {
     assert_eq!(count(), 2);
 }
 
+/// The checks end after the build beside the window: the statistics count what they found, not what the build knew.
+#[test]
+fn the_statistics_made_beside_the_window_count_the_issues_of_the_checks_that_ended_after_them() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    let id = openecraft_core::model::ReportId::new("project_statistics");
+    let errors = |s: &Session| s.analysis.issues.iter().filter(|i| i.severity == openecraft_core::issue::Severity::Error).count();
+    let counted = |s: &Session| s.report(id).expect("the statistics").rows[6][1].clone();
+    let before = errors(&s);
+    s.report(id);
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(counted(&s), before.to_string());
+    // An error the checks of the edit find.
+    s.edit(openecraft_core::engine::Origin::default(), "set_grid", |p| {
+        use openecraft_core::model::electrical::Earthing;
+        p.electrical.supply.earthing = Earthing::Tt;
+        (p.grid.country, p.grid.profiles) = (
+            "ZZ".into(),
+            vec![openecraft_core::model::grid::Profile { id: "zz".into(), country: "ZZ".into(), rules: openecraft_core::model::grid::Requirements { network: Some(openecraft_core::model::grid::Network::Tn), ..Default::default() }, ..Default::default() }],
+        );
+    });
+    settle(&mut s, &plugins, &queue);
+    assert!(s.issues_current() && errors(&s) > before, "the checks found the error");
+    assert_eq!(counted(&s), errors(&s).to_string());
+    // Nothing it reads changed since: the build of the next edit keeps the table.
+    let (table, made) = (s.report(id).unwrap(), s.analysis.reports_computed());
+    rename(&mut s, "Edited");
+    settle(&mut s, &plugins, &queue);
+    assert!(Arc::ptr_eq(&table, &s.report(id).unwrap()));
+    assert_eq!(s.analysis.reports_computed(), made);
+}
+
 /// A check that declares that it reads the pages; counts how often it runs.
 struct PagesCheck(Arc<std::sync::atomic::AtomicUsize>);
 
