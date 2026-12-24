@@ -1468,7 +1468,8 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
     }
     layout.controls = last.prj.layout.controls.clone();
     layout.route_rules = last.prj.layout.route_rules.clone();
-    if (Project { pages: Vec::new(), layout, ..prj.clone() }) != last.prj {
+    // (The first point of a route makes a rule, which takes an ID.)
+    if (Project { pages: Vec::new(), layout, next_id: last.prj.next_id, ..prj.clone() }) != last.prj {
         return None;
     }
     let all = jobs(prj, wiring, conns, open);
