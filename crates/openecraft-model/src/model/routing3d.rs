@@ -435,6 +435,21 @@ impl super::panel::Layout {
         }
     }
 
+    /// The ID of the rule that lays each route by hand.
+    pub fn route_ids(&self) -> std::collections::BTreeMap<String, u64> {
+        self.route_rules.iter().rev().filter(|r| r.lays()).filter_map(|r| Some((r.route()?.to_string(), r.id))).collect()
+    }
+
+    /// Gives the rules that lay the routes of `ids` by hand these IDs: those of a project of its own (a snapshot of a
+    /// revision), converted with other ones.
+    pub fn take_route_ids(&mut self, ids: &std::collections::BTreeMap<String, u64>) {
+        for r in self.route_rules.iter_mut().filter(|r| r.lays()) {
+            if let Some(id) = r.route().and_then(|k| ids.get(k.as_str())) {
+                r.id = *id;
+            }
+        }
+    }
+
     /// The points of an older file become rules ([`points_to_rules`]).
     pub fn upgrade_points(&mut self, id: &mut dyn FnMut(&super::device_ref::RouteText) -> u64) {
         if self.controls.iter().any(RouteSetting::holds_points) {
@@ -453,20 +468,15 @@ impl super::Project {
         out
     }
 
-    /// The points laid by hand of files before format 2026.12.24 become routing rules. A baseline takes the IDs of the
-    /// rules for the same routes here, so that it still equals what it was taken of.
+    /// The points laid by hand of files before format 2026.12.24 become routing rules, those of the revisions with the
+    /// IDs of the rules for the same routes here, so that a comparison finds only what changed.
     pub fn upgrade_route_points(&mut self) {
         let mut layout = std::mem::take(&mut self.layout);
         layout.upgrade_points(&mut |_| self.new_id());
         // The merge driver leaves the rule of a route no side had converted without one.
         layout.route_rules.iter_mut().filter(|r| r.id == 0).for_each(|r| r.id = self.new_id());
         self.layout = layout;
-        let ids: std::collections::BTreeMap<String, u64> = self.layout.route_rules.iter().filter(|r| r.lays()).filter_map(|r| Some((r.route()?.to_string(), r.id))).collect();
-        let mut baselines = std::mem::take(&mut self.baselines);
-        for b in baselines.iter_mut().filter(|b| b.project.0.layout.controls.iter().any(RouteSetting::holds_points)) {
-            std::sync::Arc::make_mut(&mut b.project.0).layout.upgrade_points(&mut |k| ids.get(k.as_str()).copied().unwrap_or_else(|| self.new_id()));
-        }
-        self.baselines = baselines;
+        let ids = self.layout.route_ids();
         let mut revisions = std::mem::take(&mut self.revisions);
         for r in revisions.iter_mut().filter(|r| r.project.0.layout.controls.iter().any(RouteSetting::holds_points)) {
             std::sync::Arc::make_mut(&mut r.project.0).layout.upgrade_points(&mut |k| ids.get(k.as_str()).copied().unwrap_or_else(|| self.new_id()));
