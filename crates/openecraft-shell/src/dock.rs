@@ -120,6 +120,8 @@ pub enum ToolPane {
     ReportBlocks,
     /// The report designer: report definitions of the project (roadmap 3.20).
     ReportDesigner,
+    /// The working sections of the project and a designer for them (roadmap 2.39).
+    WorkingSections,
     Parts,
     DataPortal,
     ProjectServer,
@@ -145,7 +147,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 55] = [
+    pub const ALL: [ToolPane; 56] = [
         ToolPane::Start,
         ToolPane::Help,
         ToolPane::Reports,
@@ -187,6 +189,7 @@ impl ToolPane {
         ToolPane::LibraryItems,
         ToolPane::ReportBlocks,
         ToolPane::ReportDesigner,
+        ToolPane::WorkingSections,
         ToolPane::Parts,
         ToolPane::DataPortal,
         ToolPane::ProjectServer,
@@ -628,7 +631,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Panel layout"), vec![Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::Tool(T::Buildings)]),
         (tr_const!("Wiring and mounting"), vec![Pane::WiringChecklist, Pane::WiringWorkbench]),
         (tr_const!("Lighting"), vec![Pane::LightingView, Pane::Tool(T::Lighting), Pane::Tool(T::LightingResults), Pane::Tool(T::LightingYear)]),
-        (tr_const!("Devices"), tools(&[T::TerminalStrips, T::Plugs, T::PlcOverview, T::PlcHardware, T::Structure, T::Preplanning, T::SingleLine])),
+        (tr_const!("Devices"), tools(&[T::TerminalStrips, T::Plugs, T::PlcOverview, T::PlcHardware, T::Structure, T::WorkingSections, T::Preplanning, T::SingleLine])),
         (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::Harnesses, T::FieldWiring])),
         (
             tr_const!("Project data"),
