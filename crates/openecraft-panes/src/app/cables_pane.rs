@@ -32,6 +32,10 @@ pub struct CablesPane {
     /// The wires of each cable, and the project and the analysis they are of.
     wires: openecraft_view::CableWires,
     wires_of: Option<(u64, u64)>,
+    /// The cores the drawing names ([`named_cores`]), of the same project.
+    named: std::collections::HashSet<(String, String)>,
+    /// The choices of the core (cable, designation) whose menu is open, of the same project.
+    choices: Option<(String, String, Vec<(ConnectionKey, String)>)>,
     error: Option<String>,
 }
 
@@ -129,8 +133,10 @@ impl CablesPane {
         let state = Some((prj.generation(), session.analysis.id));
         if self.wires_of != state {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
+            self.named = named_cores(prj);
+            self.choices = None;
         }
-        let wires = &self.wires;
+        let (wires, named, choices) = (&self.wires, &self.named, &mut self.choices);
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for (n, (heading, tags)) in self.kept.iter().flatten().enumerate() {
                 pane_views::headed(ui, n, heading, |ui| {
@@ -169,7 +175,7 @@ impl CablesPane {
                                     rows[i].iter().for_each(|w| link(ui, w));
                                     // A repeated designation shares the row of its first core.
                                     if !list[..i].contains(core) {
-                                        ui.add_enabled_ui(can.cores, |ui| core_row(ui, prj, &session.analysis.connections, c, core, &mut out.command));
+                                        ui.add_enabled_ui(can.cores, |ui| core_row(ui, session, named, c, core, choices, &mut out.command));
                                     }
                                 });
                             }
@@ -206,12 +212,28 @@ impl CablesPane {
     }
 }
 
-/// The spare mark of the core `core` of `c` and the connection it carries, to change.
-fn core_row(ui: &mut egui::Ui, prj: &Project, connections: &[Connection], c: &Cable, core: &str, command: &mut Option<(&'static str, Value)>) {
+/// The spare mark of the core `core` of `c` and the connection it carries, to change. The connection of a core
+/// the drawing names (`named`) is only shown: its row follows the wires ([`openecraft_core::line`]).
+fn core_row(
+    ui: &mut egui::Ui,
+    session: &Session,
+    named: &std::collections::HashSet<(String, String)>,
+    c: &Cable,
+    core: &str,
+    choices: &mut Option<(String, String, Vec<(ConnectionKey, String)>)>,
+    command: &mut Option<(&'static str, Value)>,
+) {
+    let (prj, connections): (&Project, &[Connection]) = (&session.prj, &session.analysis.connections);
     let row = c.core_row(core);
     let mut spare = row.is_some_and(|r| r.spare);
     if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
         *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
+    }
+    if named.contains(&(c.tag.clone(), core.to_string())) {
+        if let Some(text) = connections.iter().find(|k| k.cable == c.tag && k.core == core).and_then(|k| ends(prj, k)) {
+            ui.weak(text).on_hover_text(tr("The wires of the drawing name this core: change it there"));
+        }
+        return;
     }
     let carried = row.and_then(|r| r.connection);
     let shown = carried.map_or_else(|| tr("No connection").to_string(), |k| connection_label(prj, connections, k).unwrap_or_else(|| k.to_string()));
@@ -219,9 +241,12 @@ fn core_row(ui: &mut egui::Ui, prj: &Project, connections: &[Connection], c: &Ca
         if ui.selectable_label(carried.is_none(), tr("No connection")).clicked() {
             *command = Some(assign(&c.tag, core, None));
         }
-        for (key, label) in core_choices(prj, connections, &c.tag) {
-            if ui.selectable_label(carried == Some(key), label).clicked() {
-                *command = Some(assign(&c.tag, core, Some(key)));
+        if !matches!(&*choices, Some((tag, name, _)) if tag == &c.tag && name == core) {
+            *choices = Some((c.tag.clone(), core.to_string(), core_choices(prj, connections, &c.tag, core)));
+        }
+        for (key, label) in choices.iter().flat_map(|c| &c.2) {
+            if ui.selectable_label(carried == Some(*key), label.as_str()).clicked() {
+                *command = Some(assign(&c.tag, core, Some(*key)));
             }
         }
     });
@@ -279,13 +304,32 @@ fn ends(prj: &Project, c: &Connection) -> Option<String> {
     (there(c.a) && there(c.b)).then(|| format!("{} - {}", netlist::pin_designation(prj, c.a), netlist::pin_designation(prj, c.b)))
 }
 
-/// The connections a core of the cable `tag` can carry, with their ends: those on the cable
-/// first, then those on no cable; no jumper, each key once.
-pub fn core_choices(prj: &Project, connections: &[Connection], tag: &str) -> Vec<(ConnectionKey, String)> {
+/// The cores (cable, designation) that a wire or a pre-planned connection of the drawing names.
+pub fn named_cores(prj: &Project) -> std::collections::HashSet<(String, String)> {
+    let mut out = std::collections::HashSet::new();
+    for pg in &prj.pages {
+        let wires = pg.wires.iter().map(|w| (&w.cable, &w.core));
+        let planned = pg.conn_defs.iter().filter(|d| d.planned().is_some()).map(|d| (&d.cable, &d.core));
+        for (cable, core) in wires.chain(planned) {
+            if !cable.is_empty() && !core.is_empty() {
+                out.insert((cable.clone(), core.clone()));
+            }
+        }
+    }
+    out
+}
+
+/// The connections the core `core` of the cable `tag` can carry, with their ends: those on the cable
+/// first, then those on no cable; no jumper, none another core carries, each key once.
+pub fn core_choices(prj: &Project, connections: &[Connection], tag: &str, core: &str) -> Vec<(ConnectionKey, String)> {
+    let mut taken = std::collections::HashSet::new();
+    for c in &prj.cables {
+        taken.extend(c.core_rows.iter().filter(|r| !(c.tag == tag && r.name == core)).filter_map(|r| r.connection));
+    }
     let mut seen = std::collections::HashSet::new();
     let mut out: Vec<(bool, ConnectionKey, String)> = connections
         .iter()
-        .filter(|c| c.joint.is_empty() && (c.cable == tag || c.cable.is_empty()) && seen.insert(c.key))
+        .filter(|c| c.joint.is_empty() && (c.cable == tag || c.cable.is_empty()) && !taken.contains(&c.key) && seen.insert(c.key))
         .filter_map(|c| Some((c.cable != tag, c.key, ends(prj, c)?)))
         .collect();
     out.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(&a.2, &b.2)));

@@ -145,9 +145,10 @@ Split by reader area (claimed on #1187):
 As in the table. PR 4 asks the maintainer whether harness units are lines of their harness or stay `Harness` rows
 (AG-26).
 
-**PR 6** (branch `feat/lines-6`, Computer C; built, not yet a pull request): the Cables pane of the navigator
+**PR 6** (branch `feat/lines-6`, #1689): the Cables pane of the navigator
 (`crates/openecraft-panes/src/app/cables_pane.rs`) shows at each core its spare mark and the connection its row
-carries, chosen from the connections on the cable and on no cable (`core_choices`), and at each cable its shield
+carries, chosen from the connections on the cable and on no cable that no other core carries (`core_choices`; a core the
+wires name is only shown while its row follows them, `named_cores`), and at each cable its shield
 rows with a button to remove one and a menu to add one over all cores or external. Each change is a command of
 the plugin `routing` (`assign_core`, `set_core_spare`, `add_shield`, `remove_shield`), one undo step, and the
 controls are off while that plugin is. Left: a group shield is added by the command only (the pane has no core
