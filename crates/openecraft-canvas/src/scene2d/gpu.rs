@@ -2,11 +2,13 @@
 //! chunk in one buffer of the page ([`PageBuffer`]) that stays on the card between frames, a
 //! range per chunk; a changed chunk is rewritten in place when it fits, otherwise appended, and
 //! the buffer is compacted when a quarter of it is unused. [`PageBuffer::plan`] turns the scene
-//! into draw calls, contiguous ranges joined, with the texts and pictures between them left to
-//! the painter. One shader program, the twin of [`super::View::vertex`], places the vertices by
-//! the view and the palette (uniforms): a pan or zoom sends no geometry. Drawn through an
+//! into draw calls, contiguous ranges joined, with the pictures between them left to the painter.
+//! One shader program, the twin of [`super::View::vertex`], places the vertices by the view and the
+//! palette (uniforms) and takes the glyphs from egui's font texture: a pan or zoom sends no geometry
+//! but texts laid out ([`super::texts`]). Drawn through an
 //! `egui_glow::CallbackFn` as `panel_ui/gpu3d.rs`; off unless `OEC_GPU_PAGES=1` ([`from_env`]).
 
+use super::texts::LaidOut;
 use super::{flag, role, Geometry, Key, Piece, Scene, Vertex};
 use crate::editor::Palette;
 use egui::Rect;
@@ -47,8 +49,8 @@ pub struct PageBuffer {
 }
 
 /// One step of drawing a scene: triangles of the buffer (index ranges, each a draw call), or
-/// the text or picture of a call (chunk, call) drawn by the painter.
-#[derive(Debug, PartialEq)]
+/// the picture of a call (chunk, call) drawn by the painter.
+#[derive(Clone, Debug, PartialEq)]
 pub enum Step {
     Draw(Vec<Range<u32>>),
     Painter(usize, u32),
@@ -61,6 +63,10 @@ pub struct SceneStats {
     pub bytes: usize,
     pub draw_calls: usize,
     pub painter_calls: usize,
+    /// The texts laid out ([`Scene::lay_out`]).
+    pub texts: LaidOut,
+    /// The page was recorded: something it depends on changed ([`super::state::State`]).
+    pub recorded: bool,
 }
 
 fn join(dirty: &mut Option<Range<usize>>, r: Range<usize>) {
@@ -183,7 +189,7 @@ impl PageBuffer {
     }
 }
 
-/// The bytes of vertices as the shader reads them (36 each, little endian).
+/// The bytes of vertices as the shader reads them (40 each, little endian).
 pub fn vertex_bytes(vs: &[Vertex]) -> Vec<u8> {
     let mut out = Vec::with_capacity(size_of_val(vs));
     for v in vs {
@@ -193,6 +199,8 @@ pub fn vertex_bytes(vs: &[Vertex]) -> Vec<u8> {
         out.extend_from_slice(&v.ink.to_le_bytes());
         out.extend_from_slice(&v.role.to_le_bytes());
         out.extend_from_slice(&v.flags.to_le_bytes());
+        out.extend_from_slice(&v.uv[0].to_le_bytes());
+        out.extend_from_slice(&v.uv[1].to_le_bytes());
     }
     out
 }
@@ -225,6 +233,9 @@ pub struct Uniforms {
 #[derive(Default)]
 struct Shared {
     buffer: PageBuffer,
+    /// What draws the scene taken last, and its cost.
+    steps: Vec<Step>,
+    calls: SceneStats,
     renderer: Option<Renderer>,
     failed: bool,
 }
@@ -248,14 +259,18 @@ impl PageGpu {
         }
     }
 
-    /// Takes `scene` into the page buffer; the steps that draw it and what the frame costs.
-    pub fn prepare(&self, scene: &Scene) -> (Vec<Step>, SceneStats) {
+    /// Takes `scene` into the page buffer if it changed; the steps that draw it and what the frame costs.
+    pub fn prepare(&self, scene: &mut Scene) -> (Vec<Step>, SceneStats) {
         let Ok(mut s) = self.shared.lock() else { return (Vec::new(), SceneStats::default()) };
-        let bytes = s.buffer.update(scene);
-        let steps = s.buffer.plan(scene);
-        let draw_calls = steps.iter().map(|st| if let Step::Draw(r) = st { r.len() } else { 0 }).sum();
-        let painter_calls = steps.iter().filter(|st| matches!(st, Step::Painter(..))).count();
-        (steps, SceneStats { bytes, draw_calls, painter_calls })
+        let mut bytes = 0;
+        if std::mem::take(&mut scene.changed) {
+            bytes = s.buffer.update(scene);
+            s.steps = s.buffer.plan(scene);
+            let draw_calls = s.steps.iter().map(|st| if let Step::Draw(r) = st { r.len() } else { 0 }).sum();
+            let painter_calls = s.steps.iter().filter(|st| matches!(st, Step::Painter(..))).count();
+            s.calls = SceneStats { draw_calls, painter_calls, ..Default::default() };
+        }
+        (s.steps.clone(), SceneStats { bytes, ..s.calls })
     }
 
     /// A shape that draws the index `ranges` of the page buffer into `rect`.
@@ -279,7 +294,8 @@ impl PageGpu {
                 }
             }
             let Shared { buffer, renderer, .. } = &mut *s;
-            let painted = renderer.as_mut().map(|r| r.paint(painter.gl(), &info, buffer, &ranges, &u));
+            let font = painter.texture(egui::TextureId::default());
+            let painted = renderer.as_mut().map(|r| r.paint(painter.gl(), &info, buffer, &ranges, &u, font));
             if let Some(Err(e)) = painted {
                 log::warn!("pages on the processor: {e}");
                 s.failed = true;
@@ -291,7 +307,8 @@ impl PageGpu {
 }
 
 /// [`super::View::vertex`] on the graphics card: rounding to pixels, widths, feathering, caps and
-/// the dark rule of the palette; circles and dashes are finished by the fragment shader.
+/// the dark rule of the palette, the corners of glyphs; circles, dashes and glyphs are finished by
+/// the fragment shader.
 const VERTEX: &str = "
 uniform vec2 u_origin;
 uniform float u_zoom;
@@ -304,6 +321,7 @@ in vec2 a_normal;
 in vec3 a_size;
 in uint a_ink;
 in uint a_kind;
+in uvec2 a_uv;
 out vec4 v_color;
 out vec2 v_local;
 out vec4 v_shape;
@@ -328,7 +346,7 @@ void main() {
     float detail = a_size.z;
     v_local = vec2(0.0);
     v_shape = vec4(0.0);
-    if (detail > 0.0 && detail * u_zoom * u_ppp < 0.5) {
+    if ((detail > 0.0 && detail * u_zoom * u_ppp < 0.5) || (role == 9u && width * u_zoom < 3.0)) {
         gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
         v_color = vec4(0.0);
         return;
@@ -362,6 +380,17 @@ void main() {
         v_local = a_normal * reach;
         v_shape = vec4(r, filled ? 0.0 : w, filled ? 1.0 : 0.0, 1.0);
         pos = c + v_local;
+    } else if (role == 9u) {
+        if ((flags & 128u) != 0u) {
+            c = vec2(pixels(c.x), pixels(c.y));
+        }
+        if ((flags & 256u) != 0u) {
+            color = vec4(color.a);
+        }
+        color *= radius;
+        pos = c + a_normal * u_zoom;
+        v_local = vec2(a_uv);
+        v_shape = vec4(0.0, 0.0, 0.0, 3.0);
     } else {
         bool thin = w <= 0.9 * f;
         if (thin && (flags & 32u) != 0u) {
@@ -390,17 +419,21 @@ void main() {
 ";
 
 /// Circles by their distance (the stroke outside the radius, as egui's), dashes by the
-/// distance along the line (1.5 and 1.0 times `zoom.max(0.5)` points).
+/// distance along the line (1.5 and 1.0 times `zoom.max(0.5)` points), glyphs from the font atlas
+/// (premultiplied, multiplied by the colour as egui does; its size is that of this frame).
 const FRAGMENT: &str = "
 uniform float u_zoom;
 uniform float u_ppp;
+uniform sampler2D u_font;
 in vec4 v_color;
 in vec2 v_local;
 in vec4 v_shape;
 out vec4 o_color;
 void main() {
     float f = 1.0 / u_ppp;
-    if (v_shape.w > 1.5) {
+    if (v_shape.w > 2.5) {
+        o_color = v_color * textureLod(u_font, v_local / vec2(textureSize(u_font, 0)), 0.0);
+    } else if (v_shape.w > 1.5) {
         float z = max(u_zoom, 0.5);
         if (mod(v_shape.x, 2.5 * z) > 1.5 * z) {
             discard;
@@ -424,7 +457,7 @@ void main() {
 }
 ";
 
-const UNIFORMS: [&str; 6] = ["u_origin", "u_zoom", "u_ppp", "u_viewport", "u_pal", "u_dark"];
+const UNIFORMS: [&str; 7] = ["u_origin", "u_zoom", "u_ppp", "u_viewport", "u_pal", "u_dark", "u_font"];
 
 /// The program, the vertex array and the buffers of the page on the card, and their sizes.
 struct Renderer {
@@ -455,7 +488,7 @@ impl Renderer {
                 gl.attach_shader(program, shader);
                 gl.delete_shader(shader);
             }
-            for (i, name) in ["a_pos", "a_normal", "a_size", "a_ink", "a_kind"].iter().enumerate() {
+            for (i, name) in ["a_pos", "a_normal", "a_size", "a_ink", "a_kind", "a_uv"].iter().enumerate() {
                 gl.bind_attrib_location(program, i as u32, name);
             }
             gl.link_program(program);
@@ -474,6 +507,8 @@ impl Renderer {
                 gl.enable_vertex_attrib_array(i);
                 gl.vertex_attrib_pointer_i32(i, 1, glow::UNSIGNED_INT, stride, offset);
             }
+            gl.enable_vertex_attrib_array(5);
+            gl.vertex_attrib_pointer_i32(5, 2, glow::UNSIGNED_SHORT, stride, 36);
             // The vertex array keeps the index buffer.
             gl.bind_buffer(glow::ELEMENT_ARRAY_BUFFER, Some(gl.create_buffer()?));
             gl.bind_vertex_array(None);
@@ -508,7 +543,8 @@ impl Renderer {
         }
     }
 
-    fn paint(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, buffer: &mut PageBuffer, ranges: &[Range<u32>], u: &Uniforms) -> Result<(), String> {
+    fn paint(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, buffer: &mut PageBuffer, ranges: &[Range<u32>], u: &Uniforms, font: Option<glow::Texture>) -> Result<(), String> {
+        let font = font.ok_or("no font texture")?;
         let vp = info.viewport_in_pixels();
         // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; egui sets its
         // state again after the callback (viewport, scissor and premultiplied blending stay its own).
@@ -530,6 +566,9 @@ impl Renderer {
             gl.uniform_4_f32(at(3).as_ref(), vp.left_px as f32, vp.top_px as f32, vp.width_px.max(1) as f32, vp.height_px.max(1) as f32);
             gl.uniform_4_f32_slice(at(4).as_ref(), u.palette.as_flattened());
             gl.uniform_1_f32(at(5).as_ref(), if u.dark { 1.0 } else { 0.0 });
+            gl.uniform_1_i32(at(6).as_ref(), 0);
+            gl.active_texture(glow::TEXTURE0);
+            gl.bind_texture(glow::TEXTURE_2D, Some(font));
             for r in ranges {
                 gl.draw_elements(glow::TRIANGLES, (r.end - r.start) as i32, glow::UNSIGNED_INT, (r.start * 4) as i32);
             }
@@ -544,6 +583,7 @@ impl Renderer {
 
 /// Keeps the roles and flags the shader reads by number in step with the scene's.
 const _: () = assert!(role::CIRCLE == 8 && role::EDGE == 7 && flag::FILLED == 32 && flag::DASHED == 64 && flag::CAP_START == 8 && flag::CAP_END == 16);
+const _: () = assert!(role::TEXT == 9 && flag::ROUND == 128 && flag::COLORED == 256 && crate::editor::SMALLEST_TEXT == 3.0 && std::mem::offset_of!(Vertex, uv) == 36);
 
 #[cfg(test)]
 mod tests;

@@ -1482,6 +1482,25 @@ congelada se queda como está hasta que se libera; las mangueras no se guían. L
 nombra cada paso omitido una vez por motivo, con los primeros hilos y cables para los que se
 omite.
 
+**La red y las reglas en el editor.** Espacio de montaje › Mostrar › *Red de tendido* dibuja
+las canaletas y rutas de tendido de la placa de montaje como una red, en la vista frontal y en
+la vista 3D: cada tramo en el color de su llenado, las uniones y las rutas bloqueadas en rojo.
+El camino del hilo seleccionado se marca en la vista frontal. Las propiedades de un hilo dicen
+qué regla decidió su camino; *Llevar por* y *Mantener fuera de* lo ponen en otro: elegir una
+canaleta o ruta en el menú o hacer clic en ella en la placa de montaje, y el hilo recibe una
+regla de tendido al principio de la lista. Las propiedades del armario listan las *Reglas de
+tendido* en su orden, para moverlas, eliminarlas y darles más pasos, con lo que no se pudo
+seguir; *Nueva regla* añade una general.
+**Pasos de puerta.** Una hoja de puerta puede tener pasos: los lugares donde los hilos, cables
+y tubos deben cruzar su bisagra, varios por hoja, por ejemplo los cables abajo y los hilos en
+el centro. Un paso tiene su altura en la bisagra, su ancho, la longitud de su bucle, para qué
+sirve (hilos, cables, tubos o todos) y las clases que admite. Los comandos
+`add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` y `list_door_crossings` los
+escriben y listan, y la comprobación *Pasos de puerta* notifica el que sobresale de su hoja,
+se solapa con otro o cuya hoja ya no existe. Cuando cambian las hojas de la
+puerta, un paso conserva su bisagra. Por ahora solo se guardan y se comprueban: los
+hilos, cables y tubos siguen cruzando la bisagra como sin ellos (hoja de ruta 2.27).
+
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un
 armario sin canaletas, y en una sala, no hay nada donde alojarlos: cada hilo se tiende en
@@ -1691,7 +1710,9 @@ tubo (o haga clic primero en él) y luego haga clic en las superficies por las q
 
 - **Sobre una superficie:** un punto de paso está sobre una cara de la envolvente, sobre
   un plano de montaje, sobre el fondo de una canaleta o en una ranura de su pared, y la
-  acompaña cuando el plano o la canaleta se mueve. Sobre la pared de una canaleta se ajusta a
+  acompaña cuando el plano o la canaleta se mueve. La ranura por la que un recorrido entra en
+  una canaleta junto a su aparato lo acompaña cuando el aparato se mueve a lo largo de la
+  canaleta. Sobre la pared de una canaleta se ajusta a
   la ranura más cercana. La vista 3D dibuja el recorrido donde están sus puntos de paso; los
   recorridos tendidos por el programa le dejan sitio. Al salir por el lado de una canaleta
   sube por encima del borde cerrado de la pared.
@@ -1752,12 +1773,15 @@ un mensaje lo indica (`laid_radius_mm` en las respuestas de los comandos).
 puede terminar antes del aparato: *Quitar la cubierta desde aquí* en el menú contextual de un
 cable termina su cubierta donde se hizo clic derecho, en el extremo del cable más cercano a ese
 lugar. Desde ahí sus conductores van uno a uno a sus conexiones, en sus colores, también por
-las ranuras; cada uno se puede tender a mano y seguir otro recorrido como un hilo. La misma
+las ranuras. Salen de la cubierta en la dirección en que llega el cable y se doblan después. Cada uno se puede tender a mano y seguir otro recorrido como un hilo. La misma
 entrada en otro lugar desplaza el final de la cubierta, *Cubierta hasta el aparato* lo deshace.
 La longitud pelada es la del conductor más largo con la reserva de un hilo, redondeada hacia
 arriba al paso de corte de los hilos (1 cm si no se ajusta otra cosa); forma parte de la
 longitud de corte del cable. Un mensaje nombra los cables más gruesos que una ranura por la que
-pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Comando:
+pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Si los
+conductores de un cable van a varios aparatos en un extremo, cada uno va al suyo en cuanto el
+cable está pelado ahí; sin pelar, el cable termina en el aparato al que va la mayoría de sus
+conductores, y un mensaje nombra las conexiones de los demás. Comando:
 `strip_cable` con `key`, `end` (1 o 2) y `point`; sin punto deshace el pelado.
 
 **Capas en las canaletas.** Los hilos están en una canaleta a la altura a la que
