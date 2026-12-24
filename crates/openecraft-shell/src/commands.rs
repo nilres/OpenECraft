@@ -289,6 +289,7 @@ pub enum Cmd {
     PartsFolders,
     DataPortal,
     ProjectServer,
+    KnownComputers,
     Vault,
     ManagePlugins,
     PluginCommands,
@@ -456,6 +457,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::PartsFolders,
     Cmd::DataPortal,
     Cmd::ProjectServer,
+    Cmd::KnownComputers,
     Cmd::Vault,
     Cmd::ManagePlugins,
     Cmd::Help,
@@ -1047,6 +1049,8 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::DataPortal)
         .tip(tr_const!("Search the parts server by catalog, product group and technical data, add parts and check the database for updates")),
     d(C::ProjectServer, "project_server", tr_const!("Project server"), I::Server).tool(ToolPane::ProjectServer).tip(tr_const!("Open and save shared projects, lock pages")),
+    d(C::KnownComputers, "known_computers", tr_const!("Known computers"), I::Lock)
+        .tip(tr_const!("The users and computers met over a project folder on a share, with their keys, and the readers this computer lets in without asking: remove a key, a user or a reader")),
     d(C::Vault, "vault", tr_const!("Autodesk Vault"), I::Vault)
         .tool(ToolPane::Vault)
         .tip(tr_const!("Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault")),

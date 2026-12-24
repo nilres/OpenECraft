@@ -249,7 +249,7 @@ pub static TABS: &[Tab] = &[
             g("lighting", tr_const!("Lighting"), &[L(C::WorkspaceLighting)]),
             g("fluid", tr_const!("Fluid and process"), &[L(C::Process)]),
             g("integration", tr_const!("Integration"), &[L(C::Integration)]),
-            g("collaboration", tr_const!("Collaboration"), &[L(C::ProjectServer), S(C::Vault), S(C::CheckInVault)]),
+            g("collaboration", tr_const!("Collaboration"), &[L(C::ProjectServer), S(C::Vault), S(C::CheckInVault), S(C::KnownComputers)]),
         ],
     },
     Tab {

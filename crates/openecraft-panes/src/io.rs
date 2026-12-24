@@ -223,6 +223,10 @@ pub fn install_computer() {
     use openecraft_core::working_copy::{self, Computer, Store, FILE};
     use openecraft_ui::io::{read_setting, write_setting};
     if openecraft_ui::io::has_file_system() {
+        // The key of this user on this computer for the connections of shares, beside the record.
+        if let Some(dir) = openecraft_client::places::machine_data_dir("OpenECraft") {
+            openecraft_core::store::share::peer::set_device_dir(dir);
+        }
         if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
             log::error!("{e}");
         }
