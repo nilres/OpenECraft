@@ -66,7 +66,7 @@ fn the_list_pins_and_items_of_standards_are_commands() {
     // Refused: General anywhere but last, kinds a standard cannot hold yet, unknown kinds,
     // names that are no folder names, the items of General, items that are nowhere.
     assert!(run(&mut s, "set_standards", json!({ "order": "acme, general, nfpa" })).unwrap_err().contains("General"));
-    for kind in ["part", "dictionary", "report_scheme", "property"] {
+    for kind in ["part", "dictionary", "property_scheme", "property"] {
         let refused = run(&mut s, "copy_library_item", json!({ "kind": kind, "key": "x", "standard": "iec" })).unwrap_err();
         assert!(refused.contains("plot_frame"), "{kind}: {refused}");
         assert!(run(&mut s, "set_standards", json!({ "order": "iec", "kind": kind })).is_err(), "{kind}");
@@ -316,4 +316,146 @@ fn the_us_conventions_are_a_command() {
     assert!(openecraft_core::us::inches(prj));
     assert_eq!(prj.forms.default_frame, openecraft_core::frame::LADDER);
     assert!(frame_names(&mut s).iter().any(|n| n == openecraft_core::frame::LADDER), "the ladder frame is a built-in one");
+}
+
+#[test]
+fn title_blocks_of_a_standard_are_used_named_and_not_edited_in_general() {
+    let mut s = demo_session();
+    let items = |text: &str| json!({ "items": [{ "type": "Text", "pos": { "x": 5.0, "y": 9.0 }, "text": text, "size": 4.0, "anchor": "Left" }] });
+    run(&mut s, "set_title_block", json!({ "name": "Client", "items": items("general") })).unwrap();
+    s.project_mut().unwrap().pages[1].title_block = "Client".into();
+    s.project_mut().unwrap().pages[2].title_block = "Client".into();
+    s.project_mut().unwrap().pages[2].locked = true;
+    let pages = [1, 2].map(|i| s.project().unwrap().pages[i].name.clone());
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    // The same drawing in ACME changes no page.
+    let copied = run(&mut s, "copy_library_item", json!({ "kind": "title_block", "key": "Client", "standard": "acme" })).unwrap();
+    assert_eq!((copied["standard"].clone(), copied["changed"].clone()), (json!("acme"), json!([])));
+    let listed = |s: &mut Session| {
+        let all = run(s, "list_title_blocks", json!({})).unwrap();
+        let of = |name: &str| all["title_blocks"].as_array().unwrap().iter().find(|t| t["name"] == name).map(|t| (t["standard"].clone(), t["builtin"].clone()));
+        (of("Client").unwrap(), of("Standard").unwrap())
+    };
+    assert_eq!(listed(&mut s), ((json!("acme"), json!(false)), (Value::Null, json!(true))));
+    for (command, args) in [
+        ("set_title_block", json!({ "name": "Client", "items": items("edited") })),
+        ("rename_title_block", json!({ "name": "Client", "new_name": "Ours" })),
+        ("delete_title_block", json!({ "name": "Client" })),
+    ] {
+        let refused = run(&mut s, command, args).unwrap_err();
+        assert!(refused.contains("Client") && refused.contains("acme"), "{command}: {refused}");
+    }
+
+    // Pinned to General it is edited there; the answers name what changes, and which pages are released.
+    run(&mut s, "pin_library_item", json!({ "kind": "title_block", "key": "Client", "standard": "general" })).unwrap();
+    assert_eq!(listed(&mut s).0, (json!("general"), json!(false)));
+    run(&mut s, "set_title_block", json!({ "name": "Client", "items": items("edited") })).unwrap();
+    let change = |from: &str, to: &str| json!([{ "kind": "title_block", "key": "Client", "from": from, "to": to, "pages": pages, "released": [pages[1]], "report_blocks": [] }]);
+    let unpinned = run(&mut s, "pin_library_item", json!({ "kind": "title_block", "key": "Client", "standard": "" })).unwrap();
+    assert_eq!(unpinned["changed"], change("general", "acme"));
+    let off = run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
+    assert_eq!(off["changed"], change("acme", "general"));
+    let on = run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    assert_eq!(on["changed"], change("general", "acme"));
+    let removed = run(&mut s, "remove_library_item", json!({ "kind": "title_block", "key": "Client", "standard": "acme" })).unwrap();
+    assert_eq!(removed["changed"], change("acme", "general"));
+}
+
+#[test]
+fn changes_that_leave_pages_without_their_title_block_are_refused_naming_the_pages() {
+    let mut s = demo_session();
+    run(&mut s, "set_title_block", json!({ "name": "Client" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "title_block", "key": "Client", "standard": "acme" })).unwrap();
+    // Only ACME has it from here on.
+    s.project_mut().unwrap().forms.title_blocks.retain(|f| f.name != "Client");
+    run(&mut s, "set_page", json!({ "page": "2", "title_block": "Client" })).unwrap();
+    let before = s.project().unwrap().standards.clone();
+    for (command, args) in [
+        ("remove_library_item", json!({ "kind": "title_block", "key": "Client", "standard": "acme" })),
+        ("set_standards", json!({ "order": "general" })),
+        ("set_standards", json!({ "order": "nfpa", "kind": "title_block" })),
+    ] {
+        let refused = run(&mut s, command, args).unwrap_err();
+        assert!(refused.contains("Client") && refused.contains(" 2"), "{command}: {refused}");
+        assert_eq!(s.project().unwrap().standards, before, "{command} changed nothing");
+    }
+    // One that has the name of a built-in one leaves that one behind: nothing is lost.
+    let own = openecraft_core::forms::Form { name: "Compact".into(), items: Vec::new() };
+    s.project_mut().unwrap().standards.libraries.get_mut("acme").unwrap().title_block.push(own);
+    run(&mut s, "set_page", json!({ "page": "2", "title_block": "Compact" })).unwrap();
+    let removed = run(&mut s, "remove_library_item", json!({ "kind": "title_block", "key": "Compact", "standard": "acme" })).unwrap();
+    assert_eq!((removed["changed"][0]["from"].clone(), removed["changed"][0]["to"].clone()), (json!("acme"), Value::Null));
+}
+
+#[test]
+fn report_forms_of_a_standard_are_named_not_edited_in_general_and_not_lost() {
+    use openecraft_core::model::report_blocks::{ReportBlock, ReportPart};
+    use openecraft_core::model::{Page, PageKind, ReportId};
+    let mut s = demo_session();
+    let columns = |s: &mut Session, column: &str| run(s, "set_report_scheme", json!({ "name": "Compact", "kind": "device_list", "form": { "columns": [column] } }));
+    columns(&mut s, "Tag").unwrap();
+    let def = json!({ "name": "own_pages", "title": "Pages", "root": "page", "columns": [{ "header": "Page", "format": "page.name" }] }).to_string();
+    run(&mut s, "define_report", json!({ "definition": def })).unwrap();
+    {
+        let prj = s.project_mut().unwrap();
+        for (name, kind, scheme) in [("R1", "device_list", "Compact"), ("R2", "own_pages", "")] {
+            let id = prj.new_id();
+            let mut page = Page::new(id, name, "Report", PageKind::Report(ReportId::new(kind)));
+            page.report = Some(ReportPart { scheme: scheme.into(), ..Default::default() });
+            prj.pages.push(page);
+        }
+        prj.report_blocks.push(ReportBlock { name: "Devices".into(), kind: ReportId::new("device_list"), scheme: "Compact".into(), ..Default::default() });
+    }
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    for (kind, key) in [("report_scheme", "device_list/Compact"), ("report_definition", "own_pages")] {
+        run(&mut s, "copy_library_item", json!({ "kind": kind, "key": key, "standard": "acme" })).unwrap();
+    }
+    assert_eq!(run(&mut s, "list_report_schemes", json!({})).unwrap()[0]["standard"], "acme");
+    assert_eq!(run(&mut s, "list_report_definitions", json!({})).unwrap()[0]["standard"], "acme");
+    for (command, args) in [
+        ("set_report_scheme", json!({ "name": "Compact", "kind": "device_list", "form": {} })),
+        ("move_report_column", json!({ "kind": "device_list", "scheme": "Compact", "column": "Tag" })),
+        ("define_report", json!({ "definition": def })),
+        ("delete_report", json!({ "name": "own_pages" })),
+    ] {
+        let refused = run(&mut s, command, args).unwrap_err();
+        assert!(refused.contains("acme"), "{command}: {refused}");
+    }
+
+    // The scheme of General differs: the answer names the page and the block drawn with it.
+    run(&mut s, "pin_library_item", json!({ "kind": "report_scheme", "key": "device_list/Compact", "standard": "general" })).unwrap();
+    columns(&mut s, "Name").unwrap();
+    let unpinned = run(&mut s, "pin_library_item", json!({ "kind": "report_scheme", "key": "device_list/Compact", "standard": "" })).unwrap();
+    assert_eq!(unpinned["changed"], json!([{ "kind": "report_scheme", "key": "device_list/Compact", "from": "general", "to": "acme", "pages": ["R1"], "released": [], "report_blocks": ["Devices"] }]));
+
+    // Only ACME has them from here on: they are not lost without a word.
+    {
+        let prj = s.project_mut().unwrap();
+        prj.forms.schemes.clear();
+        prj.forms.report_defs.clear();
+    }
+    for (kind, key, users) in [("report_scheme", "device_list/Compact", "R1, Devices"), ("report_definition", "own_pages", "R2")] {
+        let refused = run(&mut s, "remove_library_item", json!({ "kind": kind, "key": key, "standard": "acme" })).unwrap_err();
+        assert!(refused.contains(key) && refused.contains(users), "{refused}");
+    }
+
+    // The form of a report may go: the report shows all its columns then.
+    let form = json!({ "columns": ["Tag"] });
+    s.project_mut().unwrap().standards.libraries.get_mut("acme").unwrap().put("report_form", "own_pages", Some(form)).unwrap();
+    assert!(run(&mut s, "resolve_library_item", json!({ "kind": "report_form", "key": "own_pages" })).unwrap()["standard"] == "acme");
+    let removed = run(&mut s, "remove_library_item", json!({ "kind": "report_form", "key": "own_pages", "standard": "acme" })).unwrap();
+    assert_eq!(removed["changed"], json!([{ "kind": "report_form", "key": "own_pages", "from": "acme", "to": null, "pages": ["R2"], "released": [], "report_blocks": [] }]));
+}
+
+#[test]
+fn the_kinds_a_standard_can_and_cannot_hold_are_listed_with_the_reason() {
+    let mut s = demo_session();
+    let shown = run(&mut s, "list_standards", json!({})).unwrap();
+    let (can, cannot) = (shown["can_hold"].as_array().unwrap(), shown["general_only"]["kinds"].as_array().unwrap());
+    assert!(can.contains(&json!("title_block")) && can.contains(&json!("symbol")) && cannot.contains(&json!("part")) && cannot.len() == 10);
+    assert!(shown["general_only"]["reason"].as_str().unwrap().contains("plant"));
+    let refused = run(&mut s, "set_standards", json!({ "order": "acme", "kind": "part" })).unwrap_err();
+    assert!(refused.contains("belong to the plant") && !refused.contains("yet"), "{refused}");
+    assert!(run(&mut s, "set_standards", json!({ "order": "acme", "kind": "check_scheme" })).unwrap_err().contains("yet"));
 }
