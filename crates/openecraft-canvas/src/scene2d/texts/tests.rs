@@ -13,13 +13,15 @@ const SECOND: &str = "second window";
 struct Screen {
     ctx: egui::Context,
     time: f64,
+    /// When the last frame asked for the next one.
+    next: Duration,
 }
 
 impl Screen {
     fn new() -> Screen {
         let ctx = egui::Context::default();
         ctx.set_embed_viewports(false);
-        Screen { ctx, time: 0.0 }
+        Screen { ctx, time: 0.0, next: Duration::MAX }
     }
 
     fn frame_of<T>(&mut self, viewport_id: ViewportId, mut f: impl FnMut(&Painter) -> T) -> T {
@@ -36,6 +38,7 @@ impl Screen {
             out = Some(f(ui.painter()));
         });
         output.textures_delta.clear();
+        self.next = output.viewport_output[&viewport_id].repaint_delay;
         out.expect("a frame")
     }
 
@@ -127,7 +130,9 @@ fn a_pan_lays_out_only_the_texts_that_come_near() {
         assert_eq!(w.frame(|p| show(p, &mut s, &mut t, x, 2.0)), laid(0));
     }
     assert!(same(&first, &s), "nothing to send");
-    assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 2950.0, 2.0)), laid(1));
+    // 100 mm beyond the edge: laid out before it is seen.
+    assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 2700.0, 2.0)), laid(1));
+    assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 2950.0, 2.0)), laid(0));
     // And back: the first text was kept.
     assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 0.0, 2.0)), laid(0));
     assert!(Arc::ptr_eq(&first[0], &s.chunks[0].geometry));
@@ -152,8 +157,14 @@ fn a_zoom_scales_the_texts_and_lays_them_out_when_it_rests() {
     let mut s = scene(&[(10.0, 5.0, Ink::Text), (50.0, 1.0, Ink::Text)], None);
     assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 0.0, 1.0)), laid(1));
     let first = kept(&s);
+    // egui asks for some frames of its own at first.
+    for _ in 0..3 {
+        w.frame(|p| show(p, &mut s, &mut t, 0.0, 1.0));
+    }
+    assert!(w.next > Duration::from_secs(1), "at rest: {:?}", w.next);
     assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 0.0, 1.2)), laid(0));
     assert!(same(&first, &s));
+    assert!(w.next <= Duration::from_secs_f64(REST), "a frame for when it rests, without any input: {:?}", w.next);
     // It comes into sight while the zoom goes on; the painter shows it at once too.
     assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 0.0, 4.0)), laid(1));
     w.time += 0.1;
@@ -162,6 +173,7 @@ fn a_zoom_scales_the_texts_and_lays_them_out_when_it_rests() {
     assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 0.0, 4.0)), laid(1), "the first at its new size");
     assert!(!Arc::ptr_eq(&first[0], &s.chunks[0].geometry));
     assert_eq!(w.frame(|p| show(p, &mut s, &mut t, 0.0, 4.0)), laid(0));
+    assert!(w.next > Duration::from_secs(1), "nothing left to wait for: {:?}", w.next);
 }
 
 #[test]
@@ -224,4 +236,29 @@ fn windows_of_different_scale_keep_their_texts() {
     }
     // A window moved to a screen of the other scale lays its texts out for it.
     assert_eq!(w.frame_of(second, |p| show(p, &mut a, &mut ta, 0.0, 2.0)).texts, 1);
+}
+
+/// The browser draws emoji in their own colours: they take the opacity of the ink, not its colour.
+#[test]
+fn a_glyph_with_colours_of_its_own_is_not_tinted() {
+    use egui::epaint::text::{GlyphBitmap, GlyphRasterizer, RasterizedGlyph};
+    let mut w = Screen::new();
+    w.ctx.add_glyph_rasterizer(GlyphRasterizer::new("test", |_| {
+        let image = egui::ColorImage::filled([8, 8], Color32::RED);
+        Some(RasterizedGlyph { bitmap: GlyphBitmap { image, offset_px: vec2(0.0, -8.0), is_color: true }, advance_px: 8.0 })
+    }));
+    let mut b = SceneBuilder::default();
+    // The second is in no font.
+    for (i, text) in ["A", "\u{10FFFD}"].into_iter().enumerate() {
+        b.item(Some(i as u64));
+        b.text(p(10.0, 50.0), text, 5.0, Anchor::Left, VAnchor::Bottom, Ink::Selected);
+    }
+    let mut s = b.finish(None);
+    let (mut t, pal) = (Texts::default(), Palette::with_sheet(false, false));
+    let colours = w.frame(|p| {
+        let view = View::of(p, Pos2::ZERO, 2.0, &pal);
+        s.lay_out(&mut t, p, &view);
+        [0, 1].map(|i| s.chunks[i].geometry.vertices.iter().map(|v| view.vertex(v).color).collect::<Vec<_>>())
+    });
+    assert_eq!(colours, [vec![pal.ink(Ink::Selected); 4], vec![Color32::WHITE; 4]]);
 }
