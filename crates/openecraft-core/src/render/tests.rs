@@ -1931,6 +1931,18 @@ fn the_diagonal_takes_the_colour_of_its_wire() {
 }
 
 #[test]
+fn a_page_after_the_first_shows_the_colours_of_its_wires() {
+    let mut prj = Project { wire_colors: true, ..Default::default() };
+    let mut page = Page::new(2, "2", "", PageKind::Schematic);
+    page.wires.push(Wire { id: 1, a: p(60., 60.), b: p(140., 60.), color: "RD".into(), ..Default::default() });
+    prj.pages.push(page);
+    let an = Analysis::build(&prj);
+    let mut draw = Rec::default();
+    draw_page(&mut draw, &prj, &an.index, &an, 1, &Opts::default());
+    assert!(draw.lines.contains(&Ink::Color(crate::potentials::color_parts("RD")[0])));
+}
+
+#[test]
 fn a_t_junction_drawn_as_a_dot_keeps_its_wires_straight() {
     let lines = drawn(&tee_page(true), &[]);
     assert_eq!(inks(&lines, p(100., 60.), p(140., 60.)), vec![Ink::Wire]);

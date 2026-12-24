@@ -34,7 +34,8 @@ not into the geometry instancing saves. PR 5 is left for the memory of many cach
 PR 7 built otherwise than planned: a drag still records the whole page in every frame. The profile of a drag frame
 showed that the recording did not go into the objects of the page (about 21 symbols) but into its potentials: the
 colours and numbers of its wires were read from every wire of their nets, on all pages, and `wire_colors` did so for
-every net of the project. They now give the values of the page alone and find the wires of a net in one pass. The
+every net of the project. They now give the values of the page alone and find the wires of a net in one pass; a
+potential on many pages is still read whole for its colour, so a part of the frame grows with the project. The
 median drag frame of the 1,000 pages went from 58 to 17 ms (95th percentile 70 to 24 ms, on a busy desktop), with and
 without the scene, and moved wires would need the same values in a partial recording. `Opts::only` is left: what an
 object that stays still is drawn from (its neighbours, references, structure boxes, placed properties, the core labels

@@ -354,3 +354,20 @@ fn the_wires_of_a_net_are_found_in_any_order() {
         net.wires.reverse();
     }
 }
+
+#[test]
+#[allow(deprecated)]
+fn a_number_comes_from_a_point_on_the_wire_else_from_the_wire_of_the_lowest_id() {
+    let p = openecraft_core::geom::p;
+    let mut prj = Project::default();
+    for (id, number) in [(8, "W8"), (7, "W7"), (9, "W9")] {
+        prj.pages[0].wires.push(Wire { id, a: p(10., 10. * id as f32), b: p(50., 10. * id as f32), number: number.into(), ..Default::default() });
+    }
+    let net = Net { wires: vec![(0, 8), (0, 7), (0, 9)], ..Default::default() };
+    assert_eq!(number_of(&prj, &net), "W7");
+    // A point that names a wire it does not lie on gives nothing.
+    prj.pages[0].conn_defs.push(ConnDef { id: 20, pos: p(30., 200.), line: 8, t: 0.5, number: "P".into(), ..Default::default() });
+    assert_eq!(number_of(&prj, &net), "W7");
+    prj.pages[0].conn_defs[0].pos = p(30., 80.);
+    assert_eq!(number_of(&prj, &net), "P");
+}

@@ -3586,12 +3586,22 @@ impl Dragged {
         (Some(at), Event::PointerMoved(Pos2::ZERO))
     }
 
+    /// Where the selected objects are in the project of each window.
+    fn places(&self) -> [Vec<Option<R>>; 2] {
+        self.windows.each_ref().map(|(w, session, _)| w.ed.selection.iter().map(|id| ops::item_bounds(&session.prj.symbol_table(), &session.prj.pages[0], *id)).collect())
+    }
+
     /// Presses at `from` and moves by `steps`, two frames each: the second shows what the session made of the first.
+    /// Every selected object moves in every step.
     fn drag(&mut self, what: &str, from: P, steps: &[P]) {
         self.frame(what, false, &[Self::moved(from)]);
         self.frame(what, true, &[Self::button(from, true)]);
         for (i, step) in steps.iter().enumerate() {
+            let before = self.places();
             assert!(self.frame(&format!("{what}, step {i}"), true, &[Self::moved(from + *step)]), "{what}, step {i}: nothing moved");
+            let after = self.places();
+            assert!(!after[0].is_empty() && after[0] == after[1], "{what}, step {i}: {after:?}");
+            assert!(before[0].iter().zip(&after[0]).all(|(a, b)| b.is_some() && a != b), "{what}, step {i}: {before:?} {after:?}");
             self.frame(&format!("{what}, after step {i}"), true, &[]);
         }
     }
