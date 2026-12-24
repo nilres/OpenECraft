@@ -1483,6 +1483,7 @@ impl App {
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
+        self.assistant.programs.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1514,6 +1515,7 @@ impl App {
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
+        self.assistant.programs.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();

@@ -690,3 +690,25 @@ fn a_paused_program_waits_while_the_user_edits_and_goes_on() {
     assert_eq!(app.session.prj.strips["-X9"].spares, 40);
     assert!(app.session.prj.pages.iter().any(|p| p.description == "Changed by the user"));
 }
+
+#[test]
+fn a_program_changes_the_project_it_was_asked_for_in_when_another_is_in_front() {
+    let (mut app, ctx, answer) = app_running("oec.add_strip({ strip: '-X9' }); 7");
+    app.open_project_window(demo_project(), None);
+    let other = app.parked.last().unwrap().project;
+    app.activate(other);
+    let before = project(&app.session);
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!(result["isError"], false, "{result}");
+    assert_eq!((app.current, project(&app.session) == before), (other, true), "the project in front stays as it was");
+    assert!(app.session_of(crate::projects::MAIN).unwrap().prj.strips.contains_key("-X9"));
+}
+
+#[test]
+fn a_program_ends_without_a_result_when_another_project_takes_the_place_of_its_own() {
+    let (mut app, ctx, answer) = app_running("oec.add_strip({ strip: '-X9' }); 7");
+    app.replace_project(demo_project(), None);
+    let result = finish(&mut app, &ctx, &answer);
+    assert_eq!((result["isError"].clone(), result["structuredContent"]["code"].clone()), (json!(true), json!("cancelled")), "{result}");
+    assert!(!app.assistant.programs.is_running() && !app.session.prj.strips.contains_key("-X9"));
+}

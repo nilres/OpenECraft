@@ -383,7 +383,7 @@ impl App {
     fn run_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, view: &mut (usize, Vec<u64>), from: fn(openecraft_assistant::endpoint::Incoming) -> Asker) {
         let program = mcp::called(&inc.message).filter(|(tool, _)| tool == RUN_CODE.name && openecraft_ui::io::threads());
         match program.and_then(|(_, args)| program_of(&args)) {
-            Some((code, dry_run)) => self.assistant.programs.push(Program { from: from(inc), code, dry_run }),
+            Some((code, dry_run)) => self.assistant.programs.push(Program { from: from(inc), project: self.current, code, dry_run }),
             None => self.answer_external(ctx, inc, view, None),
         }
     }
@@ -392,28 +392,44 @@ impl App {
     fn programs_frame(&mut self, ctx: &egui::Context, view: &mut (usize, Vec<u64>)) {
         let call = self.assistant.agent.beside().and_then(|c| program_of(&c.args));
         if let Some((code, dry_run)) = call.filter(|_| !self.assistant.programs.of_chat()) {
-            self.assistant.programs.push(Program { from: Asker::Chat, code, dry_run });
+            self.assistant.programs.push(Program { from: Asker::Chat, project: self.current, code, dry_run });
         }
-        match self.assistant.programs.take() {
-            Some((from, Ran { result: Ok((value, Some(made))), generation })) => {
+        if let Some((from, ran)) = self.assistant.programs.take() {
+            // Another project may be in front by now: the result goes to the one the program ran on.
+            if ran.project == self.current || self.session_of(ran.project).is_none() {
+                self.program_result(ctx, from, ran, view);
+            } else {
+                self.with_project(ran.project, |app| {
+                    let mut view = app.agent_view();
+                    app.program_result(ctx, from, ran, &mut view);
+                });
+            }
+        }
+        if let Some(project) = self.assistant.programs.due() {
+            let approvals = self.assistant.settings.approvals.clone();
+            let allowed = move |name: &str| approvals.everything || approvals.always.contains(name);
+            self.with_project(project, |app| {
+                app.session.commit(true);
+                let (prj, generation) = (Project::clone(&app.session.prj), app.session.prj.generation());
+                app.assistant.programs.start(ctx, app.plugins.clone(), prj, generation, allowed);
+            });
+        }
+    }
+
+    /// The program ended on the project in `session`: what it made is applied, or merged first with the edits made meanwhile.
+    fn program_result(&mut self, ctx: &egui::Context, from: Asker, ran: Ran, view: &mut (usize, Vec<u64>)) {
+        match ran {
+            Ran { result: Ok((value, Some(made))), project, generation } => {
                 // An edit still open is a step of its own before the program's.
                 self.session.commit(true);
                 let now = self.session.prj.generation();
                 if now == generation {
-                    self.program_ended(ctx, from, Ran { result: Ok((value, Some(made))), generation }, view);
+                    self.program_ended(ctx, from, Ran { result: Ok((value, Some(made))), project, generation }, view);
                 } else {
-                    self.assistant.programs.merge(ctx, from, value, made, Project::clone(&self.session.prj), now);
+                    self.assistant.programs.merge(ctx, from, value, made, Project::clone(&self.session.prj), (project, now));
                 }
             }
-            Some((from, ran)) => self.program_ended(ctx, from, ran, view),
-            None => {}
-        }
-        if self.assistant.programs.due() {
-            self.session.commit(true);
-            let approvals = self.assistant.settings.approvals.clone();
-            let allowed = move |name: &str| approvals.everything || approvals.always.contains(name);
-            let (prj, generation) = (Project::clone(&self.session.prj), self.session.prj.generation());
-            self.assistant.programs.start(ctx, self.plugins.clone(), prj, generation, allowed);
+            ran => self.program_ended(ctx, from, ran, view),
         }
     }
 
