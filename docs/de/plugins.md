@@ -513,7 +513,12 @@ Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `poi
 nicht). `required` ist standardmäßig `true`. Ein Parameter kann außerdem
 `values` (die feste Menge, die ein Text annehmen darf), `minimum` und `maximum`
 (einer Zahl) und einen `default` angeben; der Host prüft sie und zeigt sie im
-JSON-Schema des Werkzeugs (`enum`, `minimum`, `maximum`, `default`).
+JSON-Schema des Werkzeugs (`enum`, `minimum`, `maximum`, `default`). `file` sagt, ob ein
+`str`-Parameter eine Datei oder einen Ordner nennt: Der MCP-Server hält eine solche Datei
+in `OPENECRAFT_MCP_ROOT` und liest einen relativen Pfad von dort aus. Ohne `file` richtet
+er sich nach dem Namen des Parameters (`path`, `output`, `folder`, `target`, `base`,
+`template`, …); geben Sie also `"file": true` für eine Datei unter einem anderen Namen an
+und `"file": false` für einen Text, der nur so heißt. Ein Host davor ignoriert `file`.
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),
@@ -882,9 +887,12 @@ keine andere Verbindung.
 Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
 (`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
-eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst, oder
-`external`) und `remove_shield` bearbeiten die Schirme, und `list_cable_cores` listet Adern und
-Schirme mit ihren IDs. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
+eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst,
+`external` oder `none` für ein Kabel ohne Schirm) und `remove_shield` bearbeiten die Schirme, und
+`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden. Der Schirm über alle Adern
+oder einer mit dem Umfang `none` sagt, ob das Kabel geschirmt ist und wo sein Schirm aufgelegt
+ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `shielded` und
+`shield_ends` einer älteren Datei werden zu diesem Schirm. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
 meldet eine Ader, deren Verbindung nicht gezeichnet ist, eine Verbindung, die zwei Adern führen,
 und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leiter behalten
 `cable` und `core`, bis stattdessen die Adern gelesen werden.

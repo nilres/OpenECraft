@@ -155,6 +155,14 @@ fn a_project_folder_without_core_rows_gets_them_when_it_is_opened() {
     let mut prj = openecraft_core::sample::demo_project();
     let synced = carried(&prj);
     assert!(!synced.is_empty());
+    // As such a folder has them: the cores on the wires (plan 2.29 PR 3b-2 moves them onto the rows).
+    for tag in prj.cables.iter().map(|c| c.tag.clone()).collect::<Vec<_>>() {
+        for (pi, id, core) in openecraft_core::line::cores_of(&prj, &tag) {
+            if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == id) {
+                w.core = core;
+            }
+        }
+    }
     prj.cables.iter_mut().for_each(|c| c.core_rows.clear());
     ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
     let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
@@ -904,7 +912,7 @@ fn save_to_a_project_file_of_a_drawing_that_cannot_be_read_writes_nothing() {
 fn further_placements_follow_the_edits_of_the_tools() {
     use openecraft_core::model::{Page, PageKind, SymbolInst};
     let symbol = |id: u64, function: u64, text: &str| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), function, function_text: text.into(), ..Default::default() };
-    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)].into(), next_id: 1000, ..Default::default() };
     prj.pages[0].symbols.push(symbol(100, 0, "Pump"));
     prj.pages[1].symbols.push(symbol(200, 100, ""));
     let mut s = session();

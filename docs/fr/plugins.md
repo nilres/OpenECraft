@@ -514,7 +514,12 @@ antérieur ne le connaît pas). `required` vaut `true` par défaut. Un paramètr
 peut aussi déclarer `values` (l'ensemble fixe qu'un texte peut prendre),
 `minimum` et `maximum` (d'un nombre) et un `default` ; l'hôte les vérifie et
 les montre dans le JSON Schema de l'outil (`enum`, `minimum`, `maximum`,
-`default`).
+`default`). `file` indique si un paramètre `str` nomme un fichier ou un dossier : le
+serveur MCP garde un tel fichier dans `OPENECRAFT_MCP_ROOT` et lit un chemin relatif à
+partir de là. Sans `file`, il se fie au nom du paramètre (`path`, `output`, `folder`,
+`target`, `base`, `template`, …) ; déclarez donc `"file": true` pour un fichier sous un
+autre nom et `"file": false` pour un texte qui en porte seulement le nom. Un hôte
+antérieur ignore `file`.
 
 Un modèle d'appareil de `device_models` est fait de données : les `symbols` (clés) qu'il
 représente, le `kind` de la fonction comme dans les articles (`Coil`, `Signal`, `No`, …),
@@ -885,8 +890,11 @@ Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route
 `assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
 marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
-couvre, ou `external`) et `remove_shield` modifient les blindages, et `list_cable_cores` liste
-conducteurs et blindages avec leurs ID. Un câble collé ne porte aucune liaison. La vérification
+couvre, `external` ou `none` pour un câble sans blindage) et `remove_shield` modifient les
+blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités. Le
+blindage sur tous les conducteurs, ou un d'étendue `none`, dit si le câble est blindé et où son
+blindage est raccordé (`set_cable_shield` l'écrit) ; sans lui, le type et le bus du câble le
+disent. `add_shield` avec le contraire de ce blindage le change au lieu d'en ajouter un autre. `shielded` et `shield_ends` d'un fichier plus ancien deviennent ce blindage. Un câble collé ne porte aucune liaison. La vérification
 `cable_cores` signale un conducteur dont la liaison n'est pas dessinée, une liaison portée par
 deux conducteurs, et des données ou un blindage de groupe sur un conducteur que le câble n'a
 pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.

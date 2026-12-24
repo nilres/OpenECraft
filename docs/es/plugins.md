@@ -507,7 +507,12 @@ un anfitrión anterior no lo conoce). `required` es `true`
 por defecto. Un parámetro también puede declarar `values` (el conjunto fijo
 que puede tomar un texto), `minimum` y `maximum` (de un número) y un
 `default`; el anfitrión los comprueba y los muestra en el JSON Schema de la
-herramienta (`enum`, `minimum`, `maximum`, `default`).
+herramienta (`enum`, `minimum`, `maximum`, `default`). `file` indica si un parámetro
+`str` nombra un archivo o una carpeta: el servidor MCP mantiene ese archivo dentro de
+`OPENECRAFT_MCP_ROOT` y lee una ruta relativa desde allí. Sin `file` se guía por el
+nombre del parámetro (`path`, `output`, `folder`, `target`, `base`, `template`, …);
+declare por tanto `"file": true` para un archivo con otro nombre y `"file": false` para
+un texto que solo se llama así. Un anfitrión anterior ignora `file`.
 
 Un modelo de dispositivo de `device_models` son datos: los `symbols` (claves) que
 representa, el `kind` de la función como en las piezas (`Coil`, `Signal`, `No`, …), el
@@ -878,9 +883,12 @@ otra conexión.
 Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): `assign_core`
 (`cable`, `core`, `connection` como la `key` de `list_connections`; sin ella, el conductor
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
-conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre, o
-`external`) y `remove_shield` editan las pantallas, y `list_cable_cores` lista conductores y
-pantallas con sus ID. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
+conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre,
+`external` o `none` para un cable sin pantalla) y `remove_shield` editan las pantallas, y
+`list_cable_cores` lista conductores y pantallas con sus ID y extremos. La pantalla sobre todos
+los conductores, o una de extensión `none`, indica si el cable está apantallado y dónde se
+conecta su pantalla (`set_cable_shield` la escribe); sin ella lo indican el tipo y el bus del
+cable. `add_shield` con lo contrario de esa pantalla la cambia en lugar de añadir otra. `shielded` y `shield_ends` de un archivo anterior pasan a ser esa pantalla. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
 informa de un conductor cuya conexión no está dibujada, una conexión que llevan dos
 conductores, y datos o una pantalla de grupo en un conductor que el cable no tiene. Los hilos
 conservan `cable` y `core` hasta que se lean los conductores en su lugar.
