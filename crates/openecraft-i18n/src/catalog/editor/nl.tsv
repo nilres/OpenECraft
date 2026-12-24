@@ -1,6 +1,6 @@
-# English<TAB>Nederlands – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaal {}
   (built-in)	  (ingebouwd)
+# English<TAB>Nederlands – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(als de ruimte)
 (choose a part)	(kies een artikel)
 (choose)	(kiezen)
