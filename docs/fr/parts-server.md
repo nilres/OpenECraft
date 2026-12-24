@@ -226,6 +226,8 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   caractères, les autres champs au plus 256 (description, note, caractéristiques
   techniques, homologations et fiche technique 20000), le catalogue qu'un article nomme
   doit exister, et un import refuse un fichier qui contient deux fois un numéro d'article.
+  Un `/` dans le numéro est conservé (`TB.LNPG/M63`) ; un `\`, un `/` au début ou à la
+  fin, `//` et un segment de chemin `.` ou `..` sont refusés.
   Les contrôles de fichiers du contrôle qualité s'appliquent à chaque import : un article
   dont l'image n'est pas en base64 ou dont le fichier porterait le nom d'un modèle 3D est
   laissé de côté et listé dans la réponse (`failed`), les autres sont importés. Un article

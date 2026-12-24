@@ -23,7 +23,7 @@ use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::parts::vec3::Orbit;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::routing3d;
+use openecraft_core::routing3d::{self, manual};
 use openecraft_core::potentials::Palette as WireColors;
 use egui::{vec2, Color32, Key, PointerButton, Pos2, Rect, RichText, Sense, Shape, Stroke, Vec2};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -143,6 +143,8 @@ struct MoveDrag {
     start: P,
     originals: Vec<(u64, f32, f32)>,
     resize: Option<ProfileResize>,
+    /// How it all stood when the drag began.
+    before: Option<manual::Before>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -169,6 +171,13 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
         Some(ProfileEnd::Start)
     } else {
         Some(ProfileEnd::End)
+    }
+}
+
+/// The routes laid by hand go along with the items dragged ([`manual::go_along`]).
+fn go_along(prj: &mut CopyOnWrite<'_>, an: &Analysis, drag: &MoveDrag) {
+    if let Some(before) = drag.before.as_ref().filter(|b| b.moved(prj)) {
+        manual::go_along(prj.write(), &an.routing, before);
     }
 }
 
@@ -759,6 +768,8 @@ pub struct PanelUi {
     fit_pending: bool,
     start: Option<P>,
     drag: Option<MoveDrag>,
+    /// How the items stood before a value of theirs is changed in the properties.
+    moved_from: Option<manual::Before>,
     cam: Option<Orbit>,
     /// View the 3D camera glides to, and the camera as this frame left it.
     cam_goal: Option<(Orbit, Orbit)>,
@@ -1038,6 +1049,7 @@ impl Default for PanelUi {
             fit_pending: true,
             start: None,
             drag: None,
+            moved_from: None,
             cam: None,
             cam_goal: None,
             device_filter: String::new(),
@@ -2044,9 +2056,21 @@ impl PanelUi {
 
     // ------------------------------------------------------------------ properties
 
-    #[allow(clippy::too_many_lines)]
     pub fn properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, db: &PartsDb) {
         let Some(ei) = self.enclosure_index(prj) else { return };
+        let before = manual::Before::of(prj, ei);
+        self.item_properties(ui, prj, ei, an, db);
+        // While a value is dragged or typed the slots go along from where they were before that.
+        if let Some(before) = before.filter(|b| b.moved(prj)) {
+            manual::go_along(prj, &an.routing, self.moved_from.get_or_insert(before));
+        }
+        if !ui.input(|i| i.pointer.any_down()) && !ui.ctx().egui_wants_keyboard_input() {
+            self.moved_from = None;
+        }
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn item_properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, an: &Analysis, db: &PartsDb) {
         if let Some(wi) = self.wire_index(an) {
             ui_kit::card(ui, |ui| self.wire_properties(ui, prj, an, wi));
             return;
@@ -4570,6 +4594,7 @@ impl PanelUi {
                 let e = &mut prj.write().layout.enclosures[ei];
                 panel::capture_anchors(e, &moved);
                 panel::pairs::release_moved(e, &moved);
+                go_along(prj, an, &drag);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -5193,7 +5218,7 @@ impl PanelUi {
                 .and_then(|i| profile_end_hit(i, q, 8.0 / self.zoom).map(|end| ProfileResize { id: i.id, end, original: i.clone() }));
             if let Some(resize) = resize {
                 self.selected_wire = None;
-                self.drag = Some(MoveDrag { start: q, originals: Vec::new(), resize: Some(resize) });
+                self.drag = Some(MoveDrag { start: q, originals: Vec::new(), resize: Some(resize), before: None });
             } else if let Some(id) = hit(e, q) {
                 self.selected_wire = None;
                 if !self.selection.contains(&id) {
@@ -5210,7 +5235,7 @@ impl PanelUi {
                     }
                 }
                 let originals = e.items.iter().filter(|i| ids.contains(&i.id)).map(|i| (i.id, i.x, i.y)).collect();
-                self.drag = Some(MoveDrag { start: q, originals, resize: None });
+                self.drag = Some(MoveDrag { start: q, originals, resize: None, before: manual::Before::of(prj, ei) });
             }
         }
         // The items are put where the pointer is: a frame it did not move in writes nothing.
@@ -5260,6 +5285,7 @@ impl PanelUi {
                 let e = &mut prj.write().layout.enclosures[ei];
                 panel::capture_anchors(e, &changed);
                 panel::pairs::release_moved(e, &changed);
+                go_along(prj, an, &drag);
             }
         }
 

@@ -1744,7 +1744,9 @@ d'abord dessus), puis cliquez sur les surfaces où il passe.
 
 - **Sur une surface :** un point de passage est sur une face de l'enveloppe, sur un plan
   de montage, sur le fond d'une goulotte ou dans une fente de sa paroi, et suit quand le
-  plan ou la goulotte est déplacé. Au-dessus de la paroi d'une goulotte, il s'accroche à la
+  plan ou la goulotte est déplacé. La fente par laquelle un parcours entre dans une goulotte
+  près de son appareil suit quand l'appareil est déplacé le long de la goulotte. Au-dessus de
+  la paroi d'une goulotte, il s'accroche à la
   fente la plus proche. La vue 3D dessine le parcours là où sont ses points de passage ; les
   parcours posés par le programme lui font place. En sortant par le côté d'une goulotte, il
   passe au-dessus du bord fermé de la paroi.
@@ -1808,13 +1810,16 @@ rayon plus petit, qu'un message indique (`laid_radius_mm` dans les réponses des
 **Dégainer un câble.** Un câble trop épais pour les fentes d'une goulotte peut finir avant
 l'appareil : *Dégainer à partir d'ici* dans le menu contextuel d'un câble arrête sa gaine là où
 l'on a fait le clic droit, à l'extrémité du câble la plus proche de cet endroit. À partir de
-là, ses conducteurs vont un par un à leurs bornes, dans leurs couleurs, aussi par les fentes ;
-chacun peut être posé à la main et suivre un autre parcours comme un fil. La même entrée à un
+là, ses conducteurs vont un par un à leurs bornes, dans leurs couleurs, aussi par les fentes.
+Ils quittent la gaine dans le sens où arrive le câble et ne se courbent qu'après. Chacun peut être posé à la main et suivre un autre parcours comme un fil. La même entrée à un
 autre endroit déplace la fin de la gaine, *Gaine jusqu'à l'appareil* l'annule. La longueur
 dégainée est celle du plus long conducteur avec la réserve d'un fil, arrondie au pas de coupe
 des fils supérieur (1 cm sauf autre réglage) ; elle fait partie de la longueur de coupe du
 câble. Un message nomme les câbles plus épais qu'une fente qu'ils traversent, et les câbles
-blindés sans rail de blindage près de la fin de leur gaine. Commande : `strip_cable` avec
+blindés sans rail de blindage près de la fin de leur gaine. Quand les conducteurs d'un câble
+vont à plusieurs appareils à une extrémité, chacun va au sien dès que le câble y est dégainé ;
+sinon le câble finit à l'appareil où vont la plupart de ses conducteurs, et un message nomme les
+bornes des autres. Commande : `strip_cable` avec
 `key`, `end` (1 ou 2) et `point` ; sans point, elle annule le dégainage.
 
 **Couches dans les goulottes.** Les fils sont dans une goulotte à la hauteur où ils
