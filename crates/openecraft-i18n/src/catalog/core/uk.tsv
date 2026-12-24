@@ -265,7 +265,6 @@ Cannot delete {}: {}	Не вдалося видалити {}: {}
 Cannot read the DWG file: {}	Не вдається прочитати файл DWG: {}
 Cannot read the position switch: {}	Не вдається прочитати кінцевий вимикач: {}
 Cannot read the simulation step: {}	Не вдається прочитати крок симуляції: {}
-Cannot run git: {}	Не вдається запустити git: {}
 Canteen, break room	Їдальня, кімната відпочинку
 Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний

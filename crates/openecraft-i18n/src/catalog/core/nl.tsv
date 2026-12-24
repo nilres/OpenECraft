@@ -266,7 +266,6 @@ Cannot delete {}: {}	Kan {} niet verwijderen: {}
 Cannot read the DWG file: {}	Kan het DWG-bestand niet lezen: {}
 Cannot read the position switch: {}	Kan de positieschakelaar niet lezen: {}
 Cannot read the simulation step: {}	Kan de simulatiestap niet lezen: {}
-Cannot run git: {}	Kan git niet uitvoeren: {}
 Canteen, break room	Kantine, pauzeruimte
 Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads

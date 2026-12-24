@@ -383,7 +383,6 @@ Cannot delete {}: {}	Kohdetta {} ei voi poistaa: {}
 Cannot read the DWG file: {}	DWG-tiedostoa ei voi lukea: {}
 Cannot read the position switch: {}	Asentokytkintä ei voi lukea: {}
 Cannot read the simulation step: {}	Simulaation askelta ei voi lukea: {}
-Cannot run git: {}	gitiä ei voi suorittaa: {}
 Canteen, break room	Ruokala, taukotila
 Capacitive sensor, 2-wire	Kapasitiivinen anturi, 2-johtiminen
 Capacitive sensor, 3-wire	Kapasitiivinen anturi, 3-johtiminen

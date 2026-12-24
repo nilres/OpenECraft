@@ -265,7 +265,6 @@ Cannot delete {}: {}	{} silinemiyor: {}
 Cannot read the DWG file: {}	DWG dosyası okunamıyor: {}
 Cannot read the position switch: {}	Konum şalteri okunamıyor: {}
 Cannot read the simulation step: {}	Simülasyon adımı okunamıyor: {}
-Cannot run git: {}	git çalıştırılamıyor: {}
 Canteen, break room	Kantin, dinlenme odası
 Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli

@@ -266,7 +266,6 @@ Cannot delete {}: {}	Não é possível excluir {}: {}
 Cannot read the DWG file: {}	Não é possível ler o arquivo DWG: {}
 Cannot read the position switch: {}	Não é possível ler a chave de posição: {}
 Cannot read the simulation step: {}	Não é possível ler o passo da simulação: {}
-Cannot run git: {}	Não é possível executar o git: {}
 Canteen, break room	Refeitório, sala de descanso
 Capacitive sensor, 2-wire	Sensor capacitivo, 2 fios
 Capacitive sensor, 3-wire	Sensor capacitivo, 3 fios
