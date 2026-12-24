@@ -4643,7 +4643,7 @@ impl PanelUi {
         }
         match self.tool.clone() {
             _ if navigating => {}
-            Tool::Select if self.rule_pick.is_some() && self.face == Face::Plate => self.pick_for_rule(&resp, &painter, prj, ei, rect),
+            Tool::Select if self.rule_pick.is_some() && self.face == Face::Plate => self.pick_for_rule(&resp, prj, ei, plate),
             Tool::Select if text_on => {
                 let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
                 self.text_input(ui, &resp, prj, ei, rect, kb);
@@ -4880,6 +4880,7 @@ impl PanelUi {
             if self.show_network {
                 self.draw_network_2d(&painter, prj, an, ei, &to_screen);
             }
+            self.draw_rule_pick(&painter, prj, ei, plate, &to_screen);
         } else if self.in_room {
             self.draw_pipe_runs(&painter, prj, ei, &to_screen);
         }

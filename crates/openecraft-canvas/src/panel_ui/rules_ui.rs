@@ -54,6 +54,9 @@ impl Loads {
     }
 }
 
+/// How far beside a path (pixels) it is still chosen.
+const PICK: f32 = 4.0;
+
 /// A stretch or junction of the network without a load.
 const EMPTY: Color32 = Color32::from_rgb(120, 130, 145);
 
@@ -214,22 +217,22 @@ impl PanelUi {
         }
     }
 
-    /// The click that chooses the duct or path of a rule in the front view.
-    pub(super) fn pick_for_rule(&mut self, resp: &egui::Response, painter: &egui::Painter, prj: &mut CopyOnWrite<'_>, ei: usize, rect: Rect) {
-        let Some(at) = resp.interact_pointer_pos().or(resp.hover_pos()) else { return };
-        let found = object_at(prj, ei, self.s2w(rect, at), 4.0 / self.zoom);
+    /// The duct or path under the pointer (`at`, plate coordinates) while one is chosen for a rule.
+    pub(super) fn draw_rule_pick(&self, painter: &egui::Painter, prj: &Project, ei: usize, at: Option<P>, to_screen: &dyn Fn(P) -> Pos2) {
+        let Some(found) = at.filter(|_| self.rule_pick.is_some()).and_then(|q| object_at(prj, ei, q, PICK / self.zoom)) else { return };
         let e = &prj.layout.enclosures[ei];
-        let to_screen = |q: P| rect.min + self.offset + egui::vec2(q.x, q.y) * self.zoom;
-        if let Some(d) = found.and_then(|id| e.item(id)) {
+        if let Some(d) = e.item(found) {
             let r = Rect::from_two_pos(to_screen(p(d.x, d.y)), to_screen(p(d.x + d.w, d.y + d.h)));
             painter.rect_stroke(r, 0.0, Stroke::new(2.5, wire_highlight()), egui::StrokeKind::Inside);
-        } else if let Some(path) = e.paths.iter().find(|x| Some(x.id) == found) {
+        } else if let Some(path) = e.paths.iter().find(|x| x.id == found) {
             painter.add(Shape::line(path.points.iter().map(|q| to_screen(e.over_plate(*q).0)).collect(), Stroke::new(4.0, wire_highlight())));
         }
-        if !resp.clicked() {
-            return;
-        }
-        match found {
+    }
+
+    /// The click (at `at`, plate coordinates) that chooses the duct or path of a rule in the front view.
+    pub(super) fn pick_for_rule(&mut self, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, ei: usize, at: Option<P>) {
+        let Some(at) = at.filter(|_| resp.clicked()) else { return };
+        match object_at(prj, ei, at, PICK / self.zoom) {
             Some(id) => {
                 if let Some(pick) = self.rule_pick.take() {
                     lead(prj.write(), &pick, id);

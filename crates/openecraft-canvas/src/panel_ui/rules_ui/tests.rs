@@ -141,6 +141,11 @@ fn a_wire_is_put_onto_another_way_by_a_click_on_a_duct() {
     b.click(spot.x, spot.y);
     assert!(b.prj.layout.route_rules.is_empty() && b.ui.rule_pick.is_some());
     let c = b.prj.layout.enclosures[0].item(id).unwrap().center();
+    let marked = |b: &Bench| b.drawn.iter().rposition(|s| matches!(s, Shape::Rect(r) if r.stroke.width == 2.5 && r.stroke.color == wire_highlight() && r.stroke_kind == egui::StrokeKind::Inside));
+    assert!(marked(&b).is_none());
+    let fm = b.prj.layout.enclosures[0].face_offset(Face::Plate);
+    b.frame(vec![egui::Event::PointerMoved(pos2(c.x + fm.x + 20.0, c.y + fm.y + 20.0))]);
+    assert!(marked(&b).is_some_and(|n| n > b.drawn.len() / 2), "the duct under the pointer is marked, over what is drawn");
     b.click(c.x, c.y);
     assert!(b.ui.rule_pick.is_none());
     assert_eq!(b.prj.layout.route_rules[0].wire().map(|k| k.as_str().to_string()), Some(key));
