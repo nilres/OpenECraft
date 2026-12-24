@@ -28,7 +28,7 @@ pub(super) enum Capability {
 impl Capability {
     const ALL: [Capability; 2] = [Capability::ReadProject, Capability::EditProject];
 
-    fn name(self) -> &'static str {
+    pub(super) fn name(self) -> &'static str {
         match self {
             Capability::ReadProject => "read_project",
             Capability::EditProject => "edit_project",
@@ -81,9 +81,10 @@ pub(super) fn rules(file: &str, run: &[String], capabilities: &[String]) -> Resu
     if !run.is_empty() {
         return Err(tr_fmt!("Name either '{}' or '{}', not both", "run", "wasm"));
     }
-    // A name only: a path could lead out of the folder, to another computer too.
-    if file.contains(['/', '\\', ':']) || file == ".." {
-        return Err(tr_fmt!("'{}' must be the name of a file in the plugin folder", "wasm"));
+    // A name only: a path could lead out of the folder, to another computer too. The digest of the plugin leaves out `.git`
+    // and the signature, which the ending rules out.
+    if file.contains(['/', '\\', ':']) || !file.to_ascii_lowercase().ends_with(".wasm") {
+        return Err(tr_fmt!("'{}' must be the name of a .wasm file in the plugin folder", "wasm"));
     }
     let known = |name: &String| {
         let found = Capability::ALL.into_iter().find(|c| c.name() == name);

@@ -1,4 +1,5 @@
 use super::super::{External, MANIFEST};
+use crate::trust::{candidate, may_change, Abilities, Candidate, Verdict};
 use super::*;
 use crate::{Info, Origin, Plugins};
 use openecraft_core::analysis::{Analysis, QueryDb};
@@ -32,7 +33,7 @@ fn fixed(imports: &str, before: &str, answer: &Value) -> Vec<u8> {
 
 fn plugin(id: &str, transport: Transport) -> External {
     let info = Info { id: id.into(), name: crate::Text::Owned(id.into()), version: "1".into(), description: crate::Text::Owned(String::new()) };
-    External { sandboxed: true, ..External::new(info, transport) }
+    External { abilities: Abilities::Sandbox { read: true, edit: true }, ..External::new(info, transport) }
 }
 
 /// The plugins with the one that answers every request with `answer`, or why it is refused.
@@ -67,7 +68,7 @@ fn asked(log: &Arc<Mutex<Vec<Value>>>, method: &str) -> usize {
 #[test]
 fn the_sample_loads_from_its_folder_and_runs() {
     let mut p = Plugins::new(Vec::<String>::new());
-    p.load_dir(&sample());
+    p.load_dir(&sample(), &|_: &Candidate| Verdict::Load(may_change()));
     assert!(p.errors.is_empty(), "{:?}", p.errors);
     let mut prj = demo_project();
     prj.parts[0].manufacturer.clear();
@@ -150,7 +151,7 @@ fn a_plugin_that_wants_files_or_the_network_is_refused_when_it_is_loaded() {
         let import = format!(r#"(import "wasi_snapshot_preview1" "{function}" (func (param {params}) (result i32)))"#);
         std::fs::write(dir.join("spy.wasm"), fixed(&import, "", &json!({}))).unwrap();
         let mut p = Plugins::default();
-        with_lang(Lang::En, || p.load_dir(&dir));
+        with_lang(Lang::En, || p.load_dir(&dir, &|_: &Candidate| Verdict::Load(may_change())));
         assert!(p.list().is_empty());
         assert!(p.errors[0].contains(&format!("wasi_snapshot_preview1.{function}")) && p.errors[0].contains("no files, no network"), "{:?}", p.errors);
     }
@@ -164,8 +165,8 @@ fn the_manifest_names_one_file_of_the_folder_and_known_capabilities() {
         with_lang(Lang::En, || transport(&sample(), file, run, &capabilities).err())
     };
     assert_eq!(open("wasm_sample.wasm", &[], &["read_project", "edit_project"]), None);
-    for path in ["../wasm_sample/wasm_sample.wasm", "\\\\server\\share\\x.wasm", "C:x.wasm", ".."] {
-        assert!(open(path, &[], &[]).unwrap().contains("name of a file"), "{path}");
+    for path in ["../wasm_sample/wasm_sample.wasm", "\\\\server\\share\\x.wasm", "C:x.wasm", "..", ".git", "plugin.sig.json", ".git."] {
+        assert!(open(path, &[], &[]).unwrap().contains("name of a .wasm file"), "{path}");
     }
     assert!(open("wasm_sample.wasm", &["python3".into()], &[]).unwrap().contains("not both"));
     assert!(open("missing.wasm", &[], &[]).unwrap().contains("missing.wasm"));
@@ -180,12 +181,40 @@ fn the_api_range_holds_for_a_wasm_plugin_too() {
     std::fs::copy(sample().join("wasm_sample.wasm"), dir.join("wasm_sample.wasm")).unwrap();
     let open = |range: &str| {
         std::fs::write(dir.join(MANIFEST), format!(r#"{{ "id": "x", "name": "X", {range} "wasm": "wasm_sample.wasm", "capabilities": ["read_project", "edit_project"] }}"#)).unwrap();
-        with_lang(Lang::En, || External::open(&dir).err())
+        with_lang(Lang::En, || External::open(&dir, may_change()).err())
     };
     assert_eq!(open(""), None);
     let e = open(r#""api": 1, "api_max": 1,"#).unwrap();
     assert!(e.contains("API 1 to 1") && crate::kind_of(&e) == ErrorKind::Refused, "{e}");
     assert_eq!(crate::kind_of(&open(r#""api": 99,"#).unwrap()), ErrorKind::NeedsUpgrade);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn the_gate_learns_what_a_module_may_do_and_a_module_changed_after_it_is_not_loaded() {
+    let dir = std::env::temp_dir().join(format!("openecraft-api-wasm-gate-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("x.wasm"), fixed("", "", &json!({}))).unwrap();
+    let write = |capabilities: &str| std::fs::write(dir.join(MANIFEST), format!(r#"{{ "id": "x", "name": "X", "wasm": "x.wasm", "capabilities": [{capabilities}] }}"#)).unwrap();
+    for (capabilities, read, edit) in [("", false, false), (r#""read_project""#, true, false), (r#""read_project", "edit_project""#, true, true)] {
+        write(capabilities);
+        assert_eq!(candidate(&dir).unwrap().abilities, Abilities::Sandbox { read, edit });
+    }
+
+    let mut p = Plugins::default();
+    p.load_dir(&dir, &|_: &Candidate| Verdict::Load(Arc::new(|| Err("changed".into()))));
+    assert!(p.list().is_empty() && p.errors == ["changed"], "{:?}", p.errors);
+    // Another capability than the one the gate was asked about.
+    p.errors.clear();
+    with_lang(Lang::En, || {
+        p.load_dir(&dir, &|_: &Candidate| {
+            write(r#""edit_project""#);
+            Verdict::Load(may_change())
+        })
+    });
+    assert!(p.list().is_empty() && p.errors[0].contains("changed while it was loaded"), "{:?}", p.errors);
+    p.load_dir(&dir, &|_: &Candidate| Verdict::Load(may_change()));
+    assert_eq!(p.list().len(), 1);
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
