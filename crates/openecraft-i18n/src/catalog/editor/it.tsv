@@ -547,6 +547,7 @@ Close shared project	Chiudi progetto condiviso
 Closed / filled	Chiuso / pieno
 Closed arrow	Freccia chiusa
 Closed curve	Curva chiusa
+Closed segment	Tratto bloccato
 Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
 Closes the project, asking to save unsaved changes, and shows the welcome page	Chiude il progetto, chiedendo di salvare le modifiche non salvate, e mostra la pagina iniziale
@@ -1524,7 +1525,6 @@ Load template…	Carica modello…
 Loading changes…	Caricamento delle modifiche…
 Loading the project access…	Caricamento dell'accesso al progetto…
 Loading the properties of {}…	Caricamento delle proprietà di {}…
-Loads	Utenze
 Local file	File locale
 Local file: {}	File locale: {}
 Local recovery copy of server project: {}	Copia di ripristino locale del progetto del server: {}
@@ -1982,6 +1982,7 @@ Open…	Apri…
 Operate	Aziona
 Operations / year	Manovre / anno
 Option	Opzione
+Option {}	Opzione {}
 Optional	Facoltativa
 Options	Opzioni
 Orbit direction	Direzione di rotazione
@@ -3277,7 +3278,6 @@ Unknown connection	Collegamento sconosciuto
 Unknown harness	Cablaggio sconosciuto
 Unlock all	Sblocca tutto
 Unpin from the top of the list	Sblocca dalla cima dell'elenco
-Unplaced	Non posizionati
 Unplaced ({})	Non posizionati ({})
 Update all	Aggiorna tutto
 Update part links from Vault items	Aggiorna i collegamenti degli articoli dagli elementi di Vault
@@ -3612,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (project server, revision {})	{} (server di progetto, revisione {})
 {} (revision {})	{} (revisione {})
-{} (spare)	{} (riserva)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (sottoprogetto di {})
 {} (template of the user)	{} (modello dell'utente)
-{} (unused)	{} (inutilizzato)
 {} ({} open)	{} ({} aperti)
 {} / {} mm  (column {})	{} / {} mm  (colonna {})
 {} PLC function texts updated	{} testi funzione PLC aggiornati

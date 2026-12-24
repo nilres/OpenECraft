@@ -164,3 +164,116 @@ fn the_rows_follow_the_core_of_a_pre_planned_point() {
     assert_eq!(prj.cables[0].core_row("2").and_then(|r| r.connection), None);
     assert_eq!(prj.cables[0].core_row("3").and_then(|r| r.connection), Some(key));
 }
+
+/// -W1 with core 1 on the first wire, the second wire without cable, its connection on core 3 by
+/// its row only.
+fn carried_by_a_row_only() -> Project {
+    let mut prj = project();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    sync(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let free = crate::netlist::connections_of(&prj, &nl, &open, |_| true).into_iter().find(|c| c.core.is_empty()).unwrap().key;
+    prj.cables[0].core_row_mut("3", || 99).unwrap().connection = Some(free);
+    prj
+}
+
+/// Plan 2.29, PR 3b: a wire reads the cable and core of the row that carries its connection; the
+/// net of a wire without cable is among the cored ones through the row.
+#[test]
+fn a_wire_reads_the_core_of_the_row_that_carries_its_connection() {
+    let prj = carried_by_a_row_only();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    assert_eq!(cored, crate::netlist::connections(&prj, &nl, &open));
+    let cores = crate::netlist::wire_cores(&cored);
+    let [first, second] = [0, 1].map(|i| (0, prj.pages[0].wires[i].id));
+    assert_eq!(cores.get(&first), Some(&("-W1", "1")));
+    assert_eq!(cores.get(&second), Some(&("-W1", "3")));
+    assert_eq!(crate::netlist::wire_cores_on_page(&cored, 0), cores);
+    assert!(crate::netlist::wire_cores_on_page(&cored, 1).is_empty());
+    // Without the row the second wire is no cable's and its net not a cored one.
+    let mut free = prj.clone();
+    free.cables[0].core_rows.retain(|r| r.name != "3");
+    let cored = crate::netlist::cored(&free, &nl, &open);
+    assert_eq!(cored.len(), 1);
+    assert_eq!(crate::netlist::wire_cores(&cored).get(&second), None);
+}
+
+/// Plan 2.29, PR 3b: the connections of a net without traced routes share its wires; where they
+/// run on different cores a wire is left out and keeps its own fields.
+#[test]
+fn a_wire_of_connections_on_different_cores_is_left_out() {
+    let mut prj = carried_by_a_row_only();
+    coil(&mut prj, 220.0, "-K3");
+    wire(&mut prj, p(140.0, 74.0), p(220.0, 74.0), "");
+    prj.pages[0].wires[2].cable.clear();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    let second = (0, prj.pages[0].wires[1].id);
+    let held: Vec<_> = cored.iter().filter(|c| c.wires.contains(&second)).map(|c| (c.cable.as_str(), c.core.as_str(), c.route_traced)).collect();
+    assert_eq!(held.len(), 2, "{held:?}");
+    assert_eq!(crate::netlist::wire_cores(&cored).get(&second), None);
+}
+
+/// Plan 2.29, PR 3b: the net a pre-planned point is drawn by is among the cored ones, so the point
+/// is no connection of its own there.
+#[test]
+fn a_drawn_pre_planned_point_is_no_cored_connection_of_its_own() {
+    let mut prj = project();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    let (a, b) = (prj.pages[0].symbols[0].id, prj.pages[0].symbols[1].id);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(PinKey(a, 1)), to: Some(PinKey(b, 1)), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = crate::netlist::connections(&prj, &nl, &open);
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    assert_eq!(cored.len(), 2);
+    assert!(cored.iter().all(|c| all.contains(c)));
+}
+
+/// Plan 2.29, PR 3b-2: below the funnel a pair a row carries is a core of its own, with the colour
+/// its core names (`potentials::core_props`), where its wires name no cable; a colour set on the
+/// wire stays.
+#[test]
+fn a_pair_a_row_carries_takes_the_colour_its_core_names_without_wire_fields() {
+    let mut prj = project();
+    prj.cables[0].cores = "BN BU".into();
+    for w in &mut prj.pages[0].wires {
+        w.cable.clear();
+        w.core.clear();
+    }
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let keys: Vec<ConnectionKey> = crate::netlist::connections_of(&prj, &nl, &open, |_| true).iter().map(|c| c.key).collect();
+    assert_eq!(keys.len(), 2);
+    prj.cables[0].core_row_mut("BN", || 98).unwrap().connection = Some(keys[0]);
+    let read = |prj: &Project| -> Vec<(String, String, String)> {
+        let mut v: Vec<_> = crate::netlist::connections(prj, &nl, &open).into_iter().filter(|c| c.key == keys[0]).map(|c| (c.cable, c.core, c.color)).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "BN".to_string())]);
+    // The wires' reading (the load migration's) has no core.
+    assert!(crate::netlist::connections_of(&prj, &nl, &open, |_| true).iter().all(|c| c.cable.is_empty()));
+    for w in &mut prj.pages[0].wires {
+        w.color = "OG".into();
+    }
+    assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "OG".to_string())]);
+}
+
+/// The row of a core a wire names for another connection (a wire reconnected) is out of date: the
+/// pair it still carries reads neither the core nor its colour.
+#[test]
+fn a_row_out_of_date_gives_no_colour_below_the_funnel() {
+    let mut prj = project();
+    prj.cables[0].cores = "BN BU".into();
+    let w = &mut prj.pages[0].wires;
+    (w[0].cable, w[0].core) = Default::default();
+    w[1].core = "BN".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let plain = crate::netlist::connections_of(&prj, &nl, &open, |_| true).into_iter().find(|c| c.cable.is_empty()).unwrap();
+    prj.cables[0].core_row_mut("BN", || 98).unwrap().connection = Some(plain.key);
+    let read = crate::netlist::connections(&prj, &nl, &open).into_iter().find(|c| c.key == plain.key).unwrap();
+    assert_eq!((read.cable, read.core, read.color), (String::new(), String::new(), plain.color));
+}

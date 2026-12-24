@@ -78,6 +78,7 @@ Calculate	Рассчитать
 Calculating …	Расчёт …
 Cancel	Отмена
 Cannot read {}: {}	Не удаётся прочитать {}: {}
+Cannot run git: {}	Не удаётся запустить git: {}
 Cannot start {}: {}	Не удаётся запустить {}: {}
 Cannot write {}: {}	Не удаётся записать {}: {}
 Catalog	Каталог
@@ -315,6 +316,7 @@ Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
 Inspection and test report	Протокол осмотра и испытаний
 Inspector	Проверяющий
+Install	Установить
 Installation	Установка
 Installation site	Объект установки
 Installer	Монтажная организация
@@ -381,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Нагрузка
 Loaded circuits bunched together	Нагруженные цепи, проложенные пучком
 Loading…	Загрузка…
+Loads	Нагрузки
 Location	Место установки
 Location (+)	Место установки (+)
 Locked	Заблокирован
@@ -930,6 +933,7 @@ Unknown setting: {}	Неизвестная настройка: {}
 Unknown symbol {}	Неизвестный символ {}
 Unknown symbol: {}	Неизвестный символ: {}
 Unknown view: {}	Неизвестное представление: {}
+Unplaced	Неразмещённые
 Update	Обновить
 Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
@@ -977,6 +981,7 @@ access denied	доступ запрещён
 approved	утверждено
 bonded	подключён
 file or folder not found	файл или папка не найдены
+git {} failed: {}	git {} завершился с ошибкой: {}
 landscape	альбомная
 left	влево
 missing	отсутствует
@@ -999,6 +1004,7 @@ the file exists already	файл уже существует
 this is a folder	это папка
 yes	да
 {} %	{} %
+{} (spare)	{} (резерв)
 {} ({})	{} ({})
 {} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} cannot be operated by hand	{} нельзя привести в действие вручную
@@ -1009,6 +1015,7 @@ yes	да
 {} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
 {} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
+{} is not a number	{} не является числом
 {} is not defined	{} не определён
 {} is used by: {}	{} используется: {}
 {} lx	{} lx

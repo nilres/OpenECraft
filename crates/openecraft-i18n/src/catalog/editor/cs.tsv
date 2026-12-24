@@ -547,6 +547,7 @@ Close shared project	Zavřít sdílený projekt
 Closed / filled	Uzavřené / vyplněné
 Closed arrow	Uzavřená šipka
 Closed curve	Uzavřená křivka
+Closed segment	Uzavřený úsek
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the welcome page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
@@ -1524,7 +1525,6 @@ Load template…	Načíst šablonu…
 Loading changes…	Načítání změn…
 Loading the project access…	Načítání přístupu k projektu…
 Loading the properties of {}…	Načítání vlastností {}…
-Loads	Spotřebiče
 Local file	Místní soubor
 Local file: {}	Místní soubor: {}
 Local recovery copy of server project: {}	Místní obnovovací kopie projektu ze serveru: {}
@@ -1982,6 +1982,7 @@ Open…	Otevřít…
 Operate	Ovládat
 Operations / year	Operace / rok
 Option	Volba
+Option {}	Volba {}
 Optional	Volitelný
 Options	Volby
 Orbit direction	Směr otáčení
@@ -3277,7 +3278,6 @@ Unknown connection	Neznámé spojení
 Unknown harness	Neznámý svazek
 Unlock all	Odemknout vše
 Unpin from the top of the list	Odepnout ze začátku seznamu
-Unplaced	Neumístěné
 Unplaced ({})	Neumístěné ({})
 Update all	Aktualizovat vše
 Update part links from Vault items	Aktualizovat odkazy na artikly z položek Vault
@@ -3612,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
 {} (project server, revision {})	{} (projektový server, revize {})
 {} (revision {})	{} (revize {})
-{} (spare)	{} (rezerva)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (podprojekt projektu {})
 {} (template of the user)	{} (šablona uživatele)
-{} (unused)	{} (nepoužito)
 {} ({} open)	{} ({} otevřených)
 {} / {} mm  (column {})	{} / {} mm  (sloupec {})
 {} PLC function texts updated	Aktualizováno textů funkcí PLC: {}

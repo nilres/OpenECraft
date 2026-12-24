@@ -357,7 +357,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Encrypt); er liest sie beim Start, starten Sie ihn also nach einer Erneuerung neu. `--tls-self-signed` (`tls_self_signed = true`) erzeugt beim ersten
   Start ein selbstsigniertes Zertifikat und behält es im Ordner `<data>.tls` neben der Datenbank; der Server
   schreibt bei jedem Start seinen Fingerabdruck ins Log
-  (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`), damit die Benutzer ihn vergleichen.
+  (`certificate AB12-CD34-EF56-7890-1122-3344 (SHA-256 …)`), damit die Benutzer ihn vergleichen.
   Ohne TLS-Option spricht der Server einfaches HTTP, sodass Token und Passwörter
   unverschlüsselt über das Netzwerk gehen: Halten Sie ihn dann auf `127.0.0.1` hinter
   einem TLS-Reverse-Proxy, wenn er von anderen Maschinen erreichbar ist, z. B. mit
@@ -368,12 +368,30 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   und lehnen es zu anderen Servern mit einer Meldung ab. Für Tests und geschlossene
   Labornetze wird es in *Einstellungen › Server › Erweitert* ausgeschaltet
   (Artikelmanager: *Erweitert* neben *Verbinden*; Kommandozeile:
-  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Desktop-Programme prüfen das Zertifikat
-  gegen die öffentlichen Zertifizierungsstellen: Weder einem selbstsignierten Zertifikat
-  noch einem der eigenen Zertifizierungsstelle eines Unternehmens vertrauen sie bisher.
-  Ein Browser vertraut dem, was sein Computer vertraut, und einem selbstsignierten
-  Zertifikat nach seiner Warnung. Auch der Webeditor folgt der Einstellung, selbst wenn er
-  über `http://` geöffnet ist.
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Auch der Webeditor folgt der Einstellung, selbst
+  wenn er über `http://` geöffnet ist.
+- **Zertifikate**: Die Desktop-Programme und die Kommandozeile nehmen die Zertifikate der
+  öffentlichen Zertifizierungsstellen. Bei der ersten Verbindung zu einem Server mit einem
+  anderen, einem selbstsignierten Zertifikat oder einem der eigenen Zertifizierungsstelle
+  eines Unternehmens, zeigen Editor und Artikelmanager seinen Code (*Erste Verbindung zu …
+  Zertifikatscode AB12-CD34-EF56-7890-1122-3344*): Vergleichen Sie ihn mit dem Code im Log
+  des Servers und wählen Sie *Vertrauen*. Die Kommandozeile lehnt mit dem Code ab und
+  nimmt `--trust <code>` (oder `OPENECRAFT_TRUST`). Danach wird diesem Zertifikat, nicht
+  der Zertifizierungsstelle dahinter, für diese Adresse vertraut (gepinnt), gleich auf
+  welchen Namen es ausgestellt ist, bis es abläuft. Ein geändertes Zertifikat, für das
+  keine öffentliche Zertifizierungsstelle bürgt, auch ein erneuertes der
+  Zertifizierungsstelle eines Unternehmens, wird mit altem und neuem Code abgelehnt:
+  Entfernen Sie den Pin unter *Einstellungen › Server › Erweitert › Vertrauenswürdige
+  Zertifikate* (Artikelmanager: *Erweitert*) und verbinden Sie sich erneut, oder geben Sie
+  der Kommandozeile den neuen Code. Ein Browser, und der Webeditor in ihm, vertraut dem,
+  was sein Computer vertraut, und einem selbstsignierten Zertifikat nach seiner Warnung.
+  Nur bei den Servern, die Sie eingeben, wird gefragt (Artikel- und Projektserver, Vault,
+  ein eigener KI-Dienst); die eingebauten öffentlichen Dienste und die Updates brauchen
+  ein Zertifikat einer öffentlichen Zertifizierungsstelle. Die Frage sagt auch, ob das
+  Zertifikat für einen anderen Namen oder von einer unbekannten Zertifizierungsstelle
+  ausgestellt wurde. *Abbrechen* gilt, bis das Programm geschlossen wird oder Sie sich
+  selbst erneut verbinden (*Anmelden*, *Projekte auflisten*). Die Programme eines
+  Benutzers teilen sich die Pins (`trusted-certificates.json` im Datenordner).
 - Hinter einem Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare
   Tunnel mit `https://example.com/parts`, starten Sie den Server mit `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` in der Konfigurationsdatei): Er antwortet unter

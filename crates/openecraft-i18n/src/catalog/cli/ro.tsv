@@ -33,7 +33,6 @@ CSV or Excel file	Fișier CSV sau Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Fișier CSV sau JSON, listă de conexiuni KiCad (.net) sau document FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Fișier CSV, JSON, BMEcat, XML EPLAN sau EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Fișier CSV, JSON, BMEcat, XML EPLAN, EDZ sau ZIP
-Cannot run git: {}	Nu se poate rula git: {}
 Catalog data; without id it is derived from the name	Date de catalog; fără ID, acesta este derivat din nume
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Modifică proprietățile de proiect în mai multe fișiere de proiect simultan (câmpurile name, description, company, creator, date, revision sau proprietăți de proiect)
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
@@ -330,7 +329,7 @@ Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect
 Unknown {}: {} (possible: {})	{} necunoscut: {} (posibil: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Convertește un proiect dintr-un format de fișier mai vechi în cel actual; originalul se păstrează ca <file>.format<N>.bak; versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Utilizare: openecraft-cli [--project <fișier>] [--server <url>] [--token <token>] [--lang <cod>] [--plugins <folder>] <comandă> [--<parametru> <valoare>]…\n\nopenecraft-cli mcp        rulează un server Model Context Protocol pe stdin / stdout\nopenecraft-cli <comandă> --help   afișează parametrii unei comenzi\n\nComenzi:\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Utilizare: openecraft-cli [--project <fișier>] [--server <url>] [--token <token>] [--trust <cod>] [--lang <cod>] [--plugins <folder>] <comandă> [--<parametru> <valoare>]…\n\nopenecraft-cli mcp        rulează un server Model Context Protocol pe stdin / stdout\nopenecraft-cli <comandă> --help   afișează parametrii unei comenzi\n\nComenzi:\n
 User name to sign in with	Numele de utilizator pentru conectare
 User or group name (wildcards; directory groups as directory:group)	Nume de utilizator sau de grup (metacaractere; grupurile unui serviciu de director ca director:grup)
 Values of the parameters (name: value); the others keep their default	Valorile parametrilor (nume: valoare); ceilalți își păstrează valoarea implicită
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Scrie spații de
 csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad sau exchange
-git {} failed: {}	git {} a eșuat: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach are nevoie de adresa și tokenul editorului (setările asistentului IA): --attach <url> --token <token> sau OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN
 on page {}	pe pagina {}
 on_error is stop or continue, not {}	on_error este stop sau continue, nu {}

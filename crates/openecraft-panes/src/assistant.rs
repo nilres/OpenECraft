@@ -4,6 +4,8 @@
 //! endpoint for other agents. The loop of a request is
 //! `openecraft_assistant::agent`, the tools are `openecraft_assistant::host`.
 
+pub mod programs;
+
 use openecraft_assistant::agent::{Agent, Approvals, Mode};
 use openecraft_assistant::chat::Message;
 use openecraft_assistant::endpoint::{Endpoint, Incoming};
@@ -177,6 +179,8 @@ pub struct Assistant {
     pub program_endpoint: Option<Endpoint>,
     program_token: String,
     pub program_waiting: VecDeque<External>,
+    /// The programs of agents (`run_code`).
+    pub programs: programs::Programs,
     /// Programs being checked, and what the check found.
     pub checking: BTreeSet<String>,
     pub versions: HashMap<String, Result<String, String>>,
@@ -214,6 +218,7 @@ impl Assistant {
             program_endpoint: None,
             program_token: String::new(),
             program_waiting: VecDeque::new(),
+            programs: Default::default(),
             checking: BTreeSet::new(),
             versions: HashMap::new(),
         }
@@ -272,6 +277,8 @@ impl Assistant {
         self.models_loading.insert(id.to_string());
         self.models_error.remove(id);
         let (inbox, ctx, id) = (self.inbox.clone(), ctx.clone(), id.to_string());
+        name_server(&p.url);
+        openecraft_client::pins::connect_again(&p.url);
         openecraft_client::fetch(request(p.models_request(self.key(&p.id))), move |r| {
             let result = match r {
                 Ok(r) if r.ok => p.parse_models(&r.bytes),
@@ -294,7 +301,9 @@ impl Assistant {
             ctx.request_repaint();
             return;
         }
-        ehttp::streaming::fetch(request(req), move |part| {
+        name_server(&req.url);
+        openecraft_client::pins::connect_again(&req.url);
+        openecraft_client::stream(request(req), move |part| {
             if current.load(Ordering::SeqCst) != gen {
                 return ControlFlow::Break(());
             }
@@ -316,6 +325,7 @@ impl Assistant {
     pub fn stop(&mut self) {
         self.generation.fetch_add(1, Ordering::SeqCst);
         self.agent.stop();
+        self.programs.stop_chat();
         self.run = None;
         for e in self.program_waiting.drain(..) {
             refuse(e.incoming, openecraft_api::ErrorKind::Cancelled, "The user stopped the request.");
@@ -549,6 +559,18 @@ pub fn refuse(incoming: Incoming, kind: openecraft_api::ErrorKind, text: &str) {
 
 fn chats_key(project: &str) -> String {
     format!("assistant-chats-{}", &openecraft_client::update::sha256(project.as_bytes())[..16])
+}
+
+fn own_service(url: &str) -> bool {
+    !Kind::ALL.iter().any(|k| openecraft_client::same_origin(k.default_url(), url))
+}
+
+/// The certificate of an AI service the user runs may be trusted on first use, that of a
+/// public one not.
+fn name_server(url: &str) {
+    if own_service(url) {
+        openecraft_client::pins::server(url);
+    }
 }
 
 fn request(r: HttpRequest) -> ehttp::Request {

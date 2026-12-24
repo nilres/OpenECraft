@@ -107,7 +107,12 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   each the object of its finding (`issue:<key>`, `Issue::finding_key`) with the page, object, check title and
   category read without the interpreter; the session makes it again when the messages, the project or the language
   changed, since a check run of a part replaces the messages of the same analysis. The root `comment` lists the
-  comments of the review (`comment:<id>`) and is made again after any change. The Messages pane draws the view
+  comments of the review (`comment:<id>`) and is made again after any change. The roots `plc_point` (once per analysis),
+  `strip_terminal` (after any change) and `plug_contact` (once per analysis; both also after any change while an analysis is still built) list the channels of the PLC cards, the
+  terminals of the strips and the pins of the plugs with those no symbol stands for, each the object
+  `place:<kind>:<tag>:<designation>`, which stays when it is placed; their rows are made with a fixed number of walks
+  through the pages, whatever the number of cards and strips (`crates/openecraft-view/src/places.rs`). The root `unplaced` lists what no symbol stands for yet; it reads the parts
+  database given with `ViewParams::parts` and is made again when that changed. The Messages pane draws the view
   `messages` and keeps its switches (severity, accepted, page) and the column sorted by; the Review pane lists the
   view `comments` and keeps its switches (all pages, done ones).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
@@ -231,10 +236,10 @@ what is built; the text above is the target.
 | `route_segment` between buildings | `Layout::site_links` | Joins two building entries; 2.27 leaves it as it is |
 | Medium class, cross-section | `RoutingPath::kind`, `classes`, `width`, `reserve`; `Segment::classes`, `width`, `height`, `reserve` | |
 | Length override | `Segment::length`, `SiteLink::length` | `RoutingPath::length` too: for wires and hoses in ducts, for cables in 3D with 2.27 PR 2 |
-| Closed flag | `RoutingPath::closed` | On a duct with 2.27 PR 2, on a segment with PR 4 |
+| Closed flag | `RoutingPath::closed`, `Segment::closed` | On a duct with 2.27 PR 2 |
 | `route_pin` of a cable of the plant | `RouteDef` (`via`, `avoid`) | `via` names nodes in order, `avoid` segments |
 | `route_pin` in a cabinet | `Layout::route_rules`, `Layout::controls`, `Layout::frozen` | The rules, in the order of their priority, name ducts and paths to take or avoid by ID; the others hold points in space |
-| `route`, `fill` | The queries `wiring_of`, `rerouted`, `duct_fill`, `field_plan` and those of the 3D router | |
+| `route`, `fill` | The queries `wiring_of`, `rerouted`, `duct_fill`, `field_plan` with `field_routes` for each part of the plant network that hangs together, and those of the 3D router | In the plant ties are broken by segment ID, in a cabinet by the order of the records |
 | `joint_path` | None | F09.13 |
 
 ## Regions

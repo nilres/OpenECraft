@@ -326,7 +326,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   a certificate and its private key (PEM, e.g. from Let's Encrypt); it reads them at the start, so restart it after renewing them.
   `--tls-self-signed` (`tls_self_signed = true`) makes a self-signed certificate at the
   first start and keeps it in the folder `<data>.tls` beside the database; the server logs its fingerprint at
-  every start (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) for the users to compare.
+  every start (`certificate AB12-CD34-EF56-7890-1122-3344 (SHA-256 …)`) for the users to compare.
   Without a TLS option the server speaks plain HTTP, so tokens and passwords cross the
   network unencrypted: keep it on `127.0.0.1` behind a TLS reverse proxy when it is
   reachable from other machines, e.g. with [Caddy](https://caddyserver.com/), which
@@ -336,11 +336,27 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   `http://` only to this computer (`localhost`, `127.0.0.1`, `::1`) and refuse it to
   other servers with a message. It is switched off for tests and closed lab networks in
   *Settings › Servers › Advanced* (parts manager: *Advanced* beside *Connect*; command
-  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The desktop programs
-  check the certificate against the public certificate authorities: they trust neither a
-  self-signed certificate nor one of a company's own authority yet. A browser trusts what
-  its computer trusts, and a self-signed certificate after its warning. The web editor
-  follows the setting too, also when it is opened over `http://` itself.
+  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The web editor follows the setting too,
+  also when it is opened over `http://` itself.
+- **Certificates**: the desktop programs and the command line take the certificates of the
+  public certificate authorities. At the first connection to a server with another one, a
+  self-signed certificate or one of a company's own authority, the editor and the parts
+  manager show its code (*First connection to … Certificate code
+  AB12-CD34-EF56-7890-1122-3344*): compare it with the code the server logged and choose
+  *Trust*. The command line refuses with the code and takes `--trust <code>` (or
+  `OPENECRAFT_TRUST`). This certificate, not the authority behind it, is then trusted for
+  that address (pinned), whatever name it is made out for, until it expires. A changed
+  certificate that no public authority vouches for, also a renewed one of a company's
+  authority, is refused with the old and the new code: remove the pin under *Settings ›
+  Servers › Advanced › Trusted certificates* (parts manager: *Advanced*) and connect
+  again, or give the command line the new code. A browser, and the web editor in it,
+  trusts what its computer trusts, and a self-signed certificate after its warning. Only
+  the servers you enter ask (parts and project server, Vault, an AI service of your own);
+  the public services built into the programs and the updates need a certificate of a
+  public authority. The question also says if the certificate was issued for another name
+  or by an unknown authority. *Cancel* holds until the program closes or you connect again
+  yourself (*Sign in*, *List projects*). The programs of a user share the pins
+  (`trusted-certificates.json` in the data folder).
 - Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
   with `https://example.com/parts`, start the server with `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` in the configuration file): it answers under the

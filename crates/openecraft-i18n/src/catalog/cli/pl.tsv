@@ -33,7 +33,6 @@ CSV or Excel file	Plik CSV lub Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Plik CSV lub JSON, lista połączeń KiCad (.net) lub dokument FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Plik CSV, JSON, BMEcat, EPLAN XML lub EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Plik CSV, JSON, BMEcat, EPLAN XML, EDZ lub ZIP
-Cannot run git: {}	Nie można uruchomić git: {}
 Catalog data; without id it is derived from the name	Dane katalogu; bez identyfikatora jest on tworzony z nazwy
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Zmienia właściwości projektu w wielu plikach projektów jednocześnie (pola name, description, company, creator, date, revision lub właściwości projektu)
 Changes the number of a part on the parts server	Zmienia numer artykułu na serwerze artykułów
@@ -330,7 +329,7 @@ Unknown structure template: {}	Nieznany szablon struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Nieznany szablon {}: podaj wbudowany ({}) lub plik projektu
 Unknown {}: {} (possible: {})	Nieznana wartość {}: {} (możliwe: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Przekonwertuj projekt w starszym formacie pliku do bieżącego; oryginał zostaje zachowany jako <file>.format<N>.bak; starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Użycie: openecraft-cli [--project <plik>] [--server <url>] [--token <token>] [--lang <kod>] [--plugins <folder>] <polecenie> [--<parametr> <wartość>]…\n\nopenecraft-cli mcp        uruchamia serwer Model Context Protocol na stdin / stdout\nopenecraft-cli <polecenie> --help   wyświetla parametry polecenia\n\nPolecenia:\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Użycie: openecraft-cli [--project <plik>] [--server <url>] [--token <token>] [--trust <kod>] [--lang <kod>] [--plugins <folder>] <polecenie> [--<parametr> <wartość>]…\n\nopenecraft-cli mcp        uruchamia serwer Model Context Protocol na stdin / stdout\nopenecraft-cli <polecenie> --help   wyświetla parametry polecenia\n\nPolecenia:\n
 User name to sign in with	Nazwa użytkownika do logowania
 User or group name (wildcards; directory groups as directory:group)	Nazwa użytkownika lub grupy (symbole wieloznaczne; grupy usługi katalogowej jako katalog:grupa)
 Values of the parameters (name: value); the others keep their default	Wartości parametrów (nazwa: wartość); pozostałe zachowują wartość domyślną
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Zapisuje obszary
 csv (default) or eplan_xml	csv (domyślnie) lub eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad lub freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad lub exchange
-git {} failed: {}	git {} nie powiódł się: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach wymaga adresu i tokenu edytora (ustawienia asystenta AI): --attach <url> --token <token> lub OPENECRAFT_EDITOR_URL i OPENECRAFT_EDITOR_TOKEN
 on page {}	na stronie {}
 on_error is stop or continue, not {}	on_error to stop lub continue, nie {}

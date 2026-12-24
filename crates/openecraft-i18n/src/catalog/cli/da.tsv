@@ -33,7 +33,6 @@ CSV or Excel file	CSV- eller Excel-fil
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- eller JSON-fil, KiCad-netliste (.net) eller FreeCAD-dokument (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- eller EDZ-fil
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- eller ZIP-fil
-Cannot run git: {}	Kan ikke køre git: {}
 Catalog data; without id it is derived from the name	Katalogdata; uden id dannes det ud fra navnet
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Ændrer projektegenskaber i mange projektfiler på én gang (felterne name, description, company, creator, date, revision eller projektegenskaber)
 Changes the number of a part on the parts server	Ændrer nummeret på en artikel på artikelserveren
@@ -330,7 +329,7 @@ Unknown structure template: {}	Ukendt strukturskabelon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ukendt skabelon {}: angiv en indbygget ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Ukendt {}: {} (mulige: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Opgrader et projekt i et ældre filformat til det aktuelle; originalen bevares som <file>.format<N>.bak; ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Brug: openecraft-cli [--project <fil>] [--server <url>] [--token <token>] [--lang <kode>] [--plugins <mappe>] <kommando> [--<parameter> <værdi>]…\n\nopenecraft-cli mcp        kører en Model Context Protocol-server på stdin / stdout\nopenecraft-cli <kommando> --help   viser parametrene for en kommando\n\nKommandoer:\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Brug: openecraft-cli [--project <fil>] [--server <url>] [--token <token>] [--trust <kode>] [--lang <kode>] [--plugins <mappe>] <kommando> [--<parameter> <værdi>]…\n\nopenecraft-cli mcp        kører en Model Context Protocol-server på stdin / stdout\nopenecraft-cli <kommando> --help   viser parametrene for en kommando\n\nKommandoer:\n
 User name to sign in with	Brugernavn til logon
 User or group name (wildcards; directory groups as directory:group)	Bruger- eller gruppenavn (jokertegn; grupper fra en katalogtjeneste som katalogtjeneste:gruppe)
 Values of the parameters (name: value); the others keep their default	Parametrenes værdier (navn: værdi); de øvrige beholder deres standardværdi
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Skriver arbejdso
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad eller exchange
-git {} failed: {}	git {} mislykkedes: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach kræver editorens adresse og token (AI-assistentens indstillinger): --attach <url> --token <token> eller OPENECRAFT_EDITOR_URL og OPENECRAFT_EDITOR_TOKEN
 on page {}	på side {}
 on_error is stop or continue, not {}	on_error er stop eller continue, ikke {}

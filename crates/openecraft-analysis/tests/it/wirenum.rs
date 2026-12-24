@@ -28,9 +28,9 @@ fn the_check_accepts_different_numbers_on_the_wires_of_a_connection_only_when_nu
     prj.wire_numbering.per = NumberPer::Wire;
     renumber(&mut prj, &open, &bridged, false);
     // Different numbers on the wires of one connection are what was asked for.
-    let issues = checks::check_wires(&prj, &bridged, &open);
+    let issues = checks::check_wires(&prj, &bridged, &open, &[]);
     assert!(!issues.iter().any(|i| i.message().contains("Different wire numbers")), "{:?}", issues.iter().map(|i| i.message()).collect::<Vec<_>>());
     prj.wire_numbering.per = NumberPer::Connection;
-    let issues = checks::check_wires(&prj, &bridged, &open);
+    let issues = checks::check_wires(&prj, &bridged, &open, &[]);
     assert!(issues.iter().any(|i| i.message().contains("Different wire numbers")));
 }

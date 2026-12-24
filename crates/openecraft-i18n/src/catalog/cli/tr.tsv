@@ -33,7 +33,6 @@ CSV or Excel file	CSV veya Excel dosyası
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV veya JSON dosyası, KiCad net listesi (.net) veya FreeCAD belgesi (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV, JSON, BMEcat, EPLAN XML veya EDZ dosyası
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV, JSON, BMEcat, EPLAN XML, EDZ veya ZIP dosyası
-Cannot run git: {}	git çalıştırılamıyor: {}
 Catalog data; without id it is derived from the name	Katalog verileri; kimlik verilmezse addan türetilir
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Birçok proje dosyasındaki proje özelliklerini tek seferde değiştirir (name, description, company, creator, date, revision alanları veya proje özellikleri)
 Changes the number of a part on the parts server	Parça sunucusundaki bir parçanın numarasını değiştirir
@@ -330,7 +329,7 @@ Unknown structure template: {}	Bilinmeyen yapı şablonu: {}
 Unknown template {}: give a built-in one ({}) or a project file	Bilinmeyen şablon {}: yerleşik bir şablon ({}) veya bir proje dosyası belirtin
 Unknown {}: {} (possible: {})	Bilinmeyen {}: {} (olası: {})
 Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Eski dosya biçimindeki bir projeyi güncel biçime yükselt; orijinal <file>.format<N>.bak olarak korunur; OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Kullanım: openecraft-cli [--project <dosya>] [--server <url>] [--token <belirteç>] [--lang <kod>] [--plugins <klasör>] <komut> [--<parametre> <değer>]…\n\nopenecraft-cli mcp        stdin / stdout üzerinde bir Model Context Protocol sunucusu çalıştırır\nopenecraft-cli <komut> --help   bir komutun parametrelerini gösterir\n\nKomutlar:\n
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Kullanım: openecraft-cli [--project <dosya>] [--server <url>] [--token <belirteç>] [--trust <kod>] [--lang <kod>] [--plugins <klasör>] <komut> [--<parametre> <değer>]…\n\nopenecraft-cli mcp        stdin / stdout üzerinde bir Model Context Protocol sunucusu çalıştırır\nopenecraft-cli <komut> --help   bir komutun parametrelerini gösterir\n\nKomutlar:\n
 User name to sign in with	Oturum açmak için kullanıcı adı
 User or group name (wildcards; directory groups as directory:group)	Kullanıcı veya grup adı (joker karakterler; dizin hizmeti grupları dizin:grup olarak)
 Values of the parameters (name: value); the others keep their default	Parametrelerin değerleri (ad: değer); diğerleri varsayılan değerlerini korur
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Bir çalışma a
 csv (default) or eplan_xml	csv (varsayılan) veya eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad veya freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad veya exchange
-git {} failed: {}	git {} başarısız oldu: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach, düzenleyicinin adresine ve belirtecine ihtiyaç duyar (yapay zeka asistanı ayarları): --attach <url> --token <token> veya OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN
 on page {}	{} sayfasında
 on_error is stop or continue, not {}	on_error stop veya continue olur, {} değil

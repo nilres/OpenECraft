@@ -32,6 +32,9 @@ impl Item {
             Item::ConnDef(x) => x.id,
             Item::CableDef(x) => x.id,
             Item::Junction(x) => x.id,
+            Item::StructureBox(x) => x.id,
+            Item::MacroBox(x) => x.id,
+            Item::RefDrawing(x) => x.id,
         }
     }
 
@@ -48,6 +51,9 @@ impl Item {
             Item::ConnDef(_) => "conn_def",
             Item::CableDef(_) => "cable_def",
             Item::Junction(_) => "junction",
+            Item::StructureBox(_) => "structure_box",
+            Item::MacroBox(_) => "macro_box",
+            Item::RefDrawing(_) => "ref_drawing",
         }
     }
 
@@ -68,10 +74,26 @@ impl Item {
         }
     }
 
+    /// The structure identifiers a structure box gives.
+    pub fn structure(&self) -> Option<&structure::Dt> {
+        match self {
+            Item::StructureBox(b) => Some(&b.structure),
+            _ => None,
+        }
+    }
+
+    pub fn structure_mut(&mut self) -> Option<&mut structure::Dt> {
+        match self {
+            Item::StructureBox(b) => Some(&mut b.structure),
+            _ => None,
+        }
+    }
+
     /// Is among `off`, the members of options. A point placed for the number of a
-    /// wire goes with its wire.
+    /// wire goes with its wire, the box of a placed macro with what the macro placed.
     pub fn is_in(&self, off: &BTreeSet<u64>) -> bool {
-        off.contains(&self.id()) || self.numbered_line().is_some_and(|line| off.contains(&line))
+        let placed = matches!(self, Item::MacroBox(b) if b.items.iter().any(|id| off.contains(id)));
+        placed || off.contains(&self.id()) || self.numbered_line().is_some_and(|line| off.contains(&line))
     }
 
     /// The wire of a point placed for its number.
@@ -108,6 +130,15 @@ impl ModelOptions {
     /// The members of the inactive options.
     pub fn switched_off_members(&self) -> BTreeSet<u64> {
         self.options.iter().filter(|o| !o.active).flat_map(|o| o.members.iter().copied()).collect()
+    }
+
+    /// The structure identifiers of the structure boxes that are on no page.
+    pub(crate) fn lost_structures(&self) -> impl Iterator<Item = &structure::Dt> {
+        self.lost.iter().filter_map(|p| p.item.structure())
+    }
+
+    pub(crate) fn lost_structures_mut(&mut self) -> impl Iterator<Item = &mut structure::Dt> {
+        self.lost.iter_mut().filter_map(|p| p.item.structure_mut())
     }
 
     /// The switched-off pages and those among the lost content.
@@ -589,7 +620,8 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     }
     let (back, stay): (Vec<Parked>, Vec<Parked>) = std::mem::take(&mut prj.model_options.lost).into_iter().partition(chosen);
     prj.model_options.lost = stay;
-    let n = back.iter().filter(|p| p.item.numbered_line().is_none()).count();
+    // As a switch counts them: the number of a wire and the box of a macro come along.
+    let n = back.iter().filter(|p| p.item.numbered_line().is_none() && !matches!(p.item, Item::MacroBox(_))).count();
     let mut next = at + 1;
     for p in back {
         match p.item {
@@ -610,9 +642,19 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     Ok(n)
 }
 
-/// Sets the options with a condition by the configurator options. Returns the
-/// options switched with their new state.
-pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String> {
+/// The project after the option `name` is switched and switched back, with the number of objects moved: the places of
+/// the switched-off objects as a switch gives them. It differs from `prj` when these were edited around since (a page
+/// added, an object before one deleted), and a [`crate::engine::TypedOp::SwitchOption`] is exact from it on.
+pub fn there_and_back(prj: &Project, name: &str) -> Result<(usize, Project), String> {
+    let mut out = prj.clone();
+    let was = prj.model_options.get(name).is_some_and(|o| o.active);
+    let n = set_active(&mut out, name, !was)?;
+    set_active(&mut out, name, was)?;
+    Ok((n, out))
+}
+
+/// The options whose condition on the configurator options says otherwise than they are, with the state it gives.
+pub fn by_conditions(prj: &Project) -> Result<Vec<(String, bool)>, String> {
     let wanted: Vec<(String, bool)> = prj
         .model_options
         .options
@@ -620,14 +662,17 @@ pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String
         .filter(|o| !o.condition.trim().is_empty())
         .map(|o| Ok((o.name.clone(), prj.configuration.holds(&o.condition)?)))
         .collect::<Result<_, String>>()?;
-    let mut switched = Vec::new();
-    for (name, active) in wanted {
-        if prj.model_options.get(&name).is_some_and(|o| o.active != active) {
-            set_active(prj, &name, active)?;
-            switched.push((name, active));
-        }
+    Ok(wanted.into_iter().filter(|(name, active)| prj.model_options.get(name).is_some_and(|o| o.active != *active)).collect())
+}
+
+/// Sets the options with a condition by the configurator options. Returns the
+/// options switched with their new state.
+pub fn apply_conditions(prj: &mut Project) -> Result<Vec<(String, bool)>, String> {
+    let wanted = by_conditions(prj)?;
+    for (name, active) in &wanted {
+        set_active(prj, name, *active)?;
     }
-    Ok(switched)
+    Ok(wanted)
 }
 
 /// The id is a page or an item on a page.
@@ -708,6 +753,9 @@ parts! {
     ConnDef: ConnDef, std::convert::identity, std::convert::identity;
     CableDef: CableDef, std::convert::identity, std::convert::identity;
     Junction: Junction, std::convert::identity, std::convert::identity;
+    StructureBox: structure::StructureBox, std::convert::identity, std::convert::identity;
+    MacroBox: macro_box::MacroBox, std::convert::identity, std::convert::identity;
+    RefDrawing: RefDrawing, Box::new, |x: Box<RefDrawing>| *x;
 }
 
 /// Moves the objects of one kind between `list` and `held`: those of `off` are in `held`, the
@@ -742,21 +790,61 @@ fn settle_list<T: Part>(list: &mut Vec<T>, id: impl Fn(&T) -> (u64, Option<u64>)
     moved
 }
 
+/// What of a page in effect keeps the box of a placed macro there: not the regions, which stay in effect when
+/// all else the macro placed is switched off, and not what is no item on the sheet.
+fn keeps_macro_box(pg: &Page) -> HashSet<u64> {
+    let mut ids: HashSet<u64> = item_ids(pg).into_iter().collect();
+    pg.regions.iter().for_each(|r| _ = ids.remove(&r.id));
+    pg.conn_defs.iter().filter(|c| c.hidden || c.planned().is_some()).for_each(|c| _ = ids.remove(&c.id));
+    ids
+}
+
+/// The boxes of placed macros of which nothing is in effect on `pg` and something is among `held`: they are
+/// switched off with it.
+fn empty_macro_boxes(pg: &Page, held: &[SwitchedOff]) -> BTreeSet<u64> {
+    let boxes: Vec<&macro_box::MacroBox> = pg.macro_boxes.iter().chain(held.iter().filter_map(|h| if let Item::MacroBox(b) = &h.item { Some(b) } else { None })).collect();
+    if boxes.is_empty() {
+        return BTreeSet::new();
+    }
+    let (on, off) = (keeps_macro_box(pg), held.iter().map(|h| h.item.id()).collect::<HashSet<u64>>());
+    boxes.into_iter().filter(|b| b.items.iter().any(|id| off.contains(id)) && !b.items.iter().any(|id| on.contains(id))).map(|b| b.id).collect()
+}
+
+/// The boxes of placed macros in effect on `pg` only because of `members`: those that came back with them.
+pub(crate) fn macro_boxes_of(pg: &Page, members: &BTreeSet<u64>) -> Vec<u64> {
+    if !pg.macro_boxes.iter().any(|b| b.items.iter().any(|id| members.contains(id))) {
+        return Vec::new();
+    }
+    let on = keeps_macro_box(pg);
+    let only = |b: &&macro_box::MacroBox| {
+        let mut live = b.items.iter().filter(|id| on.contains(id)).peekable();
+        live.peek().is_some() && live.all(|id| members.contains(id))
+    };
+    pg.macro_boxes.iter().filter(only).map(|b| b.id).collect()
+}
+
 fn settle_page(pg: &mut Page, off: &BTreeSet<u64>) -> usize {
     let mut held = std::mem::take(&mut pg.switched_off);
     let mut n = settle_list(&mut pg.symbols, |x| (x.id, None), &mut held, off);
     n += settle_list(&mut pg.wires, |x| (x.id, None), &mut held, off);
     n += settle_list(&mut pg.texts, |x| (x.id, None), &mut held, off);
     // The drawn lists only of a page where one of them changes: a page on disk is not loaded for nothing.
-    let drawn = |h: &SwitchedOff| matches!(h.item, Item::Shape(_) | Item::Dimension(_) | Item::Image(_));
+    let drawn = |h: &SwitchedOff| matches!(h.item, Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::RefDrawing(_));
     if pg.drawn_ids().iter().any(|id| off.contains(id)) || held.iter().any(|h| drawn(h) && !h.item.is_in(off)) {
         n += settle_list(pg.graphics_mut().shapes_mut(), |x| (x.id, None), &mut held, off);
         n += settle_list(pg.graphics_mut().dimensions_mut(), |x| (x.id, None), &mut held, off);
         n += settle_list(pg.graphics_mut().images_mut(), |x| (x.id, None), &mut held, off);
+        n += settle_list(pg.graphics_mut().ref_drawings_mut(), |x| (x.id, None), &mut held, off);
     }
     n += settle_list(&mut pg.conn_defs, |x| (x.id, x.hidden.then_some(x.line)), &mut held, off);
     n += settle_list(&mut pg.cable_defs, |x| (x.id, None), &mut held, off);
     n += settle_list(&mut pg.junctions, |x| (x.id, None), &mut held, off);
+    n += settle_list(&mut pg.structure_boxes, |x| (x.id, None), &mut held, off);
+    // Not counted, as the points placed for numbers.
+    if !held.is_empty() {
+        let empty = empty_macro_boxes(pg, &held);
+        settle_list(&mut pg.macro_boxes, |x| (x.id, None), &mut held, &empty);
+    }
     // One order whatever was switched first: by kind, then by place.
     let kind = |item: &Item| match item {
         Item::Page(_) => 0,
@@ -769,6 +857,9 @@ fn settle_page(pg: &mut Page, off: &BTreeSet<u64>) -> usize {
         Item::ConnDef(_) => 7,
         Item::CableDef(_) => 8,
         Item::Junction(_) => 9,
+        Item::StructureBox(_) => 10,
+        Item::MacroBox(_) => 11,
+        Item::RefDrawing(_) => 12,
     };
     held.sort_by_key(|h| (kind(&h.item), h.index));
     pg.switched_off = held;
@@ -800,19 +891,24 @@ pub fn settle(prj: &mut Project) -> usize {
         }
     }
     // A project has a page: when joined projects would leave none, all stay.
-    if prj.pages.iter().any(|pg| off.contains(&pg.id)) && !prj.pages.iter().all(|pg| off.contains(&pg.id)) {
+    let leave = prj.pages.iter().any(|pg| off.contains(&pg.id)) && !prj.pages.iter().all(|pg| off.contains(&pg.id));
+    if leave || !moved.is_empty() {
         let order = page_order(prj, []);
-        let mut before = 0;
-        for (index, pg) in std::mem::take(&mut prj.pages).into_iter().enumerate() {
-            let id = pg.id;
-            if off.contains(&id) {
-                moved.insert(id);
-                prj.model_options.switched_off_pages.push(Parked { page: before, index, item: Item::Page(Box::new(pg)), order: order.clone() });
-            } else {
-                prj.pages.push(pg);
+        let (gone, stay): (Vec<Page>, Vec<Page>) = std::mem::take(&mut prj.pages).into_iter().partition(|pg| leave && off.contains(&pg.id));
+        prj.pages = stay;
+        moved.extend(gone.iter().map(|pg| pg.id));
+        prj.model_options.switched_off_pages.extend(gone.into_iter().map(|pg| Parked { page: 0, index: 0, item: Item::Page(Box::new(pg)), order: Vec::new() }));
+        // Every switched-off page by its place among all pages, whatever was switched before: switching back gives the
+        // same project ([`crate::engine::TypedOp::SwitchOption`]).
+        let place: HashMap<u64, usize> = order.iter().enumerate().map(|(i, id)| (*id, i)).collect();
+        let on: HashSet<u64> = prj.pages.iter().map(|pg| pg.id).collect();
+        for p in &mut prj.model_options.switched_off_pages {
+            if let Some(&i) = place.get(&p.item.id()) {
+                (p.page, p.index) = (order[..i].iter().rev().copied().find(|id| on.contains(id)).unwrap_or(0), i);
+                p.order.clone_from(&order);
             }
-            before = id;
         }
+        prj.model_options.switched_off_pages.sort_by_key(|p| place.get(&p.item.id()).copied());
     }
     let mut n = moved.len();
     for pg in prj.whole_pages_mut() {
@@ -870,7 +966,12 @@ fn set_copies_apart(prj: &mut Project) {
         prj.model_options.switched_off_pages.push(p);
     }
     for pg in prj.whole_pages_mut() {
+        let boxes: HashSet<u64> = pg.macro_boxes.iter().map(|b| b.id).collect();
         pg.switched_off.retain(|s| {
+            // The box of a macro belongs to its page: a page copied without new ids for it may repeat its id.
+            if matches!(s.item, Item::MacroBox(_)) {
+                return !boxes.contains(&s.item.id());
+            }
             let first = seen.insert(s.item.id());
             if !first {
                 copies.push(s.item.clone());
@@ -905,7 +1006,7 @@ fn held_as(prj: &Project, id: u64) -> Option<Item> {
     prj.whole_pages().find_map(|pg| {
         let drawn = || {
             let g = pg.drawn_ids().contains(&id).then(|| pg.graphics())?;
-            of(g.shapes(), |x| x.id == id).or_else(|| of(g.dimensions(), |x| x.id == id)).or_else(|| of(g.images(), |x| x.id == id))
+            of(g.shapes(), |x| x.id == id).or_else(|| of(g.dimensions(), |x| x.id == id)).or_else(|| of(g.images(), |x| x.id == id)).or_else(|| of(g.ref_drawings(), |x| x.id == id))
         };
         of(&pg.symbols, |x| x.id == id)
             .or_else(|| of(&pg.wires, |x| x.id == id))
@@ -914,6 +1015,7 @@ fn held_as(prj: &Project, id: u64) -> Option<Item> {
             .or_else(|| of(&pg.conn_defs, |x| x.id == id))
             .or_else(|| of(&pg.cable_defs, |x| x.id == id))
             .or_else(|| of(&pg.junctions, |x| x.id == id))
+            .or_else(|| of(&pg.structure_boxes, |x| x.id == id))
             .or_else(|| pg.switched_off.iter().find(|s| s.item.id() == id).map(|s| s.item.clone()))
     })
 }
@@ -955,6 +1057,9 @@ fn renew(prj: &mut Project, item: &mut Item) {
         Item::ConnDef(x) => x.id = prj.new_id(),
         Item::CableDef(x) => x.id = prj.new_id(),
         Item::Junction(x) => x.id = prj.new_id(),
+        Item::StructureBox(x) => x.id = prj.new_id(),
+        Item::MacroBox(x) => x.id = prj.new_id(),
+        Item::RefDrawing(x) => x.id = prj.new_id(),
     }
 }
 

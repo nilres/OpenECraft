@@ -965,9 +965,11 @@ Input voltage	Indgangsspænding
 Inputs from	Indgange fra
 Inrush current	Indkoblingsstrøm
 Inside (°C)	Indvendig (°C)
+Inspected circuit {}	Afprøvet kreds {}
 Inspection and test report: SELV, PELV and separation	Eftersyns- og afprøvningsrapport: SELV, PELV og adskillelse
 Inspection and test report: data	Eftersyns- og afprøvningsrapport: data
 Inspection and test report: summary	Eftersyns- og afprøvningsrapport: oversigt
+Inspection item {}	Punkt i afprøvningsrapporten {}
 Installation altitude	Opstillingshøjde
 Installation date	Installationsdato
 Installation device	Installationsenhed
@@ -1094,6 +1096,7 @@ Litre per minute	Liter pr. minut
 Litre per second	Liter pr. sekund
 Living room	Stue
 Load calculation	Belastningsberegning
+Load row {}	Belastningsrække {}
 Loads and power supplies	Belastninger og strømforsyninger
 Loads behind it: {}	Efterfølgende belastninger: {}
 Location of the page	Sidens placering
@@ -1665,6 +1668,7 @@ Power supply	Strømforsyning
 Power supply AC/DC	Strømforsyning AC/DC
 Power supply and transformers	Strømforsyning og transformere
 Power supply load budget	Belastningsbudget for strømforsyninger
+Power supply row {}	Strømforsyningsrække {}
 Power supply system (feeders as levels)	Energiforsyningsanlæg (afgange som niveauer)
 PowerPoint presentation	PowerPoint-præsentation
 Pre-arcing energy	Smelteenergi
@@ -2157,6 +2161,7 @@ Switch-disconnector 4-pole, automatic tripping	Lastadskiller 4-polet, automatisk
 Switch-disconnector 4-pole, rotary operated	Lastadskiller 4-polet, drejebetjent
 Switches / Sensors	Afbrydere / sensorer
 Switches, pushbuttons	Afbrydere, trykknapper
+Switchgear assembly {}	Tavle {}
 Switching frequency	Koblingshyppighed
 Switching output	Koblingsudgang
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hører ikke til nogen enhed: det er ikke en placering af en funktion
@@ -2713,6 +2718,7 @@ yellow	gul
 {} (rear)	{} (bag)
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
+{} (unused)	{} (ubrugt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
@@ -2786,7 +2792,6 @@ yellow	gul
 {} is not a column of the scheme	{} er ikke en kolonne i skemaet
 {} is not a connection point, e.g. -K1:13	{} er ikke et tilslutningspunkt, f.eks. -K1:13
 {} is not a name	{} er ikke et navn
-{} is not a number	{} er ikke et tal
 {} is not a property of {}	{} er ikke en egenskab for {}
 {} is not a time	{} er ikke en tid
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal

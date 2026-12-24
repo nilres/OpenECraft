@@ -45,14 +45,16 @@ fn every_kind_has_a_schema_also_without_samples() {
 #[test]
 fn records_are_learnt_inside_the_frame_of_their_file() {
     let schemas = learnt(&[
-        ("data/devices/a/-K1~1.json", r#"{"-K1": {"tag": "-K1", "pins": [1, 2.5], "props": {"-X1": "a", "0.12": null}}}"#),
+        ("data/devices/0.0-15.json", r#"{"0.1": {"tag": "-K1", "pins": [1, 2.5], "props": {"-X1": "a", "0.12": null}}}"#),
         ("data/devices/b/-K2~2.json", r#"{"-K2": {"tag": "-K2", "kind": {"Motor": {"kw": 3}}, "props": {"a b": 1}}}"#),
         ("data/cables/0.0-15.json", r#"{"0.3": {"id": 3}, "0.4": {"id": 4, "name": "W1"}}"#),
         ("library/general/title_block/A3.json", r#"{"format": 1, "id": "u", "kind": "title_block", "standard": "general", "key": "A3", "name": "A3", "item": {"name": "A3", "width": 420}}"#),
     ]);
+    // The rows of a table by device: in a group file, kept empty when its last row went, or a file of a row keyed by text.
     let devices = &schemas["data.devices"];
-    assert_eq!(devices["minProperties"], 1);
-    assert!(devices.get("maxProperties").is_none(), "a map kept whole holds every key");
+    assert!(devices.get("minProperties").is_none() && devices.get("maxProperties").is_none(), "{devices}");
+    assert_eq!(schemas["data.import_sources"]["minProperties"], 1);
+    assert!(schemas["data.import_sources"].get("maxProperties").is_none(), "a map kept whole holds every key");
     let device = &devices["additionalProperties"];
     assert_eq!(device["type"], "object");
     assert_eq!(device["properties"]["tag"], json!({ "type": "string" }));

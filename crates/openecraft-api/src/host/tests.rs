@@ -1362,7 +1362,7 @@ fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
     assert_eq!(names(&events), ["pages", "all"]);
     let (_, e) = &events[0];
     assert!(!e.pages.is_empty() && e.enclosures.is_empty() && e.areas.iter().all(|a| a == "pages"), "{e:?}");
-    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into(), cause: None, made_here: true }]);
+    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into(), cause: None, operation: None, made_here: true }]);
     // Nothing changed since: no event.
     assert!(tell(&h, &prj).is_empty());
     // An enclosure: the layout handler, not the page handler.
@@ -2171,7 +2171,7 @@ fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
 /// A step of an event, made here or not, with the plugin and the depth of its cause.
 fn event_step(seq: u64, made_here: bool, cause: Option<(&str, u32)>) -> crate::EventStep {
     let cause = cause.map(|(plugin, depth)| openecraft_core::engine::Cause { plugin: plugin.into(), seq: 0, depth });
-    crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause, made_here }
+    crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause, operation: None, made_here }
 }
 
 #[test]
@@ -2205,4 +2205,17 @@ fn a_plugin_with_an_id_like_the_command_of_a_script_is_answered() {
     let heard = p.project_changed(&prj, &h, told);
     assert_eq!(heard.answers.len(), 1, "{heard:?}");
     assert!(p.answered(&heard.answers[0], &h, &prj).unwrap().is_some());
+}
+
+#[test]
+fn an_unloaded_plugin_offers_nothing_and_can_be_added_again() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let (dir, built_in) = (std::path::Path::new("plugins/works"), p.list().len());
+    p.add(&Answering("works", json!([])), Origin::External(dir.to_path_buf())).unwrap();
+    p.set_enabled("works", false);
+    assert_eq!(p.unload(std::path::Path::new("plugins/other")), None);
+    assert_eq!(p.unload(dir), Some(false));
+    assert_eq!((p.list().len(), p.disabled().len()), (built_in, 0));
+    p.add(&Answering("works", json!([])), Origin::External(dir.to_path_buf())).unwrap();
+    assert_eq!(p.unload(dir), Some(true));
 }

@@ -931,9 +931,11 @@ Input voltage	入力電圧
 Inputs from	入力元
 Inrush current	突入電流
 Inside (°C)	内部 (°C)
+Inspected circuit {}	点検回路 {}
 Inspection and test report: SELV, PELV and separation	点検・試験報告書：SELV、PELV、分離
 Inspection and test report: data	点検・試験報告書：データ
 Inspection and test report: summary	点検・試験報告書：概要
+Inspection item {}	点検項目 {}
 Installation altitude	設置高度
 Installation date	設置日
 Installation device	設置機器
@@ -1048,6 +1050,7 @@ Litre per minute	リットル/分
 Litre per second	リットル/秒
 Living room	リビング
 Load calculation	負荷計算
+Load row {}	負荷行 {}
 Loads and power supplies	負荷と電源
 Loads behind it: {}	下位の負荷: {}
 Location of the page	ページの取付場所
@@ -1603,6 +1606,7 @@ Power supply	電源供給
 Power supply AC/DC	電源 AC/DC
 Power supply and transformers	電源と変圧器
 Power supply load budget	電源装置の負荷バジェット
+Power supply row {}	電源行 {}
 Power supply system (feeders as levels)	電源系統 (フィーダーを階層として)
 PowerPoint presentation	PowerPoint プレゼンテーション
 Pre-arcing energy	溶断前ジュール積分
@@ -2091,6 +2095,7 @@ Switch-disconnector 4-pole, automatic tripping	負荷開閉器 4 極 (自動引�
 Switch-disconnector 4-pole, rotary operated	負荷開閉器 4 極 (回転操作)
 Switches / Sensors	スイッチ / センサー
 Switches, pushbuttons	スイッチ、押しボタン
+Switchgear assembly {}	盤 {}
 Switching frequency	開閉頻度
 Switching output	スイッチング出力
 Symbol {} belongs to no device: it is no placement of a function	シンボル {} はどのデバイスにも属していません: 機能の配置ではありません
@@ -2619,6 +2624,7 @@ yellow	黄
 {} (rear)	{} (後ろ)
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
+{} (unused)	{} (未使用)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
@@ -2682,7 +2688,6 @@ yellow	黄
 {} is not a column of the scheme	{} はスキームの列ではありません
 {} is not a connection point, e.g. -K1:13	{} は接続点ではありません。例：-K1:13
 {} is not a name	{} は名前ではありません
-{} is not a number	{} は数値ではありません
 {} is not a property of {}	{} は {} のプロパティではありません
 {} is not a time	{} は時間ではありません
 {} is not a variable for whole numbers	{} は整数の変数ではありません
