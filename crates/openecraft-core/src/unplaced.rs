@@ -103,6 +103,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
     }
     for card in crate::plc::cards(prj) {
         let own = symbols.get(card.as_str()).map(Vec::as_slice).unwrap_or_default();
+        let first = out.len();
         let mut families = HashSet::new();
         let mut occupied = HashSet::new();
         for s in own {
@@ -141,7 +142,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         for (input, n, symbol) in [(true, desc.inputs, if analog {"plc_ai"} else {"plc_in"}), (false, desc.outputs, if analog {"plc_ao"} else {"plc_out"})] {
             for ch in 0..n {
                 let addr = if analog { crate::plc_hw::card_word_address(prj, &card, input, ch, None) } else { crate::plc_hw::card_address(prj, &card, input, ch) };
-                if !hardware.contains(&(input,ch)) && !placed.contains(&crate::plc::address_key(&addr)) && !out.iter().any(|p| p.tag == card && p.label == addr) {
+                if !hardware.contains(&(input,ch)) && !placed.contains(&crate::plc::address_key(&addr)) && !out[first..].iter().any(|p| p.label == addr) {
                     out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr });
                 }
             }

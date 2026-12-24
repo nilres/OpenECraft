@@ -110,3 +110,11 @@ fn the_channels_of_a_card_do_not_depend_on_the_other_cards() {
     }
     assert!(found > 5, "{found}");
 }
+
+#[test]
+fn the_time_for_the_channels_grows_with_the_number_of_cards_only() {
+    let prj = crate::sample::bench_project(2000, 2026);
+    let start = std::time::Instant::now();
+    assert!(plc_channels(&prj).len() > 50_000);
+    assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(3)), "{:?}", start.elapsed());
+}
