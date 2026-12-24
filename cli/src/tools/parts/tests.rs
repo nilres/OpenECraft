@@ -893,6 +893,16 @@ fn check_parts_of_a_folder_and_a_catalog_file() {
     let deep = dir.join("parts").to_string_lossy().to_string();
     assert!(run(&mut s, "check_parts", json!({ "path": deep })).unwrap_err().contains("parts/"));
     assert!(run(&mut s, "check_parts", json!({ "path": path, "check": "duplicates" })).unwrap_err().contains("number_case"));
+    // A `/` in the part number is kept; the file name writes it `%2F`.
+    let slash = temp_dir("check-parts-slash");
+    let gland = Part { description: "Cable gland".into(), manufacturer: "ACME".into(), licence: "Datasheet of ACME".into(), ..part("TB.LNPG/M63", "Contactors") };
+    parts_folder::write(&openecraft_core::fsys::Native, &slash, std::slice::from_ref(&gland)).unwrap();
+    assert!(slash.join("parts/TB/LNPG%2FM63.json").is_file());
+    let slash_path = slash.to_string_lossy().to_string();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": slash_path })).unwrap()["errors"], json!(0));
+    let catalog = slash.join("catalog.json");
+    std::fs::write(&catalog, json!({ "catalog": { "id": "tb" }, "parts": [gland] }).to_string()).unwrap();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": catalog.to_string_lossy() })).unwrap()["errors"], json!(0));
 }
 
 /// The findings of the gate are English in `openecraft-parts` and translated where they are shown.

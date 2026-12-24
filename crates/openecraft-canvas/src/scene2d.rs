@@ -6,11 +6,11 @@
 //! again tessellates only the chunks whose hash changed. Lines, outlines, fills and circles
 //! become [`Vertex`]es; [`Scene::expand`] is the twin of the vertex shader of the graphics card
 //! (plan step 4) and turns them into the triangles the painter ([`EguiDraw`]) would draw at a
-//! view: the same widths, feathering, miters, dashes and pixel snapping. Texts and pictures
-//! are still drawn by the painter ([`Scene::paint`]) until plan step 3. [`gpu`] draws a scene with
-//! the graphics card; the editor uses it when `OEC_GPU_PAGES=1` ([`gpu::from_env`]).
+//! view: the same widths, feathering, miters, dashes and pixel snapping. Texts near the view join
+//! them as squares with egui's glyphs ([`texts`]); pictures are drawn by the painter. [`gpu`] draws
+//! a scene with the graphics card; the editor uses it when `OEC_GPU_PAGES=1` ([`gpu::from_env`]).
 
-use crate::editor::{fill_mesh, fingerprint, stroke_runs, unfit_for_egui, EguiDraw, Palette, Runs, Textures};
+use crate::editor::{fill_mesh, fingerprint, stroke_runs, unfit_for_egui, EguiDraw, Palette, Runs, Textures, SMALLEST_TEXT};
 use egui::emath::GuiRounding;
 use egui::epaint::{CircleShape, TessellationOptions, Tessellator};
 use egui::{pos2, vec2, Color32, Mesh, Painter, Pos2, Shape, Stroke, Vec2};
@@ -32,7 +32,8 @@ pub enum Owner {
 }
 
 /// A chunk of a scene: its owner and how many chunks of the same owner come before it (the
-/// runs of the page between items, a wire drawn again for its number).
+/// runs of the page between items, a wire drawn again for its number, the parts of [`CHUNK_CALLS`]
+/// a large drawing is cut into).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Key {
     pub owner: Owner,
@@ -55,7 +56,7 @@ enum Call {
 /// How a vertex is placed around its point by the view ([`Scene::expand`]): a fill, its
 /// feathered edge, or one of the four edges of a stroke (outer and inner, on the side of the
 /// normal and opposite), the opposite outer edge in the fill colour where a stroke closes
-/// around a fill, or a corner of a circle's square.
+/// around a fill, a corner of a circle's square, or of a glyph's.
 pub mod role {
     pub const FILL: u16 = 0;
     pub const FILL_IN: u16 = 1;
@@ -66,13 +67,15 @@ pub mod role {
     pub const OUT_R: u16 = 6;
     pub const EDGE: u16 = 7;
     pub const CIRCLE: u16 = 8;
+    pub const TEXT: u16 = 9;
 }
 
 /// Flags of a vertex: the point of a vertical (`SNAP_X`) or horizontal (`SNAP_Y`) line
 /// rounded to pixels, at the end with the lower coordinate along it (`LOW`); the outer edges
 /// at the start or end of an open line extended by a pixel (`CAP_START`, `CAP_END`); a circle
 /// filled (`FILLED`); a dashed line, its distance from the start in `radius` (`DASHED`), rounded
-/// to pixels only across it.
+/// to pixels only across it; a text whose corner is rounded to pixels (`ROUND`), and a glyph with
+/// colours of its own (`COLORED`).
 pub mod flag {
     pub const SNAP_X: u16 = 1;
     pub const SNAP_Y: u16 = 2;
@@ -81,19 +84,22 @@ pub mod flag {
     pub const CAP_END: u16 = 16;
     pub const FILLED: u16 = 32;
     pub const DASHED: u16 = 64;
+    pub const ROUND: u16 = 128;
+    pub const COLORED: u16 = 256;
 }
 
-/// A vertex of a scene, in page millimetres: 36 bytes.
+/// A vertex of a scene, in page millimetres: 40 bytes.
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[repr(C)]
 pub struct Vertex {
     pub pos: [f32; 2],
-    /// Direction the edges are moved in, as long as a miter needs (egui's path normals).
+    /// Direction the edges are moved in, as long as a miter needs (egui's path normals); of a text,
+    /// where the vertex lies from the text's corner, mm.
     pub normal: [f32; 2],
-    /// Width of the stroke, mm.
+    /// Width of the stroke, mm; of a text, the em of its font: left out when too small.
     pub width: f32,
     /// Radius of a circle, mm; on a vertical or horizontal line, where its other end lies along it;
-    /// on a dashed line, the distance from its start.
+    /// on a dashed line, the distance from its start; of a text, its opacity.
     pub radius: f32,
     /// Size of a reference drawing item, mm: left out under half a pixel; 0: always drawn.
     pub detail: f32,
@@ -101,6 +107,8 @@ pub struct Vertex {
     pub ink: u32,
     pub role: u16,
     pub flags: u16,
+    /// Of a text, the place in egui's font atlas, texels.
+    pub uv: [u16; 2],
 }
 
 /// An ink as a vertex holds it: the index of a palette colour, or an RGB colour with the top bit.
@@ -144,7 +152,7 @@ pub enum Piece {
     Dashed(u32, std::ops::Range<u32>),
     /// A circle: the four corners of its square from this vertex, and its two triangles.
     Circle(u32, std::ops::Range<u32>),
-    /// A text or a picture, drawn by the painter: the index of the call.
+    /// A picture, drawn by the painter: the index of the call.
     Painter(u32),
 }
 
@@ -162,8 +170,15 @@ pub struct Chunk {
     pub key: Key,
     pub hash: u64,
     calls: Vec<Call>,
+    /// With the texts as they were laid out last.
     pub geometry: Arc<Geometry>,
+    texts: Option<texts::Extent>,
+    laid: Option<texts::Laid>,
 }
+
+/// A run of one owner with more calls (a reference drawing, a report table) goes on in another chunk,
+/// so that a change or a text that comes into view does not send all of it again.
+const CHUNK_CALLS: usize = 512;
 
 /// A recorded page: its chunks in drawing order and the areas that lead to other pages.
 #[derive(Debug, Default)]
@@ -199,7 +214,7 @@ impl Scene {
         self.chunks.iter().map(|c| c.geometry.vertices.len() * size_of::<Vertex>() + c.geometry.indices.len() * 4).sum()
     }
 
-    /// The triangles of the scene at `view` in screen points, without texts and pictures.
+    /// The triangles of the scene at `view` in screen points, without pictures.
     pub fn expand(&self, view: &View) -> Mesh {
         let mut out = Mesh::default();
         for c in &self.chunks {
@@ -210,8 +225,8 @@ impl Scene {
         out
     }
 
-    /// Draws the scene with `painter` at `view`: the geometry as expanded, texts and pictures
-    /// through [`EguiDraw`], in the order they were recorded.
+    /// Draws the scene with `painter` at `view`: the geometry as expanded, pictures through
+    /// [`EguiDraw`], in the order they were recorded.
     pub fn paint(&self, painter: &Painter, view: &View, textures: Option<&Textures>) {
         let mut mesh = Mesh::default();
         for c in &self.chunks {
@@ -233,11 +248,10 @@ impl Scene {
 }
 
 impl Chunk {
-    /// Draws the text or picture of call `i` with `painter` at `view`, as [`EguiDraw`] does.
+    /// Draws the picture of call `i` with `painter` at `view`, as [`EguiDraw`] does.
     pub fn paint_call(&self, painter: &Painter, view: &View, textures: Option<&Textures>, i: u32) {
         let mut d = EguiDraw { painter, origin: view.origin, zoom: view.zoom, pal: view.pal, force: None, mirror: None, textures, links: Vec::new() };
         match &self.calls[i as usize] {
-            Call::Text(pos, text, style, ink) => d.styled_text(*pos, text, style, *ink),
             Call::Image(img) => d.image(img),
             Call::ImageQuad(img, corners) => d.image_quad(img, corners),
             _ => {}
@@ -251,12 +265,21 @@ pub struct SceneBuilder {
     chunks: Vec<(Key, Vec<Call>)>,
     counts: HashMap<Owner, u32>,
     links: Vec<(R, usize)>,
+    /// The size of the current reference drawing item ([`Draw::detail`]).
+    detail: f32,
 }
 
 impl SceneBuilder {
     fn calls(&mut self) -> &mut Vec<Call> {
         if self.chunks.is_empty() {
             self.start(Owner::Page);
+        }
+        if let Some((Key { owner, .. }, _)) = self.chunks.last().filter(|c| c.1.len() >= CHUNK_CALLS) {
+            self.push(*owner);
+            if self.detail > 0.0 {
+                let detail = Call::Detail(self.detail);
+                self.chunks.last_mut().expect("a chunk").1.push(detail);
+            }
         }
         &mut self.chunks.last_mut().expect("a chunk").1
     }
@@ -267,9 +290,12 @@ impl SceneBuilder {
         if let Some((key, _)) = self.chunks.pop_if(|c| c.0.owner != owner && c.1.is_empty()) {
             *self.counts.get_mut(&key.owner).expect("a counted chunk") -= 1;
         }
-        if self.chunks.last().is_some_and(|c| c.0.owner == owner) {
-            return;
+        if self.chunks.last().is_none_or(|c| c.0.owner != owner) {
+            self.push(owner);
         }
+    }
+
+    fn push(&mut self, owner: Owner) {
         let n = self.counts.entry(owner).or_default();
         self.chunks.push((Key { owner, n: *n }, Vec::new()));
         *n += 1;
@@ -277,7 +303,7 @@ impl SceneBuilder {
 
     /// The scene of what was recorded; chunks that `prev` has with the same calls keep its geometry.
     pub fn finish(self, prev: Option<&Scene>) -> Scene {
-        let old: HashMap<(Key, u64), &Arc<Geometry>> = prev.map(|s| s.chunks.iter().map(|c| ((c.key, c.hash), &c.geometry)).collect()).unwrap_or_default();
+        let old: HashMap<(Key, u64), &Chunk> = prev.map(|s| s.chunks.iter().map(|c| ((c.key, c.hash), c)).collect()).unwrap_or_default();
         let mut tessellated = 0;
         let chunks = self
             .chunks
@@ -285,11 +311,11 @@ impl SceneBuilder {
             .filter(|(_, calls)| !calls.is_empty())
             .map(|(key, calls)| {
                 let hash = hash_calls(&calls);
-                let geometry = old.get(&(key, hash)).map(|g| Arc::clone(g)).unwrap_or_else(|| {
-                    tessellated += 1;
-                    Arc::new(tessellate(&calls))
-                });
-                Chunk { key, hash, calls, geometry }
+                if let Some(c) = old.get(&(key, hash)) {
+                    return Chunk { key, hash, calls, geometry: Arc::clone(&c.geometry), texts: c.texts, laid: c.laid };
+                }
+                tessellated += 1;
+                Chunk { key, hash, geometry: Arc::new(tessellate(&calls, None)), texts: texts::extent(&calls), laid: None, calls }
             })
             .collect();
         Scene { chunks, links: self.links, tessellated }
@@ -340,7 +366,9 @@ impl Draw for SceneBuilder {
         self.start(Owner::Page);
     }
     fn detail(&mut self, size: Option<f32>) {
-        self.calls().push(Call::Detail(size.unwrap_or(0.0)));
+        self.detail = size.unwrap_or(0.0);
+        let detail = Call::Detail(self.detail);
+        self.calls().push(detail);
     }
 }
 
@@ -455,7 +483,7 @@ struct Tess {
 
 impl Tess {
     fn vertex(&mut self, q: Pos2, n: Vec2, width: f32, ink: Ink, role: u16, flags: u16) -> u32 {
-        let v = Vertex { pos: [q.x, q.y], normal: [n.x, n.y], width, radius: 0.0, detail: self.detail, ink: ink_code(ink), role, flags };
+        let v = Vertex { pos: [q.x, q.y], normal: [n.x, n.y], width, radius: 0.0, detail: self.detail, ink: ink_code(ink), role, flags, uv: [0, 0] };
         self.g.vertices.push(v);
         self.g.vertices.len() as u32 - 1
     }
@@ -640,15 +668,20 @@ impl Tess {
     }
 }
 
-/// The geometry of a chunk's calls in page millimetres.
-fn tessellate(calls: &[Call]) -> Geometry {
+/// The geometry of a chunk's calls in page millimetres, with its texts when they are to be laid out.
+fn tessellate(calls: &[Call], layout: Option<&texts::Layout>) -> Geometry {
     let mut t = Tess { g: Geometry::default(), detail: 0.0 };
     for (i, c) in calls.iter().enumerate() {
         match c {
             Call::Line(a, b, w, ink, dashed) => t.segment(*a, *b, *w, *ink, *dashed),
             Call::Poly(pts, closed, w, ink, fill) => t.poly(pts, *closed, *w, *ink, *fill),
             Call::Circle(c, r, w, ink, fill) => t.circle(*c, *r, *w, *ink, *fill),
-            Call::Text(..) | Call::Image(_) | Call::ImageQuad(..) => t.g.pieces.push(Piece::Painter(i as u32)),
+            Call::Text(pos, text, st, ink) => {
+                if let Some(layout) = layout {
+                    t.text(layout, *pos, text, st, *ink);
+                }
+            }
+            Call::Image(_) | Call::ImageQuad(..) => t.g.pieces.push(Piece::Painter(i as u32)),
             Call::Detail(size) => t.detail = *size,
         }
     }
@@ -656,23 +689,42 @@ fn tessellate(calls: &[Call]) -> Geometry {
 }
 
 /// Where and how a scene is shown: the screen point of the page origin, points per millimetre,
-/// pixels per point and the colours.
+/// pixels per point, the colours and the size of egui's font atlas.
 pub struct View<'a> {
     pub origin: Pos2,
     pub zoom: f32,
     pub ppp: f32,
     pub pal: &'a Palette,
+    pub atlas: [usize; 2],
 }
 
-impl View<'_> {
+impl<'a> View<'a> {
+    /// The view of what `painter` draws.
+    pub fn of(painter: &Painter, origin: Pos2, zoom: f32, pal: &'a Palette) -> View<'a> {
+        View { origin, zoom, ppp: painter.pixels_per_point(), pal, atlas: painter.fonts(|f| f.font_image_resolution()) }
+    }
+
     /// Width of a stroke in points, as the painter's `(width * zoom).max(1.0)`.
     fn width(&self, v: &Vertex) -> f32 {
         (v.width * self.zoom).max(1.0)
     }
 
-    /// Whether a reference drawing item is smaller than half a pixel, as [`Draw::view`] leaves out.
+    /// Whether a reference drawing item is smaller than half a pixel, as [`Draw::view`] leaves out,
+    /// or a text too small to be drawn.
     fn hidden(&self, v: &Vertex) -> bool {
-        v.detail > 0.0 && v.detail * self.zoom * self.ppp < 0.5
+        v.detail > 0.0 && v.detail * self.zoom * self.ppp < 0.5 || v.role == role::TEXT && v.width * self.zoom < SMALLEST_TEXT
+    }
+
+    /// The corner of a glyph on the screen, with its place in the atlas.
+    fn glyph(&self, v: &Vertex) -> egui::epaint::Vertex {
+        let mut c = self.origin + vec2(v.pos[0], v.pos[1]) * self.zoom;
+        if v.flags & flag::ROUND != 0 {
+            c = c.round_to_pixels(self.ppp);
+        }
+        let ink = self.pal.ink(ink_of(v.ink));
+        let color = if v.flags & flag::COLORED != 0 { Color32::from_white_alpha(ink.a()) } else { ink };
+        let uv = pos2(f32::from(v.uv[0]) / self.atlas[0] as f32, f32::from(v.uv[1]) / self.atlas[1] as f32);
+        egui::epaint::Vertex { pos: c + vec2(v.normal[0], v.normal[1]) * self.zoom, uv, color: color.gamma_multiply(v.radius) }
     }
 
     /// The point of a vertex on the screen, rounded to pixels as egui rounds the ends of a
@@ -696,6 +748,9 @@ impl View<'_> {
     /// A vertex on the screen: what the vertex shader computes (plan step 6). Strokes thinner
     /// than 0.9 pixel are a ridge two pixels wide, fainter instead of thinner, as egui draws them.
     pub fn vertex(&self, v: &Vertex) -> egui::epaint::Vertex {
+        if v.role == role::TEXT {
+            return self.glyph(v);
+        }
         let (mut c, collapsed) = self.point(v);
         let n = if collapsed { Vec2::ZERO } else { vec2(v.normal[0], v.normal[1]) };
         let f = 1.0 / self.ppp;
@@ -791,6 +846,7 @@ impl View<'_> {
 }
 
 pub mod gpu;
+pub mod texts;
 
 #[cfg(test)]
 mod tests;

@@ -3278,7 +3278,6 @@ Unknown connection	Onbekende verbinding
 Unknown harness	Onbekende kabelboom
 Unlock all	Alles ontgrendelen
 Unpin from the top of the list	Losmaken van de bovenkant van de lijst
-Unplaced	Niet geplaatst
 Unplaced ({})	Niet geplaatst ({})
 Update all	Alles bijwerken
 Update part links from Vault items	Artikelkoppelingen bijwerken vanuit Vault-items
@@ -3613,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (project server, revision {})	{} (projectserver, revisie {})
 {} (revision {})	{} (revisie {})
-{} (spare)	{} (reserve)
 {} (standard {})	{} (norm {})
 {} (subproject of {})	{} (deelproject van {})
 {} (template of the user)	{} (sjabloon van de gebruiker)
-{} (unused)	{} (ongebruikt)
 {} ({} open)	{} ({} open)
 {} / {} mm  (column {})	{} / {} mm  (kolom {})
 {} PLC function texts updated	{} PLC-functieteksten bijgewerkt

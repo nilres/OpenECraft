@@ -207,3 +207,15 @@ fn renders_typed_typescript_signatures_from_params() {
     assert!(dts.starts_with("declare const oec: Readonly<{"));
     assert!(dts.contains("range: 1..4 | default: 1"), "{dts}");
 }
+
+#[test]
+fn cancellation_stops_a_loop_that_calls_no_command() {
+    let looks = std::sync::atomic::AtomicUsize::new(0);
+    let code = "let n = 0; for (let i = 0; i < 100000; i++) { n += i; } n";
+    let mut bridge = MockBridge::new();
+    let err = BoaEngine
+        .eval(code, &sample_commands(), &mut bridge, &Limits::default(), &|| looks.fetch_add(1, Ordering::AcqRel) >= 3)
+        .unwrap_err();
+    assert_eq!(err, ExecError::Cancelled);
+    assert!(BoaEngine.eval(code, &sample_commands(), &mut bridge, &Limits::default(), &|| false).is_ok());
+}
