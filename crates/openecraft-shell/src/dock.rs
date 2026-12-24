@@ -147,7 +147,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 56] = [
+    pub const ALL: &[ToolPane] = &[
         ToolPane::Start,
         ToolPane::Help,
         ToolPane::Reports,
@@ -278,7 +278,7 @@ impl Pane {
         v.extend(LeftTab::ALL.map(Pane::Navigator));
         v.extend([Pane::Library, Pane::Properties]);
         v.extend([Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::WiringChecklist, Pane::WiringWorkbench, Pane::LightingView]);
-        v.extend(ToolPane::ALL.map(Pane::Tool));
+        v.extend(ToolPane::ALL.iter().copied().map(Pane::Tool));
         v
     }
 
