@@ -1,6 +1,6 @@
-# English<TAB>Svenska – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potential {}
   (built-in)	  (inbyggd)
+# English<TAB>Svenska – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(som rummet)
 (choose a part)	(välj en artikel)
 (choose)	(välj)
