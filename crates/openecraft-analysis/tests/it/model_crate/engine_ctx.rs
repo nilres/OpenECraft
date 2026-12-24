@@ -102,6 +102,12 @@ fn diff_sets_every_other_field_and_the_objects_whole_only_where_ids_repeat() {
     let ops = diff(&before, &twins);
     assert!(ops.len() == 1 && ops[0].is_whole_objects(), "{ops:?}");
     assert_eq!(apply_all(&before, &ops), twins);
+    let mut elsewhere = before.clone();
+    let copy = elsewhere.pages[0].symbols[0].clone();
+    elsewhere.pages[1].symbols.push(copy);
+    let ops = diff(&before, &elsewhere);
+    assert!(ops.len() == 1 && ops[0].is_whole_objects(), "{ops:?}");
+    assert_eq!(apply_all(&before, &ops), elsewhere);
 }
 
 #[test]
@@ -277,6 +283,20 @@ fn the_ops_of_named_pages_compare_those_pages_only() {
     stats::reset();
     assert_eq!(apply_all(&before, &diff(&before, &after)), after);
     assert!(stats::counts().pages_compared >= before.pages.len());
+}
+
+#[test]
+fn a_diff_of_one_page_copies_that_page_and_no_project() {
+    let (before, at) = large();
+    let mut after = before.clone();
+    after.pages[at].description = "Changed".into();
+    stats::reset();
+    let ops = diff(&before, &after);
+    let counts = stats::counts();
+    assert_eq!(counts.projects_cloned, 0, "{counts:?}");
+    assert!(counts.pages_cloned <= 1, "{counts:?}");
+    assert!(counts.pages_compared >= before.pages.len(), "{counts:?}");
+    assert_eq!(apply_all(&before, &ops), after);
 }
 
 #[test]
