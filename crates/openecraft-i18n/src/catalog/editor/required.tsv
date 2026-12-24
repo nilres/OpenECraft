@@ -253,6 +253,7 @@ Added to each cable end in the enclosure	Wird jedem Kabelende im Schrank hinzuge
 Added {} symbols. {} variants have unresolved graphics or functions.	{} Symbole hinzugefügt. {} Varianten enthalten ungeklärte Grafiken oder Funktionen.	{} symboles ajoutés. {} variantes contiennent des graphiques ou fonctions non résolus.	{} símbolos añadidos. {} variantes contienen gráficos o funciones sin resolver.
 Added {} to Vault	{} zu Vault hinzugefügt	{} ajouté à Vault	{} añadido a Vault
 Additional power loss	Zusätzliche Verlustleistung	Puissance dissipée supplémentaire	Potencia disipada adicional
+Address or path of the plugin	Adresse oder Pfad des Plugins	Adresse ou chemin du plugin	Dirección o ruta del plugin
 Address scheme	Adressschema	Schéma d'adressage	Esquema de direcciones
 Addresses and sign-in of the servers are set in their panes:	Adressen und Anmeldung der Server werden in ihren Fenstern eingestellt:	Les adresses et la connexion des serveurs se règlent dans leurs panneaux :	Las direcciones y el inicio de sesión de los servidores se ajustan en sus paneles:
 Adds / replaces all parts of the local database on the server	Fügt alle Artikel der lokalen Datenbank auf dem Server hinzu / ersetzt sie	Ajoute / remplace tous les articles de la base locale sur le serveur	Añade / reemplaza en el servidor todos los artículos de la base de datos local
@@ -303,6 +304,7 @@ All devices with mounting data are placed.	Alle Geräte mit Montagedaten sind pl
 All enclosures	Alle Gehäuse	Toutes les armoires	Todos los armarios
 All groups	Alle Gruppen	Tous les groupes	Todos los grupos
 All harness wires in processing order for cutting, stripping and crimping machines	Alle Kabelbaumleitungen in Fertigungsreihenfolge für Schneide-, Abisolier- und Crimpautomaten	Tous les fils des faisceaux dans l'ordre de fabrication pour les machines de coupe, de dénudage et de sertissage	Todos los cables de los mazos en orden de procesado para máquinas de corte, pelado y crimpado
+All installed plugins are up to date	Alle installierten Plugins sind aktuell	Tous les plugins installés sont à jour	Todos los plugins instalados están actualizados
 All levels	Alle Ebenen	Tous les niveaux	Todos los niveles
 All levels of {}	Alle Ebenen von {}	Tous les niveaux de {}	Todos los niveles de {}
 All objects	Alle Objekte	Tous les objets	Todos los objetos
@@ -1571,6 +1573,7 @@ Freeze page: cross references and jumps from the navigators open their target in
 Freeze route	Verlegung einfrieren	Figer le tracé	Congelar el recorrido
 Freeze the value of the format as a value of its own	Wert des Formats als eigenen Wert einfrieren	Figer la valeur du format comme valeur propre	Congelar el valor del formato como valor propio
 From / to	Von / nach	De / à	De / a
+From a Git repository (a folder of it may follow: <repository>/folder), a folder or a ZIP archive. A plugin runs with your rights: install only plugins you trust.	Aus einem Git-Repository (ein Ordner daraus kann folgen: <repository>/folder), einem Ordner oder einem ZIP-Archiv. Ein Plugin läuft mit Ihren Rechten: Installieren Sie nur Plugins, denen Sie vertrauen.	Depuis un dépôt Git (un de ses dossiers peut suivre : <repository>/folder), un dossier ou une archive ZIP. Un plugin s'exécute avec vos droits : n'installez que des plugins de confiance.	Desde un repositorio Git (puede seguir una carpeta suya: <repository>/folder), una carpeta o un archivo ZIP. Un plugin se ejecuta con sus derechos: instale solo plugins de confianza.
 From a region that contains it	Aus einer Region, die es enthält	D'une région qui le contient	De una región que lo contiene
 From a template file…	Aus einer Vorlagendatei…	À partir d'un fichier modèle…	Desde un archivo de plantilla…
 From image…	Aus Bild…	Depuis une image…	Desde imagen…
@@ -2069,6 +2072,7 @@ Live	Spannungsführend	Sous tension	Con tensión
 Load losses	Kurzschlussverluste	Pertes dues à la charge	Pérdidas en carga
 Load models	Modelle laden	Charger les modèles	Cargar modelos
 Load of the commercial unit	Leistung der Gewerbeeinheit	Puissance du local commercial	Potencia del local comercial
+Load plugin	Plugin laden	Charger le plugin	Cargar plugin
 Load plugins	Plugins laden	Charger les plugins	Cargar plugins
 Load preset	Vorlage laden	Charger un modèle	Cargar plantilla
 Load reserve	Lastreserve	Réserve de charge	Reserva de carga
@@ -2899,6 +2903,10 @@ Plug in card	Karte stecken	Insérer une carte	Insertar tarjeta
 Plugin commands	Plugin-Befehle	Commandes de plugin	Comandos de plugin
 Plugin folder	Plugin-Ordner	Dossier des plugins	Carpeta de plugins
 Plugin panes	Plugin-Fenster	Panneaux de plugin	Paneles de plugin
+Plugin {} is uninstalled	Das Plugin {} ist deinstalliert	Le plugin {} est désinstallé	El plugin {} está desinstalado
+Plugin {} is up to date	Das Plugin {} ist aktuell	Le plugin {} est à jour	El plugin {} está actualizado
+Plugin {} is updated to {}	Das Plugin {} ist auf {} aktualisiert	Le plugin {} est mis à jour vers {}	El plugin {} se ha actualizado a {}
+Plugin {} {} is installed. It is loaded at the next start, or now with Load plugin.	Das Plugin {} {} ist installiert. Es wird beim nächsten Start geladen oder jetzt mit „Plugin laden“.	Le plugin {} {} est installé. Il est chargé au prochain démarrage, ou maintenant avec « Charger le plugin ».	El plugin {} {} está instalado. Se carga en el próximo inicio, o ahora con «Cargar plugin».
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins fügen Befehle, Prüfungen, Berichte und Exporte hinzu. Externe Plugins werden aus den Ordnern der Umgebungsvariable {} geladen (ein Unterordner mit einer plugin.json je Plugin).	Les plugins ajoutent des commandes, des vérifications, des rapports et des exports. Les plugins externes sont chargés depuis les dossiers de la variable d'environnement {} (un sous-dossier avec un plugin.json par plugin).	Los plugins añaden comandos, comprobaciones, informes y exportaciones. Los plugins externos se cargan desde las carpetas de la variable de entorno {} (una subcarpeta con un plugin.json por plugin).
 Plus and minus leads from the modules to the inverter	Plus- und Minusleitung von den Modulen zum Wechselrichter	Câbles plus et moins des modules à l'onduleur	Cables positivo y negativo de los módulos al inversor
 Point	Punkt	Point	Punto
@@ -4403,6 +4411,8 @@ Undo the rest	Rest rückgängig machen	Annuler le reste	Deshacer el resto
 Undo {} steps	{} Schritte rückgängig	Annuler {} étapes	Deshacer {} pasos
 Unexpected answer of the service: {}	Unerwartete Antwort des Dienstes: {}	Réponse inattendue du service : {}	Respuesta inesperada del servicio: {}
 Ungroup	Gruppierung aufheben	Dissocier	Desagrupar
+Uninstall	Deinstallieren	Désinstaller	Desinstalar
+Uninstall {} and delete its folder?	{} deinstallieren und den Ordner löschen?	Désinstaller {} et supprimer son dossier ?	¿Desinstalar {} y eliminar su carpeta?
 Unknown connection	Unbekannte Verbindung	Liaison inconnue	Conexión desconocida
 Unknown harness	Unbekannter Kabelbaum	Faisceau inconnu	Mazo desconocido
 Unlock all	Alle entsperren	Tout déverrouiller	Desbloquear todo
@@ -4419,6 +4429,7 @@ Update its {} placements	Seine {} Platzierungen aktualisieren	Mettre à jour ses
 Update part links from Vault items	Artikelverknüpfungen aus Vault-Elementen aktualisieren	Mettre à jour les liens d'articles depuis les éléments Vault	Actualizar los vínculos de artículos desde elementos de Vault
 Update placed 3D macros	Platzierte 3D-Makros aktualisieren	Mettre à jour les macros 3D placées	Actualizar las macros 3D colocadas
 Update report blocks	Berichtsblöcke aktualisieren	Mettre à jour les blocs de rapport	Actualizar bloques de informe
+Update to {}	Auf {} aktualisieren	Mettre à jour vers {}	Actualizar a {}
 Update {} changed macros	{} geänderte Makros aktualisieren	Mettre à jour {} macros modifiées	Actualizar {} macros modificadas
 Updates	Updates	Mises à jour	Actualizaciones
 Updates are looked for at every start of this installation ({})	Updates werden bei jedem Start dieser Installation gesucht ({})	Les mises à jour sont recherchées à chaque démarrage de cette installation ({})	Las actualizaciones se buscan en cada inicio de esta instalación ({})

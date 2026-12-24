@@ -89,6 +89,9 @@ impl App {
     }
 
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
+        if self.plugins_ui.installs.finish(&mut self.plugins) {
+            self.plugins_changed();
+        }
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
         self.script_trigger_window(ctx);
@@ -120,6 +123,7 @@ impl App {
     pub(super) fn plugins_pane(&mut self, ui: &mut egui::Ui) {
         let mut toggled = Vec::new();
         let mut loaded = false;
+        let mut step = None;
         ui.scope(|ui| {
             card(ui, |ui| {
                 ui.weak(tr_fmt!("Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).", PLUGIN_PATH_VAR));
@@ -136,6 +140,8 @@ impl App {
             });
             ui.add_space(6.0);
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                step = installs::installed_plugins(ui, &mut self.plugins_ui.installs, &self.plugins);
+                ui.add_space(6.0);
                 for l in self.plugins.list() {
                     card(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
@@ -168,6 +174,9 @@ impl App {
                 }
             });
         });
+        if let Some(step) = step {
+            loaded |= self.plugins_ui.installs.start(step, &mut self.plugins, ui.ctx());
+        }
         if loaded || !toggled.is_empty() {
             for (id, on) in toggled {
                 self.plugins.set_enabled(&id, on);

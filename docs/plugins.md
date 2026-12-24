@@ -153,7 +153,7 @@ Reports that depend on the project come from `reg.report_source(|prj, _steps| �
 
 A report definition can end in a code step (`ReportDef::code`): `reg.report_step(name, title, |prj, an, table| …)` gets the table of the definition and gives the table shown, for what formats cannot express (diagrams, calculations). The report source of `project_reports` gets the steps of all enabled plugins (`reg.report_source(|prj, steps| …)`), so a step of any plugin serves the definitions of every project; a definition that names a step no enabled plugin has, or whose step fails, gives a table that says so (`Table::failed`: its report blocks keep their pages), never the table without the step. A row with more values than there are columns is refused, a shorter one is filled up. `list_report_steps` lists the steps. An external plugin declares them with `report_steps` in its answer to `describe` and answers the request `report_step`.
 
-A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything. A definition with a step and nothing else (no columns, formats or total row) lists no objects: the step makes the whole table, and only the areas of the step are read. The built-in reports that formats do not give run this way; their functions are steps by the names of the reports (`short_circuit`, `cable_diagram`), which the definitions of a project can name too.
+A step registered with `reg.report_step` reads everything, so the definition naming it is computed again for every analysis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declares what the step reads: it gets the table and a `Reader` of those areas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`, `Routing`, `Field`, `Wiring`, `OpenWires`, `DuctFill`, `Issues`), and the definition's table is kept while the areas of the definition, those of the step and the definition stay as they are. Each registration of a step is another for the queries, so a plugin loaded again never serves a table of its step before. `list_report_steps` gives the areas of such a step as `reads`. An external plugin declares them with `reads` of a step in `report_steps` (`layout`, `parts`, `pages`, `rest`, as for reports): the request `report_step` then carries the project with only those areas; without `reads`, or with a name the host does not know, the step reads everything. A definition with a step and nothing else (no columns, formats or total row) lists no objects: the step makes the whole table, and only the areas of the step are read. The built-in reports that formats do not give run this way; their functions are steps by the names of the reports (`short_circuit`, `cable_diagram`), which the definitions of a project can name too.
 
 The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
 project and the language are as they were. A report added with `reg.report(…)` reads
@@ -161,7 +161,7 @@ everything, so its table is computed again for every analysis, as before. A repo
 declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
 (or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
 `Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
-(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout) and `open_wires()` (the connections it could not route) are what the
+(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout), `open_wires()` (the connections it could not route), `duct_fill()` (the fill levels of the cable ducts) and `issues()` (what the checks found) are what the
 analysis derived; its table is then kept while those areas, the language and the optional
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
@@ -170,8 +170,8 @@ everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Page
 (or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
 `Check::declared` compares a slice of the project instead; their issues are kept in the
 `CheckQueries` of the session's `QueryDb` while what they read and the language do not
-change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with) serve
-reports and checks alike. A read of an area a check did not declare is named by
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with, and since which revision changes are marked) serve
+reports and checks alike. `Area::Issues` is for reports only: the issues are there after the checks ran, so a report that reads them is asked again when they change. A read of an area a check did not declare is named by
 `CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. A report of an external plugin declares its reads with `reads` in its entry of `describe`: a list of
 `layout`, `parts`, `pages` and `rest`. The `report` request then carries the project with only those
@@ -313,6 +313,50 @@ The folders containing plugin folders are given in the environment variable
 `OPENECRAFT_PLUGINS` (separated like `PATH`) for the editor and the command line, or
 with `openecraft-cli --plugins <folder>`. External plugins need processes and are not
 available in the browser.
+
+### Install, update and uninstall
+
+`openecraft-cli plugin install` puts an external plugin into the folder of the installed plugins, which the editor and
+the command line load at every start:
+
+```bash
+openecraft-cli plugin install https://github.com/owner/repo/my_plugin
+openecraft-cli plugin list --check true
+openecraft-cli plugin update my_plugin
+openecraft-cli plugin uninstall my_plugin
+```
+
+- **Source.** A Git repository (`https://`, `ssh://`, `git@host:…` or a path on this computer), a folder or a ZIP
+  archive (`https://….zip` or a file). A folder of the repository follows its name on GitHub or after `.git/`;
+  otherwise name it with `--folder`. git must be installed for a repository.
+- **Version.** Of a repository the tag of the highest version is installed (`v1.2.3` or `1.2.3`, no previews such as
+  `v2.0-beta`), without such tags the default branch; `--version <tag>` chooses a tag. `plugin update` takes the next
+  higher one, without an id for all plugins; `--check true` only asks. A folder or an archive counts as newer when the
+  `version` in its `plugin.json` differs.
+- **Safety.** Installing starts nothing of the plugin: its files are copied, without hooks and submodules, and its
+  `plugin.json` is read. From the next start on it runs with the rights of the user: install only plugins you trust.
+  An id that is not snake_case, a path that leaves the source, a symbolic link and an address with a password are
+  refused. An AI agent (MCP) can list the installed plugins, not change them.
+- **Files.** An update replaces the whole folder of the plugin: it must not keep data of its own there. The folder is
+  `plugins` in the data folder of this computer (Windows: `%LOCALAPPDATA%\OpenECraft\data`), or the one in the
+  environment variable `OPENECRAFT_INSTALLED_PLUGINS`.
+
+The tools are also called `plugin_install`, `plugin_list`, `plugin_update` and `plugin_uninstall`.
+
+The Plugins pane of the editor does the same: type the source and choose Install, Check for updates shows a button for each newer version, and Uninstall removes a plugin. A plugin just installed starts with Load plugin or at the next start; an update of a loaded plugin loads the new version at once.
+
+### API versions
+
+`api` in `plugin.json` is the lowest API version the plugin runs with, `api_max` (optional) the highest one it supports:
+`"api": 1, "api_max": 2`. A host outside the range refuses the plugin when it is installed, updated or loaded, with a
+message that names the range; the version installed before an update stays. Without `api_max` every later version loads it.
+
+| API version | Changes |
+| --- | --- |
+| 2 | The order, levels and blocks of the terminals and pins are on their symbols instead of `strips[].order`, `strips[].levels` and `plugs[].order`; the rows of `plugs` have `mate`. A project a plugin written for API 1 answers with is converted. |
+| 1 | The first version |
+
+Additions that change nothing for an existing plugin do not raise the version; they are described with the data they concern.
 
 ### Protocol
 
@@ -1300,7 +1344,7 @@ The symbols and function definitions of the project keep an item number of their
 
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
-The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. The additions are backwards compatible; `API_VERSION` is unchanged.
+The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) changes a segment of the route network of the plant in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. No cable is laid in a segment that is `closed`; `field_add_segment` takes `closed` too, and `field_plan` shows it. `closed` is a new field of a segment in the project file, left out when it is not set (it needs format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 

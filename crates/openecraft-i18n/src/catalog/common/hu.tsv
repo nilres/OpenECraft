@@ -79,6 +79,7 @@ Calculate	Számítás
 Calculating …	Számítás …
 Cancel	Mégse
 Cannot read {}: {}	{} nem olvasható: {}
+Cannot run git: {}	A git nem futtatható: {}
 Cannot start {}: {}	{} nem indítható: {}
 Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
@@ -317,6 +318,7 @@ Input	Bemenet
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
 Inspection and test report	Ellenőrzési és vizsgálati jegyzőkönyv
 Inspector	Ellenőr
+Install	Telepítés
 Installation	Felállítás
 Installation site	Telepítési hely
 Installer	Kivitelező
@@ -982,6 +984,7 @@ access denied	hozzáférés megtagadva
 approved	jóváhagyva
 bonded	bekötve
 file or folder not found	a fájl vagy mappa nem található
+git {} failed: {}	A git {} sikertelen: {}
 landscape	fekvő
 left	balra
 missing	hiányzik

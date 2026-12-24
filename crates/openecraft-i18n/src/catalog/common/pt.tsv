@@ -78,6 +78,7 @@ Calculate	Calcular
 Calculating …	Calculando …
 Cancel	Cancelar
 Cannot read {}: {}	Não é possível ler {}: {}
+Cannot run git: {}	Não é possível executar o git: {}
 Cannot start {}: {}	Não é possível iniciar {}: {}
 Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
@@ -315,6 +316,7 @@ Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
+Install	Instalar
 Installation	Instalação
 Installation site	Local de instalação
 Installer	Instalador
@@ -979,6 +981,7 @@ access denied	acesso negado
 approved	aprovado
 bonded	equipotencializado
 file or folder not found	arquivo ou pasta não encontrado
+git {} failed: {}	git {} falhou: {}
 landscape	paisagem
 left	para a esquerda
 missing	ausente
