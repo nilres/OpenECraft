@@ -1534,7 +1534,6 @@ Load template…	Şablon yükle…
 Loading changes…	Değişiklikler yükleniyor…
 Loading the project access…	Proje erişimi yükleniyor…
 Loading the properties of {}…	{} özellikleri yükleniyor…
-Loads	Yükler
 Local file	Yerel dosya
 Local file: {}	Yerel dosya: {}
 Local recovery copy of server project: {}	Sunucu projesinin yerel kurtarma kopyası: {}
@@ -3291,7 +3290,6 @@ Unknown connection	Bilinmeyen bağlantı
 Unknown harness	Bilinmeyen kablo demeti
 Unlock all	Tümünün kilidini aç
 Unpin from the top of the list	Listenin en üstünden sabitlemeyi kaldır
-Unplaced	Yerleştirilmemiş
 Unplaced ({})	Yerleştirilmemiş ({})
 Unused	Kullanılmayan
 Update all	Tümünü güncelle
@@ -3627,11 +3625,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (yerleşime konmamış)
 {} (project server, revision {})	{} (proje sunucusu, revizyon {})
 {} (revision {})	{} (revizyon {})
-{} (spare)	{} (yedek)
 {} (standard {})	{} (standart {})
 {} (subproject of {})	{0} ({1} alt projesi)
 {} (template of the user)	{} (kullanıcı şablonu)
-{} (unused)	{} (kullanılmıyor)
 {} ({} open)	{} ({} açık)
 {} / {} mm  (column {})	{} / {} mm  (sütun {})
 {} PLC function texts updated	{} PLC fonksiyon metni güncellendi

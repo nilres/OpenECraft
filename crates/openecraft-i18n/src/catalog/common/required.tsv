@@ -92,6 +92,7 @@ Calculate	Berechnen	Calculer	Calcular
 Calculating …	Wird berechnet …	Calcul en cours …	Calculando …
 Cancel	Abbrechen	Annuler	Cancelar
 Cannot read {}: {}	{} kann nicht gelesen werden: {}	Impossible de lire {} : {}	No se puede leer {}: {}
+Cannot run git: {}	git kann nicht ausgeführt werden: {}	Impossible d'exécuter git : {}	No se puede ejecutar git: {}
 Cannot start {}: {}	{} kann nicht gestartet werden: {}	Impossible de démarrer {} : {}	No se puede iniciar {}: {}
 Cannot write {}: {}	{} kann nicht geschrieben werden: {}	Impossible d'écrire {} : {}	No se puede escribir {}: {}
 Catalog	Katalog	Catalogue	Catálogo
@@ -350,6 +351,7 @@ Input	Eingang	Entrée	Entrada
 Insert after this page (default: at the end)	Nach dieser Seite einfügen (Standard: am Ende)	Insérer après cette page (par défaut : à la fin)	Insertar después de esta página (por defecto: al final)
 Inspection and test report	Prüfprotokoll	Rapport de vérification	Informe de inspección y ensayo
 Inspector	Prüfer	Vérificateur	Inspector
+Install	Installieren	Installer	Instalar
 Installation	Aufstellung	Installation	Instalación
 Installation site	Aufstellungsort	Lieu d'installation	Lugar de instalación
 Installer	Errichter	Installateur	Instalador
@@ -425,6 +427,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Verbraucher	Charge	Carga
 Loaded circuits bunched together	Gehäufte belastete Stromkreise	Circuits chargés groupés	Circuitos cargados agrupados
 Loading…	Wird geladen…	Chargement…	Cargando…
+Loads	Verbraucher	Charges	Cargas
 Location	Ort	Emplacement	Ubicación
 Location (+)	Einbauort (+)	Emplacement (+)	Ubicación (+)
 Location along the segment, 0 … 1	Position entlang des Segments, 0 … 1	Position le long du segment, 0 … 1	Posición a lo largo del segmento, 0 … 1
@@ -1030,6 +1033,7 @@ Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido 
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
 Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
+Unplaced	Nicht platziert	Non placés	No colocados
 Update	Aktualisieren	Mettre à jour	Actualizar
 Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
@@ -1084,6 +1088,7 @@ access denied	Zugriff verweigert	accès refusé	acceso denegado
 approved	genehmigt	approuvé	aprobado
 bonded	angeschlossen	relié	conectado
 file or folder not found	Datei oder Ordner nicht gefunden	fichier ou dossier introuvable	archivo o carpeta no encontrado
+git {} failed: {}	git {} ist fehlgeschlagen: {}	git {} a échoué : {}	git {} ha fallado: {}
 k / c / d / x	k / c / d / x	k / c / d / x	k / c / d / x
 landscape	quer	paysage	horizontal
 left	nach links	vers la gauche	hacia la izquierda
@@ -1107,6 +1112,7 @@ the file exists already	die Datei existiert bereits	le fichier existe déjà	el 
 this is a folder	dies ist ein Ordner	c'est un dossier	es una carpeta
 yes	ja	oui	sí
 {} %	{} %	{} %	{} %
+{} (spare)	{} (Reserve)	{} (réserve)	{} (reserva)
 {} ({})	{} ({})	{} ({})	{} ({})
 {} already has a mounting plane {}	{} hat bereits eine Montageebene {}	{} a déjà un plan de montage {}	{} ya tiene un plano de montaje {}
 {} cannot be changed for a function definition	{} kann nicht für eine Funktionsdefinition geändert werden	{} ne peut pas être modifié pour une définition de fonction	{} no se puede cambiar para una definición de función

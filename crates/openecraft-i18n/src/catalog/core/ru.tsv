@@ -964,9 +964,11 @@ Input voltage	Входное напряжение
 Inputs from	Входы от
 Inrush current	Пусковой ток
 Inside (°C)	Внутри (°C)
+Inspected circuit {}	Проверяемая цепь {}
 Inspection and test report: SELV, PELV and separation	Протокол осмотра и испытаний: БСНН, ЗСНН и разделение
 Inspection and test report: data	Протокол осмотра и испытаний: данные
 Inspection and test report: summary	Протокол осмотра и испытаний: итоги
+Inspection item {}	Пункт протокола осмотра {}
 Installation altitude	Высота установки над уровнем моря
 Installation date	Дата монтажа
 Installation device	Электроустановочное изделие
@@ -1093,6 +1095,7 @@ Litre per minute	Литр в минуту
 Litre per second	Литр в секунду
 Living room	Жилая комната
 Load calculation	Расчёт нагрузок
+Load row {}	Строка нагрузки {}
 Loads and power supplies	Нагрузки и источники питания
 Loads behind it: {}	Нижестоящие нагрузки: {}
 Location of the page	Место установки листа
@@ -1664,6 +1667,7 @@ Power supply	Электропитание
 Power supply AC/DC	Блок питания AC/DC
 Power supply and transformers	Электропитание и трансформаторы
 Power supply load budget	Баланс нагрузки блоков питания
+Power supply row {}	Строка блока питания {}
 Power supply system (feeders as levels)	Система электроснабжения (фидеры как уровни)
 PowerPoint presentation	Презентация PowerPoint
 Pre-arcing energy	Интеграл Джоуля плавления
@@ -2156,6 +2160,7 @@ Switch-disconnector 4-pole, automatic tripping	Выключатель-разъе
 Switch-disconnector 4-pole, rotary operated	Выключатель-разъединитель 4-полюсный, с поворотным приводом
 Switches / Sensors	Выключатели / датчики
 Switches, pushbuttons	Выключатели, кнопки
+Switchgear assembly {}	НКУ {}
 Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
@@ -2713,6 +2718,7 @@ yellow	жёлтый
 {} (rear)	{} (сзади)
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
+{} (unused)	{} (не используется)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны

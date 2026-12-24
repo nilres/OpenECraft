@@ -965,9 +965,11 @@ Input voltage	Ingångsspänning
 Inputs from	Ingångar från
 Inrush current	Inkopplingsström
 Inside (°C)	Inne (°C)
+Inspected circuit {}	Kontrollerad krets {}
 Inspection and test report: SELV, PELV and separation	Besiktnings- och provningsprotokoll: SELV, PELV och separation
 Inspection and test report: data	Besiktnings- och provningsprotokoll: data
 Inspection and test report: summary	Besiktnings- och provningsprotokoll: sammanfattning
+Inspection item {}	Punkt i provningsprotokollet {}
 Installation altitude	Installationshöjd
 Installation date	Installationsdatum
 Installation device	Installationsapparat
@@ -1094,6 +1096,7 @@ Litre per minute	Liter per minut
 Litre per second	Liter per sekund
 Living room	Vardagsrum
 Load calculation	Lastberäkning
+Load row {}	Lastrad {}
 Loads and power supplies	Laster och strömförsörjning
 Loads behind it: {}	Laster efter den: {}
 Location of the page	Sidans placering
@@ -1665,6 +1668,7 @@ Power supply	Matning
 Power supply AC/DC	Nätaggregat AC/DC
 Power supply and transformers	Strömförsörjning och transformatorer
 Power supply load budget	Lastbudget för nätaggregat
+Power supply row {}	Rad för nätaggregat {}
 Power supply system (feeders as levels)	Kraftförsörjningssystem (avgångar som nivåer)
 PowerPoint presentation	PowerPoint-presentation
 Pre-arcing energy	Smältenergi
@@ -2157,6 +2161,7 @@ Switch-disconnector 4-pole, automatic tripping	Lastfrånskiljare 4-polig, automa
 Switch-disconnector 4-pole, rotary operated	Lastfrånskiljare 4-polig, vridmanövrerad
 Switches / Sensors	Brytare / givare
 Switches, pushbuttons	Brytare, tryckknappar
+Switchgear assembly {}	Kopplingsutrustning {}
 Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hör inte till någon apparat: den är ingen placering av en funktion
@@ -2714,6 +2719,7 @@ yellow	gul
 {} (rear)	{} (bak)
 {} (routed)	{} (dragen)
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
+{} (unused)	{} (oanvänd)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva

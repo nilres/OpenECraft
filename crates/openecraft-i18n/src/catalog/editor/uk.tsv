@@ -1524,7 +1524,6 @@ Load template…	Завантажити шаблон…
 Loading changes…	Завантаження змін…
 Loading the project access…	Завантаження доступу до проєкту…
 Loading the properties of {}…	Завантаження властивостей {}…
-Loads	Навантаження
 Local file	Локальний файл
 Local file: {}	Локальний файл: {}
 Local recovery copy of server project: {}	Локальна копія відновлення проєкту сервера: {}
@@ -3278,7 +3277,6 @@ Unknown connection	Невідоме з'єднання
 Unknown harness	Невідомий джгут
 Unlock all	Розблокувати все
 Unpin from the top of the list	Відкріпити від верху списку
-Unplaced	Не розміщено
 Unplaced ({})	Не розміщено ({})
 Update all	Оновити все
 Update part links from Vault items	Оновити зв’язки виробів з елементів Vault
@@ -3613,11 +3611,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (project server, revision {})	{} (сервер проєктів, ревізія {})
 {} (revision {})	{} (ревізія {})
-{} (spare)	{} (резерв)
 {} (standard {})	{} (стандарт {})
 {} (subproject of {})	{} (підпроєкт {})
 {} (template of the user)	{} (шаблон користувача)
-{} (unused)	{} (не використовується)
 {} ({} open)	{} ({} відкрито)
 {} / {} mm  (column {})	{} / {} мм  (стовпець {})
 {} PLC function texts updated	Оновлено текстів функцій ПЛК: {}

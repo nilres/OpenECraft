@@ -310,6 +310,7 @@ Input	입력
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
 Inspection and test report	검사 및 시험 보고서
 Inspector	검사자
+Install	설치
 Installation	설치 방식
 Installation site	설치 장소
 Installer	시공자
@@ -375,6 +376,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	부하
 Loaded circuits bunched together	함께 묶인 부하 회로
 Loading…	로드 중…
+Loads	부하
 Location	위치
 Location (+)	위치 (+)
 Locked	잠김
@@ -923,6 +925,7 @@ Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
 Unknown view: {}	알 수 없는 보기: {}
+Unplaced	배치되지 않음
 Update	업데이트
 Upload	업로드
 Uploading {}…	{} 업로드 중…
@@ -991,6 +994,7 @@ the file exists already	파일이 이미 있습니다
 this is a folder	폴더입니다
 yes	예
 {} %	{} %
+{} (spare)	{}(예비)
 {} ({})	{}({})
 {} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다

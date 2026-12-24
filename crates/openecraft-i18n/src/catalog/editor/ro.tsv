@@ -1525,7 +1525,6 @@ Load template…	Încărcare șablon…
 Loading changes…	Se încarcă modificările…
 Loading the project access…	Se încarcă accesul la proiect…
 Loading the properties of {}…	Se încarcă proprietățile {}…
-Loads	Consumatori
 Local file	Fișier local
 Local file: {}	Fișier local: {}
 Local recovery copy of server project: {}	Copie locală de recuperare a proiectului de pe server: {}
@@ -3278,7 +3277,6 @@ Unknown connection	Conexiune necunoscută
 Unknown harness	Cablaj necunoscut
 Unlock all	Deblocare toate
 Unpin from the top of the list	Anulare fixare din partea de sus a listei
-Unplaced	Neplasate
 Unplaced ({})	Neplasate ({})
 Update all	Actualizare totală
 Update part links from Vault items	Actualizare legături de articole din elementele Vault
@@ -3613,11 +3611,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (project server, revision {})	{} (server de proiecte, revizia {})
 {} (revision {})	{} (revizia {})
-{} (spare)	{} (rezervă)
 {} (standard {})	{} (standard {})
 {} (subproject of {})	{} (subproiect al {})
 {} (template of the user)	{} (șablon al utilizatorului)
-{} (unused)	{} (neutilizat)
 {} ({} open)	{} ({} deschise)
 {} / {} mm  (column {})	{} / {} mm  (coloana {})
 {} PLC function texts updated	S-au actualizat {} texte de funcție PLC

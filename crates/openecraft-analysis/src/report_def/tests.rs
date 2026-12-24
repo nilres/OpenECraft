@@ -575,7 +575,7 @@ fn potential_list() -> ReportDef {
 
 #[test]
 fn the_potential_list_runs_from_a_definition_equal_to_its_function() {
-    assert!(shipped(ReportKind::PotentialList).is_none(), "the potential list keeps its function");
+    assert!(shipped(ReportKind::PotentialList).is_step(), "the potential list keeps its function");
     assert!(assert_same(&potential_list(), ReportKind::PotentialList) > 0, "some project has a potential");
 }
 
@@ -671,6 +671,12 @@ fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
         ReportKind::BundleList => bundle_table(&an.routing),
         ReportKind::SafetyFunctions => safety_table(prj),
         ReportKind::Verification => verification_table(prj, &an.connections),
+        ReportKind::Inspection => openecraft_core::inspection::circuit_table(&openecraft_core::inspection::circuits(prj, &an.netlist, &an.connections)),
+        ReportKind::InspectionSummary => openecraft_core::inspection::summary_table(&openecraft_core::inspection::Report::of(prj, &an.netlist, &an.connections)),
+        ReportKind::InspectionSources => openecraft_core::inspection::source_table(&openecraft_core::inspection::sources(prj)),
+        ReportKind::LoadCalculation => load_table(prj, &an.netlist),
+        ReportKind::PowerSupplyBudget => budget_table(prj, &an.netlist),
+        ReportKind::AssemblyRatings => assembly_table(prj, &an.netlist, &an.connections),
         _ => panic!("{k:?} is shipped: write down its table here"),
     }
 }
@@ -726,6 +732,115 @@ fn verification_table(prj: &Project, conns: &[Connection]) -> Table {
         }
         let target = r.failed.iter().find_map(|i| i.target.filter(|t| t.1 != 0));
         t.push(vec![r.set.clone(), r.check.message.clone(), r.checked.to_string(), r.failed.len().to_string(), items.join(", ")], target);
+    }
+    t
+}
+
+// The old functions of the load calculation, the load budget of the power supplies and the assembly ratings, as they
+// were. The tables of the inspection and test report are those of its workbook (`openecraft_core::inspection`).
+
+fn load_table(prj: &Project, nl: &Netlist) -> Table {
+    use crate::reports::electrical_reports::num;
+    let mut t = Table::with_widths(&[
+        ("Device", 0.8),
+        ("Kind", 1.0),
+        ("Protective device", 0.8),
+        ("Phases", 0.7),
+        ("Power (kW)", 0.6),
+        ("Apparent power (kVA)", 0.8),
+        ("Current (A)", 0.6),
+    ]);
+    let c = openecraft_core::loads::calculate(prj, nl);
+    for l in &c.loads {
+        let phases = l.phases.iter().cloned().collect::<Vec<_>>().join(" ");
+        t.push(vec![l.device.clone(), l.kind.title().into(), l.feeder.clone(), phases, num(l.power, 2), num(l.apparent, 2), num(l.current, 2)], Some(l.target));
+    }
+    for f in &c.feeders {
+        t.push(vec![f.device.clone(), tr_fmt!("Loads behind it: {}", f.loads), String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
+    }
+    let mut row = |label: String, kw: String, kva: String, a: String| t.push(vec![label, String::new(), String::new(), String::new(), kw, kva, a], None);
+    row(tr("Installed").into(), num(c.installed.0, 2), num(c.installed.1, 2), String::new());
+    row(tr_fmt!("Demand (diversity factor {})", num(c.diversity, 2)), String::new(), num(c.demand, 2), num(c.demand_current, 1));
+    for (p, i) in &c.phases {
+        row(tr_fmt!("Phase {}", p), String::new(), String::new(), num(*i, 2));
+    }
+    if c.phases.len() >= 3 {
+        row(tr_fmt!("Unbalance {} %", num(c.unbalance, 0)), String::new(), String::new(), String::new());
+    }
+    t
+}
+
+fn budget_table(prj: &Project, nl: &Netlist) -> Table {
+    use crate::reports::electrical_reports::num;
+    let mut t = Table::with_widths(&[("Power supply", 0.8), ("Device", 0.8), ("Current (A)", 0.6), ("Rated current (A)", 0.7), ("Utilisation (%)", 0.7)]);
+    for b in openecraft_core::loads::calculate(prj, nl).budgets {
+        for (tag, i) in &b.loads {
+            t.push(vec![b.device.clone(), tag.clone(), num(*i, 3), String::new(), String::new()], Some(b.target));
+        }
+        for tag in &b.without_data {
+            t.push(vec![b.device.clone(), tag.clone(), "?".into(), String::new(), String::new()], Some(b.target));
+        }
+        t.push(vec![b.device.clone(), tr("Total").into(), num(b.current, 2), num(b.rated, 1), num(b.current / b.rated.max(0.01) * 100.0, 0)], Some(b.target));
+    }
+    t
+}
+
+/// The rating plate of each assembly (IEC 61439-2, 6.1) with what it is built into, as it was.
+fn assembly_table(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
+    let (amps, ka) = (|a: f32| format!("{a:.0}"), |a: f32| format!("{:.1}", a / 1000.0));
+    let mut t = Table::with_widths(&[
+        ("Assembly", 1.0),
+        ("Rated voltage (V)", 0.6),
+        ("Frequency (Hz)", 0.5),
+        ("InA (A)", 0.5),
+        ("RDF", 0.4),
+        ("Icw (kA)", 0.6),
+        ("Ipk (kA)", 0.5),
+        ("Icc (kA)", 0.6),
+        ("Degree of protection", 0.6),
+        ("Form of separation", 0.6),
+        ("Incoming", 1.0),
+        ("Outgoing circuits (A)", 0.8),
+        ("Ik max (kA)", 0.5),
+        ("ip (kA)", 0.5),
+    ]);
+    let list = openecraft_core::assembly::assemblies(prj);
+    let dash = || "–".to_string();
+    let num = |v: f32, f: &dyn Fn(f32) -> String| if v > 0.0 { f(v) } else { dash() };
+    let s = &prj.electrical.supply;
+    for (a, v) in list.iter().zip(openecraft_core::assembly::verify(prj, nl, conns, &list)) {
+        let r = &a.ratings;
+        let icw = num(r.icw, &|x| tr_fmt!("{} for {} s", format!("{x}"), format!("{}", r.icw_seconds())));
+        let icc = num(r.icc, &|x| if r.icc_protection > 0.0 { tr_fmt!("{} (protective device up to {} A)", format!("{x}"), amps(r.icc_protection)) } else { format!("{x}") });
+        let incoming: Vec<String> = v.incoming.iter().map(|(tag, i)| format!("{tag} {} A", amps(*i))).collect();
+        // The forms of separation of its sections (`crate::panel::separation`).
+        let mut forms = Vec::new();
+        for f in a.enclosures.iter().filter_map(|&ei| prj.layout.enclosures[ei].separation) {
+            if !forms.contains(&f) {
+                forms.push(f);
+            }
+        }
+        let forms: Vec<String> = forms.into_iter().map(|f| f.title()).collect();
+        let outgoing = if v.outgoing.is_empty() { dash() } else { tr_fmt!("{} × RDF {} = {}", amps(v.outgoing.iter().fold(0.0, |sum, o| sum + o.1)), format!("{}", v.diversity), amps(v.load)) };
+        t.push(
+            vec![
+                a.name.clone(),
+                num(s.voltage, &|x| format!("{x:.0}")),
+                num(s.frequency, &|x| format!("{x:.0}")),
+                num(r.current, &amps),
+                if r.diversity > 0.0 { format!("{}", r.diversity) } else { tr("by table 101").to_string() },
+                icw,
+                num(r.ipk, &|x| format!("{x}")),
+                icc,
+                if r.ip.trim().is_empty() { dash() } else { r.ip.trim().to_string() },
+                if forms.is_empty() { dash() } else { forms.join(", ") },
+                if incoming.is_empty() { dash() } else { incoming.join(", ") },
+                outgoing,
+                v.ik.map(|x| ka(x.0)).unwrap_or_else(dash),
+                v.ik.map(|x| ka(x.1)).unwrap_or_else(dash),
+            ],
+            None,
+        );
     }
     t
 }
@@ -917,7 +1032,7 @@ fn the_field_routing_and_the_bonding_run_from_definitions_equal_to_their_functio
     let prj = field_plant();
     let an = Analysis::build(&prj);
     for (k, def) in [(ReportKind::FieldRouting, field_routing()), (ReportKind::Bonding, bonding())] {
-        assert!(shipped(k).is_none(), "{k:?} keeps its function");
+        assert!(shipped(k).is_step(), "{k:?} keeps its function");
         assert_same(&def, k);
         for lang in [Lang::En, Lang::De] {
             let (new, old) = with_lang(lang, || (run(&prj, &an, &def).unwrap(), table(&prj, &an, k)));
@@ -950,7 +1065,7 @@ fn time_the_route_reports_against_their_functions() {
         (p, an)
     }).max_by_key(|(_, an)| an.routing.items.len()).unwrap();
     for k in [ReportKind::RoutingList, ReportKind::BundleList] {
-        let def = shipped(k).unwrap();
+        let def = shipped(k);
         let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| expected(&prj, &an, k)));
         println!("{k:?}: {} rows, definition {new:.1} ms, function {old:.1} ms, {:.2}x", expected(&prj, &an, k).rows.len(), new / old);
     }
@@ -1204,7 +1319,7 @@ fn the_connection_reports_have_the_unused_points_and_leave_the_pages_outside_the
     let prj = connection_values();
     let an = Analysis::build(&prj);
     let rows = |k: ReportKind| {
-        let t = run(&prj, &an, &shipped(k).unwrap()).unwrap();
+        let t = run(&prj, &an, &shipped(k)).unwrap();
         assert_eq!(t, expected(&prj, &an, k), "{k:?}");
         t.rows
     };
@@ -1360,7 +1475,7 @@ fn the_rows_of_the_safety_functions_and_the_rule_checks_filter_the_same_in_every
         assert!(with("strip").is_err() && with("net.name").is_err(), "{root:?}");
     }
     for k in [ReportKind::SafetyFunctions, ReportKind::Verification] {
-        let alone = run_alone(&prj, &shipped(k).unwrap()).unwrap();
+        let alone = run_alone(&prj, &shipped(k)).unwrap();
         assert_eq!(alone, table(&prj, &an, k), "{k:?} runs alone as with its analysis");
     }
 }
@@ -1390,6 +1505,171 @@ fn the_values_of_a_subsystem_filter_and_sort_as_numbers() {
     assert_eq!(found("dc >= 90", "subsystem", "dc"), ["90", "90", "90"]);
 }
 
+/// A motor on three phases and a heater on one, a power supply feeding a coil, a lamp without consumption data and
+/// nothing else, and both rails of the mains in an assembly with every rating.
+fn supply_values() -> Project {
+    use openecraft_core::model::panel::{AssemblyRatings, Separation};
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let pots: Vec<u64> = ["L1", "L2", "L3"].iter().enumerate().map(|(i, l)| k.sym(&format!("pot_{}", l.to_lowercase()), 100.0 + 8.0 * i as f32, 20.0, "", l)).collect();
+    let (q1, m1) = (k.sym("mps3", 100.0, 40.0, "-Q1", ""), k.sym("motor3", 100.0, 70.0, "-M1", ""));
+    for (i, (a, b)) in [("1", "2"), ("3", "4"), ("5", "6")].iter().enumerate() {
+        k.wire((pots[i], ""), (q1, a));
+        k.wire((q1, b), (m1, ["U1", "V1", "W1"][i]));
+    }
+    let (f1, e1, n) = (k.sym("cb1", 200.0, 40.0, "-F1", ""), k.sym("heater", 200.0, 70.0, "-E1", ""), k.sym("pot_n", 200.0, 100.0, "", "N"));
+    k.wire((pots[0], ""), (f1, "1"));
+    k.wire((f1, "2"), (e1, "1"));
+    k.wire((e1, "2"), (n, ""));
+    let (t1, k1, p1) = (k.sym("psu", 260.0, 40.0, "-T1", ""), k.sym("coil", 260.0, 100.0, "-K1", ""), k.sym("lamp", 300.0, 80.0, "-P1", ""));
+    k.wire((pots[0], ""), (t1, "L"));
+    k.wire((t1, "L+"), (k1, "A1"));
+    k.wire((t1, "L+"), (p1, "X1"));
+    k.wire((k1, "A2"), (t1, "M"));
+    k.wire((p1, "X2"), (t1, "M"));
+    k.part("-Q1", FnKind::MotorProtection, "1 2 3 4 5 6", |p| p.current = "2.5 - 4 A".into());
+    k.part("-M1", FnKind::Motor3, "U1 V1 W1 PE", |p| (p.current, p.power) = ("1.9 A".into(), "0.75 kW".into()));
+    k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
+    k.part("-E1", FnKind::Heater, "1 2", |p| p.power = "1 kW".into());
+    k.part("-T1", FnKind::PowerSupply, "L N PE L+ M", |p| (p.voltage, p.current) = ("230 V AC / 24 V DC".into(), "5 A".into()));
+    k.part("-K1", FnKind::Coil, "A1 A2", |p| p.tech_data = "Coil power: 6 W".into());
+    k.part("-P1", FnKind::Signal, "X1 X2", |_| {});
+    let mut prj = k.prj;
+    prj.info.name = "supply".into();
+    let mut e = openecraft_core::model::panel::Enclosure { name: "+A1".into(), separation: Some(Separation::Form2b), ..Default::default() };
+    e.items = ["-Q1", "-F1"].iter().enumerate().map(|(i, tag)| openecraft_core::model::panel::PanelItem { id: 9000 + i as u64, tag: (*tag).into(), ..Default::default() }).collect();
+    e.ratings = AssemblyRatings { current: 125.0, diversity: 0.85, icw: 15.5, icw_time: 0.5, ipk: 30.0, icc: 50.0, icc_protection: 160.0, ip: " IP54 ".into() };
+    prj.layout.enclosures = vec![e, openecraft_core::model::panel::Enclosure { name: "+A2".into(), ..Default::default() }];
+    prj
+}
+
+/// [`supply_values`] with an inspection: a circuit that fails, one measured in part, a source as PELV, an own item, a
+/// limit of its own and a fault current above the breaking capacity of a device.
+fn inspection_values() -> Project {
+    use openecraft_core::inspection::{set, set_header, set_source, Field, SourceField};
+    let mut prj = supply_values();
+    prj.info.name = "inspection".into();
+    prj.parts.iter_mut().filter(|p| p.current == "16 A").for_each(|p| (p.type_number, p.tech_data) = ("B16".into(), "Breaking capacity: 6 kA".into()));
+    for (circuit, field, value) in [
+        ("-F1", Field::Continuity, "0.35"),
+        ("-F1", Field::Insulation, "0.2"),
+        ("-F1", Field::Polarity, "failed"),
+        ("-F1", Field::Remark, "first line\nsecond line"),
+        ("-Q1", Field::Insulation, "> 500"),
+        ("-Q1", Field::PhaseSequence, "ok"),
+    ] {
+        assert!(set(&mut prj, circuit, field, value).unwrap(), "{circuit} {field:?}");
+    }
+    assert!(set_source(&mut prj, "-T1", SourceField::Measure, "pelv").unwrap());
+    assert!(set_source(&mut prj, "-T1", SourceField::Insulation, "2.5").unwrap());
+    for (key, value) in [("ik", "10"), ("limit.min_insulation", "2"), ("own.1.title", "Emergency lighting"), ("own.1", "ok"), ("check.fire", "failed"), ("inspector", "A. Tester")] {
+        assert!(set_header(&mut prj, key, value).unwrap(), "{key}");
+    }
+    prj
+}
+
+#[test]
+fn the_rows_of_the_loads_the_assemblies_and_the_inspection_filter_the_same_in_every_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let prj = inspection_values();
+    let an = Analysis::build(&prj);
+    for lang in [Lang::En, Lang::De] {
+        let found = |root: ReportRoot, filter: &str, format: &str| {
+            let def = ReportDef { root, filter: filter.into(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() };
+            with_lang(lang, || run(&prj, &an, &def)).unwrap().rows.concat()
+        };
+        assert_eq!(found(ReportRoot::Load, "kind = \"load\" and power = 1", "device"), ["-E1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::Load, "kind = \"feeder\" and rated = 16", "load.loads"), ["1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::Load, "kind = \"phase\"", "if(current > 0, 1, 0)"), ["1", "1", "1"], "{lang:?}");
+        for kind in ["installed", "demand", "unbalance"] {
+            assert_eq!(found(ReportRoot::Load, &format!("kind = \"{kind}\""), "kind"), [kind], "{lang:?}");
+        }
+        assert_eq!(found(ReportRoot::PowerSupplyLoad, "kind = \"load\" and current = 0.25", "device"), ["-K1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::PowerSupplyLoad, "kind = \"unknown\"", "device"), ["-P1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::PowerSupplyLoad, "kind = \"total\" and utilisation = 5", "rated"), ["5"], "{lang:?}");
+        assert_eq!(found(ReportRoot::Assembly, "rated_current > 100 and icw = 15.5 and diversity < 0.9", "name"), ["+A1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::Assembly, "rated_current = \"\"", "assembly.name"), ["+A2"], "{lang:?}");
+        assert_eq!(found(ReportRoot::InspectionCircuit, "verdict = \"failed\" and rated = 16 and continuity > 0.3", "circuit"), ["-F1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::InspectionCircuit, "verdict = \"incomplete\"", "circuit"), ["-Q1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::InspectionSource, "measure_code = \"pelv\" and voltage = 24 and insulation > 2", "source"), ["-T1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::InspectionItem, "kind = \"breaking\"", "value"), ["6 kA"], "{lang:?}");
+        assert_eq!(found(ReportRoot::InspectionItem, "kind = \"limit\"", "value"), ["2"], "{lang:?}");
+        for kind in ["supply", "insulation", "circuits", "result", "source"] {
+            assert_eq!(found(ReportRoot::InspectionItem, &format!("kind = \"{kind}\""), "kind"), [kind], "{lang:?}");
+        }
+    }
+}
+
+#[test]
+fn the_roots_of_the_loads_the_assemblies_and_the_inspection_check_names_and_run_alone() {
+    let prj = inspection_values();
+    let an = Analysis::build(&prj);
+    for root in [ReportRoot::InspectionCircuit, ReportRoot::InspectionSource, ReportRoot::InspectionItem, ReportRoot::Load, ReportRoot::PowerSupplyLoad, ReportRoot::Assembly] {
+        let kind = root.derived().unwrap();
+        let with = |format: &str| check(&prj, &ReportDef { root: root.clone(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() });
+        for name in kind.names() {
+            assert!(with(name).is_ok() && with(&format!("{}.{name}", kind.key())).is_ok(), "{root:?} {name}");
+        }
+        assert!(with("strip").is_err() && with("net.name").is_err(), "{root:?}");
+    }
+    let kinds = [ReportKind::Inspection, ReportKind::InspectionSummary, ReportKind::InspectionSources, ReportKind::LoadCalculation, ReportKind::PowerSupplyBudget, ReportKind::AssemblyRatings];
+    for k in kinds {
+        let alone = run_alone(&prj, &shipped(k)).unwrap();
+        assert!(!alone.rows.is_empty(), "{k:?}");
+        assert_eq!(alone, table(&prj, &an, k), "{k:?} runs alone as with its analysis");
+    }
+    for k in [ReportKind::BoardOverview, ReportKind::PvStrings, ReportKind::RackElevation] {
+        assert!(shipped(k).is_step(), "{k:?} keeps its function");
+    }
+}
+
+/// The times of the reports on the electrical calculations and the inspection against their functions, on a project
+/// with 300 circuits, heaters, coils and power supplies. Median of three.
+/// `cargo test -p openecraft-analysis --lib electrical_reports_against -- --ignored --nocapture`
+#[test]
+#[ignore = "timing, run by hand"]
+fn time_the_electrical_reports_against_their_functions() {
+    use openecraft_core::parts::FnKind;
+    use std::time::Instant;
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.prj = supply_values();
+    let l1 = k.sym("pot_l1", 100.0, 520.0, "", "L1");
+    let find = |k: &openecraft_core::testkit::Kit, tag: &str| k.prj.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().id;
+    let t1 = find(&k, "-T1");
+    for i in 0..300 {
+        let (x, f, m, c) = (400.0 + 20.0 * i as f32, format!("-F{}", 100 + i), format!("-E{}", 100 + i), format!("-K{}", 100 + i));
+        let (fs, ms, cs) = (k.sym("cb1", x, 40.0, &f, ""), k.sym("heater", x, 70.0, &m, ""), k.sym("coil", x, 110.0, &c, ""));
+        k.wire((l1, ""), (fs, "1"));
+        k.wire((fs, "2"), (ms, "1"));
+        k.wire((t1, "L+"), (cs, "A1"));
+        k.wire((cs, "A2"), (t1, "M"));
+        k.part(&f, FnKind::Breaker1, "1 2", |p| (p.current, p.type_number) = ("16 A".into(), "B16".into()));
+        k.part(&m, FnKind::Heater, "1 2", |p| p.power = "1 kW".into());
+        k.part(&c, FnKind::Coil, "A1 A2", |p| p.tech_data = "Coil power: 6 W".into());
+        let s = format!("-T{}", 100 + i);
+        k.sym("psu", x, 150.0, &s, "");
+        k.part(&s, FnKind::PowerSupply, "L N PE L+ M", |p| (p.voltage, p.current) = ("230 V AC / 24 V DC".into(), "5 A".into()));
+    }
+    let mut prj = k.prj;
+    let a = prj.layout.enclosures[0].clone();
+    prj.layout.enclosures.extend((0..100).map(|i| openecraft_core::model::panel::Enclosure { name: format!("+B{i}"), items: Vec::new(), ..a.clone() }));
+    let an = Analysis::build(&prj);
+    let ms = |f: &dyn Fn() -> Table| {
+        let mut times: Vec<f64> = (0..3).map(|_| {
+            let at = Instant::now();
+            drop(f());
+            at.elapsed().as_secs_f64() * 1000.0
+        }).collect();
+        times.sort_by(f64::total_cmp);
+        times[1]
+    };
+    for k in [ReportKind::Inspection, ReportKind::InspectionSummary, ReportKind::InspectionSources, ReportKind::LoadCalculation, ReportKind::PowerSupplyBudget, ReportKind::AssemblyRatings] {
+        let def = shipped(k);
+        let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| expected(&prj, &an, k)));
+        println!("{k:?}: {} rows, definition {new:.2} ms, function {old:.2} ms, {:.2}x", expected(&prj, &an, k).rows.len(), new / old);
+    }
+}
+
 #[test]
 fn the_data_of_strips_and_their_elements_compares_as_numbers_and_is_the_same_in_every_language() {
     use openecraft_i18n::{with_lang, Lang};
@@ -1413,25 +1693,28 @@ fn the_data_of_strips_and_their_elements_compares_as_numbers_and_is_the_same_in_
         }
         assert!(with("side").is_err() && with("net.name").is_err(), "{root:?}");
     }
-    let alone = run_alone(&prj, &shipped(ReportKind::TerminalStripOverview).unwrap()).unwrap();
+    let alone = run_alone(&prj, &shipped(ReportKind::TerminalStripOverview)).unwrap();
     assert_eq!(alone, table(&prj, &an, ReportKind::TerminalStripOverview), "the strips run alone as with their analysis");
 }
 
 /// The guard of the shipped definitions, which run instead of their report functions: each is named
 /// as its report, gives the table of that function on the demo, every example, [`typed_values`], [`connection_values`],
-/// [`strip_values`] and [`safety_values`] in
+/// [`strip_values`], [`safety_values`], [`supply_values`] and [`inspection_values`] in
 /// English and in German, has rows on some project and declares its reads in the built-in reports.
 #[test]
 fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_reads() {
     use openecraft_i18n::{with_lang, Lang};
-    let projects: Vec<(Project, Analysis)> = [demo_project(), typed_values(), connection_values(), strip_values(), safety_values()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())).map(|p| {
+    let projects: Vec<(Project, Analysis)> = [demo_project(), typed_values(), connection_values(), strip_values(), safety_values(), supply_values(), inspection_values()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())).map(|p| {
         let an = Analysis::build(&p);
         (p, an)
     }).collect();
     let builtin = crate::reports::builtin();
     let mut shipped_kinds = 0;
     for k in ReportKind::ALL {
-        let Some(def) = shipped(k) else { continue };
+        let def = shipped(k);
+        if def.is_step() {
+            continue;
+        }
         shipped_kinds += 1;
         assert_eq!(def.name, k.name());
         let mut rows = 0;
@@ -1450,14 +1733,86 @@ fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_rea
         assert!(r.reads.is_some() && r.key.is_some(), "{}", k.name());
         assert_eq!(r.areas, areas(&def), "{}", k.name());
     }
-    assert!(shipped_kinds >= 13);
+    assert!(shipped_kinds >= 19);
+}
+
+/// The other built-in reports: their definition is only a code step, whose table is that of the report function with
+/// every flag, on the project and through a reader of the areas it declares.
+#[test]
+fn every_report_of_a_code_step_gives_the_table_of_its_function_and_reads_only_what_the_step_does() {
+    use openecraft_i18n::{with_lang, Lang};
+    let values = [demo_project(), typed_values(), connection_values(), strip_values(), safety_values(), supply_values(), inspection_values(), field_plant(), bars_and_bus()];
+    let projects: Vec<(Project, Analysis)> = values.into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())).map(|p| {
+        let an = Analysis::build(&p);
+        (p, an)
+    }).collect();
+    let builtin = crate::reports::builtin();
+    let kinds: Vec<ReportKind> = ReportKind::ALL.into_iter().filter(|k| shipped(*k).is_step()).collect();
+    assert_eq!(kinds.len(), crate::reports::steps().len());
+    let mut without_rows = Vec::new();
+    for k in kinds {
+        let (def, r) = (shipped(k), builtin.iter().find(|r| r.name == k.name()).unwrap());
+        assert_eq!((def.name.as_str(), def.code.as_str()), (k.name(), k.name()));
+        assert!(check(&projects[0].0, &def).is_ok() && areas(&def).is_empty());
+        let step = &crate::reports::steps()[k.name()];
+        assert_eq!(step.reads.as_ref().map(|s| s.areas.clone()).unwrap_or_default(), r.areas, "{k:?}: the areas of its step and no others");
+        assert_eq!(r.reads.is_some(), r.key.is_some(), "{k:?}");
+        let mut rows = 0;
+        for lang in [Lang::En, Lang::De] {
+            with_lang(lang, || {
+                for (prj, an) in &projects {
+                    let old = crate::reports::step_table(prj, an, k);
+                    assert_eq!(table(prj, an, k), old, "{k:?} in {}, {lang:?}", prj.info.name);
+                    if let Some(reads) = &r.reads {
+                        assert_eq!(reads(&Reader::plain(prj, an)).unwrap(), old, "{k:?} read in {}, {lang:?}", prj.info.name);
+                    }
+                    rows += old.rows.len();
+                }
+            });
+        }
+        if rows == 0 {
+            without_rows.push(k);
+        }
+    }
+    assert_eq!(without_rows, [ReportKind::InstallationCircuits], "the others have rows on some project");
+}
+
+/// The demo with a copper bar and two KNX devices, which no example has.
+fn bars_and_bus() -> Project {
+    use openecraft_core::model::{DeviceData, PartRef};
+    let mut prj = demo_project();
+    prj.layout.manufacturing.bars.push(openecraft_core::manufacturing::CopperBar { name: "L1".into(), enclosure: "+CAB1".into(), width: 20.0, thickness: 5.0, count: 1, segments: vec![300.0], ..Default::default() });
+    for (tag, number, address) in [("-T91", "GEN.KNX-PS-320", "1.1"), ("-K91", "GEN.KNX-SA-24-16A", "1.1.1")] {
+        prj.parts.push(openecraft_core::parts::default_catalog().into_iter().find(|p| p.number == number).unwrap());
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: number.into(), count: 1, ..Default::default() }], ..Default::default() });
+        openecraft_core::properties::set(&mut prj, &Object::Device(tag.to_string()), openecraft_core::knx::ADDRESS, address).unwrap();
+    }
+    prj
+}
+
+#[test]
+fn a_definition_of_the_project_that_is_only_a_step_lists_no_objects_and_reads_what_the_step_does() {
+    let mut prj = demo_project();
+    let only = ReportDef { name: "strings".into(), root: ReportRoot::Net, code: "pv_strings".into(), ..ReportDef::default() };
+    assert!(only.is_step());
+    let listing = ReportDef { name: "nets".into(), columns: vec![col("Name", "name", 1.0)], ..only.clone() };
+    for def in [&listing, &ReportDef { filter: "true".into(), ..only.clone() }, &ReportDef { total: true, ..only.clone() }, &ReportDef { code: String::new(), ..only.clone() }] {
+        assert!(!def.is_step(), "{def:?}");
+    }
+    assert_eq!(run_alone(&prj, &only).unwrap(), Table::default());
+    prj.forms.report_defs = vec![only, listing];
+    let found = reports(&prj, crate::reports::steps());
+    assert_eq!(found[0].areas, [Area::Layout, Area::Parts], "no page, no net");
+    assert!([Area::Pages, Area::Netlist, Area::Layout].iter().all(|a| found[1].areas.contains(a)));
+    let an = Analysis::build(&prj);
+    assert_eq!((found[0].run)(&prj, &an).unwrap(), table(&prj, &an, ReportKind::PvStrings));
 }
 
 #[test]
 fn a_plc_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     let prj = demo_project();
     let an = Analysis::build(&prj);
-    let def = ReportDef { columns: vec![col("Address", "plc.address", 1.0), col("Symbolic", "symbolic", 1.0)], ..shipped(ReportKind::PlcAssignment).unwrap() };
+    let def = ReportDef { columns: vec![col("Address", "plc.address", 1.0), col("Symbolic", "symbolic", 1.0)], ..shipped(ReportKind::PlcAssignment) };
     let alone = run_alone(&prj, &def).unwrap();
     assert!(!alone.rows.is_empty(), "the demo has PLC channels");
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
@@ -1504,7 +1859,7 @@ fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers
     assert!(byte < 9, "the second card has several points");
     let an = Analysis::build(&prj);
     let cell = |filter: &str, formats: [&str; 4]| {
-        let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), sorts: vec![ReportSort { format: "byte".into(), descending: true }], ..shipped(ReportKind::PlcAssignment).unwrap() };
+        let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), sorts: vec![ReportSort { format: "byte".into(), descending: true }], ..shipped(ReportKind::PlcAssignment) };
         run(&prj, &an, &def).unwrap().rows
     };
     let second = cell("controller = \"CPU 2\"", ["card", "station", "slot", "address"]);
@@ -1520,7 +1875,7 @@ fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers
 fn an_unconnected_plc_channel_is_a_row_and_one_on_a_page_outside_the_analysis_is_none() {
     use openecraft_core::model::page_types::PageType;
     let mut prj = demo_project();
-    let (page, id) = run_alone(&prj, &shipped(ReportKind::PlcAssignment).unwrap()).unwrap().targets[0].expect("the demo has PLC channels");
+    let (page, id) = run_alone(&prj, &shipped(ReportKind::PlcAssignment)).unwrap().targets[0].expect("the demo has PLC channels");
     let mut copy = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().clone();
     copy.id = prj.new_id();
     copy.label = "I77.0".into();
@@ -1528,7 +1883,7 @@ fn an_unconnected_plc_channel_is_a_row_and_one_on_a_page_outside_the_analysis_is
     (spare.id, spare.name) = (prj.new_id(), "spare".into());
     (spare.symbols, spare.wires) = (vec![copy], Vec::new());
     prj.pages.push(spare);
-    let unused = ReportDef { filter: "connected = \"\" and address = \"I77.0\"".into(), ..shipped(ReportKind::PlcAssignment).unwrap() };
+    let unused = ReportDef { filter: "connected = \"\" and address = \"I77.0\"".into(), ..shipped(ReportKind::PlcAssignment) };
     let rows = |prj: &Project| {
         let an = Analysis::build(prj);
         assert_eq!(table(prj, &an, ReportKind::PlcAssignment), expected(prj, &an, ReportKind::PlcAssignment));
@@ -1603,7 +1958,7 @@ fn a_tubing_length_on_a_rounding_tie_shows_as_its_function_shows_it() {
         w.length = 0.093_75;
     }
     let an = Analysis::build(&prj);
-    let def = shipped(ReportKind::TubingList).unwrap();
+    let def = shipped(ReportKind::TubingList);
     let new = run(&prj, &an, &def).unwrap();
     let mut shown: Vec<String> = new.rows.iter().map(|r| r[5].clone()).collect();
     let mut function: Vec<String> = openecraft_core::fluid::tubing(&prj, &openecraft_core::fluid::hoses(&prj, &an.open)).iter().map(|m| openecraft_core::fluid::length_text(m.length)).collect();
@@ -1683,7 +2038,7 @@ fn the_data_of_a_hose_compares_as_quantities_and_the_same_in_every_language() {
 fn a_loop_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     let prj = openecraft_core::sample::example("building_services").unwrap();
     let an = Analysis::build(&prj);
-    let def = ReportDef { columns: vec![col("Loop", "loop.name", 1.0), col("Status", "status", 1.0)], ..shipped(ReportKind::PctLoops).unwrap() };
+    let def = ReportDef { columns: vec![col("Loop", "loop.name", 1.0), col("Status", "status", 1.0)], ..shipped(ReportKind::PctLoops) };
     let alone = run_alone(&prj, &def).unwrap();
     assert!(!alone.rows.is_empty());
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
@@ -1717,7 +2072,7 @@ fn a_loop_is_found_by_its_status_and_its_devices_in_every_language() {
     let an = Analysis::build(&prj);
     for lang in [Lang::En, Lang::De] {
         let found = |filter: &str, formats: [&str; 3]| {
-            let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), ..shipped(ReportKind::PctLoops).unwrap() };
+            let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), ..shipped(ReportKind::PctLoops) };
             with_lang(lang, || run(&prj, &an, &def)).unwrap()
         };
         let one = found("\"-NIX1\" in devices and status_code = \"planned\"", ["name", "devices", "missing"]);
@@ -1733,7 +2088,7 @@ fn a_loop_is_found_by_its_status_and_its_devices_in_every_language() {
         filter: "\"-NIX10\" in devices".into(),
         groups: vec!["status_code".into()],
         columns: vec![ReportColumn { aggregate: Some(Aggregate::List), ..col("X", "devices", 1.0) }],
-        ..shipped(ReportKind::PctLoops).unwrap()
+        ..shipped(ReportKind::PctLoops)
     };
     assert_eq!(run(&prj, &an, &every).unwrap().rows, [["-NIX1, -NIX10"]], "each device once");
 }
@@ -1845,7 +2200,7 @@ fn connection_list() -> ReportDef {
 
 #[test]
 fn the_connection_list_runs_from_a_definition_equal_to_its_function() {
-    assert!(shipped(ReportKind::ConnectionList).is_none(), "the connection list keeps its function");
+    assert!(shipped(ReportKind::ConnectionList).is_step(), "the connection list keeps its function");
     assert!(assert_same(&connection_list(), ReportKind::ConnectionList) > 0, "some project has connections");
 }
 

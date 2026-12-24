@@ -1525,7 +1525,6 @@ Load template…	Načíst šablonu…
 Loading changes…	Načítání změn…
 Loading the project access…	Načítání přístupu k projektu…
 Loading the properties of {}…	Načítání vlastností {}…
-Loads	Spotřebiče
 Local file	Místní soubor
 Local file: {}	Místní soubor: {}
 Local recovery copy of server project: {}	Místní obnovovací kopie projektu ze serveru: {}
@@ -3279,7 +3278,6 @@ Unknown connection	Neznámé spojení
 Unknown harness	Neznámý svazek
 Unlock all	Odemknout vše
 Unpin from the top of the list	Odepnout ze začátku seznamu
-Unplaced	Neumístěné
 Unplaced ({})	Neumístěné ({})
 Update all	Aktualizovat vše
 Update part links from Vault items	Aktualizovat odkazy na artikly z položek Vault
@@ -3614,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
 {} (project server, revision {})	{} (projektový server, revize {})
 {} (revision {})	{} (revize {})
-{} (spare)	{} (rezerva)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (podprojekt projektu {})
 {} (template of the user)	{} (šablona uživatele)
-{} (unused)	{} (nepoužito)
 {} ({} open)	{} ({} otevřených)
 {} / {} mm  (column {})	{} / {} mm  (sloupec {})
 {} PLC function texts updated	Aktualizováno textů funkcí PLC: {}

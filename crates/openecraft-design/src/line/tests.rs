@@ -190,6 +190,8 @@ fn a_wire_reads_the_core_of_the_row_that_carries_its_connection() {
     let [first, second] = [0, 1].map(|i| (0, prj.pages[0].wires[i].id));
     assert_eq!(cores.get(&first), Some(&("-W1", "1")));
     assert_eq!(cores.get(&second), Some(&("-W1", "3")));
+    assert_eq!(crate::netlist::wire_cores_on_page(&cored, 0), cores);
+    assert!(crate::netlist::wire_cores_on_page(&cored, 1).is_empty());
     // Without the row the second wire is no cable's and its net not a cored one.
     let mut free = prj.clone();
     free.cables[0].core_rows.retain(|r| r.name != "3");
@@ -229,4 +231,49 @@ fn a_drawn_pre_planned_point_is_no_cored_connection_of_its_own() {
     let cored = crate::netlist::cored(&prj, &nl, &open);
     assert_eq!(cored.len(), 2);
     assert!(cored.iter().all(|c| all.contains(c)));
+}
+
+/// Plan 2.29, PR 3b-2: below the funnel a pair a row carries is a core of its own, with the colour
+/// its core names (`potentials::core_props`), where its wires name no cable; a colour set on the
+/// wire stays.
+#[test]
+fn a_pair_a_row_carries_takes_the_colour_its_core_names_without_wire_fields() {
+    let mut prj = project();
+    prj.cables[0].cores = "BN BU".into();
+    for w in &mut prj.pages[0].wires {
+        w.cable.clear();
+        w.core.clear();
+    }
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let keys: Vec<ConnectionKey> = crate::netlist::connections_of(&prj, &nl, &open, |_| true).iter().map(|c| c.key).collect();
+    assert_eq!(keys.len(), 2);
+    prj.cables[0].core_row_mut("BN", || 98).unwrap().connection = Some(keys[0]);
+    let read = |prj: &Project| -> Vec<(String, String, String)> {
+        let mut v: Vec<_> = crate::netlist::connections(prj, &nl, &open).into_iter().filter(|c| c.key == keys[0]).map(|c| (c.cable, c.core, c.color)).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "BN".to_string())]);
+    // The wires' reading (the load migration's) has no core.
+    assert!(crate::netlist::connections_of(&prj, &nl, &open, |_| true).iter().all(|c| c.cable.is_empty()));
+    for w in &mut prj.pages[0].wires {
+        w.color = "OG".into();
+    }
+    assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "OG".to_string())]);
+}
+
+/// The row of a core a wire names for another connection (a wire reconnected) is out of date: the
+/// pair it still carries reads neither the core nor its colour.
+#[test]
+fn a_row_out_of_date_gives_no_colour_below_the_funnel() {
+    let mut prj = project();
+    prj.cables[0].cores = "BN BU".into();
+    let w = &mut prj.pages[0].wires;
+    (w[0].cable, w[0].core) = Default::default();
+    w[1].core = "BN".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let plain = crate::netlist::connections_of(&prj, &nl, &open, |_| true).into_iter().find(|c| c.cable.is_empty()).unwrap();
+    prj.cables[0].core_row_mut("BN", || 98).unwrap().connection = Some(plain.key);
+    let read = crate::netlist::connections(&prj, &nl, &open).into_iter().find(|c| c.key == plain.key).unwrap();
+    assert_eq!((read.cable, read.core, read.color), (String::new(), String::new(), plain.color));
 }

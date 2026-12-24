@@ -1525,7 +1525,6 @@ Load template…	Läs in mall…
 Loading changes…	Läser in ändringar…
 Loading the project access…	Läser in projektåtkomsten…
 Loading the properties of {}…	Läser in egenskaperna för {}…
-Loads	Laster
 Local file	Lokal fil
 Local file: {}	Lokal fil: {}
 Local recovery copy of server project: {}	Lokal återställningskopia av serverprojekt: {}
@@ -3279,7 +3278,6 @@ Unknown connection	Okänd anslutning
 Unknown harness	Okänd kabelstam
 Unlock all	Lås upp alla
 Unpin from the top of the list	Lossa från toppen av listan
-Unplaced	Oplacerade
 Unplaced ({})	Oplacerade ({})
 Update all	Uppdatera alla
 Update part links from Vault items	Uppdatera artikellänkar från Vault-objekt
@@ -3614,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (project server, revision {})	{} (projektserver, revision {})
 {} (revision {})	{} (revision {})
-{} (spare)	{} (reserv)
 {} (standard {})	{} (standard {})
 {} (subproject of {})	{} (delprojekt av {})
 {} (template of the user)	{} (användarens mall)
-{} (unused)	{} (oanvänd)
 {} ({} open)	{} ({} öppna)
 {} / {} mm  (column {})	{} / {} mm  (kolumn {})
 {} PLC function texts updated	{} PLC-funktionstexter uppdaterade

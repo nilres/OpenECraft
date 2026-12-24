@@ -1479,7 +1479,6 @@ Load template…	템플릿 로드…
 Loading changes…	변경 내용 로드 중…
 Loading the project access…	프로젝트 액세스를 로드하는 중…
 Loading the properties of {}…	{}의 속성을 불러오는 중…
-Loads	부하
 Local file	로컬 파일
 Local file: {}	로컬 파일: {}
 Local recovery copy of server project: {}	서버 프로젝트의 로컬 복구 사본: {}
@@ -3174,7 +3173,6 @@ Unknown connection	알 수 없는 연결
 Unknown harness	알 수 없는 하네스
 Unlock all	모두 잠금 해제
 Unpin from the top of the list	목록 위쪽 고정 해제
-Unplaced	배치되지 않음
 Unplaced ({})	배치되지 않음 ({})
 Update all	모두 업데이트
 Update part links from Vault items	Vault 항목에서 부품 링크 업데이트
@@ -3498,11 +3496,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (레이아웃에 배치되지 않음)
 {} (project server, revision {})	{}(프로젝트 서버, 개정 {})
 {} (revision {})	{}(개정 {})
-{} (spare)	{}(예비)
 {} (standard {})	{} (표준 {})
 {} (subproject of {})	{}({}의 하위 프로젝트)
 {} (template of the user)	{}(사용자 템플릿)
-{} (unused)	{}(사용 안 함)
 {} ({} open)	{}(미번역 {}개)
 {} / {} mm  (column {})	{} / {} mm  (열 {})
 {} PLC function texts updated	PLC 기능 텍스트 {}개 업데이트됨
