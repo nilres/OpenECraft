@@ -281,8 +281,8 @@ fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn plan_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let id = find(prj, a.req("segment"))?;
-        let tag = match a.str("tag") {
-            Some(t) => t.trim().to_string(),
+        let tag = match a.str("tag").map(str::trim).filter(|t| !t.is_empty()) {
+            Some(t) => t.to_string(),
             None => {
                 let t = pp::free_tag(prj, id, "M");
                 let complete = pp::full_tag(prj, id, &PlannedDevice { tag: t.clone(), ..Default::default() });

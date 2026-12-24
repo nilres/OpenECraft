@@ -181,5 +181,6 @@ fn a_planned_device_without_a_tag_gets_a_free_one_marked_as_automatic_and_a_type
     assert_eq!(given, ["=A5-M3"]);
     let changed = marks(&prj, json!({ "segment": "Plant", "tag": "-M2", "power": 1.0 })).0;
     assert!(changed.is_empty(), "a change of a planned device gives no tag");
+    assert_eq!(marks(&prj, json!({ "segment": "Plant", "tag": " " })).0, ["=A5-M4"], "an empty tag is none");
     step(&p, &prj, "plan_device", json!({ "segment": "Plant" }), true, &[]);
 }
