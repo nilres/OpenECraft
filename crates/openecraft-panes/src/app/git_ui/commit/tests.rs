@@ -155,6 +155,29 @@ fn a_project_in_no_commit_yet_is_proposed_with_the_files_it_needs() {
     assert!(names.contains(".gitattributes") && names.contains(".oecproj") && !names.contains("secret.txt"), "{names}");
 }
 
+#[test]
+fn an_unknown_author_is_asked_for_and_kept_in_the_repository() {
+    let Some(mut p) = pane("commit-author") else { return };
+    let asked = "Git does not know who you are. Every commit names its author, also to others who get it. This is kept in the settings of this repository:";
+    // An empty name in the repository hides the one of the computer.
+    p.git(&["config", "user.name", ""]);
+    allow(&mut p);
+    describe(&mut p, 1, "Edited");
+    p.click("Refresh");
+    let head = said(&p, &["rev-parse", "HEAD"]);
+    p.click("Commit");
+    assert!(p.shows(asked));
+    // Without a name the button does nothing.
+    p.click("Commit");
+    assert_eq!(said(&p, &["rev-parse", "HEAD"]), head);
+    p.st.commit.author = Some((" Somebody ".into(), "somebody@example.com".into()));
+    p.click("Commit");
+    assert!(matches!(p.st.commit.result, Some(Ok(_))), "{:?}", p.st.commit.result);
+    assert_eq!(said(&p, &["log", "-1", "--format=%an %ae"]), "Somebody somebody@example.com");
+    assert_eq!(said(&p, &["config", "--local", "user.name"]), "Somebody");
+    assert!(!p.shows(asked));
+}
+
 /// The folder is hosted by another window: its edits and those sent to it are in the commit.
 #[test]
 fn the_host_of_the_folder_writes_the_last_edits_first() {
