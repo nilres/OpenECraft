@@ -575,7 +575,7 @@ fn field_network(session: &Session, fu: &mut FieldUi, ui: &mut egui::Ui, f: &mut
             let lengths: Vec<f32> = f.segments.iter().map(|s| f.segment_length(s)).collect();
             egui::ScrollArea::horizontal().id_salt("fsegs_scroll").auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new("fsegs").striped(true).spacing([6.0, 4.0]).show(ui, |ui| {
-                    for h in [tr("Name"), tr("From"), tr("To"), tr("Kind"), tr("Width × height (mm)"), tr("Classes"), tr("Divider"), tr("Reserve"), tr("Length"), tr("Bend radius"), tr("Part"), tr("Fill"), ""] {
+                    for h in [tr("Name"), tr("From"), tr("To"), tr("Kind"), tr("Width × height (mm)"), tr("Classes"), tr("Divider"), tr("Reserve"), tr("Length"), tr("Bend radius"), tr("Part"), tr("Closed segment"), tr("Fill"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
@@ -599,6 +599,7 @@ fn field_network(session: &Session, fu: &mut FieldUi, ui: &mut egui::Ui, f: &mut
                             .on_hover_text(tr("0 = from the node positions"));
                         ui.add(egui::DragValue::new(&mut s.bend_radius).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
                         ui.add(egui::TextEdit::singleline(&mut s.part).desired_width(90.0).hint_text(tr("part number")));
+                        ui.checkbox(&mut s.closed, "").on_hover_text(tr("Closed: nothing is routed along it"));
                         match fill(s.id) {
                             Some(u) => ui.label(match u.fill(s) {
                                 Some(x) => tr_fmt!("{} cables, {} %", u.cables.len(), format!("{x:.0}")),

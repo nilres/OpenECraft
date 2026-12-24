@@ -501,7 +501,7 @@ impl App {
                 out.opens.push(Open::ConnectionHarness { a, b, tag });
             }
         } else {
-            self.graphic_properties(ui, idx, id);
+            self.graphic_properties(ui, id);
         }
     }
 
