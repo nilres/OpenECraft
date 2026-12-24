@@ -114,7 +114,7 @@ impl Session {
             Some("The part number must not be empty")
         } else if self.number_taken() {
             Some("Part number already exists")
-        } else if d.part.links.iter().any(|l| !l.is_web()) {
+        } else if d.part.links.iter().any(|l| !l.is_web() || !l.archive_is_web()) {
             Some(openecraft_i18n::tr_const!("Every link needs a web address (http, https)"))
         } else {
             None
@@ -200,7 +200,7 @@ impl Session {
             return Err("A catalog with this id exists already");
         }
         c.links.retain(|l| !l.url.trim().is_empty());
-        if c.links.iter().any(|l| !l.is_web()) {
+        if c.links.iter().any(|l| !l.is_web() || !l.archive_is_web()) {
             return Err(openecraft_i18n::tr_const!("Every link needs a web address (http, https)"));
         }
         Ok(c)

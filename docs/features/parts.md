@@ -53,9 +53,12 @@ used, so a large database opens quickly.
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
   list of links, each with its kind (product page, datasheet, manual, certificate,
   drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
-  and an optional name. The files stay on the manufacturer's site, so they are always
-  current; the part details, the data portal and the parts server's web page open them
-  in the browser. A catalog of the parts server has links of its own (the
+  and an optional name. A link may also keep an archived copy of its address
+  (`archive_url`, an http or https snapshot such as a Wayback Machine page) for when
+  the manufacturer's address later breaks. The files stay on the manufacturer's site,
+  so they are always current; the part details, the data portal and the parts
+  server's web page open them in the browser, and the archived copy beside them when
+  one is given. A catalog of the parts server has links of its own (the
   manufacturer's download pages). The bundled catalogs give their parts the
   manufacturer's product page. CSV column `Links` (`Kind address [name]`, ` | ` between
   them); BMEcat documents with a web address and the EPLAN external documents

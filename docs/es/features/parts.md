@@ -63,14 +63,18 @@ rápido.
 - **Enlaces** a las páginas y archivos del fabricante (pestaña *Enlaces*): la hoja de
   datos y una lista de enlaces, cada uno con su tipo (página del producto, hoja de
   datos, manual, certificado, dibujo, modelo 3D, datos EPLAN (EDZ), descripción del
-  dispositivo (GSD, ESI), página de descargas) y un nombre opcional. Los archivos
-  permanecen en el sitio del fabricante, así que siempre están actualizados; los
-  detalles del artículo, el portal de datos y la página web del servidor de artículos
-  los abren en el navegador. Un catálogo del servidor de artículos tiene sus propios
-  enlaces (las páginas de descarga del fabricante). Los catálogos incluidos dan a sus
-  artículos la página del producto del fabricante. Columna CSV `Links` (`Tipo dirección
-  [nombre]`, ` | ` entre ellos); los documentos BMEcat con dirección web y los documentos
-  externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) se leen y escriben como enlaces.
+  dispositivo (GSD, ESI), página de descargas) y un nombre opcional. Un enlace puede
+  guardar además una copia archivada de su dirección (`archive_url`, una captura http
+  o https como una página de Wayback Machine) por si la dirección del fabricante deja
+  de funcionar más adelante. Los archivos permanecen en el sitio del fabricante, así
+  que siempre están actualizados; los detalles del artículo, el portal de datos y la
+  página web del servidor de artículos los abren en el navegador, y junto a ellos la
+  copia archivada cuando se indica una. Un catálogo del servidor de artículos tiene
+  sus propios enlaces (las páginas de descarga del fabricante). Los catálogos
+  incluidos dan a sus artículos la página del producto del fabricante. Columna CSV
+  `Links` (`Tipo dirección [nombre]`, ` | ` entre ellos); los documentos BMEcat con
+  dirección web y los documentos externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …)
+  se leen y escriben como enlaces.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
   los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,

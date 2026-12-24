@@ -61,6 +61,7 @@ pub const TEXTS: &[&str] = &[
     CURRENT_UNIT,
     POWER_UNIT,
     DATASHEET,
+    ARCHIVE,
     TWICE,
     CASE,
     CURRENT_POWER,
@@ -79,6 +80,7 @@ const VOLTAGE_UNIT: &str = "the voltage '{}' needs its unit, e.g. {}";
 const CURRENT_UNIT: &str = "the current '{}' needs its unit, e.g. {}";
 const POWER_UNIT: &str = "the power '{}' needs its unit, e.g. {}";
 const DATASHEET: &str = "the datasheet '{}' is neither a web address nor a file of the part";
+const ARCHIVE: &str = "the archive address '{}' is no web address (http, https)";
 const TWICE: &str = "the part number '{}' is given twice";
 const CASE: &str = "the part number '{}' differs from '{}' only in case";
 const CURRENT_POWER: &str = "the current '{}' is far above power over voltage (about {} A): an inrush current?";
@@ -275,6 +277,13 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
     let sheet = part.datasheet.trim();
     if !sheet.is_empty() && !is_web_address(sheet) && !part.attachments.iter().any(|a| a.name == sheet) {
         out.push((DATASHEET, vec![sheet.to_string()]));
+    }
+    for link in &part.links {
+        if let Some(archive) = link.archive() {
+            if !crate::is_http_url(archive) {
+                out.push((ARCHIVE, vec![archive.to_string()]));
+            }
+        }
     }
     out
 }

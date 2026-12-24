@@ -137,6 +137,10 @@ pub struct PartLink {
     /// Name shown instead of the kind ("Manual (German)"); empty: the kind's title.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub title: String,
+    /// Archived copy of [`Self::url`] (http, https), for example a Wayback Machine
+    /// snapshot, kept when the manufacturer's address may later break.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub archive_url: Option<String>,
 }
 
 /// Most links of a part or a catalog the parts server takes.
@@ -148,11 +152,16 @@ pub const MAX_LINK_TITLE_LEN: usize = 256;
 
 impl PartLink {
     pub fn new(kind: LinkKind, url: impl Into<String>) -> PartLink {
-        PartLink { kind, url: url.into(), title: String::new() }
+        PartLink { kind, url: url.into(), title: String::new(), archive_url: None }
     }
 
     pub fn titled(mut self, title: impl Into<String>) -> PartLink {
         self.title = title.into();
+        self
+    }
+
+    pub fn archived(mut self, archive_url: impl Into<String>) -> PartLink {
+        self.archive_url = Some(archive_url.into());
         self
     }
 
@@ -168,6 +177,17 @@ impl PartLink {
         crate::api::is_web_link(&self.url)
     }
 
+    /// The archived copy, if one is given and not empty.
+    pub fn archive(&self) -> Option<&str> {
+        self.archive_url.as_deref().map(str::trim).filter(|u| !u.is_empty())
+    }
+
+    /// The archived copy may be opened, or there is none: an http or https address
+    /// ([`is_http_url`]).
+    pub fn archive_is_web(&self) -> bool {
+        self.archive().is_none_or(is_http_url)
+    }
+
     /// The link with the fields of the part put into its address: `{order_number}`,
     /// `{type_number}` and `{number}`, percent-encoded. Bundled catalogs give their
     /// parts the links of the manufacturer's site this way.
@@ -178,13 +198,32 @@ impl PartLink {
                 url = url.replace(key, &percent_encode(value.trim()));
             }
         }
-        PartLink { kind: self.kind, url, title: self.title.clone() }
+        let archive_url = self.archive_url.as_ref().map(|archive| {
+            let mut archive = archive.clone();
+            for (key, value) in [("{order_number}", &part.order_number), ("{type_number}", &part.type_number), ("{number}", &part.number)] {
+                if archive.contains(key) {
+                    archive = archive.replace(key, &percent_encode(value.trim()));
+                }
+            }
+            archive
+        });
+        PartLink { kind: self.kind, url, title: self.title.clone(), archive_url }
     }
 
     /// The template needs a field the part leaves empty.
     pub fn misses_field(&self, part: &Part) -> bool {
-        [("{order_number}", &part.order_number), ("{type_number}", &part.type_number), ("{number}", &part.number)].iter().any(|(key, value)| self.url.contains(key) && value.trim().is_empty())
+        let urls = std::iter::once(self.url.as_str()).chain(self.archive());
+        urls.into_iter().any(|url| {
+            [("{order_number}", &part.order_number), ("{type_number}", &part.type_number), ("{number}", &part.number)].iter().any(|(key, value)| url.contains(key) && value.trim().is_empty())
+        })
     }
+}
+
+/// An http or https address that may be opened: [`crate::api::is_web_link`] without
+/// `mailto`. Wayback Machine addresses keep the original `https://…` in the path.
+pub fn is_http_url(url: &str) -> bool {
+    let url = url.trim();
+    crate::api::is_web_link(url) && url.split_once(':').is_some_and(|(scheme, _)| matches!(scheme.to_ascii_lowercase().as_str(), "http" | "https"))
 }
 
 /// `value` with every byte but the unreserved characters of RFC 3986 as `%XX`.
@@ -216,6 +255,14 @@ pub fn check_links(links: &[PartLink]) -> Result<(), String> {
         if l.title.chars().count() > MAX_LINK_TITLE_LEN || l.title.chars().any(char::is_control) {
             return Err(format!("the name of the link '{}' is longer than {MAX_LINK_TITLE_LEN} characters or holds control characters", l.url.chars().take(80).collect::<String>()));
         }
+        if let Some(archive) = l.archive() {
+            if !is_http_url(archive) {
+                return Err(format!("the archive address '{}' is no web address (http, https)", archive.chars().take(80).collect::<String>()));
+            }
+            if archive.chars().count() > MAX_LINK_LEN {
+                return Err(format!("an archive address is longer than {MAX_LINK_LEN} characters"));
+            }
+        }
     }
     Ok(())
 }
@@ -242,7 +289,7 @@ pub fn links_from_text(text: &str) -> Vec<PartLink> {
                 None => (None, first),
             };
             let title = words.collect::<Vec<_>>().join(" ");
-            Some(PartLink { kind: kind.unwrap_or_else(|| LinkKind::guess(url)), url: url.to_string(), title })
+            Some(PartLink { kind: kind.unwrap_or_else(|| LinkKind::guess(url)), url: url.to_string(), title, archive_url: None })
         })
         .collect()
 }

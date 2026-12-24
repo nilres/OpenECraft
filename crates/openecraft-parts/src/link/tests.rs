@@ -60,6 +60,38 @@ fn only_web_addresses_pass_the_check() {
 }
 
 #[test]
+fn archive_addresses_follow_the_same_web_rules() {
+    const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://pim.galco.com/Manufacturer/Thomas%20&%20Betts/TechDocument/Catalog%20Page/fittings_condcable_ranger_cp.pdf";
+    assert!(is_http_url(WAYBACK));
+    let ok = PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(WAYBACK);
+    assert!(check_links(std::slice::from_ref(&ok)).is_ok());
+    assert!(ok.archive_is_web());
+    for bad in ["javascript:alert(1)", "file:///C:/a.pdf", "ftp://example.com/a.pdf", "mailto:anna@example.com", "https://example.com/a b", "https://"] {
+        let link = PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(bad);
+        assert!(check_links(&[link]).is_err(), "{bad}");
+    }
+    assert!(check_links(&[PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(format!("https://example.com/{}", "a".repeat(MAX_LINK_LEN)))]).is_err());
+}
+
+#[test]
+fn archive_url_is_omitted_when_absent_and_kept_when_set() {
+    let without = PartLink::new(LinkKind::Edz, "https://example.com/a.edz");
+    let json = serde_json::to_string(&without).unwrap();
+    assert_eq!(json, r#"{"kind":"Edz","url":"https://example.com/a.edz"}"#);
+    assert_eq!(serde_json::from_str::<PartLink>(&json).unwrap(), without);
+    // Catalog files written before the field stay readable.
+    let old = serde_json::from_str::<PartLink>(r#"{"kind":"Datasheet","url":"https://example.com/a.pdf","title":"Sheet"}"#).unwrap();
+    assert_eq!(old, PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").titled("Sheet"));
+    assert_eq!(old.archive_url, None);
+
+    const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://example.com/a.pdf";
+    let with = PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived(WAYBACK);
+    let json = serde_json::to_string(&with).unwrap();
+    assert!(json.contains(r#""archive_url":"https://web.archive.org/web/20261223194350/https://example.com/a.pdf""#), "{json}");
+    assert_eq!(serde_json::from_str::<PartLink>(&json).unwrap(), with);
+}
+
+#[test]
 fn links_survive_the_text_form() {
     let links = vec![
         PartLink::new(LinkKind::ProductPage, "https://example.com/p/1"),

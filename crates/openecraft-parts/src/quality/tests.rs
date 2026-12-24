@@ -69,6 +69,19 @@ fn values_need_plausible_numbers_and_units() {
 }
 
 #[test]
+fn an_archive_address_is_an_http_url() {
+    const WAYBACK: &str = "https://web.archive.org/web/20261223194350/https://pim.galco.com/Manufacturer/Thomas%20&%20Betts/TechDocument/Catalog%20Page/fittings_condcable_ranger_cp.pdf";
+    let ok = Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/1.pdf").archived(WAYBACK)], ..good() };
+    assert_eq!(problems(&ok, &[], true), Vec::<String>::new());
+    assert_eq!(check_parts(std::slice::from_ref(&ok), true), Vec::new());
+    for bad in ["javascript:alert(1)", "ftp://example.com/a.pdf", "https://example.com/a b", "not-a-url"] {
+        one(Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/1.pdf").archived(bad)], ..good() }, "archive address");
+        let found = check_parts(&[Part { links: vec![crate::PartLink::new(crate::LinkKind::Datasheet, "https://example.com/1.pdf").archived(bad)], ..good() }], true);
+        assert!(found.iter().any(|(_, f)| f.check == "part" && f.message.contains("archive address")), "{bad}: {found:?}");
+    }
+}
+
+#[test]
 fn a_datasheet_is_an_address_or_a_file_of_the_part() {
     let part = Part { datasheet: "1.pdf".into(), ..good() };
     one(part.clone(), "datasheet");
