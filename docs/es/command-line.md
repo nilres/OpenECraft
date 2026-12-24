@@ -619,6 +619,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   pre-commit rechaza el commit; vuelva a ejecutarlos después de la llamada.
   Mientras sus herramientas trabajan en una rama del proyecto (`branch_switch`), el servidor no es el host: escribe
   los archivos antes y vuelve a ser host de la carpeta, o se une a ella, cuando regresa al proyecto.
+  Los programas del mismo usuario en este equipo se unen sin preguntar; un programa de otro
+  usuario (un servidor de terminales) espera a que el usuario del agente lo admita: el
+  servidor comunica al agente cada solicitud con su código, `share_requests` las enumera y
+  `share_deny` rechaza una. `share_approve` admite una: un agente solo puede hacerlo cuando el
+  ajuste `OPENECRAFT_AGENTS_APPROVE_JOINS=true` está definido (desactivado por defecto); si no,
+  lo hace el usuario en un terminal, con `share_requests --project <folder>` y después
+  `share_approve --project <folder> --code "123 456"`. Un editor se pregunta cada
+  vez que un programa se une para editar, un lector una vez por proyecto; una ejecución que hay que
+  admitir espera hasta dos minutos e indica el código en stderr. El código es nuevo para cada solicitud. Una ejecución que se une a un anfitrión que no es
+  el conocido antes (otra clave, un nombre parecido, una clave conocida con otro nombre), o que no puede leer la lista de equipos conocidos, no le envía nada y falla con la
+  clave del anfitrión que comparar; cuando el usuario la ha comparado con la clave que muestra el
+  anfitrión (`host_key` de `share_requests`, la ventana Equipos conocidos del editor),
+  `--confirm-host <key>` (o la variable `OPENECRAFT_CONFIRM_HOST`) en la línea de
+  comandos la deja pasar. La herramienta `share_confirm_host` hace lo mismo para un agente
+  solo cuando el ajuste `OPENECRAFT_AGENTS_CONFIRM_HOST=true` está definido (desactivado
+  por defecto); si no, se niega y pide al agente que pregunte a su usuario.
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido
   o una carpeta de proyecto crea sus objetos con un número de cliente propio, de modo que
