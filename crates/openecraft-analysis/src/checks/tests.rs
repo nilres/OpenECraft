@@ -555,7 +555,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "page_numbers" => check_page_numbers(prj),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
-        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring),
+        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring, &an.routing),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
         _ => unreachable!("{name}"),
     }

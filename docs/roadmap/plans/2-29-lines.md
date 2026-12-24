@@ -118,6 +118,26 @@ Split by reader area (claimed on #1187):
   (`sizing.rs`) read `netlist::wire_core` (the core of a wire from `netlist::wire_cores`, else its own fields).
   Left with `potentials.rs`: `sizing::overloads` takes the cross-section of such a wire from its connection, not from
   the cable of the row, so the check can still report a wire that `size_wires` rightly leaves alone.
+  Second part (branch `feat/lines-3b3`): `Index` keeps no cable cores (it stays per page); the cables pane, the
+  tree's target of a cable and the previews of a cable definition read `render::cable_wires` of the analysis'
+  connections. The core labels and strokes of a page (`render/cable_labels.rs`, `render.rs`) take the cores of
+  its wires (`render::shown_core`: a wire's own fields while it has them, else the core its connections read
+  where a definition line of that cable crosses it, so a plain wire of a cabled connection gets no label;
+  `netlist::cored_on_page` where no analysis is at hand). Below the funnel the
+  cables of a net looped from device to device (`sourced_pairs`) are those its wires name and those whose rows
+  carry a connection between two of its connection points. Left: the core wire of a pair (`net_core`,
+  `pair_cables`, the values of a pair) and `paths/core_routes.rs` need the core of a wire, which a row (a
+  connection) does not name; `potentials.rs` likewise; `revision.rs` compares pages without their cables.
+  Third part (branch `feat/lines-3b4`): the pairs read the rows below the funnel. A pair a row carries is a core
+  (kept beside a jumper, never a jumper) and, without a core wire, takes the colour and cross-section its core names
+  (`potentials::core_props`); on traced routes a second row of a connection gets a route through a wire none of the
+  others runs over (parallel cores), beside those the wire labels give. Only the rows of cores no wire names are read
+  there (`Paths::rows`), and none makes a connection the drawing lacks: such a row is out of date. `connections_of` stays the wires' reading that `line::sync` writes
+  the rows from. A wire that names a cable shows the core its connections read on that cable (`shown_core`). Left:
+  the writers (`core_text.txt` unchanged): the connection table cannot write the rows alone while wire fields remain,
+  as `line::sync` writes them back from any wire of the project at the next edit, a core cleared in the table falls
+  back to the wire's and points re-apply theirs (`conndef::apply_all`); that needs a migration that clears the wire
+  fields first. `revision.rs` keeps comparing the wire fields: its snapshots hold the pages without the cables.
 - **3c**: shield rows replace `shielded` / `shield_ends` (migration).
 
 ### PR 4 to 6

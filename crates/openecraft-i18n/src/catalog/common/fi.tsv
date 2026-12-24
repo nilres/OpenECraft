@@ -90,6 +90,7 @@ Calculate	Laske
 Calculating …	Lasketaan …
 Cancel	Peruuta
 Cannot read {}: {}	Ei voi lukea kohdetta {}: {}
+Cannot run git: {}	gitiä ei voi suorittaa: {}
 Cannot start {}: {}	Kohdetta {} ei voi käynnistää: {}
 Cannot write {}: {}	Ei voi kirjoittaa kohdetta {}: {}
 Catalog	Luettelo
@@ -348,6 +349,7 @@ Input	Tulo
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
 Inspection and test report	Tarkastus- ja testauspöytäkirja
 Inspector	Tarkastaja
+Install	Asenna
 Installation	Sijoitus
 Installation site	Asennuspaikka
 Installer	Asentaja
@@ -1076,6 +1078,7 @@ access denied	pääsy estetty
 approved	hyväksytty
 bonded	liitetty
 file or folder not found	tiedostoa tai kansiota ei löytynyt
+git {} failed: {}	git {} epäonnistui: {}
 k / c / d / x	k / c / d / x
 landscape	vaaka
 left	vasemmalle

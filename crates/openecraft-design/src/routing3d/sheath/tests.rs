@@ -1,6 +1,6 @@
 use super::super::*;
 use super::{aims, cables_first};
-use crate::model::routing3d::RouteControl;
+use crate::model::routing3d::{RouteControl, Take};
 use crate::parts::vec3::{cross, dot, length, norm};
 
 /// How the end of a sheath and a connection point lie to each other.
@@ -35,6 +35,7 @@ fn job(key: &str, core: Option<CoreOf>) -> Job {
         target: None,
         laying: Laying::Surface,
         core,
+        steps: Vec::new(),
     }
 }
 
@@ -55,7 +56,12 @@ fn routed(c: &Case) -> (RoutedItem, RoutedItem) {
     (r.items.pop().unwrap(), core)
 }
 
-fn routing_of(mut prj: Project, c: &Case) -> Routing {
+fn routing_of(prj: Project, c: &Case) -> Routing {
+    routing_by(prj, c, Vec::new())
+}
+
+/// The same with the cable led by `steps` of routing rules.
+fn routing_by(mut prj: Project, c: &Case, steps: Vec<Step>) -> Routing {
     let from = add(c.at, scale(c.along, -200.0));
     if c.by_hand {
         let points = [150.0, 75.0].map(|by| manual::point_at(&prj, 0, add(c.at, scale(c.along, -by)), 5.0, 0.0)).map(|p| ControlPoint { slant: true, ..p });
@@ -64,7 +70,7 @@ fn routing_of(mut prj: Project, c: &Case) -> Routing {
     let end = |point: V3, leave: V3| End { tag: "-W1".into(), enclosure: Some(0), point: Some(point), leave: (leave != [0.0; 3]).then_some(leave), ..Default::default() };
     let core = CoreOf { cable: "-W1".into(), core: "1".into(), color: String::new(), end: 1 };
     let jobs = vec![
-        Job { ends: [end(from, [0.0; 3]), end(c.at, [0.0; 3])], ..job("-W1", None) },
+        Job { ends: [end(from, [0.0; 3]), end(c.at, [0.0; 3])], steps, ..job("-W1", None) },
         Job { ends: [end(c.at, [0.0; 3]), end(add(c.at, c.to), c.exit)], ..job("-X1:1|-X2:1", Some(core)) },
     ];
     route(&prj, &mut [], jobs, Glands::default(), &|_, _| {}, 1, &[])
@@ -116,6 +122,25 @@ fn a_core_runs_on_the_way_its_cable_comes_whatever_way_that_is() {
         cases.push(Case { at: [502.5; 3], along: free, to: scale(side, far), exit, by_hand: true });
     }
     cases.iter().for_each(runs_on);
+}
+
+/// A cable led by a routing rule ends straight too, and keeps the rule.
+#[test]
+fn a_cable_led_by_a_rule_ends_straight() {
+    let mut prj = empty();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 98, kind: ItemKind::Duct, x: 300.0, y: 100.0, w: 60.0, h: 800.0, d: 80.0, ..Default::default() });
+    let [right, _, down, up, ..] = STRAIGHT;
+    for (take, object, directions) in [(Take::Avoid, 99, &STRAIGHT[..]), (Take::Through, 98, &[right, down, up])] {
+        for &along in directions {
+            let c = Case { at: [502.5; 3], along, to: scale(across(along)[0], 120.0), exit: scale(along, -1.0), by_hand: false };
+            let r = routing_by(prj.clone(), &c, vec![Step { rule: 1, index: 0, take, object, at: 0.0 }]);
+            let cable = &r.items[0];
+            assert!(cable.ruled.led && cable.ruled.skipped.is_empty(), "{take:?} {along:?}: {:?}", cable.ruled);
+            let [.., before, at] = cable.points[..] else { panic!("{:?}", cable.points) };
+            let [first, second, ..] = r.items[1].points[..] else { panic!("{:?}", r.items[1].points) };
+            assert!(dist(before, at) > 10.0 && degrees(sub(at, before), sub(second, first)) < 1.0, "{take:?} {along:?}: {:?} {:?}", cable.points, r.items[1].points);
+        }
+    }
 }
 
 /// An automatic cable ends towards the connection points of its cores.

@@ -254,7 +254,7 @@ fn laid(ends: [V3; 2], leave: [V3; 2], straight: f32, half: f32, radius: f32, st
     let prj = duct_frame();
     let rules = RoutingRules::default();
     let mut space = Space::build(&prj, &[0], &panel::positions(&prj.layout), &rules);
-    let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[200], at: ends, leave, out: [0.0; 2], straight: [0.0, straight], area: 9.6, turn: radius, half };
+    let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[200], at: ends, leave, out: [0.0; 2], straight: [0.0, straight], area: 9.6, turn: radius, half, avoid: &[] };
     space.keep_ways_out(ends[0], ends[1], &req);
     let stops: Vec<Stop> = stops.iter().enumerate().map(|(number, at)| Stop { number, at: *at, slant: false, joint: None }).collect();
     Laying { space: &space, req: &req, radius, rules: &rules, others: &[] }.best_through(ends[0], ends[1], &stops, false, None).unwrap()
