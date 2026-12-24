@@ -8,6 +8,7 @@ use crate::editor::{EguiDraw, Palette, Textures};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::forms::{self, Form, FormItem, FormLibrary, Forms, Picture, ReportForm, Stamp};
 use openecraft_core::geom::{p, P};
+use openecraft_core::model::standards::scheme_key;
 use openecraft_core::model::{Project, ReportId, ReportKind};
 use openecraft_core::table::Table;
 use openecraft_core::render::Ink;
@@ -140,6 +141,17 @@ pub enum Put {
     /// The form of a report, or of its scheme of that name.
     Report(ReportId, String, ReportForm),
     Stamp(Stamp),
+}
+
+/// Refuses an edit of a title block, a report form or a report scheme of the project a standard shadows
+/// ([`Project::refuse_shadowed`]).
+pub fn refuse_shadowed(prj: &Project, put: &Put) -> Result<(), String> {
+    match put {
+        Put::TitleBlock(name, _) => prj.refuse_shadowed("title_block", name),
+        Put::Report(kind, scheme, _) if scheme.is_empty() => prj.refuse_shadowed("report_form", kind.as_str()),
+        Put::Report(kind, scheme, _) => prj.refuse_shadowed("report_scheme", &scheme_key(*kind, scheme)),
+        Put::Stamp(_) => Ok(()),
+    }
 }
 
 /// Writes `put` into `forms`; fails when the form it names is gone.
@@ -943,6 +955,9 @@ pub fn pick(fu: &mut FormsUi, resp: &egui::Response, ui: &egui::Ui, items: &mut 
 
 /// Writes what the controls of the pane changed (`edit`), the part `p` of the forms as they leave it.
 pub fn forms_edit(session: &mut Session, fu: &mut FormsUi, edit: Edit, p: Put) -> Result<(), String> {
+    if edit != Edit::None {
+        refuse_shadowed(&session.prj, &p)?;
+    }
     match edit {
         Edit::None => Ok(()),
         Edit::Open => {
@@ -1003,7 +1018,7 @@ pub fn forms_step(session: &mut Session, fu: &mut FormsUi, step: Step) -> Result
             Ok(())
         })?,
         Step::DeleteTitleBlock(name) => {
-            edit(session, "remove_title_block", &mut |prj| if forms::delete_title_block(prj, &name) { Ok(()) } else { Err(tr_fmt!("No title block of the project named {}", name)) })?;
+            edit(session, "remove_title_block", &mut |prj| if forms::delete_title_block(prj, &name)? { Ok(()) } else { Err(tr_fmt!("No title block of the project named {}", name)) })?;
             fu.item = None;
         }
         Step::NewScheme(kind, from) => {
@@ -1018,10 +1033,13 @@ pub fn forms_step(session: &mut Session, fu: &mut FormsUi, step: Step) -> Result
             fu.scheme = name;
         }
         Step::DeleteScheme(kind, name) => {
-            edit(session, "delete_report_scheme", &mut |prj| if forms::delete_scheme(prj, kind, &name) { Ok(()) } else { Err(tr_fmt!("Unknown scheme: {}", name)) })?;
+            edit(session, "delete_report_scheme", &mut |prj| forms::delete_scheme(prj, kind, &name))?;
             fu.scheme.clear();
         }
-        Step::Put(command, p) => edit(session, command, &mut |prj| put(&mut prj.forms, (*p).clone()))?,
+        Step::Put(command, p) => edit(session, command, &mut |prj| {
+            refuse_shadowed(prj, &p)?;
+            put(&mut prj.forms, (*p).clone())
+        })?,
     }
     Ok(())
 }
@@ -1044,17 +1062,7 @@ pub fn forms_rename(session: &mut Session, fu: &mut FormsUi, old: Named, typed: 
             if typed == old || trimmed == old || !forms::scheme_names(&session.prj, kind).contains(&old) {
                 return Ok(());
             }
-            super::edit_copy(session, "name_report_scheme", |prj| {
-                if trimmed.is_empty() {
-                    Err(tr("The scheme needs a name").to_string())
-                } else if forms::scheme_names(prj, kind).iter().any(|n| n == trimmed) {
-                    Err(tr_fmt!("{} exists already", trimmed))
-                } else if forms::rename_scheme(prj, kind, &old, trimmed) {
-                    Ok(())
-                } else {
-                    Err(tr_fmt!("Unknown scheme: {}", old))
-                }
-            })?;
+            super::edit_copy(session, "name_report_scheme", |prj| forms::rename_scheme(prj, kind, &old, trimmed))?;
             if fu.scheme == old {
                 fu.scheme = trimmed.to_string();
             }
@@ -1127,14 +1135,20 @@ fn title_block_tab(session: &mut Session, fu: &mut FormsUi, env: &FormsEnv, ui: 
         fu.form = if prj.forms.default_title_block.is_empty() { forms::STANDARD.into() } else { prj.forms.default_title_block.clone() };
         fu.item = None;
     }
-    let custom = prj.forms.title_blocks.iter().position(|f| f.name == fu.form);
+    // The project's own title block, editable while no standard shadows it.
+    let shadowed = prj.shadowed("title_block", &fu.form).map(str::to_string);
+    let custom = prj.forms.title_blocks.iter().position(|f| f.name == fu.form).filter(|_| shadowed.is_none());
     toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Title block"));
             egui::ComboBox::from_id_salt("tbsel").selected_text(&fu.form).width(180.0).show_ui(ui, |ui| {
                 for n in &names {
-                    let tag = if prj.forms.title_blocks.iter().any(|f| &f.name == n) { "" } else { "  (built-in)" };
-                    if ui.selectable_label(&fu.form == n, format!("{n}{tag}")).clicked() {
+                    let label = match prj.shadowed("title_block", n) {
+                        Some(standard) => tr_fmt!("{} (standard {})", n, standard),
+                        None if prj.library_title_block(n).is_none() => tr_fmt!("{} (built-in)", n),
+                        None => n.clone(),
+                    };
+                    if ui.selectable_label(&fu.form == n, label).clicked() {
                         fu.form = n.clone();
                         fu.item = None;
                     }
@@ -1212,7 +1226,11 @@ fn title_block_tab(session: &mut Session, fu: &mut FormsUi, env: &FormsEnv, ui: 
         match custom {
             None => {
                 card(ui, |ui| {
-                    ui.colored_label(crate::style::lock(), tr("Built-in title blocks are read only – use “Copy as new” to make your own."));
+                    let why = match &shadowed {
+                        Some(standard) => tr_fmt!("The title block comes from the standard {}: copy it to change it", standard),
+                        None => tr("Built-in title blocks are read only – use “Copy as new” to make your own.").to_string(),
+                    };
+                    ui.colored_label(crate::style::lock(), why);
                     let mut form = forms::find(prj, &fu.form).into_owned();
                     preview(ui, fu, prj, page, &mut form, false);
                 });
@@ -1281,6 +1299,10 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
     if !schemes.contains(&fu.scheme) {
         fu.scheme.clear();
     }
+    let standard_of = |scheme: &str| match scheme {
+        "" => prj.shadowed("report_form", kind.as_str()),
+        _ => prj.shadowed("report_scheme", &scheme_key(kind, scheme)),
+    };
     toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Report"));
@@ -1295,13 +1317,14 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
             egui::ComboBox::from_id_salt("rfscheme").selected_text(current).width(200.0).show_ui(ui, |ui| {
                 ui.selectable_value(&mut fu.scheme, String::new(), standard);
                 for s in &schemes {
-                    ui.selectable_value(&mut fu.scheme, s.clone(), s);
+                    let label = standard_of(s).map_or_else(|| s.clone(), |standard| tr_fmt!("{} (standard {})", s, standard));
+                    ui.selectable_value(&mut fu.scheme, s.clone(), label);
                 }
             });
             if icons::text_button(ui, Icon::Plus, tr("New scheme")).on_hover_text(tr("Named copy of this form, for report blocks")).clicked() {
                 steps.push(Step::NewScheme(kind, fu.scheme.clone()));
             }
-            if ui.add_enabled_ui(!fu.scheme.is_empty(), |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
+            if ui.add_enabled_ui(!fu.scheme.is_empty() && standard_of(&fu.scheme).is_none(), |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
                 steps.push(Step::DeleteScheme(kind, fu.scheme.clone()));
             }
             ui.separator();
@@ -1324,12 +1347,18 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
     };
     let headers: Vec<&str> = table.header_keys();
     let titles: Vec<&str> = table.header_texts();
-    let stored = if fu.scheme.is_empty() { prj.forms.reports.get(&kind) } else { prj.forms.schemes.iter().find(|s| s.kind == kind && s.name == fu.scheme).map(|s| &s.form) };
+    let stored = if fu.scheme.is_empty() { prj.library_report_form(kind) } else { prj.library_report_scheme(kind, &fu.scheme).map(|s| &s.form) };
+    // Of a standard: shown read only.
+    let shadowed = standard_of(&fu.scheme).map(str::to_string);
     let exists = stored.is_some();
     let mut form = stored.cloned().unwrap_or_default();
     let mut edit = Edit::None;
     let mut moved = None;
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        if let Some(standard) = &shadowed {
+            ui.colored_label(crate::style::lock(), tr_fmt!("The form comes from the standard {}: make a new scheme of it to change it", standard));
+            ui.disable();
+        }
         card(ui, |ui| {
             egui::Grid::new("rform").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 if !fu.scheme.is_empty() {

@@ -414,3 +414,57 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     click(&ctx, tr("Copy as new"), |ui| forms_pane(&mut session, &plugins, &mut fu, &mut pu, &env, ui));
     assert_eq!((session.prj.forms.frames.len(), session.history.rev), (frames + 1, rev + 1));
 }
+
+#[test]
+fn a_title_block_of_a_standard_is_shown_read_only_and_copied_to_change_it() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let block = |text: &str| Form { name: "Client".into(), items: vec![FormItem::text(p(5.0, 9.0), text, 4.0, Anchor::Left)] };
+    prj.forms.title_blocks.push(block("general"));
+    prj.standards.libraries.entry("acme".into()).or_default().title_block.push(block("acme"));
+    prj.standards.order = vec!["acme".into()];
+    let (ctx, mut app) = app(prj);
+    opened(&mut app);
+    app.forms_ui.form = "Client".into();
+    let before = project(&app);
+    let put = || Put::TitleBlock("Client".into(), block("edited"));
+    for refused in [forms_edit(&mut app.session, &mut app.forms_ui, Edit::Open, put()), forms_edit(&mut app.session, &mut app.forms_ui, Edit::Step("add_form_element"), put()), forms_step(&mut app.session, &mut app.forms_ui, Step::DeleteTitleBlock("Client".into())), forms_rename(&mut app.session, &mut app.forms_ui, Named::TitleBlock("Client".into()), "Ours")] {
+        assert!(refused.as_ref().is_err_and(|e| e.contains("acme")), "{refused:?}");
+    }
+    for n in 0..3 {
+        frame(&mut app, &ctx, n);
+    }
+    assert_eq!(project(&app), before, "showing it writes nothing");
+    // The copy is General's own, drawn as ACME has it.
+    one_step(&mut app, Step::CopyTitleBlock("Client".into()));
+    let name = app.forms_ui.form.clone();
+    assert_eq!(app.session.prj.forms.title_blocks.iter().find(|f| f.name == name).unwrap().items, block("acme").items);
+    assert!(app.session.prj.refuse_shadowed("title_block", &name).is_ok());
+}
+
+#[test]
+fn a_report_scheme_of_a_standard_is_shown_read_only_and_a_new_scheme_changes_it() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let kind: ReportId = ReportKind::DeviceList.into();
+    let form = |title: &str| ReportForm { title: title.into(), ..Default::default() };
+    let scheme = |title: &str| forms::ReportScheme { name: "Compact".into(), kind, form: form(title) };
+    prj.forms.schemes.push(scheme("general"));
+    let acme = prj.standards.libraries.entry("acme".into()).or_default();
+    acme.report_scheme.push(scheme("acme"));
+    acme.report_form.insert(kind, form("acme form"));
+    prj.standards.order = vec!["acme".into()];
+    let (ctx, mut app) = app(prj);
+    opened(&mut app);
+    (app.forms_ui.tab, app.forms_ui.report, app.forms_ui.scheme) = (Tab::Reports, Some(kind), "Compact".into());
+    let before = project(&app);
+    let put = |scheme: &str| Put::Report(kind, scheme.into(), form("edited"));
+    for refused in [forms_edit(&mut app.session, &mut app.forms_ui, Edit::Open, put("Compact")), forms_edit(&mut app.session, &mut app.forms_ui, Edit::Open, put("")), forms_step(&mut app.session, &mut app.forms_ui, Step::DeleteScheme(kind, "Compact".into())), forms_rename(&mut app.session, &mut app.forms_ui, Named::Scheme(kind, "Compact".into()), "Ours")] {
+        assert!(refused.as_ref().is_err_and(|e| e.contains("acme")), "{refused:?}");
+    }
+    for n in 0..3 {
+        frame(&mut app, &ctx, n);
+    }
+    assert_eq!(project(&app), before, "showing it writes nothing");
+    one_step(&mut app, Step::NewScheme(kind, "Compact".into()));
+    let name = app.forms_ui.scheme.clone();
+    assert_eq!(app.session.prj.forms.schemes.iter().find(|s| s.name == name).unwrap().form, form("acme"));
+}
