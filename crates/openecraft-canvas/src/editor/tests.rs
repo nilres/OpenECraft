@@ -4261,6 +4261,22 @@ fn escape_and_a_click_end_the_field_and_not_the_shape() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![text("4")]);
     frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Escape)]);
     assert!(ed.dynamic.typing.is_none() && ed.pts.len() == 1);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![text("4")]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![text("0")]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Escape)]);
+    assert!(ed.dynamic.typing.is_none() && ed.pts.len() == 1, "also later than its first frame");
+    // Tab right after the first digit stays in the field.
+    frame(&mut ed, &ctx, &mut prj, 0, vec![text("4")]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Tab)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![text("2")]);
+    assert_eq!(ed.dynamic.typing.as_deref(), Some("4 2"));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Escape)]);
+    assert!(ed.pts.len() == 1);
+    // With the field closed Esc is the page's again.
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Escape)]);
+    assert!(ed.pts.is_empty());
+    ed.typed = Some(p(40.0, 40.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
     // No point: it is said, and the text stays to be corrected.
     frame(&mut ed, &ctx, &mut prj, 0, vec![text("4x")]);
     let out = frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);

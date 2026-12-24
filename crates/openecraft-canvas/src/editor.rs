@@ -1982,8 +1982,10 @@ impl Editor {
         let cursor_kb = kb && !typed_elsewhere && ui.ctx().memory(|m| m.top_modal_layer().is_none()) && !ui.input(|i| i.pointer.any_down());
         // The tool of the page (or Set base point) waits for a point: it can be typed at the cursor.
         let waits = editable && pointer_tools && !self.text_mode && self.text_frame.is_none() && (self.coords.picking_base || (self.tool != Tool::Select && !self.tool.is_review()));
+        // While the field is open its keys are not those of the page, also an Esc that took its focus.
+        let typing = self.dynamic.typing.is_some();
         let started = self.start_typing(ui, prj.pages[page_i].id, waits && kb && !typed_elsewhere && ui.ctx().memory(|m| m.top_modal_layer().is_none()), &mut out);
-        let (kb, cursor_kb) = (kb && !started, cursor_kb && !started);
+        let (kb, cursor_kb) = (kb && !started && !typing, cursor_kb && !started && !typing);
         self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), cursor_kb, &mut out);
         let key_at = self.key_cursor.on(prj.pages[page_i].id);
         // Where the mouse is, and where the tools work: at the keyboard cursor while it is shown.

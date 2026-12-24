@@ -109,8 +109,8 @@ impl Measure {
             Measure::Place => return None,
             Measure::Line(a) => {
                 let d = at - a;
-                // -0.04 and 359.96 are 0 as well.
-                let angle = (((-d.y).atan2(d.x).to_degrees() * 10.0).round() / 10.0).rem_euclid(360.0);
+                // -0.04 and 359.96 are 0 as well, and never -0.
+                let angle = (((-d.y).atan2(d.x).to_degrees() * 10.0).round() / 10.0).rem_euclid(360.0) + 0.0;
                 (a, format!("{} < {:.1}°", len(d.x.hypot(d.y)), angle))
             }
             Measure::Wire(a) => {
@@ -222,9 +222,13 @@ impl Editor {
         let id = egui::Id::unique("dynamic_input");
         let mut to_end = std::mem::take(&mut self.dynamic.fresh);
         let fresh = to_end;
-        if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) && text.trim().parse::<f32>().is_ok() {
-            text.push(measure.separator());
-            to_end = true;
+        if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
+            // In its first frame the field does not hold Tab yet: egui would go on to the next widget.
+            ui.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+            if text.trim().parse::<f32>().is_ok() {
+                text.push(measure.separator());
+                to_end = true;
+            }
         }
         let size = vec2(120.0, 24.0);
         let place = at.or(self.last_point).map_or(rect.center(), |q| self.w2s(rect, q));
