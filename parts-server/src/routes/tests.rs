@@ -565,6 +565,15 @@ async fn part_numbers_and_successors_are_checked() {
     };
     assert_eq!(put("%20LEAD", r#"{"number": " LEAD"}"#).await.0, StatusCode::BAD_REQUEST);
     assert_eq!(put("TRAIL%20", r#"{"number": "TRAIL "}"#).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(put("TB.LNPG%2FM63", r#"{"number": "TB.LNPG/M63", "manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
+    let (status, body) = call(&app, "GET", "/api/v1/parts/TB.LNPG%2FM63", None, "").await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.contains("\"number\":\"TB.LNPG/M63\"") || body.contains("\"number\": \"TB.LNPG/M63\""), "{body}");
+    assert_eq!(put("%2FTB.LNPG", r#"{"number": "/TB.LNPG"}"#).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(put("TB.LNPG%2F", r#"{"number": "TB.LNPG/"}"#).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(put("TB.LNPG%5CM63", r#"{"number": "TB.LNPG\\M63"}"#).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(put("TB.LNPG%2F..%2FM63", r#"{"number": "TB.LNPG/../M63"}"#).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(put("TB.LNPG%2F%2FM63", r#"{"number": "TB.LNPG//M63"}"#).await.0, StatusCode::BAD_REQUEST);
     assert_eq!(put("TEST-1", r#"{"manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
     // Only the case differs from an existing part.
     let (status, text) = put("test-1", r#"{"manufacturer": "ACME"}"#).await;

@@ -611,6 +611,20 @@ pub enum ReportRoot {
     /// The comments of the review that are not deleted, each by its id
     /// ([`crate::properties::Object::Comment`]): what the Review pane lists. Views only.
     Comment,
+    /// The places of the PLC cards: the channels placed and those no symbol stands for
+    /// ([`crate::properties::Object::Place`], as the rows of the next two), what the PLC pane
+    /// lists. Views only.
+    PlcPoint,
+    /// The terminals and the spare terminals of the terminal strips, what the Strips / plugs pane
+    /// lists. Views only.
+    StripTerminal,
+    /// The pins of the plugs and the unused pins of their parts, what the Strips / plugs pane
+    /// lists. Views only.
+    PlugContact,
+    /// What the project defines and no symbol stands for yet: free PLC channels, functions of the
+    /// parts, potentials (keyed by [`crate::properties::Object::Place`]), what the Unplaced pane
+    /// lists. Views only.
+    Unplaced,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -658,6 +672,10 @@ impl ReportRoot {
             ReportRoot::WireUnit => tr("Numbering units"),
             ReportRoot::Issue => tr("Messages"),
             ReportRoot::Comment => tr("Comments"),
+            ReportRoot::PlcPoint => tr("PLC channels"),
+            ReportRoot::StripTerminal => tr("Terminals"),
+            ReportRoot::PlugContact => tr("Plug pins"),
+            ReportRoot::Unplaced => tr("Unplaced"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -690,6 +708,10 @@ impl ReportRoot {
             | ReportRoot::WireUnit
             | ReportRoot::Issue
             | ReportRoot::Comment
+            | ReportRoot::PlcPoint
+            | ReportRoot::StripTerminal
+            | ReportRoot::PlugContact
+            | ReportRoot::Unplaced
             | ReportRoot::Unknown(_) => return None,
         })
     }

@@ -9,7 +9,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use crate::model::{Page, Project};
 
 use super::stats;
-use super::object::{copy_objects, page_ops, page_props, Object, Place, TypedOp, PROJECT};
+use super::object::{copy_objects, objects_on, page_ops, page_props, Object, Place, TypedOp, PROJECT};
 use super::op::{beside_ops, changed_beside_objects, renamed, EngineError, FieldValue, Op};
 use super::PropRef;
 use super::Value;
@@ -359,11 +359,13 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
         deletes.push(TypedOp::Delete { at: Place { parent: PROJECT, index }, object: Object::Page(Box::new(pg.clone())) });
     }
     let now_of: HashMap<u64, &Page> = after.pages.iter().map(|pg| (pg.id, pg)).collect();
+    let mut touched = Vec::new();
     for pg in &before.pages {
         let Some(now) = now_of.get(&pg.id).copied() else { continue };
         stats::compared(1);
         if now != pg {
             page_change(pg, now, [&mut deletes, &mut creates, &mut moves, &mut changes])?;
+            touched.push(pg);
         }
     }
     // The pages that stay, brought into their new order one by one.
@@ -386,13 +388,43 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
         .map(|(index, pg)| TypedOp::Create { at: Place { parent: PROJECT, index }, object: Object::Page(Box::new(pg.clone())) })
         .collect();
     let ops: Vec<TypedOp> = [deletes, reorders, moves, pages, creates, changes, super::tables::table_ops(before, after)].concat();
-    // The ops touch only the objects: they are checked on a project of those alone.
-    stats::cloned_project();
-    let mut check = Project { pages: before.pages.clone(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() };
+    // The ops touch only the objects: they are checked on a project of those alone. When the list of
+    // pages is the same, only the pages that differed are copied and compared (as [`page_set_ops`]).
+    let mut check = if a == b {
+        stats::cloned_pages(touched.len());
+        Project { pages: touched.iter().map(|pg| (*pg).clone()).collect(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() }
+    } else {
+        stats::cloned_project();
+        Project { pages: before.pages.clone(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() }
+    };
     for op in &ops {
         op.apply(&mut check).ok()?;
     }
-    (check.pages == after.pages && check.devices == after.devices && check.names == after.names && check.parts == after.parts).then_some(ops)
+    let pages_ok = if a == b {
+        // An op finds its object by the id alone, and a new object needs an id of its own: a page that was not copied must hold
+        // none of these ids, else the op would change the object there.
+        let ids: HashSet<u64> = ops
+            .iter()
+            .filter_map(|op| match op {
+                TypedOp::Create { object, .. } => Some(object.id()),
+                TypedOp::SetProp { object, page, .. } | TypedOp::Update { object, page, .. } if *page != PROJECT => Some(*object),
+                TypedOp::Move { object, .. } | TypedOp::Reorder { object, .. } => Some(*object),
+                _ => None,
+            })
+            .collect();
+        let ids_ok = ids.is_empty() || {
+            let copied: HashSet<u64> = touched.iter().map(|pg| pg.id).collect();
+            before.pages.iter().filter(|pg| !copied.contains(&pg.id)).all(|pg| {
+                let mut ok = !ids.contains(&pg.id);
+                objects_on(pg, |_, id| ok &= !ids.contains(&id));
+                ok
+            })
+        };
+        ids_ok && check.pages.len() == touched.len() && check.pages.iter().all(|pg| now_of.get(&pg.id).is_some_and(|now| *now == pg))
+    } else {
+        check.pages == after.pages
+    };
+    (pages_ok && check.devices == after.devices && check.names == after.names && check.parts == after.parts).then_some(ops)
 }
 
 /// The ops of one page that differs: what its objects did (deletes, creates, moves, changes)

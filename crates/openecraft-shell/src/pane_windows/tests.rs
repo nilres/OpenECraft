@@ -362,3 +362,27 @@ fn the_mark_is_saved_and_older_windows_read_without_it() {
     let mark = r#"{"list":[],"main":1}"#;
     assert_eq!(PaneWindows::from_json(mark, &main).main, Some(MAIN_WINDOW));
 }
+
+#[test]
+fn a_page_added_to_a_window_goes_beside_the_page_or_the_document_shown_there() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    // Beside the 3D view, then beside the page: all are seen.
+    for n in [1, 2] {
+        assert!(w.add_page(&mut main, Pane::PageView(n), view));
+    }
+    assert_eq!(dock::visible(&w.get(view).unwrap().tree), [Pane::LayoutView, Pane::PageView(1), Pane::PageView(2)]);
+    // Into the main window, where the start page stands in for the page: it goes.
+    w.open(&mut main, Pane::Page).unwrap();
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_some());
+    assert!(w.add_page(&mut main, Pane::PageView(3), MAIN_WINDOW));
+    assert!(dock::visible(&main).contains(&Pane::PageView(3)));
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_none());
+    assert_once(&main, &w);
+    // Not into the window of a project or one that is gone.
+    let project = w.open(&mut main, Pane::Project(1)).unwrap();
+    assert!(!w.add_page(&mut main, Pane::PageView(4), project));
+    assert!(!w.add_page(&mut main, Pane::PageView(4), 99));
+    assert_eq!(w.find(Pane::PageView(4)), None);
+}

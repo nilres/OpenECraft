@@ -273,6 +273,23 @@ impl App {
     /// window) is dropped: into the project of the window on top there, when it is
     /// another project's.
     pub(super) fn page_drop_project(&self, ctx: &egui::Context, at: egui::Pos2) -> PageDrop {
+        let Some((from, at, rects)) = self.windows_on_screen(ctx, at) else { return PageDrop::Here };
+        match self.projects.drop_target(&self.shell.windows, &rects, from, at) {
+            PageDrop::Into(p) if p == self.current => PageDrop::Here,
+            drop => drop,
+        }
+    }
+
+    /// The windows on top at `at` (screen points of this window) for a drag from this
+    /// window, which comes first (`None`: the main window; `Projects::on_top`).
+    pub(super) fn windows_on_top(&self, ctx: &egui::Context, at: egui::Pos2) -> Option<(Option<u32>, Vec<Option<u32>>)> {
+        let (from, at, rects) = self.windows_on_screen(ctx, at)?;
+        Some((from, self.projects.on_top(&rects, from, at)))
+    }
+
+    /// This window (`None`: the main window), `at` (screen points of this window) and the
+    /// content rectangles of the windows, both in the space the screens share.
+    fn windows_on_screen(&self, ctx: &egui::Context, at: egui::Pos2) -> Option<(Option<u32>, egui::Pos2, WindowRects)> {
         let zoom = ctx.zoom_factor();
         let (here, at, rects) = ctx.input(|i| {
             let here = i.raw.viewport_id;
@@ -280,14 +297,13 @@ impl App {
             (here, at, drop_rects(&i.raw.viewports, zoom))
         });
         let window = |id: egui::ViewportId| if id == egui::ViewportId::ROOT { Some(None) } else { self.shell.windows.ids().into_iter().find(|w| viewport_id(*w) == id).map(Some) };
-        let rects: Vec<(Option<u32>, egui::Rect)> = rects.into_iter().filter_map(|(id, r)| window(id).map(|w| (w, r))).collect();
-        let (Some(from), Some(at)) = (window(here), at) else { return PageDrop::Here };
-        match self.projects.drop_target(&self.shell.windows, &rects, from, at) {
-            PageDrop::Into(p) if p == self.current => PageDrop::Here,
-            drop => drop,
-        }
+        let rects = rects.into_iter().filter_map(|(id, r)| window(id).map(|w| (w, r))).collect();
+        Some((window(here)?, at?, rects))
     }
 }
+
+/// The content rectangles of the windows (`None`: the main window).
+type WindowRects = Vec<(Option<u32>, egui::Rect)>;
 
 /// Pages copied in the page list: the project as it was then, the places of the pages
 /// in it, the folder its reference drawings are relative to and the text put on the

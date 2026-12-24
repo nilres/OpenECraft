@@ -729,8 +729,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `canonical`), una imagen o un modelo 3D dentro del archivo de artículo en lugar de al
   lado (`beside`), un archivo de artículo en el lugar de un modelo 3D (`clash`), una entrada de variante que no se puede leer o una ID repetida (`variant`), los
   archivos que no pertenecen a ningún artículo (`stray`), los artículos que el servidor de
-  artículos rechazaría (`part`) y los números de artículo dados dos veces o con otras
-  mayúsculas (`duplicate`, `number_case`); falla si hay alguno, con los hallazgos en JSON
+  artículos rechazaría (`part`), los números de artículo dados dos veces o con otras
+  mayúsculas (`duplicate`, `number_case`) y dos números que compartirían un archivo
+  (`file_clash`); falla si hay alguno, con los hallazgos en JSON
   en la última línea. Son avisos los valores que no encajan entre sí, una corriente muy
   superior a la potencia dividida por la tensión (`current_power`). `--check` muestra solo
   los hallazgos de una comprobación. Una licencia ausente solo es un error con
@@ -837,7 +838,7 @@ herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `u
 propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
 edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
-`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que espera al usuario cada vez, también con `dry_run`; no lee ni escribe archivos para el agente. También dirige el editor:
+`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que espera al usuario cada vez, también con `dry_run`, y luego ejecuta sus comandos sin más preguntas: la barra de estado del editor de escritorio lo muestra con *Pausar el programa* y *Detener el programa*, y *Deshacer* lo revierte; no llama a ningún comando de un complemento externo que cambie algo salvo que esté siempre permitido; no lee ni escribe archivos para el agente. También dirige el editor:
 `open_page` abre una página por nombre, por equipo (la página de su función principal) o por
 posición, `close_page` cierra la pestaña de una página (por defecto la página mostrada; `others` cierra
 en su lugar todas las demás pestañas, la última pestaña queda abierta), `save_project` guarda el

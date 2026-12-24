@@ -13,7 +13,11 @@ unit), technical, mounting (dimensions, weight) data, accessories and a **functi
 template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is kept
 in a **parts folder**: a file for each part, its picture and 3D model beside it (the
 folder `parts/default/` of the app's data on the desktop, a folder of the private file
-system in the browser). *Settings › Parts database* lists the parts folders: one is
+system in the browser). A part number is kept exactly as given, including a `/` that
+manufacturer numbers often have (`TB.LNPG/M63`, `WAGO.750-306/000-005`). The file of
+the part writes that `/` as `%2F` (`parts/TB/LNPG%2FM63.json`); readers take the number
+from the file, never from its name. A number must not hold a `\`, start or end with
+`/`, hold `//` or a path segment `.` or `..`. *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts
 database…* starts a new empty folder and keeps the one before. The first start of a
 version with parts folders moves the database an earlier version kept there. A parts
@@ -53,12 +57,15 @@ used, so a large database opens quickly.
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
   list of links, each with its kind (product page, datasheet, manual, certificate,
   drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
-  and an optional name. The files stay on the manufacturer's site, so they are always
-  current; the part details, the data portal and the parts server's web page open them
-  in the browser. A catalog of the parts server has links of its own (the
+  and an optional name. A link may also keep an archived copy of its address
+  (`archive_url`, an http or https snapshot such as a Wayback Machine page) for when
+  the manufacturer's address later breaks. The files stay on the manufacturer's site,
+  so they are always current; the part details, the data portal and the parts
+  server's web page open them in the browser, and the archived copy beside them when
+  one is given. A catalog of the parts server has links of its own (the
   manufacturer's download pages). The bundled catalogs give their parts the
   manufacturer's product page. CSV column `Links` (`Kind address [name]`, ` | ` between
-  them); BMEcat documents with a web address and the EPLAN external documents
+  them), without the archived copies; BMEcat documents with a web address and the EPLAN external documents
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
