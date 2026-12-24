@@ -12,4 +12,4 @@
 
 mod sandbox;
 
-pub use sandbox::{Error, Limits, Sandbox};
+pub use sandbox::{Error, Limits, Sandbox, PORTION};

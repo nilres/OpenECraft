@@ -558,13 +558,34 @@ impl External {
             return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpenECraft (API {})", m.info.id, m.api)));
         }
         if let Some(file) = &m.wasm {
-            let transport = wasm::transport(dir, file, &m.run, &m.capabilities).map_err(|e| crate::coded(crate::kind_of(&e), format!("{}: {e}", path.display())))?;
+            let read = |file: &str| std::fs::read(dir.join(file)).map_err(|e| tr_fmt!("Cannot read {}: {}", file, openecraft_i18n::io_error(&e)));
+            let transport = wasm::transport(&read, file, &m.run, &m.capabilities).map_err(|e| crate::coded(crate::kind_of(&e), format!("{}: {e}", path.display())))?;
             return Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), sandboxed: true, ..External::new(m.info, transport) });
         }
         if m.run.is_empty() {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
         }
         Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+    }
+
+    /// The WASM plugin of a ZIP archive: `plugin.json` with its module beside it, in the archive or in a folder of it.
+    pub fn from_archive(bytes: &[u8]) -> Result<External, String> {
+        let files = openecraft_core::zip::read_zip(bytes)?;
+        let folder = files.iter().filter_map(|(name, _)| name.strip_suffix(MANIFEST).filter(|f| f.is_empty() || f.ends_with('/'))).min_by_key(|f| f.len());
+        let folder = folder.ok_or_else(|| tr_fmt!("The archive has no {}", MANIFEST))?;
+        let read = |file: &str| {
+            let found = files.iter().find(|(name, _)| name.strip_prefix(folder) == Some(file));
+            found.map(|(_, data)| data.clone()).ok_or_else(|| tr_fmt!("The archive has no {}", file))
+        };
+        let m: Manifest = serde_json::from_slice(&read(MANIFEST)?).map_err(|e| format!("{MANIFEST}: {e}"))?;
+        if m.api > API_VERSION {
+            return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpENECraft (API {})", m.info.id, m.api)));
+        }
+        let Some(file) = &m.wasm else {
+            return Err(tr_fmt!("Plugin {} is a program: only WASM plugins are loaded from a file", m.info.id));
+        };
+        let transport = wasm::transport(&read, file, &m.run, &m.capabilities)?;
+        Ok(External { graphics: m.graphics, sandboxed: true, ..External::new(m.info, transport) })
     }
 }
 

@@ -2,25 +2,30 @@
 //! checks of the project run in a Web Worker with a second instance of the module
 //! (`worker.js` beside the page, `openecraft_ui::io::JobWorker`). A job is a kind of
 //! [`KINDS`] with its input and output as text: [`check_input`] writes what the checks
-//! need (the project, the language, the plugins switched off, the checks the editor has
-//! and the 3D routing it searched), the worker runs [`check`] on it, and
+//! need (the project, the language, the plugins switched off, those loaded from archives,
+//! the checks the editor has and the 3D routing it searched), the worker runs [`check`] on it, and
 //! [`read_issues`] reads the issues it found back, with their message templates, so that
 //! codes and finding keys (accepted issues) stay what they are when the checks run here.
 //! No platform code: the tests run the worker's side here.
 
 use crate::session::analyse;
-use openecraft_api::Plugins;
+use openecraft_api::{Plugins, Table};
 use openecraft_core::analysis::QueryDb;
+use openecraft_core::document::{base64_decode, base64_encode};
 use openecraft_core::issue::{Fix, Issue, IssueText, Severity};
 use openecraft_core::model::Project;
 use openecraft_jobs::remote::Kind;
 use serde::{Deserialize, Serialize};
+use std::cell::RefCell;
 
 /// The kind of job that checks the project.
 pub const CHECK: &str = "check";
 
 /// The kinds of job the worker runs.
-pub const KINDS: &[Kind] = &[Kind { name: CHECK, run: check }];
+pub const KINDS: &[Kind] = &[Kind { name: CHECK, run: check }, Kind { name: REPORT, run: report }];
+
+/// The kind of job that makes the table of a report of a plugin loaded from an archive.
+pub const REPORT: &str = "report";
 
 /// Runs the job of kind `kind` on `input` (in the worker).
 pub fn run(kind: &str, input: &str) -> Result<String, String> {
@@ -54,6 +59,36 @@ pub fn plugins(today: Option<fn() -> String>) -> Plugins {
     plugins
 }
 
+/// The plugins loaded from archives and switched on, in their order: name and archive in Base64.
+type Archives = Vec<(String, String)>;
+
+fn archives(plugins: &Plugins) -> Archives {
+    let on = plugins.list().iter().filter(|l| l.enabled);
+    on.filter_map(|l| Some((l.info.id.clone(), base64_encode(l.archive.as_ref()?)))).collect()
+}
+
+/// Runs `f` with the plugins of the editor. Those of the last job are kept as long as the archives stay the same: their
+/// modules are compiled once, and a plugin remembers the requests that ended at a limit.
+fn with_plugins<R>(archives: Archives, disabled: &[String], f: impl FnOnce(&Plugins) -> R) -> R {
+    thread_local!(static KEPT: RefCell<Option<(Archives, Plugins)>> = const { RefCell::new(None) });
+    let kept = KEPT.with(|k| k.borrow_mut().take()).filter(|(of, _)| *of == archives);
+    let (archives, mut plugins) = kept.unwrap_or_else(|| {
+        let mut plugins = plugins(None);
+        for (name, archive) in &archives {
+            // One that is refused here is missed by the job.
+            let _ = base64_decode(archive).map(|bytes| plugins.load_archive(name, bytes));
+        }
+        (archives, plugins)
+    });
+    let ids: Vec<String> = plugins.list().iter().map(|l| l.info.id.clone()).collect();
+    for id in ids {
+        plugins.set_enabled(&id, !disabled.contains(&id));
+    }
+    let result = f(&plugins);
+    KEPT.with(|k| *k.borrow_mut() = Some((archives, plugins)));
+    result
+}
+
 /// What the worker needs to check a project as the editor would.
 #[derive(Serialize, Deserialize)]
 struct CheckInput<'a> {
@@ -63,6 +98,7 @@ struct CheckInput<'a> {
     disabled: Vec<String>,
     /// Names of the checks the editor runs: the worker refuses the job when it has others.
     checks: Vec<String>,
+    archives: Archives,
     /// The 3D routing the editor searched ([`QueryDb::routing_searched`]), taken instead of a search.
     routing: Option<String>,
     #[serde(borrow)]
@@ -77,6 +113,7 @@ pub fn check_input(prj: &Project, plugins: &Plugins, queries: &QueryDb, lang: op
         lang: lang.code(),
         disabled: plugins.disabled(),
         checks: plugins.checks().map(|c| c.name.clone()).collect(),
+        archives: archives(plugins),
         routing: queries.routing_searched(),
         project: &project,
     };
@@ -87,16 +124,22 @@ pub fn check_input(prj: &Project, plugins: &Plugins, queries: &QueryDb, lang: op
 /// [`check_input`], as [`read_issues`] reads them.
 pub fn check(input: &str) -> Result<String, String> {
     let input: CheckInput = serde_json::from_str(input).map_err(|e| e.to_string())?;
-    let lang = openecraft_i18n::Lang::from_code(input.lang).ok_or_else(|| format!("unknown language: {}", input.lang))?;
+    let lang = language(input.lang)?;
+    let (archives, disabled) = (input.archives.clone(), input.disabled.clone());
+    with_plugins(archives, &disabled, |plugins| check_with(&input, lang, plugins))
+}
+
+fn language(code: &str) -> Result<openecraft_i18n::Lang, String> {
+    let lang = openecraft_i18n::Lang::from_code(code).ok_or_else(|| format!("unknown language: {code}"))?;
     // Without its texts (the fetch of the catalog failed) the messages would differ from the
     // editor's: the editor checks this state itself.
     if !openecraft_i18n::loaded(lang) {
-        return Err(format!("{NO_TEXTS}{}", input.lang));
+        return Err(format!("{NO_TEXTS}{code}"));
     }
-    let mut plugins = plugins(None);
-    for id in &input.disabled {
-        plugins.set_enabled(id, false);
-    }
+    Ok(lang)
+}
+
+fn check_with(input: &CheckInput, lang: openecraft_i18n::Lang, plugins: &Plugins) -> Result<String, String> {
     let names: Vec<String> = plugins.checks().map(|c| c.name.clone()).collect();
     if names != input.checks {
         return Err(OTHER_CHECKS.to_string());
@@ -109,6 +152,53 @@ pub fn check(input: &str) -> Result<String, String> {
     }
     let an = openecraft_i18n::with_lang(lang, || analyse(&prj, &mut cache, None, plugins.reports_of(&prj), |p, a, q| plugins.check_in(q, p, a), &|_| {}));
     write_issues(&an.issues)
+}
+
+#[derive(Serialize, Deserialize)]
+struct ReportInput<'a> {
+    lang: &'a str,
+    name: String,
+    archives: Archives,
+    #[serde(borrow)]
+    project: &'a serde_json::value::RawValue,
+}
+
+/// The input of a [`REPORT`] job for the report `name`; none when it is of no plugin loaded from an archive: a built-in
+/// one is made by the editor.
+pub fn report_input(prj: &Project, plugins: &Plugins, name: &str, lang: openecraft_i18n::Lang) -> Option<String> {
+    plugins.list().iter().find(|l| l.enabled && l.archive.is_some() && l.registry.reports.iter().any(|r| r.name == name))?;
+    let project = serde_json::value::to_raw_value(prj).ok()?;
+    serde_json::to_string(&ReportInput { lang: lang.code(), name: name.into(), archives: archives(plugins), project: &project }).ok()
+}
+
+/// A table of a plugin as the worker sends it: its headers are finished texts.
+#[derive(Serialize, Deserialize)]
+struct SentTable {
+    headers: Vec<String>,
+    rows: Vec<Vec<String>>,
+    targets: Vec<Option<(usize, u64)>>,
+}
+
+/// The [`REPORT`] job: the table of the report of [`report_input`], as [`read_table`] reads it.
+pub fn report(input: &str) -> Result<String, String> {
+    let input: ReportInput = serde_json::from_str(input).map_err(|e| e.to_string())?;
+    let lang = language(input.lang)?;
+    let prj = Project::read_json(input.project.get()).map_err(|e| format!("{UNREADABLE}{e}"))?;
+    with_plugins(input.archives, &[], |plugins| {
+        let report = plugins.report(&input.name).ok_or_else(|| format!("unknown report: {}", input.name))?;
+        // A plugin gets the project alone, not its analysis.
+        let table = openecraft_i18n::with_lang(lang, || (report.run)(&prj, &Default::default()))?;
+        let headers = table.header_texts().into_iter().map(String::from).collect();
+        serde_json::to_string(&SentTable { headers, rows: table.rows, targets: table.targets }).map_err(|e| e.to_string())
+    })
+}
+
+/// The table of a [`REPORT`] job.
+pub fn read_table(text: &str) -> Result<Table, String> {
+    let sent: SentTable = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    let mut table = Table::new(sent.headers);
+    (table.rows, table.targets) = (sent.rows, sent.targets);
+    Ok(table)
 }
 
 /// An issue as the worker sends it.

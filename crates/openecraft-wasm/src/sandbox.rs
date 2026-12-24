@@ -19,7 +19,7 @@ impl Default for Limits {
 }
 
 /// Fuel given at a time: between two portions the host looks whether the request was cancelled.
-const PORTION: u64 = 10_000_000;
+pub const PORTION: u64 = 10_000_000;
 
 /// Entries of the tables of an instance (the functions it calls through pointers).
 const MAX_TABLE: usize = 100_000;

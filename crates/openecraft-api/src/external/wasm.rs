@@ -3,18 +3,17 @@
 //! the project it declares as `capabilities`, and its checks, reports and report steps say what they read, so that their
 //! results are kept while that stays.
 
-use super::{decode, project_areas, Description, EventDesc, Transport, REMOVAL_TIMEOUT};
+use super::{decode, project_areas, Description, EventDesc, Transport};
 use crate::{coded, Check, Effect, ErrorKind, Reads, Registry, Report};
 use openecraft_core::ext::cancel;
 use openecraft_core::report_queries::Reader;
 use openecraft_i18n::tr_fmt;
-use openecraft_wasm::{Error, Limits, Sandbox};
+use openecraft_wasm::{Error, Limits, Sandbox, PORTION};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
-use std::path::Path;
+use std::cell::Cell;
 use std::sync::{Arc, Mutex};
-use std::time::Instant;
 
 /// What a module may do, by its name in `plugin.json`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -39,6 +38,12 @@ impl Capability {
 /// Requests that ended at a limit, kept to answer them at once when they come again.
 const MAX_FAILED: usize = 64;
 
+/// The fuel of a check before a deletion, for which the user waits: about the two seconds a program gets.
+const REMOVAL_FUEL: u64 = 2_000_000_000;
+
+/// A file of the plugin by its name.
+pub(super) type ReadFile<'a> = &'a dyn Fn(&str) -> Result<Vec<u8>, String>;
+
 struct Guest {
     sandbox: Sandbox,
     limits: Limits,
@@ -48,8 +53,8 @@ struct Guest {
     failed: Mutex<HashMap<u64, Error>>,
 }
 
-/// The transport to the module `file` in the plugin folder `dir`.
-pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
+/// The transport to the module `file` of the plugin whose files `read` gives.
+pub(super) fn transport(read: ReadFile, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
     if !run.is_empty() {
         return Err(tr_fmt!("Name either '{}' or '{}', not both", "run", "wasm"));
     }
@@ -62,8 +67,7 @@ pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[
         found.ok_or_else(|| coded(ErrorKind::NeedsUpgrade, tr_fmt!("Unknown capability {}: the plugin needs a newer OpenECraft", name)))
     };
     let capabilities = capabilities.iter().map(known).collect::<Result<_, _>>()?;
-    let wasm = std::fs::read(dir.join(file)).map_err(|e| tr_fmt!("Cannot read {}: {}", file, openecraft_i18n::io_error(&e)))?;
-    guest(&wasm, Limits::default(), capabilities)
+    guest(&read(file)?, Limits::default(), capabilities)
 }
 
 fn guest(wasm: &[u8], limits: Limits, capabilities: Vec<Capability>) -> Result<Transport, String> {
@@ -93,23 +97,25 @@ impl Guest {
     }
 
     fn answer(&self, request: &Value) -> Result<Vec<u8>, String> {
-        let removal = request["method"] == "before_removal";
+        let limits = if request["method"] == "before_removal" { Limits { fuel: self.limits.fuel.min(REMOVAL_FUEL), ..self.limits } } else { self.limits };
         let request = request.to_string();
         let mut hash = DefaultHasher::new();
         request.hash(&mut hash);
         let hash = hash.finish();
         let mut failed = self.failed.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(e) = failed.get(&hash) {
-            return Err(message(e, &self.limits));
+            return Err(message(e, &limits));
         }
-        // The user waits for a deletion: the time of a program. Its answer is not kept, so the clock may end it.
-        let start = Instant::now();
-        let late = || removal && start.elapsed() > REMOVAL_TIMEOUT;
-        self.sandbox.ask(request.as_bytes(), &|| late() || cancel::cancelled()).map_err(|e| {
-            let text = match e {
-                Error::Cancelled if late() => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not answer within {} s and was stopped", REMOVAL_TIMEOUT.as_secs())),
-                _ => message(&e, &self.limits),
-            };
+        // Counted, not timed, as the fuel of the sandbox is: the browser has no clock of std.
+        let spent = Cell::new(0);
+        let over = || spent.get() >= limits.fuel;
+        let stop = || {
+            spent.set(spent.get() + PORTION);
+            over() || cancel::cancelled()
+        };
+        self.sandbox.ask(request.as_bytes(), &stop).map_err(|e| {
+            let e = if e == Error::Cancelled && over() { Error::Fuel } else { e };
+            let text = message(&e, &limits);
             if matches!(e, Error::Fuel | Error::Memory) {
                 if failed.len() >= MAX_FAILED {
                     failed.clear();
