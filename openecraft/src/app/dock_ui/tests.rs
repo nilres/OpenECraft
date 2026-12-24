@@ -472,3 +472,94 @@ fn a_page_tab_is_not_dragged_out_by_escape_a_finger_or_without_windows_of_their_
     assert_eq!(app.shell.windows.list.len(), 1);
     assert!(dock::find(&app.dock, Pane::PageView(1)).is_none());
 }
+
+/// Where a page tab of the window `from` (`None`: the main window) let go at `at` (points of
+/// that window) opens its page, with the windows `placed` (left edge and width in pixels).
+fn let_go(app: &mut App, ctx: &egui::Context, from: Option<u32>, at: egui::Pos2, placed: &[(Option<u32>, f32, f32)]) -> Option<Place> {
+    let viewport = |w: Option<u32>| w.map_or(egui::ViewportId::ROOT, crate::app::pane_windows_ui::viewport_id);
+    let mut input = egui::RawInput { viewport_id: viewport(from), events: vec![egui::Event::PointerMoved(at)], ..Default::default() };
+    for (w, x, width) in placed {
+        let inner = egui::Rect::from_min_size(egui::pos2(*x, 0.0), egui::vec2(*width, 900.0));
+        input.viewports.insert(viewport(*w), egui::ViewportInfo { inner_rect: Some(inner), native_pixels_per_point: Some(1.0), ..Default::default() });
+        if *w == from {
+            input.screen_rect = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, inner.size()));
+        }
+    }
+    let mut place = None;
+    ctx.run_ui(input, |ui| place = app.page_tab_drag(ui.ctx(), true)).drop_without_applying_deltas();
+    place
+}
+
+#[test]
+fn a_page_tab_of_another_window_goes_to_the_main_window() {
+    let (ctx, mut app, id) = app_with_window();
+    // Pixel 400, left of the window the tab is dragged from.
+    let place = let_go(&mut app, &ctx, Some(id), egui::pos2(-1600.0, 300.0), &[(None, 0.0, 1400.0), (Some(id), 2000.0, 1000.0)]);
+    assert_eq!(place, Some(Place::Into(crate::pane_windows::MAIN_WINDOW)));
+    let page = app.session.prj.pages[0].id;
+    // As the panes ask for it while they are drawn: it waits for the end of the frame.
+    app.in_dock = true;
+    app.open_second_page(place.unwrap(), page);
+    app.in_dock = false;
+    assert!(dock::find(&app.dock, Pane::PageView(1)).is_none());
+    app.run_deferred(&ctx);
+    let shown = dock::visible(&app.dock);
+    assert!(shown.contains(&Pane::Page) && shown.contains(&Pane::PageView(1)), "side by side: {shown:?}");
+    assert!(app.raise_main);
+}
+
+#[test]
+fn a_page_tab_let_go_over_another_project_or_an_unclear_window_opens_nothing() {
+    let (ctx, mut app, id) = app_with_window();
+    let project = app.shell.windows.open(&mut app.dock, Pane::Project(1)).unwrap();
+    let at = egui::pos2(2100.0, 300.0);
+    assert_eq!(let_go(&mut app, &ctx, None, at, &[(None, 0.0, 1400.0), (Some(project), 2000.0, 1000.0)]), None);
+    // Neither window had the focus yet: which is on top is not known, and it says so.
+    let both = [(None, 0.0, 1400.0), (Some(id), 2000.0, 1000.0), (Some(project), 2000.0, 1000.0)];
+    let told = app.messages.len();
+    assert_eq!(let_go(&mut app, &ctx, None, at, &both), None);
+    assert_eq!(app.messages.len(), told + 1);
+    app.projects.raise(Some(project));
+    app.projects.raise(Some(id));
+    app.projects.raise(None);
+    assert_eq!(let_go(&mut app, &ctx, None, at, &both), Some(Place::Into(id)));
+}
+
+#[test]
+fn a_finger_dragged_over_the_page_tabs_scrolls_them() {
+    let (ctx, mut app, _) = app_with_window();
+    app.page_tabs = app.session.prj.pages.iter().map(|p| p.id).collect();
+    let page = &app.session.prj.pages[1];
+    let label = dock::truncate_label(&format!("{}  {}", openecraft_core::structure::page_full_name(page), page.description), 28);
+    // The left edge of the tab after a frame of a narrow page pane with `events`.
+    let mut tab = |events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(500., 900.))), events, ..Default::default() };
+        let out = ctx.run_ui(input, |ui| {
+            let idx = std::mem::take(&mut app.session.index);
+            app.page_pane(ui, &idx);
+            app.session.index = idx;
+        });
+        let at = out.shapes.iter().find_map(|s| match &s.shape {
+            egui::Shape::Text(t) if t.galley.text() == label => Some(t.pos),
+            _ => None,
+        });
+        out.drop_without_applying_deltas();
+        at.expect("the tab of the page")
+    };
+    for _ in 0..30 {
+        tab(vec![]);
+    }
+    let before = tab(vec![]);
+    let from = before + egui::vec2(60.0, 5.0);
+    let touch = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos, force: None };
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    tab(vec![touch(egui::TouchPhase::Start, from), egui::Event::PointerMoved(from), button(from, true)]);
+    let mut to = from;
+    for _ in 0..4 {
+        to.x -= 10.0;
+        tab(vec![touch(egui::TouchPhase::Move, to), egui::Event::PointerMoved(to)]);
+    }
+    tab(vec![touch(egui::TouchPhase::End, to), button(to, false), egui::Event::PointerGone]);
+    let after = tab(vec![]);
+    assert!(after.x < before.x - 20.0, "{before:?} {after:?}");
+}

@@ -165,7 +165,7 @@ impl App {
         pages
     }
 
-    /// Opens page `page` (id) in a second page beside the page pane worked in, below it
+    /// Opens page `page` (id) in a second page beside the page pane worked in, below it,
     /// in a window of its own or in the window its page tab was dragged to; its number.
     /// The page pane worked in stays.
     pub(super) fn open_second_page(&mut self, place: Place, page: u64) -> Option<u32> {
