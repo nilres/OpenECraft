@@ -98,14 +98,19 @@ fn place(page: &Page, (w, cable): (&Wire, &str), label: CoreLabel, definition: O
 }
 
 /// The cable and core shown on wire `w` of page `pi` (its core label, its place in the cables
-/// pane): its own while it names a cable, else those its connections read ([`netlist::wire_cores`]) where
-/// a definition line of that cable crosses it; a plain wire of a cabled connection shows none.
-// shortcut: the own fields win while the writers still set them (plan 2.29 PR 3b-2): the core of
+/// pane): its own cable while it names one, with the core its connections read ([`netlist::wire_cores`])
+/// on that cable (a row moved by `assign_core`), else its own; a wire without a cable shows what its
+/// connections read where a definition line of that cable crosses it; a plain wire of a cabled
+/// connection shows none.
+// shortcut: the own cable wins while the writers still set it (plan 2.29 PR 3b-2): the cable of
 // a wire its connections read can differ where pairing picks another cable's wire (a PE wire
-// shared by two cables); drop them when the writers no longer do.
+// shared by two cables); drop it when the writers no longer do.
 pub fn shown_core<'a>(page: &Page, pi: usize, cores: &netlist::WireCores<'a>, w: &'a Wire) -> (&'a str, &'a str) {
     if !w.cable.is_empty() {
-        return (&w.cable, &w.core);
+        return match cores.get(&(pi, w.id)) {
+            Some(&(cable, core)) if w.cable == cable => (cable, core),
+            _ => (&w.cable, &w.core),
+        };
     }
     let Some(&(cable, core)) = cores.get(&(pi, w.id)) else { return ("", "") };
     let crossed = page.cable_defs.iter().any(|d| d.cable == cable && crate::cabledef::wire_crossing(w, d.a, d.b).is_some());
