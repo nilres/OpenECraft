@@ -217,7 +217,7 @@ fn the_editor_asks_before_an_external_plugin_starts() {
     app.plugins_ui.trust = trust::Asks::in_file(Some(dir.join("trusted-plugins.json")));
     let gate = app.plugins_ui.trust.gate();
     app.plugins.load_dir(&dir.join("plugins"), &gate);
-    let mut asks = |app: &mut App| {
+    let asks = |app: &mut App| {
         let mut asked = false;
         ctx.run_ui(egui::RawInput::default(), |ui| asked = app.plugin_trust_window(ui.ctx())).textures_delta.clear();
         asked

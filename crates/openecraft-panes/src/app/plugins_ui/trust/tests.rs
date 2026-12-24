@@ -1,3 +1,4 @@
+use super::super::TRIGGER_ASK_WAIT;
 use super::*;
 
 struct Temp(PathBuf);
