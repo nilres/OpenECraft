@@ -339,6 +339,10 @@ fn headers_match(req: &Request, message: &Value) -> Result<(), (i64, String)> {
 }
 
 fn serve(stream: TcpStream, port: u16, token: &str, tx: &Sender<Incoming>, wake: &Wake, stopped: &AtomicBool) {
+    // Windows hands the non-blocking mode of the listener on to its connections.
+    if stream.set_nonblocking(false).is_err() {
+        return;
+    }
     let _ = stream.set_read_timeout(Some(Duration::from_secs(300)));
     let Ok(mut out) = stream.try_clone() else {
         return;

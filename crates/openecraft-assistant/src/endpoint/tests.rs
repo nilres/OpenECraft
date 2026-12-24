@@ -120,3 +120,16 @@ fn a_stopped_endpoint_frees_its_port_at_once() {
     let second = Endpoint::start(port, "new".into(), Arc::new(|| {}));
     assert!(second.is_ok(), "{:?}", second.err());
 }
+
+/// On Windows a connection takes over that the listener does not wait: a request that arrives a moment after its
+/// connection was closed without an answer.
+#[test]
+fn a_request_sent_some_time_after_connecting_is_answered() {
+    let endpoint = Endpoint::start(0, "secret".into(), Arc::new(|| {})).unwrap();
+    let mut s = TcpStream::connect(("127.0.0.1", endpoint.port())).unwrap();
+    std::thread::sleep(Duration::from_millis(300));
+    write!(s, "GET {PATH} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n").unwrap();
+    let mut answer = String::new();
+    s.read_to_string(&mut answer).unwrap();
+    assert!(answer.starts_with("HTTP/1.1 401 Unauthorized"), "{answer}");
+}
