@@ -1,6 +1,6 @@
-# English<TAB>Deutsch<TAB>Français<TAB>Español – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenzial {}	   |  Potentiel {}	   |  Potencial {}
   (built-in)	  (eingebaut)	  (intégré)	  (integrado)
+# English<TAB>Deutsch<TAB>Français<TAB>Español – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(wie der Raum)	(comme la salle)	(como la sala)
 (choose a part)	(Artikel wählen)	(choisir un article)	(elegir un artículo)
 (choose)	(auswählen)	(choisir)	(elegir)
