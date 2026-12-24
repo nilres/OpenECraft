@@ -1,0 +1,110 @@
+//! The Unplaced pane (roadmap 2.41 PR 7, `docs/roadmap/plans/2-41-views.md`): the free PLC channels,
+//! functions of the parts and defined potentials of the shipped view `unplaced`, from
+//! [`Session::view`]; the insert center lists the same rows ([`UnplacedPane::entries`]). The view is
+//! asked again only when the project, the parts database or the language changed
+//! ([`UnplacedPane::update`]), so an idle frame evaluates no row.
+
+use super::plc_pane::{by_tag, PlacesOut};
+use super::*;
+use crate::editor::PlacePayload;
+use openecraft_api::Plugins;
+use openecraft_core::parts::PartsDb;
+use openecraft_core::unplaced::Unplaced;
+use openecraft_view::{UnplacedKind, ViewParams};
+
+/// The shipped view the pane shows.
+pub const VIEW: &str = "unplaced";
+
+/// The entries of each device by its tag.
+type Devices<T> = Vec<(String, Vec<T>)>;
+
+/// The Unplaced pane: the rows of the view.
+#[derive(Default)]
+pub struct UnplacedPane {
+    /// Drawn since the last [`UnplacedPane::update`], here or in the insert center: what is hidden
+    /// asks for nothing.
+    shown: bool,
+    /// The generation of the project and the language the view was last asked for, also when it
+    /// could not be had: the error holds until one changes.
+    asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// By kind in the order of the view, then by device.
+    kept: Vec<(UnplacedKind, Unplaced)>,
+    error: Option<String>,
+}
+
+impl UnplacedPane {
+    /// Whether the rows are those of the project, the parts database and the language of the moment.
+    pub fn is_current(&self, session: &Session, db: &PartsDb) -> bool {
+        self.asked == Some((session.prj.generation(), openecraft_i18n::lang())) && (self.error.is_some() || session.view_parts(VIEW) == Some(db))
+    }
+
+    /// Asks for the rows, which follow in the next frame ([`UnplacedPane::update`]) when they are not current.
+    pub fn show(&mut self, ctx: &egui::Context, session: &Session, db: &PartsDb) {
+        self.shown = true;
+        if !self.is_current(session, db) {
+            ctx.request_repaint();
+        }
+    }
+
+    /// Brings the rows up to date, if they were shown since the last call.
+    pub fn update(&mut self, session: &mut Session, plugins: &Plugins, db: &PartsDb) {
+        if !std::mem::take(&mut self.shown) || self.is_current(session, db) {
+            return;
+        }
+        self.asked = Some((session.prj.generation(), openecraft_i18n::lang()));
+        (self.kept, self.error) = match session.view(plugins, VIEW, &ViewParams { parts: Some(db), ..Default::default() }) {
+            Ok((_, rows)) => (rows.rows.iter().filter_map(|r| r.unplaced().map(|u| (u.kind, u.item.clone()))).collect(), None),
+            Err(e) => (Vec::new(), Some(e)),
+        };
+    }
+
+    fn of(&self, kind: UnplacedKind) -> impl Iterator<Item = &Unplaced> {
+        self.kept.iter().filter(move |u| u.0 == kind).map(|u| &u.1)
+    }
+
+    /// The rows as the insert center lists them: functions, PLC channels, potentials.
+    pub fn entries(&self) -> impl Iterator<Item = &Unplaced> {
+        [UnplacedKind::Function, UnplacedKind::PlcChannel, UnplacedKind::Potential].into_iter().flat_map(|kind| self.of(kind))
+    }
+
+    /// The groups of the pane: PLC channels, functions, potentials, each by device.
+    fn groups(&self) -> [(&'static str, Devices<&Unplaced>); 3] {
+        [(tr("PLC channels"), UnplacedKind::PlcChannel), (tr("Functions of the parts"), UnplacedKind::Function), (tr("Defined potentials"), UnplacedKind::Potential)]
+            .map(|(title, kind)| (title, by_tag(self.of(kind), |u| &u.tag)))
+    }
+
+    /// The groups with their entries: each is dragged into the page or placed by a click.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, db: &PartsDb) -> PlacesOut {
+        let mut out = PlacesOut::default();
+        self.show(ui.ctx(), session, db);
+        ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
+        egui::ScrollArea::vertical().id_salt("unplaced").auto_shrink([false, false]).show(ui, |ui| {
+            if let Some(e) = &self.error {
+                ui.label(e.as_str());
+            }
+            for (title, devices) in self.groups() {
+                let count: usize = devices.iter().map(|d| d.1.len()).sum();
+                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, count)).strong()).default_open(true), title, |ui| {
+                    for (tag, items) in &devices {
+                        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", items.len())).monospace()), (title, tag), |ui| {
+                            for u in items {
+                                let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
+                                let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
+                                if r.clicked() {
+                                    out.place = Some(payload);
+                                }
+                            }
+                        });
+                    }
+                    if devices.is_empty() {
+                        ui.weak(tr("(no entries)"));
+                    }
+                });
+            }
+        });
+        out
+    }
+}
+
+#[cfg(test)]
+mod tests;

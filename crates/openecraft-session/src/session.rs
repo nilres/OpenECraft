@@ -2231,9 +2231,15 @@ impl Session {
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
         let checks = || plugins.checks().map(|c| (c.name.clone(), openecraft_api::params::text(&c.title).to_string())).collect();
-        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), params.parts, history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
+    }
+
+    /// The parts database the rows of the view `name` were last made with ([`Session::view`]); none
+    /// for a view that reads no parts.
+    pub fn view_parts(&self, name: &str) -> Option<&openecraft_core::parts::PartsDb> {
+        self.views.parts(name)
     }
 
     /// How many rows the views of [`Session::view`] have evaluated, for tests and benchmarks.

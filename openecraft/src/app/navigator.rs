@@ -353,42 +353,10 @@ impl App {
 }
 
 impl App {
-    /// Unplaced PLC channels and part functions, grouped by device; a click places one.
+    /// The Unplaced pane: a click starts placing an entry.
     fn unplaced_tab(&mut self, ui: &mut egui::Ui) {
-        let prj = &self.session.prj;
-        let channels = openecraft_core::unplaced::plc_channels(prj);
-        let functions = openecraft_core::unplaced::device_functions(prj, Some(&self.parts_db));
-        let potentials = openecraft_core::unplaced::potentials(prj);
-        let mut start = None;
-        ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
-        egui::ScrollArea::vertical().id_salt("unplaced").auto_shrink([false, false]).show(ui, |ui| {
-            for (title, list) in [(tr("PLC channels"), &channels), (tr("Functions of the parts"), &functions), (tr("Defined potentials"), &potentials)] {
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, list.len())).strong()).default_open(true), title, |ui| {
-                    let mut tags: Vec<&String> = list.iter().map(|u| &u.tag).collect();
-                    tags.dedup();
-                    for tag in tags {
-                        let items: Vec<&openecraft_core::unplaced::Unplaced> = list.iter().filter(|u| &u.tag == tag).collect();
-                        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", items.len())).monospace()), (title, tag), |ui| {
-                            for u in items {
-                                let payload = crate::editor::PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                                let r = super::drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload, |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
-                                if r.clicked() {
-                                    start = Some(u.clone());
-                                }
-                            }
-                        });
-                    }
-                    if list.is_empty() {
-                        ui.weak(tr("(no entries)"));
-                    }
-                });
-            }
-        });
-        if let Some(u) = start {
-            self.editor.set_tool(Tool::Place(u.symbol));
-            self.editor.place_tag = Some(u.tag.clone());
-            self.editor.place_once = Some((u.label, u.pins));
-        }
+        let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db);
+        self.places_action(out);
     }
 
     /// The PLC pane: a click shows a placed channel or starts placing a free one.

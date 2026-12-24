@@ -111,7 +111,8 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   `strip_terminal` (after any change) and `plug_contact` (once per analysis) list the channels of the PLC cards, the
   terminals of the strips and the pins of the plugs with those no symbol stands for, each the object
   `place:<kind>:<tag>:<designation>`, which stays when it is placed; their rows are made with a fixed number of walks
-  through the pages, whatever the number of cards and strips (`crates/openecraft-view/src/places.rs`). The Messages pane draws the view
+  through the pages, whatever the number of cards and strips (`crates/openecraft-view/src/places.rs`). The root `unplaced` lists what no symbol stands for yet; it reads the parts
+  database given with `ViewParams::parts` and is made again when that changed. The Messages pane draws the view
   `messages` and keeps its switches (severity, accepted, page) and the column sorted by; the Review pane lists the
   view `comments` and keeps its switches (all pages, done ones).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break

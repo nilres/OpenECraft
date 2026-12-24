@@ -240,7 +240,9 @@ también los que no tienen símbolo; nombres `channel.card`, `channel.address`, 
 `channel.kind`, `channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (raíz
 `strip_terminal`: bornes y bornes de reserva; `strip.tag`, `strip.terminal`, `strip.spare`) y `plugs` (raíz
 `plug_contact`: pines y pines sin usar de los artículos de conector; `plug.tag`, `plug.pin`, `plug.connected`,
-`plug.placed`) son las de los paneles PLC y Regletas / conectores; cada una de sus filas es el objeto
+`plug.placed`) son las de los paneles PLC y Regletas / conectores, y `unplaced` (raíz `unplaced`:
+canales libres, funciones de los artículos y potenciales definidos sin símbolo; `unplaced.kind`, `unplaced.device`,
+`unplaced.title`, `unplaced.label`, `unplaced.symbol`) la del panel No colocados y del centro de inserción; cada una de sus filas es el objeto
 `place:<kind>:<tag>:<designation>`, el mismo antes y después de colocarlo. Un proyecto guarda vistas
 propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
 renombrar una propiedad reescribe sus formatos que la leen.

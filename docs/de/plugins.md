@@ -242,7 +242,10 @@ die ohne Symbol; Namen `channel.card`, `channel.address`, `channel.name`, `chann
 `channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (Wurzel
 `strip_terminal`: Klemmen und Reserveklemmen; `strip.tag`, `strip.terminal`, `strip.spare`) und `plugs` (Wurzel
 `plug_contact`: Stifte und unbenutzte Stifte der Steckerartikel; `plug.tag`, `plug.pin`, `plug.connected`,
-`plug.placed`) sind die der Bereiche SPS und Klemmleisten / Stecker; jede ihrer Zeilen ist das Objekt
+`plug.placed`) sind die der Bereiche SPS und Klemmleisten / Stecker, und `unplaced` (Wurzel
+`unplaced`: freie Kanäle, Funktionen der Artikel und definierte Potenziale ohne Symbol; `unplaced.kind`,
+`unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) die des Bereichs Nicht platziert und des
+Einfügezentrums; jede ihrer Zeilen ist das Objekt
 `place:<kind>:<tag>:<designation>`, vor und nach dem Platzieren dasselbe. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts

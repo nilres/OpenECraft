@@ -1,12 +1,14 @@
 //! The rows of the views of the places of a project that a symbol can stand for: the channels of
 //! the PLC cards (root `plc_point`), the terminals of the strips (root `strip_terminal`) and the
-//! pins of the plugs (root `plug_contact`), those without a symbol among them. Each list is made
-//! with a fixed number of walks through the pages, whatever the number of cards, strips and plugs;
-//! its names are read without the interpreter.
+//! pins of the plugs (root `plug_contact`), those without a symbol among them; and all that no symbol
+//! stands for yet (root `unplaced`). Each list is made
+//! with a fixed number of walks through the pages, whatever the number of cards, strips, plugs and
+//! devices; its names are read without the interpreter.
 
 use openecraft_core::analysis::Analysis;
 use openecraft_core::format_lang::Value;
 use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::parts::PartsDb;
 use openecraft_core::plc::{self, address_key, AddressKey};
 use openecraft_core::properties::{keep_device_symbols, Object};
 use openecraft_core::strips::{self, ElementKind};
@@ -215,6 +217,65 @@ pub fn plug_contacts(prj: &Project, an: &Analysis) -> Vec<PlugContact> {
         PlugContact { plug: plug.to_string(), label: r.label, connected, place: r.pins.first().map(|p| (p.page, p.id)) }
     };
     plugs::all_rows(prj, &an.netlist, &an.open).into_iter().flat_map(|(plug, rows)| rows.into_iter().map(move |r| contact(&plug, r)).collect::<Vec<_>>()).collect()
+}
+
+/// The kinds of what is not placed yet.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UnplacedKind {
+    PlcChannel,
+    /// A function of a part of a device.
+    Function,
+    Potential,
+}
+
+impl UnplacedKind {
+    /// Its name, as the command `list_unplaced` gives it.
+    pub fn key(self) -> &'static str {
+        match self {
+            UnplacedKind::PlcChannel => "plc_channel",
+            UnplacedKind::Function => "function",
+            UnplacedKind::Potential => "potential",
+        }
+    }
+}
+
+/// Something of the project no symbol stands for yet.
+#[derive(Clone, Debug, PartialEq)]
+pub struct UnplacedRow {
+    pub kind: UnplacedKind,
+    pub item: Unplaced,
+}
+
+/// The names a view of what is not placed reads: kind (`plc_channel`, `function`, `potential`),
+/// device, title, label (address, potential) and symbol.
+pub const UNPLACED_NAMES: [&str; 5] = ["unplaced.kind", "unplaced.device", "unplaced.title", "unplaced.label", "unplaced.symbol"];
+
+impl UnplacedRow {
+    /// The value of one of [`UNPLACED_NAMES`].
+    pub(crate) fn value(&self, name: &str) -> Option<Value> {
+        let u = &self.item;
+        named(UNPLACED_NAMES, name, [&|| text(self.kind.key()), &|| text(&u.tag), &|| text(&u.title), &|| text(&u.label), &|| text(u.symbol)])
+    }
+
+    /// Its key: a channel has that of the view of the PLC channels. The title of a function
+    /// is a text to read, so its symbol and connection points stand for it.
+    pub(crate) fn object(&self, keys: &mut Keys) -> Object {
+        let u = &self.item;
+        match self.kind {
+            UnplacedKind::PlcChannel => keys.object("plc", &u.tag, &u.label),
+            UnplacedKind::Function => keys.object("function", &u.tag, &format!("{} {}", u.symbol, u.pins.join("-"))),
+            UnplacedKind::Potential => keys.object("potential", &u.tag, &u.label),
+        }
+    }
+}
+
+/// The free PLC channels, the functions of the parts of the devices (`db`: the parts database the
+/// parts missing in the project are read from) and the potentials of `prj` that no symbol stands for.
+pub fn unplaced_rows(prj: &Project, db: Option<&PartsDb>) -> Vec<UnplacedRow> {
+    // Linked channels are read by the ids and tags of their symbols.
+    let _kept = keep_device_symbols(prj);
+    let of = |kind, items: Vec<Unplaced>| items.into_iter().map(move |item| UnplacedRow { kind, item });
+    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
 }
 
 /// Gives the objects of the rows of places by their keys ([`Object::Place`]); the second place of

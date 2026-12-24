@@ -244,7 +244,10 @@ sans symbole ; noms `channel.card`, `channel.address`, `channel.name`, `channel.
 `channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (racine
 `strip_terminal` : bornes et bornes de réserve ; `strip.tag`, `strip.terminal`, `strip.spare`) et `plugs` (racine
 `plug_contact` : broches et broches inutilisées des articles de connecteur ; `plug.tag`, `plug.pin`,
-`plug.connected`, `plug.placed`) sont celles des volets API et Borniers / connecteurs ; chacune de leurs lignes est
+`plug.connected`, `plug.placed`) sont celles des volets API et Borniers / connecteurs, et `unplaced` (racine
+`unplaced` : canaux libres, fonctions des articles et potentiels définis sans symbole ; `unplaced.kind`,
+`unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) celle du volet Non placés et du centre
+d'insertion ; chacune de leurs lignes est
 l'objet `place:<kind>:<tag>:<designation>`, le même avant et après son placement. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime ; renommer une propriété réécrit leurs formats qui la lisent. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet

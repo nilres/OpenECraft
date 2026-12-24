@@ -151,18 +151,19 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
 }
 
 /// Functions of the assigned parts that no placed symbol of the device uses (the
-/// reserve contacts of the contact image, coils and other main functions too).
+/// reserve contacts of the contact image, coils and other main functions too). The pages are read
+/// once for all devices.
 pub fn device_functions(prj: &Project, db: Option<&PartsDb>) -> Vec<Unplaced> {
     let mut out = Vec::new();
-    for tag in prj.devices.keys() {
+    for (tag, open) in parts::all_reserve_functions(prj, db) {
         // Terminals, plug pins and PLC points have their own numbering (strips, plugs,
         // PLC channels).
         let own = |k: FnKind| matches!(k, FnKind::Terminal | FnKind::PlugPin | FnKind::PlcInput | FnKind::PlcOutput | FnKind::PlcAnalogInput | FnKind::PlcAnalogOutput);
-        for f in parts::reserve_functions(prj, db, tag).into_iter().filter(|f| !own(f.kind)) {
+        for f in open.into_iter().filter(|f| !own(f.kind)) {
             let pins = f.pin_list();
             let Some(symbol) = symbol_with_pins(f.kind, pins.len()) else { continue };
             let title = [f.kind.title(), &pins.join("-"), f.description.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
-            out.push(Unplaced { tag: tag.clone(), symbol, label: String::new(), pins, title });
+            out.push(Unplaced { tag: tag.to_string(), symbol, label: String::new(), pins, title });
         }
     }
     out

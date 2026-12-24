@@ -252,7 +252,9 @@ for; names `channel.card`, `channel.address`, `channel.name`, `channel.terminal`
 `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (root `strip_terminal`: terminals and
 spare terminals; `strip.tag`, `strip.terminal`, `strip.spare`) and `plugs` (root `plug_contact`: pins and unused
 pins of the plug parts; `plug.tag`, `plug.pin`, `plug.connected`, `plug.placed`) are those of the PLC and the
-Strips / plugs pane; each of their rows is the object `place:<kind>:<tag>:<designation>`, the same before and after
+Strips / plugs pane, and `unplaced` (root `unplaced`: free channels, functions of the parts and defined potentials
+without a symbol; `unplaced.kind`, `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) that of
+the Unplaced pane and the insert center; each of their rows is the object `place:<kind>:<tag>:<designation>`, the same before and after
 it is placed. A project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is

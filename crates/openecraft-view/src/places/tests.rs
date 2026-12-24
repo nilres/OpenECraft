@@ -83,3 +83,36 @@ fn the_views_of_channels_and_pins_need_the_analysis() {
     }
     assert!(rows_in(&prj, &idx, None, &view("terminal_strips", &[])).is_ok());
 }
+
+#[test]
+fn what_is_not_placed_leaves_its_view_when_it_is_placed() {
+    let mut prj = demo_project();
+    prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name: "+48V".into(), ..Default::default() });
+    let def = view("unplaced", &UNPLACED_NAMES);
+    assert!(!crate::needs_analysis(&def));
+    let before = lines(&prj, &def);
+    let (_, title, cells, place) = line(&before, "potential::+48V");
+    assert_eq!((title.as_str(), cells[0].as_str(), cells[1].as_str(), cells[3].as_str(), *place), ("+48V", "potential", "", "+48V", None));
+    let (_, _, cells, _) = line(&before, "plc:-A1:I0.3");
+    assert_eq!((cells[0].as_str(), cells[1].as_str(), cells[4].as_str()), ("plc_channel", "-A1", "plc_in"));
+    let kinds: Vec<&str> = before.iter().map(|l| l.2[0].as_str()).collect();
+    assert!(kinds.contains(&"function") && kinds.is_sorted_by_key(|k| ["plc_channel", "function", "potential"].iter().position(|o| o == k)));
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    let id = prj.new_id();
+    prj.pages[page].symbols.push(SymbolInst { id, sym: "plc_in".into(), tag: "-A1".into(), label: "I0.3".into(), ..Default::default() });
+    let after = lines(&prj, &def);
+    assert!(after.iter().all(|l| l.0 != "plc:-A1:I0.3"));
+    assert_eq!(after.len(), before.len() - 1);
+}
+
+#[test]
+fn a_function_of_a_part_is_read_from_the_parts_database() {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartRef};
+    let mut prj = demo_project();
+    prj.devices.entry("-K99".into()).or_default().parts.push(PartRef { number: "T.RELAY".into(), count: 1, ..Default::default() });
+    let mut db = PartsDb::default();
+    let has = |db: &PartsDb| unplaced_rows(&prj, Some(db)).iter().find(|u| u.item.tag == "-K99").map(|u| u.object(&mut Keys::default()));
+    assert_eq!(has(&db), None);
+    db.upsert(Part { number: "T.RELAY".into(), functions: vec![FunctionTemplate::new(FnKind::No, "13 14")], ..Default::default() });
+    assert_eq!(has(&db), Some(Object::Place("function:-K99:no 13-14".into())));
+}

@@ -4,7 +4,7 @@
 //! cells of rows are made one by one for those shown ([`row_title`], [`cells`]).
 
 use crate::messages::{comment_rows, issue_rows, CommentRow, IssueRow};
-use crate::places::{plc_points, plug_contacts, strip_terminals, Keys, PlcPoint, PlugContact, StripTerminal};
+use crate::places::{plc_points, plug_contacts, strip_terminals, unplaced_rows, Keys, PlcPoint, PlugContact, StripTerminal, UnplacedRow};
 use crate::project::{device_title, sort_groups, structure_tree, Node};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::block_format::{self, compare, describe, evaluate_text, Dep, ERROR_TEXT};
@@ -12,6 +12,7 @@ use openecraft_core::format_lang::Value;
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
 use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::{keep_device_symbols, Object};
 use openecraft_core::sections;
 use openecraft_core::netlist::pin_designation;
@@ -49,11 +50,14 @@ pub enum Item {
     StripTerminal(StripTerminal),
     /// Root `plug_contact`.
     PlugContact(PlugContact),
+    /// Root `unplaced`.
+    Unplaced(UnplacedRow),
 }
 
 impl Item {
     /// The value of one of its names ([`WIRE_NAMES`], [`crate::ISSUE_NAMES`], [`crate::COMMENT_NAMES`],
-    /// [`crate::CHANNEL_NAMES`], [`crate::TERMINAL_NAMES`], [`crate::CONTACT_NAMES`]).
+    /// [`crate::CHANNEL_NAMES`], [`crate::TERMINAL_NAMES`], [`crate::CONTACT_NAMES`],
+    /// [`crate::UNPLACED_NAMES`]).
     fn value(&self, text: &str) -> Option<Value> {
         match self {
             Item::Unit(u) => u.value(text),
@@ -62,6 +66,7 @@ impl Item {
             Item::PlcPoint(p) => p.value(text),
             Item::StripTerminal(t) => t.value(text),
             Item::PlugContact(c) => c.value(text),
+            Item::Unplaced(u) => u.value(text),
         }
     }
 
@@ -73,6 +78,7 @@ impl Item {
             Item::PlcPoint(p) => p.title(),
             Item::StripTerminal(t) => t.title(),
             Item::PlugContact(c) => c.title(),
+            Item::Unplaced(u) => u.item.title.clone(),
         }
     }
 }
@@ -122,6 +128,14 @@ impl Row {
     pub fn plug_contact(&self) -> Option<&PlugContact> {
         match self.item.as_deref() {
             Some(Item::PlugContact(c)) => Some(c),
+            _ => None,
+        }
+    }
+
+    /// What a row of the root `unplaced` would place.
+    pub fn unplaced(&self) -> Option<&UnplacedRow> {
+        match self.item.as_deref() {
+            Some(Item::Unplaced(u)) => Some(u),
             _ => None,
         }
     }
@@ -206,6 +220,8 @@ pub struct ViewParams<'a> {
     pub area: Option<&'a WorkArea>,
     /// The object of the editor (the page open), shown whatever the work area.
     pub current: Option<Object>,
+    /// The parts database, for the functions of the parts missing in the project (root `unplaced`).
+    pub parts: Option<&'a PartsDb>,
 }
 
 /// A group of a view with the groups below it.
@@ -252,7 +268,7 @@ impl TreeNode {
 pub fn check(def: &ViewDef) -> Result<(), String> {
     let listed = matches!(
         def.root,
-        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact
+        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact | ReportRoot::Unplaced
     );
     if !listed {
         return Err(tr("A view cannot list this kind of object yet").into());
@@ -362,12 +378,13 @@ pub fn needs_analysis(def: &ViewDef) -> bool {
 /// [`rows`] with the analysis `an` of `prj`, which a view of numbering units, PLC
 /// channels, plug pins or messages needs.
 pub fn rows_in(prj: &Project, idx: &Index, an: Option<&Analysis>, def: &ViewDef) -> Result<ViewRows, String> {
-    rows_with(prj, idx, an, &HashMap::new(), def)
+    rows_with(prj, idx, an, &HashMap::new(), None, def)
 }
 
 /// [`rows_in`] with the titles of the checks by their names (`checks`), which a message shows and
-/// is found by; a check without one shows its name.
-pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, def: &ViewDef) -> Result<ViewRows, String> {
+/// is found by; a check without one shows its name. `db`: the parts database a view of what is not
+/// placed reads ([`ViewParams::parts`]).
+pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, db: Option<&PartsDb>, def: &ViewDef) -> Result<ViewRows, String> {
     check(def)?;
     // The formats of a view read the properties of each object: its symbols are found without a walk through the pages.
     let _kept = reads_formats(def).then(|| keep_device_symbols(prj));
@@ -387,6 +404,7 @@ pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &Has
         ReportRoot::PlcPoint => plc_points(prj, connected()?).into_iter().map(|p| (keys.object("plc", p.card(), p.address()), item(Item::PlcPoint(p)))).collect(),
         ReportRoot::StripTerminal => strip_terminals(prj).into_iter().map(|t| (keys.object("terminal", &t.strip, &t.label), item(Item::StripTerminal(t)))).collect(),
         ReportRoot::PlugContact => plug_contacts(prj, connected()?).into_iter().map(|c| (keys.object("pin", &c.plug, &c.label), item(Item::PlugContact(c)))).collect(),
+        ReportRoot::Unplaced => unplaced_rows(prj, db).into_iter().map(|u| (u.object(&mut keys), item(Item::Unplaced(u)))).collect(),
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
         ReportRoot::Page => prj.pages.iter().map(|p| (Object::Page(p.id), None)).collect(),
         _ => idx.sorted_tags().into_iter().map(|t| (Object::Device(t.clone()), None)).collect(),
@@ -701,7 +719,7 @@ pub fn target(idx: &Index, row: &Row) -> Option<(usize, u64)> {
     match row.item.as_deref() {
         Some(Item::Unit(unit)) => return unit.wires.first().copied(),
         Some(Item::Issue(i)) => return i.issue.target,
-        Some(Item::Comment(_)) => return None,
+        Some(Item::Comment(_) | Item::Unplaced(_)) => return None,
         Some(Item::PlcPoint(p)) => return p.place(),
         Some(Item::StripTerminal(t)) => return t.place,
         Some(Item::PlugContact(c)) => return c.place,

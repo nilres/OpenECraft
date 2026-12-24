@@ -66,7 +66,6 @@ impl App {
         });
         if result.is_ok() {
             self.find_ui.clear_results();
-            self.unplaced_cache = Default::default();
         }
         self.plugins_ui.result = Some(result.map(|v| match v {
             Value::String(s) => s,

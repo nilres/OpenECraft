@@ -36,7 +36,7 @@ fn the_rows_of_messages_carry_their_texts_and_lead_to_their_target() {
     prj.check_settings.active_mut().change("wires", |e| e.category = "Wiring".into());
     let checks: HashMap<String, String> = [("wires".to_string(), "Wires".to_string()), ("pages".to_string(), String::new())].into();
     let def = view("messages");
-    let found = rows_with(&prj, &idx, Some(&an), &checks, &def).unwrap();
+    let found = rows_with(&prj, &idx, Some(&an), &checks, None, &def).unwrap();
     let issues: Vec<&IssueRow> = found.rows.iter().map(|r| r.issue().unwrap()).collect();
     assert_eq!(issues.len(), 3);
     let first = &found.rows[0];

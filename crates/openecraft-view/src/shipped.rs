@@ -1,7 +1,7 @@
 //! The views OpenECraft ships: the devices by structure and by type, the pages by section and by
 //! the page tree, the connections (numbering units), the cables, the messages of the check by
-//! category, the comments of the review, the channels of the PLC cards, the terminals of the strips and
-//! the pins of the plugs.
+//! category, the comments of the review, the channels of the PLC cards, the terminals of the strips,
+//! the pins of the plugs and what is not placed yet.
 
 use openecraft_core::forms::{LevelKey, ReportColumn, ReportRoot, ViewDef, ViewInput, ViewLevel};
 use openecraft_core::structure::FURTHER_DESIGNATIONS;
@@ -63,6 +63,13 @@ pub fn shipped() -> Vec<ViewDef> {
         places("plc", tr_const!("PLC"), ReportRoot::PlcPoint, "channel.card"),
         places("terminal_strips", tr_const!("Terminal strips"), ReportRoot::StripTerminal, "strip.tag"),
         places("plugs", tr_const!("Plugs"), ReportRoot::PlugContact, "plug.tag"),
+        ViewDef {
+            name: "unplaced".into(),
+            title: tr_const!("Unplaced").into(),
+            root: ReportRoot::Unplaced,
+            levels: ["unplaced.kind", "unplaced.device"].map(|f| ViewLevel { by: LevelKey::Format(f.into()) }).to_vec(),
+            ..Default::default()
+        },
     ]
 }
 
