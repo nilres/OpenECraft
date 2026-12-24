@@ -4,8 +4,10 @@
 use crate::params::{optional, Args, Kind};
 use crate::{Ctx, Registry, Table};
 use crate::{Info, Plugin, Text};
+use openecraft_core::ext::Check;
 use openecraft_core::model::Project;
 use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::report_queries::Area;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::parts::portal::Lifecycle;
 use serde_json::{json, Value};
@@ -23,14 +25,9 @@ impl Plugin for PartLifecycle {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.check("part_lifecycle", tr_const!("Part lifecycle"), |prj, _| Ok(issues(prj)))
-            .report("part_lifecycle", tr_const!("Parts phased out or discontinued"), |prj, _| {
-                let mut table = Table::new([tr_const!("Part number"), tr_const!("Lifecycle"), tr_const!("Successor"), tr_const!("Devices")]);
-                for (number, lifecycle, successor, devices) in affected(prj) {
-                    table.push(vec![number, tr(lifecycle.title()).to_string(), successor, devices.join(", ")], None);
-                }
-                Ok(table)
-            })
+        reg.checks.push(Check::declared("part_lifecycle", tr_const!("Part lifecycle"), affected, |found| issues(found)));
+        reg.report("part_lifecycle", tr_const!("Parts phased out or discontinued"), |prj, _| Ok(report(prj)))
+            .reads(&[Area::Rest], None, |rd| Ok(report(&rd.view(&[Area::Rest]))))
             .command_ctx(
                 "use_successor_parts",
                 tr_const!("Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)"),
@@ -41,8 +38,18 @@ impl Plugin for PartLifecycle {
     }
 }
 
-/// (part number, lifecycle, successor, device tags) of the used parts that are not active.
-fn affected(prj: &Project) -> Vec<(String, Lifecycle, String, Vec<String>)> {
+fn report(prj: &Project) -> Table {
+    let mut table = Table::new([tr_const!("Part number"), tr_const!("Lifecycle"), tr_const!("Successor"), tr_const!("Devices")]);
+    for (number, lifecycle, successor, devices) in affected(prj) {
+        table.push(vec![number, tr(lifecycle.title()).to_string(), successor, devices.join(", ")], None);
+    }
+    table
+}
+
+/// A used part that is not active: part number, lifecycle, successor, device tags.
+type Affected = (String, Lifecycle, String, Vec<String>);
+
+fn affected(prj: &Project) -> Vec<Affected> {
     let mut out = Vec::new();
     for p in prj.parts.iter().filter(|p| !p.lifecycle.is_active()) {
         let devices: Vec<String> = prj.devices.iter().filter(|(_, d)| d.parts.iter().any(|r| r.number == p.number)).map(|(tag, _)| tag.clone()).collect();
@@ -53,10 +60,10 @@ fn affected(prj: &Project) -> Vec<(String, Lifecycle, String, Vec<String>)> {
     out
 }
 
-fn issues(prj: &Project) -> Vec<Issue> {
+fn issues(affected: &[Affected]) -> Vec<Issue> {
     let mut out = Vec::new();
-    for (number, lifecycle, successor, devices) in affected(prj) {
-        let severity = if lifecycle == Lifecycle::Discontinued { Severity::Warning } else { Severity::Info };
+    for (number, lifecycle, successor, devices) in affected {
+        let severity = if *lifecycle == Lifecycle::Discontinued { Severity::Warning } else { Severity::Info };
         for tag in devices {
             let message = match (lifecycle, successor.is_empty()) {
                 (Lifecycle::Discontinued, true) => tr_fmt!("{}: part {} is discontinued", tag, number),

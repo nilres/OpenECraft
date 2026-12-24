@@ -1,6 +1,6 @@
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap,HashSet};
-use super::{contact_graph,Key,PinRef,Project,Net,Segment,TracedPaths};
+use super::{contact_graph,CoreName,Key,PinRef,Project,Net,Segment,TracedPaths};
 use std::collections::{HashMap,BTreeSet};
 
 #[derive(Clone)]
@@ -74,14 +74,17 @@ fn reached(graph:&[Vec<(usize,usize)>],physical:&HashSet<usize>,start:usize,remo
     out
 }
 
+/// The parallel cores of `net` that the drawn targets miss: a pair found once more with its route
+/// through a wire that names another core, or for each further core row of its connection
+/// (`rows`: those of cores no wire names, [`super::Paths::rows_on`]).
 pub(super) fn extend(prj:&Project,net:&Net,segments:&[Segment],pins:&HashMap<usize,Vec<PinRef>>,
-                     nodes:&HashMap<Key,usize>,paths:&mut TracedPaths) {
-    let labels:HashMap<_,_>=net.wires.iter().filter_map(|&(page,id)| {
+                     nodes:&HashMap<Key,usize>,rows:&[(CoreName,[PinRef;2])],paths:&mut TracedPaths) {
+    let labels:HashMap<(usize,u64),(String,String)>=net.wires.iter().filter_map(|&(page,id)| {
         let wire=prj.pages[page].wires.iter().find(|w|w.id==id)?;
         (!wire.cable.is_empty()).then(||((page,id),(wire.cable.clone(),wire.core.clone())))
     }).collect();
     let groups:BTreeSet<_>=labels.values().filter(|(_,core)|!core.is_empty()).cloned().collect();
-    if groups.is_empty() {return}
+    if groups.is_empty() && rows.is_empty() {return}
     let size=nodes.values().max().map_or(0,|n|n+1);
     let contacts=contact_graph(size,segments,pins);
     let blocked:HashSet<_>=contacts.pins.keys().copied().collect();
@@ -111,6 +114,37 @@ pub(super) fn extend(prj:&Project,net:&Net,segments:&[Segment],pins:&HashMap<usi
             if let Some((_,route))=best {
                 paths.pairs.push(*pair);paths.wire_routes.push(route);
             }
+        }
+    }
+    // A row whose connection a route found so far holds is that one, unless a wire of the route
+    // names another core; else its route runs through a wire of none of those routes, over wires
+    // that name its core or none. The drawing says what is connected: a row of a connection no
+    // route holds is out of date and makes none.
+    if rows.is_empty() {return}
+    let named=&labels;
+    let key=|pair:&[PinRef;2]|crate::netlist::connection_key(prj,pair[0],pair[1]);
+    let mut claimed=vec![false;paths.pairs.len()];
+    for (group,pair) in rows {
+        let k=key(pair);
+        if !paths.pairs.iter().any(|p|key(p)==k) {continue}
+        let own=|route:&[(usize,u64)]|route.iter().filter_map(|w|named.get(w).map(|g|(w.1,g))).min_by_key(|(id,_)|*id).is_none_or(|(_,g)|g==group);
+        if let Some(j)=(0..claimed.len()).find(|&j|!claimed[j] && key(&paths.pairs[j])==k && own(&paths.wire_routes[j])) {claimed[j]=true;continue}
+        let (Some(a),Some(b))=(key_of(pair[0]),key_of(pair[1])) else {continue};
+        let taken:HashSet<(usize,u64)>=paths.pairs.iter().zip(&paths.wire_routes).filter(|(p,_)|key(p)==k).flat_map(|(_,r)|r.iter().copied()).collect();
+        let allowed:Vec<_>=segments.iter().filter_map(|&(a,b,length,wire)| {
+            let (a,b)=(contacts.canonical[a],contacts.canonical[b]);
+            (a!=b && wire.and_then(|w|named.get(&w)).is_none_or(|g|g==group)).then_some((a,b,length,wire))
+        }).collect();
+        let mut graph=vec![Vec::new();size];
+        for (index,&(a,b,_,_)) in allowed.iter().enumerate() {graph[a].push((b,index));graph[b].push((a,index));}
+        let best=allowed.iter().enumerate().filter(|(_,s)|s.3.is_some_and(|w|!taken.contains(&w)))
+            .filter(|(index,s)| {
+                let (left,right)=(reached(&graph,&blocked,s.0,*index),reached(&graph,&blocked,s.1,*index));
+                left.contains(&a) && right.contains(&b) || left.contains(&b) && right.contains(&a)
+            })
+            .filter_map(|(witness,_)|through(size,&allowed,a,b,witness,&blocked)).min();
+        if let Some((_,route))=best {
+            paths.pairs.push(*pair);paths.wire_routes.push(route);claimed.push(true);
         }
     }
 }

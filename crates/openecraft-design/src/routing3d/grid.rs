@@ -1516,6 +1516,11 @@ impl Space {
         self.section_of(idx).map(|s| s.duct).into_iter().chain(of_box)
     }
 
+    /// The way `points` touches none of the cable ducts the request avoids.
+    pub fn keeps_out(&self, points: &[V3], req: &Request) -> bool {
+        req.avoid.is_empty() || !self.cells_along(points).into_iter().any(|idx| self.ducts_at(idx).any(|d| req.avoid.contains(&d)))
+    }
+
     /// The point lies in the cable duct or routing path `id`, which the request may run along.
     pub fn holds(&self, q: V3, id: u64, req: &Request) -> bool {
         self.cell_of(q).is_some_and(|idx| (req.kind != RouteKind::Tube && self.ducts_at(idx).any(|d| d == id)) || self.path_for(idx, req).is_some_and(|p| !p.implied && p.id == id))
@@ -2472,6 +2477,11 @@ impl Space {
             }
         }
         least
+    }
+
+    /// The point is the middle of a cell.
+    pub(super) fn is_centre(&self, q: V3) -> bool {
+        self.cell_of(q).is_some_and(|i| dist(self.centre(i), q) < 0.01)
     }
 
     /// Cells of the straight ways out of the ends of other routes ([`Space::keep_ways_out`])

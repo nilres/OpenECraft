@@ -78,6 +78,7 @@ Calculate	Oblicz
 Calculating …	Obliczanie …
 Cancel	Anuluj
 Cannot read {}: {}	Nie można odczytać {}: {}
+Cannot run git: {}	Nie można uruchomić git: {}
 Cannot start {}: {}	Nie można uruchomić {}: {}
 Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
@@ -319,6 +320,7 @@ Input	Wejście
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych
 Inspector	Sprawdzający
+Install	Zainstaluj
 Installation	Ustawienie
 Installation site	Miejsce instalacji
 Installer	Instalator
@@ -935,6 +937,7 @@ Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
 Unknown view: {}	Nieznany widok: {}
+Unplaced	Nieumieszczone
 Update	Aktualizuj
 Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
@@ -982,6 +985,7 @@ access denied	odmowa dostępu
 approved	zatwierdzona
 bonded	przyłączone
 file or folder not found	nie znaleziono pliku ani folderu
+git {} failed: {}	git {} nie powiódł się: {}
 landscape	poziomo
 left	w lewo
 missing	brak
@@ -1004,6 +1008,7 @@ the file exists already	plik już istnieje
 this is a folder	to jest folder
 yes	tak
 {} %	{} %
+{} (spare)	{} (rezerwa)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
 {} cannot be operated by hand	{} nie można przełączyć ręcznie

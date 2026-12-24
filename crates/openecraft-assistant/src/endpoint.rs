@@ -35,6 +35,12 @@ pub struct Incoming {
 }
 
 impl Incoming {
+    /// A message with where its answer goes.
+    pub fn new(message: Value) -> (Incoming, Receiver<Option<Value>>) {
+        let (reply, answer) = channel();
+        (Incoming { message, reply }, answer)
+    }
+
     /// Answers the message; `None` for a notification.
     pub fn answer(self, reply: Option<Value>) {
         let _ = self.reply.send(reply);

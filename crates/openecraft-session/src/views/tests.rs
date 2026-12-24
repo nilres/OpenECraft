@@ -190,7 +190,7 @@ fn an_edit_of_one_page_evaluates_only_its_devices_and_a_view_not_asked_for_nothi
     assert!(s.views_evaluated() - before <= on_page.len());
     // Typing in the filter evaluates nothing.
     let before = s.views_evaluated();
-    let typed = ViewParams { inputs: [("text".to_string(), "-k1".to_string())].into(), area: None, current: None };
+    let typed = ViewParams { inputs: [("text".to_string(), "-k1".to_string())].into(), ..Default::default() };
     let (root, _) = s.view(&plugins, "devices_by_structure", &typed).unwrap();
     assert!(root.count > 0 && root.count < s.index.devices.len());
     assert_eq!(s.views_evaluated(), before);
