@@ -275,7 +275,8 @@ impl Plan {
                 recorded.hashes.remove(rel);
                 recorded.blake3.remove(rel);
             }
-            writes.push((integrity::HASHES.to_string(), integrity::hashes_json(&recorded).into_bytes()));
+            let [hashes, blake3] = [&recorded.hashes, &recorded.blake3].map(|by_path| by_path.iter().map(|(rel, hash)| (rel.as_str(), hash.as_str())).collect());
+            writes.push((integrity::HASHES.to_string(), integrity::hashes_json(hashes, blake3).into_bytes()));
         }
         fold::apply(fs, dir, &writes, &self.removes, &fold::Retry::default()).map_err(|stopped| stopped.error)?;
         layout::forget_record(&self.fs, &self.manifest);
