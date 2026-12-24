@@ -1,0 +1,128 @@
+# Plan 2.52: company plugin set and trust
+
+Roadmap item [2.52](../phase-2-object-model.md#2-52) (M, needs [2.51](../phase-2-object-model.md#2-51), in #1602 and
+#1636, and [3.23](../phase-3-project-file.md#3-23), done). Architecture:
+[automation.md](../../architecture/automation.md#distribution-rollout-trust-and-compatibility),
+[ADR 0018](../../adr/0018-extensions-and-code-mode.md#what-plugins-get). Issue #1637. Cited code is #1636 at `144767f17`.
+
+## Done-when
+
+A company set with two plugins loads on a fresh workstation without a question; an unknown plugin asks once and names
+what it may do; a signature that does not match is refused; covered by tests.
+
+## What exists today
+
+- **One way in.** Every external plugin is loaded by `Plugins::load_plugin_dir` (`openecraft-api/src/host.rs`), from the
+  installed plugins, `OPENECRAFT_PLUGINS`, `--plugins` and the folders typed in the Plugins pane. None asks.
+- **Loading runs code.** `External::open` only reads `plugin.json`; `Plugins::add` then starts the program for its
+  `describe` answer. The question has to come between the two.
+- **The program is started again for every request**, from its folder: the files can change after they were checked.
+- **Installing runs nothing** (`openecraft_api::install`) and records source, tag and commit.
+- **Settings levels** (`openecraft_model::settings`): the company's file is the one `OPENECRAFT_COMPANY_SETTINGS` names, an
+  absolute path. A level holds single values only; `settings::parse` drops lists and objects.
+
+## Design decisions
+
+### The gate
+
+- **No loading without a gate.** `load_dir` takes a gate as an argument, so a front end that forgets it does not compile.
+  The gate gets the folder, id, author and what the plugin may do, and answers *load*, *ask* or *refuse*. Only *load* starts
+  the program. A plugin held back is kept in a list for the front end to show.
+- **What it may do** is a type of its own (`Abilities`), today only *everything the user may* for a process plugin. The
+  capabilities of a WASM plugin (#1604) become its second case in the last pull request.
+- **Order.** A signature that does not match: refuse. In the company set with the same digest: load. Signed by a company
+  key: load. Trusted by the user with the same digest: load. Declined by the user with the same digest: held back without
+  asking. Anything else: ask.
+
+| Plugin | Result |
+| --- | --- |
+| Signature does not match the files (a file changed, added or removed) | Refused; the question is not offered |
+| No signature | Asks |
+| Valid signature, key not trusted by the company | Asks, and says that the key is unknown |
+| Valid signature of a company key | Loads |
+| Id in the company set, other digest, no company signature | Refused: it is not the plugin the company chose |
+
+### Digest and signature
+
+- **Digest:** SHA-256 over the sorted list of every file of the plugin folder, each with its path (`/` as separator), its
+  length and its own SHA-256. Only the signature file is left out. A symbolic link, a file that cannot be read and two
+  paths that differ only in case are errors, never skipped. `plugin.json` is a file like the others, so id, version and
+  author are covered.
+- **Signature:** Ed25519 with `ed25519-dalek` 3 (pure Rust, BSD-3-Clause, maintained by dalek-cryptography; its only
+  RustSec advisory, RUSTSEC-2022-0093, is fixed since 2.0), checked with `verify_strict`. `plugin.sig.json` holds the public
+  key and the signature of a fixed prefix naming the format, followed by the digest. There is no choice of algorithm
+  in the file.
+- **Its own crate**, `openecraft-plugin-trust`, for the digest, the signature, the files and the gate: `openecraft-api` keeps
+  its short list of dependencies, and the web pages do not get the cryptography.
+- **Checked again before every start.** The gate gives the loaded plugin a check that compares names, sizes and times of
+  the files with those at the time of the digest and computes the digest again when they differ. A plugin whose files
+  changed stops answering until it is loaded again. Python is started with `PYTHONDONTWRITEBYTECODE=1`, since its
+  cache files would change the folder.
+
+### The answer of the user
+
+- **Bound to the digest**, not to id, version or author: those are texts the plugin writes itself. An update, or a changed
+  file, asks again. This costs a question per update of a plugin that is neither signed nor in the company set.
+- **The author is a claim.** The question says "names as its author", and only a company key counts as proof.
+- **Asked once:** yes and no are both kept, in `trusted-plugins.json` in the data folder of this computer, beside the
+  plugins folder and not in it. The Plugins pane lists plugins held back and lets the user change the answer.
+- **Command line:** it never waits for an answer. A plugin held back gives a note on stderr and is not loaded; `plugin
+  trust <id>` shows author, source, what it may do and the digest, and trusts it with `--digest <digest>`, so the answer names
+  the content that was shown.
+- **Plugin folders:** `OPENECRAFT_PLUGINS`, the installed plugins and the folders kept by the editor go through the gate.
+  `--plugins <folder>` counts as the answer for that one run: the user names the folder in the command itself. This changes
+  today's behaviour of `OPENECRAFT_PLUGINS`; the changelog says so.
+
+### The company set
+
+- **`plugins.json` beside the company settings file**, so it is at the company level, and older versions of OpENECraft do
+  not report an unknown setting: `{ "plugins": [{ "id", "source", "folder", "version", "digest" }], "keys": [{ "name", "key" }] }`.
+- **An entry without `digest` needs a company signature.** A tag in a repository can be moved, a digest cannot.
+- **Installed like any other plugin** (2.51) into the plugins folder of the computer when missing or when the digest differs,
+  as a background job in the editor and before the first command on the command line. Without a network the plugins already
+  there load; an entry that cannot be installed gives a note and stops nothing.
+- **Who may write it** is decided by the rights on the company's folder. A workstation that can be made to read another
+  `OPENECRAFT_COMPANY_SETTINGS` is already under someone else's control.
+
+### What must never be able to give trust
+
+- **A project.** Company set and keys are read only from the company's file, the answers only from the user's file.
+  Neither is a setting, so no project, settings scheme, library or project server can carry one.
+- **An AI agent (MCP).** Trusting, signing and making keys are refused for it, as installing is. Tools that write files must
+  also refuse the plugins folder, `trusted-plugins.json` and the company's folder, or an agent could write its own answer.
+- **A plugin**, by its texts: id, author and description are shown shortened and on one line, so that they cannot imitate the
+  question.
+
+What this does not do: a process plugin that was trusted has all rights of the user, also to these files. Trust decides
+who may start, it is no sandbox.
+
+## Pull requests
+
+Stacked on #1636, in this order.
+
+1. **Digest, signature and gate** (`openecraft-plugin-trust`, `openecraft-api`). `load_dir` takes the gate, the check before
+   every start, `plugin sign` and `plugin key` for authors (the private key goes to a file the user names, never into the
+   plugin folder). *Done when:* tests show that a changed, an added and a removed file are refused, an unknown key and a
+   missing signature ask, a file changed after loading stops the plugin, and a plugin held back was never started (its
+   program would leave a file).
+2. **The answer on the command line.** `trusted-plugins.json`, `plugin trust`, notes, refusals for MCP and the protected
+   files. *Done when:* tests show that an unknown plugin asks once and names what it may do, an update asks again, and an
+   agent can neither answer nor write the files.
+3. **The question in the editor.** A window with author, source, signature and what the plugin may do; the button that
+   allows takes a click only after a second, like the one for scripts (`trigger_ask_window`); the Plugins pane
+   shows the plugins held back. *Done when:* tests of the pane cover yes, no and a changed answer.
+4. **The company set.** `plugins.json`, installing at the start, company keys. *Done when:* a set with two plugins from
+   local repositories loads in an empty data folder without a question, one by digest and one by signature; an entry with
+   another digest is refused; a project file with the same entries changes nothing.
+5. **WASM wording**, after #1604 is merged: the question lists the capabilities a module declares.
+
+Each has texts in four languages, `docs/plugins.md` with its translations and a changelog fragment.
+
+## Risks
+
+- **Large plugins:** the digest reads every file at the start of the program. PR 1 measures it on a plugin of 100 MB; if it
+  is slow, the names, sizes and times of the last check are kept.
+- **Plugins that write into their own folder** stop after the first write. 2.51 already says that they must not.
+- **#1604 changes `external.rs` too:** PR 1 touches the start of the program and `load_plugin_dir` only.
+- **A lost company key:** taking it out of `plugins.json` ends its trust at the next start; every plugin it signed then asks
+  unless it is in the set by digest.
