@@ -295,6 +295,8 @@ fn sources_are_told_apart() {
     assert_eq!(source_of("git@example.com:a/repo.git/notes", ""), git("git@example.com:a/repo.git", "notes"));
     assert!(matches!(source_of("https://example.com/notes.ZIP", ""), Ok((Source::Archive(_), _))));
     assert!(source_of("https://user:secret@example.com/repo.git", "").unwrap_err().contains("credential"));
+    assert!(source_of("HTTPS://user:secret@example.com/repo.git", "").unwrap_err().contains("credential"), "the scheme in any case");
+    assert!(source_of("http://example.com/notes.zip", "").unwrap_err().contains("https"), "an archive comes encrypted, as a repository does");
     assert_eq!(kind_of(&source_of("no/such/folder", "").unwrap_err()), ErrorKind::NotFound);
     assert!(source_of("https://github.com/owner/repo/../..", "").is_err());
 }
