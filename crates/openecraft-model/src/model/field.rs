@@ -66,6 +66,9 @@ pub struct Segment {
     pub length: f32,
     /// Bend radius of the carrier in mm (drag chains); 0 = none.
     pub bend_radius: f32,
+    /// No cable is laid in it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub closed: bool,
     /// Its name (and fill) as the plant layout shows it.
     #[serde(skip_serializing_if = "FieldText::is_auto")]
     pub text: FieldText,

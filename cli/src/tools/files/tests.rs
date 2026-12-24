@@ -23,11 +23,11 @@ fn demo_into(dir: PathBuf, file: &str) -> PathBuf {
     dir
 }
 
-/// The file of the row of the device `tag`, keyed by its id (layout 9).
+/// The group file of the row of the device `tag`, keyed by its id (layout 10).
 fn device_file(dir: &Path, tag: &str) -> PathBuf {
     let on = OnDisk::named(dir).unwrap();
     let id = on.open().unwrap().names.get(tag).copied().unwrap();
-    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"~{id}\""))).unwrap()
+    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"{}\"", openecraft_core::storage::id_key(id)))).unwrap()
 }
 
 fn text(v: Value) -> String {
