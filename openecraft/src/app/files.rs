@@ -1083,6 +1083,9 @@ impl App {
 
     /// A file read for `loaded.purpose`: opened, or imported into the open project as one undo step.
     pub(super) fn file_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
+        if matches!(loaded.purpose, Purpose::ProjectTemplate | Purpose::Compare | Purpose::Subproject) {
+            self.finish_folds();
+        }
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
                 let mut loaded = loaded;

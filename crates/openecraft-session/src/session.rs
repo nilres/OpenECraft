@@ -1687,6 +1687,8 @@ impl Session {
     /// Gives the project folder a new project ID: a project of its own, which creates its
     /// objects under a client number registered with the new ID ([`copies::renew`]).
     pub fn new_project_id(&mut self) -> Result<String, String> {
+        // A fold may write the manifest too, from the one it read.
+        self.finish_fold();
         let id = copies::renew(self.file_name.as_deref().map(std::path::Path::new), || self.keep_counter())?;
         self.take_project_id(id.clone());
         // The number taken is no change: it is written with the next one.

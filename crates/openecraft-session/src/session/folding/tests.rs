@@ -10,7 +10,7 @@ use std::thread::ThreadId;
 /// A folder in memory whose changes by other threads than the window's (the folds) stop at the gate.
 #[derive(Debug)]
 struct Gated {
-    fs: Arc<MemoryFs>,
+    fs: Fs,
     window: ThreadId,
     gate: Mutex<Gate>,
     moved: Condvar,
@@ -28,8 +28,8 @@ struct Gate {
 }
 
 impl Gated {
-    fn new() -> Arc<Gated> {
-        Arc::new(Gated { fs: MemoryFs::shared(), window: std::thread::current().id(), gate: Mutex::default(), moved: Condvar::new() })
+    fn new(fs: Fs) -> Arc<Gated> {
+        Arc::new(Gated { fs, window: std::thread::current().id(), gate: Mutex::default(), moved: Condvar::new() })
     }
 
     fn set(&self, f: impl FnOnce(&mut Gate)) {
@@ -142,7 +142,7 @@ fn open(fs: Fs) -> Session {
 }
 
 fn gated() -> (Arc<Gated>, Session) {
-    let gated = Gated::new();
+    let gated = Gated::new(MemoryFs::shared());
     let fs: Fs = gated.clone();
     ProjectFolderStore::create_in(&fs, &manifest(), &demo_project()).unwrap();
     (gated, open(fs))
@@ -284,6 +284,45 @@ fn a_file_changed_by_another_program_is_found_by_a_fold_beside_the_window() {
     s.finish_fold();
     let page = &read(&files).pages[0];
     assert_eq!((page.name.as_str(), page.description.as_str(), s.prj.pages[0].name.as_str()), ("Theirs", "Ours", "Theirs"));
+}
+
+/// A fold that writes the manifest too must not put the old ID back, wherever it is.
+#[test]
+fn a_new_project_id_given_during_a_fold_stays_in_the_folder() {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-new-id-{}", std::process::id()));
+    for changes in 0.. {
+        let _ = std::fs::remove_dir_all(&dir);
+        let file = dir.join("plant").join("plant.oecproj");
+        let gated = Gated::new(openecraft_core::fsys::native());
+        let fs: Fs = gated.clone();
+        ProjectFolderStore::create_in(&fs, &file, &demo_project()).unwrap();
+        let mut s = Session::new(Project::default(), None);
+        let project = ProjectFolderStore::open_in(&fs, &file).unwrap().load().unwrap().project;
+        s.replace_in(Some(fs), project, Some(file.display().to_string()), None);
+        s.set_runner(Some(threads()));
+        s.set_fold_times(FoldTimes { idle: std::time::Duration::ZERO, longest: std::time::Duration::ZERO });
+        gated.set(|g| g.pass = Some(changes));
+        s.edit(Origin::Editor, "rename", |p| p.info.name = "Renamed".into());
+        let stopped = gated.stopped(&s);
+        let opener = std::thread::spawn({
+            let gated = gated.clone();
+            move || {
+                std::thread::sleep(std::time::Duration::from_millis(50));
+                gated.open();
+            }
+        });
+        let id = s.new_project_id().unwrap();
+        opener.join().unwrap();
+        s.finish_fold();
+        let manifest: serde_json::Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+        assert_eq!((manifest["id"].as_str(), manifest["name"].as_str()), (Some(id.as_str()), Some("Renamed")), "after {changes} changes");
+        drop(s);
+        if !stopped {
+            assert!(changes > 4, "the fold made changes");
+            break;
+        }
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
 }
 
 /// On the computer's disk the journal is written by a thread of its own beside the folds.

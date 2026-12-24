@@ -1323,7 +1323,8 @@ it runs at once on the calling thread; the command line and the servers do not u
   next segment: the next fold has them, and so has a replay after a crash. A segment without a whole line yet is not
   dropped with the folded ones, and none is dropped when the flush failed.
 - **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, Save, Save as, the
-  switch to a branch, an archive, a copy, the library sync, the assistant's reads of the folder, a fold another program asks for
+  switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
+  the library sync, the assistant's reads of the folder, a fold another program asks for
   and the merge with files another program changed. The watch of the library files looks again once the fold is over.
 - **Drawings.** The fold loads the drawings whose files it writes over; until it is over the window drops no drawing and
   puts none on disk (`FolderGraphics::set_folding`).
