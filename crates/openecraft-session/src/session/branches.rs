@@ -113,15 +113,15 @@ impl Session {
         let limit = section.map(|section| held::take(&self.prj, name, section)).transpose()?;
         branches.create(name, &mut self.prj.project, limit.clone())?;
         // Without the record of the counter the next session would give the ids of the branch again.
-        let made = self.keep_counter().and_then(|()| limit.map_or(Ok(()), |limit| self.edit_held("branch_create", |prj| held::hold(prj, limit))));
+        let made = self.keep_counter().and_then(|()| limit.map_or(Ok(()), |limit| self.edit_held("branch_create", |held| held::hold(held, limit))));
         made.inspect_err(|_| _ = branches.discard(name))
     }
 
     /// Changes which working sections branches hold, as an undo step.
-    fn edit_held(&mut self, command: &str, edit: impl FnOnce(&mut Project)) -> Result<(), String> {
+    fn edit_held(&mut self, command: &str, edit: impl FnOnce(&mut openecraft_core::subproject::Subprojects)) -> Result<(), String> {
         self.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
             let mut next = prj.clone();
-            edit(&mut next);
+            edit(&mut next.subprojects);
             Ok(openecraft_core::engine::diff(prj, &next))
         })
     }
@@ -129,7 +129,7 @@ impl Session {
     /// Gives back the working section the branch `branch` holds, as an undo step: the project may change it again.
     pub fn release_section(&mut self, branch: &str) -> Result<(), String> {
         self.not_shown()?;
-        self.edit_held(held::RELEASE, |prj| held::release(prj, branch))
+        self.edit_held(held::RELEASE, |held| held::release(held, branch))
     }
 
     /// The branch `name` as stored, or the one shown with its latest changes.
@@ -266,7 +266,7 @@ impl Session {
             self.not_shown()?;
         }
         self.branches()?.discard(name)?;
-        if holds { self.edit_held("branch_discard", |prj| held::release(prj, name)) } else { Ok(()) }
+        if holds { self.edit_held("branch_discard", |held| held::release(held, name)) } else { Ok(()) }
     }
 }
 

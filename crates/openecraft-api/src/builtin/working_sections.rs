@@ -133,7 +133,7 @@ fn release(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let branch = ctx.project().held_sections().find(|h| h.section == name).map(|h| h.branch.clone());
     let branch = branch.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No branch holds a working section named {}", name)))?;
     ctx.edit(|prj| {
-        held::release(prj, &branch);
+        held::release(&mut prj.subprojects, &branch);
         Ok(json!({ "released": name, "branch": branch }))
     })
 }

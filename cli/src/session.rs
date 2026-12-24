@@ -681,7 +681,7 @@ impl Session {
         // Without the record of the counter the next run would give the ids of the branch again.
         let made = self.keep_counter().and_then(|()| match limit {
             Some(limit) => crate::tools::edit_copy(self, "branch_create", |prj| {
-                openecraft_core::collab::held::hold(prj, limit);
+                openecraft_core::collab::held::hold(&mut prj.subprojects, limit);
                 Ok(())
             }),
             None => Ok(()),

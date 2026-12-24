@@ -13,6 +13,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
 
 pub use crate::model::subproject::HeldSection;
+use crate::model::subproject::Subprojects;
 
 /// The command that gives a section back without a merge.
 pub const RELEASE: &str = "release_working_section";
@@ -41,16 +42,15 @@ pub fn take(prj: &Project, branch: &str, section: &str) -> Result<HeldSection, S
     Ok(HeldSection { branch: branch.into(), section: section.into(), project: prj.info.id.clone(), objects })
 }
 
-/// Holds `held` in the project; what a copy of another project brought goes.
-pub fn hold(prj: &mut Project, held: HeldSection) {
-    let id = prj.info.id.clone();
-    prj.subprojects.held.retain(|h| h.project == id);
-    prj.subprojects.held.push(held);
+/// Holds `held` in its project; what a copy of another project brought goes.
+pub fn hold(subprojects: &mut Subprojects, held: HeldSection) {
+    subprojects.held.retain(|h| h.project == held.project);
+    subprojects.held.push(held);
 }
 
 /// Gives back what the branch `branch` holds.
-pub fn release(prj: &mut Project, branch: &str) {
-    prj.subprojects.held.retain(|h| h.branch != branch);
+pub fn release(subprojects: &mut Subprojects, branch: &str) {
+    subprojects.held.retain(|h| h.branch != branch);
 }
 
 fn name_of(prj: &Project, id: u64) -> String {

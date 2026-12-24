@@ -20,7 +20,7 @@ fn branch(main: &mut Project, name: &str, section: &str) -> Result<Branch, Strin
     let mut b = Branch::fork(name, main, main.held_sections().count() as u64 * (1 << 25));
     b.base.subprojects.limit = Some(limit.clone());
     b.leave_ids(main);
-    hold(main, limit);
+    hold(&mut main.subprojects, limit);
     Ok(b)
 }
 
@@ -214,7 +214,7 @@ fn sections_that_share_an_object_are_not_held_twice() {
 fn a_released_section_is_the_projects_again_and_its_branch_still_merges() {
     let (mut main, mut b) = handed_out();
     change(&mut b, &main, |p| page(p, A).description = "Branch".into());
-    release(&mut main, "a");
+    release(&mut main.subprojects, "a");
     step(&mut main, |p| page(p, A2).description = "Main".into()).unwrap();
     let merged = merge(&b, &main).unwrap();
     assert_eq!((merged.pages[0].description.as_str(), merged.pages[1].description.as_str()), ("Branch", "Main"));
@@ -235,7 +235,7 @@ fn a_whole_branch_does_not_change_a_held_section() {
     let mut main = plant();
     let mut whole = Branch::fork("w", &main, 0);
     let limit = take(&main, "a", "Cabinet A").unwrap();
-    hold(&mut main, limit);
+    hold(&mut main.subprojects, limit);
     change(&mut whole, &main, |p| page(p, A).description = "x".into());
     names(merge(&whole, &main), "Cabinet A (a)");
     change(&mut whole, &main, |p| {

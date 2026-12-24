@@ -217,7 +217,7 @@ fn branch_discard(s: &mut Session, a: &Args) -> Result<Value, String> {
     branches(s)?.discard(name)?;
     if holds {
         super::edit_copy(s, "branch_discard", |prj| {
-            held::release(prj, name);
+            held::release(&mut prj.subprojects, name);
             Ok(())
         })?;
     }

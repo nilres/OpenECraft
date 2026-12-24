@@ -198,7 +198,7 @@ fn a_held_section_is_listed_with_its_branch_and_released_as_a_step() {
     let e = refused(&p, &prj, "release_working_section", json!({ "name": "contactor" }));
     assert_eq!((e.as_str(), crate::kind_of(&e)), ("No branch holds a working section named contactor", crate::ErrorKind::NotFound));
     let limit = held::take(&prj, "sub", "contactor").unwrap();
-    held::hold(&mut prj, limit);
+    held::hold(&mut prj.subprojects, limit);
     assert_eq!(listed(&p, &prj)[0]["held_by"], "sub");
     assert!(refused(&p, &prj, "rename_device", json!({ "tag": "-K1", "new_tag": "-K99" })).contains("contactor (sub)"));
     let free = step(&p, &prj, "release_working_section", json!({ "name": "contactor" }), true, &[]);

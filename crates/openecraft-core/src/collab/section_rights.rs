@@ -284,13 +284,15 @@ fn owner_of(o: &Object) -> Option<Owner> {
     }
 }
 
+/// The symbol `a` with the texts of `b`.
+fn with_texts_of(a: &SymbolInst, b: &SymbolInst) -> SymbolInst {
+    SymbolInst { tag: b.tag.clone(), label: b.label.clone(), function_text: b.function_text.clone(), values: b.values.clone(), ..a.clone() }
+}
+
 /// Whether `a` becomes `b` by its texts alone: its designation, not its place, its drawing or its connections.
 fn only_texts(a: &Object, b: &Object) -> bool {
     match (a, b) {
-        (Object::Symbol(a), Object::Symbol(b)) => {
-            let texts = SymbolInst { tag: b.tag.clone(), label: b.label.clone(), function_text: b.function_text.clone(), values: b.values.clone(), ..(**a).clone() };
-            texts == **b
-        }
+        (Object::Symbol(a), Object::Symbol(b)) => with_texts_of(a, b) == **b,
         (Object::Wire(a), Object::Wire(b)) => crate::model::Wire { cable: b.cable.clone(), ..(**a).clone() } == **b,
         (Object::ConnDef(a), Object::ConnDef(b)) => crate::model::ConnDef { cable: b.cable.clone(), ..(**a).clone() } == **b,
         (Object::CableDef(a), Object::CableDef(b)) => crate::model::CableDef { cable: b.cable.clone(), ..(**a).clone() } == **b,
@@ -300,7 +302,7 @@ fn only_texts(a: &Object, b: &Object) -> bool {
 
 /// Whether the texts of a symbol differ, which belong to its device.
 fn texts_differ(a: &Object, b: &Object) -> bool {
-    matches!((a, b), (Object::Symbol(a), Object::Symbol(b)) if (&a.tag, &a.label, &a.function_text, &a.values) != (&b.tag, &b.label, &b.function_text, &b.values))
+    matches!((a, b), (Object::Symbol(a), Object::Symbol(b)) if with_texts_of(a, b) != **a)
 }
 
 /// Whose a property row is.

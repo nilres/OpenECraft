@@ -191,7 +191,7 @@ impl Branch {
         self.leave_ids(&mut merged);
         check(&self.base, main, &head, &merged).map_err(fail)?;
         if self.limit().is_some() {
-            held::release(&mut merged, &self.name);
+            held::release(&mut merged.subprojects, &self.name);
         }
         Ok(merged)
     }
