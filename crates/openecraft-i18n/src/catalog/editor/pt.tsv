@@ -3278,7 +3278,6 @@ Unknown connection	Conexão desconhecida
 Unknown harness	Chicote desconhecido
 Unlock all	Desbloquear tudo
 Unpin from the top of the list	Desafixar do topo da lista
-Unplaced	Não posicionados
 Unplaced ({})	Não posicionados ({})
 Update all	Atualizar tudo
 Update part links from Vault items	Atualizar vínculos de peças a partir de itens do Vault
@@ -3613,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (não colocado no layout)
 {} (project server, revision {})	{} (servidor de projetos, revisão {})
 {} (revision {})	{} (revisão {})
-{} (spare)	{} (reserva)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (subprojeto de {})
 {} (template of the user)	{} (modelo do usuário)
-{} (unused)	{} (não usado)
 {} ({} open)	{} ({} abertos)
 {} / {} mm  (column {})	{} / {} mm  (coluna {})
 {} PLC function texts updated	{} textos de função de CLP atualizados

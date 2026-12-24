@@ -699,8 +699,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ou écrits autrement qu'un projet les écrit (`file_name`, `canonical`), une image ou un
   modèle 3D dans le fichier d'article au lieu d'à côté (`beside`), un fichier d'article à
   la place d'un modèle 3D (`clash`), une entrée de variante illisible ou un ID en double (`variant`), les fichiers qui n'appartiennent à aucun article
-  (`stray`), les articles que le serveur d'articles refuserait (`part`) et les numéros
-  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) ; il
+  (`stray`), les articles que le serveur d'articles refuserait (`part`), les numéros
+  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) et
+  deux numéros qui auraient le même fichier (`file_clash`) ; il
   échoue s'il y en a, avec les constats en JSON sur la dernière ligne. Les avertissements
   sont des valeurs qui ne vont pas ensemble, un courant très supérieur à la puissance
   divisée par la tension (`current_power`). `--check` montre les constats d'un seul
@@ -811,7 +812,7 @@ les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `r
 de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
 modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
-`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient), et `run_code`, un programme de l'agent en une seule étape d'annulation, qui attend l'utilisateur à chaque fois, même avec `dry_run` ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
+`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient), et `run_code`, un programme de l'agent en une seule étape d'annulation, qui attend l'utilisateur à chaque fois, même avec `dry_run`, puis exécute ses commandes sans autre question : la barre d'état de l'éditeur de bureau l'affiche avec *Mettre le programme en pause* et *Arrêter le programme*, et *Annuler* le reprend ; il n'appelle aucune commande d'un plugin externe qui modifie quelque chose, sauf si elle est toujours autorisée ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
 l'éditeur : `open_page` ouvre une page par nom, par appareil (la page de sa fonction principale)
 ou par position, `close_page` ferme l'onglet d'une page (par défaut la page affichée ; `others` ferme
 plutôt tous les autres onglets, le dernier onglet reste ouvert), `save_project` enregistre le projet

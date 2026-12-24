@@ -107,7 +107,12 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   each the object of its finding (`issue:<key>`, `Issue::finding_key`) with the page, object, check title and
   category read without the interpreter; the session makes it again when the messages, the project or the language
   changed, since a check run of a part replaces the messages of the same analysis. The root `comment` lists the
-  comments of the review (`comment:<id>`) and is made again after any change. The Messages pane draws the view
+  comments of the review (`comment:<id>`) and is made again after any change. The roots `plc_point` (once per analysis),
+  `strip_terminal` (after any change) and `plug_contact` (once per analysis; both also after any change while an analysis is still built) list the channels of the PLC cards, the
+  terminals of the strips and the pins of the plugs with those no symbol stands for, each the object
+  `place:<kind>:<tag>:<designation>`, which stays when it is placed; their rows are made with a fixed number of walks
+  through the pages, whatever the number of cards and strips (`crates/openecraft-view/src/places.rs`). The root `unplaced` lists what no symbol stands for yet; it reads the parts
+  database given with `ViewParams::parts` and is made again when that changed. The Messages pane draws the view
   `messages` and keeps its switches (severity, accepted, page) and the column sorted by; the Review pane lists the
   view `comments` and keeps its switches (all pages, done ones).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
