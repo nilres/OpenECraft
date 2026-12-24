@@ -289,7 +289,7 @@ fn an_unknown_plugin_asks_until_the_user_answers_and_an_update_asks_again() {
     // An answer names what was shown.
     assert!(run(&mut s, "plugin_trust", json!({ "id": "notes", "digest": "0".repeat(64) })).is_err());
     assert!(run(&mut s, "plugin_trust", json!({ "id": "notes", "decline": true })).is_err());
-    assert_eq!(next_command(&mut s, &dir, None).1, false);
+    assert!(!next_command(&mut s, &dir, None).1);
     assert_eq!(run(&mut s, "plugin_trust", json!({ "id": "notes", "digest": digest })).unwrap()["trust"], "trusted");
     assert_eq!(next_command(&mut s, &dir, None), (vec![], true, true));
     assert_eq!(run(&mut s, "plugin_list", json!({})).unwrap()["plugins"][0]["trust"], "trusted");
