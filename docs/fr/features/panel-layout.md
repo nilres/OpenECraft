@@ -1512,6 +1512,16 @@ les règles générales, et une route figée reste telle quelle jusqu'à ce qu'e
 les tuyaux ne sont pas guidés du tout. Le contrôle nomme chaque étape ignorée une fois par
 raison, avec les premiers fils et câbles pour lesquels elle l'est.
 
+**Passages de porte.** Un vantail peut avoir des passages : les endroits où les fils, les
+câbles et les tuyaux doivent franchir sa charnière, plusieurs par vantail, par exemple les
+câbles en bas et les fils au milieu. Un passage a sa hauteur à la charnière, sa largeur, la
+longueur de sa boucle, son usage (fils, câbles, tuyaux ou tous) et les classes qu'il admet.
+Les commandes `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` et
+`list_door_crossings` les écrivent et les listent, et le contrôle *Passages de porte* signale
+celui qui dépasse de son vantail, en chevauche un autre ou dont le vantail n'existe plus. Pour
+l'instant, ils sont seulement enregistrés et contrôlés : les fils, les câbles et les tuyaux
+franchissent encore la charnière comme sans eux (feuille de route 2.27).
+
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme
 des câbles). Dans une armoire sans goulottes, et dans une salle, il n'y a rien pour

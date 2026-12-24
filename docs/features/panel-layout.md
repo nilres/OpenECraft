@@ -1311,6 +1311,15 @@ follow another route, are not led by general rules, and a frozen route stays as 
 it is released; hoses are not led at all. The check names each step that is skipped once for
 each reason, with the first wires and cables it is skipped for.
 
+**Door crossings.** A door leaf can hold crossings: the places where wires, cables and tubes
+are to cross its hinge, several for each leaf, for example the cables at the bottom and the
+wires in the middle. A crossing has its height at the hinge, its width, the length of its
+loop, what it is for (wires, cables, tubes or any) and the classes it admits. The commands
+`add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` and `list_door_crossings`
+write and list them, and the check *Door crossings* reports one that reaches beyond its leaf,
+overlaps another one or whose leaf is gone. So far they are only stored and checked: wires,
+cables and tubes still cross the hinge as without them (roadmap 2.27).
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is

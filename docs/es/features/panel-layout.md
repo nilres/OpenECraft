@@ -1482,6 +1482,15 @@ congelada se queda como está hasta que se libera; las mangueras no se guían. L
 nombra cada paso omitido una vez por motivo, con los primeros hilos y cables para los que se
 omite.
 
+**Pasos de puerta.** Una hoja de puerta puede tener pasos: los lugares donde los hilos, cables
+y tubos deben cruzar su bisagra, varios por hoja, por ejemplo los cables abajo y los hilos en
+el centro. Un paso tiene su altura en la bisagra, su ancho, la longitud de su bucle, para qué
+sirve (hilos, cables, tubos o todos) y las clases que admite. Los comandos
+`add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` y `list_door_crossings` los
+escriben y listan, y la comprobación *Pasos de puerta* notifica el que sobresale de su hoja,
+se solapa con otro o cuya hoja ya no existe. Por ahora solo se guardan y se comprueban: los
+hilos, cables y tubos siguen cruzando la bisagra como sin ellos (hoja de ruta 2.27).
+
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un
 armario sin canaletas, y en una sala, no hay nada donde alojarlos: cada hilo se tiende en
