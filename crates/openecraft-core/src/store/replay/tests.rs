@@ -224,11 +224,13 @@ fn a_line_after_the_cut_of_its_host_does_not_reach_the_history() {
     assert_eq!(kept, [1]);
 }
 
-/// Files in memory; those of the names in `pipes` are named pipes, whose reading would never end.
+/// Files in memory; those of the names in `pipes` are named pipes, whose reading would never end,
+/// and those in `failing` cannot be read now.
 #[derive(Debug)]
 struct Pipes {
     fs: Arc<MemoryFs>,
     pipes: std::sync::Mutex<Vec<&'static str>>,
+    failing: std::sync::Mutex<Vec<&'static str>>,
 }
 
 impl Pipes {
@@ -268,6 +270,9 @@ impl FileSystem for Pipes {
         Ok(entries)
     }
     fn stat(&self, path: &Path) -> io::Result<crate::fsys::Stat> {
+        if self.failing.lock().unwrap().iter().any(|name| path.ends_with(name)) {
+            return Err(io::Error::from(io::ErrorKind::TimedOut));
+        }
         self.fs.stat(path).map(|stat| crate::fsys::Stat { is_special: self.is_pipe(path), ..stat })
     }
     fn flush(&self, path: &Path) -> io::Result<()> {
@@ -291,7 +296,7 @@ fn with_pipes() -> (Pipes, PathBuf) {
     write_segment(&fs, &dir, "2-2026-12-04-c3d4.jsonl", "");
     journal::write_cut(&*fs, &dir, 1, "a1b2", 2).unwrap();
     journal::write_seq(&*fs, &dir, 1).unwrap();
-    (Pipes { fs, pipes: vec!["2-2026-12-04-c3d4.jsonl"].into() }, dir)
+    (Pipes { fs, pipes: vec!["2-2026-12-04-c3d4.jsonl"].into(), failing: std::sync::Mutex::default() }, dir)
 }
 
 #[test]
@@ -326,4 +331,18 @@ fn a_named_pipe_in_the_place_of_a_cut_is_no_cut() {
     let (fs, dir) = with_pipes();
     fs.pipes.lock().unwrap().push("1-a1b2.cut");
     assert_eq!(journal::cut(&fs, &dir, 1, "a1b2"), None);
+}
+
+#[test]
+fn the_lines_after_a_cut_that_cannot_be_read_now_do_not_count() {
+    let (fs, dir) = with_pipes();
+    let segment = "1-2026-12-03-a1b2.jsonl";
+    fs.failing.lock().unwrap().push("1-a1b2.cut");
+    let mut read = pending(&fs, &dir).unwrap();
+    assert_eq!(read.seqs().count(), 0);
+    assert!(read.take_unread().is_some(), "a new host does not host then");
+    assert_eq!(drop_replayed(&fs, &dir, &[segment.to_string()], 9), 0);
+    assert!(fs.exists(&dir.join(journal::DIR).join(segment)));
+    fs.failing.lock().unwrap().clear();
+    assert_eq!(pending(&fs, &dir).unwrap().seqs().collect::<Vec<_>>(), [2]);
 }

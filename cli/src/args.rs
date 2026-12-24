@@ -143,9 +143,9 @@ pub fn confirm_hosts(mut argv: Vec<String>) -> Vec<String> {
     }
     while let Some(i) = argv.iter().position(|a| a == "--confirm-host") {
         argv.remove(i);
-        if i < argv.len() {
-            confirm(&argv.remove(i));
-        }
+        // Without a key the user is told, too.
+        let key = if i < argv.len() { argv.remove(i) } else { String::new() };
+        confirm(&key);
     }
     argv
 }
