@@ -282,9 +282,24 @@ beside is gone. A point whose duct is gone is left out today without a word; the
   order of the keys, at the head of the list. If the wire has rules of its own, these move up in front of it.
 - Opening alone writes nothing. The next save of a project folder writes the list, in a format of its own number, which an
   older version refuses instead of dropping the points. `docs/architecture/versions.md` gets its line.
-- The ID of a converted rule is derived from the key of its route, so two copies of a project give it the same one, also when
-  they are converted at different times, and merge. As a rule has an `id`, two branches that each lay a wire no longer conflict
-  in the whole list, as they do today. The merge driver converts the files it gets before it compares them.
+- **A converted rule gets a normal ID** from `Project::new_id`, as the bus systems and stations of older files do
+  (`upgrade_plc_ids`). Two copies converted apart therefore give the same rule different IDs, and so would a baseline or a
+  revision converted by itself. They are matched by their route instead: there is at most one rule laid by hand for a route.
+  - *In the project:* a baseline or revision takes the ID of the rule for the same route here, so it still equals what it was
+    taken of.
+  - *In the merge driver:* a side that still has the points beside the list is put into the form of the other side before the
+    merge, as is done for the IDs of properties. Its rule takes the ID the other side gave the rule for that route. One the
+    other side does not have gets the ID 0, is named by its route in the merge, and gets its ID when the project is opened.
+    Where all sides have the old form, nothing is converted and they merge as today. Two branches that each lay the *same*
+    route also meet by the route: that is a conflict in its steps, not two rules.
+  - *After a rename:* the files name the devices and cables of a route by ID (`~17:A1|~23:B2`), so a renamed device is the same
+    route. The connection point is text. If one branch renames it before it converts, the merge keeps two rules, one for a route
+    that is gone; the check reports it and nothing is lost.
+- **Not an ID derived from the route.** The number itself would do: with the mark of `objectid::derived` it does not raise the
+  counter and stays below 2^53 for the client numbers a working copy takes. But it would be a hash of two devices and two
+  pins. That is unique only by chance, against the rule that an ID is given once, and `derived` gives one ID for *one* object,
+  which a wire between two connection points does not have. A renamed connection point would change it as well.
+- As a rule has an `id`, two branches that each lay a wire no longer conflict in the whole list, as they do today.
 - A route whose wire is gone keeps its rule, as it keeps its points today, and the first route that ran beside it takes
   them over.
 - **One result changes, on purpose:** a wire with points, a rule of its own *and* a general rule that applies to it. Today the
@@ -325,7 +340,8 @@ the ways and lengths of today as its numbers, and run again on the converted pro
 2. **P1, one list (M).** The steps, the conversion and the order. The routing reads the points through one function that takes
    them from the rules, so `manual.rs` and `controls.rs` keep their algorithms. The commands keep their names, parameters and
    answers; `list_route_rules` shows the points as well. Undo stays one step for each command. Done when every row of the table
-   passes, the comparison is equal, and a file from before gives the same routes after it is opened, saved and opened again.
+   passes, the comparison is equal, a file from before gives the same routes after it is opened, saved and opened again, and
+   two copies converted apart, one with a device renamed, merge into one rule for each route.
 3. **P2, ducts and points in one rule (M).** Routing of a mixed rule. `add_route_rule` and `edit_route_rule` take the steps in
    order. Done when a wire runs over a point, through the longer duct and over a second point, the fill counts it in that duct,
    and deleting the duct keeps both points and reports the step.
