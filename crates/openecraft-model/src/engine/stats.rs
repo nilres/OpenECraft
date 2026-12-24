@@ -24,7 +24,7 @@ pub struct Counts {
     /// Walks of the whole project that sync the ids of the devices and structure levels (`Project::sync_device_ids`), as a
     /// commit counts them.
     pub ids_synced: usize,
-    /// Walks of the whole project that count what uses the ids (`identity::used::IdUse::of`): one, then the edits of pages keep it.
+    /// Walks of the whole project that count what uses the ids (`id_use::IdUse::of`): one, then the edits of pages keep it.
     pub ids_counted: usize,
 }
 

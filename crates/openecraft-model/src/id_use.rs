@@ -2,7 +2,7 @@
 //! of what pages hold only the tags and levels that came or went are synced ([`Project::sync_ids_of`]), with the same
 //! result as the walk of the whole project ([`Project::sync_device_ids`]).
 
-use super::{bind_cable, bind_symbol, page_refs, page_settled, Cables, REF_FIELDS};
+use crate::identity::{bind_cable, bind_symbol, page_refs, page_settled, Cables, REF_FIELDS};
 use crate::model::structure::{split_level, StructureSegment};
 use crate::model::{natural_cmp, Page, PageList, Project, SymbolInst};
 use crate::options::{item_ids, Item};
@@ -72,7 +72,6 @@ impl IdUse {
     /// Counts what `prj` uses, whose ids are current with the pages `pages` ([`Project::device_ids_current`]): those it
     /// was edited from, when only what is on its pages changed since. The project stays as it is.
     pub fn of(prj: &mut Project, pages: &PageList) -> IdUse {
-        crate::engine::stats::counted_ids();
         let mut used = IdUse {
             pages: pages.as_arcs().to_vec(),
             tags: HashMap::new(),

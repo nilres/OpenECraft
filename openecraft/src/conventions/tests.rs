@@ -527,6 +527,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("translation", &["model"]),
     ("options", &["model"]),
     ("objectid", &[]),
+    // The ids an edit of pages syncs: what uses them is counted by the tags (identity) and the levels (structure).
+    ("id_use", &["identity", "model", "options", "schema", "structure"]),
     ("identity", &["model", "objectid", "options", "properties", "schema", "uuid"]),
     ("names", &["issue", "model", "structure"]),
     ("potentials", &["functions", "model", "netlist", "wirenum"]),
@@ -1986,6 +1988,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/changes.rs", "what an edit touched"),
         ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
         ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),
+        ("crates/openecraft-model/src/id_use.rs", "ids in use, counted per page"),
         ("crates/openecraft-model/src/identity.rs", "ids in use"),
         ("crates/openecraft-model/src/maintenance.rs", "what only switched-off content uses is in use"),
         ("crates/openecraft-model/src/model.rs", "the field of a page"),

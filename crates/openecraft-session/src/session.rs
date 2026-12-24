@@ -12,7 +12,7 @@ use openecraft_core::engine::replay::Conflict;
 use openecraft_api::{Answer, Check, Heard, Plugins, Report, ReportList, Told};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, FieldValue, Object, Op, TypedOp};
-use openecraft_core::identity::used::IdUse;
+use openecraft_core::id_use::IdUse;
 use openecraft_core::history::History;
 use openecraft_core::model::page_graphics::GraphicsSource;
 use openecraft_core::index::Index;
@@ -2337,7 +2337,10 @@ impl Session {
         }
         let rev = self.history.rev;
         self.id_use.take().filter(|u| u.rev == rev).or_else(|| {
-            synced.then(|| CountedIds { rev, from: self.history.state(), used: IdUse::of(&mut self.prj.project, &self.history.committed().pages) })
+            synced.then(|| {
+                openecraft_core::engine::stats::counted_ids();
+                CountedIds { rev, from: self.history.state(), used: IdUse::of(&mut self.prj.project, &self.history.committed().pages) }
+            })
         })
     }
 

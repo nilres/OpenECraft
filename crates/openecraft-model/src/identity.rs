@@ -4,11 +4,10 @@
 use crate::model::Project;
 use std::collections::{BTreeMap, BTreeSet};
 
-pub mod used;
 
 /// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
 /// and [`Project::bind_devices_of`] take.
-const REF_FIELDS: [&str; 13] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation", "wiring_marks"];
+pub(crate) const REF_FIELDS: [&str; 13] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation", "wiring_marks"];
 
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
@@ -1007,7 +1006,7 @@ fn rebuild<R: crate::model::device_ref::Reference + Eq, V>(map: &mut BTreeMap<cr
     }
 }
 
-fn page_refs(
+pub(crate) fn page_refs(
     pg: &mut crate::model::Page,
     names: &crate::model::name_table::NameTable,
     cables: &Cables,
@@ -1030,7 +1029,7 @@ fn page_refs(
 }
 
 /// Binds a symbol to the device, a cable symbol to the cable, of its tag ([`Project::bind_devices`]).
-fn bind_symbol(names: &crate::model::name_table::NameTable, cables: &Cables, s: &mut crate::model::SymbolInst) {
+pub(crate) fn bind_symbol(names: &crate::model::name_table::NameTable, cables: &Cables, s: &mut crate::model::SymbolInst) {
     let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
     if s.tag.is_empty() || cable_symbol {
         s.device = Default::default();
@@ -1045,7 +1044,7 @@ fn bind_symbol(names: &crate::model::name_table::NameTable, cables: &Cables, s: 
 }
 
 #[allow(clippy::ptr_arg)] // passed to `each_ref_mut`, whose other callers set the text
-fn bind_cable(cables: &Cables, text: &mut String, r: &mut crate::model::device_ref::CableRef) {
+pub(crate) fn bind_cable(cables: &Cables, text: &mut String, r: &mut crate::model::device_ref::CableRef) {
     if text.is_empty() {
         *r = Default::default();
     } else if cables.id_of(text) != r.0 {
@@ -1064,7 +1063,7 @@ fn bind_device(names: &crate::model::name_table::NameTable, text: &mut String, r
 
 /// Whether every holder of a device or a cable on the page has the text of what it is bound to and is bound to
 /// what has its text: [`Project::refresh_device_tags`] and the walks that bind change nothing on it.
-fn page_settled(pg: &crate::model::Page, names: &crate::model::name_table::NameTable, cables: &Cables) -> bool {
+pub(crate) fn page_settled(pg: &crate::model::Page, names: &crate::model::name_table::NameTable, cables: &Cables) -> bool {
     use crate::model::options::Item;
     let cable = |text: &str, r: crate::model::device_ref::CableRef| {
         let id = if text.is_empty() { 0 } else { cables.id_of(text) };

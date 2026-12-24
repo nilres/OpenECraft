@@ -15,6 +15,7 @@ pub mod frame;
 pub mod functions;
 pub mod graphics;
 pub mod history;
+pub mod id_use;
 pub mod identity;
 pub mod item_schemes;
 pub mod maintenance;

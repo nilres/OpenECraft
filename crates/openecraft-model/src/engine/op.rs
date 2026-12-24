@@ -366,9 +366,9 @@ impl Project {
         self.apply_step_as(ops, None)
     }
 
-    /// [`Project::apply_step`] of the ops that make this project `working`, which is bound: they differ on the pages
-    /// `pages` only and in what follows from them. Those pages are shared with it, with what their holders are bound to, and
-    /// of the others only the holders beside the pages are looked at.
+    /// [`Project::apply_step`] of the ops that make this project `working`: they differ on the pages `pages` only and in what
+    /// follows from them. The pages are shared with it, with what their holders are bound to, and only the holders beside
+    /// the pages are bound again.
     pub(crate) fn apply_step_to(&mut self, ops: &[Op], working: &Project, pages: &[u64]) -> Result<(), EngineError> {
         self.apply_step_as(ops, Some((working, pages)))
     }
@@ -383,7 +383,8 @@ impl Project {
             if ops.iter().any(|op| matches!(op, Op::Typed(TypedOp::DeviceId { .. }))) {
                 self.bind_devices_beside_pages();
             }
-            debug_assert!(self.clone().bound_ids() == { let mut whole = self.clone(); whole.settle_device_refs(); whole.bound_ids() }, "a step left holders bound to other devices");
+            // Ops of the pages alone bind nothing beyond them, so a project never synced stays as it is.
+            debug_assert!(ops.iter().all(on_page) || self.clone().bound_ids() == { let mut whole = self.clone(); whole.settle_device_refs(); whole.bound_ids() }, "a step left holders bound to other devices");
             return Ok(());
         }
         self.bind_step(done);
