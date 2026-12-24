@@ -35,9 +35,12 @@ pub struct CablesPane {
     /// The cores the drawing names ([`named_cores`]), of the same project.
     named: std::collections::HashSet<(String, String)>,
     /// The choices of the core (cable, designation) whose menu is open, of the same project.
-    choices: Option<(String, String, Vec<(ConnectionKey, String)>)>,
+    choices: Choices,
     error: Option<String>,
 }
+
+/// The choices of the core (cable, designation) whose menu is open.
+type Choices = Option<(String, String, Vec<(ConnectionKey, String)>)>;
 
 /// What a click in the pane asks for.
 #[derive(Default)]
@@ -220,7 +223,7 @@ fn core_row(
     named: &std::collections::HashSet<(String, String)>,
     c: &Cable,
     core: &str,
-    choices: &mut Option<(String, String, Vec<(ConnectionKey, String)>)>,
+    choices: &mut Choices,
     command: &mut Option<(&'static str, Value)>,
 ) {
     let (prj, connections): (&Project, &[Connection]) = (&session.prj, &session.analysis.connections);

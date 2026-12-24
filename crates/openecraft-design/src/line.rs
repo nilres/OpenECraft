@@ -367,7 +367,7 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usi
         prj.model_options.switched_off_pages_mut().flat_map(|pg| &mut pg.wires).for_each(&mut keep);
         prj.each_switched_off_mut(&mut |item| {
             if let crate::model::options::Item::Wire(w) = item {
-                keep(&mut **w);
+                keep(w);
             }
         });
     }
