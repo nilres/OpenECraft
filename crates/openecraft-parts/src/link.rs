@@ -190,33 +190,28 @@ impl PartLink {
 
     /// The link with the fields of the part put into its address: `{order_number}`,
     /// `{type_number}` and `{number}`, percent-encoded. Bundled catalogs give their
-    /// parts the links of the manufacturer's site this way.
+    /// parts the links of the manufacturer's site this way. The archived copy is left out
+    /// where its template needs a field the part leaves empty.
     pub fn expand(&self, part: &Part) -> PartLink {
-        let mut url = self.url.clone();
-        for (key, value) in [("{order_number}", &part.order_number), ("{type_number}", &part.type_number), ("{number}", &part.number)] {
-            if url.contains(key) {
-                url = url.replace(key, &percent_encode(value.trim()));
-            }
-        }
-        let archive_url = self.archive_url.as_ref().map(|archive| {
-            let mut archive = archive.clone();
-            for (key, value) in [("{order_number}", &part.order_number), ("{type_number}", &part.type_number), ("{number}", &part.number)] {
-                if archive.contains(key) {
-                    archive = archive.replace(key, &percent_encode(value.trim()));
-                }
-            }
-            archive
-        });
-        PartLink { kind: self.kind, url, title: self.title.clone(), archive_url }
+        let expanded = |url: &str| fields(part).iter().fold(url.to_string(), |url, (key, value)| if url.contains(key) { url.replace(key, &percent_encode(value.trim())) } else { url });
+        let archive_url = self.archive().filter(|a| !misses(a, part)).map(expanded);
+        PartLink { kind: self.kind, url: expanded(&self.url), title: self.title.clone(), archive_url }
     }
 
     /// The template needs a field the part leaves empty.
     pub fn misses_field(&self, part: &Part) -> bool {
-        let urls = std::iter::once(self.url.as_str()).chain(self.archive());
-        urls.into_iter().any(|url| {
-            [("{order_number}", &part.order_number), ("{type_number}", &part.type_number), ("{number}", &part.number)].iter().any(|(key, value)| url.contains(key) && value.trim().is_empty())
-        })
+        misses(&self.url, part)
     }
+}
+
+/// The fields of a part a link template may name.
+fn fields(part: &Part) -> [(&'static str, &str); 3] {
+    [("{order_number}", part.order_number.as_str()), ("{type_number}", part.type_number.as_str()), ("{number}", part.number.as_str())]
+}
+
+/// The template `url` names a field `part` leaves empty.
+fn misses(url: &str, part: &Part) -> bool {
+    fields(part).iter().any(|(key, value)| url.contains(key) && value.trim().is_empty())
 }
 
 /// An http or https address that may be opened: [`crate::api::is_web_link`] without
@@ -306,7 +301,7 @@ impl Part {
     }
 
     /// All links of the part: the datasheet field as the first datasheet link, then
-    /// the links, each address once.
+    /// the links, each address once, with its archived copy where one of them has it.
     pub fn all_links(&self) -> Vec<PartLink> {
         let mut out: Vec<PartLink> = Vec::new();
         let sheet = self.datasheet.trim();
@@ -314,7 +309,11 @@ impl Part {
             out.push(PartLink::new(LinkKind::Datasheet, sheet));
         }
         for l in &self.links {
-            if !l.url.trim().is_empty() && !out.iter().any(|o| o.url.trim() == l.url.trim()) {
+            if let Some(at) = out.iter().position(|o| o.url.trim() == l.url.trim()) {
+                if out[at].archive().is_none() {
+                    out[at].archive_url = l.archive().map(String::from);
+                }
+            } else if !l.url.trim().is_empty() {
                 out.push(l.clone());
             }
         }

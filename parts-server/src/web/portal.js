@@ -102,10 +102,14 @@ function functionText(f) {
   const four = f.kind === "Disconnector3" && pins.length === 8 && !pins.some(p => /^\d+$/.test(p) && Number(p) > 9);
   return key("fn", four ? "Disconnector4" : f.kind) + (f.pins ? " " + f.pins : "");
 }
-/// The datasheet field as the first datasheet link, then the links, each address once.
+/// The datasheet field as the first datasheet link, then the links, each address once, with its archived copy where one of them has it.
 function allLinks(p) {
   const out = webLink(p.datasheet) ? [{ kind: "Datasheet", url: p.datasheet.trim() }] : [];
-  for (const l of p.links || []) if (!out.some(o => o.url.trim() === (l.url || "").trim())) out.push(l);
+  for (const l of p.links || []) {
+    const at = out.findIndex(o => o.url.trim() === (l.url || "").trim());
+    if (at < 0) out.push(l);
+    else if (!out[at].archive_url && l.archive_url) out[at] = { ...out[at], archive_url: l.archive_url };
+  }
   return out;
 }
 /// One row of the link editor: kind, address, name.

@@ -65,7 +65,7 @@ used, so a large database opens quickly.
   one is given. A catalog of the parts server has links of its own (the
   manufacturer's download pages). The bundled catalogs give their parts the
   manufacturer's product page. CSV column `Links` (`Kind address [name]`, ` | ` between
-  them); BMEcat documents with a web address and the EPLAN external documents
+  them), without the archived copies; BMEcat documents with a web address and the EPLAN external documents
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists

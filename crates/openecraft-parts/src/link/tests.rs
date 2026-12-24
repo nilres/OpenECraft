@@ -120,6 +120,20 @@ fn the_datasheet_field_is_the_first_datasheet_link() {
     assert_eq!(all.len(), 2);
     assert_eq!(all[0], PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf"));
     assert_eq!(all[1].url, "https://example.com/b.pdf");
+    // The archived copy of a link to the address of the datasheet field is kept.
+    part.links.push(PartLink::new(LinkKind::Datasheet, "https://example.com/a.pdf").archived("https://archive.example.com/a.pdf"));
+    let all = part.all_links();
+    assert_eq!((all.len(), all[0].archive()), (2, Some("https://archive.example.com/a.pdf")));
+}
+
+#[test]
+fn an_archived_copy_with_an_empty_field_is_left_out_alone() {
+    let part = Part { order_number: "3RT/1".into(), ..Default::default() };
+    let link = PartLink::new(LinkKind::ProductPage, "https://example.com/{order_number}").archived("https://archive.example.com/{type_number}");
+    assert!(!link.misses_field(&part), "the link itself has its field");
+    assert_eq!(link.expand(&part), PartLink::new(LinkKind::ProductPage, "https://example.com/3RT%2F1"));
+    let part = Part { type_number: "PT 2".into(), ..part };
+    assert_eq!(link.expand(&part).archive(), Some("https://archive.example.com/PT%202"));
 }
 
 #[test]
