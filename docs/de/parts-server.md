@@ -219,7 +219,9 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
 - Artikel werden geprüft, bevor sie gespeichert werden: Artikelnummern haben höchstens 128
   Zeichen, die anderen Felder höchstens 256 (Beschreibung, Hinweis, technische Daten,
   Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss existieren,
-  und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Die
+  und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Ein `/` in
+  der Nummer bleibt (`TB.LNPG/M63`); ein `\`, ein `/` am Anfang oder Ende, `//` und ein
+  Pfadsegment `.` oder `..` werden abgelehnt. Die
   Dateiprüfungen der Qualitätsprüfung laufen bei jedem Import: ein Artikel, dessen Bild
   kein Base64 ist oder dessen Datei den Namen eines 3D-Modells hätte, wird ausgelassen und
   in der Antwort aufgelistet (`failed`), die anderen werden importiert. Ein
