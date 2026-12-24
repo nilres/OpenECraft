@@ -1647,3 +1647,41 @@ fn the_commands_an_external_plugin_answers_run_only_when_it_says_that_it_edits()
     let both = plugin(json!({ "event": "changed", "edits": true, "interval": 2 }), json!({}));
     assert!(Plugins::default().add(&both, Origin::External("editing".into())).unwrap_err().contains("interval"));
 }
+
+/// Roadmap 2.47: every hook is open to external plugins too. A new field of the registry fails to compile here until it
+/// has its key of `describe`, documented, or its reason in `docs/roadmap/plans/2-47-plugin-operations.md`.
+#[test]
+fn every_kind_of_extension_is_open_to_external_plugins() {
+    let openecraft_core::ext::Registry {
+        commands: _,
+        checks: _,
+        reports: _,
+        report_sources: _,
+        report_steps: _,
+        exporters: _,
+        importers: _,
+        mergers: _,
+        letter_schemes: _,
+        views: _,
+        prompts: _,
+        device_models: _,
+        plc_backends: _,
+        ribbon: _,
+        panes: _,
+        symbols: _,
+        events: _,
+        translators: _,
+        record_kinds: _,
+        removal_checks: _,
+    } = Default::default();
+    let keys = [
+        "commands", "operations", "checks", "reports", "report_source", "report_steps", "exporters", "importers", "mergers", "letter_schemes", "views", "prompts",
+        "device_models", "plc_gateways", "ribbon", "panes", "symbols", "events", "translators", "record_kinds", "before_removal",
+    ];
+    let docs = include_str!("../../../../docs/plugins.md");
+    for key in keys {
+        // A value of the wrong type is refused only for a key the description has.
+        assert!(serde_json::from_value::<Description>(json!({ key: "x" })).is_err(), "describe does not take {key}");
+        assert!(docs.contains(&format!("`{key}`")) || docs.contains(&format!("\"{key}\"")), "{key} is missing in docs/plugins.md");
+    }
+}

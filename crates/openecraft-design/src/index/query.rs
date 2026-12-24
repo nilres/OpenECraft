@@ -43,7 +43,6 @@ impl PartialEq for SymbolsIn {
 pub struct PageIndex {
     devices: BTreeMap<String, DeviceEntry>,
     interruptions: BTreeMap<String, Vec<Loc>>,
-    cable_cores: BTreeMap<String, Vec<(u64, String)>>,
 }
 
 static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
@@ -53,11 +52,6 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
     let symbols = db.input::<_, SymbolsIn>("symbols", &())?;
     let (page, scope) = (&page.0, page.1);
     let mut idx = PageIndex::default();
-    for w in &page.wires {
-        if !w.cable.is_empty() {
-            idx.cable_cores.entry(w.cable.clone()).or_default().push((w.id, w.core.clone()));
-        }
-    }
     if scope == DeviceScope::Nothing {
         return Ok(idx);
     }
@@ -94,9 +88,6 @@ fn merge(parts: &[Arc<PageIndex>]) -> Index {
 fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
     let at = |l: &Loc| Loc { page: pi, ..*l };
     if only.is_none() {
-        for (cable, cores) in &part.cable_cores {
-            idx.cable_cores.entry(cable.clone()).or_default().extend(cores.iter().map(|(id, core)| (pi, *id, core.clone())));
-        }
         for (name, locs) in &part.interruptions {
             idx.interruptions.entry(name.clone()).or_default().extend(locs.iter().map(at));
         }
@@ -137,12 +128,6 @@ fn both<T>(a: &BTreeMap<String, T>, b: &BTreeMap<String, T>) -> BTreeSet<String>
 /// entries differ to `tags`.
 fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mut BTreeSet<String>) {
     let at = |l: &Loc| Loc { page: pi, ..*l };
-    for name in &both(&old.cable_cores, &new.cable_cores) {
-        if old.cable_cores.get(name) != new.cable_cores.get(name) {
-            let cores = new.cable_cores.get(name).into_iter().flatten().map(|(id, core)| (pi, *id, core.clone())).collect();
-            patch_entry(&mut idx.cable_cores, name, |c| c.0, pi, cores);
-        }
-    }
     for name in &both(&old.interruptions, &new.interruptions) {
         if old.interruptions.get(name) != new.interruptions.get(name) {
             let locs = new.interruptions.get(name).into_iter().flatten().map(at).collect();
