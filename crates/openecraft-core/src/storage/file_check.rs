@@ -5,7 +5,7 @@
 //! [`schema_findings`] matches the files against the schemas of their kinds (roadmap 3.21), a
 //! pre-commit hook is 3.29.
 
-use super::{alone_path, conflict_line, file_stem, graphics, group_kind, group_path, id_key, keyed, library, list_path, old_part_file, parse_id_key, part_file, record_path, ungrouped_file, Fields, Files, Index, Raw, Rule, INDEX, ORDER, PAGES, PARTS, PART_KEY, RULES};
+use super::{alone_path, conflict_line, BY_DEVICE, file_stem, graphics, group_kind, group_path, id_key, keyed, library, list_path, old_part_file, parse_id_key, part_file, record_path, ungrouped_file, Fields, Files, Index, Raw, Rule, INDEX, ORDER, PAGES, PARTS, PART_KEY, RULES};
 use crate::model::Project;
 use crate::objectid;
 use openecraft_i18n::{tr, tr_args, tr_const, tr_fmt};
@@ -494,8 +494,17 @@ impl Check<'_> {
 
     /// The records of a group file are keyed by their IDs, in the file of their range.
     fn group(&mut self, name: &str, folder: &str, tree: &Node) {
-        // A record file of a layout before 5 (`data/cables/<x>/<id>.json`).
+        // A record file of a layout before 5 (`data/cables/<x>/<id>.json`); the file of a row of a table by
+        // device keyed by text, named by it as a map's, or by id (`~17`, layout 9 and before).
         if ungrouped_file(name) {
+            if BY_DEVICE.iter().any(|field| folder.strip_prefix("data/") == Some(*field)) {
+                for (key, line, _) in tree.members().iter().filter(|(key, _, _)| crate::model::device_ref::key_id(key).is_none()) {
+                    let expected = record_path(folder, &file_stem(key), true);
+                    if expected != name {
+                        self.push(name, *line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", quoted(key), quoted(&expected)));
+                    }
+                }
+            }
             return;
         }
         for (key, line, record) in tree.members() {

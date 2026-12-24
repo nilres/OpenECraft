@@ -532,6 +532,22 @@ fn the_library_file_of_a_part_has_the_name_of_its_part_file_and_holds_it() {
 }
 
 #[test]
+fn the_index_written_once_is_in_the_form_of_the_split() {
+    for prj in [demo_project(), with_every_kind()] {
+        let mut files = storage::split(&prj).unwrap();
+        extract(&mut files).unwrap();
+        let index: Index = serde_json::from_slice(&files[INDEX]).unwrap();
+        assert_eq!(index.library, INDEX_LIBRARY);
+        assert!(canonical(&index).unwrap() == files[INDEX]);
+        // Nothing left to move: the index stays as it is, without the keys filed before.
+        let mut again = Files::from([(INDEX.to_string(), canonical(&Index { filed: Filed::new(), ..index }).unwrap())]);
+        let before = again.clone();
+        extract(&mut again).unwrap();
+        assert!(again == before);
+    }
+}
+
+#[test]
 fn library_files_of_parts_by_their_older_names_are_read() {
     // A folder of layout 8 named the library file of a part as its record file of split layout 5.
     let prj = storage::with_odd_parts(demo_project());
@@ -546,7 +562,7 @@ fn library_files_of_parts_by_their_older_names_are_read() {
     let mut new = storage::split(&prj).unwrap();
     let changed = new.clone();
     extract(&mut new).unwrap();
-    let gone = stale(&new, &changed, &BTreeSet::new(), old.keys());
+    let gone = stale(&new, &changed, &BTreeSet::new(), |start| old.keys().filter(|rel| rel.starts_with(start)).cloned().collect());
     assert!(gone.contains(&format!("library/general/part/{name}")) && gone.iter().all(|p| p.starts_with("library/general/part/")), "{gone:?}");
     assert_eq!(gone.len(), prj.parts.len());
     // Removed records name the library file of their part.

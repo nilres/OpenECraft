@@ -464,6 +464,7 @@ impl ServerClient {
 
     /// Checks the connection (server info).
     pub fn check(&mut self, ctx: &egui::Context) {
+        openecraft_client::pins::connect_again(&self.url);
         let selection = self.connection();
         let kind = self.kind;
         let url = self.url.clone();
@@ -533,6 +534,7 @@ impl ServerClient {
     /// Signs in to the parts server behind Cloudflare Access in the web browser; the
     /// sign-in is saved for this Windows user. Answered with [`Reply::AccessSignedIn`].
     pub fn sign_in_access(&mut self, ctx: &egui::Context) {
+        openecraft_client::pins::connect_again(&self.url);
         let url = self.url.clone();
         let browser = ctx.clone();
         if self.access_sign_in.is_some() {
@@ -703,6 +705,7 @@ impl ServerClient {
 
     /// Signs in; the session's token replaces [`ServerClient::token`].
     pub fn sign_in(&mut self, ctx: &egui::Context, name: &str, password: &str) {
+        openecraft_client::pins::connect_again(&self.url);
         let call = self.server(|e| e.login(name, password), decode);
         self.send(ctx, call, tr("Signing in…").into(), Reply::SignedIn);
     }

@@ -72,6 +72,7 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
     for cd in page.cable_defs.iter().filter(|c| sel.contains(&c.id) && !c.cable.is_empty()) {
         push(&mut pick.cables, cd.cable.clone());
     }
+    let cores = crate::netlist::wire_cores(&an.connections);
     for w in page.wires.iter().filter(|w| sel.contains(&w.id)) {
         let mut wired = false;
         for c in an.connections.iter().filter(|c| c.wires.contains(&(page_i, w.id))) {
@@ -80,8 +81,9 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
                 wired = true;
             }
         }
-        if !wired && !w.cable.is_empty() && prj.cable(&w.cable).is_some() {
-            push(&mut pick.cables, w.cable.clone());
+        let (cable, _) = crate::netlist::wire_core(&cores, page_i, w);
+        if !wired && !cable.is_empty() && prj.cable(cable).is_some() {
+            push(&mut pick.cables, cable.to_string());
         }
     }
     pick
@@ -158,6 +160,7 @@ pub fn in_schematic(prj: &Project, an: &Analysis, pick: &LayoutPick, current: us
             }
         }
     }
+    let cores = crate::netlist::wire_cores(&an.connections);
     for tag in &pick.cables {
         for (pi, page) in prj.pages.iter().enumerate() {
             for cd in page.cable_defs.iter().filter(|c| &c.cable == tag) {
@@ -165,7 +168,7 @@ pub fn in_schematic(prj: &Project, an: &Analysis, pick: &LayoutPick, current: us
             }
         }
         for (pi, page) in prj.pages.iter().enumerate() {
-            for w in page.wires.iter().filter(|w| &w.cable == tag) {
+            for w in page.wires.iter().filter(|w| crate::netlist::wire_core(&cores, pi, w).0 == tag) {
                 push(&mut found, (pi, w.id));
             }
         }
