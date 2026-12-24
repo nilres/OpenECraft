@@ -16,9 +16,13 @@ use crate::structure::page_full_name;
 use crate::working_sections::{all, cables_of, members, Members};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::access::matches;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 pub mod held;
+mod read_only;
+
+pub use read_only::ReadOnly;
 
 /// The project pattern and the working section of the scope `project/section`; none for a scope without a section.
 pub fn section_scope(scope: &str) -> Option<(&str, &str)> {
@@ -47,7 +51,7 @@ pub fn check_section_grants(policy: &Policy<ProjectRight>) -> Result<(), String>
 type Reach = Option<Vec<String>>;
 
 /// The edit rights of a user with grants on working sections of a project.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SectionRights {
     pages: Reach,
     data: Reach,
@@ -123,6 +127,15 @@ impl SectionRights {
         }
         let judge = judged(before, after, |was, now| self.judge(before, was, now))?;
         judge.pages.iter().chain(&judge.data).try_for_each(|limit| judge.unmoved(limit))
+    }
+
+    /// What of the stored project the user may not edit, as [`SectionRights::admit`] judges a save.
+    pub fn read_only(&self, stored: &Project) -> ReadOnly {
+        let mut out = ReadOnly::default();
+        if self.pages.is_some() || self.data.is_some() {
+            out.add(self.judge(stored, stored, stored));
+        }
+        out
     }
 
     /// The judge of the change from `was` to `now`, with the sections `defs` defines.
@@ -263,7 +276,7 @@ impl<'a> Side<'a> {
 }
 
 /// What an item of a page belongs to besides its page.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 enum Owner {
     Device(String),
     Cable(String),
