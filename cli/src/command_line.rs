@@ -41,6 +41,7 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if lang.is_none() && command != "mcp" {
         openecraft_i18n::init(None);
     }
+    trust(&inv.options, |k| std::env::var(k).ok())?;
     let mut session = Session::new(parts_server::Server::from_options(&inv.options));
     session.vault = vault::Vault::from_env();
     session.plugins_dir = openecraft_client::places::plugins_dir();
@@ -176,6 +177,20 @@ fn plugin_words(inv: &mut args::Invocation) {
     }
 }
 
+/// `--trust` / `OPENECRAFT_TRUST`: the code counts for the servers the user named and for no
+/// other one a command reaches.
+fn trust(options: &args::Options, env: impl Fn(&str) -> Option<String>) -> Result<(), String> {
+    let given = |option: &Option<String>, name: &str| option.clone().or_else(|| env(name)).filter(|v| !v.trim().is_empty());
+    let Some(code) = given(&options.trust, "OPENECRAFT_TRUST") else { return Ok(()) };
+    let vault = given(&None, "OPENECRAFT_VAULT_URL");
+    let servers: Vec<String> = [given(&options.server, "OPENECRAFT_SERVER"), given(&options.project_server, "OPENECRAFT_PROJECT_SERVER"), vault].into_iter().flatten().collect();
+    if servers.is_empty() && options.trust.is_some() {
+        return Err(tr("--trust needs the server it is for: --server, --project-server or OPENECRAFT_VAULT_URL").to_string());
+    }
+    openecraft_client::pins::accept(&code, &servers);
+    Ok(())
+}
+
 /// Who works on the project, and the server a shared one is on.
 fn settle(session: &mut Session, options: &args::Options) -> Result<(), String> {
     session.set_author(options.author.clone());
@@ -215,7 +230,7 @@ fn unknown(name: &str) -> String {
 
 fn usage(session: &Session) -> String {
     let mut out = tr(
-        "Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n",
+        "Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n",
     )
     .to_string();
     let entries = tools::entries(session);

@@ -178,6 +178,79 @@ fn a_routing_rule_wires_its_line_up_only() {
     assert!(again.0.iter().find(|x| x.key() == w.key()).unwrap().route.runs.iter().any(|r| r.duct == w.route.runs[0].duct));
 }
 
+/// The network of two halls, a cable from end to end in each: a tray and a longer ladder side by side.
+fn two_halls() -> (Project, [String; 2]) {
+    let mut prj = example("building_services");
+    let conns = conns_of(&prj);
+    let mut halls: Vec<(String, [String; 2])> = Vec::new();
+    for c in &prj.cables {
+        let cores: Vec<&Connection> = conns.iter().filter(|x| x.cable == c.tag).collect();
+        let Some((a, b)) = crate::routing3d::cable_end_tags(&prj, c, &cores) else { continue };
+        if a != b && halls.len() < 2 && halls.iter().flat_map(|h| &h.1).all(|t| *t != a && *t != b) {
+            halls.push((c.tag.clone(), [a, b]));
+        }
+    }
+    let tags = [halls[0].0.clone(), halls[1].0.clone()];
+    for (k, (_, ends)) in halls.into_iter().enumerate() {
+        let nodes = [0.0, 10.0].map(|x| {
+            let id = prj.new_id();
+            prj.field.nodes.push(Node { id, x, y: 100.0 * k as f32, ..Default::default() });
+            id
+        });
+        for (kind, length) in [(SegmentKind::Tray, 0.0), (SegmentKind::Ladder, 30.0)] {
+            let id = prj.new_id();
+            prj.field.segments.push(Segment { id, a: nodes[0], b: nodes[1], kind, length, ..Default::default() });
+        }
+        prj.field.places.extend(ends.into_iter().zip(nodes).map(|(tag, node)| Place { tag, node, ..Default::default() }));
+    }
+    (prj, tags)
+}
+
+#[test]
+fn an_edit_in_one_hall_lays_the_cables_of_that_hall_only() {
+    let (mut prj, [near, far]) = two_halls();
+    let mut q = PanelQueries::default();
+    let plan = |q: &mut PanelQueries, prj: &Project, what: &str| {
+        let conns = conns_of(prj);
+        q.sync(prj, &conns);
+        let p = q.field(prj, &conns);
+        assert!(p == field::plan(prj, &conns), "{what}");
+        (p, q.recomputed("field_routes"))
+    };
+    let (first, runs) = plan(&mut q, &prj, "before");
+    let segments: Vec<u64> = prj.field.segments.iter().map(|s| s.id).collect();
+    assert_eq!([&near, &far].map(|c| first.cable(c).unwrap().segments.clone()), [vec![segments[0]], vec![segments[2]]]);
+    assert_eq!((runs, first.islands), (2, 2));
+
+    // A node moved, a segment closed and the closed one opened again: one hall each time.
+    let place = prj.field.nodes[0].x;
+    prj.field.nodes[0].x = -5.0;
+    let (moved, runs) = plan(&mut q, &prj, "moved node");
+    assert_eq!((runs, moved.cable(&near).unwrap().network), (3, 15.0));
+    prj.field.nodes[0].x = place;
+    prj.field.segments[0].closed = true;
+    let (closed, runs) = plan(&mut q, &prj, "closed segment");
+    assert_eq!((runs, &closed.cable(&near).unwrap().segments), (4, &vec![segments[1]]));
+    assert_eq!(closed.segment(segments[0]), None, "the fill follows");
+    assert_eq!(closed.cable(&far), first.cable(&far));
+    prj.field.segments[0].closed = false;
+    let (opened, runs) = plan(&mut q, &prj, "opened segment");
+    assert!(runs == 5 && opened == first);
+
+    // Names, the length into a device and what is no way lay nothing again.
+    prj.field.segments[0].name = "T1".into();
+    prj.field.places[0].drop = 3.0;
+    let (longer, runs) = plan(&mut q, &prj, "name and drop");
+    assert_eq!((runs, longer.cable(&near).unwrap().length), (5, first.cable(&near).unwrap().length + 3.0));
+
+    // Joined by a segment the halls are one part, laid together.
+    let id = prj.new_id();
+    let (a, b) = (prj.field.nodes[0].id, prj.field.nodes[2].id);
+    prj.field.segments.push(Segment { id, a, b, ..Default::default() });
+    let (joined, runs) = plan(&mut q, &prj, "joined halls");
+    assert_eq!((runs, joined.islands), (6, 1));
+}
+
 #[test]
 fn swapping_a_part_weighs_its_enclosure_again() {
     let mut prj = example("cabinet_lineup");
