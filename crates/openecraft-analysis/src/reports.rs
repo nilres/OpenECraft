@@ -58,11 +58,6 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::ElectroFluid => fluid_reports::electro_fluid(prj, idx),
         ReportKind::ShortCircuit => electrical_reports::short_circuit(prj, netlist, conns),
         ReportKind::Selectivity => electrical_reports::selectivity(prj, netlist, conns),
-        ReportKind::LoadCalculation => electrical_reports::load_calculation(prj, netlist),
-        ReportKind::PowerSupplyBudget => electrical_reports::power_supply_budget(prj, netlist),
-        ReportKind::Inspection => openecraft_core::inspection::circuit_table(&openecraft_core::inspection::circuits(prj, netlist, conns)),
-        ReportKind::InspectionSummary => openecraft_core::inspection::summary_table(&openecraft_core::inspection::Report::of(prj, netlist, conns)),
-        ReportKind::InspectionSources => openecraft_core::inspection::source_table(&openecraft_core::inspection::sources(prj)),
         ReportKind::FieldRouting => field_routing(prj, &an.field),
         ReportKind::Bonding => bonding_list(prj),
         ReportKind::RackElevation => rack_elevation(prj),
@@ -74,7 +69,6 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
-        ReportKind::AssemblyRatings => openecraft_core::assembly::plate(prj, netlist, conns),
         ReportKind::KnxDevices => knx_devices(prj),
         k @ (ReportKind::PlcAssignment
         | ReportKind::TubingList
@@ -88,7 +82,13 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         | ReportKind::RoutingList
         | ReportKind::BundleList
         | ReportKind::SafetyFunctions
-        | ReportKind::Verification) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
+        | ReportKind::Verification
+        | ReportKind::Inspection
+        | ReportKind::InspectionSummary
+        | ReportKind::InspectionSources
+        | ReportKind::LoadCalculation
+        | ReportKind::PowerSupplyBudget
+        | ReportKind::AssemblyRatings) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
     }
 }
 
@@ -182,23 +182,11 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || electrical_reports::board_overview(&prj, rd.netlist(), rd.connections())))
             }),
         )),
-        ReportKind::AssemblyRatings => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(openecraft_core::assembly::plate(&rd.view(&project), rd.netlist(), rd.connections()))))),
         ReportKind::PanelWiring => Some((vec![Pages, Rest, Wiring, OpenWires], Arc::new(move |rd: &Reader| Ok(panel_wiring(&rd.view(&project), rd.wiring(), rd.open_wires()))))),
         ReportKind::InstallationCircuits => Some((
             vec![Pages, Rest, Netlist, Connections, Routing],
             Arc::new(move |rd: &Reader| Ok(installation_circuits(&rd.view(&project), rd.netlist(), rd.connections(), rd.routing()))),
         )),
-        ReportKind::Inspection => Some((
-            vec![Pages, Rest, Netlist, Connections],
-            Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::circuit_table(&openecraft_core::inspection::circuits(&rd.view(&project), rd.netlist(), rd.connections())))),
-        )),
-        ReportKind::InspectionSummary => Some((
-            vec![Pages, Rest, Netlist, Connections],
-            Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::summary_table(&openecraft_core::inspection::Report::of(&rd.view(&project), rd.netlist(), rd.connections())))),
-        )),
-        ReportKind::InspectionSources => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::source_table(&openecraft_core::inspection::sources(&rd.view(&project))))))),
-        ReportKind::LoadCalculation => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(electrical_reports::load_calculation(&rd.view(&project), rd.netlist()))))),
-        ReportKind::PowerSupplyBudget => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(electrical_reports::power_supply_budget(&rd.view(&project), rd.netlist()))))),
         // The locations of the pins count the columns: a scope of its own, as for the connection list.
         ReportKind::PlugDiagram => Some((
             vec![Pages, Rest, Netlist, Open],

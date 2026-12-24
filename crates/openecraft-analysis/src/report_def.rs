@@ -28,6 +28,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
 mod electrical;
+mod inspection;
 mod points;
 mod strips;
 mod routes;
@@ -44,14 +45,15 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         None | Some(DerivedKind::Bonding) => &[],
         Some(DerivedKind::Route | DerivedKind::Bundle) => &[Area::Routing],
         Some(DerivedKind::FieldCable) => &[Area::Field],
-        Some(DerivedKind::Net | DerivedKind::PlcChannel) => &[Area::Netlist],
+        Some(DerivedKind::Net | DerivedKind::PlcChannel | DerivedKind::Load | DerivedKind::PowerSupplyLoad) => &[Area::Netlist],
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
         Some(DerivedKind::Connection | DerivedKind::Terminal | DerivedKind::PlugPin | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
         Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
-        Some(DerivedKind::StripElement | DerivedKind::Safety) => &[],
+        Some(DerivedKind::StripElement | DerivedKind::Safety | DerivedKind::InspectionSource) => &[],
         Some(DerivedKind::RuleCheck) => &[Area::Connections],
+        Some(DerivedKind::InspectionCircuit | DerivedKind::InspectionItem | DerivedKind::Assembly) => &[Area::Netlist, Area::Connections],
     }
 }
 
@@ -463,6 +465,12 @@ impl DerivedRows {
             DerivedKind::StripElement => strips::strip_elements(prj),
             DerivedKind::Safety => electrical::safety(prj),
             DerivedKind::RuleCheck => electrical::rule_checks(prj, rd.connections()),
+            DerivedKind::InspectionCircuit => inspection::circuits(prj, rd.netlist(), rd.connections()),
+            DerivedKind::InspectionSource => inspection::sources(prj),
+            DerivedKind::InspectionItem => inspection::items(prj, rd.netlist(), rd.connections()),
+            DerivedKind::Load => electrical::loads(prj, rd.netlist()),
+            DerivedKind::PowerSupplyLoad => electrical::power_supply_loads(prj, rd.netlist()),
+            DerivedKind::Assembly => electrical::assemblies(prj, rd.netlist(), rd.connections()),
             DerivedKind::Route => routes::routes(prj, rd.routing()),
             DerivedKind::Bundle => routes::bundles(rd.routing()),
             DerivedKind::FieldCable => routes::field_cables(prj, rd.field()),
