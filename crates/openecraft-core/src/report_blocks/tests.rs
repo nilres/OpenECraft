@@ -228,6 +228,6 @@ fn an_output_of_a_project_without_a_name_keeps_the_frozen_pages_of_the_target() 
     target.pages.push(page(id, ReportPart { block: "List".into(), held: true, frozen: Some(PageTable::default()), ..Default::default() }));
     let before = target.pages.clone();
     assert_eq!(output_to_project(&src, &Analysis::default(), &[src.pages.len() - 1], &mut target), Ok(1));
-    assert!(before.iter().all(|p| target.pages.contains(p)));
+    assert!(before.iter().all(|p| target.pages.iter().any(|q| q == p)));
     assert_eq!(target.pages.len(), before.len() + 1);
 }
