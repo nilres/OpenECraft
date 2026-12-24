@@ -670,11 +670,11 @@ are checked nightly and on request, not on every pull request. Switching to anot
 
     cargo bench -p openecraft-canvas --bench frame             # a page of 1,000 pages
     cargo bench -p openecraft-canvas --bench frame -- big      # one size: 1000, 5000, big
-    cargo bench -p openecraft-canvas --bench frame -- all      # all three
+    cargo bench -p openecraft-canvas --bench frame -- all      # all three, and the hit tests
     cargo bench -p openecraft-canvas --bench frame -- big drag # one scenario: pan, zoom, scale, drag
     cargo bench -p openecraft-canvas --bench frame -- hit      # hit tests and object snaps only
 
-`hit`, also part of a run without a size, times 2,000 hit tests of the pointer and 2,000 object snaps of all kinds one by
+`hit`, also part of `all` and of a run without a size, times 2,000 hit tests of the pointer and 2,000 object snaps of all kinds one by
 one on a page of 50,000 objects; the 95th percentile of each stays under 1 ms (roadmap 1.5).
 
 `crates/openecraft-canvas/benches/frame.rs` measures a frame of the page editor (roadmap 1.4): `Editor::ui` in a

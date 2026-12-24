@@ -19,7 +19,7 @@
 //! is not measured here: no runner has one; the frame statistics of the editor
 //! (`frame_stats`) are to gain it for a run by hand.
 //!
-//! `hit` (also run without a size): 2,000 hit tests of the pointer (`Editor::hit`) and 2,000 object snaps of all
+//! `hit` (also run by `all` and without a size): 2,000 hit tests of the pointer (`Editor::hit`) and 2,000 object snaps of all
 //! kinds on a page of 50,000 objects, each timed on its own (roadmap 1.5: under 1 ms).
 //!
 //! `OEC_GPU_PAGES=1` measures the retained scene (`scene2d`) instead of the painter: the bytes and
