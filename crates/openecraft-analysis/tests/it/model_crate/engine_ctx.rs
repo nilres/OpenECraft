@@ -108,6 +108,11 @@ fn diff_sets_every_other_field_and_the_objects_whole_only_where_ids_repeat() {
     let ops = diff(&before, &elsewhere);
     assert!(ops.len() == 1 && ops[0].is_whole_objects(), "{ops:?}");
     assert_eq!(apply_all(&before, &ops), elsewhere);
+    // An id the project holds twice already: a change of the second one does not reach the first, on a page that stays.
+    let mut after = elsewhere.clone();
+    after.pages[1].symbols[0].tag = "-F9".into();
+    let ops = diff(&elsewhere, &after);
+    assert_eq!(apply_all(&elsewhere, &ops), after);
 }
 
 #[test]

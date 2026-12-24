@@ -401,21 +401,24 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
         op.apply(&mut check).ok()?;
     }
     let pages_ok = if a == b {
-        // Ids stay unique over the pages that were not copied: a create or an update on a touched page must not reuse one of them.
-        let ids_ok = !ops.iter().any(|op| matches!(op, TypedOp::Create { .. } | TypedOp::Update { .. })) || {
+        // An op finds its object by the id alone, and a new object needs an id of its own: a page that was not copied must hold
+        // none of these ids, else the op would change the object there.
+        let ids: HashSet<u64> = ops
+            .iter()
+            .filter_map(|op| match op {
+                TypedOp::Create { object, .. } => Some(object.id()),
+                TypedOp::SetProp { object, page, .. } | TypedOp::Update { object, page, .. } if *page != PROJECT => Some(*object),
+                TypedOp::Move { object, .. } | TypedOp::Reorder { object, .. } => Some(*object),
+                _ => None,
+            })
+            .collect();
+        let ids_ok = ids.is_empty() || {
             let copied: HashSet<u64> = touched.iter().map(|pg| pg.id).collect();
-            let mut ids = HashSet::new();
-            let mut unique = true;
-            for pg in &check.pages {
-                unique &= ids.insert(pg.id);
-                objects_on(pg, |_, id| unique &= ids.insert(id));
-            }
-            unique
-                && before.pages.iter().filter(|pg| !copied.contains(&pg.id)).all(|pg| {
-                    let mut ok = !ids.contains(&pg.id);
-                    objects_on(pg, |_, id| ok &= !ids.contains(&id));
-                    ok
-                })
+            before.pages.iter().filter(|pg| !copied.contains(&pg.id)).all(|pg| {
+                let mut ok = !ids.contains(&pg.id);
+                objects_on(pg, |_, id| ok &= !ids.contains(&id));
+                ok
+            })
         };
         ids_ok && check.pages.len() == touched.len() && check.pages.iter().all(|pg| now_of.get(&pg.id).is_some_and(|now| *now == pg))
     } else {
