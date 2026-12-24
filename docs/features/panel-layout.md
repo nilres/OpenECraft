@@ -1292,6 +1292,25 @@ on the door alone and wires of a cabinet without cable ducts are not led. The co
 `add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` and
 `list_route_rules` write and list the rules.
 
+**General routing rules.** A rule can also apply to a potential, a class (power, control or
+signal), all cables or all wires, and then holds for what is added later too:
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+They stand in the same list, and its order decides here as well: the wire of rule 1 would
+take duct A if rule 1 said so, although it carries 24 V. A rule concerns what runs through
+the line-up of cabinets (or the room) its duct or path is in, and nothing elsewhere. A
+potential is the one the wiring shows, and a cable belongs to it when all its cores carry it.
+Cables follow these rules in the 3D routing. Wires and cables with control points, or that
+follow another route, are not led by general rules, and a frozen route stays as it is until
+it is released; hoses are not led at all. The check names each step that is skipped once for
+each reason, with the first wires and cables it is skipped for.
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is

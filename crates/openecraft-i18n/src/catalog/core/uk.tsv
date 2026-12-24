@@ -966,9 +966,11 @@ Input voltage	Вхідна напруга
 Inputs from	Входи від
 Inrush current	Пусковий струм
 Inside (°C)	Усередині (°C)
+Inspected circuit {}	Перевірене коло {}
 Inspection and test report: SELV, PELV and separation	Протокол огляду та випробувань: БННН, ЗННН і розділення
 Inspection and test report: data	Протокол огляду та випробувань: дані
 Inspection and test report: summary	Протокол огляду та випробувань: підсумок
+Inspection item {}	Пункт протоколу огляду {}
 Installation altitude	Висота встановлення
 Installation date	Дата встановлення
 Installation device	Електроустановчий пристрій
@@ -1095,6 +1097,7 @@ Litre per minute	Літр за хвилину
 Litre per second	Літр за секунду
 Living room	Вітальня
 Load calculation	Розрахунок навантаження
+Load row {}	Рядок навантаження {}
 Loads and power supplies	Споживачі та джерела живлення
 Loads behind it: {}	Навантаження за ним: {}
 Location of the page	Розташування сторінки
@@ -1666,6 +1669,7 @@ Power supply	Живлення
 Power supply AC/DC	Блок живлення AC/DC
 Power supply and transformers	Електроживлення і трансформатори
 Power supply load budget	Баланс навантаження блоків живлення
+Power supply row {}	Рядок блока живлення {}
 Power supply system (feeders as levels)	Система електропостачання (фідери як рівні)
 PowerPoint presentation	Презентація PowerPoint
 Pre-arcing energy	Енергія плавлення
@@ -2158,6 +2162,7 @@ Switch-disconnector 4-pole, automatic tripping	Вимикач-роз’єдну�
 Switch-disconnector 4-pole, rotary operated	Вимикач-роз’єднувач, 4-полюсний, з поворотним приводом
 Switches / Sensors	Вимикачі / датчики
 Switches, pushbuttons	Перемикачі, кнопки
+Switchgear assembly {}	НКП {}
 Switching frequency	Частота комутацій
 Switching output	Комутаційний вихід
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не належить жодному пристрою: він не є розміщенням функції

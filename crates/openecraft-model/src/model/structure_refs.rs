@@ -61,8 +61,14 @@ pub(crate) fn cable_ids(cables: &[crate::model::Cable]) -> HashMap<&str, u64> {
 impl Rows {
     /// The rows of the project and its names (`crate::names`): what the store form writes.
     pub fn of_project(prj: &Project) -> Rows {
-        let mut rows = Rows::of(&prj.structures);
+        let mut rows = Rows::of_holders(prj);
         rows.1 = Rc::new(prj.names());
+        rows
+    }
+
+    /// [`Rows::of_project`] without the names, which only the index holds.
+    pub fn of_holders(prj: &Project) -> Rows {
+        let mut rows = Rows::of(&prj.structures);
         let devices = prj.names.iter().map(|(tag, id)| (tag.clone(), *id)).collect();
         let cables = cable_ids(&prj.cables).into_iter().map(|(tag, id)| (tag.to_string(), id)).collect();
         rows.2 = Rc::new(Tags([devices, cables]));

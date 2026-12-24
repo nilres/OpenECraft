@@ -967,9 +967,11 @@ Input voltage	Tensão de entrada
 Inputs from	Entradas de
 Inrush current	Corrente de partida
 Inside (°C)	Interna (°C)
+Inspected circuit {}	Circuito inspecionado {}
 Inspection and test report: SELV, PELV and separation	Relatório de inspeção e ensaio: SELV, PELV e separação
 Inspection and test report: data	Relatório de inspeção e ensaio: dados
 Inspection and test report: summary	Relatório de inspeção e ensaio: resumo
+Inspection item {}	Item da inspeção {}
 Installation altitude	Altitude de instalação
 Installation date	Data de instalação
 Installation device	Dispositivo de instalação
@@ -1096,6 +1098,7 @@ Litre per minute	Litro por minuto
 Litre per second	Litro por segundo
 Living room	Sala de estar
 Load calculation	Cálculo de carga
+Load row {}	Linha de carga {}
 Loads and power supplies	Cargas e fontes de alimentação
 Loads behind it: {}	Cargas a jusante: {}
 Location of the page	Localização da página
@@ -1669,6 +1672,7 @@ Power supply	Alimentação
 Power supply AC/DC	Fonte de alimentação CA/CC
 Power supply and transformers	Alimentação e transformadores
 Power supply load budget	Balanço de carga das fontes de alimentação
+Power supply row {}	Linha da fonte de alimentação {}
 Power supply system (feeders as levels)	Sistema de alimentação de energia (alimentadores como níveis)
 PowerPoint presentation	Apresentação do PowerPoint
 Pre-arcing energy	Energia de pré-arco
@@ -2161,6 +2165,7 @@ Switch-disconnector 4-pole, automatic tripping	Interruptor-seccionador 4 polos, 
 Switch-disconnector 4-pole, rotary operated	Interruptor-seccionador 4 polos, com acionamento rotativo
 Switches / Sensors	Chaves / sensores
 Switches, pushbuttons	Chaves, botões
+Switchgear assembly {}	Conjunto de manobra {}
 Switching frequency	Frequência de manobras
 Switching output	Saída de comutação
 Symbol {} belongs to no device: it is no placement of a function	O símbolo {} não pertence a nenhum dispositivo: não é um posicionamento de uma função

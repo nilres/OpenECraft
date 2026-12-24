@@ -31,7 +31,6 @@
     },
     "type": "object"
   },
-  "minProperties": 1,
   "title": "data.devices",
   "type": "object"
 }
