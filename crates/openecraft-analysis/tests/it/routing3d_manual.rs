@@ -461,7 +461,7 @@ fn the_cores_of_a_cable_go_along_when_its_way_changes() {
     let first = Analysis::build(&prj);
     let it = first.routing.item("-W1").unwrap();
     let end = it.ends.iter().position(|e| e.cores.len() > 1).unwrap();
-    let strip = manual::way(&prj, it)[3].0.clone();
+    let strip = manual::way(&prj, it)[3].0;
     manual::strip(&mut prj, &first.routing, "-W1", end, Some(strip)).unwrap();
     let mut db = QueryDb::default();
     let before = db.analyse(&prj);
