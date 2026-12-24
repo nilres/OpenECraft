@@ -10,6 +10,7 @@ use openecraft_core::zip;
 use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+use std::io::IsTerminal;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -377,10 +378,15 @@ fn source_of(text: &str, folder: &str) -> Result<(Source, PathBuf), String> {
     let archive = |t: &str| t.to_ascii_lowercase().ends_with(".zip");
     let path = Path::new(text);
     if !path.exists() && is_remote(text) {
-        if text.split_once("://").is_some_and(|(scheme, rest)| scheme.starts_with("http") && rest.split('/').next().is_some_and(|host| host.contains('@'))) {
+        let scheme = text.split_once("://").map(|(scheme, _)| scheme.to_ascii_lowercase()).unwrap_or_default();
+        if text.split_once("://").is_some_and(|(_, rest)| scheme.starts_with("http") && rest.split('/').next().is_some_and(|host| host.contains('@'))) {
             return Err(refused(tr("The address holds a user name or password, which would be stored: let git's credential helper keep it").to_string()));
         }
         if archive(text) {
+            // Its programs run on this computer: nothing on the way may change them.
+            if scheme != "https" {
+                return Err(refused(tr("An archive is loaded from an address over https only").to_string()));
+            }
             return Ok((Source::Archive(text.to_string()), below("")?));
         }
         let (url, rest) = repository_of(text);
@@ -527,6 +533,17 @@ fn git(dir: Option<&Path>, args: &[&str]) -> Result<String, String> {
     }
     if let Some(dir) = dir {
         git.arg("-C").arg(dir);
+    }
+    // Started by the editor, which has no terminal: ssh fails instead of asking where nobody sees it, and Windows opens no
+    // console window.
+    if !std::io::stdin().is_terminal() {
+        git.env("SSH_ASKPASS_REQUIRE", "force");
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+            git.creation_flags(CREATE_NO_WINDOW);
+        }
     }
     let out = git.args(args).stdin(Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
     if !out.status.success() {
