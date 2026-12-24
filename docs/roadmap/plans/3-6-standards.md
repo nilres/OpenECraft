@@ -1,7 +1,7 @@
 # Plan 3.6: Standards for the other library kinds
 
 Roadmap item [3.6](../phase-3-project-file.md#3-6) (an ordered list of standards per project, first match wins down to
-General, for every kind; macros found by name; pinning; a check that lists items from a standard further down the
+General, for every kind that belongs to a standard; macros found by name; pinning; a check that lists items from a standard further down the
 list). Issue [#1679](https://github.com/nilres/OpenECraft/issues/1679). Decided in
 [ADR 0006](../../adr/0006-standards-as-library-items.md); design in
 [standards.md](../../architecture/standards.md#standards) and [storage.md](../../architecture/storage.md#storage).
@@ -112,7 +112,7 @@ The test: a standard is a library of items "drawn or written one way" (ADR 0006)
 | `property_scheme` | Yes | Where texts stand at a symbol: goes with the symbols of the standard; named by ADR 0006 |
 | `check_scheme` | Yes | What a client wants checked. `CheckScheme::origin` was made to name a standard |
 | `revision_style`, `revision_index_scheme` | Yes | How changes are marked and revisions counted |
-| `part` | No | A part number names a product. If it gave other data for another client, the bill of materials, the sizing and the layout would change with a list meant for drawings. Parts have an order of their own (project, database, catalog) and a server. ADR 0006 names parts, so this needs a decision (question 1) |
+| `part` | No | A part number names a product. If it gave other data for another client, the bill of materials, the sizing and the layout would change with a list meant for drawings. Parts have an order of their own (project, database, catalog) and a server. ADR 0006 named parts and is amended (decision 1 [below](#decided)) |
 | `function_definition` | No | Logic, not drawing: "the same for every standard and live in the General standard" ([ids-and-names.md](../../architecture/ids-and-names.md)) |
 | `property` | No | Values hang on its ID. A second definition of a key could change type or unit under stored values |
 | `rule_set` | No | All active rule sets apply together, so the first match has no meaning. A stricter set hidden behind another would be a safety risk |
@@ -161,7 +161,7 @@ through General's master library, which reads every kind (`library_sync::plan`).
    a sync. Both can hold for one item. The commands and the editor name them differently: "Keep with standard" and
    "Keep this revision".
 10. **A pin counts for a key, not for one placed object.** [standards.md](../../architecture/standards.md#standards)
-    also wants the latter. It is left out here (question 5).
+    also wants the latter. It is left out here ([decided](#decided), 5).
 
 ### The check
 
@@ -317,7 +317,7 @@ PR 6 needs only PR 1 and can run beside 3 to 5. Item 3.6 is done after PR 8, and
 - **A change of the list changes many pages at once.** That is its purpose. `set_standards`, `copy_library_item` and a
   take of a sync answer with the used items that change and their pages, and all are one undo step.
 - **Released pages change as well.** `set_standards` does not look at them, so frames do so today. Whether that is
-  right for title blocks is question 4.
+  right for title blocks as well is [decided](#decided) (4): yes, and the answer names the released pages.
 - **Size of `project.json`.** Title blocks can hold pictures. Until PR 3 they are in the index and are written on
   every save. PR 3 should follow soon.
 - **Another person's standard can lack an item.** The project keeps the items it has, so it opens without the
@@ -325,23 +325,22 @@ PR 6 needs only PR 1 and can run beside 3 to 5. Item 3.6 is done after PR 8, and
 - **Report pages.** Whether every generated page is made again after a change of the list, or only on request, was not
   verified. PR 2 tests it for blocks and for single report pages.
 
-## Questions for the maintainers
+## Decided
 
-1. **Do parts belong to a standard?** ADR 0006 and standards.md name them. Recommended: no. A part number is one
-   product, and its data must not depend on a drawing standard. The ADR gets a note. If a client wants preferred
-   parts, that is a list in the parts database, not a second item of the same number.
-2. **May the other nine kinds stay General's alone?** The roadmap row says "for every kind", and storage.md says
-   "Every standard folder can hold every kind". Recommended: yes, with the reasons of the table. The row and
-   storage.md then say "every kind that belongs to a standard". Layers and page types are the closest cases. They
-   could join when a layer's look is stored apart from its state, and when a page type no longer decides about the
-   analysis.
-3. **Does a sync of a standard take all its items or only the used ones?** Recommended: all, as for General today.
-   People choose from the list, also without the company's folder. Parts, the largest kind, are not among them.
-4. **May a change of the list change released pages?** Recommended: as frames do today, but the answer names the
-   released pages. Freezing them would need the old items to be kept for each page.
-5. **Is a pin for one placed object needed for 3.6?** Recommended: no. The row asks for "a pinned item". The need
-   comes with F05.8, for a supplier's drawing inside a project of another standard.
-6. **Should new projects list `iec` in front of General?** standards.md says so; projects without a list resolve the
-   shipped symbols the same way. Recommended: leave it empty here. A project template can hold a list already, since
-   it is an ordinary project.
-7. **PR 1 and PR 2 before the next release?** Recommended: yes. They then need no format of their own.
+By the maintainer on 2026-12-24; every recommendation was taken.
+
+1. **Parts do not belong to a standard.** A part number is one product, and its data must not depend on a drawing
+   standard. [ADR 0006](../../adr/0006-standards-as-library-items.md) has a note. If a client wants preferred parts,
+   that is a list in the parts database, not a second item of the same number.
+2. **The other nine kinds stay General's alone,** with the reasons of the table. The roadmap row, storage.md and
+   standards.md say so. Layers and page types are the closest cases. They could join when a layer's look is stored
+   apart from its state, and when a page type no longer decides about the analysis.
+3. **A sync of a standard takes all its items,** as for General today. People choose from the list, also without the
+   company's folder. Parts, the largest kind, are not among them.
+4. **A change of the list may change released pages,** as frames do today, but the answer names the released pages.
+   Freezing them would need the old items to be kept for each page.
+5. **A pin for one placed object is not needed for 3.6.** The need comes with F05.8, for a supplier's drawing inside a
+   project of another standard.
+6. **New projects keep an empty list.** The shipped symbols resolve the same way as with `iec` in front of General. A
+   project template can hold a list already, since it is an ordinary project.
+7. **PR 1 and PR 2 come before the next release.** They then need no format of their own.
