@@ -354,8 +354,8 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         };
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         // The steps name their files as they would alone; the scheme of `check` when the project it may name is open.
-        if let Some(root) = s.mcp_root.as_ref().filter(|_| name != "check") {
-            crate::mcp::confine_call(root, None, name, &mut args)?;
+        if let Some(limits) = s.mcp_limits().filter(|_| name != "check") {
+            crate::mcp::confine_call(&limits, None, name, &mut args)?;
         }
         out.push((name.to_string(), args));
     }
@@ -465,8 +465,8 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
                 return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("The file name {} cannot name the files of the steps", project)));
             }
             // The files named after the project and those of the steps of a batch stay in the folder of the MCP server too.
-            if let Some(root) = run.mcp_root.clone() {
-                crate::mcp::confine_files(run, &root, name, &mut args)?;
+            if let Some(limits) = run.mcp_limits() {
+                crate::mcp::confine_files(run, &limits, name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);
             log.push(format!("{name}: ok"));

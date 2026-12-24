@@ -88,6 +88,45 @@ pub fn root_from_env() -> Option<PathBuf> {
     }
 }
 
+/// Which files the calls of an agent may name.
+#[derive(Clone, Debug, Default)]
+pub struct Limits {
+    /// The folder they lie in ([`root_from_env`]).
+    pub root: Option<PathBuf>,
+    /// The folders of external plugins: what is written there may start with the rights of the user.
+    pub plugins: Vec<PathBuf>,
+    /// The file of the plugins the user trusts: an agent gives no answer.
+    pub answers: Option<PathBuf>,
+}
+
+impl Limits {
+    pub fn none(&self) -> bool {
+        self.root.is_none() && self.plugins.is_empty() && self.answers.is_none()
+    }
+
+    /// Whether `path` is one of the files no agent touches, whatever its root is.
+    fn keeps(&self, path: &Path) -> bool {
+        let path = plain(path);
+        let answers = self.answers.as_deref().map(plain).unwrap_or_default();
+        // A tool that writes files into a folder could write this one.
+        let beside = answers.split_last().is_some_and(|(_, folder)| path == folder);
+        beside || (!answers.is_empty() && path.starts_with(&answers)) || self.plugins.iter().any(|dir| path.starts_with(&plain(dir)))
+    }
+}
+
+/// The names of the resolved path as every file system compares them: without case, and on Windows without the endings it
+/// ignores (`file.`, `file::$DATA`).
+fn plain(path: &Path) -> Vec<String> {
+    let name = |c: Component| {
+        let text = c.as_os_str().to_string_lossy().to_lowercase();
+        match c {
+            Component::Normal(_) if cfg!(windows) => text.split(':').next().unwrap_or_default().trim_end_matches(['.', ' ']).to_string(),
+            _ => text,
+        }
+    };
+    resolve(path).components().map(name).collect()
+}
+
 /// Parameters of the tools that name files or folders.
 const PATH_PARAMS: [&str; 14] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces", "master_data"];
 
@@ -185,28 +224,34 @@ fn confine(root: &Path, tool: &str, args: &Map<String, Value>) -> Result<(), Str
 }
 
 /// Relative file and folder parameters of a call of `tool` in `root` ([`anchor`]), files outside it refused
-/// ([`confine`]): for a call and the steps of `batch` and `run_script`, which name their files as they would alone. The
+/// ([`confine`]), those of the plugins and their trust everywhere: for a call and the steps of `batch` and `run_script`, which name their files as they would alone. The
 /// scheme of `check` that names a check scheme of the open project `prj` is a name, not a file, and stays as it is.
-pub(crate) fn confine_call(root: &Path, prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+pub(crate) fn confine_call(limits: &Limits, prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Result<(), String> {
     let named = project_scheme(prj, tool, args);
-    anchor(root, tool, args);
-    let confined = confine(root, tool, args);
+    let mut confined = Ok(());
+    if let Some(root) = &limits.root {
+        anchor(root, tool, args);
+        confined = confine(root, tool, args);
+    }
+    if let Some((_, path)) = path_values(tool, args).into_iter().find(|(_, p)| confined.is_ok() && limits.keeps(Path::new(p))) {
+        confined = Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{} is not open to AI agents: which plugins start on this computer is decided there", shown(Path::new(path)))));
+    }
     args.extend(named);
     confined
 }
 
 /// [`confine_call`] for a call of `name` and, for `batch`, for its steps, which name their files as they would alone. The
 /// parameters of a stored script name none: the commands it calls are looked at while it runs ([`step_guard`]).
-pub(crate) fn confine_files(session: &Session, root: &Path, name: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+pub(crate) fn confine_files(session: &Session, limits: &Limits, name: &str, args: &mut Map<String, Value>) -> Result<(), String> {
     if tools::is_script(session, name) {
         return Ok(());
     }
-    confine_call(root, session.project().ok(), name, args)?;
+    confine_call(limits, session.project().ok(), name, args)?;
     if name == openecraft_api::output::BATCH.name {
         for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
             let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
             if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
-                confine_files(session, root, &command, step_args)?;
+                confine_files(session, limits, &command, step_args)?;
             }
         }
     }
@@ -256,12 +301,12 @@ pub(crate) fn check_step(session: &Session, name: &str, args: &Map<String, Value
 /// restricted offer and the folder of the files hold for each as for a call of its own.
 fn step_guard(session: &Session) -> Option<openecraft_api::StepGuard> {
     let offer = session.mcp_tools_restricted.then(|| offer_of(session));
-    let root = session.mcp_root.clone();
+    let limits = session.mcp_limits();
     Some(std::sync::Arc::new(move |prj, name, args| {
         if offer.as_ref().is_some_and(|o| !o.offers(name)) {
             return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{name} is not among the tools this MCP server offers (OPENECRAFT_MCP_TOOLS)")));
         }
-        root.as_ref().map_or(Ok(()), |root| confine_call(root, Some(prj), name, args))
+        limits.as_ref().map_or(Ok(()), |limits| confine_call(limits, Some(prj), name, args))
     }))
 }
 
@@ -282,8 +327,8 @@ impl Cli<'_> {
         self.0.plugins.step_guard = step_guard(self.0);
         let tool = tools::lookup(self.0, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {name}")))?;
         let mut args = args.clone();
-        if let Some(root) = self.0.mcp_root.clone() {
-            confine_files(self.0, &root, name, &mut args)?;
+        if let Some(limits) = self.0.mcp_limits() {
+            confine_files(self.0, &limits, name, &mut args)?;
         }
         // The steps of the composite tools stay inside a restricted offer.
         if matches!(name, "batch" | "run_script") {
