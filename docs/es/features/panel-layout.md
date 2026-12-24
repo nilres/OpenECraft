@@ -1736,7 +1736,10 @@ entrada en otro lugar desplaza el final de la cubierta, *Cubierta hasta el apara
 La longitud pelada es la del conductor más largo con la reserva de un hilo, redondeada hacia
 arriba al paso de corte de los hilos (1 cm si no se ajusta otra cosa); forma parte de la
 longitud de corte del cable. Un mensaje nombra los cables más gruesos que una ranura por la que
-pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Comando:
+pasan, y los cables apantallados sin riel de pantalla cerca del final de su cubierta. Si los
+conductores de un cable van a varios aparatos en un extremo, cada uno va al suyo en cuanto el
+cable está pelado ahí; sin pelar, el cable termina en el aparato al que va la mayoría de sus
+conductores, y un mensaje nombra las conexiones de los demás. Comando:
 `strip_cable` con `key`, `end` (1 o 2) y `point`; sin punto deshace el pelado.
 
 **Capas en las canaletas.** Los hilos están en una canaleta a la altura a la que

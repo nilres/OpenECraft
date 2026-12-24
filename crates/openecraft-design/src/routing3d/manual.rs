@@ -1609,7 +1609,7 @@ pub fn strip(prj: &mut Project, routing: &Routing, key: &str, end: usize, point:
         return Err(tr_fmt!("{} is no cable: only cables have a sheath", key));
     }
     let set = control(&prj.layout, key).is_some_and(|c| c.strip[end].is_some());
-    if point.is_some() && !set && it.ends[end].cores.is_empty() {
+    if point.is_some() && !set && !parts_at(it, end) {
         return Err(tr_fmt!("The cores of {} do not part at a device at this end", key));
     }
     if point.is_none() && !set {
@@ -1639,7 +1639,7 @@ pub fn strip(prj: &mut Project, routing: &Routing, key: &str, end: usize, point:
 
 /// Whether the cores of the cable `it` part at a device at its end `end` (0 or 1).
 pub fn parts_at(it: &RoutedItem, end: usize) -> bool {
-    !it.ends[end].cores.is_empty()
+    !it.ends[end].cores.is_empty() || !it.ends[end].apart.is_empty()
 }
 
 /// The end (0 or 1) of the route `it` nearest to `at` along it.

@@ -1739,7 +1739,10 @@ Eintrag an einer anderen Stelle versetzt das Mantelende, *Mantel bis zum Gerät*
 zurück. Die Abmantellänge ist die der längsten Ader mit der Reserve eines Drahts, aufgerundet
 auf den Ablängschritt der Drähte (1 cm, wenn nichts anderes eingestellt ist); sie gehört zur
 Ablänglänge des Kabels. Eine Meldung nennt die Kabel, die dicker sind als ein Schlitz, durch
-den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Befehl:
+den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Gehen die Adern
+eines Kabels an einem Ende zu mehreren Geräten, läuft jede zu ihrem eigenen, sobald das Kabel
+dort abgemantelt ist; ohne Abmanteln endet das Kabel an dem Gerät, zu dem die meisten Adern
+gehen, und eine Meldung nennt die Anschlüsse der übrigen. Befehl:
 `strip_cable` mit `key`, `end` (1 oder 2) und `point`; ohne Punkt nimmt er das Abmanteln zurück.
 
 **Lagen in den Kabelkanälen.** Die Leitungen liegen in einem Kabelkanal so hoch, wie

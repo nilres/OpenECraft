@@ -3905,6 +3905,20 @@ fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
     }
 }
 
+/// The cores that part at the device of a cable that is not stripped.
+#[test]
+fn the_cores_of_a_cable_that_fan_out_are_drawn_in_their_colours() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let ui = PanelUi { show_wires: true, ..Default::default() };
+    let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, None);
+    let fan: Vec<_> = lines.iter().filter(|l| l.as_is && matches!(&l.target, routing_ui::RouteRef::Item(k) if k == "-W1")).collect();
+    let color = |name: &str| super::wire_look(super::WireColors::of(&prj), name, false, false, false);
+    for core in ["BN", "BK", "GY", "GNYE"] {
+        assert_eq!(fan.iter().filter(|l| (l.color, l.stripe) == (color(core).0, color(core).1)).count(), 1, "{core}");
+    }
+}
+
 /// #1536: black lines only on the white sheet, never on the dark canvas around it.
 #[test]
 fn the_views_of_the_layout_draw_nothing_dark_on_the_canvas_of_the_dark_theme() {

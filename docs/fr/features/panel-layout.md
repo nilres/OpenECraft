@@ -1782,7 +1782,10 @@ autre endroit déplace la fin de la gaine, *Gaine jusqu'à l'appareil* l'annule.
 dégainée est celle du plus long conducteur avec la réserve d'un fil, arrondie au pas de coupe
 des fils supérieur (1 cm sauf autre réglage) ; elle fait partie de la longueur de coupe du
 câble. Un message nomme les câbles plus épais qu'une fente qu'ils traversent, et les câbles
-blindés sans rail de blindage près de la fin de leur gaine. Commande : `strip_cable` avec
+blindés sans rail de blindage près de la fin de leur gaine. Quand les conducteurs d'un câble
+vont à plusieurs appareils à une extrémité, chacun va au sien dès que le câble y est dégainé ;
+sinon le câble finit à l'appareil où vont la plupart de ses conducteurs, et un message nomme les
+bornes des autres. Commande : `strip_cable` avec
 `key`, `end` (1 ou 2) et `point` ; sans point, elle annule le dégainage.
 
 **Couches dans les goulottes.** Les fils sont dans une goulotte à la hauteur où ils

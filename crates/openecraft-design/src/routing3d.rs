@@ -67,6 +67,10 @@ pub struct End {
     pub exits: Vec<V3>,
     /// The designation of each of those connection points (`-X1:3`).
     pub pins: Vec<String>,
+    /// The connection points of the cores of a cable that go to another device at this end and
+    /// are not laid there.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub apart: Vec<String>,
     /// The end of the nozzle of the device a tube ends at (layout coordinates): the
     /// route comes to `point` straight out of it and goes on into it.
     pub nozzle: Option<V3>,
@@ -637,7 +641,7 @@ pub fn device_end(prj: &Project, pos: &[V3], tag: &str, pins: &[PinRef]) -> End 
             }
             let (cores, exits): (Vec<V3>, Vec<V3>) = if at.len() > 1 { at.into_iter().map(|(q, x)| (in_layout(q), sub(in_layout(add(q, x)), in_layout(q)))).unzip() } else { Default::default() };
             let pins = if cores.is_empty() { Vec::new() } else { designations };
-            End { tag: tag.into(), enclosure: Some(ei), point: Some(in_layout(q)), item: Some(it.id), parts, cores, exits, pins, nozzle: None, leave: Some(norm(leave)) }
+            End { tag: tag.into(), enclosure: Some(ei), point: Some(in_layout(q)), item: Some(it.id), parts, cores, exits, pins, leave: Some(norm(leave)), ..Default::default() }
         }
         None => End { tag: tag.into(), ..Default::default() },
     }
@@ -1062,11 +1066,13 @@ fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: 
         let Some(q) = manual::place(&prj.layout.enclosures[k], &mark, cable_diameter(c) / 2.0, rules.clearance.max(0.0)) else { continue };
         let from = End { tag: c.tag.clone(), enclosure: Some(k), point: Some(add(q, pos[k])), item: end.item, ..Default::default() };
         let before = jobs.len();
+        let lineup = panel::lineup_of(&prj.layout, k);
+        let mut apart = Vec::new();
         for x in cores {
-            let here = |p: &PinRef| prj.pages[p.page].symbols[p.sym].tag == tags[i];
-            let (pin, far) = if here(&x.a) { (x.a, x.b) } else { (x.b, x.a) };
-            let to = device_end(prj, pos, tags[i], &[pin]);
-            if !here(&pin) || to.point.is_none() {
+            let Some((pin, far)) = core_pin(prj, x, tags, i) else { continue };
+            let to = device_end(prj, pos, &prj.pages[pin.page].symbols[pin.sym].tag, &[pin]);
+            if to.point.is_none() || !to.enclosure.is_some_and(|e| lineup.contains(&e)) {
+                apart.push(crate::netlist::pin_designation(prj, pin));
                 continue;
             }
             let name = [&x.core, &x.color].into_iter().find(|t| !t.is_empty()).cloned().unwrap_or_default();
@@ -1091,10 +1097,41 @@ fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: 
             });
         }
         if jobs.len() > before {
-            *end = End { tag: end.tag.clone(), ..from };
+            *end = End { tag: end.tag.clone(), apart, ..from };
         }
     }
     jobs
+}
+
+/// The connection point of the core `x` at the end `end` of its cable between the devices `tags`,
+/// and the one at its other end: at another device than that of the end where the core goes there.
+/// A core to neither of them: the end it is at by where its devices are placed.
+fn core_pin(prj: &Project, x: &Connection, tags: [&str; 2], end: usize) -> Option<(PinRef, PinRef)> {
+    let tag = |p: PinRef| prj.pages[p.page].symbols[p.sym].tag.as_str();
+    let (a, b) = (tag(x.a), tag(x.b));
+    let turned = if [a, b].iter().any(|t| tags.contains(t)) {
+        (a == tags[1] && b != tags[1]) || (b == tags[0] && a != tags[0])
+    } else {
+        let at = |t: &str| panel::locate(prj, t).map(|(k, _)| panel::lineup_of(&prj.layout, k));
+        let (ends, pins) = (tags.map(at), [at(a), at(b)]);
+        let fits = |p: usize, e: usize| usize::from(pins[p] == ends[e]);
+        fits(1, 0) + fits(0, 1) > fits(0, 0) + fits(1, 1)
+    };
+    let pins = if turned { [x.b, x.a] } else { [x.a, x.b] };
+    (tag(pins[end]) != tags[1 - end]).then_some((pins[end], pins[1 - end]))
+}
+
+/// The connection points of the cores of a cable between the devices `tags` that go to another
+/// device in the line-up of its end `end` (`i`) than the one the cable ends at.
+fn cores_apart(prj: &Project, pos: &[V3], cores: &[&Connection], tags: [&str; 2], i: usize, end: &End) -> Vec<String> {
+    let Some(k) = end.enclosure.filter(|_| panel::locate(prj, tags[i]).is_some()) else { return Vec::new() };
+    let lineup = panel::lineup_of(&prj.layout, k);
+    let other = |p: &PinRef| {
+        let tag = &prj.pages[p.page].symbols[p.sym].tag;
+        let to = device_end(prj, pos, tag, &[*p]);
+        *tag != tags[i] && to.item != end.item && to.enclosure.is_some_and(|k| lineup.contains(&k))
+    };
+    cores.iter().filter_map(|x| core_pin(prj, x, tags, i)).map(|(p, _)| p).filter(other).map(|p| crate::netlist::pin_designation(prj, p)).collect()
 }
 
 /// What is stripped of the cables: as far as the longest core of each end runs, its reserve
@@ -1127,6 +1164,9 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
         let cores: Vec<&Connection> = conns.iter().filter(|x| x.cable == c.tag).collect();
         let Some((a, b)) = cable_end_tags(prj, c, &cores) else { continue };
         let Some(mut ends) = ends_between(prj, pos, &a, &b, [&pins_at(prj, &cores, &a), &pins_at(prj, &cores, &b)], glands, cable_diameter(c)) else { continue };
+        for (i, end) in ends.iter_mut().enumerate() {
+            end.apart = cores_apart(prj, pos, &cores, [&a, &b], i, end);
+        }
         let shielded = is_shielded(c);
         let stripped = core_jobs(prj, pos, c, &cores, [&a, &b], &mut ends);
         let whole = (0..2).filter(|i| !stripped.iter().any(|j| j.core.as_ref().is_some_and(|x| x.end == *i))).count();
@@ -2115,6 +2155,15 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
     problems.extend(shield_problems);
     for it in items.iter().filter(|i| i.kind != RouteKind::Wire && i.ends.iter().any(|e| e.enclosure.is_some() && e.item.is_none())) {
         problems.push(Problem { level: Level::Info, message: tr_fmt!("{} {} enters through the bottom: no cable gland in the enclosure", it.kind.title(), it.label), target: None });
+    }
+    for (it, i) in items.iter().flat_map(|it| [(it, 0), (it, 1)]).filter(|(it, i)| it.kind == RouteKind::Cable && !it.ends[*i].apart.is_empty()) {
+        let (end, stripped) = (&it.ends[i], items.iter().any(|x| x.core.as_ref().is_some_and(|c| c.cable == it.key && c.end == i)));
+        let message = if stripped {
+            tr_fmt!("Cable {}: its cores to {} are not laid, the devices are not in the enclosure its sheath ends in", it.label, end.apart.join(", "))
+        } else {
+            tr_fmt!("Cable {} ends at {}: its cores to {} are not laid. Strip its sheath at this end", it.label, end.tag, end.apart.join(", "))
+        };
+        problems.push(Problem { level: Level::Info, message, target: None });
     }
     for it in items.iter().filter(|i| i.routed() && outside.contains(&i.key)) {
         problems.push(Problem { level: Level::Info, message: tr_fmt!("{} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout", it.kind.title(), it.label), target: None });

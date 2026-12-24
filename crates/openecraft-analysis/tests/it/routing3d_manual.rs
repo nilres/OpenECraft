@@ -225,6 +225,82 @@ fn a_hose_in_a_room_is_led_over_its_wall() {
     assert!(it.controls.len() == 2 && it.controls.iter().all(|q| passes(it, *q)), "{:?}", it.points);
 }
 
+/// The demo with the PE terminal of the cable -W1 on a strip of its own, `placed` beside -X1.
+fn on_two_strips(placed: bool) -> Project {
+    let mut prj = demo_project();
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == "-X1" && s.label == "PE") {
+        s.tag = "-X2".into();
+    }
+    if placed {
+        let items = &mut prj.layout.enclosures[0].items;
+        let mut it = items.iter().find(|i| i.tag == "-X1").unwrap().clone();
+        (it.id, it.tag, it.x) = (987_654, "-X2".into(), it.x + 120.0);
+        items.push(it);
+    }
+    prj
+}
+
+#[test]
+fn the_cores_of_a_cable_go_to_each_of_two_devices_at_its_end() {
+    let mut prj = on_two_strips(true);
+    let an = Analysis::build(&prj);
+    let told = |an: &Analysis, text: &str| an.routing.problems.iter().filter(|p| p.message.contains(text)).count();
+    let end = usize::from(an.routing.item("-W1").unwrap().ends[1].tag == "-X1");
+    let w = an.routing.item("-W1").unwrap();
+    assert_eq!((w.ends[end].tag.as_str(), w.ends[end].apart.clone()), ("-X1", vec!["-X2:PE".to_string()]));
+    assert_eq!(told(&an, "its cores to -X2:PE are not laid. Strip its sheath"), 1, "{:?}", an.routing.problems);
+    // Stripped, each core runs to its own device.
+    let mark = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 755.0, 40.0], on: None, slant: false, joint: None };
+    manual::strip(&mut prj, &an.routing, "-W1", end, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let mut to: Vec<&str> = an.routing.items.iter().filter(|i| i.core.is_some() && i.routed()).map(|i| i.ends[1].tag.as_str()).collect();
+    to.sort_unstable();
+    assert_eq!(to, ["-X1", "-X1", "-X1", "-X2"]);
+    assert_eq!(told(&an, "are not laid"), 0, "{:?}", an.routing.problems);
+}
+
+/// A core that goes to neither of the two devices its cable is named after: which of its
+/// connection points lies at which end is told by where they are placed, whichever is first.
+#[test]
+fn a_core_between_two_other_devices_lies_at_the_end_its_device_is_placed_at() {
+    for first in [false, true] {
+        let mut prj = on_two_strips(true);
+        let an = Analysis::build(&prj);
+        // The core to -X2 goes on to a motor of its own, in the field too.
+        let mut conns = an.connections.to_vec();
+        let motor = conns.iter().find(|c| c.cable == "-W1").map(|c| c.a.page).unwrap();
+        let (tag, mut other) = ("-M2", prj.pages[motor].symbols.iter().find(|s| s.tag == "-M1").unwrap().clone());
+        (other.id, other.tag) = (987_655, tag.into());
+        prj.pages[motor].symbols.push(other);
+        let sym = prj.pages[motor].symbols.len() - 1;
+        for c in conns.iter_mut().filter(|c| c.cable == "-W1") {
+            let at = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag == "-X2";
+            let (x2, far) = if at(c.a) { (c.a, c.b) } else if at(c.b) { (c.b, c.a) } else { continue };
+            let far = openecraft_core::netlist::PinRef { sym, ..far };
+            (c.a, c.b) = if first { (x2, far) } else { (far, x2) };
+        }
+        let jobs = openecraft_core::routing3d::jobs(&prj, &an.wiring, &conns, &an.open);
+        let w = jobs.iter().find(|j| j.key == "-W1").unwrap();
+        for end in &w.ends {
+            let apart: &[String] = if end.tag == "-X1" { &["-X2:PE".to_string()] } else { &[] };
+            assert_eq!(end.apart, apart, "{first} {}", end.tag);
+        }
+    }
+}
+
+#[test]
+fn a_core_to_a_device_that_is_not_placed_is_told_where_the_sheath_is_stripped() {
+    let mut prj = on_two_strips(false);
+    let an = Analysis::build(&prj);
+    let told = |an: &Analysis| an.routing.problems.iter().filter(|p| p.message.contains("are not laid")).map(|p| p.message.clone()).collect::<Vec<_>>();
+    assert!(told(&an).is_empty(), "the check of the layout tells it: {:?}", told(&an));
+    let end = usize::from(an.routing.item("-W1").unwrap().ends[1].tag == "-X1");
+    let mark = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 755.0, 40.0], on: None, slant: false, joint: None };
+    manual::strip(&mut prj, &an.routing, "-W1", end, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    assert!(told(&an).len() == 1 && told(&an)[0].contains("-X2:PE"), "{:?}", told(&an));
+}
+
 #[test]
 fn a_hose_follows_another_one() {
     let ex = openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "pump_room").unwrap();

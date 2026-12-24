@@ -84,11 +84,29 @@ fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::Rout
     super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section)
 }
 
+/// The colour of the core `core` of a cable whose connection is set to `color`.
+fn core_color<'a>(prj: &Project, core: &'a str, color: &'a str) -> &'a str {
+    if super::WireColors::of(prj).parts(core).is_empty() { color } else { core }
+}
+
+/// How the core of the cable `cable` at the connection point `pin` is drawn where the cores fan
+/// out: in its own colour where it has one, else as the cable (`of_cable`); half as thick as that.
+fn fan_look(prj: &Project, an: &Analysis, cable: &str, pin: &str, of_cable: (Color32, super::scene3d::Looks)) -> (Color32, Option<Color32>, super::scene3d::Looks) {
+    let palette = super::WireColors::of(prj);
+    let at = |p| openecraft_core::netlist::pin_designation(prj, p) == pin;
+    let own = an.connections.iter().find(|x| x.cable == cable && (at(x.a) || at(x.b))).map_or("", |x| core_color(prj, &x.core, &x.color));
+    let looks = super::scene3d::Looks { least: of_cable.1.least.map(|w| w * 0.5), ..of_cable.1 };
+    if own.is_empty() {
+        return (of_cable.0, None, looks);
+    }
+    let (color, stripe, _) = super::wire_look(palette, own, false, false, false);
+    (color, stripe, super::scene3d::Looks { dimmed: super::scene3d::wire_looks(palette, own, false).dimmed, ..looks })
+}
+
 /// How a core of a stripped cable is drawn: its colours, width, diameter and what it is.
 fn core_look(prj: &Project, it: &openecraft_core::routing3d::RoutedItem) -> (Color32, Option<Color32>, f32, f32, super::scene3d::Looks, RouteRef) {
     // As it is called in the cable (BN), or where that is a number as the connection is set.
-    let palette = super::WireColors::of(prj);
-    let name = it.core.as_ref().map_or("", |c| if palette.parts(&c.core).is_empty() { c.color.as_str() } else { c.core.as_str() });
+    let name = it.core.as_ref().map_or("", |c| core_color(prj, &c.core, &c.color));
     let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), name, false, false, false);
     (color, stripe, width, it.diameter, super::scene3d::wire_looks(super::WireColors::of(prj), name, false), RouteRef::Item(it.key.clone()))
 }
@@ -1082,8 +1100,8 @@ impl PanelUi {
                     }
                 }
                 for (c, pin) in cores.into_iter().zip(core_pins) {
-                    let looks = super::scene3d::Looks { least: looks.least.map(|w| w * 0.5), ..looks };
-                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe: None, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
+                    let (color, stripe, looks) = fan_look(prj, an, &it.key, &pin, (color, looks));
+                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
                 }
                 let index = match joined {
                     Some((prev, index)) if prev + 1 == s => {

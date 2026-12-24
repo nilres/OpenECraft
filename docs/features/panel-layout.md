@@ -1539,7 +1539,10 @@ and follow another route like a wire. The same entry at another place moves the 
 device* takes it back. The length stripped is that of the longest core with the reserve of a wire,
 rounded up to the cut length step of the wires (1 cm unless set otherwise); it belongs to the cut
 length of the cable. A message names the cables that are thicker than a slot they run through, and
-shielded cables without a clamp rail near the end of their sheath. Command:
+shielded cables without a clamp rail near the end of their sheath. Where the cores of a cable go
+to several devices at one end, each runs to its own once the cable is stripped there; not
+stripped, the cable ends at the device most of its cores go to, and a message names the
+connection points of the others. Command:
 `strip_cable` with `key`, `end` (1 or 2) and `point`; without a point it takes the stripping back.
 
 **Layers in the cable ducts.** The wires lie in a cable duct as high as they come through its
