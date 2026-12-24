@@ -890,11 +890,26 @@ Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route
 `assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
 marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
-couvre, ou `external`) et `remove_shield` modifient les blindages, et `list_cable_cores` liste
-conducteurs et blindages avec leurs ID. Un câble collé ne porte aucune liaison. La vérification
+couvre, `external` ou `none` pour un câble sans blindage) et `remove_shield` modifient les
+blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités. Le
+blindage sur tous les conducteurs, ou un d'étendue `none`, dit si le câble est blindé et où son
+blindage est raccordé (`set_cable_shield` l'écrit) ; sans lui, le type et le bus du câble le
+disent. `add_shield` avec le contraire de ce blindage le change au lieu d'en ajouter un autre. `shielded` et `shield_ends` d'un fichier plus ancien deviennent ce blindage. Un câble collé ne porte aucune liaison. La vérification
 `cable_cores` signale un conducteur dont la liaison n'est pas dessinée, une liaison portée par
 deux conducteurs, et des données ou un blindage de groupe sur un conducteur que le câble n'a
 pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.
+`set_core_values` donne à un conducteur ses propres `color` et `cross_section`, que lit la liaison
+qu'il porte là où ses fils n'en fixent pas (vide : la couleur que nomme sa désignation et la
+section du câble). `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
+`select_line` choisit l'article d'un câble dans une liste de présélection (`parts`, dans l'ordre ;
+sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
+de conducteurs d'abord) : le premier ayant assez
+de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
+la désignation en prend une libre. `generate_lines` crée, pour chaque paire d'appareils dont les
+liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
+(les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
+`dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+diffère des conducteurs que nomme son article.
 Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
 une liaison entre deux points de raccordement celui qui est le plus près de sa source le
 long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
