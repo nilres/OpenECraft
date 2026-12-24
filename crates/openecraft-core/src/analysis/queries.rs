@@ -357,9 +357,7 @@ fn weight(db: &Db, ei: u64) -> Result<Weight, Error> {
     let pages = (0..count(db, "pages")?).collect();
     let mut prj = project(db, &pages, Some(&|e| e == ei as usize))?;
     add_rows(&mut prj, &*db.get(&ROWS_AT, ei)?);
-    let e = &prj.layout.enclosures[ei as usize];
-    let _strips = crate::strips::keep_strips(&prj, &e.items.iter().filter(|i| i.kind == ItemKind::Device).map(|i| i.tag.as_str()).collect());
-    Ok(panel::enclosure_weight(&prj, e))
+    Ok(panel::enclosure_weight(&prj, &prj.layout.enclosures[ei as usize]))
 }
 
 /// The wiring, ends, field plan, revision changes, duct fill and enclosure weights of a

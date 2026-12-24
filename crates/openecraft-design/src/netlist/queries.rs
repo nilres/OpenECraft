@@ -72,7 +72,8 @@ const CONNECTIONS: Query<(), Vec<Connection>> = Query { name: "connections", run
 pub fn rest(prj: &Project) -> Project {
     let mut r = prj.without_pages();
     r.devices = ByDevice::new();
-    r.property_rows.remove_where(|object| object == crate::engine::PROJECT || prj.names.row(object).is_some());
+    // Object 0 is the project.
+    r.property_rows.remove_where(|object| object == 0 || prj.names.row(object).is_some());
     r.names = Default::default();
     r.info = Default::default();
     r.sections.clear();
