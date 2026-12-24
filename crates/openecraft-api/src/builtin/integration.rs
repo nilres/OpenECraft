@@ -187,14 +187,14 @@ fn set_export_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let value = a.value("profile").cloned().unwrap_or_default();
     let profile: openecraft_core::model::integration::ExportProfile = serde_json::from_value(value).map_err(|e| tr_fmt!("Parameter {} has the wrong type", format!("profile: {e}")))?;
     let name = profile.name.trim().to_string();
-    ctx.edit(|prj| openecraft_core::interchange::put_profile(prj, profile).map(|()| json!({ "profile": name, "profiles": prj.integration.export_profiles.len() })))
+    ctx.edit(|prj| openecraft_core::interchange::put_profile(prj, profile).map(|()| json!({ "profile": name, "profiles": interchange::profiles(prj).len() })))
 }
 
 fn set_import_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let value = a.value("scheme").cloned().unwrap_or_default();
     let scheme: openecraft_core::model::integration::ImportScheme = serde_json::from_value(value).map_err(|e| tr_fmt!("Parameter {} has the wrong type", format!("scheme: {e}")))?;
     let name = scheme.name.clone();
-    ctx.edit(|prj| openecraft_core::interchange::put_scheme(prj, scheme).map(|()| json!({ "scheme": name, "schemes": prj.integration.import_schemes.len() })))
+    ctx.edit(|prj| openecraft_core::interchange::put_scheme(prj, scheme).map(|()| json!({ "scheme": name, "schemes": interchange::schemes(prj).len() })))
 }
 
 /// The import scheme `name` as the standards of the project have it, else that of its company library

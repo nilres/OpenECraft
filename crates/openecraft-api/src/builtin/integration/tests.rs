@@ -364,6 +364,9 @@ fn an_export_finds_a_profile_only_a_standard_has_without_a_master_library() {
         let refused = call(name, args).unwrap_err();
         assert!(refused.contains("acme"), "{name}: {refused}");
     }
+    // The count is that of the list: acme's and the project's own.
+    let set = call("set_export_profile", json!({ "profile": { "name": "Own", "exporter": "device_list" } })).unwrap();
+    assert_eq!(set["profiles"], 2);
 
     // The standards of the project win over the master library of General.
     let fs = openecraft_core::fsys::MemoryFs::default();

@@ -243,11 +243,13 @@ fn a_format_reads_the_table_of_a_standard_and_the_projects_own_level_still_wins(
 fn a_format_may_name_a_table_only_a_standard_has() {
     let mut prj = project();
     define(&mut prj, user("user.core")).unwrap();
-    let shown = || block("user.colour", "replace(user.core, \"colours\")");
-    assert!(define(&mut prj, shown()).is_err());
+    let text = "replace(user.core, \"colours\")";
+    define(&mut prj, block("user.colour", text)).unwrap();
+    let errors = |prj: &Project| crate::block_format::check(prj, ObjectClass::Device, text).errors;
+    assert_eq!(errors(&prj).len(), 1);
     in_standard(&mut prj, "acme", table("colours", &[("PE", "GNYE")], false));
     prj.standards.order = vec!["acme".into()];
-    define(&mut prj, shown()).unwrap();
+    assert!(errors(&prj).is_empty());
     assert_eq!(colour(&mut prj, "PE"), "GNYE");
 }
 
