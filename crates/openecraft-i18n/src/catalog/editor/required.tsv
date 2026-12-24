@@ -104,6 +104,7 @@
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Eine DXF oder DWG eines anderen Gewerks unter der Zeichnung: mit ihrer Datei verknüpft, als eingebettete Kopie gespeichert, an ihrem Ursprung platziert	Un DXF ou DWG d'un autre corps de métier sous le dessin : lié à son fichier, conservé en copie incorporée, placé par son origine	Un DXF o DWG de otro oficio bajo el dibujo: vinculado a su archivo, guardado como copia incrustada, colocado por su origen
 A PLC on its own clock runs in real time.	Eine SPS mit eigener Uhr läuft in Echtzeit.	Un automate sur sa propre horloge tourne en temps réel.	Un PLC con su propio reloj funciona en tiempo real.
 A PLC outside the simulation runs it: the program shown here is not the one running.	Eine SPS außerhalb der Simulation führt sie aus: das hier gezeigte Programm ist nicht das laufende.	Un automate hors de la simulation l'exécute : le programme affiché ici n'est pas celui qui tourne.	Un PLC fuera de la simulación la ejecuta: el programa que se muestra aquí no es el que está en marcha.
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ein WASM-Plugin läuft ohne Zugriff auf Dateien und das Netzwerk. Es wird aus einer ZIP-Datei mit seiner plugin.json und seinem Modul geladen und bleibt für die nächsten Sitzungen erhalten.	Un plugin WASM s'exécute sans accès aux fichiers ni au réseau. Il se charge depuis un fichier ZIP avec son plugin.json et son module, et il est conservé pour les prochaines sessions.	Un plugin WASM se ejecuta sin acceso a archivos ni a la red. Se carga desde un archivo ZIP con su plugin.json y su módulo, y se conserva para las próximas sesiones.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Eine in KiCad entworfene Platine als Gerätebox mit einem Anschlusspunkt für jeden Pin ihrer Steckverbinder, aus ihrer Netzliste	Une carte conçue dans KiCad comme boîte d'appareil avec un point de connexion pour chaque broche de ses connecteurs, d'après sa liste d'équipotentielles	Una placa diseñada en KiCad como caja de dispositivo con un punto de conexión por cada pin de sus conectores, a partir de su lista de redes
 A box that shades the light and reflects it	Ein Quader, der das Licht abschattet und reflektiert	Un parallélépipède qui fait de l'ombre et réfléchit la lumière	Un prisma que da sombra y refleja la luz
 A bug report takes along what the import knows about the file; the file itself is not sent.	Ein Fehlerbericht nimmt mit, was der Import über die Datei weiß; die Datei selbst wird nicht gesendet.	Un rapport de bogue emporte ce que l'import sait du fichier ; le fichier lui-même n'est pas envoyé.	Un informe de error incluye lo que la importación sabe del archivo; el archivo en sí no se envía.
@@ -2065,6 +2066,7 @@ List it	Markieren (in der Vorschau auflisten)	Le marquer (lister dans l'aperçu)
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
 Live	Spannungsführend	Sous tension	Con tensión
+Load WASM plugin…	WASM-Plugin laden…	Charger un plugin WASM…	Cargar plugin WASM…
 Load losses	Kurzschlussverluste	Pertes dues à la charge	Pérdidas en carga
 Load models	Modelle laden	Charger les modèles	Cargar modelos
 Load of the commercial unit	Leistung der Gewerbeeinheit	Puissance du local commercial	Potencia del local comercial
@@ -2898,6 +2900,7 @@ Plug in card	Karte stecken	Insérer une carte	Insertar tarjeta
 Plugin commands	Plugin-Befehle	Commandes de plugin	Comandos de plugin
 Plugin folder	Plugin-Ordner	Dossier des plugins	Carpeta de plugins
 Plugin panes	Plugin-Fenster	Panneaux de plugin	Paneles de plugin
+Plugin {} loaded	Plugin {} geladen	Plugin {} chargé	Plugin {} cargado
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins fügen Befehle, Prüfungen, Berichte und Exporte hinzu. Externe Plugins werden aus den Ordnern der Umgebungsvariable {} geladen (ein Unterordner mit einer plugin.json je Plugin).	Les plugins ajoutent des commandes, des vérifications, des rapports et des exports. Les plugins externes sont chargés depuis les dossiers de la variable d'environnement {} (un sous-dossier avec un plugin.json par plugin).	Los plugins añaden comandos, comprobaciones, informes y exportaciones. Los plugins externos se cargan desde las carpetas de la variable de entorno {} (una subcarpeta con un plugin.json por plugin).
 Plus and minus leads from the modules to the inverter	Plus- und Minusleitung von den Modulen zum Wechselrichter	Câbles plus et moins des modules à l'onduleur	Cables positivo y negativo de los módulos al inversor
 Point	Punkt	Point	Punto
@@ -4147,6 +4150,7 @@ The plugin of these records is missing or switched off: they can be read only.	D
 The plugin of this command is switched off	Das Plugin dieses Befehls ist ausgeschaltet	Le plugin de cette commande est désactivé	El plugin de este comando está desactivado
 The plugin of wiring is switched off	Das Plugin der Verdrahtung ist ausgeschaltet	Le plugin du câblage est désactivé	El plugin del cableado está desactivado
 The plugin {} is switched off	Das Plugin {} ist ausgeschaltet	Le plugin {} est désactivé	El plugin {} está desactivado
+The plugins of the last session are still being read. Try again in a moment.	Die Plugins der letzten Sitzung werden noch gelesen. Versuchen Sie es gleich noch einmal.	Les plugins de la dernière session sont encore en cours de lecture. Réessayez dans un instant.	Los plugins de la última sesión aún se están leyendo. Inténtelo de nuevo en un momento.
 The point's coordinates in the coordinate reference system	Die Koordinaten des Punkts im Koordinatenreferenzsystem	Les coordonnées du point dans le système de coordonnées de référence	Las coordenadas del punto en el sistema de referencia de coordenadas
 The post; its accessories are the table beams, rails and clamps	Der Pfosten; sein Zubehör sind Tischträger, Schienen und Klemmen	Le pieu ; ses accessoires sont les poutres de table, les rails et les brides	El poste; sus accesorios son las vigas de mesa, los perfiles y las grapas
 The postcode suggests {}	Die Postleitzahl deutet auf {}	Le code postal suggère {}	El código postal sugiere {}
@@ -4495,6 +4499,7 @@ Voltage at maximum power	Spannung bei maximaler Leistung	Tension à puissance ma
 Voltage drop: {} V ({} %)	Spannungsfall: {} V ({} %)	Chute de tension : {} V ({} %)	Caída de tensión: {} V ({} %)
 Voltage: {} V AC	Spannung: {} V AC	Tension : {} V CA	Tensión: {} V CA
 Voltage: {} V DC	Spannung: {} V DC	Tension : {} V CC	Tensión: {} V CC
+WASM plugin (ZIP)	WASM-Plugin (ZIP)	Plugin WASM (ZIP)	Plugin WASM (ZIP)
 WGS 84, written into the site of IFC exports	WGS 84, wird in das Grundstück von IFC-Exporten geschrieben	WGS 84, écrite dans le site des exports IFC	WGS 84, se escribe en el emplazamiento de las exportaciones IFC
 Waiting for the PLC for {} s	Seit {} s wird auf die SPS gewartet	Attente de l'automate depuis {} s	Esperando al PLC desde hace {} s
 Waiting for the model…	Warte auf das Modell…	En attente du modèle…	Esperando al modelo…
@@ -4952,6 +4957,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is kept in the browser and saved with every change.	{} wird im Browser aufbewahrt und mit jeder Änderung gespeichert.	{} est conservé dans le navigateur et enregistré à chaque modification.	{} se conserva en el navegador y se guarda con cada cambio.
 {} is laid by the automatic routing again	{} wird wieder automatisch verlegt	{} est de nouveau posé par le routage automatique	{} lo tiende de nuevo el enrutado automático
 {} is neither in the parts database nor on the parts server	{} ist weder in der Artikeldatenbank noch auf dem Artikelserver	{} n'est ni dans la base d'articles ni sur le serveur d'articles	{} no está ni en la base de datos de artículos ni en el servidor de artículos
+{} is no plugin that can be loaded.	{} ist kein Plugin, das geladen werden kann.	{} n'est pas un plugin qui peut être chargé.	{} no es un plugin que se pueda cargar.
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} ist keine Projektdatei: Ziehen Sie eine Projektdatei (.oec, .oecz) hierher, um sie zu öffnen; einen Ordner öffnet Datei › Öffnen	{} n'est pas un fichier de projet : déposez un fichier de projet (.oec, .oecz) pour l'ouvrir ; un dossier s'ouvre avec Fichier › Ouvrir	{} no es un archivo de proyecto: suelte un archivo de proyecto (.oec, .oecz) para abrirlo; una carpeta se abre con Archivo › Abrir
 {} is not a project kept in the browser	{} ist kein im Browser aufbewahrtes Projekt	{} n'est pas un projet conservé dans le navigateur	{} no es un proyecto guardado en el navegador
 {} is not a project: drop a project file or folder to open it	{} ist kein Projekt: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um das Projekt zu öffnen	{} n'est pas un projet : déposez un fichier ou un dossier de projet pour l'ouvrir	{} no es un proyecto: suelte un archivo o una carpeta de proyecto para abrirlo

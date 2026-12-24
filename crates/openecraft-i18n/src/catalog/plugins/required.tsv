@@ -1839,6 +1839,7 @@ Plot frames, title blocks and page templates of the project	Zeichnungsrahmen, Sc
 Plug tag, e.g. -X10	Steckerkennzeichen, z. B. -X10	Repère du connecteur, p. ex. -X10	Identificador del conector, p. ej. -X10
 Plug {} has no counterpart	Stecker {} hat keinen Gegenstecker	Le connecteur {} n'a pas de contre-connecteur	El conector {} no tiene conector complementario
 Plugin id '{}' is not snake_case	Plugin-Id '{}' ist nicht snake_case	L'id de plugin '{}' n'est pas en snake_case	El id de plugin '{}' no está en snake_case
+Plugin {} is a program: only WASM plugins are loaded from a file	Plugin {} ist ein Programm: Aus einer Datei werden nur WASM-Plugins geladen	Le plugin {} est un programme : seuls les plugins WASM se chargent depuis un fichier	El plugin {} es un programa: desde un archivo solo se cargan plugins WASM
 Plugin {} is loaded twice	Plugin {} ist zweimal geladen	Le plugin {} est chargé deux fois	El plugin {} está cargado dos veces
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} benötigt ein neueres OpenECraft (API {})	Le plugin {} nécessite un OpenECraft plus récent (API {})	El plugin {} necesita un OpenECraft más reciente (API {})
 Plugin {}: an event with an interval cannot edit	Plugin {}: Ein Ereignis mit einem Intervall kann nichts ändern	Plugin {} : un événement avec un intervalle ne peut rien modifier	Plugin {}: un evento con un intervalo no puede hacer cambios
@@ -2449,6 +2450,7 @@ The WASM module asks for {}: plugins in the sandbox reach no files, no network a
 The WASM module cannot be loaded: {}	Das WASM-Modul kann nicht geladen werden: {}	Le module WASM ne peut pas être chargé : {}	El módulo WASM no se puede cargar: {}
 The WASM module does not follow the plugin interface: {}	Das WASM-Modul hält sich nicht an die Plugin-Schnittstelle: {}	Le module WASM ne respecte pas l'interface des plugins : {}	El módulo WASM no sigue la interfaz de los plugins: {}
 The WASM module is larger than {} MB	Das WASM-Modul ist größer als {} MB	Le module WASM dépasse {} Mo	El módulo WASM supera los {} MB
+The archive has no {}	Das Archiv enthält keine Datei {}	L'archive ne contient pas {}	El archivo comprimido no contiene {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Die Arme einer Ecke sind eine senkrechte und eine waagerechte Richtung, z. B. down left, nicht {}	Les bras d'un coin sont une direction verticale et une horizontale, p. ex. down left, pas {}	Los brazos de una esquina son una dirección vertical y una horizontal, p. ej. down left, no {}
 The bars of a count need a pitch	Die Schienen einer Anzahl brauchen einen Versatz	Les barres d'un nombre ont besoin d'un décalage	Las pletinas de una cantidad necesitan un desplazamiento
 The cable definition line crosses no wire	Die Kabeldefinitionslinie kreuzt keine Leitung	La ligne de définition de câble ne croise aucun fil	La línea de definición de manguera no cruza ningún hilo
@@ -3076,11 +3078,3 @@ z of the foot of the rod in the floor plan of the building, mm	z des Fußes der 
 {}: part {} is discontinued, successor {}	{}: Artikel {} ist abgekündigt, Nachfolger {}	{} : l'article {} est arrêté, successeur {}	{}: el artículo {} está descatalogado, sucesor {}
 {}: the program to run is missing	{}: das auszuführende Programm fehlt	{} : le programme à exécuter manque	{}: falta el programa que se ejecuta
 {}: {} is too large	{}: {} ist zu groß	{} : {} est trop grand	{}: {} es demasiado grande
-The archive has no {}	Das Archiv enthält keine Datei {}	L'archive ne contient pas {}	El archivo comprimido no contiene {}
-Plugin {} is a program: only WASM plugins are loaded from a file	Plugin {} ist ein Programm: Aus einer Datei werden nur WASM-Plugins geladen	Le plugin {} est un programme : seuls les plugins WASM se chargent depuis un fichier	El plugin {} es un programa: desde un archivo solo se cargan plugins WASM
-WASM plugin (ZIP)	WASM-Plugin (ZIP)	Plugin WASM (ZIP)	Plugin WASM (ZIP)
-Load WASM plugin…	WASM-Plugin laden…	Charger un plugin WASM…	Cargar plugin WASM…
-Plugin {} loaded	Plugin {} geladen	Plugin {} chargé	Plugin {} cargado
-{} is no plugin that can be loaded.	{} ist kein Plugin, das geladen werden kann.	{} n'est pas un plugin qui peut être chargé.	{} no es un plugin que se pueda cargar.
-The plugins of the last session are still being read. Try again in a moment.	Die Plugins der letzten Sitzung werden noch gelesen. Versuchen Sie es gleich noch einmal.	Les plugins de la dernière session sont encore en cours de lecture. Réessayez dans un instant.	Los plugins de la última sesión aún se están leyendo. Inténtelo de nuevo en un momento.
-A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ein WASM-Plugin läuft ohne Zugriff auf Dateien und das Netzwerk. Es wird aus einer ZIP-Datei mit seiner plugin.json und seinem Modul geladen und bleibt für die nächsten Sitzungen erhalten.	Un plugin WASM s'exécute sans accès aux fichiers ni au réseau. Il se charge depuis un fichier ZIP avec son plugin.json et son module, et il est conservé pour les prochaines sessions.	Un plugin WASM se ejecuta sin acceso a archivos ni a la red. Se carga desde un archivo ZIP con su plugin.json y su módulo, y se conserva para las próximas sesiones.

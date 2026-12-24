@@ -8,7 +8,7 @@ use openecraft_core::model::{Project, ReportId};
 use openecraft_core::sample::demo_project;
 use openecraft_i18n::{with_lang, Lang};
 use serde_json::json;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 const ANY: [Capability; 2] = Capability::ALL;
@@ -255,11 +255,11 @@ fn a_plugin_is_loaded_from_an_archive_replaced_and_taken_out() {
     // A newer version in a folder of its archive takes its place and stays switched off.
     p.set_enabled("wasm_sample", false);
     p.load_archive("sample-2.zip", archive("sample/", |m| m["version"] = "2.0".into())).unwrap();
-    assert_eq!((p.list().len(), p.list()[builtin].info.version.as_ref(), p.list()[builtin].enabled), (builtin + 1, "2.0", false));
+    assert_eq!((p.list().len(), p.list()[builtin].info.version.as_str(), p.list()[builtin].enabled), (builtin + 1, "2.0", false));
     // One that is refused leaves it as it was.
     let e = with_lang(Lang::En, || p.load_archive("sample-3.zip", archive("", |m| m["capabilities"] = json!([]))).unwrap_err());
     assert!(e.contains("read_project"), "{e}");
-    assert_eq!(p.list()[builtin].info.version.as_ref(), "2.0");
+    assert_eq!(p.list()[builtin].info.version.as_str(), "2.0");
     assert!(p.remove_archive("wasm_sample") && !p.remove_archive("wasm_sample") && p.list().len() == builtin);
 }
 
