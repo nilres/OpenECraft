@@ -5757,3 +5757,69 @@ fn a_plugin_refuses_a_deletion_in_the_editor_but_not_its_redo() {
         }
     }
 }
+
+/// #1677: a job rewrites the files of the folder while the project is edited.
+#[test]
+fn edits_made_while_a_job_holds_the_files_reach_them_after_it() {
+    let (dir, manifest) = project_folder("held");
+    let mut s = open_folder(&manifest);
+    let before = s.prj.info.name.clone();
+    s.prj.test_edit().info.name = "First".into();
+    s.commit(true);
+    let steps = s.history.undo_steps();
+    let hold = s.hold_files().unwrap();
+    assert!(s.files_held() && s.hold_files().is_err() && s.new_project_id().is_err());
+    s.prj.test_edit().info.name = "Second".into();
+    s.commit(true);
+    s.fold_now();
+    assert!(s.dirty() && s.take_save_error().is_none() && s.fold_due_in().is_none());
+    assert_eq!(stored_name(&manifest), "First", "the files are the job's");
+    let (backup, _, loaded) = hold.reorganize().unwrap();
+    assert_eq!(loaded.project.info.name, "First");
+    assert_eq!(stored_name(&std::fs::read_dir(&backup).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap()), "First");
+    assert!(!s.files_held());
+    s.commit(true);
+    assert!(!s.dirty() && s.foreign.is_none());
+    assert_eq!(stored_name(&manifest), "Second");
+    // No step of its own: the undo goes on through the steps before.
+    assert_eq!(s.history.undo_steps(), steps + 1);
+    s.undo();
+    s.undo();
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), before);
+    drop(s);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_session_that_closes_waits_for_the_job_that_holds_its_files() {
+    let (dir, manifest) = project_folder("held-close");
+    let mut s = open_folder(&manifest);
+    let hold = s.hold_files().unwrap();
+    s.prj.test_edit().info.name = "Late".into();
+    s.commit(true);
+    let job = std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        hold.reorganize().map(|_| ())
+    });
+    drop(s);
+    assert!(job.is_finished() || job.join().is_ok());
+    assert_eq!(stored_name(&manifest), "Late");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn files_are_held_only_where_the_session_writes_a_folder_it_knows() {
+    assert!(Session::new(demo_project(), None).hold_files().is_err(), "no folder");
+    let (dir, manifest) = project_folder("held-foreign");
+    let mut s = open_folder(&manifest);
+    let page = dir.join("plant").join("pages").join(format!("{}.json", s.prj.pages[s.page].id));
+    let text = std::fs::read_to_string(&page).unwrap();
+    std::fs::write(&page, format!("{text}\n")).unwrap();
+    let e = s.hold_files().unwrap().reorganize().map(|_| ()).unwrap_err();
+    assert!(e.contains(&format!("{}.json", s.prj.pages[s.page].id)), "{e}");
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "refused before a copy was made");
+    assert_eq!(std::fs::read_to_string(&page).unwrap(), format!("{text}\n"));
+    drop(s);
+    let _ = std::fs::remove_dir_all(&dir);
+}
