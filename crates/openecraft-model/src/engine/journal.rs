@@ -41,6 +41,10 @@ pub struct Line {
     /// Left out for a step of no operation kind of a plugin (roadmap 2.47), as `author` when empty.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub operation: Option<super::Operation>,
+    /// The name of a transaction a program sent to the host, or may send ([`Txn::sent`]): one sent
+    /// again is known by it. Left out when empty, as `author`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub sent: String,
     pub ops: Vec<LineOp>,
 }
 
@@ -66,6 +70,11 @@ impl LineOp {
 }
 
 impl Line {
+    /// Whether the line only names what an op set whole ([`LineOp::Fields`]): a replay does not have it.
+    pub fn lacks_values(&self) -> bool {
+        self.ops.iter().any(|op| !matches!(op, LineOp::Typed(_)))
+    }
+
     /// The line of `txn` with the sequence number `seq`, written by `client` in `session` at
     /// the time `time_ms` (milliseconds since 1970, UTC).
     pub fn at(seq: u64, client: u16, session: &str, txn: &Txn, time_ms: u64) -> Line {
@@ -79,6 +88,7 @@ impl Line {
             author: String::new(),
             command: txn.command.clone(),
             operation: txn.operation.clone(),
+            sent: txn.sent.clone(),
             ops: txn.ops.iter().map(LineOp::of).collect(),
         }
     }

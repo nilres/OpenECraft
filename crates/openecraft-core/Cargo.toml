@@ -21,6 +21,13 @@ miniz_oxide = "0.9"
 sha2 = "0.10"
 blake3 = "1"
 rmp-serde = { version = "1", optional = true }
+# The keys and challenges of a project hosted on a share (`store::share::wire`): the random
+# numbers of the operating system; `wasm_js` takes the browser's, so that core builds there.
+getrandom = { version = "0.4", features = ["wasm_js"] }
+# The connections of a share (`store::share::wire`, `store::share::peer`): a key pair of X25519
+# per connection for forward secrecy, and the Ed25519 key of each user on each computer.
+x25519-dalek = { version = "2", default-features = false, features = ["static_secrets", "zeroize"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize"] }
 
 [features]
 # The test kit (`testkit`) for the tests of crates above core that build projects the way core tests do.
