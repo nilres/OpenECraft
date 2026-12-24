@@ -289,6 +289,7 @@ pub fn shield_text(c: &Cable, s: &Shield) -> String {
     match s.extent {
         ShieldExtent::All => tr_fmt!("{}: over all cores", name),
         ShieldExtent::External => tr_fmt!("{}: external", name),
+        ShieldExtent::None => tr_fmt!("{}: none", name),
         ShieldExtent::Group => {
             let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
             tr_fmt!("{}: over the cores {}", name, cores.join(" "))
@@ -307,7 +308,9 @@ fn ends(prj: &Project, c: &Connection) -> Option<String> {
     (there(c.a) && there(c.b)).then(|| format!("{} - {}", netlist::pin_designation(prj, c.a), netlist::pin_designation(prj, c.b)))
 }
 
-/// The cores (cable, designation) that a wire or a pre-planned connection of the drawing names.
+/// The cores (cable, designation) that a wire or a pre-planned connection of the drawing names. Since
+/// plan 2.29 PR 3b-2 a wire names one only where it keeps its field (`line::settle`: parallel cores of one
+/// key, a core given twice); the step of an edit writes its row from it, so the row is only shown.
 pub fn named_cores(prj: &Project) -> std::collections::HashSet<(String, String)> {
     let mut out = std::collections::HashSet::new();
     for pg in &prj.pages {
