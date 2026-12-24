@@ -1457,8 +1457,8 @@ impl Session {
         self.stored.is_some() && self.guest.is_none() && !self.lost && !self.raise.held && !self.discarded && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
     }
 
-    /// The history state the folder holds, confirmed by its file system or not yet.
-    fn in_folder(&self) -> Option<u64> {
+    /// The history state the folder holds (or the file of the last Save), confirmed by its file system or not yet.
+    pub fn in_folder(&self) -> Option<u64> {
         self.unconfirmed.map(|(at, _)| at).or(self.saved)
     }
 

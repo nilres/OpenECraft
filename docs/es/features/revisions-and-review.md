@@ -127,3 +127,19 @@ segunda vez trae de vuelta lo que el proyecto cambió o eliminó desde entonces,
 trabajando, cree una rama nueva. El título y la barra de estado nombran la rama mostrada. Las ramas se guardan en `branches/` de la carpeta, no en git;
 la línea de comandos y MCP tienen las mismas funciones (`branch_create` y las demás), y un agente de IA puede
 mantenerse en una rama propia (`OPENECRAFT_MCP_BRANCH`).
+
+## Git
+
+*Git* (junto a *Ramas del proyecto*, solo escritorio) muestra el estado del repositorio git en el que está una carpeta de
+proyecto o un proyecto dividido: su rama, cuántos commits va por delante y por detrás de su rama upstream (según el
+último fetch), una fusión o un rebase en curso, y los cambios desde el último commit por página y objeto en lugar de
+archivos. Un clic en un objeto lleva a él, un clic en sus propiedades cambiadas muestra los valores anteriores y nuevos en
+la comparación, y *Comparar con el último commit* los muestra todos allí. El panel vuelve a leer el estado tras cada
+escritura de la carpeta, cuando el editor recibe el foco y con *Actualizar*. Solo lee: haga commit, pull y push con git
+mismo.
+
+El panel usa el git instalado en el equipo y lo dice cuando no hay ninguno. Para un proyecto que no está en ningún
+repositorio nombra los dos comandos que crean uno. Los programas que nombran los ajustes del propio repositorio nunca se
+ejecutan, porque una carpeta de otra persona puede traerlos: donde git necesitaría uno para leer los cambios (un filtro),
+el panel lista esos ajustes en lugar del estado. El mismo estado para scripts y agentes de IA: `git_status`
+([línea de comandos](../command-line.md)).

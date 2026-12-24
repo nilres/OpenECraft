@@ -117,3 +117,18 @@ keeps its start after a merge: merging it a second time brings back what the pro
 is asked about first; for more work make a new branch. The title and the status bar name the branch shown. Branches are
 kept in `branches/` of the folder, not in git; the command line and MCP have the same functions (`branch_create` and
 the others), and an AI agent can be kept on a branch of its own (`OPENECRAFT_MCP_BRANCH`).
+
+## Git
+
+*Git* (beside *Project branches*, desktop only) shows the state of the git repository a project folder or split project is
+in: its branch, how many commits it is ahead of and behind its upstream branch (as of the last fetch), a merge or rebase
+under way, and the changes since the last commit by page and object instead of files. A click on an object goes to it,
+a click on its changed properties shows the old and the new values in the Compare pane, and *Compare with the last commit*
+shows all of them there. The pane reads the state again after every write of the folder, when the editor gets the
+focus and with *Refresh*. It only reads: commit, pull and push with git itself.
+
+The pane uses the git installed on the computer and says so when there is none. For a project in no
+repository it names the two commands that set one up. Programs that the settings of the repository itself name are never
+run, as a folder from someone else can bring them: where git would need one to read the changes (a filter), the pane
+lists the settings instead of the state. The same state for scripts and AI agents: `git_status`
+([command line](../command-line.md)).
