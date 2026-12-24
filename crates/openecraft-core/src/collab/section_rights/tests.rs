@@ -4,6 +4,8 @@ use crate::geom::p;
 use crate::model::prop_value::PropValue;
 use crate::model::properties::PropId;
 use crate::forms::{ReportRoot, ViewDef};
+use crate::model::panel::{Enclosure, PanelItem};
+use crate::model::wiring::WiringMark;
 use crate::model::{CableDef, DeviceData, PageKind, TextItem};
 use openecraft_parts::access::Entry;
 
@@ -286,6 +288,81 @@ fn a_right_on_the_whole_project_does_not_widen_the_one_on_a_section() {
     judge(&drawing, &prj, |p| p.pages[0].description = "mine".into()).unwrap();
     refused(&drawing, &prj, "Edit project data", |p| p.devices.get_mut("-K1").unwrap().description = "mine".into());
     assert!(drawing.reaches(ProjectRight::EditPages) && !drawing.reaches(ProjectRight::EditProject) && !drawing.reaches(ProjectRight::View));
+}
+
+/// `-K9` has property values but no data row: the symbols, the name and the id are all there is to see of it.
+#[test]
+fn a_device_is_not_taken_into_the_section_under_another_tag() {
+    let mut prj = plant();
+    ["-K1", "-K9"].iter().for_each(|t| _ = prj.devices.remove(*t));
+    let id = |tag: &str| prj.device_id(tag).unwrap();
+    let mixed = rights(&[entry("Plant", &[ProjectRight::EditPages]), entry("Plant/Cabinet A", &[ProjectRight::EditProject])]);
+    let retagged = |p: &mut Project, tag: &str| {
+        p.pages[0].symbols[1].set_tag(tag);
+        p.pages[2].symbols[0].set_tag(tag);
+        let had = p.names.remove("-K9").unwrap();
+        p.names.insert(tag.into(), had);
+    };
+    // Renamed where it is: the pages right gives it. Renamed and moved: it would come in.
+    judge(&mixed, &prj, |p| retagged(p, "-K99")).unwrap();
+    refused(&mixed, &prj, "-K9 would come into", |p| {
+        retagged(p, "-K99");
+        let coil = p.pages[2].symbols.remove(0);
+        p.pages[1].symbols.push(coil);
+    });
+    // The other way round, and the ids of two devices swapped.
+    refused(&mixed, &prj, "-K1 would leave", |p| {
+        crate::ops::rename_device(p, "-K1", "-K5");
+        let coil = p.pages[0].symbols.remove(0);
+        p.pages[2].symbols.push(coil);
+    });
+    refused(&mixed, &prj, "the working sections", |p| {
+        let (one, nine) = (id("-K1"), id("-K9"));
+        ["-K1", "-K9"].iter().for_each(|t| _ = p.names.remove(*t));
+        p.names.insert("-K1".into(), nine);
+        p.names.insert("-K9".into(), one);
+    });
+}
+
+#[test]
+fn a_device_of_the_section_is_renamed_in_the_data_of_the_whole_project() {
+    let mut prj = plant();
+    let items = ["-K1", "-K9"].iter().zip(3001..).map(|(tag, id)| PanelItem { id, tag: tag.to_string(), ..Default::default() }).collect();
+    prj.layout.enclosures.push(Enclosure { id: 3000, items, ..Default::default() });
+    prj.wiring_marks.push(WiringMark { from: "-K1:13".into(), to: "-K9:A1".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let me = on("Cabinet A");
+    let rename = |p: &mut Project| crate::ops::rename_device(p, "-K1", "-K5");
+    let saved = judge(&me, &prj, |p| {
+        rename(p);
+        p.devices.get_mut("-K5").unwrap().description = "Main contactor".into();
+    })
+    .unwrap();
+    assert_eq!((saved.layout.enclosures[0].items[0].tag.as_str(), saved.wiring_marks[0].from.as_str()), ("-K5", "-K5:13"));
+    // A chain of renames, as renumbering makes it.
+    judge(&me, &prj, |p| {
+        crate::ops::rename_device(p, "-K2", "-K3");
+        crate::ops::rename_device(p, "-K1", "-K2");
+    })
+    .unwrap();
+    // Nothing else of that data goes with a rename, and no other device.
+    refused(&me, &prj, "layout", |p| {
+        rename(p);
+        p.layout.enclosures[0].items[1].x += 10.0;
+    });
+    refused(&me, &prj, "wiring_marks", |p| {
+        rename(p);
+        p.wiring_marks.clear();
+    });
+    refused(&me, &prj, "-K9", |p| crate::ops::rename_device(p, "-K9", "-K7"));
+    refused(&me, &prj, "-K9", |p| {
+        rename(p);
+        crate::ops::rename_device(p, "-K9", "-K7");
+    });
+    // Both rights are needed: the symbols are the pages', the data row and the layout the project's.
+    for one in EDIT {
+        assert!(judge(&rights(&[entry("Plant/Cabinet A", &[one])]), &prj, rename).is_err(), "{one:?}");
+    }
 }
 
 #[test]

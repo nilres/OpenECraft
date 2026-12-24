@@ -1312,6 +1312,16 @@ async fn access(State(state): State<AppState>, ClientIp(client): ClientIp, heade
     Ok(Json(server.access.settings()))
 }
 
+/// The access settings of the file `path`. A grant on a working section that would not do what it says is a warning: such
+/// a scope had no meaning before there were sections, and the file worked.
+pub fn open_access(path: &std::path::Path) -> std::io::Result<AccessFile<ProjectRight>> {
+    let access = AccessFile::open(path, Default::default())?;
+    if let Err(e) = check_section_grants(&access.config.policy) {
+        log::warn!("access settings: {e}");
+    }
+    Ok(access)
+}
+
 async fn save_access(State(state): State<AppState>, ClientIp(client): ClientIp, headers: HeaderMap, Json(policy): Json<Policy<ProjectRight>>) -> Result<Json<Settings<ProjectRight>>> {
     let (mut server, caller) = server(&state, &headers)?;
     caller.admin(client)?;

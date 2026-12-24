@@ -55,4 +55,5 @@ report definitions with groups and total rows made from the objects of a section
 - **Boundaries.** A connection between a section and the rest is listed in the sections of both its ends. For rights an object
   belongs to its page and to its device or cable (PR 2).
 - **Cost.** A list evaluates every section and each pair of them. Rights evaluate the
-  granted sections twice per save, not per operation.
+  granted sections twice per save, not per operation. A save that renames devices named in the data of the whole
+  project walks the project once per rename.

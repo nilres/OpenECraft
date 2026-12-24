@@ -370,13 +370,15 @@ reason, and nothing of it is stored.
   cables may change, so that renaming a device reaches all its symbols.
 - **New objects** have to be in the section once they are there.
 - **Moves:** nothing that exists may come into the sections or leave them, whatever change does it.
-- **Data of the whole project** (parts, settings, forms, panel layout, the order of the pages) is refused.
+- **Data of the whole project** (parts, settings, forms, panel layout, the order of the pages) is refused. Only the
+  tag of a device of the section follows there when a user with both edit rights renames it.
 - **The working sections themselves** cannot be changed by a user with a grant on one, not even with the right to edit
   the whole project data: a wider filter would widen the grant.
 - A section that does not exist holds nothing, and one whose filter fails refuses the save.
 
 Administrators set these grants in the settings file or in *Administration › Access rights*. A grant on a section cannot
-deny, and its role needs one of the two edit rights: the server refuses other settings. The editor does not mark what is
+deny, and its role needs one of the two edit rights: the page refuses other settings, and
+the server warns of them in its log when it starts with a file that has them. The editor does not mark what is
 outside the section; the save says it.
 
 ## The settings file

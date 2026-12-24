@@ -9,6 +9,7 @@ use crate::engine::{diff, FieldValue, Object, PropRef, TypedOp, PROJECT};
 use crate::model::prop_rows::PropRows;
 use crate::model::structure::Structures;
 use crate::model::{ByDevice, Cable, Page, Project, SymbolInst};
+use crate::ops::rename_device;
 use crate::properties::keep_device_symbols;
 use crate::structure::page_full_name;
 use crate::working_sections::{all, cables_of, members, Members};
@@ -21,7 +22,8 @@ pub fn section_scope(scope: &str) -> Option<(&str, &str)> {
     scope.split_once('/').map(|(project, section)| (project.trim(), section.trim()))
 }
 
-/// Refuses grants on a working section that would not do what they say.
+/// Refuses grants on a working section that would not do what they say. In settings that hold them already they do no
+/// harm: a denial takes the right away in the whole project, the others give nothing.
 pub fn check_section_grants(policy: &Policy<ProjectRight>) -> Result<(), String> {
     for g in &policy.grants {
         let Some((project, section)) = section_scope(g.scope()) else { continue };
@@ -116,18 +118,31 @@ impl SectionRights {
         if !all(before).eq(all(after)) {
             return Err(tr("Working sections are changed only by users whose rights are not limited to one").into());
         }
-        let judge = Judge {
-            was: Side::of(before),
-            now: Side::of(after),
-            pages: Limit::of(ProjectRight::EditPages, &self.pages, before, after)?,
-            data: Limit::of(ProjectRight::EditProject, &self.data, before, after)?,
+        let judge = self.judge(before, before, after)?;
+        let ops = diff(before, after);
+        let judged = ops.iter().try_for_each(|op| judge.op(op));
+        // A rename also changes the data of the whole project that names the device: the rest is judged without it.
+        match judged.is_err().then(|| judge.renamed(&ops)).flatten() {
+            Some(renamed) => {
+                let judge = self.judge(before, &renamed, after)?;
+                diff(&renamed, after).iter().try_for_each(|op| judge.op(op))?;
+            }
+            None => judged?,
+        }
+        judge.pages.iter().chain(&judge.data).try_for_each(|limit| judge.unmoved(limit))
+    }
+
+    /// The judge of the change from `was` to `now`, with the sections `defs` defines.
+    fn judge<'a>(&'a self, defs: &Project, was: &'a Project, now: &'a Project) -> Result<Judge<'a>, String> {
+        Ok(Judge {
+            was: Side::of(was),
+            now: Side::of(now),
+            pages: Limit::of(ProjectRight::EditPages, &self.pages, defs, [was, now])?,
+            data: Limit::of(ProjectRight::EditProject, &self.data, defs, [was, now])?,
             review: self.review,
-            ids: before.object_ids().into_iter().collect(),
-            off_pages: before.ids_off_pages().into_iter().collect(),
-        };
-        diff(before, after).iter().try_for_each(|op| judge.op(op))?;
-        let judged = judge.pages.iter().chain(&judge.data).try_for_each(|limit| judge.unmoved(limit));
-        judged
+            ids: was.object_ids().into_iter().collect(),
+            off_pages: was.ids_off_pages().into_iter().collect(),
+        })
     }
 }
 
@@ -179,9 +194,9 @@ struct Limit<'a> {
 }
 
 impl<'a> Limit<'a> {
-    /// The sections are those `before` defines, in both states.
-    fn of(right: ProjectRight, reach: &'a Reach, before: &Project, after: &Project) -> Result<Option<Limit<'a>>, String> {
-        reach.as_ref().map(|sections| Ok(Limit { right, sections, held: [Held::of(before, before, sections)?, Held::of(before, after, sections)?] })).transpose()
+    /// The sections are those `defs` defines, in both states.
+    fn of(right: ProjectRight, reach: &'a Reach, defs: &Project, [was, now]: [&Project; 2]) -> Result<Option<Limit<'a>>, String> {
+        reach.as_ref().map(|sections| Ok(Limit { right, sections, held: [Held::of(defs, was, sections)?, Held::of(defs, now, sections)?] })).transpose()
     }
 
     fn outside(&self, what: &str) -> String {
@@ -314,6 +329,23 @@ impl Judge<'_> {
             TypedOp::ForeignKey { .. } => self.project("foreign_keys"),
             TypedOp::Move { .. } | TypedOp::RenameSegment { .. } | TypedOp::Allocate { .. } | TypedOp::SwitchOption { .. } => self.both("pages"),
         }
+    }
+
+    /// The project before with the devices renamed that both rights hold before and after, as [`rename_device`] does it
+    /// everywhere; none without such a device. A tag that is in use is not taken, nor one a cable has too.
+    // shortcut: a walk over the project per rename, once a save is refused without them; rename them in one walk if
+    // saves that renumber a large section get slow.
+    fn renamed(&self, ops: &[TypedOp]) -> Option<Project> {
+        let mut out: Option<Project> = None;
+        for op in ops {
+            let TypedOp::RenameDevice { before, after, .. } = op else { continue };
+            let held = [&self.pages, &self.data].into_iter().flatten().all(|l| l.held[0].devices.contains(before) && l.held[1].devices.contains(after));
+            let in_use = |prj: &Project| prj.device_tags().contains(after.as_str());
+            if held && !self.was.cables.contains(before.as_str()) && !in_use(out.as_ref().unwrap_or(self.was.prj)) {
+                rename_device(out.get_or_insert_with(|| self.was.prj.clone()), before, after);
+            }
+        }
+        out
     }
 
     /// Data of the project as a whole: only with the right on all of it.
@@ -501,7 +533,13 @@ impl Judge<'_> {
         let cable = |t: &String| (self.was.cables.contains(t.as_str()) && self.now.cables.contains(t.as_str())).then(|| names(t.clone(), is.cables.contains(t)));
         let moved = was.pages.symmetric_difference(&is.pages).find_map(page);
         let moved = moved.or_else(|| was.devices.symmetric_difference(&is.devices).find_map(device));
-        moved.or_else(|| was.cables.symmetric_difference(&is.cables).find_map(cable)).map_or(Ok(()), Err)
+        let moved = moved.or_else(|| was.cables.symmetric_difference(&is.cables).find_map(cable));
+        // A device is its hidden id, whatever tag it has now.
+        let had = &self.was.prj.names;
+        let retagged = self.now.prj.names.iter().filter(|(tag, id)| had.get(tag.as_str()) != Some(*id));
+        let mut from = retagged.flat_map(|(tag, id)| had.iter().filter(move |(_, old)| *old == id).map(move |(old, _)| (old, tag)));
+        let renamed = || from.find(|(old, tag)| was.devices.contains(*old) != is.devices.contains(*tag)).map(|(old, tag)| names(old.clone(), is.devices.contains(tag)));
+        moved.or_else(renamed).map_or(Ok(()), Err)
     }
 }
 

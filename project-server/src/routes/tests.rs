@@ -1678,6 +1678,20 @@ async fn a_grant_on_a_working_section_edits_only_its_objects() {
     assert!(settings(&with(&app, "GET", "/api/v1/access", TOKEN, &()).await.1).is_empty());
 }
 
+/// Settings from before there were grants on sections: a scope with a `/` meant nothing.
+#[test]
+fn access_settings_with_a_useless_section_grant_are_read_with_a_warning() {
+    let path = std::env::temp_dir().join(format!("oec-section-grants-{}.json", std::process::id()));
+    let lines = logged("Customer/Plant 1");
+    for grant in [r#"{"subject":{"user":"sue"},"role":"viewer","scope":"Customer/Plant 1"}"#, r#"{"subject":{"user":"sue"},"role":"editor","scope":"Customer/Plant 1","deny":true}"#] {
+        std::fs::write(&path, format!(r#"{{"grants":[{grant}]}}"#)).unwrap();
+        let access = open_access(&path).unwrap_or_else(|e| panic!("{grant}: {e}"));
+        assert_eq!(access.config.policy.grants.len(), 1);
+    }
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(lines().len(), 2, "{:?}", lines());
+}
+
 /// The messages logged by all tests of the program.
 struct LoggedLines(Mutex<Vec<String>>);
 

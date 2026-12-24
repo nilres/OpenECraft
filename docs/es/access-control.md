@@ -407,14 +407,15 @@ con el motivo y no se almacena nada de él.
 - **Los objetos nuevos** tienen que estar en la sección en cuanto existen.
 - **Movimientos:** nada de lo existente puede entrar en las secciones ni salir de ellas, sea cual sea el cambio.
 - **Los datos de todo el proyecto** (artículos, ajustes, formularios, disposición del armario, el orden de las páginas) se
-  rechazan.
+  rechazan. Solo la designación de un dispositivo de la sección cambia también allí cuando lo renombra un usuario con los
+  dos derechos de edición.
 - **Las propias secciones de trabajo** no las puede cambiar un usuario con una asignación sobre una de ellas, ni siquiera
   con el derecho a editar los datos de todo el proyecto: un filtro más amplio ampliaría la asignación.
 - Una sección que no existe no contiene nada, y una cuyo filtro falla rechaza el guardado.
 
 Los administradores establecen estas asignaciones en el archivo de ajustes o en *Administración › Derechos de acceso*. Una
-asignación sobre una sección no puede denegar, y su rol necesita uno de los dos derechos de edición: el servidor rechaza
-otros ajustes. El editor no señala lo que queda fuera de la sección; lo dice el guardado.
+asignación sobre una sección no puede denegar, y su rol necesita uno de los dos derechos de edición: la página rechaza
+otros ajustes, y el servidor avisa de ellos en su registro cuando arranca con un archivo que los contiene. El editor no señala lo que queda fuera de la sección; lo dice el guardado.
 
 ## El archivo de ajustes
 

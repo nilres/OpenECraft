@@ -409,14 +409,16 @@ l'enregistrement entier est refusé avec la raison, et rien n'en est stocké.
 - **Les nouveaux objets** doivent être dans la section dès qu'ils existent.
 - **Déplacements :** rien d'existant ne peut entrer dans les sections ni en sortir, quelle que soit la modification.
 - **Les données du projet entier** (articles, paramètres, formulaires, implantation de l'armoire, ordre des pages) sont
-  refusées.
+  refusées. Seul le repère d'un appareil de la section y suit quand un utilisateur qui a les deux droits de modification le
+  renomme.
 - **Les sections de travail elles-mêmes** ne peuvent pas être modifiées par un utilisateur qui a une attribution sur l'une
   d'elles, même avec le droit de modifier les données du projet entier : un filtre plus large élargirait l'attribution.
 - Une section qui n'existe pas ne contient rien, et une section dont le filtre échoue refuse l'enregistrement.
 
 Les administrateurs définissent ces attributions dans le fichier de paramètres ou dans *Administration › Droits
 d'accès*. Une attribution sur une section ne peut pas refuser, et son rôle doit avoir l'un des deux droits de
-modification : le serveur refuse les autres réglages. L'éditeur ne signale pas ce qui est hors de la section ;
+modification : la page refuse les autres réglages, et le serveur les signale dans son journal lorsqu'il démarre avec un
+fichier qui en contient. L'éditeur ne signale pas ce qui est hors de la section ;
 l'enregistrement le dit.
 
 ## Le fichier de paramètres

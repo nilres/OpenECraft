@@ -410,14 +410,16 @@ ganze Speichern mit dem Grund abgelehnt, und nichts davon wird abgelegt.
 - **Neue Objekte** müssen im Abschnitt liegen, sobald es sie gibt.
 - **Verschieben:** Nichts Vorhandenes darf in die Abschnitte kommen oder sie verlassen, gleich durch welche Änderung.
 - **Daten des ganzen Projekts** (Artikel, Einstellungen, Formulare, Schaltschrankaufbau, die Reihenfolge der Seiten)
-  werden abgelehnt.
+  werden abgelehnt. Nur das Kennzeichen eines Betriebsmittels des Abschnitts zieht dort mit, wenn ein Benutzer mit beiden
+  Bearbeitungsrechten es umbenennt.
 - **Die Arbeitsabschnitte selbst** kann ein Benutzer mit einer Zuweisung auf einen davon nicht ändern, auch nicht mit dem
   Recht, die Daten des ganzen Projekts zu bearbeiten: Ein weiterer Filter würde die Zuweisung erweitern.
 - Ein Abschnitt, den es nicht gibt, enthält nichts, und einer, dessen Filter fehlschlägt, lehnt das Speichern ab.
 
 Administratoren setzen diese Zuweisungen in der Einstellungsdatei oder unter *Verwaltung › Zugriffsrechte*. Eine Zuweisung
 auf einen Abschnitt kann nichts verweigern, und ihre Rolle braucht eines der beiden Bearbeitungsrechte: Andere
-Einstellungen lehnt der Server ab. Der Editor kennzeichnet nicht, was außerhalb des Abschnitts liegt; das Speichern sagt
+Einstellungen lehnt die Seite ab, und der Server warnt im Protokoll vor ihnen, wenn er mit einer Datei startet, die sie
+enthält. Der Editor kennzeichnet nicht, was außerhalb des Abschnitts liegt; das Speichern sagt
 es.
 
 ## Die Einstellungsdatei
