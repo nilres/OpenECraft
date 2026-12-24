@@ -3493,11 +3493,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (project server, revision {})	{}（项目服务器，修订 {}）
 {} (revision {})	{}（修订 {}）
-{} (spare)	{}（备用）
 {} (standard {})	{}（标准 {}）
 {} (subproject of {})	{}（{} 的子项目）
 {} (template of the user)	{}（用户模板）
-{} (unused)	{}（未使用）
 {} ({} open)	{}（{} 个待翻译）
 {} / {} mm  (column {})	{} / {} mm  （列 {}）
 {} PLC function texts updated	已更新 {} 个 PLC 功能文本

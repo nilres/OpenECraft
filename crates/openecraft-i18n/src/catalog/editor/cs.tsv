@@ -3612,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
 {} (project server, revision {})	{} (projektový server, revize {})
 {} (revision {})	{} (revize {})
-{} (spare)	{} (rezerva)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (podprojekt projektu {})
 {} (template of the user)	{} (šablona uživatele)
-{} (unused)	{} (nepoužito)
 {} ({} open)	{} ({} otevřených)
 {} / {} mm  (column {})	{} / {} mm  (sloupec {})
 {} PLC function texts updated	Aktualizováno textů funkcí PLC: {}

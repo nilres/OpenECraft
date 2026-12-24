@@ -247,7 +247,13 @@ check, each the object `issue:<key>` of its finding; names `issue.severity`, `is
 `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) and `comments` (root `comment`:
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
 `comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
-Review pane show. A project keeps views of its own (`forms.view_defs`), which `define_view`
+Review pane show. The views `plc` (root `plc_point`: the channels of the PLC cards, also those no symbol stands
+for; names `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`, `channel.text`,
+`channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (root `strip_terminal`: terminals and
+spare terminals; `strip.tag`, `strip.terminal`, `strip.spare`) and `plugs` (root `plug_contact`: pins and unused
+pins of the plug parts; `plug.tag`, `plug.pin`, `plug.connected`, `plug.placed`) are those of the PLC and the
+Strips / plugs pane; each of their rows is the object `place:<kind>:<tag>:<designation>`, the same before and after
+it is placed. A project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below

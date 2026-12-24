@@ -3612,11 +3612,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (project server, revision {})	{} (server di progetto, revisione {})
 {} (revision {})	{} (revisione {})
-{} (spare)	{} (riserva)
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (sottoprogetto di {})
 {} (template of the user)	{} (modello dell'utente)
-{} (unused)	{} (inutilizzato)
 {} ({} open)	{} ({} aperti)
 {} / {} mm  (column {})	{} / {} mm  (colonna {})
 {} PLC function texts updated	{} testi funzione PLC aggiornati

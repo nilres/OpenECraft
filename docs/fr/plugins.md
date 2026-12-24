@@ -239,7 +239,13 @@ leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severi
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) et `comments`
 (racine `comment` : les commentaires de la revue, `comment:<id>` ; noms `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) sont ce que montrent le volet
-Messages et la liste du volet Révision. Un projet garde ses
+Messages et la liste du volet Révision. Les vues `plc` (racine `plc_point` : les canaux des cartes API, aussi ceux
+sans symbole ; noms `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`,
+`channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (racine
+`strip_terminal` : bornes et bornes de réserve ; `strip.tag`, `strip.terminal`, `strip.spare`) et `plugs` (racine
+`plug_contact` : broches et broches inutilisées des articles de connecteur ; `plug.tag`, `plug.pin`,
+`plug.connected`, `plug.placed`) sont celles des volets API et Borniers / connecteurs ; chacune de leurs lignes est
+l'objet `place:<kind>:<tag>:<designation>`, le même avant et après son placement. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime ; renommer une propriété réécrit leurs formats qui la lisent. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
 (`Plugins::view_of` en trouve une par son nom) ; un nom déjà listé est omis. `list_views`

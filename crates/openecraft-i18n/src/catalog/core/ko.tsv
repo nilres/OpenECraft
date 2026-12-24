@@ -2600,6 +2600,7 @@ yellow	노랑
 {} (rear)	{}(후면)
 {} (routed)	{}(배선 경로)
 {} (set on another wire of this connection)	{}(이 연결의 다른 전선에 설정됨)
+{} (unused)	{}(사용 안 함)
 {} ({}) is not connected to the equipotential bonding	{}({})이(가) 등전위 본딩에 연결되어 있지 않습니다
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 및 {}은(는) 모두 단자대, 플러그 또는 PLC 카드이므로 결합할 수 없습니다
 {} and {} are not selective	{}와(과) {}이(가) 선택 차단되지 않습니다

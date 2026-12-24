@@ -237,7 +237,13 @@ Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `is
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) und `comments`
 (Wurzel `comment`: die Kommentare des Reviews, `comment:<id>`; Namen `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) zeigen der Bereich Meldungen
-und die Liste des Bereichs Kommentare. Ein Projekt
+und die Liste des Bereichs Kommentare. Die Ansichten `plc` (Wurzel `plc_point`: die Kanäle der SPS-Karten, auch
+die ohne Symbol; Namen `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`,
+`channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (Wurzel
+`strip_terminal`: Klemmen und Reserveklemmen; `strip.tag`, `strip.terminal`, `strip.spare`) und `plugs` (Wurzel
+`plug_contact`: Stifte und unbenutzte Stifte der Steckerartikel; `plug.tag`, `plug.pin`, `plug.connected`,
+`plug.placed`) sind die der Bereiche SPS und Klemmleisten / Stecker; jede ihrer Zeilen ist das Objekt
+`place:<kind>:<tag>:<designation>`, vor und nach dem Platzieren dasselbe. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.

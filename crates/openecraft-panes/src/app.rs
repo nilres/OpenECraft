@@ -50,6 +50,8 @@ pub mod find_ui;
 pub mod help_pane;
 pub mod insert_center_ui;
 pub mod navigator;
+pub mod plc_pane;
+pub mod strips_pane;
 pub mod devices_pane;
 pub mod numbering_ui;
 pub mod properties_panel;

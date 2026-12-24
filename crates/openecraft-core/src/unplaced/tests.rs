@@ -84,3 +84,29 @@ fn a_project_symbol_stands_for_a_part_with_the_same_connection_points() {
     part.functions.clear();
     assert!(part_symbol_as(&prj, &part, "user:three").is_ok(), "a part without connection points takes any symbol");
 }
+
+/// The channels of each card in a project with the symbols of that card alone.
+fn channels_card_by_card(prj: &Project) -> Vec<Unplaced> {
+    crate::plc::cards(prj)
+        .into_iter()
+        .flat_map(|card| {
+            let mut alone = prj.clone();
+            for pg in &mut alone.pages {
+                pg.symbols.retain(|s| s.tag == card);
+            }
+            plc_channels(&alone).into_iter().filter(move |u| u.tag == card).collect::<Vec<_>>()
+        })
+        .collect()
+}
+
+#[test]
+fn the_channels_of_a_card_do_not_depend_on_the_other_cards() {
+    let samples = std::iter::once(demo_project()).chain(crate::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    let mut found = 0;
+    for (i, prj) in samples.enumerate() {
+        let channels = plc_channels(&prj);
+        found += channels.len();
+        assert_eq!(channels, channels_card_by_card(&prj), "sample {i}");
+    }
+    assert!(found > 5, "{found}");
+}

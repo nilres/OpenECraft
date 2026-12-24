@@ -999,6 +999,7 @@ the file exists already	файл уже існує
 this is a folder	це папка
 yes	так
 {} %	{} %
+{} (spare)	{} (резерв)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну

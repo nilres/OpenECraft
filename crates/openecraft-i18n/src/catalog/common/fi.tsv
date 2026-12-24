@@ -1098,6 +1098,7 @@ the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
 yes	kyllä
 {} %	{} %
+{} (spare)	{} (vara)
 {} ({})	{} ({})
 {} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
 {} cannot be changed for a function definition	Kohdetta {} ei voi muuttaa toimintomäärityksessä

@@ -991,6 +991,7 @@ the file exists already	文件已存在
 this is a folder	这是一个文件夹
 yes	是
 {} %	{} %
+{} (spare)	{}（备用）
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} 已有安装平面 {}
 {} cannot be operated by hand	{} 无法手动操作

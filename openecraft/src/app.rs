@@ -180,6 +180,10 @@ pub struct App {
     connections_pane: openecraft_panes::app::connections_pane::ConnectionsPane,
     /// The Cables pane (roadmap 2.41 PR 5).
     cables_pane: openecraft_panes::app::cables_pane::CablesPane,
+    /// The PLC pane (roadmap 2.41 PR 6).
+    plc_pane: openecraft_panes::app::plc_pane::PlcPane,
+    /// The Strips / plugs pane (roadmap 2.41 PR 6).
+    strips_pane: openecraft_panes::app::strips_pane::StripsPane,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
@@ -697,6 +701,8 @@ impl App {
             devices_pane: Default::default(),
             connections_pane: Default::default(),
             cables_pane: Default::default(),
+            plc_pane: Default::default(),
+            strips_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
@@ -2271,6 +2277,8 @@ impl eframe::App for App {
         self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
         self.connections_pane.update(&mut self.session, &self.plugins);
         self.cables_pane.update(&mut self.session, &self.plugins);
+        self.plc_pane.update(&mut self.session, &self.plugins);
+        self.strips_pane.update(&mut self.session, &self.plugins);
         self.check_ui.update(&mut self.session, &self.plugins);
         self.review_ui.update(&mut self.session, &self.plugins);
         let idx = std::mem::take(&mut self.session.index);

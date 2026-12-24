@@ -3611,11 +3611,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (project server, revision {})	{} (сервер проєктів, ревізія {})
 {} (revision {})	{} (ревізія {})
-{} (spare)	{} (резерв)
 {} (standard {})	{} (стандарт {})
 {} (subproject of {})	{} (підпроєкт {})
 {} (template of the user)	{} (шаблон користувача)
-{} (unused)	{} (не використовується)
 {} ({} open)	{} ({} відкрито)
 {} / {} mm  (column {})	{} / {} мм  (стовпець {})
 {} PLC function texts updated	Оновлено текстів функцій ПЛК: {}

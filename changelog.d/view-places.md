@@ -1,0 +1,1 @@
+- **PLC, terminal strips and plugs as views:** `list_views` and `run_view` offer the views `plc`, `terminal_strips` and `plugs`, which the PLC and the Strips / plugs pane show: the channels, terminals and pins of the project with the free channels, spare terminals and unused pins. The two panes no longer read the whole project on every frame.

@@ -20,7 +20,7 @@ pub fn property(key:&str)->Option<(&str,usize)> {
 }
 
 fn source(prj:&Project,id:u64,index:usize)->Option<&SymbolInst> {
-    let symbol=prj.pages.iter().flat_map(|p|&p.symbols).find(|s|s.id==id)?;
+    let (_,symbol)=crate::properties::find_symbol(prj,id)?;
     (index<prj.symbol(&symbol.sym)?.plc_channels.len()).then_some(symbol)
 }
 
@@ -54,6 +54,8 @@ pub fn placed_for(prj:&Project,tag:Option<&str>)->Vec<(usize,usize,usize)> {
 pub fn index(prj:&Project,id:u64,index:usize)->Option<u16> {
     let symbol=source(prj,id,index)?;
     if let Some(index)=symbol.plc_bindings.get(&index).and_then(|b|b.index) {return Some(index);}
+    // A channel of its own is its only representation.
+    if group(symbol,index).is_none() {return prj.symbol(&symbol.sym)?.plc_channels.get(index).map(|c|c.index);}
     let mut candidates=references(prj,id,index);
     candidates.sort_by_key(|(pi,si,index)| {
         let s=&prj.pages[*pi].symbols[*si];
@@ -67,14 +69,13 @@ pub fn references(prj:&Project,id:u64,index:usize)->Vec<(usize,usize,usize)> {
     let Some(symbol)=source(prj,id,index) else {return Vec::new();};
     let binding=group(symbol,index);
     let mut result=Vec::new();
-    for (pi,page) in prj.pages.iter().enumerate() {
-        for (si,s) in page.symbols.iter().enumerate() {
-            if s.id==id && binding.is_none() {result.push((pi,si,index));}
-            else if let Some((tag,group))=&binding {
-                if &s.tag==tag {
-                    result.extend(s.plc_bindings.iter().filter(|(_,b)|&b.group==group).map(|(index,_)|(pi,si,*index)));
-                }
-            }
+    if let Some((tag,group))=&binding {
+        for (pi,si) in crate::properties::plc_bound(prj,tag) {
+            result.extend(prj.pages[pi].symbols[si].plc_bindings.iter().filter(|(_,b)|&b.group==group).map(|(index,_)|(pi,si,*index)));
+        }
+    } else {
+        for (pi,page) in prj.pages.iter().enumerate() {
+            result.extend(page.symbols.iter().enumerate().filter(|(_,s)|s.id==id).map(|(si,_)|(pi,si,index)));
         }
     }
     result.sort_by_key(|(pi,si,index)|!prj.pages[*pi].symbols[*si].plc_bindings.get(index).is_some_and(|b|b.primary));

@@ -991,6 +991,7 @@ the file exists already	파일이 이미 있습니다
 this is a folder	폴더입니다
 yes	예
 {} %	{} %
+{} (spare)	{}(예비)
 {} ({})	{}({})
 {} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다

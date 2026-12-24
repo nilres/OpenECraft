@@ -8,7 +8,7 @@
 //! the pages and the device table changed and no page counts its columns on from those before it
 //! (the place of a device); any other view evaluates all its rows once after a
 //! change, and so does every view that is not local after a change of the language. A view of the
-//! analysis (the numbering units,
+//! analysis (the numbering units, the PLC channels, the plug pins,
 //! [`openecraft_view::needs_analysis`]) is built once per analysis, whatever changed; a view of the
 //! messages again when the messages, the project or the language changed, since a check run of a
 //! part of the project changes the messages of the same analysis.
@@ -110,7 +110,7 @@ impl Views {
                 self.evaluated += match def.root {
                     ReportRoot::Page => prj.pages.len(),
                     ReportRoot::Cable => prj.cables.len(),
-                    ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment => rows.rows.len(),
+                    ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact => rows.rows.len(),
                     _ => idx.devices.len(),
                 };
                 let issues = read.map(|lang| (an.issues.clone(), lang));

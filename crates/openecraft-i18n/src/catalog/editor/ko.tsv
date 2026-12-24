@@ -3496,11 +3496,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (레이아웃에 배치되지 않음)
 {} (project server, revision {})	{}(프로젝트 서버, 개정 {})
 {} (revision {})	{}(개정 {})
-{} (spare)	{}(예비)
 {} (standard {})	{} (표준 {})
 {} (subproject of {})	{}({}의 하위 프로젝트)
 {} (template of the user)	{}(사용자 템플릿)
-{} (unused)	{}(사용 안 함)
 {} ({} open)	{}(미번역 {}개)
 {} / {} mm  (column {})	{} / {} mm  (열 {})
 {} PLC function texts updated	PLC 기능 텍스트 {}개 업데이트됨

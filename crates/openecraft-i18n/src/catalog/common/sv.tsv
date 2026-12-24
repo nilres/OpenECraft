@@ -999,6 +999,7 @@ the file exists already	filen finns redan
 this is a folder	detta är en mapp
 yes	ja
 {} %	{} %
+{} (spare)	{} (reserv)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} cannot be operated by hand	{} kan inte manövreras manuellt

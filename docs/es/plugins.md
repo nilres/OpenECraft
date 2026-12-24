@@ -235,7 +235,13 @@ comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.s
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) y `comments`
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) son lo que muestran el panel
-Mensajes y la lista del panel Comentarios. Un proyecto guarda vistas
+Mensajes y la lista del panel Comentarios. Las vistas `plc` (raíz `plc_point`: los canales de las tarjetas PLC,
+también los que no tienen símbolo; nombres `channel.card`, `channel.address`, `channel.name`, `channel.terminal`,
+`channel.kind`, `channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (raíz
+`strip_terminal`: bornes y bornes de reserva; `strip.tag`, `strip.terminal`, `strip.spare`) y `plugs` (raíz
+`plug_contact`: pines y pines sin usar de los artículos de conector; `plug.tag`, `plug.pin`, `plug.connected`,
+`plug.placed`) son las de los paneles PLC y Regletas / conectores; cada una de sus filas es el objeto
+`place:<kind>:<tag>:<designation>`, el mismo antes y después de colocarlo. Un proyecto guarda vistas
 propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
 renombrar una propiedad reescribe sus formatos que la leen.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto

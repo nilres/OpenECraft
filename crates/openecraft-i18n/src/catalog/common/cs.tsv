@@ -999,6 +999,7 @@ the file exists already	soubor již existuje
 this is a folder	toto je složka
 yes	ano
 {} %	{} %
+{} (spare)	{} (rezerva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně

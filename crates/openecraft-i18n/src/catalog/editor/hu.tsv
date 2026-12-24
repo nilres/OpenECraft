@@ -3617,11 +3617,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (project server, revision {})	{} (projektszerver, {}. revízió)
 {} (revision {})	{} ({}. revízió)
-{} (spare)	{} (tartalék)
 {} (standard {})	{} ({} szabvány)
 {} (subproject of {})	{} ({} alprojektje)
 {} (template of the user)	{} (felhasználói sablon)
-{} (unused)	{} (nem használt)
 {} ({} open)	{} ({} nyitott)
 {} / {} mm  (column {})	{} / {} mm  ({}. oszlop)
 {} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-szimbólumdefiníció beolvasva, {} nincs a fájlban. Importáld újra az alkatrészeket, hogy használják őket.

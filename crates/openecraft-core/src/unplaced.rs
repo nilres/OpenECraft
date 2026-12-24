@@ -6,7 +6,7 @@
 
 use crate::model::Project;
 use crate::parts::{self, FnKind, PartsDb};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// Something to place: the symbol, the device tag, the label (PLC address) and the
 /// connection point designations.
@@ -88,14 +88,24 @@ pub fn part_symbol_as(prj: &Project, part: &parts::Part, key: &str) -> Result<(&
 }
 
 /// Channels of the PLC cards (with a device description) without a symbol, per card
-/// in address order.
+/// in address order. The pages are read once for all cards while the symbols of the devices are kept
+/// (`properties::keep_device_symbols`); without them once more for every channel linked to others.
 pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
     let mut out = Vec::new();
-    let channels=crate::model::plc_hw::bindings::placed(prj);
+    let mut symbols: HashMap<&str, Vec<&crate::model::SymbolInst>> = HashMap::new();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols) {
+        symbols.entry(s.tag.as_str()).or_default().push(s);
+    }
+    let mut channels: HashMap<&str, Vec<(&crate::model::SymbolInst, usize)>> = HashMap::new();
+    for (pi, si, index) in crate::model::plc_hw::bindings::placed(prj) {
+        let s = &prj.pages[pi].symbols[si];
+        channels.entry(s.tag.as_str()).or_default().push((s, index));
+    }
     for card in crate::plc::cards(prj) {
+        let own = symbols.get(card.as_str()).map(Vec::as_slice).unwrap_or_default();
         let mut families = HashSet::new();
         let mut occupied = HashSet::new();
-        for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == card) {
+        for s in own {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             if let Some(c) = &def.plc_channel {
                 families.insert(c.family.clone());
@@ -113,11 +123,10 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         }
         let Some(desc) = crate::plc_hw::description_of(prj, &card) else { continue };
         let mut placed: HashSet<crate::plc::AddressKey> =
-            prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| s.tag == card).map(|s| crate::plc::address_key(&s.label)).collect();
+            own.iter().map(|s| crate::plc::address_key(&s.label)).collect();
         let mut hardware=HashSet::new();
-        let module=prj.pages.iter().flat_map(|p|&p.symbols).filter(|s|s.tag==card).filter_map(|s|prj.symbol(&s.sym)).max_by_key(|d|d.plc_channels.len());
-        for &(pi,si,index) in &channels {
-            let s=&prj.pages[pi].symbols[si];if s.tag!=card {continue;}
+        let module=own.iter().filter_map(|s|prj.symbol(&s.sym)).max_by_key(|d|d.plc_channels.len());
+        for &(s,index) in channels.get(card.as_str()).into_iter().flatten() {
             let Some(def)=prj.symbol(&s.sym) else {continue;};let c=&def.plc_channels[index];
             if let Some(input)=c.input {
                 let number=crate::model::plc_hw::bindings::index(prj,s.id,index).unwrap_or(c.index);

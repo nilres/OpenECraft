@@ -1,0 +1,134 @@
+use super::*;
+use openecraft_core::engine::Origin;
+use openecraft_core::strips::ElementKind;
+use openecraft_core::symbols::Func;
+use openecraft_core::{plugs, sample};
+
+fn plugins() -> Plugins {
+    Plugins::new(Vec::<String>::new())
+}
+
+/// A session of `prj` with its analysis built.
+fn session(prj: Project) -> Session {
+    let mut s = Session::new(prj, None);
+    s.wait_opened(&plugins());
+    s
+}
+
+/// A line of the pane: its text, the symbol it leads to and the designation it places.
+type Line = (String, Option<(usize, u64)>, Option<String>);
+type Groups = Vec<(String, Vec<Line>)>;
+
+/// The strips the pane drew before it drew the view: read from all pages on every frame.
+fn navigator_strips(prj: &Project) -> Groups {
+    let placed = |tag: &str, label: &str| {
+        prj.pages.iter().enumerate().find_map(|(pi, pg)| {
+            pg.symbols.iter().find(|s| s.tag == tag && s.label == label && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal)).map(|s| (pi, s.id))
+        })
+    };
+    let lines = |tag: &String| {
+        let line = |e: &strips::Element| match &e.kind {
+            ElementKind::Terminal(label) => Some((if e.levels.is_empty() { label.clone() } else { e.designations().join(" / ") }, placed(tag, label), None)),
+            ElementKind::Spare(label) => Some((tr_fmt!("{} (spare)", label), None, Some(label.clone()))),
+            _ => None,
+        };
+        strips::strip_layout(prj, tag).iter().filter_map(line).collect()
+    };
+    strips::strip_tags(prj).iter().map(|tag| (tag.clone(), lines(tag))).collect()
+}
+
+/// The plugs the pane drew before.
+fn navigator_plugs(prj: &Project, an: &Analysis) -> Groups {
+    let line = |r: &plugs::Row| match r.pins.first() {
+        Some(p) => {
+            let targets = [r.socket.as_str(), r.pin.as_str()].iter().filter(|s| !s.is_empty()).copied().collect::<Vec<_>>().join(" | ");
+            (if targets.is_empty() { r.label.clone() } else { format!("{}  › {targets}", r.label) }, Some((p.page, p.id)), None)
+        }
+        None => (tr_fmt!("{} (unused)", r.label), None, Some(r.label.clone())),
+    };
+    plugs::plug_tags(prj).iter().map(|plug| (plug.clone(), plugs::rows(prj, plug, &an.netlist, &an.open).iter().map(line).collect())).collect()
+}
+
+/// What the pane draws now.
+fn pane_groups(pane: &StripsPane) -> (Groups, Groups) {
+    let strips = pane.kept.strips.iter().map(|(tag, list)| (tag.clone(), list.iter().map(|t| (t.title(), t.place, t.spare.then(|| t.label.clone()))).collect()));
+    let plugs = pane.kept.plugs.iter().map(|(tag, list)| (tag.clone(), list.iter().map(|p| (p.title(), p.place, p.place.is_none().then(|| p.label.clone()))).collect()));
+    (strips.collect(), plugs.collect())
+}
+
+fn updated(s: &mut Session) -> StripsPane {
+    let mut pane = StripsPane { shown: true, ..Default::default() };
+    pane.update(s, &plugins());
+    assert_eq!(pane.error, None);
+    pane
+}
+
+/// A frame of the pane as the editor draws it: the views brought up to date, then the pane.
+fn frame(ctx: &egui::Context, pane: &mut StripsPane, s: &mut Session) {
+    pane.update(s, &plugins());
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
+        pane.ui(ui, s, true);
+    })
+    .textures_delta
+    .clear();
+}
+
+#[test]
+fn the_pane_draws_the_strips_and_plugs_of_before_on_every_sample() {
+    let (mut terminals, mut pins) = (0, 0);
+    let samples = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for (i, mut prj) in samples.enumerate() {
+        // The samples couple no plugs: the first two of each are.
+        if let [a, b, ..] = plugs::plug_tags(&prj).as_slice() {
+            plugs::couple(&mut prj, a, b).unwrap();
+        }
+        let mut s = session(prj);
+        let before = (navigator_strips(&s.prj), navigator_plugs(&s.prj, &s.analysis));
+        terminals += before.0.iter().map(|g| g.1.len()).sum::<usize>();
+        pins += before.1.iter().map(|g| g.1.len()).sum::<usize>();
+        assert_eq!(pane_groups(&updated(&mut s)), before, "sample {i}");
+    }
+    assert!(terminals > 5 && pins > 2, "the samples have {terminals} terminals and {pins} pins");
+}
+
+#[test]
+fn a_strip_without_terminals_is_listed_and_shows_its_new_spare() {
+    let mut prj = sample::demo_project();
+    for tag in ["-X0", "-X99"] {
+        prj.strips.insert(tag.into(), Default::default());
+    }
+    let mut s = session(prj);
+    let pane = updated(&mut s);
+    assert_eq!(pane_groups(&pane).0, navigator_strips(&s.prj));
+    assert!(pane.kept.strips.iter().any(|g| g.0 == "-X99" && g.1.is_empty()));
+    s.edit(Origin::default(), "spare", |p| {
+        strips::add_spare(p, "-X99").unwrap();
+    });
+    assert!(!pane.is_current(&s));
+    let strips = updated(&mut s).kept.strips;
+    assert!(strips.iter().any(|g| g.0 == "-X99" && g.1.len() == 1 && g.1[0].spare));
+}
+
+#[test]
+fn an_idle_frame_evaluates_no_terminal_and_an_edit_all_of_them_once() {
+    let ctx = egui::Context::default();
+    let mut s = session(sample::demo_project());
+    let mut pane = StripsPane::default();
+    frame(&ctx, &mut pane, &mut s);
+    assert_eq!(s.views_evaluated(), 0, "the first frame shows the pane, the next one asks for the views");
+    frame(&ctx, &mut pane, &mut s);
+    let all = s.views_evaluated();
+    assert_eq!(all, pane.kept.strips.iter().map(|g| g.1.len()).sum::<usize>() + pane.kept.plugs.iter().map(|g| g.1.len()).sum::<usize>());
+    assert!(all > 0);
+    for _ in 0..3 {
+        frame(&ctx, &mut pane, &mut s);
+    }
+    assert_eq!(s.views_evaluated(), all, "idle frames evaluate no row");
+    let page = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    s.edit(Origin::default(), "move", |p| p.pages[page].symbols[0].pos.x += 8.0);
+    s.refresh(&plugins(), false);
+    for _ in 0..3 {
+        frame(&ctx, &mut pane, &mut s);
+    }
+    assert_eq!(s.views_evaluated(), 2 * all, "once after the edit");
+}
