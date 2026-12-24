@@ -61,8 +61,9 @@ pub fn sign_in(kind: Kind) -> &'static str {
     }
 }
 
-/// A change waiting for the user: what it is, its arguments and the buttons.
-pub fn change_card(ui: &mut egui::Ui, title: &str, args: &Map<String, Value>, chat: &str) -> Option<Allow> {
+/// A change waiting for the user: what it is, its arguments and the buttons. `chat`: the button that allows it for the
+/// chat (or the session); none for a change that is asked for each time.
+pub fn change_card(ui: &mut egui::Ui, title: &str, args: &Map<String, Value>, chat: Option<&str>) -> Option<Allow> {
     let mut allow = None;
     egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, crate::style::warning())).show(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -73,18 +74,20 @@ pub fn change_card(ui: &mut egui::Ui, title: &str, args: &Map<String, Value>, ch
     allow
 }
 
-/// Allow once, for the chat (or the session), always, or skip.
-pub fn allow_buttons(ui: &mut egui::Ui, chat: &str) -> Option<Allow> {
+/// Allow once, for the chat (or the session) and always when `chat` is given, or skip.
+pub fn allow_buttons(ui: &mut egui::Ui, chat: Option<&str>) -> Option<Allow> {
     let mut allow = None;
     ui.horizontal_wrapped(|ui| {
         if ui.button(tr("Allow")).clicked() {
             allow = Some(Allow::Once);
         }
-        if ui.button(chat).clicked() {
-            allow = Some(Allow::Chat);
-        }
-        if ui.button(tr("Always allow")).clicked() {
-            allow = Some(Allow::Always);
+        if let Some(chat) = chat {
+            if ui.button(chat).clicked() {
+                allow = Some(Allow::Chat);
+            }
+            if ui.button(tr("Always allow")).clicked() {
+                allow = Some(Allow::Always);
+            }
         }
         if ui.button(tr("Skip")).clicked() {
             allow = Some(Allow::Skip);

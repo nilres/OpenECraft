@@ -14,7 +14,12 @@ Produkthauptgruppe / Gruppe / Untergruppe, Filter), mit allgemeinen, kaufmännis
 A1/A2, Hauptkontakte, 13/14 Schließer). Die Datenbank liegt
 in einem **Artikelordner**: eine Datei je Artikel, sein Bild und 3D-Modell daneben (der
 Ordner `parts/default/` der App-Daten auf dem Desktop, ein Ordner des privaten
-Dateisystems im Browser). *Einstellungen › Artikeldatenbank* listet die Artikelordner:
+Dateisystems im Browser). Eine Artikelnummer bleibt genau so, wie sie angegeben ist,
+auch mit einem `/`, das Herstellerartikelnummern oft haben (`TB.LNPG/M63`,
+`WAGO.750-306/000-005`). Die Datei des Artikels schreibt dieses `/` als `%2F`
+(`parts/TB/LNPG%2FM63.json`); gelesen wird die Nummer aus der Datei, nie aus ihrem
+Namen. Eine Nummer darf keinen `\` enthalten, nicht mit `/` beginnen oder enden, kein
+`//` und kein Pfadsegment `.` oder `..` haben. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
@@ -60,13 +65,17 @@ wird, so öffnet sich auch eine große Datenbank schnell.
 - **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und
   eine Liste von Links, jeder mit seiner Art (Produktseite, Datenblatt, Handbuch,
   Zertifikat, Zeichnung, 3D-Modell, EPLAN-Daten (EDZ), Gerätebeschreibung (GSD, ESI),
-  Download-Seite) und einem optionalen Namen. Die Dateien bleiben auf der Seite des
-  Herstellers und sind so immer aktuell; die Artikeldetails, das Datenportal und die
-  Webseite des Artikelservers öffnen sie im Browser. Ein Katalog des Artikelservers hat
-  eigene Links (die Download-Seiten des Herstellers). Die mitgelieferten Kataloge geben
-  ihren Artikeln die Produktseite des Herstellers. CSV-Spalte `Links` (`Art Adresse
-  [Name]`, ` | ` dazwischen); BMEcat-Dokumente mit Webadresse und die externen Dokumente
-  von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) werden als Links gelesen und geschrieben.
+  Download-Seite) und einem optionalen Namen. Ein Link kann außerdem eine archivierte
+  Kopie seiner Adresse halten (`archive_url`, eine http- oder https-Aufnahme wie eine
+  Seite der Wayback Machine), falls die Adresse des Herstellers später ausfällt. Die
+  Dateien bleiben auf der Seite des Herstellers und sind so immer aktuell; die
+  Artikeldetails, das Datenportal und die Webseite des Artikelservers öffnen sie im
+  Browser und daneben die archivierte Kopie, wenn eine angegeben ist. Ein Katalog des
+  Artikelservers hat eigene Links (die Download-Seiten des Herstellers). Die
+  mitgelieferten Kataloge geben ihren Artikeln die Produktseite des Herstellers.
+  CSV-Spalte `Links` (`Art Adresse [Name]`, ` | ` dazwischen), ohne die archivierten Kopien; BMEcat-Dokumente mit
+  Webadresse und die externen Dokumente von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …)
+  werden als Links gelesen und geschrieben.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
   sie unter der Baugruppe auf (verschachtelte Baugruppen in jeder Tiefe aufgelöst, im Preis
