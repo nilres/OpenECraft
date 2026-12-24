@@ -371,11 +371,14 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
             v
         })
         .collect();
+    let connections = openecraft_core::netlist::cored(prj, &nl, &open);
+    let cores = openecraft_core::netlist::wire_cores(&connections);
     v["wires"] = pg
         .wires
         .iter()
         .map(|w| {
             let auto = potentials::props_of_wire(prj, &nl, &open, w.id);
+            let (cable, core) = openecraft_core::netlist::wire_core(&cores, pi, w);
             json!({
                 "id": w.id,
                 "from": xy(w.a),
@@ -384,8 +387,8 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
                 "color": w.color,
                 "cross_section": w.cross_section,
                 "class": w.class,
-                "cable": w.cable,
-                "core": w.core,
+                "cable": cable,
+                "core": core,
                 "bezier_offsets": w.bend.map(|b| b.map(xy)),
                 "core_offset": w.core_offset.map(xy),
                 "cable_offset": w.cable_offset.map(xy),

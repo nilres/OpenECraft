@@ -711,11 +711,15 @@ fn value_of(prj: &Project, row: &Row, text: &str) -> Value {
     row.item.as_ref().and_then(|u| u.value(text)).unwrap_or_else(|| value(prj, &row.object, text, &mut true))
 }
 
+/// The wires of each cable by tag: page index, wire id and core.
+pub type CableWires = std::collections::BTreeMap<String, Vec<(usize, u64, String)>>;
+
 /// The place a row leads to, as page and item: the first main function of a device, else its
 /// first auxiliary or other one, its first overview symbol or device box; the first wire of a
-/// numbering unit; the first core of a cable; the target of a message; the symbol of a
+/// numbering unit; the first core of a cable (of the wires of each cable, `cables`:
+/// [`openecraft_core::render::cable_wires`]); the target of a message; the symbol of a
 /// channel, a terminal or a pin.
-pub fn target(idx: &Index, row: &Row) -> Option<(usize, u64)> {
+pub fn target(idx: &Index, cables: &CableWires, row: &Row) -> Option<(usize, u64)> {
     match row.item.as_deref() {
         Some(Item::Unit(unit)) => return unit.wires.first().copied(),
         Some(Item::Issue(i)) => return i.issue.target,
@@ -727,7 +731,7 @@ pub fn target(idx: &Index, row: &Row) -> Option<(usize, u64)> {
     }
     let tag = match &row.object {
         Object::Device(tag) => tag,
-        Object::Cable(tag) => return idx.cable_cores.get(tag)?.first().map(|c| (c.0, c.1)),
+        Object::Cable(tag) => return cables.get(tag)?.first().map(|c| (c.0, c.1)),
         _ => return None,
     };
     let dev = idx.devices.get(tag)?;

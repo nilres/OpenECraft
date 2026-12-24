@@ -422,6 +422,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Kuorma
 Loaded circuits bunched together	Yhteen niputetut kuormitetut piirit
 Loading…	Ladataan…
+Loads	Kuormat
 Location	Sijainti
 Location (+)	Sijainti (+)
 Location along the segment, 0 … 1	Sijainti osuudella, 0 … 1
@@ -1114,6 +1115,7 @@ yes	kyllä
 {} is missing at this revision	{} puuttuu tästä revisiosta
 {} is no 19-inch rack	{} ei ole 19 tuuman räkki
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a number	{} ei ole luku
 {} is not a room	{} ei ole huone
 {} is not defined	{} ei ole määritetty
 {} is used by: {}	Kohdetta {} käyttää: {}

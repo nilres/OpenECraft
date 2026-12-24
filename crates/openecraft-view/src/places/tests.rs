@@ -20,7 +20,7 @@ fn lines(prj: &Project, def: &ViewDef) -> Vec<Line> {
     let found = rows_in(prj, &idx, Some(&an), def).unwrap();
     assert_eq!(found.error, None);
     let key = |o: &Object| if let Object::Place(k) = o { k.clone() } else { panic!("{o:?}") };
-    let out: Vec<Line> = found.rows.iter().map(|r| (key(&r.object), row_title(prj, def, r, false), cells(prj, def, r), target(&idx, r))).collect();
+    let out: Vec<Line> = found.rows.iter().map(|r| (key(&r.object), row_title(prj, def, r, false), cells(prj, def, r), target(&idx, &crate::CableWires::new(), r))).collect();
     assert_eq!(out.iter().map(|l| &l.0).collect::<BTreeSet<_>>().len(), out.len(), "every row has a key of its own");
     assert_eq!(tree(prj, def, &found, &ViewParams::default()).unwrap().count, out.len());
     out

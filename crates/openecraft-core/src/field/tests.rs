@@ -120,6 +120,27 @@ fn classes_fill_and_dividers() {
 }
 
 #[test]
+fn a_closed_segment_is_never_used() {
+    let (mut prj, _, s) = plant();
+    let before = planned(&prj);
+    let close = |prj: &mut Project, id: u64, closed: bool| prj.field.segments.iter_mut().find(|x| x.id == id).unwrap().closed = closed;
+    close(&mut prj, s[0], true);
+    let plan = planned(&prj);
+    assert_eq!(plan.cable("-W1").unwrap().segments, vec![s[2], s[3], s[1]]);
+    assert!(plan.segment(s[0]).is_none() && plan.islands == 1);
+    let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
+    assert!(back.field == prj.field && planned(&back) == plan);
+    // Without another way the cable has none, and the network falls apart.
+    close(&mut prj, s[2], true);
+    let plan = planned(&prj);
+    assert_eq!((&plan.cable("-W1").unwrap().status, plan.islands), (&Status::NoPath, 2));
+    close(&mut prj, s[0], false);
+    close(&mut prj, s[2], false);
+    assert!(planned(&prj) == before);
+    assert!(!serde_json::to_string(&prj.field).unwrap().contains("closed"), "left out when open");
+}
+
+#[test]
 fn drag_chain_bend_radius() {
     let (mut prj, _, s) = plant();
     let f1 = prj.field.segments.iter_mut().find(|x| x.id == s[1]).unwrap();

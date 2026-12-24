@@ -84,6 +84,7 @@ A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un 
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Eine Planungshilfe, kein Nachweis nach einer Norm: der Wartungswert der Beleuchtungsstärke des Raums aus den Lichtverteilungen seiner Leuchten und dem Licht, das seine Flächen und seine Möbel reflektieren, ohne Tageslicht	Une aide à la planification, pas une vérification selon une norme : l'éclairement à maintenir de la salle d'après les distributions lumineuses de ses luminaires et la lumière que ses surfaces et son mobilier réfléchissent, sans lumière du jour	Una ayuda de planificación, no una verificación según una norma: la iluminancia mantenida de la sala a partir de las distribuciones luminosas de sus luminarias y de la luz que reflejan sus superficies y su mobiliario, sin luz natural
 A planning object needs a tag	Ein Planungsobjekt braucht ein Kennzeichen	Un objet de planification a besoin d'un repère	Un objeto de planificación necesita una identificación
 A plot boundary has at least three corners	Eine Grundstücksgrenze hat mindestens drei Ecken	Une limite de terrain a au moins trois sommets	Un límite de parcela tiene al menos tres esquinas
+A plugin keeps a record in the project that names an object, and that object was deleted. The record keeps the ID, so that undoing the deletion makes it whole again. Fix: undo the deletion, let the record name another object, or delete the record.	Ein Plugin hält im Projekt einen Datensatz, der ein Objekt nennt, und dieses Objekt wurde gelöscht. Der Datensatz behält die ID, damit er nach dem Rückgängigmachen der Löschung wieder vollständig ist. Behebung: Die Löschung rückgängig machen, den Datensatz ein anderes Objekt nennen lassen oder den Datensatz löschen.	Un plugin conserve dans le projet un enregistrement qui désigne un objet, et cet objet a été supprimé. L'enregistrement garde l'ID, afin d'être de nouveau complet si la suppression est annulée. Correction : annuler la suppression, faire désigner un autre objet par l'enregistrement ou supprimer l'enregistrement.	Un complemento guarda en el proyecto un registro que nombra un objeto, y ese objeto se eliminó. El registro conserva el ID, para que vuelva a estar completo si se deshace la eliminación. Solución: deshacer la eliminación, hacer que el registro nombre otro objeto o eliminar el registro.
 A port cannot be connected to itself	Ein Port kann nicht mit sich selbst verbunden werden	Un port ne peut pas être relié à lui-même	Un puerto no se puede conectar consigo mismo
 A reflectance lies between 0 and 1	Ein Reflexionsgrad liegt zwischen 0 und 1	Un facteur de réflexion est compris entre 0 et 1	Una reflectancia está entre 0 y 1
 A region cannot belong to a model option	Eine Region kann nicht zu einer Modelloption gehören	Une région ne peut pas appartenir à une option de modèle	Una región no puede pertenecer a una opción de modelo
@@ -1227,9 +1228,11 @@ Inputs from	Eingänge von	Entrées de	Entradas de
 Inputs of symbols	Eingaben von Symbolen	Entrées des symboles	Entradas de símbolos
 Inrush current	Einschaltstrom	Courant d'appel	Corriente de arranque
 Inside (°C)	Innen (°C)	Intérieur (°C)	Interior (°C)
+Inspected circuit {}	Geprüfter Stromkreis {}	Circuit vérifié {}	Circuito inspeccionado {}
 Inspection and test report: SELV, PELV and separation	Prüfprotokoll: SELV, PELV und Schutztrennung	Rapport de vérification : TBTS, TBTP et séparation	Informe de inspección y ensayo: MBTS, MBTP y separación
 Inspection and test report: data	Prüfprotokoll: Daten	Rapport de vérification : données	Informe de inspección y ensayo: datos
 Inspection and test report: summary	Prüfprotokoll: Zusammenfassung	Rapport de vérification : synthèse	Informe de inspección y ensayo: resumen
+Inspection item {}	Punkt des Prüfprotokolls {}	Élément du rapport de vérification {}	Elemento del informe de inspección {}
 Installation altitude	Aufstellhöhe	Altitude d'installation	Altitud de instalación
 Installation circuits	Installationsstromkreise	Circuits d'installation	Circuitos de instalación
 Installation circuits (cable lengths, voltage drop)	Installationsstromkreise (Kabellängen, Spannungsfall)	Circuits d'installation (longueurs de câble, chute de tension)	Circuitos de instalación (longitudes de cable, caída de tensión)
@@ -1390,6 +1393,7 @@ Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
 Living room	Wohnzimmer	Séjour	Salón
 Load calculation	Lastberechnung	Bilan de puissance	Cálculo de cargas
+Load row {}	Lastzeile {}	Ligne de charge {}	Fila de carga {}
 Load tag '{}': letters and digits, not SUP or PLC	Kennzeichen des Verbrauchers '{}': Buchstaben und Ziffern, nicht SUP oder PLC	Repère de la charge « {} » : lettres et chiffres, pas SUP ni PLC	Identificador de la carga '{}': letras y cifras, no SUP ni PLC
 Load tag {} is used twice	Kennzeichen des Verbrauchers {} kommt zweimal vor	Le repère de charge {} est utilisé deux fois	El identificador de carga {} se usa dos veces
 Load {}: power {} kW is not above 0 and up to {} kW	Verbraucher {}: Leistung {} kW liegt nicht über 0 und bis {} kW	Charge {} : la puissance {} kW n'est pas supérieure à 0 et jusqu'à {} kW	Carga {}: la potencia {} kW no es mayor que 0 y hasta {} kW
@@ -1776,6 +1780,7 @@ Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
 Object {} is protected: remove its protection to change or delete it	Objekt {} ist geschützt: Heben Sie den Schutz auf, um es zu ändern oder zu löschen	L'objet {} est protégé : retirez sa protection pour le modifier ou le supprimer	El objeto {} está protegido: quite su protección para cambiarlo o borrarlo
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekte werden nur auf eine Schaltplan-, Übersichts- oder Grafikseite kopiert; Seite {} ist keine davon	Les objets ne sont copiés que sur une page de schéma, de vue d'ensemble ou graphique ; la page {} n'en est pas une	Los objetos solo se copian en una página de esquema, de vista general o gráfica; la página {} no es ninguna de ellas
+Objects of records	Objekte von Datensätzen	Objets des enregistrements	Objetos de registros
 Observer {}	Beobachter {}	Observateur {}	Observador {}
 Office	Büro	Bureau	Oficina
 Ohm	Ohm	Ohm	Ohmio
@@ -2108,6 +2113,7 @@ Power supply (mA)	Spannungsversorgung (mA)	Alimentation (mA)	Fuente de alimentac
 Power supply AC/DC	Netzteil AC/DC	Alimentation AC/DC	Fuente de alimentación AC/DC
 Power supply and transformers	Stromversorgung und Transformatoren	Alimentation et transformateurs	Alimentación y transformadores
 Power supply load budget	Lastbilanz der Netzgeräte	Bilan de charge des alimentations	Balance de carga de las fuentes de alimentación
+Power supply row {}	Netzteilzeile {}	Ligne d'alimentation {}	Fila de la fuente de alimentación {}
 Power supply system (feeders as levels)	Energieversorgungssystem (Abgänge als Ebenen)	Réseau d'alimentation électrique (départs comme niveaux)	Sistema de suministro eléctrico (salidas como niveles)
 PowerPoint presentation	PowerPoint-Präsentation	Présentation PowerPoint	Presentación de PowerPoint
 Pre-arcing energy	Schmelzenergie	Énergie de préarc	Energía de prearco
@@ -2237,6 +2243,7 @@ Reached	Erreicht	Atteint	Alcanzado
 Readability of the pages	Lesbarkeit der Seiten	Lisibilité des pages	Legibilidad de las páginas
 Reception	Empfang	Accueil	Recepción
 Recessed light	Einbauleuchte	Encastré lumineux	Luminaria empotrada
+Record {} ({}): the object of the field {} does not exist	Datensatz {} ({}): Das Objekt des Feldes {} existiert nicht	Enregistrement {} ({}) : l'objet du champ {} n'existe pas	Registro {} ({}): el objeto del campo {} no existe
 Rectangular punch	Rechteckstempel	Poinçon rectangulaire	Punzón rectangular
 Rectifier	Gleichrichter	Redresseur	Rectificador
 Rectifier / inverter AC/DC, bidirectional	Gleich- / Wechselrichter AC/DC, bidirektional	Redresseur / onduleur AC/DC, bidirectionnel	Rectificador / inversor AC/DC, bidireccional
@@ -2677,6 +2684,7 @@ Switch-disconnector 4-pole, automatic tripping	Lasttrennschalter 4-polig, selbst
 Switch-disconnector 4-pole, rotary operated	Lasttrennschalter 4-polig, Drehantrieb	Interrupteur-sectionneur 4 pôles, à commande rotative	Interruptor-seccionador 4 polos, de mando giratorio
 Switches / Sensors	Schalter / Sensoren	Interrupteurs / capteurs	Interruptores / sensores
 Switches, pushbuttons	Schalter, Taster	Interrupteurs, boutons-poussoirs	Interruptores, pulsadores
+Switchgear assembly {}	Schaltgerätekombination {}	Ensemble d'appareillage {}	Conjunto de aparamenta {}
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
@@ -3638,7 +3646,6 @@ yellow	gelb	jaune	amarillo
 {} is not a connection point, e.g. -K1:13	{} ist kein Anschluss, z. B. -K1:13	{} n'est pas un point de connexion, p. ex. -K1:13	{} no es un punto de conexión, p. ej. -K1:13
 {} is not a date	{} ist kein Datum	{} n'est pas une date	{} no es una fecha
 {} is not a name	{} ist kein Name	{} n'est pas un nom	{} no es un nombre
-{} is not a number	{} ist keine Zahl	{} n'est pas un nombre	{} no es un número
 {} is not a picture or PDF file: {}	{} ist keine Bild- oder PDF-Datei: {}	{} n'est pas un fichier image ou PDF : {}	{} no es un archivo de imagen ni PDF: {}
 {} is not a position	{} ist keine Position	{} n'est pas une position	{} no es una posición
 {} is not a position in {}	{} ist keine Position in {}	{} n'est pas une position dans {}	{} no es una posición en {}

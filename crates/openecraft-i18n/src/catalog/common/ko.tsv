@@ -375,6 +375,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	부하
 Loaded circuits bunched together	함께 묶인 부하 회로
 Loading…	로드 중…
+Loads	부하
 Location	위치
 Location (+)	위치 (+)
 Locked	잠김
@@ -1001,6 +1002,7 @@ yes	예
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
+{} is not a number	{}은(는) 숫자가 아닙니다
 {} is not defined	{}이(가) 정의되어 있지 않습니다
 {} is used by: {}	{}을(를) 사용하는 항목: {}
 {} lx	{} lx

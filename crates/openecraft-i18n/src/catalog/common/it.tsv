@@ -381,6 +381,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Utenza
 Loaded circuits bunched together	Circuiti caricati raggruppati
 Loading…	Caricamento…
+Loads	Utenze
 Location	Luogo
 Location (+)	Luogo (+)
 Locked	Bloccato
@@ -1011,6 +1012,7 @@ yes	sì
 {} exists already: pass overwrite to replace it	{} esiste già: passare overwrite per sostituirlo
 {} is missing at this revision	{} manca in questa revisione
 {} is not a PNG or JPEG image	{} non è un'immagine PNG o JPEG
+{} is not a number	{} non è un numero
 {} is not defined	{} non è definito
 {} is used by: {}	{} è usato da: {}
 {} lx	{} lx

@@ -40,6 +40,7 @@ pub mod routing;
 pub mod routing3d;
 pub mod rules;
 pub mod shortcircuit;
+pub mod shortest;
 pub mod sizing;
 pub mod strips;
 pub mod structure_boxes;

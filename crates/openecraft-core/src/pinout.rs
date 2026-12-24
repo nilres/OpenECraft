@@ -4,9 +4,10 @@
 //! plug window and the SVG export; flat cables and their cores on IDC connectors.
 
 use crate::geom::{p, P};
+use std::collections::HashMap;
 use crate::issue::{Issue, Severity};
 use crate::model::*;
-use crate::netlist::Netlist;
+use crate::netlist::{Connection, Netlist};
 use crate::plugs::Pin;
 use crate::render::{Draw, Ink, VAnchor};
 use crate::symbols::{Anchor, PinKind};
@@ -132,16 +133,17 @@ pub fn is_idc(prj: &Project, plug: &str) -> bool {
     connector_parts(prj, plug).iter().any(|p| p.tech_value("Termination").is_some_and(|t| t.eq_ignore_ascii_case("IDC")))
 }
 
-fn end(prj: &Project, nl: &Netlist, open: &Netlist, pins: &[Pin], side: Side, targets: String) -> End {
+fn end(prj: &Project, nl: &Netlist, open: &Netlist, cores: &HashMap<(usize, u64), (&str, &str)>, pins: &[Pin], side: Side, targets: String) -> End {
     let mut e = End { targets, ..Default::default() };
-    let Some(w) = side_points(pins, side).into_iter().find_map(|(p, conn)| wire_at(prj, p.page, p.sym, conn)) else { return e };
+    let Some((page, w)) = side_points(pins, side).into_iter().find_map(|(p, conn)| Some((p.page, wire_at(prj, p.page, p.sym, conn)?))) else { return e };
     let auto = crate::potentials::props_of_wire(prj, nl, open, w.id);
     e.color = auto.color;
-    if let Some(c) = prj.cable(&w.cable).filter(|_| !w.core.is_empty()) {
-        e.core = format!("{}:{}", crate::structure::relative(&prj.pages[pins[0].page], &c.tag), w.core);
+    let (cable, core) = crate::netlist::wire_core(cores, page, w);
+    if let Some(c) = prj.cable(cable).filter(|_| !core.is_empty()) {
+        e.core = format!("{}:{}", crate::structure::relative(&prj.pages[pins[0].page], &c.tag), core);
         // shortcut: the marking of a ribbon cable shows only here, not on the page; move it into `potentials::net_values` when the page should show it.
         if !matches!(auto.color_source, crate::potentials::Source::Manual | crate::potentials::Source::Cable(_)) && is_ribbon(prj, c) {
-            e.color = if w.core == "1" { "RD".into() } else { "GY".into() };
+            e.color = if core == "1" { "RD".into() } else { "GY".into() };
         }
     }
     e.rgb = crate::potentials::Palette::of(prj).parts(&e.color);
@@ -155,8 +157,9 @@ fn named_potential(prj: &Project, nl: &Netlist, pins: &[Pin]) -> Option<String> 
 
 /// Pin-out of a plug: the pins of its part in face order (unused ones as spares),
 /// then pins of the schematic the part does not have. `nl`: potentials, `open`:
-/// plug sides apart.
-pub fn pinout(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Pinout {
+/// plug sides apart; `connections`: those of the cable cores at least ([`crate::netlist::cored`]).
+pub fn pinout(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist, connections: &[Connection]) -> Pinout {
+    let cores = crate::netlist::wire_cores(connections);
     let parts = connector_parts(prj, plug);
     let rows: Vec<crate::plugs::Row> = crate::plugs::rows(prj, plug, nl, open).into_iter().filter(|r| !r.pins.is_empty()).collect();
     let mut labels: Vec<String> = parts.first().map(|p| plug_pins(p)).unwrap_or_default();
@@ -182,8 +185,8 @@ pub fn pinout(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Pinout
                 pins: r.pins.clone(),
                 potential: named_potential(prj, nl, &r.pins).unwrap_or_default(),
                 function_text: r.function_text.clone(),
-                socket: end(prj, nl, open, &r.pins, Side::Socket, r.socket.clone()),
-                pin: end(prj, nl, open, &r.pins, Side::Pin, r.pin.clone()),
+                socket: end(prj, nl, open, &cores, &r.pins, Side::Socket, r.socket.clone()),
+                pin: end(prj, nl, open, &cores, &r.pins, Side::Pin, r.pin.clone()),
             },
             None => FacePin { label: label.clone(), slot, pins: Vec::new(), potential: String::new(), function_text: String::new(), socket: End::default(), pin: End::default() },
         })
@@ -228,8 +231,10 @@ pub fn connect_flat_cable(prj: &mut Project, cable: &str, plug: &str, side: Side
 }
 
 /// Pins not on the plug's part, and flat cables on IDC connectors whose cores do not
-/// land on the pins of the same number or whose core count differs from the pins.
-pub fn problems(prj: &Project) -> Vec<Issue> {
+/// land on the pins of the same number or whose core count differs from the pins. `connections`:
+/// those of the cable cores at least ([`crate::netlist::cored`]).
+pub fn problems(prj: &Project, connections: &[Connection]) -> Vec<Issue> {
+    let cores = crate::netlist::wire_cores(connections);
     let mut v = Vec::new();
     for plug in crate::plugs::plug_tags(prj) {
         let parts = connector_parts(prj, &plug);
@@ -252,9 +257,10 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         for pin in &pins {
             for (p, conn) in side_points(std::slice::from_ref(pin), Side::Socket).into_iter().chain(side_points(std::slice::from_ref(pin), Side::Pin)) {
                 let Some(w) = wire_at(prj, p.page, p.sym, conn) else { continue };
-                let Some(c) = prj.cable(&w.cable).filter(|c| is_flat(prj, c)) else { continue };
-                if w.core != pin.label {
-                    v.push(crate::issue!(Severity::Warning, Some((p.page, p.id)), "{}: core {} of flat cable {} lands on pin {}", plug, w.core, c.tag, pin.label));
+                let (cable, core) = crate::netlist::wire_core(&cores, p.page, w);
+                let Some(c) = prj.cable(cable).filter(|c| is_flat(prj, c)) else { continue };
+                if core != pin.label {
+                    v.push(crate::issue!(Severity::Warning, Some((p.page, p.id)), "{}: core {} of flat cable {} lands on pin {}", plug, core, c.tag, pin.label));
                 }
                 if !cables.contains(&c.tag) {
                     cables.push(c.tag.clone());
@@ -467,7 +473,8 @@ pub fn draw_block(d: &mut dyn Draw, po: &Pinout, origin: P, width: f32) -> f32 {
 /// SVG drawing of the pin-outs of the plugs (all plugs when `plugs` is empty).
 pub fn svg(prj: &Project, nl: &Netlist, open: &Netlist, plugs: &[String]) -> String {
     let tags: Vec<String> = if plugs.is_empty() { crate::plugs::plug_tags(prj) } else { plugs.to_vec() };
-    let pinouts: Vec<Pinout> = tags.iter().map(|t| pinout(prj, t, nl, open)).collect();
+    let connections = crate::netlist::cored(prj, nl, open);
+    let pinouts: Vec<Pinout> = tags.iter().map(|t| pinout(prj, t, nl, open, &connections)).collect();
     let (w, margin) = (210.0, 10.0);
     let h = pinouts.iter().map(block_height).sum::<f32>() + 2.0 * margin;
     crate::svg::drawing_svg(w, h.max(40.0), |d| {

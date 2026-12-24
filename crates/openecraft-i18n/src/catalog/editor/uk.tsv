@@ -547,6 +547,7 @@ Close shared project	Закрити спільний проєкт
 Closed / filled	Замкнений / заповнений
 Closed arrow	Закрита стрілка
 Closed curve	Замкнена крива
+Closed segment	Закрита ділянка
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
 Closes the project, asking to save unsaved changes, and shows the welcome page	Закриває проєкт, пропонуючи зберегти незбережені зміни, і показує початкову сторінку
@@ -1523,7 +1524,6 @@ Load template…	Завантажити шаблон…
 Loading changes…	Завантаження змін…
 Loading the project access…	Завантаження доступу до проєкту…
 Loading the properties of {}…	Завантаження властивостей {}…
-Loads	Навантаження
 Local file	Локальний файл
 Local file: {}	Локальний файл: {}
 Local recovery copy of server project: {}	Локальна копія відновлення проєкту сервера: {}
@@ -1981,6 +1981,7 @@ Open…	Відкрити…
 Operate	Привести в дію
 Operations / year	Циклів комутації / рік
 Option	Параметр
+Option {}	Параметр {}
 Optional	Необов'язковий
 Options	Параметри
 Orbit direction	Напрямок обертання

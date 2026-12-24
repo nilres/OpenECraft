@@ -375,6 +375,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	负载
 Loaded circuits bunched together	成束敷设的带负载回路数
 Loading…	正在加载…
+Loads	负载
 Location	位置
 Location (+)	位置 (+)
 Locked	已锁定
@@ -1001,6 +1002,7 @@ yes	是
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
+{} is not a number	{} 不是数字
 {} is not defined	{} 未定义
 {} is used by: {}	{} 已被以下项使用：{}
 {} lx	{} lx

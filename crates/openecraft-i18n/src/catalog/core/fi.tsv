@@ -1199,9 +1199,11 @@ Input voltage	Tulojännite
 Inputs from	Tulot lähteestä
 Inrush current	Kytkentävirtasysäys
 Inside (°C)	Sisällä (°C)
+Inspected circuit {}	Tarkastettu virtapiiri {}
 Inspection and test report: SELV, PELV and separation	Tarkastus- ja testauspöytäkirja: SELV, PELV ja erotus
 Inspection and test report: data	Tarkastus- ja testauspöytäkirja: tiedot
 Inspection and test report: summary	Tarkastus- ja testauspöytäkirja: yhteenveto
+Inspection item {}	Tarkastuspöytäkirjan kohta {}
 Installation altitude	Asennuskorkeus
 Installation circuits	Asennuspiirit
 Installation circuits (cable lengths, voltage drop)	Asennuspiirit (kaapelipituudet, jännitteenalenema)
@@ -1362,6 +1364,7 @@ Litre per minute	Litra minuutissa
 Litre per second	Litra sekunnissa
 Living room	Olohuone
 Load calculation	Kuormituslaskenta
+Load row {}	Kuormitusrivi {}
 Load tag '{}': letters and digits, not SUP or PLC	Kuorman tunnus '{}': vain kirjaimia ja numeroita, ei SUP tai PLC
 Load tag {} is used twice	Kuorman tunnus {} esiintyy kahdesti
 Load {}: power {} kW is not above 0 and up to {} kW	Kuorma {}: tehon {} kW on oltava yli 0 ja enintään {} kW
@@ -2074,6 +2077,7 @@ Power supply (mA)	Teholähde (mA)
 Power supply AC/DC	Virtalähde AC/DC
 Power supply and transformers	Virransyöttö ja muuntajat
 Power supply load budget	Virtalähteiden kuormitustase
+Power supply row {}	Teholähderivi {}
 Power supply system (feeders as levels)	Sähkönsyöttöjärjestelmä (lähdöt tasoina)
 PowerPoint presentation	PowerPoint-esitys
 Pre-arcing energy	Sulamisenergia
@@ -2633,6 +2637,7 @@ Switch-disconnector 4-pole, automatic tripping	Kuormanerotin, 4-napainen, automa
 Switch-disconnector 4-pole, rotary operated	Kuormanerotin, 4-napainen, kiertokäyttöinen
 Switches / Sensors	Kytkimet / anturit
 Switches, pushbuttons	Kytkimet, painikkeet
+Switchgear assembly {}	Kojeisto {}
 Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
 Symbol {} belongs to no device: it is no placement of a function	Symboli {} ei kuulu mihinkään laitteeseen: se ei ole toiminnon sijoitus
@@ -3543,7 +3548,6 @@ yellow	keltainen
 {} is not a connection point, e.g. -K1:13	{} ei ole liitäntäpiste, esim. -K1:13
 {} is not a date	{} ei ole päivämäärä
 {} is not a name	{} ei ole nimi
-{} is not a number	{} ei ole luku
 {} is not a picture or PDF file: {}	{} ei ole kuva- tai PDF-tiedosto: {}
 {} is not a position	{} ei ole sijainti
 {} is not a position in {}	{} ei ole sijainti kohteessa {}
