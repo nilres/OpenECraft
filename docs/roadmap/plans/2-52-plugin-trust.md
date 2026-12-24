@@ -54,13 +54,18 @@ what it may do; a signature that does not match is refused; covered by tests.
 ### Digest and signature
 
 - **Digest:** SHA-256 over the sorted list of every file of the plugin folder, each with its path (`/` as separator), its
-  length and its own SHA-256. Only the signature file is left out. A symbolic link, a file that cannot be read and two
+  length and its own SHA-256. Only the signature file and a `.git` folder are left out: installing does not copy `.git`, and
+  in a plugin developed in its repository it changes with every fetch. A symbolic link, a file that cannot be read and two
   paths that differ only in case are errors, never skipped. `plugin.json` is a file like the others, so id, version and
   author are covered.
 - **Signature:** Ed25519 with `ed25519-dalek` 3 (pure Rust, BSD-3-Clause, maintained by dalek-cryptography; its only
   RustSec advisory, RUSTSEC-2022-0093, is fixed since 2.0), checked with `verify_strict`. `plugin.sig.json` holds the public
   key and the signature of a fixed prefix naming the format, followed by the digest. There is no choice of algorithm
   in the file.
+- **Signed as it is installed.** Installing checks a repository out with `core.autocrlf=false`. The working copy of an author
+  may have other line endings, and files Git ignores (`__pycache__`): its digest would match no installation, and rule 1
+  refuses without a question. In a Git working copy `plugin sign` therefore takes the files as they are committed, and
+  refuses while there are changes not committed.
 - **Its own crate**, `openecraft-plugin-trust`, for the digest, the signature, the files and the gate: `openecraft-api` keeps
   its short list of dependencies, and the web pages do not get the cryptography.
 - **Checked again before every start** of its program or of a PLC gateway: names and sizes of the files, and the digest again
@@ -85,7 +90,7 @@ what it may do; a signature that does not match is refused; covered by tests.
 
 ### The company set
 
-- **`plugins.json` beside the company settings file**, so it is at the company level, and older versions of OpENECraft do
+- **`plugins.json` beside the company settings file**, so it is at the company level, and older versions of OpenECraft do
   not report an unknown setting: `{ "plugins": [{ "id", "source", "folder", "version", "digest" }], "keys": [{ "name", "key" }] }`.
 - **An entry without `digest` needs a company signature and its exact `version`.** A tag in a repository can be moved, a digest cannot.
 - **Installed like any other plugin** (2.51) into the plugins folder of the computer when missing or when it is not what the entry names,
@@ -121,7 +126,8 @@ Stacked on #1636, in this order.
    every start, `plugin sign` and `plugin key` for authors (the private key goes to a file the user names, never into the
    plugin folder). The gate has all five rules, the set before the signature; the front ends pass it without a set, keys or
    answers and let rule 5 load as today, because asking starts with PR 2 and 3 and no state in between may hold a plugin
-   back without a way to answer. *Done when:* tests show that a changed, an added and a removed file are refused, an
+   back without a way to answer. *Done when:* tests show that a changed, an added and a removed file are refused, a
+   plugin signed in a working copy with CRLF line endings and ignored files matches once installed from its repository, an
    unknown key and a missing signature ask, a file changed after loading stops the plugin and its gateway, and a plugin
    held back was never started (its program would leave a file).
 2. **The answer on the command line.** `trusted-plugins.json`, `plugin trust`, notes, refusals for MCP and the protected
