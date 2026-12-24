@@ -8,7 +8,8 @@ use super::{add_ctx_commands, info, CtxSpec};
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::ext::{Export, PlcBackend, PlcKind, PlcLinkFn};
+use openecraft_core::ext::{Check, Export, PlcBackend, PlcKind, PlcLinkFn};
+use openecraft_core::issue::Issue;
 use openecraft_core::model::simulation::{Motion, Scenario, Step};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
@@ -77,6 +78,16 @@ fn report(reg: &mut Registry, models: &Models, name: &str, title: &'static str, 
     reg.reads(&[Area::Pages, Area::Rest, Area::Netlist], Some(Arc::new(move || models_stamp(&stamp))), move |rd| Ok(table(&rd.view(&[Area::Pages, Area::Rest]), rd.netlist(), &current(&m))));
 }
 
+/// A check of the simulation: it declares what [`report`] declares.
+fn check(reg: &mut Registry, models: &Models, name: &str, title: &'static str, issues: fn(&Project, &Netlist, &[Model]) -> Vec<Issue>) {
+    use openecraft_core::report_queries::Area;
+    let (m, stamp) = (models.clone(), models.clone());
+    let mut check = Check::reading(name, title, &[Area::Pages, Area::Rest, Area::Netlist], move |rd| Ok(issues(&rd.view(&[Area::Pages, Area::Rest]), rd.netlist(), &current(&m)))).comparing(move |_| models_stamp(&stamp));
+    let m = models.clone();
+    check.run = Arc::new(move |prj, an| Ok(issues(prj, &an.netlist, &current(&m))));
+    reg.checks.push(check);
+}
+
 pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>");
 
 const SIMULATE: &[Param] = &[optional("scenario", Kind::Str, tr_const!("Name of a scenario of the project to play")), optional("steps", Kind::Str, STEPS)];
@@ -117,13 +128,10 @@ impl Plugin for Simulation {
         reg.command_ctx("list_simulation_devices", tr_const!("Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data"), vec![], move |c, _| {
             Ok(devices(&circuit(c.project(), &current(&m))))
         });
-        let m = self.models.clone();
-        reg.check("simulation_scenarios", tr_const!("Simulation scenarios"), move |prj, an| Ok(reports::scenario_issues(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.check("simulation_program", tr_const!("PLC program of the simulation"), move |prj, an| Ok(reports::program_issues(prj, &an.netlist, &current(&m))));
-        let m = self.models.clone();
-        reg.check("simulation_motions", tr_const!("Motions of the simulation"), move |prj, an| Ok(reports::motion_issues(prj, &an.netlist, &current(&m))));
         let m = &self.models;
+        check(reg, m, "simulation_scenarios", tr_const!("Simulation scenarios"), reports::scenario_issues);
+        check(reg, m, "simulation_program", tr_const!("PLC program of the simulation"), reports::program_issues);
+        check(reg, m, "simulation_motions", tr_const!("Motions of the simulation"), reports::motion_issues);
         report(reg, m, "simulation_operating_point", tr_const!("Simulation: voltages and currents"), reports::operating_point);
         report(reg, m, "simulation_assumptions", tr_const!("Simulation: assumed values"), reports::assumptions);
         report(reg, m, "simulation_scenarios", tr_const!("Simulation: scenarios"), reports::scenarios);
