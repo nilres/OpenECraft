@@ -1645,12 +1645,13 @@ pub fn lay_out(ways: &[Way], cell: f32, obstacles: &[(V3, V3)], channels: &[Chan
             let boxes = obstacles.iter().map(|b| grown(*b, r)).chain(channels.iter().map(|c| grown(c.inside, c.wall + r)));
             boxes.enumerate().filter(|(_, b)| p.windows(2).take(2).any(|s| segment_in_box(s[0], s[1], *b).is_some())).map(|(o, _)| o).collect()
         };
+        // (Not the slant out of a sheath, which may lead back a little already.)
+        let back = |p: &[V3]| -> Vec<usize> { p.windows(3).take(2).enumerate().filter(|(_, s)| dot(sub(s[1], s[0]), sub(s[2], s[1])) < -1e-3).map(|(k, _)| k).collect() };
         for k in 0..2 {
             let (mut p, mut r) = (points.clone(), radii.clone());
             straight_out(&mut p, &mut r, w.straight[k], w.leave[k] != [0.0; 3]);
-            let before = hits(points);
-            let back = p.windows(3).take(2).any(|s| dot(sub(s[1], s[0]), sub(s[2], s[1])) < -1e-3);
-            if back || !hits(&p).iter().all(|o| before.contains(o)) {
+            let (before, turned) = (hits(points), back(points));
+            if !back(&p).iter().all(|k| turned.contains(k)) || !hits(&p).iter().all(|o| before.contains(o)) {
                 (p, r) = (points.clone(), radii.clone());
                 straight_out(&mut p, &mut r, w.straight[k], false);
             }

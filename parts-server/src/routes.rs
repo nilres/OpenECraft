@@ -441,13 +441,17 @@ const MAX_FIELD_LEN: usize = 256;
 const MAX_TEXT_LEN: usize = 20_000;
 
 /// A part number may not be empty, start or end with blanks, hold control characters
-/// or be longer than [`MAX_NUMBER_LEN`].
+/// or a backslash, start or end with `/`, hold `//` or a segment `.` or `..`, or be
+/// longer than [`MAX_NUMBER_LEN`]. A `/` inside the number is allowed.
 fn check_number(number: &str) -> Result<()> {
     if number.trim().is_empty() {
         return Err(bad("part number must not be empty"));
     }
     if number.trim() != number || number.chars().any(char::is_control) {
         return Err(bad(format!("part number '{}' must not start or end with blanks", number.escape_debug())));
+    }
+    if let Some((text, args)) = quality::number_problems(number).into_iter().next() {
+        return Err(bad(quality::fill(text, &args)));
     }
     if number.chars().count() > MAX_NUMBER_LEN {
         let start: String = number.chars().take(20).collect();
