@@ -51,7 +51,7 @@ impl ReadOnly {
             let shut = judge.page(&judge.pages, p.id).err();
             for s in &p.symbols {
                 let texts = || {
-                    let other = SymbolInst { function_text: format!("{} ", s.function_text), ..s.clone() };
+                    let other = SymbolInst { label: format!("{} ", s.label), ..s.clone() };
                     judge.item(p.id, Some(&Object::Symbol(Box::new(s.clone()))), Some(&Object::Symbol(Box::new(other)))).is_err()
                 };
                 if *known.entry((shut.is_some(), owner_of_symbol(s))).or_insert_with(texts) {

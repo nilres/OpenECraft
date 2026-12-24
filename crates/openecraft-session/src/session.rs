@@ -231,6 +231,9 @@ impl HeldCopy {
     }
 }
 
+/// What is read only, of a committed state in a language.
+type ReadOnlyOf = ((u64, openecraft_i18n::Lang), Arc<openecraft_core::collab::ReadOnly>);
+
 pub struct Session {
     pub prj: Prj,
     /// Index of the page shown.
@@ -264,7 +267,7 @@ pub struct Session {
     /// values were synced at.
     block_values_gen: std::cell::Cell<Option<(u64, u64)>>,
     /// [`Session::read_only`] of the committed state and the language it was made for.
-    read_only: std::cell::RefCell<Option<((u64, openecraft_i18n::Lang), Arc<openecraft_core::collab::ReadOnly>)>>,
+    read_only: std::cell::RefCell<Option<ReadOnlyOf>>,
     /// The views asked for, kept to be updated when asked again ([`Session::view`]).
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
