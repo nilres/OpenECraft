@@ -284,6 +284,10 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   that a rename changes the name row alone. The first save or commit of an older folder writes them and removes the files
   named by tags. Older builds refuse a folder of layout 26 by its layout and an archive of it by its file format
   (2026.12.22), so the archive version stays 18.
+- Device groups (split layout 10, folder layout 27, plan 3.25 PR 5): no new kind. The rows of the tables by device are
+  in group files by the IDs of their devices (`data/devices/0.16-31.json`, "Tables by device" below). The first save or
+  commit of an older folder writes them and removes the files of a row each. Older builds refuse a folder of layout 27
+  by its layout and an archive of it by its index layout, so the archive version stays 18.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -539,7 +543,8 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
 
 
 **Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
-split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
+split layout 5 and folder layout 8, the rows of the tables by device since split layout 10 and folder layout 27
+(`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
 are counters 16 to 31 of client 0, a JSON object keyed by `"client.counter"` in the order of the IDs, each record
 with its ID as its first line; `data/cables/order.json` keeps the order of the cable list. The path follows from
 the ID alone, so a record never changes file when others are added or removed. A record above 64 KB in the
@@ -568,8 +573,9 @@ conflict of the order when merged with a branch of layout 5 (`[0.20]`): git cann
 record file went, so the record stays in the group file and has to be deleted again. Not built yet:
 the group size is fixed at 16 (the project setting of 1, 16, 64 or 256 comes with the relayout command), and the
 ranges are plain aligned ranges of the client's counter, not kind blocks: every kind takes its IDs from one
-counter, so a group file of cables holds few cables until `Project::new_id` reserves blocks per kind (with the
-devices, plan 3.25 PR 5). The record files of layout 4 (`data/cables/<x>/<id>.json`, the order naming them by the
+counter, so a group file holds few records of its kind where other objects took the IDs between them, until
+`Project::new_id` reserves blocks per kind. Devices whose IDs were given in one run (an import, a generated
+project, the benchmark: 2,535 devices of 200 pages in 159 group files) fill their groups already. The record files of layout 4 (`data/cables/<x>/<id>.json`, the order naming them by the
 number of the ID) are read, and the first save or commit writes the group files and removes them; older builds
 refuse the result by its index layout, archives included, so the archive version stays.
 
@@ -578,7 +584,7 @@ refuse the result by its index layout, archives included, so the archive version
 text before the first `.` of the number, in upper case; `_` for a number without one). The file holds the number
 exactly as its second line; the name is only a safe form of it and readers never take the number from it. The name
 is ASCII: every byte of the UTF-8 number outside letters, digits and `` -_+=.#()[]{},;'!@$&^`` is written `%` and two
-hex digits (`%` and `~` too), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
+hex digits (`%` and `~` too, `/` as `%2F`), so no file system normalizes a name (NFC, NFD), folds its case or counts it longer,
 and the browser's file access takes every name; a leading dot, a leading or trailing space and a trailing dot are
 written so as well (hidden files, names Windows trims). A reserved name of Windows (`CON`, `PRN`, `AUX`, `NUL`,
 `COM0` to `COM9`, `LPT0` to `LPT9`, and `CONIN$`, `CONOUT$`, which git for Windows refuses, also with an extension)
@@ -614,6 +620,19 @@ device, `~17`, and their files are named by that key (`storage::file_stem`: `dat
 changes its row of `names` and no record file. Layout 8 and before keyed them by tag; such a folder is read as it is,
 and its first save or commit backs it up (`backup.oecz`) and writes every file in the new layout; a save stopped
 halfway is finished when the folder is opened again. Older builds refuse the result by its index layout.
+Since split layout 10 and folder layout 27 (plan 3.25 PR 5) the rows are in group files by the ID of their device
+(`Rule::Group` for the four tables, `storage::split_by_device`): `data/devices/0.16-31.json` is a JSON object keyed by
+`"client.counter"` (`"0.17"`, read back as `~17`), 16 rows a file, a row above 64 KB in `data/devices/0.17.json`, as for the
+cables. A table is a map, so it has no order file; a group file whose last row went stays as `{}` while the table
+writes any file (`storage::kind_written`). A row whose key names no ID (a text another program wrote; the store form
+writes a device without an ID by its tag) keeps a file of its own named by the key as before
+(`data/devices/<x>/<stem>~<hash>.json`): the folder of a table holds group files and such files side by side, and
+`check_files` names one in the file of another text. The files of a row each of layout 9 (`_17~<hash>.json`) are read,
+the first save or commit writes the group files and removes them (`storage::grouped_leftovers`); a row in both (a
+merge of a branch of each layout) is read from its group file; such a file another program changed holds its table
+back as the record files of layout 4 do (`storage::ungrouped`). The merge driver merges a group file row by row
+(`Group<DeviceData>` and the others), and a conflict in it names the device by its tag (`branch::name_devices`).
+Renaming a device changes one line of the index (its row of `names`) and no other file.
 
 **Search index of the parts (built, 3.10).** `store::parts_index`: `.cache/parts-index.json` holds, for every
 library file of a part, its stamp (`storage::stamps`), the number written in it and the
@@ -644,7 +663,7 @@ the one of `catalog.json`. `check` is the quality gate over a folder: a file tha
 (`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
 a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
 refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
-parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). A missing licence is an error only for
+parts as read (`part`, `duplicate`, `number_case`, `file_clash`, the warning `current_power`). A missing licence is an error only for
 the shared parts of OpenECraft (its argument `shared`: the bundled catalogs and what is offered to them). The command line runs it as
 `check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
 `build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files
@@ -1027,13 +1046,63 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   file open in (Windows, SMB) again after a growing wait (`fold::Retry`). On a local disk, under the lock of the
   operating system, the steps stay beside their places: staging needs the session number of a lease and adds a
   rename per removed file.
-  Limits: nothing claims a lease yet (that comes with the guests on a share, 5.11), the heartbeat runs only with
-  the folds, a whole save (`ProjectFolder::save`) checks the lease but is not staged, and a folder a staged step
+  Limits: a whole save (`ProjectFolder::save`) checks the lease but is not staged, and a folder a staged step
   needs is made before the step (a host that lost the lease meanwhile may leave an empty folder behind).
   An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`),
   but not while it works on a branch: `enter_branch` folds and lets go, `leave_branch` reads what changed and hosts or joins again.
-  Limits: a one-shot command line run joins and never hosts; the guests on
-  a network share, the hook installed for the user (3.29) and the browser's tabs come later.
+  Limits: a one-shot command line run joins and never hosts; the hook installed for the user (3.29) and the
+  browser's tabs come later.
+  Built (3.26 PR 5d, guests on a share): an editor that opens a folder on a network share (`share::on_share`: a
+  `\\server\share` path, which the canonical path of a mapped drive is too, or a network mount of
+  `/proc/self/mounts`; `Session::set_share` says so for any folder) claims the lease instead of `.lock`
+  (`share::open`). The first hosts: it listens on every address of its computer and writes the one guests reach
+  it at, a new key of 32 bytes, its program and process into `.session/<n>.json` (`SessionFile::address`, `key`,
+  `app`, `pid`), and a thread renews the heartbeat, in the time of the share (`lease::share_now`), while it runs (`share::Hosting`), also when nobody edits. The
+  next finds the address there and joins it with the requests of one computer (`Request`, `Answer`), sealed
+  (`share::wire`: both sides prove the key with a keyed BLAKE3 hash of two random numbers, then every message is
+  encrypted with a key stream of BLAKE3 and carries a keyed hash; the key never crosses the network). The host
+  flushes every transaction to the share before it publishes it to a guest or confirms it, and checks the lease
+  before it applies a guest's transaction and after the flush (`Host::confirm`, `share::confirmed`, which the
+  session's `apply_for_client` uses): a check that fails, also for a moment (the share), answers nothing, so the
+  guest sends the transaction again instead of taking its step back. A guest whose
+  host closed takes over at once (the lease is handed over); one whose host stopped answering takes over once the
+  heartbeat is older than the lease, replaying the old host's lines though its program may still hold them as live
+  (`replay::pending_taken_over`); so does a program that opens the folder and takes it over
+  (`Session::replay_taken_over`). The new host records how far it read them in `journal/<client>-<session>.cut`
+  (`journal::write_cut`): `journal::segments` reads no line of that session after the cut, `replay::drop_replayed`
+  drops its segments once a fold holds the cut (the lines after it do not reach the history) and
+  `journal::live_floor` leaves the session to the new host. The cut is at least the folded number, so the old host
+  does not send again what the files hold, and it is written for every host before whose session file is still
+  there (`Lease::previous`), but never moved: the last host may have gone before it read or folded what it took
+  over. A program that takes the number and then cannot host hands the folder back at once. The
+  cut stays when its segments go (a few bytes per takeover): a share is not trusted to show the lock of a program
+  asleep on another computer, which may still write its segment again. A new host that cannot read the old host's
+  journal or write the cut does not host (`Session::give_up_share`), and `lease::claim` takes over no host whose
+  session file the share fails to give (read again; only one that does not parse counts as gone). The old host,
+  once its heartbeat or a check of the lease finds the higher number, answers the requests it holds nothing (the
+  guests send them to the new host), closes its listener, drops its journal and follows the new host, sending it
+  its steps journaled after the cut, or without a cut all those after the folded number
+  (`Session::leave_lost_host`), also one that closes before it noticed. A
+  transaction sent to a host, or journaled by one on a share, has a name (`Txn::sent`, `sent` of its line): a
+  host answers one it holds with `Answer::AppliedBefore` (`Journal::number_of`: the lines it recorded or replayed)
+  instead of refusing it as stale, which would drop those queued behind it; a guest looks for those a host folded
+  in the newest days of the history before it sends them again. An editor that can neither
+  host nor join a folder on a share (the share fails for a moment) writes nothing to it, neither journal nor fold,
+  says so and tries again every 2 s (`session::local::Unhosted`): without a lease nothing fences its writes. The
+  session file names the lease of its host (`SessionFile::lease`), and `lease::claim` and `lease::holder` wait for
+  the longer of it and their own. A guest on a share waits for the handshake 10 s and for an answer what the host
+  may take for it and a margin (6 s for `Since`, 80 s for `Apply`), and a closing window waits for its guest's
+  sender at most 5 s (`Guest`), since a host whose computer went sends no reset over a network. The listener of a
+  share takes at most 8 connections of one address that have not proved the key yet
+  (`local::HANDSHAKES_PER_ADDRESS`). The guards exclude each other: `Host::start` hosts no folder whose lease a host
+  holds (`lease::holder`), which `Client::join` joins instead, and `share::open` joins a program that holds `.lock`;
+  each looks again after it took its own. Limits: a key in the session file instead of the certificate of ADR 0008
+  (no crate of the workspace makes one; the connection has no forward secrecy); the claim and the connection run on
+  the session's thread (only a host that has not written its address yet is asked again, `share::Unopened`); a line
+  the old host writes between the new host's read of its journal and the cut is sent again, not replayed; a session
+  file before that does not parse leaves its host's lines to that host; no
+  TCP keepalive (std has none, so the timeouts above bound the waits).
+  Limit: only the editor hosts a share (a long-lived MCP server hosts on a local disk only).
 
 ## Speed of the storage layer
 
@@ -1225,9 +1294,10 @@ What followed from both, before a fold split the touched rows alone (next sectio
 
 - The inputs the history keeps of each revision name the device rows its operations changed by the hidden ID of the
   device (`ChangeSet::records("devices")`). A row whose ID nothing tells and a project replaced make them not known.
-- `Changeset::touched_in` splits only those rows, each into the file by ID the split of the whole table writes of it
-  (`storage::Scope`, `storage::device_path`), and removes a file of the same row by its tag that a merge brought in from
-  a layout before 9. It splits the whole table when the rows are not known, when a row beside them differs (every other
+- `Changeset::touched_in` splits only those rows and the others of their group files, since a group file is written whole
+  (`storage::Scope`, `storage::whole_groups`; before split layout 10 each row had a file), and removes a file of the same
+  row by its tag or ID that a merge brought in from a layout before 10. When the last row of a group file goes, a row
+  that stays is named beside it, so that the commit does not take the table for emptied. It splits the whole table when the rows are not known, when a row beside them differs (every other
   row is compared in memory, since a row missed would never be written) or when the store holds the table as one file.
   A project that lacks IDs of its devices is compared whole.
 - A tag that is another device or cable now (`Project::refs_moved_from`: a rename, a device deleted and made again)
@@ -1238,6 +1308,9 @@ What followed from both, before a fold split the touched rows alone (next sectio
   Any other step ends by settling the texts bound to devices and cables (`Project::settle_device_refs`), on pages and
   in fields that no operation names, so after one every page and every field with files is compared. Only what differs
   is split.
+
+The runs of this section and the next are from before the group files of the devices (split layout 10), with a file for
+each device row; they were not run again since.
 
 One run at 500 pages on 2026-12-23 with this change (on master 6b56b7b61, the same machine as above, again loaded with
 several other builds, so again the counts and the order of magnitude only). The whole save of the same run is the

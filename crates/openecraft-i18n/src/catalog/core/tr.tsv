@@ -964,9 +964,11 @@ Input voltage	Giriş gerilimi
 Inputs from	Girişler şuradan
 Inrush current	Kalkış akımı
 Inside (°C)	İç (°C)
+Inspected circuit {}	Muayene edilen devre {}
 Inspection and test report: SELV, PELV and separation	Muayene ve test raporu: SELV, PELV ve ayırma
 Inspection and test report: data	Muayene ve test raporu: veriler
 Inspection and test report: summary	Muayene ve test raporu: özet
+Inspection item {}	Muayene maddesi {}
 Installation altitude	Kurulum yüksekliği
 Installation date	Montaj tarihi
 Installation device	Tesisat cihazı
@@ -1093,6 +1095,7 @@ Litre per minute	Dakikada litre
 Litre per second	Saniyede litre
 Living room	Oturma odası
 Load calculation	Yük hesabı
+Load row {}	Yük satırı {}
 Loads and power supplies	Yükler ve güç kaynakları
 Loads behind it: {}	Arkasındaki yükler: {}
 Location of the page	Sayfanın konumu
@@ -1663,6 +1666,7 @@ Power supply	Enerji beslemesi
 Power supply AC/DC	Güç kaynağı AC/DC
 Power supply and transformers	Güç kaynağı ve transformatörler
 Power supply load budget	Güç kaynağı yük bilançosu
+Power supply row {}	Güç kaynağı satırı {}
 Power supply system (feeders as levels)	Enerji besleme sistemi (seviye olarak fiderler)
 PowerPoint presentation	PowerPoint sunusu
 Pre-arcing energy	Ön ark enerjisi
@@ -2154,6 +2158,7 @@ Switch-disconnector 4-pole, automatic tripping	Yük ayırıcı 4 kutuplu, otomat
 Switch-disconnector 4-pole, rotary operated	Yük ayırıcı 4 kutuplu, döner kollu
 Switches / Sensors	Anahtarlar / Sensörler
 Switches, pushbuttons	Şalterler, butonlar
+Switchgear assembly {}	Pano {}
 Switching frequency	Anahtarlama frekansı
 Switching output	Anahtarlama çıkışı
 Symbol {} belongs to no device: it is no placement of a function	{} sembolü hiçbir cihaza ait değil: bir fonksiyonun yerleştirmesi değildir
@@ -2711,6 +2716,7 @@ yellow	sarı
 {} (rear)	{} (arka)
 {} (routed)	{} (yönlendirilmiş)
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
+{} (unused)	{} (kullanılmıyor)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil

@@ -929,9 +929,11 @@ Input voltage	입력 전압
 Inputs from	입력 출처
 Inrush current	돌입 전류
 Inside (°C)	내부(°C)
+Inspected circuit {}	검사 회로 {}
 Inspection and test report: SELV, PELV and separation	검사 및 시험 보고서: SELV, PELV 및 분리
 Inspection and test report: data	검사 및 시험 보고서: 데이터
 Inspection and test report: summary	검사 및 시험 보고서: 요약
+Inspection item {}	검사 항목 {}
 Installation altitude	설치 고도
 Installation date	설치일
 Installation device	설치 장치
@@ -1034,6 +1036,7 @@ Litre per minute	분당 리터
 Litre per second	초당 리터
 Living room	거실
 Load calculation	부하 계산
+Load row {}	부하 행 {}
 Loads and power supplies	부하 및 전원 공급 장치
 Loads behind it: {}	하위 부하: {}
 Location of the page	페이지 위치
@@ -1587,6 +1590,7 @@ Power supply	전원 공급
 Power supply AC/DC	전원 공급 장치 AC/DC
 Power supply and transformers	전원 공급 장치 및 변압기
 Power supply load budget	전원 공급 장치 부하 예산
+Power supply row {}	전원 행 {}
 Power supply system (feeders as levels)	전원 계통(피더를 레벨로)
 PowerPoint presentation	PowerPoint 프레젠테이션
 Pre-arcing energy	아크 전 에너지
@@ -2072,6 +2076,7 @@ Switch-disconnector 4-pole, automatic tripping	부하 개폐기 4극, 자동 트
 Switch-disconnector 4-pole, rotary operated	부하 개폐기 4극, 회전 조작
 Switches / Sensors	스위치 / 센서
 Switches, pushbuttons	스위치, 푸시버튼
+Switchgear assembly {}	배전반 {}
 Switching frequency	개폐 빈도
 Switching output	스위칭 출력
 Symbol {} belongs to no device: it is no placement of a function	심볼 {}은(는) 어떤 장치에도 속하지 않습니다: 기능의 배치가 아닙니다
@@ -2600,6 +2605,7 @@ yellow	노랑
 {} (rear)	{}(후면)
 {} (routed)	{}(배선 경로)
 {} (set on another wire of this connection)	{}(이 연결의 다른 전선에 설정됨)
+{} (unused)	{}(사용 안 함)
 {} ({}) is not connected to the equipotential bonding	{}({})이(가) 등전위 본딩에 연결되어 있지 않습니다
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 및 {}은(는) 모두 단자대, 플러그 또는 PLC 카드이므로 결합할 수 없습니다
 {} and {} are not selective	{}와(과) {}이(가) 선택 차단되지 않습니다

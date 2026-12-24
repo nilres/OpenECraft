@@ -23,11 +23,11 @@ fn demo_into(dir: PathBuf, file: &str) -> PathBuf {
     dir
 }
 
-/// The file of the row of the device `tag`, keyed by its id (layout 9).
+/// The group file of the row of the device `tag`, keyed by its id (layout 10).
 fn device_file(dir: &Path, tag: &str) -> PathBuf {
     let on = OnDisk::named(dir).unwrap();
     let id = on.open().unwrap().names.get(tag).copied().unwrap();
-    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"~{id}\""))).unwrap()
+    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"{}\"", openecraft_core::storage::id_key(id)))).unwrap()
 }
 
 fn text(v: Value) -> String {
@@ -645,4 +645,33 @@ fn check_files_takes_every_form_the_reader_takes() {
     let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
     let named: BTreeSet<String> = findings(&err).iter().filter(|f| f["problem"] == "schema").map(|f| f["file"].as_str().unwrap().to_string()).collect();
     assert_eq!(named, BTreeSet::from([format!("pages/{}", other.file_name().unwrap().to_str().unwrap())]), "{err}");
+}
+
+#[test]
+fn an_agent_confirms_a_warned_host_only_when_the_setting_lets_it() {
+    use openecraft_core::store::share::peer::{host_key_confirmed, Device};
+    assert!(!is_on(None) && !is_on(Some("")) && !is_on(Some("false")));
+    assert!(is_on(Some("true")) && is_on(Some(" TRUE ")) && is_on(Some("1")));
+    let key = Device::generate("ann", "PC-1").unwrap().public();
+    let refused = confirm_host_by_agent(&key, false).unwrap_err();
+    assert!(refused.contains("--confirm-host") && refused.contains("OPENECRAFT_AGENTS_CONFIRM_HOST"), "{refused}");
+    assert!(!host_key_confirmed(&key), "a refusal confirms nothing");
+    assert!(confirm_host_by_agent("123 456", true).is_err(), "a code confirms nobody");
+    assert_eq!(confirm_host_by_agent(&key, true).unwrap()["confirmed"], true);
+    assert!(host_key_confirmed(&key));
+}
+
+#[test]
+fn an_agent_lets_a_computer_in_only_when_the_setting_lets_it() {
+    let mut s = session();
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    // The setting is off unless the user turned it on, as in the tests.
+    let refused = run(&mut s, "share_approve", json!({ "code": "123 456" })).unwrap_err();
+    assert!(refused.contains("OPENECRAFT_AGENTS_APPROVE_JOINS") && refused.contains("terminal"), "{refused}");
+    // Keeping one out and reading the requests are free, and so is the user at a terminal: no such request here.
+    assert_eq!(run(&mut s, "share_requests", json!({})).unwrap()["requests"], json!([]));
+    let denied = run(&mut s, "share_deny", json!({ "code": "123 456" })).unwrap_err();
+    s.origin = openecraft_core::engine::Origin::Cli;
+    assert_eq!(run(&mut s, "share_approve", json!({ "code": "123 456" })).unwrap_err(), denied);
+    assert!(!denied.contains("OPENECRAFT"), "{denied}");
 }

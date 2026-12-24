@@ -71,13 +71,13 @@ fn pages_and_records_are_canonical_files() {
     assert!(!split(&copy).unwrap().keys().any(|f| f.contains("next_id")));
     assert!(files.contains_key("data/layout.json"));
 
-    // One file per device and part, a part in the folder of its prefix; the order of the parts is a file of its own.
-    assert_eq!(records(&files, "data/devices").count(), prj.devices.len());
-    // A row is named by the id of its device (layout 9).
-    let tag = prj.devices.keys().next().unwrap();
-    let key = crate::model::device_ref::id_key(prj.complete().names.get(tag).copied().unwrap(), None);
-    let device = text(&files, &record_path("data/devices", &file_stem(&key), true));
-    assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(&key).unwrap())), "{device}");
+    // The rows of the devices in group files by the ids of their devices (layout 10), one file per part, a part in
+    // the folder of its prefix; the order of the parts is a file of its own.
+    let ids: BTreeSet<u64> = prj.devices.keys().map(|tag| prj.complete().names.get(tag).copied().unwrap()).collect();
+    assert_eq!(records(&files, "data/devices").count(), ids.iter().map(|id| group_path("data/devices", *id)).collect::<BTreeSet<_>>().len());
+    let id = *ids.first().unwrap();
+    let device = text(&files, &group_path("data/devices", id));
+    assert!(device.starts_with(&format!("{{\n  \"{}\": {{\n    \"", id_key(id))), "{device}");
     assert_eq!(records(&files, "data/parts").count(), prj.parts.len());
     let order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
     assert_eq!(order, prj.parts.iter().map(|p| part_file::stem(&p.number)).collect::<Vec<_>>());
@@ -99,13 +99,12 @@ fn records_are_spread_over_folders() {
     assert_eq!(record_path("pages", "31", false), "pages/31.json");
     let mut prj = demo_project();
     for i in 0..400 {
-        prj.devices.insert(format!("-K{i}"), Default::default());
+        prj.import_sources.insert(format!("Source {i}"), Default::default());
     }
-    prj.sync_device_ids();
     let files = split(&prj).unwrap();
-    let folders: BTreeSet<&str> = files.keys().filter_map(|p| p.strip_prefix("data/devices/")).filter_map(|p| p.split_once('/')).map(|(folder, _)| folder).collect();
+    let folders: BTreeSet<&str> = files.keys().filter_map(|p| p.strip_prefix("data/import_sources/")).filter_map(|p| p.split_once('/')).map(|(folder, _)| folder).collect();
     assert_eq!(folders.len(), 16);
-    assert_eq!(records(&files, "data/devices").count(), prj.devices.len());
+    assert_eq!(records(&files, "data/import_sources").count(), prj.import_sources.len());
     assert!(join(&files).unwrap().0 == prj);
     // The pages stay in one folder.
     assert!(files.keys().filter(|p| p.starts_with("pages/")).all(|p| p.matches('/').count() == 1));
@@ -136,7 +135,7 @@ fn only_what_changed_since_the_last_project_is_split() {
     let page = format!("pages/{}.json", prj.pages[1].id);
     assert!(files.contains_key(&page) && !kept.covers(&page));
     assert!(kept.covers(&format!("pages/{}.json", prj.pages[0].id)) && kept.covers("data/parts/order.json") && kept.covers("data/layout.json"));
-    assert_eq!(files.keys().filter(|name| name.starts_with("data/devices/")).count(), prj.devices.len());
+    assert_eq!(files.keys().filter(|name| name.starts_with("data/devices/")).count(), whole.keys().filter(|name| name.starts_with("data/devices/")).count());
     // The new embedded file is there; those of what was left out are not looked at.
     assert_eq!(files.keys().filter(|name| name.starts_with("files/")).count(), 1);
     assert!(kept.covers("files/any"));
@@ -397,6 +396,13 @@ fn the_rules_belong_to_the_layout() {
              import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
              property_db:Whole property_rows:Group record_kinds:Whole records:Map report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // The rows of the tables by device in group files by the ids of their devices.
+        (
+            10,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Group electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
+             import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Group plugs:Group preplanning:Whole \
+             property_db:Whole property_rows:Group record_kinds:Whole records:Map report_blocks:Whole review:Whole revisions:Whole strips:Group structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -593,8 +599,11 @@ fn default_objects_write_only_their_keys() {
     assert!(text(&files, &format!("pages/{}.json", page.id)).contains(&format!("  \"symbols\": [\n    {{\n      \"id\": {symbol}\n    }}\n  ],\n")));
     let names = prj.complete().names.clone();
     for (folder, tag) in [("devices", "-K1"), ("strips", "-X1"), ("plugs", "-XS1"), ("plc_cards", "-A1")] {
-        let key = names.get(tag).map_or(tag.to_string(), |id| crate::model::device_ref::id_key(*id, None));
-        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(&key), true)), format!("{{\n  \"{key}\": {{}}\n}}\n"));
+        let (path, key) = match names.get(tag) {
+            Some(id) => (group_path(&format!("data/{folder}"), *id), id_key(*id)),
+            None => (record_path(&format!("data/{folder}"), &file_stem(tag), true), tag.to_string()),
+        };
+        assert_eq!(text(&files, &path), format!("{{\n  \"{key}\": {{}}\n}}\n"));
     }
     for (folder, id, tag) in [("cables", prj.cables[0].id, "-W1"), ("harnesses", prj.harnesses[0].id, "-WH1")] {
         let key = id_key(id);
@@ -1262,9 +1271,25 @@ fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
             let (files, kept) = split_scope(&prj, last, &scope, &nothing_present).unwrap();
             let of = |files: &Files| files.iter().filter(|(name, _)| name.starts_with("data/devices")).map(|(name, content)| (name.clone(), content.clone())).collect::<Files>();
             assert!(of(&files) == of(&whole), "{}", prj.info.name);
-            assert_eq!(files.keys().filter(|name| name.starts_with("data/") || name.starts_with("pages/")).count(), prj.devices.len(), "nothing beside the rows");
+            assert_eq!(files.keys().filter(|name| name.starts_with("data/") || name.starts_with("pages/")).count(), of(&whole).len(), "nothing beside the rows");
             assert!(!kept.covers(&device_path(gone)) && kept.covers(&device_path(other)) && kept.covers("data/layout.json"));
         }
+    }
+}
+
+#[test]
+fn a_device_row_split_alone_brings_the_other_rows_of_its_group_file() {
+    let prj = crate::sample::bench_project(20, crate::sample::BENCH_SEED).complete().into_owned();
+    let whole = split(&prj).unwrap();
+    let group = whole.keys().find(|name| name.starts_with("data/devices/") && parse::<Group<Raw>>(&whole, name).unwrap().0.len() > 1).expect("a group of several rows").clone();
+    let id = prj.devices.keys().map(|tag| prj.names[tag.as_str()]).find(|id| device_path(*id) == group).unwrap();
+    let scope = Scope { devices: Some(BTreeSet::from([id])), ..Default::default() };
+    for last in [None, Some(&prj)] {
+        let (files, kept) = split_scope(&prj, last, &scope, &nothing_present).unwrap();
+        let written: Vec<&String> = files.keys().filter(|name| name.starts_with("data/")).collect();
+        assert_eq!(written, [&group]);
+        assert!(files[&group] == whole[&group], "every row of the group");
+        assert!(whole.keys().filter(|name| name.starts_with("data/devices/")).all(|name| kept.covers(name) == (*name != group)));
     }
 }
 
@@ -1329,14 +1354,15 @@ fn the_files_of_layout_8_are_read_as_before_and_written_with_the_maps_by_id() {
     assert!(read.devices == prj.devices && read.strips == prj.strips && read.plugs == prj.plugs && read.plc_cards == prj.plc_cards);
     assert!(read.layout.laying == prj.layout.laying && read.fluid.links == prj.fluid.links);
     assert!(read.layout.laying.keys().all(|k| k.id().is_some()) && read.fluid.links.keys().all(|k| k.id().is_some()));
-    // Written again: every table by device in files named by the ids, none left under a tag.
+    // Written again: every table by device in group files by the ids, none left under a tag.
     let new = split(&read).unwrap();
     assert!(new == split(&prj).unwrap());
     let (before, after) = (by_device_files(&old), by_device_files(&new));
     assert!(!after.is_empty() && after.iter().all(|name| !before.contains(name)), "{after:?}");
-    assert!(after.iter().all(|name| name.rsplit('/').next().unwrap().starts_with('_')), "{after:?}");
-    // Read as they are, the files of layout 8 are another form of those written now.
-    assert!(only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&old[INDEX]), "data/layout.json"));
+    assert!(after.iter().all(|name| range_file(name)), "{after:?}");
+    // Read as they are, the files of layout 8 are another form of those written now; not the index,
+    // whose builds read the rows a file each.
+    assert!(!only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&old[INDEX]), "data/layout.json"));
 }
 
 #[test]
@@ -1352,8 +1378,164 @@ fn a_device_whose_id_changed_gets_its_row_written_again() {
     again.sync_device_ids();
     assert!(again.devices == prj.devices);
     let (files, _) = split_since(&again, Some(&prj)).unwrap();
-    let key = format!("~{new_id}");
+    let key = format!("\"{}\"", id_key(new_id));
     assert!(files.iter().any(|(name, content)| name.starts_with("data/devices/") && String::from_utf8_lossy(content).contains(&key)), "the row of {tag} is written under its new id");
+}
+
+/// A project may come from anybody (a file, the change of a guest): no name in it leads a file of its folder elsewhere.
+#[test]
+fn no_name_in_a_project_leads_a_file_out_of_its_folder() {
+    let bad = ["../../evil", "..\\..\\evil", "/etc/evil", "C:\\evil", "\\\\server\\share\\evil", "a/../../evil", "..", ".", "CON", "evil\0", "a:b"];
+    for name in bad {
+        let mut prj = project_with_files();
+        prj.info.name = name.into();
+        for page in &mut prj.pages {
+            (page.name, page.location) = (name.into(), name.into());
+        }
+        let evil = || Document { name: name.into(), ..Document::new(&format!("x.{name}"), name.as_bytes()) };
+        if let Some(doc) = prj.pages.iter_mut().rev().find(|p| p.kind == PageKind::Document) {
+            *doc.graphics_mut().document_mut() = Some(evil());
+        }
+        prj.pages[0].graphics_mut().images_mut()[0].file = evil();
+        prj.info.logo = Some(Picture { file: evil(), px: [1, 1] });
+        prj.cables.push(Cable { tag: name.into(), ..Default::default() });
+        for part in &mut prj.parts {
+            part.number = format!("{name}{}", part.number);
+        }
+        for form in &mut prj.forms.title_blocks {
+            form.name = name.into();
+        }
+        let Ok(files) = split(&prj) else { continue };
+        for rel in files.keys() {
+            let safe = std::path::Path::new(rel).components().all(|c| matches!(c, std::path::Component::Normal(_)));
+            assert!(safe && !rel.contains(['\\', ':', '\0']) && !rel.split('/').any(|part| part.is_empty() || part.trim_matches('.').is_empty()), "{name:?} gave {rel:?}");
+        }
+    }
+}
+
+/// The files of a row each of the tables by device (`data/devices/<x>/<stem>.json`).
+fn row_files(files: &Files) -> Vec<&String> {
+    by_device_files(files).into_iter().filter(|name| name.matches('/').count() == 3).collect()
+}
+
+#[test]
+fn the_rows_of_the_tables_by_device_are_in_group_files_by_the_ids_of_their_devices() {
+    let prj = with_keyed_maps(demo_project());
+    let files = split(&prj).unwrap();
+    assert!(row_files(&files).is_empty(), "{:?}", row_files(&files));
+    let names = prj.complete().names.clone();
+    for (tag, row) in prj.devices.iter() {
+        let id = *names.get(tag).unwrap();
+        let group: Group<serde_json::Value> = serde_json::from_slice(&files[&group_path("data/devices", id)]).unwrap();
+        let (_, written) = group.0.iter().find(|(key, _)| *key == id_key(id)).unwrap();
+        assert_eq!(*written, crate::model::split_form(|| serde_json::to_value(row)).unwrap(), "{tag}");
+    }
+    let (read, _) = join(&files).unwrap();
+    assert!(read.devices == prj.devices && read.strips == prj.strips && read.plugs == prj.plugs && read.plc_cards == prj.plc_cards);
+    // The group files of the tables are group files: the merge driver, the open cache and the check take them as such.
+    assert!(by_device_files(&files).iter().all(|name| range_file(name) && group_kind(name).is_some()));
+}
+
+#[test]
+fn a_row_keyed_by_text_keeps_a_file_of_its_own_named_by_the_text() {
+    // A row keyed by a text (another program's, a device without an id) beside one keyed by id.
+    let table = raw(&serde_json::json!({ "-Q99": { "description": "Text" }, "~17": { "description": "Id" }, "~017": { "description": "Not the key of 17" } }));
+    let files = split_by_device(&table, "data/devices", &nothing_present).unwrap();
+    let own = |key: &str| record_path("data/devices", &file_stem(key), true);
+    assert_eq!(files.keys().collect::<Vec<_>>(), [&group_path("data/devices", 17), &own("-Q99"), &own("~017")].into_iter().collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>());
+    assert_eq!(text(&files, &group_path("data/devices", 17)), "{\n  \"0.17\": {\n    \"description\": \"Id\"\n  }\n}\n");
+    let read: serde_json::Value = serde_json::from_str(join_by_device(&files, "data/devices").unwrap().unwrap().get()).unwrap();
+    assert_eq!(read, serde_json::from_str::<serde_json::Value>(table.get()).unwrap());
+    let found = file_check::check(&files, || None);
+    assert!(found.iter().all(|f| f.problem != file_check::Problem::WrongFile), "{found:?}");
+    // In the file of another text: named.
+    let mut moved = files.clone();
+    let content = moved.remove(&own("-Q99")).unwrap();
+    moved.insert(own("-Q98"), content);
+    assert!(file_check::check(&moved, || None).iter().any(|f| f.problem == file_check::Problem::WrongFile && f.file == own("-Q98")));
+}
+
+#[test]
+fn renaming_a_device_changes_one_line_of_one_file() {
+    let mut prj = with_keyed_maps(demo_project());
+    let before = split(&prj).unwrap();
+    let tag = prj.devices.iter().map(|(t, _)| t.clone()).find(|t| prj.names.get(t).is_some()).unwrap();
+    crate::ops::rename_device(&mut prj, &tag, "-K777");
+    let after = split(&prj).unwrap();
+    let changed: Vec<&String> = after.keys().chain(before.keys()).filter(|name| before.get(*name) != after.get(*name)).collect::<BTreeSet<_>>().into_iter().collect();
+    assert_eq!(changed.len(), 1, "{changed:?}");
+    let lines = |files: &Files| text(files, changed[0]).lines().map(str::to_string).collect::<Vec<_>>();
+    let (a, b) = (lines(&before), lines(&after));
+    assert_eq!(a.len(), b.len());
+    assert_eq!(a.iter().zip(&b).filter(|(x, y)| x != y).count(), 1, "{}", changed[0]);
+}
+
+#[test]
+fn the_files_of_layout_9_are_read_as_before_and_written_in_group_files() {
+    let prj = with_keyed_maps(demo_project());
+    let old = layout_9_files(&prj);
+    assert!(!row_files(&old).is_empty() && by_device_files(&old).iter().all(|name| name.matches('/').count() == 3));
+    assert_eq!(is_current(&old[INDEX]), Ok(false));
+    let (read, conv) = join(&old).unwrap();
+    assert!(!conv.converted());
+    assert!(read.devices == prj.devices && read.strips == prj.strips && read.plugs == prj.plugs && read.plc_cards == prj.plc_cards);
+    let new = split(&read).unwrap();
+    assert!(new == split(&prj).unwrap());
+    assert!(row_files(&new).is_empty());
+    // The builds of layout 9 read a group file as one row: the index is no other form of theirs.
+    assert!(!only_reformed(Some(&old[INDEX]), INDEX) && !only_reformed(Some(&old[INDEX]), &by_device_files(&new)[0].clone()));
+    // A file of a row of layout 9 holds what its group file holds now: it can go; with another value it is the other's.
+    for name in row_files(&old) {
+        assert_eq!(ungrouped(name, &old[name], &new), Some(Ungrouped::Same), "{name}");
+    }
+    let name = row_files(&old)[0].clone();
+    let mut other: BTreeMap<String, serde_json::Value> = serde_json::from_slice(&old[&name]).unwrap();
+    other.values_mut().for_each(|row| row["description"] = "Other".into());
+    assert_eq!(ungrouped(&name, &serde_json::to_vec(&other).unwrap(), &new), Some(Ungrouped::Other));
+    // Removed by the first commit of this layout, beside the files of a tag of layout 8 and before.
+    let leftovers = grouped_leftovers(&[&read], &new, &Kept::default());
+    assert!(row_files(&old).iter().all(|name| leftovers.contains(*name)), "{leftovers:?}");
+    // A merge of a branch of each layout holds a row in both: the group file wins.
+    let mut both = old.clone();
+    let mut theirs = read.clone();
+    theirs.devices.values_mut().next().unwrap().description = "Grouped".into();
+    both.extend(split(&theirs).unwrap().into_iter().filter(|(name, _)| range_file(name)));
+    let (merged, _) = join(&both).unwrap();
+    assert!(merged.devices == theirs.devices);
+}
+
+#[test]
+fn a_group_file_of_a_table_by_device_whose_last_row_went_stays_empty() {
+    let prj = with_keyed_maps(demo_project());
+    let files = split(&prj).unwrap();
+    let mut fewer = prj.clone();
+    let tag = fewer.devices.keys().next().unwrap().clone();
+    let id = *fewer.complete().names.get(&tag).unwrap();
+    let group = group_path("data/devices", id);
+    let rows_of_group = fewer.devices.keys().filter(|t| fewer.complete().names.get(*t).is_some_and(|i| group_path("data/devices", *i) == group)).cloned().collect::<Vec<_>>();
+    for t in rows_of_group {
+        fewer.devices.remove(&t);
+    }
+    let new = split(&fewer).unwrap();
+    assert!(!new.contains_key(&group));
+    assert_eq!(emptied_groups(files.keys(), &new).get(&group).map(Vec::as_slice), Some(EMPTY_GROUP.as_bytes()));
+    // No row of the table left: the empty group files go with the others.
+    let mut none = prj.clone();
+    none.devices.clear();
+    let written = split(&none).unwrap();
+    assert!(emptied_groups(files.keys(), &written).keys().all(|name| !name.starts_with("data/devices/")));
+    let removed: BTreeSet<String> = by_device_files(&files).into_iter().filter(|name| name.starts_with("data/devices/") && **name != group).cloned().collect();
+    assert_eq!(groups_of_emptied_kinds([&group], &removed, &written), BTreeSet::from([group.clone()]));
+}
+
+#[test]
+fn the_device_files_of_a_benchmark_project_are_one_per_16_devices() {
+    let prj = crate::sample::bench_project(200, crate::sample::BENCH_SEED).complete().into_owned();
+    let files = split(&prj).unwrap();
+    let devices = prj.devices.keys().filter(|tag| prj.names.get(*tag).is_some()).count();
+    let groups = files.keys().filter(|name| name.starts_with("data/devices/") && range_file(name)).count();
+    assert!(devices > 1000 && row_files(&files).is_empty(), "{devices}");
+    assert!(groups <= devices.div_ceil(GROUP as usize) * 5 / 4, "{devices} devices in {groups} group files");
 }
 
 /// Two branches of a project with a record of a plugin, which neither has the plugin for.

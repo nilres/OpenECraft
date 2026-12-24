@@ -1455,6 +1455,38 @@ eines Schranks ohne Kabelkanäle werden nicht geführt. Die Befehle `add_route_r
 `edit_route_rule`, `move_route_rule`, `remove_route_rule` und `list_route_rules` schreiben
 und listen die Regeln.
 
+**Allgemeine Verlegeregeln.** Eine Regel kann auch für ein Potenzial, eine Klasse (Leistung,
+Steuerung oder Signal), alle Kabel oder alle Drähte gelten und gilt dann auch für später
+Hinzugefügtes:
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+Sie stehen in derselben Liste, und auch hier entscheidet deren Reihenfolge: Der Draht von
+Regel 1 nähme Kanal A, wenn Regel 1 das sagte, obwohl er 24 V führt. Eine Regel betrifft, was
+durch die Schrankreihe (oder den Raum) läuft, in der ihr Kanal oder Weg ist, und nichts
+anderswo. Ein Potenzial ist das, das die Verdrahtung zeigt, und ein Kabel gehört dazu, wenn
+alle seine Adern es führen. Kabel folgen diesen Regeln in der 3D-Verlegung. Drähte und Kabel
+mit Stützpunkten oder solche, die einer anderen Verlegung folgen, führen allgemeine Regeln
+nicht, und eine eingefrorene Verlegung bleibt, wie sie ist, bis sie freigegeben wird;
+Schläuche werden gar nicht geführt. Die Prüfung nennt jeden übersprungenen Schritt einmal je
+Grund, mit den ersten Drähten und Kabeln, bei denen er übersprungen wird.
+
+**Das Netz und die Regeln im Editor.** Layoutbereich › Anzeigen › *Verlegenetz* zeichnet die
+Kabelkanäle und Verlegewege der Montageplatte als Netz, in der Frontansicht und in der
+3D-Ansicht: jeden Abschnitt in der Farbe seiner Füllung, die Knoten und gesperrte Wege in Rot.
+Der Weg des ausgewählten Drahts ist in der Frontansicht hervorgehoben. Die Eigenschaften eines
+Drahts sagen, welche Regel seinen Weg bestimmt hat; *Führen durch* und *Fernhalten von* legen
+ihn auf einen anderen: einen Kanal oder Weg im Menü wählen oder auf der Montageplatte
+anklicken, und der Draht bekommt eine Verlegeregel am Anfang der Liste. Die Eigenschaften des
+Schranks listen die *Verlegeregeln* in ihrer Reihenfolge, zum Verschieben, Entfernen und
+Ergänzen weiterer Schritte, mit dem, was sich nicht befolgen ließ; *Neue Regel* fügt eine
+allgemeine hinzu.
+
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie
 Kabel). In einem Schrank ohne Kabelkanäle und in einem Raum gibt es nichts, worin sie
@@ -1669,7 +1701,9 @@ Weg geht.
 
 - **Auf einer Fläche:** Ein Stützpunkt liegt auf einer Fläche des Gehäuses, auf einer
   Montageebene, auf dem Boden eines Kabelkanals oder in einem Schlitz seiner Wand und geht
-  mit, wenn die Ebene oder der Kanal verschoben wird. Über der Wand eines Kanals rastet er
+  mit, wenn die Ebene oder der Kanal verschoben wird. Der Schlitz, durch den ein Weg neben
+  seinem Gerät in den Kanal läuft, geht mit, wenn das Gerät am Kanal entlang verschoben wird.
+  Über der Wand eines Kanals rastet er
   im nächsten Schlitz ein. Die 3D-Ansicht zeichnet den Weg dort, wo seine Stützpunkte
   liegen; die vom Programm verlegten Wege weichen ihm aus. Seitlich aus einem Kanal heraus
   steigt er über den geschlossenen Rand der Wand.
@@ -1733,13 +1767,16 @@ Befehle).
 **Ein Kabel abmanteln.** Ein Kabel, das für die Schlitze eines Kabelkanals zu dick ist, kann
 vor dem Gerät enden: *Ab hier abmanteln* im Kontextmenü eines Kabels lässt seinen Mantel dort
 enden, wo mit rechts geklickt wurde, an dem Ende des Kabels, das dieser Stelle näher ist. Ab
-dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze;
-jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
+dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze.
+Sie verlassen den Mantel in der Richtung, in der das Kabel ankommt, und biegen erst dahinter ab. Jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
 Eintrag an einer anderen Stelle versetzt das Mantelende, *Mantel bis zum Gerät* nimmt es
 zurück. Die Abmantellänge ist die der längsten Ader mit der Reserve eines Drahts, aufgerundet
 auf den Ablängschritt der Drähte (1 cm, wenn nichts anderes eingestellt ist); sie gehört zur
 Ablänglänge des Kabels. Eine Meldung nennt die Kabel, die dicker sind als ein Schlitz, durch
-den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Befehl:
+den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Gehen die Adern
+eines Kabels an einem Ende zu mehreren Geräten, läuft jede zu ihrem eigenen, sobald das Kabel
+dort abgemantelt ist; ohne Abmanteln endet das Kabel an dem Gerät, zu dem die meisten Adern
+gehen, und eine Meldung nennt die Anschlüsse der übrigen. Befehl:
 `strip_cable` mit `key`, `end` (1 oder 2) und `point`; ohne Punkt nimmt er das Abmanteln zurück.
 
 **Lagen in den Kabelkanälen.** Die Leitungen liegen in einem Kabelkanal so hoch, wie

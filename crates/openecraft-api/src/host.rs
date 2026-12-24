@@ -31,6 +31,7 @@ pub enum Origin {
     External(PathBuf),
 }
 
+#[derive(Clone)]
 pub struct Loaded {
     pub info: Info,
     pub origin: Origin,
@@ -276,7 +277,8 @@ impl<'a> DynamicBatch<'a> {
     }
 }
 
-#[derive(Default)]
+/// A clone shares the lists the built-in commands read (device models, reports, translators, command names).
+#[derive(Clone, Default)]
 pub struct Plugins {
     loaded: Vec<Loaded>,
     /// Plugins that could not be loaded (message per plugin).
@@ -466,6 +468,19 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
+        self.refresh();
+    }
+
+    /// Takes the external plugin loaded from the folder `dir` out, as when it is uninstalled or replaced by a newer version;
+    /// whether it was enabled, `None` when none was loaded from there.
+    pub fn unload(&mut self, dir: &Path) -> Option<bool> {
+        let at = self.loaded.iter().position(|l| matches!(&l.origin, Origin::External(d) if d == dir))?;
+        let gone = self.loaded.remove(at);
+        self.refresh();
+        Some(gone.enabled)
+    }
+
+    fn refresh(&self) {
         if let Ok(mut known) = self.known.write() {
             *known = self.commands().map(|c| (c.name.clone(), c.params.clone())).collect();
         }

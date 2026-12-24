@@ -22,6 +22,32 @@ fn lay(prj: &mut Project, key: &str, points: &[(f32, f32)]) {
     }
 }
 
+/// While a device is dragged it is moved many times: its slot is as far along as the device in
+/// all, not as far as each step rounds to. The slot of a core at the end of its sheath stays.
+#[test]
+fn a_slot_goes_along_from_where_it_was_when_the_device_began_to_move() {
+    let mut prj = demo_project();
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).unwrap().clone();
+    let slot = |x: f32| ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [manual::slot_near(duct.w, x), 30.0, 0.0], on: Some(Surface::Duct(duct.id, 0)), slant: false, joint: None };
+    let points = [slot(80.0), slot(280.0)];
+    let an = Analysis::build(&prj);
+    manual::lay(&mut prj, &an.routing, LEAD, points.to_vec(), false).unwrap();
+    let an = Analysis::build(&prj);
+    let step = panel::duct_fingers(duct.w).1;
+    let before = manual::Before::of(&prj, 0).unwrap();
+    let at = |prj: &Project| manual::control(&prj.layout, LEAD).unwrap().points.iter().map(|p| p.at[0]).collect::<Vec<_>>();
+    let start = at(&prj);
+    for _ in 0..20 {
+        prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += step / 5.0;
+        manual::go_along(&mut prj, &an.routing, &before);
+    }
+    let end = at(&prj);
+    assert!((end[0] - start[0] - 4.0 * step).abs() < 0.1 && end[1] == start[1], "{start:?} {end:?}");
+    prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x -= 4.0 * step;
+    manual::go_along(&mut prj, &an.routing, &before);
+    assert_eq!(at(&prj), start);
+}
+
 /// The demo with a wire laid round a corner of the plate and two that follow it.
 fn followed() -> Project {
     let mut prj = demo_project();
@@ -223,6 +249,82 @@ fn a_hose_in_a_room_is_led_over_its_wall() {
     let it = an.routing.item(&key).unwrap();
     assert!(it.routed() && it.control_error.is_none() && it.missed.is_empty(), "{:?}", it.control_error);
     assert!(it.controls.len() == 2 && it.controls.iter().all(|q| passes(it, *q)), "{:?}", it.points);
+}
+
+/// The demo with the PE terminal of the cable -W1 on a strip of its own, `placed` beside -X1.
+fn on_two_strips(placed: bool) -> Project {
+    let mut prj = demo_project();
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == "-X1" && s.label == "PE") {
+        s.tag = "-X2".into();
+    }
+    if placed {
+        let items = &mut prj.layout.enclosures[0].items;
+        let mut it = items.iter().find(|i| i.tag == "-X1").unwrap().clone();
+        (it.id, it.tag, it.x) = (987_654, "-X2".into(), it.x + 120.0);
+        items.push(it);
+    }
+    prj
+}
+
+#[test]
+fn the_cores_of_a_cable_go_to_each_of_two_devices_at_its_end() {
+    let mut prj = on_two_strips(true);
+    let an = Analysis::build(&prj);
+    let told = |an: &Analysis, text: &str| an.routing.problems.iter().filter(|p| p.message.contains(text)).count();
+    let end = usize::from(an.routing.item("-W1").unwrap().ends[1].tag == "-X1");
+    let w = an.routing.item("-W1").unwrap();
+    assert_eq!((w.ends[end].tag.as_str(), w.ends[end].apart.clone()), ("-X1", vec!["-X2:PE".to_string()]));
+    assert_eq!(told(&an, "its cores to -X2:PE are not laid. Strip its sheath"), 1, "{:?}", an.routing.problems);
+    // Stripped, each core runs to its own device.
+    let mark = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 755.0, 40.0], on: None, slant: false, joint: None };
+    manual::strip(&mut prj, &an.routing, "-W1", end, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let mut to: Vec<&str> = an.routing.items.iter().filter(|i| i.core.is_some() && i.routed()).map(|i| i.ends[1].tag.as_str()).collect();
+    to.sort_unstable();
+    assert_eq!(to, ["-X1", "-X1", "-X1", "-X2"]);
+    assert_eq!(told(&an, "are not laid"), 0, "{:?}", an.routing.problems);
+}
+
+/// A core that goes to neither of the two devices its cable is named after: which of its
+/// connection points lies at which end is told by where they are placed, whichever is first.
+#[test]
+fn a_core_between_two_other_devices_lies_at_the_end_its_device_is_placed_at() {
+    for first in [false, true] {
+        let mut prj = on_two_strips(true);
+        let an = Analysis::build(&prj);
+        // The core to -X2 goes on to a motor of its own, in the field too.
+        let mut conns = an.connections.to_vec();
+        let motor = conns.iter().find(|c| c.cable == "-W1").map(|c| c.a.page).unwrap();
+        let (tag, mut other) = ("-M2", prj.pages[motor].symbols.iter().find(|s| s.tag == "-M1").unwrap().clone());
+        (other.id, other.tag) = (987_655, tag.into());
+        prj.pages[motor].symbols.push(other);
+        let sym = prj.pages[motor].symbols.len() - 1;
+        for c in conns.iter_mut().filter(|c| c.cable == "-W1") {
+            let at = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag == "-X2";
+            let (x2, far) = if at(c.a) { (c.a, c.b) } else if at(c.b) { (c.b, c.a) } else { continue };
+            let far = openecraft_core::netlist::PinRef { sym, ..far };
+            (c.a, c.b) = if first { (x2, far) } else { (far, x2) };
+        }
+        let jobs = openecraft_core::routing3d::jobs(&prj, &an.wiring, &conns, &an.open);
+        let w = jobs.iter().find(|j| j.key == "-W1").unwrap();
+        for end in &w.ends {
+            let apart: &[String] = if end.tag == "-X1" { &["-X2:PE".to_string()] } else { &[] };
+            assert_eq!(end.apart, apart, "{first} {}", end.tag);
+        }
+    }
+}
+
+#[test]
+fn a_core_to_a_device_that_is_not_placed_is_told_where_the_sheath_is_stripped() {
+    let mut prj = on_two_strips(false);
+    let an = Analysis::build(&prj);
+    let told = |an: &Analysis| an.routing.problems.iter().filter(|p| p.message.contains("are not laid")).map(|p| p.message.clone()).collect::<Vec<_>>();
+    assert!(told(&an).is_empty(), "the check of the layout tells it: {:?}", told(&an));
+    let end = usize::from(an.routing.item("-W1").unwrap().ends[1].tag == "-X1");
+    let mark = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [100.0, 755.0, 40.0], on: None, slant: false, joint: None };
+    manual::strip(&mut prj, &an.routing, "-W1", end, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    assert!(told(&an).len() == 1 && told(&an)[0].contains("-X2:PE"), "{:?}", told(&an));
 }
 
 #[test]
@@ -452,4 +554,27 @@ fn a_project_without_the_new_settings_keeps_its_routes_and_lengths() {
     let looped = lengths(&prj);
     assert!(looped.iter().zip(&before).zip(&on_door).all(|((a, b), door)| *door || a == b), "{looped:?}");
     assert!(looped != before);
+}
+
+/// The cores of a stripped cable run on the way it comes: they are laid again with it.
+#[test]
+fn the_cores_of_a_cable_go_along_when_its_way_changes() {
+    let mut prj = demo_project();
+    let first = Analysis::build(&prj);
+    let it = first.routing.item("-W1").unwrap();
+    let end = it.ends.iter().position(|e| e.cores.len() > 1).unwrap();
+    let strip = manual::way(&prj, it)[3].0;
+    manual::strip(&mut prj, &first.routing, "-W1", end, Some(strip)).unwrap();
+    let mut db = QueryDb::default();
+    let before = db.analyse(&prj);
+    let cores: Vec<String> = before.routing.items.iter().filter(|i| i.core.is_some()).map(|i| i.key.clone()).collect();
+    assert!(!cores.is_empty());
+    let at = before.routing.item("-W1").unwrap().points[1];
+    manual::insert_near(&mut prj, &before.routing, "-W1", at).unwrap();
+    let quick = db.analyse_kept(&prj, &before.routing);
+    assert!(cores.iter().all(|k| quick.routing.rerouted.contains(k)), "{cores:?}: {:?}", quick.routing.rerouted);
+    let (kept, fresh) = (db.analyse(&prj), Analysis::build(&prj));
+    for k in &cores {
+        assert_eq!(kept.routing.item(k).map(|i| &i.points), fresh.routing.item(k).map(|i| &i.points), "{k}");
+    }
 }

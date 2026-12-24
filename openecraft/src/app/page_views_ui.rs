@@ -165,8 +165,9 @@ impl App {
         pages
     }
 
-    /// Opens page `page` (id) in a second page beside the page pane worked in, below it
-    /// or in a window of its own; its number. The page pane worked in stays.
+    /// Opens page `page` (id) in a second page beside the page pane worked in, below it,
+    /// in a window of its own or in the window its page tab was dragged to; its number.
+    /// The page pane worked in stays.
     pub(super) fn open_second_page(&mut self, place: Place, page: u64) -> Option<u32> {
         if self.current != MAIN || self.closed || self.page_index(page).is_none() {
             return None;
@@ -181,8 +182,20 @@ impl App {
         let anchor = self.page_pane_id();
         let doc = self.active_doc;
         match place {
-            Place::Window if self.own_windows => {
+            Place::Window | Place::WindowAt(_) if self.own_windows => {
                 if let Some(id) = self.shell.windows.open(&mut self.dock, pane) {
+                    self.raise_window = Some(id);
+                    if let (Place::WindowAt(at), Some(w)) = (place, self.shell.windows.get_mut(id)) {
+                        w.geometry = Some(at);
+                    }
+                }
+            }
+            Place::Into(id) => {
+                if !self.shell.windows.add_page(&mut self.dock, pane, id) {
+                    self.show_pane(pane);
+                } else if id == crate::pane_windows::MAIN_WINDOW {
+                    self.raise_main = true;
+                } else {
                     self.raise_window = Some(id);
                 }
             }

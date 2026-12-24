@@ -68,8 +68,15 @@ notice names it. Undo, redo, replay and merges do not ask. This differs from
 [automation.md](../../architecture/automation.md#operation-events), which gives the check the step budget of a format: a
 program that has to start cannot keep it, so the 2 seconds hold for external plugins only.
 
-**Other hooks.** PR 1 lists every entry of `Registry` against the external protocol; what an external plugin cannot do
-yet is added in PR 5 or named in the plan with its reason.
+**Other hooks.** Every kind of extension in `Registry` has its key in `describe`; the test
+`every_kind_of_extension_is_open_to_external_plugins` fails to compile for a new one until it has one too. What stays
+to plugins in Rust:
+
+| Entry | Why, and what an external plugin does instead |
+| --- | --- |
+| `own_merger` (a merger that compares the file with the project itself) | It works in two calls with a proposal of the host's types in between. An external plugin gives records (`mergers`), or reads the file in a command and answers the changed project. |
+| `reads` with a `stamp` (a report that also depends on something beside the project) | The number is asked for before every use of the kept table, too often to start a program. Without it the table is kept until the project parts it reads change. |
+| `plc_backend` | It runs inside the cycle of the simulation. An external plugin offers `plc_gateways`. |
 
 ## Steps
 

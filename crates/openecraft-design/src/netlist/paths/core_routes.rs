@@ -1,6 +1,6 @@
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap,HashSet};
-use super::{contact_graph,Key,PinRef,Project,Net,Segment,TracedPaths};
+use super::{contact_graph,CoreName,Key,PinRef,Project,Net,Segment,TracedPaths};
 use std::collections::{HashMap,BTreeSet};
 
 #[derive(Clone)]
@@ -74,35 +74,16 @@ fn reached(graph:&[Vec<(usize,usize)>],physical:&HashSet<usize>,start:usize,remo
     out
 }
 
-/// The connections between connection points of `net` the core rows carry, with their cable
-/// and core (plan 2.29, PR 3b-2: a row names the two ends of its connection, not its wires).
-fn row_pairs(prj:&Project,net:&Net)->Vec<((String,String),[PinRef;2])> {
-    if prj.cables.iter().all(|c|c.core_rows.is_empty()) {return Vec::new()}
-    let ends:HashMap<(u64,usize),PinRef>=net.pins.iter().map(|p|((prj.pages[p.page].symbols[p.sym].id,p.pin),*p)).collect();
-    let mut out=Vec::new();
-    for c in &prj.cables {
-        let names=c.core_list();
-        for r in c.core_rows.iter().filter(|r|names.contains(&r.name)) {
-            let Some(key)=r.connection else {continue};
-            let [a,b]=key.ends();
-            if let (Some(a),Some(b))=(ends.get(&a),ends.get(&b)) {out.push(((c.tag.clone(),r.name.clone()),[*a,*b]));}
-        }
-    }
-    out
-}
-
-/// The pairs of the cores of `net` that the drawn targets miss, each with its route through a
-/// core: the connection of a core row (rows first), else the connections through a wire that
-/// names a core no row of this net names (the wires of projects without rows).
+/// The parallel cores of `net` that the drawn targets miss: a pair found once more with its route
+/// through a wire that names another core, or for each further core row of its connection
+/// (`rows`: those of cores no wire names, [`super::Paths::rows_on`]).
 pub(super) fn extend(prj:&Project,net:&Net,segments:&[Segment],pins:&HashMap<usize,Vec<PinRef>>,
-                     nodes:&HashMap<Key,usize>,paths:&mut TracedPaths) {
-    let rows=row_pairs(prj,net);
-    let rowed:BTreeSet<_>=rows.iter().map(|(group,_)|group.clone()).collect();
+                     nodes:&HashMap<Key,usize>,rows:&[(CoreName,[PinRef;2])],paths:&mut TracedPaths) {
     let labels:HashMap<(usize,u64),(String,String)>=net.wires.iter().filter_map(|&(page,id)| {
         let wire=prj.pages[page].wires.iter().find(|w|w.id==id)?;
         (!wire.cable.is_empty()).then(||((page,id),(wire.cable.clone(),wire.core.clone())))
     }).collect();
-    let groups:BTreeSet<_>=labels.values().filter(|g|!g.1.is_empty() && !rowed.contains(*g)).cloned().collect();
+    let groups:BTreeSet<_>=labels.values().filter(|(_,core)|!core.is_empty()).cloned().collect();
     if groups.is_empty() && rows.is_empty() {return}
     let size=nodes.values().max().map_or(0,|n|n+1);
     let contacts=contact_graph(size,segments,pins);
@@ -137,13 +118,15 @@ pub(super) fn extend(prj:&Project,net:&Net,segments:&[Segment],pins:&HashMap<usi
     }
     // A row whose connection a route found so far holds is that one, unless a wire of the route
     // names another core; else its route runs through a wire of none of those routes, over wires
-    // that name its core or none.
+    // that name its core or none. The drawing says what is connected: a row of a connection no
+    // route holds is out of date and makes none.
     if rows.is_empty() {return}
     let named=&labels;
     let key=|pair:&[PinRef;2]|crate::netlist::connection_key(prj,pair[0],pair[1]);
     let mut claimed=vec![false;paths.pairs.len()];
-    for (group,pair) in &rows {
+    for (group,pair) in rows {
         let k=key(pair);
+        if !paths.pairs.iter().any(|p|key(p)==k) {continue}
         let own=|route:&[(usize,u64)]|route.iter().filter_map(|w|named.get(w).map(|g|(w.1,g))).min_by_key(|(id,_)|*id).is_none_or(|(_,g)|g==group);
         if let Some(j)=(0..claimed.len()).find(|&j|!claimed[j] && key(&paths.pairs[j])==k && own(&paths.wire_routes[j])) {claimed[j]=true;continue}
         let (Some(a),Some(b))=(key_of(pair[0]),key_of(pair[1])) else {continue};

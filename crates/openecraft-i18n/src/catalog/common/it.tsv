@@ -78,6 +78,7 @@ Calculate	Calcola
 Calculating …	Calcolo in corso …
 Cancel	Annulla
 Cannot read {}: {}	Impossibile leggere {}: {}
+Cannot run git: {}	Impossibile eseguire git: {}
 Cannot start {}: {}	Impossibile avviare {}: {}
 Cannot write {}: {}	Impossibile scrivere {}: {}
 Catalog	Catalogo
@@ -315,6 +316,7 @@ Input	Ingresso
 Insert after this page (default: at the end)	Inserisci dopo questa pagina (predefinito: alla fine)
 Inspection and test report	Rapporto di verifica
 Inspector	Verificatore
+Install	Installa
 Installation	Installazione
 Installation site	Sito di installazione
 Installer	Installatore
@@ -381,6 +383,7 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Utenza
 Loaded circuits bunched together	Circuiti caricati raggruppati
 Loading…	Caricamento…
+Loads	Utenze
 Location	Luogo
 Location (+)	Luogo (+)
 Locked	Bloccato
@@ -930,6 +933,7 @@ Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
 Unknown view: {}	Vista sconosciuta: {}
+Unplaced	Non posizionati
 Update	Aggiorna
 Upload	Carica
 Uploading {}…	Caricamento di {}…
@@ -977,6 +981,7 @@ access denied	accesso negato
 approved	approvato
 bonded	collegato
 file or folder not found	file o cartella non trovati
+git {} failed: {}	git {} non riuscito: {}
 landscape	orizzontale
 left	verso sinistra
 missing	mancante
@@ -999,6 +1004,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} %	{} %
+{} (spare)	{} (riserva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano

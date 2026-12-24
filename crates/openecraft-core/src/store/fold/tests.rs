@@ -47,6 +47,17 @@ impl Faulty {
     fn new(fs: &Arc<MemoryFs>) -> Faulty {
         Faulty { fs: fs.clone(), fail_after: Mutex::new(None), held: Mutex::new((String::new(), 0)), writes_fail_from: Mutex::new(None), renames: Mutex::new(0) }
     }
+
+    /// Counts a write of `writes_fail_from`.
+    fn room(&self) -> io::Result<()> {
+        if let Some(n) = self.writes_fail_from.lock().unwrap().as_mut() {
+            if *n == 0 {
+                return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
+            }
+            *n -= 1;
+        }
+        Ok(())
+    }
 }
 
 impl FileSystem for Faulty {
@@ -54,15 +65,14 @@ impl FileSystem for Faulty {
         self.fs.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
-        if let Some(n) = self.writes_fail_from.lock().unwrap().as_mut() {
-            if *n == 0 {
-                return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
-            }
-            *n -= 1;
-        }
+        self.room()?;
         self.fs.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        // The file the time of the folder is taken from is empty.
+        if !bytes.is_empty() {
+            self.room()?;
+        }
         self.fs.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
@@ -690,6 +700,56 @@ fn tag_named(mem: &MemoryFs, prj: &crate::model::Project) -> Vec<String> {
 /// The tables by device, the layings and the fluid links of a project as the exchange form writes them.
 fn keyed(prj: &crate::model::Project) -> serde_json::Value {
     serde_json::json!([prj.devices, prj.strips, prj.plugs, prj.plc_cards, prj.layout.laying, prj.fluid.links])
+}
+
+/// A project folder of split layout 9 (folder layout 26) on a memory file system, with its project.
+fn folder_of_layout_9() -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
+    let mem = MemoryFs::shared();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let plain: Fs = mem.clone();
+    let prj = crate::storage::with_keyed_maps(crate::sample::demo_project());
+    ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_9(&*mem, &manifest, &prj);
+    (mem, manifest, prj)
+}
+
+/// The files of the tables by device in `mem` with a row each (layouts before 10).
+fn row_files(mem: &MemoryFs) -> Vec<String> {
+    let files = mem.files().into_iter().map(|p| p.to_string_lossy().replace('\\', "/"));
+    files.filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.split_once(&format!("/data/{f}/")).is_some_and(|(_, rest)| rest.contains('/')))).collect()
+}
+
+#[test]
+fn an_upgrade_of_a_folder_of_layout_26_killed_at_any_step_reopens_with_the_same_project() {
+    let (mut journaled, mut before) = (0, 0);
+    for killed_after in 1.. {
+        let (mem, manifest, prj) = folder_of_layout_9();
+        assert!(!row_files(&mem).is_empty());
+        let faulty = Arc::new(Faulty::new(&mem));
+        let fs: Fs = faulty.clone();
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        let base = store.load().unwrap().project;
+        assert_eq!(keyed(&base), keyed(&prj));
+        *faulty.fail_after.lock().unwrap() = Some(killed_after);
+        let set = store.changes(Some(&base), &base, true).unwrap();
+        let Err(stopped) = store.commit_folded(&set, None, &quick(), None) else {
+            // Done: the rows in group files, none a file each.
+            assert_eq!(row_files(&mem), Vec::<String>::new());
+            break;
+        };
+        let plain: Fs = mem.clone();
+        let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+        let read = store.load().unwrap().project;
+        assert_eq!(keyed(&read), keyed(&prj), "{killed_after}");
+        assert_eq!(store.pages_stale(&read).unwrap(), !stopped.journaled, "{killed_after}");
+        if stopped.journaled {
+            journaled += 1;
+            assert_eq!(row_files(&mem), Vec::<String>::new(), "{killed_after}");
+        } else {
+            before += 1;
+        }
+    }
+    assert!(journaled > 0 && before > 0, "{journaled} {before}");
 }
 
 #[test]

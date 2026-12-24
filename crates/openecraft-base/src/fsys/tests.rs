@@ -149,9 +149,9 @@ fn every_memory_file_system_has_an_id_of_its_own() {
 }
 
 /// A file system shared with other pages draws its own nonces; a lock never removes the
-/// file of a holder whose line is not its own.
+/// file of a holder whose line is not its own. With the flag nothing can be removed.
 #[derive(Debug, Default)]
-struct Shared(MemoryFs, AtomicU64);
+struct Shared(MemoryFs, AtomicU64, std::sync::atomic::AtomicBool);
 
 impl FileSystem for Shared {
     fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
@@ -167,10 +167,13 @@ impl FileSystem for Shared {
         self.0.rename(from, to)
     }
     fn remove_file(&self, path: &Path) -> io::Result<()> {
-        self.0.remove_file(path)
+        if self.2.load(Ordering::Relaxed) { Err(ErrorKind::PermissionDenied.into()) } else { self.0.remove_file(path) }
     }
     fn remove_dir(&self, path: &Path) -> io::Result<()> {
-        self.0.remove_dir(path)
+        if self.2.load(Ordering::Relaxed) { Err(ErrorKind::PermissionDenied.into()) } else { self.0.remove_dir(path) }
+    }
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.0.link_target(path)
     }
     fn create_dir_all(&self, path: &Path) -> io::Result<()> {
         self.0.create_dir_all(path)
@@ -414,4 +417,123 @@ fn a_program_that_asks_whether_a_file_is_held_is_no_holder_to_another() {
     assert!(!Native.is_held(&path));
     drop(asking);
     let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn a_link_that_cannot_be_removed_is_neither_written_through_nor_taken_for_a_folder_of_its_own() {
+    let fs = Shared::default();
+    let (dir, other) = (Path::new("/share/plant"), Path::new("/share/other"));
+    fs.create_dir_all(dir).unwrap();
+    fs.create_dir_all(other).unwrap();
+    let victim = other.join("letter");
+    fs.write(&victim, b"mine").unwrap();
+    fs.0.link(&dir.join("guests"), other).unwrap();
+    for name in ["a.json.tmp", "b.json.tmp"] {
+        fs.0.link(&dir.join(name), &victim).unwrap();
+    }
+    fs.2.store(true, Ordering::Relaxed);
+    assert_eq!(remove_link(&fs, &dir.join("guests")).unwrap_err().kind(), ErrorKind::PermissionDenied);
+    assert!(create_own_dir(&fs, &dir.join("guests")).is_err());
+    assert!(fs.write_atomic(&dir.join("a.json"), b"new").is_err());
+    assert!(write_durable(&fs, &dir.join("b.json"), b"new").is_err());
+    assert_eq!(fs.read(&victim).unwrap(), b"mine");
+    fs.2.store(false, Ordering::Relaxed);
+    assert!(remove_link(&fs, &dir.join("guests")).unwrap());
+    create_own_dir(&fs, &dir.join("guests")).unwrap();
+    assert!(!remove_link(&fs, &dir.join("guests")).unwrap() && fs.is_dir(&dir.join("guests")));
+    fs.write_atomic(&dir.join("a.json"), b"new").unwrap();
+    write_durable(&fs, &dir.join("b.json"), b"new").unwrap();
+    assert_eq!((fs.read(&victim).unwrap(), fs.read(&dir.join("a.json")).unwrap()), (b"mine".to_vec(), b"new".to_vec()));
+}
+
+#[test]
+fn a_temporary_file_is_made_anew_and_what_shares_its_name_keeps_its_bytes() {
+    // A second name of another file is no link: only a file made anew leaves its bytes alone.
+    let dir = disk_folder("native-second-name");
+    std::fs::create_dir_all(&dir).unwrap();
+    let victim = dir.join("letter");
+    std::fs::write(&victim, "mine").unwrap();
+    for (name, durable) in [("a.json", false), ("b.json", true)] {
+        std::fs::hard_link(&victim, dir.join(format!("{name}.tmp"))).unwrap();
+        if durable { write_durable(&Native, &dir.join(name), b"new") } else { Native.write_atomic(&dir.join(name), b"new") }.unwrap();
+        assert_eq!((std::fs::read(&victim).unwrap(), std::fs::read(dir.join(name)).unwrap()), (b"mine".to_vec(), b"new".to_vec()), "{name}");
+    }
+    _ = std::fs::remove_dir_all(dir);
+}
+
+
+#[test]
+fn a_key_is_put_in_its_place_whole_and_never_over_another() {
+    let dir = disk_folder("native-private");
+    std::fs::create_dir_all(&dir).unwrap();
+    let key = dir.join("a.key");
+    create_private(&key, b"one").unwrap();
+    assert_eq!(create_private(&key, b"two").unwrap_err().kind(), ErrorKind::AlreadyExists);
+    assert_eq!(std::fs::read(&key).unwrap(), b"one");
+    let names: Vec<String> = Native.list(&dir).unwrap().into_iter().map(|e| e.name).collect();
+    assert_eq!(names, ["a.key"], "nothing is left beside it");
+    _ = std::fs::remove_dir_all(dir);
+}
+
+/// Files in memory, all of them named pipes: reading one would never end.
+#[derive(Debug)]
+struct Pipes(MemoryFs);
+
+impl FileSystem for Pipes {
+    fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        panic!("{} is read", path.display())
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.0.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.0.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+        self.0.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> io::Result<()> {
+        self.0.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> io::Result<()> {
+        self.0.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> io::Result<()> {
+        self.0.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
+        self.0.list(dir)
+    }
+    fn stat(&self, path: &Path) -> io::Result<Stat> {
+        self.0.stat(path).map(|stat| Stat { is_special: true, ..stat })
+    }
+    fn flush(&self, path: &Path) -> io::Result<()> {
+        self.0.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
+        self.0.canonicalize(path)
+    }
+}
+
+#[test]
+fn a_pipe_in_the_place_of_a_short_file_is_not_read() {
+    let fs = Pipes(MemoryFs::new());
+    fs.write(Path::new("9.json"), b"").unwrap();
+    assert_eq!(read_short(&fs, Path::new("9.json"), 64).unwrap_err().kind(), ErrorKind::InvalidData);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_named_pipe_on_the_disk_is_told_from_a_file() {
+    let dir = disk_folder("native-pipe");
+    std::fs::create_dir_all(&dir).unwrap();
+    let (pipe, file) = (dir.join("9.json"), dir.join("8.json"));
+    assert!(std::process::Command::new("mkfifo").arg(&pipe).status().unwrap().success());
+    std::fs::write(&file, b"{}").unwrap();
+    assert!(Native.stat(&pipe).unwrap().is_special);
+    let listed = Native.list(&dir).unwrap();
+    assert!(listed.iter().all(|e| e.stat.is_special == (e.name == "9.json")), "{listed:?}");
+    assert_eq!(read_short(&Native, &pipe, 64).unwrap_err().kind(), ErrorKind::InvalidData);
+    assert_eq!(read_short(&Native, &file, 64).unwrap(), b"{}");
+    _ = std::fs::remove_dir_all(dir);
 }

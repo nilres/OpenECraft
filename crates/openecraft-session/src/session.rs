@@ -15,6 +15,7 @@ use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::model::page_graphics::GraphicsSource;
 use openecraft_core::index::Index;
+use openecraft_core::report_queries::Area;
 use openecraft_core::ext::CheckQueries;
 use openecraft_core::model::{Page, PageGraphics, PageKind, Project, ReportId};
 use openecraft_core::table::Table;
@@ -364,15 +365,28 @@ pub struct Session {
     host: Option<openecraft_core::store::local::Host>,
     /// Requests of other programs waiting for the end of an edit.
     requests: Vec<openecraft_core::store::local::Incoming>,
+    /// The steps of this session a host on a share journaled lately (number of the line, of the
+    /// step, transaction): those after the point the program that took the folder over read
+    /// its journal to go to that program ([`Session::serve_clients`]).
+    own_lines: std::collections::VecDeque<(u64, u64, openecraft_core::engine::Txn)>,
     /// The host this session follows when another program hosts its folder ([`local`]): it
     /// sends its transactions there instead of journaling them.
     guest: Option<local::Joined>,
+    /// This session is a guest of its folder, or was before it hosted it, until it leaves the
+    /// folder: the next time it joins to edit, the host's user is asked again.
+    stay: Option<openecraft_core::store::share::Stay>,
+    /// The folder this session hosted before, until it leaves it, and the computers its user let
+    /// in ([`Session::host_with`]).
+    approvals_before: Option<(std::path::PathBuf, Arc<openecraft_core::store::share::peer::Approvals>)>,
+    /// The folder lies on a share, and this session could neither host it under the lease nor
+    /// join its host: it writes nothing to the folder and tries again ([`local::Unhosted`]).
+    unhosted: Option<local::Unhosted>,
     /// Wakes the front end for a request of another program ([`Session::set_wake`]).
     wake: Arc<Mutex<Option<openecraft_core::store::local::Wake>>>,
     /// The window had the focus in the last frame ([`Session::window_focused`]).
     focused: bool,
     /// Milliseconds since 1970 (`openecraft_core::uuid::now_ms`; tests set their own).
-    clock: Box<dyn Fn() -> u64 + Send + Sync>,
+    clock: Arc<dyn Fn() -> u64 + Send + Sync>,
     /// How many times the project was written to its folder ([`Session::store_writes`]).
     store_writes: u64,
     /// Whether the folder may be written in the newest file format.
@@ -382,6 +396,9 @@ pub struct Session {
     lease: Option<openecraft_core::store::lease::Held>,
     /// The last folded sequence number of the folder of `lease`, for its heartbeat.
     lease_folded: u64,
+    /// How the folder is hosted when it lies on a network share ([`Session::set_share`]):
+    /// none to tell it by its path, with the times of a share.
+    share: Option<openecraft_core::store::share::Options>,
     /// Files of the folder another program changed that a fold kept: they are read again.
     foreign: Option<Foreign>,
     /// Conflicts with such files wait for the user ([`Session::keep_undecided`]).
@@ -723,10 +740,14 @@ impl Session {
             fold_retry: None,
             host: None,
             requests: Vec::new(),
+            own_lines: std::collections::VecDeque::new(),
             guest: None,
+            stay: None,
+            approvals_before: None,
+            unhosted: None,
             wake: Arc::default(),
             focused: false,
-            clock: Box::new(openecraft_core::uuid::now_ms),
+            clock: Arc::new(openecraft_core::uuid::now_ms),
             store_writes: 0,
             bound_writes: None,
             raise: Raise::default(),
@@ -735,6 +756,7 @@ impl Session {
             save_error: None,
             lease: None,
             lease_folded: 0,
+            share: None,
             foreign: None,
             undecided: false,
             cache_written: None,
@@ -806,6 +828,7 @@ impl Session {
         // guests. The same folder opened again is read once more: it was read beside the window,
         // while this session still took steps of other programs and folded them.
         self.leave_host();
+        (self.stay, self.approvals_before) = (None, None);
         let here = |fs: &Option<Fs>| fs.as_ref().map(|fs| fs.id());
         let same = file_name.is_some() && here(&self.fs) == here(&fs) && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
         self.leave_folder();
@@ -857,9 +880,11 @@ impl Session {
             }
             self.unfolded_since = Some(0);
             self.last_edit = 0;
-            self.replay_notes = replayed.notes();
+            self.replay_notes.extend(replayed.notes());
             self.replay_conflicts = replayed.report.conflicts;
-            self.replayed = replayed.segments;
+            // Beside those of a host on a share it took over ([`Session::replay_taken_over`]).
+            self.replayed.retain(|name| !replayed.segments.contains(name));
+            self.replayed.extend(replayed.segments);
         }
         self.replaced = true;
         self.cache_rev = None;
@@ -1125,11 +1150,21 @@ impl Session {
     fn attach_journal(&mut self, manifest: Option<std::path::PathBuf>) {
         // The journal before writes what waits before the new one counts on.
         self.leave_host();
+        // Saved to the same folder it stays in it.
+        let dir = manifest.as_deref().and_then(std::path::Path::parent);
+        self.stay.take_if(|stay| dir.is_none_or(|dir| !stay.is_in(dir)));
+        self.approvals_before.take_if(|(of, _)| dir != Some(of.as_path()));
+        self.unhosted = None;
         self.journal = None;
         let open = if self.fs.is_some() { Journal::open_inline } else { Journal::open };
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| open(self.file_system(), dir, self.prj.client).ok());
         if let Some(j) = &mut self.journal {
             j.set_author(&self.writer.author);
+        }
+        if self.stored_at != manifest {
+            // The lease is of the folder before: this one is hosted under one of its own, or none.
+            self.lease = None;
+            self.lease_folded = 0;
         }
         // Another program hosts the folder: this session follows it instead of journaling beside it.
         // The programs of the computer join a folder on its disk, not one of the browser.
@@ -1138,11 +1173,6 @@ impl Session {
             self.journal = None;
         }
         self.arrivals_due = manifest.as_deref().and_then(|m| m.parent()).filter(|_| self.journal.is_some()).map(Into::into);
-        if self.stored_at != manifest {
-            // The lease is of the folder before: this one is hosted under one of its own, or none.
-            self.lease = None;
-            self.lease_folded = 0;
-        }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -1154,6 +1184,8 @@ impl Session {
         self.folded_line = 0;
         self.confirmed.clear();
         self.discarded = false;
+        self.own_lines.clear();
+        self.replay_taken_over();
         self.unconfirmed = None;
         self.lost = false;
         self.settle_cache();
@@ -1322,10 +1354,18 @@ impl Session {
     /// Hosts the folder under the lease `lease` of a share (ADR 0008; none: under the lock
     /// of the operating system): the folds renew it when its heartbeat is due and are staged
     /// in its fence; once another program took over, they write nothing more and fail with
-    /// the reason ([`Session::take_save_error`]).
-    /// shortcut: renewed only by the folds; a heartbeat of its own comes with the guests on a share (roadmap 5.11)
+    /// the reason ([`Session::take_save_error`]). A folder opened on a share is hosted so by
+    /// itself ([`Session::set_share`]), with a heartbeat of its own.
     pub fn host_under_lease(&mut self, lease: Option<openecraft_core::store::lease::Held>) {
         self.lease = lease;
+    }
+
+    /// Hosts or joins the folders this session opens from now on as on a network share, with
+    /// `options` (none: only a folder whose path says it lies on a share, with the times of a
+    /// share): under the lease instead of the lock, the guests over the network
+    /// (`openecraft_core::store::share`).
+    pub fn set_share(&mut self, options: Option<openecraft_core::store::share::Options>) {
+        self.share = options;
     }
 
     /// Whether another program took over the folder this session hosted under a lease.
@@ -1425,13 +1465,20 @@ impl Session {
             self.unfolded_since = Some(0);
         }
         let (mut recorded, mut refused) = (Vec::new(), false);
+        let on_share = self.host.as_ref().is_some_and(openecraft_core::store::local::Host::on_share);
         if let Some(dir) = self.arrivals_due.take().filter(|_| self.journal.is_some()) {
             openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), &dir);
         }
         if let Some(journal) = &mut self.journal {
-            for (_, txn) in fresh {
+            for (step, txn) in fresh {
+                let txn = if on_share { local::named(txn) } else { txn };
                 match journal.record(&txn) {
-                    Ok(seq) => recorded.push((seq, txn)),
+                    Ok(seq) => {
+                        if on_share {
+                            local::keep_own_line(&mut self.own_lines, seq, step, &txn);
+                        }
+                        recorded.push((seq, txn));
+                    }
                     // A line the journal refuses (a number that is no finite number) is kept by a fold at once.
                     Err(_) => {
                         self.unfolded_since = Some(0);
@@ -1481,12 +1528,14 @@ impl Session {
     }
 
     /// How long until the next fold is due, for a front end that sleeps between events: none
-    /// when the folder lacks nothing.
+    /// when the folder lacks nothing. A session that could neither host nor join its folder on
+    /// a share tries again then too ([`Session::serve_clients`]).
     pub fn fold_due_in(&self) -> Option<std::time::Duration> {
-        if !self.unfolded() {
-            return None;
-        }
         let now = (self.clock)();
+        let retry = self.unhosted.as_ref().map(local::Unhosted::retry_at);
+        if !self.unfolded() {
+            return retry.map(|at| std::time::Duration::from_millis(at.saturating_sub(now)));
+        }
         if self.fold_due(now) {
             // Files another program changed are read once no edit is open: no frame after frame until then.
             return Some(std::time::Duration::from_millis(if self.foreign.is_some() { 100 } else { 0 }));
@@ -1496,6 +1545,7 @@ impl Session {
             (None, Some(since)) if self.journal.as_ref().is_some_and(|j| !j.is_read_only()) => self.last_edit.saturating_add(ms(self.fold_times.idle)).min(since.saturating_add(ms(self.fold_times.longest))),
             _ => now,
         };
+        let at = retry.map_or(at, |retry| retry.min(at));
         Some(std::time::Duration::from_millis(at.saturating_sub(now)))
     }
 
@@ -1508,7 +1558,8 @@ impl Session {
             return false;
         }
         self.feed_journal();
-        if self.unfolded_since.is_none() || self.discarded {
+        // A host that lost the folder of a share follows the new one, which writes the files.
+        if self.unfolded_since.is_none() || self.discarded || self.guest.is_some() {
             return false;
         }
         self.fold();
@@ -1587,7 +1638,7 @@ impl Session {
 
     /// Takes the time of the folds from `clock` (milliseconds) instead of the system's.
     pub fn set_clock(&mut self, clock: impl Fn() -> u64 + Send + Sync + 'static) {
-        self.clock = Box::new(clock);
+        self.clock = Arc::new(clock);
     }
 
     /// Why the journal cannot write its lines, in the language of the moment: the folds keep
@@ -1646,8 +1697,12 @@ impl Session {
         });
         // Files kept as another program's lack changes: their lines stay until those are made again.
         let seq = seq.filter(|_| self.foreign.is_none());
-        // The record of the counter before the files that hold the new ids: without it they are not written.
-        let mut folder = self.keep_counter().and_then(|()| self.folder(&manifest));
+        let mut folder = match self.unhosted.as_ref().map(local::Unhosted::why) {
+            // Neither host nor guest of a folder on a share: no lease fences a write.
+            Some(why) => Err(why),
+            // The record of the counter before the files that hold the new ids: without it they are not written.
+            None => self.keep_counter().and_then(|()| self.folder(&manifest)),
+        };
         if let (Some(lease), Ok(store)) = (&self.lease, &mut folder) {
             // Before a save, and when it is due: the renewal checks the lease too.
             if let Err(e) = lease.renew_if_due(self.lease_folded) {
@@ -1695,6 +1750,9 @@ impl Session {
                 // With files kept as another program's the folded number stayed.
                 if let (Some(seq), 0) = (seq, saved.foreign) {
                     self.lease_folded = seq;
+                    if let Some(host) = &self.host {
+                        host.set_folded(seq);
+                    }
                 }
                 self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
                 // On a file system that confirms later (the browser's) the folder is saved once it did.
@@ -2241,9 +2299,14 @@ impl Session {
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
         let checks = || plugins.checks().map(|c| (c.name.clone(), openecraft_api::params::text(&c.title).to_string())).collect();
-        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), params.parts, history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
+    }
+
+    /// The parts database the rows of the view `name` were last made with ([`Session::view`]).
+    pub fn view_parts(&self, name: &str) -> Option<&openecraft_core::parts::PartsDb> {
+        self.views.parts(name)
     }
 
     /// How many rows the views of [`Session::view`] have evaluated, for tests and benchmarks.
@@ -2418,14 +2481,22 @@ impl Session {
         st.wanted.insert(id);
         let earlier = st.tables.get(&id).cloned();
         let an = self.analysis.id;
+        let of_issues = self.analysis.reports().iter().any(|r| r.name == id.as_str() && r.areas.contains(&Area::Issues));
         if let Some((made_for, table)) = &earlier {
-            if *made_for == an {
+            if *made_for == an && !of_issues {
                 return Some(table.clone());
             }
         }
         // While the analysis is being built, or empty, the build brings the table.
         if !self.rebuilding.is_empty() || !self.analysis_current() || an == 0 {
             return earlier.map(|(_, t)| t);
+        }
+        // The checks end after the build: only the analysis shown has their issues. The queries keep the table until
+        // they change.
+        if of_issues {
+            let table = self.analysis.report(&self.prj, id)?;
+            st.tables.insert(id, (an, table.clone()));
+            return Some(table);
         }
         if st.absent.contains(&(id, an)) {
             return None;
@@ -2604,6 +2675,8 @@ impl Session {
         let (prj, reports) = (self.prj.clone(), plugins.report_list());
         let wanted: Vec<ReportId> = self.reports.lock().map(|r| r.wanted.iter().copied().collect()).unwrap_or_default();
         let drawn = plugin_reports_drawn(&self.prj, self.page, &wanted);
+        // The issues shown until the checks of this build end: the tables that read them are made with them.
+        let issues = if wanted.is_empty() && drawn.is_empty() { Vec::new() } else { self.analysis.issues.clone() };
         let job = move |ctx: &Ctx| -> Option<Rebuilt> {
             // Stops the build at its next step: the unwinding is caught below and is not a failure.
             let progress = |p: Progress| {
@@ -2621,6 +2694,7 @@ impl Session {
                         return None;
                     }
                     let mut analysis = analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress);
+                    analysis.issues = issues;
                     make_tables(&mut analysis, &prj, &drawn, || ctx.cancelled());
                     let shape = shape::of(&prj);
                     // For the checks, which start from the queries as built.
@@ -2674,9 +2748,7 @@ impl Session {
                     self.cache_rev = Some(r.rev);
                     if r.rev == self.history.rev && r.lang == openecraft_i18n::lang() {
                         let mut analysis = r.analysis;
-                        if self.shown_shape == Some(r.shape) {
-                            analysis.issues = std::mem::take(&mut self.analysis.issues);
-                        }
+                        analysis.issues = if self.shown_shape == Some(r.shape) { std::mem::take(&mut self.analysis.issues) } else { Vec::new() };
                         let old = std::mem::replace(&mut self.analysis, analysis);
                         self.discard(old);
                         self.adopt_tables(r.tables);

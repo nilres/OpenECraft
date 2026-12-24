@@ -197,14 +197,16 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
 ### PR 5: The network in the editor (M)
 
 - The network drawn in the front view and in the 3D view with its junctions, load and closed ways; the way of a chosen
-  wire marked in it; a wire put onto another way by choosing the duct or path, which writes a rule.
+  wire marked in it; a wire put onto another way by choosing the duct or path, which writes a rule. Built for the
+  mounting plate; doors and mounting planes come with PR 2.
 - The list of the rules with their order, and at a wire the rule that decided its way.
 - Done when: a harness test draws a path between two ducts and sees the wire in it, then closes it and sees the wire
   leave it.
 
 ### Further pull requests
 
-- **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires.
+- **General rules** (after PR 3): a rule for a potential, a class, all cables or all wires. Built: a step concerns the line-up
+  or room its duct or path is in; cables follow the rules in the 3D routing; what is led by hand is left alone.
 - **Door crossings** (after PR 2 and the hinge loop of [#1564](https://github.com/nilres/OpenECraft/issues/1564)). Today
   every wire to a door device crosses the hinge at the height where its own way on the door ends, with a loop of 150 mm
   (`DOOR_LOOP`). A door leaf gets stored crossings that many wires share, several for each leaf. Each has its height at the
