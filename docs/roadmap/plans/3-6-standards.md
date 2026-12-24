@@ -175,7 +175,7 @@ through General's master library, which reads every kind (`library_sync::plan`).
     | `property_scheme` | A symbol refers to it (`Project::scheme_usage`) |
     | `check_scheme`, `revision_style`, `revision_index_scheme` | It is the chosen one |
     | `symbol` | A page places it, own symbols of standards included |
-    | `table` | A stored format names it. Whether the parser gives these names is not verified; if not, tables are not listed |
+    | `table` | A stored format names it with a text literal (`format_lang::replacement_tables`). `tables::used` reads the formats of the properties only; the other stored formats are added. A name a format computes is not found, so such a table is not listed |
     | `import_scheme`, `export_profile` | Never listed: they are chosen when a command runs |
 
 12. **What it lists does not change:** an item from a lower standard than the first that has the kind; not General's,
@@ -297,7 +297,13 @@ PR 6 needs only PR 1 and can run beside 3 to 5. Item 3.6 is done after PR 8, and
 - **PR 1 and PR 2, incremental reads.** Reports and checks read declared areas
   (`openecraft-core/src/report_queries.rs`). `Area::Forms` already carries the standards. `Area::Printing`, which has
   the revision marking, does not; PR 7 adds them there. Without it a report keeps its old result after a change of the
-  list.
+  list. The other way round, `Area::Rest` leaves out General's title blocks and report forms but keeps the standards
+  whole: `rest` has to leave out the same kinds there, else an edit of a title block of `acme` computes every report
+  that reads `Area::Rest` again.
+- **PR 1 and PR 2, pages copied into another project.** `copy_page_forms` (`openecraft-core/src/transfer.rs`) takes title
+  blocks, report definitions and schemes from General of the source and looks for them in General of the target. Both
+  sides must go through the list, as plot frames do: else a page that uses `acme`'s form arrives without it, or the
+  target gets a copy in General that its own standard shadows.
 - **PR 2, code that visits every item.** `schema::report_formats` rewrites formats after a rename of a property, for
   General's definitions only. It must visit all shelves. `Project::shelves` exists for that; `text_sizes` shows the
   same case for frames.
