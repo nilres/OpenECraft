@@ -374,7 +374,7 @@ fn swing_crossing(prj: &Project, pos: &[V3], ends: &[End; 2]) -> Option<(usize, 
 /// The wire has control points: it is routed in 3D through them from connection point
 /// to connection point. Those of a wire led by routing rules are not used.
 pub fn has_controls(layout: &Layout, w: &RoutedWire) -> bool {
-    !w.ruled.led && !layout.controls.is_empty() && manual::in_cabinet(layout, &wire_key(w), [w.door.0.is_some(), w.door.1.is_some()])
+    !w.ruled.led && layout.lays_by_hand() && manual::in_cabinet(layout, &wire_key(w), [w.door.0.is_some(), w.door.1.is_some()])
 }
 
 /// The wire runs from connection point to connection point through the space (not
@@ -1452,7 +1452,7 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
     let last = cache.last.as_deref().filter(|l| l.lang == openecraft_i18n::lang() && l.wiring.len() == wiring.len())?;
     // (A layer in the ducts changes no way.)
     let set = |controls: &[RouteControl], key: &str| controls.iter().find(|c| c.key == key && (c.leads() || c.strip != [None; 2])).map(|c| RouteControl { layer: 0, ..c.clone() });
-    let (now, then) = (&prj.layout.controls, &last.prj.layout.controls);
+    let (now, then) = (&prj.layout.laid(), &last.prj.layout.laid());
     let mut changed: Vec<String> = now.iter().chain(then).map(|c| c.key.to_string()).filter(|k| set(now, k) != set(then, k)).collect();
     changed.sort();
     changed.dedup();
@@ -1462,7 +1462,12 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
         return None;
     }
     let mut layout = prj.layout.clone();
-    layout.controls = then.clone();
+    // The rules of cable ducts and paths are the same, in the same order.
+    if !layout.route_rules.iter().filter(|r| !r.lays()).eq(last.prj.layout.route_rules.iter().filter(|r| !r.lays())) {
+        return None;
+    }
+    layout.controls = last.prj.layout.controls.clone();
+    layout.route_rules = last.prj.layout.route_rules.clone();
     if (Project { pages: Vec::new(), layout, ..prj.clone() }) != last.prj {
         return None;
     }
@@ -1937,7 +1942,9 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             // By the steps of the routing rules; a frozen route stays as it is.
             let kept = job.steps.is_empty() || thawed.get(i).is_some_and(|p| thawed_ok(p, leg, space, &req));
             let steps = if kept { Vec::new() } else { places.on_way(&job.steps, leg.lineup, [leg.a, leg.b], &[]) };
-            let (led, by) = panel::route_rules::follow(&steps, true, |s| {
+            // A rule above the one that lays it by hand leads it instead of its points.
+            let vias = if steps.iter().any(|s| s.below) || panel::route_rules::by_hand(&prj.layout, &job.key).is_some() { Vec::new() } else { vias };
+            let (led, by) = panel::route_rules::follow_first(&steps, true, |s| {
                 let way = steps::way(space, &places, [leg.a, leg.b], &vias, s, &req, rules)?;
                 Some(steps::straight_in(space, &places, way, aims, s, &req))
             });
@@ -2071,7 +2078,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             told.extend(item.automatic.iter().map(|&n| manual::automatic_message(job.kind, &job.label, n, h.points.len())));
             told.extend(tight.iter().map(|&n| manual::tight_message(job.kind, &job.label, n, radius)));
             told.extend(blocked.iter().map(|&(i, have)| manual::blocked_message(job.kind, &job.label, &job.ends[i].tag, have, job.straight[i] + radius)));
-            if let Some(l) = h.leader.as_ref().filter(|_| inside && !followed) {
+            if let Some(l) = h.leader.as_ref().filter(|_| inside && !followed && !item.ruled.led) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
             }
             item.control_error = (!told.is_empty()).then(|| told.join("\n"));

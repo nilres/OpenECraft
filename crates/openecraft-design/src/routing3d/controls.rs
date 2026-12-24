@@ -32,7 +32,7 @@ pub enum Failure {
 /// it is relative to); points of enclosures that no longer exist are left out.
 pub(super) fn of_routes(prj: &Project, pos: &[V3], lineup_of: &dyn Fn(usize) -> Option<usize>) -> HashMap<String, Vec<(usize, V3)>> {
     let mut out = HashMap::new();
-    for c in prj.layout.controls.iter().filter(|c| !c.points.is_empty()) {
+    for c in prj.layout.laid().iter().filter(|c| !c.points.is_empty()) {
         let points = c
             .points
             .iter()
@@ -176,7 +176,7 @@ pub fn message(f: Failure, kind: RouteKind, label: &str, radius: f32) -> String 
 /// The control points of route `key` in layout coordinates, in order.
 pub fn control_points(prj: &Project, key: &str) -> Vec<V3> {
     let pos = panel::positions(&prj.layout);
-    let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
+    let Some(c) = prj.layout.control(key) else { return Vec::new() };
     c.points.iter().filter_map(|p| point_in_layout(prj, &pos, p)).collect()
 }
 
@@ -288,7 +288,7 @@ pub(super) fn passed_before(it: &super::RoutedItem, at: V3) -> usize {
 pub fn move_control(prj: &mut Project, key: &str, index: usize, at: V3) -> Result<(), String> {
     let pos = panel::positions(&prj.layout);
     let encs = &prj.layout.enclosures;
-    let c = prj.layout.controls.iter().find(|c| c.key == key).and_then(|c| c.points.get(index)).ok_or_else(|| tr_fmt!("Route {} has no control point {}", key, index + 1))?;
+    let c = prj.layout.control(key).and_then(|c| c.points.get(index).copied()).ok_or_else(|| tr_fmt!("Route {} has no control point {}", key, index + 1))?;
     let k = encs.iter().position(|e| e.id == c.enclosure).ok_or_else(|| tr_fmt!("Route {} has no control point {}", key, index + 1))?;
     let k = enclosure_at(prj, &pos, k, at);
     // One on a surface goes onto the surface there, lifted off it to where it is moved.
@@ -296,22 +296,19 @@ pub fn move_control(prj: &mut Project, key: &str, index: usize, at: V3) -> Resul
         Some(_) => super::manual::point_at(prj, k, at, 0.0, 0.5),
         None => ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(at, pos[k]), ..Default::default() },
     };
-    if let Some(p) = prj.layout.controls.iter_mut().find(|c| c.key == key).and_then(|c| c.points.get_mut(index)) {
-        *p = ControlPoint { slant: p.slant, joint: p.joint, ..point };
-    }
+    prj.edit_control(key, |own| own.points[index] = ControlPoint { slant: c.slant, joint: c.joint, ..point });
     Ok(())
 }
 
 /// Removes control point `index` of route `key`; all of them for `None`: it is laid by the
 /// automatic routing again and follows no other route. Returns how many were removed.
 pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Result<usize, String> {
-    let Some(ci) = prj.layout.controls.iter().position(|c| c.key == key) else {
+    let Some(mut c) = prj.layout.control(key) else {
         return match index {
             Some(i) => Err(tr_fmt!("Route {} has no control point {}", key, i + 1)),
             None => Ok(0),
         };
     };
-    let c = &mut prj.layout.controls[ci];
     let joined = c.joined();
     let n = match index {
         Some(i) if i < c.points.len() => {
@@ -335,8 +332,6 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
             std::mem::take(&mut c.points).len().max(followed)
         }
     };
-    if c.is_idle() {
-        prj.layout.controls.remove(ci);
-    }
+    prj.edit_control(key, |own| *own = c);
     Ok(n)
 }
