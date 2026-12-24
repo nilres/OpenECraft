@@ -68,3 +68,45 @@ fn whole_numbers_of_a_result_differ_by_any_change() {
     differences("", &json!({ "layer": 0, "length_mm": 903.0 }), &json!({ "layer": -1, "length_mm": 903.6 }), &mut out);
     assert_eq!(out, ["/layer: 0 -> -1"]);
 }
+
+/// A wire with points on the door only, a rule of its own and a general rule that disagrees: the order of the two
+/// rules decides its way in the cabinet, and its points lead it on the door whichever wins.
+#[test]
+fn rules_in_their_order_lead_a_wire_with_points_on_the_door_only() {
+    const KEY: &str = "-K1:A2|-P1:X2";
+    let mut s = demo_session();
+    let out = run(&mut s, "lay_route", json!({ "key": KEY, "points": [{ "face": "door", "x": 250, "y": 640 }], "enclosure": "+CAB1" })).unwrap();
+    assert_eq!(out["route"]["problem"], Value::Null);
+    // The length, the ducts, the way on the door and what the check of the rules says.
+    let state = |s: &mut Session| {
+        let an = Analysis::build(s.project().unwrap());
+        let w = an.wiring.iter().find(|w| routing3d::wire_key(w) == KEY).unwrap();
+        let ducts: Vec<u64> = w.route.runs.iter().map(|r| r.duct).collect();
+        let said: Vec<String> = routing3d::manual::rule_problems(s.project().unwrap(), &an.wiring, &an.routing).iter().map(|i| i.message()).collect();
+        let (length, potential) = (w.length, w.potential.clone());
+        let shown = run(s, "show_route", json!({ "key": KEY })).unwrap();
+        assert_eq!((&shown["problem"], &shown["missed_points"]), (&Value::Null, &json!([])));
+        let door = shown["on_door"].as_array().unwrap().clone();
+        assert!(door[0]["way"].as_array().unwrap().contains(&json!([250.0, 640.0])), "{door:?}");
+        (length, ducts, door, said, potential)
+    };
+    let is = |now: &(f32, Vec<u64>, Vec<Value>, Vec<String>, String), length: f32, ducts: &[u64], said: &[&str]| {
+        assert!((now.0 - length).abs() <= NEAR as f32 && now.1 == ducts && now.3 == said, "{now:?}");
+    };
+    let free = state(&mut s);
+    is(&free, 1513.0, &[114, 111], &[]);
+    // Its own rule alone leads it a long way round.
+    let own = run(&mut s, "add_route_rule", json!({ "wire": KEY, "through": "110" })).unwrap();
+    let led = state(&mut s);
+    is(&led, 2654.0, &[114, 112, 110, 111], &[]);
+    // The general rule above it wins: the wire goes back.
+    let general = run(&mut s, "add_route_rule", json!({ "potential": free.4, "avoid": "110", "position": 1 })).unwrap();
+    assert_eq!((general["position"].as_u64(), own["position"].as_u64()), (Some(1), Some(1)));
+    let above = state(&mut s);
+    is(&above, 1513.0, &[114, 111], &["Routing rule 2: step 1 is overruled by routing rule 1"]);
+    // Below it, its own rule holds.
+    run(&mut s, "move_route_rule", json!({ "id": general["id"], "position": 2 })).unwrap();
+    let below = state(&mut s);
+    is(&below, 2654.0, &[114, 112, 110, 111], &["Routing rule 2: step 1 is overruled by routing rule 1 for -K1:A2 – -P1:X2"]);
+    assert!([&led, &above, &below].iter().all(|x| x.2 == free.2), "{free:?} {led:?} {above:?} {below:?}");
+}
