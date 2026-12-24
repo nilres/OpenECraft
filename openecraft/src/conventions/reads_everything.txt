@@ -6,18 +6,6 @@
 # `report <name> <ms>`, slowest first: the median of the function alone on `bench_project(2000)` in milliseconds
 # (`cargo bench -p openecraft-analysis --bench reads`, on a loaded machine: rough, it orders the burn-down and
 # nothing asserts it). Declare the first entries next.
-report project_statistics 157.9
-check title_blocks 0.4
 report hose_list 0.0
-check simulation_scenarios 0.0
-check panel_manufacturing 0.0
-report cnc_operations 0.0
-check simulation_program 0.0
 report copper_bar_cutting 0.0
-check panel_layout 0.0
-check simulation_motions 0.0
-check part_lifecycle 0.0
-report part_lifecycle 0.0
-report preplanning 0.0
-report production_status 0.0
 report harness_data 0.0
