@@ -202,8 +202,8 @@ until the new ones arrive. Test: a slow check does not delay a frame; a newer re
 `bench_project(2000)` and declare the reads of the most expensive first. Until a global check is declared it runs as a
 cancellable background job after the edit, so the edit and the local checks (only for changed pages, through `Scope`)
 are not held up. The ratchet file lists each entry with its measured time and the burn-down follows that order.
-Status (2026-12-23): every check declares its reads, and so does every report but three, `hose_list`, `harness_data` and
-`copper_bar_cutting`, which wait for their shipped definitions ([plan 3.20](3-20-report-definitions.md), PR 8).
+Status (2026-12-24): every check declares its reads, and so does every report but two, `hose_list` and `harness_data`, which come with
+the lines of 2.29 (#1187).
 
 **PR E4 (M to L). Split the "rest" input.** The net and panel queries take the project minus its pages as one input
 (`netlist/queries.rs`, `analysis/queries.rs`), and `ChangeSet::of_typed` maps any device edit to `Area("devices")`, so
@@ -212,12 +212,28 @@ groups as the `data/` files ([plan 3.25](3-25-readable-files.md)), devices by Ob
 properties) of their own; `of_typed` emits the record key. Connections become a query per page merged with early
 cut-off; "conns" is no longer reset on every build; `Durability::High` only for libraries and symbols. Test: a device
 edit recomputes the connections of the pages that show that device only.
+Status (2026-12-24): built but for two parts. The rows of the device table are inputs by record, and the connections read
+the parts of the devices placed part by part only (they place their symbols). The panel queries take the parts of the
+devices and the strips as inputs of their own, and an enclosure is wired and weighed from the rows of its own devices.
+What neither reads (project data, names, presentation, lengths of cables) is no part of "rest" (`netlist::queries::rest`).
+Edits at 2,000 pages with 127 enclosures of 200 devices, before and after: description of a device 51.8 s and 1.4 s, its
+parts 53.7 s and 1.4 s, length of a cable 62.0 s and 1.3 s, project data 56.3 s and 1.5 s; about 1 s of what is left is
+the 3D routing.
+Left: cables and strips are still one input each in "rest", so an edit of what the connections read of one (a cross
+section, a link) computes every page again; and the connections of a page read the whole netlist, so an edit that
+changes it computes those of every page and, where they differ, the wiring of every line-up (a symbol moved off its
+wires: 27 s there, 20 s of it the wiring).
 
 **PR E5 (M to L). Shared pages and groups.** Pages and record groups are held as `Arc` and copied on write
 (`Arc::make_mut`), so query inputs, `History`, `Snapshot` and the writer share them; `set_input` compares pointers
 first. Today each query database keeps its own copy of every page (net, index, panels), `History`'s engine another and
 the session one more, and `Session::snapshot` deep-clones all of them. Test: a snapshot of 2,000 pages allocates no
 page; an edit copies one page.
+Status (2026-12-24): the pages are built, the record groups (devices, strips) are left. `Project::pages` is a `PageList`
+(`model/page_list.rs`), and the query inputs, `History`, `Session::snapshot`, the release snapshots and `Reader::view` hold
+its pages. On 2,000 pages (`--bench reads`) the pages for a declared check take 0.1 ms instead of a copy of 36 ms, and
+comparing them after an unrelated edit under 0.01 ms instead of 21 ms. A copy of the whole project still takes about 10 ms there:
+that is the tables beside the pages.
 
 **PR E6 (M). Results cache keyed by file hashes** (with 2.11 and 3.27, one cache layer). The results of each page (its
 scan, index entries, local findings) are stored in `.cache/results/` keyed by the hashes of every input the query read (its engineering file from the
@@ -228,7 +244,8 @@ from the cached page results. Tests: reopening an unchanged 2,000-page project c
 **PR E7 (S to M). Memory and eviction.** Size accounting per query name; results of pages not shown are dropped after
 a number of revisions (they are recomputable) and inputs of removed pages are evicted (done in #763:
 `Db::remove_inputs` drops an input and every result read from it; the netlist, index and routing databases call it
-for the keys that disappeared, the panel and report databases do not yet). Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
+for the keys that disappeared, since 2026-12-24 the panel database too; the report database has no input of a page).
+Left: the size accounting and the results of pages not shown. Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
 500 pages frees their inputs; memory after an hour of edits stays within a bound.
 
 ## Parallelism and dependencies
@@ -269,7 +286,7 @@ whoever builds them before A1 merges. 2.11 (results cache) needs the stable inpu
   agree owners; 1.3 should build on A1's token rather than invent its own.
 - **WASM.** No threads in the browser until 1.6; queries must run single threaded and without `std::thread`; keep
   `cfg(target_arch)` out of the crate (AGENTS.md rule).
-- **Memory.** Memo tables for 5,000 pages and several copies of each page; Arc sharing (E5) and the eviction rule (E7).
+- **Memory.** Memo tables for 5,000 pages and (until E5) several copies of each page; Arc sharing (E5, pages done) and the eviction rule (E7).
 
 ## Tests per step (summary)
 

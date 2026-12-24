@@ -56,6 +56,31 @@ fn definition_points_follow_their_wire_in_the_step_that_changes_it() {
     assert!(!s.dirty());
 }
 
+/// Roadmap 2.4, PR E5: the project shown, the committed one and a snapshot share the pages no step changed,
+/// through commits, undo and the rename of a device.
+#[test]
+fn the_session_and_its_history_share_the_pages_no_step_changed() {
+    let mut s = Session::new(demo_project(), None);
+    let copied = |s: &Session| {
+        let (a, b) = (s.prj.pages.as_arcs(), s.history.committed().pages.as_arcs());
+        a.iter().zip(b).filter(|(a, b)| !std::sync::Arc::ptr_eq(a, b)).count()
+    };
+    assert_eq!(copied(&s), 0);
+    s.prj.test_edit().pages[2].description = "Edited".into();
+    s.commit(true);
+    assert!(copied(&s) <= 1, "{}", copied(&s));
+    s.undo();
+    s.redo();
+    assert!(copied(&s) <= 1, "{}", copied(&s));
+    let tag = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|sym| s.prj.names.contains_key(sym.tag.as_str())).unwrap().tag.clone();
+    let named = s.prj.pages.iter().filter(|pg| pg.symbols.iter().any(|sym| sym.tag == tag)).count();
+    openecraft_core::ops::rename_device(&mut s.prj.test_edit(), &tag, "-Q99");
+    s.commit(true);
+    assert!(named < s.prj.pages.len() && copied(&s) <= 1 + named, "{} of {named}", copied(&s));
+    let snapshot = s.snapshot(&openecraft_api::Plugins::default());
+    assert!(snapshot.prj.pages.as_arcs().iter().zip(s.prj.pages.as_arcs()).all(|(a, b)| std::sync::Arc::ptr_eq(a, b)));
+}
+
 /// Roadmap 2.34: an object deleted in the editor takes the accepted message about it along in the same undo step; undo
 /// brings both back.
 #[test]
@@ -300,7 +325,7 @@ fn pages_with_contents_ask_and_released_or_locked_ones_cannot_be_deleted() {
     assert!(!s.may_delete_page(full, true), "locked by another user");
     s.prj.test_edit().pages[full].locked = true;
     assert!(!s.may_delete_page(full, false), "released");
-    let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], ..Default::default() };
+    let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)].into(), ..Default::default() };
     let s = Session::new(empty, None);
     assert_eq!(s.page_items(1), 0, "an empty page is deleted without asking");
     let mut regions = s.prj.clone();
@@ -338,7 +363,7 @@ fn deleting_a_page_counts_its_drawn_items_and_its_document() {
     *pg.graphics_mut().document_mut() = Some(Document::new("a.txt", b"a"));
     let mut only_drawing = Page::new(5, "2", "", PageKind::Schematic);
     only_drawing.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 7, ..Default::default() });
-    let s = Session::new(Project { pages: vec![pg, only_drawing, Page::new(8, "3", "", PageKind::Schematic)], ..Default::default() }, None);
+    let s = Session::new(Project { pages: vec![pg, only_drawing, Page::new(8, "3", "", PageKind::Schematic)].into(), ..Default::default() }, None);
     assert_eq!(s.page_items(0), 5, "a shape, a dimension, an image, a reference drawing and the document");
     assert_eq!(s.page_items(1), 1, "a page holding only a reference drawing asks");
     assert_eq!(s.page_items(2), 0);
@@ -1436,9 +1461,10 @@ fn an_idle_frame_compares_nothing_and_the_index_reads_only_changed_pages() {
     assert!(s.index.devices.keys().any(|k| k.contains("K98")));
 }
 
-#[test]
-fn the_first_commit_after_opening_a_folder_of_an_older_format_writes_its_pages_as_rows() {
-    let dir = std::env::temp_dir().join(format!("openecraft-session-older-{}", std::process::id()));
+/// A project folder as format 5 wrote it (the pages hold their structure identifiers as texts): its folder, its
+/// manifest and the project.
+fn folder_of_format_5(tag: &str) -> (std::path::PathBuf, std::path::PathBuf, Project) {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let mut named = demo_project();
     for (i, pg) in named.pages.iter_mut().enumerate().take(3) {
@@ -1449,9 +1475,6 @@ fn the_first_commit_after_opening_a_folder_of_an_older_format_writes_its_pages_a
     let dir = dir.join("plant");
     let manifest = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
     let demo = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
-    let held: Vec<_> = demo.pages.iter().filter(|p| openecraft_core::model::structure_refs::held_on(p) > 0).collect();
-    assert!(held.len() > 1, "the demo names structure identifiers");
-    // The folder as format 5 wrote it: the pages hold their identifiers as texts.
     for pg in &demo.pages {
         std::fs::write(dir.join(format!("pages/{}.json", pg.id)), serde_json::to_string(pg).unwrap()).unwrap();
     }
@@ -1459,6 +1482,14 @@ fn the_first_commit_after_opening_a_folder_of_an_older_format_writes_its_pages_a
     let mut v: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
     v["project"]["format"] = serde_json::json!(5);
     std::fs::write(&index, serde_json::to_string(&v).unwrap()).unwrap();
+    (dir, manifest, demo)
+}
+
+#[test]
+fn the_first_commit_after_opening_a_folder_of_an_older_format_writes_its_pages_as_rows() {
+    let (dir, manifest, demo) = folder_of_format_5("older");
+    let held: Vec<_> = demo.pages.iter().filter(|p| openecraft_core::model::structure_refs::held_on(p) > 0).collect();
+    assert!(held.len() > 1, "the demo names structure identifiers");
     let mut s = open_folder(&manifest);
     s.prj.test_edit().info.name = "Changed".into();
     s.commit(true);
@@ -4366,6 +4397,31 @@ fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() 
     assert_eq!(json(&s.prj), opened, "undo loses nothing");
 }
 
+/// A symbol at no finite place (an import before numbers were checked) makes the edits of its own page not fit, not
+/// those of the others: the history and the session share the page.
+#[test]
+fn edits_beside_a_page_with_a_value_that_is_no_number_are_steps() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    let json = |p: &Project| serde_json::to_value(p).unwrap();
+    let mut prj = demo_project();
+    let pages: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].symbols.len() > 1).collect();
+    prj.pages[pages[0]].symbols[0].pos.x = f32::NAN;
+    let opened = json(&prj);
+    let mut s = Session::new(prj, None);
+    let other = s.prj.pages[pages[1]].symbols[1].id;
+    for x in [5.0, 9.0] {
+        let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(x, 7.0))).unwrap();
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+        assert!(s.commit(true));
+        assert_eq!(s.take_notes(), Vec::<String>::new());
+        assert_eq!(s.prj.pages[pages[1]].symbols[1].pos.x, x);
+    }
+    s.undo();
+    assert_eq!(s.prj.pages[pages[1]].symbols[1].pos.x, 5.0);
+    s.undo();
+    assert_eq!(json(&s.prj), opened);
+}
+
 #[test]
 fn an_edit_taken_back_tells_of_no_device_kept_out_of_a_structure_box() {
     use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
@@ -5756,4 +5812,171 @@ fn a_plugin_refuses_a_deletion_in_the_editor_but_not_its_redo() {
             assert!(!symbols(&s) && s.take_notes().is_empty(), "a redo asks nobody");
         }
     }
+}
+
+/// #1677: a job rewrites the files of the folder while the project is edited.
+#[test]
+fn edits_made_while_a_job_holds_the_files_reach_them_after_it() {
+    let (dir, manifest) = project_folder("held");
+    let mut s = open_folder(&manifest);
+    let before = s.prj.info.name.clone();
+    s.prj.test_edit().info.name = "First".into();
+    s.commit(true);
+    let steps = s.history.undo_steps();
+    let hold = s.hold_files().unwrap();
+    assert!(s.files_held() && s.hold_files().is_err() && s.new_project_id().is_err());
+    s.prj.test_edit().info.name = "Second".into();
+    s.commit(true);
+    s.fold_now();
+    assert!(s.dirty() && s.take_save_error().is_none() && s.fold_due_in().is_none());
+    assert_eq!(stored_name(&manifest), "First", "the files are the job's");
+    let (backup, _, loaded) = hold.reorganize().unwrap();
+    assert_eq!(loaded.project.info.name, "First");
+    assert_eq!(stored_name(&std::fs::read_dir(&backup).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap()), "First");
+    assert!(!s.files_held());
+    s.commit(true);
+    assert!(!s.dirty() && s.foreign.is_none());
+    assert_eq!(stored_name(&manifest), "Second");
+    // No step of its own: the undo goes on through the steps before.
+    assert_eq!(s.history.undo_steps(), steps + 1);
+    s.undo();
+    s.undo();
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), before);
+    drop(s);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_session_that_closes_waits_for_the_job_that_holds_its_files() {
+    let (dir, manifest) = project_folder("held-close");
+    let mut s = open_folder(&manifest);
+    let hold = s.hold_files().unwrap();
+    s.prj.test_edit().info.name = "Late".into();
+    s.commit(true);
+    let job = std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        hold.reorganize().map(|_| ())
+    });
+    drop(s);
+    job.join().unwrap().unwrap();
+    assert_eq!(stored_name(&manifest), "Late");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn files_are_held_only_where_the_session_writes_a_folder_it_knows() {
+    assert!(Session::new(demo_project(), None).hold_files().is_err(), "no folder");
+    let (dir, manifest) = project_folder("held-foreign");
+    let mut s = open_folder(&manifest);
+    let page = dir.join("plant").join("pages").join(format!("{}.json", s.prj.pages[s.page].id));
+    let text = std::fs::read_to_string(&page).unwrap();
+    std::fs::write(&page, format!("{text}\n")).unwrap();
+    let e = s.hold_files().unwrap().reorganize().map(|_| ()).unwrap_err();
+    assert!(e.contains(&format!("{}.json", s.prj.pages[s.page].id)), "{e}");
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "refused before a copy was made");
+    assert_eq!(std::fs::read_to_string(&page).unwrap(), format!("{text}\n"));
+    drop(s);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Places a text on the first page as one step: made twice it is there twice.
+fn place_text(s: &mut Session, text: &str) {
+    s.edit(openecraft_core::engine::Origin::Editor, "place_text", |p| {
+        let id = p.new_id();
+        p.pages[0].texts.push(openecraft_core::model::TextItem { id, text: text.into(), ..Default::default() });
+    });
+}
+
+fn texts_named(prj: &Project, text: &str) -> usize {
+    prj.pages[0].texts.iter().filter(|t| t.text == text).count()
+}
+
+/// Opens the folder after a kill: the steps `Before` and `During` are there once, undone one by one, and once in the
+/// files after the next fold.
+fn the_steps_are_there_once(manifest: &std::path::Path) {
+    let once = |prj: &Project| (texts_named(prj, "Before"), texts_named(prj, "During"));
+    let mut s = open_folder_timed(manifest);
+    assert_eq!((once(&s.prj), s.prj.pages[0].name.as_str()), ((1, 1), "During"));
+    assert!(s.replay_conflicts().is_empty() && s.foreign.is_none());
+    s.commit(true);
+    s.fold_now();
+    assert!(!s.dirty() && s.take_save_error().is_none());
+    drop(s);
+    let mut s = open_folder_timed(manifest);
+    assert!(s.take_notes().is_empty(), "nothing to replay again");
+    assert_eq!(once(&s.prj), (1, 1));
+    s.undo();
+    assert_eq!((once(&s.prj), s.prj.pages[0].name.as_str()), ((1, 1), "Before"));
+    s.undo();
+    assert_eq!(once(&s.prj), (1, 0));
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+}
+
+#[test]
+fn a_kill_after_the_job_rewrote_the_files_keeps_the_edits_made_during_it_once() {
+    let (dir, manifest) = project_folder("held-kill");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    place_text(&mut s, "Before");
+    rename_page(&mut s, 0, "Before");
+    let hold = s.hold_files().unwrap();
+    place_text(&mut s, "During");
+    rename_page(&mut s, 0, "During");
+    s.commit(true);
+    hold.reorganize().unwrap();
+    kill(s);
+    assert_eq!(stored_page_name(&manifest, 0), "Before", "the files never got the edits");
+    the_steps_are_there_once(&manifest);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_kill_while_the_job_still_holds_the_files_keeps_the_edits_made_during_it_once() {
+    let (dir, manifest) = project_folder("held-kill-early");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    place_text(&mut s, "Before");
+    rename_page(&mut s, 0, "Before");
+    let hold = s.hold_files().unwrap();
+    place_text(&mut s, "During");
+    rename_page(&mut s, 0, "During");
+    s.commit(true);
+    kill(s);
+    // The job ends with the program, before it wrote a file.
+    std::mem::forget(hold);
+    assert_eq!(stored_page_name(&manifest, 0), "Before");
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "no copy yet");
+    the_steps_are_there_once(&manifest);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// No project of this build needs a format newer than [`openecraft_core::model::FORMAT`], so that `raised_from` has
+/// nothing to ask: the folder is one of format 5, which the job raises.
+#[test]
+fn a_folder_of_an_older_format_is_reorganised_and_takes_the_edits_made_during_it() {
+    use openecraft_core::model::FORMAT;
+    let (dir, manifest, demo) = folder_of_format_5("held-older");
+    let on_disk = || layout::format_on_disk(&openecraft_core::fsys::Native, &manifest);
+    assert_ne!(on_disk(), Some(FORMAT));
+    let mut s = open_folder(&manifest);
+    s.agree_raise();
+    let hold = s.hold_files().unwrap();
+    s.prj.test_edit().info.name = "During".into();
+    rename_page(&mut s, 0, "During");
+    s.commit(true);
+    let (backup, _, _) = hold.reorganize().unwrap();
+    assert_eq!(on_disk(), Some(FORMAT));
+    let kept: serde_json::Value = serde_json::from_slice(&std::fs::read(backup.join("project.json")).unwrap()).unwrap();
+    assert_eq!(kept["project"]["format"], 5, "the copy is the folder as it was");
+    s.commit(true);
+    assert!(!s.dirty() && s.foreign.is_none() && s.raised_from().is_none());
+    assert!(s.take_save_error().is_none());
+    assert_eq!(on_disk(), Some(FORMAT));
+    drop(s);
+    let back = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!((back.info.name.as_str(), back.pages[0].name.as_str()), ("During", "During"));
+    let structure = |p: &Project| p.pages.iter().map(|pg| (pg.id, pg.function.clone(), pg.location.clone())).collect::<Vec<_>>();
+    assert_eq!(structure(&back), structure(&demo));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

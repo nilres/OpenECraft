@@ -290,7 +290,7 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   commit of an older folder writes them and removes the files of a row each. Older builds refuse a folder of layout 27
   by its layout and an archive of it by its index layout, so the archive version stays 18.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
-  the items of the standards other than General are the field `Project::standards`, kept in the index
+  the items of the standards other than General (title blocks and report forms, schemes and definitions among them) are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards held items was written in file format 9
   (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 2026.12.20, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
@@ -867,10 +867,12 @@ parts nothing names, unused structure identifiers and page codes, dictionary ent
 unknown property rows. What the pages of a revision show is kept and listed; the projects of revisions hold parts of their own.
 `remove_resolved_state` judges the built-in checks that ran: messages of checks switched off, of message levels
 switched off and of plugins stay. `reorganize_project` is a command line / MCP tool (it needs the folder): a copy of the
-folder beside it, then a full read and save (`store::layout::reorganize`) and the data check. Not built yet: the
+folder beside it, then a full read and save (`store::layout::reorganize`) and the data check. In the editor it is a button
+of Project maintenance: a job beside the window, during which the session writes no file of the folder
+(`Session::hold_files`) and edits wait in the journal. It changes no value, so it is no undo step and the steps before
+stay; the way back is the copy. Not built yet: the
 filter by structure and the planning data of compress, removing unused library items and synchronising (3.4),
-collecting referenced files, the journal fold and the history entry (3.26); the editor's window offers compress and
-resolved state, not reorganise.
+collecting referenced files, the journal fold and the history entry (3.26); the editor's window offers all three.
 
 ## Backups and integrity
 
