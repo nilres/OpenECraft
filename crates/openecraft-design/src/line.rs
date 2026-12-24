@@ -172,9 +172,15 @@ pub fn assign(prj: &mut Project, wires: &[(usize, u64, String)]) -> bool {
     if !freed.is_empty() {
         let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
         let nets: HashSet<usize> = freed.iter().filter_map(|id| open.wire_net.get(id)).copied().collect();
-        let keys: HashSet<ConnectionKey> = crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i)).into_iter().filter(|c| c.wires.iter().any(|w| freed.contains(&w.1))).map(|c| c.key).collect();
-        for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection.is_some_and(|k| keys.contains(&k))) {
-            r.connection = None;
+        let connections: Vec<Connection> = crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i)).into_iter().filter(|c| c.wires.iter().any(|w| freed.contains(&w.1))).collect();
+        let keys: HashSet<ConnectionKey> = connections.iter().map(|c| c.key).collect();
+        // A row stays while another wire of its connection names its cable: that wire shows the core.
+        let cable_of = |(pi, id): (usize, u64)| prj.pages[pi].wires.iter().find(|w| w.id == id).map(|w| w.cable.clone());
+        let named: HashSet<(ConnectionKey, String)> = connections.iter().flat_map(|c| c.wires.iter().filter(|w| !freed.contains(&w.1)).filter_map(|&w| Some((c.key, cable_of(w)?)))).collect();
+        for cable in &mut prj.cables {
+            for r in cable.core_rows.iter_mut().filter(|r| r.connection.is_some_and(|k| keys.contains(&k) && !named.contains(&(k, cable.tag.clone())))) {
+                r.connection = None;
+            }
         }
     }
     for (pi, id, core) in wires {

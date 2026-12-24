@@ -464,3 +464,24 @@ fn another_core_list_moves_a_row_left_under_a_gone_designation() {
     assert_eq!(crate::ops::remap_cable_cores(&mut prj, "-W1", &old), 1);
     assert_eq!(showing(&prj, "-W1"), [(w1, "3".to_string()), (w2, "2".to_string())]);
 }
+
+/// Plan 2.29, PR 3b-2: taking the cable off one of two wires of a connection keeps the row, which the
+/// other wire still shows.
+#[test]
+fn leaving_the_cable_on_one_wire_of_a_connection_keeps_its_core() {
+    let mut prj = project();
+    let first = prj.pages[0].wires[0].clone();
+    prj.pages[0].wires[0].b = p(100.0, 66.0);
+    let id = prj.new_id();
+    prj.pages[0].wires.push(Wire { id, a: p(100.0, 66.0), b: first.b, ..first });
+    migrate(&mut prj);
+    let k1 = prj.cables[0].core_row("1").and_then(|r| r.connection);
+    assert!(k1.is_some());
+    let before = prj.clone();
+    let gone = prj.pages[0].wires[0].id;
+    prj.pages[0].wires[0].set_cable("");
+    assign(&mut prj, &[(0, gone, String::new())]);
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.cables[0].core_row("1").and_then(|r| r.connection), k1);
+    assert!(showing(&prj, "-W1").contains(&(id, "1".to_string())));
+}
