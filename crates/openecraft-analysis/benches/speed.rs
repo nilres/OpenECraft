@@ -18,12 +18,12 @@
 
 use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
-use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+use openecraft_core::engine::{Object, Op, PropRef, TypedOp, Value};
 use openecraft_core::geom::P;
 use openecraft_core::history::History;
 use openecraft_core::model::prop_value::PropValue;
 use openecraft_core::interchange;
-use openecraft_core::model::{DeviceData, Project, Shape};
+use openecraft_core::model::{DeviceData, Project, Shape, SymbolInst};
 use openecraft_core::phases;
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
@@ -80,10 +80,13 @@ const COMMIT: Budget = Budget { name: "commit one edit (tracked)", target_ms: So
 const OWN_EDIT: Budget = Budget { name: "own edit (session commit)", target_ms: Some(10.0), limit_ms: [3.0, 10.0, 10.0] };
 /// [`OWN_EDIT`] on a page with a wire of a cable: the limits are those of the other pages, not measured on CI yet.
 const OWN_EDIT_CABLED: Budget = Budget { name: "own edit on a page with a cable", target_ms: Some(10.0), limit_ms: [3.0, 10.0, 10.0] };
-/// How many times the time of the own edit may grow for four times the pages: 4 would be in proportion to the project.
-const OWN_EDIT_GROWTH: f64 = 4.5;
-/// Below this time on 2,000 pages the growth is not judged: the median of a tenth of a millisecond is mostly noise.
-const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 1.0;
+/// How many times the time of an own edit may grow for four times the pages: 1 is an edit that costs what it changes, 4
+/// one that walks the project.
+const OWN_EDIT_GROWTH: f64 = 2.0;
+/// The growth in milliseconds that is noise however many times the time it is: a shorter walk of 1,500 pages is not seen.
+const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 0.5;
+/// How often each own edit is timed; the median counts.
+const OWN_EDIT_ROUNDS: usize = 25;
 /// A device list of [`REIMPORT_ROWS`] rows imported again by the foreign keys of its system, as `import_into` applies
 /// it, and the device list written with those keys (3.22 follow-ups PR 4): the keys found by their index, not by a
 /// search through the system per row. Independent of the size of the benchmark project.
@@ -717,37 +720,85 @@ fn layout_budgets() -> bool {
 /// The sizes of [`own_edit_budgets`]: four times the pages.
 const SCALING_SIZES: [usize; 2] = [500, 2000];
 
-/// The time of an own edit as the editor makes it (one symbol moved by a typed op and committed with its fixups by the
-/// session, without the analysis after it) on the benchmark project of `pages` pages; `cabled`: on a page with a wire of
-/// a cable, whose core row has to follow the wire (`line::follow`).
-fn own_edit_ms(pages: usize, cabled: bool) -> f64 {
+/// The own edits measured: what the user does to one symbol (a move, another tag, a new one, one deleted), each committed
+/// by the session with its fixups; then the same on a page with a wire of a cable, whose core row has to follow the wire
+/// (`line::follow`).
+const OWN_EDITS: [[Budget; 4]; 2] = [
+    [
+        OWN_EDIT,
+        Budget { name: "  a symbol retagged", ..OWN_EDIT },
+        Budget { name: "  a symbol created", ..OWN_EDIT },
+        Budget { name: "  a symbol deleted", ..OWN_EDIT },
+    ],
+    [
+        OWN_EDIT_CABLED,
+        Budget { name: "  retagged beside a cable", ..OWN_EDIT_CABLED },
+        Budget { name: "  created beside a cable", ..OWN_EDIT_CABLED },
+        Budget { name: "  deleted beside a cable", ..OWN_EDIT_CABLED },
+    ],
+];
+
+/// The time of each of [`OWN_EDITS`] as the editor makes it (typed ops committed with their fixups by the session, without
+/// the analysis after them) on the benchmark project of `pages` pages; `cabled`: on a page with a wire of a cable.
+fn own_edits_ms(pages: usize, cabled: bool) -> [f64; 4] {
     let mut s = Session::new(bench_project(pages, BENCH_SEED), None);
-    let sym = s.prj.pages[10..].iter().find(|pg| !pg.symbols.is_empty() && (!cabled || pg.wires.iter().any(|w| !w.cable.is_empty()))).expect("a page with symbols").symbols[0].id;
-    let mut x = 0.0;
-    median_ms(9, || {
-        x += 2.0;
-        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolPos, Value::Pos(P { x, y: 7.0 })).expect("symbol"));
-        s.edit_ops(openecraft_core::engine::Origin::default(), "move", vec![op]).expect("op");
+    // In the middle: what looks for the page or the symbol walks half of the project.
+    let page = s.prj.pages[s.prj.pages.len() / 2..].iter().find(|pg| !pg.symbols.is_empty() && cabled == pg.wires.iter().any(|w| !w.cable.is_empty())).expect("a page with symbols");
+    let (page, sym) = (page.id, page.symbols[0].clone());
+    let mut n = 0_u64;
+    let commit = |s: &mut Session, command: &str, op: TypedOp| {
+        let start = Instant::now();
+        s.edit_ops(openecraft_core::engine::Origin::default(), command, vec![Op::Typed(op)]).expect("op");
+        start.elapsed().as_secs_f64() * 1000.0
+    };
+    let mut times: [Vec<f64>; 4] = Default::default();
+    // The first round warms up what a session makes once.
+    for round in 0..=OWN_EDIT_ROUNDS {
+        n += 1;
+        let moved = TypedOp::set(&s.prj, sym.id, PropRef::SymbolPos, Value::Pos(P { x: n as f32 * 2.0, y: 7.0 })).expect("symbol");
+        let moved = commit(&mut s, "move", moved);
+        let retagged = TypedOp::set(&s.prj, sym.id, PropRef::SymbolTag, Value::Text(format!("-K9{n:04}"))).expect("symbol");
+        let retagged = commit(&mut s, "tag", retagged);
+        let new = SymbolInst { id: 1_000_000_000 + n, tag: format!("-K8{n:04}"), ..sym.clone() };
+        let id = new.id;
+        let created = TypedOp::create(&s.prj, page, Object::Symbol(Box::new(new)));
+        let created = commit(&mut s, "place", created);
+        let deleted = TypedOp::delete(&s.prj, id).expect("symbol");
+        let deleted = commit(&mut s, "delete", deleted);
+        if round > 0 {
+            for (all, ms) in times.iter_mut().zip([moved, retagged, created, deleted]) {
+                all.push(ms);
+            }
+        }
+    }
+    times.map(|mut t| {
+        t.sort_by(f64::total_cmp);
+        t[t.len() / 2]
     })
 }
 
-/// The own edit on 500 pages and, with `scaling`, on 2,000 pages too: tracked changes (roadmap 1.2) make it cost about
-/// the same on both, where a walk of the project would cost four times as much on the larger one, which fails.
+/// The own edits on 500 pages and, with `scaling`, on 2,000 pages too: tracked changes (roadmap 1.2) make each cost the
+/// same on both, where a walk of the project costs four times as much on the larger one, which fails.
 fn own_edit_budgets(scaling: bool) -> bool {
-    let small = own_edit_ms(SCALING_SIZES[0], false);
-    let mut ok = report(SCALING_SIZES[0], 0, &OWN_EDIT, small);
-    ok &= report(SCALING_SIZES[0], 0, &OWN_EDIT_CABLED, own_edit_ms(SCALING_SIZES[0], true));
-    if !scaling {
-        return ok;
+    let mut ok = true;
+    for (budgets, cabled) in OWN_EDITS.iter().zip([false, true]) {
+        let small = own_edits_ms(SCALING_SIZES[0], cabled);
+        for (budget, ms) in budgets.iter().zip(small) {
+            ok &= report(SCALING_SIZES[0], 0, budget, ms);
+        }
+        if !scaling {
+            continue;
+        }
+        let large = own_edits_ms(SCALING_SIZES[1], cabled);
+        for (budget, (small, large)) in budgets.iter().zip(small.into_iter().zip(large)) {
+            ok &= report(SCALING_SIZES[1], 1, budget, large);
+            let (times, more) = (large / small.max(1e-6), large - small);
+            let grows = times > OWN_EDIT_GROWTH && more > OWN_EDIT_GROWTH_FLOOR_MS;
+            ok &= !grows;
+            println!("{}x the pages  {:<34} {times:.2}x the time, {more:+.3} ms   {}", SCALING_SIZES[1] / SCALING_SIZES[0], budget.name, if grows { "GROWS WITH THE PAGES" } else { "ok" });
+        }
     }
-    let large = own_edit_ms(SCALING_SIZES[1], false);
-    ok &= report(SCALING_SIZES[1], 1, &OWN_EDIT, large);
-    ok &= report(SCALING_SIZES[1], 1, &OWN_EDIT_CABLED, own_edit_ms(SCALING_SIZES[1], true));
-    let growth = large / small.max(1e-6);
-    let judged = large >= OWN_EDIT_GROWTH_FLOOR_MS;
-    let note = if !judged { "not judged" } else if growth > OWN_EDIT_GROWTH { "OVER LIMIT" } else { "ok" };
-    println!("{}x the pages  own edit {growth:.2}x the time   CI limit {OWN_EDIT_GROWTH:.1}x (4.0: in proportion to the project)   {note}", SCALING_SIZES[1] / SCALING_SIZES[0]);
-    ok && !(judged && growth > OWN_EDIT_GROWTH)
+    ok
 }
 
 fn main() {
@@ -765,6 +816,9 @@ fn main() {
     }
     // The 2,000-page project runs nightly (D-R8): with `all` or `2000`, or alone with `scaling`.
     let mut ok = own_edit_budgets(arg == "all" || arg == "2000" || arg == "scaling");
+    if arg == "scaling" {
+        std::process::exit(if ok { 0 } else { 1 });
+    }
     ok &= reimport_budgets();
     ok &= block_budgets();
     ok &= layout_budgets();

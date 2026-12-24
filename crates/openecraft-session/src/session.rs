@@ -11,7 +11,8 @@ use openecraft_core::store::{cache, fold, layout, replay, ProjectFolderStore, Pr
 use openecraft_core::engine::replay::Conflict;
 use openecraft_api::{Answer, Check, Heard, Plugins, Report, ReportList, Told};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
-use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
+use openecraft_core::engine::{EngineError, FieldValue, Object, Op, TypedOp};
+use openecraft_core::identity::used::IdUse;
 use openecraft_core::history::History;
 use openecraft_core::model::page_graphics::GraphicsSource;
 use openecraft_core::index::Index;
@@ -231,6 +232,14 @@ impl HeldCopy {
     }
 }
 
+/// The ids in use, counted ([`IdUse`]), for the history's revision `rev`.
+struct CountedIds {
+    rev: u64,
+    /// The history state they were first counted on: its ids were synced; those of an earlier one an undo brings back may not be.
+    from: u64,
+    used: IdUse,
+}
+
 pub struct Session {
     pub prj: Prj,
     /// Index of the page shown.
@@ -278,6 +287,10 @@ pub struct Session {
     committed_writes: u64,
     /// The revision a commit left with the ids of the devices synced: a move of symbols after it syncs nothing.
     ids_synced_rev: Option<u64>,
+    /// What uses the ids of the committed project: an edit of what pages hold syncs only what it changed.
+    id_use: Option<CountedIds>,
+    /// The revision whose project has no structure boxes and no regions that give identifiers.
+    boxless_rev: Option<u64>,
     /// History state of the last save; none: the project differs from every file.
     saved: Option<u64>,
     /// File the project was opened from or saved to.
@@ -711,6 +724,8 @@ impl Session {
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
+            id_use: None,
+            boxless_rev: None,
             saved,
             file_name,
             tracked,
@@ -2117,9 +2132,11 @@ impl Session {
             self.flush_store();
             return Ok(false);
         }
+        let boxed = self.has_boxes();
+        let mut used = if boxed { None } else { self.take_id_use() };
         // Further placements follow their function: its new device tag, or its data when it was deleted. Their changes
         // are ops of this step too, on pages it may not have named.
-        let touched = openecraft_core::placements::touched(&self.prj.open);
+        let touched = openecraft_core::placements::touched(&self.prj.open) && used.as_ref().is_none_or(|u| u.used.placements_concerned(&self.prj));
         if touched {
             let committed = self.history.committed();
             let follow = openecraft_core::placements::changes(&self.prj, committed);
@@ -2147,8 +2164,7 @@ impl Session {
         // The ops name the pages they changed, so the commit compares those and the fields beside the pages, not the
         // project (roadmap 1.2). Structure boxes and regions that give identifiers rename devices on other pages: with
         // them the whole project is compared for what the fixups did.
-        let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
-        let named = (!boxes(&self.prj) && !boxes(self.history.committed()))
+        let named = (!boxed)
             .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.prj.open, &self.prj).only_pages())
             .flatten();
         // The fixups: derived state that joins the step of the ops it follows (`History::track_ops`), so that undo takes
@@ -2159,6 +2175,8 @@ impl Session {
         // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision. Named
         // pages mean no structure boxes or regions that give identifiers, which would rename devices by their place.
         let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
+        // What else changes the pages only syncs the ids of what it changed.
+        used = used.filter(|_| named.is_some() && !beside);
         let kept = {
             // Devices placed in any way get their hidden id now, so it stays the same in every save.
             let committed = self.history.committed();
@@ -2168,13 +2186,13 @@ impl Session {
             // Read only, by what the sync writes: a comparison of the project would fail on a value that is no number.
             debug_assert!(!ids_kept || prj.device_ids_current(), "a move of symbols left device ids to sync");
             if !ids_kept {
-                sync_ids(prj);
+                sync_ids(prj, &mut used);
             }
             // Library items added, removed or renamed get and keep their ids; ops on what pages hold touch none.
             if pages.is_none() || beside {
                 prj.follow_library_ids(committed);
             }
-            let kept = openecraft_core::structure_boxes::follow(prj, committed);
+            let kept = if boxed { openecraft_core::structure_boxes::follow(prj, committed) } else { Vec::new() };
             // Definition points follow their wires.
             openecraft_core::conndef::follow(prj, committed, pages);
             // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
@@ -2186,8 +2204,11 @@ impl Session {
             // New cables leaving an enclosure get their cable glands.
             let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
+            if !glands.added.is_empty() {
+                (used, self.id_use) = (None, None);
+            }
             if !ids_kept || !glands.added.is_empty() {
-                sync_ids(prj);
+                sync_ids(prj, &mut used);
             }
             kept
         };
@@ -2207,6 +2228,7 @@ impl Session {
             return Err(reason);
         }
         let ops = std::mem::take(&mut self.prj.open);
+        let rev = self.history.rev;
         self.history.set_known(named.is_some());
         let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
             // The ops do not fit the committed project (a value that is not equal to itself, a NaN, makes every op on
@@ -2215,6 +2237,9 @@ impl Session {
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
         self.ids_synced_rev = Some(self.history.rev);
+        self.boxless_rev = (!boxed).then_some(self.history.rev);
+        let counted = used.or_else(|| self.id_use.take().filter(|u| ids_kept && u.rev == rev));
+        self.id_use = counted.map(|u| CountedIds { rev: self.history.rev, ..u });
         // A check that failed refuses nothing and is named (`Session::take_notes`).
         self.refused.extend(asked.failed);
         // Devices kept out of their structure box are shown for a step that stands only.
@@ -2222,6 +2247,40 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.flush_store();
         Ok(changed)
+    }
+
+    /// Whether structure boxes or regions that give identifiers are on a page, of the project or of the committed one: where
+    /// that had none at the last commit only the pages changed since are looked at.
+    fn has_boxes(&self) -> bool {
+        use openecraft_core::structure::has_givers;
+        let (now, was) = (self.prj.pages.as_arcs(), self.history.committed().pages.as_arcs());
+        if self.boxless_rev == Some(self.history.rev) {
+            return now.iter().enumerate().any(|(i, pg)| !was.get(i).is_some_and(|old| Arc::ptr_eq(old, pg)) && has_givers(pg));
+        }
+        now.iter().chain(was).any(|pg| has_givers(pg))
+    }
+
+    /// The ids in use for the edit still open, when it changes what pages hold only: counted anew on the committed project
+    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move of symbols).
+    fn take_id_use(&mut self) -> Option<CountedIds> {
+        let synced = self.ids_synced_rev == Some(self.history.rev);
+        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(moves_symbols) {
+            return None;
+        }
+        let rev = self.history.rev;
+        self.id_use.take().filter(|u| u.rev == rev).or_else(|| {
+            synced.then(|| CountedIds { rev, from: self.history.state(), used: IdUse::of(&mut self.prj.project, &self.history.committed().pages) })
+        })
+    }
+
+    /// After an undo or redo from the revision `rev`: the ids counted stay when the step changed the pages and what follows
+    /// from them only, and the project it brought back had its ids synced.
+    fn keep_id_use(&mut self, rev: u64) {
+        let state = self.history.state();
+        let follows = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(follows_pages));
+        if let Some(u) = self.id_use.as_mut().filter(|u| u.rev == rev && follows && self.history.rev == rev + 1 && u.from <= state) {
+            u.rev = self.history.rev;
+        }
     }
 
     /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
@@ -3371,7 +3430,9 @@ impl Session {
             self.prj.open.clear();
             // The history applies the step: not a write to compare at the next commit.
             self.prj.changed();
+            let rev = self.history.rev;
             self.refused.extend(self.history.undo(&mut self.prj.project));
+            self.keep_id_use(rev);
         }
         self.clamp_page();
     }
@@ -3407,7 +3468,9 @@ impl Session {
     pub fn redo(&mut self) {
         self.prj.open.clear();
         self.prj.changed();
+        let rev = self.history.rev;
         self.refused.extend(self.history.redo(&mut self.prj.project));
+        self.keep_id_use(rev);
         self.clamp_page();
     }
 
@@ -3597,10 +3660,25 @@ fn editor_writer() -> Writer {
     w
 }
 
-/// Syncs the ids of the devices of the whole project ([`Project::sync_device_ids`]), counted.
-fn sync_ids(prj: &mut Project) {
+/// Syncs the ids of the devices: of what the edit changed where the ids in use were counted before it, else of the whole
+/// project ([`Project::sync_device_ids`]), counted.
+fn sync_ids(prj: &mut Project, used: &mut Option<CountedIds>) {
+    if used.as_mut().is_some_and(|u| prj.sync_ids_of(&mut u.used)) {
+        debug_assert!(prj.device_ids_current(), "an edit left device ids to sync");
+        return;
+    }
+    *used = None;
     openecraft_core::engine::stats::synced_ids();
     prj.sync_device_ids();
+}
+
+/// `op` changes what pages hold or what the sync of the ids makes of them (the ids of devices, undefined structure levels, the counter of ids).
+fn follows_pages(op: &Op) -> bool {
+    match op {
+        Op::Typed(TypedOp::DeviceId { .. }) => true,
+        Op::Typed(TypedOp::SetField { before, after }) => matches!((&**before, &**after), (FieldValue::next_id(_), _)) || matches!((&**before, &**after), (FieldValue::structures(a), FieldValue::structures(b)) if a.same_content(b)),
+        op => openecraft_core::engine::op::on_page(op),
+    }
 }
 
 /// `op` moves, turns or mirrors a symbol: it gives no device, name or structure level and takes none away.

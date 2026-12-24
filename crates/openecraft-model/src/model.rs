@@ -4615,7 +4615,13 @@ impl Project {
     /// that holds only its counterpart (`PlugData::mate`) names no device: it is left when the
     /// plug is deleted, and the counterpart reports the plug as gone (`plugs::problems`).
     pub fn unplaced_tags(&self) -> impl Iterator<Item = &str> {
-        let off = self.switched_off().flat_map(|item| item.symbols()).map(|s| s.tag.as_str());
+        let off = self.pages.iter().flat_map(|pg| &pg.switched_off).flat_map(|s| s.item.symbols()).map(|s| s.tag.as_str());
+        self.tags_beside_pages().chain(off.filter(|t| !t.is_empty()))
+    }
+
+    /// The tags of [`Project::unplaced_tags`] that no page of the project holds: without its switched-off symbols.
+    pub(crate) fn tags_beside_pages(&self) -> impl Iterator<Item = &str> {
+        let off = self.model_options.held_items().flat_map(|item| item.symbols()).map(|s| s.tag.as_str());
         self.devices
             .keys()
             .chain(self.strips.keys())

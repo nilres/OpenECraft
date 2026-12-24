@@ -139,7 +139,8 @@ impl Engine {
         self.check_typed(&txn);
         // Ops on what pages hold change the devices of those pages only: their tags before the ops (a tag an op took away
         // may lose its id in `working`) and after them are the rows compared. Other ops compare the device tables whole.
-        let tags = pages.filter(|_| txn.ops.iter().all(op::on_page)).map(|pages| ctx::page_tags(&self.prj, pages));
+        let held = pages.filter(|_| txn.ops.iter().all(op::on_page));
+        let tags = held.map(|pages| ctx::page_tags(&self.prj, pages));
         // A comparison of the whole project costs as much as a copy; the pages-only one must not.
         let snapshot = pages.is_none().then(|| self.prj.clone());
         self.run(&txn)?;
@@ -150,7 +151,11 @@ impl Engine {
         let beyond: Vec<Op> = beyond.into_iter().map(Op::Typed).collect();
         // `diff` checked its ops against the engine's own project, so they fit; a value that is not equal to itself (a NaN)
         // makes them stale: the step is refused and the ops that ran are taken back.
-        if let Err(e) = self.prj.apply_step(&beyond) {
+        let done = match held {
+            Some(pages) => self.prj.apply_step_to(&beyond, working, pages),
+            None => self.prj.apply_step(&beyond),
+        };
+        if let Err(e) = done {
             match snapshot {
                 Some(before) => self.prj = before,
                 None => _ = self.prj.apply_step(&txn.ops.iter().rev().map(Op::inverse).collect::<Vec<_>>()),

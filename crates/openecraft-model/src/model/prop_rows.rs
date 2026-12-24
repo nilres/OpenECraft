@@ -170,6 +170,16 @@ impl PropRows {
         before - self.rows.len()
     }
 
+    /// [`PropRows::retain_objects`] for the objects `gone`, none of which is live: only their rows are looked at.
+    pub fn remove_objects(&mut self, gone: impl IntoIterator<Item = ObjectId>, known: impl Fn(PropId) -> bool) {
+        for id in gone {
+            let dead: Vec<RowKey> = self.rows.range(object_range(id)).filter(|(k, c)| !matches!(c, Cell::Raw(_)) && known(k.1)).map(|(k, _)| *k).collect();
+            for key in dead {
+                self.rows.remove(&key);
+            }
+        }
+    }
+
     /// Whether `retain_objects` would remove a row.
     pub fn has_dead(&self, live: impl Fn(ObjectId) -> bool, known: impl Fn(PropId) -> bool) -> bool {
         self.rows.iter().any(|(k, c)| !live(k.0) && !matches!(c, Cell::Raw(_)) && known(k.1))

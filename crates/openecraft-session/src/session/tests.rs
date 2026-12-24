@@ -1502,7 +1502,7 @@ mod tracked_changes {
     use openecraft_core::changes::Input;
     use openecraft_core::engine::{stats, Op, Origin, PropRef, TypedOp, Value};
     use openecraft_core::geom::p;
-    use openecraft_core::model::Project;
+    use openecraft_core::model::{Project, SymbolInst};
 
     /// A session on a large project, its analysis built, and the symbol of a page in the middle.
     fn large() -> (Session, Plugins, u64, u64) {
@@ -1616,24 +1616,95 @@ mod tracked_changes {
     }
 
     #[test]
-    fn a_move_syncs_no_ids_but_a_new_tag_and_an_undo_do() {
-        let (mut s, _, _, sym) = large();
+    fn an_edit_of_a_symbol_and_its_undo_sync_the_ids_of_what_they_changed() {
+        let (mut s, _, page, sym) = large();
         s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 31.0)]).unwrap();
+        let tag = |s: &Session, tag: &str| Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolTag, Value::Text(tag.into())).unwrap());
+        let was = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| x.id == sym).unwrap().clone();
+        let names = s.prj.names.clone();
         stats::reset();
         s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 32.0)]).unwrap();
-        assert_eq!(stats::counts().ids_synced, 0);
-        // A new tag gives a device: its id is synced in the same step.
-        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolTag, Value::Text("-K9999".into())).unwrap());
-        stats::reset();
-        s.edit_ops(Origin::Editor, "tag", vec![op]).unwrap();
-        assert!(stats::counts().ids_synced > 0);
-        assert!(s.prj.names.contains_key("-K9999"), "the new device has its id");
-        // After an undo the next move syncs once again.
+        s.edit_ops(Origin::Editor, "tag", vec![tag(&s, "=N1+N2-K9999")]).unwrap();
+        assert!(s.prj.names.contains_key("=N1+N2-K9999"), "the new device has its id");
+        assert!(s.prj.structures.segments.iter().any(|r| r.identifier == "N1"), "and its structure a row");
         s.undo();
-        stats::reset();
         s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 34.0)]).unwrap();
+        assert!(s.prj.names == names, "was {:?}: new {:?}, gone {:?}", was.tag, s.prj.names.keys().filter(|t| !names.contains_key(*t)).collect::<Vec<_>>(), names.keys().filter(|t| !s.prj.names.contains_key(*t)).collect::<Vec<_>>());
+        let new = SymbolInst { id: 5_000_000, tag: "-K9998".into(), ..was };
+        let id = new.id;
+        s.edit_ops(Origin::Editor, "place", vec![Op::Typed(TypedOp::create(&s.prj, page, Object::Symbol(Box::new(new))))]).unwrap();
+        assert!(s.prj.names.contains_key("-K9998"));
+        s.edit_ops(Origin::Editor, "delete", vec![Op::Typed(TypedOp::delete(&s.prj, id).unwrap())]).unwrap();
+        assert!(!s.prj.names.contains_key("-K9998"));
+        assert_eq!((stats::counts().ids_synced, stats::counts().ids_counted), (0, 1), "one walk, that of the first new tag");
+        // An undo of the first commit brings back a project nobody has synced yet: that one is walked.
+        while s.can_undo() {
+            s.undo();
+        }
+        s.edit_ops(Origin::Editor, "tag", vec![tag(&s, "-K9997")]).unwrap();
         assert!(stats::counts().ids_synced > 0);
-        assert!(!s.prj.names.contains_key("-K9999"));
+        assert!(s.prj.device_ids_current());
+    }
+
+    /// Random edits of symbols, further placements among them, with undo and redo: a session that syncs what each changed
+    /// has the project of one that syncs the whole project every time.
+    #[test]
+    fn random_edits_with_undo_and_redo_give_the_ids_of_the_whole_sync() {
+        let prj = openecraft_core::sample::bench_project(24, 1);
+        let (mut part, mut whole) = (Session::new(prj.clone(), None), Session::new(prj, None));
+        let mut seed = 0x2545_f491_4f6c_dd1d_u64;
+        let mut below = |n: usize| {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            (seed % n as u64) as usize
+        };
+        const TAGS: [&str; 6] = ["-K1", "-K7001", "-K7002", "=N1+N2-K7001", "=N1.N3-K7003", "+N2-X7001"];
+        const FUNCTIONS: [&str; 3] = ["", "N1", "N4.N5"];
+        stats::reset();
+        let (mut synced, mut refused) = (0, 0);
+        for step in 0..400 {
+            let on: Vec<usize> = (0..part.prj.pages.len()).filter(|&i| !part.prj.pages[i].symbols.is_empty()).collect();
+            let pg = &part.prj.pages[on[below(on.len())]];
+            let (page, s) = (pg.id, pg.symbols[below(pg.symbols.len())].clone());
+            let tag = TAGS[below(TAGS.len())].to_string();
+            let op = match below(12) {
+                0..=2 => Some(TypedOp::set(&part.prj, s.id, PropRef::SymbolTag, Value::Text(tag)).unwrap()),
+                3 | 4 => {
+                    let id = 5_000_000 + step as u64;
+                    Some(TypedOp::create(&part.prj, page, Object::Symbol(Box::new(SymbolInst { id, tag, function: 0, device: Default::default(), ..s }))))
+                }
+                // A further placement of the symbol on another page.
+                5 if s.function == 0 => {
+                    let id = 5_000_000 + step as u64;
+                    let to = part.prj.pages[on[below(on.len())]].id;
+                    let placed = SymbolInst { id, tag: s.tag.clone(), sym: s.sym.clone(), pos: s.pos, function: s.id, ..SymbolInst::default() };
+                    Some(TypedOp::create(&part.prj, to, Object::Symbol(Box::new(placed))))
+                }
+                5..=7 => Some(TypedOp::delete(&part.prj, s.id).unwrap()),
+                8 => Some(TypedOp::set(&part.prj, s.id, PropRef::SymbolPos, Value::Pos(p(step as f32, 9.0))).unwrap()),
+                9 => Some(TypedOp::set(&part.prj, page, PropRef::PageFunction, Value::Text(FUNCTIONS[below(FUNCTIONS.len())].into())).unwrap()),
+                _ => None,
+            };
+            let undo = below(3) > 0;
+            for (s, all) in [(&mut part, false), (&mut whole, true)] {
+                let before = stats::counts().ids_synced;
+                if all {
+                    (s.id_use, s.ids_synced_rev) = (None, None);
+                }
+                match &op {
+                    Some(op) => refused += usize::from(s.edit_ops(Origin::Editor, "edit", vec![Op::Typed(op.clone())]).is_err()),
+                    None if undo => s.undo(),
+                    None => s.redo(),
+                }
+                synced += if all { 0 } else { stats::counts().ids_synced - before };
+            }
+            assert!(*part.prj == *whole.prj, "step {step}: {op:?}");
+            assert_eq!(part.prj.peek_id(), whole.prj.peek_id(), "the counter of ids at step {step}");
+            assert_eq!(part.prj.project.clone().bound_ids(), whole.prj.project.clone().bound_ids(), "the holders at step {step}");
+        }
+        assert!(refused < 200, "most edits stand: {refused}");
+        assert!(synced < 40, "most edits sync what they changed only: {synced}");
     }
 
     #[test]

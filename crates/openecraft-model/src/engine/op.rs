@@ -340,6 +340,16 @@ pub fn on_page(op: &Op) -> bool {
     }
 }
 
+/// Whether no holder of a device or cable on a page `op` does not name can be bound to another one by it: an op on a page,
+/// the id of a device (one with a tag shown elsewhere has its id already), a field no holder and no name is in.
+fn keeps_other_pages(op: &Op) -> bool {
+    match op {
+        Op::Typed(TypedOp::DeviceId { .. }) => true,
+        Op::Typed(TypedOp::SetField { after, .. }) => !matches!(after.name(), "names" | "cables" | "devices" | "parts") && !Project::REF_FIELDS.contains(&after.name()),
+        op => on_page(op),
+    }
+}
+
 impl Project {
     /// Binds the symbols whose text the ops `ops` of a step set and that show a tag they gave another id
     /// to the device it names now ([`renamed`]): one walk over the symbols, however many devices the step renamed.
@@ -353,10 +363,29 @@ impl Project {
     /// where an op reached beyond the pages, settled: whole fields that came back one by one agree on
     /// the texts of the devices only now.
     pub fn apply_step(&mut self, ops: &[Op]) -> Result<(), EngineError> {
+        self.apply_step_as(ops, None)
+    }
+
+    /// [`Project::apply_step`] of the ops that make this project `working`, which is bound: they differ on the pages
+    /// `pages` only and in what follows from them. Those pages are shared with it, with what their holders are bound to, and
+    /// of the others only the holders beside the pages are looked at.
+    pub(crate) fn apply_step_to(&mut self, ops: &[Op], working: &Project, pages: &[u64]) -> Result<(), EngineError> {
+        self.apply_step_as(ops, Some((working, pages)))
+    }
+
+    fn apply_step_as(&mut self, ops: &[Op], to: Option<(&Project, &[u64])>) -> Result<(), EngineError> {
         let failed = ops.iter().enumerate().find_map(|(i, op)| op.apply(self).err().map(|e| (i, e)));
         let back: Vec<Op> = failed.as_ref().map_or_else(Vec::new, |(i, _)| ops[..*i].iter().rev().map(Op::inverse).collect());
         back.iter().for_each(|o| _ = o.apply(self));
         let done = if failed.is_some() { &back[..] } else { ops };
+        if let Some((working, pages)) = to.filter(|_| failed.is_none() && ops.iter().all(keeps_other_pages)) {
+            self.pages.share(&working.pages, pages);
+            if ops.iter().any(|op| matches!(op, Op::Typed(TypedOp::DeviceId { .. }))) {
+                self.bind_devices_beside_pages();
+            }
+            debug_assert!(self.clone().bound_ids() == { let mut whole = self.clone(); whole.settle_device_refs(); whole.bound_ids() }, "a step left holders bound to other devices");
+            return Ok(());
+        }
         self.bind_step(done);
         if !done.iter().all(on_page) {
             self.settle_device_refs();

@@ -56,22 +56,23 @@ fn page_field(pg: &Page, aspect: Aspect) -> &str {
     }
 }
 
-fn add_page(needed: &mut Needed, pg: &Page) {
+/// The identifiers the fields, structure boxes and regions of `pg` name, also the switched-off ones.
+pub(crate) fn page_levels(pg: &Page, f: &mut dyn FnMut(Aspect, &str)) {
     for a in Aspect::ALL {
         let id = page_field(pg, a);
         if !id.is_empty() {
-            add(needed, a, id);
+            f(a, id);
         }
     }
     for dt in pg.held_structures() {
-        add_dt(needed, dt);
+        dt_levels(dt, f);
     }
 }
 
-fn add_dt(needed: &mut Needed, dt: &Dt) {
+pub(crate) fn dt_levels(dt: &Dt, f: &mut dyn FnMut(Aspect, &str)) {
     for a in Aspect::ALL {
         if !dt.get(a).is_empty() {
-            add(needed, a, dt.get(a));
+            f(a, dt.get(a));
         }
     }
 }
@@ -79,49 +80,64 @@ fn add_dt(needed: &mut Needed, dt: &Dt) {
 impl Project {
     fn structure_needed(&self) -> Needed {
         let mut needed = Needed::default();
-        for pg in self.whole_pages() {
-            add_page(&mut needed, pg);
+        let mut f = |a: Aspect, id: &str| add(&mut needed, a, id);
+        for pg in &self.pages {
+            page_levels(pg, &mut f);
         }
-        self.model_options.lost_structures().for_each(|dt| add_dt(&mut needed, dt));
+        self.levels_beside_pages(&mut f);
+        // The structure of a tag is the text before its name: most tags share one, so
+        // only the distinct structures are parsed.
+        let placed = self.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.tag.as_str());
+        let prefixes: HashSet<&str> = placed.chain(self.unplaced_tags()).map(structure_prefix).filter(|p| !p.is_empty()).collect();
+        for prefix in prefixes {
+            dt_levels(&Dt::parse(prefix), &mut f);
+        }
+        needed
+    }
+
+    /// The identifiers named by what is on none of the project's pages, apart from those in device tags: the
+    /// switched-off pages, report blocks, pre-planning, cables, harnesses and further designations, the defined rows
+    /// and those a counter is kept under.
+    pub(crate) fn levels_beside_pages(&self, f: &mut dyn FnMut(Aspect, &str)) {
+        for pg in self.whole_pages().skip(self.pages.len()) {
+            page_levels(pg, f);
+        }
+        self.model_options.lost_structures().for_each(|dt| dt_levels(dt, f));
         for b in &self.report_blocks {
             for (a, id) in [(Aspect::Function, &b.function), (Aspect::Location, &b.location)] {
                 if !id.is_empty() {
-                    add(&mut needed, a, id);
+                    f(a, id);
                 }
             }
         }
         for s in &self.preplanning.segments {
             for (a, id) in [(Aspect::Function, &s.function), (Aspect::Location, &s.location)] {
                 if !id.is_empty() {
-                    add(&mut needed, a, id);
+                    f(a, id);
                 }
             }
         }
-        // The structure of a tag is the text before its name: most tags share one, so
-        // only the distinct structures are parsed.
-        let placed = self.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.tag.as_str());
-        let more = self.cables.iter().map(|c| c.tag.as_str()).chain(self.harnesses.iter().map(|h| h.tag.as_str()));
-        let prefixes: HashSet<&str> = placed.chain(self.unplaced_tags()).chain(more).map(structure_prefix).filter(|p| !p.is_empty()).collect();
+        let tags = self.cables.iter().map(|c| c.tag.as_str()).chain(self.harnesses.iter().map(|h| h.tag.as_str()));
+        let prefixes: HashSet<&str> = tags.map(structure_prefix).filter(|p| !p.is_empty()).collect();
         for prefix in prefixes {
-            add_dt(&mut needed, &Dt::parse(prefix));
+            dt_levels(&Dt::parse(prefix), f);
         }
         for tag in self.devices.keys() {
             let Some(v) = self.device_own(tag, FURTHER_DESIGNATIONS) else { continue };
             for line in v.lines().map(str::trim).filter(|l| is_designation(l)) {
-                add_dt(&mut needed, &Dt::parse(line));
+                dt_levels(&Dt::parse(line), f);
             }
         }
         for s in self.structures.segments.iter().filter(|s| s.defined) {
-            add(&mut needed, s.aspect, &s.identifier);
+            f(s.aspect, &s.identifier);
         }
         // A counter keeps the row it is kept under, so that a number is not given again when the identifier comes back.
         let counted = self.numbering.row_ids();
         if !counted.is_empty() {
             for s in self.structures.segments.iter().filter(|s| counted.contains(&s.id)) {
-                add(&mut needed, s.aspect, &s.identifier);
+                f(s.aspect, &s.identifier);
             }
         }
-        needed
     }
 
     /// Whether every identifier the project needs has a row with an id of its own, and
