@@ -1225,7 +1225,7 @@ fn wires_are_laid_out_on_another_thread_with_their_progress_shown() {
     let mut moved = prj.clone();
     let device = moved.layout.enclosures[0].items.iter().position(|i| i.kind == ItemKind::Device).unwrap();
     moved.layout.enclosures[0].items[device].x += 30.0;
-    ui.drag = Some(MoveDrag { start: openecraft_core::geom::p(0.0, 0.0), originals: Vec::new(), resize: None });
+    ui.drag = Some(MoveDrag { start: openecraft_core::geom::p(0.0, 0.0), originals: Vec::new(), resize: None, before: None });
     let dragged = ui.scene_3d(&ctx, &moved, &an, 0, &shown);
     assert!(dragged.waiting.is_some() && ui.layouts.progress().is_none());
 }

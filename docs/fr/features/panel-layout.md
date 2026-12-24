@@ -1712,7 +1712,9 @@ d'abord dessus), puis cliquez sur les surfaces où il passe.
 
 - **Sur une surface :** un point de passage est sur une face de l'enveloppe, sur un plan
   de montage, sur le fond d'une goulotte ou dans une fente de sa paroi, et suit quand le
-  plan ou la goulotte est déplacé. Au-dessus de la paroi d'une goulotte, il s'accroche à la
+  plan ou la goulotte est déplacé. La fente par laquelle un parcours entre dans une goulotte
+  près de son appareil suit quand l'appareil est déplacé le long de la goulotte. Au-dessus de
+  la paroi d'une goulotte, il s'accroche à la
   fente la plus proche. La vue 3D dessine le parcours là où sont ses points de passage ; les
   parcours posés par le programme lui font place. En sortant par le côté d'une goulotte, il
   passe au-dessus du bord fermé de la paroi.

@@ -1669,7 +1669,9 @@ Weg geht.
 
 - **Auf einer Fläche:** Ein Stützpunkt liegt auf einer Fläche des Gehäuses, auf einer
   Montageebene, auf dem Boden eines Kabelkanals oder in einem Schlitz seiner Wand und geht
-  mit, wenn die Ebene oder der Kanal verschoben wird. Über der Wand eines Kanals rastet er
+  mit, wenn die Ebene oder der Kanal verschoben wird. Der Schlitz, durch den ein Weg neben
+  seinem Gerät in den Kanal läuft, geht mit, wenn das Gerät am Kanal entlang verschoben wird.
+  Über der Wand eines Kanals rastet er
   im nächsten Schlitz ein. Die 3D-Ansicht zeichnet den Weg dort, wo seine Stützpunkte
   liegen; die vom Programm verlegten Wege weichen ihm aus. Seitlich aus einem Kanal heraus
   steigt er über den geschlossenen Rand der Wand.

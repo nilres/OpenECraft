@@ -493,6 +493,36 @@ fn the_routing_commands_take_either_end_first_and_refuse_what_lies_nowhere() {
     assert_eq!((&out["route"]["in_front"][0]["point"], &out["route"]["in_front"][0]["device"]), (&json!(1), &json!("-T1")), "{}", out["route"]);
 }
 
+/// The slots a route enters and leaves the cable duct through go along with the device next to
+/// them, when it is moved along the duct.
+#[test]
+fn the_slots_a_wire_is_laid_through_go_along_with_its_devices() {
+    let mut s = demo();
+    let l = "-K1:2|-X1:1";
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let duct = e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).min_by(|a, b| a.y.total_cmp(&b.y)).unwrap().clone();
+    let k1 = e.items.iter().find(|i| i.tag == "-K1").unwrap().clone();
+    let points = json!([{ "duct": duct.id, "side": 1, "x": 80 }, { "x": 200, "y": 460 }, { "duct": duct.id, "side": 1, "x": 280 }]);
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points })).unwrap();
+    let at = |v: &Value| v["control_points"].as_array().unwrap().iter().map(|p| p["at"][0].as_f64().unwrap()).collect::<Vec<_>>();
+    let before = at(&out);
+    let step = f64::from(panel::duct_fingers(duct.w).1);
+    let shown = |s: &mut Session| {
+        let listed = run(s, "list_routing", json!({})).unwrap();
+        at(listed["items"].as_array().unwrap().iter().find(|i| i["key"] == json!(l)).unwrap())
+    };
+    let moved = |s: &mut Session, x: f32, y: f32| run(s, "set_panel_item", json!({ "enclosure": "+CAB1", "id": k1.id, "x": x, "y": y })).unwrap();
+    // Three slots to the right: only the one at this device goes along.
+    moved(&mut s, k1.x + 3.0 * step as f32, k1.y);
+    let after = shown(&mut s);
+    assert!((after[0] - before[0] - 3.0 * step).abs() < 0.6 && after[1..] == before[1..], "{before:?} {after:?}");
+    // Back again, and across the duct: they stay.
+    moved(&mut s, k1.x, k1.y);
+    moved(&mut s, k1.x, k1.y - 5.0);
+    let after = shown(&mut s);
+    assert!(before.iter().zip(&after).all(|(a, b)| (a - b).abs() < 0.6), "{before:?} {after:?}");
+}
+
 #[test]
 fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
     let mut s = demo();

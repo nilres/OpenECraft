@@ -22,7 +22,7 @@ use crate::model::routing3d::{ControlPoint, Joint, RouteControl, Surface};
 use crate::model::{Layout, Project};
 use crate::netlist::Connection;
 use crate::panel::{OpenWire, RoutedWire};
-use crate::panel::{self, Enclosure, EnclosureExt, Face, ItemKind};
+use crate::panel::{self, Enclosure, EnclosureExt, Face, ItemKind, PanelItem};
 use crate::parts::vec3::{add, cross, dist, dot, length, norm, scale, sub, V3};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeMap;
@@ -1640,6 +1640,75 @@ pub fn strip(prj: &mut Project, routing: &Routing, key: &str, end: usize, point:
 /// Whether the cores of the cable `it` part at a device at its end `end` (0 or 1).
 pub fn parts_at(it: &RoutedItem, end: usize) -> bool {
     !it.ends[end].cores.is_empty()
+}
+
+/// Whether a route is laid through the slot of a cable duct by hand ([`go_along`]).
+pub fn through_slots(layout: &Layout) -> bool {
+    layout.controls.iter().flat_map(|c| &c.points).any(|p| matches!(p.on, Some(Surface::Duct(..))))
+}
+
+/// How the items of an enclosure stood and the routes were laid by hand before something was
+/// moved ([`go_along`]).
+#[derive(Clone)]
+pub struct Before {
+    enclosure: u64,
+    items: Vec<PanelItem>,
+    controls: Vec<RouteControl>,
+}
+
+impl Before {
+    /// `None`: no route is laid through a slot, nothing can go along.
+    pub fn of(prj: &Project, ei: usize) -> Option<Before> {
+        let e = prj.layout.enclosures.get(ei).filter(|_| through_slots(&prj.layout))?;
+        Some(Before { enclosure: e.id, items: e.items.clone(), controls: prj.layout.controls.clone() })
+    }
+
+    /// Whether an item stands elsewhere now or has another size.
+    pub fn moved(&self, prj: &Project) -> bool {
+        let e = prj.layout.enclosures.iter().find(|e| e.id == self.enclosure);
+        e.is_some_and(|e| self.items.iter().any(|o| e.item(o.id).is_some_and(|n| [n.x, n.y, n.w, n.h] != [o.x, o.y, o.w, o.h])))
+    }
+}
+
+/// The routes laid by hand go along with the devices moved since `before`: the slot a route
+/// enters the cable duct through next to the device it ends at is as far along the duct from
+/// where it was then as the device is. `routing`: the routes before or after that. Returns how
+/// many control points this moves.
+pub fn go_along(prj: &mut Project, routing: &Routing, before: &Before) -> usize {
+    let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == before.enclosure) else { return 0 };
+    let was = |id: u64| before.items.iter().find(|i| i.id == id);
+    let middle = |i: &PanelItem| [i.x + i.w / 2.0, i.y + i.h / 2.0];
+    let mut moves: Vec<(String, usize, f32)> = Vec::new();
+    for c in before.controls.iter().filter(|c| !c.points.is_empty()) {
+        let Some(it) = routing.item(&c.key) else { continue };
+        // At the end of its sheath a cable and its cores end at no device.
+        let device = |end: usize| it.ends[end].item.filter(|_| c.strip[end].is_none() && (it.core.is_none() || end == 1));
+        let last = c.points.len() - 1;
+        for (end, n) in [(0, 0), (1, last)] {
+            let Some(Surface::Duct(id, _)) = c.points[n].on.filter(|_| c.points[n].enclosure == e.id) else { continue };
+            let (Some(duct), Some(stood)) = (e.item(id), was(id)) else { continue };
+            let axis = usize::from(duct.h > duct.w);
+            let along = c.points[n].at[0];
+            let at = [stood.x, stood.y][axis] + along;
+            let off = |end: usize| device(end).and_then(was).map_or(f32::INFINITY, |i| (middle(i)[axis] - at).abs());
+            // A single point belongs to the device nearer to it.
+            if last == 0 && (off(end) > off(1 - end) || end == 1 && off(1) == off(0)) {
+                continue;
+            }
+            let Some((now, then)) = device(end).and_then(|id| Some((e.item(id)?, was(id)?))).filter(|(now, then)| now.face == duct.face && then.face == now.face) else { continue };
+            let went = middle(now)[axis] - middle(then)[axis];
+            let by = went - [duct.x - stood.x, duct.y - stood.y][axis];
+            moves.push((c.key.to_string(), n, if went.abs() > 0.01 && by.abs() > 0.01 { slot_near(duct.w.max(duct.h), along + by) } else { along }));
+        }
+    }
+    let mut changed = 0;
+    for (key, n, along) in moves {
+        if let Some(p) = prj.layout.controls.iter_mut().find(|c| c.key == key).and_then(|c| c.points.get_mut(n)).filter(|p| p.at[0] != along) {
+            p.at[0] = along;
+            changed += 1;
+        }
+    }
+    changed
 }
 
 /// The end (0 or 1) of the route `it` nearest to `at` along it.

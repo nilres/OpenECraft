@@ -1478,7 +1478,8 @@ first), then click the surfaces it passes.
 
 - **On a surface:** a control point lies on a face of the enclosure, on a mounting plane,
   on the floor of a cable duct or in a slot of its wall, and goes along when the plane or
-  the duct is moved. Over the wall of a duct it snaps into the slot nearest. The 3D view
+  the duct is moved. The slot a route enters a duct through next to its device goes along
+  when the device is moved along the duct. Over the wall of a duct it snaps into the slot nearest. The 3D view
   draws the route where its control points lie; the routes laid by the program make way
   for it. Out through the side of a duct it rises over the closed rim of the wall.
 - **Between two control points** the route runs in right angles with two bends at most,

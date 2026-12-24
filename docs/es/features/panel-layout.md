@@ -1670,7 +1670,9 @@ tubo (o haga clic primero en él) y luego haga clic en las superficies por las q
 
 - **Sobre una superficie:** un punto de paso está sobre una cara de la envolvente, sobre
   un plano de montaje, sobre el fondo de una canaleta o en una ranura de su pared, y la
-  acompaña cuando el plano o la canaleta se mueve. Sobre la pared de una canaleta se ajusta a
+  acompaña cuando el plano o la canaleta se mueve. La ranura por la que un recorrido entra en
+  una canaleta junto a su aparato lo acompaña cuando el aparato se mueve a lo largo de la
+  canaleta. Sobre la pared de una canaleta se ajusta a
   la ranura más cercana. La vista 3D dibuja el recorrido donde están sus puntos de paso; los
   recorridos tendidos por el programa le dejan sitio. Al salir por el lado de una canaleta
   sube por encima del borde cerrado de la pared.

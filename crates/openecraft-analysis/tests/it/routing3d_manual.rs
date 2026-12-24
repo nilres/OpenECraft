@@ -22,6 +22,32 @@ fn lay(prj: &mut Project, key: &str, points: &[(f32, f32)]) {
     }
 }
 
+/// While a device is dragged it is moved many times: its slot is as far along as the device in
+/// all, not as far as each step rounds to. The slot of a core at the end of its sheath stays.
+#[test]
+fn a_slot_goes_along_from_where_it_was_when_the_device_began_to_move() {
+    let mut prj = demo_project();
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).unwrap().clone();
+    let slot = |x: f32| ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [manual::slot_near(duct.w, x), 30.0, 0.0], on: Some(Surface::Duct(duct.id, 0)), slant: false, joint: None };
+    let points = [slot(80.0), slot(280.0)];
+    let an = Analysis::build(&prj);
+    manual::lay(&mut prj, &an.routing, LEAD, points.to_vec(), false).unwrap();
+    let an = Analysis::build(&prj);
+    let step = panel::duct_fingers(duct.w).1;
+    let before = manual::Before::of(&prj, 0).unwrap();
+    let at = |prj: &Project| manual::control(&prj.layout, LEAD).unwrap().points.iter().map(|p| p.at[0]).collect::<Vec<_>>();
+    let start = at(&prj);
+    for _ in 0..20 {
+        prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += step / 5.0;
+        manual::go_along(&mut prj, &an.routing, &before);
+    }
+    let end = at(&prj);
+    assert!((end[0] - start[0] - 4.0 * step).abs() < 0.1 && end[1] == start[1], "{start:?} {end:?}");
+    prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x -= 4.0 * step;
+    manual::go_along(&mut prj, &an.routing, &before);
+    assert_eq!(at(&prj), start);
+}
+
 /// The demo with a wire laid round a corner of the plate and two that follow it.
 fn followed() -> Project {
     let mut prj = demo_project();
