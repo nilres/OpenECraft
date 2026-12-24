@@ -1,16 +1,16 @@
 //! Where the sheath of a stripped cable ends ([`crate::model::routing3d::RouteControl::strip`]):
 //! its cores run on the way the cable comes.
 
-use super::grid::Space;
+use super::grid::{self, Request, Space, Way};
 use super::manual::Hand;
-use super::{Job, RoutedItem};
-use crate::parts::vec3::{dist, norm, sub, V3};
+use super::Job;
+use crate::parts::vec3::{add, dist, dot, norm, scale, sub, V3};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The direction (a unit vector) the cable runs in where its sheath ends at its end `end`,
 /// without the short piece from the cells of the automatic routing to that point.
-pub(super) fn direction(space: &Space, cable: &RoutedItem, end: usize) -> Option<V3> {
-    let mut points: Vec<V3> = cable.points.clone();
+pub(super) fn direction(space: &Space, points: &[V3], end: usize) -> Option<V3> {
+    let mut points = points.to_vec();
     if end == 0 {
         points.reverse();
     }
@@ -19,6 +19,67 @@ pub(super) fn direction(space: &Space, cable: &RoutedItem, end: usize) -> Option
     let to = points.last().copied().filter(|q| cell(*q)).unwrap_or(at);
     let before = points.iter().rev().find(|q| dist(**q, to) > 1.0)?;
     Some(norm(sub(to, *before)))
+}
+
+/// The way of a cable laid by the automatic routing led straight in to the places where its sheath
+/// ends (at its ends `ends`), instead of aslant from the middle of a cell; as it is where there
+/// is no room for that.
+pub(super) fn straight_in(space: &Space, way: Way, ends: [bool; 2], req: &Request) -> Way {
+    let mut points = way.points.clone();
+    for end in (0..2).filter(|&e| ends[e]) {
+        let Some(d) = direction(space, &points, end) else { continue };
+        if end == 0 {
+            points.reverse();
+        }
+        if let Some(led) = led_in(space, &points, d, req) {
+            points = led;
+        }
+        if end == 0 {
+            points.reverse();
+        }
+    }
+    if points == way.points {
+        return way;
+    }
+    space.way_along(grid::simplify(points), req)
+}
+
+/// `points` with a last stretch along `d`: the way with the least bends that has room.
+fn led_in(space: &Space, points: &[V3], d: V3, req: &Request) -> Option<Vec<V3>> {
+    let at = *points.last()?;
+    // Longer than the piece from the middle of a cell (see [`direction`]).
+    let least = space.cell / 2.0 + 1.0;
+    let mut best: Option<(f32, Vec<V3>)> = None;
+    let mut back = 0.0;
+    for k in (0..points.len() - 1).rev() {
+        let (from, to) = (points[k], points[k + 1]);
+        let long = dist(from, to);
+        // Off the way at its corner, or on the way there.
+        for off in [0.0, 1.0, 2.0, 3.0, 4.0].map(|n| n * req.turn).into_iter().filter(|off| *off < long).chain([long]) {
+            let leaves = add(from, scale(sub(to, from), 1.0 - off / long.max(1e-3)));
+            let kept: Vec<V3> = points[..=k].iter().copied().chain([leaves]).collect();
+            for last in [2.0 * req.turn, req.turn, 0.0].map(|l| l.max(least)) {
+                let led = grid::simplify(kept.iter().copied().chain([sub(at, scale(d, last)), at]).collect());
+                let turns: Vec<f32> = led.windows(3).map(|s| dot(norm(sub(s[1], s[0])), norm(sub(s[2], s[1]))).clamp(-1.0, 1.0).acos()).collect();
+                if turns.iter().rev().take(2).any(|t| *t > 1.6) {
+                    continue;
+                }
+                // How much its bends lack of the room they need.
+                let need = |n: usize| if n == 0 || n > turns.len() { 0.0 } else { req.turn * (turns[n - 1] / 2.0).tan() };
+                let lack: f32 = led.windows(2).enumerate().map(|(n, s)| (need(n) + need(n + 1) - dist(s[0], s[1])).max(0.0)).sum();
+                let cost = grid::length(&led) + req.turn * turns.iter().sum::<f32>() + 10.0 * lack;
+                let new = &led[led.len().saturating_sub(3)..];
+                if best.as_ref().is_none_or(|b| cost < b.0) && space.line_clear(new, [new.len() == led.len(), true], req) {
+                    best = Some((cost, led));
+                }
+            }
+        }
+        back += long;
+        if back > 6.0 * req.turn {
+            break;
+        }
+    }
+    best.map(|b| b.1)
 }
 
 /// `order` (indices of `jobs`, [`super::manual::order`]) with each cable before its cores: what is

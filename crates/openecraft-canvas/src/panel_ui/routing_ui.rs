@@ -1050,7 +1050,8 @@ impl PanelUi {
                 let mut points: Vec<[f32; 3]> = points.iter().map(|q| to_view(leg, *q)).collect();
                 let mut bends = bends.to_vec();
                 bends.resize(points.len(), 0.0);
-                let into = [0, 1].map(|k| if (it.wire.is_some() || it.core.is_some()) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
+                // (A core begins in the sheath of its cable, not in a connection point.)
+                let into = [0, 1].map(|k| if (it.wire.is_some() || (it.core.is_some() && k == 1)) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
                 out_of_sheath(an, it, cell, &|q| to_view(leg, q)).filter(|_| s == 0).into_iter().for_each(|out| (points[0], leave[0]) = out);
                 // The cores part a little before the devices at the ends of the first and the
                 // last stretch, each into its connection point.

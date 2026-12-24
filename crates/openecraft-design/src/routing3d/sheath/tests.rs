@@ -88,7 +88,9 @@ const FREE: [V3; 4] = [[1.0, 1.0, 0.0], [0.5, -1.0, 0.3], [-1.0, 0.2, 0.7], [0.3
 fn runs_on(c: &Case) {
     let (cable, core) = routed(c);
     let along = scale(cable.ends[1].leave.unwrap_or_else(|| panic!("{c:?}: the cable has no direction")), -1.0);
-    assert!(degrees(along, c.along) < 1.0, "{c:?}: the cable ends along {along:?}");
+    assert!(degrees(along, c.along) < 1.0, "{c:?}: the cable ends along {along:?}, {:?}", cable.points);
+    let [.., before, at] = cable.points[..] else { panic!("{c:?}: {:?}", cable.points) };
+    assert!(degrees(sub(at, before), along) < 1.0 && dist(at, before) > 10.0, "{c:?}: the cable does not end straight, {:?}", cable.points);
     assert!(core.routed() && core.points.len() > 1, "{c:?}: {:?}", core.status);
     let first = sub(core.points[1], core.points[0]);
     assert!(degrees(first, along) < 1.0, "{c:?}: {:.0} degrees, {:?}", degrees(first, along), core.points);
