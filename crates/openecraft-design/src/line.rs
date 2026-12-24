@@ -294,10 +294,14 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usi
     if changed.is_empty() {
         return back;
     }
+    // No netlist where the pages changed hold no wire of a cable.
+    let cabled: Vec<u64> = before.pages.iter().filter(|pg| changed.contains(&pg.id)).flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty()).map(|w| w.id).collect();
+    if cabled.is_empty() {
+        return back;
+    }
     let records: Vec<(u64, String, ConnectionKey, Vec<u64>)> = {
         let (nl, open) = (Netlist::build(before, true), Netlist::build(before, false));
-        let cabled = before.pages.iter().filter(|pg| changed.contains(&pg.id)).flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty());
-        let nets: HashSet<usize> = cabled.filter_map(|w| open.wire_net.get(&w.id)).copied().collect();
+        let nets: HashSet<usize> = cabled.iter().filter_map(|w| open.wire_net.get(w)).copied().collect();
         if nets.is_empty() {
             return back;
         }
@@ -448,7 +452,7 @@ pub fn settle_given(prj: &mut Project, before: &Project, pages: Option<&[u64]>, 
     }
     let back: Vec<(usize, u64, String)> = back.iter().filter(|w| pages.is_none_or(|ids| prj.pages.get(w.0).is_some_and(|pg| ids.contains(&pg.id)))).cloned().collect();
     put_cores(prj, &back);
-    let old: HashMap<u64, (&String, &String)> = before.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, (&w.cable, &w.core))).collect();
+    let old: HashMap<u64, (&String, &String)> = before.pages.iter().filter(|pg| pages.is_none_or(|ids| ids.contains(&pg.id))).flat_map(|pg| &pg.wires).map(|w| (w.id, (&w.cable, &w.core))).collect();
     let given = prj
         .pages
         .iter()
