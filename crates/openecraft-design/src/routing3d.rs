@@ -1150,8 +1150,10 @@ fn cores_apart(prj: &Project, pos: &[V3], cores: &[&Connection], tags: [&str; 2]
     let lineup = panel::lineup_of(&prj.layout, k);
     let other = |p: &PinRef| {
         let tag = &prj.pages[p.page].symbols[p.sym].tag;
-        let to = device_end(prj, pos, tag, &[*p]);
-        *tag != tags[i] && to.item != end.item && to.enclosure.is_some_and(|k| lineup.contains(&k))
+        *tag != tags[i] && {
+            let to = device_end(prj, pos, tag, &[*p]);
+            to.item != end.item && to.enclosure.is_some_and(|k| lineup.contains(&k))
+        }
     };
     cores.iter().filter_map(|x| core_pin(prj, x, tags, i)).map(|(p, _)| p).filter(other).map(|p| crate::netlist::pin_designation(prj, p)).collect()
 }
