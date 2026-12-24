@@ -10,7 +10,7 @@ use openecraft_parts::access::Entry;
 fn plant() -> Project {
     let mut prj = Project::new_with_id();
     let symbol = |id: u64, sym: &str, tag: &str| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: openecraft_core::geom::p(id as f32 * 4.0, 60.0), ..Default::default() };
-    prj.pages = vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)];
+    prj.pages = vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)].into();
     prj.pages[0].location = "A1".into();
     prj.pages[1].location = "B1".into();
     prj.pages[0].symbols = vec![symbol(11, "coil", "-K1"), symbol(12, "no", "-K9")];

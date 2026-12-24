@@ -99,7 +99,7 @@ fn what_the_rights_keep_follows_the_state_of_the_server() {
     use openecraft_core::forms::ViewDef;
     let rights = [ProjectRight::EditPages, ProjectRight::EditProject];
     let access = Policy::<ProjectRight>::default().access(&Default::default(), &[Grant::new(Subject::User("anna".into()), "editor", "plant/A")]);
-    let mut project = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], ..Default::default() };
+    let mut project = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)].into(), ..Default::default() };
     project.forms.view_defs.push(ViewDef { name: "A".into(), filter: "page.name = \"1\"".into(), working_section: true, ..Default::default() });
     let mut r = opened();
     assert!(r.read_only().is_none());
