@@ -1455,6 +1455,27 @@ eines Schranks ohne Kabelkanäle werden nicht geführt. Die Befehle `add_route_r
 `edit_route_rule`, `move_route_rule`, `remove_route_rule` und `list_route_rules` schreiben
 und listen die Regeln.
 
+**Allgemeine Verlegeregeln.** Eine Regel kann auch für ein Potenzial, eine Klasse (Leistung,
+Steuerung oder Signal), alle Kabel oder alle Drähte gelten und gilt dann auch für später
+Hinzugefügtes:
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+Sie stehen in derselben Liste, und auch hier entscheidet deren Reihenfolge: Der Draht von
+Regel 1 nähme Kanal A, wenn Regel 1 das sagte, obwohl er 24 V führt. Eine Regel betrifft, was
+durch die Schrankreihe (oder den Raum) läuft, in der ihr Kanal oder Weg ist, und nichts
+anderswo. Ein Potenzial ist das, das die Verdrahtung zeigt, und ein Kabel gehört dazu, wenn
+alle seine Adern es führen. Kabel folgen diesen Regeln in der 3D-Verlegung. Drähte und Kabel
+mit Stützpunkten oder solche, die einer anderen Verlegung folgen, führen allgemeine Regeln
+nicht, und eine eingefrorene Verlegung bleibt, wie sie ist, bis sie freigegeben wird;
+Schläuche werden gar nicht geführt. Die Prüfung nennt jeden übersprungenen Schritt einmal je
+Grund, mit den ersten Drähten und Kabeln, bei denen er übersprungen wird.
+
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie
 Kabel). In einem Schrank ohne Kabelkanäle und in einem Raum gibt es nichts, worin sie

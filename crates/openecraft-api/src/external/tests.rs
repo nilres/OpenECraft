@@ -1396,6 +1396,11 @@ fn a_plugin_is_not_sent_a_project_with_a_drawing_that_cannot_be_read() {
     assert!(project_value(&prj, true).is_err_and(|e| e.contains("damaged")), "it would get null");
 }
 
+/// The code steps of the plugins without those of the built-in reports.
+fn plugin_steps(p: &Plugins) -> impl Iterator<Item = &crate::ReportStep> {
+    p.report_steps().filter(|s| !openecraft_analysis::reports::steps().contains_key(&s.name))
+}
+
 #[test]
 fn a_report_step_of_a_plugin_gets_the_table_of_a_definition_and_answers_the_table_shown() {
     let info = Info { id: "stepper".into(), name: Text::Owned("Stepper".into()), version: "1".into(), description: Text::Owned(String::new()) };
@@ -1417,8 +1422,8 @@ fn a_report_step_of_a_plugin_gets_the_table_of_a_definition_and_answers_the_tabl
     );
     let mut p = Plugins::new(Vec::<String>::new());
     p.add(&plugin, Origin::External("stepper".into())).unwrap();
-    assert_eq!(p.report_steps().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["upper"]);
-    assert!(p.report_steps().all(|s| s.reads.is_none()), "a description without reads: the step reads everything");
+    assert_eq!(plugin_steps(&p).map(|s| s.name.as_str()).collect::<Vec<_>>(), ["upper"]);
+    assert!(plugin_steps(&p).all(|s| s.reads.is_none()), "a description without reads: the step reads everything");
     let mut prj = demo_project();
     prj.forms.report_defs.push(openecraft_core::forms::ReportDef {
         name: "pages_upper".into(),
@@ -1510,7 +1515,7 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
     );
     let mut p = Plugins::new(Vec::<String>::new());
     p.add(&plugin, Origin::External("stepper".into())).unwrap();
-    let reads: Vec<Option<Vec<Area>>> = p.report_steps().map(|s| s.reads.as_ref().map(|r| r.areas.clone())).collect();
+    let reads: Vec<Option<Vec<Area>>> = plugin_steps(&p).map(|s| s.reads.as_ref().map(|r| r.areas.clone())).collect();
     assert_eq!(reads, [Some(vec![Area::Parts]), None], "a name the host does not send to plugins reads everything");
 
     let mut prj = demo_project();
@@ -1641,4 +1646,42 @@ fn the_commands_an_external_plugin_answers_run_only_when_it_says_that_it_edits()
     assert!(ask(json!("changed"), json!({ "commands": steps })).unwrap().is_empty());
     let both = plugin(json!({ "event": "changed", "edits": true, "interval": 2 }), json!({}));
     assert!(Plugins::default().add(&both, Origin::External("editing".into())).unwrap_err().contains("interval"));
+}
+
+/// Roadmap 2.47: every hook is open to external plugins too. A new field of the registry fails to compile here until it
+/// has its key of `describe`, documented, or its reason in `docs/roadmap/plans/2-47-plugin-operations.md`.
+#[test]
+fn every_kind_of_extension_is_open_to_external_plugins() {
+    let openecraft_core::ext::Registry {
+        commands: _,
+        checks: _,
+        reports: _,
+        report_sources: _,
+        report_steps: _,
+        exporters: _,
+        importers: _,
+        mergers: _,
+        letter_schemes: _,
+        views: _,
+        prompts: _,
+        device_models: _,
+        plc_backends: _,
+        ribbon: _,
+        panes: _,
+        symbols: _,
+        events: _,
+        translators: _,
+        record_kinds: _,
+        removal_checks: _,
+    } = Default::default();
+    let keys = [
+        "commands", "operations", "checks", "reports", "report_source", "report_steps", "exporters", "importers", "mergers", "letter_schemes", "views", "prompts",
+        "device_models", "plc_gateways", "ribbon", "panes", "symbols", "events", "translators", "record_kinds", "before_removal",
+    ];
+    let docs = include_str!("../../../../docs/plugins.md");
+    for key in keys {
+        // A value of the wrong type is refused only for a key the description has.
+        assert!(serde_json::from_value::<Description>(json!({ key: "x" })).is_err(), "describe does not take {key}");
+        assert!(docs.contains(&format!("`{key}`")) || docs.contains(&format!("\"{key}\"")), "{key} is missing in docs/plugins.md");
+    }
 }
