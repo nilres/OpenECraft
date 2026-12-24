@@ -106,3 +106,12 @@ fn upgrade_is_a_flag_and_gives_way_to_a_command() {
     assert!(!inv.options.upgrade);
     assert_eq!(inv.params, [("upgrade".to_string(), None), ("path".to_string(), Some("a.oec".to_string()))]);
 }
+
+#[test]
+fn the_confirmed_host_keys_are_taken_out_of_the_arguments() {
+    use openecraft_core::store::share::peer::{host_key_confirmed, Device};
+    let key = Device::generate("ann", "PC-1").unwrap().public();
+    let left = confirm_hosts(argv(&format!("open --confirm-host {key} p.oecproj")));
+    assert_eq!(left, ["open", "p.oecproj"]);
+    assert!(host_key_confirmed(&key));
+}
