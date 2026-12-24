@@ -4,7 +4,7 @@
 
 use super::connection::ConnectionKey;
 use super::routing3d::ShieldEnds;
-use super::Cable;
+use super::{Cable, Project};
 use serde::{Deserialize, Serialize};
 
 /// A core of a line that carries data: its connection or its spare mark. A designation of
@@ -260,6 +260,20 @@ pub fn carried(cables: &[Cable], current: impl Fn(&str, &str, ConnectionKey) -> 
         }
     }
     out
+}
+
+impl Project {
+    /// [`Cable::migrate_shield`] of every cable: when a project read from files is opened, and where cables come in from
+    /// elsewhere (a clip or macro, a subproject, another project). Whether anything moved.
+    pub fn migrate_shields(&mut self) -> bool {
+        let mut moved = false;
+        for i in 0..self.cables.len() {
+            let mut cable = std::mem::take(&mut self.cables[i]);
+            moved |= cable.migrate_shield(|| self.new_id());
+            self.cables[i] = cable;
+        }
+        moved
+    }
 }
 
 #[cfg(test)]

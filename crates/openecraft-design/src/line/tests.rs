@@ -292,7 +292,7 @@ fn shown(prj: &Project) -> Shown {
         (w.id, cable.to_string(), core.to_string())
     });
     let labels = labels.collect();
-    let mut colors: Vec<_> = crate::potentials::wire_colors(prj, &nl, &open).into_iter().collect();
+    let mut colors: Vec<_> = crate::potentials::wire_colors(prj, &nl, &open, None).into_iter().collect();
     colors.sort();
     (connections, labels, colors)
 }
@@ -484,4 +484,33 @@ fn leaving_the_cable_on_one_wire_of_a_connection_keeps_its_core() {
     follow(&mut prj, &before, None);
     assert_eq!(prj.cables[0].core_row("1").and_then(|r| r.connection), k1);
     assert!(showing(&prj, "-W1").contains(&(id, "1".to_string())));
+}
+
+/// Plan 2.29, PR 3b-2: an edit of a page gives the same rows whether the page alone tells that its connections stay
+/// or the netlists of the project are compared.
+#[test]
+fn an_edit_of_a_page_gives_the_rows_the_netlists_give() {
+    let edits: [fn(&mut Page); 5] = [
+        |page| page.symbols[0].pos.y = 90.0,
+        |page| {
+            page.symbols[1].pos.x = 150.0;
+            page.wires[0].b.x = 150.0;
+            page.wires[1].b.x = 150.0;
+        },
+        |page| page.wires[0].b = p(140.0, 74.0),
+        |page| drop(page.wires.remove(0)),
+        |page| page.wires[1].set_cable(""),
+    ];
+    let mut prj = project();
+    migrate(&mut prj);
+    let page = prj.pages[0].id;
+    for (i, edit) in edits.into_iter().enumerate() {
+        let mut quick = prj.clone();
+        edit(&mut quick.pages[0]);
+        let mut whole = quick.clone();
+        follow(&mut quick, &prj, Some(&[page]));
+        follow(&mut whole, &prj, None);
+        assert_eq!(quick.cables, whole.cables, "edit {i}");
+        assert!(quick.pages == whole.pages, "edit {i}");
+    }
 }

@@ -306,8 +306,17 @@ fn the_shield_of_a_cable_is_its_shield_row() {
     run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": id })).unwrap();
     s.project_mut().unwrap().cables[0].cable_type = "LiYCY 4x0.5".into();
     assert!(s.project().unwrap().cable("-W1").unwrap().is_shielded());
-    run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "none" })).unwrap();
+    let none = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "none" })).unwrap();
     assert!(!s.project().unwrap().cable("-W1").unwrap().is_shielded());
+    // The opposite is the same row turned, not a second one that decides nothing.
+    let all = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "all", "name": "S1" })).unwrap();
+    assert_eq!(all["shield"], none["shield"]);
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    assert_eq!((cable.is_shielded(), cable.shields.len(), cable.shields[0].name.as_str()), (true, 1, "S1"));
+    // Set to what it is, nothing changes: no id is used up.
+    let next = s.project().unwrap().next_id;
+    run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": true })).unwrap();
+    assert_eq!(s.project().unwrap().next_id, next);
 }
 
 #[test]
@@ -1086,6 +1095,22 @@ fn a_line_takes_the_first_part_with_enough_cores_and_keeps_its_connections() {
     assert!(run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "NOPE" })).unwrap_err().contains("No part"));
 }
 
+/// Without a list no thinner cable than the planned one is taken, and blank parameters count as missing.
+#[test]
+fn a_line_selected_without_a_list_keeps_the_cross_section() {
+    let mut s = demo();
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().cables.push(Cable { id, tag: "-W78".into(), cores: "1 2 3".into(), cross_section: "2.5 mm²".into(), ..Default::default() });
+    let out = run(&mut s, "select_line", json!({ "cable": "-W78", "spares": 3, "dry_run": true })).unwrap();
+    let number = out["part"].as_str().unwrap().to_string();
+    let part = s.project().unwrap().parts.iter().chain(openecraft_core::parts::catalog().iter()).find(|p| p.number == number).cloned().unwrap();
+    assert_eq!(part.tech_value("Cross-section"), Some("2.5 mm²"), "{number}");
+    let blank = run(&mut s, "select_line", json!({ "cable": "-W78", "parts": " ", "spares": 3, "dry_run": true })).unwrap();
+    assert_eq!(blank, out);
+    let all = run(&mut s, "generate_lines", json!({ "dry_run": true })).unwrap();
+    assert_eq!(run(&mut s, "generate_lines", json!({ "connections": "", "dry_run": true })).unwrap(), all);
+}
+
 #[test]
 fn door_crossings_are_stored_listed_and_change_no_route() {
     let mut s = demo();
@@ -1145,4 +1170,32 @@ fn a_door_crossing_keeps_its_hinge_when_hinge_and_leaves_change_in_one_step() {
     run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300, "leaf": 2 })).unwrap();
     // One leaf hinged on the right: the crossing of the right leaf stays, that of the left one has no hinge.
     assert_eq!(set(&mut s, "1", "right"), [1, 0]);
+}
+
+/// #1681: a wire that its own rule leads was said to run to the door because it has control points too.
+#[test]
+fn only_a_wire_to_the_door_is_said_to_run_there() {
+    let mut s = demo();
+    let said = |s: &Session, key: &str| {
+        let an = Analysis::build(s.project().unwrap());
+        let problem = an.routing.item(key).unwrap().control_error.clone();
+        (problem, an.routing.problems.iter().filter(|p| p.message.contains("runs to the door")).count())
+    };
+    let ruled = "-K1:84|-A1:I0.2";
+    run(&mut s, "lay_route", json!({ "key": ruled, "points": [{ "face": "plate", "x": 330, "y": 480 }] })).unwrap();
+    assert_eq!(said(&s, ruled), (None, 0));
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).unwrap().id;
+    run(&mut s, "add_route_rule", json!({ "wire": ruled, "through": duct.to_string() })).unwrap();
+    assert_eq!(said(&s, ruled), (None, 0));
+    let rules = run(&mut s, "list_route_rules", json!({})).unwrap();
+    assert!(rules.to_string().contains("whose control points are not used"), "{rules}");
+    // From one device on the door to another: its points in the cabinet cannot lead it.
+    let an = Analysis::build(s.project().unwrap());
+    let on_door = an.wiring.iter().find(|w| w.door.0.is_some() && w.door.1.is_some()).map(routing3d::wire_key).unwrap();
+    let layout = &mut s.project_mut().unwrap().layout;
+    let mut control = layout.controls[0].clone();
+    control.key = on_door.as_str().into();
+    layout.controls.push(control);
+    let (problem, count) = said(&s, &on_door);
+    assert!(problem.is_some_and(|p| p.contains("runs to the door")) && count == 1);
 }

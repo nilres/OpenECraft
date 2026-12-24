@@ -15,6 +15,7 @@ use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
+use openecraft_core::production::cross_section_mm2;
 use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -455,7 +456,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Picks the part of a cable from a preselection list: the first with enough cores for its connections and spares; the cores keep their connections"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
-            optional("parts", Kind::Str, tr_const!("Part numbers of the preselection list in order, separated by blanks; without it the cable parts of the project and the built-in catalog, fewest cores first")),
+            optional("parts", Kind::Str, tr_const!("Part numbers of the preselection list in order, separated by blanks; without it the cable parts of the project and the built-in catalog with at least the cross-section of the cable, the nearest cross-section and then the fewest cores first")),
             optional("spares", Kind::Int, tr_const!("Number of cores to leave free")),
             optional("dry_run", Kind::Bool, tr_const!("Only name the part, change nothing")),
         ],
@@ -1521,8 +1522,10 @@ fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("cable");
         let ends = a.str("ends").map(|e| ShieldEnds::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield ends: {}", e)))).transpose()?;
-        let id = prj.new_id();
+        // A row made takes the next id; without one the id is not used up.
+        let (id, next) = prj.peek_id();
         let c = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable {}", tag)))?;
+        let rows = c.shields.len();
         if let Some(v) = a.value("shielded").and_then(Value::as_bool) {
             c.set_shielded(v, || id);
         }
@@ -1532,12 +1535,16 @@ fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(d) = num_in(a, "diameter", 0.0, NO_MAX)? {
             c.diameter = d;
         }
-        Ok(json!({
+        let answer = json!({
             "cable": c.tag,
             "shielded": routing3d::is_shielded(c),
             "ends": c.shield_ends().key(),
             "diameter_mm": (routing3d::cable_diameter(c) * 10.0).round() / 10.0,
-        }))
+        });
+        if c.shields.len() > rows {
+            prj.next_id = next;
+        }
+        Ok(answer)
     })
 }
 
@@ -1705,8 +1712,21 @@ fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let id = prj.new_id();
             cores.push(prj.cables[index].core_row_mut(name, || id).ok_or_else(|| no_core(name, tag))?.id);
         }
-        let id = prj.new_id();
         let name = a.str("name").map(str::trim).unwrap_or_default().to_string();
+        // The first row over all cores or of extent `none` decides: one that says the opposite takes the new extent,
+        // since a row beside it would change nothing.
+        let decides = matches!(extent, ShieldExtent::All | ShieldExtent::None);
+        let opposite = prj.cables[index].overall_shield().filter(|s| decides && s.extent != extent).map(|s| s.id);
+        if let Some(id) = opposite {
+            if let Some(s) = prj.cables[index].shields.iter_mut().find(|s| s.id == id) {
+                s.extent = extent;
+                if !name.is_empty() {
+                    s.name = name;
+                }
+            }
+            return Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }));
+        }
+        let id = prj.new_id();
         prj.cables[index].shields.push(Shield { id, name, extent, cores, ..Default::default() });
         Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }))
     })
@@ -1738,7 +1758,7 @@ fn drawn_key(conns: &[openecraft_core::netlist::Connection], text: &str) -> Resu
 /// The cores of cable `c` that carry a connection: drawn on one, or named by a row.
 fn used_cores(c: &Cable, conns: &[openecraft_core::netlist::Connection]) -> BTreeSet<String> {
     let rows = c.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.clone());
-    conns.iter().filter(|k| k.cable == c.tag).map(|k| k.core.clone()).chain(rows).collect()
+    conns.iter().filter(|k| k.cable == c.tag && !k.core.is_empty()).map(|k| k.core.clone()).chain(rows).collect()
 }
 
 fn set_core_values(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1774,8 +1794,11 @@ fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let tag = a.req("cable").to_string();
     let c = &prj.cables[cable_index(prj, &tag)?];
     let spares = a.value("spares").and_then(Value::as_u64).unwrap_or_default() as usize;
-    let need = used_cores(c, &drawn(prj)).len() + spares;
-    let list: Vec<Part> = match a.str("parts").map(str::split_whitespace) {
+    let conns = drawn(prj);
+    // A connection on the cable without a core still needs one.
+    let without: BTreeSet<ConnectionKey> = conns.iter().filter(|k| k.cable == c.tag && k.core.is_empty()).map(|k| k.key).collect();
+    let need = used_cores(c, &conns).len() + without.len() + spares;
+    let list: Vec<Part> = match a.str("parts").filter(|t| !t.trim().is_empty()).map(str::split_whitespace) {
         Some(numbers) => {
             let catalog = openecraft_core::parts::catalog();
             numbers.map(|n| prj.parts.iter().chain(catalog.iter()).find(|p| p.number == n).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", n)))).collect::<Result<_, _>>()?
@@ -1783,10 +1806,16 @@ fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         None => {
             let mut all: Vec<Part> = openecraft_core::parts::group_choices(&prj.parts, None, "Cables").into_iter().cloned().collect();
             all.sort_by_key(part_cores);
+            // Never a thinner cable than the one planned: the nearest cross-section first.
+            if let Some(planned) = cross_section_mm2(&c.cross_section) {
+                let section = |p: &Part| p.tech_value("Cross-section").and_then(cross_section_mm2).unwrap_or(0.0);
+                all.retain(|p| section(p) >= planned);
+                all.sort_by(|p, q| section(p).total_cmp(&section(q)));
+            }
             all
         }
     };
-    let part = list.into_iter().find(|p| p.group == "Cables" && part_cores(p) >= need).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need))?;
+    let part = list.into_iter().find(|p| p.group == "Cables" && part_cores(p) >= need.max(1)).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need))?;
     let out = json!({ "cable": tag, "part": part.number, "cores_needed": need, "cores": part_cores(&part) });
     if a.flag("dry_run") {
         return Ok(out);
@@ -1825,7 +1854,7 @@ fn make_lines(prj: &mut Project, groups: &BTreeMap<(String, String), Vec<(Connec
 fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let conns = drawn(prj);
-    let only: Option<Vec<ConnectionKey>> = a.str("connections").map(|t| t.split_whitespace().map(|k| drawn_key(&conns, k)).collect::<Result<_, _>>()).transpose()?;
+    let only: Option<Vec<ConnectionKey>> = a.str("connections").filter(|t| !t.trim().is_empty()).map(|t| t.split_whitespace().map(|k| drawn_key(&conns, k)).collect::<Result<_, _>>()).transpose()?;
     let device = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
     let location = |tag: &str| openecraft_core::model::structure::Dt::parse(tag).location;
     let mut groups: BTreeMap<(String, String), Vec<(ConnectionKey, String)>> = BTreeMap::new();
@@ -1833,7 +1862,8 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let (from, to) = (device(c.a), device(c.b));
         let take = match &only {
             Some(keys) => keys.contains(&c.key),
-            None => !location(&from).is_empty() && !location(&to).is_empty() && location(&from) != location(&to),
+            // One of a harness has its line already.
+            None => c.harness.is_empty() && !location(&from).is_empty() && !location(&to).is_empty() && location(&from) != location(&to),
         };
         if !take || from.is_empty() || to.is_empty() || from == to {
             continue;
@@ -1850,5 +1880,7 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
 }
 
+#[cfg(test)]
+mod hand_laid;
 #[cfg(test)]
 mod tests;
