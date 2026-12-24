@@ -964,9 +964,11 @@ Input voltage	Ingangsspanning
 Inputs from	Ingangen van
 Inrush current	Inschakelstroom
 Inside (°C)	Binnen (°C)
+Inspected circuit {}	Geïnspecteerde stroomkring {}
 Inspection and test report: SELV, PELV and separation	Inspectie- en testrapport: SELV, PELV en scheiding
 Inspection and test report: data	Inspectie- en testrapport: gegevens
 Inspection and test report: summary	Inspectie- en testrapport: samenvatting
+Inspection item {}	Inspectiepunt {}
 Installation altitude	Opstellingshoogte
 Installation date	Installatiedatum
 Installation device	Installatieapparaat
@@ -1093,6 +1095,7 @@ Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
 Living room	Woonkamer
 Load calculation	Belastingberekening
+Load row {}	Belastingsrij {}
 Loads and power supplies	Verbruikers en voedingen
 Loads behind it: {}	Belastingen erachter: {}
 Location of the page	Locatie van de pagina
@@ -1666,6 +1669,7 @@ Power supply	Voeding
 Power supply AC/DC	Voeding AC/DC
 Power supply and transformers	Voeding en transformatoren
 Power supply load budget	Belastingsbudget van de voedingen
+Power supply row {}	Voedingsrij {}
 Power supply system (feeders as levels)	Energievoorziening (uitgaande velden als niveaus)
 PowerPoint presentation	PowerPoint-presentatie
 Pre-arcing energy	Smeltenergie
@@ -2158,6 +2162,7 @@ Switch-disconnector 4-pole, automatic tripping	Lastscheider 4-polig, automatisch
 Switch-disconnector 4-pole, rotary operated	Lastscheider 4-polig, draaibediend
 Switches / Sensors	Schakelaars / sensoren
 Switches, pushbuttons	Schakelaars, drukknoppen
+Switchgear assembly {}	Schakel- en verdeelinrichting {}
 Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
 Symbol {} belongs to no device: it is no placement of a function	Symbool {} hoort bij geen apparaat: het is geen plaatsing van een functie

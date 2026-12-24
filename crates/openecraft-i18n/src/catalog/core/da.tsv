@@ -964,9 +964,11 @@ Input voltage	Indgangsspænding
 Inputs from	Indgange fra
 Inrush current	Indkoblingsstrøm
 Inside (°C)	Indvendig (°C)
+Inspected circuit {}	Afprøvet kreds {}
 Inspection and test report: SELV, PELV and separation	Eftersyns- og afprøvningsrapport: SELV, PELV og adskillelse
 Inspection and test report: data	Eftersyns- og afprøvningsrapport: data
 Inspection and test report: summary	Eftersyns- og afprøvningsrapport: oversigt
+Inspection item {}	Punkt i afprøvningsrapporten {}
 Installation altitude	Opstillingshøjde
 Installation date	Installationsdato
 Installation device	Installationsenhed
@@ -1093,6 +1095,7 @@ Litre per minute	Liter pr. minut
 Litre per second	Liter pr. sekund
 Living room	Stue
 Load calculation	Belastningsberegning
+Load row {}	Belastningsrække {}
 Loads and power supplies	Belastninger og strømforsyninger
 Loads behind it: {}	Efterfølgende belastninger: {}
 Location of the page	Sidens placering
@@ -1664,6 +1667,7 @@ Power supply	Strømforsyning
 Power supply AC/DC	Strømforsyning AC/DC
 Power supply and transformers	Strømforsyning og transformere
 Power supply load budget	Belastningsbudget for strømforsyninger
+Power supply row {}	Strømforsyningsrække {}
 Power supply system (feeders as levels)	Energiforsyningsanlæg (afgange som niveauer)
 PowerPoint presentation	PowerPoint-præsentation
 Pre-arcing energy	Smelteenergi
@@ -2156,6 +2160,7 @@ Switch-disconnector 4-pole, automatic tripping	Lastadskiller 4-polet, automatisk
 Switch-disconnector 4-pole, rotary operated	Lastadskiller 4-polet, drejebetjent
 Switches / Sensors	Afbrydere / sensorer
 Switches, pushbuttons	Afbrydere, trykknapper
+Switchgear assembly {}	Tavle {}
 Switching frequency	Koblingshyppighed
 Switching output	Koblingsudgang
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hører ikke til nogen enhed: det er ikke en placering af en funktion
