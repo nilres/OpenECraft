@@ -60,7 +60,7 @@ fn lines(prj: &Project, def: &ViewDef, rows: &ViewRows, node: &TreeNode) -> Vec<
 /// The lines of the tree with `text` typed into the input `text`.
 fn typed(prj: &Project, idx: &Index, def: &ViewDef, text: &str) -> Vec<String> {
     let rows = rows(prj, idx, def).unwrap();
-    let root = tree(prj, def, &rows, &ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: None, current: None }).unwrap();
+    let root = tree(prj, def, &rows, &ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), ..Default::default() }).unwrap();
     lines(prj, def, &rows, &root)
 }
 
@@ -203,7 +203,7 @@ fn an_input_matches_tags_and_further_designations_without_case() {
     assert_eq!(typed(&prj, &idx, &def, "").len(), 4);
     assert!(typed(&prj, &idx, &def, "nothing").is_empty());
     let rows = rows(&prj, &idx, &def).unwrap();
-    let unknown = ViewParams { inputs: BTreeMap::from([("other".to_string(), String::new())]), area: None, current: None };
+    let unknown = ViewParams { inputs: BTreeMap::from([("other".to_string(), String::new())]), ..Default::default() };
     assert_eq!(tree(&prj, &def, &rows, &unknown).unwrap_err(), tr_fmt!("The view {} has no input named {}", "devices_by_type", "other"));
 }
 
@@ -234,7 +234,7 @@ fn inputs_and_work_area_run_no_format() {
     let before = evaluated();
     let area = WorkArea::default();
     for text in ["", "k", "K1"] {
-        let params = ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: Some(&area), current: None };
+        let params = ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: Some(&area), ..Default::default() };
         assert!(tree(&prj, &def, &all, &params).unwrap().count > 0, "{text}");
     }
     assert_eq!(evaluated(), before);

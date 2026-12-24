@@ -3177,7 +3177,6 @@ Unknown connection	不明な接続
 Unknown harness	不明なハーネス
 Unlock all	すべてロック解除
 Unpin from the top of the list	リストの先頭への固定を解除
-Unplaced	未配置
 Unplaced ({})	未配置 ({})
 Update all	すべて更新
 Update part links from Vault items	Vault アイテムから部品リンクを更新
@@ -3501,11 +3500,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
 {} (project server, revision {})	{} (プロジェクトサーバー、リビジョン {})
 {} (revision {})	{} (リビジョン {})
-{} (spare)	{} (予備)
 {} (standard {})	{}（規格 {}）
 {} (subproject of {})	{} ({} のサブプロジェクト)
 {} (template of the user)	{} (ユーザーテンプレート)
-{} (unused)	{} (未使用)
 {} ({} open)	{} (未翻訳 {})
 {} / {} mm  (column {})	{} / {} mm  (列 {})
 {} PLC function texts updated	{} 件の PLC 機能テキストを更新しました

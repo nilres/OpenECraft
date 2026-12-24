@@ -6,8 +6,8 @@ use crate::{Ctx, Effect, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
 use openecraft_core::collab::FunctionRight;
-use openecraft_core::analysis::Analysis;
-use openecraft_core::issue::Severity;
+use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::report_queries::Area;
 use openecraft_i18n::tr_const;
 use serde_json::Value;
 
@@ -261,23 +261,26 @@ impl Plugin for Statistics {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.command_ctx("project_statistics", tr_const!("Key figures of the project: pages, symbols, wires, devices, parts, cables and check results"), vec![], |c, _| {
             let prj = c.project();
-            Ok(figures(prj, &openecraft_analysis::checked_analysis(prj)).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
+            Ok(figures(prj, &openecraft_analysis::checked_analysis(prj).issues).into_iter().map(|(key, _, n)| (key.to_string(), Value::from(n))).collect::<serde_json::Map<_, _>>().into())
         })
-        .report("project_statistics", tr_const!("Project statistics"), |prj, an| {
-            let mut table = Table::new([tr_const!("Figure"), tr_const!("Count")]);
-            for (_, title, n) in figures(prj, an) {
-                table.push(vec![openecraft_i18n::tr(title).to_string(), n.to_string()], None);
-            }
-            Ok(table)
-        })
+        .report("project_statistics", tr_const!("Project statistics"), |prj, an| Ok(statistics_table(prj, &an.issues)))
+        .reads(&[Area::Pages, Area::Rest, Area::Issues], None, |rd| Ok(statistics_table(rd.project(&[Area::Pages, Area::Rest]), rd.issues())))
         .exporter("device_tags", tr_const!("Device tags (text)"), "txt", |prj| Ok(openecraft_core::structure::device_tags(prj).into_iter().map(|t| t + "\n").collect()));
         Ok(())
     }
 }
 
+fn statistics_table(prj: &Project, issues: &[Issue]) -> Table {
+    let mut table = Table::new([tr_const!("Figure"), tr_const!("Count")]);
+    for (_, title, n) in figures(prj, issues) {
+        table.push(vec![openecraft_i18n::tr(title).to_string(), n.to_string()], None);
+    }
+    table
+}
+
 /// (JSON key, title, value) of each figure.
-fn figures(prj: &Project, an: &Analysis) -> Vec<(&'static str, &'static str, usize)> {
-    let count = |s: Severity| an.issues.iter().filter(|i| i.severity == s).count();
+fn figures(prj: &Project, issues: &[Issue]) -> Vec<(&'static str, &'static str, usize)> {
+    let count = |s: Severity| issues.iter().filter(|i| i.severity == s).count();
     vec![
         ("pages", tr_const!("Pages"), prj.pages.len()),
         ("symbols", tr_const!("Symbols"), prj.pages.iter().map(|p| p.symbols.len()).sum()),

@@ -78,6 +78,7 @@ Calculate	Beregn
 Calculating …	Beregner …
 Cancel	Annuller
 Cannot read {}: {}	{} kan ikke læses: {}
+Cannot run git: {}	Kan ikke køre git: {}
 Cannot start {}: {}	Kan ikke starte {}: {}
 Cannot write {}: {}	{} kan ikke skrives: {}
 Catalog	Katalog
@@ -316,6 +317,7 @@ Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
 Inspector	Kontrollant
+Install	Installér
 Installation	Opstilling
 Installation site	Opstillingssted
 Installer	Installatør
@@ -931,6 +933,7 @@ Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
 Unknown view: {}	Ukendt visning: {}
+Unplaced	Ikke placeret
 Update	Opdater
 Upload	Upload
 Uploading {}…	Uploader {}…
@@ -978,6 +981,7 @@ access denied	adgang nægtet
 approved	godkendt
 bonded	tilsluttet
 file or folder not found	filen eller mappen blev ikke fundet
+git {} failed: {}	git {} mislykkedes: {}
 landscape	liggende
 left	venstre
 missing	mangler
@@ -1000,6 +1004,7 @@ the file exists already	filen findes allerede
 this is a folder	dette er en mappe
 yes	ja
 {} %	{} %
+{} (spare)	{} (reserve)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har allerede et monteringsplan {}
 {} cannot be operated by hand	{} kan ikke betjenes manuelt

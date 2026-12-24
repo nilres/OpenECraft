@@ -1,6 +1,7 @@
 //! The views OpenECraft ships: the devices by structure and by type, the pages by section and by
 //! the page tree, the connections (numbering units), the cables, the messages of the check by
-//! category and the comments of the review.
+//! category, the comments of the review, the channels of the PLC cards, the terminals of the strips,
+//! the pins of the plugs and what is not placed yet.
 
 use openecraft_core::forms::{LevelKey, ReportColumn, ReportRoot, ViewDef, ViewInput, ViewLevel};
 use openecraft_core::structure::FURTHER_DESIGNATIONS;
@@ -21,6 +22,13 @@ pub fn shipped() -> Vec<ViewDef> {
         title: title.into(),
         root: ReportRoot::Page,
         levels: vec![ViewLevel { by }, ViewLevel { by: LevelKey::PanelLayout }],
+        ..Default::default()
+    };
+    let places = |name: &str, title: &'static str, root: ReportRoot, by: &str| ViewDef {
+        name: name.into(),
+        title: title.into(),
+        root,
+        levels: vec![ViewLevel { by: LevelKey::Format(by.into()) }],
         ..Default::default()
     };
     vec![
@@ -50,6 +58,16 @@ pub fn shipped() -> Vec<ViewDef> {
             title: tr_const!("Comments").into(),
             root: ReportRoot::Comment,
             columns: vec![column(tr_const!("Number"), "comment.number"), column(tr_const!("Status"), "comment.status"), column(tr_const!("Page"), "comment.page"), column(tr_const!("Author"), "comment.author"), column(tr_const!("Text"), "comment.text")],
+            ..Default::default()
+        },
+        places("plc", tr_const!("PLC"), ReportRoot::PlcPoint, "channel.card"),
+        places("terminal_strips", tr_const!("Terminal strips"), ReportRoot::StripTerminal, "strip.tag"),
+        places("plugs", tr_const!("Plugs"), ReportRoot::PlugContact, "plug.tag"),
+        ViewDef {
+            name: "unplaced".into(),
+            title: tr_const!("Unplaced").into(),
+            root: ReportRoot::Unplaced,
+            levels: ["unplaced.kind", "unplaced.device"].map(|f| ViewLevel { by: LevelKey::Format(f.into()) }).to_vec(),
             ..Default::default()
         },
     ]
