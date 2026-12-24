@@ -169,9 +169,15 @@ declare their reads.
 
 PR 7 comes in parts. Part 1 moved the safety functions and the verification (roots `safety` and `rule_check`); the
 rows of the safety functions include a closing row per function (`kind` `function`), which the root gives, so no
-summary row is needed in the evaluator. Next: the inspection reports, the load calculation, the power supply budget,
-the board overview and the assembly ratings (after their reads are declared, #1291, #1297), then the PV strings
-(a total row and a row of the design temperatures: likely PR 8) and the rack elevation.
+summary row is needed in the evaluator. Part 2 moved the inspection, its summary and its sources, the load calculation,
+the power supply budget and the assembly ratings (roots `inspection_circuit`, `inspection_item`, `inspection_source`,
+`load`, `power_supply_load` and `assembly`); the sums of the loads and of a power supply are rows of the root too, told
+apart by `kind`. Three reports of PR 7 move to PR 8 and keep their functions:
+
+- The board overview is a tree (`Table::tree_column` with a depth per row), which the evaluator does not have.
+- The PV strings and the rack elevation read the layout and the parts alone and are kept by every edit of a page
+  (`report_queries.rs`). A definition always reads the pages, the rest of the project and its information, so they
+  would be computed again with each of these edits until a definition reads only what its root and formats name.
 
 ## Order and parallelism
 

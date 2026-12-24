@@ -135,7 +135,7 @@ impl App {
         let has_user = self.remote.named();
         ui.horizontal(|ui| {
             if ui.add_enabled_ui(!self.remote.busy(), |ui| icons::text_button(ui, Icon::Rotate, tr("List projects"))).inner.clicked() {
-                self.remote.list();
+                self.remote.list_again();
             }
             let d = commands::def(Cmd::ProjectServer);
             if icons::text_button(ui, d.icon, tr(d.title)).on_hover_text(tr("Server address and sign-in")).clicked() {

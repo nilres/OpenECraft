@@ -6,7 +6,7 @@
 //! entries of a map and the records of a list that have an `id` are merged on their
 //! own, so two people who changed different symbols of a page, or different fields
 //! of one, do not conflict; nor do two who changed different records of one group file
-//! (`data/cables/0.16-31.json`). A part file (`data/parts/SIE/3RT2015-1BB41.json`, or its library
+//! (`data/cables/0.16-31.json`, the rows of the devices `data/devices/0.0-15.json`). A part file (`data/parts/SIE/3RT2015-1BB41.json`, or its library
 //! file in a project folder) is merged field by field as a part. What both sides changed differently is a conflict: the
 //! file keeps the value of this side (`ours`) and the conflict is reported.
 //!
@@ -76,6 +76,10 @@ fn through_of(path: &str) -> Option<Through> {
         match parts[data + 1] {
             "cables" => return Some(through::<Group<Cable>>),
             "harnesses" => return Some(through::<Group<Harness>>),
+            "devices" => return Some(through::<Group<DeviceData>>),
+            "strips" => return Some(through::<Group<StripData>>),
+            "plugs" => return Some(through::<Group<PlugData>>),
+            "plc_cards" => return Some(through::<Group<PlcCard>>),
             _ => {}
         }
     }

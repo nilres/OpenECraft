@@ -107,3 +107,44 @@ fn changes_waiting_for_the_user_are_refused_when_the_endpoint_stops() {
     assert!(answer.contains("-32000") && answer.contains("\"id\":3"), "{answer}");
     drop(endpoint);
 }
+
+#[test]
+fn the_models_and_the_chat_of_an_own_service_trust_the_same_certificate() {
+    use openecraft_client::pins;
+    let app = axum::Router::new().route("/v1/models", axum::routing::get(|| async { "{\"data\":[{\"id\":\"own\"}]}" })).route("/v1/chat", axum::routing::post(|| async { "answer" }));
+    let (site, fingerprint) = openecraft_auth::tls::self_signed_test_server("assistant", app);
+    let mut a = Assistant::new(Settings::default());
+    let id = a.settings.add(Kind::Custom);
+    a.settings.providers[0].url = format!("{site}/v1");
+    let ctx = egui::Context::default();
+    let event = |a: &Assistant| loop {
+        if let Some(e) = a.inbox.lock().unwrap().drain(..).next() {
+            break e;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    };
+    let chat = || HttpRequest { method: Method::Post, url: format!("{site}/v1/chat"), headers: Vec::new(), body: Vec::new() };
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Failed(_, why) if why.contains("First connection")));
+    a.load_models(&ctx, &id);
+    assert!(matches!(event(&a), Event::Models(_, Err(why)) if why.contains("First connection")));
+
+    // After Cancel a message sent asks again.
+    pins::answer(&pins::pending().expect("the question"), false);
+    assert_eq!(pins::pending(), None);
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Failed(..)));
+    assert!(pins::pending().is_some_and(|q| q.origin == site));
+
+    pins::trust(&site, &fingerprint);
+    a.load_models(&ctx, &id);
+    assert!(matches!(event(&a), Event::Models(_, Ok(models)) if models == ["own"]));
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Status(_, 200)));
+
+    // The public services are never asked about.
+    for kind in Kind::ALL.into_iter().filter(|k| k.default_url().starts_with("https://")) {
+        assert!(!own_service(kind.default_url()), "{kind:?}");
+    }
+    assert!(own_service(&site));
+}

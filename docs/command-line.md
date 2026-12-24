@@ -327,7 +327,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
-  of a document page, once the page has any), `data` (one file per device, part … and per area of the project-wide data; the files of a kind other than the parts
+  of a document page, once the page has any), `data` (one file for up to 16 devices, one per part … and per area of the project-wide data; the files of a kind other than the parts
   are spread over 16 folders, so that none grows too large; cables and harnesses in files by ranges of 16 IDs,
   `data/cables/0.16-31.json`, which hold few cables while every kind takes its IDs from one counter, and one larger than 64 KB in a file of its own; a part in the folder of its manufacturer prefix, named by its part number, `data/parts/SIE/3RT2015-1BB41.json`: the file holds the exact number, the name is ASCII: every character other than letters, digits and a few signs is written as `%` and two hex digits per byte, and a number with lower-case letters gets a short hash in its name, so that two numbers that differ only in case get two files) and `files` (embedded
   documents and images as plain files) next to it. It holds the same project as the
@@ -575,6 +575,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`localhost`, `127.0.0.1`, `::1`); every other server is reached over `https://`.
   `OPENECRAFT_REQUIRE_ENCRYPTION=false` allows `http://` for tests and closed lab
   networks ([project server](project-server.md)).
+- Certificates: a server whose certificate no public authority signed (self-signed, or of
+  a company's own authority) is refused at the first connection with its code; compare it
+  with the code the server logged and run again with `--trust <code>` (or
+  `OPENECRAFT_TRUST=<code>`). The certificate is then trusted for that address (pinned, in
+  `trusted-certificates.json` of the data folder); a changed certificate is refused with
+  the old and the new code. The code counts only for the servers named beside it:
+  `--server`, `--project-server` or their environment variables, and
+  `OPENECRAFT_VAULT_URL`.
 - Parts server: `--server` / `--token`, the `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN`
   environment variables or the `parts_connect` tool (also with `user` / `password`);
   default the public parts server `https://parts-server.openecraft.org`

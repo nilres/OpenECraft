@@ -579,8 +579,9 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             let mut changed = false;
             // The cable and core shown may be those of the core rows alone (plan 2.29, PR 3b): the rows
             // that carry the connections of the net on another value are freed, and wires without a cable
-            // take what the rows showed, so that the edit step syncs the rows from the wires
+            // take what the rows showed (`taken`), so that the edit step syncs the rows from the wires
             // (`line::follow`). A row that has the value stays: no wire changes then, and nothing would sync it.
+            let mut taken = (String::new(), String::new());
             if matches!(column, 6 | 7) {
                 let pins: std::collections::HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
                 let mut shown: Vec<(String, String)> = Vec::new();
@@ -596,75 +597,69 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 }
                 if let Some((cable, core)) = shown.first() {
                     // The core only where the net is the one connection of the row.
-                    let core = if shown.len() == 1 && net.pins.len() == 2 { core.as_str() } else { "" };
-                    for &(pi, id) in &net.wires {
-                        let pg = &mut prj.pages[pi];
-                        let Some(w) = pg.wires.iter_mut().find(|w| w.id == id && w.cable.is_empty()) else { continue };
-                        // The points placed by hand too: theirs go onto the wire again.
-                        for p in pg.conn_defs.iter_mut().filter(|p| p.line == id && !p.hidden && p.cable.is_empty() && p.lies_on(w)) {
-                            p.set_cable(cable);
-                            if p.core.is_empty() {
-                                p.core = core.to_string();
-                            }
-                        }
-                        w.set_cable(cable);
-                        if w.core.is_empty() {
-                            w.core = core.to_string();
-                        }
-                        changed = true;
-                    }
+                    taken = (cable.clone(), if shown.len() == 1 && net.pins.len() == 2 { core.clone() } else { String::new() });
                 }
             }
+            // The cable and core after the edit of what has `cable` and `core`, on a wire without a cable (`bare`) or with one.
+            let given = |bare: bool, cable: &str, core: &str| -> (String, String) {
+                let (cable, core) = match bare && cable.is_empty() {
+                    true => (taken.0.as_str(), if core.is_empty() { taken.1.as_str() } else { core }),
+                    false => (cable, core),
+                };
+                let (cable, core) = match (column, value) {
+                    (6, "") => ("", ""),
+                    (6, _) => (value, core),
+                    _ => (cable, value),
+                };
+                (cable.to_string(), core.to_string())
+            };
             // The points placed by hand on the lines that give the value give the new one; the
             // cable and core go onto the wire under every point, so all of them take those.
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
                 let pg = &mut prj.pages[pi];
                 let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
                 for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.lies_on(w)) {
-                    let now = match column {
-                        4 => &c.color,
-                        5 => &c.cross_section,
-                        6 => &c.cable,
-                        _ => &c.core,
-                    };
-                    if (now.is_empty() && column < 6) || now == value {
+                    if matches!(column, 6 | 7) {
+                        let (cable, core) = given(w.cable.is_empty(), &c.cable, &c.core);
+                        if c.cable != cable {
+                            c.set_cable(cable);
+                            changed = true;
+                        }
+                        if c.core != core {
+                            c.core = core;
+                            changed = true;
+                        }
                         continue;
                     }
-                    match column {
-                        4 => c.color = value.to_string(),
-                        5 => c.cross_section = value.to_string(),
-                        6 => {
-                            c.set_cable(value);
-                            if value.is_empty() {
-                                c.core.clear();
-                            }
-                        }
-                        _ => c.core = value.to_string(),
+                    let now = if column == 4 { &mut c.color } else { &mut c.cross_section };
+                    if !now.is_empty() && now != value {
+                        *now = value.to_string();
+                        changed = true;
                     }
-                    changed = true;
                 }
             }
             for (pi, wid) in &net.wires {
                 let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
-                if column == 6 {
-                    if w.cable != value {
-                        w.set_cable(value);
+                if matches!(column, 6 | 7) {
+                    let (cable, core) = given(true, &w.cable, &w.core);
+                    if w.cable != cable {
+                        w.set_cable(cable);
                         changed = true;
                     }
-                } else {
-                    let field = match column {
-                        4 => &mut w.color,
-                        5 => &mut w.cross_section,
-                        9 => &mut w.wire_type,
-                        _ => &mut w.core,
-                    };
-                    if field != value {
-                        *field = value.to_string();
+                    if w.core != core {
+                        w.core = core;
                         changed = true;
                     }
+                    continue;
                 }
-                if column == 6 && value.is_empty() {
-                    w.core.clear();
+                let field = match column {
+                    4 => &mut w.color,
+                    5 => &mut w.cross_section,
+                    _ => &mut w.wire_type,
+                };
+                if field != value {
+                    *field = value.to_string();
+                    changed = true;
                 }
             }
             return Ok(changed);

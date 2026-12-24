@@ -533,6 +533,7 @@ Close shared project	공유 프로젝트 닫기
 Closed / filled	닫힘 / 채움
 Closed arrow	닫힌 화살표
 Closed curve	닫힌 곡선
+Closed segment	닫힌 구간
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
 Closes the project, asking to save unsaved changes, and shows the welcome page	프로젝트를 닫고, 저장하지 않은 변경 사항을 저장할지 묻고, 시작 페이지를 표시합니다
@@ -1478,7 +1479,6 @@ Load template…	템플릿 로드…
 Loading changes…	변경 내용 로드 중…
 Loading the project access…	프로젝트 액세스를 로드하는 중…
 Loading the properties of {}…	{}의 속성을 불러오는 중…
-Loads	부하
 Local file	로컬 파일
 Local file: {}	로컬 파일: {}
 Local recovery copy of server project: {}	서버 프로젝트의 로컬 복구 사본: {}

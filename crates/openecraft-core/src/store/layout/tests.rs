@@ -1060,15 +1060,14 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
 fn an_unchanged_record_is_not_written_again() {
     let dir = temp_dir("record-same").join("plant");
     let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();
-    let seen = hash_disk(&crate::fsys::Native, &dir);
+    let mut seen = Step::new(Arc::new(hash_disk(&crate::fsys::Native, &dir)));
     folder.record(&seen).unwrap();
     let path = dir.join(integrity::HASHES);
     std::fs::write(&path, "kept").unwrap();
     folder.record(&seen).unwrap();
     assert_eq!(std::fs::read_to_string(&path).unwrap(), "kept");
-    let mut other = seen.clone();
-    other.insert("pages/x.json".into(), Stamp { hash: "h".into(), ..Stamp::default() }, b"x", None);
-    folder.record(&other).unwrap();
+    seen.insert("pages/x.json".into(), Stamp { hash: "h".into(), ..Stamp::default() }, b"x");
+    folder.record(&seen).unwrap();
     assert!(std::fs::read_to_string(&path).unwrap().contains("pages/x.json"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -3145,11 +3144,19 @@ fn a_host_whose_renewal_is_older_than_half_the_lease_starts_no_save() {
     assert_eq!(first_page_name(&fs, &dir), "Renewed");
 }
 
-/// A memory file system that records the files it writes.
+/// A memory file system that records the files it writes. While `fault` is 1 the write of a page
+/// is refused, while it is 2 it panics.
 #[derive(Debug)]
 struct Recording {
     fs: Fs,
     written: std::sync::Mutex<Vec<PathBuf>>,
+    fault: std::sync::atomic::AtomicU8,
+}
+
+impl Recording {
+    fn shared() -> Arc<Recording> {
+        Arc::new(Recording { fs: fsys::MemoryFs::shared(), written: Default::default(), fault: Default::default() })
+    }
 }
 
 impl FileSystem for Recording {
@@ -3157,6 +3164,13 @@ impl FileSystem for Recording {
         self.fs.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        if path.components().any(|part| part.as_os_str() == "pages") {
+            match self.fault.load(std::sync::atomic::Ordering::Relaxed) {
+                0 => {}
+                1 => return Err(std::io::Error::new(std::io::ErrorKind::StorageFull, "disk full")),
+                _ => panic!("the write of a page panics"),
+            }
+        }
         self.written.lock().unwrap().push(path.to_path_buf());
         self.fs.write(path, bytes)
     }
@@ -3214,7 +3228,7 @@ fn a_commit_that_renames_the_project_renames_it_in_the_manifest() {
 
 #[test]
 fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
-    let recording = std::sync::Arc::new(Recording { fs: fsys::MemoryFs::shared(), written: std::sync::Mutex::new(Vec::new()) });
+    let recording = Recording::shared();
     let (fs, dir, mut store, _clock) = leased_folder_in(recording.clone(), "fenced-manifest");
     let _ = fs.remove_file(&dir.join(BACKUP));
     let loaded = store.load().unwrap().project;
@@ -3235,6 +3249,43 @@ fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
     assert!(!written.is_empty());
     let outside: Vec<&PathBuf> = written.iter().filter(|p| !p.starts_with(dir.join(fold::DIR))).collect();
     assert!(outside.is_empty(), "written outside the fence: {outside:?}");
+}
+
+#[test]
+fn a_commit_that_fails_or_panics_leaves_the_files_seen_as_they_were() {
+    use std::sync::atomic::Ordering;
+    for fault in [1, 2] {
+        let recording = Recording::shared();
+        let (fs, twin): (Fs, Fs) = (recording.clone(), fsys::MemoryFs::shared());
+        let manifest = PathBuf::from("/flaky/Plant.oecproj");
+        let prj = with_document();
+        let open = |fs: &Fs| {
+            let folder = ProjectFolder::create_at_in(fs, &manifest, &prj).unwrap();
+            folder.load().unwrap();
+            folder
+        };
+        let (folder, twin_folder) = (open(&fs), open(&twin));
+        let seen = || Arc::as_ptr(&SEEN.lock().unwrap()[&folder.key()]);
+        let before = (seen(), folder.step().before.folded());
+        let mut edited = prj.clone();
+        edited.pages[0].description = "Edited".into();
+        edited.pages.remove(1);
+        let changes = Changeset::between(Some(&prj), &edited).unwrap();
+        assert!(!changes.removed.is_empty() && !changes.pages.is_empty());
+        recording.fault.store(fault, Ordering::Relaxed);
+        let failed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| folder.commit(&changes)));
+        assert!(failed.map_or(fault == 2, |result| result.is_err()));
+        recording.fault.store(0, Ordering::Relaxed);
+        assert!((seen(), folder.step().before.folded()) == before, "{fault}: nothing of the step is seen");
+        // The same commit again takes nothing for another program's and writes what a folder without the failure holds.
+        let (ours, theirs) = (folder.commit(&changes).unwrap(), twin_folder.commit(&changes).unwrap());
+        assert_eq!((ours.foreign, ours.changed), (0, theirs.changed), "{fault}");
+        assert_eq!(seen(), before.0, "{fault}: changed in place, not copied");
+        let files = |fs: &Fs| -> Vec<(PathBuf, Vec<u8>)> {
+            walk(&**fs, Path::new("/flaky")).into_iter().filter(|p| !p.ends_with(BACKUP) && !is_manifest(p)).map(|p| (p.clone(), fs.read(&p).unwrap())).collect()
+        };
+        assert!(files(&fs) == files(&twin), "{fault}: the same files, the record of the hashes too");
+    }
 }
 
 #[test]
