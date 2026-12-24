@@ -271,7 +271,8 @@ fn settle(prj: &mut Project, mut wires: Vec<(usize, u64)>) -> bool {
 /// is a wire of the cable any more (deleted, or given another cable or none). Where they are on
 /// several connections now (a pin placed twice) the row is freed and the core goes back onto
 /// those wires: what is returned (page index, wire id, core) for [`settle_given`]. Rows of
-/// connections no wire of their cable draws (`assign_core`) stay.
+/// connections no wire of their cable draws (`assign_core`) stay. A wire switched off (by its
+/// option or with its page) takes the core of its freed row into its field.
 fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, u64, String)> {
     let mut back = Vec::new();
     if !prj.cables.iter().flat_map(|c| &c.core_rows).any(|r| r.connection.is_some()) {
@@ -313,6 +314,7 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usi
     let nets: HashSet<usize> = records.iter().flat_map(|r| r.3.iter().filter_map(|w| open.wire_net.get(w)).chain(r.2.ends().into_iter().filter_map(|e| open.pin_net.get(&e)))).copied().collect();
     let now = crate::netlist::read_of(prj, &nl, &open, |i| nets.contains(&i));
     let cable: HashMap<u64, String> = prj.pages.iter().flat_map(|pg| &pg.wires).map(|w| (w.id, w.cable.clone())).collect();
+    let mut gone: HashMap<u64, (String, String)> = HashMap::new();
     for (id, core, key, wires) in records {
         let Some(i) = prj.cables.iter().position(|c| c.id == id) else { continue };
         let tag = prj.cables[i].tag.clone();
@@ -324,7 +326,10 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usi
         to.sort();
         to.dedup();
         let target = match to[..] {
-            [] => None,
+            [] => {
+                gone.extend(wires.iter().map(|w| (*w, (tag.clone(), core.clone()))));
+                None
+            }
             [k] => Some(k),
             _ => {
                 for (pi, pg) in prj.pages.iter().enumerate() {
@@ -341,6 +346,20 @@ fn rekey(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usi
         if let Some(row) = prj.cables[i].core_rows.iter_mut().find(|r| r.name == core) {
             row.connection = target;
         }
+    }
+    // A wire switched off with its option, or with its page, keeps the core in its field: switched on, it is back on the row.
+    if !gone.is_empty() {
+        let mut keep = |w: &mut Wire| {
+            if let Some((_, core)) = gone.get(&w.id).filter(|g| g.0 == w.cable && w.core.is_empty()) {
+                field(w, core);
+            }
+        };
+        prj.model_options.switched_off_pages_mut().flat_map(|pg| &mut pg.wires).for_each(&mut keep);
+        prj.each_switched_off_mut(&mut |item| {
+            if let crate::model::options::Item::Wire(w) = item {
+                keep(&mut **w);
+            }
+        });
     }
     back
 }
@@ -360,7 +379,8 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
     settle_given(prj, before, pages, &back);
 }
 
-/// The rows of [`follow`]: changes the cables only, not the pages. The cores to put back onto
+/// The rows of [`follow`]: changes the cables only, not the pages (but for the wires an option
+/// switched off, [`rekey`]). The cores to put back onto
 /// wires (page index, wire id, core), for [`settle_given`].
 #[must_use]
 pub fn follow_rows(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, u64, String)> {

@@ -407,3 +407,60 @@ fn copied_wires_take_their_cores_from_the_rows_with_them() {
     assert!(prj.pages[0].wires.iter().all(|w| w.core.is_empty()));
     assert_eq!(showing(&prj, "-W1"), showing(&before, "-W1"));
 }
+
+/// Plan 2.29, PR 3b-2: a wire switched off with its option, or with its page, keeps the core of its row
+/// in its field and is on the row again when switched back on.
+#[test]
+fn a_switched_off_wire_keeps_its_core() {
+    for whole_page in [false, true] {
+        let mut prj = project();
+        let id = prj.new_id();
+        prj.pages.insert(0, Page::new(id, "0", "", crate::model::PageKind::Schematic));
+        migrate(&mut prj);
+        let was = showing(&prj, "-W1");
+        let member = if whole_page { prj.pages[1].id } else { prj.pages[1].wires[0].id };
+        openecraft_model::options::define(&mut prj, "alt", "", "").unwrap();
+        openecraft_model::options::assign(&mut prj, "alt", &[member]).unwrap();
+        for active in [false, true] {
+            let before = prj.clone();
+            openecraft_model::options::set_active(&mut prj, "alt", active).unwrap();
+            follow(&mut prj, &before, None);
+        }
+        assert_eq!(showing(&prj, "-W1"), was, "whole page: {whole_page}");
+        assert!(prj.pages[1].wires.iter().all(|w| w.core.is_empty()));
+    }
+}
+
+/// Plan 2.29, PR 3b-2: correcting a core given twice frees the row the wire named, not the row of the
+/// other wire that carries that core.
+#[test]
+fn correcting_a_core_given_twice_keeps_the_other_wire_on_its_row() {
+    let mut prj = project();
+    migrate(&mut prj);
+    let (w1, w2) = (prj.pages[0].wires[0].id, prj.pages[0].wires[1].id);
+    let before = prj.clone();
+    assign(&mut prj, &[(0, w2, "1".into())]);
+    follow(&mut prj, &before, None);
+    // Core 1 is W1's: W2 keeps its field.
+    assert_eq!(prj.pages[0].wires[1].core, "1");
+    let k1 = prj.cables[0].core_row("1").and_then(|r| r.connection);
+    let before = prj.clone();
+    assign(&mut prj, &[(0, w2, "2".into())]);
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.cables[0].core_row("1").and_then(|r| r.connection), k1);
+    assert_eq!(showing(&prj, "-W1"), [(w1, "1".to_string()), (w2, "2".to_string())]);
+    assert!(prj.pages[0].wires.iter().all(|w| w.core.is_empty()));
+}
+
+/// Plan 2.29, PR 3b-2: another core list moves a row its renaming left under a designation that is gone
+/// onto the free core, so its wire shows that core.
+#[test]
+fn another_core_list_moves_a_row_left_under_a_gone_designation() {
+    let mut prj = project();
+    migrate(&mut prj);
+    let (w1, w2) = (prj.pages[0].wires[0].id, prj.pages[0].wires[1].id);
+    let old = prj.cables[0].core_list();
+    prj.cables[0].cores = "2 3 4".into();
+    assert_eq!(crate::ops::remap_cable_cores(&mut prj, "-W1", &old), 1);
+    assert_eq!(showing(&prj, "-W1"), [(w1, "3".to_string()), (w2, "2".to_string())]);
+}
