@@ -139,3 +139,35 @@ fn a_frame_draws_the_pane() {
     }
     assert_eq!(s.views_evaluated(), pane.entries().count(), "four frames, one build");
 }
+
+#[test]
+fn the_rows_come_back_when_the_plugin_of_the_view_is_switched_on_again() {
+    let mut s = Session::new(sample::demo_project(), None);
+    s.wait_opened(&plugins());
+    let (mut pane, db) = (UnplacedPane { shown: true, ..Default::default() }, PartsDb::default());
+    let mut off = plugins();
+    off.set_enabled("project_views", false);
+    pane.update(&mut s, &off, &db);
+    assert!(pane.error.is_some());
+    s.plugins_changed();
+    s.refresh(&plugins(), false);
+    update(&mut pane, &mut s, &db);
+    assert!(pane.error.is_none() && pane.entries().next().is_some());
+}
+
+#[test]
+fn an_edit_does_not_copy_the_parts_database_again() {
+    let mut s = Session::new(sample::demo_project(), None);
+    let (mut pane, mut db) = (UnplacedPane::default(), PartsDb::default());
+    let first = |s: &Session| s.view_parts(VIEW).and_then(|db| db.iter().next()).map(std::ptr::from_ref);
+    update(&mut pane, &mut s, &db);
+    let kept = first(&s);
+    assert!(kept.is_some());
+    s.edit(Origin::default(), "potential", |p| p.potentials.push(PotentialDef { name: "+48V".into(), ..Default::default() }));
+    update(&mut pane, &mut s, &db);
+    assert!(pane.entries().any(|u| u.label == "+48V"));
+    assert_eq!(first(&s), kept);
+    db.push(Part { number: "T.NEW".into(), ..Default::default() });
+    update(&mut pane, &mut s, &db);
+    assert!(s.view_parts(VIEW) == Some(&db));
+}

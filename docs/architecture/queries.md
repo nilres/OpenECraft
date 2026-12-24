@@ -108,7 +108,7 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   category read without the interpreter; the session makes it again when the messages, the project or the language
   changed, since a check run of a part replaces the messages of the same analysis. The root `comment` lists the
   comments of the review (`comment:<id>`) and is made again after any change. The roots `plc_point` (once per analysis),
-  `strip_terminal` (after any change) and `plug_contact` (once per analysis) list the channels of the PLC cards, the
+  `strip_terminal` (after any change) and `plug_contact` (once per analysis; both also after any change while an analysis is still built) list the channels of the PLC cards, the
   terminals of the strips and the pins of the plugs with those no symbol stands for, each the object
   `place:<kind>:<tag>:<designation>`, which stays when it is placed; their rows are made with a fixed number of walks
   through the pages, whatever the number of cards and strips (`crates/openecraft-view/src/places.rs`). The root `unplaced` lists what no symbol stands for yet; it reads the parts

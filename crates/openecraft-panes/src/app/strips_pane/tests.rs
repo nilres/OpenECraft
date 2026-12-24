@@ -132,3 +132,21 @@ fn an_idle_frame_evaluates_no_terminal_and_an_edit_all_of_them_once() {
     }
     assert_eq!(s.views_evaluated(), 2 * all, "once after the edit");
 }
+
+#[test]
+fn every_pin_placed_while_an_analysis_is_built_is_listed() {
+    let mut s = session(sample::demo_project());
+    // Builds that never end: the analysis shown stays the empty one.
+    s.set_runner(Some(openecraft_jobs::Runner::new(std::mem::forget, || {})));
+    let page = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    for label in ["1", "2"] {
+        s.edit(Origin::default(), "place", |p| {
+            let id = p.new_id();
+            p.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "plug_m".into(), tag: "-XP9".into(), label: label.into(), ..Default::default() });
+        });
+        s.commit(true);
+        s.refresh(&plugins(), false);
+        assert_eq!(s.analysis.id, 0);
+        assert_eq!(pane_groups(&updated(&mut s)).1, navigator_plugs(&s.prj, &s.analysis), "{label}");
+    }
+}

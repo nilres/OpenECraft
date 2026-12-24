@@ -122,3 +122,27 @@ fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
     assert!(pane.cards().is_empty() && pane.error.is_some());
     assert!(pane.is_current(&s), "the error holds: no repaint and no new request every frame");
 }
+
+#[test]
+fn every_channel_placed_while_an_analysis_is_built_leaves_the_free_ones() {
+    let mut s = session(sample::demo_project());
+    // Builds that never end: the analysis shown stays the empty one.
+    s.set_runner(Some(openecraft_jobs::Runner::new(std::mem::forget, || {})));
+    let mut pane = PlcPane { shown: true, ..Default::default() };
+    pane.update(&mut s, &plugins());
+    let free: Vec<Unplaced> = pane.cards().iter().flat_map(|c| &c.1).filter_map(|p| if let PlcPoint::Free(u) = p { Some(u.clone()) } else { None }).collect();
+    assert!(free.len() > 1);
+    let page = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    for u in &free[..2] {
+        s.edit(Origin::default(), "place", |p| {
+            let id = p.new_id();
+            p.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: u.symbol.into(), tag: u.tag.clone(), label: u.label.clone(), ..Default::default() });
+        });
+        s.commit(true);
+        s.refresh(&plugins(), false);
+        assert_eq!(s.analysis.id, 0);
+        pane.shown = true;
+        pane.update(&mut s, &plugins());
+        assert_eq!(pane_cards(&pane), navigator_cards(&s.prj, &s.analysis), "{}", u.label);
+    }
+}

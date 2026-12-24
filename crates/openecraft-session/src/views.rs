@@ -46,7 +46,7 @@ struct Kept {
     /// The tags on each page by its id, kept for a view whose rows read only their own devices: a
     /// symbol removed from a page changes its device without changing the index.
     on_pages: HashMap<u64, BTreeSet<String>>,
-    /// The parts database of a view of what is not placed.
+    /// The parts database given.
     parts: Option<PartsDb>,
 }
 
@@ -78,11 +78,11 @@ impl Views {
         let name = def.name.clone();
         let lang = openecraft_i18n::lang();
         let read = (def.root == ReportRoot::Issue).then(openecraft_i18n::lang);
-        let parts = parts.filter(|_| def.root == ReportRoot::Unplaced);
         let tags = match self.kept.get_mut(&name).filter(|k| k.def == def) {
-            Some(k) if def.root == ReportRoot::Issue => k.issues.as_ref().filter(|(issues, lang)| k.rev == rev && k.open == open && *issues == an.issues && Some(*lang) == read).map(|_| BTreeSet::new()),
-            Some(k) if needs_analysis(&def) => (k.analysis == an.id).then(BTreeSet::new),
             Some(k) if k.parts.as_ref() != parts => None,
+            Some(k) if def.root == ReportRoot::Issue => k.issues.as_ref().filter(|(issues, lang)| k.rev == rev && k.open == open && *issues == an.issues && Some(*lang) == read).map(|_| BTreeSet::new()),
+            // Every empty analysis (a project opened, a build after pages or devices changed) has the ID 0.
+            Some(k) if needs_analysis(&def) => (k.analysis == an.id && (an.id != 0 || (k.rev == rev && k.open == open))).then(BTreeSet::new),
             Some(k) => {
                 let mut changed = since(k.rev);
                 changed.extend(&k.open);
@@ -109,6 +109,8 @@ impl Views {
                 self.evaluated += update_rows(prj, idx, &k.def, &mut k.rows, &tags);
             }
             None => {
+                // A large parts database is copied only when it changed.
+                let kept_parts = self.kept.get_mut(&name).and_then(|k| k.parts.take()).filter(|p| Some(p) == parts).or_else(|| parts.cloned());
                 let checks = if def.root == ReportRoot::Issue { checks() } else { HashMap::new() };
                 let rows = rows_with(prj, idx, Some(an), &checks, parts, &def).inspect_err(|_| {
                     self.kept.remove(&name);
@@ -121,7 +123,7 @@ impl Views {
                 };
                 let issues = read.map(|lang| (an.issues.clone(), lang));
                 let on_pages = if !is_local(&def) && updates_by_device(&def, &rows) { prj.pages.iter().map(|p| (p.id, tags_on(p))).collect() } else { HashMap::new() };
-                self.kept.insert(name.clone(), Kept { def, rows, rev, stale: Some(BTreeSet::new()), open, analysis: an.id, lang, issues, on_pages, parts: parts.cloned() });
+                self.kept.insert(name.clone(), Kept { def, rows, rev, stale: Some(BTreeSet::new()), open, analysis: an.id, lang, issues, on_pages, parts: kept_parts });
             }
         }
         Ok(&self.kept[&name].rows)

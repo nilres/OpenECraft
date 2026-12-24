@@ -25,17 +25,20 @@ pub struct UnplacedPane {
     /// asks for nothing.
     shown: bool,
     /// The generation of the project and the language the view was last asked for, also when it
-    /// could not be had: the error holds until one changes.
+    /// could not be had.
     asked: Option<(u64, openecraft_i18n::Lang)>,
     /// By kind in the order of the view, then by device.
     kept: Vec<(UnplacedKind, Unplaced)>,
-    error: Option<String>,
+    /// Why the view could not be had, and the analysis of then: switching the plugin of the view on
+    /// makes a new one, and the view is asked for again.
+    error: Option<(String, u64)>,
 }
 
 impl UnplacedPane {
     /// Whether the rows are those of the project, the parts database and the language of the moment.
     pub fn is_current(&self, session: &Session, db: &PartsDb) -> bool {
-        self.asked == Some((session.prj.generation(), openecraft_i18n::lang())) && (self.error.is_some() || session.view_parts(VIEW) == Some(db))
+        let asked = self.asked == Some((session.prj.generation(), openecraft_i18n::lang()));
+        asked && self.error.as_ref().map_or_else(|| session.view_parts(VIEW) == Some(db), |(_, analysis)| *analysis == session.analysis.id)
     }
 
     /// Asks for the rows, which follow in the next frame ([`UnplacedPane::update`]) when they are not current.
@@ -54,7 +57,7 @@ impl UnplacedPane {
         self.asked = Some((session.prj.generation(), openecraft_i18n::lang()));
         (self.kept, self.error) = match session.view(plugins, VIEW, &ViewParams { parts: Some(db), ..Default::default() }) {
             Ok((_, rows)) => (rows.rows.iter().filter_map(|r| r.unplaced().map(|u| (u.kind, u.item.clone()))).collect(), None),
-            Err(e) => (Vec::new(), Some(e)),
+            Err(e) => (Vec::new(), Some((e, session.analysis.id))),
         };
     }
 
@@ -79,7 +82,7 @@ impl UnplacedPane {
         self.show(ui.ctx(), session, db);
         ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
         egui::ScrollArea::vertical().id_salt("unplaced").auto_shrink([false, false]).show(ui, |ui| {
-            if let Some(e) = &self.error {
+            if let Some((e, _)) = &self.error {
                 ui.label(e.as_str());
             }
             for (title, devices) in self.groups() {

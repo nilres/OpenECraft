@@ -2236,8 +2236,7 @@ impl Session {
         Ok((tree, rows))
     }
 
-    /// The parts database the rows of the view `name` were last made with ([`Session::view`]); none
-    /// for a view that reads no parts.
+    /// The parts database the rows of the view `name` were last made with ([`Session::view`]).
     pub fn view_parts(&self, name: &str) -> Option<&openecraft_core::parts::PartsDb> {
         self.views.parts(name)
     }

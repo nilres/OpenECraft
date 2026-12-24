@@ -17,9 +17,9 @@ pub const VIEW: &str = "plc";
 pub struct PlcPane {
     /// Drawn since the last [`PlcPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The analysis the view was last asked for, also when it could not be had: the error holds
-    /// until something changes.
-    asked: Option<u64>,
+    /// The state the view was last asked for ([`stamp`]), also when it could not be had: the error
+    /// holds until something changes.
+    asked: Option<(u64, u64)>,
     kept: Vec<(String, Vec<PlcPoint>)>,
     error: Option<String>,
 }
@@ -33,10 +33,17 @@ pub struct PlacesOut {
     pub place: Option<PlacePayload>,
 }
 
+/// The analysis of the moment; while there is only the empty one (ID 0: the project is opened, or
+/// built again after pages or devices changed) also the generation of the project.
+fn stamp(session: &Session) -> (u64, u64) {
+    let id = session.analysis.id;
+    (id, if id == 0 { session.prj.generation() } else { 0 })
+}
+
 impl PlcPane {
     /// Whether the channels are those of the analysis of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.asked == Some(session.analysis.id)
+        self.asked == Some(stamp(session))
     }
 
     /// The cards shown with their channels, in their order.
@@ -49,7 +56,7 @@ impl PlcPane {
         if !std::mem::take(&mut self.shown) || self.is_current(session) {
             return;
         }
-        self.asked = Some(session.analysis.id);
+        self.asked = Some(stamp(session));
         (self.kept, self.error) = match session.view(plugins, VIEW, &ViewParams::default()) {
             Ok((_, rows)) => (by_tag(rows.rows.iter().filter_map(|r| r.plc_point().cloned()), PlcPoint::card), None),
             Err(e) => (Vec::new(), Some(e)),
