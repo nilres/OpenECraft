@@ -16,7 +16,7 @@ fn a_turned_route_keeps_the_slant_of_each_stretch() {
 
 /// A layout as files before format 2026.12.24 hold it: a wire over the plate, one with a point on the door only, a
 /// cable beside another one with a layer; a general rule, and a rule of its own for each wire.
-fn old_layout() -> crate::panel::Layout {
+fn old_layout() -> crate::model::panel::Layout {
     let point = |face: &str| serde_json::json!({ "enclosure": 1, "at": [1.0, 2.0, 0.0], "on": { "Face": face } });
     serde_json::from_value(serde_json::json!({
         "controls": [
@@ -51,14 +51,14 @@ fn the_points_of_an_older_file_become_rules_at_the_head_of_the_list() {
     assert_eq!(l.controls.iter().map(|s| (s.key.as_str(), s.layer)).collect::<Vec<_>>(), [("-W1", 1)], "the layer is no step");
     // Written and read, it is the same, and there is nothing left to convert.
     let text = serde_json::to_string(&l).unwrap();
-    let mut again: crate::panel::Layout = serde_json::from_str(&text).unwrap();
+    let mut again: crate::model::panel::Layout = serde_json::from_str(&text).unwrap();
     again.upgrade_points(&mut |_| unreachable!("nothing to convert"));
     assert!(again == l, "{text}");
 }
 
 #[test]
 fn a_revision_gets_the_ids_of_the_rules_for_the_same_routes() {
-    let old = crate::Project { layout: old_layout(), next_id: 200, ..Default::default() };
+    let old = crate::model::Project { layout: old_layout(), next_id: 200, ..Default::default() };
     let mut prj = old.clone();
     let mut then = old;
     then.layout.controls.push(RouteSetting { key: "-W9".into(), follow: Some("-W2".into()), ..Default::default() });
@@ -74,8 +74,8 @@ fn a_revision_gets_the_ids_of_the_rules_for_the_same_routes() {
 fn a_route_laid_by_hand_gets_its_rule_below_its_own_rules() {
     let key = "-K1:1|-X1:1";
     let object = |id: u64, applies_to: RuleTarget| RouteRule { id, applies_to, steps: vec![RouteStep::Object { take: Take::Through, object: 1 }], ..Default::default() };
-    let mut l = crate::panel::Layout { route_rules: vec![object(1, RuleTarget::Wires), object(2, RuleTarget::Route("-X1:1|-K1:1".into())), object(3, RuleTarget::Cables)], ..Default::default() };
-    let ids = |l: &crate::panel::Layout| l.route_rules.iter().map(|r| r.id).collect::<Vec<_>>();
+    let mut l = crate::model::panel::Layout { route_rules: vec![object(1, RuleTarget::Wires), object(2, RuleTarget::Route("-X1:1|-K1:1".into())), object(3, RuleTarget::Cables)], ..Default::default() };
+    let ids = |l: &crate::model::panel::Layout| l.route_rules.iter().map(|r| r.id).collect::<Vec<_>>();
     l.set_control(RouteControl { key: key.into(), points: vec![point(1.0, false)], ..Default::default() }, 9);
     assert_eq!(ids(&l), [1, 2, 9, 3]);
     // One without a rule of its own: before the general ones.

@@ -1634,7 +1634,9 @@ fn a_route_laid_by_hand_on_two_branches_is_a_conflict_in_its_rule() {
     let base = demo_project();
     let side = |x: f32, skip: usize| {
         let mut prj = base.clone();
-        (0..skip).for_each(|_| drop(prj.new_id()));
+        for _ in 0..skip {
+            prj.new_id();
+        }
         let enclosure = prj.layout.enclosures[0].id;
         prj.edit_control(LAID[0], |c| c.points = vec![crate::model::routing3d::ControlPoint { enclosure, at: [x, 300.0, 0.0], ..Default::default() }]);
         prj.sync_device_ids();
