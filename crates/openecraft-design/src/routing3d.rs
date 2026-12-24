@@ -19,6 +19,7 @@
 use crate::panel::EnclosureExt;
 use crate::model::{Cable, Project};
 use crate::netlist::{Connection, Netlist, PinRef};
+use crate::panel::route_rules::{Places, Step};
 use crate::panel::{self, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
 use crate::parts::vec3::{add, dist, dot, manhattan, norm, scale, sub, V3};
 use openecraft_i18n::{tr, tr_fmt};
@@ -33,6 +34,7 @@ pub mod manual;
 pub mod queries;
 pub mod room;
 pub mod shield;
+mod steps;
 pub use bundles::{Branch, Bundle};
 pub use controls::{add_control, control_points, move_control, remove_control};
 pub use shield::{is_shielded, ShieldEnd, ShieldInfo, Termination};
@@ -150,6 +152,9 @@ pub struct RoutedItem {
     /// A core of a cable, from where its sheath ends to its connection point.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub core: Option<CoreOf>,
+    /// What the general routing rules made of a cable ([`panel::route_rules`]).
+    #[serde(default, skip_serializing_if = "panel::Ruled::is_empty")]
+    pub ruled: panel::Ruled,
     /// Cables: how much of the sheath is stripped at both ends (0: the cores part at the
     /// device), mm; part of the length.
     #[serde(default)]
@@ -771,6 +776,8 @@ pub struct Job {
     laying: Laying,
     /// A core of a cable from where its sheath ends.
     core: Option<CoreOf>,
+    /// The steps of the routing rules for it, in whichever line-up or room.
+    steps: Vec<Step>,
 }
 
 impl Job {
@@ -797,6 +804,7 @@ impl Job {
             area,
             turn: (space.cell * 0.5).max(radius),
             half: self.diameter / 2.0,
+            avoid: &[],
         }
     }
 
@@ -1094,6 +1102,7 @@ fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: 
                 target: Some((pin.page, prj.pages[pin.page].symbols[pin.sym].id)),
                 laying: Laying::Surface,
                 core: Some(CoreOf { cable: c.tag.clone(), core: name, color: x.color.clone(), end: i }),
+                steps: Vec::new(),
             });
         }
         if jobs.len() > before {
@@ -1167,6 +1176,9 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
         for (i, end) in ends.iter_mut().enumerate() {
             end.apart = cores_apart(prj, pos, &cores, [&a, &b], i, end);
         }
+        let class = class_of_cable(prj, c, &cores);
+        let potential = cores.first().map(|x| x.potential.as_str()).filter(|p| cores.iter().all(|x| x.potential == *p)).unwrap_or_default();
+        let steps = panel::route_rules::cable_steps(&prj.layout, &c.tag, potential, class);
         let shielded = is_shielded(c);
         let stripped = core_jobs(prj, pos, c, &cores, [&a, &b], &mut ends);
         let whole = (0..2).filter(|i| !stripped.iter().any(|j| j.core.as_ref().is_some_and(|x| x.end == *i))).count();
@@ -1174,7 +1186,7 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
             kind: RouteKind::Cable,
             key: c.tag.clone(),
             label: c.tag.clone(),
-            class: class_of_cable(prj, c, &cores),
+            class,
             ends,
             diameter: cable_diameter(c),
             shielded,
@@ -1188,6 +1200,7 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
             target: cores.first().map(|c| (c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id)),
             laying: Laying::Surface,
             core: None,
+            steps,
         });
         jobs.extend(stripped);
     }
@@ -1243,6 +1256,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             target: Some(target(&h.a)),
             laying: Laying::Surface,
             core: None,
+            steps: Vec::new(),
         });
     }
     // Wires: cable cores run in their cable, links of one device are not laid.
@@ -1323,6 +1337,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             target: conn.map(|c| target(&c.a)),
             laying: Laying::Surface,
             core: None,
+            steps: Vec::new(),
         });
     }
     // The cables and tubes before the wires within a class, the thickest first within a
@@ -1546,6 +1561,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         .map(|(key, points)| (key, points.into_iter().enumerate().map(|(n, (lu, q))| (n, lu, q)).collect()))
         .collect();
     let controlled = |job: &Job| job.fixed.is_none() && (controls.contains_key(job.key.as_str()) || by_hand.contains_key(job.key.as_str()));
+    // The ducts and paths the routing rules lead cables through or round.
+    let places = Places::new(&prj.layout, jobs.iter().flat_map(|j| &j.steps).map(|s| s.object));
     // Where the routes between a swing frame and the cabinet cross at its hinge.
     let hinges: HashMap<&str, (usize, V3, String)> = jobs
         .iter()
@@ -1715,7 +1732,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 }
             }
             let mut tasks: Vec<(usize, usize)> = Vec::new();
-            for k in (n..batch_end).filter(|&k| jobs[k].fixed.is_none()) {
+            for k in (n..batch_end).filter(|&k| jobs[k].fixed.is_none() && jobs[k].steps.is_empty()) {
                 let Ok((legs, ..)) = &plans[k] else { continue };
                 let frozen_legs = thawed(&jobs[k], legs);
                 for (i, leg) in legs.iter().enumerate().filter(|(_, leg)| !flush_leg(&jobs[k], leg) && hand_of(&jobs[k]).is_none() && vias(&jobs[k], leg).is_empty()) {
@@ -1759,6 +1776,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             missed: Vec::new(),
             follows: by_hand.get(job.key.as_str()).and_then(|h| h.leader.clone()),
             core: job.core.clone(),
+            ruled: panel::Ruled::default(),
             stripped: [0.0; 2],
         };
         // Wires through the cable ducts are routed already (also those on the door).
@@ -1839,6 +1857,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             // Flush-mounted through a room: along its installation zones, in its walls or
             // floor (apart from the routes through the room's air).
             if flush_leg(job, leg) {
+                item.ruled.skipped.extend(places.on_way(&job.steps, leg.lineup, [leg.a, leg.b], &[]).into_iter().map(|s| (Step { at: 0.0, ..s }, None)));
                 let ri = lineups[leg.lineup][0];
                 match flush::route(prj, ri, sub(leg.a, pos[ri]), sub(leg.b, pos[ri]), job.laying, job.diameter, rules) {
                     Some(points) => {
@@ -1865,7 +1884,16 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             // Led through its control points on the leg; without them where it cannot be.
             let vias = vias(job, leg);
             on_legs.extend(vias.iter().map(|v| v.0));
-            let through = if let Some(h) = hand {
+            // By the steps of the routing rules; a frozen route stays as it is.
+            let kept = job.steps.is_empty() || thawed.get(i).is_some_and(|p| thawed_ok(p, leg, space, &req));
+            let steps = if kept { Vec::new() } else { places.on_way(&job.steps, leg.lineup, [leg.a, leg.b], &[]) };
+            let (led, by) = panel::route_rules::follow(&steps, true, |s| steps::way(space, &places, [leg.a, leg.b], &vias, s, &req, rules));
+            item.ruled.led |= by.led;
+            item.ruled.skipped.extend(by.skipped);
+            rerouted |= is_frozen && led.is_some();
+            let through = if led.is_some() {
+                led
+            } else if let Some(h) = hand {
                 let others = laid.get(&leg.lineup).cloned().unwrap_or_default();
                 // The route followed, where it runs through this line-up or room.
                 let leader = h.leader.as_ref().and_then(|l| items.iter().chain(around).find(|i| i.key == *l && i.routed())).and_then(|l| {

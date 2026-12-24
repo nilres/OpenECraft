@@ -302,10 +302,12 @@ impl Draw for Recorder {
 /// reads, so that a page on disk loads none) and what the kind of the page generates (reports,
 /// mounting layouts), with the layers that are printed.
 pub fn drawn(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, page_i: usize) -> Drawn {
-    let labels = core_labels_with_index(prj, idx, page_i);
+    let connections = crate::netlist::cored_on_page(prj, nets, open, page_i);
+    let cores = crate::netlist::wire_cores(&connections);
+    let labels = core_labels_with_index(prj, idx, &cores, page_i);
     let opts = Opts { hide_frame: true, hide_ref_drawings: true, hide_revision_marks: true, plain_wires: true, hide_drawing: true, ..Default::default() };
     let mut rec = Recorder::default();
-    draw_sheet(&mut rec, prj, idx, (nets, open), page_i, &opts, &labels);
+    draw_sheet(&mut rec, prj, idx, (nets, open), page_i, &opts, (&labels, &cores));
     rec.drawn
 }
 

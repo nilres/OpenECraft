@@ -488,12 +488,19 @@ pub struct ReportDef {
     /// below no rows.
     pub total: bool,
     /// The name of a code step of a plugin that turns the table of the definition into the
-    /// table shown; empty: none.
+    /// table shown; empty: none. The step makes the whole table of a definition that has nothing
+    /// else ([`ReportDef::is_step`]).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub code: String,
 }
 
 impl ReportDef {
+    /// Whether its code step makes the whole table: it has a step and no columns, formats or total row. Such a
+    /// definition lists no objects and reads only what its step does.
+    pub fn is_step(&self) -> bool {
+        !self.code.is_empty() && !self.total && self.columns.is_empty() && self.formats().all(|f| f.trim().is_empty())
+    }
+
     /// Its formats: the filter, the set of `each`, the sorts, the groups, the columns.
     pub fn formats(&self) -> impl Iterator<Item = &String> {
         [&self.filter, &self.each].into_iter().chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))

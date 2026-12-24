@@ -296,3 +296,23 @@ fn changes_marked_since_a_draft_follow_the_pages_without_a_released_revision() {
     assert!(!crate::revision::pending(&prj).is_empty());
     assert_queries(&mut q, &prj, "since the draft");
 }
+
+#[test]
+fn a_general_rule_wires_the_line_ups_with_what_it_names() {
+    use crate::routing3d::{RouteRule, RouteStep, RuleTarget, Take};
+    let mut prj = example("building_services");
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let first = q.wiring(&prj, &conns_of(&prj));
+    let w = first.0.iter().find(|w| w.route.runs.len() > 1 && w.cable.is_empty() && w.legs.is_empty() && !w.potential.is_empty()).unwrap();
+    let steps = vec![RouteStep { take: Take::Avoid, object: w.route.runs[1].duct }];
+    let id = prj.new_id();
+    prj.layout.route_rules.push(RouteRule { id, applies_to: RuleTarget::Potential("no such potential".into()), steps });
+    let runs = q.recomputed("wiring_of");
+    assert_queries(&mut q, &prj, "a rule for nothing");
+    assert_eq!(q.recomputed("wiring_of"), runs, "no line-up is wired again");
+    for target in [RuleTarget::Potential(w.potential.clone()), RuleTarget::Class(panel::network::class_of_net(&prj, &w.net)), RuleTarget::Wires, RuleTarget::Cables] {
+        prj.layout.route_rules[0].applies_to = target;
+        assert_queries(&mut q, &prj, "a general rule");
+    }
+}
