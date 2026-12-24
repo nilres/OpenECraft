@@ -96,7 +96,6 @@ Compressed air filters	Persluchtfilters
 Compressors	Compressoren
 Condensate drain	Condensaatafleider
 Connect to a parts server	Verbinden met een artikelserver
-Connection points: {}	Aansluitpunten: {}
 Connection splicer / line connector	Leidingverdeler / -verbinder
 Contact block	Contactelement
 Contact insert	Contactinsert
@@ -114,7 +113,6 @@ Couplings	Koppelingen
 Cover plates	Afdekplaten
 Create / update the part on the server (Ctrl+S)	Het artikel op de server maken / bijwerken (Ctrl+S)
 Create an account on this server	Een account op deze server aanmaken
-Created	Gemaakt
 Crimp contact	Krimpcontact
 Cross-connector	Dwarsverbinder
 Crusher	Breker
@@ -134,7 +132,6 @@ Delete part {}?	Artikel {} verwijderen?
 Delete parts	Artikelen verwijderen
 Delete user {}? Their open projects are closed.	Gebruiker {} verwijderen? De geopende projecten van deze gebruiker worden gesloten.
 Delete user {}? Their sessions and favorites are removed.	Gebruiker {} verwijderen? De sessies en favorieten van deze gebruiker worden verwijderd.
-Deleted	Verwijderd
 Device description (GSD, ESI)	Apparaatbeschrijving (GSD, ESI)
 Digital sensor, general	Digitale sensor, algemeen
 Directional control valves	Wegventielen
@@ -167,7 +164,6 @@ Edit catalogs	Catalogi bewerken
 Edit directory {}	Directoryservice {} bewerken
 Edit group {}	Groep {} bewerken
 Edit part {}	Artikel {} bewerken
-Edit parts	Artikelen bewerken
 Edit user {}	Gebruiker {} bewerken
 Electrical engineering - special items	Elektrotechniek - speciale onderdelen
 Electrically-operated mechanical devices	Elektrisch bediende mechanische apparaten
@@ -202,7 +198,6 @@ Field distribution device	Veldverdeler
 Files and history ({} files)	Bestanden en geschiedenis ({} bestanden)
 Files larger than {} MB are not stored: {}	Bestanden groter dan {} MB worden niet opgeslagen: {}
 Filter fan	Filterventilator
-Filter projects…	Projecten filteren…
 Filter sessions…	Sessies filteren…
 Filters	Filters
 Fixed displacement pumps	Constantpompen
@@ -249,7 +244,6 @@ Imported {} parts (revision {})	{} artikelen geïmporteerd (revisie {})
 In use by	In gebruik door
 In use by {}	In gebruik door {}
 Inductors	Spoelen
-Install	Installeren
 Install again	Opnieuw installeren
 Intermediate plates	Tussenplaten
 Isolating valves	Afsluitventielen
@@ -315,7 +309,6 @@ No grants: the roles of the users apply	Geen toekenningen: de rollen van de gebr
 No grants: users have the rights of their role	Geen toekenningen: gebruikers hebben de rechten van hun rol
 No groups	Geen groepen
 No open sessions	Geen open sessies
-No projects found	Geen projecten gevonden
 No settings file for the level {}	Geen instellingenbestand voor het niveau {}
 No users	Geen gebruikers
 Nobody works on a project	Niemand werkt aan een project
@@ -435,6 +428,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Wachtwoord herhalen
 Replace the roles and grants with those of the file?	De rollen en toekenningen vervangen door die van het bestand?
 Replaced by {}	Vervangen door {}
+Required accessories: {}	Verplichte toebehoren: {}
 Resistors	Weerstanden
 Restore from a file	Herstellen uit een bestand
 Return flushing filters, all-autom.	Terugspoelfilters, volautomatisch
@@ -535,6 +529,7 @@ Terminators, filters	Afsluitingen, filters
 Test	Testen
 Test accessories	Testtoebehoren
 The EPLAN Data Portal only offers searching and reading parts	Het EPLAN Data Portal biedt alleen het zoeken en lezen van artikelen
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	De EPLAN-macro {} van het artikel zit in het bestand, maar is geen venstermacro die deze versie kan lezen
 The EPLAN macro {} of the part is not in the file	De EPLAN-macro {} van het artikel zit niet in het bestand
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Het ZIP-archief is geen behuizingspakket: het bevat geen stuklijst (bill-of-material.csv)
 The access settings would leave nobody who manages users	Met deze toegangsinstellingen kan niemand meer gebruikers beheren
@@ -672,7 +667,6 @@ you	u
 {} has no checksum in SHA256SUMS	{} heeft geen controlesom in SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artikelen in {} catalogi, revisie {}
 {} parts, {} catalogs, {}	{} artikelen, {} catalogi, {}
-{} projects	{} projecten
 {} – save to upload it	{} – opslaan om te uploaden
 {}: a logo has at most 512 kB	{}: een logo is hoogstens 512 kB
 {}: the catalog is no longer open	{}: de catalogus is niet meer geopend

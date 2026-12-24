@@ -38,6 +38,7 @@ impl App {
         // What the Review pane lists and the markup the tools draw are the user's choices too.
         let (shown, parked) = (&mut self.review_ui, &p.review_ui);
         (shown.all_pages, shown.show_done, shown.pen, shown.markup_text) = (parked.all_pages, parked.show_done, parked.pen, parked.markup_text.clone());
+        self.follow_rights();
     }
 
     /// Runs `f` with the main project in `session`: the project server and the vault
@@ -66,10 +67,13 @@ impl App {
         front.into_iter().chain(parked).collect()
     }
 
-    /// The name of a project for its window and its tab, with a star for unsaved changes.
+    /// The name of a project for its window and its tab, with the branch of it that is shown and a star for unsaved changes.
     pub(super) fn project_label(&self, project: u32) -> String {
         match self.session_of(project) {
-            Some(s) => format!("{}{}", s.prj.info.name, if s.dirty() { " *" } else { "" }),
+            Some(s) => {
+                let name = s.branch_name().map_or_else(|| s.prj.info.name.clone(), |b| tr_fmt!("{} (branch {})", s.prj.info.name, b));
+                format!("{}{}", name, if s.dirty() { " *" } else { "" })
+            }
             None => String::new(),
         }
     }
@@ -115,6 +119,7 @@ impl App {
                 self.parked.retain(|p| p.project != n);
                 self.forms_ui.forget_typed(n);
                 self.plugins_ui.forget_project(n);
+                self.assistant.programs.forget_project(n);
                 self.report_designer_ui.forget_project(n);
                 self.projects.close(n);
             }
@@ -225,6 +230,9 @@ impl App {
             self.pane_content(ui, pane, &own);
             self.session.index = own;
             self.session.commit(!busy);
+            if self.session.drawings_wanted() {
+                ctx.request_repaint();
+            }
         }
         self.activate(before);
     }

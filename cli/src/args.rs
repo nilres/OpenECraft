@@ -16,10 +16,18 @@ pub struct Options {
     pub plugins: Option<String>,
     /// Folder of the project templates of the user.
     pub templates: Option<String>,
-    /// The author of the revision lines of library items (`--author`).
+    /// The author of the revision lines of library items and of the history lines (`--author`).
     pub author: Option<String>,
     /// All parameters as one JSON object (`--json '{…}'`).
     pub json: Option<String>,
+    /// `--as-role viewer|reviewer|editor|manager|admin`: the commands run with the rights of that role (roadmap 4.11).
+    pub role: Option<String>,
+    /// `--project-server <url>`: `--project` names a shared project of this project server.
+    pub project_server: Option<String>,
+    /// `--project-token <token>`: the token of the project server.
+    pub project_token: Option<String>,
+    /// `--trust <code>`: the certificate with this code is trusted (pinned) for the servers named beside it.
+    pub trust: Option<String>,
     /// `--upgrade`: a project of an older file format may be written over.
     pub upgrade: bool,
     pub help: bool,
@@ -106,6 +114,10 @@ pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation,
             "templates" => &mut inv.options.templates,
             "author" => &mut inv.options.author,
             "json" => &mut inv.options.json,
+            "project-server" => &mut inv.options.project_server,
+            "project-token" => &mut inv.options.project_token,
+            "trust" => &mut inv.options.trust,
+            "as-role" | "as_role" => &mut inv.options.role,
             _ => {
                 inv.params.push((name.replace('-', "_"), value));
                 continue;
@@ -116,6 +128,26 @@ pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation,
         *option = Some(value.ok_or_else(|| tr_fmt!("Missing value for --{}", long))?);
     }
     Ok(inv)
+}
+
+/// Takes the device keys of the hosts the user confirmed although the keys met warn of them
+/// (`--confirm-host <key>`, the variable `OPENECRAFT_CONFIRM_HOST`) out of the arguments.
+pub fn confirm_hosts(mut argv: Vec<String>) -> Vec<String> {
+    let confirm = |key: &str| {
+        if !openecraft_core::store::share::peer::confirm_host_key(key) {
+            eprintln!("{}", tr_fmt!("{} is not the key of a host: 64 hexadecimal digits, as the host's program shows it", key));
+        }
+    };
+    if let Ok(key) = std::env::var("OPENECRAFT_CONFIRM_HOST") {
+        confirm(&key);
+    }
+    while let Some(i) = argv.iter().position(|a| a == "--confirm-host") {
+        argv.remove(i);
+        if i < argv.len() {
+            confirm(&argv.remove(i));
+        }
+    }
+    argv
 }
 
 #[cfg(test)]

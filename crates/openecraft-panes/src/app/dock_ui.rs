@@ -17,6 +17,9 @@ pub enum PaneRequest {
     Split(Pane, egui_tiles::LinearDir),
     /// Into a window of its own.
     NewWindow(Pane),
+    /// Dragged with Ctrl and let go: into a window of its own there (its place on the
+    /// monitors), else floating in the editor.
+    Undock(Pane, crate::pane_windows::Geometry),
     /// Into the window of panes with this id.
     MoveTo(Pane, u32),
     /// Out of its window into the main window.

@@ -229,3 +229,71 @@ fn a_file_replaces_the_document_of_its_page_or_becomes_a_new_page() {
     assert_eq!(one_step(&mut session, |s| pages_step(s, new(Some(0)))).unwrap(), Some(1));
     assert_eq!(session.prj.pages.len(), pages + 2);
 }
+
+#[test]
+fn path_areas_set_in_the_dialog_are_one_step_and_drawn_in_the_preview() {
+    let mut session = with_frames(vec![frame("Mine", 4)]);
+    let even = session.prj.forms.frames[0].clone();
+    assert!(area_rects(&even).is_empty());
+    // One by one: the even columns and rows as areas, naming every position the same.
+    let mut f = even.clone();
+    edit_areas(&mut f, Areas::Free);
+    assert_eq!((f.column_areas.len(), f.row_areas.len()), (4, 6));
+    for x in [30.0, 120.0, 250.0, 400.0] {
+        let at = openecraft_core::geom::p(x, 100.0);
+        assert_eq!((f.column_index(at), f.row_index(at)), (even.column_index(at), even.row_index(at)));
+    }
+    f.column_areas[1][1] = 30.0;
+    edit_areas(&mut f, Areas::Add(true));
+    edit_areas(&mut f, Areas::Remove(false, 0));
+    assert_eq!(f.column_areas[4], [f.column_areas[3][0] + f.column_areas[3][1], f.column_areas[3][1]]);
+    assert_eq!(f.row_areas.len(), 5);
+    let rects = area_rects(&f);
+    assert_eq!(rects.len(), 10);
+    assert_eq!((rects[1].min.x, rects[1].width()), (f.column_areas[1][0], 30.0));
+    assert_eq!(rects[0].height(), f.area().height());
+    one_step(&mut session, |s| {
+        open_frame(s, 0, f.clone()).unwrap();
+        s.commit(true);
+    });
+    assert_eq!(session.prj.forms.frames[0].column_areas, f.column_areas);
+    // Even again: one step back to the grid.
+    let mut g = f.clone();
+    edit_areas(&mut g, Areas::Even);
+    assert!(g.same(&PlotFrame { column_areas: Vec::new(), row_areas: Vec::new(), ..f }));
+    one_step(&mut session, |s| {
+        open_frame(s, 0, g).unwrap();
+        s.commit(true);
+    });
+    assert!(session.prj.forms.frames[0].column_areas.is_empty());
+}
+
+#[test]
+fn the_frame_tab_shows_path_areas_without_writing() {
+    let frame = PlotFrame { name: "Free".into(), column_areas: vec![[20.0, 200.0], [220.0, 40.0]], row_areas: vec![[20.0, 100.0]], ..Default::default() };
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = Project::clone(&app.session.prj);
+    prj.forms.frames = vec![frame.clone()];
+    app.session = Session::new(prj, None);
+    app.pages_ui.frame = frame.name.clone();
+    app.pages_ui.rename = frame.name.clone();
+    let rev = app.session.history.rev;
+    draw_frame_tab(&mut app, &ctx);
+    assert_eq!(app.session.prj.forms.frames, vec![frame]);
+    assert_eq!(app.session.history.rev, rev);
+}
+
+/// #1362: copying the built-in cover sheet and laying a cover sheet out as items are one undo
+/// step each; a failed copy writes nothing.
+#[test]
+fn copying_the_cover_template_and_laying_out_a_cover_sheet_are_one_step_each() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    one_step(&mut session, |s| pages_step(s, Step::CopyTemplate { from: "Cover sheet".into(), name: "ACME cover".into() })).unwrap();
+    assert!(session.prj.page_templates.iter().any(|t| t.name == "ACME cover" && !t.content.texts.is_empty()));
+    no_step(&mut session, |s| assert!(pages_step(s, Step::CopyTemplate { from: "Cover sheet".into(), name: "ACME cover".into() }).is_err()));
+    assert_eq!(session.prj.pages[0].kind, PageKind::Cover);
+    one_step(&mut session, |s| pages_step(s, Step::EditCover(0))).unwrap();
+    assert!(openecraft_core::cover::own_layout(&session.prj, &session.prj.pages[0]));
+    no_step(&mut session, |s| assert!(pages_step(s, Step::EditCover(0)).is_err()));
+}

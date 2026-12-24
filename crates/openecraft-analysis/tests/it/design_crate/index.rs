@@ -160,7 +160,7 @@ fn the_direction_property_makes_a_point_incoming_or_outgoing_whatever_its_arrow(
     for (id, value) in [(in2, "incoming"), (out2, "outgoing"), (in3, "Incoming")] {
         openecraft_core::tables::set_property(&mut prj, &Object::Function(id), DIRECTION_PROPERTY, value).unwrap();
     }
-    let stored = |prj: &Project, id: u64| prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id).unwrap().values[DIRECTION_PROPERTY].clone();
+    let stored = |prj: &Project, id: u64| prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id).unwrap().own(prj, DIRECTION_PROPERTY).unwrap().into_owned();
     assert_eq!(stored(&prj, in2), "Incoming", "the choice as the property lists it");
     assert_eq!(targets(&prj, out1), [in2]);
     assert_eq!(targets(&prj, in2), [out1]);

@@ -1,5 +1,6 @@
 //! Shared instance values for logical PLC channels with several graphical views.
 use crate::model::{Project,SymbolInst};
+use crate::model::properties::PlcField;
 use openecraft_i18n::tr_fmt;
 
 pub fn key(field:&str,index:usize)->String {format!("function.plc_{field}[{}]",index+1)}
@@ -19,7 +20,7 @@ pub fn property(key:&str)->Option<(&str,usize)> {
 }
 
 fn source(prj:&Project,id:u64,index:usize)->Option<&SymbolInst> {
-    let symbol=prj.pages.iter().flat_map(|p|&p.symbols).find(|s|s.id==id)?;
+    let (_,symbol)=crate::properties::find_symbol(prj,id)?;
     (index<prj.symbol(&symbol.sym)?.plc_channels.len()).then_some(symbol)
 }
 
@@ -53,6 +54,8 @@ pub fn placed_for(prj:&Project,tag:Option<&str>)->Vec<(usize,usize,usize)> {
 pub fn index(prj:&Project,id:u64,index:usize)->Option<u16> {
     let symbol=source(prj,id,index)?;
     if let Some(index)=symbol.plc_bindings.get(&index).and_then(|b|b.index) {return Some(index);}
+    // A channel of its own is its only representation.
+    if group(symbol,index).is_none() {return prj.symbol(&symbol.sym)?.plc_channels.get(index).map(|c|c.index);}
     let mut candidates=references(prj,id,index);
     candidates.sort_by_key(|(pi,si,index)| {
         let s=&prj.pages[*pi].symbols[*si];
@@ -66,14 +69,13 @@ pub fn references(prj:&Project,id:u64,index:usize)->Vec<(usize,usize,usize)> {
     let Some(symbol)=source(prj,id,index) else {return Vec::new();};
     let binding=group(symbol,index);
     let mut result=Vec::new();
-    for (pi,page) in prj.pages.iter().enumerate() {
-        for (si,s) in page.symbols.iter().enumerate() {
-            if s.id==id && binding.is_none() {result.push((pi,si,index));}
-            else if let Some((tag,group))=&binding {
-                if &s.tag==tag {
-                    result.extend(s.plc_bindings.iter().filter(|(_,b)|&b.group==group).map(|(index,_)|(pi,si,*index)));
-                }
-            }
+    if let Some((tag,group))=&binding {
+        for (pi,si) in crate::properties::plc_bound(prj,tag) {
+            result.extend(prj.pages[pi].symbols[si].plc_bindings.iter().filter(|(_,b)|&b.group==group).map(|(index,_)|(pi,si,*index)));
+        }
+    } else {
+        for (pi,page) in prj.pages.iter().enumerate() {
+            result.extend(page.symbols.iter().enumerate().filter(|(_,s)|s.id==id).map(|(si,_)|(pi,si,index)));
         }
     }
     result.sort_by_key(|(pi,si,index)|!prj.pages[*pi].symbols[*si].plc_bindings.get(index).is_some_and(|b|b.primary));
@@ -82,10 +84,11 @@ pub fn references(prj:&Project,id:u64,index:usize)->Vec<(usize,usize,usize)> {
 
 pub fn value(prj:&Project,id:u64,index:usize,field:&str)->Option<String> {
     let symbol=source(prj,id,index)?;
-    let value=symbol.values.get(&key(field,index)).filter(|v|!v.is_empty());
-    if let Some(value)=value {return Some(value.clone());}
+    let field=PlcField::from_name(field);
+    let at=|s:&SymbolInst,index:usize| Some(s.values.plc_value(field?,u16::try_from(index+1).ok()?)?.clone());
+    if let Some(value)=at(symbol,index) {return Some(value);}
     if symbol.plc_bindings.get(&index).is_none_or(|b|b.group.is_empty()) {return Some(String::new());}
-    Some(references(prj,id,index).into_iter().find_map(|(pi,si,index)|prj.pages[pi].symbols[si].values.get(&key(field,index)).filter(|v|!v.is_empty()).cloned()).unwrap_or_default())
+    Some(references(prj,id,index).into_iter().find_map(|(pi,si,index)|at(&prj.pages[pi].symbols[si],index)).unwrap_or_default())
 }
 
 pub fn set(prj:&mut Project,id:u64,index:usize,field:&str,value:&str)->Result<bool,String> {

@@ -11,15 +11,15 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Adres serwera Vault, np. https://vault.example.com
 Adds the definitions and schemes of a property library file to the project	Dodaje do projektu definicje i schematy z pliku biblioteki właściwości
 Adds the workspaces of another workspace file to a workspace file (created if missing)	Dodaje obszary robocze z innego pliku obszarów roboczych do pliku obszarów roboczych (tworzonego, jeśli go brak)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Zgoda na nadpisanie projektu w starszym formacie pliku w bieżącym formacie; oryginał zostaje zachowany obok
-Agree to write over a project of an older file format at path; the original is kept beside it	Zgoda na nadpisanie projektu w starszym formacie pliku w path; oryginał zostaje zachowany obok
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Zgoda na nadpisanie projektu w starszym formacie pliku w bieżącym formacie; oryginał zostaje zachowany obok; starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Zgoda na nadpisanie projektu w starszym formacie pliku w path; oryginał zostaje zachowany obok; starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu
 All project files of a folder	Wszystkie pliki projektów z folderu
 Also list the code of every object class	Wyświetl także kod każdej klasy obiektów
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Zwróć również fasety: wartości grup, producentów, katalogów, cyklu życia i danych technicznych wraz z ich liczbą
 Also save the project in this local file	Zapisz projekt również w tym pliku lokalnym
 Also take over values changed on both sides since the last export	Przejmij również wartości zmienione po obu stronach od ostatniego eksportu
 Also verify each project (slower)	Sprawdź również każdy projekt (wolniej)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Stosuje plik CSV wyeksportowany za pomocą table_get (i zmieniony w arkuszu kalkulacyjnym): zmienione komórki są ustawiane
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Stosuje plik CSV lub Excel (.xlsx) wyeksportowany za pomocą table_get (i zmieniony w arkuszu kalkulacyjnym): zmienione komórki są ustawiane
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Stosuje szablon struktury: aspekty stron, jego identyfikatory i kody jego aspektów stron (rodzaje dokumentów)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Zatwierdza użytkownika zarejestrowanego na serwerze artykułów, aby mógł się zalogować (tylko administratorzy)
 Archive file (.oecz)	Plik archiwum (.oecz)
@@ -33,13 +33,12 @@ CSV or Excel file	Plik CSV lub Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Plik CSV lub JSON, lista połączeń KiCad (.net) lub dokument FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Plik CSV, JSON, BMEcat, EPLAN XML lub EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Plik CSV, JSON, BMEcat, EPLAN XML, EDZ lub ZIP
-Cannot run git: {}	Nie można uruchomić git: {}
 Catalog data; without id it is derived from the name	Dane katalogu; bez identyfikatora jest on tworzony z nazwy
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Zmienia właściwości projektu w wielu plikach projektów jednocześnie (pola name, description, company, creator, date, revision lub właściwości projektu)
 Changes the number of a part on the parts server	Zmienia numer artykułu na serwerze artykułów
 Check scheme file (JSON)	Plik schematu kontroli (JSON)
 Check-in comment	Komentarz do zaewidencjonowania
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Sprawdza pliki folderu projektu lub projektu podzielonego i podaje każdy problem z plikiem i wierszem: pliki, które nie są poprawnym JSON lub zawierają obie strony konfliktu scalania git, ID błędne lub użyte dwa razy, klucze występujące więcej niż raz, odwołania do obiektów, których nie ma w plikach, ID numeru klienta bez jego pliku w data/clients/ oraz rekordy w innym pliku niż ten, który wskazuje ich klucz lub ID. Kończy się błędem, jeśli jakieś są, i podaje je jako JSON w ostatnim wierszu
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	Sprawdza pliki folderu projektu lub projektu podzielonego i podaje każdy problem z plikiem i wierszem: pliki, które nie są poprawnym JSON lub zawierają obie strony konfliktu scalania git, ID błędne lub użyte dwa razy, klucze występujące więcej niż raz, odwołania do obiektów, których nie ma w plikach, ID numeru klienta bez jego pliku w data/clients/ oraz rekordy w innym pliku niż ten, który wskazuje ich klucz lub ID. Kończy się błędem, jeśli jakieś są, i podaje je jako JSON w ostatnim wierszu Wskazuje też wartości, na które nie pozwala schemat ich rodzaju pliku (skill/schemas/).
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Numer klienta {} wzięły dwie kopie robocze, komputerów {} i {}: przerwij scalanie, uruchom resolve_client_clash w kopii jednej z tych dwóch gałęzi i zatwierdź, potem scal ponownie (scalanie, nie rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stoi tylko przed serwerem części OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapowanie kolumn {field code: column name} (dodawane do mapowania profilu)
@@ -48,16 +47,14 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Zamiast tego eksport konektora: erp, pdm, plm, ecad, mcad, procurement, wiring_machine lub exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Łączy z Autodesk Vault (Vault Data API, Vault Professional 2025.2 lub nowszy): loguje się kontem Vault lub używa tokenu dostępu i wyświetla połączenie
 Convert the archive with convert_project first	Najpierw przekonwertuj archiwum za pomocą convert_project
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Konwertuje projekt do bieżącego formatu pliku lub do innej formy przechowywania: plik projektu, projekt podzielony (folder dla kontroli wersji) lub archiwum
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Konwertuje projekt do bieżącego formatu pliku lub do innej formy przechowywania: plik projektu, projekt podzielony (folder dla kontroli wersji) lub archiwum; starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu
 Copies a workspace of a workspace file under a new name	Kopiuje obszar roboczy z pliku obszarów roboczych pod nową nazwą
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopiuje strony innego pliku projektu do tego projektu z nowymi identyfikatorami, rysowane według normy tego projektu: symbole, części, ramki wydruku, tabliczki rysunkowe, schematy raportów i warstwy o tej samej nazwie pozostają tymi tego projektu; kopiowane są tylko brakujące. Strony zabudowy szafy i budynków wybrane według struktury są pomijane
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopiuje projekty do folderu, cały projekt lub jego część (scope); bez files kopiowany jest otwarty projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Tworzy nowy projekt (opcjonalnie projekt demonstracyjny) i zapisuje go, jeśli podano ścieżkę
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Tworzy lub zmienia katalog na serwerze artykułów (identyfikator, nazwa, producent, wersja, opis)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Tworzy lub zmienia blok raportu (strony raportów generowane razem, np. jeden schemat zacisków na listwę)
 Creates or changes a user of the parts server (administrators only)	Tworzy lub zmienia użytkownika serwera artykułów (tylko administratorzy)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Tworzy lub zastępuje artykuł na serwerze artykułów (ten sam JSON co parts_get; brakujące pola są puste)
-Creates or replaces a report scheme	Tworzy lub zastępuje wzorzec raportu
 DWG file	Plik DWG
 DXF file	Plik DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro lub Other (domyślnie: według nazwy pliku)
@@ -104,12 +101,9 @@ Folder id (default root)	Identyfikator folderu (domyślnie root)
 Folder the copies go into	Folder, do którego trafiają kopie
 Folder with project files	Folder z plikami projektów
 Folder with project files (instead of a database; default: the current folder)	Folder z plikami projektów (zamiast bazy danych; domyślnie: bieżący folder)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funkcja (=) generowanych stron
 Further parameters of the export as name=value, separated by commas	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami
 GSDML or ESI file	Plik GSDML lub ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generuje stronę schematu dla każdego zaplanowanego urządzenia, które ma makro strony i nie występuje jeszcze na schemacie
-Generates the pages of the report blocks again (replacing the pages they generated before)	Ponownie generuje strony bloków raportów (zastępując wcześniej wygenerowane strony)
 Git revision of the other side (default: the upstream branch of the current one)	Rewizja git drugiej strony (domyślnie: gałąź upstream bieżącej)
 Give a device tag	Podaj oznaczenie urządzenia
 Give either template or path	Podaj template lub path
@@ -118,7 +112,6 @@ Give the project (path) or its files (files)	Podaj projekt (path) lub jego pliki
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Nadaje artykułowi projektu rozsył światła jego producenta z pliku EULUMDAT (.ldt) lub IES (.ies); obliczenia oświetlenia używają go dla każdej oprawy z tym artykułem
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Nadaje użytkownikowi lub grupie rolę dla producenta (zakresu) serwera artykułów, z deny odbiera jej uprawnienia, z revoke usuwa przydziały (tylko administratorzy)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Nadaje działce rok pogodowy z pliku pogodowego (EPW) dla światła dziennego pomieszczeń w ciągu roku (calculate_daylight_year); podaje światło dzienne działki tak jak set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Przekazuje obszar roboczy z pliku obszarów roboczych do edytora na tym komputerze, który otwiera go przy następnym uruchomieniu i zachowuje jako zapisany obszar roboczy
 History entries kept per part (default: the setting of the server)	Liczba wpisów historii zachowywanych na artykuł (domyślnie: ustawienie serwera)
 Id of a file (file_id of vault_browse) that gets a new version	Identyfikator pliku (file_id z vault_browse), który otrzyma nową wersję
@@ -135,7 +128,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importuje komentarze recenzenta z eksportu PDF projektu (notatki, pola tekstowe, wyróżnienia, kształty, odpowiedzi) do warstwy przeglądu; komentarze zaimportowane wcześniej są pomijane
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Wstawia makro z pliku biblioteki makr: makro okna na stronie jako ramkę makra, makro strony jako nową stronę po niej
 Inserts an edited subproject: its pages replace the pages taken out	Wstawia edytowany podprojekt: jego strony zastępują wydzielone strony
-Invalid form: {}	Nieprawidłowy formularz: {}
 Keep the file checked out after the check-in	Pozostaw plik wyewidencjonowany po zaewidencjonowaniu
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Rodzaj serwera: OpenECraft (serwer artykułów) lub Eplan (EPLAN Data Portal: tylko wyszukiwanie i odczyt, token to osobisty token dostępu konta EPLAN)
 LDT or IES file	Plik LDT lub IES
@@ -156,7 +148,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Załadowane wtyczki (wbudowane i z folderów wtyczek z --plugins / OPENECRAFT_PLUGINS) z ich poleceniami, kontrolami, raportami i eksportami; włącza lub wyłącza wtyczkę dla tej sesji
 Local file to put into the vault	Plik lokalny do umieszczenia w magazynie Vault
 Local groups of the user, separated by commas	Grupy lokalne użytkownika, rozdzielone przecinkami
-Location (+) of the generated pages	Miejsce montażu (+) generowanych stron
 Macro library file (JSON, exported by the editor)	Plik biblioteki makr (JSON, wyeksportowany przez edytor)
 Macro library file (JSON; created if missing)	Plik biblioteki makr (JSON; tworzony, jeśli nie istnieje)
 Macro {} is a page macro	Makro {} jest makrem strony
@@ -171,19 +162,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Nazwa importera (domyślnie: wybierany według rozszerzenia)
 Name of the knowledge vault (default Vault)	Nazwa magazynu Vault (domyślnie Vault)
 Name of the pane	Nazwa panelu
+Name of the project on the project server	Nazwa projektu na serwerze projektów
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Nazwa wybieranego systemu; none = litery symboli, bez kontroli
 Name of the template (default: its template name, otherwise the project name)	Nazwa szablonu (domyślnie: jego nazwa szablonu, w przeciwnym razie nazwa projektu)
 Name of the workspace	Nazwa dla obszaru roboczego
 Names of the workspaces, separated by commas (default: all)	Nazwy obszarów roboczych, oddzielone przecinkami (domyślnie: wszystkie)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nowe konta czekają na zatwierdzenie przez administratora (true) lub logują się od razu (false)
 New file name (save as)	Nowa nazwa pliku (zapisz jako)
-New pages for every value of the group column (default true)	Nowe strony dla każdej wartości kolumny grupowania (domyślnie true)
-New part number	Nowy numer artykułu
-New report block {} needs a kind	Nowy blok raportu {} wymaga rodzaju (kind)
 No grant of {} found	Nie znaleziono przydziału dla {}
 No importer named {} (importers: {})	Brak importera o nazwie {} (importery: {})
 No importer reads {} (importers: {})	Żaden importer nie czyta {} (importery: {})
 No profile named {}	Brak profilu o nazwie {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Nie wybrano serwera projektów: podaj go w --project-server lub OPENECRAFT_PROJECT_SERVER
 No role {} defined	Nie zdefiniowano roli {}
 No simulation is running: simulation_step starts one	Żadna symulacja nie działa: simulation_step ją uruchamia
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Brak folderu szablonów: podaj --templates <folder> lub ustaw OPENECRAFT_TEMPLATES
@@ -197,7 +187,6 @@ Number of hits to skip	Liczba wyników do pominięcia
 Only show the changes, write nothing	Tylko pokaż zmiany, niczego nie zapisuj
 Only the pages of this report block; default all report pages	Tylko strony tego bloku raportu; domyślnie wszystkie strony raportów
 Only the projects that match these search terms	Tylko projekty pasujące do tych terminów wyszukiwania
-Only this block	Tylko ten blok
 Only this device	Tylko to urządzenie
 Only this further variant (default: the whole macro)	Tylko ten kolejny wariant (domyślnie: całe makro)
 Only those whose file changed since it was read (default: false)	Tylko te, których plik zmienił się od wczytania (domyślnie: false)
@@ -206,6 +195,7 @@ Open it with upgrade and save it, or convert it with convert_project	Otwórz go 
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otwórz sam szablon, aby go zmienić: symbole zastępcze, parametry i warunki stron pozostają (save_project_template go zapisuje)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Otwiera plik projektu lub archiwum (plik w starszym formacie pliku jest zapisywany tylko z upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Otwiera plik projektu lub archiwum z magazynu Vault; vault_upload bez celu zaewidencjonowuje jego nową wersję
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Otwiera projekt z serwera projektów (--project-server, OPENECRAFT_PROJECT_SERVER) z uprawnieniami, które daje do niego serwer; zmiany nie są odsyłane, save_project ze ścieżką zapisuje kopię
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt; nie ma on pliku, dopóki save_project nie otrzyma ścieżki
 Order: Number, Manufacturer, Description, Price or Modified	Kolejność: Number, Manufacturer, Description, Price lub Modified
 Output file	Plik wyjściowy
@@ -263,9 +253,6 @@ Replace the project parts by their newer server versions	Zastąp artykuły proje
 Replacement text	Tekst zastępczy
 Replaces the content of the macro boxes whose macro changed in a macro library file	Zastępuje zawartość ramek makr, których makro zmieniło się w pliku biblioteki makr
 Replaces the pages generated before by the page macros of the rules whose condition holds	Zastępuje wcześniej wygenerowane strony makrami stron z reguł, których warunek jest spełniony
-Report scheme; empty: the form of the report	Wzorzec raportu; puste: formularz raportu
-Report the scheme belongs to	Raport, do którego należy wzorzec
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, np. terminal_diagram, terminal_lineup, cable_connections (wymagany dla nowego bloku)
 Return all part data instead of a summary	Zwróć wszystkie dane artykułu zamiast podsumowania
 Revision of the change; returns the part as it was	Rewizja zmiany; zwraca artykuł w tym stanie
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Uprawnienia rozdzielone przecinkami: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +304,19 @@ Text to search for	Tekst do wyszukania
 The catalog needs a name	Katalog wymaga nazwy
 The open project has unsaved changes: save it first or pass discard	Otwarty projekt ma niezapisane zmiany: najpierw go zapisz lub podaj discard
 The part number must not be empty	Numer artykułu nie może być pusty
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Części są przeznaczone do wspólnych części OpenECraft: każda potrzebuje swojej licencji
 The parts server has no form library yet	Serwer części nie ma jeszcze biblioteki formularzy
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę
 The project has no title blocks, report schemes or plot frames of its own	Projekt nie ma własnych tabliczek, schematów raportów ani ramek
 The project is not a project folder or split project	Projekt nie jest ani folderem projektu, ani projektem dzielonym
+The project server has no project {} for this user	Serwer projektów nie ma projektu {} dla tego użytkownika
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Repozytorium jest płytkie, więc nie da się rozpoznać wypchniętych obiektów: najpierw pobierz historię (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stan działającej symulacji: urządzenia z napięciem, prądem i mocą, potencjały oraz dotychczasowe zmiany stanu
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabela, którą panel wtyczki pokazuje dla otwartego projektu (panele: plugins)
 The value; empty removes the value of the level	Wartość; pusta usuwa wartość poziomu
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
 This computer keeps no record of its working copies	Ten komputer nie prowadzi rejestru swoich kopii roboczych
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Ten projekt pochodzi z czasów, zanim rozmiary tekstów stały się wysokościami wielkich liter (ISO 3098): jego teksty drukują się o około 11 % większe. upgrade_text_heights --mode scale zachowuje ich wysokość wydruku, scale_round zaokrągla ją do 0,1 mm, keep pozostawia liczby
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Skraca historię wszystkich artykułów na serwerze artykułów, usuwa nieużywane już pliki i kompaktuje bazę danych (tylko administratorzy)
 Unknown command: {}. Run openecraft-cli help for a list.	Nieznane polecenie: {}. Uruchom openecraft-cli help, aby wyświetlić listę.
 Unknown example {}: see list_examples	Nieznany przykład {}: zobacz list_examples
@@ -334,11 +324,12 @@ Unknown format {}: give oec, oecp or oecz	Nieznany format {}: podaj oec, oecp lu
 Unknown letter code scheme: {}	Nieznany system kodów literowych: {}
 Unknown pane: {}	Nieznany panel: {}
 Unknown plugin: {}	Nieznana wtyczka: {}
+Unknown role: {}	Nieznana rola: {}
 Unknown structure template: {}	Nieznany szablon struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Nieznany szablon {}: podaj wbudowany ({}) lub plik projektu
 Unknown {}: {} (possible: {})	Nieznana wartość {}: {} (możliwe: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Przekonwertuj projekt w starszym formacie pliku do bieżącego; oryginał zostaje zachowany jako <file>.format<N>.bak
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Użycie: openecraft-cli [--project <plik>] [--server <url>] [--token <token>] [--lang <kod>] [--plugins <folder>] <polecenie> [--<parametr> <wartość>]…\n\nopenecraft-cli mcp        uruchamia serwer Model Context Protocol na stdin / stdout\nopenecraft-cli <polecenie> --help   wyświetla parametry polecenia\n\nPolecenia:\n
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Przekonwertuj projekt w starszym formacie pliku do bieżącego; oryginał zostaje zachowany jako <file>.format<N>.bak; starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Użycie: openecraft-cli [--project <plik>] [--server <url>] [--token <token>] [--trust <kod>] [--lang <kod>] [--plugins <folder>] <polecenie> [--<parametr> <wartość>]…\n\nopenecraft-cli mcp        uruchamia serwer Model Context Protocol na stdin / stdout\nopenecraft-cli <polecenie> --help   wyświetla parametry polecenia\n\nPolecenia:\n
 User name to sign in with	Nazwa użytkownika do logowania
 User or group name (wildcards; directory groups as directory:group)	Nazwa użytkownika lub grupy (symbole wieloznaczne; grupy usługi katalogowej jako katalog:grupa)
 Values of the parameters (name: value); the others keep their default	Wartości parametrów (nazwa: wartość); pozostałe zachowują wartość domyślną
@@ -365,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Zapisuje obszary
 csv (default) or eplan_xml	csv (domyślnie) lub eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad lub freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad lub exchange
-git {} failed: {}	git {} nie powiódł się: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach wymaga adresu i tokenu edytora (ustawienia asystenta AI): --attach <url> --token <token> lub OPENECRAFT_EDITOR_URL i OPENECRAFT_EDITOR_TOKEN
 on page {}	na stronie {}
 on_error is stop or continue, not {}	on_error to stop lub continue, nie {}
@@ -376,6 +366,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user lub group
 user, workstation or company	user, workstation lub company
 wire {} on page {}	przewód {} na stronie {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} to projekt udostępniony: wiersz poleceń nie wysyła zmian na serwer projektów, nic nie zmieniono. Zmień go w edytorze
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} jest archiwum i pozostaje bez zmian: zapisz projekt jako plik projektu (save_project --path <file>.oec) lub przekonwertuj archiwum (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} jest archiwum: podaj ścieżkę, aby zapisać projekt jako plik projektu
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} ma starszy format pliku {} i nie jest zapisywany: najpierw przekonwertuj go do formatu {} za pomocą convert_project (oryginał zostaje zachowany obok)
@@ -385,7 +376,6 @@ wire {} on page {}	przewód {} na stronie {}
 {} is no project folder or split project	{} nie jest folderem projektu ani projektem podzielonym
 {} is not a device of the circuit	{} nie jest urządzeniem obwodu
 {} of {} projects failed	Nie powiodło się {} z {} projektów
-{} on page {}	{} na stronie {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} został zapisany przez starszą wersję: otwórz go w edytorze lub wierszu poleceń, zapisz raz, a potem sprawdź jego pliki
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} został zapisany przez starszą wersję: otwórz go w edytorze lub wierszu poleceń i zapisz raz, a następnie uruchom fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktów, zachowano wartości tej strony: {}

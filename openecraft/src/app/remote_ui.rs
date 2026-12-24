@@ -1,6 +1,7 @@
 use openecraft_ui::icons::{self, Icon};
 use super::App;
 use crate::server_save::{Facts, State};
+use crate::remote::folders::FolderEdit;
 use crate::remote::{Blocked, Link, NameError, Remote, Reply, Sent};
 use egui::{Color32, RichText};
 use openecraft_core::collab::{restore, valid_name, Failure, Grant, KeptReason, Opened, ProjectRight, Right, Shared, Snapshot, Subject, Target};
@@ -150,7 +151,8 @@ impl App {
                 Reply::Snapshot(_, Err(_)) | Reply::Status(_, Err(_)) | Reply::Reopened(_, Err(_)) => {}
                 Reply::List(_) | Reply::Info(_) | Reply::SignedOut(_) | Reply::Restored(..) | Reply::Access(_, Ok(_)) | Reply::Closed(_) => {}
                 // Taken by the draft (`Remote::take_draft`).
-                Reply::Properties(..) | Reply::PropertiesSaved(..) | Reply::Copied(..) => {}
+                Reply::Properties(..) | Reply::PropertiesSaved(..) | Reply::Copied(..) | Reply::Folders(_) | Reply::Organized(Ok(_)) => {}
+                Reply::Organized(Err(_)) => self.notify_error(ctx, self.remote.status.clone()),
             }
         }
         self.remote.release_cancelled(&self.session.prj);
@@ -253,7 +255,7 @@ impl App {
             2 => {
                 self.reconnect = None;
                 self.show_pane(crate::dock::Pane::Tool(crate::dock::ToolPane::ProjectServer));
-                self.remote.list();
+                self.remote.list_again();
             }
             _ => self.reconnect = None,
         }
@@ -407,6 +409,12 @@ impl App {
         self.front_shared().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
     }
 
+    /// Ids of the pages another user of the shared project has locked.
+    pub(super) fn pages_held_by_others(&self) -> std::collections::BTreeSet<u64> {
+        let Some(sh) = self.front_shared() else { return Default::default() };
+        self.session.prj.pages.iter().map(|p| p.id).filter(|&id| sh.holder(Target::Page(id)).is_some()).collect()
+    }
+
     /// The user holding the lock of the current page (another session).
     pub(super) fn page_locked_by(&self) -> Option<String> {
         self.page_holder(self.session.page)
@@ -531,7 +539,7 @@ impl App {
                     if !self.remote.sign_in.preference_error.is_empty() { ui.colored_label(crate::style::error(), &self.remote.sign_in.preference_error); }
                     ui.horizontal_wrapped(|ui| {
                         if ui.add_enabled_ui(!self.remote.busy(), |ui| icons::text_button(ui, Icon::Rotate, tr("List projects"))).inner.clicked() {
-                            self.remote.list();
+                            self.remote.list_again();
                         }
                         if self.remote.busy() {
                             ui.spinner();
@@ -576,34 +584,34 @@ impl App {
         let mut open = None;
         let mut select = None;
         let selected = self.remote.selected.clone().filter(|s| self.remote.projects.iter().any(|p| &p.name == s));
-        egui::ScrollArea::both().id_salt("remote_projects_scroll").max_height(260.0).auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("remote_projects").striped(true).num_columns(7).show(ui, |ui| {
-                for h in [tr("Name"), tr("Project"), tr("Pages"), tr("Users"), tr("Created by"), tr("Last changed by"), tr("Last changed")] {
-                    ui.strong(h);
+        self.project_folders_bar(ui);
+        let actions = egui::ScrollArea::both()
+            .id_salt("remote_projects_scroll")
+            .max_height(320.0)
+            .auto_shrink([false, true])
+            .show(ui, |ui| project_tree(ui, &mut self.remote, selected.as_deref(), has_user))
+            .inner;
+        for action in actions {
+            match action {
+                TreeAction::Select(name, opened) => {
+                    if opened {
+                        open = Some(name.clone());
+                    }
+                    select = Some(name);
                 }
-                ui.end_row();
-                for p in &self.remote.projects {
-                    let [created_by, changed_by, changed_at] = meta_texts(&p.meta);
-                    let r = ui.selectable_label(selected.as_deref() == Some(p.name.as_str()), &p.name);
-                    if r.clicked() {
-                        select = Some(p.name.clone());
-                    }
-                    if r.double_clicked() && has_user {
-                        open = Some(p.name.clone());
-                    }
-                    ui.label(&p.title);
-                    ui.label(p.pages.to_string());
-                    ui.label(p.users.join(", "));
-                    let created = ui.label(created_by);
-                    if p.meta.created_at > 0 {
-                        created.on_hover_text(tr_fmt!("Created {}", utc(p.meta.created_at)));
-                    }
-                    ui.label(changed_by);
-                    ui.label(changed_at);
-                    ui.end_row();
+                TreeAction::Move(name, folder) => self.remote.move_project(&name, &folder),
+                TreeAction::MoveFolder(path, into) => {
+                    let to = openecraft_core::collab::folders::join(&into, openecraft_core::collab::folders::folder_name(&path));
+                    self.remote.rename_folder(&path, &to);
                 }
-            });
-        });
+                TreeAction::NewFolder(parent) => self.remote.folder_view.edit = Some(FolderEdit { parent, ..Default::default() }),
+                TreeAction::Rename(path) => {
+                    let (parent, name) = (openecraft_core::collab::folders::parent(&path).to_string(), openecraft_core::collab::folders::folder_name(&path).to_string());
+                    self.remote.folder_view.edit = Some(FolderEdit { parent, from: Some(path), name });
+                }
+                TreeAction::Delete(path) => self.remote.delete_folder(&path),
+            }
+        }
         // What is done with the selected project.
         let mut show = None;
         ui.horizontal_wrapped(|ui| {
@@ -652,6 +660,32 @@ impl App {
         });
         // Taking a version over needs the open shared project: nothing to run here.
         let _ = self.kept_section(ui, false);
+    }
+
+    /// The search across the folders, *New folder…* and the row that names a folder.
+    fn project_folders_bar(&mut self, ui: &mut egui::Ui) {
+        let organize = self.remote.folders.is_some();
+        ui.horizontal(|ui| {
+            let filter = &mut self.remote.folder_view.filter;
+            let hint = if organize { tr("Search all folders…") } else { tr("Filter projects…") };
+            ui.add(openecraft_ui::ui_kit::text_field(ui, filter, 200.0).hint_text(hint));
+            if organize && ui.button(tr("New folder…")).on_hover_text(tr("A folder at the top level, shared with all users of the server")).clicked() {
+                self.remote.folder_view.edit = Some(FolderEdit::default());
+            }
+        });
+        let taken = self.remote.folders.clone().unwrap_or_default();
+        let Some(edit) = self.remote.folder_view.edit.as_mut() else { return };
+        let Some(answer) = folder_edit_row(ui, edit, &taken) else { return };
+        let edit = self.remote.folder_view.edit.take().unwrap_or_default();
+        match (answer, edit.from) {
+            (Some(to), Some(from)) if to != from => self.remote.rename_folder(&from, &to),
+            (Some(path), None) => {
+                // The folder above it opens to show it.
+                self.remote.folder_view.open.extend(openecraft_core::collab::folders::ancestors(&edit.parent).map(String::from));
+                self.remote.create_folder(&path);
+            }
+            _ => {}
+        }
     }
 
     /// Runs a click of the pane that changes the shared project as one undo step named by its command (an
@@ -945,8 +979,8 @@ impl App {
                     }
                     None => {}
                 }
-                ui.checkbox(&mut d.records, tr("Also copy revisions, baselines and review records"))
-                    .on_hover_text(tr("Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project."));
+                ui.checkbox(&mut d.records, tr("Also copy revisions, checkpoints and review records"))
+                    .on_hover_text(tr("Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project."));
                 ui.weak(tr("The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is."));
                 if unsaved {
                     ui.colored_label(c.warning, tr("The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy."));
@@ -1084,7 +1118,7 @@ impl App {
                     ui.selectable_value(&mut kind, true, tr("Group"));
                 });
                 let mut name = g.subject.name().to_string();
-                ui.add(egui::TextEdit::singleline(&mut name).desired_width(160.0).hint_text(tr("e.g. corp:Engineering")));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut name, 160.0).hint_text(tr("e.g. corp:Engineering")));
                 g.subject = if kind { Subject::Group(name) } else { Subject::User(name) };
                 egui::ComboBox::from_id_salt(("grant_role", i)).selected_text(g.role.as_str()).show_ui(ui, |ui| {
                     for r in &access.roles {

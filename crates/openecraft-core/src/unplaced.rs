@@ -6,7 +6,7 @@
 
 use crate::model::Project;
 use crate::parts::{self, FnKind, PartsDb};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// Something to place: the symbol, the device tag, the label (PLC address) and the
 /// connection point designations.
@@ -88,14 +88,25 @@ pub fn part_symbol_as(prj: &Project, part: &parts::Part, key: &str) -> Result<(&
 }
 
 /// Channels of the PLC cards (with a device description) without a symbol, per card
-/// in address order.
+/// in address order. The pages are read once for all cards while the symbols of the devices are kept
+/// (`properties::keep_device_symbols`); without them once more for every channel linked to others.
 pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
     let mut out = Vec::new();
-    let channels=crate::model::plc_hw::bindings::placed(prj);
+    let mut symbols: HashMap<&str, Vec<&crate::model::SymbolInst>> = HashMap::new();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols) {
+        symbols.entry(s.tag.as_str()).or_default().push(s);
+    }
+    let mut channels: HashMap<&str, Vec<(&crate::model::SymbolInst, usize)>> = HashMap::new();
+    for (pi, si, index) in crate::model::plc_hw::bindings::placed(prj) {
+        let s = &prj.pages[pi].symbols[si];
+        channels.entry(s.tag.as_str()).or_default().push((s, index));
+    }
     for card in crate::plc::cards(prj) {
+        let own = symbols.get(card.as_str()).map(Vec::as_slice).unwrap_or_default();
+        let first = out.len();
         let mut families = HashSet::new();
         let mut occupied = HashSet::new();
-        for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == card) {
+        for s in own {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             if let Some(c) = &def.plc_channel {
                 families.insert(c.family.clone());
@@ -113,11 +124,10 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         }
         let Some(desc) = crate::plc_hw::description_of(prj, &card) else { continue };
         let mut placed: HashSet<crate::plc::AddressKey> =
-            prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| s.tag == card).map(|s| crate::plc::address_key(&s.label)).collect();
+            own.iter().map(|s| crate::plc::address_key(&s.label)).collect();
         let mut hardware=HashSet::new();
-        let module=prj.pages.iter().flat_map(|p|&p.symbols).filter(|s|s.tag==card).filter_map(|s|prj.symbol(&s.sym)).max_by_key(|d|d.plc_channels.len());
-        for &(pi,si,index) in &channels {
-            let s=&prj.pages[pi].symbols[si];if s.tag!=card {continue;}
+        let module=own.iter().filter_map(|s|prj.symbol(&s.sym)).max_by_key(|d|d.plc_channels.len());
+        for &(s,index) in channels.get(card.as_str()).into_iter().flatten() {
             let Some(def)=prj.symbol(&s.sym) else {continue;};let c=&def.plc_channels[index];
             if let Some(input)=c.input {
                 let number=crate::model::plc_hw::bindings::index(prj,s.id,index).unwrap_or(c.index);
@@ -132,7 +142,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         for (input, n, symbol) in [(true, desc.inputs, if analog {"plc_ai"} else {"plc_in"}), (false, desc.outputs, if analog {"plc_ao"} else {"plc_out"})] {
             for ch in 0..n {
                 let addr = if analog { crate::plc_hw::card_word_address(prj, &card, input, ch, None) } else { crate::plc_hw::card_address(prj, &card, input, ch) };
-                if !hardware.contains(&(input,ch)) && !placed.contains(&crate::plc::address_key(&addr)) && !out.iter().any(|p| p.tag == card && p.label == addr) {
+                if !hardware.contains(&(input,ch)) && !placed.contains(&crate::plc::address_key(&addr)) && !out[first..].iter().any(|p| p.label == addr) {
                     out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr });
                 }
             }
@@ -142,18 +152,19 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
 }
 
 /// Functions of the assigned parts that no placed symbol of the device uses (the
-/// reserve contacts of the contact image, coils and other main functions too).
+/// reserve contacts of the contact image, coils and other main functions too). The pages are read
+/// once for all devices.
 pub fn device_functions(prj: &Project, db: Option<&PartsDb>) -> Vec<Unplaced> {
     let mut out = Vec::new();
-    for tag in prj.devices.keys() {
+    for (tag, open) in parts::all_reserve_functions(prj, db) {
         // Terminals, plug pins and PLC points have their own numbering (strips, plugs,
         // PLC channels).
         let own = |k: FnKind| matches!(k, FnKind::Terminal | FnKind::PlugPin | FnKind::PlcInput | FnKind::PlcOutput | FnKind::PlcAnalogInput | FnKind::PlcAnalogOutput);
-        for f in parts::reserve_functions(prj, db, tag).into_iter().filter(|f| !own(f.kind)) {
+        for f in open.into_iter().filter(|f| !own(f.kind)) {
             let pins = f.pin_list();
             let Some(symbol) = symbol_with_pins(f.kind, pins.len()) else { continue };
-            let title = format!("{} {}", f.kind.title(), pins.join("-")).trim().to_string();
-            out.push(Unplaced { tag: tag.clone(), symbol, label: String::new(), pins, title });
+            let title = [f.kind.title(), &pins.join("-"), f.description.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
+            out.push(Unplaced { tag: tag.to_string(), symbol, label: String::new(), pins, title });
         }
     }
     out

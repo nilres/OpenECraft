@@ -9,8 +9,11 @@
   The tools that read the files of the folder from the disk (`show_file`, `check_files`,
   `find_device`, `fmt`, `copy_project`, `convert_project`, `reorganize_project`) find
   every change of the agent in them, and files another program changed meanwhile are
-  kept and read again with a warning instead of being taken for written.
+  read again with a warning, with the changes of the agent made on them again; where both
+  changed one value, the other program's stays.
   Each change of the agent is on the disk before the tool answers, and an `open_project`
   or a `save_project` elsewhere that fails no longer lets go of the folder.
   A change that needs the newest file format waits in the journal until `save_project`
   with `upgrade` writes it, which keeps the original beside the folder.
+  `save_project` onto a project folder another program has open is refused.
+  While its tools work on a branch the server lets go of the folder, and hosts or joins it again afterwards.

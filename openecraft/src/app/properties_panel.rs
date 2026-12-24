@@ -15,6 +15,12 @@ impl App {
             self.focus_pane = Some(Pane::Properties);
             return;
         }
+        // In a window of its own, on another monitor perhaps: that one comes to the front.
+        if self.shell.windows.find(Pane::Properties).is_some() {
+            self.show_pane(Pane::Properties);
+            self.focus_pane = Some(Pane::Properties);
+            return;
+        }
         if self.shell.hidden.contains(Pane::Properties) {
             self.show_pane(Pane::Properties);
             return;
@@ -35,7 +41,9 @@ impl App {
     /// when it was closed, without taking the keyboard from the page.
     pub(super) fn show_symbol_tool_properties(&mut self) {
         // Hidden to an edge it stays there: the user shows it from its tab.
-        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) || self.shell.hidden.contains(Pane::Properties) {
+        // In a window of its own it is shown there: the page keeps the front and the keys.
+        let shown = crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) || self.shell.windows.find(Pane::Properties).is_some();
+        if shown || self.shell.hidden.contains(Pane::Properties) {
             return;
         }
         let active = self.active_pane;
@@ -51,12 +59,20 @@ impl App {
         let idx = std::mem::take(&mut self.session.index);
         let (window, esc) = self.dialogs.window(ctx, tr("Properties"), "properties", Some(self.props_at));
         let mut open = !esc;
+        let mut own_window = false;
         let frame = ui_kit::floating_frame(&ctx.global_style());
         window.frame(frame).open(&mut open).default_size([380.0, 560.0]).min_width(320.0).show(ctx, |ui| {
+            if self.own_windows {
+                own_window = icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked();
+                ui.separator();
+            }
             egui::ScrollArea::vertical().id_salt("props_window").auto_shrink([false, false]).show(ui, |ui| self.properties(ui, &idx));
         });
         self.session.index = idx;
-        self.props_window = open;
+        self.props_window = open && !own_window;
+        if own_window {
+            self.open_in_window(Pane::Properties);
+        }
     }
 
     /// The tab bar of a symbol's properties; returns the tab shown.
@@ -108,6 +124,10 @@ impl App {
                 let r = ui.add_enabled(held.is_none(), field).on_disabled_hover_text(held.unwrap_or_default());
                 if r.changed() {
                     out.opens.push(Open::FunctionText { page: page_id, symbols: ids.clone(), text: text.clone() });
+                }
+                if let Some((chosen_text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &text) {
+                    text.clone_from(&chosen_text);
+                    out.steps.push(Step::Suggestion { text: Open::FunctionText { page: page_id, symbols: ids.clone(), text: chosen_text }, chosen });
                 }
                 ui.end_row();
                 ui.label(tr("Mirror"));
@@ -171,7 +191,10 @@ impl App {
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| {
                 ui.label(tr("Description"));
-                ui.add(egui::TextEdit::singleline(&mut description).desired_width(ui.available_width()));
+                let r = ui.add(egui::TextEdit::singleline(&mut description).desired_width(ui.available_width()));
+                if let Some((text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &description) {
+                    out.steps.push(Step::Suggestion { text: Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text }, chosen });
+                }
                 if ui.link(tr("Structure (function / location)…")).on_hover_text(tr("Page properties")).clicked() {
                     open_page_props = true;
                 }
@@ -228,12 +251,13 @@ impl App {
                     if color.is_some() || cross_section.is_some() || wire_type.is_some() || class.is_some() {
                         out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section, wire_type, class });
                     }
+                    let notation = self.session.prj.structures.notation.clone();
                     let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
                     let mut assign = None;
                     ui.horizontal_wrapped(|ui| {
                         ui.menu_button(tr("Assign to cable"), |ui| {
                             for c in &cables {
-                                if ui.button(c).clicked() {
+                                if ui.button(notation.show(c)).clicked() {
                                     assign = Some(c.clone());
                                 }
                             }
@@ -252,7 +276,7 @@ impl App {
                     ui.horizontal_wrapped(|ui| {
                         ui.menu_button(tr("Assign to harness"), |ui| {
                             for h in &harnesses {
-                                if ui.button(h).clicked() {
+                                if ui.button(notation.show(h)).clicked() {
                                     to_harness = Some(h.clone());
                                 }
                             }
@@ -292,10 +316,11 @@ impl App {
         } else if self.session.analysis.open.net_of_wire(id).is_some_and(|n| n.fluid && !n.mixed) && page.wires.iter().any(|w| w.id == id) {
             self.hose_properties(ui, id);
         } else if let Some(wi) = page.wires.iter().position(|w| w.id == id) {
-            let net = self.session.analysis.netlist.net_of_wire(id);
-            if let Some(net) = net {
+            let nl = &self.session.analysis.netlist;
+            if let Some(&n) = nl.wire_net.get(&id) {
+                let net = &nl.nets[n];
                 ui_kit::card(ui, |ui| {
-                    ui_kit::card_header(ui, &tr_fmt!("Potential: {}", net.name));
+                    ui_kit::card_header(ui, &tr_fmt!("Potential: {}", potentials::name_at(&self.session.prj, nl, n)));
                     ui.label(tr("Connected to:"));
                     let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
                     v.sort_by(|a, b| natural_cmp(a, b));
@@ -313,6 +338,7 @@ impl App {
             let given = open_net.as_ref().map(|n| point_values(&self.session.prj, n, id)).unwrap_or_default();
             let mut number = number_now.clone();
             let here = Dt::of_page(&self.session.prj.pages[pi]);
+            let notation = self.session.prj.structures.notation.clone();
             let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
             // Cores of the wire's cable already used by other connections
             let own: Vec<u64> = open_net.as_ref().map(|n| n.wires.iter().map(|w| w.1).collect()).unwrap_or_default();
@@ -376,7 +402,7 @@ impl App {
                     });
                     ui.end_row();
                     ui.label(tr("Cable"));
-                    let shown = if w.cable.is_empty() { "(none)".to_string() } else { here.relative(&w.cable) };
+                    let shown = if w.cable.is_empty() { "(none)".to_string() } else { notation.show(&here.relative(&w.cable)) };
                     egui::ComboBox::from_id_salt("wcable").selected_text(shown).show_ui(ui, |ui| {
                         if ui.selectable_label(w.cable.is_empty(), "(none)").clicked() {
                             w.set_cable("");
@@ -384,7 +410,7 @@ impl App {
                             (w.core_offset, w.cable_offset) = (None, None);
                         }
                         for (tag, _) in &cables {
-                            if ui.selectable_label(w.cable == *tag, tag).clicked() && w.cable != *tag {
+                            if ui.selectable_label(w.cable == *tag, notation.show(tag)).clicked() && w.cable != *tag {
                                 w.set_cable(tag.clone());
                                 w.core.clear();
                                 (w.core_offset, w.cable_offset) = (None, None);
@@ -455,13 +481,13 @@ impl App {
                     egui::Grid::new("wharness").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                         for (i, (a, b, h)) in conns.iter().enumerate() {
                             ui.label(RichText::new(format!("{a} – {b}")).monospace());
-                            let shown = if h.is_empty() { "(none)".to_string() } else { here.relative(h) };
+                            let shown = if h.is_empty() { "(none)".to_string() } else { notation.show(&here.relative(h)) };
                             egui::ComboBox::from_id_salt(("wharness", i)).selected_text(shown).show_ui(ui, |ui| {
                                 if ui.selectable_label(h.is_empty(), "(none)").clicked() {
                                     harness_change = Some((a.clone(), b.clone(), String::new()));
                                 }
                                 for t in &harnesses {
-                                    if ui.selectable_label(t == h, t).clicked() {
+                                    if ui.selectable_label(t == h, notation.show(t)).clicked() {
                                         harness_change = Some((a.clone(), b.clone(), t.clone()));
                                     }
                                 }
@@ -475,7 +501,7 @@ impl App {
                 out.opens.push(Open::ConnectionHarness { a, b, tag });
             }
         } else {
-            self.graphic_properties(ui, idx, id);
+            self.graphic_properties(ui, id);
         }
     }
 
@@ -494,6 +520,7 @@ impl App {
         let mut device = None;
         let tags: Vec<String> = if role.is_device() { Vec::new() } else { self.session.prj.all_tags().into_iter().filter(|t| *t != s.tag).collect() };
         let here = openecraft_core::structure::scope(&self.session.prj.pages[pi], s.pos);
+        let notation = self.session.prj.structures.notation.clone();
         ui_kit::hairline(ui);
         egui::Grid::new("devbox").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Width"));
@@ -514,9 +541,9 @@ impl App {
             ui.end_row();
             if !s.box_role.is_device() {
                 ui.label(tr("Device"));
-                egui::ComboBox::from_id_salt(("devbox_device", s.id)).selected_text(here.relative(&s.tag)).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt(("devbox_device", s.id)).selected_text(notation.show(&here.relative(&s.tag))).show_ui(ui, |ui| {
                     for tag in &tags {
-                        if ui.selectable_label(false, here.relative(tag)).clicked() {
+                        if ui.selectable_label(false, notation.show(&here.relative(tag))).clicked() {
                             device = Some(tag.clone());
                         }
                     }
@@ -575,7 +602,7 @@ impl App {
         let current = device_boxes::box_of(prj, page, s).or_else(|| boxes.iter().find(|b| !s.tag.is_empty() && b.1 == s.tag).map(|b| b.0));
         let here = Dt::of_page(page);
         let name = |tag: &str, text: &str| {
-            let tag = here.relative(tag);
+            let tag = prj.structures.notation.show(&here.relative(tag));
             match text.lines().next().filter(|t| !t.is_empty()) {
                 Some(t) => format!("{tag}  {t}"),
                 None => tag,
@@ -583,7 +610,10 @@ impl App {
         };
         let (auto_at, auto_anchor) = prj.symbol(&s.sym).map(|def| {
             let (q, a, _) = openecraft_core::render::pin_label_at(&def, &SymbolInst { pin_label: None, ..s.clone() }, 0);
-            (q - s.pos, a)
+            // Where it stands now: a shift of the arrangement is added to the one placed by hand too.
+            let arranged = s.pin_text.as_ref().is_some_and(|t| t.offset != Default::default());
+            let [x, y] = if arranged { [0.0; 2] } else { openecraft_core::settings::pin_label_placing(prj, pi).offset };
+            (q - s.pos + openecraft_core::geom::p(x, y), a)
         }).unwrap_or((openecraft_core::geom::P::default(), Anchor::Left));
         let mut chosen = None;
         let mut label = s.pin_label;
@@ -676,8 +706,18 @@ impl App {
             }
         };
         let pos_text = tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::column_of(&self.session.prj, pi, s.pos));
-        let tag_chip = (!s.tag.is_empty()).then(|| here.relative(&s.tag));
-        ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |_| {});
+        // The item id names the symbol in the commands of the plugins and on the command line.
+        let pos_text = format!("{pos_text}\n{}", tr_fmt!("Id {}", s.id));
+        let tag_chip = (!s.tag.is_empty()).then(|| self.session.prj.structures.notation.show(&here.relative(&s.tag)));
+        let can_replace = !self.view_only() && self.page_editable() && self.plugins.command("update_symbol").is_some() && !super::replace_symbol::targets(&self.session.prj, pi, &[s.id].into()).is_empty();
+        let replace = ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |ui| {
+            can_replace && icons::button(ui, Icon::ReplaceSymbol, tr("Replace symbol…")).clicked()
+        });
+        if replace {
+            self.open_replace_symbol_of(&ui.ctx().clone(), pi, &[s.id].into());
+        }
+        // Which symbol it is: the key tells a copy in the project (`user:…`) from the built-in one of the same name.
+        ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::library_key(&s.sym)));
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
@@ -750,19 +790,20 @@ impl App {
                             // Shown relative to the page structure, stored complete; typed into a
                             // copy and applied when the field loses the focus (one undo step).
                             let key = ui.scope_id().with(("device_tag", s.id));
-                            let now = here.relative(&edited.tag);
+                            let notation = self.session.prj.structures.notation.clone();
+                            let now = notation.show(&here.relative(&edited.tag));
                             let mut typed: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| now.clone());
                             ui.add_enabled_ui(!linked, |ui| {
                                 let r = ui
                                     .add(egui::TextEdit::singleline(&mut typed).id(key.with("edit")).desired_width(90.0).font(egui::TextStyle::Monospace))
-                                    .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", edited.tag));
+                                    .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", notation.show(&edited.tag)));
                                 if r.lost_focus() {
                                     let esc = ui.input(|i| i.key_pressed(egui::Key::Escape));
-                                    if let TagEdit::Move(tag) = tag_edit(&typed, &edited.tag, &here, esc) {
+                                    if let TagEdit::Move(tag) = typed_tag_edit(&notation, &typed, &edited.tag, &here, esc) {
                                         edited.set_tag(tag);
                                     }
                                 }
-                                tag_note = if r.has_focus() { tag_note_of(&typed, &edited.tag, &here, idx) } else { None };
+                                tag_note = if r.has_focus() { tag_note_of(&notation, &typed, &edited.tag, &here, idx) } else { None };
                                 if r.has_focus() {
                                     ui.data_mut(|d| d.insert_temp(key, typed));
                                 } else {
@@ -777,7 +818,7 @@ impl App {
                                             Func::Terminal | Func::Plc | Func::Plug(_) => !dev.others.is_empty(),
                                             _ => true,
                                         };
-                                        if fits && ui.selectable_label(*tag == edited.tag, tag.as_str()).clicked() {
+                                        if fits && ui.selectable_label(*tag == edited.tag, notation.show(tag)).clicked() {
                                             edited.set_tag(tag.clone());
                                         }
                                     }
@@ -822,9 +863,9 @@ impl App {
                         ui.add_enabled_ui(held.is_none(), |ui| {
                             if def.func == Func::Terminal {
                                 // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
-                                typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.function_of(&s).terminal_key(), 120.0);
+                                typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.terminal_key(self.session.prj.function_of(&s)), 120.0);
                             } else {
-                                ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0)).on_disabled_hover_text(&why);
+                                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut edited.label, 120.0)).on_disabled_hover_text(&why);
                             }
                         });
                         ui.end_row();
@@ -836,8 +877,12 @@ impl App {
                     }
                     if def.func.has_tag() {
                         ui.label(tr("Function text"));
-                        let field = egui::TextEdit::multiline(&mut edited.function_text).desired_rows(2).desired_width(ui.available_width().max(140.0));
-                        ui.add_enabled(held.is_none(), field).on_disabled_hover_text(&why);
+                        let written = &mut edited.function_text;
+                        let field = egui::TextEdit::multiline(written).desired_rows(2).desired_width(ui.available_width().max(140.0));
+                        let r = ui.add_enabled(held.is_none(), field).on_disabled_hover_text(&why);
+                        if let Some((text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, written) {
+                            out.steps.push(Step::Suggestion { text: Open::FunctionText { page: page_id, symbols: vec![s.id], text }, chosen });
+                        }
                         ui.end_row();
                     }
                     ui.label(tr("Function definition"));
@@ -894,6 +939,14 @@ impl App {
                         let r = ui.add(egui::DragValue::new(&mut factor).range(lo..=hi).clamp_existing_to_range(false).speed(0.01).max_decimals(3).prefix("× "));
                         if r.on_hover_text(tr("Draws the symbol larger or smaller; its texts keep their size and connected wires follow")).changed() {
                             scale = Some(factor);
+                        }
+                        ui.end_row();
+                    }
+                    for (input, value) in openecraft_core::symbol_inputs::inputs_of(&self.session.prj, &s.sym) {
+                        ui.label(&input.name);
+                        let id = egui::Id::unique(("symbol_input_value", s.id, &input.name));
+                        if let Some(value) = openecraft_panes::app::symbol_inputs_ui::value_field(ui, id, &input, value.as_deref()) {
+                            out.steps.push(Step::SymbolInput { symbol: s.id, name: input.name.clone(), value });
                         }
                         ui.end_row();
                     }
@@ -970,8 +1023,10 @@ impl App {
                 let rename_id = ui.scope_id().with(("rename", &edited.tag));
                 let mut new_tag: String = ui.data_mut(|d| d.get_temp(rename_id)).unwrap_or_else(|| edited.tag.clone());
                 let problem = ops::symbol_rename_problem(&self.session.prj, edited.id, new_tag.trim());
+                let meets = openecraft_core::placement_ops::meets_device(&self.session.prj, &edited.tag, new_tag.trim());
                 let can_rename = self.plugins.command("rename_symbol_device").is_some();
                 let cable_rename = edited.values.get("function.cable") == Some(&edited.tag) && self.session.prj.cable(&edited.tag).is_some();
+                let mut merge = false;
                 ui_kit::card(ui, |ui| {
                     ui_kit::card_header_with(ui, &tr_fmt!("Device {}", edited.tag), |ui| {
                         if let Some(enc) = &enc_name {
@@ -1005,6 +1060,9 @@ impl App {
                             if button.clicked() {
                                 out.steps.push(Step::RenameDevice { symbol: edited.id, tag: new_tag.trim().to_string() });
                             }
+                            if meets && !cable_rename && can_rename {
+                                merge = ui.button(tr("Merge devices")).on_hover_text(tr("Asks before the two devices are joined")).clicked();
+                            }
                         });
                         ui.end_row();
                     });
@@ -1012,6 +1070,9 @@ impl App {
                         ui.colored_label(crate::style::error(), p);
                     }
                 });
+                if merge {
+                    self.rename_device = Some((edited.tag.clone(), new_tag.trim().to_string()));
+                }
                 ui.data_mut(|d| d.insert_temp(rename_id, new_tag));
                 if focus_panel {
                     self.focus_device(&edited.tag, false);
@@ -1020,6 +1081,7 @@ impl App {
             // Part assignment (several parts per device, e.g. contactor + auxiliary block)
             if tab == PropTab::Parts {
                 let mut remove = None;
+                let mut replace = None;
                 let mut show_part = None;
                 let mut add_accessory: Option<String> = None;
                 let mut select_part = false;
@@ -1049,6 +1111,9 @@ impl App {
                                 ui.add(egui::DragValue::new(&mut r.count).range(if r.total { 0..=999 } else { 1..=999 }).clamp_existing_to_range(false).prefix("× "));
                                 ui.checkbox(&mut r.total, tr("Total quantity")).on_hover_text(tr("Count once for the whole device or terminal strip"));
                                 if !r.total { r.count = r.count.max(1); }
+                                if icons::button(ui, Icon::ReplaceSymbol, tr("Replace part…")).clicked() {
+                                    replace = Some(r.number.clone());
+                                }
                                 if icons::button(ui, Icon::Delete, tr("Remove part")).clicked() {
                                     remove = Some(i);
                                 }
@@ -1100,13 +1165,16 @@ impl App {
                     }
                 });
                 if let Some(i) = remove {
-                    out.steps.push(Step::RemovePart { tag: edited.tag.clone(), index: i, number: data.parts[i].number.clone() });
+                    out.steps.push(Step::RemovePart { tag: edited.tag.clone(), id: data.parts[i].id });
                 }
                 if let Some(n) = show_part {
                     self.parts_ui.show_part(&n, true);
                 }
                 if select_part {
                     self.parts_ui.select_for(&edited.tag);
+                }
+                if let Some(n) = replace {
+                    self.parts_ui.replace_for(&edited.tag, &n);
                 }
                 if let Some(n) = add_accessory {
                     out.steps.push(Step::AddAccessory { tag: edited.tag.clone(), number: n });
@@ -1119,7 +1187,7 @@ impl App {
                 ui_kit::card(ui, |ui| {
                     ui_kit::card_header(ui, tr("Device properties"));
                     let object = properties::Object::Device(edited.tag.clone());
-                    let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.device_grid, "devgrid");
+                    let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.properties_ui.device_grid, "devgrid");
                     out.opens.extend(grid_edits(&object, edits));
                 });
                 ui.add_space(6.0);
@@ -1154,7 +1222,7 @@ impl App {
             ui_kit::card(ui, |ui| {
                 ui_kit::card_header(ui, tr("Function properties"));
                 let object = properties::Object::Function(s.id);
-                let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.function_grid, "fngrid");
+                let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.properties_ui.function_grid, "fngrid");
                 out.opens.extend(grid_edits(&object, edits));
             });
         }
@@ -1167,7 +1235,7 @@ impl App {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| self.session.analysis.netlist.nets[n].name.clone());
+                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));
@@ -1226,6 +1294,7 @@ fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) 
         .map(|edit| match edit {
             properties_ui::GridEdit::Set(key, value) => Open::Property { object: object.clone(), key, value },
             properties_ui::GridEdit::Freeze(key) => Open::Freeze { object: object.clone(), key },
+            properties_ui::GridEdit::Project(key, value) => Open::ProjectValue { key, value },
         })
         .collect()
 }

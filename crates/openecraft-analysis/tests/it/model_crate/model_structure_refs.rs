@@ -286,18 +286,18 @@ fn random_identifiers_survive_every_store_form() {
 }
 
 #[test]
-fn a_snapshot_and_a_baseline_keep_the_old_text_after_a_rename_a_save_and_a_reload() {
+fn a_snapshot_and_the_project_of_a_release_keep_the_old_text_after_a_rename_a_save_and_a_reload() {
     let mut prj = structured();
     openecraft_core::revision::create(&mut prj, "A", "2026-01-01", "me", "first", false);
-    assert!(!prj.revisions.is_empty() && !prj.baselines.is_empty());
+    assert!(!prj.revisions.is_empty() && !prj.revisions[0].project.is_default());
     rename(&mut prj, Aspect::Function, "A1", "C1").unwrap();
     rename(&mut prj, Aspect::Location, "CAB1", "CAB9").unwrap();
     prj.normalize();
     let stored = stored(&prj);
-    // The released revision and the baseline do not name rows of the project.
+    // The released revision and its project do not name rows of the project.
     let snapshot = serde_json::to_string(&stored["revisions"]).unwrap();
     assert!(snapshot.contains("\"A1.P2\"") && !snapshot.contains("C1"), "{snapshot}");
-    let baseline = serde_json::to_string(&stored["baselines"]).unwrap();
+    let baseline = serde_json::to_string(&stored["revisions"][0]["project"]).unwrap();
     assert!(baseline.contains("\"A1.P2\"") && !baseline.contains("C1"));
     for text in [prj.to_json(), String::from_utf8(openecraft_core::storage::split(&prj).unwrap().values().flatten().copied().collect()).unwrap()] {
         assert!(!text.contains("\"id\": {") || text.contains("\"id\""));
@@ -306,13 +306,13 @@ fn a_snapshot_and_a_baseline_keep_the_old_text_after_a_rename_a_save_and_a_reloa
         assert_eq!(back.pages[0].function, "C1.P2");
         assert_eq!(back.revisions[0].pages.0[0].function, "A1.P2");
         assert_eq!(back.revisions[0].pages.0[0].location, "CAB1");
-        let old = &back.baselines[0].project.0;
+        let old = &back.revisions[0].project.0;
         assert_eq!(old.pages[0].function, "A1.P2");
         assert_eq!(old.pages[2].structure_boxes[0].structure.function, "A1.P2");
         assert!(back == prj);
     }
-    // The baseline has rows of its own: its pages are texts in the file.
-    let in_baseline = &stored["baselines"][0]["project"]["pages"][0]["function"];
+    // The project of the release has rows of its own: its pages are texts in the file.
+    let in_baseline = &stored["revisions"][0]["project"]["pages"][0]["function"];
     assert_eq!(in_baseline, "A1.P2");
 }
 
@@ -329,7 +329,7 @@ fn parked_pages_are_part_of_the_project() {
     assert!(!text.contains("A1.P3.M") && !text.contains("CAB1.L"), "the parked page names rows");
     let back = Project::from_json(&text).unwrap();
     assert!(back == prj);
-    let parked = back.model_options.options[0].parked.iter().find_map(|p| match &p.item {
+    let parked = back.switched_off().find_map(|item| match item {
         openecraft_core::options::Item::Page(pg) => Some(pg),
         _ => None,
     });
@@ -464,8 +464,8 @@ fn no_stand_in_survives_in_any_reading_path_and_none_can_be_forged() {
         let mut v = stored(&prj);
         v["pages"][0]["function"] = json!(text);
         v["pages"][0]["structure_boxes"] = json!([{"id": 9, "structure": {"function": text, "location": {"id": 1}}}]);
-        v["baselines"] = json!([{"name": "b", "project": {"pages": [{"id": 1, "function": {"id": 5}, "location": text}]}}]);
-        v["revisions"] = json!([{"name": "r", "pages": [{"id": 1, "function": {"id": 5}, "structure_boxes": [{"id": 1, "structure": {"function": {"id": 6}}}]}]}]);
+        let project = json!({"pages": [{"id": 1, "function": {"id": 5}, "location": text}]});
+        v["revisions"] = json!([{"name": "r", "pages": [{"id": 1, "function": {"id": 5}, "structure_boxes": [{"id": 1, "structure": {"function": {"id": 6}}}]}], "project": project}]);
         v
     };
     let nothing = |prj: &Project| {
@@ -483,7 +483,7 @@ fn no_stand_in_survives_in_any_reading_path_and_none_can_be_forged() {
         ] {
             nothing(&back);
             assert!(!back.pages[0].function.contains(mark));
-            assert!(back.baselines[0].project.0.pages[0].function.starts_with('?'));
+            assert!(back.revisions[0].project.0.pages[0].function.starts_with('?'));
             assert!(back.revisions[0].pages.0[0].function.starts_with('?'));
             assert!(back.revisions[0].pages.0[0].structure_boxes[0].structure.function.starts_with('?'));
         }
@@ -734,7 +734,7 @@ fn every_older_file_keeps_the_texts_of_its_pages_and_boxes_after_the_upgrade() {
     for (from, text) in files.into_iter().enumerate() {
         let old: Value = serde_json::from_str(text).unwrap();
         let (prj, conv) = openecraft_core::archive::convert(text).unwrap();
-        assert_eq!(conv.from as usize, from);
+        assert_eq!(conv.from.number() as usize, from);
         let now = exchange(&prj);
         for (i, pg) in old["pages"].as_array().into_iter().flatten().enumerate() {
             for key in KEYS {
@@ -890,7 +890,7 @@ fn a_rename_by_another_program_is_not_undone_when_it_is_taken_over() {
     other.normalize();
     let merged = openecraft_core::storage::take_over(&with_parked, &other, &std::iter::once("data/structures.json".to_string()).collect());
     assert_eq!(merged.pages[0].location, "CAB9");
-    let parked = merged.model_options.options[0].parked.iter().find_map(|p| match &p.item {
+    let parked = merged.switched_off().find_map(|item| match item {
         openecraft_core::options::Item::Page(pg) => Some(pg),
         _ => None,
     });
@@ -978,18 +978,18 @@ fn report_blocks_and_preplanning_are_written_by_row_and_read_as_texts() {
 }
 
 #[test]
-fn a_report_block_or_segment_of_a_baseline_or_read_alone_keeps_its_text() {
+fn a_report_block_or_segment_of_a_kept_project_or_read_alone_keeps_its_text() {
     let prj = structured();
-    // A project nested in a project (a baseline) has rows of its own.
+    // A project nested in a project (that of a release) has rows of its own.
     let mut with_baseline = prj.clone();
     openecraft_core::revision::create(&mut with_baseline, "A", "2026-01-01", "me", "first", false);
     rename(&mut with_baseline, Aspect::Function, "A1", "C1").unwrap();
     with_baseline.normalize();
     let v = stored(&with_baseline);
-    assert_eq!(v["baselines"][0]["project"]["report_blocks"][0]["function"], json!("A1.P2"));
-    assert_eq!(v["baselines"][0]["project"]["preplanning"]["segments"][0]["function"], json!("A1"));
+    assert_eq!(v["revisions"][0]["project"]["report_blocks"][0]["function"], json!("A1.P2"));
+    assert_eq!(v["revisions"][0]["project"]["preplanning"]["segments"][0]["function"], json!("A1"));
     let back = Project::from_json(&with_baseline.to_json()).unwrap();
-    assert_eq!(back.baselines[0].project.0.report_blocks[0].function, "A1.P2");
+    assert_eq!(back.revisions[0].project.0.report_blocks[0].function, "A1.P2");
     assert_eq!(back.report_blocks[0].function, "C1.P2");
     assert!(back == with_baseline);
     // Alone, a block with a row id is a stand-in that names it.
@@ -1044,7 +1044,7 @@ fn no_stand_in_survives_in_blocks_and_segments_in_any_reading_path() {
         v["preplanning"]["segments"][1]["location"] = json!({"id": 5});
         // A pattern of a work area is plain text: a mark in it is no stand-in for a row.
         v["structures"]["work_areas"] = json!([{"name": "w", "filter": {"function": text}}]);
-        v["baselines"] = json!([{"name": "b", "project": {"report_blocks": [{"name": "x", "function": {"id": 5}}], "preplanning": {"segments": [{"id": 1, "location": {"id": 6}}]}}}]);
+        v["revisions"] = json!([{"name": "r", "project": {"report_blocks": [{"name": "x", "function": {"id": 5}}], "preplanning": {"segments": [{"id": 1, "location": {"id": 6}}]}}}]);
         for back in [
             Project::from_json(&v.to_string()).unwrap(),
             Project::read_json(&v.to_string()).unwrap(),
@@ -1056,8 +1056,8 @@ fn no_stand_in_survives_in_blocks_and_segments_in_any_reading_path() {
             back.structures.work_areas.clear();
             assert!(!serde_json::to_string(&back).unwrap().contains("\\u0001"), "{text:?}");
             assert!(!back.report_blocks[0].function.contains(mark) && !back.preplanning.segments[0].function.contains(mark));
-            assert!(back.baselines[0].project.0.report_blocks[0].function.starts_with('?'));
-            assert!(back.baselines[0].project.0.preplanning.segments[0].location.starts_with('?'));
+            assert!(back.revisions[0].project.0.report_blocks[0].function.starts_with('?'));
+            assert!(back.revisions[0].project.0.preplanning.segments[0].location.starts_with('?'));
         }
     }
     // A text with the mark that has a row is written by id and read back without it.
@@ -1299,4 +1299,102 @@ fn verify_reports_a_lost_row_of_a_report_block_once() {
     let an = openecraft_core::analysis::Analysis::build(&back);
     let found = openecraft_core::verify::verify_with(&back, &an).findings.iter().filter(|f| f.message.contains("report block") && f.message.contains(&format!("row {gone},"))).count();
     assert_eq!(found, 1);
+}
+
+/// Every string of the store form `v` with where it is: the values, and the keys of the maps (`<at>.<key>#key`).
+fn strings(v: &Value, at: String, out: &mut Vec<(String, String)>) {
+    match v {
+        Value::String(s) => out.push((at, s.clone())),
+        Value::Array(a) => a.iter().enumerate().for_each(|(i, x)| strings(x, format!("{at}[{i}]"), out)),
+        Value::Object(o) => o.iter().for_each(|(k, x)| {
+            out.push((format!("{at}.{k}#key"), k.clone()));
+            strings(x, format!("{at}.{k}"), out)
+        }),
+        _ => {}
+    }
+}
+
+/// Roadmap 2.2 done-when test 2 (2.2b PR 5c and 5d): the store form of no example holds a device tag, a
+/// connection point of one or a cable tag as a text, neither in a holder nor as the key of a map (tables by
+/// device, layings of routes `a|b` and `hose:a|b`, fluid links); each names its device or cable by id. Named
+/// exceptions: the rows of the names and the tags of cables and harnesses (they are the tags), free texts of
+/// pages and property rows, and the revisions (snapshots keep their texts).
+#[test]
+fn no_device_or_cable_tag_is_stored_as_text_in_any_example() {
+    const EXCEPTIONS: [&str; 4] = [".names[", ".texts[", ".property_rows[", ".revisions["];
+    let own_tag = |at: &str| ["cables", "harnesses"].iter().any(|list| at.strip_prefix(&format!(".{list}[")).and_then(|rest| rest.split_once("]")).is_some_and(|(i, rest)| i.parse::<usize>().is_ok() && rest == ".tag"));
+    for (name, prj) in projects() {
+        let tags: std::collections::HashSet<&str> = prj.names.iter().map(|(tag, _)| tag.as_str()).chain(prj.cables.iter().map(|c| c.tag.as_str()).filter(|t| !t.is_empty())).collect();
+        let names_tag = |s: &str| s.split('|').map(|end| end.strip_prefix("hose:").unwrap_or(end)).any(|end| tags.contains(end) || end.split_once(':').is_some_and(|(tag, _)| tags.contains(tag)));
+        let mut all = Vec::new();
+        strings(&stored(&prj), String::new(), &mut all);
+        let held: Vec<_> = all.into_iter().filter(|(_, s)| names_tag(s)).filter(|(at, _)| !EXCEPTIONS.iter().any(|e| at.contains(e)) && !own_tag(at)).collect();
+        assert!(held.is_empty(), "{name}: {held:?}");
+    }
+}
+
+/// The exchange form keeps the texts: no holder of any example names its device by id there.
+#[test]
+fn the_exchange_form_of_every_example_names_devices_by_tag() {
+    for (name, prj) in projects() {
+        let text = exchange(&prj).to_string();
+        let by_id = stored(&prj).to_string();
+        let bound = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.device.id().is_some());
+        if let Some(s) = bound {
+            let id = s.device.id().unwrap();
+            assert!(by_id.contains(&format!("\"tag\":{{\"id\":{id}}}")), "{name}");
+            assert!(!text.contains(&format!("\"tag\":{{\"id\":{id}}}")) && text.contains(&format!("\"tag\":{}", serde_json::to_string(&s.tag).unwrap())), "{name}");
+        }
+    }
+}
+
+/// A device of the demo with a row in the table by device, a laying of a route between two of its points and
+/// a fluid link to another device, the tags and ids of both.
+fn keyed_maps() -> (Project, (String, u64), (String, u64)) {
+    let mut prj = demo_project();
+    prj.normalize();
+    let tag = prj.devices.iter().map(|(t, _)| t.clone()).find(|t| prj.names.get(t).is_some()).expect("a device row of a named device");
+    let other = prj.names.iter().map(|(t, _)| t.clone()).find(|t| *t != tag).unwrap();
+    let (id, other_id) = (prj.names.get(&tag).copied().unwrap(), prj.names.get(&other).copied().unwrap());
+    prj.layout.laying.insert(format!("{tag}:1|{other}:2").into(), openecraft_core::model::routing3d::Laying::default());
+    prj.layout.laying.insert(format!("hose:{tag}:P|free:1").into(), openecraft_core::model::routing3d::Laying::default());
+    prj.fluid.links.insert(tag.as_str().into(), vec![other.as_str().into()]);
+    prj.bind_devices();
+    (prj, (tag, id), (other, other_id))
+}
+
+/// Roadmap 2.2b PR 5d: the maps keyed by a device or a route are keyed by the ids in the store form (a free end
+/// stays a text) and read back bound; the exchange form keeps the texts.
+#[test]
+fn the_maps_keyed_by_device_or_route_name_the_ids_in_the_store_form_only() {
+    let (prj, (tag, id), (other, other_id)) = keyed_maps();
+    let v = stored(&prj);
+    assert!(v["devices"].get(format!("~{id}")).is_some() && v["devices"].get(&tag).is_none(), "{}", v["devices"]);
+    let laying = &v["layout"]["laying"];
+    assert!(laying.get(format!("~{id}:1|~{other_id}:2")).is_some() && laying.get(format!("hose:~{id}:P|free:1")).is_some(), "{laying}");
+    assert_eq!(v["fluid"]["links"], json!({ format!("~{id}"): [{ "id": other_id }] }));
+    let x = exchange(&prj);
+    assert!(x["devices"].get(&tag).is_some() && x["layout"]["laying"].get(format!("{tag}:1|{other}:2")).is_some(), "{}", x["layout"]["laying"]);
+    assert_eq!(x["fluid"]["links"], json!({ tag.clone(): [other.clone()] }));
+    let back = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(back.devices, prj.devices);
+    assert_eq!(back.layout.laying, prj.layout.laying);
+    assert_eq!(back.fluid.links, prj.fluid.links);
+    assert!(back.layout.laying.keys().all(|k| k.id().is_some()) && back.fluid.links.keys().all(|k| k.id() == Some(id)));
+    assert_eq!(serde_json::to_value(&back).unwrap(), x);
+}
+
+/// A rename changes the row of the name and none of the keys of the store form.
+#[test]
+fn a_rename_changes_no_key_of_a_map_by_device_or_route() {
+    let (mut prj, (tag, _), _) = keyed_maps();
+    let before = stored(&prj);
+    openecraft_core::ops::rename_device(&mut prj, &tag, "-RENAMED9");
+    prj.refresh_device_tags();
+    assert!(prj.devices.get("-RENAMED9").is_some() && prj.fluid.links.keys().any(|k| k.as_str() == "-RENAMED9"));
+    let after = stored(&prj);
+    for field in [&["devices"][..], &["layout", "laying"], &["fluid", "links"]] {
+        let at = |v: &Value| field.iter().fold(v.clone(), |v, f| v[f].clone());
+        assert_eq!(at(&after), at(&before), "{field:?}");
+    }
 }

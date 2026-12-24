@@ -410,28 +410,43 @@ fn behaves_like_the_snapshot_history_on_a_recorded_session() {
 
 /// Baseline of the plan: a commit costs about what the snapshot history cost (a clone and
 /// a comparison of the project), not a multiple of it. Generous bound: timing varies.
+/// The two paths are warmed up and interleaved so a parallel run does not time one of them cold.
 #[test]
 fn a_commit_costs_about_a_clone_and_a_comparison() {
-    use std::time::Instant;
-    let mut prj = openecraft_core::sample::bench_project(120, 1);
-    let mut h = History::new(&prj);
+    use openecraft_core::engine::stats;
+    use std::time::{Duration, Instant};
     let n = 30;
-    let t = Instant::now();
+    let mut prj = openecraft_core::sample::bench_project(120, 1);
+    let mut snap = prj.clone();
+    let mut h = History::new(&prj);
     for i in 0..n {
+        prj.pages[i % 120].description = format!("warm {i}");
+        super::commit(&mut h, &prj);
+        snap.pages[i % 120].description = format!("warm {i}");
+    }
+    stats::reset();
+    prj.pages[0].description = "counted".into();
+    super::commit(&mut h, &prj);
+    let counts = stats::counts();
+    assert_eq!(counts.projects_cloned, 0, "{counts:?}");
+    assert!(counts.pages_cloned <= 1, "{counts:?}");
+    assert!(counts.pages_compared <= 3 * 120, "{counts:?}");
+    snap.pages[0].description = "counted".into();
+    let mut committed = snap.clone();
+    let (mut engine, mut snapshot) = (Duration::ZERO, Duration::ZERO);
+    for i in 0..n {
+        let t = Instant::now();
         prj.pages[i % 120].description = format!("edit {i}");
         super::commit(&mut h, &prj);
-    }
-    let engine = t.elapsed();
-    let t = Instant::now();
-    let mut committed = prj.clone();
-    for i in 0..n {
-        prj.pages[i % 120].description = format!("again {i}");
-        if prj != committed {
-            committed = prj.clone();
+        engine += t.elapsed();
+        let t = Instant::now();
+        snap.pages[i % 120].description = format!("again {i}");
+        if snap != committed {
+            committed = snap.clone();
         }
+        snapshot += t.elapsed();
     }
-    let snapshot = t.elapsed();
-    assert!(engine < snapshot * 8 + std::time::Duration::from_millis(50), "engine {engine:?}, snapshot {snapshot:?}");
+    assert!(openecraft_base::timing::skipped() || engine < snapshot * 8 + Duration::from_millis(50), "engine {engine:?}, snapshot {snapshot:?}");
 }
 
 #[test]

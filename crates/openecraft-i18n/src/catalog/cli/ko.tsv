@@ -9,15 +9,15 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault 서버 주소(예: https://vault.example.com)
 Adds the definitions and schemes of a property library file to the project	속성 라이브러리 파일의 정의와 스키마를 프로젝트에 추가합니다
 Adds the workspaces of another workspace file to a workspace file (created if missing)	다른 작업 공간 파일의 작업 공간을 작업 공간 파일에 추가합니다(없으면 새로 생성)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	이전 파일 형식의 프로젝트를 현재 형식으로 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다
-Agree to write over a project of an older file format at path; the original is kept beside it	path에 있는 이전 파일 형식의 프로젝트를 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	이전 파일 형식의 프로젝트를 현재 형식으로 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다. 이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	path에 있는 이전 파일 형식의 프로젝트를 덮어쓰는 것에 동의합니다. 원본은 옆에 유지됩니다. 이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다
 All project files of a folder	폴더의 모든 프로젝트 파일
 Also list the code of every object class	모든 객체 클래스의 코드도 나열
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	패싯도 반환: 그룹, 제조업체, 카탈로그, 수명 주기 및 기술 데이터의 값과 개수
 Also save the project in this local file	이 로컬 파일에도 프로젝트 저장
 Also take over values changed on both sides since the last export	마지막 내보내기 이후 양쪽에서 변경된 값도 적용
 Also verify each project (slower)	각 프로젝트도 검증(더 느림)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get으로 내보낸(그리고 스프레드시트에서 변경한) CSV를 적용합니다: 변경된 셀이 설정됩니다
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get으로 내보낸(그리고 스프레드시트에서 변경한) CSV 또는 Excel 파일(.xlsx)을 적용합니다: 변경된 셀이 설정됩니다
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	구조 템플릿을 적용합니다: 페이지의 측면, 템플릿의 식별자 및 페이지 측면의 코드(문서 종류)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	부품 서버에 가입한 사용자를 승인하여 로그인할 수 있게 합니다(관리자만)
 Archive file (.oecz)	아카이브 파일(.oecz)
@@ -34,7 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	부품 서버에서 부품의 번호를 변경합니다
 Check scheme file (JSON)	검사 스키마 파일(JSON)
 Check-in comment	체크 인 설명
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	프로젝트 폴더 또는 분할 프로젝트의 파일을 검사하고 각 문제를 파일과 줄로 알려 줍니다: 올바른 JSON이 아니거나 git 병합 충돌의 양쪽 내용을 담은 파일, 잘못되었거나 두 번 사용된 ID, 두 번 이상 있는 키, 파일에 없는 객체에 대한 참조, data/clients/에 파일이 없는 클라이언트 번호의 ID, 키나 ID가 가리키는 파일이 아닌 다른 파일에 있는 레코드. 문제가 있으면 실패하며 마지막 줄에 문제를 JSON으로 보여 줍니다
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	프로젝트 폴더 또는 분할 프로젝트의 파일을 검사하고 각 문제를 파일과 줄로 알려 줍니다: 올바른 JSON이 아니거나 git 병합 충돌의 양쪽 내용을 담은 파일, 잘못되었거나 두 번 사용된 ID, 두 번 이상 있는 키, 파일에 없는 객체에 대한 참조, data/clients/에 파일이 없는 클라이언트 번호의 ID, 키나 ID가 가리키는 파일이 아닌 다른 파일에 있는 레코드. 문제가 있으면 실패하며 마지막 줄에 문제를 JSON으로 보여 줍니다. 파일 종류의 스키마가 허용하지 않는 값도 표시합니다 (skill/schemas/)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access는 OpenECraft 부품 서버 앞에만 있습니다
 Column mapping {field code: column name} (added to the profile's)	열 매핑 {필드 코드: 열 이름}(프로필의 매핑에 추가됨)
 Comment stored in the archive	아카이브에 저장되는 설명
@@ -42,16 +42,14 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	대신 커넥터 내보내기: erp, pdm, plm, ecad, mcad, procurement, wiring_machine 또는 exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault(Vault Data API, Vault Professional 2025.2 이상)에 연결합니다. Vault 계정으로 로그인하거나 액세스 토큰을 사용하고 연결을 표시합니다
 Convert the archive with convert_project first	먼저 convert_project로 아카이브를 변환하세요
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	프로젝트를 현재 파일 형식 또는 다른 저장 방식으로 변환합니다: 프로젝트 파일, 분할 프로젝트(버전 관리용 폴더) 또는 아카이브
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	프로젝트를 현재 파일 형식 또는 다른 저장 방식으로 변환합니다: 프로젝트 파일, 분할 프로젝트(버전 관리용 폴더) 또는 아카이브. 이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다
 Copies a workspace of a workspace file under a new name	작업 공간 파일의 작업 공간을 새 이름으로 복사합니다
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	다른 프로젝트 파일의 페이지를 새 ID로 이 프로젝트에 복사하고 이 프로젝트의 표준으로 그립니다. 이름이 같은 심볼, 부품, 플롯 프레임, 표제란, 보고서 스키마, 레이어는 이 프로젝트의 것을 사용하며 없는 것만 복사됩니다. 구조로 선택한 패널 레이아웃 및 건물 페이지는 건너뜁니다
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	프로젝트를 폴더에 복사합니다. 전체 프로젝트 또는 그 일부(scope). files를 지정하지 않으면 열린 프로젝트를 복사합니다
 Creates a new project (optionally the demo project) and saves it if a path is given	새 프로젝트(선택적으로 데모 프로젝트)를 만들고 경로가 지정되면 저장합니다
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	부품 서버에서 카탈로그(ID, 이름, 제조업체, 버전, 설명)를 만들거나 변경합니다
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	보고서 블록(함께 생성되는 보고서 페이지, 예: 단자대별 단자 다이어그램 하나)을 만들거나 변경합니다
 Creates or changes a user of the parts server (administrators only)	부품 서버의 사용자를 만들거나 변경합니다(관리자 전용)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	부품 서버에서 부품을 만들거나 교체합니다(parts_get과 같은 JSON, 누락된 필드는 비어 있음)
-Creates or replaces a report scheme	보고서 스키마를 만들거나 교체합니다
 DWG file	DWG 파일
 DXF file	DXF 파일
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro 또는 Other(기본값: 파일 이름 기준)
@@ -95,12 +93,9 @@ Folder id (default root)	폴더 ID(기본값 root)
 Folder the copies go into	사본이 저장될 폴더
 Folder with project files	프로젝트 파일이 있는 폴더
 Folder with project files (instead of a database; default: the current folder)	프로젝트 파일이 있는 폴더(데이터베이스 대신, 기본값: 현재 폴더)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	생성된 페이지의 기능(=)
 Further parameters of the export as name=value, separated by commas	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분)
 GSDML or ESI file	GSDML 또는 ESI 파일
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	페이지 매크로가 있고 아직 회로도에 없는 계획된 장치마다 회로도 페이지를 생성합니다
-Generates the pages of the report blocks again (replacing the pages they generated before)	보고서 블록의 페이지를 다시 생성합니다(이전에 생성된 페이지를 교체)
 Give a device tag	장치 태그를 지정하십시오
 Give either template or path	template 또는 path 중 하나를 지정하세요
 Give the folder the copies go into	사본이 저장될 폴더를 지정하세요
@@ -108,7 +103,6 @@ Give the project (path) or its files (files)	프로젝트(path) 또는 그 파�
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일의 제조사 배광을 지정합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	사용자 또는 그룹에 부품 서버 제조업체(범위)에 대한 역할을 부여하고, deny를 사용하면 권한을 박탈하며, revoke를 사용하면 권한 부여를 제거합니다(관리자 전용)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	방의 연간 주광을 위해 부지에 기상 파일(EPW)의 한 해 기상을 지정합니다(calculate_daylight_year). set_weather와 같이 부지의 주광을 제공합니다
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	생성할 그룹, 와일드카드 허용(-X*, -W1). 비우면 모두
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	작업 공간 파일의 작업 공간을 이 컴퓨터의 편집기에 넘깁니다. 편집기는 다음 시작 때 이를 열고 저장된 작업 공간으로 보관합니다
 History entries kept per part (default: the setting of the server)	부품별로 유지할 기록 항목 수(기본값: 서버 설정)
 Id of a file (file_id of vault_browse) that gets a new version	새 버전을 받을 파일의 ID(vault_browse의 file_id)
@@ -125,7 +119,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	검토자가 프로젝트의 PDF 내보내기에 작성한 주석(메모, 텍스트 상자, 강조 표시, 도형, 회신)을 검토 레이어로 가져옵니다. 이전에 가져온 주석은 건너뜁니다
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	매크로 라이브러리 파일의 매크로를 삽입합니다. 창 매크로는 페이지에 매크로 박스로, 페이지 매크로는 그 뒤의 새 페이지로 삽입합니다
 Inserts an edited subproject: its pages replace the pages taken out	편집된 하위 프로젝트를 삽입합니다. 해당 페이지가 반출된 페이지를 대체합니다
-Invalid form: {}	잘못된 양식: {}
 Keep the file checked out after the check-in	체크 인 후에도 파일을 체크 아웃 상태로 유지
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	서버 종류: OpenECraft(부품 서버) 또는 Eplan(EPLAN Data Portal: 검색 및 읽기 전용, 토큰은 EPLAN 계정의 개인 액세스 토큰)
 LDT or IES file	LDT 또는 IES 파일
@@ -146,7 +139,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	로드된 플러그인(기본 제공 및 --plugins / OPENECRAFT_PLUGINS의 플러그인 폴더에서 로드)과 해당 명령, 검사, 보고서 및 내보내기. 이 세션에서 플러그인을 활성화하거나 비활성화합니다
 Local file to put into the vault	Vault에 넣을 로컬 파일
 Local groups of the user, separated by commas	사용자의 로컬 그룹(쉼표로 구분)
-Location (+) of the generated pages	생성된 페이지의 위치(+)
 Macro library file (JSON, exported by the editor)	매크로 라이브러리 파일(JSON, 편집기에서 내보냄)
 Macro library file (JSON; created if missing)	매크로 라이브러리 파일(JSON, 없으면 생성됨)
 Macro {} is a page macro	매크로 {}은(는) 페이지 매크로입니다
@@ -160,19 +152,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	가져오기 도구의 이름 (기본값: 확장자로 선택)
 Name of the knowledge vault (default Vault)	지식 Vault 이름(기본값 Vault)
 Name of the pane	창 이름
+Name of the project on the project server	프로젝트 서버의 프로젝트 이름
 Name of the scheme to choose; none = the letters of the symbols, unchecked	선택할 체계의 이름. none = 심볼의 문자, 검사하지 않음
 Name of the template (default: its template name, otherwise the project name)	템플릿 이름(기본값: 템플릿 이름, 없으면 프로젝트 이름)
 Name of the workspace	작업 공간 이름
 Names of the workspaces, separated by commas (default: all)	작업 공간 이름, 쉼표로 구분 (기본값: 모두)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	새 계정은 관리자의 승인을 기다리거나(true) 바로 로그인합니다(false)
 New file name (save as)	새 파일 이름(다른 이름으로 저장)
-New pages for every value of the group column (default true)	그룹 열의 각 값마다 새 페이지(기본값 true)
-New part number	새 부품 번호
-New report block {} needs a kind	새 보고서 블록 {}에는 kind가 필요합니다
 No grant of {} found	{}에 대한 권한 부여를 찾을 수 없습니다
 No importer named {} (importers: {})	이름이 {}인 가져오기 도구가 없습니다 (가져오기 도구: {})
 No importer reads {} (importers: {})	{}을(를) 읽는 가져오기 도구가 없습니다 (가져오기 도구: {})
 No profile named {}	이름이 {}인 프로필이 없습니다
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	프로젝트 서버가 선택되지 않았습니다: --project-server 또는 OPENECRAFT_PROJECT_SERVER로 지정하세요
 No role {} defined	역할 {}이(가) 정의되지 않았습니다
 No simulation is running: simulation_step starts one	실행 중인 시뮬레이션이 없습니다: simulation_step으로 시작합니다
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	템플릿 폴더가 없습니다: --templates <폴더>를 지정하거나 OPENECRAFT_TEMPLATES를 설정하세요
@@ -185,7 +176,6 @@ Number of hits to skip	건너뛸 결과 수
 Only show the changes, write nothing	변경 내용만 표시하고 아무것도 쓰지 않음
 Only the pages of this report block; default all report pages	이 보고서 블록의 페이지만. 기본값은 모든 보고서 페이지
 Only the projects that match these search terms	이 검색어와 일치하는 프로젝트만
-Only this block	이 블록만
 Only this device	이 장치만
 Only this further variant (default: the whole macro)	이 추가 변형만(기본값: 매크로 전체)
 Only those whose file changed since it was read (default: false)	읽은 후 파일이 변경된 것만(기본값: false)
@@ -194,6 +184,7 @@ Open it with upgrade and save it, or convert it with convert_project	upgrade로 
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	템플릿 자체를 열어 변경합니다: 자리 표시자, 매개 변수 및 페이지 조건이 유지됩니다(save_project_template로 저장)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	프로젝트 파일 또는 아카이브를 엽니다(이전 파일 형식은 upgrade를 지정한 경우에만 저장)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault에서 프로젝트 파일 또는 아카이브를 엽니다. 대상 없이 vault_upload를 실행하면 해당 파일의 새 버전을 체크 인합니다
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	프로젝트 서버의 프로젝트 (--project-server, OPENECRAFT_PROJECT_SERVER)를 서버가 부여한 권한으로 엽니다. 변경 내용은 다시 보내지 않으며, save_project에 경로를 지정하면 복사본을 씁니다
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Elektroplanung (.epr) 등 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다. save_project가 경로를 받을 때까지 파일이 없습니다
 Order: Number, Manufacturer, Description, Price or Modified	정렬: Number, Manufacturer, Description, Price 또는 Modified
 Output file	출력 파일
@@ -248,9 +239,6 @@ Replace the project parts by their newer server versions	프로젝트 부품을 
 Replacement text	대체 텍스트
 Replaces the content of the macro boxes whose macro changed in a macro library file	매크로 라이브러리 파일에서 매크로가 변경된 매크로 박스의 내용을 대체합니다
 Replaces the pages generated before by the page macros of the rules whose condition holds	이전에 생성된 페이지를 조건이 충족되는 규칙의 페이지 매크로로 교체합니다
-Report scheme; empty: the form of the report	보고서 스키마. 비우면 보고서의 양식
-Report the scheme belongs to	스키마가 속한 보고서
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	보고서(예: terminal_diagram, terminal_lineup, cable_connections, 새 블록에 필요)
 Return all part data instead of a summary	요약 대신 모든 부품 데이터 반환
 Revision of the change; returns the part as it was	변경의 개정. 해당 시점의 부품을 반환합니다
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	쉼표로 구분된 권한: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -304,10 +292,12 @@ The part number must not be empty	부품 번호는 비워 둘 수 없습니다
 The parts server has no form library yet	부품 서버에 아직 양식 라이브러리가 없습니다
 The project has no file yet: pass a path	프로젝트에 아직 파일이 없습니다. 경로를 지정하세요
 The project has no title blocks, report schemes or plot frames of its own	프로젝트에 자체 표제란, 보고서 체계, 플롯 프레임이 없습니다
+The project server has no project {} for this user	프로젝트 서버에 이 사용자의 프로젝트 {}이(가) 없습니다
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	실행 중인 시뮬레이션의 상태: 장치(전압, 전류, 전력), 전위 및 지금까지의 상태 변화
 The table a pane of a plugin shows of the open project (the panes: plugins)	플러그인의 창이 열린 프로젝트에 대해 보여 주는 표(창: plugins)
 The value; empty removes the value of the level	값. 비워 두면 수준의 값을 제거합니다
 This command needs a project: --project <file>	이 명령에는 프로젝트가 필요합니다: --project <파일>
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	이 프로젝트는 텍스트 크기가 대문자 높이(ISO 3098)가 되기 전의 것입니다. 텍스트가 약 11 % 더 크게 인쇄됩니다. upgrade_text_heights --mode scale은 인쇄 높이를 유지하고, scale_round는 0.1 mm로 반올림하며, keep은 숫자를 그대로 둡니다
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	부품 서버의 모든 부품 기록을 줄이고, 더 이상 사용하지 않는 파일을 제거하고, 데이터베이스를 압축합니다(관리자만)
 Unknown command: {}. Run openecraft-cli help for a list.	알 수 없는 명령: {}. 목록을 보려면 openecraft-cli help를 실행하세요.
 Unknown example {}: see list_examples	알 수 없는 예제 {}: list_examples 참조
@@ -315,11 +305,12 @@ Unknown format {}: give oec, oecp or oecz	알 수 없는 형식 {}: oec, oecp �
 Unknown letter code scheme: {}	알 수 없는 문자 코드 스키마: {}
 Unknown pane: {}	알 수 없는 창: {}
 Unknown plugin: {}	알 수 없는 플러그인: {}
+Unknown role: {}	알 수 없는 역할: {}
 Unknown structure template: {}	알 수 없는 구조 템플릿: {}
 Unknown template {}: give a built-in one ({}) or a project file	알 수 없는 템플릿 {}: 기본 제공 템플릿({}) 또는 프로젝트 파일을 지정하십시오
 Unknown {}: {} (possible: {})	알 수 없는 {}: {}(가능한 값: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	이전 파일 형식의 프로젝트를 현재 형식으로 업그레이드합니다. 원본은 <file>.format<N>.bak(으)로 유지됩니다
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	사용법: openecraft-cli [--project <파일>] [--server <URL>] [--token <토큰>] [--lang <코드>] [--plugins <폴더>] <명령> [--<매개 변수> <값>]…\n\nopenecraft-cli mcp        stdin / stdout에서 Model Context Protocol 서버를 실행합니다\nopenecraft-cli <명령> --help   명령의 매개 변수를 표시합니다\n\n명령:\n
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	이전 파일 형식의 프로젝트를 현재 형식으로 업그레이드합니다. 원본은 <file>.format<N>.bak(으)로 유지됩니다. 이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	사용법: openecraft-cli [--project <파일>] [--server <URL>] [--token <토큰>] [--trust <코드>] [--lang <코드>] [--plugins <폴더>] <명령> [--<매개 변수> <값>]…\n\nopenecraft-cli mcp        stdin / stdout에서 Model Context Protocol 서버를 실행합니다\nopenecraft-cli <명령> --help   명령의 매개 변수를 표시합니다\n\n명령:\n
 User name to sign in with	로그인할 사용자 이름
 User or group name (wildcards; directory groups as directory:group)	사용자 또는 그룹 이름(와일드카드, 디렉터리 서비스 그룹은 디렉터리:그룹)
 Values of the parameters (name: value); the others keep their default	매개 변수 값(이름: 값). 나머지는 기본값을 유지합니다
@@ -355,6 +346,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user 또는 group
 user, workstation or company	user, workstation 또는 company
 wire {} on page {}	페이지 {1}의 전선 {0}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{}은(는) 공유 프로젝트입니다: 명령줄은 변경 내용을 프로젝트 서버로 보내지 않으며, 아무것도 변경되지 않았습니다. 편집기에서 변경하세요
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{}은(는) 아카이브이므로 변경되지 않습니다: 프로젝트를 프로젝트 파일로 저장(save_project --path <file>.oec)하거나 아카이브를 변환(convert_project)하십시오
 {} is an archive: pass a path to save the project as a project file	{}은(는) 아카이브입니다: 프로젝트를 프로젝트 파일로 저장하려면 경로를 지정하십시오
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{}은(는) 이전 파일 형식 {}이므로 쓰지 않습니다: 먼저 convert_project로 형식 {}(으)로 변환하세요(원본은 옆에 유지됩니다)
@@ -363,6 +355,5 @@ wire {} on page {}	페이지 {1}의 전선 {0}
 {} is no file of a project folder or split project	{}은(는) 프로젝트 폴더 또는 분할 프로젝트의 파일이 아닙니다
 {} is no project folder or split project	{}은(는) 프로젝트 폴더도 분할 프로젝트도 아닙니다
 {} is not a device of the circuit	{}은(는) 회로의 장치가 아닙니다
-{} on page {}	페이지 {1}의 {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{}은(는) 이전 버전으로 작성되었습니다: 편집기 또는 명령줄로 열어 한 번 저장한 다음 파일을 검사하십시오
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{}은(는) 이전 버전으로 작성되었습니다: 편집기 또는 명령줄로 열어 한 번 저장한 다음 fmt를 실행하십시오

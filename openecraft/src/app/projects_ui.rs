@@ -54,7 +54,7 @@ impl App {
             Some(Action::OpenArchive) => self.io.open(ctx, Purpose::Project),
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
-                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact };
+                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact, no_history: st.no_history };
                 self.start_archive(ctx, opts);
             }
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
@@ -69,7 +69,7 @@ impl App {
     }
 
     /// Runs the click `step` of the pane; one refused changes nothing and keeps what the pane shows.
-    fn run_projects_step(&mut self, ctx: &egui::Context, step: Step) {
+    pub(super) fn run_projects_step(&mut self, ctx: &egui::Context, step: Step) {
         let define = matches!(step, Step::Define(_));
         match projects_step(&mut self.session, &self.plugins, step) {
             Ok(Done::Switched(n)) => self.notify(ctx, tr_fmt!("{} options switched", n)),
@@ -127,7 +127,7 @@ impl App {
             }
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Search"));
-                ui.add(egui::TextEdit::singleline(&mut st.query).desired_width(240.0))
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.query, 240.0))
                     .on_hover_text(tr("Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere"));
                 if ui.button(tr("Select all")).clicked() {
                     st.selected = st.db.search(&st.query).iter().map(|e| e.path.clone()).collect();
@@ -234,22 +234,22 @@ impl App {
                         ui.selectable_value(&mut st.key, k.clone(), k);
                     }
                 });
-                ui.add(egui::TextEdit::singleline(&mut st.key).desired_width(140.0)).on_hover_text(tr("Field (name, description, company, creator, date, revision) or project property"));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.key, 140.0)).on_hover_text(tr("Field (name, description, company, creator, date, revision) or project property"));
                 match st.op {
                     BatchOp::Set => {
                         ui.label(tr("Value"));
-                        ui.add(egui::TextEdit::singleline(&mut st.value).desired_width(160.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.value, 160.0));
                     }
                     BatchOp::Remove => {}
                     BatchOp::Replace => {
                         ui.label(tr("Find"));
-                        ui.add(egui::TextEdit::singleline(&mut st.value).desired_width(110.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.value, 110.0));
                         ui.label(tr("Replace with"));
-                        ui.add(egui::TextEdit::singleline(&mut st.with).desired_width(110.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.with, 110.0));
                     }
                     BatchOp::Rename => {
                         ui.label(tr("New name"));
-                        ui.add(egui::TextEdit::singleline(&mut st.value).desired_width(140.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.value, 140.0));
                     }
                 }
                 if ui.add_enabled(!selected.is_empty() && !st.key.trim().is_empty(), egui::Button::new(tr_fmt!("Apply to {} projects", selected.len()))).clicked() {
@@ -290,7 +290,8 @@ impl App {
         let mut b = Batch::default();
         match st.op {
             BatchOp::Set => {
-                b.set.insert(key, st.value.clone());
+                let value = batch_value(&self.session.prj, &key, &st.value);
+                b.set.insert(key, value);
             }
             BatchOp::Remove => b.remove.push(key),
             BatchOp::Replace => b.replace.push((key, st.value.clone(), st.with.clone())),
@@ -415,6 +416,9 @@ impl App {
     }
 
     fn extract_subproject(&mut self, ctx: &egui::Context) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let st = &self.projects_ui;
         let pages: Vec<u64> = self.session.prj.pages.iter().filter(|p| st.sub_pages.contains(&p.id)).map(|p| p.id).collect();
         let date = fs::today();
@@ -463,7 +467,7 @@ impl App {
         // Why a control is greyed out when the plugin is off; otherwise its own reason shows (or none).
         let why = |r: egui::Response| if on { r } else { r.on_disabled_hover_text(off) };
         openecraft_ui::ui_kit::card(ui, |ui| {
-            ui.weak(tr("Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported."));
+            ui.weak(tr("Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options)."));
             if let Some(o) = self.session.prj.model_options.option_of(page_id) {
                 ui.label(tr_fmt!("The current page belongs to option {}.", o.name));
             }
@@ -485,7 +489,7 @@ impl App {
                             step = Some(Step::SetActive(o.name.clone(), active));
                         }
                         ui.label(&o.name);
-                        why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.description).desired_width(180.0)));
+                        why(ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut fields.description, 180.0)));
                         ui.horizontal(|ui| {
                             let r = why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.condition).hint_text(tr("HEATER=yes")).desired_width(140.0)));
                             if !fields.condition.trim().is_empty() {
@@ -552,7 +556,8 @@ impl App {
                 ui.end_row();
             });
             ui.checkbox(&mut st.pdf, tr("Add a PDF of all pages"));
-            ui.checkbox(&mut st.compact, tr("Leave out stored baselines and wiring marks"));
+            ui.checkbox(&mut st.compact, tr("Leave out checkpoints, release projects and wiring marks"));
+            ui.checkbox(&mut st.no_history, tr("Leave out the history of the project folder (who changed what and when)"));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("Archive project…")).clicked() {
                     action = Some(Action::Archive);
@@ -627,7 +632,7 @@ impl App {
         let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
         let folder = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok());
         // The files beside the project are read now: the window's saves go on while the job runs.
-        let folder = match folder.map(|f| f.beside_project().map(|beside| (f, beside))).transpose() {
+        let folder = match folder.map(|f| f.beside_project(&opts).map(|beside| (f, beside))).transpose() {
             Ok(folder) => folder,
             Err(e) => return self.notify(ctx, e),
         };

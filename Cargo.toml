@@ -1,11 +1,11 @@
 [workspace]
-members = ["openecraft", "crates/openecraft-i18n", "crates/openecraft-fonts", "crates/openecraft-base", "crates/openecraft-model", "crates/openecraft-design", "crates/openecraft-core", "crates/openecraft-integration", "crates/openecraft-harness-formats", "crates/openecraft-dxf", "crates/openecraft-epr", "crates/openecraft-epj", "crates/openecraft-aml", "crates/openecraft-freecad", "crates/openecraft-kicad", "crates/openecraft-analysis", "crates/openecraft-formats", "crates/openecraft-dwg", "crates/openecraft-pdf", "crates/openecraft-client", "crates/openecraft-step", "crates/openecraft-edz", "crates/openecraft-scan", "crates/openecraft-jt", "crates/openecraft-xt", "crates/openecraft-query", "crates/openecraft-jobs", "crates/openecraft-parts", "crates/openecraft-ui", "crates/openecraft-api", "crates/openecraft-auth", "crates/openecraft-view", "crates/openecraft-web", "crates/openecraft-shell", "crates/openecraft-session", "crates/openecraft-canvas", "crates/openecraft-assistant", "crates/openecraft-remote", "crates/openecraft-panes", "crates/openecraft-site", "parts-server", "project-server", "parts-manager", "cli", "website"]
+members = ["openecraft", "crates/openecraft-i18n", "crates/openecraft-fonts", "crates/openecraft-base", "crates/openecraft-model", "crates/openecraft-design", "crates/openecraft-core", "crates/openecraft-integration", "crates/openecraft-harness-formats", "crates/openecraft-dxf", "crates/openecraft-visio", "crates/openecraft-epr", "crates/openecraft-epj", "crates/openecraft-aml", "crates/openecraft-freecad", "crates/openecraft-kicad", "crates/openecraft-analysis", "crates/openecraft-formats", "crates/openecraft-dwg", "crates/openecraft-pdf", "crates/openecraft-client", "crates/openecraft-step", "crates/openecraft-edz", "crates/openecraft-scan", "crates/openecraft-jt", "crates/openecraft-xt", "crates/openecraft-query", "crates/openecraft-jobs", "crates/openecraft-parts", "crates/openecraft-ui", "crates/openecraft-api", "crates/openecraft-auth", "crates/openecraft-view", "crates/openecraft-web", "crates/openecraft-shell", "crates/openecraft-session", "crates/openecraft-canvas", "crates/openecraft-codemode", "crates/openecraft-assistant", "crates/openecraft-remote", "crates/openecraft-panes", "crates/openecraft-site", "parts-server", "project-server", "parts-manager", "cli", "website"]
 exclude = ["vendor"]
 resolver = "2"
 
 # The version of every crate and of the installers (installer/*/build.*).
 [workspace.package]
-version = "0.1.6"
+version = "0.1.7"
 
 [profile.release]
 opt-level = 2
@@ -29,6 +29,14 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 opt-level = 2
+
+# The tests run the workspace crates optimised a little; debug assertions and overflow
+# checks stay. `cargo test --workspace`: 36 min instead of 94 min, the rebuild of the
+# tests after an edit of openecraft-model 125 s instead of 148 s (2026-12-18, 32 cores,
+# #1020); 17 min since `fsys::MemoryFs` lists, moves and appends without going through
+# every file (2026-12-19).
+[profile.test]
+opt-level = 1
 
 # Patched dependency without the future incompatibility of the released version,
 # see vendor/proc-macro-error2/PATCHED.md.

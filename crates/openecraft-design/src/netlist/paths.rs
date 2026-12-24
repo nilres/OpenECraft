@@ -11,7 +11,7 @@ pub(super) struct TracedPaths {
     pub wire_routes: Vec<Vec<(usize,u64)>>,
 }
 
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 struct Site {
     page: usize,
     symbol: Option<u64>,
@@ -34,11 +34,37 @@ impl Site {
     }
 }
 
+#[derive(PartialEq)]
 pub(super) struct Paths {
     nets: HashMap<usize, Vec<Site>>,
     attachments: HashMap<usize,Vec<Attachment>>,
+    /// The cable and core of each connection a core row carries (plan 2.29, PR 3b-2). Rows of
+    /// cores a wire names are left out: the wires say where those run, and the row is out of
+    /// date once such a wire is reconnected.
+    pub rows: Rows,
+    /// Those rows in the order of the cables, and their places by the lower end of the connection.
+    cores: Vec<(CoreName,ConnectionKey)>,
+    by_end: HashMap<(u64,usize),Vec<usize>>,
 }
 
+/// A cable tag and the name of a core of it.
+type CoreName=(String,String);
+
+/// The core rows with a connection whose core no wire names ([`Paths::rows`]).
+fn unnamed_rows(prj:&Project)->Vec<(CoreName,ConnectionKey)> {
+    if prj.cables.iter().all(|c|c.core_rows.is_empty()) {return Vec::new();}
+    let named:HashSet<(&str,&str)>=prj.pages.iter().flat_map(|pg|&pg.wires).filter(|w|!w.cable.is_empty() && !w.core.is_empty()).map(|w|(w.cable.as_str(),w.core.as_str())).collect();
+    let mut out=Vec::new();
+    for c in &prj.cables {
+        let names=c.core_list();
+        for r in c.core_rows.iter().filter(|r|names.contains(&r.name) && !named.contains(&(c.tag.as_str(),r.name.as_str()))) {
+            if let Some(key)=r.connection {out.push(((c.tag.clone(),r.name.clone()),key));}
+        }
+    }
+    out
+}
+
+#[derive(PartialEq)]
 struct Attachment {
     page: usize,
     point: P,
@@ -60,7 +86,7 @@ impl Paths {
         let symbols=prj.symbol_table();
         for pg in &prj.pages {
             for w in &pg.wires {
-                if all || pg.values.get("page.use_drawn_wire_targets").is_some_and(|v|v=="true") || w.explicit_junctions==Some(true) {
+                if all || pg.values.use_drawn_wire_targets() || w.explicit_junctions==Some(true) {
                     if let Some(&id)=open.wire_net.get(&w.id).filter(|id|!open.nets[**id].fluid) {nets.entry(id).or_default();}
                 }
             }
@@ -95,7 +121,27 @@ impl Paths {
                 }
             }
         }
-        Self { nets,attachments }
+        let cores=unnamed_rows(prj);
+        let (mut rows,mut by_end)=(Rows::new(),HashMap::new());
+        for (i,(core,key)) in cores.iter().enumerate() {
+            rows.entry(*key).or_insert_with(||core.clone());
+            by_end.entry(key.ends()[0]).or_insert_with(Vec::new).push(i);
+        }
+        Self { nets,attachments,rows,cores,by_end }
+    }
+
+    /// The connections between connection points of `net` the core rows carry, with their cable
+    /// and core (a row names the two ends of its connection, not its wires).
+    fn rows_on(&self,prj:&Project,net:&Net)->Vec<(CoreName,[PinRef;2])> {
+        if self.cores.is_empty() {return Vec::new();}
+        let ends:HashMap<(u64,usize),PinRef>=net.pins.iter().map(|p|((prj.pages[p.page].symbols[p.sym].id,p.pin),*p)).collect();
+        let mut at:Vec<usize>=ends.keys().filter_map(|end|self.by_end.get(end)).flatten().copied().collect();
+        at.sort_unstable();
+        at.into_iter().filter_map(|i| {
+            let (core,key)=&self.cores[i];
+            let [a,b]=key.ends();
+            Some((core.clone(),[*ends.get(&a)?,*ends.get(&b)?]))
+        }).collect()
     }
 
     pub fn trace(&self, prj: &Project, open: &Netlist, net: &Net, native: &[(usize, &Junction)]) -> Option<TracedPaths> {
@@ -106,7 +152,7 @@ impl Paths {
             let links = j.links().into_iter().filter_map(|(a,b)| Some((arms.iter().position(|d| *d == a)?, arms.iter().position(|d| *d == b)?))).collect();
             sites.push(Site { page, symbol: None, points: vec![j.pos; arms.len()], links, arms });
         }
-        Some(trace(prj, net, &sites,self.attachments.get(id).map(Vec::as_slice).unwrap_or_default()))
+        Some(trace(prj, net, &sites,self.attachments.get(id).map(Vec::as_slice).unwrap_or_default(),&self.rows_on(prj,net)))
     }
 }
 
@@ -173,7 +219,7 @@ fn wire_key(sites: &[Site], page: usize, wire: u64, q: P, other: P) -> Key {
     Key::Wire(page, wire, q.key())
 }
 
-fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment]) -> TracedPaths {
+fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], rows:&[(CoreName,[PinRef;2])]) -> TracedPaths {
     let contacts::Graph {mut uf,nodes,mut edges,local_edges}=contacts::build(prj,net,sites,attachments);
     let mut pins: HashMap<usize,Vec<PinRef>> = HashMap::new();
     let physical=chained_pins(prj,net);
@@ -240,7 +286,7 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment]) ->
         }
     }).collect();
     let mut traced=TracedPaths {pairs,wire_routes};
-    core_routes::extend(prj,net,&edges,&pin_nodes,&nodes,&mut traced);
+    core_routes::extend(prj,net,&edges,&pin_nodes,&nodes,rows,&mut traced);
     traced
 }
 

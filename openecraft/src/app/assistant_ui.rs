@@ -1,4 +1,5 @@
 use super::{App, Deferred};
+use crate::assistant::programs::{Asker, Program, Ran};
 use crate::assistant::{refuse, External, DEFAULT_PORT};
 use egui::RichText;
 use openecraft_assistant::agent::{self, Allow, Mode};
@@ -6,6 +7,7 @@ use openecraft_assistant::chat::{Block, Role};
 use openecraft_assistant::host::{approval_names, editor_effect, editor_offer, EditorHost, Host, Workspace};
 use openecraft_assistant::provider::Kind;
 use openecraft_assistant::{context, mcp, program};
+use openecraft_api::output::RUN_CODE;
 use openecraft_api::{Command, Effect, Plugins};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_shell::dock::{Pane, ToolPane};
@@ -18,8 +20,9 @@ pub(crate) use openecraft_panes::app::assistant_ui::*;
 /// The open project for the tools of the assistant and of agents: a tool that reads writes
 /// nothing, one that changes the project is one undo step named after it and made by an agent
 /// (`Origin::Mcp`), one that fails changes nothing. The flag: the user is in the middle of an edit
-/// (a drag, a field typed in), which `undo` and `redo` of an agent must not throw away.
-pub(super) struct Tools<'a>(pub &'a mut Session, pub bool);
+/// (a drag, a field typed in), which `undo` and `redo` of an agent must not throw away. The end of the program
+/// (`run_code`) that ran beside the window, which the call of it answers with.
+pub(super) struct Tools<'a>(pub &'a mut Session, pub bool, pub Option<Ran>);
 
 impl Workspace for Tools<'_> {
     fn project(&self) -> &Project {
@@ -38,6 +41,25 @@ impl Workspace for Tools<'_> {
         self.0.run_batch(plugins, batch, openecraft_core::engine::Origin::Mcp)
     }
 
+    fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &openecraft_assistant::host::Offer, read_only: bool) -> Result<Value, String> {
+        if let Some(ran) = self.2.take() {
+            return self.take_program(ran);
+        }
+        let tools = openecraft_assistant::host::project_tools(plugins);
+        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+            if openecraft_assistant::host::names_file(name, args) {
+                return Err(openecraft_api::coded(
+                    openecraft_api::ErrorKind::Refused,
+                    format!("{name} reads and writes no files here"),
+                ));
+            }
+            Ok(())
+        };
+        self.0.with_dynamic_batch(openecraft_core::engine::Origin::Mcp, RUN_CODE.name, |batch| {
+            openecraft_assistant::codemode::run_in_batch(code, dry_run, plugins, &tools, offer, batch, read_only, &mut no_files, &|| false)
+        })
+    }
+
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         let mut value = Value::Null;
         super::edit_copy_as(self.0, openecraft_core::engine::Origin::Mcp, name, |prj| {
@@ -52,17 +74,36 @@ impl Workspace for Tools<'_> {
         Some((openecraft_core::fsys::native(), manifest.parent()?.to_path_buf()))
     }
 
+    fn fold(&mut self) -> Result<(), String> {
+        self.0.fold_committed();
+        if self.0.dirty() {
+            return Err("The project folder lacks the last changes of the project (it could not be written, or the user has not agreed to its newer file format), so its library history is out of date: ask the user to save the project in the editor, then try again".into());
+        }
+        Ok(())
+    }
+
     fn note_sync(&mut self, notes: Vec<openecraft_core::store::history::Synced>) {
         self.0.writer.note_sync(notes);
     }
 
-    fn undo(&mut self) -> Result<Value, String> {
+    fn library_files(&mut self) -> Result<openecraft_core::store::library_watch::LibraryFiles, String> {
+        if self.1 {
+            return Err("The user is editing the project in the editor right now: try apply_library_files again once the edit is done".into());
+        }
+        self.0.check_library(openecraft_core::engine::Origin::Mcp).ok_or_else(|| "The project is not in a project folder on this computer, or an edit is open: its library files cannot be read back now".to_string())
+    }
+
+    fn undo(&mut self, rest: bool) -> Result<Value, String> {
         self.settle()?;
         let next = self.0.history.next_undo().map(|t| (t.origin, t.command.clone()));
         let can = agents_step(next, "take back")?;
         let refused = self.0.refused.len();
         if can {
-            self.0.undo();
+            if rest && self.0.can_undo_rest() {
+                self.0.undo_rest();
+            } else {
+                self.0.undo();
+            }
         }
         self.moved("undone", can, refused)
     }
@@ -82,9 +123,18 @@ impl Workspace for Tools<'_> {
         self.1
     }
 
+    fn runs_beside(&self) -> bool {
+        openecraft_ui::io::threads()
+    }
+
+    fn saving(&self) -> Result<Value, String> {
+        let file = self.0.file_name.as_ref().ok_or_else(|| openecraft_assistant::host::NO_FILE.to_string())?;
+        Ok(json!({ "file": file, "unsaved": self.0.dirty() }))
+    }
+
     fn about(&self) -> Map<String, Value> {
         let s = &self.0;
-        [("file", json!(s.file_name)), ("unsaved", json!(s.dirty())), ("can_undo", json!(s.can_undo())), ("can_redo", json!(s.history.can_redo()))].into_iter().map(|(k, v)| (k.to_string(), v)).collect()
+        [("file", json!(s.file_name)), ("unsaved", json!(s.dirty())), ("can_undo", json!(self.can_undo())), ("can_redo", json!(s.history.can_redo()))].into_iter().map(|(k, v)| (k.to_string(), v)).collect()
     }
 }
 
@@ -102,6 +152,27 @@ fn agents_step(next: Option<(openecraft_core::engine::Origin, String)>, verb: &s
 }
 
 impl Tools<'_> {
+    /// Makes what a program changed on its copy of the project one undo step, beside the edits made meanwhile.
+    fn take_program(&mut self, ran: Ran) -> Result<Value, String> {
+        let (value, next) = ran.result.map_err(|(kind, e)| openecraft_api::coded(kind, e))?;
+        let Some(made) = next else { return Ok(value) };
+        // `App::programs_frame` merged it with the edits made meanwhile.
+        if self.0.prj.generation() != ran.generation {
+            return Err("The project changed while the program ran, so nothing of it was applied: run it again".into());
+        }
+        let next = made.next;
+        self.change(RUN_CODE.name, &mut |prj| {
+            *prj = next.clone();
+            Ok(Value::Null)
+        })?;
+        Ok(value)
+    }
+
+    /// Whether there is a step to take back; not the notice of a cleaned history ([`Session::can_undo`]), which is for the user.
+    fn can_undo(&self) -> bool {
+        self.0.history.can_undo() || self.0.has_open_ops()
+    }
+
     /// Before `undo` or `redo`: no edit of the user still open; a finished one becomes its own step first.
     fn settle(&mut self) -> Result<(), String> {
         if self.1 || self.0.has_open_ops() {
@@ -117,8 +188,18 @@ impl Tools<'_> {
             // The refusal stays in the session too, which shows it as for the editor's own undo.
             return Err(self.0.refused[refused..].join("\n"));
         }
-        Ok(json!({ done: can, "can_undo": self.0.can_undo(), "can_redo": self.0.history.can_redo() }))
+        Ok(json!({ done: can, "can_undo": self.can_undo(), "can_redo": self.0.history.can_redo() }))
     }
+}
+
+/// The code of a call of `run_code` and whether it is a dry run; `None` for a call without code, which fails at once.
+fn program_of(args: &Map<String, Value>) -> Option<(String, bool)> {
+    Some((args.get("code")?.as_str()?.to_string(), args.get("dry_run").and_then(Value::as_bool).unwrap_or_default()))
+}
+
+/// The button that allows `tool` for longer than this call; none for a program, which the user allows each time.
+fn remembered<'a>(tool: &str, label: &'a str) -> Option<&'a str> {
+    (tool != RUN_CODE.name).then_some(label)
 }
 
 /// The chat field of the assistant: typing there is no edit of the project (`viewport_busy`).
@@ -133,6 +214,21 @@ struct Changed {
     undone: bool,
 }
 
+/// What the tools of the editor asked of the window: a page and items to show, page tabs to
+/// close, a save of the project.
+#[derive(Default)]
+struct Wanted {
+    show: Option<(usize, Vec<u64>)>,
+    closed: Vec<u64>,
+    save: bool,
+}
+
+/// What the calls on `host` did and asked of the window.
+fn outcome(host: &mut EditorHost) -> (Changed, Wanted) {
+    let changed = Changed { project: host.project.changed, undone: host.project.undone };
+    (changed, Wanted { show: host.show.take(), closed: std::mem::take(&mut host.closed), save: std::mem::take(&mut host.save) })
+}
+
 impl App {
     /// Every frame: the answers of the model, the tool calls, the next request and the
     /// messages of agents through the endpoint.
@@ -143,10 +239,11 @@ impl App {
         self.assistant.follow_endpoint(ctx);
         let (page, selection) = self.agent_view();
         let busy = self.input_busy(ctx);
+        let tabs = self.ordered_page_tabs();
         let a = &mut self.assistant;
-        let (changed, show) = {
-            let mut work = Tools(&mut self.session, busy);
-            let mut host = EditorHost::new(&self.plugins, &mut work, page, selection);
+        let (changed, wanted) = {
+            let mut work = Tools(&mut self.session, busy, None);
+            let mut host = EditorHost::new(&self.plugins, &mut work, page, selection).with_tabs(tabs);
             let offer = editor_offer();
             a.agent.advance(&mut host, &offer, &a.settings.approvals);
             if a.agent.busy() && !a.agent.streaming() && a.agent.waiting().is_none() {
@@ -173,11 +270,11 @@ impl App {
                     }
                 }
             }
-            (Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
+            outcome(&mut host)
         };
         // What the tools showed is applied after this frame: the next calls see it already.
-        let shown = show.clone();
-        self.assistant_changed(ctx, changed, show);
+        let shown = wanted.show.clone();
+        self.assistant_changed(ctx, changed, wanted);
         let mut view = shown.unwrap_or_else(|| self.agent_view());
         let busy = self.assistant.agent.busy();
         if !busy && self.assistant.running {
@@ -187,10 +284,11 @@ impl App {
         }
         self.endpoint_frame(ctx, &mut view);
         self.program_frame(ctx, &mut view);
+        self.programs_frame(ctx, &mut view);
     }
 
-    /// The tools changed the project or want to show something.
-    fn assistant_changed(&mut self, ctx: &egui::Context, changed: Changed, show: Option<(usize, Vec<u64>)>) {
+    /// The tools changed the project or want to show something, close page tabs or save the project.
+    fn assistant_changed(&mut self, ctx: &egui::Context, changed: Changed, wanted: Wanted) {
         if changed.undone {
             // As the undo of the editor: no gesture goes on over steps taken back, no pane reads the analysis before.
             self.editor.cancel();
@@ -199,11 +297,21 @@ impl App {
         if changed.project {
             self.session.commit(true);
             self.find_ui.clear_results();
-            self.unplaced_cache = Default::default();
             ctx.request_repaint();
         }
-        if let Some((page, ids)) = show {
+        if !wanted.closed.is_empty() {
+            let current = self.session.prj.pages.get(self.session.page).map(|p| p.id);
+            self.page_tabs.retain(|t| !wanted.closed.contains(t));
+            // The page whose tab closed is left at once, before its tab would be opened again for it.
+            if let (Some((page, _)), true) = (&wanted.show, current.is_some_and(|c| wanted.closed.contains(&c))) {
+                self.turn_page(*page, 0);
+            }
+        }
+        if let Some((page, ids)) = wanted.show {
             self.deferred.push(Deferred::Select(page, ids));
+        }
+        if wanted.save {
+            self.save(ctx, false);
         }
     }
 
@@ -225,14 +333,15 @@ impl App {
                     self.show_pane(Pane::Tool(ToolPane::Assistant));
                     self.notify(ctx, tr("An AI agent asks to change the project: see the AI assistant."));
                 }
-                None => self.answer_external(ctx, inc, view),
+                None => self.run_external(ctx, inc, view, Asker::Agent),
             }
         }
     }
 
     /// What an approval of a call covers: the tool, or the commands of a batch that change the project.
     fn approval_names(&self, tool: &str, args: &Map<String, Value>) -> Vec<String> {
-        approval_names(tool, args, |n, a| editor_effect(&self.plugins, n, a))
+        let prj = &self.session.prj;
+        approval_names(tool, args, |n, a| editor_effect(&self.plugins, prj, n, a), |n| self.plugins.script_changes(prj, n))
     }
 
     /// The title of a change waiting for the user: the tool, with the commands of a batch that change the project.
@@ -246,7 +355,7 @@ impl App {
 
     /// What a tool of the editor's MCP offer does: read, or change the project.
     fn tool_effect(&self, tool: &str, args: &Map<String, Value>) -> Effect {
-        editor_effect(&self.plugins, tool, args).unwrap_or(Effect::Read)
+        editor_effect(&self.plugins, &self.session.prj, tool, args).unwrap_or(Effect::Read)
     }
 
     /// The calls of the agent program running a request: changes as those of the
@@ -265,24 +374,127 @@ impl App {
                 Some((tool, args)) if !(a.settings.approvals.everything || self.approval_names(&tool, &args).iter().all(|n| a.settings.approvals.always.contains(n) || a.agent.allowed(n))) => {
                     self.assistant.program_waiting.push_back(External { incoming: inc, tool, args });
                 }
-                _ => self.answer_external(ctx, inc, view),
+                _ => self.run_external(ctx, inc, view, Asker::ChatProgram),
             }
         }
     }
 
-    /// Answers the call of an agent on the page and selection of `view`, which follows what the call showed.
-    fn answer_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, view: &mut (usize, Vec<u64>)) {
+    /// Runs the call of an agent: a program (`run_code`) beside the window, answered when it ends, everything else at once.
+    fn run_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, view: &mut (usize, Vec<u64>), from: fn(openecraft_assistant::endpoint::Incoming) -> Asker) {
+        let program = mcp::called(&inc.message).filter(|(tool, _)| tool == RUN_CODE.name && openecraft_ui::io::threads());
+        match program.and_then(|(_, args)| program_of(&args)) {
+            Some((code, dry_run)) => {
+                self.assistant.programs.push(Program { from: from(inc), project: self.current, code, dry_run });
+                ctx.request_repaint();
+            }
+            None => self.answer_external(ctx, inc, view, None),
+        }
+    }
+
+    /// The programs of agents: takes the one that ended and starts the next.
+    fn programs_frame(&mut self, ctx: &egui::Context, view: &mut (usize, Vec<u64>)) {
+        let call = self.assistant.agent.beside().and_then(|c| program_of(&c.args));
+        if let Some((code, dry_run)) = call.filter(|_| !self.assistant.programs.of_chat()) {
+            self.assistant.programs.push(Program { from: Asker::Chat, project: self.current, code, dry_run });
+        }
+        if let Some((from, ran)) = self.assistant.programs.take() {
+            // Another project may be in front by now: the result goes to the one the program ran on.
+            if ran.project == self.current || self.session_of(ran.project).is_none() {
+                self.program_result(ctx, from, ran, view);
+            } else {
+                self.with_project(ran.project, |app| {
+                    let mut view = app.agent_view();
+                    app.program_result(ctx, from, ran, &mut view);
+                });
+            }
+        }
+        if let Some(project) = self.assistant.programs.due() {
+            let approvals = self.assistant.settings.approvals.clone();
+            let allowed = move |name: &str| approvals.everything || approvals.always.contains(name);
+            self.with_project(project, |app| {
+                app.session.commit(true);
+                let (prj, generation) = (Project::clone(&app.session.prj), app.session.prj.generation());
+                app.assistant.programs.start(ctx, app.plugins.clone(), prj, generation, allowed);
+            });
+        }
+    }
+
+    /// The program ended on the project in `session`: what it made is applied, or merged first with the edits made meanwhile.
+    fn program_result(&mut self, ctx: &egui::Context, from: Asker, ran: Ran, view: &mut (usize, Vec<u64>)) {
+        match ran {
+            Ran { result: Ok((value, Some(made))), project, generation } => {
+                // An edit still open is a step of its own before the program's.
+                self.session.commit(true);
+                let now = self.session.prj.generation();
+                if now == generation {
+                    self.program_ended(ctx, from, Ran { result: Ok((value, Some(made))), project, generation }, view);
+                } else {
+                    self.assistant.programs.merge(ctx, from, value, made, Project::clone(&self.session.prj), (project, now));
+                }
+            }
+            ran => self.program_ended(ctx, from, ran, view),
+        }
+    }
+
+    /// Pauses the program that runs, or lets it go on.
+    pub(super) fn pause_program(&mut self, ctx: &egui::Context, pause: bool) {
+        if pause {
+            self.assistant.programs.pause();
+        } else {
+            self.assistant.programs.resume();
+        }
+        ctx.request_repaint();
+    }
+
+    /// Stops the program that runs; its agent is told, the next one starts.
+    pub(super) fn stop_program(&mut self, ctx: &egui::Context) {
+        if let Some((from, ran)) = self.assistant.programs.stop() {
+            let mut view = self.agent_view();
+            self.program_ended(ctx, from, ran, &mut view);
+            self.notify(ctx, tr("The program of the AI agent was stopped; it changed nothing."));
+            ctx.request_repaint();
+        }
+    }
+
+    /// Applies what the program changed, answers its agent and tells the user.
+    fn program_ended(&mut self, ctx: &egui::Context, from: Asker, ran: Ran, view: &mut (usize, Vec<u64>)) {
+        let changes = ran.result.as_ref().ok().filter(|(_, next)| next.is_some()).and_then(|(value, _)| value["changes_count"].as_u64());
+        let before = self.session.prj.generation();
+        match from {
+            Asker::Agent(inc) | Asker::ChatProgram(inc) => self.answer_external(ctx, inc, view, Some(ran)),
+            Asker::Chat => {
+                let busy = self.input_busy(ctx);
+                let (changed, wanted) = {
+                    let mut work = Tools(&mut self.session, busy, Some(ran));
+                    let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone());
+                    self.assistant.agent.finish_beside(&mut host, &editor_offer());
+                    outcome(&mut host)
+                };
+                self.assistant_changed(ctx, changed, wanted);
+                ctx.request_repaint();
+            }
+        }
+        if let Some(changes) = changes.filter(|_| self.session.prj.generation() != before) {
+            self.notify_ok(ctx, tr_fmt!("A program of the AI agent made {} changes; Undo takes them back in one step.", changes));
+        }
+    }
+
+    /// Answers the call of an agent on the page and selection of `view`, which follows what the call showed. `ran`: the end
+    /// of the program it asked for.
+    fn answer_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, view: &mut (usize, Vec<u64>), ran: Option<Ran>) {
         let busy = self.input_busy(ctx);
         let page_id = self.session.prj.pages.get(view.0).map(|p| p.id);
-        let (reply, changed, show) = {
-            let mut work = Tools(&mut self.session, busy);
-            let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone());
+        let tabs = self.ordered_page_tabs();
+        let (reply, changed, wanted) = {
+            let mut work = Tools(&mut self.session, busy, ran);
+            let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone()).with_tabs(tabs);
             let reply = mcp::handle(&mut host, &editor_offer(), &inc.message);
-            (reply, Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
+            let (changed, wanted) = outcome(&mut host);
+            (reply, changed, wanted)
         };
         inc.answer(reply);
-        let shown = show.clone();
-        self.assistant_changed(ctx, changed, show);
+        let shown = wanted.show.clone();
+        self.assistant_changed(ctx, changed, wanted);
         self.follow_view(view, page_id, changed, shown);
     }
 
@@ -420,7 +632,6 @@ impl App {
         self.assistant.checkpoints.truncate(pos);
         self.assistant.running = false;
         self.find_ui.clear_results();
-        self.unplaced_cache = Default::default();
         self.assistant.input = text;
         self.assistant.keep_chat();
     }
@@ -474,14 +685,17 @@ impl App {
         if let Some(allow) = decision {
             let (page, selection) = self.agent_view();
             let busy = self.input_busy(ui.ctx());
+            let tabs = self.ordered_page_tabs();
             let a = &mut self.assistant;
-            let (changed, show) = {
-                let mut work = Tools(&mut self.session, busy);
-                let mut host = EditorHost::new(&self.plugins, &mut work, page, selection);
+            let (changed, wanted) = {
+                let mut work = Tools(&mut self.session, busy, None);
+                let mut host = EditorHost::new(&self.plugins, &mut work, page, selection).with_tabs(tabs);
                 a.agent.decide(allow, &mut host, &editor_offer(), &mut a.settings.approvals);
-                (Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
+                outcome(&mut host)
             };
-            self.assistant_changed(&ui.ctx().clone(), changed, show);
+            self.assistant_changed(&ui.ctx().clone(), changed, wanted);
+            // A program allowed starts in the next frame.
+            ui.ctx().request_repaint();
         }
         if let Some(allow) = external {
             self.decide_external(&ui.ctx().clone(), allow);
@@ -647,19 +861,19 @@ impl App {
     /// The change waiting for the user's approval.
     fn approval_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let call = self.assistant.agent.waiting()?;
-        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&call.tool, &call.args)), &call.args, tr("Allow in this chat"))
+        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&call.tool, &call.args)), &call.args, remembered(&call.tool, tr("Allow in this chat")))
     }
 
     /// The first change of the agent program of a subscription waiting for the user.
     fn program_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let e = self.assistant.program_waiting.front()?;
-        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, tr("Allow in this chat"))
+        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, remembered(&e.tool, tr("Allow in this chat")))
     }
 
     /// The first change of an agent through the endpoint waiting for the user.
     fn external_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let e = self.assistant.external.front()?;
-        change_card(ui, &tr_fmt!("An AI agent connected over MCP wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, tr("Allow until the editor closes"))
+        change_card(ui, &tr_fmt!("An AI agent connected over MCP wants to change the project: {}", self.change_title(&e.tool, &e.args)), &e.args, remembered(&e.tool, tr("Allow until the editor closes")))
     }
 
     fn decide_program(&mut self, ctx: &egui::Context, allow: Allow) {
@@ -677,7 +891,7 @@ impl App {
             Allow::Once => {}
         }
         let mut view = self.agent_view();
-        self.answer_external(ctx, e.incoming, &mut view);
+        self.run_external(ctx, e.incoming, &mut view, Asker::ChatProgram);
     }
 
     fn decide_external(&mut self, ctx: &egui::Context, allow: Allow) {
@@ -698,7 +912,7 @@ impl App {
             Allow::Once => {}
         }
         let mut view = self.agent_view();
-        self.answer_external(ctx, e.incoming, &mut view);
+        self.run_external(ctx, e.incoming, &mut view, Asker::Agent);
     }
 
     fn assistant_input(&mut self, ui: &mut egui::Ui) {
@@ -810,7 +1024,7 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.radio_value(&mut self.assistant.settings.current, p.id.clone(), "");
-                    ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(200.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.name, 200.0));
                     ui.weak(tr(p.kind.title()));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -835,7 +1049,7 @@ impl App {
                                 ui.selectable_value(&mut p.model, m.clone(), m);
                             }
                         });
-                        ui.add(egui::TextEdit::singleline(&mut p.model).desired_width(150.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.model, 150.0));
                         let loading = self.assistant.models_loading.contains(&p.id);
                         if ui.add_enabled(!loading, egui::Button::new(tr("Load models"))).clicked() {
                             load = Some(p.id.clone());

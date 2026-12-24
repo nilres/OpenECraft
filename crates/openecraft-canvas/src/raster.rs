@@ -11,6 +11,45 @@ use egui::epaint::{ClippedPrimitive, ImageData, Primitive, Vertex};
 use egui::{Rect, TextureId, TexturesDelta};
 use std::collections::HashMap;
 
+/// The lines and texts of `shapes` too dark to be seen on the canvas of the dark theme: those
+/// that do not lie on a white sheet painted before them (#1536).
+pub(crate) fn dark_inks<'a>(shapes: impl IntoIterator<Item = &'a egui::Shape>) -> Vec<String> {
+    fn look(shape: &egui::Shape, sheets: &mut Vec<Rect>, out: &mut Vec<String>) {
+        if sheets.iter().any(|s| s.contains_rect(shape.visual_bounding_rect())) {
+            return;
+        }
+        let mut ink = |c: egui::Color32, what: String| {
+            let [r, g, b, a] = c.to_array();
+            if a > 100 && r.max(g).max(b) < 90 {
+                out.push(format!("{what}: {c:?}"));
+            }
+        };
+        match shape {
+            egui::Shape::Vec(v) => v.iter().for_each(|s| look(s, sheets, out)),
+            egui::Shape::Rect(r) if r.fill == egui::Color32::WHITE => sheets.push(r.rect),
+            egui::Shape::Rect(r) if r.stroke.width > 0.0 => ink(r.stroke.color, format!("frame {:?}", r.rect)),
+            egui::Shape::LineSegment { points, stroke } if stroke.width > 0.0 => ink(stroke.color, format!("line {points:?}")),
+            egui::Shape::Path(p) if p.fill == egui::Color32::WHITE => sheets.push(shape.visual_bounding_rect().expand(1.0)),
+            egui::Shape::Path(p) if p.stroke.width > 0.0 => {
+                if let egui::epaint::ColorMode::Solid(c) = p.stroke.color {
+                    ink(c, format!("path {:?}", p.points));
+                }
+            }
+            egui::Shape::Text(t) => {
+                for s in &t.galley.job.sections {
+                    let c = t.override_text_color.unwrap_or(if s.format.color == egui::Color32::PLACEHOLDER { t.fallback_color } else { s.format.color });
+                    ink(c, format!("text {}", t.galley.text()));
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    let mut sheets = Vec::new();
+    shapes.into_iter().for_each(|s| look(s, &mut sheets, &mut out));
+    out
+}
+
 /// A texture as the painter holds it: RGBA bytes as uploaded (premultiplied).
 struct Texture {
     size: [usize; 2],
@@ -28,17 +67,18 @@ impl Textures {
         for (id, deltas) in &delta.set {
             for d in deltas {
                 let ImageData::Color(image) = &d.image;
-                let pixels: Vec<[u8; 4]> = image.pixels.iter().map(|c| c.to_array()).collect();
+                let pixels: Vec<[u8; 4]> = image.pixels().iter().map(|c| c.to_array()).collect();
                 let linear = d.options.magnification == TextureFilter::Linear;
+                let size = image.resolution();
                 match d.pos {
                     None => {
-                        self.0.insert(*id, Texture { size: image.size, pixels, linear });
+                        self.0.insert(*id, Texture { size, pixels, linear });
                     }
                     Some([x0, y0]) => {
                         let t = self.0.get_mut(id).expect("a texture patched before it was set");
-                        for y in 0..image.size[1] {
-                            for x in 0..image.size[0] {
-                                t.pixels[(y0 + y) * t.size[0] + x0 + x] = pixels[y * image.size[0] + x];
+                        for y in 0..size[1] {
+                            for x in 0..size[0] {
+                                t.pixels[(y0 + y) * t.size[0] + x0 + x] = pixels[y * size[0] + x];
                             }
                         }
                     }
@@ -157,7 +197,7 @@ impl Picture {
     /// The picture as PNG (opaque: what the window shows).
     pub(crate) fn png(&self) -> Vec<u8> {
         let pixels = self.pixels.iter().map(|&[r, g, b, _]| egui::Color32::from_rgb(r, g, b)).collect();
-        let image = egui::ColorImage { size: [self.width, self.height], source_size: egui::vec2(self.width as f32, self.height as f32), pixels };
+        let image = egui::ColorImage::new([self.width, self.height], pixels);
         openecraft_ui::bug_report::png(&image).expect("png")
     }
 }

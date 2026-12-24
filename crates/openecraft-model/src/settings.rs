@@ -29,6 +29,14 @@ pub const REOPEN_PAGE: &str = "project.reopen_last_page";
 /// ended.
 pub const REOPEN_DIALOGS: &str = "project.reopen_dialogs";
 
+/// Where a new terminal or a function without a tag of its own looks for the strip or tag it
+/// adopts (F08.10, F04.4): Left, Right, Up or Down; none joins the one placed last. A page's
+/// `page.search_direction` wins.
+pub const SEARCH_DIRECTION: &str = "project.search_direction";
+
+/// Selecting a part for a device does not add its required accessories (roadmap 2.22).
+pub const SKIP_REQUIRED_ACCESSORIES: &str = "project.skip_required_accessories";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 
@@ -300,6 +308,38 @@ pub const RECENT_PROJECTS: &str = "project.recent_projects";
 /// The entries of the list of recent projects without a setting.
 pub const RECENT_PROJECTS_DEFAULT: usize = 12;
 
+/// The height of the capitals below which the check `readability` warns of a text (the texts
+/// of the graphics of a symbol excepted), mm; none: [`MIN_TEXT_HEIGHT_DEFAULT`], 0: any height.
+pub const MIN_TEXT_HEIGHT: &str = "project.min_text_height";
+/// The height of the capitals below which the check `readability` finds an error in any text,
+/// mm; none: [`MIN_TEXT_HEIGHT_FLOOR_DEFAULT`], 0: any height.
+pub const MIN_TEXT_HEIGHT_FLOOR: &str = "project.min_text_height_floor";
+/// The space the check `readability` asks for between the texts of two items, mm; none: 0,
+/// only texts that overlap are reported.
+pub const TEXT_CLEARANCE: &str = "project.text_clearance";
+/// The smallest nominal height of ISO 3098 (1.8 mm).
+pub const MIN_TEXT_HEIGHT_DEFAULT: f32 = 1.8;
+/// The least height of a text without a setting (1 mm).
+pub const MIN_TEXT_HEIGHT_FLOOR_DEFAULT: f32 = 1.0;
+const TEXT_LIMIT_RANGE: (f32, f32) = (0.0, 20.0);
+
+/// The side of the lead the connection point designations placed automatically are tried on
+/// first (#1544): Left (above a horizontal lead) or Right (below one); none: the side the
+/// symbol asks for, else left. A page's `page.pin_label_side` wins.
+pub const PIN_LABEL_SIDE: &str = "project.pin_label_side";
+/// How far the connection point designations placed automatically are shifted on the page, mm to
+/// the right and downwards; a page's own shift wins, and so does a designation placed by hand or
+/// shifted by the arrangement of its symbol.
+pub const PIN_LABEL_OFFSET_X: &str = "project.pin_label_offset_x";
+pub const PIN_LABEL_OFFSET_Y: &str = "project.pin_label_offset_y";
+const PIN_LABEL_OFFSET_RANGE: (f32, f32) = (-50.0, 50.0);
+
+/// The highest level of detail of a planning object (roadmap 2.28): the check `preplanning`
+/// reports one above it; none: [`MAX_PLANNING_LEVEL_DEFAULT`].
+pub const MAX_PLANNING_LEVEL: &str = "project.max_planning_level";
+pub const MAX_PLANNING_LEVEL_DEFAULT: usize = 3;
+const MAX_PLANNING_LEVEL_RANGE: (i64, i64) = (0, 99);
+
 /// The undo steps and the entries of the list of recent projects a setting may ask for.
 const UNDO_STEPS_RANGE: (i64, i64) = (1, 10_000);
 const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
@@ -427,7 +467,7 @@ pub const IMPORT_TESSELLATION: &str = "project.import_tessellation";
 pub const IMPORT_UNIT: &str = "project.import_unit";
 /// The bodies kept of an imported 3D model with several: all or the largest; none: all.
 pub const IMPORT_BODIES: &str = "project.import_bodies";
-/// The axis of an imported 3D model's file that points up, turned to Z; none: Z.
+/// The axis of an imported 3D model's file that points up, turned to Y; none: Y.
 pub const IMPORT_UP_AXIS: &str = "project.import_up_axis";
 
 /// The import settings of 3D data of the user (roadmap F27B.9), in the order the settings
@@ -475,6 +515,7 @@ pub fn range(key: &str) -> Option<(i64, i64)> {
     match key {
         UNDO_STEPS => Some(UNDO_STEPS_RANGE),
         RECENT_PROJECTS => Some(RECENT_PROJECTS_RANGE),
+        MAX_PLANNING_LEVEL => Some(MAX_PLANNING_LEVEL_RANGE),
         HANDLE_SIZE => Some(HANDLE_SIZE_RANGE),
         KEY_POINT_RADIUS => Some(KEY_POINT_RADIUS_RANGE),
         KEY_POINT_TIME => Some(KEY_POINT_TIME_RANGE),
@@ -482,11 +523,22 @@ pub fn range(key: &str) -> Option<(i64, i64)> {
     }
 }
 
-/// Refuses a value outside the range of a setting and a colour not written `#rrggbb`
+/// Refuses a value outside the range of a setting (also a length) and a colour not written `#rrggbb`
 /// (`key` the full key, `value` checked by its type; "" passes).
 pub fn check_range(key: &str, value: &str) -> Result<(), String> {
     if COLORS.contains(&key) && !value.trim().is_empty() && parse_color(value).is_none() {
         return Err(tr_fmt!("{} takes a colour written #rrggbb, not {}", key, value.trim()));
+    }
+    let lengths = match key {
+        MIN_TEXT_HEIGHT | MIN_TEXT_HEIGHT_FLOOR | TEXT_CLEARANCE => Some(TEXT_LIMIT_RANGE),
+        PIN_LABEL_OFFSET_X | PIN_LABEL_OFFSET_Y => Some(PIN_LABEL_OFFSET_RANGE),
+        _ => None,
+    };
+    if let Some((least, most)) = lengths {
+        return match value.trim().parse::<f32>() {
+            Ok(n) if !(least..=most).contains(&n) => Err(tr_fmt!("{} takes a number from {} to {}", key, least, most)),
+            _ => Ok(()),
+        };
     }
     let (Some((least, most)), Ok(n)) = (range(key), value.trim().parse::<i64>()) else { return Ok(()) };
     if n < least || n > most {
@@ -535,6 +587,57 @@ pub fn sign_new(prj: &mut Project, known: &[&str]) {
     if prj.info.creator.trim().is_empty() {
         prj.info.creator = signer(known, &account_name());
     }
+}
+
+/// The height of the capitals below which the check `readability` warns ([`MIN_TEXT_HEIGHT`]), mm.
+pub fn min_text_height(prj: &Project) -> f32 {
+    text_limit(prj, MIN_TEXT_HEIGHT, MIN_TEXT_HEIGHT_DEFAULT)
+}
+
+/// The height of the capitals below which the check `readability` finds an error
+/// ([`MIN_TEXT_HEIGHT_FLOOR`]), mm.
+pub fn min_text_height_floor(prj: &Project) -> f32 {
+    text_limit(prj, MIN_TEXT_HEIGHT_FLOOR, MIN_TEXT_HEIGHT_FLOOR_DEFAULT)
+}
+
+/// The space between texts the check `readability` asks for ([`TEXT_CLEARANCE`]), mm.
+pub fn text_clearance(prj: &Project) -> f32 {
+    text_limit(prj, TEXT_CLEARANCE, 0.0)
+}
+
+fn text_limit(prj: &Project, key: &str, default: f32) -> f32 {
+    let (least, most) = TEXT_LIMIT_RANGE;
+    resolve(prj, key).0.trim().parse::<f32>().ok().filter(|n| n.is_finite()).map_or(default, |n| n.clamp(least, most))
+}
+
+/// Where the connection point designations of a page that are placed automatically stand:
+/// `right` of the lead (below a horizontal one) or left of it, `None` as the symbol asks for, and
+/// their shift in page millimetres.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct PinLabelPlacing {
+    pub right: Option<bool>,
+    /// To the right and downwards.
+    pub offset: [f32; 2],
+}
+
+/// The placing of the connection point designations of page `page_i`: each value of the page,
+/// else the setting of the project ([`PIN_LABEL_SIDE`], [`PIN_LABEL_OFFSET_X`], [`PIN_LABEL_OFFSET_Y`]).
+pub fn pin_label_placing(prj: &Project, page_i: usize) -> PinLabelPlacing {
+    let page = prj.pages.get(page_i);
+    let value = |own: &str, key: &str| page.and_then(|p| p.own(prj, own)).map(|v| v.into_owned()).filter(|v| !v.trim().is_empty()).unwrap_or_else(|| resolve(prj, key).0);
+    let (least, most) = PIN_LABEL_OFFSET_RANGE;
+    let mm = |own: &str, key: &str| value(own, key).trim().parse::<f32>().ok().filter(|n| n.is_finite()).map_or(0.0, |n| n.clamp(least, most));
+    let right = match value("page.pin_label_side", PIN_LABEL_SIDE).as_str() {
+        "Left" => Some(false),
+        "Right" => Some(true),
+        _ => None,
+    };
+    PinLabelPlacing { right, offset: [mm("page.pin_label_offset_x", PIN_LABEL_OFFSET_X), mm("page.pin_label_offset_y", PIN_LABEL_OFFSET_Y)] }
+}
+
+/// The highest level of detail of a planning object ([`MAX_PLANNING_LEVEL`]).
+pub fn max_planning_level(prj: &Project) -> usize {
+    count(&resolve(prj, MAX_PLANNING_LEVEL).0, MAX_PLANNING_LEVEL_DEFAULT, MAX_PLANNING_LEVEL_RANGE)
 }
 
 /// The undo steps kept for the project ([`UNDO_STEPS`]), at least one.

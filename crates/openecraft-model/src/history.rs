@@ -4,11 +4,12 @@
 //! [`History::track_ops`], which makes them one transaction with the derived state the fixups
 //! wrote beside them (`docs/roadmap/plans/2-3-operations.md`).
 
-use crate::changes::ChangeSet;
-use crate::engine::{ClientId, Engine, Log, Op, Origin, Txn};
+use crate::changes::{ChangeSet, Objects};
+use crate::engine::{ClientId, Engine, Log, Op, Origin, Past, Txn};
 use crate::model::Project;
 
-pub const MAX_STEPS: usize = 200;
+pub use crate::engine::MAX_STEPS;
+
 /// Revisions whose change sets are kept (`History::changes_since`).
 const MAX_CHANGES: usize = 512;
 
@@ -30,12 +31,20 @@ pub struct History {
     next_state: u64,
     /// Incremented on every change; used to invalidate caches.
     pub rev: u64,
-    /// What each revision after the first changed, oldest first, and the log entry last looked at.
-    changes: Vec<(u64, ChangeSet)>,
+    /// What each revision after the first changed, with its objects, oldest first, and the log entry last looked at.
+    changes: Vec<(u64, ChangeSet, Objects)>,
     seen: u64,
     /// Recorded with the next steps in the log; the front end sets them.
     pub client: ClientId,
     pub origin: Origin,
+    /// Set while the commands an event handler answered, or those of a stored script, run.
+    pub cause: Option<crate::engine::Cause>,
+    /// Set while a step of an operation kind of a plugin is recorded.
+    pub operation: Option<crate::engine::Operation>,
+    /// Set while steps are made that no event handler here answers (`Txn::told_only`).
+    pub told_only: bool,
+    /// Set while the step of a transaction another program sent is made (`Txn::sent`).
+    pub sent: String,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
@@ -48,6 +57,10 @@ pub struct History {
     /// The engine holds one step beyond the limit, the oldest, which undo does not reach:
     /// kept after a new step so that [`History::join_last`] still finds the step before it.
     spare: bool,
+    /// Steps kept beyond that while a stored script runs, maybe as a step of a batch ([`History::nest`]).
+    nested: usize,
+    /// The day before which the steps were removed from the history of the folder ([`History::set_cleaned`]).
+    cleaned: Option<String>,
 }
 
 impl History {
@@ -63,11 +76,17 @@ impl History {
             seen: 0,
             client: ClientId::default(),
             origin: Origin::default(),
+            cause: None,
+            operation: None,
+            told_only: false,
+            sent: String::new(),
             time_ms: 0,
             known: false,
             limit: MAX_STEPS,
             limit_of: None,
             spare: false,
+            nested: 0,
+            cleaned: None,
         }
     }
 
@@ -109,10 +128,17 @@ impl History {
         self.cap_to(steps, 1);
     }
 
+    /// A batch in a batch starts or ends: the steps of the inner one must not push the step the outer one has made out of
+    /// a short history, or the two could not be joined or taken back.
+    pub fn nest(&mut self, on: bool) {
+        self.nested = usize::from(on);
+        self.cap();
+    }
+
     fn cap_to(&mut self, steps: usize, spare: usize) {
         self.limit = steps.max(1);
-        self.engine.set_limit(self.limit + 1);
-        self.engine.trim(self.client, self.limit + spare);
+        self.engine.set_limit(self.limit + 1 + self.nested);
+        self.engine.trim(self.client, self.limit + spare + self.nested);
         let kept = self.engine.undo_steps(self.client);
         self.spare = kept > self.limit;
         // The ids go with the steps, the spare one included: a join takes one of each.
@@ -140,7 +166,7 @@ impl History {
     pub fn try_track_ops(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> Result<bool, crate::engine::EngineError> {
         let known = std::mem::take(&mut self.known);
         let pages = known.then(|| ChangeSet::of_ops_in(&ops, prj).only_pages()).flatten();
-        let txn = Txn::new(self.client, self.origin, command, self.time_ms, ops);
+        let txn = Txn { cause: self.cause.clone(), operation: self.operation.clone(), sent: self.sent.clone(), told_only: self.told_only, ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
         Ok(self.stepped(done))
     }
@@ -173,28 +199,52 @@ impl History {
         self.engine.replace(self.client, self.origin, command, self.time_ms, prj.clone());
         self.undo.clear();
         self.redo.clear();
+        self.cleaned = None;
         self.state = self.new_state();
         self.follow_limit();
         self.rev += 1;
         // A new project: everything changed, and the log was cleared.
         self.seen = self.engine.log().entries().last().map_or(0, |e| e.seq);
-        self.push_changes(ChangeSet::all());
+        self.push_changes(ChangeSet::all(), Objects::unknown());
+    }
+
+    /// Takes the undo steps of earlier sessions (roadmap 3.15, [`Engine::resume`]) into a history
+    /// just started over ([`History::replace`]) with the project of a folder. Gives how many can
+    /// be undone.
+    pub fn resume(&mut self, past: impl IntoIterator<Item = Past>) -> usize {
+        self.engine.resume(self.client, past);
+        let ids: Vec<u64> = (0..self.engine.undo_steps(self.client)).map(|_| self.new_state()).collect();
+        self.undo = ids;
+        self.redo.clear();
+        self.follow_limit();
+        self.undo_steps()
+    }
+
+    /// The steps of this client before `day` were removed from the history of its folder
+    /// (`clean_history`, roadmap 3.15): an undo that reaches them says so once.
+    pub fn set_cleaned(&mut self, day: Option<String>) {
+        self.cleaned = day;
+    }
+
+    /// Whether an undo has a step to take back, or to tell that a clean-up removed it.
+    pub fn undo_answers(&self) -> bool {
+        self.can_undo() || self.cleaned.is_some()
     }
 
     /// Keeps what the newest log entry changed under the new revision.
     fn record(&mut self) {
         let last = self.engine.log().entries().last();
-        let set = match last {
-            Some(e) if e.seq != self.seen => ChangeSet::of_ops_in(&e.txn.ops, self.engine.project()),
-            _ => ChangeSet::default(),
+        let (set, objects) = match last {
+            Some(e) if e.seq != self.seen => (ChangeSet::of_ops_in(&e.txn.ops, self.engine.project()), Objects::of_ops_in(&e.txn.ops, self.engine.project())),
+            _ => Default::default(),
         };
         self.seen = last.map_or(0, |e| e.seq);
-        self.push_changes(set);
+        self.push_changes(set, objects);
     }
 
     /// Keeps `set` as what the current revision changed.
-    fn push_changes(&mut self, set: ChangeSet) {
-        self.changes.push((self.rev, set));
+    fn push_changes(&mut self, set: ChangeSet, objects: Objects) {
+        self.changes.push((self.rev, set, objects));
         if self.changes.len() > MAX_CHANGES {
             self.changes.remove(0);
         }
@@ -206,12 +256,26 @@ impl History {
         if rev >= self.rev {
             return ChangeSet::default();
         }
-        if self.changes.first().is_none_or(|(first, _)| *first > rev + 1) {
+        if self.changes.first().is_none_or(|(first, ..)| *first > rev + 1) {
             return ChangeSet::all();
         }
         let mut set = ChangeSet::default();
-        self.changes.iter().filter(|(r, _)| *r > rev).for_each(|(_, c)| set.extend(c));
+        self.changes.iter().filter(|(r, ..)| *r > rev).for_each(|(_, c, _)| set.extend(c));
         set
+    }
+
+    /// The objects created, changed, moved or deleted since revision `rev`, as [`History::changes_since`]: partial when
+    /// the history no longer holds that far back.
+    pub fn objects_since(&self, rev: u64) -> Objects {
+        if rev >= self.rev {
+            return Objects::default();
+        }
+        if self.changes.first().is_none_or(|(first, ..)| *first > rev + 1) {
+            return Objects::unknown();
+        }
+        let mut objects = Objects::default();
+        self.changes.iter().filter(|(r, ..)| *r > rev).for_each(|(.., o)| objects.extend(o));
+        objects
     }
 
     /// Joins the newest undo step into the one before it, so that undo takes both back at once: a change that follows
@@ -239,8 +303,9 @@ impl History {
             return;
         }
         self.join_last();
-        if let [.., (_, before), (_, last)] = self.changes.as_mut_slice() {
+        if let [.., (_, before, objects), (_, last, last_objects)] = self.changes.as_mut_slice() {
             before.extend(last);
+            objects.extend(last_objects);
             self.changes.pop();
         }
     }
@@ -363,13 +428,19 @@ impl History {
     /// Takes the last step back; gives the reason when that would change a protected object or device
     /// (roadmap 2.36) or what another client changed since (2.40), and then the project stays as it was.
     pub fn undo(&mut self, prj: &mut Project) -> Option<String> {
+        if !self.can_undo() {
+            use openecraft_base::error_kind::{coded, ErrorKind};
+            let day = self.cleaned.take()?;
+            return Some(coded(ErrorKind::Refused, openecraft_i18n::tr_fmt!("Not undone: the steps before {} were removed from the history of the project folder", day)));
+        }
         let conflicts = if self.can_undo() { self.engine.undo_conflicts(self.client) } else { Vec::new() };
         if !conflicts.is_empty() {
-            return Some(crate::engine::writes::notice(&conflicts, self.engine.project()));
+            let notice = crate::engine::writes::notice(&conflicts, self.engine.project());
+            return Some(if self.can_undo_rest() { format!("{notice}\n{}", openecraft_i18n::tr("Undo the rest takes back what of the step nobody else changed.")) } else { notice });
         }
         let before = self.protected_before();
         if !self.step_back(prj) {
-            return None;
+            return self.can_undo().then(|| self.drop_unfit());
         }
         let reason = before.and_then(|b| crate::model::protection::refused(&b, prj, crate::model::protection::SET_PROTECTION));
         if reason.is_some() {
@@ -378,12 +449,28 @@ impl History {
         reason
     }
 
+    /// The last step no longer fits the project (one of an earlier session the files lost, a
+    /// project changed behind the engine's back): it and the steps under it are dropped. The notice.
+    fn drop_unfit(&mut self) -> String {
+        use openecraft_base::error_kind::{coded, ErrorKind};
+        self.engine.trim(self.client, 0);
+        self.undo.clear();
+        self.spare = false;
+        coded(ErrorKind::Locked, openecraft_i18n::tr("Not undone: the project no longer holds what this step left").to_string())
+    }
+
+    /// Whether [`History::undo`] is refused for changes of others and [`History::undo_rest`] has something to take back.
+    pub fn can_undo_rest(&self) -> bool {
+        self.can_undo() && self.engine.can_undo_rest(self.client)
+    }
+
     /// Undo the rest (AG-23 step 4, after [`History::undo`] was refused for changes of others):
     /// takes back what of the last step no other client changed since. Gives the notice when
     /// they changed all of it, or the reason of a protection, and then the project stays as it was.
+    /// Without a part to leave out it is [`History::undo`], with its notices.
     pub fn undo_rest(&mut self, prj: &mut Project) -> Option<String> {
-        if !self.can_undo() {
-            return None;
+        if !self.can_undo_rest() {
+            return self.undo(prj);
         }
         let conflicts = self.engine.undo_conflicts(self.client);
         let before = self.protected_before();
@@ -454,7 +541,8 @@ impl History {
     pub fn drop_uncommitted(&mut self, prj: &mut Project) {
         let set = crate::engine::Patch::between(self.engine.project(), prj).map_or_else(ChangeSet::default, |p| ChangeSet::of_patch(&p));
         self.revert_to_committed(prj);
-        self.push_changes(set);
+        // No committed object changed: the project is back where the last event left it.
+        self.push_changes(set, Objects::default());
     }
 
     /// Puts `prj` back to the committed project, dropping what was changed since.

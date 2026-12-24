@@ -25,6 +25,9 @@ fn item(key: &str, class: Class, diameter: f32, points: Vec<V3>) -> RoutedItem {
         laying: crate::routing3d::Laying::Surface,
         controls: Vec::new(),
         control_error: None,
+        automatic: Vec::new(),
+        missed: Vec::new(),
+        follows: None, core: None, ruled: Default::default(), stripped: [0.0; 2],
     }
 }
 
@@ -72,4 +75,23 @@ fn terminations_and_problems() {
     let (infos, problems) = analyse(&prj, &[it], &[]);
     assert_eq!(infos[0].ends[1].termination, Termination::Open);
     assert!(problems.iter().any(|p| p.message.contains("not connected at both ends")));
+}
+
+#[test]
+fn the_shield_of_a_stripped_cable_is_connected_where_its_sheath_ends() {
+    let mut prj = Project::default();
+    let mut e = crate::panel::new_enclosure(&mut prj, "", "+A");
+    e.items.push(crate::panel::PanelItem { id: 77, tag: "-A1".into(), kind: crate::panel::ItemKind::Device, ..Default::default() });
+    prj.layout.enclosures.push(e);
+    prj.cables.push(Cable { tag: "-W5".into(), shielded: Some(true), ..Default::default() });
+    let mut it = item("-W5", Class::Signal, 7.0, vec![[100.0, 400.0, 100.0], [500.0, 400.0, 100.0]]);
+    it.shielded = true;
+    it.ends[0] = End { tag: "-A1".into(), enclosure: Some(0), point: Some([100.0, 400.0, 100.0]), item: Some(77), ..Default::default() };
+    assert!(analyse(&prj, &[it.clone()], &[]).1.is_empty());
+    it.stripped[0] = 210.0;
+    let (_, problems) = analyse(&prj, &[it.clone()], &[]);
+    assert!(problems.len() == 1 && problems[0].message.contains("210 mm at -A1"), "{problems:?}");
+    // Not connected at this end on purpose.
+    prj.cables[0].shield_ends = ShieldEnds::Second;
+    assert!(analyse(&prj, &[it], &[]).1.is_empty());
 }

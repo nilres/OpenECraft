@@ -14,11 +14,22 @@ openecraft-aml = { path = "../openecraft-aml" }
 openecraft-dwg = { path = "../openecraft-dwg" }
 openecraft-epr = { path = "../openecraft-epr" }
 openecraft-epj = { path = "../openecraft-epj" }
+openecraft-fonts = { path = "../openecraft-fonts" }
 openecraft-freecad = { path = "../openecraft-freecad" }
 openecraft-harness-formats = { path = "../openecraft-harness-formats" }
 openecraft-kicad = { path = "../openecraft-kicad" }
 openecraft-pdf = { path = "../openecraft-pdf" }
+openecraft-visio = { path = "../openecraft-visio" }
 serde_json = "1"
+resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+epaint_default_fonts = { version = "0.38", features = ["monochrome_emoji_fonts"] }
+png = "0.18"
+# The encoders of the page pictures: JPG, GIF (the version resvg has) and TIFF.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+gif = "0.13"
+tiff = { version = "0.11", default-features = false, features = ["lzw"] }
 
 [dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "tiff"] }
+openecraft-pdf = { path = "../openecraft-pdf", features = ["test-support"] }
 openecraft-analysis = { path = "../openecraft-analysis" }

@@ -53,7 +53,22 @@ against the schematic (planned, engineered, part differs; also a check and the
 report *Pre-planning*), schematic pages generated from the page macros of the
 devices not engineered yet, and the exchange as CSV / Excel (commands
 `preplanning`, `add_segment`, `plan_device`, …; tools `import_preplanning`,
-`generate_preplanning_pages`).
+`generate_preplanning_pages`). A generated device, or one named with the command
+`refine_planned_device`, is the refinement of its planned device: the planned device
+keeps its ID, is linked to the device by ID (also after a rename of the device) and
+gives it its description and part where the device has none.
+Planning objects are segments and, in a segment, functions, loops, containers and
+connection plans (`create_planning_object`; an object goes into a segment or into a
+container of it, never into a function). Each has a level of detail (`set_planning_level`,
+0 for the roughest); the check `preplanning` reports a level above the setting
+`project.max_planning_level` (3 without a value).
+A planning object can be made from a segment definition (`create_planning_object` with
+`definition`), a library item with the kind of object, default values and nested children;
+the built-in definitions, one per kind, are keyed by the kind (`segment`, `function`, …).
+After a refinement, `refinement_diff` lists the planning values (description, part) changed
+since the transfer; a value changed by hand in the device is a conflict.
+`apply_refinement_update` sets the others in one step and keeps the conflicts. A device that
+is gone is reported by the check `preplanning` and not generated again.
 
 ## Single-line / multi-line engineering
 

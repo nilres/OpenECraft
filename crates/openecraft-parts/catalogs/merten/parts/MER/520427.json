@@ -1,0 +1,48 @@
+{
+  "id": "a4878077e69d3aacd07004db49fb1888",
+  "name": "MER.520427",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MER.520427",
+  "item": {
+    "number": "MER.520427",
+    "type_number": "520427",
+    "order_number": "520427",
+    "manufacturer": "Merten",
+    "supplier": "",
+    "description": "Cooker connection box, flush-mounted, flat, five double terminals 2.5 mm², for 70 mm flush boxes with extension claws, polar white, 86 x 86 x 42 mm",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Device connection box",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "400 V AC",
+    "current": "16 A",
+    "power": "",
+    "tech_data": "Mounting height: 600 mm\nTerminals: 5 double terminals 2.5 mm²\nColour: polar white\nFlush box: 70 mm with extension claws",
+    "certificates": "",
+    "datasheet": "",
+    "width": 86,
+    "height": 86,
+    "depth": 42,
+    "weight": 0.09,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "L1 L2 L3 N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

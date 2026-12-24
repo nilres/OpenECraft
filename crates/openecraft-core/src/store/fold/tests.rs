@@ -47,6 +47,17 @@ impl Faulty {
     fn new(fs: &Arc<MemoryFs>) -> Faulty {
         Faulty { fs: fs.clone(), fail_after: Mutex::new(None), held: Mutex::new((String::new(), 0)), writes_fail_from: Mutex::new(None), renames: Mutex::new(0) }
     }
+
+    /// Counts a write of `writes_fail_from`.
+    fn room(&self) -> io::Result<()> {
+        if let Some(n) = self.writes_fail_from.lock().unwrap().as_mut() {
+            if *n == 0 {
+                return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
+            }
+            *n -= 1;
+        }
+        Ok(())
+    }
 }
 
 impl FileSystem for Faulty {
@@ -54,15 +65,14 @@ impl FileSystem for Faulty {
         self.fs.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
-        if let Some(n) = self.writes_fail_from.lock().unwrap().as_mut() {
-            if *n == 0 {
-                return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
-            }
-            *n -= 1;
-        }
+        self.room()?;
         self.fs.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        // The file the time of the folder is taken from is empty.
+        if !bytes.is_empty() {
+            self.room()?;
+        }
         self.fs.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
@@ -511,6 +521,48 @@ fn a_host_that_lost_the_lease_in_the_middle_of_a_repair_removes_nothing() {
     assert_eq!(fs.read(&dir.join(STAGED)).unwrap(), live, "and so does its journal");
 }
 
+/// A staged step with the folded number, stopped after its journal and its first file.
+fn stopped_staged() -> (Arc<MemoryFs>, PathBuf) {
+    let (fs, dir) = leased();
+    let faulty = Faulty::new(&fs);
+    *faulty.fail_after.lock().unwrap() = Some(2);
+    let (mut writes, removes) = step();
+    writes.push(("journal/seq.json".into(), b"7".to_vec()));
+    assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).unwrap_err().journaled);
+    (fs, dir)
+}
+
+#[test]
+fn a_file_changed_after_the_crash_is_not_overwritten_by_the_staged_step() {
+    for by_new_host in [false, true] {
+        let (fs, dir) = stopped_staged();
+        fs.write(&dir.join("project.json"), b"their index").unwrap();
+        fs.write(&dir.join("pages/3.json"), b"their 3").unwrap();
+        let own = if by_new_host { move_aside(&fs, &dir) } else { 1 };
+        let done = recover_as(&*fs, &dir, Some(own), &quick()).unwrap().unwrap();
+        assert_eq!(done.damaged, ["project.json", "pages/3.json"]);
+        assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("their index"));
+        assert_eq!(read(&*fs, &dir, "pages/3.json").as_deref(), Some("their 3"));
+        assert_eq!(read(&*fs, &dir, "data/devices.json").as_deref(), Some("new devices"), "the others are finished");
+        assert_eq!(read(&*fs, &dir, "journal/seq.json"), None, "the lines do not count as folded");
+        assert!(!fs.exists(&dir.join(STAGED)) && entries(&fs, &lease::fence(&dir, own)).is_empty());
+    }
+    // Without changes of others the number follows its files.
+    let (fs, dir) = stopped_staged();
+    assert_eq!(recover_as(&*fs, &dir, Some(1), &quick()).unwrap().map(|done| done.damaged), Some(Vec::new()));
+    assert_eq!(read(&*fs, &dir, "journal/seq.json").as_deref(), Some("7"));
+}
+
+#[test]
+fn a_staged_file_that_lost_its_bytes_keeps_the_folded_number_back() {
+    let (fs, dir) = stopped_staged();
+    fs.write(&lease::fence(&dir, 1).join("w1"), b"new dev").unwrap();
+    assert_eq!(recover_as(&*fs, &dir, Some(1), &quick()).unwrap().map(|done| done.damaged), Some(vec!["data/devices.json".to_string()]));
+    assert_eq!(read(&*fs, &dir, "data/devices.json"), None);
+    assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("new index"));
+    assert_eq!(read(&*fs, &dir, "journal/seq.json"), None, "its line is replayed");
+}
+
 /// A step stopped after its journal and its first file.
 fn stopped() -> (Arc<MemoryFs>, PathBuf) {
     let (fs, dir) = folder();
@@ -617,4 +669,144 @@ fn a_page_changed_again_after_a_stopped_step_is_no_file_of_another_program() {
     assert_eq!(store.commit_folded(&changes, Some(2), &quick(), None).unwrap().foreign, 0);
     let read = ProjectFolderStore::open_in(&plain, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.pages[1].name, "Second");
+}
+
+/// A project folder of split layout 8 (folder layout 25) on a memory file system, with its project.
+fn folder_of_layout_8(format: crate::model::FileFormat) -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
+    let mem = MemoryFs::shared();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let plain: Fs = mem.clone();
+    let prj = crate::storage::with_keyed_maps(crate::sample::demo_project());
+    ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
+    let index = PathBuf::from("/plant/project.json");
+    let mut node: serde_json::Value = serde_json::from_slice(&mem.read(&index).unwrap()).unwrap();
+    node["project"]["format"] = format.number().into();
+    mem.write(&index, crate::storage::canonical(&node).unwrap().as_slice()).unwrap();
+    (mem, manifest, prj)
+}
+
+/// The formats a folder of layout 8 was written in: by the builds before the store form by ID and by
+/// those of its first steps.
+const LAYOUT_8_FORMATS: [crate::model::FileFormat; 2] = [crate::model::PROP_IDS_FORMAT, crate::model::FORMAT];
+
+/// The files of the tables by device in `mem` named by the tag of a device of `prj` (layouts before 9).
+fn tag_named(mem: &MemoryFs, prj: &crate::model::Project) -> Vec<String> {
+    let stems: Vec<String> = prj.complete().names.iter().map(|(tag, _)| format!("/{}.json", crate::storage::file_stem(tag))).collect();
+    let files = mem.files().into_iter().map(|p| p.to_string_lossy().replace('\\', "/"));
+    files.filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.contains(&format!("/data/{f}/"))) && stems.iter().any(|s| p.ends_with(s.as_str()))).collect()
+}
+
+/// The tables by device, the layings and the fluid links of a project as the exchange form writes them.
+fn keyed(prj: &crate::model::Project) -> serde_json::Value {
+    serde_json::json!([prj.devices, prj.strips, prj.plugs, prj.plc_cards, prj.layout.laying, prj.fluid.links])
+}
+
+/// A project folder of split layout 9 (folder layout 26) on a memory file system, with its project.
+fn folder_of_layout_9() -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
+    let mem = MemoryFs::shared();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let plain: Fs = mem.clone();
+    let prj = crate::storage::with_keyed_maps(crate::sample::demo_project());
+    ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_9(&*mem, &manifest, &prj);
+    (mem, manifest, prj)
+}
+
+/// The files of the tables by device in `mem` with a row each (layouts before 10).
+fn row_files(mem: &MemoryFs) -> Vec<String> {
+    let files = mem.files().into_iter().map(|p| p.to_string_lossy().replace('\\', "/"));
+    files.filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.split_once(&format!("/data/{f}/")).is_some_and(|(_, rest)| rest.contains('/')))).collect()
+}
+
+#[test]
+fn an_upgrade_of_a_folder_of_layout_26_killed_at_any_step_reopens_with_the_same_project() {
+    let (mut journaled, mut before) = (0, 0);
+    for killed_after in 1.. {
+        let (mem, manifest, prj) = folder_of_layout_9();
+        assert!(!row_files(&mem).is_empty());
+        let faulty = Arc::new(Faulty::new(&mem));
+        let fs: Fs = faulty.clone();
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        let base = store.load().unwrap().project;
+        assert_eq!(keyed(&base), keyed(&prj));
+        *faulty.fail_after.lock().unwrap() = Some(killed_after);
+        let set = store.changes(Some(&base), &base, true).unwrap();
+        let Err(stopped) = store.commit_folded(&set, None, &quick(), None) else {
+            // Done: the rows in group files, none a file each.
+            assert_eq!(row_files(&mem), Vec::<String>::new());
+            break;
+        };
+        let plain: Fs = mem.clone();
+        let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+        let read = store.load().unwrap().project;
+        assert_eq!(keyed(&read), keyed(&prj), "{killed_after}");
+        assert_eq!(store.pages_stale(&read).unwrap(), !stopped.journaled, "{killed_after}");
+        if stopped.journaled {
+            journaled += 1;
+            assert_eq!(row_files(&mem), Vec::<String>::new(), "{killed_after}");
+        } else {
+            before += 1;
+        }
+    }
+    assert!(journaled > 0 && before > 0, "{journaled} {before}");
+}
+
+#[test]
+fn an_upgrade_killed_before_its_journal_leaves_the_folder_of_the_older_layout() {
+    for format in LAYOUT_8_FORMATS {
+        let (mem, manifest, prj) = folder_of_layout_8(format);
+        assert!(!tag_named(&mem, &prj).is_empty());
+        // The files of the project: not the journal, the lock, the cache or the backup of the session.
+        // The manifest names the new layout before any file is written (`ProjectFolder::stamp`).
+        let own = |p: &PathBuf| ["project.json", "/data/", "/pages/"].iter().any(|part| p.to_string_lossy().replace('\\', "/").contains(part));
+        let before = mem.files().into_iter().filter(own).map(|p| (p.clone(), mem.read(&p).unwrap())).collect::<Vec<_>>();
+        let faulty = Arc::new(Faulty::new(&mem));
+        let fs: Fs = faulty.clone();
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        let base = store.load().unwrap().project;
+        assert!(store.pages_stale(&base).unwrap());
+        *faulty.writes_fail_from.lock().unwrap() = Some(3);
+        let set = store.changes(Some(&base), &base, true).unwrap();
+        assert!(!store.commit_folded(&set, None, &quick(), None).unwrap_err().journaled);
+        // Every file is as it was: reopened, the project of the older layout, still to be upgraded.
+        let plain: Fs = mem.clone();
+        let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+        let read = store.load().unwrap().project;
+        assert_eq!(keyed(&read), keyed(&prj));
+        assert!(store.pages_stale(&read).unwrap());
+        let changed: Vec<_> = before.iter().filter(|(p, content)| mem.read(p).ok().as_ref() != Some(content)).map(|(p, _)| p).collect();
+        assert!(changed.is_empty() && mem.files().into_iter().filter(own).count() == before.len(), "{format}: {changed:?}");
+    }
+}
+
+#[test]
+fn an_upgrade_killed_at_any_step_reopens_with_the_same_project() {
+    for format in LAYOUT_8_FORMATS {
+        let (mut journaled, mut before) = (0, 0);
+        for killed_after in 1.. {
+            let (mem, manifest, prj) = folder_of_layout_8(format);
+            let faulty = Arc::new(Faulty::new(&mem));
+            let fs: Fs = faulty.clone();
+            let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+            let base = store.load().unwrap().project;
+            *faulty.fail_after.lock().unwrap() = Some(killed_after);
+            let set = store.changes(Some(&base), &base, true).unwrap();
+            let Err(stopped) = store.commit_folded(&set, None, &quick(), None) else { break };
+            // Reopened: the same project; after the journal the next open finishes the step, before it the folder is still to be upgraded.
+            let plain: Fs = mem.clone();
+            let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+            let read = store.load().unwrap().project;
+            assert_eq!(keyed(&read), keyed(&prj), "{killed_after}");
+            assert_eq!(store.pages_stale(&read).unwrap(), !stopped.journaled, "{killed_after}");
+            assert!(!mem.exists(&manifest.parent().unwrap().join(JOURNAL)), "{killed_after}");
+            if stopped.journaled {
+                journaled += 1;
+                assert_eq!(tag_named(&mem, &prj), Vec::<String>::new(), "{format} {killed_after}");
+            } else {
+                before += 1;
+            }
+        }
+        assert!(journaled > 0 && before > 0, "{format}: {journaled} {before}");
+    }
 }

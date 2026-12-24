@@ -69,7 +69,7 @@ impl App {
                 ui.label(tr("Clearance (mm)"));
                 ui.add(egui::DragValue::new(&mut gap).range(0.5..=10.).clamp_existing_to_range(false).speed(0.1));
             });
-            let labels = render::preview_core_labels(&self.session.prj, pi, id, before, gap);
+            let labels = render::preview_core_labels(&self.session.prj, pi, &openecraft_core::netlist::wire_cores_on_page(&self.session.analysis.connections, pi), id, before, gap);
             let conflicts = labels.iter().filter(|l| l.conflict).count();
             ui.label(tr_fmt!("{} core labels; {} placement conflicts", labels.len(), conflicts));
             if conflicts > 0 { ui.colored_label(crate::style::warning(), tr("No clear placement found. Change the side or clearance, or move the labels individually.")); }
@@ -117,7 +117,7 @@ impl App {
         let base = self.page_id().and_then(|page| self.editor.coords.base_text(page));
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr("x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape"));
-            let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(tr("x y")));
+            let r = ui.add(openecraft_ui::ui_kit::text_field(ui, &mut text, 220.0).hint_text(tr("x y")));
             if focus {
                 r.request_focus();
             }

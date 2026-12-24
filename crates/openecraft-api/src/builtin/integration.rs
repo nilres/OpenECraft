@@ -3,13 +3,17 @@
 //! mapping), a preview of imported changes and conflict detection; boards and symbols
 //! of KiCad.
 
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::engine::TypedOp;
 use openecraft_integration::integration::{self, Profile, Unplaced};
 use openecraft_kicad::kicad;
+use openecraft_core::fsys::FileSystem;
+use openecraft_core::interchange;
+use openecraft_core::model::integration::{ExportProfile, ImportScheme};
 use openecraft_core::model::Project;
+use openecraft_core::store::library_sync;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -22,9 +26,31 @@ impl Plugin for Integration {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for c in integration::CONNECTORS {
+            reg.own_merger(
+                c.id,
+                c.title,
+                c.reads,
+                vec![PROFILE, DATE],
+                |prj, an, bytes, a| {
+                    let mapping = match a.str("profile").map(str::trim).filter(|n| !n.is_empty()) {
+                        Some(name) => prj.integration.profile(name).ok_or_else(|| tr_fmt!("The project has no integration profile {}", name))?.mapping.clone(),
+                        None => BTreeMap::new(),
+                    };
+                    integration::propose(prj, an, c, bytes, &mapping)
+                },
+                |prj, an, proposal, a| {
+                    integration::apply_proposal(prj, an, c, proposal, a.str("date").unwrap_or_default());
+                    Ok(())
+                },
+            );
+        }
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
+
+const PROFILE: Param = optional("profile", Kind::Str, tr_const!("Integration profile of the project with the column names of the other system, e.g. SAP (empty: the usual names)"));
+const DATE: Param = optional("date", Kind::Str, tr_const!("Date of the import in the exchange log"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -104,7 +130,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param(
             "scheme",
             Kind::Object,
-            tr_const!("The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); conversion steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new"),
+            tr_const!("The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); convert is an expression of the format language over value, the text of the column, e.g. upper(trim(value))"),
         )],
         run: set_import_scheme,
     },
@@ -156,6 +182,32 @@ fn set_import_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let scheme: openecraft_core::model::integration::ImportScheme = serde_json::from_value(value).map_err(|e| tr_fmt!("Parameter {} has the wrong type", format!("scheme: {e}")))?;
     let name = scheme.name.clone();
     ctx.edit(|prj| openecraft_core::interchange::put_scheme(prj, scheme).map(|()| json!({ "scheme": name, "schemes": prj.integration.import_schemes.len() })))
+}
+
+/// The import scheme `name` of the project, else that of its company library
+/// (`library_sync::company_items` on `fs`): the project's own wins. `import_into` reads it.
+pub fn import_scheme(fs: &dyn FileSystem, prj: &Project, name: &str) -> Result<ImportScheme, String> {
+    let own = interchange::scheme(prj, name);
+    if own.is_ok() {
+        return own.cloned();
+    }
+    match library_sync::company_items(fs, prj, &["import_scheme"])? {
+        Some(company) => interchange::scheme(&company, name).cloned(),
+        None => own.cloned(),
+    }
+}
+
+/// The export profile `name` of the project, else that of its company library: the project's own
+/// wins. `export` reads it.
+pub fn export_profile(fs: &dyn FileSystem, prj: &Project, name: &str) -> Result<ExportProfile, String> {
+    let own = interchange::profile(prj, name);
+    if own.is_ok() {
+        return own.cloned();
+    }
+    match library_sync::company_items(fs, prj, &["export_profile"])? {
+        Some(company) => interchange::profile(&company, name).cloned(),
+        None => own.cloned(),
+    }
 }
 
 pub fn connector(a: &Args) -> Result<&'static integration::Connector, String> {

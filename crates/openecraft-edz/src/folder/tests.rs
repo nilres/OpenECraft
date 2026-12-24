@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn references_only_select_indexed_macros_and_ambiguity_is_reported() {
-    let folder = Folder { macros: vec!["catalog/a/test.ema".into(), "catalog/b/test.ema".into()], xml: Vec::new(), pictures: Vec::new() };
+    let folder = Folder { macros: vec!["catalog/a/test.ema".into(), "catalog/b/test.ema".into()], xml: Vec::new(), pictures: Vec::new(), documents: Vec::new() };
     assert_eq!(folder.resolve("$(MD_MACROS)\\b\\TEST.ema", Path::new("catalog/db.xml")).unwrap(), Path::new("catalog/b/test.ema"));
     assert!(folder.resolve("test.ema", Path::new("catalog/db.xml")).is_err());
     assert!(folder.resolve("../missing.ema", Path::new("catalog/db.xml")).is_err());
@@ -54,7 +54,7 @@ fn a_part_file_of_an_unpacked_edz_is_read_with_its_points_drilling_and_picture()
     assert_eq!(p.mounting_data.cutouts[0].shape, openecraft_parts::Cutout::Rect { w: 197.0, h: 141.0 });
     assert!(!p.picture.is_empty(), "a small copy of the picture");
     assert_eq!(p.model_3d.as_ref().map(|m| m.size()), Some([214.0, 158.0, 40.0]), "from the 3D macro");
-    assert_eq!(edz.files.iter().map(|f| (f.name.as_str(), f.kind)).collect::<Vec<_>>(), [("hmi.png", AttachmentKind::Image)]);
+    assert_eq!(edz.files.iter().map(|f| (f.name.as_str(), f.kind)).collect::<Vec<_>>(), [("hmi.png", AttachmentKind::Image), ("hmi_3D.ema", AttachmentKind::Other)], "the picture and the 3D macro, as an EDZ file attaches them");
     // The same when the article is picked from the indexed folder.
     let single = index(&root).unwrap().part("SIE.HMI").unwrap();
     assert_eq!(single.parts[0].connection_points, p.connection_points);
@@ -330,6 +330,65 @@ fn the_kept_macros_follow_the_reference_and_the_mappings() {
     std::fs::remove_file(root.join("Family.ema")).unwrap();
     assert_eq!(key(&article.load(&[2], &[]).unwrap()), first);
     let mapping = openecraft_core::symlib::UserSymbol { key: "mapped".into(), ..Default::default() };
-    assert!(article.load(&[2], &[mapping]).is_err());
+    // The macro is gone: the part notes it, the others of a catalog are still read.
+    let again = article.load(&[2], &[mapping]).unwrap();
+    assert!(again.parts[0].eplan_variants[0]["error"].as_str().is_some_and(|e| !e.is_empty()));
+    assert!(again.files.is_empty());
+    std::fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn a_window_macro_named_ems_is_found_in_an_unpacked_edz() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-ems-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let part = root.join("items/partxml/FES.8143163.part.xml");
+    let ems = root.join("items/macro/Festo/CMMT-AS-C2-3A-MP-S1.ems");
+    for dir in [part.parent().unwrap(), ems.parent().unwrap()] {
+        std::fs::create_dir_all(dir).unwrap();
+    }
+    std::fs::write(&part, br#"<partsmanagement><part P_ARTICLE_PARTNR="FES.8143163" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Festo\CMMT-AS-C2-3A-MP-S1.ems"/></partsmanagement>"#).unwrap();
+    std::fs::write(
+        &ems,
+        br#"<EplanPxfRoot Name="CMMT-AS-C2-3A-MP-S1" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="1" A185="1" A194="X9A"><S61x183 A1061="1"/></O17></O26></O4></MacroVariant></EplanPxfRoot>"#,
+    )
+    .unwrap();
+    let path = std::path::absolute(&part).unwrap();
+    let edz = read_file(&path, &std::fs::read(&path).unwrap()).unwrap();
+    assert!(edz.parts[0].eplan_variants.iter().any(|v| v["symbol"].is_object()), "{:?}", edz.parts[0].eplan_variants);
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn a_further_variant_is_picked_by_its_number_whole_with_its_picture_and_accessory_list() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-variants-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(&root).unwrap();
+    let write = |name: &str, data: &[u8]| std::fs::write(root.join(name), data).unwrap();
+    write(
+        "ACME.K1.part.xml",
+        br#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1" P_ARTICLE_DESCR1="Contactor" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_WIDTH="45">
+            <accessoryposition partnr="ACME.SET" necessary="1" pos="1"/>
+            <variant P_ARTICLE_VARIANT="1" P_ARTICLE_PICTUREFILE="$(MD_IMG)\k1.png"/>
+            <variant P_ARTICLE_VARIANT="2" P_ARTICLE_VOLTAGE="230 V" P_ARTICLE_PICTUREFILE="$(MD_IMG)\k1-v2.png"/></part></partsmanagement>"#,
+    );
+    // The accessory list in a file of its own, named after it.
+    write("ACME.SET.xml", br#"<partsmanagement><accessorylist P_PART_ACCESSORYLIST_NAME="ACME.SET" P_ARTICLEACCESSORYLIST_INSERT_COMPLETE="1"><accessorylistposition partnr="ACME.CLIP" pos="1"/></accessorylist></partsmanagement>"#);
+    for (name, colour) in [("k1.png", [0, 90, 160, 255]), ("k1-v2.png", [200, 20, 20, 255])] {
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::RgbaImage::from_pixel(60, 30, image::Rgba(colour)).write_to(&mut png, image::ImageFormat::Png).unwrap();
+        write(name, &png.into_inner());
+    }
+    let path = std::path::absolute(root.join("ACME.K1.part.xml")).unwrap();
+    let edz = read_file(&path, &std::fs::read(&path).unwrap()).unwrap();
+    assert_eq!(edz.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.K1", "ACME.K1-V2"]);
+    assert_eq!(edz.parts[0].required_accessories, ["ACME.CLIP"], "the list, not its name as a part number");
+    let single = index(&root).unwrap().part("ACME.K1-V2").unwrap();
+    let v2 = &single.parts[0];
+    // Picked alone, the variant is whole: it needs no base part.
+    assert_eq!((v2.number.as_str(), v2.description.as_str(), v2.manufacturer.as_str(), v2.width, v2.voltage.as_str(), v2.variant_of.as_str()), ("ACME.K1-V2", "Contactor", "ACME", 45.0, "230 V", "ACME.K1"));
+    assert_eq!(v2.required_accessories, ["ACME.CLIP"]);
+    assert!(!v2.picture.is_empty() && v2.picture != edz.parts[0].picture, "its own picture");
+    assert_eq!(edz.parts[1].picture, v2.picture);
     std::fs::remove_dir_all(root).unwrap();
 }

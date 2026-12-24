@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "properties": {
+      "mate": {
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "title": "data.plugs",
+  "type": "object"
+}

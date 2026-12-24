@@ -142,7 +142,8 @@ fn the_same_property_of_an_object_is_a_conflict_with_the_line_value_to_take() {
     let mut p = before.clone();
     p.pages[0].texts[0].text = "Valve".into();
     let report = replay_all(&mut p, &[line]);
-    assert_eq!(p.pages[0].texts[0], text(17, "Valve", 3.5), "nothing of a conflicting op is put");
+    assert_eq!(p.pages[0].texts[0], text(17, "Valve", 4.0), "the size only the line changed is put");
+    assert_eq!((report.merged, report.conflicts.len()), (1, 1));
     assert_eq!(report.conflicts[0].property, "/text/text", "the kind of the object, then the property");
     report.conflicts[0].ours.as_ref().unwrap().apply(&mut p).unwrap();
     assert_eq!(p.pages[0].texts[0], text(17, "Pump 2", 4.0));
@@ -262,6 +263,91 @@ fn replayed_as_theirs_a_conflict_takes_the_lines_value_before_the_next_op_of_the
 }
 
 #[test]
+fn a_conflict_gives_the_files_value_and_the_journals_value_of_its_property() {
+    use serde_json::json;
+    // A property of its own: the values as they are.
+    let mut p = project();
+    let rename = TypedOp::SetProp { object: PAGE, page: PROJECT, prop: PropRef::PageName, before: Value::Text("1".into()), after: Value::Text("Ours".into()) };
+    p.pages[0].name = "Theirs".into();
+    let report = replay_all(&mut p, &[line(1, vec![rename])]);
+    assert_eq!(report.conflicts[0].values(&p), (Some(json!("Theirs")), Some(json!("Ours"))));
+    // An object changed whole: the values of the paths that differ.
+    let before = project();
+    let mut ours = before.clone();
+    ours.pages[0].texts[0].text = "Pump 2".into();
+    ours.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    let report = replay_all(&mut p, &[line_between(1, &before, &ours)]);
+    assert_eq!(report.conflicts[0].values(&p), (Some(json!("Valve")), Some(json!("Pump 2"))));
+    // An object another program deleted: no value of the files, and no op to take the journal's.
+    let mut ours = before.clone();
+    ours.pages[0].symbols[2].pos = P { x: 31.0, y: 0.0 };
+    let mut p = before.clone();
+    p.pages[0].symbols.pop();
+    let report = replay_all(&mut p, &[line_between(1, &before, &ours)]);
+    let (files, journal) = report.conflicts[0].values(&p);
+    assert!(files.is_none() && report.conflicts[0].ours.is_none());
+    assert_eq!(journal.and_then(|j| j.pointer("/x").cloned()), Some(json!(31.0)));
+    // A delete of an object changed meanwhile: the journal's value is none.
+    let mut p = project();
+    let deleted = TypedOp::delete(&p, 17).unwrap();
+    p.pages[0].texts[0].text = "Valve".into();
+    let report = replay_all(&mut p, &[line(1, vec![deleted])]);
+    let (files, journal) = report.conflicts[0].values(&p);
+    assert!(files.is_some() && journal.is_none(), "{files:?} {journal:?}");
+}
+
+#[test]
+fn settled_conflicts_are_one_per_property_with_ops_over_the_project_after_the_replay() {
+    // Two lines rename the page, a pull renamed it otherwise: one conflict, the last line's value.
+    let mut p = project();
+    let rename = |before: &str, after: &str| TypedOp::SetProp { object: PAGE, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before.into()), after: Value::Text(after.into()) };
+    p.pages[0].name = "T".into();
+    let mut report = replay_all(&mut p, &[line(1, vec![rename("", "A")]), line(2, vec![rename("A", "B")])]);
+    report.settle(&p);
+    assert_eq!(report.conflicts.len(), 1, "{:?}", report.conflicts);
+    assert_eq!(report.conflicts[0].seq, 2);
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut p.clone()).unwrap();
+    // A line conflicts on the text, a later one changes the size of the same text: the op of the first fits the project after both.
+    let before = project();
+    let mut first = before.clone();
+    first.pages[0].texts[0].text = "A".into();
+    let mut second = first.clone();
+    second.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    let mut report = replay_all(&mut p, &[line_between(1, &before, &first), line_between(2, &first, &second)]);
+    assert_eq!(p.pages[0].texts[0], text(17, "Valve", 4.0));
+    report.settle(&p);
+    assert_eq!(report.conflicts.len(), 1);
+    let mut taken = p.clone();
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut taken).unwrap();
+    assert_eq!(taken.pages[0].texts[0], text(17, "A", 4.0));
+}
+
+#[test]
+fn a_conflict_taken_after_another_of_its_object_is_built_over_the_project_then() {
+    let before = project();
+    let mut first = before.clone();
+    first.pages[0].texts[0].text = "A".into();
+    let mut second = first.clone();
+    second.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    p.pages[0].texts[0].size = 5.0;
+    let mut report = replay_all(&mut p, &[line_between(1, &before, &first), line_between(2, &first, &second)]);
+    report.settle(&p);
+    assert_eq!(report.conflicts.len(), 2, "{:?}", report.conflicts);
+    let mut taken = p.clone();
+    for c in &report.conflicts {
+        assert!(matches!(c.take(&mut taken), Retaken::Put(_)));
+    }
+    assert_eq!(taken.pages[0].texts[0], text(17, "A", 4.0));
+    assert!(matches!(report.conflicts[0].take(&mut taken), Retaken::Already));
+}
+
+#[test]
 fn a_counter_is_raised_once_and_never_taken_back() {
     let allocate = |before, after| TypedOp::Allocate { group: "device".into(), scope: "K".into(), value: "-K3".into(), before, after };
     let counter = |p: &Project| p.numbering.counter("device", "K");
@@ -279,4 +365,315 @@ fn a_counter_is_raised_once_and_never_taken_back() {
     p.numbering.set_counter("device", "K", Some(1));
     let behind = replay_all(&mut p, &[line(3, vec![allocate(Some(3), Some(4))])]);
     assert_eq!((counter(&p), behind.merged), (Some(4), 1));
+}
+
+/// A line of version 2 names devices by id: the replay names them by the tags the project has
+/// for them, after the ops before them; an id the project lacks is a conflict (roadmap 2.2b PR 5).
+#[test]
+fn devices_named_by_id_are_replayed_by_their_tags() {
+    let mut p = project();
+    p.names.insert("-K1".into(), 77);
+    p.names.insert("-K2".into(), 78);
+    p.pages[0].symbols[0].set_tag("-K1");
+    let row = crate::model::DeviceData { description: "Pump".into(), ..Default::default() };
+    let text = line(1, vec![
+        TypedOp::Device { tag: "-K1".into(), id: None, before: None, after: Some(Box::new(row.clone())) },
+        TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolTag, before: Value::Text("-K1".into()), after: Value::Text("-K2".into()) },
+        TypedOp::Device { tag: "-K9".into(), id: None, before: None, after: Some(Box::new(row.clone())) },
+    ])
+    .to_json();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    v["v"] = 2.into();
+    v["ops"][0]["typed"]["device"]["tag"] = 77.into();
+    v["ops"][1]["typed"]["set_prop"]["after"]["text"] = 78.into();
+    v["ops"][2]["typed"]["device"]["tag"] = 99.into();
+    let read: Line = serde_json::from_value(v).unwrap();
+    let report = replay_all(&mut p, std::slice::from_ref(&read));
+    assert_eq!(p.devices.get("-K1"), Some(&row));
+    assert_eq!(p.pages[0].symbols[0].tag, "-K2");
+    assert_eq!((report.applied, report.conflicts.len()), (2, 1));
+    assert_eq!((report.conflicts[0].target.as_str(), report.conflicts[0].property.as_str()), ("device:?99", "id"));
+    assert!(p.devices.get("?99").is_none() && p.devices.len() == 1, "no row under an id the project lacks");
+    let again = replay_all(&mut p, &[read]);
+    assert_eq!((again.applied, again.already), (0, 2), "replayed twice, the same project");
+}
+
+/// A project with the device -K1 (id 77) and its row.
+fn with_device() -> Project {
+    let mut p = project();
+    p.names.insert("-K1".into(), 77);
+    p.devices.insert("-K1".into(), crate::model::DeviceData { description: "Pump".into(), ..Default::default() });
+    p.adopt_device_id("-K1");
+    p
+}
+
+/// A line of version 1 names the device row by its tag only: it replays as before the id form.
+#[test]
+fn a_device_row_of_a_line_of_version_1_is_replayed_by_its_tag() {
+    let mut p = with_device();
+    let v1 = r#"{"v":1,"seq":1,"client":"1","session":"a1b2","time":"2026-12-03T14:05:09.120Z","front_end":"editor","command":"test","ops":[{"typed":{"device":{"tag":"-K1","before":{"description":"Pump"},"after":{"description":"Fan"}}}}]}"#;
+    let read: Line = serde_json::from_str(v1).unwrap();
+    assert!(matches!(&read.ops[0], LineOp::Typed(TypedOp::Device { id: None, .. })));
+    let report = replay_all(&mut p, std::slice::from_ref(&read));
+    assert_eq!((report.applied, report.conflicts.len()), (1, 0));
+    assert_eq!(p.devices.get("-K1").unwrap().description, "Fan");
+}
+
+/// A line of version 2 carries the id of the device of a row op: a device renamed between the
+/// write and the replay is still the one changed, deleted or given back by an undo, and a second
+/// replay finds all done (roadmap 2.2b PR 5).
+#[test]
+fn a_device_row_of_version_2_follows_its_id_to_a_renamed_device() {
+    let base = with_device();
+    let mut changed = base.clone();
+    changed.devices.get_mut("-K1").unwrap().description = "Fan".into();
+    let edit = line_between(1, &base, &changed);
+    assert!(edit.to_json().contains(r#""tag":"-K1","id":77"#), "{}", edit.to_json());
+    let mut gone = changed.clone();
+    gone.devices.remove("-K1");
+    gone.names.remove("-K1");
+    let delete = line_between(2, &changed, &gone);
+    let undo = line(3, delete.ops.iter().rev().map(|op| match op {
+        LineOp::Typed(op) => op.inverse(),
+        _ => unreachable!(),
+    }).collect());
+    let read = |l: &Line| serde_json::from_str::<Line>(&l.to_json()).unwrap();
+    let (edit, delete, undo) = (read(&edit), read(&delete), read(&undo));
+
+    let mut p = base.clone();
+    TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }.apply(&mut p).unwrap();
+    let report = replay_all(&mut p, std::slice::from_ref(&edit));
+    assert_eq!((report.applied, report.conflicts.len()), (1, 0), "{:?}", report.conflicts);
+    assert_eq!((p.devices.get("-K2").unwrap().description.as_str(), p.devices.get("-K1")), ("Fan", None));
+    assert_eq!(replay_all(&mut p, std::slice::from_ref(&edit)).already, 1, "replayed twice, the same project");
+
+    let report = replay_all(&mut p, std::slice::from_ref(&delete));
+    assert_eq!((report.applied, report.conflicts.len()), (2, 0), "{:?}", report.conflicts);
+    assert!(p.devices.get("-K2").is_none() && p.names.get("-K2").is_none());
+    let again = replay_all(&mut p, std::slice::from_ref(&delete));
+    assert_eq!((again.applied, again.already, again.conflicts.len()), (0, 2, 0), "{:?}", again.conflicts);
+
+    // The undo gives the device back under the tag of the line: its id is free again.
+    let report = replay_all(&mut p, std::slice::from_ref(&undo));
+    assert_eq!((report.applied, report.conflicts.len()), (2, 0), "{:?}", report.conflicts);
+    assert_eq!((p.names.get("-K1"), p.devices.get("-K1").map(|d| d.description.as_str())), (Some(&77), Some("Fan")));
+}
+
+/// A row op of version 2 whose device is gone while another device holds its tag is a conflict,
+/// not a change of that other device.
+#[test]
+fn a_device_row_of_version_2_never_changes_another_device_of_its_tag() {
+    let base = with_device();
+    let mut changed = base.clone();
+    changed.devices.get_mut("-K1").unwrap().description = "Fan".into();
+    let edit = line_between(1, &base, &changed);
+    let mut p = base.clone();
+    p.names.insert("-K1".into(), 88);
+    p.adopt_device_id("-K1");
+    let report = replay_all(&mut p, &[edit]);
+    assert_eq!((report.applied, report.conflicts.len()), (0, 1));
+    assert_eq!(p.devices.get("-K1").unwrap().description, "Pump");
+}
+
+/// A row created in a step carries the id the step binds to its tag: the create line replayed again
+/// after the device was renamed finds it done, rather than creating a second row under the old tag.
+#[test]
+fn a_created_device_row_replayed_after_a_rename_is_not_created_again() {
+    let base = project();
+    let create = line_between(1, &base, &with_device());
+    assert!(create.to_json().contains(r#""tag":"-K1","id":77"#), "{}", create.to_json());
+    let create: Line = serde_json::from_str(&create.to_json()).unwrap();
+    let mut p = base.clone();
+    let report = replay_all(&mut p, std::slice::from_ref(&create));
+    assert_eq!((report.applied, report.conflicts.len()), (2, 0), "{:?}", report.conflicts);
+    TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }.apply(&mut p).unwrap();
+    let again = replay_all(&mut p, std::slice::from_ref(&create));
+    assert_eq!((again.applied, again.already, again.conflicts.len()), (0, 2, 0), "{:?}", again.conflicts);
+    assert!(p.devices.get("-K1").is_none() && p.names.get("-K1").is_none());
+    assert_eq!(p.devices.get("-K2").map(|d| d.description.as_str()), Some("Pump"));
+}
+
+/// Only the tag of a symbol may name a device by id: an id read for the text of another property
+/// is a conflict, never a text with the mark of an id in the project.
+#[test]
+fn an_id_in_the_text_of_another_property_is_a_conflict() {
+    let mut p = project();
+    p.names.insert("-K1".into(), 77);
+    let text = line(1, vec![TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolLabel, before: Value::Text(String::new()), after: Value::Text("-K1".into()) }]).to_json();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    v["v"] = 2.into();
+    v["ops"][0]["typed"]["set_prop"]["after"]["text"] = 77.into();
+    let read: Line = serde_json::from_value(v).unwrap();
+    let report = replay_all(&mut p, &[read]);
+    assert_eq!((report.applied, report.conflicts.len()), (0, 1));
+    assert_eq!(report.conflicts[0].target, "device:?77");
+    assert_eq!(p.pages[0].symbols[0].label, "");
+}
+
+/// The conflict of a device named by its id is shown and taken under the tag the device has now,
+/// also when it was renamed after the conflict was found.
+#[test]
+fn a_conflict_of_a_device_renamed_since_follows_its_id() {
+    let base = with_device();
+    let mut changed = base.clone();
+    changed.devices.get_mut("-K1").unwrap().description = "Fan".into();
+    let edit: Line = serde_json::from_str(&line_between(1, &base, &changed).to_json()).unwrap();
+    let mut p = base.clone();
+    p.devices.get_mut("-K1").unwrap().description = "Valve".into();
+    let mut report = replay_all(&mut p, &[edit]);
+    assert_eq!(report.conflicts.len(), 1);
+    TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }.apply(&mut p).unwrap();
+    report.settle(&p);
+    let conflict = &report.conflicts[0];
+    assert_eq!(conflict.target, "device:-K2");
+    assert_eq!(conflict.values(&p), (Some("Valve".into()), Some("Fan".into())));
+    assert!(matches!(conflict.take(&mut p), Retaken::Put(_)));
+    assert_eq!((p.devices.get("-K2").map(|d| d.description.as_str()), p.devices.get("-K1")), (Some("Fan"), None));
+}
+
+/// A conflict a later line settles is none: the files hold the last value already, or the change was taken back.
+#[test]
+fn a_conflict_the_later_lines_settle_is_dropped() {
+    let rename = |before: &str, after: &str| TypedOp::SetProp { object: PAGE, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before.into()), after: Value::Text(after.into()) };
+    // A fold wrote the page but not the folded number: the files hold the value of the last line.
+    let mut p = project();
+    p.pages[0].name = "B".into();
+    let mut report = replay_all(&mut p, &[line(1, vec![rename("", "A")]), line(2, vec![rename("A", "B")])]);
+    report.settle(&p);
+    assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
+    assert_eq!(p.pages[0].name, "B");
+    // Renamed and undone, while a pull renamed the page: the journal changed nothing.
+    let mut p = project();
+    p.pages[0].name = "T".into();
+    let mut report = replay_all(&mut p, &[line(1, vec![rename("1", "A")]), line(2, vec![rename("A", "1")])]);
+    report.settle(&p);
+    assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
+    // A later change of another property settles nothing.
+    let before = project();
+    let mut first = before.clone();
+    first.pages[0].texts[0].text = "A".into();
+    let mut second = first.clone();
+    second.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    let mut report = replay_all(&mut p, &[line_between(1, &before, &first), line_between(2, &first, &second)]);
+    report.settle(&p);
+    assert_eq!((report.conflicts.len(), p.pages[0].texts[0].size), (1, 4.0));
+}
+
+#[test]
+fn a_conflict_of_a_key_with_a_slash_or_a_comma_gives_its_values() {
+    use serde_json::json;
+    let ids = |id: &str| FieldValue::library_ids([("symbol".to_string(), [("Pump 1/2, ~left".to_string(), id.to_string())].into())].into());
+    let mut p = project();
+    TypedOp::set_field(FieldValue::library_ids(Default::default()), ids("theirs")).apply(&mut p).unwrap();
+    let report = replay_all(&mut p, &[line(1, vec![TypedOp::set_field(ids("before"), ids("ours"))])]);
+    assert_eq!(report.conflicts.len(), 1);
+    assert_eq!(report.conflicts[0].values(&p), (Some(json!("theirs")), Some(json!("ours"))));
+    assert_eq!(path_text(&report.conflicts[0].property), "/library_ids/symbol/Pump 1/2, ~left");
+}
+
+#[test]
+fn the_values_of_a_conflict_never_show_the_mark_of_a_device_id() {
+    let tag = |id: u64| Value::Text(format!("{}{id}", crate::model::structure_refs::PENDING_MARK));
+    let mut p = project();
+    let op = TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolTag, before: Value::Text(String::new()), after: tag(77) };
+    let report = replay_all(&mut p, &[line(1, vec![op])]);
+    assert_eq!(report.conflicts.len(), 1);
+    assert_eq!(report.conflicts[0].values(&p).1, Some("?77".into()));
+    assert!(matches!(report.conflicts[0].take(&mut p), Retaken::Not));
+}
+
+#[test]
+fn the_counter_of_the_ids_never_goes_back() {
+    let count = |before, after| TypedOp::set_field(FieldValue::next_id(before), FieldValue::next_id(after));
+    let mut p = project();
+    p.next_id = 20;
+    let report = replay_all(&mut p, &[line(1, vec![count(10, 11)])]);
+    assert_eq!((p.next_id, report.already, report.conflicts.len()), (20, 1, 0));
+}
+
+/// A project with a record of a plugin.
+fn with_record() -> Project {
+    use crate::model::records::{MergeRule, Record};
+    let mut prj = Project::default();
+    let fields = [("a", 1), ("b", 1), ("limit", 1)].map(|(k, v)| (k.to_string(), v.into())).into();
+    prj.records.insert(500, Record { kind: "probe.point".into(), fields, merge: [("limit".to_string(), MergeRule::Max)].into() });
+    prj
+}
+
+/// The op that sets `fields` of the record as `prj` holds it.
+fn set_record(prj: &Project, fields: &[(&str, i64)]) -> TypedOp {
+    let before = prj.records[&500].clone();
+    let mut after = before.clone();
+    fields.iter().for_each(|(f, v)| after.put(f, Some(&(*v).into())));
+    TypedOp::Record { id: 500, before: Some(Box::new(before)), after: Some(Box::new(after)) }
+}
+
+#[test]
+fn a_record_change_is_taken_back_past_a_change_of_another_field() {
+    use crate::engine::writes::writes;
+    let mut prj = with_record();
+    let a = set_record(&prj, &[("a", 2)]);
+    a.apply(&mut prj).unwrap();
+    let b = set_record(&prj, &[("b", 3)]);
+    b.apply(&mut prj).unwrap();
+    assert!(writes(&Op::Typed(a.clone())).iter().all(|w| writes(&Op::Typed(b.clone())).iter().all(|x| x.target != w.target)));
+    a.inverse().apply(&mut prj).unwrap();
+    assert_eq!((&prj.records[&500].fields["a"], &prj.records[&500].fields["b"]), (&1.into(), &3.into()));
+    assert!(a.inverse().apply(&mut prj).is_err(), "the field is not what the op left");
+    // The difference of two projects is one op per record; a delete comes back whole.
+    let mut gone = prj.clone();
+    gone.records.clear();
+    let ops = diff(&prj, &gone);
+    assert!(matches!(ops.as_slice(), [TypedOp::Record { id: 500, after: None, .. }]), "{ops:?}");
+    let before = prj.clone();
+    ops[0].apply(&mut prj).unwrap();
+    assert!(prj.records.is_empty());
+    ops[0].inverse().apply(&mut prj).unwrap();
+    assert_eq!(prj.records, before.records);
+}
+
+#[test]
+fn a_record_change_is_replayed_by_the_merge_rules_of_its_fields() {
+    let base = with_record();
+    let mut prj = base.clone();
+    set_record(&base, &[("b", 3), ("limit", 9)]).apply(&mut prj).unwrap();
+    // Another field, and one whose rule takes the greater value.
+    let op = set_record(&base, &[("a", 2), ("limit", 5)]);
+    let read: TypedOp = serde_json::from_str(&serde_json::to_string(&op).unwrap()).unwrap();
+    assert_eq!(read, op, "as the journal keeps it");
+    assert!(matches!(replay_op(&mut prj, &read), Outcome::Applied(_)));
+    assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 3, "limit": 9 }));
+    // A field without a rule: a conflict whose op sets the other value and nothing else.
+    match replay_op(&mut prj, &set_record(&base, &[("b", 4)])) {
+        Outcome::Conflict(target, property, Some(op)) => {
+            assert_eq!((target.as_str(), property.as_str()), ("record:500", "b"));
+            op.apply(&mut prj).unwrap();
+            assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 4, "limit": 9 }));
+        }
+        _ => panic!("no conflict"),
+    }
+    // Beside a conflict the rule of another field still holds.
+    match replay_op(&mut prj, &set_record(&base, &[("b", 7), ("limit", 5)])) {
+        Outcome::Conflict(_, property, Some(op)) => {
+            assert_eq!(property, "b");
+            op.apply(&mut prj).unwrap();
+            assert_eq!(serde_json::to_value(&prj.records[&500].fields).unwrap(), serde_json::json!({ "a": 2, "b": 7, "limit": 9 }));
+        }
+        _ => panic!("no conflict"),
+    }
+}
+
+#[test]
+fn new_merge_rules_of_a_record_are_replayed() {
+    use crate::model::records::MergeRule;
+    let base = with_record();
+    let mut after = base.records[&500].clone();
+    after.merge.insert("a".into(), MergeRule::Min);
+    let op = TypedOp::Record { id: 500, before: Some(Box::new(base.records[&500].clone())), after: Some(Box::new(after.clone())) };
+    let mut prj = base.clone();
+    set_record(&base, &[("b", 3)]).apply(&mut prj).unwrap();
+    assert!(matches!(replay_op(&mut prj, &op), Outcome::Applied(_)));
+    assert_eq!((&prj.records[&500].merge, &prj.records[&500].fields["b"]), (&after.merge, &3.into()));
 }

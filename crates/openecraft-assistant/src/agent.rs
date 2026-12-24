@@ -12,6 +12,7 @@ use crate::host::{self, Host, Offer, ToolInfo};
 use crate::program::{self, Event, Session};
 use crate::provider::{HttpRequest, Kind, Provider, Request};
 use crate::{anthropic, openai, sse};
+use openecraft_api::output::RUN_CODE;
 use openecraft_api::Effect;
 use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -75,6 +76,11 @@ impl Call {
     }
 }
 
+/// What an approval of a call of `tool` covers in the project of `host` as it is now.
+fn needs(host: &dyn Host, tool: &str, args: &Map<String, Value>) -> Vec<String> {
+    host::approval_names(tool, args, |n, a| host.effect(n, a), |n| host.script_changes(n))
+}
+
 enum Assembler {
     Anthropic(anthropic::Stream),
     OpenAi(openai::Stream),
@@ -101,6 +107,8 @@ pub struct Agent {
     pending: VecDeque<(String, String, Value)>,
     results: Vec<Block>,
     waiting: Option<Call>,
+    /// The program (`run_code`) that runs beside the window.
+    beside: Option<Call>,
     /// A request to the model is due.
     due: bool,
     rounds: usize,
@@ -137,7 +145,7 @@ impl Agent {
 
     /// Something is under way: a request, an answer or tool calls.
     pub fn busy(&self) -> bool {
-        self.due || self.stream.is_some() || !self.pending.is_empty() || self.waiting.is_some() || self.program.is_some()
+        self.due || self.stream.is_some() || !self.pending.is_empty() || self.waiting.is_some() || self.beside.is_some() || self.program.is_some()
     }
 
     /// The tool is allowed for this chat.
@@ -153,6 +161,18 @@ impl Agent {
     /// The change waiting for the approval of the user.
     pub fn waiting(&self) -> Option<&Call> {
         self.waiting.as_ref()
+    }
+
+    /// The program (`run_code`) the host is to run beside the window; its end goes to [`Agent::finish_beside`].
+    pub fn beside(&self) -> Option<&Call> {
+        self.beside.as_ref()
+    }
+
+    /// The program ended: `host` answers its call.
+    pub fn finish_beside(&mut self, host: &mut dyn Host, offer: &Offer) {
+        if let Some(call) = self.beside.take() {
+            self.run(host, offer, call);
+        }
     }
 
     /// The answer streams in.
@@ -273,7 +293,7 @@ impl Agent {
     /// once all have their results a request is due. Returns whether a tool ran.
     pub fn advance(&mut self, host: &mut dyn Host, offer: &Offer, approvals: &Approvals) -> bool {
         let mut ran = false;
-        while self.waiting.is_none() {
+        while self.waiting.is_none() && self.beside.is_none() {
             let Some((id, name, input)) = self.pending.pop_front() else { break };
             let call = match self.prepare(host, offer, &id, &name, &input) {
                 Ok(call) => call,
@@ -289,13 +309,12 @@ impl Agent {
                 let e = "This tool changes the project, which the assistant may not do in Ask mode; the user can switch to Agent mode.".to_string();
                 self.results.push(Block::ToolResult { id, content: e, is_error: true });
             } else if call.allowed_by(approvals, |n| self.allowed.contains(n)) {
-                self.run(host, offer, call);
-                ran = true;
+                ran |= self.start(host, offer, call);
             } else {
                 self.waiting = Some(call);
             }
         }
-        if self.waiting.is_none() && self.pending.is_empty() && !self.results.is_empty() {
+        if self.waiting.is_none() && self.beside.is_none() && self.pending.is_empty() && !self.results.is_empty() {
             let results = std::mem::take(&mut self.results);
             self.messages.push(Message { role: Role::User, blocks: results });
             self.due = true;
@@ -313,8 +332,18 @@ impl Agent {
         }
         let (tool, args) = host::target(name, args)?;
         let effect = host.effect(&tool, &args).ok_or_else(|| format!("unknown tool: {tool}"))?;
-        let needs = host::approval_names(&tool, &args, |n, a| host.effect(n, a));
+        let needs = needs(host, &tool, &args);
         Ok(Call { id: id.into(), tool, args, effect, needs })
+    }
+
+    /// Runs an allowed call; a program (`run_code`) is left to the host that runs it beside the window. Whether it ran.
+    fn start(&mut self, host: &mut dyn Host, offer: &Offer, call: Call) -> bool {
+        if call.tool == RUN_CODE.name && host.runs_beside() && call.args.get("code").is_some_and(Value::is_string) {
+            self.beside = Some(call);
+            return false;
+        }
+        self.run(host, offer, call);
+        true
     }
 
     fn run(&mut self, host: &mut dyn Host, offer: &Offer, call: Call) {
@@ -329,21 +358,30 @@ impl Agent {
         self.results.push(Block::ToolResult { id: call.id, content, is_error });
     }
 
-    /// The answer of the user to the change waiting for it.
+    /// The answer of the user to the change waiting for it. Returns whether the tool ran.
     pub fn decide(&mut self, allow: Allow, host: &mut dyn Host, offer: &Offer, approvals: &mut Approvals) -> bool {
-        let Some(call) = self.waiting.take() else { return false };
+        let Some(mut call) = self.waiting.take() else { return false };
+        // As its card shows them: a script may have been defined anew while the call waited.
+        call.needs = needs(&*host, &call.tool, &call.args);
         match allow {
             Allow::Skip => {
                 let content = "The user did not allow this call.".to_string();
                 self.results.push(Block::ToolResult { id: call.id, content, is_error: true });
                 return false;
             }
-            Allow::Chat => self.allowed.extend(call.needs.iter().cloned()),
-            Allow::Always => approvals.always.extend(call.needs.iter().cloned()),
+            Allow::Chat => {
+                if call.tool != RUN_CODE.name {
+                    self.allowed.extend(call.needs.iter().cloned());
+                }
+            }
+            Allow::Always => {
+                if call.tool != RUN_CODE.name {
+                    approvals.always.extend(call.needs.iter().cloned());
+                }
+            }
             Allow::Once => {}
         }
-        self.run(host, offer, call);
-        true
+        self.start(host, offer, call)
     }
 
     /// Stops the request: the calls not run get results that say so.
@@ -351,7 +389,7 @@ impl Agent {
         self.stream = None;
         self.program = None;
         self.due = false;
-        let open: Vec<String> = self.waiting.take().map(|c| c.id).into_iter().chain(self.pending.drain(..).map(|(id, ..)| id)).collect();
+        let open: Vec<String> = self.waiting.take().into_iter().chain(self.beside.take()).map(|c| c.id).chain(self.pending.drain(..).map(|(id, ..)| id)).collect();
         for id in open {
             self.results.push(Block::ToolResult { id, content: "Stopped by the user.".into(), is_error: true });
         }

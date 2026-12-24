@@ -51,8 +51,10 @@ impl Material {
 /// A click of an engineering pane: one undo step each.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Step {
-    /// The macro boxes whose macro changed in the library take its new content.
-    UpdateBoxes,
+    /// The macro boxes whose macro changed in the library take its new content: those of
+    /// the macro `name`, of every macro without one; boxes on the pages `held` (ids: locked
+    /// by another user of a shared project) stay as they are.
+    UpdateBoxes { name: Option<String>, held: std::collections::BTreeSet<u64> },
     /// The content of the box is saved as its macro in the library.
     SaveBox(BoxAt),
     /// The box is removed (its items stay).
@@ -63,6 +65,8 @@ pub enum Step {
     Accessories { strip: String, automatic: bool },
     /// The PE terminals contact the mounting rail, or not.
     PeRail { strip: String, on: bool },
+    /// The wires on both sides of a terminal get one wire number (feed-through terminals), or not.
+    SameNumber { strip: String, on: bool },
     JumperKind { strip: String, jumper: u32, kind: JumperKind },
     RenumberJumpers(String),
     /// A terminal (by its designation) moved before another one (none: to the end).
@@ -206,15 +210,21 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
     let terminals = |plugins: &Plugins| if terminals_on(plugins) { Ok(()) } else { Err(terminals_off()) };
     let wiring = |plugins: &Plugins| if wiring_on(plugins) { Ok(()) } else { Err(wiring_off().to_string()) };
     match step {
-        Step::UpdateBoxes => {
+        Step::UpdateBoxes { name, held } => {
             let mut done = macro_boxes::Updated::default();
             edit_copy(session, "update_macro_boxes", |prj| {
-                done = macro_boxes::update(prj, lib);
+                done = macro_boxes::update_except(prj, lib, name.as_deref(), &held);
                 Ok(())
             })?;
             let mut msg = tr_fmt!("{} macro boxes updated", done.updated);
+            if !done.pages.is_empty() {
+                msg = format!("{msg}\n{}", tr_fmt!("Pages: {}", done.pages.join(", ")));
+            }
             if done.locked > 0 {
                 msg = format!("{msg}\n{}", tr_fmt!("{} on released pages were left as they are", done.locked));
+            }
+            if done.held > 0 {
+                msg = format!("{msg}\n{}", tr_fmt!("{} on pages locked by other users were left as they are", done.held));
             }
             Ok(Some(msg))
         }
@@ -256,6 +266,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::PeRail { strip, on } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "pe_rail": on })).map(|_| None)
+        }
+        Step::SameNumber { strip, on } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_strip", json!({ "strip": strip, "same_number": on })).map(|_| None)
         }
         Step::JumperKind { strip, jumper, kind } => {
             terminals(plugins)?;

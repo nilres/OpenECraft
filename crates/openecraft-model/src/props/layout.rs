@@ -5,6 +5,7 @@
 use super::*;
 use crate::frame;
 use crate::geom::R;
+use crate::graphics::Look;
 use crate::symbols::{Anchor, SymbolDef};
 use crate::text::{est_width, rotate, TextStyle};
 use std::collections::HashMap;
@@ -69,7 +70,7 @@ pub fn wrap(text: &str, size: f32, factor: f32, width: f32, hyphen: bool) -> Vec
                 if !cur.is_empty() {
                     out.push(std::mem::take(&mut cur));
                 }
-                let per = ((limit / (size * 0.62)).floor() as usize).max(2);
+                let per = ((limit / (size * crate::text::LETTER)).floor() as usize).max(2);
                 while est_width(&word, size) > limit && word.chars().count() > per {
                     let head: String = word.chars().take(per - 1).collect();
                     out.push(format!("{head}-"));
@@ -94,12 +95,12 @@ pub fn wrap(text: &str, size: f32, factor: f32, width: f32, hyphen: bool) -> Vec
 }
 
 /// A text laid out around its anchor point (before it is moved there).
-fn local(pp: &PlacedProp, shown: &str) -> Local {
+fn local(pp: &PlacedProp, own_size: f32, shown: &str) -> Local {
     let factor = pp.text.factor();
     let spacing = line_spacing(pp);
     let fit = &pp.fit;
     let text = if fit.join_lines { shown.replace(['\r', '\n'], " ") } else { shown.to_string() };
-    let mut size = pp.size;
+    let mut size = own_size;
     let mut lines;
     if fit.shrink && (fit.width > 0.0 || fit.height > 0.0) {
         lines = wrap(&text, size, factor, 0.0, false);
@@ -124,13 +125,13 @@ fn local(pp: &PlacedProp, shown: &str) -> Local {
     let n = lines.len();
     let pitch = spacing * size;
     let text_w = lines.iter().map(|l| est_width(l, size) * factor).fold(0.0, f32::max);
-    let text_w = if empty { size * 0.62 * EMPTY_LETTERS } else { text_w };
+    let text_w = if empty { size * crate::text::LETTER * EMPTY_LETTERS } else { text_w };
     let w = if fit.width > 0.0 { fit.width } else { text_w };
     let h = if fit.height > 0.0 { fit.height } else { block_height(n, size, spacing) };
     let top = match pp.format.valign {
         PropVAlign::Top => 0.0,
         PropVAlign::Middle => -h / 2.0,
-        PropVAlign::Baseline => -3.0 * HALF_LINE * size / 2.0,
+        PropVAlign::Baseline => -(HALF_LINE + crate::draw::baseline(crate::model::VAnchor::Middle)) * size,
         PropVAlign::Bottom => -h,
     };
     let y0 = top + HALF_LINE * size;
@@ -263,10 +264,10 @@ impl Ctx<'_> {
 /// none). `def` is the symbol's drawing (for base points and the leader line).
 pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolDef>) -> Vec<Option<Placed>> {
     let locals: Vec<Option<Local>> =
-        s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, &text(prj, page_i, s, pp)))).collect();
+        s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, Look::of(prj, &pp.text.layer).text_size(pp.size), &text(prj, page_i, s, pp)))).collect();
     let frame = s.props.iter().any(|pp| pp.position.x_from_column || pp.position.y_from_row).then(|| frame::of_page(prj, page_i));
-    let column = frame.as_ref().map(|f| f.area().min.x + (f.column_index(s.pos) as f32 + 0.5) * f.column_width());
-    let row = frame.as_ref().map(|f| f.area().min.y + (f.row_index(s.pos) as f32 + 0.5) * f.row_height());
+    let column = frame.as_ref().map(|f| f.column_centre(f.column_index(s.pos)));
+    let row = frame.as_ref().map(|f| f.row_centre(f.row_index(s.pos)));
     let base = s
         .props
         .iter()
@@ -297,6 +298,8 @@ pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolD
                 width: pp.text.factor(),
                 font: pp.text.font,
             };
+            // The size is that of the layer already, shrunk to fit.
+            let style = TextStyle { size: l.size, ..Look::of(prj, &pp.text.layer).text_style(style) };
             Some(Placed {
                 index: i,
                 visible: l.visible,

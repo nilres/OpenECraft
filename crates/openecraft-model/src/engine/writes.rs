@@ -1,7 +1,8 @@
 //! Who wrote what (roadmap 2.40, AG-23 in `docs/architecture/operations.md`): the writes of every
 //! client not undone since the last rebase or replace, per target in their order. A step of a client
 //! cannot be undone when another client wrote a property it wrote later: undo would take back the
-//! other's change too. Kept in memory only.
+//! other's change too. Kept in memory; a reopened folder seeds it from its history (roadmap 3.15,
+//! [`super::resume`]), whose writes name their author and time ([`Who`]).
 
 use std::collections::HashMap;
 use std::fmt;
@@ -12,6 +13,7 @@ use crate::model::Project;
 
 use super::object::{PropRef, TypedOp};
 use super::op::Op;
+use super::resume::{Who, ELSEWHERE};
 use super::txn::{ClientId, Txn};
 
 /// What an operation writes, as far as undo goes.
@@ -33,6 +35,8 @@ pub enum Target {
     ForeignKey(String, String),
     /// A counter of the numbering of a scope.
     Counter(String, String),
+    /// A field of a record of a plugin; the empty name stands for the record itself.
+    Record(u64, String),
 }
 
 /// A write of one property of a target, or of the target as a whole (`prop` is `None`), which
@@ -49,6 +53,8 @@ pub struct Conflict {
     pub target: Target,
     pub prop: Option<PropRef>,
     pub by: ClientId,
+    /// Who wrote and when, for a write of an earlier session (the latest one of `by`); none in the session.
+    pub who: Option<Who>,
 }
 
 impl fmt::Display for Conflict {
@@ -59,6 +65,8 @@ impl fmt::Display for Conflict {
             Target::Parts => write!(f, "parts")?,
             Target::Field(name) => write!(f, "{name}")?,
             Target::ForeignKey(a, b) | Target::Counter(a, b) => write!(f, "{a} {b}")?,
+            Target::Record(id, field) if field.is_empty() => write!(f, "#{id}")?,
+            Target::Record(id, field) => write!(f, "#{id} {field}")?,
         }
         match self.prop {
             Some(p) => write!(f, " {p:?}"),
@@ -85,6 +93,19 @@ pub fn writes(op: &Op) -> Vec<Write> {
         TypedOp::RenameSegment { id, .. } => vec![whole(Target::Segment(*id))],
         TypedOp::ForeignKey { system, foreign, .. } => vec![whole(Target::ForeignKey(system.clone(), foreign.clone()))],
         TypedOp::Allocate { group, scope, .. } => vec![whole(Target::Counter(group.clone(), scope.clone()))],
+        TypedOp::SwitchOption { .. } => vec![whole(Target::Field("model_options"))],
+        TypedOp::Record { id, before, after } => {
+            let field = |name: &str| whole(Target::Record(*id, name.to_string()));
+            match (before, after) {
+                (Some(b), Some(a)) => {
+                    let same = |name: &&str| b.fields.contains_key(*name) && a.fields.contains_key(*name);
+                    let names = b.changed(a);
+                    // A field that comes or goes is a write of the record: who takes the record back sees it.
+                    names.iter().any(|n| !same(n)).then(|| field("")).into_iter().chain(names.iter().map(|n| field(n))).collect()
+                }
+                (b, a) => std::iter::once(field("")).chain(b.iter().chain(a).flat_map(|r| r.fields.keys()).map(|n| field(n))).collect(),
+            }
+        }
     }
 }
 
@@ -97,6 +118,9 @@ fn meets(a: Option<PropRef>, b: Option<PropRef>) -> bool {
     a.is_none() || b.is_none() || a == b
 }
 
+/// A write noted: its client, property, number and where in `Writers::whos` its author is.
+type Noted = (ClientId, Option<PropRef>, u64, Option<u32>);
+
 /// The writes not undone, per target, oldest first, each with its number. Those of the first client
 /// are noted only from the first write of a second one on: the ones before lie under every write of the
 /// others, which is what a write that is not noted stands for ([`Writers::conflicts`]), so a session of
@@ -106,21 +130,37 @@ pub struct Writers {
     first: Option<ClientId>,
     /// A second client wrote.
     shared: bool,
-    by: HashMap<Target, Vec<(ClientId, Option<PropRef>, u64)>>,
+    by: HashMap<Target, Vec<Noted>>,
     /// The number of the last write ([`Writers::mark`]).
     n: u64,
+    /// Who made the steps of earlier sessions ([`Writers::record_by`]).
+    whos: Vec<Who>,
 }
 
 impl Writers {
+    /// Whether a second client wrote: only then can a write of others be in the way.
+    pub fn shared(&self) -> bool {
+        self.shared
+    }
+
     /// Notes the writes of an applied (or redone) step.
     pub fn record(&mut self, txn: &Txn) {
+        self.record_by(txn, None);
+    }
+
+    /// [`Writers::record`] of a step of an earlier session, made by `who`.
+    pub fn record_by(&mut self, txn: &Txn, who: Option<Who>) {
         self.shared |= *self.first.get_or_insert(txn.client) != txn.client;
         if !self.shared {
             return;
         }
+        let at = who.map(|who| {
+            self.whos.push(who);
+            u32::try_from(self.whos.len() - 1).unwrap_or(u32::MAX)
+        });
         for w in txn_writes(txn) {
             self.n += 1;
-            self.by.entry(w.target).or_default().push((txn.client, w.prop, self.n));
+            self.by.entry(w.target).or_default().push((txn.client, w.prop, self.n, at));
         }
     }
 
@@ -170,10 +210,16 @@ impl Writers {
                 Some(since) => list.partition_point(|e| e.2 <= since),
                 None => list.iter().rposition(|e| (e.0, e.1) == (client, w.prop)).map_or(0, |i| i + 1),
             };
-            for &(by, prop, _) in &list[from..] {
-                let c = Conflict { target: w.target.clone(), prop: prop.or(w.prop), by };
-                if by != client && meets(w.prop, prop) && !out.contains(&c) {
-                    out.push(c);
+            for &(by, prop, _, at) in &list[from..] {
+                if by == client || !meets(w.prop, prop) {
+                    continue;
+                }
+                let who = at.and_then(|i| self.whos.get(i as usize)).cloned();
+                let c = Conflict { target: w.target.clone(), prop: prop.or(w.prop), by, who };
+                match out.iter_mut().find(|o| (&o.target, o.prop, o.by) == (&c.target, c.prop, c.by)) {
+                    // The latest write of a client names it.
+                    Some(o) => o.who = c.who,
+                    None => out.push(c),
                 }
             }
         }
@@ -200,7 +246,17 @@ pub fn notice(conflicts: &[Conflict], prj: &Project) -> String {
 fn names(conflicts: &[Conflict], prj: &Project) -> (String, String) {
     let mut who: Vec<String> = Vec::new();
     for c in conflicts {
-        let name = u16::try_from(c.by.0).ok().and_then(|n| prj.clients.get(n)).map(|cl| cl.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| c.by.0.to_string());
+        let number = c.by.0 % ELSEWHERE;
+        let client = || u16::try_from(number).ok().and_then(|n| prj.clients.get(n)).map(|cl| cl.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| number.to_string());
+        let name = match &c.who {
+            Some(w) if !w.author.is_empty() => w.author.clone(),
+            _ => client(),
+        };
+        let time = c.who.as_ref().and_then(|w| Some((w.time.get(..10)?, w.time.get(11..16)?)));
+        let name = match time {
+            Some((day, at)) => format!("{name} ({day} {at} UTC)"),
+            None => name,
+        };
         if !who.contains(&name) {
             who.push(name);
         }

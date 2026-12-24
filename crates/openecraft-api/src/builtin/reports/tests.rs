@@ -456,7 +456,7 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     p.add(&Stepper, crate::Origin::BuiltIn).unwrap();
     let tool = crate::output::find("list_report_steps").unwrap();
     let listed = (tool.run)(&p, None, &crate::Args(&serde_json::Map::new()), &mut crate::output::NoFiles).unwrap();
-    assert_eq!(listed, json!([{ "name": "count_rows", "title": "Count rows" }]));
+    assert_eq!(steps_of_plugins(listed), json!([{ "name": "count_rows", "title": "Count rows" }]));
     let mut def = parts_by_number();
     def["code"] = json!("count_rows");
     let stored = step(&p, &prj, "define_report", json!({ "definition": def.to_string() }), true, &[]);
@@ -491,6 +491,23 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     assert_eq!(done["skipped"], json!(["Parts"]), "{done}");
 }
 
+/// The listed steps without those of the built-in reports.
+fn steps_of_plugins(listed: Value) -> Value {
+    let own = openecraft_analysis::reports::steps();
+    listed.as_array().unwrap().iter().filter(|s| !own.contains_key(s["name"].as_str().unwrap())).cloned().collect()
+}
+
+#[test]
+fn a_definition_of_the_project_can_be_the_step_of_a_built_in_report() {
+    let (p, prj) = setup();
+    let def = json!({ "name": "our_climate", "title": "Our climate", "code": "climate" });
+    let stored = step(&p, &prj, "define_report", json!({ "definition": def.to_string() }), true, &[]);
+    let an = openecraft_core::analysis::Analysis::build(&stored);
+    let table = |name: &str| (p.report_of(&stored, name).unwrap().run)(&stored, &an).unwrap();
+    assert!(!table("climate").headers.is_empty());
+    assert_eq!(table("our_climate"), table("climate"));
+}
+
 /// A plugin with a code step that declares it reads the printing area: it adds a row with the number of revisions.
 struct Revisions;
 
@@ -519,7 +536,7 @@ fn a_definition_with_a_declared_step_is_kept_by_an_unrelated_edit_and_computed_a
     p.add(&Stepper, crate::Origin::BuiltIn).unwrap();
     let tool = crate::output::find("list_report_steps").unwrap();
     let listed = (tool.run)(&p, None, &crate::Args(&serde_json::Map::new()), &mut crate::output::NoFiles).unwrap();
-    assert_eq!(listed, json!([{ "name": "count_revisions", "title": "Count revisions", "reads": ["printing"] }, { "name": "count_rows", "title": "Count rows" }]));
+    assert_eq!(steps_of_plugins(listed), json!([{ "name": "count_revisions", "title": "Count revisions", "reads": ["printing"] }, { "name": "count_rows", "title": "Count rows" }]));
 
     let mut declared = parts_by_number();
     declared["code"] = json!("count_revisions");
@@ -559,4 +576,52 @@ fn a_definition_with_a_declared_step_is_kept_by_an_unrelated_edit_and_computed_a
     assert_eq!(an.reports_computed(), 2);
     assert!(an.reports_undeclared().is_empty(), "{:?}", an.reports_undeclared());
     assert_eq!(*after, (p.report_of(&prj, "parts_by_number").unwrap().run)(&prj, &an).unwrap(), "the same table as its run");
+}
+
+#[test]
+fn report_blocks_and_schemes_are_set_and_generated_in_typed_steps_that_undo() {
+    let (p, prj) = setup();
+    for name in ["set_report_scheme", "set_report_block", "generate_report_blocks"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+    let form = json!({ "rows": 2 });
+    let scheme = step(&p, &prj, "set_report_scheme", json!({ "name": "Short", "kind": "cable_connections", "form": form }), true, &[]);
+    assert_eq!((scheme.forms.schemes.len(), scheme.forms.schemes[0].form.rows), (1, 2));
+    let again = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable-connections", "form": { "rows": 3 } }), true, &[]);
+    assert_eq!((again.forms.schemes.len(), again.forms.schemes[0].form.rows), (1, 3), "replaced");
+    let block = step(&p, &scheme, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short", "function": "=A1" }), true, &[]);
+    assert_eq!((block.report_blocks[0].scheme.as_str(), block.report_blocks[0].function.as_str()), ("Short", "A1"));
+    let both = step(&p, &block, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "per_group": false }), true, &[]);
+    // One block alone, then all of them.
+    let one = step(&p, &both, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
+    assert_eq!((pages_of(&one, "Cables").len(), pages_of(&one, "Devices").len()), (2, 0), "four cores of -W1, two rows per page");
+    let all = step(&p, &both, "generate_report_blocks", json!({}), true, &[]);
+    assert_eq!(pages_of(&all, "Cables").len(), 2);
+    assert!(!pages_of(&all, "Devices").is_empty());
+    // Another report: its schemes are not those of the one before.
+    let changed = step(&p, &block, "set_report_block", json!({ "name": "Cables", "kind": "device_list" }), true, &[]);
+    assert_eq!(changed.report_blocks[0].scheme, "");
+}
+
+#[test]
+fn a_scheme_names_its_unknown_columns_and_refused_report_block_commands_change_nothing() {
+    use crate::builtin::step_testing::{attempt, refused};
+    let (p, prj) = setup();
+    let form = json!({ "columns": ["part.identifier", "Nope"] });
+    let (set, _, steps) = attempt(&p, &prj, "set_report_scheme", json!({ "name": "ERP", "kind": "bill_of_materials", "form": form }));
+    let set = set.unwrap();
+    assert_eq!((steps, &set["name"], &set["kind"], &set["unknown_columns"]), (1, &json!("ERP"), &json!("bill_of_materials"), &json!(["Nope"])));
+    assert!(set["warnings"][0].as_str().unwrap().contains("Nope"));
+    for (name, args, error) in [
+        ("set_report_scheme", json!({ "name": "A", "kind": "nope", "form": {} }), "Unknown report: nope"),
+        ("set_report_scheme", json!({ "name": "A", "kind": "device_list", "form": { "rows": "many" } }), "Invalid form"),
+        ("set_report_block", json!({ "name": "A" }), "needs a kind"),
+        ("set_report_block", json!({ "name": "A", "kind": "nope" }), "Unknown report: nope"),
+        ("set_report_block", json!({ "name": "A", "kind": "device_list", "scheme": "Nope" }), "Unknown report scheme: Nope"),
+        ("set_report_block", json!({ "name": "A", "kind": "device_list", "section": "Q" }), "Q"),
+        ("generate_report_blocks", json!({ "name": "Nope" }), "No report block named Nope"),
+    ] {
+        let e = refused(&p, &prj, name, args);
+        assert!(e.contains(error), "{name}: {e}");
+    }
 }

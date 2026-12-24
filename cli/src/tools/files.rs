@@ -7,9 +7,12 @@ use super::{optional, param, Args, Kind, Tool};
 use crate::mcp::resolve;
 use crate::session::Session;
 use openecraft_core::fsys::{self, FileSystem};
+use openecraft_core::model::device_ref::key_id;
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
-use openecraft_core::storage::{self, file_check, library, merge};
+use openecraft_core::sample;
+use openecraft_core::storage::{self, file_check, library, merge, schema};
+use openecraft_core::store::cache::DIR as CACHE;
 use openecraft_core::store::{is_split_index, layout, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -33,7 +36,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "check_files",
-        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line"),
+        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line"),
         params: &[param("path", Kind::Str, PROJECT)],
         needs_project: false,
         run: check_files,
@@ -59,7 +62,119 @@ pub static TOOLS: &[Tool] = &[
         needs_project: false,
         run: fold_journal,
     },
+    Tool {
+        name: "file_schemas",
+        help: tr_const!("Writes a JSON Schema (draft 2020-12) for each kind of file of a project folder or split project into a folder, <kind>.schema.json: the frame of the file with the records learnt from the demo and every example project, the property values with the built-in definitions. The agent skill set holds them in skill/schemas/. With project instead of path, the schemas of that project with its own property definitions too, in its .cache/schemas/, and a .vscode/settings.json that gives each file its schema if the folder has none"),
+        params: &[
+            optional("path", Kind::Str, tr_const!("Folder to write the schemas into")),
+            optional("project", Kind::Str, tr_const!("Project folder, its .oecproj file or the index of a split project (.oecp): its schemas into its .cache/schemas/")),
+        ],
+        needs_project: false,
+        run: file_schemas,
+    },
+    Tool {
+        name: "share_requests",
+        help: tr_const!("Lists the computers that ask to join the project folder this MCP server hosts, or on the command line the folder of --project that another program of yours hosts (an MCP server without a window), with the code each shows on its screen: answer with share_approve or share_deny. The names are what the other computer claims, not checked. host_key is the key of this computer, for a guest that is warned of it. An editor is asked for each time a program joins to edit, a reader once per project; programs of the same user on this computer are never asked"),
+        params: &[],
+        needs_project: false,
+        run: share_requests,
+    },
+    Tool {
+        name: "share_approve",
+        help: tr_const!("Lets in the computer whose request to join shows the code (share_requests). An AI agent asks its user first, each time; it is refused unless the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true lets agents approve: the user then approves in a terminal, with this command and --project"),
+        params: &[param("code", Kind::Str, JOIN_CODE)],
+        needs_project: false,
+        run: share_approve,
+    },
+    Tool {
+        name: "share_deny",
+        help: tr_const!("Keeps out the computer whose request to join shows the code (share_requests); it may ask again after a minute"),
+        params: &[param("code", Kind::Str, JOIN_CODE)],
+        needs_project: false,
+        run: share_deny,
+    },
+    Tool {
+        name: "share_confirm_host",
+        help: tr_const!("Confirms the host of a project folder on a share whose key differs from the one met before, by the key its error showed: ask your user to compare it with the key the host's program shows first (host_key of share_requests, the window Known computers). Refused unless the setting OPENECRAFT_AGENTS_CONFIRM_HOST=true lets agents confirm"),
+        params: &[param("key", Kind::Str, tr_const!("The device key of the host, 64 hexadecimal digits"))],
+        needs_project: false,
+        run: share_confirm_host,
+    },
 ];
+
+const JOIN_CODE: &str = tr_const!("The code of the request, such as 123 456");
+
+/// The requests to join the folder this run hosts ([`Session::join_requests`]).
+fn share_requests(s: &mut Session, _: &Args) -> Result<Value, String> {
+    use openecraft_core::store::share::peer::{Recognition, Role};
+    let requests: Vec<Value> = s
+        .join_requests()?
+        .into_iter()
+        .map(|r| {
+            let met = match &r.recognition {
+                Recognition::Known { .. } => "known",
+                Recognition::Renamed { .. } => "renamed",
+                Recognition::NewComputer => "new_computer",
+                Recognition::DoubleCheck { .. } => "double_check",
+                Recognition::New => "new",
+                Recognition::Unread => "unreadable",
+            };
+            let met_as = match &r.recognition {
+                Recognition::Renamed { was: name } | Recognition::DoubleCheck { like: name } => Some(name),
+                _ => None,
+            };
+            json!({"code": r.code, "claimed_user": r.peer.user, "claimed_computer": r.peer.computer, "key": r.peer.key, "role": if r.role == Role::Editor { "editor" } else { "reader" }, "met": met, "met_as": met_as})
+        })
+        .collect();
+    let host_key = openecraft_core::store::share::peer::device().map(|device| device.public()).unwrap_or_default();
+    let mut answer = json!({ "requests": requests, "host_key": host_key });
+    if let Some(why) = openecraft_core::store::share::peer::device_problem() {
+        answer["host_key_problem"] = tr_fmt!("The key of this computer cannot be kept, so it is another one in each run: {}", why).into();
+    }
+    Ok(answer)
+}
+
+fn share_approve(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let agent = s.origin == openecraft_core::engine::Origin::Mcp;
+    if agent && !is_on(std::env::var("OPENECRAFT_AGENTS_APPROVE_JOINS").ok().as_deref()) {
+        return Err(tr("AI agents may not let a computer in. Ask your user to do it in a terminal (openecraft-cli share_approve with --project and --code), or to turn on the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true.").to_string());
+    }
+    answer_join(s, a, true)
+}
+
+fn share_deny(s: &mut Session, a: &Args) -> Result<Value, String> {
+    answer_join(s, a, false)
+}
+
+fn answer_join(s: &mut Session, a: &Args, approve: bool) -> Result<Value, String> {
+    let code = a.str("code").unwrap_or_default().trim();
+    if !s.answer_join(code, approve)? {
+        return Err(tr_fmt!("No computer waits with the code {}", code));
+    }
+    Ok(json!({ "code": code, "approved": approve }))
+}
+
+/// Confirms the host of the device key for this run ([`openecraft_core::store::share::peer::confirm_host_key`]),
+/// when the setting `OPENECRAFT_AGENTS_CONFIRM_HOST` lets agents do it.
+fn share_confirm_host(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let allowed = is_on(std::env::var("OPENECRAFT_AGENTS_CONFIRM_HOST").ok().as_deref());
+    confirm_host_by_agent(a.str("key").unwrap_or_default(), allowed)
+}
+
+/// Whether the value of a setting that lets agents do what their user should decide is on: off unless set.
+fn is_on(value: Option<&str>) -> bool {
+    matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("true" | "1" | "yes"))
+}
+
+fn confirm_host_by_agent(key: &str, allowed: bool) -> Result<Value, String> {
+    if !allowed {
+        return Err(tr("AI agents may not confirm a host whose key differs from the one met before. Ask your user to confirm it with --confirm-host or OPENECRAFT_CONFIRM_HOST, or to turn on the setting OPENECRAFT_AGENTS_CONFIRM_HOST=true.").to_string());
+    }
+    if !openecraft_core::store::share::peer::confirm_host_key(key) {
+        return Err(tr_fmt!("{} is not the key of a host: 64 hexadecimal digits, as the host's program shows it", key));
+    }
+    Ok(json!({ "key": key, "confirmed": true }))
+}
 
 /// Folds the journal of a project folder before a commit of git ([`openecraft_core::store::local::fold_before_commit`]).
 fn fold_journal(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -129,10 +244,11 @@ impl OnDisk {
         name == self.index || !hidden && file_check::checked(&name)
     }
 
-    /// The JSON files of the project: the index, the pages, the data and the library.
+    /// The JSON files of the project: the index, the pages, the data, the library and the lists of
+    /// the snapshots of a folder.
     fn files(&self) -> Vec<PathBuf> {
         let mut files: Vec<PathBuf> = [self.dir.join(&self.index)].into_iter().filter(|p| p.is_file()).collect();
-        let mut dirs = vec![self.dir.join("pages"), self.dir.join("data"), self.dir.join(library::DIR)];
+        let mut dirs = vec![self.dir.join("pages"), self.dir.join("data"), self.dir.join(library::DIR), self.dir.join(storage::snapshots::DIR)];
         while let Some(dir) = dirs.pop() {
             for entry in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
                 // Not through a link: it may lead out of the project.
@@ -256,8 +372,27 @@ fn check_files(s: &mut Session, a: &Args) -> Result<Value, String> {
     if heads && on.is_current()? {
         // Opened from the files read, never through the store: opening a split project finishes a
         // save that was stopped, which writes into the folder.
-        let split = manifest_read.is_none();
-        found.extend(file_check::check(&files, || Some(if split { storage::join(&files).map(|(prj, _)| prj) } else { on.open() })));
+        let opened = if manifest_read.is_none() { storage::join(&files).map(|(prj, _)| prj) } else { on.open() };
+        // Every file against the frame of its kind and the property values against their
+        // definitions, the project's own too.
+        let none = Project::default();
+        let defs = opened.as_ref().unwrap_or(&none);
+        found.extend(file_check::schema_findings(&files, &schema::values([], defs)?));
+        // The records only when the project does not open: their schemas are learnt from samples,
+        // which do not show every form the reader takes. Nor a file that reads as its model type.
+        if opened.is_err() {
+            let kinds = schema::values(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)?;
+            let named: BTreeSet<String> = found.iter().map(|f| f.file.clone()).collect();
+            let mut read: HashMap<String, bool> = HashMap::new();
+            for finding in file_check::schema_findings(&files, &kinds) {
+                let taken = named.contains(&finding.file) || *read.entry(finding.file.clone()).or_insert_with(|| files.get(&finding.file).is_some_and(|content| merge::reads(&finding.file, content)));
+                if !taken {
+                    found.push(finding);
+                }
+            }
+        }
+        found.extend(file_check::check(&files, || Some(opened)));
+        found.sort();
     } else {
         found.extend(parse_only(&files));
         found.sort();
@@ -346,7 +481,12 @@ fn numbers(value: &str) -> Vec<u64> {
 
 /// The object ids a line names: the whole numbers after one of [`ID_KEYS`].
 fn ids_of(line: &str) -> Vec<u64> {
-    pairs(line).into_iter().filter(|(key, _)| ID_KEYS.contains(key)).flat_map(|(_, value)| numbers(value)).collect()
+    pairs(line).into_iter().flat_map(|(key, value)| key_ids(key).into_iter().chain(if ID_KEYS.contains(&key) { numbers(value) } else { Vec::new() })).collect()
+}
+
+/// The ids a key of a map by device or route names (`~17`, `~17:A1|~23:B2`, `hose:~17:A1|…`, layout 9).
+fn key_ids(key: &str) -> Vec<u64> {
+    key.split('|').filter_map(|end| key_id(end.strip_prefix("hose:").unwrap_or(end)).map(|(id, _)| id)).collect()
 }
 
 /// Where the JSON string that `text` starts in ends (at its closing quote).
@@ -426,8 +566,11 @@ fn find_device(s: &mut Session, a: &Args) -> Result<Value, String> {
         let key = &quoted[1..quoted.len() - 1];
         let mut places = Vec::new();
         for (file, lines) in &files {
+            // The rows of a table by device in a group file are keyed by the id of their device (`"0.17"`).
+            let rows = storage::group_kind(file).is_some_and(|kind| storage::BY_DEVICE.contains(&kind));
             for (i, line) in lines.iter().enumerate() {
-                let names_device = pairs(line).iter().any(|&(k, value)| k == key || k == "tag" && value.starts_with(&quoted) || k == "id" && numbers(value).first() == Some(id));
+                let row = |k: &str, value: &str| rows && value.trim_start().starts_with('{') && storage::parse_id_key(k) == Some(*id);
+                let names_device = pairs(line).iter().any(|&(k, value)| k == key || k == "tag" && value.starts_with(&quoted) || k == "id" && numbers(value).first() == Some(id) || key_ids(k).contains(id) || row(k, value));
                 if names_device {
                     let shown: Vec<String> = lines[record(lines, i)].iter().map(|l| named_line(l, &names)).collect();
                     places.push(json!({ "file": file, "line": i + 1, "record": shown.join("\n") }));
@@ -437,6 +580,71 @@ fn find_device(s: &mut Session, a: &Args) -> Result<Value, String> {
         found.push(json!({ "tag": full, "places": places }));
     }
     Ok(json!({ "devices": found }))
+}
+
+fn file_schemas(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let write = |path: &Path, text: &[u8]| std::fs::write(path, text).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(path), openecraft_i18n::io_error(&e)));
+    let make = |dir: &Path| std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(dir), openecraft_i18n::io_error(&e)));
+    let (dir, on, schemas) = match (a.str("path"), a.str("project")) {
+        (Some(path), None) => (PathBuf::from(path), None, schemas(&Project::default())?),
+        (None, Some(project)) => {
+            let on = OnDisk::named(Path::new(project))?;
+            s.files_current(&on.dir)?;
+            let schemas = schemas(&on.open()?)?;
+            (on.dir.join(CACHE).join(SCHEMAS), Some(on), schemas)
+        }
+        _ => return Err(tr("Give either path or project").to_string()),
+    };
+    make(&dir)?;
+    for (kind, text) in &schemas {
+        write(&dir.join(format!("{kind}.schema.json")), text.as_bytes())?;
+    }
+    let mut out = json!({ "path": fsys::display_path(&dir), "schemas": schemas.keys().collect::<Vec<_>>() });
+    if let Some(on) = on {
+        // The cache folder ignores itself, as the open cache makes it.
+        let ignore = on.dir.join(CACHE).join(".gitignore");
+        if !ignore.exists() {
+            write(&ignore, b"*\n")?;
+        }
+        let settings = on.dir.join(".vscode").join("settings.json");
+        let made = !settings.exists();
+        if made {
+            make(&on.dir.join(".vscode"))?;
+            let text = serde_json::to_string_pretty(&schema::editor_settings(&format!("{CACHE}/{SCHEMAS}"))).map_err(|e| e.to_string())? + "\n";
+            write(&settings, text.as_bytes())?;
+        }
+        out["settings"] = json!({ "path": fsys::display_path(&settings), "written": made });
+    }
+    Ok(out)
+}
+
+/// The folder of the schemas of a project in its cache folder.
+const SCHEMAS: &str = "schemas";
+
+/// The schema of each kind of file (`storage::schema`), learnt from the files of the demo and
+/// every example project, each written as a split project and as a project folder, with the
+/// property definitions of `defs`.
+pub(crate) fn schemas(defs: &Project) -> Result<std::collections::BTreeMap<String, String>, String> {
+    schema::schemas(sample_files()?.iter().map(|(name, content)| (name.as_str(), content.as_slice())), defs)
+}
+
+/// The names and contents of project files.
+type Files = Vec<(String, Vec<u8>)>;
+
+/// The files of the demo and every example project the schemas are learnt from, made once.
+fn sample_files() -> Result<&'static [(String, Vec<u8>)], String> {
+    static FILES: std::sync::OnceLock<Result<Files, String>> = std::sync::OnceLock::new();
+    let made = FILES.get_or_init(|| {
+        let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+        let mut files = Vec::new();
+        for prj in projects {
+            let manifest = layout::Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: layout::FOLDER_LAYOUT, id: prj.info.id.clone(), standards: vec![library::STANDARD.into()] };
+            files.push((format!("project.{}", layout::EXT), serde_json::to_vec_pretty(&manifest).map_err(|e| e.to_string())?));
+            files.extend(schema::files_of(&prj)?);
+        }
+        Ok(files)
+    });
+    made.as_deref().map_err(Clone::clone)
 }
 
 #[cfg(test)]

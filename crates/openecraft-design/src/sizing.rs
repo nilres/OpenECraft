@@ -5,12 +5,14 @@
 //! "16 A" or the setting range "2.5 - 4 A"); fuse bases and fuse switch disconnectors
 //! protect at the rated current of the fuse links put into them ([`FUSE_LINK`]).
 
+use std::borrow::Cow;
 use crate::electrical::ConditionsExt;
 use openecraft_i18n::tr_fmt;
 use crate::model::*;
 pub use crate::units::{check_rating, parse_current, parse_voltage};
 use crate::netlist::{Connection, Netlist, PinRef};
-use crate::parts::{kind_of_symbol, FnKind, Part};
+use crate::functions::kind_of;
+use crate::parts::{FnKind, Part};
 use crate::potentials::props_of;
 pub use crate::functions::{declared_partner, primary_partner};
 use crate::issue::{Issue, Severity};
@@ -62,29 +64,31 @@ pub fn capacity(prj: &Project, mm2: f32) -> Option<f32> {
 
 
 
-pub fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+/// A part of the project or the built-in catalog, a variant resolved (roadmap 2.22).
+pub fn part<'a>(prj: &'a Project, number: &str) -> Option<Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
-pub fn device_parts<'a>(prj: &'a Project, tag: &str) -> Vec<&'a Part> {
+pub fn device_parts<'a>(prj: &'a Project, tag: &str) -> Vec<Cow<'a, Part>> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| part(prj, &r.number)).collect()).unwrap_or_default()
 }
 
 pub(crate) const PROTECTIVE: [FnKind; 7] =
     [FnKind::Breaker1, FnKind::Breaker2, FnKind::Breaker3, FnKind::Breaker4, FnKind::MotorProtection, FnKind::Fuse, FnKind::Fuse3];
 
-pub fn is_protective(key: &str) -> bool {
-    kind_of_symbol(key).is_some_and(|k| PROTECTIVE.contains(&k))
+/// A protective device by its function definition ([`kind_of`]).
+pub fn is_protective(prj: &Project, s: &SymbolInst) -> bool {
+    kind_of(prj, s).is_some_and(|k| PROTECTIVE.contains(&k))
 }
 
 /// The current passes through these from one designation to the next (1 → 2).
 pub fn passes_current(prj: &Project, s: &SymbolInst) -> bool {
     matches!(
-        kind_of_symbol(&s.sym),
-        Some(FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact | FnKind::Overload | FnKind::Disconnector3 | FnKind::ResidualCurrent)
+        kind_of(prj, s),
+        Some(FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact | FnKind::Overload | FnKind::Disconnector3 | FnKind::Disconnector4 | FnKind::ResidualCurrent)
     )
         || prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Aux(ContactKind::MainNo))
-        || (is_protective(&s.sym) && isolates_only(prj, &s.tag))
+        || (is_protective(prj, s) && isolates_only(prj, &s.tag))
 }
 
 /// Subgroup of the fuse links (NH, D, cylindrical) put into fuse bases and fuse switch
@@ -102,7 +106,7 @@ pub fn isolates_only(prj: &Project, tag: &str) -> bool {
 }
 
 /// The fuse link of a device (the one with the highest rated current), if it has one.
-pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<&'a Part> {
+pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
     let current = |p: &Part| parse_current(&p.current).unwrap_or(0.0);
     device_parts(prj, tag).into_iter().filter(|p| p.subgroup == FUSE_LINK && parse_current(&p.current).is_some()).max_by(|a, b| current(a).total_cmp(&current(b)))
 }
@@ -114,7 +118,7 @@ pub fn protective_current(prj: &Project, tag: &str) -> Option<f32> {
 }
 
 /// [`protective_current`] for a caller that holds the symbol of the device already.
-fn rated_current(prj: &Project, tag: &str, symbol: Option<&str>) -> Option<f32> {
+fn rated_current(prj: &Project, tag: &str, symbol: Option<&SymbolInst>) -> Option<f32> {
     if isolates_only(prj, tag) {
         return None;
     }
@@ -131,18 +135,18 @@ fn rated_current(prj: &Project, tag: &str, symbol: Option<&str>) -> Option<f32> 
 /// Portal come, with the function of the protective symbol the device is drawn with
 /// (`symbol`, else looked up by the tag). Accessories never protect this way, and fuse
 /// bases are left out of it: without templates their links cannot be told from the base.
-pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&str>) -> Vec<(&'a Part, FnKind)> {
+pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Vec<(Cow<'a, Part>, FnKind)> {
     let parts = device_parts(prj, tag);
-    let templated: Vec<(&Part, FnKind)> =
-        parts.iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| (*p, f.kind))).collect();
+    let templated: Vec<(Cow<Part>, FnKind)> =
+        parts.iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| (p.clone(), f.kind))).collect();
     if !templated.is_empty() || tag.is_empty() {
         return templated;
     }
     let Some(main) = parts.into_iter().find(|p| !p.accessory).filter(|p| p.functions.is_empty()) else { return Vec::new() };
-    let protective = |key: &str| kind_of_symbol(key).filter(|k| PROTECTIVE.contains(k) && !matches!(k, FnKind::Fuse | FnKind::Fuse3));
+    let protective = |s: &SymbolInst| kind_of(prj, s).filter(|k| PROTECTIVE.contains(k) && !matches!(k, FnKind::Fuse | FnKind::Fuse3));
     let kind = match symbol {
-        Some(key) => protective(key),
-        None => prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).find_map(|s| protective(&s.sym)),
+        Some(s) => protective(s),
+        None => prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).find_map(protective),
     };
     kind.map(|k| vec![(main, k)]).unwrap_or_default()
 }
@@ -165,12 +169,19 @@ pub fn size_wires(prj: &mut Project) -> usize {
             *rated = rated.max(o.rated);
         }
     }
+    // The wires of a cable core, as their connections read them from the core rows.
+    let cabled: std::collections::HashSet<(usize, u64)> = {
+        let connections = crate::netlist::cored(prj, &nl, &open);
+        let cores = crate::netlist::wire_cores(&connections);
+        let wires = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().map(move |w| (pi, w)));
+        wires.filter(|&(pi, w)| !crate::netlist::wire_core(&cores, pi, w).0.is_empty()).map(|(pi, w)| (pi, w.id)).collect()
+    };
     let mut changed = 0;
     for (n, rated) in needed {
         let Some(mm2) = cross_section_for(prj, rated) else { continue };
         let cs = format!("{mm2} mm²");
         for &(pi, wid) in &open.nets[n].wires {
-            if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == wid && w.cable.is_empty()) {
+            if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == wid && !cabled.contains(&(pi, wid))) {
                 w.cross_section = cs.clone();
                 changed += 1;
             }
@@ -225,7 +236,7 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
     while let Some(n) = queue.pop_front() {
         for p in &nl.nets[n].pins {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if !passes_current(prj, s) && !is_protective(&s.sym) && conductor_partner(prj, s, p.pin).is_none() {
+            if !passes_current(prj, s) && !is_protective(prj, s) && conductor_partner(prj, s, p.pin).is_none() {
                 continue;
             }
             let Some(j) = through_partner(prj, s, p.pin) else { continue };
@@ -315,10 +326,10 @@ fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned:
         if s.tag == tag || on_line_side(s, p.pin, turned) != Some(true) {
             continue;
         }
-        if is_protective(&s.sym) && !isolates_only(prj, &s.tag) && !s.tag.is_empty() {
-            let r = rated_current(prj, &s.tag, Some(&s.sym))?;
+        if is_protective(prj, s) && !isolates_only(prj, &s.tag) && !s.tag.is_empty() {
+            let r = rated_current(prj, &s.tag, Some(s))?;
             rated = Some(rated.map_or(r, |x| x.max(r)));
-        } else if (passes_current(prj, s) || declared_partner(prj, s, p.pin).is_some()) && !is_protective(&s.sym) {
+        } else if (passes_current(prj, s) || declared_partner(prj, s, p.pin).is_some()) && !is_protective(prj, s) {
             return None;
         }
     }
@@ -333,10 +344,10 @@ pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
     let turned = fed_at_even(prj, nl);
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for (si, s) in pg.symbols.iter().enumerate() {
-            if !is_protective(&s.sym) || s.tag.is_empty() {
+            if !is_protective(prj, s) || s.tag.is_empty() {
                 continue;
             }
-            let Some(rated) = rated_current(prj, &s.tag, Some(&s.sym)) else { continue };
+            let Some(rated) = rated_current(prj, &s.tag, Some(s)) else { continue };
             let mut checked: HashSet<usize> = HashSet::new();
             for n in protected_nets(prj, nl, pi, si, &turned) {
                 for (wp, wid) in &nl.nets[n].wires {
@@ -386,7 +397,7 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
         // the schematic passes on none). The load and the cable it was found at.
         let mut load: Option<(String, f32, Option<f32>, &str)> = None;
         let mut tags: Vec<&str> = Vec::new();
-        let end = |tag: &str, key: &str| prj.cables.iter().find(|c| c.tag == tag).and_then(|c| c.values.get(key)).map(String::as_str);
+        let end = |tag: &str, key: &str| prj.cables.iter().find(|c| c.tag == tag).and_then(|c| c.own(prj, key)).map(|v| v.into_owned());
         let mut queue: Vec<(PinRef, &str)> = on.iter().flat_map(|c| [(c.a, cable.tag.as_str()), (c.b, cable.tag.as_str())]).collect();
         let mut cables: Vec<&str> = vec![cable.tag.as_str()];
         let mut boxes: Vec<&str> = Vec::new();
@@ -396,14 +407,14 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
             k += 1;
             let s = &prj.pages[p.page].symbols[p.sym];
             if matches!(s.sym.as_str(), "jbox" | "jbox3" | "inst_junction") {
-                if s.tag.is_empty() || end(by, "cable.target") != Some(s.tag.as_str()) || boxes.contains(&s.tag.as_str()) {
+                if s.tag.is_empty() || end(by, "cable.target").as_deref() != Some(s.tag.as_str()) || boxes.contains(&s.tag.as_str()) {
                     continue;
                 }
                 boxes.push(&s.tag);
                 let at_box = |c: &&Connection| [c.a, c.b].iter().any(|q| prj.pages[q.page].symbols[q.sym].tag == s.tag);
                 let leaving: Vec<&str> = conns.iter().filter(at_box).map(|c| c.cable.as_str()).filter(|t| !t.is_empty()).collect();
                 for t in leaving {
-                    if cables.contains(&t) || end(t, "cable.source") != Some(s.tag.as_str()) {
+                    if cables.contains(&t) || end(t, "cable.source").as_deref() != Some(s.tag.as_str()) {
                         continue;
                     }
                     cables.push(t);
@@ -412,17 +423,18 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
                 continue;
             }
             let func = prj.symbol(&s.sym).map(|d| s.func(&d));
-            let measuring = matches!(kind_of_symbol(&s.sym), Some(FnKind::Meter | FnKind::CurrentTransformer));
-            if func.is_some_and(|f| f.is_feedthrough()) || is_protective(&s.sym) || measuring || tags.contains(&s.tag.as_str()) {
+            let measuring = matches!(kind_of(prj, s), Some(FnKind::Meter | FnKind::CurrentTransformer));
+            if func.is_some_and(|f| f.is_feedthrough()) || is_protective(prj, s) || measuring || tags.contains(&s.tag.as_str()) {
                 continue;
             }
             tags.push(&s.tag);
             // The parts providing the function at the cable (the motor operator on a
             // circuit breaker, not the breaker), all parts if none does.
             let parts = device_parts(prj, &s.tag);
-            let kind = kind_of_symbol(&s.sym);
-            let providing: Vec<&Part> = parts.iter().copied().filter(|p| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k))).collect();
-            for part in if providing.is_empty() { parts } else { providing } {
+            let kind = kind_of(prj, s);
+            let providing: Vec<&Part> = parts.iter().map(|p| &**p).filter(|p| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k))).collect();
+            let all: Vec<&Part> = parts.iter().map(|p| &**p).collect();
+            for part in if providing.is_empty() { all } else { providing } {
                 if let Some(i) = parse_current(&part.current) {
                     if load.as_ref().is_none_or(|l| i > l.1) {
                         load = Some((s.tag.clone(), i, parse_voltage(&part.voltage), by));

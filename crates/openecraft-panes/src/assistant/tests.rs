@@ -78,3 +78,73 @@ fn a_program_that_is_missing_ends_the_request_with_a_message() {
     assert!(a.agent.notice.as_deref().is_some_and(|n| n.contains("/nowhere/codex-missing")));
     a.stop();
 }
+
+#[test]
+fn changes_waiting_for_the_user_are_refused_when_the_endpoint_stops() {
+    use std::io::{Read, Write};
+    let endpoint = Endpoint::start(0, "old".into(), Arc::new(|| {})).unwrap();
+    let port = endpoint.port();
+    let asking = std::thread::spawn(move || {
+        let body = r#"{"jsonrpc":"2.0","id":3,"method":"ping"}"#;
+        let mut s = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+        write!(s, "POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer old\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
+        let mut answer = String::new();
+        s.read_to_string(&mut answer).unwrap();
+        answer
+    });
+    let incoming = loop {
+        if let Some(incoming) = endpoint.poll().pop() {
+            break incoming;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    };
+    let mut a = Assistant::new(Settings::default());
+    a.external.push_back(External { incoming, tool: "set_property".into(), args: Default::default() });
+    // A new token or a stopped endpoint: the change asked for before does not wait any longer.
+    a.refuse_external();
+    assert!(a.external.is_empty());
+    let answer = asking.join().unwrap();
+    assert!(answer.contains("-32000") && answer.contains("\"id\":3"), "{answer}");
+    drop(endpoint);
+}
+
+#[test]
+fn the_models_and_the_chat_of_an_own_service_trust_the_same_certificate() {
+    use openecraft_client::pins;
+    let app = axum::Router::new().route("/v1/models", axum::routing::get(|| async { "{\"data\":[{\"id\":\"own\"}]}" })).route("/v1/chat", axum::routing::post(|| async { "answer" }));
+    let (site, fingerprint) = openecraft_auth::tls::self_signed_test_server("assistant", app);
+    let mut a = Assistant::new(Settings::default());
+    let id = a.settings.add(Kind::Custom);
+    a.settings.providers[0].url = format!("{site}/v1");
+    let ctx = egui::Context::default();
+    let event = |a: &Assistant| loop {
+        if let Some(e) = a.inbox.lock().unwrap().drain(..).next() {
+            break e;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    };
+    let chat = || HttpRequest { method: Method::Post, url: format!("{site}/v1/chat"), headers: Vec::new(), body: Vec::new() };
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Failed(_, why) if why.contains("First connection")));
+    a.load_models(&ctx, &id);
+    assert!(matches!(event(&a), Event::Models(_, Err(why)) if why.contains("First connection")));
+
+    // After Cancel a message sent asks again.
+    pins::answer(&pins::pending().expect("the question"), false);
+    assert_eq!(pins::pending(), None);
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Failed(..)));
+    assert!(pins::pending().is_some_and(|q| q.origin == site));
+
+    pins::trust(&site, &fingerprint);
+    a.load_models(&ctx, &id);
+    assert!(matches!(event(&a), Event::Models(_, Ok(models)) if models == ["own"]));
+    a.send(&ctx, chat());
+    assert!(matches!(event(&a), Event::Status(_, 200)));
+
+    // The public services are never asked about.
+    for kind in Kind::ALL.into_iter().filter(|k| k.default_url().starts_with("https://")) {
+        assert!(!own_service(kind.default_url()), "{kind:?}");
+    }
+    assert!(own_service(&site));
+}

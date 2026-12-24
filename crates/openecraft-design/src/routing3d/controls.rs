@@ -1,4 +1,4 @@
-//! Control points of wires, cables and tubes ([`RouteControl`]): points added on a route in
+//! Control points of wires, cables and tubes ([`super::RouteControl`]): points added on a route in
 //! the panel layout and moved there. The route is searched from its start to the
 //! first of them, from one to the next and from the last to its end, so that it
 //! keeps its bend radius and stays clear of everything; where that is not possible
@@ -6,7 +6,7 @@
 
 use super::grid::{self, Request, Space, Way, PASSED};
 use super::{Routing, RouteKind, RoutingRules};
-use crate::model::routing3d::{ControlPoint, RouteControl};
+use crate::model::routing3d::ControlPoint;
 use crate::model::Project;
 use crate::panel;
 use crate::parts::vec3::{add, dist, scale, sub, V3};
@@ -36,12 +36,13 @@ pub(super) fn of_routes(prj: &Project, pos: &[V3], lineup_of: &dyn Fn(usize) -> 
         let points = c
             .points
             .iter()
+            .filter(|p| !p.on_door())
             .filter_map(|p| {
                 let k = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)?;
                 Some((lineup_of(k)?, add(p.at, pos[k])))
             })
             .collect();
-        out.insert(c.key.clone(), points);
+        out.insert(c.key.to_string(), points);
     }
     out
 }
@@ -176,7 +177,14 @@ pub fn message(f: Failure, kind: RouteKind, label: &str, radius: f32) -> String 
 pub fn control_points(prj: &Project, key: &str) -> Vec<V3> {
     let pos = panel::positions(&prj.layout);
     let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
-    c.points.iter().filter_map(|p| prj.layout.enclosures.iter().position(|e| e.id == p.enclosure).map(|k| add(p.at, pos[k]))).collect()
+    c.points.iter().filter_map(|p| point_in_layout(prj, &pos, p)).collect()
+}
+
+/// Where a control point lies in layout coordinates (one on a surface: where a thin route
+/// passes it); `None` where its enclosure or what it lies on is gone.
+pub fn point_in_layout(prj: &Project, pos: &[V3], p: &ControlPoint) -> Option<V3> {
+    let k = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)?;
+    super::manual::place(&prj.layout.enclosures[k], p, 0.0, prj.layout.routing.clearance.max(0.0)).map(|q| add(q, pos[k]))
 }
 
 /// Where a point comes nearest to a route ([`along`]).
@@ -207,7 +215,7 @@ fn along(stretches: &[(usize, &[V3])], q: V3) -> Option<Nearest> {
 
 /// The enclosure of the line-up (or room) of enclosure `k` that point `q` (layout
 /// coordinates) lies in, `k` where none takes it.
-fn enclosure_at(prj: &Project, pos: &[V3], k: usize, q: V3) -> usize {
+pub(super) fn enclosure_at(prj: &Project, pos: &[V3], k: usize, q: V3) -> usize {
     let lineup = panel::lineup_of(&prj.layout, k);
     lineup.into_iter().find(|&i| q[0] >= pos[i][0] - 0.5 && q[0] <= pos[i][0] + prj.layout.enclosures[i].width + 0.5).unwrap_or(k)
 }
@@ -221,11 +229,38 @@ fn routed<'a>(routing: &'a Routing, key: &str) -> Result<&'a super::RoutedItem, 
 /// to `at` (layout coordinates), between the control points before and after it
 /// there. The route is no longer frozen. Returns the number of the new point (from 0).
 pub fn add_control(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> Result<usize, String> {
+    // Without a way yet: after those it has, where it is asked for.
+    if let Some(k) = routing.item(key).filter(|i| !i.routed()).and_then(|i| i.ends[0].enclosure) {
+        let pos = panel::positions(&prj.layout);
+        let k = enclosure_at(prj, &pos, k, at);
+        let point = ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(at, pos[k]), ..Default::default() };
+        return super::manual::insert(prj, routing, key, usize::MAX, point);
+    }
     let it = routed(routing, key)?;
+    let mut place = place_on(prj, it, at)?;
+    if !super::manual::beside_joints(&prj.layout, key, place.index) && super::manual::settle(prj, routing, key) {
+        place = place_on(prj, it, at)?;
+    }
     let pos = panel::positions(&prj.layout);
-    let first = it.enclosures.first().copied().ok_or_else(|| tr_fmt!("No routed wire, cable or tube {}", key))?;
+    let point = ControlPoint { enclosure: prj.layout.enclosures[place.enclosure].id, at: sub(place.at, pos[place.enclosure]), ..Default::default() };
+    super::manual::insert(prj, routing, key, place.index, point)
+}
+
+/// Where a new control point goes into a route ([`place_on`]).
+pub(super) struct Place {
+    /// Before which of its points.
+    pub index: usize,
+    pub enclosure: usize,
+    pub at: V3,
+}
+
+/// The place on the route `it` nearest to `at` (layout coordinates) for a new control point.
+pub(super) fn place_on(prj: &Project, it: &super::RoutedItem, at: V3) -> Result<Place, String> {
+    let none = || tr_fmt!("No routed wire, cable or tube {}", it.key);
+    let pos = panel::positions(&prj.layout);
+    let first = it.enclosures.first().copied().ok_or_else(none)?;
     let stretches: Vec<(usize, &[V3])> = it.stretches().into_iter().map(|(leg, pts)| (leg.unwrap_or(first), pts)).collect();
-    let (s, q, k, _, (a, b)) = along(&stretches, at).ok_or_else(|| tr_fmt!("No routed wire, cable or tube {}", key))?;
+    let (s, q, k, _, (a, b)) = along(&stretches, at).ok_or_else(none)?;
     // Not on a corner of the route (or at its end): there it has no room for the arcs
     // of its bends; back along the segment by the bend radius, at most to its middle.
     let length = dist(a, b);
@@ -235,18 +270,17 @@ pub fn add_control(prj: &mut Project, routing: &Routing, key: &str, at: V3) -> R
     } else {
         q
     };
-    let k = enclosure_at(prj, &pos, k, q);
     // Where the points it has lie along the route (where it passes them).
-    let before = control_points(prj, key);
-    let index = before.iter().enumerate().filter(|(i, p)| it.controls.get(*i).copied().or(Some(**p)).and_then(|p| along(&stretches, p)).is_some_and(|b| b.0 < s)).count();
-    let point = ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(q, pos[k]) };
-    match prj.layout.controls.iter_mut().find(|c| c.key == key) {
-        Some(c) => c.points.insert(index.min(c.points.len()), point),
-        None => prj.layout.controls.push(RouteControl { key: key.to_string(), points: vec![point] }),
-    }
-    prj.layout.controls.sort_by(|a, b| a.key.cmp(&b.key));
-    prj.layout.frozen.retain(|f| f.key != key);
-    Ok(index)
+    let index = control_points(prj, &it.key).iter().enumerate().filter(|(i, p)| it.controls.get(*i).copied().or(Some(**p)).and_then(|p| along(&stretches, p)).is_some_and(|b| b.0 < s)).count();
+    Ok(Place { index, enclosure: enclosure_at(prj, &pos, k, q), at: q })
+}
+
+/// How many of the control points it passes lie before the place on the route `it` nearest
+/// to `at`.
+pub(super) fn passed_before(it: &super::RoutedItem, at: V3) -> usize {
+    let stretches: Vec<(usize, &[V3])> = it.stretches().into_iter().map(|(leg, pts)| (leg.unwrap_or(0), pts)).collect();
+    let Some((s, ..)) = along(&stretches, at) else { return 0 };
+    it.controls.iter().filter(|q| along(&stretches, **q).is_some_and(|b| b.0 < s)).count()
 }
 
 /// Moves control point `index` of route `key` to `at` (layout coordinates; it stays
@@ -257,15 +291,19 @@ pub fn move_control(prj: &mut Project, key: &str, index: usize, at: V3) -> Resul
     let c = prj.layout.controls.iter().find(|c| c.key == key).and_then(|c| c.points.get(index)).ok_or_else(|| tr_fmt!("Route {} has no control point {}", key, index + 1))?;
     let k = encs.iter().position(|e| e.id == c.enclosure).ok_or_else(|| tr_fmt!("Route {} has no control point {}", key, index + 1))?;
     let k = enclosure_at(prj, &pos, k, at);
-    let point = ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(at, pos[k]) };
+    // One on a surface goes onto the surface there, lifted off it to where it is moved.
+    let point = match c.on {
+        Some(_) => super::manual::point_at(prj, k, at, 0.0, 0.5),
+        None => ControlPoint { enclosure: prj.layout.enclosures[k].id, at: sub(at, pos[k]), ..Default::default() },
+    };
     if let Some(p) = prj.layout.controls.iter_mut().find(|c| c.key == key).and_then(|c| c.points.get_mut(index)) {
-        *p = point;
+        *p = ControlPoint { slant: p.slant, joint: p.joint, ..point };
     }
     Ok(())
 }
 
-/// Removes control point `index` of route `key` (all of them for `None`). Returns how
-/// many were removed.
+/// Removes control point `index` of route `key`; all of them for `None`: it is laid by the
+/// automatic routing again and follows no other route. Returns how many were removed.
 pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Result<usize, String> {
     let Some(ci) = prj.layout.controls.iter().position(|c| c.key == key) else {
         return match index {
@@ -274,15 +312,30 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
         };
     };
     let c = &mut prj.layout.controls[ci];
+    let joined = c.joined();
     let n = match index {
         Some(i) if i < c.points.len() => {
+            // The stretches on both of its sides become one: slanted where both were.
+            let slant = c.points[i].slant;
+            match c.points.get_mut(i + 1) {
+                Some(next) => next.slant &= slant,
+                None => c.slant_end &= slant,
+            }
             c.points.remove(i);
+            // Beside the other route all its way again: no points of its own.
+            if joined && !c.joined() {
+                c.points.clear();
+                c.slant_end = false;
+            }
             1
         }
         Some(i) => return Err(tr_fmt!("Route {} has no control point {}", key, i + 1)),
-        None => std::mem::take(&mut c.points).len(),
+        None => {
+            let followed = usize::from(c.follow.take().is_some());
+            std::mem::take(&mut c.points).len().max(followed)
+        }
     };
-    if c.points.is_empty() {
+    if c.is_idle() {
         prj.layout.controls.remove(ci);
     }
     Ok(n)

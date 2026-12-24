@@ -95,7 +95,6 @@ Compressed air filters	圧縮空気フィルター
 Compressors	圧縮機
 Condensate drain	スチームトラップ
 Connect to a parts server	部品サーバーに接続
-Connection points: {}	接続ポイント: {}
 Connection splicer / line connector	ケーブル分岐 / 接続器
 Contact block	接点ブロック
 Contact insert	コンタクトインサート
@@ -113,7 +112,6 @@ Couplings	カップリング
 Cover plates	カバープレート
 Create / update the part on the server (Ctrl+S)	サーバー上の部品を作成 / 更新 (Ctrl+S)
 Create an account on this server	このサーバーにアカウントを作成
-Created	作成
 Crimp contact	圧着コンタクト
 Cross-connector	クロスコネクター
 Crusher	粉砕機
@@ -133,7 +131,6 @@ Delete part {}?	部品 {} を削除しますか？
 Delete parts	部品の削除
 Delete user {}? Their open projects are closed.	ユーザー {} を削除しますか? そのユーザーが開いているプロジェクトは閉じられます。
 Delete user {}? Their sessions and favorites are removed.	ユーザー {} を削除しますか? そのユーザーのセッションとお気に入りも削除されます。
-Deleted	削除
 Device description (GSD, ESI)	デバイス記述 (GSD, ESI)
 Digital sensor, general	デジタルセンサー (一般)
 Directional control valves	方向制御弁
@@ -166,7 +163,6 @@ Edit catalogs	カタログの編集
 Edit directory {}	ディレクトリ {} を編集
 Edit group {}	グループ {} を編集
 Edit part {}	部品 {} を編集
-Edit parts	部品の編集
 Edit user {}	ユーザー {} の編集
 Electrical engineering - special items	電気工学 - 特殊品
 Electrically-operated mechanical devices	電気操作式機械装置
@@ -201,7 +197,6 @@ Field distribution device	フィールド分配器
 Files and history ({} files)	ファイルと履歴 ({} 個のファイル)
 Files larger than {} MB are not stored: {}	{} MB を超えるファイルは保存されません: {}
 Filter fan	フィルターファン
-Filter projects…	プロジェクトをフィルター…
 Filter sessions…	セッションをフィルター…
 Filters	フィルター
 Fixed displacement pumps	定容量ポンプ
@@ -248,7 +243,6 @@ Imported {} parts (revision {})	{} 件の部品をインポートしました (�
 In use by	使用中のユーザー
 In use by {}	{} が使用中
 Inductors	インダクター
-Install	インストール
 Install again	再インストール
 Intermediate plates	中間プレート
 Isolating valves	ストップ弁
@@ -314,7 +308,6 @@ No grants: the roles of the users apply	付与なし: ユーザーのロール�
 No grants: users have the rights of their role	付与なし: ユーザーにはそのロールの権限があります
 No groups	グループがありません
 No open sessions	開いているセッションはありません
-No projects found	プロジェクトが見つかりません
 No settings file for the level {}	レベル {} の設定ファイルがありません
 No users	ユーザーがいません
 Nobody works on a project	プロジェクトで作業しているユーザーはいません
@@ -434,6 +427,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	パスワードの再入力
 Replace the roles and grants with those of the file?	ロールと付与をファイルの内容で置き換えますか?
 Replaced by {}	{} に置き換え済み
+Required accessories: {}	必須付属品: {}
 Resistors	抵抗器
 Restore from a file	ファイルから復元
 Return flushing filters, all-autom.	全自動逆洗フィルター
@@ -534,6 +528,7 @@ Terminators, filters	終端器、フィルター
 Test	テスト
 Test accessories	テスト用付属品
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal では部品の検索と読み取りのみ可能です
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	部品の EPLAN マクロ {} はファイルにありますが、このバージョンで読めるウィンドウマクロではありません
 The EPLAN macro {} of the part is not in the file	部品の EPLAN マクロ {} はファイルにありません
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP アーカイブはエンクロージャーパッケージではありません。部品表（bill-of-material.csv）がありません
 The access settings would leave nobody who manages users	このアクセス設定では、ユーザーを管理できる人がいなくなります
@@ -669,7 +664,6 @@ you	あなた
 {} has no checksum in SHA256SUMS	SHA256SUMS に {} のチェックサムがありません
 {} parts in {} catalogs, revision {}	部品 {} 個 (カタログ {} 個)、リビジョン {}
 {} parts, {} catalogs, {}	部品 {} 個、カタログ {} 個、{}
-{} projects	{} 件のプロジェクト
 {} – save to upload it	{} – 保存するとアップロードされます
 {}: a logo has at most 512 kB	{}：ロゴは 512 kB までです
 {}: the catalog is no longer open	{}：カタログはもう開かれていません

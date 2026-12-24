@@ -27,6 +27,7 @@ the same powers as the editor.
   - the steps an agent follows: read the context, edit, run the validation, and only then hand the file over.
   CI runs every script against the engine and every example in the context files, so the skills cannot drift from
   the software.
+  The skill set is `skill/` ([plan 3.21](../roadmap/plans/3-21-agent-skill-set.md)).
 - **Side by side with people.** When a project is open in the editor, the editor hosts a session, as on a network
   share, and the command line or MCP server of an agent joins it as a guest instead of opening the files a second
   time. Agent and person then work in the same project at the same time without taking focus from each other: the
@@ -71,6 +72,22 @@ is derived from the operation log, so there is no second source of truth.
   and logged. Delivery is at least once and ordered; a subscriber that was away asks for the events since its last
   sequence number, which the log answers.
 
+## Extension tiers
+
+Code that is not part of OpenECraft runs in one of three tiers
+([ADR 0018](../adr/0018-extensions-and-code-mode.md), accepted 2026-12-24). All three call the command registry, so a command
+written once is available to every tier. General features go into OpenECraft itself; the tiers are for what does not
+belong upstream.
+
+| Tier | For | Runs on | Trust |
+| --- | --- | --- | --- |
+| Process plugin (exists, [plugins.md](../plugins.md#external-plugins)) | Integrations that need the machine: other programs over .NET or COM, databases, ERP clients, vendor SDKs; existing tools in any language | Desktop, command line, MCP | The rights of the user |
+| WASM plugin ([2.13](../roadmap/phase-2-object-model.md#2-13)) | Mods and shared extensions, report code steps, plugins in the web editor | Desktop and browser | Sandboxed: the capabilities it declares, no files or network |
+| Code mode (exists as `run_code`, [2.50](../roadmap/phase-2-object-model.md#2-50), [below](#code-mode)) | Programs written and run at once, as one batch | Desktop, command line, MCP and browser | Sandboxed: the commands its caller may use, within budgets |
+
+Formats stay declarative ([ADR 0007](../adr/0007-format-language.md)): a report that needs code names a registered step
+of a process or WASM plugin, never inline script.
+
 ## Extension points
 
 Every kind of extension is a registry entry of a plugin ([plugins.md](../plugins.md)) with a protocol and a version.
@@ -87,7 +104,7 @@ Front ends take them from the registry and never special-case a built-in one.
 | Function | New | A pure, costed function of the format language ([properties.md](properties.md#block-properties-and-formats)) | `describe`, `call` |
 | Property editor | New | A declarative form (fields, choices, validation) for one property in the editor; a graphical editor is not available to external processes ([E-24-092](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/24b-actions.md)) | `describe` |
 | View | New | A view definition, ribbon tab or pane contributed as library items ([queries.md](queries.md#views)) | `describe` |
-| Operation kind | New ([2.47](../roadmap/phase-2-object-model.md#2-47)) | Operations of the plugin's own kinds with their inverse for undo and redo, and their merge and conflict rules | `describe`, `apply`, `invert`, `merge` |
+| Operation kind | New ([2.47](../roadmap/phase-2-object-model.md#2-47)) | Operations of the plugin's own kinds with their inverse for undo and redo, and their merge and conflict rules (planned: the inverse derived from the typed operations and the merge rules declared, so without `invert` and `merge`, [plan](../roadmap/plans/2-47-plugin-operations.md)) | `describe`, `apply`, `invert`, `merge` |
 
 Plugins have the powers of built-in features ([D-R6](../roadmap/decisions.md#d-r6)): their own operation and record
 kinds, undo and redo, merge rules and every hook, in-process and external alike. Until item 2.47 is merged, the engine
@@ -101,6 +118,26 @@ loaded with that part off and a message. A change that breaks a protocol raises 
 [versions.md](versions.md#schema-evolution-and-versions) apply to the library items a plugin ships. `docs/plugins.md`
 is updated with every change, and the new `events`, `call` and `when` items need their entries there when built.
 
+## Distribution, rollout, trust and compatibility
+
+What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-51): built for process plugins, in the
+editor and on the command line; [2.52](../roadmap/phase-2-object-model.md#2-52): not built yet). A code mode program is shared as a
+[stored script](#stored-scripts) through the library instead.
+
+- **Distribution.** Install from a folder, a URL or a Git repository (for example
+  `openecraft-cli plugin install <repo>[/folder]`), with a version, an update check and uninstall, in the editor and on
+  the command line. An index of public plugins can follow. Today the command line and the
+  Plugins pane install process plugins and both load them at their start, without a question
+  ([plugins.md](../plugins.md#install-update-and-uninstall)).
+- **Company rollout.** A company plugin set (plugins and versions at the company settings level) that every
+  workstation loads, so a team gets the same tools without installing them one by one.
+- **Trust.** Before a plugin first loads, the editor shows its author and what it may do: a process plugin everything
+  the user may, a WASM plugin the capabilities it declares. Plugins of the company set, or signed by a key the company
+  trusts, load without the question.
+- **Compatibility.** `plugin.json` names the highest `API_VERSION` the plugin supports (`api_max`) beside the lowest
+  (`api`, see **Versions** above). A plugin outside the range is refused at load with a message that names the range, not
+  at its first call ([plugins.md](../plugins.md#api-versions)).
+
 ## Stored scripts
 
 A **script** is a library item (`scripts/`): a sequence of registered commands run as one batch
@@ -109,7 +146,7 @@ A **script** is a library item (`scripts/`): a sequence of registered commands r
 - **Content.** Typed parameters (the kinds of `openecraft_api::params`); steps, each a command name and its
   parameters as literals or format expressions over the script's parameters and earlier results; `if` on a format
   expression; `for_each` over an object set (always bounded by the project).
-- **Registered as a command.** Saving a valid script adds `script.<key>` to the registry, so the ribbon, the command
+- **Registered as a command.** Saving a valid script adds the command `script_<name>`, so the ribbon, the command
   line and MCP get it with its parameters and help, with no front-end code. Validation at save checks that every
   command exists, parameters fit and expressions compile.
 - **Runs as one batch:** one recompute, one undo step, a dry-run diff on request, the rights of the invoker (a script
@@ -140,8 +177,12 @@ model. Code mode builds this on the command registry, so it adds no second API.
 - **One batch.** The whole program is one batch ([2.18](../roadmap/phase-2-object-model.md#2-18)): one recompute,
   one undo step, the author field naming the program. On request it runs as a **dry run** and returns the diff as a
   proposal to accept, like an import.
+- **Asked once, then beside the window.** The editor asks before each program; the commands in it then run without
+  further questions. In the desktop editor it runs on a copy of the project on another thread; the status bar shows it
+  with *Pause program* and *Stop program*, and its result is one undo step
+  ([ADR 0018](../adr/0018-extensions-and-code-mode.md#consequences)).
 - **Rights per command.** Each command inside the program is checked as if it were called alone: the invoker's
-  rights, the tool allowlist of the MCP server, and later the rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11)).
+  rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11), built) and the tool allowlist of the MCP server.
   Code mode never widens what its caller may do.
 - **From one run to company automation.** A program the user accepts can be saved as a stored script, registered as
   a command and shared through the library like any other script.

@@ -8,6 +8,7 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
+use std::ops::Bound;
 use std::io::{self, ErrorKind};
 use std::path::{Component, Path, PathBuf};
 use std::hash::{BuildHasher, Hasher};
@@ -19,6 +20,32 @@ pub mod mirror;
 
 /// A file system shared by the stores of one application.
 pub type Fs = Arc<dyn FileSystem>;
+
+/// Writes the new file `path` (an error when it exists) readable by its owner alone where the
+/// system keeps that per file (Unix; on Windows the user's local application data is its own):
+/// a key of the user. It is written under another name, flushed and then put in its place, so
+/// that a full disk or a power cut leaves no part of it at `path`.
+pub fn create_private(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(format!(".{:016x}.tmp", Native.nonce()));
+    let tmp = PathBuf::from(tmp);
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    let written = options.open(&tmp).and_then(|mut file| io::Write::write_all(&mut file, bytes));
+    let placed = written.and_then(|()| Native.flush(&tmp)).and_then(|()| match std::fs::hard_link(&tmp, path) {
+        // A file system without second names (FAT).
+        Err(e) if e.kind() != ErrorKind::AlreadyExists && !Native.exists(path) => std::fs::rename(&tmp, path),
+        linked => linked,
+    });
+    _ = std::fs::remove_file(&tmp);
+    placed?;
+    if let Some(parent) = path.parent() {
+        _ = Native.flush(parent);
+    }
+    Ok(())
+}
 
 /// The file system of the computer.
 pub fn native() -> Fs {
@@ -43,6 +70,9 @@ pub struct Stat {
     pub modified: Option<SystemTime>,
     /// A link, as a listing gives it ([`FileSystem::stat`] follows links: never there).
     pub is_link: bool,
+    /// Neither a file, a folder nor a link: a named pipe, a socket or a device, whose reading may
+    /// never end.
+    pub is_special: bool,
     /// On Unix the change time of the inode (`ctime`), which no program sets back.
     pub changed: Option<SystemTime>,
     /// On Unix the number of the inode.
@@ -181,9 +211,94 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         let mut tmp = path.as_os_str().to_owned();
         tmp.push(".tmp");
         let tmp = PathBuf::from(tmp);
-        self.write(&tmp, bytes)?;
+        write_new(self, &tmp, bytes)?;
         self.rename(&tmp, path)
     }
+}
+
+/// Writes the file `path` made anew: what has its name (left by a crash, or a link another user
+/// of the folder put there) is removed, never written through, also when it comes back meanwhile;
+/// a folder there is an error.
+pub fn write_new<F: FileSystem + ?Sized>(fs: &F, path: &Path, bytes: &[u8]) -> io::Result<()> {
+    match fs.create_new(path, bytes) {
+        Err(e) if e.kind() == ErrorKind::AlreadyExists => {
+            if fs.link_target(path).is_some() || !fs.is_dir(path) {
+                remove_one(fs, path)?;
+            }
+            fs.create_new(path, bytes)
+        }
+        done => done,
+    }
+}
+
+/// Removes the file, the link or the empty folder `path`; one that is gone already is no error.
+fn remove_one<F: FileSystem + ?Sized>(fs: &F, path: &Path) -> io::Result<()> {
+    // A link to a folder is removed as a folder on Windows (a junction).
+    match fs.remove_file(path).or_else(|e| fs.remove_dir(path).map_err(|_| e)) {
+        Err(e) if e.kind() != ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
+}
+
+/// Gives what another user of the folder put at `path` another name beside it, with what it holds.
+pub fn move_aside<F: FileSystem + ?Sized>(fs: &F, path: &Path) -> io::Result<()> {
+    let mut to = path.as_os_str().to_owned();
+    to.push(format!("-{:016x}", fs.nonce()));
+    fs.rename(path, Path::new(&to))
+}
+
+/// Removes `path` when it is a link: the link itself, never what it leads to. Whether it was one;
+/// an error when it is one still.
+pub fn remove_link(fs: &dyn FileSystem, path: &Path) -> io::Result<bool> {
+    if fs.link_target(path).is_none() {
+        return Ok(false);
+    }
+    remove_one(fs, path)?;
+    Ok(true)
+}
+
+/// Makes the folder `path` with those above it, in a folder other users may write to: a link at
+/// its name is removed first, so that nothing is written where another user leads it, and a file
+/// makes way ([`move_aside`]); an error when a link is there still.
+pub fn create_own_dir(fs: &dyn FileSystem, path: &Path) -> io::Result<()> {
+    remove_link(fs, path)?;
+    if fs.is_file(path) {
+        move_aside(fs, path)?;
+    }
+    fs.create_dir_all(path)?;
+    match fs.link_target(path) {
+        Some(_) => Err(io::Error::new(ErrorKind::InvalidData, format!("{}: a link", path.display()))),
+        None => Ok(()),
+    }
+}
+
+/// The content of the file `path` in a folder other users may write to: an error for a link, a
+/// folder, a named pipe or device and a file longer than `max` bytes, none of which is read.
+pub fn read_short(fs: &dyn FileSystem, path: &Path, max: u64) -> io::Result<Vec<u8>> {
+    let stat = fs.stat(path)?;
+    if stat.is_dir || stat.is_special || stat.len > max || fs.link_target(path).is_some() {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, format!("{}: no file of this program", path.display())));
+    }
+    fs.read(path)
+}
+
+/// Writes `path` beside its place (`<path>.tmp`), flushes it, renames it into place and flushes its folder, made if
+/// missing: after a power cut the file has its old or its new content. A folder that cannot be flushed costs only the
+/// durability of the name.
+pub fn write_durable(fs: &dyn FileSystem, path: &Path, bytes: &[u8]) -> io::Result<()> {
+    if let Some(parent) = path.parent() {
+        fs.create_dir_all(parent)?;
+    }
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(".tmp");
+    let tmp = PathBuf::from(tmp);
+    write_new(fs, &tmp, bytes)?;
+    fs.flush(&tmp)?;
+    fs.rename(&tmp, path)?;
+    if let Some(parent) = path.parent() {
+        let _ = fs.flush(parent);
+    }
+    Ok(())
 }
 
 /// The file a write of `path` changes: the target of a link, followed through links, so
@@ -245,7 +360,9 @@ pub struct Native;
 
 fn stat_of(meta: &std::fs::Metadata) -> Stat {
     let (changed, inode) = inode_of(meta);
-    Stat { is_dir: meta.is_dir(), len: meta.len(), modified: meta.modified().ok(), is_link: meta.file_type().is_symlink(), changed, inode }
+    let kind = meta.file_type();
+    let is_special = !kind.is_file() && !kind.is_dir() && !kind.is_symlink();
+    Stat { is_dir: meta.is_dir(), len: meta.len(), modified: meta.modified().ok(), is_link: kind.is_symlink(), is_special, changed, inode }
 }
 
 /// The change time and number of the inode.
@@ -349,9 +466,10 @@ impl FileSystem for Native {
         }
     }
 
+    /// Asks with a shared lock: two programs that ask at once do not take each other for the holder.
     fn is_held(&self, path: &Path) -> bool {
         match std::fs::File::open(path) {
-            Ok(file) => file.try_lock().is_err(),
+            Ok(file) => file.try_lock_shared().is_err(),
             Err(e) => e.kind() != ErrorKind::NotFound,
         }
     }
@@ -534,6 +652,12 @@ fn resolve(nodes: &BTreeMap<PathBuf, Node>, path: &Path) -> Option<PathBuf> {
     None
 }
 
+/// The nodes inside `dir`, at any depth: they follow it in the order of paths, which compares
+/// component by component, so a range finds them without going through the others.
+fn under<'a>(nodes: &'a BTreeMap<PathBuf, Node>, dir: &'a Path) -> impl Iterator<Item = (&'a PathBuf, &'a Node)> {
+    nodes.range::<Path, _>((Bound::Excluded(dir), Bound::Unbounded)).take_while(move |(p, _)| p.starts_with(dir))
+}
+
 fn dir_exists(nodes: &BTreeMap<PathBuf, Node>, dir: &Path) -> bool {
     is_root(dir) && !nodes.contains_key(dir) || matches!(nodes.get(dir), Some(Node::Dir))
 }
@@ -584,6 +708,23 @@ impl FileSystem for MemoryFs {
         self.with(|nodes, clock| put(nodes, clock, self.step, path, bytes))
     }
 
+    /// Extends the file in place: the file is not read and written whole for each piece.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.writes.fetch_add(1, Ordering::Relaxed);
+        self.with(|nodes, clock| {
+            let at = resolve(nodes, path).ok_or_else(|| not_found(path))?;
+            match nodes.get_mut(&at) {
+                Some(Node::File { bytes: old, modified }) => {
+                    *clock += 1;
+                    Arc::make_mut(old).extend_from_slice(bytes);
+                    *modified = Some(time_of(*clock, self.step));
+                    Ok(())
+                }
+                _ => put(nodes, clock, self.step, path, bytes),
+            }
+        })
+    }
+
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         self.with(|nodes, clock| {
             if nodes.contains_key(path) {
@@ -609,7 +750,7 @@ impl FileSystem for MemoryFs {
             if to.starts_with(from) {
                 return Err(io::Error::new(ErrorKind::InvalidInput, format!("{}: is inside {}", to.display(), from.display())));
             }
-            let moved: Vec<PathBuf> = nodes.keys().filter(|p| p.starts_with(from)).cloned().collect();
+            let moved: Vec<PathBuf> = nodes.get_key_value(from).into_iter().chain(under(nodes, from)).map(|(p, _)| p.clone()).collect();
             for old in moved {
                 let node = nodes.remove(&old).expect("listed");
                 let rest = old.strip_prefix(from).expect("under from");
@@ -636,7 +777,7 @@ impl FileSystem for MemoryFs {
             if !matches!(nodes.get(path), Some(Node::Dir)) {
                 return Err(not_found(path));
             }
-            if nodes.keys().any(|p| p != path && p.starts_with(path)) {
+            if under(nodes, path).next().is_some() {
                 return Err(io::Error::other(format!("{}: folder not empty", path.display())));
             }
             nodes.remove(path);
@@ -666,8 +807,7 @@ impl FileSystem for MemoryFs {
             if !dir_exists(nodes, dir) {
                 return Err(not_found(dir));
             }
-            Ok(nodes
-                .iter()
+            Ok(under(nodes, dir)
                 .filter(|(p, _)| p.parent() == Some(dir))
                 .map(|(p, n)| Entry { name: p.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default(), path: p.clone(), stat: stat_node(n) })
                 .collect())

@@ -126,6 +126,9 @@ fn an_exchange_moves_data_rows_and_keys_and_leaves_none_behind() {
     use crate::model::prop_value::PropValue;
     let mut prj = three_drawings();
     prj.pages[0].symbols[0].auxiliary = true;
+    prj.pages[0].symbols[0].pins = vec!["A1".into(), "A2".into()];
+    prj.pages[0].symbols[0].set_point_value(0, "direction", "out").unwrap();
+    prj.pages[0].symbols[0].fit_points(1);
     prj.property_rows.set(100, crate::model::properties::PropId(7), 0, Some(PropValue::Text("x".into())));
     prj.foreign_keys.put("erp", "4711", Some(100));
     exchange(&mut prj, 100, 300);
@@ -133,6 +136,8 @@ fn an_exchange_moves_data_rows_and_keys_and_leaves_none_behind() {
     assert_eq!((s(0).function, s(1).function, s(2).function), (300, 300, 0));
     assert_eq!((s(0).function_text.as_str(), s(2).function_text.as_str()), ("", "Pump"));
     assert!(!s(0).auxiliary && s(2).auxiliary);
+    assert_eq!((s(0).point_max, s(0).point_values.len()), (0, 0), "the connection points go with the function");
+    assert_eq!((s(2).point_max, s(2).point_values.len()), (2, 1));
     assert!(!prj.property_rows.has_object(100) && prj.property_rows.has_object(300));
     assert_eq!((prj.foreign_keys.foreign("erp", 100), prj.foreign_keys.foreign("erp", 300)), (None, Some("4711")));
     assert_eq!(faults(&prj), []);
@@ -183,4 +188,41 @@ fn the_main_function_of_a_device_is_on_a_page_of_an_analysed_type() {
     assert!(!can_be_placement(&prj, 1, "coil"), "a multi-line symbol there is a function");
     prj.pages[1].type_key.clear();
     assert!(!may_be_main(&prj, 1, &prj.pages[1].symbols[0]) && can_be_placement(&prj, 1, "coil"));
+}
+
+#[test]
+fn the_jumpers_of_renumbered_terminals_follow_them() {
+    use crate::model::{JumperKind, JumperLink, StripData};
+    let mut prj = project();
+    for id in [300, 301] {
+        prj.pages[0].symbols.push(symbol(id, "-X1", 0, ""));
+    }
+    let link = |a, b| JumperLink::new(a, b, JumperKind::Saddle);
+    prj.strips.insert("-X1".into(), StripData { links: vec![link(300, 301)], ..Default::default() });
+    // A macro update pasted 301 again as 400 with the link of its clip: the link from outside the
+    // box follows it and is there once.
+    prj.pages[0].symbols[2].id = 400;
+    prj.strips.get_mut("-X1").unwrap().links.push(link(400, 300));
+    renumbered(&mut prj, &BTreeMap::from([(301, 400)]));
+    assert_eq!(prj.strips["-X1"].links, [link(300, 400)]);
+}
+
+#[test]
+fn a_function_in_single_line_is_the_main_one_also_on_a_page_that_is_not_analysed() {
+    use crate::model::page_types::PageType;
+    let mut prj = project();
+    prj.pages[0].symbols.clear();
+    prj.pages[1].symbols[0] = SymbolInst { sym: "sl_cb".into(), ..symbol(200, "-Q1", 0, "") };
+    assert_eq!(main_candidates(&prj, "-Q1"), [200]);
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages[1].type_key = "draft".into();
+    assert_eq!(main_candidates(&prj, "-Q1"), [200]);
+    // Its multi-line symbol goes first.
+    prj.pages[0].symbols.push(symbol(100, "-Q1", 0, ""));
+    assert_eq!(main_candidates(&prj, "-Q1"), [100]);
+    // Graphics are no functions.
+    prj.pages[0].symbols.clear();
+    prj.pages[1].kind = PageKind::Graphic;
+    prj.pages[1].type_key.clear();
+    assert!(main_candidates(&prj, "-Q1").is_empty());
 }

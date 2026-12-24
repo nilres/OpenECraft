@@ -127,3 +127,439 @@ fn the_frames_of_a_drag_in_the_application_copy_the_project_once() {
     app.session.redo();
     assert_eq!(app.session.prj, after);
 }
+
+/// #1123: objects copied, pasted twice and deleted by the key on the page, in whole frames of the application.
+#[test]
+fn objects_pasted_and_deleted_by_the_key_go_in_one_step() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.session.wait_opened(&app.plugins);
+    let mut time = 0.0;
+    let mut next = |app: &mut App, events| {
+        time += 0.1;
+        app_frame(app, &ctx, events, time);
+    };
+    for _ in 0..3 {
+        next(&mut app, vec![]);
+    }
+    let page = app.session.page;
+    let all: std::collections::BTreeSet<u64> = openecraft_core::ops::all_ids(&app.session.prj.pages[page]).into_iter().collect();
+    let text = openecraft_core::ops::copy_with_data(&app.session.prj, page, &all).to_text();
+    let over = app.editor.to_screen(openecraft_core::geom::p(100.0, 100.0));
+    next(&mut app, vec![egui::Event::PointerMoved(over)]);
+    for _ in 0..2 {
+        next(&mut app, vec![egui::Event::Paste(text.clone())]);
+        next(&mut app, vec![]);
+    }
+    let pasted = app.editor.selection.clone();
+    assert!(pasted.len() > 10, "pasted: {}", pasted.len());
+    let rev = app.session.history.rev;
+    let delete = egui::Event::Key { key: egui::Key::Delete, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    next(&mut app, vec![delete]);
+    for _ in 0..3 {
+        next(&mut app, vec![]);
+    }
+    let left: Vec<u64> = openecraft_core::ops::all_ids(&app.session.prj.pages[page]);
+    assert!(pasted.iter().all(|id| !left.contains(id)), "the pasted objects are gone");
+    assert_eq!(left.len(), all.len() * 2, "the objects of before and of the first paste stay");
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+}
+
+/// Drags the tab of the tabs of `pane` to `to` in whole frames of the application, with
+/// `modifiers` held, and lets go there.
+fn drag_tab(app: &mut App, ctx: &egui::Context, pane: Pane, to: impl Fn(&App) -> egui::Pos2, modifiers: egui::Modifiers) {
+    let mut time = 0.0;
+    let mut next = |app: &mut App, events: Vec<egui::Event>| {
+        time += 0.1;
+        let mut frame = eframe::Frame::_new_kittest();
+        let events = std::iter::once(egui::Event::ModifiersChanged(modifiers)).chain(events).collect();
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, time: Some(time), ..Default::default() };
+        ctx.run_ui(input, |ui| eframe::App::ui(app, ui, &mut frame)).drop_without_applying_deltas();
+    };
+    app.session.wait_opened(&app.plugins);
+    for _ in 0..3 {
+        next(app, vec![]);
+    }
+    let tabs = dock::find(&app.dock, pane).and_then(|id| app.dock.tiles.parent_of(id)).unwrap();
+    let from = app.dock.tiles.rect(tabs).expect("the tabs drawn").left_top() + egui::vec2(12.0, 12.0);
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers };
+    next(app, vec![egui::Event::PointerMoved(from)]);
+    next(app, vec![button(from, true)]);
+    let end = to(app);
+    for i in 1..=8 {
+        next(app, vec![egui::Event::PointerMoved(from + (end - from) * (i as f32 / 8.0))]);
+    }
+    next(app, vec![egui::Event::PointerMoved(end)]);
+    next(app, vec![button(end, false)]);
+    next(app, vec![]);
+}
+
+#[test]
+fn a_tab_let_go_on_a_marker_of_the_cross_docks_there() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let page_tabs = |app: &App| dock::find(&app.dock, Pane::Page).and_then(|id| app.dock.tiles.parent_of(id)).unwrap();
+    // The right marker of the cross over the page's tabs.
+    let right = |app: &App| app.dock.tiles.rect(page_tabs(app)).unwrap().center() + egui::vec2(dock::MARKER_SIZE + 4.0, 0.0);
+    drag_tab(&mut app, &ctx, Pane::Properties, right, egui::Modifiers::NONE);
+    let page = page_tabs(&app);
+    let props = dock::find(&app.dock, Pane::Properties).and_then(|id| app.dock.tiles.parent_of(id)).unwrap();
+    let row = app.dock.tiles.parent_of(page).unwrap();
+    let Some(egui_tiles::Tile::Container(egui_tiles::Container::Linear(l))) = app.dock.tiles.get(row) else { panic!("a row") };
+    let at = |id| l.children.iter().position(|c| *c == id);
+    assert_eq!(l.dir, egui_tiles::LinearDir::Horizontal);
+    assert_eq!(at(props), at(page).map(|i| i + 1), "the properties right beside the page");
+    assert!(app.shell.windows.is_empty());
+}
+
+#[test]
+fn a_tab_dragged_with_ctrl_undocks() {
+    // The test draws the windows inside the main one (`embed_viewports`), as the browser
+    // does: the pane floats in the editor.
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    drag_tab(&mut app, &ctx, Pane::Library, |_| egui::pos2(700.0, 400.0), egui::Modifiers::COMMAND);
+    assert!(dock::find(&app.dock, Pane::Library).is_none(), "out of the dock");
+    assert!(app.floating.contains(&Pane::Library));
+    assert!(app.shell.windows.is_empty());
+}
+
+#[test]
+fn a_tab_dragged_out_of_the_window_undocks_with_windows_of_their_own_only() {
+    // Without windows of their own (the browser, this test) it stays where it was.
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    drag_tab(&mut app, &ctx, Pane::Library, |_| egui::pos2(1600.0, 400.0), egui::Modifiers::NONE);
+    assert!(dock::find(&app.dock, Pane::Library).is_some());
+    assert!(app.floating.is_empty() && app.shell.windows.is_empty());
+
+    // The drag as the system's windows give it: the pointer right of the window.
+    let (ctx, mut app) = self::app(openecraft_core::sample::demo_project());
+    app.session.wait_opened(&app.plugins);
+    let mut tree = app.dock.clone();
+    let library = dock::find(&tree, Pane::Library).unwrap();
+    let mut time = 100.0;
+    let mut asked = None;
+    let mut next = |app: &mut App, tree: &mut egui_tiles::Tree<Pane>, events: Vec<egui::Event>| {
+        time += 0.1;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, time: Some(time), ..Default::default() };
+        ctx.run_ui(input, |ui| {
+            let idx = Index::default();
+            app.own_windows = true;
+            asked = app.tree_ui(ui, &idx, tree, None).or(asked.take());
+        })
+        .drop_without_applying_deltas();
+    };
+    next(&mut app, &mut tree, vec![]);
+    let tabs = tree.tiles.parent_of(library).unwrap();
+    let from = tree.tiles.rect(tabs).unwrap().left_top() + egui::vec2(12.0, 12.0);
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    next(&mut app, &mut tree, vec![egui::Event::PointerMoved(from)]);
+    next(&mut app, &mut tree, vec![button(from, true)]);
+    for x in [from.x + 40.0, 1300.0, 1600.0, 1600.0] {
+        next(&mut app, &mut tree, vec![egui::Event::PointerMoved(egui::pos2(x, 400.0))]);
+    }
+    next(&mut app, &mut tree, vec![button(egui::pos2(1600.0, 400.0), false)]);
+    assert!(matches!(asked, Some(PaneRequest::Undock(..))), "let go outside the window");
+}
+
+#[test]
+fn the_pane_in_use_opens_in_a_window_of_its_own_by_command() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.session.wait_opened(&app.plugins);
+    app.closed = false;
+    app.own_windows = true;
+    app.active_pane = Some(Pane::Properties);
+    assert!(app.cmd_enabled(Cmd::PaneInWindow));
+    app.run(&ctx, Cmd::PaneInWindow);
+    assert!(app.shell.windows.find(Pane::Properties).is_some());
+    assert!(dock::find(&app.dock, Pane::Properties).is_none());
+    assert!(!app.cmd_enabled(Cmd::PaneInWindow), "alone in its window already");
+    app.own_windows = false;
+    app.active_pane = Some(Pane::Library);
+    assert!(!app.cmd_enabled(Cmd::PaneInWindow), "the browser has no windows of its own");
+}
+
+#[test]
+fn the_properties_in_a_window_of_their_own_are_used_instead_of_a_second_view() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.own_windows = true;
+    app.open_in_window(Pane::Properties);
+    let id = app.shell.windows.find(Pane::Properties);
+    app.raise_window = None;
+    app.active_pane = Some(Pane::Page);
+    app.show_symbol_tool_properties();
+    assert_eq!((app.raise_window, app.active_pane), (None, Some(Pane::Page)), "placing a symbol leaves the page in front");
+    app.open_properties(&ctx);
+    assert!(!app.props_window, "no window over the page");
+    assert_eq!(app.raise_window, id);
+}
+
+#[test]
+fn an_undocked_pane_opens_its_window_where_it_was_let_go() {
+    let (_ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.own_windows = true;
+    let at = crate::pane_windows::Geometry::of([660.0, 386.0], [480.0, 560.0], 1.5);
+    app.pane_request(PaneRequest::Undock(Pane::Properties, at), None);
+    assert!(dock::find(&app.dock, Pane::Properties).is_none(), "out of the dock");
+    let id = app.shell.windows.find(Pane::Properties).expect("a window of its own");
+    assert_eq!(app.shell.windows.get(id).unwrap().geometry, Some(at));
+}
+
+#[test]
+fn ctrl_undocks_what_the_pane_menu_would() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.own_windows = false;
+    let tree = app.dock.clone();
+    assert!(matches!(app.undock_request(&ctx, &tree, Pane::Properties, None), Some(PaneRequest::Float(Pane::Properties))));
+    assert!(app.undock_request(&ctx, &tree, Pane::Page, None).is_none(), "the page stays in the main window");
+    app.own_windows = true;
+    assert!(matches!(app.undock_request(&ctx, &tree, Pane::Page, None), Some(PaneRequest::Undock(Pane::Page, _))));
+    let alone = egui_tiles::Tree::new_tabs(egui::Id::unique("w"), vec![Pane::Library]);
+    assert!(app.undock_request(&ctx, &alone, Pane::Library, Some(2)).is_none(), "alone in its window already");
+}
+
+/// Moves the number of the terminal `id` on the page shown by `d`, as one undo step.
+fn move_number(app: &mut App, id: u64, d: openecraft_core::geom::P) {
+    let page = app.session.page;
+    let key = text_fields::page_fields(&app.session.prj, page, Some(&BTreeSet::from([id]))).into_iter().find(|f| f.text == "71").expect("the number").key;
+    app.session
+        .edit_typed(Origin::Editor, "", |prj| {
+            let mut copy = openecraft_core::engine::CopyOnWrite::new(prj);
+            text_fields::move_by(copy.write(), page, id, key, d);
+            Ok(copy.ops())
+        })
+        .unwrap();
+}
+
+#[test]
+fn leaving_text_mode_drops_what_is_as_the_symbol_gives_it_without_a_step_of_its_own() {
+    use openecraft_core::geom::p;
+    let mut prj = openecraft_core::sample::demo_project();
+    let id = prj.pages[1].symbols.iter().map(|s| s.id).max().unwrap() + 100_000;
+    prj.pages[1].symbols.push(openecraft_core::model::SymbolInst { id, sym: "term".into(), pos: p(200.0, 240.0), tag: "-X71".into(), label: "71".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    prj.fix_next_id();
+    let (ctx, mut app) = app(prj);
+    let set = |app: &App| !app.session.prj.pages[1].symbols.iter().find(|s| s.id == id).unwrap().user_defined.is_empty();
+    app.editor.selection = BTreeSet::from([id]);
+    app.editor.set_text_mode(true);
+    frame(&mut app, &ctx, vec![]);
+    move_number(&mut app, id, p(8.0, 4.0));
+    let moved = app.session.prj.clone();
+    move_number(&mut app, id, p(-8.0, -4.0));
+    frame(&mut app, &ctx, vec![]);
+    assert!(set(&app), "kept while text mode is on");
+
+    // Left with a step to redo, nothing is touched: the step stays.
+    app.session.undo();
+    app.editor.set_text_mode(false);
+    frame(&mut app, &ctx, vec![]);
+    assert!(app.session.history.can_redo());
+    app.session.redo();
+    assert!(set(&app));
+
+    frame(&mut app, &ctx, vec![]);
+    assert!(!set(&app), "dropped once text mode is left");
+    let left = app.session.prj.clone();
+    app.session.undo();
+    assert_eq!(app.session.prj, moved, "one undo takes the last move back too");
+    app.session.redo();
+    assert_eq!(app.session.prj, left);
+}
+
+/// The demo project with windows of their own and the 3D view in one, right of the main
+/// window on a monitor of 100 % (the main window's has 150 %); the number of that window.
+fn app_with_window() -> (egui::Context, App, u32) {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.closed = false;
+    app.own_windows = true;
+    app.page_tabs = app.session.prj.pages.iter().take(2).map(|p| p.id).collect();
+    app.open_in_window(Pane::LayoutView);
+    let id = app.shell.windows.find(Pane::LayoutView).unwrap();
+    app.raise_window = None;
+    (ctx, app, id)
+}
+
+/// Drags the tab of the first page to `to` (points of the main window) in frames of the
+/// page pane and lets go there; `held` come with every frame of the drag and the release.
+fn drag_page_tab(app: &mut App, ctx: &egui::Context, to: egui::Pos2, modifiers: egui::Modifiers, held: &[egui::Event]) {
+    let page = &app.session.prj.pages[0];
+    let label = dock::truncate_label(&format!("{}  {}", openecraft_core::structure::page_full_name(page), page.description), 28);
+    let window = app.shell.windows.find(Pane::LayoutView).unwrap();
+    let mut tab = None;
+    let mut next = |app: &mut App, events: Vec<egui::Event>| {
+        let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() };
+        input.events = std::iter::once(egui::Event::ModifiersChanged(modifiers)).chain(events).collect();
+        // Pixels 0..2100 and 2400..3400.
+        let info = |x: f32, w: f32, scale: f32| egui::ViewportInfo { inner_rect: Some(egui::Rect::from_min_size(egui::pos2(x, 0.0), egui::vec2(w, 900.0))), native_pixels_per_point: Some(scale), ..Default::default() };
+        input.viewports.insert(egui::ViewportId::ROOT, info(0.0, 1400.0, 1.5));
+        input.viewports.insert(crate::app::pane_windows_ui::viewport_id(window), info(2400.0, 1000.0, 1.0));
+        let out = ctx.run_ui(input, |ui| {
+            let idx = std::mem::take(&mut app.session.index);
+            app.page_pane(ui, &idx);
+            app.session.index = idx;
+        });
+        tab = out.shapes.iter().find_map(|s| match &s.shape {
+            egui::Shape::Text(t) if t.galley.text() == label => Some(t.pos + t.galley.size() / 2.0),
+            _ => None,
+        });
+        out.drop_without_applying_deltas();
+        tab
+    };
+    next(app, vec![]);
+    let from = next(app, vec![]).expect("the tab of the page");
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers };
+    next(app, vec![egui::Event::PointerMoved(from)]);
+    next(app, vec![button(from, true)]);
+    for at in [from + egui::vec2(20.0, 0.0), to, to] {
+        next(app, std::iter::once(egui::Event::PointerMoved(at)).chain(held.iter().cloned()).collect());
+    }
+    next(app, std::iter::once(button(to, false)).chain(held.iter().cloned()).collect());
+    next(app, vec![]);
+}
+
+#[test]
+fn a_page_tab_let_go_outside_the_window_opens_its_page_in_a_window_there() {
+    let (ctx, mut app, _) = app_with_window();
+    drag_page_tab(&mut app, &ctx, egui::pos2(700.0, 1000.0), egui::Modifiers::NONE, &[]);
+    let id = app.shell.windows.find(Pane::PageView(1)).expect("a window of its own");
+    let w = app.shell.windows.get(id).unwrap();
+    assert_eq!(w.panes(), [Pane::PageView(1)]);
+    assert_eq!(w.geometry.unwrap().pixels, [660.0 * 1.5, 986.0 * 1.5], "its title bar under the pointer");
+    assert_eq!(app.raise_window, Some(id));
+    assert_eq!(app.views_to_store(), [(1, app.session.prj.pages[0].id)]);
+    assert_eq!(app.session.page, 1, "the page worked in stays");
+    assert_eq!(app.page_tabs.len(), 2, "and the tab");
+    // Both windows show the one project: an edit is seen in the other window.
+    app.session.prj.test_edit().pages[0].name = "Renamed".into();
+    assert!(app.view_page_name(1).ends_with("Renamed"));
+}
+
+#[test]
+fn a_page_tab_let_go_over_another_window_opens_its_page_there() {
+    let (ctx, mut app, id) = app_with_window();
+    // Pixel 2700: in points of the main window (1800) left of the other window's 2400.
+    drag_page_tab(&mut app, &ctx, egui::pos2(1800.0, 300.0), egui::Modifiers::NONE, &[]);
+    assert_eq!(app.shell.windows.find(Pane::PageView(1)), Some(id));
+    assert_eq!(app.shell.windows.list.len(), 1, "no new window");
+    assert_eq!(dock::visible(&app.shell.windows.get(id).unwrap().tree), [Pane::LayoutView, Pane::PageView(1)]);
+    assert_eq!(app.raise_window, Some(id));
+}
+
+#[test]
+fn a_page_tab_dragged_in_its_window_opens_a_window_with_ctrl_only() {
+    let (ctx, mut app, _) = app_with_window();
+    let over_page = egui::pos2(700.0, 400.0);
+    drag_page_tab(&mut app, &ctx, over_page, egui::Modifiers::NONE, &[]);
+    assert_eq!((app.shell.windows.list.len(), app.session.page), (1, 1), "nothing happens, no click either");
+    drag_page_tab(&mut app, &ctx, over_page, egui::Modifiers::COMMAND, &[]);
+    assert_eq!(app.shell.windows.list.len(), 2);
+    assert!(app.shell.windows.find(Pane::PageView(1)).is_some());
+}
+
+#[test]
+fn a_page_tab_is_not_dragged_out_by_escape_a_finger_or_without_windows_of_their_own() {
+    let outside = egui::pos2(700.0, 1000.0);
+    let (ctx, mut app, _) = app_with_window();
+    let escape = egui::Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    drag_page_tab(&mut app, &ctx, outside, egui::Modifiers::NONE, &[escape]);
+    assert_eq!(app.shell.windows.list.len(), 1);
+
+    let (ctx, mut app, _) = app_with_window();
+    let finger = egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase: egui::TouchPhase::End, pos: outside, force: None };
+    drag_page_tab(&mut app, &ctx, outside, egui::Modifiers::NONE, &[finger]);
+    assert_eq!(app.shell.windows.list.len(), 1);
+
+    let (ctx, mut app, _) = app_with_window();
+    app.own_windows = false;
+    drag_page_tab(&mut app, &ctx, outside, egui::Modifiers::NONE, &[]);
+    assert_eq!(app.shell.windows.list.len(), 1);
+    assert!(dock::find(&app.dock, Pane::PageView(1)).is_none());
+}
+
+/// Where a page tab of the window `from` (`None`: the main window) let go at `at` (points of
+/// that window) opens its page, with the windows `placed` (left edge and width in pixels).
+fn let_go(app: &mut App, ctx: &egui::Context, from: Option<u32>, at: egui::Pos2, placed: &[(Option<u32>, f32, f32)]) -> Option<Place> {
+    let viewport = |w: Option<u32>| w.map_or(egui::ViewportId::ROOT, crate::app::pane_windows_ui::viewport_id);
+    let mut input = egui::RawInput { viewport_id: viewport(from), events: vec![egui::Event::PointerMoved(at)], ..Default::default() };
+    for (w, x, width) in placed {
+        let inner = egui::Rect::from_min_size(egui::pos2(*x, 0.0), egui::vec2(*width, 900.0));
+        input.viewports.insert(viewport(*w), egui::ViewportInfo { inner_rect: Some(inner), native_pixels_per_point: Some(1.0), ..Default::default() });
+        if *w == from {
+            input.screen_rect = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, inner.size()));
+        }
+    }
+    let mut place = None;
+    ctx.run_ui(input, |ui| place = app.page_tab_drag(ui.ctx(), true)).drop_without_applying_deltas();
+    place
+}
+
+#[test]
+fn a_page_tab_of_another_window_goes_to_the_main_window() {
+    let (ctx, mut app, id) = app_with_window();
+    // Pixel 400, left of the window the tab is dragged from.
+    let place = let_go(&mut app, &ctx, Some(id), egui::pos2(-1600.0, 300.0), &[(None, 0.0, 1400.0), (Some(id), 2000.0, 1000.0)]);
+    assert_eq!(place, Some(Place::Into(crate::pane_windows::MAIN_WINDOW)));
+    let page = app.session.prj.pages[0].id;
+    // As the panes ask for it while they are drawn: it waits for the end of the frame.
+    app.in_dock = true;
+    app.open_second_page(place.unwrap(), page);
+    app.in_dock = false;
+    assert!(dock::find(&app.dock, Pane::PageView(1)).is_none());
+    app.run_deferred(&ctx);
+    let shown = dock::visible(&app.dock);
+    assert!(shown.contains(&Pane::Page) && shown.contains(&Pane::PageView(1)), "side by side: {shown:?}");
+    assert!(app.raise_main);
+}
+
+#[test]
+fn a_page_tab_let_go_over_another_project_or_an_unclear_window_opens_nothing() {
+    let (ctx, mut app, id) = app_with_window();
+    let project = app.shell.windows.open(&mut app.dock, Pane::Project(1)).unwrap();
+    let at = egui::pos2(2100.0, 300.0);
+    assert_eq!(let_go(&mut app, &ctx, None, at, &[(None, 0.0, 1400.0), (Some(project), 2000.0, 1000.0)]), None);
+    // Neither window had the focus yet: which is on top is not known, and it says so.
+    let both = [(None, 0.0, 1400.0), (Some(id), 2000.0, 1000.0), (Some(project), 2000.0, 1000.0)];
+    let told = app.messages.len();
+    assert_eq!(let_go(&mut app, &ctx, None, at, &both), None);
+    assert_eq!(app.messages.len(), told + 1);
+    app.projects.raise(Some(project));
+    app.projects.raise(Some(id));
+    app.projects.raise(None);
+    assert_eq!(let_go(&mut app, &ctx, None, at, &both), Some(Place::Into(id)));
+}
+
+#[test]
+fn a_finger_dragged_over_the_page_tabs_scrolls_them() {
+    let (ctx, mut app, _) = app_with_window();
+    app.page_tabs = app.session.prj.pages.iter().map(|p| p.id).collect();
+    let page = &app.session.prj.pages[1];
+    let label = dock::truncate_label(&format!("{}  {}", openecraft_core::structure::page_full_name(page), page.description), 28);
+    // The left edge of the tab after a frame of a narrow page pane with `events`.
+    let mut tab = |events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(500., 900.))), events, ..Default::default() };
+        let out = ctx.run_ui(input, |ui| {
+            let idx = std::mem::take(&mut app.session.index);
+            app.page_pane(ui, &idx);
+            app.session.index = idx;
+        });
+        let at = out.shapes.iter().find_map(|s| match &s.shape {
+            egui::Shape::Text(t) if t.galley.text() == label => Some(t.pos),
+            _ => None,
+        });
+        out.drop_without_applying_deltas();
+        at.expect("the tab of the page")
+    };
+    for _ in 0..30 {
+        tab(vec![]);
+    }
+    let before = tab(vec![]);
+    let from = before + egui::vec2(60.0, 5.0);
+    let touch = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos, force: None };
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    tab(vec![touch(egui::TouchPhase::Start, from), egui::Event::PointerMoved(from), button(from, true)]);
+    let mut to = from;
+    for _ in 0..4 {
+        to.x -= 10.0;
+        tab(vec![touch(egui::TouchPhase::Move, to), egui::Event::PointerMoved(to)]);
+    }
+    tab(vec![touch(egui::TouchPhase::End, to), button(to, false), egui::Event::PointerGone]);
+    let after = tab(vec![]);
+    assert!(after.x < before.x - 20.0, "{before:?} {after:?}");
+}

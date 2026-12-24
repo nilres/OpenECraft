@@ -33,6 +33,13 @@ documentation](docs/agents/docs.md), [website](docs/agents/website.md), [parts
 manager](docs/agents/parts-manager.md), [egui, wgpu and axum](docs/agents/dependency-apis.md),
 [packaging](docs/agents/packaging.md).
 
+## Documents
+
+[docs/README.md](docs/README.md#for-agents) says which documents to read for a task and which to skip. Keep these
+apart: today's code (`docs/architecture.md`, `docs/code-structure.md`), the target design the code is moving to
+(`docs/architecture/`, `docs/adr/`: mostly not built yet, check the code before assuming anything it names exists)
+and the plan (`docs/roadmap/`). `docs/archive/` holds finished plans: do not read it for current work.
+
 ## Where code goes
 
 - `docs/architecture.md` describes the crate graph, the layers inside `openecraft-core`
@@ -41,8 +48,9 @@ manager](docs/agents/parts-manager.md), [egui, wgpu and axum](docs/agents/depend
   when you add or layer a crate.
 - Code needed by more than one executable belongs in a library crate under `crates/`,
   never duplicated.
-  - `openecraft-parts` stays free of UI and platform dependencies (only `serde` /
-    `serde_json`); pure logic such as 3D math (`vec3`) goes here.
+  - `openecraft-parts` stays free of UI and platform dependencies (`serde`,
+    `serde_json`, and `blake3` for the file name of a part); pure logic such as 3D
+    math (`vec3`) goes here.
   - `openecraft-core` holds everything about a project that needs no window, with the crates it is
     split into below it (`openecraft-model`: the data; `openecraft-design`: the design functions on
     it) and the format crates above it; the editor only adds the UI. None of them may depend on egui
@@ -136,6 +144,9 @@ to make a change pass.
   problem). `openecraft/src/glyphs/tests.rs` checks this for every workspace member; if it fails,
   pick a character the fonts contain instead of disabling the check. Keep the egui feature
   `monochrome_emoji_fonts` enabled.
+- **Time limits in tests:** a test that limits how long something takes checks it with
+  `elapsed < openecraft_base::timing::limit(…)` (or `timing::skipped() || …` for a comparison of
+  times), so that the tests of a release build skip it.
 - **Rendering:** draw through the `render::Draw` trait so the canvas and SVG / print
   export stay identical.
 - **Project folder:** a project opened from or saved to a `.oecproj` folder is saved on every change

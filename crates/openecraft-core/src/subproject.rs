@@ -40,6 +40,37 @@ pub(crate) fn tags_of(pages: &[Page]) -> BTreeSet<String> {
     tags
 }
 
+/// Leaves in `sub`, a copy of `prj` with the pages of a subproject, the data these pages use.
+fn keep_used(sub: &mut Project, prj: &Project) {
+    let tags = tags_of(&sub.pages);
+    sub.devices.retain(|t, _| tags.contains(t));
+    sub.cables.retain(|c| tags.contains(&c.tag));
+    sub.strips.retain(|t, _| tags.contains(t));
+    sub.plugs.retain(|t, _| tags.contains(t));
+    sub.plc_cards.retain(|t, _| tags.contains(t));
+    // The parts the devices use, a variant with its bases (roadmap 2.22).
+    let mut kept = Vec::new();
+    for r in sub.devices.values().flat_map(|d| &d.parts) {
+        openecraft_parts::variant::push_with_bases(&mut kept, &r.number, &|n| prj.parts.iter().find(|p| p.number == n).cloned());
+    }
+    let used: BTreeSet<String> = kept.into_iter().map(|p| p.number).collect();
+    sub.parts.retain(|p| used.contains(&p.number));
+    // Panel layout, project history and plant data stay in the main project.
+    sub.layout = Default::default();
+    sub.revisions.clear();
+    sub.review = Default::default();
+    sub.inspection = Default::default();
+    sub.wiring_marks.clear();
+    sub.report_blocks.clear();
+    sub.harnesses.clear();
+    sub.field = Default::default();
+    let ids: BTreeSet<u64> = sub.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
+    for o in &mut sub.model_options.options {
+        o.members.retain(|id| ids.contains(id));
+    }
+    sub.model_options.options.retain(|o| !o.members.is_empty());
+}
+
 /// Takes pages out as a subproject: returns the subproject and records it (its pages
 /// locked) in `prj`.
 pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], date: &str) -> Result<Project, String> {
@@ -65,35 +96,12 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
             return Err(tr_fmt!("Page {}: mounting layout pages stay in the main project", pg.name));
         }
     }
-    if let Some(o) = prj.model_options.parked_on(&chosen).first() {
-        return Err(tr_fmt!("Activate option {} first: it hides content of these pages", o));
-    }
 
     let mut sub = prj.clone();
     sub.pages.retain(|p| chosen.contains(&p.id));
-    let tags = tags_of(&sub.pages);
-    sub.devices.retain(|t, _| tags.contains(t));
-    sub.cables.retain(|c| tags.contains(&c.tag));
-    sub.strips.retain(|t, _| tags.contains(t));
-    sub.plugs.retain(|t, _| tags.contains(t));
-    sub.plc_cards.retain(|t, _| tags.contains(t));
-    let used: BTreeSet<&str> = sub.devices.values().flat_map(|d| d.parts.iter().map(|p| p.number.as_str())).collect();
-    sub.parts.retain(|p| used.contains(p.number.as_str()));
-    // Panel layout, project history and plant data stay in the main project.
-    sub.layout = Default::default();
-    sub.revisions.clear();
-    sub.baselines.clear();
-    sub.review = Default::default();
-    sub.inspection = Default::default();
-    sub.wiring_marks.clear();
-    sub.report_blocks.clear();
-    sub.harnesses.clear();
-    sub.field = Default::default();
-    let ids: BTreeSet<u64> = sub.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
-    for o in &mut sub.model_options.options {
-        o.members.retain(|id| ids.contains(id));
-    }
-    sub.model_options.options.retain(|o| !o.members.is_empty());
+    // The switched-off pages stay here; what is switched off on the chosen ones goes along with its data.
+    sub.drop_switched_off_pages();
+    sub.with_all_options(|sub| keep_used(sub, prj));
     sub.subprojects = Subprojects {
         parent: Some(Parent { project: prj.info.name.clone(), name: name.into(), pages: pages.to_vec(), exported: date.into() }),
         children: Vec::new(),
@@ -152,9 +160,15 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     if sub.next_id < child.first_id {
         return Err(tr_fmt!("The file is from an earlier extraction of subproject {}", child.name));
     }
-    if let Some(o) = sub.model_options.options.iter().find(|o| !o.parked.is_empty()) {
-        return Err(tr_fmt!("Activate option {} in the subproject first", o.name));
-    }
+    // Both sides whole: the options of the project then say what is in effect of the pages that come back.
+    let mut sub = sub.clone();
+    let off = sub.switch_all_options_on();
+    Ok(prj.with_all_options(|prj| insert_whole(prj, &sub, &off, child, date)))
+}
+
+/// Puts the pages of `sub` in the place of those of `child`, the content of all options in effect on both
+/// sides; `off`: the options the subproject has switched off.
+fn insert_whole(prj: &mut Project, sub: &Project, off: &[String], child: Child, date: &str) -> Inserted {
     let old: BTreeSet<u64> = child.pages.iter().copied().collect();
     let removed: Vec<Page> = prj.pages.iter().filter(|p| old.contains(&p.id)).cloned().collect();
     let at = prj.pages.iter().position(|p| old.contains(&p.id)).unwrap_or(prj.pages.len());
@@ -210,8 +224,11 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     for (t, d) in &sub.devices {
         prj.devices.insert(t.clone(), d.clone());
     }
+    // The jumpers name the terminals of the subproject's pages by their IDs there.
+    let on_sub: BTreeSet<u64> = sub.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.id)).collect();
+    let renamed = |id: u64| Some(if on_sub.contains(&id) { moved.get(&id).copied().unwrap_or(id) } else { id });
     for (t, d) in &sub.strips {
-        prj.strips.insert(t.clone(), d.clone());
+        prj.strips.insert(t.clone(), StripData { links: crate::model::jumper_links::remapped(&d.links, renamed), ..d.clone() });
     }
     for (t, d) in &sub.plugs {
         prj.plugs.insert(t.clone(), d.clone());
@@ -219,12 +236,18 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     for (t, d) in &sub.plc_cards {
         prj.plc_cards.insert(t.clone(), d.clone());
     }
+    // The cores name the symbols by their IDs there too; a row or shield whose id another object has now gets a new one.
+    let replaced: BTreeSet<u64> = prj.cables.iter().filter(|x| sub.cable(&x.tag).is_some()).flat_map(|x| x.row_ids()).collect();
+    let mut used: BTreeSet<u64> = prj.object_ids().into_iter().filter(|id| !replaced.contains(id)).collect();
     for c in &sub.cables {
+        let mut c = c.clone();
+        c.remap_connections(renamed);
+        c.renew_ids(|id| !used.insert(id), || prj.new_id());
         match prj.cables.iter_mut().find(|x| x.tag == c.tag) {
-            Some(x) => *x = Cable { id: x.id, ..c.clone() },
+            Some(x) => *x = Cable { id: x.id, ..c },
             None => {
                 let id = prj.new_id();
-                prj.cables.push(Cable { id, ..c.clone() });
+                prj.cables.push(Cable { id, ..c });
             }
         }
     }
@@ -245,20 +268,18 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     take_rows(prj, sub, &inserted_objects, &moved);
 
     // Option assignments of the inserted pages.
-    let ids: BTreeSet<u64> = prj.pages.iter().skip(at).take(pages_inserted).flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
-    let removed_ids: BTreeSet<u64> = removed.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
     for o in &mut prj.model_options.options {
-        o.members.retain(|id| !removed_ids.contains(id));
+        o.members.retain(|id| !removed_objects.contains(id));
     }
     for so in &sub.model_options.options {
-        let members: Vec<u64> = so.members.iter().copied().filter(|id| ids.contains(id)).collect();
+        let members: BTreeSet<u64> = so.members.iter().filter(|id| inserted_objects.contains(id)).map(|id| moved.get(id).copied().unwrap_or(*id)).collect();
         if members.is_empty() {
             continue;
         }
-        if prj.model_options.get(&so.name).is_none() {
-            prj.model_options.options.push(crate::options::ModelOption { name: so.name.clone(), description: so.description.clone(), condition: so.condition.clone(), ..Default::default() });
+        match prj.model_options.options.iter_mut().find(|o| o.name == so.name) {
+            Some(o) => o.members.extend(members),
+            None => prj.model_options.options.push(crate::options::ModelOption { active: !off.contains(&so.name), members, ..so.clone() }),
         }
-        crate::options::assign(prj, &so.name, &members)?;
     }
 
     let c = prj.subprojects.children.iter_mut().find(|c| c.name == child.name).expect("child exists");
@@ -267,7 +288,7 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     c.inserted = date.into();
     c.locked_before.clear();
     prj.normalize();
-    Ok(Inserted { name: child.name, pages_removed: removed.len(), pages_inserted, devices: sub.devices.len(), parts: sub.parts.len(), renumbered })
+    Inserted { name: child.name, pages_removed: removed.len(), pages_inserted, devices: sub.devices.len(), parts: sub.parts.len(), renumbered }
 }
 
 /// Takes the property rows of the inserted pages, devices and cables from the subproject

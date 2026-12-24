@@ -52,9 +52,31 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("part", Kind::Str, tr_const!("Part number of the carrier (per metre)")),
             optional("length", Kind::Num, tr_const!("Length in metres (default from the node positions)")),
             optional("bend_radius", Kind::Num, tr_const!("Bend radius of a drag chain in mm")),
+            optional("closed", Kind::Bool, CLOSED),
             optional("name", Kind::Str, tr_const!("Name")),
         ],
         run: add_segment,
+    },
+    CtxSpec {
+        name: "field_edit_segment",
+        help: tr_const!("Changes a segment of the field route network: its nodes, kind, size, classes, length and name; closes it or opens it again"),
+        params: &[
+            param("segment", Kind::Str, tr_const!("Segment name or id")),
+            optional("a", Kind::Str, NODE),
+            optional("b", Kind::Str, NODE),
+            optional_values("kind", tr_const!("tray (default), ladder, trunking, conduit, drag_chain, buried or free"), &SegmentKind::KEYS),
+            optional("width", Kind::Num, tr_const!("Inner width in mm (0 = no limit)")),
+            optional("height", Kind::Num, tr_const!("Inner height in mm (0 = no limit)")),
+            optional("classes", Kind::Str, tr_const!("Allowed classes, comma separated: power, control, signal, fluid (empty: all)")),
+            optional("divider", Kind::Bool, tr_const!("Has a divider between power and signal cables")),
+            optional("reserve", Kind::Num, tr_const!("Share of the capacity kept free in percent")),
+            optional("part", Kind::Str, tr_const!("Part number of the carrier (per metre)")),
+            optional("length", Kind::Num, tr_const!("Length in metres (default from the node positions)")),
+            optional("bend_radius", Kind::Num, tr_const!("Bend radius of a drag chain in mm")),
+            optional("closed", Kind::Bool, CLOSED),
+            optional("name", Kind::Str, tr_const!("Name")),
+        ],
+        run: edit_segment,
     },
     CtxSpec {
         name: "field_place",
@@ -143,6 +165,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 const NODE: &str = tr_const!("Node name or id");
+const CLOSED: &str = tr_const!("Closed: nothing is routed along it");
 
 /// Node by name, `N<id>` or id.
 pub fn node_id(f: &Field, key: &str) -> Result<u64, String> {
@@ -182,40 +205,69 @@ fn add_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// Takes over what is given of a segment; the rest stays.
+fn set_segment(f: &Field, a: &Args, s: &mut Segment) -> Result<(), String> {
+    for (name, end) in [("a", &mut s.a), ("b", &mut s.b)] {
+        if let Some(key) = a.str(name) {
+            *end = node_id(f, key)?;
+        }
+    }
+    if s.a == s.b {
+        return Err(tr_fmt!("A segment needs two different nodes"));
+    }
+    if let Some(k) = a.str("kind") {
+        s.kind = SegmentKind::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown segment kind: {}", k)))?;
+    }
+    if a.value("classes").is_some() {
+        s.classes = 0;
+        for c in list(a, "classes") {
+            s.classes |= Class::from_key(&c).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown class: {}", c)))?.bit();
+        }
+    }
+    for (name, max, v) in [("width", NO_MAX, &mut s.width), ("height", NO_MAX, &mut s.height), ("reserve", 90.0, &mut s.reserve), ("length", NO_MAX, &mut s.length), ("bend_radius", NO_MAX, &mut s.bend_radius)] {
+        if let Some(x) = num_in(a, name, 0.0, max)? {
+            *v = x;
+        }
+    }
+    for (name, v) in [("divider", &mut s.divider), ("closed", &mut s.closed)] {
+        if let Some(x) = a.value(name).and_then(Value::as_bool) {
+            *v = x;
+        }
+    }
+    for (name, v) in [("part", &mut s.part), ("name", &mut s.name)] {
+        if let Some(x) = a.str(name) {
+            *v = x.into();
+        }
+    }
+    Ok(())
+}
+
+/// A segment as the commands answer, with the length it counts.
+fn segment_json(f: &Field, s: &Segment) -> Value {
+    let mut out = serde_json::to_value(s).unwrap_or(Value::Null);
+    out["length_m"] = json!(f.segment_length(s));
+    out
+}
+
 fn add_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let f = &prj.field;
-        let (na, nb) = (node_id(f, a.req("a"))?, node_id(f, a.req("b"))?);
-        if na == nb {
-            return Err(tr_fmt!("A segment needs two different nodes"));
-        }
-        let kind = match a.str("kind") {
-            Some(k) => SegmentKind::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown segment kind: {}", k)))?,
-            None => SegmentKind::Tray,
-        };
-        let mut classes = 0;
-        for c in list(a, "classes") {
-            classes |= Class::from_key(&c).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown class: {}", c)))?.bit();
-        }
-        let id = prj.new_id();
-        let seg = Segment {
-            id,
-            name: a.str("name").map(String::from).unwrap_or_default(),
-            a: na,
-            b: nb,
-            kind,
-            width: num_in(a, "width", 0.0, NO_MAX)?.unwrap_or(0.0),
-            height: num_in(a, "height", 0.0, NO_MAX)?.unwrap_or(0.0),
-            classes,
-            divider: a.flag("divider"),
-            reserve: num_in(a, "reserve", 0.0, 90.0)?.unwrap_or(0.0),
-            part: a.str("part").map(String::from).unwrap_or_default(),
-            length: num_in(a, "length", 0.0, NO_MAX)?.unwrap_or(0.0),
-            bend_radius: num_in(a, "bend_radius", 0.0, NO_MAX)?.unwrap_or(0.0),
-        };
-        let mut out = serde_json::to_value(&seg).unwrap_or(Value::Null);
-        out["length_m"] = json!(prj.field.segment_length(&seg));
+        let mut seg = Segment::default();
+        set_segment(&prj.field, a, &mut seg)?;
+        seg.id = prj.new_id();
+        let out = segment_json(&prj.field, &seg);
         prj.field.segments.push(seg);
+        Ok(out)
+    })
+}
+
+fn edit_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = segment_id(&prj.field, a.req("segment"))?;
+        let at = prj.field.segments.iter().position(|s| s.id == id).unwrap_or_default();
+        let mut seg = prj.field.segments[at].clone();
+        set_segment(&prj.field, a, &mut seg)?;
+        let out = segment_json(&prj.field, &seg);
+        prj.field.segments[at] = seg;
         Ok(out)
     })
 }
@@ -225,7 +277,7 @@ fn place(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let node = node_id(&prj.field, a.req("node"))?;
         let tag = a.req("tag").trim().to_string();
         prj.field.places.retain(|p| p.tag != tag);
-        let p = Place { tag, node, drop: num_in(a, "drop", 0.0, NO_MAX)?.unwrap_or(0.0) };
+        let p = Place { tag, node, drop: num_in(a, "drop", 0.0, NO_MAX)?.unwrap_or(0.0), text: Default::default() };
         let out = serde_json::to_value(&p).unwrap_or(Value::Null);
         prj.field.places.push(p);
         Ok(out)
@@ -239,7 +291,7 @@ fn add_outline(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("An outline needs {} points at least", 3));
         }
         let id = prj.new_id();
-        let o = Outline { id, name: a.req("name").into(), points, conductive: a.flag("conductive") };
+        let o = Outline { id, name: a.req("name").into(), points, conductive: a.flag("conductive"), text: Default::default() };
         let out = serde_json::to_value(&o).unwrap_or(Value::Null);
         prj.field.outlines.push(o);
         Ok(out)
@@ -301,7 +353,7 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let id = prj.new_id();
         let acc = Accessory {
             id,
-            cable,
+            cable: cable.into(),
             at: a.str("at").map(|t| t.trim().to_string()).unwrap_or_default(),
             kind,
             part: a.str("part").map(String::from).unwrap_or_default(),
@@ -419,6 +471,7 @@ fn plan(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "segment": f.segment_name(s.id),
                     "kind": s.kind.key(),
                     "length_m": r1(f.segment_length(s)),
+                    "closed": s.closed,
                     "cables": u.cables,
                     "area_mm2": u.area.round(),
                     "fill_percent": u.fill(s).map(|x| x.round()),

@@ -1,0 +1,86 @@
+{
+  "id": "efa5bfc3392543d835a10ba3daafa49d",
+  "name": "Overvoltage relay",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "relay_overvoltage",
+  "item": {
+    "name": "Overvoltage relay",
+    "key": "relay_overvoltage",
+    "library": "",
+    "letter": "K",
+    "class": "relay",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -7, "y": -2},
+            {"x": -3, "y": -2},
+            {"x": -3, "y": 2},
+            {"x": -7, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -5, "y": 0},
+          "text": "U>",
+          "size": 1.5,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "coils",
+    "function_kind": "Coil"
+  }
+}

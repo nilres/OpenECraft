@@ -1,6 +1,7 @@
 # English<TAB>Українська – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(будь-який)
 (missing main function)	(відсутня головна функція)
+(no part)	(без виробу)
 // branch not to scale	// відгалуження не в масштабі
 1 · First circuit: push buttons and lamps	1 · Перше коло: кнопки та лампи
 10 · Pump room	10 · Насосна
@@ -25,6 +26,7 @@
 9 · Electrical room	9 · Електрощитова
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Сонцезахист опущено на 0–1 висоти його вікна
+A checkpoint needs a name	Контрольній точці потрібна назва
 A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
@@ -36,9 +38,12 @@ A let line is a variable, not an element	Рядок let — це змінна, �
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A level, a sort and an input of a view need a format	Рівню, сортуванню та полю введення подання потрібен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Межа оцінки засліплення лежить між 10 і 40; 0 бере значення призначення
+A list of devices outside the pages shows a tag other than the name of its device	Список пристроїв поза сторінками показує позначення, відмінне від імені свого пристрою
 A luminaire turns in steps of 90°	Світильник повертається кроками по 90°
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A page named {} already exists	Сторінка з назвою {} вже існує
+A page needs a name	Сторінці потрібна назва
 A pair the current passes through joins connection point {} to itself	Пара, через яку проходить струм, з'єднує точку підключення {} саму з собою
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Допоміжний засіб проєктування, а не підтвердження за нормою: підтримувана освітленість приміщення за світлорозподілами його світильників і світлом, яке відбивають його поверхні та меблі, без денного світла
@@ -56,6 +61,11 @@ A section number must not be empty or contain a dot	Номер розділу н
 A segment of the operation journal cannot be read and stays: {}	Сегмент журналу операцій не вдається прочитати, його збережено: {}
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
+A text of {} is closer than {} mm to a text of {}	Текст {} розташований ближче {} мм до тексту {}
+A text of {} is {} mm high, less than the least height of {} mm	Висота тексту {} дорівнює {} мм, менше найменшої висоти {} мм
+A text of {} is {} mm high, less than {} mm	Висота тексту {} дорівнює {} мм, менше {} мм
+A text of {} leaves the drawing area	Текст {} виходить за область креслення
+A text of {} runs into the title block	Текст {} заходить на основний напис
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трифазний двигун з обертанням в обидва боки та взаємно заблокованими контакторами: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трифазний двигун із пуском у зірці та роботою в трикутнику: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трифазний двигун із прямим увімкненням: силове коло та коло керування, розраховані за потужністю двигуна, за вибором схема клем, перелік з’єднань, перелік пристроїв і специфікація
@@ -65,7 +75,7 @@ A value expected instead of {}	Замість {} очікується значе
 A variable needs a name	Змінній потрібне ім'я
 A view cannot list this kind of object yet	Подання ще не може показувати об'єкти цього виду
 A whole number expected instead of {}	Замість {} очікується ціле число
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провід, символ кабелю, визначення з’єднання або визначення кабелю показує позначення, відмінне від імені свого кабелю
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Провід, символ кабелю, визначення з’єднання, визначення кабелю, шинне з’єднання або польовий кабель показує позначення, відмінне від імені свого кабелю
 A0 landscape	A0 альбомна
 A1 landscape	A1 альбомна
 A2 landscape	A2 альбомна
@@ -78,7 +88,6 @@ Accumulator	Гідроакумулятор
 Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
-Activate option {} in the subproject first	Спочатку активуйте опцію {} у підпроєкті
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
 Active representation types	Активні типи подання
 Actuated by	Приводиться в дію
@@ -95,10 +104,6 @@ Alarm limit H	Межа тривоги H
 Alarm limit HH	Межа тривоги HH
 Alarm limit L	Межа тривоги L
 Alarm limit LL	Межа тривоги LL
-Align bottom	Вирівняти вниз
-Align left	Вирівняти ліворуч
-Align right	Вирівняти праворуч
-Align top	Вирівняти вгору
 All aspects (with product)	Усі аспекти (з виробом)
 All devices of page {} are in the schematic already	Усі пристрої сторінки {} уже є на схемі
 All symbols of the library instead of those the project uses	Усі символи бібліотеки замість тих, що використовуються в проєкті
@@ -179,6 +184,7 @@ Bodies kept of imported 3D models with several	Збережені тіла ім�
 Bonding conductor {} refers to the unknown bonding point {}	Провідник вирівнювання потенціалів {} посилається на невідому точку підключення {}
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
+Bonding {}	Вирівнювання потенціалів {}
 Both ends	Обидва кінці
 Bounce time	Час брязкоту
 Brake (electromagnetic)	Гальмо (електромагнітне)
@@ -200,6 +206,7 @@ Building 1	Будівля 1
 Buildings, levels and shafts	Будівлі, поверхи та шахти
 Bundle	Пучок
 Bundle list	Перелік пучків
+Bundle {}	Джгут {}
 Bundle Ø {} mm	Ø джгута {} мм
 Buried	У землі
 Bus address	Адреса на шині
@@ -265,8 +272,6 @@ Capacitor, polarized	Конденсатор, полярний
 Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
-Centre horizontally	Центрувати по горизонталі
-Centre vertically	Центрувати по вертикалі
 Centrifugal pump	Відцентровий насос
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Змінено в папці проєкту іншою програмою, а також у відкритому проєкті: {}{}. Збережіть проєкт під іншим ім'ям або відкрийте його знову й повторіть зміни
 Changed since mounted	Змінено після встановлення
@@ -311,6 +316,7 @@ Circular milling	Кругове фрезерування
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Класи редакції 2019 року за властивою функцією: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Classroom	Класна кімната
 Clear sky	Ясне небо
+Clearance between the texts on the pages	Відступ між текстами на сторінках
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клієнта {} закріплено за комп'ютером {} на цій стороні та за комп'ютером {} на іншій: копія однієї з цих двох гілок має виконати resolve_client_clash перед злиттям
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клієнта {} цієї робочої копії було віддано під час розв'язання конфлікту: відкрийте проєкт знову
 Clip / snap-on	Затискач / защіпка
@@ -342,6 +348,7 @@ Compressed air	Стиснене повітря
 Compressed air supply	Подача стисненого повітря
 Compressor	Компресор
 Condition '{}' needs OPTION=value	Умова '{}' потребує OPTION=значення
+Condition {}: {}	Умова {}: {}
 Conductor class	Клас провідника
 Conductors selected for current-carrying capacity and voltage drop	Провідники вибрані за допустимим струмом і спадом напруги
 Conduit	Монтажна труба
@@ -499,6 +506,7 @@ Description of the page's location (structure management)	Опис розташ�
 Designer	Конструктор
 Desk	Письмовий стіл
 Device connection box	Приєднувальна коробка приладу
+Device connection box three-phase	Приєднувальна коробка приладу трифазна
 Device connection diagram	Схема підключення пристроїв
 Device data of {} without symbol or panel item	Дані пристрою {} без символу чи елемента компонування
 Device description file	Файл опису пристрою
@@ -511,6 +519,7 @@ Device list	Перелік пристроїв
 Device marker	Табличка пристрою
 Device model {}: the symbols or the paths are missing	Модель пристрою {}: відсутні символи або шляхи
 Device tag {} must not contain blanks or the separators ; | , :	Позначення {} не повинно містити пробіли та роздільники ; | , :
+Device tag {} must not contain the reserved character {}	Позначення пристрою {} не повинно містити зарезервований знак {}
 Device tag {} must start with -, =, + or #	Позначення {} має починатися з -, =, + або #
 Device {} already exists	Пристрій {} вже існує
 Device {} does not exist	Пристрій {} не існує
@@ -569,6 +578,7 @@ Door leaf {}	Стулка дверей {}
 Door leaf {} (front view)	Стулка дверей {} (фронтальний вигляд)
 Double socket outlet with PE	Подвійна розетка із заземлювальним контактом
 Downstream	Нижче за схемою
+Downward shift of the connection point designations	Зсув позначень точок підключення вниз
 Drag chain	Кабельний ланцюг
 Drawing number	Номер креслення
 Drill	Свердло
@@ -598,7 +608,9 @@ Earth electrode	Заземлювач
 Earth rod	Вертикальний заземлювач
 East-west on a flat roof	Схід-захід на плоскому даху
 Edit pages	Редагувати сторінки
+Edit parts	Редагувати вироби
 Edit project data	Редагувати дані проєкту
+Edit the library	Редагувати бібліотеку
 Efficiency	ККД
 Efficiency class	Клас енергоефективності
 Electrical data	Електричні дані
@@ -696,6 +708,7 @@ Ferrule from	Наконечник від
 Ferrule to	Наконечник до
 Ferrule {} mm² {}	Наконечник-гільза {} мм² {}
 Field cable routing	Трасування польових кабелів
+Field cable {}	Польовий кабель {}
 Field cable {} cannot be routed from {} to {}	Польовий кабель {} неможливо прокласти від {} до {}
 Field cable {}: {} is not placed in the plant layout	Польовий кабель {}: {} не розміщено на плані установки
 Field devices	Польові пристрої
@@ -765,6 +778,10 @@ Full page name (=A1+CAB1&EFS/3)	Повна назва сторінки (=A1+CAB1
 Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
+Function definition {} does not fit the symbol {}: it is for another kind of function	Визначення функції {} не підходить до символу {}: воно для іншого виду функції
+Function definition {} has the item number {} of the built-in definition {}	Визначення функції {} має номер елемента {} постачуваного визначення {}
+Function definition {} has {} connection points, the symbol {} only {}	Визначення функції {} має {} точок підключення, символ {} — лише {}
+Function definitions {} and {} have the same item number {}	Визначення функцій {} і {} мають однаковий номер елемента {}
 Function of the page	Функція сторінки
 Function text shown	Показаний текст функції
 Function, installation site and location	Функція, місце встановлення та розташування
@@ -947,9 +964,11 @@ Input voltage	Вхідна напруга
 Inputs from	Входи від
 Inrush current	Пусковий струм
 Inside (°C)	Усередині (°C)
+Inspected circuit {}	Перевірене коло {}
 Inspection and test report: SELV, PELV and separation	Протокол огляду та випробувань: БННН, ЗННН і розділення
 Inspection and test report: data	Протокол огляду та випробувань: дані
 Inspection and test report: summary	Протокол огляду та випробувань: підсумок
+Inspection item {}	Пункт протоколу огляду {}
 Installation altitude	Висота встановлення
 Installation date	Дата встановлення
 Installation device	Електроустановчий пристрій
@@ -992,12 +1011,20 @@ Isolating and switching devices in the right places	Пристрої відкл�
 It holds data of a newer version of OpenECraft: open the project again	Він містить дані новішої версії OpenECraft: відкрийте проєкт знову
 Item	Елемент
 Item ID	Ідентифікатор позиції
+Item number {} has {} segments, the numbering scheme of its kind has {}	Номер елемента {} має {} сегментів, схема нумерації його виду має {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Номер елемента {} визначення функції {} не відповідає схемі нумерації визначень функцій
+Item number {} of function definition {} names {} connection points, the definition has {}	Номер елемента {} визначення функції {} вказує {} точок підключення, у визначення їх {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер елемента {} символу {} не відповідає схемі нумерації символів
+Item number {} of symbol {} names {} connection points, the symbol has {}	Номер елемента {} символу {} вказує {} точок підключення, у символу їх {}
+Item numbers of the project's symbols and function definitions	Номери елементів символів і визначень функцій проєкту
 Items	Елементи
 Items from standards further down the list	Елементи зі стандартів нижче у списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Junction box with terminals	Відгалужувальна коробка з клемами
+Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
@@ -1034,6 +1061,7 @@ Latitude is within ±90° and longitude within ±180°	Широта лежить
 Lead time (days)	Термін поставки (днів)
 Leakage current	Струм витоку
 Leakage line	Дренажна лінія
+Least height of the texts on the pages	Найменша висота текстів на сторінках
 Left door leaf	Ліва стулка дверей
 Left door leaf (front view)	Ліва стулка дверей (фронтальний вигляд)
 Left side panel	Ліва бічна стінка
@@ -1061,11 +1089,13 @@ Line reactor	Мережевий дросель
 Linear motor 3-phase	Лінійний двигун трифазний
 Lines of the type {} are drawn dashed.	Лінії типу {} малюються штриховими.
 List of values	Список значень
+Lists of devices outside the pages bound to the device of their tag	Списки пристроїв поза сторінками прив'язано до пристрою свого позначення
 Literal braces	Фігурні дужки (буквально)
 Litre per minute	Літр за хвилину
 Litre per second	Літр за секунду
 Living room	Вітальня
 Load calculation	Розрахунок навантаження
+Load row {}	Рядок навантаження {}
 Loads and power supplies	Споживачі та джерела живлення
 Loads behind it: {}	Навантаження за ним: {}
 Location of the page	Розташування сторінки
@@ -1103,6 +1133,7 @@ Main contacts 4-pole	Головні контакти, 4-полюсні
 Main distribution board	Головний розподільний щит
 Main function	Головна функція
 Main function with contact image	Головна функція із зображенням контактів
+Main functions	Головні функції
 Main switch	Головний вимикач
 Main switch 1-pole	Головний вимикач, 1-полюсний
 Main switch 2-pole	Головний вимикач, 2-полюсний
@@ -1115,6 +1146,8 @@ Mains frequency	Частота мережі
 Mains voltage	Напруга мережі
 Maintenance	Технічне обслуговування
 Maintenance interval	Інтервал технічного обслуговування
+Make the drawing on page {} a further placement of the function on page {}	Зробити зображення на сторінці {} додатковим розміщенням функції на сторінці {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Зробити зображення на сторінці {} парним перехресним посиланням функції на сторінці {}
 Maker's enclosure models	Моделі корпусів виробника
 Manage project access	Керувати доступом до проєкту
 Manifold	Розподільна плита
@@ -1173,6 +1206,7 @@ Minimum ambient temperature	Мінімальна температура навк
 Minimum bending radius	Мінімальний радіус згину
 Minimum clearance	Мінімальна відстань
 Minimum conductor cross-section	Мінімальний переріз провідника
+Minimum height of the texts on the pages	Мінімальна висота текстів на сторінках
 Minimum operating temperature	Мінімальна робоча температура
 Minute	Хвилина
 Mirror contacts	Дзеркальні контакти
@@ -1262,8 +1296,11 @@ Names building level {}, which the files do not have	Посилається на
 Names enclosure {}, which the files do not have	Посилається на корпус {}, якого немає у файлах
 Names panel item {}, which the files do not have	Посилається на елемент шафи {}, якого немає у файлах
 Names section {}, which the files do not have	Посилається на розділ {}, якого немає у файлах
+Names snapshot {}, which the files do not have	Посилається на знімок {}, якого немає у файлах
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
+Needs the right {}	Потрібне право {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не є ні книгою Excel (.xlsx), ні файлом CSV в UTF-8
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)
@@ -1275,8 +1312,6 @@ Nibbling	Висічка
 No blind is \"{}\": {}	Немає сонцезахисту \"{}\": {}
 No client number is left for this working copy	Для цієї робочої копії не залишилося вільного номера клієнта
 No connection between {} and {}	Немає з'єднання між {} і {}
-No connection {}	Немає з’єднання {}
-No core {} on cable {}	Немає жили {} у кабелі {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
 No document embedded - choose a file in the page properties	Документ не вбудовано – виберіть файл у властивостях сторінки
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
@@ -1288,14 +1323,16 @@ No light	Немає світла
 No luminaire of the room shines	Жоден світильник приміщення не світить
 No luminaire {}	Немає світильника {}
 No luminaires	Немає світильників
+No option content is kept without a page under the id {}	Під id {} немає вмісту опцій, збереженого без сторінки
 No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No pin {} on plug {}	Немає контакту {} на штекері {}
 No plugs	Немає роз'ємів
 No reference drawing {} on the page	Немає опорного креслення {} на сторінці
 No report block at or below {}	Немає блоку звітів на рівні {} або нижче
+No revision style with the ID {}	Немає стилю ревізії з ID {}
+No revision style {}	Немає стилю ревізії {}
 No room has luminaires or asks for light	Жодне приміщення не має світильників і не вимагає світла
-No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
 No such page or level	Немає такої сторінки або такого поверху
@@ -1373,18 +1410,23 @@ One schematic page, the potentials of IEC 60204-1	Одна сторінка сх
 One-way flow control valve	Дросель зі зворотним клапаном
 Only a luminaire on the ceiling hangs below it	Лише світильник на стелі можна підвісити під нею
 Only a luminaire on the ceiling is moved on the floor plan	Лише світильник на стелі переміщується на плані
+Only a place on the line of the rail takes an offset	Зміщення має лише місце на лінії рейки
 Only another enclosure can be bayed there	Туди можна прибудувати лише іншу шафу
+Only devices are mounted on a rail	На рейку монтуються лише пристрої
 Only revisions that are not released can be submitted	Подавати можна лише незатверджені ревізії
 Only symbols of the symbol library can be scaled	Масштабувати можна лише символи з бібліотеки символів
 Only {}	Лише {}
 Open	Відкрито
 Open area	Антипанічна зона
 Open connection point {} ({})	Незайнята точка підключення {} ({})
+Open connection points of terminals on a jumper	Незайняті точки клем на перемичці
 OpenDocument file	Файл OpenDocument
 Operating hours	Години роботи
 Operating range of the coil	Робочий діапазон котушки
 Operator desk	Пульт оператора
 Operator panel	Пульт оператора
+Option content {} is kept without a page: its page {} no longer exists	Вміст опції {} збережено без сторінки: його сторінка {} більше не існує
+Option content {} is kept without a page: the project holds another state of it	Вміст опції {} збережено без сторінки: у проєкті є інший його стан
 Option {} is inactive: its content is hidden	Опція {} неактивна: її вміст приховано
 Option {}: {}	Опція {}: {}
 Option {}: {} assigned objects no longer exist	Опція {}: призначених об’єктів, яких більше не існує: {}
@@ -1483,6 +1525,7 @@ Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page types	Типи сторінок
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
 Page {} is locked	Сторінку {} заблоковано
+Page {} is no schematic, overview or graphics page: it takes no objects	Сторінка {} не є сторінкою схеми, огляду чи графіки: на ній не можна розміщувати об'єкти
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
@@ -1614,6 +1657,7 @@ Power factor	Коефіцієнт потужності
 Power factor cos phi	Коефіцієнт потужності cos phi
 Power factor meter	Вимірювач коефіцієнта потужності
 Power loss (W)	Втрати потужності (W)
+Power loss of the parts	Втрати потужності деталей
 Power module	Модуль живлення
 Power per area (W/m²)	Потужність на площу (W/m²)
 Power supplies, transformers	Блоки живлення, трансформатори
@@ -1622,6 +1666,7 @@ Power supply	Живлення
 Power supply AC/DC	Блок живлення AC/DC
 Power supply and transformers	Електроживлення і трансформатори
 Power supply load budget	Баланс навантаження блоків живлення
+Power supply row {}	Рядок блока живлення {}
 Power supply system (feeders as levels)	Система електропостачання (фідери як рівні)
 PowerPoint presentation	Презентація PowerPoint
 Pre-arcing energy	Енергія плавлення
@@ -1791,13 +1836,16 @@ Response time	Час реагування
 Results	Результати
 Return / exhaust line	Лінія зливу / випуску
 Revision overview (changes)	Огляд ревізій (зміни)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Стиль ревізії, яким позначаються зміни в цьому експорті, за назвою; порожньо: вбудований стиль (типово: вибір проєкту)
 Revision table: author of the last revision (2: the one before …)	Таблиця змін: автор останньої зміни (2: попередньої …)
 Revision table: date of the last revision (2: the one before …)	Таблиця змін: дата останньої зміни (2: попередньої …)
 Revision table: description of the last revision (2: the one before …)	Таблиця змін: опис останньої зміни (2: попередньої …)
 Revision table: index of the last revision (2: the one before …)	Таблиця змін: індекс останньої зміни (2: попередньої …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Ревізія, з якої позначаються зміни в цьому експорті, за назвою; порожньо: остання випущена (типово: вибір проєкту)
 Right door leaf	Права стулка дверей
 Right door leaf (front view)	Права стулка дверей (фронтальний вигляд)
 Right side panel	Права бічна стінка
+Rightward shift of the connection point designations	Зсув позначень точок підключення праворуч
 Ring earth electrode	Кільцевий заземлювач
 Ring terminal	Кільцевий наконечник
 Rivet nut	Заклепкова гайка
@@ -1834,11 +1882,14 @@ Rooms and luminaires for DIALux and Relux (IFC)	Приміщення та сві
 Rooms and luminaires for DIALux and Relux (STF)	Приміщення та світильники для DIALux і Relux (STF)
 Rooms without a level	Приміщення без рівня
 Round punch	Круглий пуансон
+Route {}	Траса {}
 Route {} has no control point {}	Траса {} не має опорної точки {}
 Routing list (3D)	Перелік прокладання (3D)
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}
+Rule check {}	Перевірка правила {}
+Rule checks	Перевірки правил
 Rule set verification	Перевірка за наборами правил
 Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: {}	Правило {}: {}
@@ -1861,6 +1912,7 @@ Safety integrity level (SIL)	Рівень повноти безпеки (SIL)
 Safety relay	Реле безпеки
 Safety relays need their performance level (ISO 13849-1, 6.3)	Реле безпеки потребують свого рівня ефективності PL (ISO 13849-1, 6.3)
 Safety relevant	Важливо для безпеки
+Safety row {}	Рядок безпеки {}
 Safety-related parts of control systems: reliability data of the safety devices	Пов’язані з безпекою частини систем керування: дані надійності пристроїв безпеки
 Sales area	Торговий зал
 Salinity meter	Солемір
@@ -1942,6 +1994,7 @@ Short circuit between potentials {}	Коротке замикання між п�
 Short circuit between {} and {}	Коротке замикання між {} і {}
 Short circuit between {} and {} through {}	Коротке замикання між {} і {} через {}
 Shut-off valve	Запірний клапан
+Side of the connection point designations	Сторона позначень точок підключення
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальні пристрої та пристрої керування
@@ -1988,6 +2041,7 @@ Smoke alarm	Димовий сповіщувач
 Smoke detector	Димовий сповіщувач
 Socket outlet	Штепсельна розетка
 Socket outlet three-phase	Штепсельна розетка трифазна
+Socket outlet, 1 to 4 outlets	Розетка, від 1 до 4 місць
 Socket outlets and power	Розетки та силова мережа
 Socket side (female)	Бік гнізд (розетка)
 Soft starter	Пристрій плавного пуску
@@ -2043,6 +2097,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Прям�
 Strain relief	Розвантаження від натягу
 Stretched	Розтягнуто
 Strip (mm)	Зачищення (мм)
+Strip element {}	Елемент клемної колодки {}
+Strip elements	Елементи клемної колодки
 Strip {} already has {} spare terminals	Клемна колодка {} вже має {} резервних клем
 Stripping from (mm)	Зачищення від (мм)
 Stripping to (mm)	Зачищення до (мм)
@@ -2052,6 +2108,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Структурне позначення {} містить знак {} аспекту сторінки: позначення сторінок з ним неоднозначні
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Структурне позначення {} не повинно містити зарезервований знак {}
 Structure identifiers	Структурні позначення
 Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
@@ -2102,10 +2159,12 @@ Switch-disconnector 4-pole, automatic tripping	Вимикач-роз’єдну�
 Switch-disconnector 4-pole, rotary operated	Вимикач-роз’єднувач, 4-полюсний, з поворотним приводом
 Switches / Sensors	Вимикачі / датчики
 Switches, pushbuttons	Перемикачі, кнопки
+Switchgear assembly {}	НКП {}
 Switching frequency	Частота комутацій
 Switching output	Комутаційний вихід
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не належить жодному пристрою: він не є розміщенням функції
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символи як окремі лінії й тексти замість блоків із позначеннями пристроїв і точками підключення як атрибутами
+Symbols {} and {} have the same item number {}	Символи {} і {} мають однаковий номер елемента {}
 Syntax error in the formula at {}	Синтаксична помилка у формулі в місці {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-подібний вузол на сторінці {} не відповідає своїм проводам: потрібен один провід у його напрямку, два впоперек і жодної точки підключення там
 Tabloid landscape	Tabloid альбомна
@@ -2140,6 +2199,7 @@ Terminal of the motor circuit	Клема кола двигуна
 Terminal parts	Артикули наконечників
 Terminal strip data of {} without terminals	Дані клемної колодки {} без клем
 Terminal strip overview	Огляд клемних колодок
+Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
 Terminal, square (CH)	Клема, квадратна (CH)
@@ -2147,6 +2207,7 @@ Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Tessellation quality of imported 3D models	Якість тесселяції імпортованих 3D-моделей
 Text file	Текстовий файл
+Text sizes are heights of the capitals (ISO 3098)	Розміри текстів є висотами великих літер (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексти додаткових розміщень видалено, бо їхні функції мають інші: {}
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
@@ -2181,8 +2242,12 @@ The coordinates of the reference point {} are not valid	Координати о�
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
+The drawing has more than {} MB	Креслення більше за {} МБ
+The drawing has more than {} objects	У кресленні понад {} об'єктів
 The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
+The drawing refers to the block {}, which it does not define	Креслення посилається на блок {}, якого не визначає
 The embedded copy of the reference drawing is damaged	Вбудована копія опорного креслення пошкоджена
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Очі спостерігача розташовані щонайменше на 300 mm над підлогою та під стелею на {} mm
@@ -2203,6 +2268,8 @@ The function shown by {} is not in the project	Функції, показано�
 The glare from the windows at the seat with the most: DGP {}, {}	Засліплення від вікон на місці з найбільшим значенням: DGP {}, {}
 The illuminance outside is above 0	Зовнішня освітленість більша за 0
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
+The input {} has no value	Вхід {} не має значення
+The input {} is there twice	Вхід {} вказано двічі
 The inputs of a view need names of their own	Полям введення подання потрібні власні назви
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
 The key {} is no ID of the form client.counter	Ключ {} не є ID вигляду client.counter
@@ -2211,6 +2278,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Останню сторінку не можна видалити
 The letter code scheme needs a name	Системі літерних кодів потрібна назва
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
+The library files could not be applied: {}	Не вдалося застосувати файли бібліотеки: {}
 The library holds {} macros; name one	Макросів у бібліотеці: {}; вкажіть один із них
 The light transmittance of a glass is above 0 and at most 1	Коефіцієнт світлопропускання скла більший за 0 і не більший за 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Освітлення офісного поверху: відкритий офіс, коридор і переговорна з їхніми призначеннями, світлодіодні панелі з власним світлорозподілом і даунлайти як поля, які область Освітлення розташовує для освітленості, яку вимагає кожне призначення; карта люксів рівня, звіт про приміщення з тим, що вони вимагають і досягають, світильники на плані встановлення.
@@ -2220,6 +2288,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Світильник мож�
 The macro box has no items left	У рамці макросу не залишилося елементів
 The maintenance factor is above 0 and at most 1	Коефіцієнт обслуговування більший за 0 і не більший за 1
 The median illuminance outside is 0 or above	Медіана зовнішньої освітленості дорівнює 0 або більша
+The middle of the device would not be on the rail	Середина пристрою опинилася б поза рейкою
 The middle of the furniture has to lie in the floor plan of {}	Середина меблів має лежати на плані {}
 The middle of the task area has to lie in the floor plan of {}	Середина зони зорової задачі має лежати на плані {}
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
@@ -2281,6 +2350,7 @@ The separator of join stays its first argument	Роздільник join зал�
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
 The symbol has no connection points.	Символ не має точок підключення.
+The symbol has no inputs	Символ не має входів
 The symbol has no name.	Символ не має назви.
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
@@ -2292,6 +2362,7 @@ The workbook has no sheet	Книга не містить аркушів
 The working plane has to lie between the floor and the ceiling at {} mm	Робоча площина має лежати між підлогою та стелею на {} mm
 The year of weather does not hold the 8760 hours of a year	Рік погоди не містить 8760 годин року
 There is no element at place {}	На позиції {} немає елемента
+There is no mounting rail on the face of the device	На поверхні пристрою немає монтажної рейки
 Thermal overload relay	Теплове реле перевантаження
 Thermal overload relay 1-pole	Теплове реле перевантаження, 1-полюсне
 Thermal overload relay 2-pole	Теплове реле перевантаження, 2-полюсне
@@ -2413,11 +2484,12 @@ Unknown cable {}	Невідомий кабель {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Невідомий обсяг копіювання {}: вкажіть full, without_reports, header або interactive
 Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
+Unknown handle: {}	Невідома точка захоплення: {}
 Unknown job {}	Невідоме завдання {}
 Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown macro	Невідомий макрос
-Unknown name {} in the formula	Невідома назва {} у формулі
+Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown object: {}	Невідомий об’єкт: {}
 Unknown representation type: {}	Невідомий тип подання: {}
 Unknown revision	Невідома ревізія
@@ -2510,7 +2582,7 @@ Wire number {} is used for {} different potentials	Номер проводу {} 
 Wire refers to unknown connection class {}	З’єднання посилається на невідомий клас з’єднання {}
 Wire {} – {} changed after it was wired	Провід {} – {} змінено після монтажу
 Wires at connection points	Проводи в точках підключення
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань і визначення кабелів прив’язано до кабелю свого позначення
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань, визначення кабелів, шинні з’єднання і польові кабелі прив’язано до кабелю свого позначення
 Wires, cables and tubes	Проводи, кабелі та шланги
 Wiring machine	Автомат обробки проводів
 Wiring machine job list (CSV)	Список завдань для автомата обробки проводів (CSV)
@@ -2530,7 +2602,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Неправильна кількість значень для {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
-Yes / no	Так / ні
 Zener diode	Стабілітрон
 above	зверху
 accepted	прийнято
@@ -2646,8 +2717,11 @@ yellow	жовтий
 {} (rear)	{} (ззаду)
 {} (routed)	{} (прокладено)
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
+{} (unused)	{} (не використовується)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не підключено до системи вирівнювання потенціалів
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
 {} busbar systems have no short-circuit withstand data	{} систем збірних шин не мають даних про стійкість до короткого замикання
 {} cannot be changed	{} не можна змінити
@@ -2678,6 +2752,7 @@ yellow	жовтий
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
+{} has no part {}	У {} немає виробу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} містить конфлікт злиття git: дві робочі копії взяли той самий номер клієнта. Перервіть злиття (git merge --abort), виконайте resolve_client_clash у копії однієї з двох гілок, зробіть коміт і виконайте злиття знову (злиття, а не rebase: git pull --no-rebase); налаштуйте драйвер злиття; вибір однієї версії залишить двічі використані ID
@@ -2687,6 +2762,7 @@ yellow	жовтий
 {} is a built-in property	{} – вбудована властивість
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
+{} is a cable or a harness and cannot be merged with a device	{} — кабель або джгут, його не можна об'єднати з пристроєм
 {} is a colour code of IEC 60757	{} — код кольору за IEC 60757
 {} is a further placement of a function with another device tag	{} — додаткове розміщення функції з іншим позначенням пристрою
 {} is a further placement of a placement, not of a function	{} — додаткове розміщення розміщення, а не функції
@@ -2705,14 +2781,16 @@ yellow	жовтий
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
+{} is no input of the symbol	{} не є входом символу
 {} is no luminaire for the ceiling	{} не є стельовим світильником
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не є назвою входу: малі латинські літери, цифри та _, не слово мови форматів
+{} is no valid library item of the kind {}: it was not applied	{} не є дійсним елементом бібліотеки виду {}: його не застосовано
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
 {} is not a column of the report	{} не є стовпцем звіту
 {} is not a column of the scheme	{} не є стовпцем схеми
 {} is not a connection point, e.g. -K1:13	{} не є точкою підключення, наприклад -K1:13
 {} is not a name	{} не є іменем
-{} is not a number	{} не є числом
 {} is not a property of {}	{} не є властивістю {}
 {} is not a time	{} не є значенням часу
 {} is not a variable for whole numbers	{} не є цілочисельною змінною
@@ -2722,6 +2800,7 @@ yellow	жовтий
 {} is not on the same level as {}	{} не на тому самому рівні, що {}
 {} is not placed in the plant layout	{} не розміщено на плані установки
 {} is on page {}, which is released: renaming it would change the page	{} розташовано на сторінці {}, яку затверджено: перейменування змінило б сторінку
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} закріплено на ревізії проєкту: спочатку відкріпіть його (pin_library_revision з unpin)
 {} is placed at the missing node {}	{} розміщено у відсутньому вузлі {}
 {} is planned twice ({} and {})	{} заплановано двічі ({} і {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)
@@ -2760,10 +2839,13 @@ yellow	жовтий
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
 {} takes a colour written #rrggbb, not {}	{} приймає колір у вигляді #rrggbb, а не {}
+{} takes a number	{} приймає число
+{} takes a number from {} to {}	{} приймає число від {} до {}
 {} takes a whole number from {} to {}	{} приймає ціле число від {} до {}
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
 {} unused device data records removed	Вилучено невикористаних записів даних пристроїв: {}
+{} was not applied: {}	{} не застосовано: {}
 {} wiring marks belong to wires that no longer exist	Позначок монтажу проводів, що належать проводам, яких більше не існує: {}
 {} without device tag on page {}	{} без позначення пристрою на сторінці {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} неможливо прокласти через його опорну точку {}: немає шляху, який тримає половину товщини від усього і згинається з радіусом {} мм. Прокладається без опорних точок; перемістіть опорну точку.
@@ -2799,6 +2881,7 @@ yellow	жовтий
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган керування {} розташовано на {} мм над підлогою, рекомендовано {} … {} мм
 {}: air-termination rod {} stands off the roofs	{}: блискавкоприймальний стрижень {} стоїть поза дахами
 {}: auxiliary function(s) without main function	{}: допоміжні функції без головної функції
+{}: block {} has no terminal on level {}	{}: у блоці {} немає клеми на ярусі {}
 {}: block {} has two terminals on level {}	{}: у блоці {} дві клеми на ярусі {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: відключна здатність {} kA менша за струм короткого замикання {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: кабельний канал на {} мм заповнено на {} % (межа {} %)
@@ -2807,7 +2890,10 @@ yellow	жовтий
 {}: category 4 needs a high DCavg and MTTFd	{}: категорія 4 потребує високих DCavg і MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: категорія {} потребує DCavg щонайменше 60 %
 {}: category {} needs measures against common cause failure	{}: категорія {} потребує заходів проти відмов зі спільної причини
+{}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
+{}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})
 {}: core {} is not a core of the cable ({})	{}: жила {} не є жилою кабелю ({})
 {}: core {} of flat cable {} lands on pin {}	{}: жила {} плоского кабелю {} потрапляє на контакт {}
 {}: core {} used for {} connections	{}: жилу {} використано для {} з’єднань
@@ -2823,6 +2909,7 @@ yellow	жовтий
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: заземлювач {} не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: earth rod {} stands inside the walls of the building	{}: вертикальний заземлювач {} стоїть усередині стін будівлі
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: струм замикання {} A на {} не забезпечує вимкнення протягом {} s (потрібно {} A)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: визначення функції {} не задає пар, що відповідають точкам підключення, потенціал зупиняється там
 {}: function texts differ in the single-line diagram and the schematic	{}: тексти функцій в однолінійній схемі та на схемі відрізняються
 {}: hole of {} is too close to the cutout of {} on the {}	{}: отвір {} розташовано надто близько до вирізу {} на {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: отвір {} на {} розташовано в зоні, забороненій для вирізів
@@ -2835,13 +2922,13 @@ yellow	жовтий
 {}: jumper {} crosses an end plate or end bracket	{}: перемичка {} перетинає кінцеву кришку або кінцевий фіксатор
 {}: jumper {} includes a PE terminal	{}: перемичка {} містить клему PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: перемичка {} потребує {} полюсів, найдовший виріб перемички має {}
-{}: jumper {} on terminal {}, which is not placed	{}: перемичка {} на клемі {}, яку не розміщено
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: пропускає {} A²s, кабель {} витримує {} A²s
 {}: linked electrical device {} is not in the schematic	{}: пов’язаного електричного пристрою {} немає на схемі
 {}: linked fluid device is not in the schematic	{}: пов’язаного гідропневматичного пристрою немає на схемі
 {}: linked to several fluid devices ({})	{}: пов’язано з кількома гідропневматичними пристроями ({})
 {}: load {} A above the usable {} A	{}: навантаження {} A перевищує допустимі {} A
 {}: load {} A above the usable {} A of the power supply	{}: навантаження {} A перевищує допустимі {} A блока живлення
+{}: main function not placed	{}: головну функцію не розміщено
 {}: main function placed {} times	{}: головну функцію розміщено {} раз(и)
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: комутаційна здатність на ввімкнення {} kA нижча за ударний струм короткого замикання {} kA
 {}: member of several device groups ({})	{}: член кількох груп пристроїв ({})
@@ -2892,18 +2979,22 @@ yellow	жовтий
 {}: symbol {} draws no main function; exchange the symbol first	{}: символ {} не зображує головну функцію; спочатку замініть символ
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: кількість точок підключення символу {} — {}, накресленого символу — {}
 {}: symbol {} is no function of this device	{}: символ {} не є функцією цього пристрою
+{}: terminal {} does not stand next to its block {}	{}: клема {} стоїть не поруч зі своїм блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеми {} задано колодкою; змініть його там (set_terminal без id) або спершу поставте 1
 {}: terminal {} has its levels on its symbols; change them there	{}: яруси клеми {} задано на її символах; змініть їх там
 {}: terminal {} has levels both from the strip and on its symbols	{}: у клеми {} яруси задано і колодкою, і на її символах
 {}: terminal {} is on level {}, but no terminal block is before it	{}: клема {} розташована на ярусі {}, але перед нею немає клемного блока
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
 {}: terminal {} uses {} levels, its part {} has {}	{}: клема {} використовує ярусів: {}, її виріб {} має {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеми {} розташовано на {} мм над підлогою, потрібно щонайменше {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} має розмір {} мм, корпус {} мм: вона не використовується, 3D-вигляд показує прості стінки
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система збірних шин з {} шинами з'єднує {} провідники ({}): коротке замикання
 {}: the busbar {} of earth electrode {} does not exist	{}: шини {} заземлювача {} не існує
 {}: the class {} has the letter code {} in {}	{}: клас {} має літерний код {} у {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: залежність {} ({}) вказує елемент або точку, яких немає
+{}: the constraint {} ({}) of {} is off by {}	{}: залежність {} ({}) для {} порушено на {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: виріз для {} виходить за стик між стулками дверей і виконується вручну
 {}: the device has its main function at symbol {}; place that function instead	{}: головна функція пристрою знаходиться біля символу {}; розмістіть натомість її
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: пристрій не має головної функції для розміщення в компонуванні шафи; використовуйте place_panel_device

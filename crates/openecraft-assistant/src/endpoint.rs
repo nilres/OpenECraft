@@ -35,6 +35,12 @@ pub struct Incoming {
 }
 
 impl Incoming {
+    /// A message with where its answer goes.
+    pub fn new(message: Value) -> (Incoming, Receiver<Option<Value>>) {
+        let (reply, answer) = channel();
+        (Incoming { message, reply }, answer)
+    }
+
     /// Answers the message; `None` for a notification.
     pub fn answer(self, reply: Option<Value>) {
         let _ = self.reply.send(reply);
@@ -45,6 +51,8 @@ pub struct Endpoint {
     port: u16,
     stop: Arc<AtomicBool>,
     incoming: Receiver<Incoming>,
+    /// The thread that listens; it holds the port until it ends.
+    listening: Option<std::thread::JoinHandle<()>>,
 }
 
 impl Endpoint {
@@ -57,7 +65,7 @@ impl Endpoint {
         let (tx, incoming) = channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = stop.clone();
-        std::thread::spawn(move || {
+        let listening = std::thread::spawn(move || {
             while !stopped.load(Ordering::Relaxed) {
                 match listener.accept() {
                     Ok((stream, _)) => {
@@ -69,7 +77,7 @@ impl Endpoint {
                 }
             }
         });
-        Ok(Endpoint { port, stop, incoming })
+        Ok(Endpoint { port, stop, incoming, listening: Some(listening) })
     }
 
     pub fn port(&self) -> u16 {
@@ -87,9 +95,15 @@ impl Endpoint {
     }
 }
 
+/// Stops listening and waits until the port is free, so that an endpoint started right
+/// after (a new token, the same port) can listen on it. Connections being served end on
+/// their own.
 impl Drop for Endpoint {
     fn drop(&mut self) {
         self.stop.store(true, Ordering::Relaxed);
+        if let Some(listening) = self.listening.take() {
+            let _ = listening.join();
+        }
     }
 }
 

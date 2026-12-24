@@ -8,6 +8,24 @@ Seiten, Betriebsmittel und ihre Struktur, mitlaufende Querverweise, Bearbeitungs
 
 Allpolige Schaltplanseiten (A3, 10 Spalten / 6 Zeilen, Schriftfeld),
 Deckblatt und erzeugte Berichtsseiten. Seitennavigator mit Umsortieren.
+Ein frei gezeichneter Plotrahmen kann eigene Pfadbereiche festlegen (Spalten und Zeilen
+beliebiger Breite); seine Texte, die Querverweise und die Pfadnummern folgen ihnen.
+Im Reiter des Plotrahmens macht **Pfadbereiche** › **Einzeln festlegen** aus den
+gleichmäßigen Spalten und Zeilen Bereiche, deren Kanten und Größen sich ändern lassen
+und über der Vorschau gezeigt werden; **Gleichmäßig** kehrt zum Raster zurück.
+Die Prüfung *Pfadbereiche der Plotrahmen* (`plot_frame_areas`) warnt vor Bereichen, die
+sich überlappen, außerhalb des Rahmens liegen oder keine Breite oder Höhe haben.
+
+Das eingebaute Deckblatt (Titel, Beschreibung und ein Rahmen mit Firma, Ersteller, Datum,
+Revision und Seitenanzahl) wird wie jede Seite bearbeitet: *Layout des Deckblatts bearbeiten*
+im Reiter *Seitenvorlagen* des Bereichs *Formulare und Rahmen*, angezeigt, solange ein Deckblatt offen ist (Befehl
+`edit_cover_layout`), legt seine Texte und seinen Rahmen als Elemente zum Verschieben, Ändern
+oder Löschen auf die Seite und schaltet das eingebaute Layout für diese Seite aus
+(Seiteneigenschaft *Layout des Deckblatts*); die Texte behalten Sondertexte wie `{company}` als
+Werte und folgen so weiter dem Projekt. Die Kopierschaltfläche einer Zeile des Reiters
+*Seitenvorlagen* macht aus jeder Seitenvorlage, auch einer eingebauten, eine Vorlage des Projekts
+(Befehl `copy_page_template`); eine Kopie des Deckblatts erhält dieselben Elemente, so wird
+ein eigenes Deckblatt der Firma einmal gestaltet und von dort eingefügt.
 
 ## Betriebsmittelorientiertes Arbeiten
 
@@ -258,6 +276,8 @@ gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsle
 beiden. Befehle:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Neben dem Unterbrechungspunkt mit offenem Pfeil hat die Bibliothek einen kompakten (*Unterbrechungspunkt, kompakt*, `intr_compact`): ein kurzer Stiel mit einem kleinen gefüllten Pfeil und dem Namen neben der Spitze, für dichte Verteilerzeichnungen. Er verhält sich in allem wie der andere: Richtung, Ketten und Querverweise kommen aus seiner Funktion, nicht aus seiner Zeichnung, und das Ersetzen des einen durch den anderen behält sie.
+
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein
 ankommender Punkt (Pfeil nach links oder oben) nur auf die abgehenden Punkte der vorigen
@@ -435,7 +455,10 @@ Zeilenumbruch bei einer festgelegten Breite, einem Breitenfaktor der Buchstaben 
 Engschrift; so gezeichnet auf dem Bildschirm und in den SVG-, PDF- und DXF- /
 DWG-Exporten), fett / kursiv / unterstrichen, einer Umrandung und einem deckenden
 Hintergrund sowie einem Hyperlink
-(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). **Sondertexte** zeigen
+(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). Ein Doppelklick auf einen
+freien Text bearbeitet ihn auf der Seite: Eingabe oder ein Klick daneben übernimmt den Text
+(ein Rückgängig-Schritt), Umschalt + Eingabe bricht die Zeile um, Esc lässt ihn, wie er war.
+**Sondertexte** zeigen
 Projekt- und Seiteneigenschaften an beliebiger Stelle einer Seite: Platzhalter wie
 `{page}`, `{project}` oder `{prop:Name}` (dieselben wie in Schriftfeldern, Einfügen ›
 Sondertext) werden ausgefüllt, wenn die Seite gezeichnet wird. Ein
@@ -458,7 +481,9 @@ vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). 
 fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
 DXF- / DWG-Export je Ebene. *Nach oben* und *Nach unten* ändern die Reihenfolge der Liste (Befehl
 `move_layer`; Umbenennen und Löschen sind `rename_layer` und `remove_layer`); die Reihenfolge dient
-nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
+nur der Anzeige und ändert nicht, was obenauf gezeichnet wird. Die Texte von Symbolen und Verbindungen
+(Betriebsmittelkennzeichen, platzierte Eigenschaften, Anschlussbezeichnungen, Kontaktspiegel, Verbindungsbeschriftungen)
+lassen sich im Textmodus auf eine Ebene legen und übernehmen deren Farbe, Textstil, Transparenz und Sichtbarkeit.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 
@@ -565,6 +590,14 @@ dreht und spiegelt sich mit dem Symbol und verschiebt nie den Anschlusspunkt. Be
 `place_pin_label`. Die Bezeichnung eines Symbols mit einem einzigen Anschlusspunkt (wie
 eines Geräteanschlusspunkts) wird frei gezogen und behält ihre Ausrichtung.
 
+*Datei › Einstellungen › Weitere Projekteinstellungen › Anschlussbezeichnungen* verschiebt
+die automatisch platzierten Bezeichnungen des ganzen Projekts: Die *Seite* versucht sie
+zuerst links der Zuleitungen (über waagerechten) oder rechts (unter waagerechten), und die
+zwei Verschiebungen rücken sie in mm nach rechts und nach unten (negativ: nach links und
+nach oben). Eine Seite nimmt eigene Werte unter ihren Eigenschaften (`page.pin_label_side`,
+`page.pin_label_offset_x`, `page.pin_label_offset_y`). Eine von Hand platzierte Bezeichnung
+oder eine, deren Symbol eine eigene Verschiebung dafür hat, bleibt, wo sie ist.
+
 Ein eigenes Symbol kann die Seite nennen, auf der jede Bezeichnung zuerst versucht wird:
 im Symboleditor einen Anschlusspunkt auswählen und *Seite der Bezeichnung* wählen. Erhalten
 die oberen Anschlusspunkte eines vierpoligen Leitungsschutzschalters dieselbe Seite, bleiben
@@ -572,6 +605,18 @@ die oberen Anschlusspunkte eines vierpoligen Leitungsschutzschalters dieselbe Se
 Seite dreht und spiegelt sich mit jedem platzierten Symbol; Texte oder Leitungen im Weg
 verschieben eine Bezeichnung weiterhin, und eine an einem platzierten Symbol gewählte Seite
 geht vor. Befehl: `set_pin_designation_side`.
+
+Jeder Anschlusspunkt einer platzierten Funktion hat eine feste ID, die er behält, wenn das
+Symbol durch ein anderes ersetzt wird, wenn sein Bibliothekssymbol Anschlusspunkte gewinnt
+oder verliert und wenn das Projekt gespeichert und wieder geöffnet wird (ein Bibliothekssymbol
+hält jeden Punkt am Anschluss seiner Bezeichnung); ein Punkt, den das neue Symbol nicht hat,
+entfällt, ein Ersetzen des Symbols meldet ihn, und seine ID wird nie wieder vergeben.
+Ein Punkt trägt außerdem Logikattribute: seine Bezeichnung, eine Beschreibung, seinen Typ
+(elektrisch, Fluid oder intern, aus dem Symbol), den Signal- und Potenzialtyp, die Richtung
+(in, out, both, none), die Anschlussart, wie viele Verbindungen er aufnimmt, die
+Brückenarten, die er annimmt, die Potenzialweitergabe und den Fluid-Anschlusstyp. Formate
+lesen sie als Eigenschaften von `connection_points` (zum Beispiel `id` oder `direction`).
+Befehle: `list_points`, `set_point_property`, `reset_point_property`.
 
 Automatisch platziert sitzt der Kennzeichenblock links von einem senkrechten Symbol und
 über einem waagerechten. Wo er dort in ein benachbartes Symbol laufen würde, geht er auf
@@ -589,6 +634,68 @@ SPS-Ein- und -Ausgänge schreiben ihr Kartenkennzeichen und ihre Adresse in eige
 Felder; ihr Kennzeichenblock enthält ihren Funktionstext und wird wie der der anderen
 Symbole platziert, gezogen und in *Eigenschaftsplatzierung* (*Darstellung* in den
 Eigenschaften) eingestellt.
+
+## Textmodus
+
+*Bearbeiten › Textmodus* (Umschalt + T) zeigt jeden Text der gewählten Symbole und
+Verbindungen in einem gestrichelten Rahmen: den Kennzeichenblock, die platzierten Eigenschaften, die Anschlussbezeichnungen,
+die Texte von Unterbrechungspunkten, den Kontaktspiegel, die Texte, die das Symbol selbst aus seinem Betriebsmittel schreibt (Nummer und Leistenkennzeichen einer Klemme, Bezeichnung; nur was geändert wird, bleibt benutzerdefiniert an diesem Symbol, der Rest folgt dem Symbol), die platzierten
+Verbindungsbeschriftungen (Nummer, Farbe, Querschnitt, Ader, Kabel) und die Adertexte. Ein
+Feld ohne Wert hat ebenfalls einen Rahmen und zeigt seinen Namen in Grau darüber; ein Klick hinein
+schreibt seinen Wert an Ort und Stelle, ein Doppelklick tut das bei jedem Feld mit einem
+eigenen Wert. Ein Klick gibt einem Feld einen Griff: beim Ziehen rastet die Grundlinie seiner ersten Zeile auf das Raster der Seite (Alt:
+frei; bei einem schrägen Text dreht sich das Raster mit, so dass Texte mit demselben Winkel fluchten), der Drehgriff dreht es (wie der Griff eines Symbols: in Schritten von 15°, mit Alt um 1°), die
+seitlichen Griffe machen seinen Kasten schmaler oder breiter, und der Text bricht am
+Kasten um. Die Leiste darunter stellt Texthöhe, fett und kursiv, Ausrichtung, Winkel,
+Ebene und Kastenbreite ein, soweit der Text sie hat, und *Zurücksetzen* bringt ihn an
+seinen automatischen Platz zurück. Strg + Klick auf ein weiteres Symbol oder eine weitere Verbindung zeigt auch deren Texte. Strg + Klick oder ein Rahmen gibt mehreren Feldern einen
+Griff, die dann zusammen verschoben und formatiert werden; die Pfeiltasten verschieben sie so,
+dass die Grundlinie der ersten Zeile auf der nächsten Rasterlinie liegt, Alt + Pfeil um 0,1 mm; Strg + A gibt allen gezeigten Texten mit einem Wert einen Griff, und wo man die Gruppe auch anfasst, rastet der erste Text des zuerst gewählten Objekts auf das Raster; *Auf Auswahl übertragen* in der Leiste gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte des zuerst gewählten Objekts; Tab und Umschalt + Tab geben den
+Griff dem nächsten und dem vorigen Text in Leserichtung. Während Texte gezogen werden, führt
+eine dünne Linie von jedem zu seinem Symbol oder seiner Verbindung: eine platzierte
+Verbindungsbeschriftung kommt an die Mitte der geraden Verbindung ihrer Verbindung, die dem
+Ablageort am nächsten liegt, auch an eine andere Verbindung derselben Verbindung. Ein Klick
+auf ein anderes Symbol oder eine andere Verbindung zeigt stattdessen deren Texte, ein Klick
+neben alle Objekte keine. Der Textmodus wird ein- und ausgeschaltet: er beginnt auch ohne
+Auswahl und bleibt an, bis Esc oder *Bearbeiten › Textmodus* ihn beendet (auch ein anderes
+Werkzeug beendet ihn). Die Plätze werden mit dem Projekt
+gespeichert, so dass jeder Druck und jeder Export sie zeigt.
+
+Mehrere Felder mit Griff haben einen gemeinsamen Rahmen. Sie werden zusammen verschoben, der
+gegriffene Text rastet dabei auf das Raster; der Drehgriff an diesem Rahmen dreht sie als Gruppe um
+dessen Mitte, der Winkel in der Leiste dreht jedes um seinen eigenen Platz. Sie werden zusammen auf dieselbe Kastenbreite gebracht und von der Leiste gleich
+eingestellt; ein Klick auf eines von ihnen behält die anderen und setzt die Griffe darauf.
+Der Kennzeichenblock hat eine eigene Texthöhe (die übrigen Zeilen im Verhältnis), fett und
+kursiv, Ausrichtung, Winkel und Kastenbreite, und jeder Export zeichnet ihn so.
+*Verwerfen* bringt die Texte mit Griff dahin zurück, wie sie zu Beginn des Textmodus waren
+(oder als ihr Symbol oder ihre Verbindung dazukam); *Zurücksetzen* bringt sie an ihren
+automatischen Platz mit den automatischen Einstellungen.
+
+Der Textmodus wirkt auch in der Frontansicht des Schaltschrankaufbaus (*Bearbeiten ›
+Textmodus*, Umschalt + T, oder *Textmodus* im Kontextmenü der Auswahl): er rahmt die
+Beschriftungen der gewählten Elemente, danach des angeklickten (das Kennzeichen eines Geräts, Querschnitt und
+Zuschnittlänge einer Schiene, eines Kanals oder einer Sammelschiene, die Artikelnummer
+eines Zubehörs), die ebenso im Raster des Aufbaus gezogen, gedreht, in der Größe geändert,
+mit Kastenbreite versehen, formatiert, verworfen und zurückgesetzt werden; die Seiten des
+Aufbaus zeichnen sie so.
+
+Die anderen gezeichneten Ansichten haben denselben Textmodus, über eine eigene Schaltfläche
+*Textmodus* oder Umschalt + T über der Zeichnung: der Symboleditor (Texte, Felder und
+Attributblöcke des Symbols: Ort, Höhe, Ausrichtung und Winkel), der Schriftfeldeditor (die
+Texte des Schriftfelds, feste und mit Platzhaltern: Ort, Höhe, fett, kursiv, Ausrichtung
+und Winkel) und das Anlagenlayout der Feldverdrahtung (die Namen der Konturen und
+Abschnitte und die Kennzeichen der Plätze: Ort, Höhe, fett, kursiv und Winkel, die Höhe in
+Metern der Anlage). Rahmen, Griffe, Drehschritte, die Leiste, Strg + Klick, Rahmen um
+mehrere, Tab, die Pfeiltasten und *Verwerfen* wirken wie oben; die Texte eines Symbols und
+eines Schriftfelds haben keinen automatischen Ort, ihre Leiste hat darum kein
+*Zurücksetzen*. Die Zeilen eines gedrehten Attributblocks folgen weiter quer zu seinem Text
+aufeinander.
+
+Im Grundriss eines Raums rahmt *Bearbeiten › Textmodus* (Umschalt + T) die Nummern und
+Längen der Wände und Innenwände, die Namen der darin stehenden Schaltschränke und die
+Kennzeichen der Teile auf seinem Boden: Ort, Höhe, fett, kursiv und Winkel, mit *Verwerfen*
+und *Zurücksetzen*. Ein Text mit gesetzter Höhe behält sie in mm des Raums; die anderen
+bleiben bei jedem Zoom gleich hoch auf dem Bildschirm.
 
 ## Suchen
 
@@ -617,7 +724,7 @@ und Bezeichnungen zu platzieren. Befehl:
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), ihrer
 Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
 Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
 
@@ -645,6 +752,23 @@ Projekttexte aus dem Wörterbuch, Berichte und Schriftfelder in dieser Sprache (
 Deutsch, Französisch, Spanisch; andere Sprachen erhalten englische
 Berichtsüberschriften).
 
+Ein Eintrag deckt alle Texte ab, die sich nur in ihren Zahlen unterscheiden: In der
+Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolge. `Motor %0`
+übersetzt „Motor 1“ und „Motor 40“, und „1.3kw“ ist `%0.%1kw`, denn eine Dezimalzahl sind
+zwei; der deutsche Text kann so `%0,%1 kW` sein. Die Übersetzung darf sie in anderer
+Reihenfolge oder mehrmals nennen. Der Eintrag des Textes selbst gewinnt, dann der mit den
+wenigsten Platzhaltern. Eine Übersetzung, die einen Platzhalter nennt, den ihre Zeile nicht
+hat, wird abgelehnt. Projekttexte, die sich nur in
+ihren Zahlen unterscheiden, führen *Texte aus dem Projekt sammeln*, die fehlenden Wörter und
+die Prüfung als eine zu übersetzende Zeile, `Motor %0`; ein Text, dessen Form kein anderer
+hat, bleibt, wie er ist.
+
+Produktnamen, Typnummern und Ähnliches, das bleibt, wie es ist, kommen auf die Liste *Texte,
+die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile des
+Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
+Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
+wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
+
 ## Projektvorlagen
 
 **Projektvorlagen** (im Sinne der Basisprojekte von EPLAN): *Datei › Neu › Neues Projekt
@@ -652,7 +776,7 @@ aus Vorlage* beginnt mit einer mitgelieferten Vorlage (leeres Projekt nach IEC 6
 Maschine mit Deckblatt, Inhaltsverzeichnis, strukturierten Schaltplanseiten und
 Berichtsseiten; Verteiler mit einpoliger Übersicht, Klima- und Kurzschlussberichten) oder
 mit einer beliebigen Projektdatei; *Als Projektvorlage speichern…* schreibt das aktuelle
-Projekt ohne Revisionen, Baselines, Kommentare, Verdrahtungsmarkierungen und akzeptierte
+Projekt ohne Revisionen, Zwischenstände, Kommentare, Verdrahtungsmarkierungen und akzeptierte
 Prüfmeldungen.
 Befehlszeile: `new_project --template Machine` (oder eine Datei); `new_project --example
 <name>` beginnt mit einem [Beispielprojekt](../../../README.md#example-projects).

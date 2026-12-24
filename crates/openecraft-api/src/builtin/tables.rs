@@ -54,6 +54,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("kinds", Kind::Str, tr_const!("Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property")),
             optional("property", Kind::Str, tr_const!("Only the values of this property, by key or name")),
             optional("compare", Kind::Str, tr_const!("With property: operator and value in a unit of the property instead of the text, e.g. \"> 2 kW\"")),
+            optional("switched_off", Kind::Bool, tr_const!("Also what inactive project options switch off; these hits name their option")),
         ],
         run: |c, a| find(c.project(), a),
     },
@@ -98,7 +99,7 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
         json!({"symbol":prj.pages[pin.page].symbols[pin.sym].id,"pin":pin.pin})
     };
     Ok(Value::Array(openecraft_core::netlist::connections(prj, &potentials, &open).iter().map(|c| {
-        json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.net,"number":c.number,
+        json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.potential,"number":c.number,
                "color":c.color,"cross_section":c.cross_section,"wire_type":c.wire_type,"cable":c.cable,"core":c.core,"route_traced":c.route_traced,"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
 }
@@ -190,12 +191,13 @@ fn query(a: &Args) -> Result<Query, String> {
 fn find(prj: &Project, a: &Args) -> Result<Value, String> {
     let q = query(a)?;
     search::check(prj, &q)?;
-    let hits = search::find(prj, &q);
-    Ok(Value::Array(
-        hits.into_iter()
-            .map(|h| json!({ "kind": h.kind.code(), "page": h.page.map(|p| prj.pages[p].name.clone()), "id": Some(h.item).filter(|i| *i != 0), "text": h.text }))
-            .collect(),
-    ))
+    let mut hits = search::find(prj, &q);
+    let off = if a.flag("switched_off") { search::find_switched_off(prj, &q) } else { Vec::new() };
+    // The data of a device that is on switched-off content alone: the hit with the place says more.
+    hits.retain(|h| h.page.is_some() || !off.iter().any(|o| o.kind == h.kind && o.text == h.text));
+    let id = |item: u64| Some(item).filter(|i| *i != 0);
+    let shown = hits.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page.map(|p| prj.pages[p].name.clone()), "id": id(h.item), "text": h.text }));
+    Ok(Value::Array(shown.chain(off.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page, "id": id(h.item), "text": h.text, "option": h.option }))).collect()))
 }
 
 fn replace_text(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

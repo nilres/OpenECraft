@@ -42,3 +42,29 @@ Each row of the reference names its roadmap item in the **Where** column, and ea
 covers. The row is the source; the item lists are rebuilt from the rows. The architecture behind the foundation
 items is in [../architecture/](../architecture/README.md); the check that it carries every area is
 [../architecture/coverage.md](../architecture/coverage.md).
+
+## Working on an item
+
+1. Find the item in its phase file (`phase-<n>-….md#<item>`, `phase-4-parity/<area>.md#f<area>-<n>`). Its **Needs**
+   decide whether it can start: every item it needs must be done.
+2. Open its plan in [plans/](plans/) if one exists (`<phase>-<n>-<topic>.md`). A plan is a series of pull requests,
+   and its text may still describe PRs that are merged: find those first, in its **State** or **Status** line if it has
+   one, otherwise in the commits of master, whose titles name the item and the PR (`git log --oneline --grep "2.21 PR"`).
+   Build only the PRs that are still open, and add or update the State line of the plan in the same pull request.
+3. Read the [architecture/](../architecture/README.md) topic and the [ADR](../adr/README.md) the item links, then check
+   the code: the target design is mostly not built yet.
+4. A new decision goes to [decisions.md](decisions.md) (and an ADR when it shapes the platform), not into a plan alone.
+
+Skip the other phases, the other plans and [../archive/](../archive/README.md).
+
+## Files that are records, not work
+
+| File | Read it as |
+| --- | --- |
+| [baseline.md](baseline.md) | What `master` could do on 27 November 2026, when the roadmap started. Frozen: never a description of today's code. |
+| [plans/2-3-operations.md](plans/2-3-operations.md) | Done (State 2026-12-12); the rules it set are in `AGENTS.md`, "Undo", and the conventions tests. |
+| [plans/3-1-project-folder-store.md](plans/3-1-project-folder-store.md) | Written for a SQLite store that [ADR 0015](../adr/0015-json-project-store.md) replaced by the JSON files; its SQLite parts are history. |
+| [../roadmap.md](../roadmap.md) | A pointer that keeps the old path working; read this folder instead. |
+
+Plans stay in [plans/](plans/) when they are done, so that links into them keep working; the plan's State line says so
+where it has one, otherwise the commits of master do (step 2).

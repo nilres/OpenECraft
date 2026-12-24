@@ -95,7 +95,6 @@ Compressed air filters	압축 공기 필터
 Compressors	압축기
 Condensate drain	응축수 배출기
 Connect to a parts server	부품 서버에 연결
-Connection points: {}	연결 지점: {}
 Connection splicer / line connector	연결 스플라이서 / 라인 커넥터
 Contact block	접점 블록
 Contact insert	접점 인서트
@@ -113,7 +112,6 @@ Couplings	커플링
 Cover plates	커버 플레이트
 Create / update the part on the server (Ctrl+S)	서버에서 부품 생성 / 업데이트(Ctrl+S)
 Create an account on this server	이 서버에 계정 만들기
-Created	생성됨
 Crimp contact	압착 접점
 Cross-connector	크로스 커넥터
 Crusher	파쇄기
@@ -133,7 +131,6 @@ Delete part {}?	부품 {}을(를) 삭제하시겠습니까?
 Delete parts	부품 삭제
 Delete user {}? Their open projects are closed.	사용자 {}을(를) 삭제하시겠습니까? 해당 사용자가 연 프로젝트가 닫힙니다.
 Delete user {}? Their sessions and favorites are removed.	사용자 {}을(를) 삭제하시겠습니까? 해당 사용자의 세션과 즐겨찾기가 제거됩니다.
-Deleted	삭제됨
 Device description (GSD, ESI)	장치 설명 (GSD, ESI)
 Digital sensor, general	디지털 센서, 일반
 Directional control valves	방향 제어 밸브
@@ -166,7 +163,6 @@ Edit catalogs	카탈로그 편집
 Edit directory {}	디렉터리 서비스 {} 편집
 Edit group {}	그룹 {} 편집
 Edit part {}	부품 {} 편집
-Edit parts	부품 편집
 Edit user {}	사용자 {} 편집
 Electrical engineering - special items	전기 공학 - 특수 품목
 Electrically-operated mechanical devices	전기 작동식 기계 장치
@@ -201,7 +197,6 @@ Field distribution device	필드 분배 장치
 Files and history ({} files)	파일 및 기록(파일 {}개)
 Files larger than {} MB are not stored: {}	{}MB보다 큰 파일은 저장되지 않습니다: {}
 Filter fan	필터 팬
-Filter projects…	프로젝트 필터…
 Filter sessions…	세션 필터…
 Filters	필터
 Fixed displacement pumps	정용량 펌프
@@ -248,7 +243,6 @@ Imported {} parts (revision {})	부품 {}개를 가져왔습니다(개정 {})
 In use by	사용 중인 사용자
 In use by {}	{}이(가) 사용 중
 Inductors	인덕터
-Install	설치
 Install again	다시 설치
 Intermediate plates	중간 플레이트
 Isolating valves	차단 밸브
@@ -314,7 +308,6 @@ No grants: the roles of the users apply	권한 부여 없음: 사용자의 역�
 No grants: users have the rights of their role	권한 부여 없음: 사용자는 자신의 역할 권한을 가집니다
 No groups	그룹 없음
 No open sessions	열린 세션 없음
-No projects found	프로젝트를 찾을 수 없음
 No settings file for the level {}	{} 수준의 설정 파일이 없음
 No users	사용자 없음
 Nobody works on a project	프로젝트에서 작업 중인 사람이 없습니다
@@ -434,6 +427,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	암호 확인
 Replace the roles and grants with those of the file?	역할과 권한 부여를 파일의 내용으로 바꾸시겠습니까?
 Replaced by {}	{}(으)로 대체됨
+Required accessories: {}	필수 부속품: {}
 Resistors	저항기
 Restore from a file	파일에서 복원
 Return flushing filters, all-autom.	역세척 필터, 전자동
@@ -534,6 +528,7 @@ Terminators, filters	종단기, 필터
 Test	테스트
 Test accessories	시험 부속품
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal은 부품 검색 및 읽기만 제공합니다
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	부품의 EPLAN 매크로 {}이(가) 파일에 있지만 이 버전에서 읽을 수 있는 창 매크로가 아님
 The EPLAN macro {} of the part is not in the file	부품의 EPLAN 매크로 {}이(가) 파일에 없음
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP 아카이브가 외함 패키지가 아닙니다. 자재 명세서(bill-of-material.csv)가 없습니다
 The access settings would leave nobody who manages users	이 액세스 설정으로는 사용자를 관리할 사람이 없게 됩니다
@@ -669,7 +664,6 @@ you	나
 {} has no checksum in SHA256SUMS	SHA256SUMS에 {}의 SHA-256 값이 없습니다
 {} parts in {} catalogs, revision {}	부품 {}개, 카탈로그 {}개, 개정 {}
 {} parts, {} catalogs, {}	부품 {}개, 카탈로그 {}개, {}
-{} projects	프로젝트 {}개
 {} – save to upload it	{} – 업로드하려면 저장하세요
 {}: a logo has at most 512 kB	{}: 로고는 최대 512 kB입니다
 {}: the catalog is no longer open	{}: 카탈로그가 더 이상 열려 있지 않습니다

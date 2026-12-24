@@ -832,7 +832,7 @@ pub fn stated(part: &Part) -> [Option<f32>; 2] {
 /// The transmittance and the frame share of a window: typed, else of its part, else
 /// the usual values; and which of them are typed.
 fn glazing(prj: &Project, typed: [Option<f32>; 2], part: &str) -> (f32, f32, [bool; 2]) {
-    let of_part = if part.is_empty() { [None; 2] } else { panel::part_by_number(prj, part).map_or([None; 2], stated) };
+    let of_part = if part.is_empty() { [None; 2] } else { panel::part_by_number(prj, part).map_or([None; 2], |p| stated(&p)) };
     (typed[0].or(of_part[0]).unwrap_or(TRANSMITTANCE), typed[1].or(of_part[1]).unwrap_or(FRAME), typed.map(|v| v.is_some()))
 }
 

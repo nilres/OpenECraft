@@ -521,7 +521,7 @@ fn cable_cores_are_drawn_with_their_cable() {
     let w71 = an.routing.item("=ESS-W71").unwrap();
     let end = w71.ends.iter().find(|e| e.tag == "=ESS+RACK-G1").unwrap();
     assert_eq!((end.cores.len(), end.exits.len()), (2, 2));
-    let lines = ui.routing_lines_3d(&prj, &an, &[rack], &|_, q| q, None);
+    let lines = ui.routing_lines_3d(&prj, &an, &[rack], &|_, q| q, None, None);
     let lines: Vec<_> = lines.iter().filter(|l| matches!(&l.target, routing_ui::RouteRef::Item(k) if k == "=ESS-W71")).collect();
     let (pos, (_, pose)) = (panel::positions(&prj.layout)[rack], shown[0]);
     let view = |q: [f32; 3]| pose.apply([q[0] - pos[0], prj.layout.enclosures[rack].height - (q[1] - pos[1]), q[2] - pos[2]]);
@@ -554,12 +554,12 @@ fn lights_and_heating_elements_of_rooms_are_drawn_in_3d_with_their_models() {
     let shown = ui.shown_3d(&prj, room);
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, room, &shown);
     for (id, name) in [(light, "light"), (heater, "heater")] {
-        let faces: Vec<&super::scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item.is_some_and(|i| i.1 == id)).collect();
+        let faces: Vec<&super::scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item().is_some_and(|i| i.1 == id)).collect();
         // Their models, not boxes of six faces.
         assert!(faces.len() > 30, "{name}: {} faces", faces.len());
     }
     // The light hangs under the ceiling, the heater stands low on the wall.
-    let top = |id: u64| scene.faces.iter().filter(|f| f.item.is_some_and(|i| i.1 == id)).flat_map(|f| f.pts[..f.n as usize].iter().map(|q| q[1])).fold(f32::MIN, f32::max);
+    let top = |id: u64| scene.faces.iter().filter(|f| f.item().is_some_and(|i| i.1 == id)).flat_map(|f| f.pts[..f.n as usize].iter().map(|q| q[1])).fold(f32::MIN, f32::max);
     assert!(top(light) > top(heater), "{} {}", top(light), top(heater));
 }
 
@@ -628,7 +628,7 @@ fn routed_pipes_are_round_tubes_bent_round_their_corners() {
     let mut ui = PanelUi { show_wires: true, ..Default::default() };
     let shown = ui.shown_3d(&prj, room);
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, room, &shown);
-    assert!(!scene.tubes.is_empty());
+    assert!(!scene.round_tubes.is_empty());
     // Its corners are arcs: more segments than the route has corners.
     let segments: Vec<_> = scene.picks.iter().filter(|(_, _, t)| matches!(t, routing_ui::RouteRef::Item(k) if *k == pipe.key)).collect();
     assert!(segments.len() > pipe.points.len(), "{} segments, {} points", segments.len(), pipe.points.len());
@@ -808,22 +808,23 @@ fn wires_go_into_the_openings_of_generated_connection_points() {
     let mut checked = 0;
     for (wi, w) in an.wiring.iter().enumerate().filter(|(_, w)| w.enclosure == 0 && w.door == (None, None) && !w.links_one_device()) {
         let segs: Vec<([f32; 3], [f32; 3])> = scene.picks.iter().filter(|p| matches!(p.2, routing_ui::RouteRef::Wire(i) if i == wi)).map(|p| (p.0, p.1)).collect();
-        for (t, axis, kind) in [(w.terminals.0, w.axes.0, w.ends.0), (w.terminals.1, w.axes.1, w.ends.1)] {
+        for (t, axis, kind, from, to) in [(w.terminals.0, w.axes.0, w.ends.0, &w.from, &w.to), (w.terminals.1, w.axes.1, w.ends.1, &w.to, &w.from)] {
             let Some(t) = t.filter(|_| kind == panel::EndKind::Generated) else { continue };
             let (t, axis) = ([t[0], e.height - t[1], t[2]], axis.map(|x| [x[0], -x[1], x[2]]).expect("the axis of a connection point"));
             assert!(axis[1].abs() > 0.99, "{} – {}: generated points open up or down, not {axis:?}", w.from, w.to);
-            let hole = sub(t, scale(axis, scene3d::INSERTED));
+            let inserted = scene3d::wire_end(&prj, &an.ends, from, to, &w.cross_section).inserted();
+            let hole = sub(t, scale(axis, inserted));
             assert!(segs.iter().any(|s| dist(s.0, hole) < 0.01 || dist(s.1, hole) < 0.01), "{} – {}: the drawn wire does not start in the opening below {t:?}", w.from, w.to);
             // Along the drawn wire from the opening to 4 mm out of the device.
             let mut at = hole;
             let mut used = vec![false; segs.len()];
-            while dist(at, hole) < scene3d::INSERTED + 4.0 {
+            while dist(at, hole) < inserted + 4.0 {
                 let Some(k) = (0..segs.len()).find(|&k| !used[k] && (dist(segs[k].0, at) < 0.01 || dist(segs[k].1, at) < 0.01)) else { break };
                 used[k] = true;
                 at = if dist(segs[k].0, at) < 0.01 { segs[k].1 } else { segs[k].0 };
             }
             let d = sub(at, hole);
-            assert!(dist(at, hole) >= scene3d::INSERTED + 4.0 && dot(d, axis) > 0.9 * dist(at, hole), "{} – {}: out of the opening at {t:?} towards {d:?}", w.from, w.to);
+            assert!(dist(at, hole) >= inserted + 4.0 && dot(d, axis) > 0.9 * dist(at, hole), "{} – {}: out of the opening at {t:?} towards {d:?}", w.from, w.to);
             checked += 1;
         }
     }
@@ -1077,17 +1078,18 @@ fn the_3d_scene_is_built_again_only_when_what_it_shows_changes() {
     assert_eq!(id(&ui), built);
     assert_ne!(first.len(), 0);
     assert_ne!(format!("{first:?}"), format!("{turned:?}"));
-    // A selection, the ceiling, a moved item and a new analysis build it again.
+    // A selection and what is linked to it only colour the scene: the same one.
     let room = ui.enclosure;
     let item = prj.layout.enclosures[room].items[0].id;
     ui.selection.insert(item);
-    room_shapes(&mut ui, &mut prj, &an, 1.5);
+    let selected_shapes = room_shapes(&mut ui, &mut prj, &an, 1.5);
     let selected = id(&ui);
-    assert_ne!(selected, built);
+    assert_eq!(selected, built);
+    assert_ne!(format!("{selected_shapes:?}"), format!("{turned:?}"), "drawn in the colour of the selection");
     ui.linked.insert(item + 1);
     room_shapes(&mut ui, &mut prj, &an, 1.5);
-    assert_ne!(id(&ui), selected);
-    let selected = id(&ui);
+    assert_eq!(id(&ui), selected);
+    // The ceiling, a moved item and a new analysis build it again.
     ui.hide_ceiling = true;
     room_shapes(&mut ui, &mut prj, &an, 1.5);
     assert_ne!(id(&ui), selected);
@@ -1131,7 +1133,7 @@ fn clicking_in_the_3d_view_picks_from_the_scene_with_the_graphics_card_too() {
         let (eye, right, up, fwd) = cam.basis();
         let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(1200.0, 800.0));
         let camera = gpu3d::Camera { eye, right, up, fwd, f: rect.height() * 1.3 };
-        let prims = view3d::project(&scene, &camera, rect, ui.wall_opacity, false);
+        let prims = view3d::project(&scene, &[], &scene3d::Highlight::default(), &camera, rect, ui.wall_opacity, false);
         // The centre of a device face that nothing picked is drawn over, clicked.
         let centre = |pts: &[egui::Pos2]| (pts.iter().fold(egui::Vec2::ZERO, |a, q| a + q.to_vec2()) / pts.len() as f32).to_pos2();
         let top = |q: egui::Pos2| prims.iter().rev().find_map(|p| match p {
@@ -1211,16 +1213,19 @@ fn wires_are_laid_out_on_another_thread_with_their_progress_shown() {
     assert!(laid.waiting.is_none() && ui.layouts.progress().is_none());
     assert!(first.waiting.is_none() || laid.id != first.id);
     assert_eq!(ui.scene_3d(&ctx, &prj, &an, 0, &shown).id, laid.id, "kept");
-    // A selection draws it again with the same layout, none worked out again.
-    let wire = an.wiring.iter().position(|w| w.in_enclosure(0)).unwrap();
-    ui.selected_wire = Some((an.wiring[wire].from.clone(), an.wiring[wire].to.clone()));
-    let selected = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
-    assert!(selected.id != laid.id && selected.waiting.is_none() && ui.layouts.progress().is_none());
+    // A wire selected keeps the scene; one mounted draws it again with the same layout,
+    // none worked out again.
+    let wire = an.wiring.iter().position(|w| w.in_enclosure(0) && !w.links_one_device() && w.cable.is_empty()).unwrap();
+    ui.selected_wire = Some(an.wiring[wire].key());
+    assert_eq!(ui.scene_3d(&ctx, &prj, &an, 0, &shown).id, laid.id, "kept");
+    ui.done_wires.insert(an.wiring[wire].key());
+    let done = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    assert!(done.id != laid.id && done.waiting.is_none() && ui.layouts.progress().is_none());
     // During a gesture none is worked out: shown as routed.
     let mut moved = prj.clone();
     let device = moved.layout.enclosures[0].items.iter().position(|i| i.kind == ItemKind::Device).unwrap();
     moved.layout.enclosures[0].items[device].x += 30.0;
-    ui.drag = Some(MoveDrag { start: openecraft_core::geom::p(0.0, 0.0), originals: Vec::new(), resize: None });
+    ui.drag = Some(MoveDrag { start: openecraft_core::geom::p(0.0, 0.0), originals: Vec::new(), resize: None, before: None });
     let dragged = ui.scene_3d(&ctx, &moved, &an, 0, &shown);
     assert!(dragged.waiting.is_some() && ui.layouts.progress().is_none());
 }
@@ -1282,7 +1287,7 @@ fn cores_part_from_their_cable_without_lying_in_each_other() {
     let acd = prj.layout.enclosures.iter().position(|e| e.name == "+ACD").unwrap();
     let w12 = an.routing.item("=MD-W12").unwrap();
     let ui = PanelUi::default();
-    let lines = ui.routing_lines_3d(&prj, &an, &[acd], &|_, q| q, None);
+    let lines = ui.routing_lines_3d(&prj, &an, &[acd], &|_, q| q, None, None);
     let at = w12.ends.iter().find(|e| e.tag == "=ESS+ACD-X0").unwrap();
     let cores: Vec<_> = lines.iter().filter(|l| l.as_is && at.cores.iter().any(|q| l.points.last() == Some(q))).collect();
     assert_eq!(cores.len(), 5);
@@ -1352,7 +1357,7 @@ fn the_faces_of_the_busbars_point_outward() {
     for bar in e.items.iter().filter(|i| i.kind == ItemKind::Busbar) {
         let (lo, hi) = panel::item_box(e, bar);
         let (lo, hi) = ([lo[0], e.height - hi[1], lo[2]], [hi[0], e.height - lo[1], hi[2]]);
-        for f in s.faces.iter().filter(|f| f.item == Some((0, bar.id))) {
+        for f in s.faces.iter().filter(|f| f.item() == Some((0, bar.id))) {
             let n = f.n as usize;
             let mid = [0, 1, 2].map(|k| f.pts[..n].iter().map(|p| p[k]).sum::<f32>() / n as f32);
             // A face on the outside of the system's box points out of it.
@@ -1586,7 +1591,7 @@ fn clipping_in_3d_of(prj: &Project, an: &Analysis, only: Option<usize>) -> Vec<S
                     ItemKind::Duct if it.face == Face::Plate && !e.is_room() => {
                         for (part, _, finger) in panel::duct_boxes(e, it, true) {
                             let b = seen(part);
-                            let drawn = s.faces.iter().filter(|f| f.item == Some((k, it.id))).any(|f| (0..f.n as usize).all(|i| within_box(f.pts[i], grown(b, 0.01))));
+                            let drawn = s.faces.iter().filter(|f| f.item() == Some((k, it.id))).any(|f| (0..f.n as usize).all(|i| within_box(f.pts[i], grown(b, 0.01))));
                             if !finger || drawn {
                                 solids.push((b, it.id, format!("{} duct at ({:.0}, {:.0}){}", e.name, it.x, it.y, if finger { " (finger)" } else { "" })));
                             }
@@ -1805,6 +1810,11 @@ fn nothing_drawn_in_3d_clips_anything() {
     let example = |key: &str| openecraft_core::sample::example(key).unwrap();
     let projects = [
         ("demo", openecraft_core::sample::demo_project()),
+        ("demo, ducts from the floor up, door loops", {
+            let mut prj = openecraft_core::sample::demo_project();
+            (prj.layout.routing.fill_from_floor, prj.layout.routing.hinge_loop) = (true, true);
+            prj
+        }),
         ("pump_room", example("pump_room")),
         ("building_services", example("building_services")),
         ("pv_transformer_metering", example("pv_transformer_metering")),
@@ -1980,7 +1990,7 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     // One string of the eight modules on an inverter on the attic's gable wall.
     for (tag, part) in [("=PV-T1", "GEN.INV-PV-10KW"), ("=PV-PE1", "GEN.MET-BAR-10")] {
         let mut d = openecraft_core::model::DeviceData::default();
-        d.parts.push(openecraft_core::parts::PartRef { number: part.into(), count: 1, total: false });
+        d.parts.push(openecraft_core::parts::PartRef { number: part.into(), count: 1, total: false, ..Default::default() });
         prj.devices.insert(tag.into(), d);
         prj.parts.push(openecraft_core::parts::catalog().iter().find(|p| p.number == part).unwrap().clone());
     }
@@ -1999,7 +2009,7 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     let s = scene(&mut ui);
     // Its faces are picked as the array; the leads (seven links, plus and minus) and the
     // earthing conductor are drawn, the earthing one green with a yellow stripe.
-    let own = s.faces.iter().filter(|f| f.pv == Some(id)).count();
+    let own = s.faces.iter().filter(|f| f.pv() == Some(id)).count();
     assert_eq!(own, 8 * (10 + 6) + 4 * (6 + 5 * 12 + 6));
     assert!(s.wires.iter().any(|w| w.line.stripe.is_some()), "the earthing conductor");
     let red = s.wires.iter().filter(|w| w.line.color == egui::Color32::from_rgb(205, 40, 36)).count();
@@ -2007,19 +2017,42 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     // See-through: the modules glass (seen through from everywhere), the mounting solid.
     ui.see_through_pv = true;
     let s = scene(&mut ui);
-    let glass = s.faces.iter().filter(|f| f.pv == Some(id) && f.side.is_some_and(|k| s.sides[k].glass)).count();
+    let glass = s.faces.iter().filter(|f| f.pv() == Some(id) && f.side().is_some_and(|k| s.sides[k].glass)).count();
     assert_eq!(glass, 8 * (10 + 6));
     ui.see_through_pv = false;
-    // Selected: its cells in the colour of the selection.
+    // Selected: its cells in the colour of the selection, its mounting in another one, in
+    // the same scene; nothing else changes colour.
+    let before = scene(&mut ui);
     ui.selected_array = Some(id);
     let s = scene(&mut ui);
-    assert!(s.faces.iter().any(|f| f.pv == Some(id) && f.color.r() > 200 && f.color.b() < 120));
+    assert_eq!(s.id, before.id, "no new scene");
+    let tints = ui.tints_3d(&s, attic, &scene3d::Highlight::default());
+    let coloured = |f: &&super::scene3d::SceneFace| tints.get(f.tint as usize).copied().flatten();
+    let cells: Vec<egui::Color32> = s.faces.iter().filter(|f| f.pv() == Some(id)).filter_map(|f| coloured(&f)).collect();
+    assert!(cells.contains(&crate::env::selection(egui::Color32::from_rgb(255, 150, 40))) && cells.contains(&egui::Color32::from_rgb(240, 175, 110)));
+    assert!(s.faces.iter().filter(|f| coloured(f).is_some()).all(|f| f.pv() == Some(id)));
+    // A changed selection colour shows at once in the cells of the selected array.
+    let green = openecraft_core::settings::with_levels(user_levels(&[(openecraft_core::settings::SELECTION_COLOR, "#00ff00")]), || {
+        let s = scene(&mut ui);
+        ui.tints_3d(&s, attic, &scene3d::Highlight::default())
+    });
+    assert!(s.faces.iter().filter(|f| f.pv() == Some(id)).filter_map(|f| green.get(f.tint as usize).copied().flatten()).any(|c| c.g() > c.r() && c.g() > c.b()));
+    // The roof picked: its tops in a colour of their own, in the same scene too.
+    ui.selected_array = None;
+    let roof = prj.layout.buildings[0].roofs[0].id;
+    ui.selected_roof = Some(super::RoofTarget { building: 0, roof, at: [0.0; 2] });
+    let s = scene(&mut ui);
+    assert_eq!(s.id, before.id, "no new scene");
+    let tints = ui.tints_3d(&s, attic, &scene3d::Highlight::default());
+    let tops = s.faces.iter().filter(|f| tints.get(f.tint as usize).copied().flatten() == Some(super::scene3d::SELECTED_ROOF)).count();
+    assert!(tops > 0 && s.faces.iter().all(|f| tints.get(f.tint as usize).copied().flatten().is_none_or(|c| c == super::scene3d::SELECTED_ROOF)));
+    ui.selected_roof = None;
     // The attic alone: the array over it with its cabling, the roof window seen from
     // outside on its ceiling too.
     ui.toggle_building();
     ui.selected_array = None;
     let alone = scene(&mut ui);
-    assert_eq!(alone.faces.iter().filter(|f| f.pv == Some(id)).count(), own);
+    assert_eq!(alone.faces.iter().filter(|f| f.pv() == Some(id)).count(), own);
     assert!(!alone.wires.is_empty());
     let up = alone.faces.iter().filter(|f| f.decal && f.layer == 0 && f.normal[1] > 0.1).count();
     assert!(up >= 2, "the frame and the glass of the roof window outside: {up}");
@@ -2027,7 +2060,7 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     let below = prj.layout.enclosures.iter().position(|e| e.name == "+R0").unwrap();
     let shown = ui.shown_3d(&prj, below);
     let low = ui.scene_3d(&egui::Context::default(), &prj, &an, below, &shown);
-    assert!(!low.faces.iter().any(|f| f.pv.is_some()));
+    assert!(!low.faces.iter().any(|f| f.pv().is_some()));
 }
 
 #[test]
@@ -2075,11 +2108,11 @@ fn roof_windows_are_drawn_with_the_slope_they_lie_in() {
     let s = ui.scene_3d(&egui::Context::default(), &prj, &an, attic, &shown);
     // The glass (decal faces of the roof) shares the side of the covering under it, after
     // it: seen through from outside, the slope is not painted over it.
-    let glass: Vec<&super::scene3d::SceneFace> = s.faces.iter().filter(|f| f.decal && f.layer == 0 && f.side.is_some()).collect();
+    let glass: Vec<&super::scene3d::SceneFace> = s.faces.iter().filter(|f| f.decal && f.layer == 0 && f.side().is_some()).collect();
     assert!(!glass.is_empty());
     for g in glass {
-        let side = g.side.unwrap();
-        let first = s.faces.iter().position(|f| f.side == Some(side)).unwrap();
+        let side = g.side().unwrap();
+        let first = s.faces.iter().position(|f| f.side() == Some(side)).unwrap();
         assert!(!s.faces[first].decal, "the covering first");
     }
 }
@@ -2267,6 +2300,87 @@ fn bent_terminations(prj: &Project) -> (usize, Vec<(f32, String)>) {
 }
 
 #[test]
+fn cores_and_wires_laid_by_hand_end_in_the_openings_of_their_terminals() {
+    // As a wire along the cable ducts: the tip of the ferrule in the opening, not before it.
+    let mut prj = openecraft_core::sample::demo_project();
+    let key = "-K1:2|-X1:1";
+    lay_on_plate(&mut prj, key, &[[300.0, 460.0], [300.0, 560.0]]);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let ctx = egui::Context::default();
+    let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    while s.waiting.is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    }
+    let pos = panel::positions(&prj.layout);
+    let tips: Vec<[f32; 3]> = s.tube_paths.iter().flat_map(|(p, ..)| [p[0], p[p.len() - 1]]).collect();
+    // Drawn into the opening at `at`, which its wire leaves in the direction `out`.
+    let ends_in = |at: [f32; 3], out: [f32; 3], by: f32| {
+        let tip = scene3d::layout_to_view(&prj, &shown, &pos, 0, None, vec3::sub(at, vec3::scale(vec3::norm(out), by)));
+        tips.iter().any(|t| vec3::dist(*t, tip) < 0.5)
+    };
+    let mut cores = 0;
+    for it in an.routing.items.iter().filter(|i| i.routed() && !i.points.is_empty()) {
+        for ((q, out), pin) in it.ends.iter().filter(|e| e.enclosure == Some(0)).flat_map(|e| e.cores.iter().zip(&e.exits).zip(&e.pins)) {
+            assert!(ends_in(*q, *out, routing_ui::core_end(&prj, &an, &it.key, pin).inserted()), "{} core at {q:?}", it.key);
+            cores += 1;
+        }
+    }
+    assert!(cores > 2, "{cores}");
+    let w = &an.wiring[an.routing.item(key).unwrap().wire.unwrap()];
+    for (at, axis, from, to) in [(w.terminals.0, w.axes.0, &w.from, &w.to), (w.terminals.1, w.axes.1, &w.to, &w.from)] {
+        assert!(ends_in(vec3::add(at.unwrap(), pos[0]), axis.unwrap(), scene3d::wire_end(&prj, &an.ends, from, to, &w.cross_section).inserted()), "{from}");
+    }
+}
+
+/// The route `key` laid by hand over points of the mounting plate.
+fn lay_on_plate(prj: &mut Project, key: &str, points: &[[f32; 2]]) {
+    use openecraft_core::routing3d::manual;
+    let an = Analysis::build(prj);
+    let points = points.iter().map(|at| manual::face_marker(prj, 0, panel::Face::Plate, *at, 0.0)).collect();
+    manual::lay(prj, &an.routing, key, points, false).unwrap();
+}
+
+#[test]
+fn a_route_laid_by_hand_is_drawn_on_the_floor_of_the_duct_where_its_points_lie() {
+    // Through the cable duct below -K1, in which other wires lie: not on top of them.
+    let mut prj = openecraft_core::sample::demo_project();
+    let key = "-K1:2|-X1:1";
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Duct && i.face == panel::Face::Plate && i.w > i.h && i.y == 480.0).unwrap().clone();
+    let y = duct.y + duct.h / 2.0;
+    lay_on_plate(&mut prj, key, &[[160.0, y], [360.0, y]]);
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.missed.is_empty() && it.controls.len() == 2, "{:?}", it.control_error);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let s = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    let (path, half, _) = s.tube_paths.iter().find(|t| matches!(t.2, routing_ui::RouteRef::Wire(wi) if Some(wi) == it.wire)).unwrap();
+    let base = panel::duct_walls(&duct).2;
+    let floor = scene3d::layout_to_view(&prj, &shown, &panel::positions(&prj.layout), 0, None, vec3::add(panel::face_point(&prj.layout.enclosures[0], panel::Face::Plate, [260.0, y, duct.z + base]), panel::positions(&prj.layout)[0]));
+    // Between its points, where it does not rise over a wall.
+    let off = path.windows(2).filter(|p| (p[0][0] - floor[0]) * (p[1][0] - floor[0]) <= 0.0).map(|p| p[0][2].min(p[1][2]) - floor[2]).fold(f32::INFINITY, f32::min);
+    assert!((off - half - openecraft_core::routing3d::manual::LAID_GAP).abs() < 0.1, "{off} above the floor, {half} thick");
+}
+
+#[test]
+fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_and_the_opening_allow() {
+    use openecraft_core::production::{self, Termination};
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.cable.is_empty()).unwrap();
+    let (from, to, device) = (w.from.clone(), w.to.clone(), w.from.rsplit_once(':').unwrap().0.to_string());
+    let into = |prj: &Project, cs: &str| scene3d::wire_end(prj, &Analysis::build(prj).ends, &from, &to, cs).inserted();
+    production::set_termination(&mut prj, &device, "", Some(Termination::Ferrule));
+    // 8 mm deep where the part does not tell it: the longer ones look out.
+    assert_eq!(["0.5", "1.5", "4", "25"].map(|cs| into(&prj, cs)), [8.0; 4]);
+    production::set_termination(&mut prj, &device, "", Some(Termination::Ring));
+    assert_eq!(into(&prj, "1.5"), 0.0);
+}
+
+#[test]
 fn ferrules_and_terminals_are_not_bent() {
     // A ferrule or crimped terminal does not bend: wires and cores run straight out of
     // their connection points as far as it reaches, along the cable ducts (demo, example
@@ -2420,7 +2534,7 @@ fn freestanding_arrays_and_the_roofs_to_pick_are_in_the_site_view() {
     let shown = ui.shown_3d(&prj, attic);
     let s = ui.scene_3d(&egui::Context::default(), &prj, &an, attic, &shown);
     // Forty modules (ten faces each and the junction box), on posts and table beams.
-    assert_eq!(s.faces.iter().filter(|f| f.pv == Some(id)).count(), 40 * (10 + 6) + (24 + 12 + 8 + 2) * 6);
+    assert_eq!(s.faces.iter().filter(|f| f.pv() == Some(id)).count(), 40 * (10 + 6) + (24 + 12 + 8 + 2) * 6);
     // The tops of the roof can be picked, its corners in the building's floor plan.
     assert!(!s.roof_picks.is_empty() && s.roof_picks.iter().all(|r| r.building == 0 && r.roof == prj.layout.buildings[0].roofs[0].id && r.pts.len() == r.plan.len()));
     // A click in the site plan with the tool places another one.
@@ -2444,9 +2558,16 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     // A click on the rear wall in the 3D view.
     let e = &prj.layout.enclosures[ri];
     let w = panel::side(e, Face::Wall(0)).unwrap();
-    let mid = [(w.a[0] + w.b[0]) / 2.0 + w.normal[0] * 20.0, (w.a[1] + w.b[1]) / 2.0 + w.normal[1] * 20.0];
-    let q = panel::site_poses(&prj)[ri].apply([mid[0], 1000.0, mid[1]]);
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    // A point a fraction `t` along the wall, `out` in front of it. Each socket gets a place
+    // of its own: the cable of one on top of another finds no way, and a search that
+    // finds none tries every way (minutes in a test build).
+    let at = |prj: &Project, t: f32, out: f32| {
+        let p = [w.a[0] + (w.b[0] - w.a[0]) * t + w.normal[0] * out, w.a[1] + (w.b[1] - w.a[1]) * t + w.normal[1] * out];
+        let q = panel::site_poses(prj)[ri].apply([p[0], 1000.0, p[1]]);
+        [q[0], q[2]]
+    };
+    let q = at(&prj, 0.5, 20.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let it = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert_eq!((it.part.as_str(), it.face), ("GEN.SOCKET-F-UP", Face::Wall(0)));
     assert!(!it.tag.is_empty(), "{}", ui.status);
@@ -2456,7 +2577,8 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     assert!(ui.status.contains(&cable) && ui.status.contains(&from), "{}", ui.status);
     // Without a protective device it stays out of the schematic, and the status says so.
     ui.installation.breaker = Some(String::new());
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    let q = at(&prj, 0.3, 20.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let later = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert!(later.tag.is_empty());
     assert!(ui.status.contains("not in the schematic"), "{}", ui.status);
@@ -2465,17 +2587,19 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     ui.put_into_schematic(&mut prj, &later.part, later.id);
     let tag = prj.layout.enclosures[ri].item(later.id).unwrap().tag.clone();
     assert!(!tag.is_empty() && openecraft_core::installation::feed_of(&prj, &tag).is_some(), "{}", ui.status);
+    let routing = Analysis::build(&prj).routing;
+    let unrouted: Vec<&str> = routing.problems.iter().filter(|p| p.level == openecraft_core::routing3d::Level::Error).map(|p| p.message.as_str()).collect();
+    assert!(unrouted.is_empty(), "the cables of both sockets are routed: {unrouted:?}");
     // A click on the surface of the wall itself, a hair outside the room: on the wall
     // inside, seen in the 3D view.
-    let edge = [(w.a[0] + w.b[0]) / 2.0 - w.normal[0] * 1.0, (w.a[1] + w.b[1]) / 2.0 - w.normal[1] * 1.0];
-    let q = panel::site_poses(&prj)[ri].apply([edge[0], 1000.0, edge[1]]);
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    let q = at(&prj, 0.7, -1.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let on_wall = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert_eq!(on_wall.face, Face::Wall(0), "{}", ui.status);
     let an = Analysis::build(&prj);
     let shown = ui.shown_3d(&prj, ri);
     let s = ui.scene_3d(&egui::Context::default(), &prj, &an, ri, &shown);
-    assert!(s.faces.iter().any(|f| f.item == Some((ri, on_wall.id))), "the socket is drawn");
+    assert!(s.faces.iter().any(|f| f.item() == Some((ri, on_wall.id))), "the socket is drawn");
 }
 
 #[test]
@@ -2602,6 +2726,8 @@ fn a_control_point_is_added_on_a_cable_and_dragged_in_the_front_view() {
     let menu = ui.route_menu.clone().expect("the cable right-clicked");
     assert_eq!((menu.key.as_str(), menu.handle, ui.selected_route.as_deref()), ("-W1", None, Some("-W1")));
     assert!((menu.at[0] - on[0]).abs() < 1.0 && (menu.at[1] - on[1]).abs() < 1.0, "{:?} {on:?}", menu.at);
+    // The open menu lies over the point: closed first.
+    frame(&ctx, &mut ui, &mut prj, &an, 0.3, vec![egui::Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() }]);
     // Added there (the menu entry), the control point is drawn where the route passes it.
     routing3d::add_control(&mut prj, &an.routing, "-W1", menu.at).unwrap();
     let an = Analysis::build(&prj);
@@ -2710,7 +2836,9 @@ fn a_control_point_goes_on_the_wire_chosen_in_a_duct_and_its_error_is_told() {
     let t1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
     let (lo, hi) = panel::item_box(&prj.layout.enclosures[0], &t1);
     let inside = std::array::from_fn(|k| (lo[k] + hi[k]) / 2.0 + panel::positions(&prj.layout)[0][k]);
-    ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None });
+    // (A point free in space: one on a surface would lie in front of the device.)
+    prj.layout.controls[0].points[0].on = None;
+    ui.control_drag = Some(routing_ui::ControlDrag { key: key.clone(), index: 0, at: inside, from: inside, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     ui.control_feedback(&an);
     assert!(ui.status.contains("moved"), "{}", ui.status);
@@ -2731,7 +2859,7 @@ fn a_dropped_control_point_shows_it_is_routed_until_the_routing_has_it() {
     let an = cache.analyse(&prj);
     let at = routing3d::control_points(&prj, "-W1")[0];
     let to = [at[0] + 50.0, at[1] - 60.0, at[2]];
-    ui.control_drag = Some(routing_ui::ControlDrag { key: "-W1".into(), index: 0, at: to, from: at, view: None });
+    ui.control_drag = Some(routing_ui::ControlDrag { key: "-W1".into(), index: 0, at: to, from: at, view: None, point: None });
     ui.drop_control(&mut prj, &an);
     // Dropped: the routing shown does not have it yet.
     assert!(ui.status.contains("routing again"), "{}", ui.status);
@@ -2874,7 +3002,7 @@ fn each_leaf_of_a_double_door_turns_about_its_own_hinge() {
     let shown = ui.shown_3d(&prj, 0);
     let centre_x = |ui: &mut PanelUi, id: u64| {
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
-        let xs: Vec<f32> = scene.faces.iter().filter(|f| f.item == Some((0, id))).flat_map(|f| f.pts.map(|q| q[0])).collect();
+        let xs: Vec<f32> = scene.faces.iter().filter(|f| f.item() == Some((0, id))).flat_map(|f| f.pts.map(|q| q[0])).collect();
         xs.iter().sum::<f32>() / xs.len() as f32
     };
     ui.door_angle = 0.0;
@@ -2946,7 +3074,7 @@ fn a_makers_door_in_one_piece_opens_as_two_leaves() {
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
     // Opened, every piece of the door stays on one leaf: within its width of its hinge.
     let hinges = [(pose.apply([0.0, 0.0, 350.0]), 300.0), (pose.apply([800.0, 0.0, 350.0]), 500.0)];
-    let door: Vec<_> = scene.faces.iter().filter(|f| f.layer == 3 && f.item.is_none()).collect();
+    let door: Vec<_> = scene.faces.iter().filter(|f| f.layer == 3 && f.item().is_none()).collect();
     assert!(!door.is_empty());
     for f in door {
         let fits = hinges.iter().any(|(h, w)| f.pts[..f.n as usize].iter().all(|q| (q[0] - h[0]).hypot(q[2] - h[2]) <= w + 20.0));
@@ -2969,7 +3097,7 @@ fn a_duct_over_the_joint_of_a_double_door_opens_cut_with_both_leaves() {
     // Each piece within its leaf's reach of its hinge, and pieces on both leaves.
     let hinges = [(pose.apply([0.0, 0.0, 300.0]), 300.0), (pose.apply([800.0, 0.0, 300.0]), 500.0)];
     let reach = |f: &&scene3d::SceneFace| hinges.iter().position(|(h, w)| f.pts[..f.n as usize].iter().all(|q| (q[0] - h[0]).hypot(q[2] - h[2]) <= w + 60.0));
-    let duct: Vec<_> = scene.faces.iter().filter(|f| f.item == Some((0, 1))).collect();
+    let duct: Vec<_> = scene.faces.iter().filter(|f| f.item() == Some((0, 1))).collect();
     assert!(!duct.is_empty());
     assert!(duct.iter().all(|f| reach(f).is_some()), "{:?}", duct.iter().find(|f| reach(f).is_none()).map(|f| f.pts));
     assert!(duct.iter().any(|f| reach(f) == Some(1)) && duct.iter().any(|f| reach(f) == Some(0)));
@@ -3094,7 +3222,7 @@ fn faces_of_objects_outside_the_view_are_left_out_and_none_in_view() {
     let seen = view3d::visible_objects(&scene, &camera, rect);
     assert_eq!(seen.len(), scene.objects.len());
     assert!(seen.iter().any(|&s| !s), "something is out of the view");
-    for face in scene.faces.iter().filter(|f| f.obj.is_some_and(|o| !seen[o])) {
+    for face in scene.faces.iter().filter(|f| f.obj().is_some_and(|o| !seen[o])) {
         let pts: Vec<_> = face.pts[..face.n as usize].iter().filter_map(|&q| camera.project(rect.center(), q)).collect();
         if pts.len() == face.n as usize {
             let hull = egui::Rect::from_points(&pts.iter().map(|p| p.0).collect::<Vec<_>>());
@@ -3113,7 +3241,7 @@ pub(super) fn field_of_boxes(n: usize) -> scene3d::Scene3d {
         let top = [[x, 20.0, z], [x + 20.0, 20.0, z], [x + 20.0, 20.0, z + 20.0], [x, 20.0, z + 20.0]];
         let front = [[x, 0.0, z], [x + 20.0, 0.0, z], [x + 20.0, 20.0, z], [x, 20.0, z]];
         for (pts, normal) in [(top, [0.0, 1.0, 0.0]), (front, [0.0, 0.0, -1.0])] {
-            s.faces.push(scene3d::SceneFace { pts, n: 4, normal, color: egui::Color32::GRAY, layer: scene3d::EQUIPMENT, side: None, obj: Some(i), item: Some((0, i as u64)), outline: true, decal: false, pv: None });
+            s.faces.push(scene3d::SceneFace { outline: true, ..scene3d::SceneFace::new(pts, 4, normal, egui::Color32::GRAY, scene3d::EQUIPMENT).with_obj(Some(i)).with_item(Some((0, i as u64))) });
         }
     }
     s.reach = scene3d::reach(&s.objects, &s.faces);
@@ -3128,7 +3256,7 @@ fn projecting_a_field_of_boxes_leaves_out_those_outside_the_view() {
     let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
     let (right, up, fwd) = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
     let camera = gpu3d::Camera { eye: [100.0, 30.0, -200.0], right, up, fwd, f: 1600.0 };
-    let shown = view3d::project(&scene, &camera, rect, 1.0, false);
+    let shown = view3d::project(&scene, &[], &scene3d::Highlight::default(), &camera, rect, 1.0, false);
     assert!(!shown.is_empty());
     assert!(shown.len() < scene.faces.len() / 2, "{} of {}", shown.len(), scene.faces.len());
 }
@@ -3147,10 +3275,46 @@ fn bench_project_of_a_large_layout() {
         let runs = 20;
         let mut n = 0;
         for _ in 0..runs {
-            n = view3d::project(&scene, &camera, rect, 1.0, false).len();
+            n = view3d::project(&scene, &[], &scene3d::Highlight::default(), &camera, rect, 1.0, false).len();
         }
         println!("{} objects, {what} (f {f}): {} primitives in view, project {:?}", scene.objects.len(), n, t.elapsed() / runs);
     }
+}
+
+#[test]
+fn the_solid_face_under_the_pointer_is_found_through_the_runs_of_faces_as_one_by_one() {
+    let mut scene = field_of_boxes(30);
+    let (mut hits, mut found) = (0, Vec::new());
+    for (eye, f) in [([100.0, 30.0, -200.0], 800.0), ([450.0, 400.0, -300.0], 500.0)] {
+        let fwd = vec3::norm(vec3::sub([450.0, 0.0, 450.0], eye));
+        let right = vec3::norm(vec3::cross([0.0, 1.0, 0.0], fwd));
+        let up = vec3::cross(fwd, right);
+        let camera = gpu3d::Camera { eye, right, up, fwd, f };
+        for gx in 0..40 {
+            for gy in 0..30 {
+                let at = egui::vec2(-400.0 + gx as f32 * 20.0 + 0.37, -300.0 + gy as f32 * 20.0 + 0.61);
+                found.push(view3d::solid_depth_at(&scene, &camera, at, 1.0, false));
+            }
+        }
+    }
+    // Without the runs every face is tried.
+    scene.face_runs = Default::default();
+    let mut k = 0;
+    for (eye, f) in [([100.0, 30.0, -200.0], 800.0), ([450.0, 400.0, -300.0], 500.0)] {
+        let fwd = vec3::norm(vec3::sub([450.0, 0.0, 450.0], eye));
+        let right = vec3::norm(vec3::cross([0.0, 1.0, 0.0], fwd));
+        let up = vec3::cross(fwd, right);
+        let camera = gpu3d::Camera { eye, right, up, fwd, f };
+        for gx in 0..40 {
+            for gy in 0..30 {
+                let at = egui::vec2(-400.0 + gx as f32 * 20.0 + 0.37, -300.0 + gy as f32 * 20.0 + 0.61);
+                assert_eq!(found[k], view3d::solid_depth_at(&scene, &camera, at, 1.0, false), "{eye:?} at {at:?}");
+                hits += found[k].is_some() as usize;
+                k += 1;
+            }
+        }
+    }
+    assert!(hits > 500, "{hits}");
 }
 
 #[test]
@@ -3223,7 +3387,7 @@ fn picking_through_the_tree_agrees_with_the_painted_faces() {
         let up = vec3::cross(right, fwd);
         let eye = [0, 1, 2].map(|k| mid[k] - fwd[k] * size * 0.7);
         let camera = gpu3d::Camera { eye, right, up, fwd, f: 700.0 };
-        let prims = view3d::project(&scene, &camera, rect, 1.0, false);
+        let prims = view3d::project(&scene, &[], &scene3d::Highlight::default(), &camera, rect, 1.0, false);
         for gx in 0..40 {
             for gy in 0..30 {
                 let ptr = egui::pos2(10.0 + gx as f32 * 20.0 + 0.37, 10.0 + gy as f32 * 20.0 + 0.61);
@@ -3241,6 +3405,35 @@ fn picking_through_the_tree_agrees_with_the_painted_faces() {
     assert!(hits > 500, "only {hits} pointer positions on an item");
     // Only a rail or duct nearer than a device is picked where the painting shows the device.
     assert!(differ.iter().all(|d| d.4.is_some_and(|n| n.0.is_some_and(|(k, id)| prj.layout.enclosures[k].item(id).is_some_and(|i| i.kind != ItemKind::Device)))) && differ.len() * 100 <= same, "{} differ, {same} agree: {:?}", differ.len(), &differ[..differ.len().min(5)]);
+}
+
+#[test]
+fn item_at_3d_picks_what_the_tree_of_the_scene_finds_with_the_camera_of_the_view() {
+    let prj = openecraft_core::sample::example("pump_room").unwrap();
+    let an = Analysis::build(&prj);
+    let room = prj.layout.enclosures.iter().position(|e| e.is_room()).unwrap();
+    let mut ui = PanelUi { show_wires: true, ..Default::default() };
+    ui.show_enclosure(&prj, room);
+    let ctx = egui::Context::default();
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    assert_eq!(ui.item_at_3d(&ctx, &prj, &an, rect, rect.center()), None, "no camera before the view was shown");
+    let ei = ui.enclosure_index(&prj).unwrap();
+    let shown = ui.shown_3d(&prj, ei);
+    let cam = view3d::default_cam(&prj, &shown);
+    ui.cam = Some(cam);
+    let scene = ui.scene_3d(&ctx, &prj, &an, ei, &shown);
+    let (eye, right, up, fwd) = cam.basis();
+    let camera = gpu3d::Camera { eye, right, up, fwd, f: rect.height() * 1.3 };
+    let mut hits = 0;
+    for gx in 0..20 {
+        for gy in 0..15 {
+            let ptr = egui::pos2(10.0 + gx as f32 * 40.0 + 0.37, 10.0 + gy as f32 * 40.0 + 0.61);
+            let item = ui.item_at_3d(&ctx, &prj, &an, rect, ptr);
+            assert_eq!(item, view3d::pick_face(&scene, &camera, rect, ptr).and_then(|t| t.0), "at {ptr:?}");
+            hits += item.is_some() as usize;
+        }
+    }
+    assert!(hits > 10, "only {hits} places on an item");
 }
 
 /// `cargo test -p openecraft-canvas --release -- --ignored --nocapture bench_pick`
@@ -3324,7 +3517,7 @@ fn swing_frames_swing_out_with_what_is_on_them() {
     let shown = ui.shown_3d(&prj, 0);
     let centre = |ui: &mut PanelUi, id: u64| -> [f32; 3] {
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
-        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item == Some((0, id))).flat_map(|f| f.pts).collect();
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item() == Some((0, id))).flat_map(|f| f.pts).collect();
         [0, 1, 2].map(|k| pts.iter().map(|q| q[k]).sum::<f32>() / pts.len() as f32)
     };
     let around = |pts: &[[f32; 3]]| -> ([f32; 3], [f32; 3]) {
@@ -3333,7 +3526,7 @@ fn swing_frames_swing_out_with_what_is_on_them() {
     let sheet = |ui: &mut PanelUi| -> ([f32; 3], [f32; 3]) {
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
         // The faces as large as the sheet: 400 x 500.
-        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item.is_none() && f.n == 4).filter(|f| {
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item().is_none() && f.n == 4).filter(|f| {
             let (lo, hi) = around(&f.pts);
             (hi[1] - lo[1] - 500.0).abs() < 0.5 && ((hi[0] - lo[0] - 400.0).abs() < 0.5 || (hi[2] - lo[2] - 400.0).abs() < 0.5)
         }).flat_map(|f| f.pts).collect();
@@ -3509,19 +3702,7 @@ fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
     // Object 0 is long along the view and nearer to the eye; its far centre puts it first
     // by distance. Its model sticks out in front of object 1: the item boxes are apart on
     // the screen, the faces of 0 are not.
-    let face = |pts: [vec3::V3; 4], obj: usize| scene3d::SceneFace {
-        pts,
-        n: 4,
-        normal: [0.0, 0.0, -1.0],
-        color: egui::Color32::GRAY,
-        layer: scene3d::EQUIPMENT,
-        side: None,
-        obj: Some(obj),
-        item: Some((0, obj as u64)),
-        outline: true,
-        decal: false,
-        pv: None,
-    };
+    let face = |pts: [vec3::V3; 4], obj: usize| scene3d::SceneFace { outline: true, ..scene3d::SceneFace::new(pts, 4, [0.0, 0.0, -1.0], egui::Color32::GRAY, scene3d::EQUIPMENT).with_obj(Some(obj)).with_item(Some((0, obj as u64))) };
     let front = |x0: f32, x1: f32, y0: f32, y1: f32, z: f32| [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
     let mut scene = scene3d::Scene3d::default();
     scene.objects = vec![([0.0, 0.0, 0.0], [20.0, 20.0, 400.0]), ([60.0, 0.0, 40.0], [80.0, 20.0, 60.0])];
@@ -3534,7 +3715,7 @@ fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
     let screen = |(lo, hi): (vec3::V3, vec3::V3)| view3d::screen_rect(&camera, rect, lo, hi).unwrap();
     assert!(!screen(scene.objects[0]).intersects(screen(scene.objects[1])), "the item boxes are apart");
     assert!(screen(scene.reach[0]).intersects(screen(scene.objects[1])));
-    let prims = view3d::project(&scene, &camera, rect, 1.0, false);
+    let prims = view3d::project(&scene, &[], &scene3d::Highlight::default(), &camera, rect, 1.0, false);
     let at = |obj: u64| prims.iter().position(|p| matches!(p, view3d::Prim::Face { item: Some((0, o)), .. } if *o == obj)).unwrap();
     assert!(at(1) < at(0), "object 1 is painted before the model of object 0 that covers it");
 }
@@ -3598,12 +3779,175 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
     prj.layout.enclosures.push(e);
     let an = Analysis::build(&prj);
     let mut ui = PanelUi::default();
-    ui.selection.insert(5);
     let shown = ui.shown_3d(&prj, 0);
-    // The colours of the faces of the item, the same ui: a changed colour shows at once.
-    let mut colors = || ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown).faces.iter().filter(|f| f.item == Some((0, 5))).map(|f| f.color).collect::<Vec<_>>();
+    let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    ui.selection.insert(5);
+    assert_eq!(ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown).id, scene.id, "the same scene");
+    // The colours of the faces of the item as drawn, the same ui: a changed colour shows at once.
+    let item_faces: Vec<&scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item() == Some((0, 5))).collect();
+    assert!(!item_faces.is_empty() && item_faces.iter().all(|f| f.tint != scene3d::NO_TINT));
+    let colors = || {
+        let tints = ui.tints_3d(&scene, 0, &scene3d::Highlight::default());
+        item_faces.iter().map(|f| tints[f.tint as usize].map(|c| scene3d::lit(c, f.normal))).collect::<Option<Vec<Color32>>>().unwrap_or_default()
+    };
     let orange = colors();
     assert!(!orange.is_empty() && orange.iter().all(|c| c.r() > c.b()), "{orange:?}");
-    let green = with_levels(user_levels(&[(SELECTION_COLOR, "#00ff00")]), &mut colors);
+    let green = with_levels(user_levels(&[(SELECTION_COLOR, "#00ff00")]), colors);
     assert!(!green.is_empty() && green.iter().all(|c| c.g() > c.r() && c.g() > c.b()), "{green:?}");
+    // Not in another enclosure than the one shown.
+    assert!(ui.tints_3d(&scene, 1, &scene3d::Highlight::default()).iter().all(Option::is_none));
+}
+
+#[test]
+fn the_ferrule_of_a_slanted_terminal_in_the_door_is_drawn_along_it_and_found_by_a_click() {
+    use openecraft_core::parts::Exit;
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.hinge_loop = true;
+    let number = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-S3").unwrap().part.clone();
+    let mut part = panel::part_by_number(&prj, &number).unwrap().into_owned();
+    part.connection_points = openecraft_core::parts::default_connection_points(&part);
+    part.connection_points.iter_mut().for_each(|c| (c.exit, c.turn, c.depth) = (Exit::Up, -30.0, 10.0));
+    prj.parts.retain(|p| p.number != number);
+    prj.parts.push(part);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { enclosure: 0, show_wires: true, door_open: false, door_angle: 0.0, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let ctx = egui::Context::default();
+    let mut s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    while s.waiting.is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        s = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
+    }
+    let ends: Vec<_> = s.ferrules.iter().filter(|(e, ..)| e.at.starts_with("-S3:")).collect();
+    assert!(!ends.is_empty());
+    for (end, [tip, back], target) in &ends {
+        let d = vec3::norm(vec3::sub(*back, *tip));
+        assert!(vec3::dist(d, [-0.5, 0.866, 0.0]) < 0.02, "{}: {d:?}", end.at);
+        let w = match target {
+            routing_ui::RouteRef::Wire(wi) => &an.wiring[*wi],
+            _ => continue,
+        };
+        let at = if w.from == end.at { w.door.0 } else { w.door.1 }.unwrap();
+        let e = &prj.layout.enclosures[0];
+        assert!((vec3::dist(*tip, [at[0], e.height - at[1], at[2]]) - scene3d::wire_end(&prj, &an.ends, &end.at, &end.to, &end.cross_section).inserted()).abs() < 0.1, "{}", end.at);
+        // Seen from the front, clicked in its middle: only with its wire selected.
+        let on_screen = |v: [f32; 3]| Some(p(v[0], -v[1]));
+        let middle = p((tip[0] + back[0]) / 2.0, -(tip[1] + back[1]) / 2.0);
+        ui.deselect();
+        assert_eq!(ui.ferrule_near(&an, &s.ferrules, on_screen, middle), None);
+        ui.select_wire(w.key());
+        assert_eq!(ui.ferrule_near(&an, &s.ferrules, on_screen, middle).as_ref(), Some(end));
+    }
+}
+
+#[test]
+fn a_wire_put_at_the_bottom_lies_under_the_others_in_its_duct() {
+    // The wires through the middle of the duct of the demo most of them run in, by their
+    // height: on its floor, row on row; one put to the bottom under all others.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.fill_from_floor = true;
+    let ei = prj.layout.enclosures.iter().position(|e| e.name.ends_with("+CAB1")).unwrap();
+    let ducts: Vec<PanelItem> = prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).cloned().collect();
+    let mut ui = PanelUi { enclosure: ei, show_wires: true, ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut heights = |prj: &Project, duct: &PanelItem| -> Vec<(String, f32, f32)> {
+        let an = Analysis::build(prj);
+        let shown = ui.shown_3d(prj, ei);
+        let scene = ui.scene_3d(&ctx, prj, &an, ei, &shown);
+        // (The view has its y upwards.)
+        let e = &prj.layout.enclosures[ei];
+        let (b0, b1) = panel::item_box(e, duct);
+        let (lo, hi) = ([b0[0], e.height - b1[1]], [b1[0], e.height - b0[1]]);
+        let k = usize::from(duct.h > duct.w);
+        let at = (lo[k] + hi[k]) / 2.0;
+        let mut list = Vec::new();
+        for (path, radius, t) in scene.tube_paths.iter().map(|p| (&p.0, p.1, &p.2)) {
+            let routing_ui::RouteRef::Wire(wi) = t else { continue };
+            for s in path.windows(2).filter(|s| (s[0][k] - at) * (s[1][k] - at) < 0.0) {
+                let q = |j: usize| s[0][j] + (s[1][j] - s[0][j]) * (at - s[0][k]) / (s[1][k] - s[0][k]);
+                if q(1 - k) > lo[1 - k] && q(1 - k) < hi[1 - k] && q(2) > b0[2] && q(2) < b1[2] {
+                    list.push((openecraft_core::routing3d::wire_key(&an.wiring[*wi]), q(2), radius));
+                }
+            }
+        }
+        list.sort_by(|a, b| a.1.total_cmp(&b.1));
+        list
+    };
+    let (duct, before) = ducts.iter().map(|d| (d, heights(&prj, d))).max_by_key(|(_, l)| l.len()).unwrap();
+    assert!(before.len() > 3, "{before:?}");
+    // (The bottom of the duct is 2 mm thick.)
+    assert!(before[0].1 - before[0].2 < PLATE_Z + 2.0 + 1.0, "{before:?}");
+    let key = before[before.len() - 1].0.clone();
+    let an = Analysis::build(&prj);
+    openecraft_core::routing3d::manual::stack(&mut prj, &an.routing, &key, &openecraft_core::routing3d::manual::Place::Bottom).unwrap();
+    let after = heights(&prj, duct);
+    assert_eq!(after[0].0, key, "{before:?} {after:?}");
+    assert!(after.iter().skip(1).all(|o| o.1 >= after[0].1 + after[0].2 + o.2 - 0.3), "{after:?}");
+}
+
+#[test]
+fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let e = prj.layout.enclosures[0].id;
+    let mark = openecraft_core::model::routing3d::ControlPoint { enclosure: e, at: [115.0, 712.5, 37.5], on: None, slant: false, joint: None };
+    openecraft_core::routing3d::manual::strip(&mut prj, &an.routing, "-W1", 0, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let ui = PanelUi { show_wires: true, ..Default::default() };
+    let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, None);
+    // As the cable names them, though its connections are all set to BK.
+    let color = |name: &str| super::wire_look(super::WireColors::of(&prj), name, false, false, false);
+    for core in ["BN", "BK", "GY", "GNYE"] {
+        let i = an.routing.items.iter().find(|i| i.core.as_ref().is_some_and(|c| c.core == core)).unwrap();
+        let line = lines.iter().find(|l| matches!(&l.target, routing_ui::RouteRef::Item(k) if *k == i.key)).unwrap();
+        assert_eq!((line.color, line.stripe), (color(core).0, color(core).1), "{core}");
+        assert!(line.color != color("").0, "{core}");
+    }
+}
+
+/// The cores that part at the device of a cable that is not stripped.
+#[test]
+fn the_cores_of_a_cable_that_fan_out_are_drawn_in_their_colours() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let ui = PanelUi { show_wires: true, ..Default::default() };
+    let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, None);
+    let fan: Vec<_> = lines.iter().filter(|l| l.as_is && matches!(&l.target, routing_ui::RouteRef::Item(k) if k == "-W1")).collect();
+    let color = |name: &str| super::wire_look(super::WireColors::of(&prj), name, false, false, false);
+    for core in ["BN", "BK", "GY", "GNYE"] {
+        assert_eq!(fan.iter().filter(|l| (l.color, l.stripe) == (color(core).0, color(core).1)).count(), 1, "{core}");
+    }
+}
+
+/// #1536: black lines only on the white sheet, never on the dark canvas around it.
+#[test]
+fn the_views_of_the_layout_draw_nothing_dark_on_the_canvas_of_the_dark_theme() {
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(panel::Enclosure::default());
+    let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
+    let q = panel::site_poses(&prj)[room].apply([1500.0, 0.0, 1500.0]);
+    openecraft_core::installation::place(&mut prj, room, "GEN.LAMP-CEILING-LED", [q[0], q[2]]).unwrap();
+    let cabinet = prj.layout.enclosures.iter().position(|e| !e.is_room()).unwrap();
+    let an = Analysis::default();
+    let mut draw = |what: &str, view: &mut dyn FnMut(&mut egui::Ui, &mut Project)| {
+        let ctx = egui::Context::default();
+        ctx.set_theme(egui::Theme::Dark);
+        let mut shapes = Vec::new();
+        for _ in 0..2 {
+            let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0))), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| view(ui, &mut prj));
+            out.textures_delta.clear();
+            shapes = out.shapes.into_iter().map(|s| s.shape).collect::<Vec<_>>();
+        }
+        assert!(shapes.len() > 1, "{what}");
+        assert_eq!(crate::raster::dark_inks(&shapes), Vec::<String>::new(), "{what}");
+    };
+    for face in [Face::Plate, Face::Door, Face::Left] {
+        let mut front = PanelUi { view: View::Front, face, show_heat: true, ..Default::default() };
+        draw(&format!("panel layout {face:?}"), &mut |ui, prj| front.front_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), cabinet, &an, &PartsDb::default()));
+    }
+    let mut plan = PanelUi { view: View::Plan, ..Default::default() };
+    draw("floor plan", &mut |ui, prj| plan.plan_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), room));
+    draw("installation in the site plan", &mut |ui, prj| site_plan::paint_installation(ui, ui.max_rect(), prj, &site_plan::SitePlan::default(), &[], None));
 }

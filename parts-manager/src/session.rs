@@ -112,9 +112,11 @@ impl Session {
         let d = self.draft.as_ref()?;
         if d.part.number.trim().is_empty() {
             Some("The part number must not be empty")
+        } else if !openecraft_parts::quality::number_problems(&d.part.number).is_empty() {
+            Some("The part number is not allowed")
         } else if self.number_taken() {
             Some("Part number already exists")
-        } else if d.part.links.iter().any(|l| !l.is_web()) {
+        } else if d.part.links.iter().any(|l| !l.is_web() || !l.archive_is_web()) {
             Some(openecraft_i18n::tr_const!("Every link needs a web address (http, https)"))
         } else {
             None
@@ -166,7 +168,7 @@ impl Session {
 
     /// All parts as a parts database (export).
     pub fn database(&self) -> PartsDb {
-        PartsDb { parts: self.parts.clone() }
+        PartsDb::new(self.parts.clone())
     }
 
     /// Opens a server catalog, or starts a new one (`None`) for `manufacturer`.
@@ -200,7 +202,7 @@ impl Session {
             return Err("A catalog with this id exists already");
         }
         c.links.retain(|l| !l.url.trim().is_empty());
-        if c.links.iter().any(|l| !l.is_web()) {
+        if c.links.iter().any(|l| !l.is_web() || !l.archive_is_web()) {
             return Err(openecraft_i18n::tr_const!("Every link needs a web address (http, https)"));
         }
         Ok(c)
@@ -254,7 +256,10 @@ impl Session {
         }).partition(|f| f.data.len() <= openecraft_parts::api::MAX_BODY);
         self.pending_files = files;
         self.skipped_files = skipped.into_iter().map(|f| f.name).collect();
-        let mut batches = openecraft_parts::api::import_batches(merged.parts).into_iter();
+        // Variants after the parts they belong to: the server lets a stored variant follow a part that comes in a later batch.
+        let mut parts = merged.parts;
+        parts.sort_by_key(Part::is_variant);
+        let mut batches = openecraft_parts::api::import_batches(parts).into_iter();
         let first = batches.next().unwrap_or_default();
         self.pending_parts = batches.rev().collect();
         Ok(first)

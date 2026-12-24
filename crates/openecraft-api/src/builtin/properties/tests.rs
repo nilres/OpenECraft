@@ -152,7 +152,7 @@ fn selected_function_parts_are_editable_and_batch_read_through_the_plugin_regist
     let (mut s, id) = motor_session();
     let prj = s.project_mut().unwrap();
     prj.parts.extend([Part { number: "FIRST".into(), ..Default::default() }, Part { number: "SECOND".into(), manufacturer: "Maker".into(), ..Default::default() }]);
-    prj.devices.insert("-M1".into(), DeviceData { parts: vec![PartRef { number: "FIRST".into(), count: 1, total:false }, PartRef { number: "SECOND".into(), count: 1, total:false }], ..Default::default() });
+    prj.devices.insert("-M1".into(), DeviceData { parts: vec![PartRef { number: "FIRST".into(), count: 1, total:false, ..Default::default() }, PartRef { number: "SECOND".into(), count: 1, total:false, ..Default::default() }], ..Default::default() });
     run(&mut s, "set_properties", json!({"object":format!("function:{id}"),"values":{"function.part_index":2,"function.selection_text":"Source variant*","function.supplementary[3]":"Additional note"}})).unwrap();
     let list = run(&mut s, "list_function_parts", json!({})).unwrap();
     let function = list.as_array().unwrap().iter().find(|v| v["symbol"] == id).unwrap();
@@ -185,8 +185,9 @@ fn definitions_are_listed_and_defined() {
 #[test]
 fn values_are_set_and_read() {
     let (mut s, id) = motor_session();
-    let out = run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": 5.5, "device.description": "Pump", "device.sto": true } })).unwrap();
-    assert_eq!(out["values"]["device.rated_power"], "5.5");
+    // A built-in quantity is given and read in SI (#1211).
+    let out = run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": 5500, "device.description": "Pump", "device.sto": true } })).unwrap();
+    assert_eq!(out["values"]["device.rated_power"], "5500");
     assert_eq!(out["values"]["device.sto"], "true");
     assert!(run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.poles": "many" } })).is_err());
     assert!(run(&mut s, "set_properties", json!({ "object": "device:-M9", "values": {} })).is_err());
@@ -195,7 +196,7 @@ fn values_are_set_and_read() {
     assert_eq!(v["function_definition"], "fn.motor3");
     let props = v["properties"].as_array().unwrap();
     let power = props.iter().find(|p| p["key"] == "device.rated_power").unwrap();
-    assert_eq!((power["display"].as_str(), power["origin"].as_str()), (Some("5.5 kW"), Some("set")));
+    assert_eq!((power["display"].as_str(), power["origin"].as_str(), power["unit"].as_str()), (Some("5.5 kW"), Some("set"), Some("W")));
     assert!(props.iter().any(|p| p["key"] == "device.description" && p["origin"] == "model"));
     assert!(!props.iter().any(|p| p["key"] == "device.speed"));
     let all = run(&mut s, "get_properties", json!({ "object": "device:-M1", "all": true, "filter": "rated speed" })).unwrap();
@@ -204,7 +205,7 @@ fn values_are_set_and_read() {
     run(&mut s, "set_properties", json!({ "object": format!("function:{id}"), "values": { "function.note": "check" } })).unwrap();
     run(&mut s, "set_properties", json!({ "object": "page:1", "values": { "page.drawing_number": "D-1" } })).unwrap();
     run(&mut s, "set_properties", json!({ "object": "project", "values": { "project.customer": "ACME" } })).unwrap();
-    assert_eq!(s.project().unwrap().info.properties["project.customer"], "ACME");
+    assert_eq!(properties::get(s.project().unwrap(), &Object::Project, "project.customer"), "ACME");
 }
 
 #[test]
@@ -216,10 +217,10 @@ fn function_definitions_are_defined_and_assigned() {
     let d = run(
         &mut s,
         "define_function",
-        json!({ "key": "user.pump_motor", "from": "fn.motor3", "name": "Pump motor", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5", "device.efficiency_class": "IE3" } }),
+        json!({ "key": "user.pump_motor", "from": "fn.motor3", "name": "Pump motor", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5 kW", "device.efficiency_class": "IE3" } }),
     )
     .unwrap();
-    assert_eq!(d["defaults"]["device.rated_power"], "7.5");
+    assert_eq!(d["defaults"]["device.rated_power"], "7500");
     assert_eq!(d["letter"], "M");
     let e = run(&mut s, "define_function", json!({ "key": "user.pump_motor", "through": "1:2" })).unwrap_err();
     assert!(e.contains("Only meters"), "{e}");
@@ -277,7 +278,7 @@ fn function_definitions_are_defined_and_assigned() {
 #[test]
 fn properties_are_placed_and_schemes_reused() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     let p = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "name": true })).unwrap();
     assert_eq!(p["text"], "Rated power: 4 kW");
     run(&mut s, "place_property", json!({ "id": id, "key": "device.supplementary[3]" })).unwrap();
@@ -294,19 +295,27 @@ fn properties_are_placed_and_schemes_reused() {
     let mine = list.as_array().unwrap().iter().find(|x| x["name"] == "Motor plate").unwrap();
     assert_eq!(mine["used"], 2);
     assert!(run(&mut s, "apply_property_scheme", json!({ "name": "Nope" })).is_err());
+
+    // A rename keeps the symbols using it; the listing gives the ID they hold.
+    let renamed = run(&mut s, "rename_property_scheme", json!({ "name": mine["id"], "new_name": "Plate" })).unwrap();
+    assert_eq!((renamed["id"].clone(), renamed["name"].clone(), renamed["used"].clone()), (mine["id"].clone(), json!("Plate"), json!(2)));
+    let r = run(&mut s, "apply_property_scheme", json!({ "name": "Plate" })).unwrap();
+    assert_eq!(r["symbols"], 2);
+    assert!(run(&mut s, "rename_property_scheme", json!({ "name": "Description", "new_name": "Mine" })).is_err());
 }
 
 #[test]
 fn the_settings_of_a_placed_property_are_set_and_kept_by_schemes() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
     let r = run(&mut s, "place_property", json!({
         "id": id, "key": "device.rated_power", "font": "mono", "width_factor": 0.8, "bold": true, "color": "#ff0000", "valign": "top",
         "angle": 90, "languages": "stacked", "frame": true, "box_width": 20, "unit": "W", "decimals": 1, "centring": 2, "base": "centre",
     })).unwrap();
-    assert_eq!(r["text"], "4.0 kW");
+    // A built-in quantity is shown in the unit of the placement.
+    assert_eq!(r["text"], "4000.0 W");
     assert_eq!(r["settings"]["text"]["font"], "Mono");
     assert_eq!(r["settings"]["position"]["base"], "Centre");
     let r = run(&mut s, "place_property", json!({ "id": id, "key": "device.speed", "dock_to": "device.rated_power", "dock_side": "above" })).unwrap();
@@ -332,9 +341,57 @@ fn the_settings_of_a_placed_property_are_set_and_kept_by_schemes() {
 }
 
 #[test]
+fn a_text_changed_at_a_symbol_survives_placing_its_scheme_again_until_it_is_reset() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
+    let m2 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
+    let props = |s: &mut Session, sid: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == sid).unwrap().props.clone();
+    assert!(props(&mut s, m2).iter().all(|pp| !pp.local));
+
+    // Moved at one symbol: marked, and kept when the scheme is edited and placed again.
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.rated_power", "dx": 30, "dy": 5 })).unwrap();
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.supplementary[3]" })).unwrap();
+    let moved = props(&mut s, m2)[0].clone();
+    assert!(moved.local && moved.offset == openecraft_core::geom::p(30.0, 5.0));
+    let r = run(&mut s, "edit_property_schemes", json!({ "schemes": "Plate", "settings": { "bold": true } })).unwrap();
+    assert_eq!(r["symbols"], 2);
+    let after = props(&mut s, m2);
+    assert_eq!(after.iter().map(|pp| pp.key.as_str()).collect::<Vec<_>>(), ["device.rated_power", "device.speed", "device.supplementary[3]"]);
+    assert_eq!(after[0], moved);
+    assert!(after[1].text.bold && !after[1].local && after[2].local);
+
+    // "User defined" in the page's symbols, for the symbol and its text.
+    let page = run(&mut s, "get_page", json!({ "page": "1" })).unwrap();
+    let row = |sid: u64| page["symbols"].as_array().unwrap().iter().find(|x| x["id"] == sid).unwrap().clone();
+    assert_eq!((row(m2)["scheme"].clone(), row(m2)["user_defined"].clone(), row(m2)["placed_properties"][0]["user_defined"].clone()), (json!("Plate"), json!(true), json!(true)));
+    assert_eq!(row(id)["user_defined"], false);
+
+    // Reset: the scheme's text again; a text the scheme does not place goes.
+    let r = run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.rated_power" })).unwrap();
+    assert_eq!((r["scheme"].clone(), r["user_defined"].clone()), (json!("Plate"), json!(true)));
+    let r = run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).unwrap();
+    assert_eq!(r, json!({ "id": m2, "key": "device.supplementary[3]", "scheme": "Plate", "placed": 2, "user_defined": false }));
+    assert_eq!(props(&mut s, m2), props(&mut s, id));
+    assert!(run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).is_err());
+    // Placing the scheme at chosen symbols replaces their changes.
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.speed", "dx": 40 })).unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
+    assert_eq!(props(&mut s, m2), props(&mut s, id));
+    // Saved as a scheme, the changes are what the scheme places: the symbol follows it.
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.speed", "dx": 40 })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Wide", "id": m2 })).unwrap();
+    assert!(props(&mut s, m2).iter().all(|pp| !pp.local));
+    run(&mut s, "edit_property_schemes", json!({ "schemes": "Wide", "settings": { "underline": true } })).unwrap();
+    assert!(props(&mut s, m2).iter().all(|pp| pp.text.underline));
+}
+
+#[test]
 fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
     // The texts a symbol draws itself get entries of their own, which a scheme keeps.
@@ -383,7 +440,7 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     let m3 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 240, "y": 100 })).unwrap()["id"].as_u64().unwrap();
     let prj = s.project_mut().unwrap();
     let placed = prj.pages[0].symbols.iter().find(|x| x.id == m3).unwrap();
-    assert_eq!((placed.scheme.as_str(), placed.props.len()), ("Plate", 2));
+    assert_eq!((placed.scheme.clone(), placed.props.len()), (prj.library_id(openecraft_core::props::KIND, "Plate"), 2));
     assert!(placed.pin_text.is_some() && placed.contact_text.is_some());
     let an = openecraft_analysis::builtin_analysis(prj);
     let issues = s.plugins.check(s.project().unwrap(), &an);
@@ -395,7 +452,7 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
 #[test]
 fn editing_many_schemes_changes_only_what_differs_and_checks_what_place_property_checks() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
     run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
@@ -603,17 +660,21 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.prj.cables.push(openecraft_core::model::Cable { id: 900_000, tag: "-W1".into(), ..Default::default() });
     c.step("rename_cable", json!({ "cable": "-W1", "tag": "-W2" }));
     c.step("define_property", json!({ "key": "user.code", "name": "Code", "class": "device" }));
-    c.step("set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7", "device.rated_power": "4", "device.speed": "1450" } }));
+    c.step("set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7", "device.rated_power": "4 kW", "device.speed": "1450" } }));
     c.step("rename_property", json!({ "property": "user.code", "key": "user.customer_code" }));
     c.step("set_project_defaults", json!({ "values": { "user.customer_code": "Z1" } }));
     c.step("reset_property", json!({ "object": "device:-M1", "keys": "user.customer_code" }));
+    // Narrowed to the object level, the project value stays until it is removed.
+    c.prepare("define_property", json!({ "key": "user.customer_code", "name": "Code", "class": "device", "overrides": "object" }));
+    c.step("remove_disallowed_values", json!({}));
     c.step("define_property", json!({ "key": "user.label", "name": "Label", "class": "device", "format": "\"K:\" & user.customer_code" }));
     c.step("freeze_property", json!({ "object": "device:-M1", "keys": "user.label" }));
     c.step("set_protection", json!({ "object": "device:-M1" }));
     c.step("remove_property_definition", json!({ "key": "user.customer_code" }));
     c.step("define_replacement_table", json!({ "name": "colours", "entries": { "PE": "green-yellow" } }));
     c.step("remove_replacement_table", json!({ "name": "colours" }));
-    c.step("define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5" } }));
+    c.step("define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5 kW" } }));
+    c.step("define_function", json!({ "key": "user.rcbo", "from": "fn.cb2", "residual_release": true }));
     c.step("assign_function_definition", json!({ "id": id, "function": "user.pump_motor" }));
     c.step("remove_function_definition", json!({ "key": "user.pump_motor" }));
     c.step("place_property", json!({ "id": id, "key": "device.rated_power", "name": true }));
@@ -624,8 +685,11 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("save_property_scheme", json!({ "name": "Plate", "id": id }));
     let m2 = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 }))["id"].clone();
     c.step("apply_property_scheme", json!({ "name": "Plate", "ids": [m2] }));
+    c.step("place_property", json!({ "id": m2, "key": "device.rated_power", "dx": 30 }));
     c.step("edit_property_schemes", json!({ "schemes": "Plate", "settings": { "italic": true } }));
+    c.step("reset_placed_property", json!({ "id": m2, "key": "device.rated_power" }));
     c.step("set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
+    c.step("rename_property_scheme", json!({ "name": "Plate", "new_name": "Motor plate" }));
     c.covers(CTX_COMMANDS);
     // The commands that read make no step.
     let reads = [
@@ -711,10 +775,10 @@ fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
 #[test]
 fn project_defaults_refuse_a_setting_of_this_computer_and_name_it_with_the_reason() {
     let mut s = demo_session();
-    let r = run(&mut s, "set_project_defaults", json!({ "values": { "project.identity": "X", "device.rated_power": "5.5" } })).unwrap();
+    let r = run(&mut s, "set_project_defaults", json!({ "values": { "project.identity": "X", "device.rated_power": "5.5 kW" } })).unwrap();
     assert_eq!(r["skipped"][0]["key"], "project.identity");
     assert!(r["skipped"][0]["reason"].as_str().unwrap().contains("set_setting_level"), "{r}");
-    assert_eq!(r["defaults"]["device.rated_power"], "5.5");
+    assert_eq!(r["defaults"]["device.rated_power"], "5500");
     assert!(r["defaults"].get("project.identity").is_none());
 }
 
@@ -766,8 +830,8 @@ fn values_out_of_bounds_or_not_matching_the_pattern_and_locked_properties_are_re
     assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.factor": "11" } })).is_err());
     // A quantity is compared in SI: 2 kW is 2000 W.
     run(&mut s, "define_property", json!({ "key": "user.load", "name": "Load", "class": "device", "type": "quantity", "unit_group": "power", "unit": "kW", "bounds": "..1500" })).unwrap();
-    set(&mut s, "user.load", "1.5").unwrap();
-    assert!(set(&mut s, "user.load", "2").is_err());
+    set(&mut s, "user.load", "1.5 kW").unwrap();
+    assert!(set(&mut s, "user.load", "2 kW").is_err());
     // The pattern matches the whole value.
     run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "pattern": "[A-Z]{2}[0-9]+" })).unwrap();
     set(&mut s, "user.code", "AB12").unwrap();
@@ -903,4 +967,63 @@ fn function_definitions_say_whether_the_potential_continues_through_their_poles(
     assert_eq!(s.project().unwrap().property_db.functions[0].pass_potential, Some(false));
     let d = run(&mut s, "define_function", json!({ "key": "user.cb", "name": "Breaker" })).unwrap();
     assert_eq!(d["pass_potential"], false, "kept by another change");
+    // Its poles: those of its symbol, else its own.
+    assert_eq!((d["through"].as_str(), d["through_inherited"].as_bool()), (Some("1:2"), Some(true)));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "pins": "L1 T1", "through": "L1:T1" })).unwrap();
+    assert_eq!((d["through"].as_str(), d["through_inherited"].as_bool()), (Some("L1:T1"), Some(false)));
+}
+
+#[test]
+fn function_definitions_say_whether_a_circuit_breaker_has_a_residual_current_release() {
+    let (mut s, _) = motor_session();
+    let list = run(&mut s, "list_function_definitions", json!({ "filter": "fn." })).unwrap();
+    let releases = |key: &str| list.as_array().unwrap().iter().find(|d| d["key"] == key).unwrap()["residual_release"].as_bool();
+    assert_eq!((releases("fn.cb2"), releases("fn.rcbo2"), releases("fn.motor3")), (Some(false), Some(true), Some(false)));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "from": "fn.cb2" })).unwrap();
+    assert_eq!(d["residual_release"], false, "from its symbol");
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "residual_release": true })).unwrap();
+    assert_eq!(d["residual_release"], true);
+    assert_eq!(s.project().unwrap().property_db.functions[0].residual_release, Some(true));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "name": "RCBO" })).unwrap();
+    assert_eq!(d["residual_release"], true, "kept by another change");
+    // Only a circuit breaker has one of its own.
+    assert!(run(&mut s, "define_function", json!({ "key": "user.motor", "from": "fn.motor3", "residual_release": true })).is_err());
+}
+
+/// A definition of another kind of function or with more connection points than the symbol is refused (roadmap 2.17).
+#[test]
+fn a_function_definition_that_does_not_fit_the_symbol_is_refused() {
+    use openecraft_core::model::{functions::FunctionDef, SymbolInst};
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "coil".into(), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    let own = openecraft_core::functions::default_for_symbol(&prj, "coil").clone();
+    for (key, pins) in [("user.coil", "1 2"), ("user.wide", "1 2 3")] {
+        prj.property_db.functions.push(FunctionDef { key: key.into(), name: key.into(), pins: pins.into(), builtin: false, ..own.clone() });
+    }
+    prj.next_id = 1000;
+    prj.normalize();
+    let mut s = with_project(prj.clone());
+    for wrong in ["fn.terminal", "user.wide"] {
+        assert!(run(&mut s, "assign_function_definition", json!({ "id": 900, "function": wrong })).is_err(), "{wrong}");
+        assert_eq!(s.project().unwrap().to_json(), prj.to_json(), "{wrong}");
+    }
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.coil" })).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].symbols[0].function_def, "user.coil");
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": own.key })).unwrap();
+    // A definition the symbol has already, from before this rule, can be assigned again.
+    let mut held = prj.clone();
+    held.pages[0].symbols[0].function_def = "user.wide".into();
+    let mut s = with_project(held);
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.wide" })).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].symbols[0].pins, ["1", "2"]);
+    // The connection points of a device box are symbols of their own.
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "devbox".into(), tag: "-A1".into(), ..Default::default() });
+    let own = openecraft_core::functions::default_for_symbol(&prj, "devbox").clone();
+    prj.property_db.functions.push(FunctionDef { key: "user.unit".into(), name: "Unit".into(), pins: "L N PE".into(), builtin: false, ..own });
+    prj.next_id = 1000;
+    prj.normalize();
+    let mut s = with_project(prj);
+    run(&mut s, "assign_function_definition", json!({ "id": 900, "function": "user.unit" })).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].symbols[0].function_def, "user.unit");
 }

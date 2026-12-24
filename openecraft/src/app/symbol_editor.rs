@@ -5,7 +5,7 @@ use crate::editor::Tool;
 use openecraft_core::geom::p;
 use openecraft_core::letter_codes;
 use crate::io::Purpose;
-use openecraft_core::symbols::{self, Prim};
+use openecraft_core::symbols::Prim;
 use openecraft_core::symlib::{self, SymbolLibrary, UserPin, UserSymbol};
 use egui::RichText;
 pub(crate) use openecraft_panes::app::symbol_editor::*;
@@ -14,12 +14,22 @@ impl App {
     #[allow(clippy::too_many_lines)]
     pub(super) fn symbol_editor_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
+        if self.symed.dxf_ask.is_some() {
+            self.dxf_import_ask(ctx);
+        }
         let mut action = None;
         let (prj, se): (&openecraft_core::model::Project, _) = (&self.session.prj, &mut self.symed);
+        se.shown(ui.ctx(), ui.ctx().cumulative_frame_nr());
         let mut written = None;
-        if se.sel.as_ref().map(|k| !prj.symbols.iter().any(|u| &u.key == k)).unwrap_or(true) {
-            se.sel = prj.symbols.first().map(|u| u.key.clone());
-            se.hit = None;
+        let generation = self.session.prj.generation();
+        if se.usage.as_ref().is_none_or(|(at, _)| *at != generation) {
+            se.usage = Some((generation, std::sync::Arc::new(symlib::usage_counts(prj))));
+        }
+        let counts = se.usage.as_ref().map(|(_, c)| c.clone()).unwrap_or_default();
+        // A built-in symbol stays selected while the pages use it.
+        let builtin_sel = se.sel.as_deref().filter(|k| !prj.symbols.iter().any(|u| &u.key == k) && counts.get(*k).is_some_and(|n| *n > 0)).and_then(builtin_def);
+        if builtin_sel.is_none() && se.sel.as_ref().map(|k| !prj.symbols.iter().any(|u| &u.key == k)).unwrap_or(true) {
+            se.show_symbol(prj.symbols.first().map(|u| u.key.clone()));
         }
         ui.scope(|ui| {
             // The properties sit in a side panel the user resizes (egui remembers its width); the canvas takes the
@@ -27,12 +37,16 @@ impl App {
             let selected = se.sel.as_ref().and_then(|k| prj.symbols.iter().position(|u| &u.key == k));
             let mut edited = selected.map(|si| prj.symbols[si].clone());
             if let (Some(si), Some(u)) = (selected, edited.as_mut()) {
+                se.keep_valid(u);
                 let (min, default, _) = PROPS_WIDTH;
                 let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
                 let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
-                    let usage = symlib::usage(prj, &prj.symbols[si].key);
+                    let usage = counts.get(&prj.symbols[si].key).copied().unwrap_or(0);
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
                         symbol_properties(ui, prj, u);
+                        if let Some(a) = input_properties(ui, se, u) {
+                            action = Some(a);
+                        }
                         ui.separator();
                         if let Some(a) = element_properties(ui, prj, se, u) {
                             action = Some(a);
@@ -53,8 +67,20 @@ impl App {
                             if del.clicked() {
                                 action = Some(Action::Delete(si, prj.symbols[si].key.clone()));
                             }
+                            if ship_menu(ui, &mut se.ship, &prj.symbols[si].key) {
+                                action = Some(Action::SaveShipped(prj.symbols[si].key.clone()));
+                            }
                         });
                     });
+                });
+                se.props = panel.response.rect;
+            } else if let Some(def) = builtin_sel {
+                let (min, default, _) = PROPS_WIDTH;
+                let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
+                let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
+                    if let Some(a) = builtin_properties(ui, prj, def, counts.get(def.key).copied().unwrap_or(0)) {
+                        action = Some(a);
+                    }
                 });
                 se.props = panel.response.rect;
             }
@@ -66,30 +92,39 @@ impl App {
                         if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
                             let mut u = UserSymbol::default();
                             u.key = symlib::new_key(&prj.symbols, &u.name);
-                            u.prims.push(Prim::Poly { pts: vec![p(-4.0, -4.0), p(4.0, -4.0), p(4.0, 4.0), p(-4.0, 4.0)], closed: true, fill: false });
-                            u.pins = vec![UserPin { pos: p(0.0, -8.0), label: "1".into(), internal: false }, UserPin { pos: p(0.0, 8.0), label: "2".into(), internal: false }];
-                            u.prims.push(Prim::Line { a: p(0.0, -8.0), b: p(0.0, -4.0), dashed: false });
-                            u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: false });
+                            u.prims.push(Prim::Poly { pts: vec![p(-4.0, -4.0), p(4.0, -4.0), p(4.0, 4.0), p(-4.0, 4.0)], closed: true, fill: false, color: None, width: 0.0 });
+                            u.pins = vec![UserPin { pos: p(0.0, -8.0), label: "1".into(), internal: false, ..Default::default() }, UserPin { pos: p(0.0, 8.0), label: "2".into(), internal: false, ..Default::default() }];
+                            u.prims.push(Prim::Line { a: p(0.0, -8.0), b: p(0.0, -4.0), dashed: false, color: None, width: 0.0 });
+                            u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: false, color: None, width: 0.0 });
                             action = Some(Action::Add("new_user_symbol", Box::new(u)));
                         }
-                        ui.menu_button(tr("Copy built-in…"), |ui| {
-                            egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
-                                for cat in symbols::Category::ALL {
-                                    ui.menu_button(cat.title(), |ui| {
-                                        for def in symbols::library().iter().filter(|d| d.category == cat) {
-                                            if ui.button(tr(def.name)).clicked() {
-                                                let mut u = symlib::from_def(def, &prj.symbols);
-                                                if u.class.is_empty() {
-                                                    u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
-                                                }
-                                                action = Some(Action::Add("copy_builtin_symbol", Box::new(u)));
-                                                ui.close();
-                                            }
+                        // Stays open while the search is used; the search has the focus when it opens.
+                        let search_id = egui::Id::unique("symed_copy_search");
+                        let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+                        let (copy, _) = egui::containers::menu::MenuButton::new(tr("Copy built-in…")).config(config).ui(ui, |ui| {
+                            ui.add(egui::TextEdit::singleline(&mut se.copy_query).id(search_id).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(280.0).min_size(egui::vec2(280.0, 28.0)).align(egui::Align2::LEFT_CENTER));
+                            let searching = !se.copy_query.trim().is_empty();
+                            let nodes = se.copy_tree();
+                            // As high as the tree up to 480 px: the popup's room would cut it to a few rows.
+                            egui::ScrollArea::vertical().max_height(480.0).min_scrolled_height(360.0).show(ui, |ui| {
+                                if nodes.is_empty() {
+                                    ui.weak(tr("No symbol found"));
+                                }
+                                for node in nodes.iter() {
+                                    if let Some(def) = copy_node(ui, node, &[], searching) {
+                                        let mut u = symlib::from_def(def, &prj.symbols);
+                                        if u.class.is_empty() {
+                                            u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
                                         }
-                                    });
+                                        action = Some(Action::Add("copy_builtin_symbol", Box::new(u)));
+                                        ui.close();
+                                    }
                                 }
                             });
                         });
+                        if copy.clicked() {
+                            ui.memory_mut(|m| m.request_focus(search_id));
+                        }
                         if icons::text_button(ui, Icon::Image, tr("From image…")).on_hover_text(tr("New symbol showing a picture (PNG, JPEG) or an SVG drawing, named after the file; its connection points are added afterwards")).clicked() {
                             action = Some(Action::FromImage);
                         }
@@ -98,33 +133,61 @@ impl App {
                         if icons::text_button(ui, Icon::Upload, tr("Import…")).on_hover_text(tr("Merge a symbol library file")).clicked() {
                             action = Some(Action::Import);
                         }
-                        if ui.add_enabled_ui(!prj.symbols.is_empty(), |ui| icons::text_button(ui, Icon::Download, tr("Export…"))).inner.on_hover_text(tr("All user symbols as library file")).clicked() {
-                            action = Some(Action::Export);
-                        }
+                        ui.add_enabled_ui(!prj.symbols.is_empty(), |ui| {
+                            ui.menu_button(tr("Export…"), |ui| {
+                                if ui.button(tr("All user symbols as library file")).clicked() {
+                                    action = Some(Action::Export);
+                                    ui.close();
+                                }
+                                let key = se.sel.clone().filter(|key| prj.symbols.iter().any(|u| &u.key == key));
+                                if ui.add_enabled(key.is_some(), egui::Button::new(tr("The selected symbol as DXF drawing"))).clicked() {
+                                    action = key.map(Action::ExportDxf);
+                                    ui.close();
+                                }
+                            });
+                        });
                     });
                     ui.separator();
+                    openecraft_ui::ui_kit::segmented_tabs(ui, "symlist_filter", &UsageFilter::ALL.map(|(f, t)| (f, tr(t))), &mut se.filter);
+                    // The search with its reset at the right.
+                    let row = egui::vec2(ui.available_width(), ui.spacing().interact_size.y);
+                    ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ui.add_enabled_ui(!se.list_query.is_empty(), |ui| icons::button(ui, Icon::Close, tr("Reset filter"))).inner.clicked() {
+                            se.list_query.clear();
+                        }
+                        ui.add(egui::TextEdit::singleline(&mut se.list_query).hint_text(tr("Filter")).desired_width(f32::INFINITY));
+                    });
                     egui::ScrollArea::vertical().id_salt("symlist").max_height(420.0).show(ui, |ui| {
-                        let mut libs: Vec<&str> = prj.symbols.iter().map(|u| u.library.as_str()).collect();
-                        libs.sort();
-                        libs.dedup();
+                        let groups = list_groups(prj, &counts, se.filter, &se.list_query);
                         let mut pick = None;
-                        for lib in libs {
-                            ui.label(RichText::new(if lib.is_empty() { "(no library)" } else { lib }).strong());
-                            for u in prj.symbols.iter().filter(|u| u.library == lib) {
-                                let n = symlib::usage(prj, &u.key);
-                                let text = if n > 0 { format!("{}  ({n}×)", u.name) } else { u.name.clone() };
-                                if ui.selectable_label(se.sel.as_ref() == Some(&u.key), text).clicked() {
-                                    pick = Some(u.key.clone());
+                        for (group, rows) in &groups {
+                            ui.label(RichText::new(group).strong());
+                            for r in rows {
+                                let text = if r.count > 0 { format!("{}  ({}×)", r.name, r.count) } else { r.name.clone() };
+                                let text = if r.builtin { RichText::new(text).italics() } else { RichText::new(text) };
+                                let row = ui.selectable_label(se.sel.as_ref() == Some(&r.key), text);
+                                let row = if r.builtin {
+                                    row.on_hover_text(tr("Built-in symbol: read only. Copy it into the project to change it."))
+                                } else if let Some(d) = builtin_def(&r.based_on) {
+                                    row.on_hover_text(tr_fmt!("Based on the built-in symbol {} ({})", tr(d.name), d.key))
+                                } else {
+                                    row
+                                };
+                                if row.clicked() {
+                                    pick = Some(r.key.clone());
                                 }
                             }
                         }
                         if let Some(k) = pick {
-                            se.sel = Some(k);
-                            se.hit = None;
+                            se.show_symbol(Some(k));
                             se.start = None;
                         }
-                        if prj.symbols.is_empty() {
-                            ui.weak(tr("No user symbols yet. Create one or copy a built-in symbol."));
+                        if groups.is_empty() {
+                            ui.weak(match se.filter {
+                                UsageFilter::All => tr("No user symbols yet. Create one or copy a built-in symbol."),
+                                UsageFilter::Used => tr("No symbol is placed in the project"),
+                                UsageFilter::Unused => tr("Every symbol of the project is placed"),
+                            });
                         }
                     });
                 });
@@ -138,6 +201,7 @@ impl App {
                                     se.set_tool(t);
                                 }
                             }
+                            ui.checkbox(&mut se.snap, tr("Snap to grid")).on_hover_text(tr("Graphics snap to 0.5 mm, connection points to the 4 mm grid; off: free placement"));
                         });
                         if se.tool == SymTool::Text {
                             ui.horizontal(|ui| {
@@ -172,6 +236,15 @@ impl App {
                 let json = serde_json::to_string_pretty(&lib).unwrap_or_default();
                 self.export(ctx, "symbols.json".into(), (tr("OpenECraft symbol library"), "json"), json);
             }
+            Some(Action::ExportDxf(key)) => {
+                if let Some(u) = self.session.prj.symbols.iter().find(|u| u.key == key) {
+                    // A name such as "Motor 3/4" is no file name.
+                    let stem: String = u.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
+                    let name = format!("{}.dxf", if stem.is_empty() { "symbol" } else { stem.as_str() });
+                    let dxf = openecraft_core::dxf::symbol_dxf(u);
+                    self.export(ctx, name, (tr("DXF drawing"), "dxf"), dxf);
+                }
+            }
             Some(Action::Place(key)) => {
                 if let Some((key, name)) = self.session.prj.symbol(&key).map(|def| (def.key, def.name)) {
                     self.set_workspace(super::Workspace::Schematic);
@@ -179,9 +252,24 @@ impl App {
                     self.notify(ctx, tr_fmt!("Click into the page to place {}", tr(name)));
                 }
             }
+            Some(Action::SaveShipped(key)) => {
+                let form = &self.symed.ship;
+                let file = symlib::shipped_symbol(&self.session.prj, &key, Some(&form.key), form.standard, form.category, form.function_kind).and_then(|symbol| openecraft_core::storage::library::shipped_symbol_file(&symbol, form.standard));
+                match file {
+                    Ok((path, bytes)) => {
+                        let name = path.rsplit('/').next().unwrap_or_default().to_string();
+                        self.export_bytes(ctx, name, (tr("OpenECraft symbol file"), "json"), &bytes);
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
             Some(Action::Duplicate(index, key)) => self.symbol_step(ctx, Step::Copy { index, key }),
             Some(Action::Delete(index, key)) => self.symbol_step(ctx, Step::Remove { index, key }),
             Some(Action::Add(command, symbol)) => self.symbol_step(ctx, Step::Add { command, symbol }),
+            Some(Action::EditBuiltin(key, name)) => {
+                let held = self.pages_held_by_others();
+                self.symbol_step(ctx, Step::EditBuiltin { key, name, held });
+            }
             Some(Action::FallbackImage) => {
                 // The picture is chosen later (on the web while the page goes on): the target is the one of now.
                 self.symed.picture_target = self.session.prj.symbols.iter().find(|u| Some(&u.key) == self.symed.sel.as_ref()).and_then(|u| self.symed.selected(u).map(|i| (u.key.clone(), i)));
@@ -189,6 +277,11 @@ impl App {
             }
             Some(Action::FromImage) => self.io.open(ctx, Purpose::SymbolImage),
             Some(Action::EditFormat(key)) => self.open_format(&key),
+            Some(Action::Inputs(change)) => {
+                if let Some(key) = self.symed.sel.clone() {
+                    self.symbol_step(ctx, Step::Inputs { key, change });
+                }
+            }
             None => {}
         }
     }
@@ -198,10 +291,86 @@ impl App {
     pub(super) fn symbol_step(&mut self, ctx: &egui::Context, step: Step) {
         let removing = matches!(step, Step::Remove { .. });
         match run_step(&mut self.session, step) {
-            Ok(Some(key)) => self.symed.sel = Some(key),
-            Ok(None) if removing => (self.symed.sel, self.symed.hit) = (None, None),
-            Ok(None) => {}
+            Ok((shown, told)) => {
+                match shown {
+                    Some(key) => self.symed.show_symbol(Some(key)),
+                    None if removing => self.symed.show_symbol(None),
+                    None => {}
+                }
+                if let Some(told) = told {
+                    self.notify(ctx, told);
+                }
+            }
             Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Imports a DXF drawing as a user symbol of the project, or asks when the open symbol has objects to append it to. A
+    /// drawing that cannot be read changes nothing and says why.
+    pub(super) fn import_dxf_symbol(&mut self, ctx: &egui::Context, name: &str, text: &str) {
+        match openecraft_core::dxf_geometry::symbol_parts(text) {
+            Ok(parts) => {
+                if parts.skipped > 0 {
+                    self.notify(ctx, tr_fmt!("Not imported: {} objects", parts.skipped));
+                }
+                let open = self.symed.sel.clone().filter(|key| {
+                    self.session.prj.symbols.iter().any(|u| &u.key == key && (!u.prims.is_empty() || !u.pins.is_empty()))
+                });
+                match open {
+                    Some(key) => {
+                        self.symed.open = true;
+                        self.symed.dxf_ask = Some((name.to_string(), key, Box::new(parts)));
+                    }
+                    None => self.add_dxf_symbol(ctx, name, parts),
+                }
+            }
+            Err(e) => self.notify_error(ctx, tr_fmt!("DXF import failed: {}", e)),
+        }
+    }
+
+    /// Adds the drawing as a new symbol named after its file, unless its settings name another one.
+    fn add_dxf_symbol(&mut self, ctx: &egui::Context, name: &str, parts: openecraft_core::dxf_geometry::SymbolParts) {
+        let mut symbol = UserSymbol { name: name.to_string(), ..Default::default() };
+        parts.apply_to(&mut symbol);
+        symbol.name = symlib::unique_name(&self.session.prj.symbols, &symbol.library, &symbol.name);
+        symbol.key = symlib::new_key(&self.session.prj.symbols, &symbol.name);
+        // Beside the exported symbol: a copy has no place in the manual order and no item number of its own.
+        if self.session.prj.symbols.iter().any(|u| u.library == symbol.library) {
+            symbol.sort_key.clear();
+        }
+        if self.session.prj.symbols.iter().any(|u| u.number == symbol.number) {
+            symbol.number.clear();
+        }
+        self.symed.open = true;
+        self.symbol_step(ctx, Step::Add { command: "import_dxf_symbol", symbol: Box::new(symbol) });
+    }
+
+    /// Asks whether a DXF drawing is imported as a new symbol or appended to the open symbol, which has objects.
+    fn dxf_import_ask(&mut self, ctx: &egui::Context) {
+        let mut choice = None;
+        egui::Modal::new(egui::Id::unique("confirm_dxf_import")).show(ctx, |ui| {
+            ui.set_width(380.0);
+            ui.label(tr("The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?"));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Import as new symbol")).clicked() {
+                    choice = Some(true);
+                }
+                if ui.button(tr("Append to the open symbol")).clicked() {
+                    choice = Some(false);
+                }
+                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                    choice = None;
+                    self.symed.dxf_ask = None;
+                }
+            });
+        });
+        let Some(new) = choice else { return };
+        let Some((name, key, parts)) = self.symed.dxf_ask.take() else { return };
+        if new {
+            self.add_dxf_symbol(ctx, &name, *parts);
+        } else {
+            self.symbol_step(ctx, Step::Append { key, parts });
         }
     }
 

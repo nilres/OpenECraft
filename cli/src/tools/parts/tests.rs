@@ -361,7 +361,8 @@ fn grid_operator_profiles_are_shared_on_the_parts_server() {
     run(&mut s, "new_project", json!({})).unwrap();
     assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap_err().contains("no grid operator profiles"));
     assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap_err().contains("no grid operator profiles"));
-    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    let check = json!({ "scope": "Enclosure", "require": { "field": "apz", "op": "Equals", "value": "yes" }, "message": "APZ" });
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false }, "checks": [check] }]);
     run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
     assert!(srv.libraries.borrow()["grid_operators"].contains("de-local"));
@@ -369,6 +370,7 @@ fn grid_operator_profiles_are_shared_on_the_parts_server() {
     let got = run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap();
     assert_eq!(got["imported"], json!(["de-local"]));
     assert_eq!(s.project().unwrap().grid.profiles[0].name, "Local grid");
+    assert_eq!(s.project().unwrap().grid.profiles[0].checks[0].message, "APZ");
 }
 
 #[test]
@@ -433,6 +435,12 @@ fn symbol_definitions_of_a_project_export_are_added_and_refreshed() {
     std::fs::write(&xml, utf16).unwrap();
     let r = run(&mut s, "import_eplan_symbols", json!({ "path": xml.to_str().unwrap(), "symbols": "LAMPS/5" })).unwrap();
     assert_eq!((r["replaced"].clone(), r["keys"].clone()), (json!(["user:eplan-lib:LAMPS:5:0"]), json!(["user:eplan-lib:LAMPS:5:0"])));
+    // The export of the symbol library alone (`.esl`): its root names the library.
+    let esl = dir.join("LAMPS.esl");
+    let library = export("4").replace(r#"Name="Plant" Type="Project"><ESymLib Name="LAMPS" ID="0"/>"#, r#"Name="LAMPS" Type="SymbolLibrary">"#);
+    std::fs::write(&esl, library).unwrap();
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": esl.to_str().unwrap(), "symbols": "LAMPS/5" })).unwrap();
+    assert_eq!(r["keys"], json!(["user:eplan-lib:LAMPS:5:0"]));
 }
 
 #[test]
@@ -482,6 +490,10 @@ fn a_folder_of_eplan_macros_is_imported_file_by_file() {
     let big = dir.join("big.ema");
     let error = run(&mut s, "import_eplan_symbols", json!({ "path": big.to_str().unwrap() })).unwrap_err();
     assert!(error.contains("64 MiB"));
+    // A window macro saved as .ems (EPLAN 2025) is read on its own like an .ema one.
+    write("c/servo.ems", &coil.replace("Name=\"Coil\"", "Name=\"Servo\""));
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": dir.join("c/servo.ems").to_str().unwrap() })).unwrap();
+    assert_eq!((r["added"].clone(), r["variants"][0]["graphics"].clone()), (json!(1), json!(1)));
     // On its own with a part of the project, the 3D macro gives the part its model.
     s.edit("", |p| { p.parts.push(part("ACME.BOX", "Enclosures")); }).unwrap();
     let path = dir.join("b/box_3D.ema");
@@ -599,7 +611,9 @@ fn article(dir: &std::path::Path, known: (&str, &str)) -> std::path::PathBuf {
 
 #[test]
 fn an_article_is_imported_in_pieces_as_it_was_at_once() {
-    let shipped: Vec<Part> = openecraft_parts::bundled::all().unwrap().into_iter().flat_map(|b| b.parts).collect();
+    let bundles = openecraft_parts::bundled::all().unwrap();
+    let catalogs: Vec<_> = bundles.iter().map(|b| b.catalog.clone()).collect();
+    let shipped: Vec<Part> = bundles.into_iter().flat_map(|b| b.parts).collect();
     let known = shipped.iter().find(|p| p.order_number.chars().filter(char::is_ascii_alphanumeric).count() >= 6 && !p.manufacturer.is_empty()).unwrap();
     // The server has the shipped part with a file of its own.
     let on_server = Part { note: "On the server".into(), ..known.clone() };
@@ -609,8 +623,10 @@ fn an_article_is_imported_in_pieces_as_it_was_at_once() {
     let import = |piece: usize| {
         let srv = server();
         srv.parts.borrow_mut().push(on_server.clone());
+        // The server has the shipped catalogs: their parts keep them.
+        srv.catalogs.borrow_mut().extend(catalogs.iter().cloned());
         let mut s = session_with(&srv);
-        let r = import_article(&mut s, openecraft_edz::folder::Article::new(&file, &content).unwrap(), piece).unwrap();
+        let r = import_article(&mut s, openecraft_edz::folder::Article::new(&file, &content).unwrap(), piece, None, &mut Default::default()).unwrap();
         let all = srv.files.borrow();
         let mut files: Vec<(String, String, Vec<u8>)> = srv
             .parts
@@ -656,14 +672,15 @@ fn a_catalog_of_many_small_parts_is_imported_with_few_requests() {
     let srv = server();
     let mut s = session_with(&srv);
     let article = openecraft_edz::folder::Article::new(&file, &std::fs::read(&file).unwrap()).unwrap();
-    let r = import_article(&mut s, article, PIECE).unwrap();
+    let r = import_article(&mut s, article, PIECE, None, &mut Default::default()).unwrap();
     assert_eq!(r["imported"], 300);
     let requests = srv.requests.borrow();
     let count = |what: &str| requests.iter().filter(|r| r.contains(what)).count();
-    // One search for the server's copies, one upload of the parts, a file for each part.
-    assert_eq!((count("POST /search"), count("POST /import"), count("GET /parts")), (1, 1, 0), "{requests:?}");
+    // One search for the server's copies, one for its catalogs, one upload of the parts, a
+    // file for each part.
+    assert_eq!((count("POST /search"), count("GET /catalogs"), count("POST /import"), count("GET /parts")), (1, 1, 1, 0), "{requests:?}");
     assert_eq!(count("/attachments"), 300);
-    assert_eq!(requests.len(), 302);
+    assert_eq!(requests.len(), 303);
 }
 
 #[test]
@@ -676,7 +693,8 @@ fn project_changes_of_the_parts_tools_are_one_named_step() {
     refused(&mut s, "parts_company_forms", json!({ "library": "grid_operators" }));
     run(&mut s, "set_title_block", json!({ "name": "Company", "based_on": "Compact" })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "publish": true })).unwrap();
-    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    let check = json!({ "scope": "Enclosure", "require": { "field": "apz", "op": "Equals", "value": "yes" }, "message": "APZ" });
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false }, "checks": [check] }]);
     run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
 
@@ -782,4 +800,115 @@ fn a_part_file_another_program_changed_is_searched_as_the_open_project_holds_it(
     assert_eq!(numbers(search(&mut s, "acme breakers")), ["ACME.CB-16"], "the old text, as the session holds it");
     assert!(numbers(search(&mut s, "kiwis")).is_empty());
     assert!(dir.join(".cache/parts-index.json").is_file());
+}
+
+#[test]
+fn the_symbols_macros_only_name_are_taken_from_the_eplan_master_data() {
+    let dir = temp_dir("parts-master-data");
+    let master = dir.join("master");
+    std::fs::create_dir_all(&master).unwrap();
+    // A T-node, which needs the directions of its SPECIAL definition.
+    let tee = r#"<O42 A1="42/1" A1261="0" A1262="64" A1263="0"><S40x1201 A762="20/90"/></O42></O26>"#;
+    std::fs::write(dir.join("a.ema"), ema("a").replace("</O26>", tee)).unwrap();
+    let xml = r#"<part P_ARTICLE_PARTNR="NEW.A" P_ARTICLE_ORDERNR="ORDER-A1" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_DESCR1="en_US@A;" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\a.ema"/>"#;
+    let file = dir.join("Article_Data.xml");
+    std::fs::write(&file, format!(r#"<?xml version="1.0" encoding="utf-8"?><EplanPxfRoot><partsmanagement>{xml}</partsmanagement></EplanPxfRoot>"#)).unwrap();
+    let import = |args: Value| {
+        let srv = server();
+        let mut s = session_with(&srv);
+        let r = run(&mut s, "parts_import", args).unwrap();
+        let unresolved = srv.parts.borrow().iter().find(|p| p.number == "NEW.A").unwrap().eplan_variants.iter().filter_map(|v| v["unresolved"].as_array()).map(Vec::len).sum::<usize>();
+        (r, unresolved)
+    };
+    let path = file.to_str().unwrap();
+    let (r, unresolved) = import(json!({ "path": path }));
+    assert_eq!((unresolved, r.get("symbol_definitions")), (1, None));
+    // SPECIAL 64 (TLRU): left, right, down.
+    let export = r#"<?xml version="1.0" encoding="utf-8" ?><EplanPxfRoot Name="SPECIAL" Type="SymbolLibrary"><O46 A1="46/1">
+        <O20 A1="20/1" A241="TLRU" A242="64"><O45 A1="45/1"><S48x823 A861="0" A863="8"/><S48x823 A861="1" A863="2"/><S48x823 A861="2" A863="4"/></O45></O20>
+        </O46></EplanPxfRoot>"#;
+    std::fs::write(master.join("SPECIAL.esl"), export).unwrap();
+    let (r, unresolved) = import(json!({ "path": path, "master_data": master.to_str().unwrap() }));
+    assert_eq!((unresolved, &r["symbol_definitions"], &r["not_in_master_data"]), (0, &json!(1), &json!([])));
+    let srv = server();
+    let mut s = session_with(&srv);
+    assert!(run(&mut s, "parts_import", json!({ "path": path, "master_data": dir.join("gone").to_str().unwrap() })).is_err(), "a folder that is not there");
+}
+
+#[test]
+fn a_part_merged_into_a_shipped_catalog_the_server_lacks_is_imported_without_it() {
+    let shipped = openecraft_parts::bundled::all().unwrap().into_iter().flat_map(|b| b.parts).find(|p| !p.catalog.is_empty() && !p.type_number.is_empty()).unwrap();
+    let dir = temp_dir("parts-missing-catalog");
+    let xml = format!(
+        r#"<?xml version="1.0" encoding="utf-8"?><partsmanagement><part P_ARTICLE_PARTNR="{}" P_ARTICLE_TYPENR="{}" P_ARTICLE_MANUFACTURER="{}" P_ARTICLE_DESCR1="en_US@Imported;"/></partsmanagement>"#,
+        shipped.number, shipped.type_number, shipped.manufacturer
+    );
+    let file = dir.join("Article_Data.xml");
+    std::fs::write(&file, xml).unwrap();
+    let catalog_of = |with_catalog: bool| {
+        let srv = server();
+        if with_catalog {
+            srv.catalogs.borrow_mut().push(openecraft_parts::portal::Catalog { id: shipped.catalog.clone(), ..Default::default() });
+        }
+        let mut s = session_with(&srv);
+        run(&mut s, "parts_import", json!({ "path": file.to_str().unwrap() })).unwrap();
+        let parts = srv.parts.borrow();
+        parts.iter().find(|p| p.number == shipped.number).unwrap().catalog.clone()
+    };
+    assert_eq!(catalog_of(false), "");
+    assert_eq!(catalog_of(true), shipped.catalog);
+}
+
+#[test]
+fn check_parts_of_a_folder_and_a_catalog_file() {
+    use openecraft_core::store::parts_folder;
+    let mut s = new_session();
+    let dir = temp_dir("check-parts");
+    let good = Part { description: "Contactor".into(), manufacturer: "ACME".into(), licence: "Datasheet of ACME".into(), ..part("ACME.K1", "Contactors") };
+    parts_folder::write(&openecraft_core::fsys::Native, &dir, std::slice::from_ref(&good)).unwrap();
+    let path = dir.to_string_lossy().to_string();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": path })).unwrap(), json!({ "errors": 0, "warnings": 0, "findings": [] }));
+    // A warning alone passes; an error fails with the findings as JSON on the last line.
+    let warned = Part { number: "ACME.K2".into(), voltage: "24 V".into(), current: "50 A".into(), power: "40 W".into(), ..good.clone() };
+    let refused = Part { number: "acme.k1".into(), ..good.clone() };
+    let catalog = dir.join("catalog.json");
+    std::fs::write(&catalog, json!({ "catalog": { "id": "acme" }, "parts": [good, warned] }).to_string()).unwrap();
+    let file = catalog.to_string_lossy().to_string();
+    let found = run(&mut s, "check_parts", json!({ "path": file })).unwrap();
+    assert_eq!((found["errors"].clone(), found["findings"][0]["check"].clone()), (json!(0), json!("current_power")));
+    parts_folder::write(&openecraft_core::fsys::Native, &dir, &[refused]).unwrap();
+    let err = run(&mut s, "check_parts", json!({ "path": path })).unwrap_err();
+    let last: Value = serde_json::from_str(err.lines().last().unwrap()).unwrap();
+    assert_eq!((last["errors"].clone(), last["findings"][0]["check"].clone()), (json!(1), json!("number_case")));
+    // One check alone.
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": path, "check": "part" })).unwrap()["findings"], json!([]));
+    // Only parts meant for the shared parts of OpenECraft need a licence.
+    let own = temp_dir("check-parts-own");
+    parts_folder::write(&openecraft_core::fsys::Native, &own, &[Part { licence: String::new(), ..good }]).unwrap();
+    let own = own.to_string_lossy().to_string();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": own })).unwrap()["errors"], json!(0));
+    assert!(run(&mut s, "check_parts", json!({ "path": own, "shared": true })).unwrap_err().contains("licence"));
+    // A folder without parts/ (one level too deep) and a check that does not exist fail instead
+    // of passing with nothing checked.
+    let deep = dir.join("parts").to_string_lossy().to_string();
+    assert!(run(&mut s, "check_parts", json!({ "path": deep })).unwrap_err().contains("parts/"));
+    assert!(run(&mut s, "check_parts", json!({ "path": path, "check": "duplicates" })).unwrap_err().contains("number_case"));
+    // A `/` in the part number is kept; the file name writes it `%2F`.
+    let slash = temp_dir("check-parts-slash");
+    let gland = Part { description: "Cable gland".into(), manufacturer: "ACME".into(), licence: "Datasheet of ACME".into(), ..part("TB.LNPG/M63", "Contactors") };
+    parts_folder::write(&openecraft_core::fsys::Native, &slash, std::slice::from_ref(&gland)).unwrap();
+    assert!(slash.join("parts/TB/LNPG%2FM63.json").is_file());
+    let slash_path = slash.to_string_lossy().to_string();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": slash_path })).unwrap()["errors"], json!(0));
+    let catalog = slash.join("catalog.json");
+    std::fs::write(&catalog, json!({ "catalog": { "id": "tb" }, "parts": [gland] }).to_string()).unwrap();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": catalog.to_string_lossy() })).unwrap()["errors"], json!(0));
+}
+
+/// The findings of the gate are English in `openecraft-parts` and translated where they are shown.
+#[test]
+fn the_texts_of_the_quality_gate_are_translated() {
+    for &text in openecraft_parts::quality::TEXTS {
+        assert_ne!(openecraft_i18n::translate(text, openecraft_i18n::Lang::De), text, "catalog/cli/required.tsv lacks {text:?}");
+    }
 }

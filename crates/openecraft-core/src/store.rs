@@ -9,10 +9,10 @@
 use crate::archive::Conversion;
 use crate::changes::{ChangeSet, Input};
 use crate::fsys::{self, Fs};
-use crate::model::{Page, Project, FORMAT, NEWEST_FORMAT};
+use crate::model::{FileFormat, Page, Project, FORMAT, NEWEST_FORMAT};
 use crate::storage::{self, folder, Files};
 use openecraft_i18n::tr_fmt;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 
 pub mod cache;
@@ -26,7 +26,10 @@ pub mod layout;
 pub mod lease;
 pub mod library_sync;
 pub mod local;
+pub mod library_watch;
+pub mod parts_folder;
 pub mod parts_index;
+pub mod parts_zip;
 pub mod replay;
 pub mod share;
 
@@ -81,22 +84,27 @@ pub fn backup_original(path: &Path, conv: &Conversion, read: Option<&[u8]>) -> R
 
 /// Where [`backup_original`] keeps the original of `path` of the format `from` (`read`:
 /// the bytes of a file as they were read). Refused for a folder at the root of a drive.
-pub fn backup_path(path: &Path, from: u32, read: &[u8]) -> Result<PathBuf, String> {
+pub fn backup_path(path: &Path, from: FileFormat, read: &[u8]) -> Result<PathBuf, String> {
     if is_folder(path) { layout::backup_path(path, from) } else { Ok(crate::archive::backup_path(path, from, read)) }
 }
 
-/// Whether writing `prj` over a file of the format `from` raises it to the newest format, which
+/// Whether writing `prj` over a file of the format `from` raises it to a dated format, which
 /// the versions that wrote it cannot open. A file older than [`FORMAT`] was asked about when it
 /// was opened ([`Conversion::converted`]) and does not count.
-pub fn raises(from: u32, prj: &Project) -> bool {
-    (FORMAT..NEWEST_FORMAT).contains(&from) && prj.file_format() == NEWEST_FORMAT
+pub fn raises(from: FileFormat, prj: &Project) -> bool {
+    raises_to(from, prj.file_format(), NEWEST_FORMAT)
+}
+
+/// [`raises`] for a project written in `written` by a build whose newest format is `newest`.
+fn raises_to(from: FileFormat, written: FileFormat, newest: FileFormat) -> bool {
+    (FORMAT..written).contains(&from) && written.is_dated() && written <= newest
 }
 
 /// The format the project at `path` has on the disk when writing `prj` there raises it
 /// ([`raises`]); none when it does not, or there is no project yet.
-pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Option<u32> {
-    // The disk is read only for a project that needs the newest format.
-    if prj.file_format() != NEWEST_FORMAT {
+pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Option<FileFormat> {
+    // The disk is read only for a project that needs a dated format.
+    if !prj.file_format().is_dated() {
         return None;
     }
     let from = if layout::is_manifest(path) {
@@ -110,7 +118,7 @@ pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Opt
 
 /// Keeps the project at `path`, of the format `from`, as it is on the disk before it is written
 /// over in a newer format, beside it as [`backup_original`] does. Returns the copy.
-pub fn keep_original(path: &Path, from: u32) -> Result<PathBuf, String> {
+pub fn keep_original(path: &Path, from: FileFormat) -> Result<PathBuf, String> {
     use fsys::FileSystem as _;
     if is_folder(path) {
         return layout::keep_original(path, from);
@@ -160,6 +168,10 @@ pub struct Changeset {
     /// The files of the grouped kinds (`data/cables/…`) as the store held them before (the split
     /// of `old`): a folder merges a copy another program changed with them record by record.
     pub bases: Files,
+    /// The files of the snapshots of revisions and baselines a project folder writes beside the
+    /// records that name them (`storage::snapshots`, `revisions/…`): named by their content, never
+    /// changed or removed by a commit.
+    pub snapshots: Files,
 }
 
 impl Changeset {
@@ -187,15 +199,37 @@ impl Changeset {
     }
 
     /// [`Changeset::between_in`] after operations that changed the inputs `set` since the store
-    /// held `old` (a fold of the operation journal, plan 3.26 PR 2): only the pages they touched
-    /// are compared and written, and only those pages and the fields that differ of `old` are
-    /// split to find the files that go, so the cost follows what changed, not the project. The
-    /// whole project is compared when `set` does not name the pages ([`touched_pages`]).
+    /// held `old` (a fold of the operation journal, plan 3.26 PR 2 and PR 6): only the pages, fields
+    /// and device rows that changed are split, of `new` to write them and of `old` to find the files
+    /// that go. After operations on what pages hold alone, only the pages they touched are compared.
+    /// The device table is split whole when the rows changed are not known for certain
+    /// ([`device_rows`]); the whole project is compared when `set` does not name the pages
+    /// ([`touched_pages`]) or a project lacks ids of its devices.
     pub fn touched_in(old: &Project, new: &Project, set: &ChangeSet, present: storage::Present) -> Result<Changeset, String> {
-        let Some(pages) = touched_pages(old, new, set) else { return Changeset::between_in(Some(old), new, false, present) };
-        let (changed, kept) = storage::split_touched_in(new, old, &pages, present)?;
-        let fields = storage::other_fields(new, old);
-        let before = storage::split_scope(old, &pages, &fields, present)?;
+        let has_ids = |prj: &Project| prj.device_ids_current() && prj.device_tables_agree();
+        let Some(pages) = touched_pages(old, new, set).filter(|_| has_ids(old) && has_ids(new)) else {
+            return Changeset::between_in(Some(old), new, false, present);
+        };
+        let mut scope = storage::Scope { pages, ..Default::default() };
+        // What shows a tag whose id is another now is written again, though its text stays.
+        let moved = new.refs_moved_from(old);
+        // A step with any other operation ends by settling the texts bound to the devices and cables
+        // (`Project::settle_device_refs`), on pages and in fields that no operation names.
+        if !moved.is_empty() || set.iter().any(|input| !matches!(input, Input::Page(_))) {
+            let was: HashMap<u64, &Page> = old.pages.iter().map(|pg| (pg.id, pg)).collect();
+            scope.pages.extend(new.pages.iter().filter(|pg| moved.on(pg) || was.get(&pg.id).is_none_or(|was| *was != *pg)).map(|pg| pg.id));
+            scope.fields = storage::other_fields(new, old);
+            if !moved.is_empty() {
+                // The tables by device are keyed by the ids: the file of the id a tag had goes.
+                scope.fields.extend(Project::REF_FIELDS.into_iter().filter(|field| *field != "pages").chain(storage::BY_DEVICE));
+            }
+            if scope.fields.contains(&"devices") {
+                scope.devices = device_rows(old, new, set, present);
+                scope.fields.retain(|field| *field != "devices" || scope.devices.is_none());
+            }
+        }
+        let (changed, kept) = storage::split_scope(new, Some(old), &scope, present)?;
+        let (before, _) = storage::split_scope(old, None, &scope, present)?;
         Ok(Changeset::assemble(Some(old), new, changed, &kept, before, present))
     }
 
@@ -228,7 +262,7 @@ impl Changeset {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.pages.is_empty() && self.records.is_empty() && self.removed.is_empty() && self.files.is_empty()
+        self.pages.is_empty() && self.records.is_empty() && self.removed.is_empty() && self.files.is_empty() && self.snapshots.is_empty()
     }
 
     fn file_set(&mut self, path: &str) -> &mut Files {
@@ -258,6 +292,27 @@ pub fn touched_pages(old: &Project, new: &Project, set: &ChangeSet) -> Option<BT
     let mut pages: BTreeSet<u64> = set.iter().filter_map(|input| if let Input::Page(id) = input { Some(id) } else { None }).collect();
     pages.extend(was.symmetric_difference(&now));
     Some(pages)
+}
+
+/// The ids of the device rows that `set` names ([`ChangeSet::records`]); none when the table is to be split
+/// whole: `set` does not name the rows, a row beside them differs or has another id, or the store holds the
+/// table as one file.
+fn device_rows(old: &Project, new: &Project, set: &ChangeSet, present: storage::Present) -> Option<BTreeSet<u64>> {
+    let ids = set.records("devices")?;
+    // A row missed would never be written: those not named are compared.
+    fn beside<'a>(prj: &'a Project, ids: &'a BTreeSet<u64>) -> impl Iterator<Item = (Option<u64>, &'a crate::model::DeviceData)> {
+        prj.devices.iter().map(|(tag, row)| (prj.devices.id_of(tag.as_str()), row)).filter(|(id, _)| id.is_none_or(|id| !ids.contains(&id)))
+    }
+    if !beside(old, &ids).eq(beside(new, &ids)) || present("data/devices.json") {
+        return None;
+    }
+    // The last row of a group file went: a row that stays is written beside it, since a commit that removes
+    // files of the table and writes none has emptied it (`storage::kind_written`).
+    let mut ids = ids;
+    if !storage::has_rows_beside(new, &ids) {
+        ids.extend(new.devices.keys().next().and_then(|tag| new.names.get(tag.as_str()).copied()));
+    }
+    Some(ids)
 }
 
 pub trait ProjectStore {

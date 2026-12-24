@@ -64,9 +64,9 @@ pub fn crossed_wires(page: &Page, a: P, b: P) -> Vec<u64> {
 }
 
 /// Position along wire `w` (0..1) of its core stroke and designation: where a cable
-/// definition line of its cable crosses it, else at 30 %.
-pub fn core_position(page: &Page, w: &Wire) -> f32 {
-    page.cable_defs.iter().filter(|d| d.cable == w.cable).find_map(|d| wire_crossing(w, d.a, d.b).map(|(_, t)| t)).unwrap_or(0.3)
+/// definition line of `cable` crosses it, else at 30 %.
+pub fn core_position(page: &Page, w: &Wire, cable: &str) -> f32 {
+    page.cable_defs.iter().filter(|d| d.cable == cable).find_map(|d| wire_crossing(w, d.a, d.b).map(|(_, t)| t)).unwrap_or(0.3)
 }
 
 /// Core designations "1 2 … n", with a protective earth core "GNYE" at the end.
@@ -163,7 +163,7 @@ pub fn add(prj: &mut Project, page: usize, a: P, b: P, cable: &str) -> u64 {
 
 /// Text at the end of the line: cable tag, type, cores × cross-section.
 pub fn label(prj: &Project, page: &Page, def: &CableDef) -> Vec<String> {
-    let mut v = vec![crate::structure::relative(page, &def.cable)];
+    let mut v = vec![prj.structures.notation.show(&crate::structure::relative(page, &def.cable))];
     if let Some(c) = prj.cable(&def.cable) {
         if !c.cable_type.is_empty() {
             v.push(c.cable_type.clone());

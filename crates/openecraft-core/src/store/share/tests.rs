@@ -97,7 +97,7 @@ impl Program {
                             Confirmed::Unanswered => None,
                         },
                         Request::Fold => Some(Answer::Folded { seq: journal.seq() }),
-                        Request::Since { .. } => Some(Answer::Refused(String::new())),
+                        _ => Some(Answer::Refused(String::new())),
                     };
                     if let Some(answer) = answer {
                         incoming.answer(answer);
@@ -219,7 +219,7 @@ fn a_guest_takes_over_after_the_heartbeat_stopped_and_the_old_host_rejoins_it() 
     b_time.store(3 * MINUTE, Ordering::SeqCst);
     let b = host_of(open_at(&fs, &dir, 4, "c3d4", &b_clock));
     assert_eq!(b.lease().map(Held::n), Some(2));
-    assert_eq!(b.taken_over().map(|f| (f.n, f.client, f.session.clone())), Some((1, 3, "a1b2".to_string())));
+    assert_eq!(b.taken_over().iter().map(|f| (f.n, f.client, f.session.as_str())).collect::<Vec<_>>(), [(1, 3, "a1b2")]);
     assert!(fs.is_dir(&dir.join(SAVE_DIR).join(STALE_DIR).join("1")));
     // It replays the old host's journal up to its last complete line and numbers after it.
     let pending = taken_over_lines(&*fs, &dir, &b).unwrap();
@@ -321,7 +321,7 @@ fn the_new_host_replays_the_lines_of_a_host_whose_program_still_holds_them() {
     old.flush().unwrap();
     let session = old.session().to_string();
     assert!(replay::pending(&*fs, &dir).unwrap().is_empty(), "left to its program on one computer");
-    let pending = replay::pending_taken_over(&*fs, &dir, Some((3, &session))).unwrap();
+    let pending = replay::pending_taken_over(&*fs, &dir, &[(3, &session)]).unwrap();
     assert_eq!(pending.max_seq(), 1, "the lease says who writes, not the lock");
     drop(old);
     _ = std::fs::remove_dir_all(&dir);
@@ -460,7 +460,9 @@ fn a_machine_without_the_key_holds_only_a_few_connections_of_the_host() {
 #[test]
 fn a_guest_that_cannot_write_to_the_folder_follows_the_host_but_changes_nothing() {
     let fs: Fs = MemoryFs::shared();
-    let dir = plant(&fs);
+    // A folder of its own: the admissions a program keeps are by folder, and other tests run at once.
+    let dir = PathBuf::from("/share/reader");
+    fs.create_dir_all(&dir).unwrap();
     let (_, time) = clock(0);
     let program = Program::serve(host_of(open_at(&fs, &dir, 3, "a1b2", &time)), Journal::open(fs.clone(), &dir, 3).unwrap());
     let file = lease::current(&*fs, &dir).unwrap().unwrap().1.unwrap();
@@ -469,18 +471,19 @@ fn a_guest_that_cannot_write_to_the_folder_follows_the_host_but_changes_nothing(
     assert!(matches!(reader.since(0, 0), Ok(Answer::Gap { .. })), "it follows the host");
     assert!(matches!(reader.apply(&txn("delete_page")), Err(Failed::NotAdmitted(_))));
     assert_eq!(reader.fold(), Ok(0), "a fold writes only what the host journaled: it needs no admission");
-    // A guest that can write leaves the hash of its secret in the folder, never the secret.
+    // A guest that can write leaves the public key of its user on its computer in the folder.
     let writer = Client::on_share(&*fs, &dir, &file).unwrap();
     let admissions = fs.list(&guests_dir(&dir, 1)).unwrap();
     assert_eq!(admissions.len(), 1);
     let held = String::from_utf8(fs.read(&admissions[0].path).unwrap()).unwrap();
     assert_eq!(writer.apply(&txn("rename_page")), Ok(1));
     assert_eq!(writer.fold(), Ok(1));
-    // What the reader finds in the folder lets it in no more: the hash is no secret.
-    let copied = Admission { id: admissions[0].name.clone(), secret: wire::Secret::from_hex(&held).unwrap() };
-    let forged = Client::on_share_at(&file, "", Some(copied)).unwrap();
+    assert_eq!(held, format!("ed25519 {}", peer::device().unwrap().public()));
+    // What another computer finds in the folder lets it in no more: it cannot prove that key.
+    let copied = Admission { id: admissions[0].name.clone(), held };
+    let forged = Client::on_share_at(&file, "", Some(copied)).unwrap().with_device(Arc::new(peer::Device::generate("eve", "PC-6").unwrap()));
     assert!(matches!(forged.apply(&txn("delete_page")), Err(Failed::NotAdmitted(_))));
-    let named = Admission { id: "../../plant".into(), secret: wire::Secret::random().unwrap() };
+    let named = Admission { id: "../../plant".into(), held: format!("ed25519 {}", peer::device().unwrap().public()) };
     assert!(matches!(Client::on_share_at(&file, "", Some(named)).unwrap().apply(&txn("delete_page")), Err(Failed::NotAdmitted(_))));
     let (host, _journal) = program.end();
     assert_eq!(lines(&fs, &dir), [(1, "rename_page".to_string())], "only the guest that could write changed the project");
@@ -521,9 +524,11 @@ fn slow_handshakes_of_a_machine_without_the_key_do_not_keep_a_guest_out() {
 }
 
 #[test]
-fn a_program_keeps_its_admission_for_the_joins_of_one_session_and_a_removed_one_admits_no_more() {
+fn a_program_keeps_its_admission_for_the_joins_of_one_run_and_a_removed_one_admits_no_more() {
     let fs: Fs = MemoryFs::shared();
-    let dir = plant(&fs);
+    // A folder of its own: the admissions a program keeps are by folder, and other tests run at once.
+    let dir = PathBuf::from("/share/keeps");
+    fs.create_dir_all(&dir).unwrap();
     let (_, time) = clock(0);
     let host = host_of(open_at(&fs, &dir, 3, "a1b2", &time));
     let file = lease::current(&*fs, &dir).unwrap().unwrap().1.unwrap();
@@ -531,26 +536,33 @@ fn a_program_keeps_its_admission_for_the_joins_of_one_session_and_a_removed_one_
         assert!(Client::on_share(&*fs, &dir, &file).is_some());
     }
     let admissions = fs.list(&guests_dir(&dir, 1)).unwrap();
-    assert_eq!(admissions.len(), 1, "one admission for the joins of one session");
+    assert_eq!(admissions.len(), 1, "one admission for the joins of one run");
+    // The next host of the folder gets the same one, unless it was removed from its folder.
+    let of = |n| Admission::of(&*fs, &guests_dir(&dir, n), &peer::device().unwrap()).unwrap().id;
+    assert!(of(2) == admissions[0].name && of(2) == of(2));
+    fs.remove_file(&guests_dir(&dir, 2).join(&admissions[0].name)).unwrap();
+    assert_ne!(of(2), admissions[0].name, "a removed one is not written again");
     // The host reads an admission again after a moment: one removed from the folder admits no more.
-    let admission = Admission::write_in(&*fs, &guests_dir(&dir, 1)).unwrap();
+    let admission = Admission::write_in(&*fs, &guests_dir(&dir, 1), &peer::device().unwrap()).unwrap();
     let admit = Admit { ttl: Duration::ZERO, ..Admit::new(fs.clone(), &dir, 1) };
-    assert_eq!(admit.admits(&admission.token()), Some(true));
+    assert_eq!(admit.admits(&admission.token(), &peer::device().unwrap().public()), Some(true));
+    assert_eq!(admit.admits(&admission.token(), &peer::Device::generate("eve", "PC-6").unwrap().public()), Some(false), "only on a connection of the key it names");
     fs.remove_file(&guests_dir(&dir, 1).join(&admission.id)).unwrap();
-    assert_eq!(admit.admits(&admission.token()), Some(false), "revoked at once, not at the next host");
+    assert_eq!(admit.admits(&admission.token(), &peer::device().unwrap().public()), Some(false), "revoked at once, not at the next host");
     drop(host);
 }
 
-/// A share whose reads fail while `failing` is set, other than with `NotFound` (a reconnect of SMB).
+/// A share whose reads of the files that end with `of` fail while `failing` is set, other than with `NotFound` (a reconnect of SMB).
 #[derive(Debug)]
 struct Hiccup {
     fs: Arc<MemoryFs>,
     failing: AtomicBool,
+    of: &'static str,
 }
 
 impl FileSystem for Hiccup {
     fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
-        if self.failing.load(Ordering::SeqCst) {
+        if self.failing.load(Ordering::SeqCst) && path.to_string_lossy().ends_with(self.of) {
             return Err(io::Error::new(io::ErrorKind::TimedOut, "the share does not answer"));
         }
         self.fs.read(path)
@@ -590,18 +602,21 @@ impl FileSystem for Hiccup {
 #[test]
 fn an_admission_the_share_cannot_read_for_a_moment_is_not_taken_for_a_removed_one() {
     let memory = MemoryFs::shared();
-    let hiccup = Arc::new(Hiccup { fs: Arc::clone(&memory), failing: AtomicBool::new(false) });
+    let hiccup = Arc::new(Hiccup { fs: Arc::clone(&memory), failing: AtomicBool::new(false), of: "" });
     let fs: Fs = hiccup.clone();
     let dir = plant(&fs);
-    let admission = Admission::write_in(&*fs, &guests_dir(&dir, 1)).unwrap();
+    let admission = Admission::write_in(&*fs, &guests_dir(&dir, 1), &peer::device().unwrap()).unwrap();
     let admit = Admit { ttl: Duration::ZERO, ..Admit::new(fs.clone(), &dir, 1) };
-    assert_eq!(admit.admits(&admission.token()), Some(true));
+    assert_eq!(admit.admits(&admission.token(), &peer::device().unwrap().public()), Some(true));
     hiccup.failing.store(true, Ordering::SeqCst);
-    assert_eq!(admit.admits(&admission.token()), Some(true), "what the host read before holds while the share does not answer");
+    assert_eq!(admit.admits(&admission.token(), &peer::device().unwrap().public()), Some(true), "what the host read before holds while the share does not answer");
     hiccup.failing.store(false, Ordering::SeqCst);
     memory.remove_file(&guests_dir(&dir, 1).join(&admission.id)).unwrap();
-    assert_eq!(admit.admits(&admission.token()), Some(false), "one removed admits no more");
+    assert_eq!(admit.admits(&admission.token(), &peer::device().unwrap().public()), Some(false), "one removed admits no more");
 }
+
+/// The connections a flooding thread of a test keeps open at once.
+const FLOOD_KEPT: usize = 32;
 
 #[test]
 fn connections_of_one_address_that_reconnect_fast_take_few_places_of_the_listener() {
@@ -613,20 +628,22 @@ fn connections_of_one_address_that_reconnect_fast_take_few_places_of_the_listene
     let file = lease::current(&*fs, &dir).unwrap().unwrap().1.unwrap();
     let port: u16 = file.address.rsplit_once(':').unwrap().1.parse().unwrap();
     let stop = Arc::new(AtomicBool::new(false));
-    // A machine without the key opens connections as fast as it can and keeps them open.
+    // A machine without the key opens connections as fast as it can and keeps the last of them
+    // open (a few, not thousands: the files of this program are shared with the tests beside it,
+    // 1024 in a container).
     let flooding: Vec<JoinHandle<()>> = (0..4)
         .map(|_| {
             let stop = Arc::clone(&stop);
             std::thread::spawn(move || {
-                let mut open = Vec::new();
-                while !stop.load(Ordering::SeqCst) && open.len() < 1500 {
+                let mut open = std::collections::VecDeque::new();
+                while !stop.load(Ordering::SeqCst) {
                     if let Ok(mut peer) = std::net::TcpStream::connect(("127.0.0.1", port)) {
                         _ = peer.write_all(wire::MAGIC);
-                        open.push(peer);
+                        open.push_back(peer);
                     }
-                }
-                while !stop.load(Ordering::SeqCst) {
-                    std::thread::sleep(Duration::from_millis(5));
+                    if open.len() > FLOOD_KEPT {
+                        open.pop_front();
+                    }
                 }
             })
         })
@@ -641,4 +658,188 @@ fn connections_of_one_address_that_reconnect_fast_take_few_places_of_the_listene
     flooding.into_iter().for_each(|t| t.join().unwrap());
     assert!(most <= 2 * local::HANDSHAKES_PER_ADDRESS, "one address held {most} places of the listener");
     drop(host);
+}
+
+#[test]
+fn the_lease_keeps_the_time_of_the_share_not_that_of_the_computers() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = plant(&fs);
+    // The memory file system dates its files from the start of its clock, decades before the
+    // clocks of these two computers, which are a day apart.
+    let options = Options { share_time: true, check_clock: true, ..Options::loopback() };
+    let at = crate::uuid::now_ms();
+    let (_, slow) = clock(at);
+    let host = host_of(open(fs.clone(), &dir, &me(3, "a1b2"), &options, slow, Arc::new(|| {})).unwrap());
+    let file = lease::current(&*fs, &dir).unwrap().unwrap().1.unwrap();
+    assert!(file.heartbeat < MINUTE, "{}", file.heartbeat);
+    assert_eq!(host.confirm(), Ok(()));
+    let (_, fast) = clock(at + 24 * 60 * MINUTE);
+    let opened = open(fs.clone(), &dir, &me(4, "c3d4"), &options, fast, Arc::new(|| {})).unwrap();
+    assert!(guest_of(opened).is_on_share(), "the host is alive: joined, not taken over");
+    assert_eq!(host.confirm(), Ok(()));
+}
+
+#[test]
+fn a_session_file_whose_session_names_a_path_is_not_read_and_no_cut_leaves_the_journal() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = plant(&fs);
+    // A writer of the share plants a session file of a host long gone, whose session climbs out of the folder.
+    let planted = SessionFile { v: 1, n: 7, session: "../../../x".into(), client: 3, computer: "pc-9".into(), ..SessionFile::default() };
+    fs.create_dir_all(&dir.join(local::SESSION_DIR)).unwrap();
+    fs.write(&dir.join(local::SESSION_DIR).join("7.json"), &serde_json::to_vec(&planted).unwrap()).unwrap();
+    assert_eq!(lease::current(&*fs, &dir).unwrap().map(|(n, file)| (n, file.is_none())), Some((7, true)), "read as a file that cannot be read");
+    let (_, later) = clock(10 * MINUTE);
+    let host = host_of(open_at(&fs, &dir, 4, "c3d4", &later));
+    assert!(host.taken_over().is_empty(), "its session is not taken over");
+    taken_over_lines(&*fs, &dir, &host).unwrap();
+    assert!(!fs.exists(Path::new("/x.cut")) && !fs.exists(&dir.join("x.cut")));
+    // The journal names no file by a session that is not one.
+    assert_eq!(journal::cut_name(3, "../x"), None);
+    assert_eq!(journal::cut_name(3, "a1b2-c_3").as_deref(), Some("3-a1b2-c_3.cut"));
+    assert!(journal::write_cut(&*fs, &dir, 3, "..\\x", 1).is_err());
+    assert_eq!(journal::cut(&*fs, &dir, 3, "../x"), None);
+    assert!(!journal::is_session_name(&"a".repeat(65)) && !journal::is_session_name("a/b") && journal::is_session_name("0123abcd"));
+    drop(host);
+}
+
+#[test]
+fn a_host_whose_clock_is_far_off_the_shares_confirms_no_guests_transaction() {
+    let open_with = |at: u64| {
+        let fs: Fs = MemoryFs::shared();
+        let dir = plant(&fs);
+        let (_, time) = clock(at);
+        let options = Options { check_clock: true, ..Options::loopback() };
+        (host_of(open(fs.clone(), &dir, &me(3, "a1b2"), &options, time, Arc::new(|| {})).unwrap()), fs)
+    };
+    // The memory file system dates its files at the start of its clock.
+    let (near, _fs) = open_with(1_000);
+    assert_eq!(near.confirm(), Ok(()));
+    // Ten minutes ahead of the share: another program may take the folder over by its own clock
+    // while this one still believes it holds it.
+    let (far, _fs) = open_with(10 * MINUTE);
+    assert!(matches!(far.confirm(), Err(LeaseError::Io(why)) if why.contains("600")), "{:?}", far.confirm());
+    drop((near, far));
+}
+
+/// What another user puts in the place of an admission is no admission, is not read whole and is not kept.
+#[test]
+fn a_file_that_is_no_admission_is_read_no_further_than_one_and_not_kept() {
+    let memory = MemoryFs::shared();
+    let hiccup = Arc::new(Hiccup { fs: Arc::clone(&memory), failing: AtomicBool::new(false), of: "" });
+    let fs: Fs = hiccup.clone();
+    let dir = plant(&fs);
+    let own = peer::device().unwrap().public();
+    let admission = Admission::write_in(&*fs, &guests_dir(&dir, 1), &peer::device().unwrap()).unwrap();
+    let admit = Admit { ttl: Duration::ZERO, ..Admit::new(fs.clone(), &dir, 1) };
+    let file = guests_dir(&dir, 1).join(&admission.id);
+    // Longer than an admission, though it starts like one: told by its length alone (its bytes cannot be read here).
+    memory.write(&file, format!("ed25519 {own}{}", " ".repeat(ADMISSION_MAX as usize)).as_bytes()).unwrap();
+    hiccup.failing.store(true, Ordering::SeqCst);
+    assert_eq!(admit.admits(&admission.token(), &own), Some(false));
+    hiccup.failing.store(false, Ordering::SeqCst);
+    memory.write(&file, b"no admission").unwrap();
+    assert_eq!(admit.admits(&admission.token(), &own), Some(false));
+    assert!(admit.known.lock().unwrap().is_empty(), "nothing of it is kept");
+    // A folder in its place, too.
+    memory.remove_file(&file).unwrap();
+    memory.create_dir_all(&file).unwrap();
+    assert_eq!(admit.admits(&admission.token(), &own), Some(false));
+}
+
+#[test]
+fn the_guests_of_a_terminal_server_all_follow_the_host_from_one_address() {
+    const GUESTS: usize = 16;
+    const EDITS: usize = 1;
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/share/terminal");
+    fs.create_dir_all(&dir).unwrap();
+    let (_, time) = clock(0);
+    let program = Program::serve(host_of(open_at(&fs, &dir, 3, "a1b2", &time)), Journal::open(fs.clone(), &dir, 3).unwrap());
+    let file = lease::current(&*fs, &dir).unwrap().unwrap().1.unwrap();
+    // Each follows the host and sends at the same time, as an editor does: two connections.
+    let threads: Vec<_> = (0..GUESTS)
+        .flat_map(|_| {
+            let client = Client::on_share(&*fs, &dir, &file).unwrap();
+            let sender = client.clone();
+            let follow = std::thread::spawn(move || {
+                let (mut after, start) = (0, Instant::now());
+                while after < (GUESTS * EDITS) as u64 && start.elapsed() < Duration::from_secs(300) {
+                    match client.since(after, 1) {
+                        Ok(Answer::Since { txns, .. }) => after = txns.last().map_or(after, |(seq, _)| *seq),
+                        other => return Err(format!("{other:?}")),
+                    }
+                }
+                Ok(after)
+            });
+            let send = std::thread::spawn(move || (0..EDITS).try_for_each(|_| sender.apply(&txn("edit")).map(|_| ())).map(|()| (GUESTS * EDITS) as u64).map_err(|e| format!("{e:?}")));
+            [follow, send]
+        })
+        .collect();
+    for thread in threads {
+        assert_eq!(thread.join().unwrap(), Ok((GUESTS * EDITS) as u64), "no guest takes the host for gone");
+    }
+    drop(program.end());
+}
+
+#[test]
+fn the_lines_of_a_host_asleep_are_taken_over_after_a_host_that_never_read_them() {
+    let dir = std::env::temp_dir().join(format!("openecraft-share-between-{}", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    let fs = crate::fsys::native();
+    fs.create_dir_all(&dir).unwrap();
+    let mut old = Journal::open(fs.clone(), &dir, 3).unwrap();
+    let session = old.session().to_string();
+    let at = |minutes: u64| clock(crate::uuid::now_ms() + minutes * MINUTE).1;
+    let a = host_of(open_at(&fs, &dir, 3, &session, &at(0)));
+    assert_eq!(record(&a, &mut old, &txn("before the sleep")), Confirmed::Applied(1));
+    // One takes the folder over and gives it back before it read a line; the next reads them.
+    drop(host_of(open_at(&fs, &dir, 4, "c3d4", &at(10))));
+    let c = host_of(open_at(&fs, &dir, 5, "e5f6", &at(10)));
+    assert_eq!(taken_over_lines(&*fs, &dir, &c).unwrap().max_seq(), 1);
+    assert_eq!(journal::cut(&*fs, &dir, 3, &session), Some(1));
+    // A line the first writes after that is its own to send: the next host leaves the cut where it is.
+    old.record(&txn("after the wake")).unwrap();
+    old.flush().unwrap();
+    let d = host_of(open_at(&fs, &dir, 6, "a7b8", &at(20)));
+    assert_eq!(taken_over_lines(&*fs, &dir, &d).unwrap().max_seq(), 1);
+    assert_eq!(journal::cut(&*fs, &dir, 3, &session), Some(1));
+    drop((a, c, d, old));
+    _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_cut_of_a_host_whose_lines_were_folded_is_the_folded_number() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = plant(&fs);
+    let a = host_of(open_at(&fs, &dir, 3, "a1b2", &clock(0).1));
+    // It folded its lines up to 5, which are gone from the journal.
+    journal::write_seq(&*fs, &dir, 5).unwrap();
+    let b = host_of(open_at(&fs, &dir, 4, "c3d4", &clock(3 * MINUTE).1));
+    assert!(taken_over_lines(&*fs, &dir, &b).unwrap().is_empty());
+    assert_eq!(journal::cut(&*fs, &dir, 3, "a1b2"), Some(5));
+    drop((a, b));
+}
+
+#[test]
+fn a_new_host_that_cannot_read_a_segment_records_no_cut_and_replays_its_lines_at_the_next_try() {
+    let memory = MemoryFs::shared();
+    let hiccup = Arc::new(Hiccup { fs: Arc::clone(&memory), failing: AtomicBool::new(false), of: ".jsonl" });
+    let fs: Fs = memory;
+    let dir = plant(&fs);
+    let mut old = Journal::open(fs.clone(), &dir, 3).unwrap();
+    let session = old.session().to_string();
+    let a = host_of(open_at(&fs, &dir, 3, &session, &clock(0).1));
+    assert_eq!(record(&a, &mut old, &txn("before the sleep")), Confirmed::Applied(1));
+    let b = host_of(open_at(&fs, &dir, 4, "c3d4", &clock(3 * MINUTE).1));
+    let segment = journal::segments(&*fs, &dir).unwrap().segments[0].name.clone();
+    hiccup.failing.store(true, Ordering::SeqCst);
+    let why = openecraft_i18n::io_error(&taken_over_lines(&*hiccup, &dir, &b).unwrap_err());
+    assert!(why.contains(&segment) && why.contains("the share does not answer"), "{why}");
+    assert_eq!(journal::cut(&*fs, &dir, 3, &session), None);
+    let opened = Journal::open(hiccup.clone(), &dir, 4).map(|_| ()).unwrap_err();
+    assert!(openecraft_i18n::io_error(&opened).contains(&segment), "a next try names the file too: {opened}");
+    hiccup.failing.store(false, Ordering::SeqCst);
+    assert_eq!(taken_over_lines(&*hiccup, &dir, &b).unwrap().max_seq(), 1);
+    assert_eq!(journal::cut(&*fs, &dir, 3, &session), Some(1));
+    drop((a, b));
 }

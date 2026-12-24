@@ -42,12 +42,29 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // `batch` runs plugin commands as one step of the session's undo history; 122 to 128: the
     // workspace tools read and write the workspace files of the editor, which belong to no
     // project; 129 and 130: `import_system_dictionary` and `system_dictionary` read and write
-    // the system dictionary of this computer, which all projects share; 131: `fold_journal` asks
-    // the editor that hosts a project folder to fold, for the pre-commit hook; 132: `plugin_pane`
-    // reads the panes of the plugins, which are no commands; 133: `library_history` reads the history
-    // segments of a project folder on disk; 134: `sync_library` reads another folder's library
-    // files and history.
-    assert!(all().count() <= 134, "the project commands are plugin commands: {}", all().count());
+    // the system dictionary of this computer, which all projects share; 131: `plugin_pane`
+    // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
+    // segments of a project folder on disk; 133: `sync_library` reads another folder's library
+    // files and history; 134: `check_parts` reads a parts folder or catalog file on disk. 131: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
+    // are commands of the plugin `report_blocks`. 132: `run_code` runs plugin commands from
+    // a script as one step of the session's undo history, like `batch`. 133: `project_history`
+    // reads the history segments of a project folder on disk; 134:
+    // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32).
+    // 135: `generate_from_specification_file` reads a specification sheet on disk (roadmap 6.9);
+    // 136: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
+    // 137: `apply_library_files` reads the library files of a project folder on disk (roadmap 3.5);
+    // 138: `open_shared_project` asks the project server for a project and the rights on it (roadmap 4.11).
+    // 139: `setup_git` writes the git settings of a project folder's repository (roadmap 3.12);
+    // 140 to 145: the branch tools read and write `branches/` of a project folder and switch the session's project (roadmap 3.12);
+    // 146: `fold_journal` asks the program that hosts a project folder to fold (roadmap 3.26);
+    // 147: `replay_conflicts` reads the conflicts of the replay that opening the project folder kept in the session;
+    // 148: `take_replayed` takes the journal's values of those conflicts.
+    // 149: `clean_history` drops old segments of the history of a project folder on disk (roadmap 3.15);
+    // 150 to 152: `share_requests`, `share_approve` and `share_deny` answer the computers that ask to
+    // join the project folder this server hosts (roadmap 3.26);
+    // 153: `share_confirm_host` confirms a host of a share the keys met warn of (roadmap 3.26);
+    // 154 to 157: the tools that install, list, update and remove external plugins in a folder of this computer (roadmap 2.51).
+    assert!(all().count() <= 157, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -280,4 +297,51 @@ fn the_editor_offers_every_tool_or_says_why_not() {
     for (name, _) in HEADLESS_ONLY {
         assert!(name.ends_with('*') || find(name).is_some(), "{name} is no tool of the headless server");
     }
+}
+
+/// The agent skill set (`skill/`, roadmap 3.21): every kind of file the skill lists has a
+/// context file, and every command a context file names under `## Commands` exists.
+#[test]
+fn the_skill_names_only_commands_that_exist() {
+    let skill = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skill");
+    let read = |p: &std::path::Path| std::fs::read_to_string(p).unwrap_or_else(|e| panic!("{}: {e}", p.display())).replace("\r\n", "\n");
+    let main = read(&skill.join("SKILL.md"));
+    let linked: Vec<&str> = main.split("](files/").skip(1).map(|rest| rest.split(')').next().unwrap()).collect();
+    let mut files: Vec<String> = std::fs::read_dir(skill.join("files")).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+    files.sort();
+    let mut listed: Vec<String> = linked.iter().map(|s| s.to_string()).collect();
+    listed.sort();
+    listed.dedup();
+    assert_eq!(listed, files, "the table of SKILL.md lists every context file");
+    let s = session();
+    let mut named = 0;
+    for (name, text) in std::iter::once(("SKILL.md".to_string(), main.clone())).chain(files.iter().map(|f| (f.clone(), read(&skill.join("files").join(f))))) {
+        let section = text.split("\n## Commands\n").nth(1).unwrap_or_else(|| panic!("{name} has no section ## Commands"));
+        let commands: Vec<&str> = section.lines().filter_map(|l| l.strip_prefix("- `")).map(|l| l.split('`').next().unwrap()).collect();
+        assert!(!commands.is_empty(), "{name} names no command");
+        for command in commands {
+            assert!(lookup(&s, command).is_some(), "{name} names the command {command}, which does not exist");
+            named += 1;
+        }
+    }
+    assert!(named > 20, "{named}");
+}
+
+/// The schemas of the skill (`skill/schemas/`, roadmap 3.21 PR 2) are those `file_schemas` writes:
+/// one per kind of file, learnt from the demo and the example projects. After a change of the
+/// files or the examples: `cargo run -p openecraft-cli -- file_schemas --path skill/schemas`.
+#[test]
+fn the_skill_has_the_schema_of_every_kind_of_file() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skill/schemas");
+    let generated = super::files::schemas(&openecraft_core::model::Project::default()).unwrap();
+    let mut committed: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+    committed.sort();
+    let mut named: Vec<String> = generated.keys().map(|kind| format!("{kind}.schema.json")).collect();
+    named.sort();
+    assert_eq!(committed, named, "skill/schemas/ holds one file per kind of file: run file_schemas --path skill/schemas");
+    for (kind, text) in &generated {
+        let file = std::fs::read_to_string(dir.join(format!("{kind}.schema.json"))).unwrap().replace("\r\n", "\n");
+        assert!(&file == text, "skill/schemas/{kind}.schema.json differs from the generated one: run file_schemas --path skill/schemas");
+    }
+    assert!(generated["page"].contains("\"properties\""), "the pages of the examples are learnt");
 }

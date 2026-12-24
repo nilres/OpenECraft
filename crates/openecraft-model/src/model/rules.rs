@@ -102,6 +102,8 @@ pub enum Scope {
     Cable,
     Connection,
     Potential,
+    /// Enclosures of the panel layout with the field grid of their panels.
+    Enclosure,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -200,7 +202,7 @@ impl Op {
 }
 
 impl Scope {
-    pub const ALL: [Scope; 7] = [Scope::Project, Scope::Page, Scope::Device, Scope::Part, Scope::Cable, Scope::Connection, Scope::Potential];
+    pub const ALL: [Scope; 8] = [Scope::Project, Scope::Page, Scope::Device, Scope::Part, Scope::Cable, Scope::Connection, Scope::Potential, Scope::Enclosure];
 
     pub fn title(self) -> &'static str {
         match self {
@@ -211,19 +213,24 @@ impl Scope {
             Scope::Cable => tr("Cables"),
             Scope::Connection => tr("Connections"),
             Scope::Potential => tr("Potentials"),
+            Scope::Enclosure => tr("Enclosures"),
         }
     }
 
-    /// Fields of the items (besides `tech:<name>` of parts and `prop:<name>` of the project).
+    /// Fields of the items (besides `tech:<name>` of parts and enclosures and `prop:<name>` of the project).
     pub fn fields(self) -> &'static [&'static str] {
         match self {
             Scope::Project => &["name", "description", "company", "creator", "date", "revision"],
             Scope::Page => &["name", "description", "function", "location", "kind"],
             Scope::Device => &["tag", "description", "part", "parts", "manufacturer"],
-            Scope::Part => &["number", "type_number", "order_number", "manufacturer", "supplier", "description", "group", "certificates", "voltage", "current", "power", "datasheet"],
+            Scope::Part => &["number", "type_number", "order_number", "manufacturer", "supplier", "description", "group", "certificates", "voltage", "current", "power", "power_loss", "datasheet"],
             Scope::Cable => &["tag", "type", "cores", "cross_section", "length", "part", "shielded", "bus"],
             Scope::Connection => &["potential", "kind", "color", "cross_section", "cable", "number", "from", "to"],
             Scope::Potential => &["name", "kind", "voltage", "color", "cross_section", "description"],
+            Scope::Enclosure => &[
+                "name", "part", "manufacturer", "width", "height", "depth", "panels", "meter_places", "mountings", "reserve_places", "control_places", "module_spaces", "apz", "rfz", "networks",
+                "grid_country", "grid_operator",
+            ],
         }
     }
 }

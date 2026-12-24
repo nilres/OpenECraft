@@ -4,12 +4,12 @@ use super::{edit_copy, optional, param, Args, Kind, Param, Tool};
 use crate::session::{Session, Upgrade};
 use openecraft_core::model::*;
 use openecraft_core::sample;
-use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, SET_PROJECT_INFO, UNDO};
+use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, RUN_CODE, SET_PROJECT_INFO, UNDO};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 const DISCARD: Param = optional("discard", Kind::Bool, tr_const!("Discard unsaved changes of the open project"));
-pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak"));
+pub(super) const UPGRADE: Param = optional("upgrade", Kind::Bool, tr_const!("Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"));
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -47,6 +47,13 @@ pub static TOOLS: &[Tool] = &[
         run: open_project,
     },
     Tool {
+        name: "open_shared_project",
+        help: tr_const!("Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the project on the project server")), DISCARD],
+        needs_project: false,
+        run: open_shared_project,
+    },
+    Tool {
         name: "import_project",
         help: tr_const!("Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path"),
         params: &[
@@ -64,11 +71,12 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Imports a file of another system into the open project, e.g. a device list: matches its records to the objects by their foreign key, else by device tag, and lists what would be added and changed; with dry_run false it makes the change as one undo step and records the foreign keys of the new devices"),
         params: &[
             param("path", Kind::Str, tr_const!("File of the other system, e.g. a device list (.csv)")),
-            optional("merger", Kind::Str, tr_const!("Name of the import (default: chosen by the extension)")),
+            optional("merger", Kind::Str, tr_const!("Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)")),
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
-            optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
-            optional("scheme", Kind::Str, tr_const!("Import scheme of the project that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
+            optional("overwrite", Kind::Bool, tr_const!("Also take over values changed on both sides since the last export")),
+            optional("only", Kind::Str, tr_const!("Imports only the rows of these keys (device tags, part numbers, pages), separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
+            optional("scheme", Kind::Str, tr_const!("Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
         run: import_into,
@@ -76,7 +84,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "save_project",
         help: tr_const!("Saves the project to its file or to a new path"),
-        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it"))],
+        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"))],
         needs_project: true,
         run: save_project,
     },
@@ -89,9 +97,24 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool { name: PROJECT_INFO.name, help: PROJECT_INFO.help, params: PROJECT_INFO.params, needs_project: true, run: project_info },
     Tool { name: SET_PROJECT_INFO.name, help: SET_PROJECT_INFO.help, params: SET_PROJECT_INFO.params, needs_project: true, run: set_project_info },
+    Tool {
+        name: "replay_conflicts",
+        help: tr_const!("Lists the changes of the operation journal that opening the project folder replayed over files changed meanwhile (a git pull, another program) and that conflict with them, per object and property: the files' value, which the project kept, the journal's value and whether it can be taken (take_replayed)"),
+        params: &[],
+        needs_project: true,
+        run: replay_conflicts,
+    },
+    Tool {
+        name: "take_replayed",
+        help: tr_const!("Decides the conflicts of the replay of the operation journal (replay_conflicts): the ones picked take the journal's value as one step that can be undone, the others keep the files' value; the list is empty afterwards"),
+        params: &[optional("take", Kind::Str, tr_const!("Indices of the conflicts that take the journal's value, separated by ','; none: all keep the files' value"))],
+        needs_project: true,
+        run: take_replayed,
+    },
     Tool { name: UNDO.name, help: UNDO.help, params: UNDO.params, needs_project: true, run: undo },
     Tool { name: REDO.name, help: REDO.help, params: REDO.params, needs_project: true, run: redo },
     Tool { name: BATCH.name, help: BATCH.help, params: BATCH.params, needs_project: true, run: batch },
+    Tool { name: RUN_CODE.name, help: RUN_CODE.help, params: RUN_CODE.params, needs_project: true, run: run_code },
 ];
 
 fn ensure_unsaved_ok(s: &Session, a: &Args) -> Result<(), String> {
@@ -172,7 +195,7 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
     let conv = s.open_as(a.req("path"), if a.flag("upgrade") { Upgrade::Agreed } else { Upgrade::Ask })?;
     let mut out = summary(s)?;
-    out["format"] = json!(conv.from);
+    out["format"] = conv.from.shown();
     if let Some(note) = conv.message() {
         out["conversion"] = json!(note);
     }
@@ -180,9 +203,22 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(note) = s.not_written() {
         out["not_written"] = json!(note);
     }
+    if !s.replay_conflicts().is_empty() {
+        out["replay_conflicts"] = json!(s.replay_conflicts().len());
+    }
     add_changed(s, &mut out)?;
     add_copy(s, &mut out);
+    // Not asked here: the command that takes the sizes over is named.
+    if !openecraft_core::text_sizes::is_iso(s.project()?) {
+        out["text_heights"] = json!(tr("This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers"));
+    }
     Ok(out)
+}
+
+fn open_shared_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    ensure_unsaved_ok(s, a)?;
+    s.open_shared(a.req("name"))?;
+    summary(s)
 }
 
 /// A project folder that looks like a copy made by hand of another one (`copy_of`, the
@@ -267,12 +303,21 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
+    use openecraft_api::Merge;
+    use openecraft_core::analysis::Analysis;
     use openecraft_core::interchange::{self, Action};
     let path = a.req("path");
     let known = || s.plugins.mergers().map(|m| format!("{} (.{})", m.name, m.extensions.join(", ."))).collect::<Vec<_>>().join("; ");
     let merger = match a.str("merger") {
         Some(name) => s.plugins.merger(name).ok_or_else(|| tr_fmt!("No import named {} (imports: {})", name, known()))?,
-        None => s.plugins.merger_for(path).ok_or_else(|| tr_fmt!("No import reads {} (imports: {})", path, known()))?,
+        None => s.plugins.merger_for(path).ok_or_else(|| {
+            let several: Vec<&str> = s.plugins.mergers_for(path).iter().map(|m| m.name.as_str()).collect();
+            if several.is_empty() {
+                tr_fmt!("No import reads {} (imports: {})", path, known())
+            } else {
+                tr_fmt!("Several imports read {}: name one as merger ({})", path, several.join(", "))
+            }
+        })?,
     }
     .clone();
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, e))?;
@@ -282,25 +327,44 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         let value = p.kind.parse(&v).ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", k))?;
         options.insert(k, value);
     }
-    let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
+    let options = openecraft_api::Args(&options);
+    let scheme = a.str("scheme").map(str::trim).filter(|n| !n.is_empty());
+    // Only a merger that compares the file itself reads the analysis.
+    let an = match merger.run {
+        Merge::Records(_) => Analysis::default(),
+        Merge::Own { .. } => s.analysis()?,
+    };
     let prj = s.project()?;
-    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| interchange::scheme(prj, n.trim())).transpose()?;
-    let mut proposal = interchange::propose_with(prj, &incoming, scheme)?;
+    let mut proposal = match &merger.run {
+        Merge::Records(read) => {
+            let incoming = read(&bytes, &options)?;
+            let scheme = scheme.map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n)).transpose()?;
+            interchange::propose_with(prj, &incoming, scheme.as_ref())?
+        }
+        Merge::Own { .. } if scheme.is_some() => return Err(tr_fmt!("The import {} takes no import scheme", merger.name)),
+        Merge::Own { propose, .. } => propose(prj, &an, &bytes, &options)?,
+    };
     // A deletion only when its tag is named.
     let chosen = match a.str("only") {
         Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),
         None => proposal.rows.iter().filter(|r| r.action != Action::Delete).map(|r| r.key.clone()).collect(),
     };
-    let apply = proposal.only(&chosen);
+    let mut apply = proposal.only(&chosen);
     if a.str("only").is_some() {
         proposal = apply.clone();
+    }
+    if a.flag("overwrite") {
+        apply.overwrite_conflicts();
     }
     let dry_run = a.value("dry_run").and_then(Value::as_bool).unwrap_or(true);
     let applied = !dry_run && apply.changes_anything();
     if applied {
-        edit_copy(s, "import_into", |prj| {
-            interchange::apply(prj, &apply);
-            Ok(())
+        edit_copy(s, "import_into", |prj| match &merger.run {
+            Merge::Records(_) => {
+                interchange::apply(prj, &apply);
+                Ok(())
+            }
+            Merge::Own { apply: run, .. } => run(prj, &an, &apply, &options),
         })?;
     }
     Ok(json!({
@@ -311,6 +375,7 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         "changed": proposal.count(Action::Change),
         "unchanged": proposal.count(Action::Unchanged),
         "ambiguous": proposal.count(Action::Ambiguous),
+        "conflicts": proposal.conflicts(),
         "not_in_file": proposal.count(Action::Missing),
         "to_delete": proposal.count(Action::Delete),
         "deleted": if applied { apply.count(Action::Delete) } else { 0 },
@@ -319,12 +384,17 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         "rows": proposal.rows,
         "ignored_fields": proposal.ignored,
         "not_imported": proposal.left_out,
+        "notes": proposal.notes,
     }))
 }
 
 fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if a.flag("upgrade") {
         s.agree_upgrade();
+    }
+    // Another file than its own is a copy that leaves the project.
+    if a.str("path").is_some_and(|p| s.path.as_deref() != Some(std::path::Path::new(p))) {
+        s.plugins.may_export()?;
     }
     let path = s.save(a.str("path"))?;
     let mut out = json!({ "path": path.display().to_string() });
@@ -356,8 +426,35 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
     summary(s)
 }
 
-fn undo(s: &mut Session, _: &Args) -> Result<Value, String> {
-    let done = s.undo()?;
+/// The conflicts of the replay of the operation journal on opening, as rows ([`openecraft_session::conflicts`]).
+fn replay_conflicts(s: &mut Session, _: &Args) -> Result<Value, String> {
+    let rows = openecraft_session::conflicts::rows(s.project()?, s.replay_conflicts());
+    let rows: Vec<Value> = rows
+        .into_iter()
+        .map(|r| json!({ "index": r.index, "seq": r.seq, "object": r.subject, "property": r.property, "files": r.files, "journal": r.journal, "takes": r.takes }))
+        .collect();
+    Ok(json!({ "conflicts": rows }))
+}
+
+fn take_replayed(s: &mut Session, a: &Args) -> Result<Value, String> {
+    // The conflicts are the project's and wait with it.
+    super::branches::on_project(s)?;
+    let picked = a
+        .str("take")
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|t| !t.is_empty())
+        .map(|t| t.parse::<usize>().map_err(|_| tr_fmt!("There is no conflict {}", t)))
+        .collect::<Result<std::collections::BTreeSet<_>, _>>()?;
+    let picked: Vec<usize> = picked.into_iter().collect();
+    let all = s.replay_conflicts().len();
+    s.take_replayed(&picked)?;
+    Ok(json!({ "taken": picked.len(), "kept": all - picked.len() }))
+}
+
+fn undo(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let done = if a.flag("rest") { s.undo_rest()? } else { s.undo()? };
     Ok(json!({ "undone": done, "can_undo": s.can_undo(), "can_redo": s.can_redo() }))
 }
 
@@ -367,8 +464,15 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
+    let batch = openecraft_api::output::batch_steps(&s.plugins, s.project().ok(), a.0)?;
+    if a.flag("dry_run") {
+        return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
+    }
     s.run_batch(&batch).map(openecraft_api::output::batch_json)
+}
+
+fn run_code(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.run_code(a.req("code"), a.flag("dry_run"))
 }
 
 #[cfg(test)]

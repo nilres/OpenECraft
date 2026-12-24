@@ -83,7 +83,8 @@ busbar to a circuit breaker – is protected against overload by that device
 - *Temperature-rise verification* (IEC 61439-1, 10.10.4), per enclosure of the panel
   layout and apart from its cooling estimate: every circuit is loaded to 80 % of the
   rated current of its devices, so a device whose part has a `Rated current` counts
-  0.8² = 64 % of its `Power loss` (losses grow with I²), other devices their whole loss,
+  0.8² = 64 % of its `Power loss` (losses grow with I²), other devices and a
+  *Power loss* set for the single device their whole loss,
   the additional loss of the enclosure in full. A single compartment up to 630 A whose
   enclosure part gives its permissible power loss (`Permissible power loss: 250 W` or
   `Power loss at 20 K: 87.2 W`) is verified when the loss stays within it and the
@@ -134,8 +135,13 @@ busbar to a circuit breaker – is protected against overload by that device
   limits (voltage drop, disconnection times, minimum cross-sections, load reserve,
   phase unbalance, total selectivity, shielding, surge protection) and add checks
   "every item of a scope (project, pages, devices, parts, cables, connections,
-  potentials) that meets these conditions must meet this one"; report *Rule set
-  verification*; all results are part of the project check.
+  potentials, enclosures) that meets these conditions must meet this one"; report *Rule set
+  verification*; all results are part of the project check. An enclosure offers its
+  size, its part with the technical data, the field grid of its panels (meter places,
+  meter mountings, reserve and control places, module spaces, connection point zone,
+  room for additional devices, network systems) and the grid operator of the project,
+  so that the rules a grid operator adds for meter cabinets are a rule set file too
+  (example: `examples/rule-sets/grid-operator-meter-cabinets.json`).
 
 ## Inspection and test report
 

@@ -52,11 +52,12 @@ pub enum Node {
     Environment,
     Paths,
     Import,
+    PartsFolders,
 }
 
 impl Node {
     pub const PROJECT: [Node; 8] = [Node::WireNumbering, Node::DeviceTags, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
-    pub const USER: [Node; 11] = [Node::General, Node::Environment, Node::Paths, Node::Import, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
+    pub const USER: [Node; 12] = [Node::General, Node::Environment, Node::Paths, Node::PartsFolders, Node::Import, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
     /// The node shown: the settings of the project wait for one (greyed out while none
     /// is open), the dialog shows the appearance instead.
@@ -86,6 +87,7 @@ impl Node {
             Node::Environment => "environment",
             Node::Paths => "paths",
             Node::Import => "import",
+            Node::PartsFolders => "parts_folders",
         }
     }
 
@@ -115,6 +117,7 @@ impl Node {
             Node::Environment => tr("2D and 3D environment"),
             Node::Paths => tr("Paths, categories and backup"),
             Node::Import => tr("Import of 3D data"),
+            Node::PartsFolders => tr("Parts database"),
         }
     }
 }
@@ -142,6 +145,8 @@ pub struct SettingsUi {
     /// A number of the General or the environment page being dragged, written when the
     /// drag ends.
     pub counting: Option<(&'static str, usize)>,
+    /// A shift of the connection point designations being changed, written when the editing ends.
+    pub shifting: Option<(&'static str, f32)>,
     /// A folder or the category tree of the paths page being typed, written when the field
     /// loses the focus, the page is left or the dialog closes.
     pub typing: Option<(&'static str, String)>,
@@ -149,6 +154,8 @@ pub struct SettingsUi {
     pub coloring: Option<(&'static str, [u8; 3])>,
     /// Writes a setting to the user's settings file (tests put their own in place).
     pub writer: fn(&str, &str) -> Result<(), String>,
+    /// The reset of the parts database waits for its confirmation.
+    pub confirm_parts_reset: bool,
 }
 
 /// The parts of the keys and gestures.
@@ -189,9 +196,11 @@ impl Default for SettingsUi {
             refused: false,
             identity: None,
             counting: None,
+            shifting: None,
             coloring: None,
             typing: None,
             writer: crate::io::set_user_setting,
+            confirm_parts_reset: false,
         }
     }
 }

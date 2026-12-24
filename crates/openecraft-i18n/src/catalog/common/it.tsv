@@ -1,7 +1,6 @@
 # English<TAB>Italiano – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(tutti)
 (no entries)	(nessuna voce)
-(no part)	(nessun articolo)
 (no structure)	(nessuna struttura)
 (none)	(nessuno)
 (optional)	(facoltativo)
@@ -30,6 +29,10 @@ Add link	Aggiungi link
 Add to favorites	Aggiungi ai preferiti
 Address	Indirizzo
 Administrator	Amministratore
+Align bottom	Allinea in basso
+Align left	Allinea a sinistra
+Align right	Allinea a destra
+Align top	Allinea in alto
 Aluminium	Alluminio
 Ambient temperature	Temperatura ambiente
 Angle	Angolo
@@ -41,6 +44,7 @@ Area	Area
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Come per ogni sito web, il server che fornisce questa pagina riceve l'indirizzo IP del vostro dispositivo per poter rispondere.
 Aspect	Aspetto
 At rest	A riposo
+Author	Autore
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
@@ -74,6 +78,7 @@ Calculate	Calcola
 Calculating …	Calcolo in corso …
 Cancel	Annulla
 Cannot read {}: {}	Impossibile leggere {}: {}
+Cannot run git: {}	Impossibile eseguire git: {}
 Cannot start {}: {}	Impossibile avviare {}: {}
 Cannot write {}: {}	Impossibile scrivere {}: {}
 Catalog	Catalogo
@@ -81,13 +86,16 @@ Catalog id	ID catalogo
 Category	Categoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa i suoi livelli, ad es. Motori / Stella-triangolo
 Centimetre	Centimetro
+Centre horizontally	Centra orizzontalmente
 Centre point	Centro
+Centre vertically	Centra verticalmente
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
 Changing the data or the results afterwards takes the signature away.	Modificare in seguito i dati o i risultati toglie la firma.
 Channel	Canale
 Characteristic	Caratteristica
+Check	Verifica
 Check settings	Impostazioni della verifica
 Check {} failed: {}	Verifica {} non riuscita: {}
 Checking the project	Verifica del progetto in corso
@@ -103,6 +111,7 @@ Clearance top	Distanza in alto
 Clearances	Distanze
 Client	Committente
 Close	Chiudi
+Closed: nothing is routed along it	Bloccato: non vi passa nulla
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access richiede l'accesso: usa Accedi con Cloudflare Access
 Code	Codice
 Coding: {}	Codifica: {}
@@ -126,8 +135,10 @@ Connection class {} already exists	La classe di collegamento {} esiste già
 Connection point	Punto di connessione
 Connection point {}	Punto di connessione {}
 Connection points	Punti di connessione
+Connection points: {}	Punti di connessione: {}
 Connections	Collegamenti
 Connector	Connettore
+Contact image	Immagine dei contatti
 Contact voltage UB (V)	Tensione di contatto UB (V)
 Contactor	Contattore
 Contacts bounce when they close	I contatti rimbalzano alla chiusura
@@ -176,7 +187,7 @@ Description (page macros: default the page description)	Descrizione (macro di pa
 Designation	Designazione
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (generatore fotovoltaico) a cui appartengono i moduli; i suoi articoli li contano allora nella distinta base
-Device connection box three-phase	Scatola di collegamento apparecchio trifase
+Device box	Box dispositivo
 Device connection point	Punto di connessione del dispositivo
 Device description	Descrizione dispositivo
 Device tag	Sigla dispositivo
@@ -224,6 +235,7 @@ Equipotential bonding	Collegamento equipotenziale
 Error	Errore
 Errors	Errori
 Escape route	Via di fuga
+Export	Esportazione
 Export as CSV…	Esporta come CSV…
 Export as JSON…	Esporta come JSON…
 Export failed: {}	Esportazione non riuscita: {}
@@ -233,13 +245,16 @@ Face	Faccia
 Failed	Non riuscito
 Fastening	Fissaggio
 Favorites	Preferiti
+Field cables	Cavi di campo
 Field wiring	Cablatura di campo
 File	File
 Files	File
 Fill level	Livello di riempimento
 Filter	Filtro
 Filter circuits…	Filtra circuiti…
+Filter connections…	Filtra collegamenti…
 Filter devices…	Filtra dispositivi…
+Filter projects…	Filtra progetti…
 First fault current Id (A)	Corrente di primo guasto Id (A)
 Fit	Adatta
 Fits	Compatibile con
@@ -265,6 +280,7 @@ Functional safety	Sicurezza funzionale
 Functions	Funzioni
 Fuse	Fusibile
 General	Generale
+Generate	Genera
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Quadro di campo (apparecchio) a cui vanno le stringhe, da lì un cavo principale DC verso ogni inverter; vuoto: nessuno
 Gives up a subproject: its pages are unlocked again	Abbandona un sottoprogetto: le sue pagine vengono sbloccate di nuovo
 Gland plate	Piastra passacavi
@@ -281,6 +297,7 @@ Harnesses	Cablaggi
 Heating	Riscaldamento
 Height	Altezza
 Height above floor	Altezza dal pavimento
+Height above the mounting plate	Altezza sopra la piastra di montaggio
 Highest short-circuit current	Corrente di cortocircuito massima
 History	Cronologia
 Hose no.	N. tubo flessibile
@@ -299,6 +316,7 @@ Input	Ingresso
 Insert after this page (default: at the end)	Inserisci dopo questa pagina (predefinito: alla fine)
 Inspection and test report	Rapporto di verifica
 Inspector	Verificatore
+Install	Installa
 Installation	Installazione
 Installation site	Sito di installazione
 Installer	Installatore
@@ -314,6 +332,8 @@ Integration	Integrazione
 Internal (bottom)	Interno (sotto)
 Internal separation	Segregazione interna
 Interruption point	Punto di interruzione
+Invalid item number: {}	Numero di elemento non valido: {}
+Invalid segment name: {}	Nome del segmento non valido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
 Item ids (default: the whole page as a page macro)	ID elementi (predefinito: l'intera pagina come macro di pagina)
@@ -321,11 +341,10 @@ Its MPP tracker (input), from 1	Il suo inseguitore MPP (ingresso), da 1
 Job	Commessa
 Join the Discord server	Entra nel server Discord
 Jumper	Ponticello
-Junction box with terminals	Scatola di derivazione con morsetti
-Junction box with terminals three-phase	Scatola di derivazione con morsetti trifase
 Key	Chiave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
+Label	Etichetta
 Language	Lingua
 Languages	Lingue
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
@@ -335,13 +354,14 @@ Last changed	Ultima modifica
 Last changed by	Ultima modifica di
 Layer	Livello
 Layers	Livelli
-Leave out stored baselines and wiring marks	Ometti le baseline salvate e i contrassegni di cablatura
+Leave out checkpoints, release projects and wiring marks	Ometti i punti di controllo, i progetti dei rilasci e i contrassegni di cablatura
 Left	Sinistra
 Left side	Lato sinistro
 Legal and privacy	Note legali e privacy
 Legal notice	Note legali
 Legal notice of the operator, disclaimer and privacy notice	Note legali del gestore, esclusione di responsabilità e informativa sulla privacy
 Length	Lunghezza
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Lunghezza in mm contata per fili e tubi flessibili tra le canaline (0: come disegnata)
 Letter-code class	Classe del codice letterale
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
@@ -363,11 +383,13 @@ Links to the manufacturer's pages and files: product page, manuals, certificates
 Load	Utenza
 Loaded circuits bunched together	Circuiti caricati raggruppati
 Loading…	Caricamento…
+Loads	Utenze
 Location	Luogo
 Location (+)	Luogo (+)
 Locked	Bloccato
 Locked by {}	Bloccato da {}
 Logo	Logo
+Loop	Loop
 Loop impedance Zs (Ω)	Impedenza dell'anello di guasto Zs (Ω)
 Luminaires	Apparecchi di illuminazione
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Gli apparecchi di illuminazione senza distribuzione luminosa e senza flusso luminoso restano spenti: {}
@@ -391,6 +413,8 @@ Material	Materiale
 Measured at the origin	Misurato all'origine
 Median {} %	Mediana {} %
 Medium	Fluido
+Message	Messaggio
+Messages	Messaggi
 Metal carriers meeting at a node are connected	I supporti portacavi metallici che si incontrano in un nodo sono collegati
 Metre	Metro
 Millimetre	Millimetro
@@ -415,17 +439,16 @@ NC contact	Contatto NC
 NO contact	Contatto NA
 Name	Nome
 Name (default: the name of the file)	Nome (predefinito: il nome del file)
-Name of the block	Nome del blocco
 Name of the copy	Nome della copia
 Name of the plot, e.g. the cadastral parcel	Nome del lotto, p. es. la particella catastale
 Name of the point, e.g. a survey point	Nome del punto, p. es. un caposaldo
-Name of the scheme	Nome dello schema
 Name of the template	Nome del modello
 Net	Rete
 Never	Mai
 New group	Nuovo gruppo
 New installation	Nuovo impianto
 New name	Nuovo nome
+New part number	Nuovo codice articolo
 Next	Avanti
 Next inspection	Prossima ispezione
 Next page	Pagina successiva
@@ -435,6 +458,8 @@ No cable {}	Nessun cavo {}
 No circuit {}	Nessun circuito {}
 No circuits found	Nessun circuito trovato
 No connection point {}	Nessun punto di connessione {}
+No connection {}	Nessun collegamento {}
+No core {} on cable {}	Nessuna anima {} sul cavo {}
 No device {}	Nessun dispositivo {}
 No enclosure {}	Nessun armadio {}
 No escape route {}	Nessuna via di fuga {}
@@ -457,12 +482,15 @@ No parts found	Nessun articolo trovato
 No planned device {}	Nessun dispositivo pianificato {}
 No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
+No projects found	Nessun progetto trovato
 No protection {}	Nessuna protezione {}
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
 No report block {}	Nessun blocco di report {}
+No revision {}	Nessuna revisione {}
 No room named {}	Nessun locale denominato {}
 No routed wire {} – {}	Nessun conduttore instradato {} – {}
+No routed wire, cable or tube {}	Nessun conduttore, cavo o tubo posato {}
 No rule {}	Nessuna regola {}
 No scenario named {}	Nessuno scenario denominato {}
 No segment {}	Nessun segmento {}
@@ -507,13 +535,16 @@ Number of down conductors (0: as many as the class needs for the walls)	Numero d
 Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1, 2, 3 … a ogni livello
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numera le sigle dispositivo per struttura e lettera identificativa nell'ordine dello schema (pagina, colonna, dall'alto verso il basso)
 OK	OK
+Object	Oggetto
 Off	Disattivato
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Le versioni precedenti di OpenECraft, anche quelle dei colleghi, non possono aprire il progetto convertito.
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
+Opening	Apertura
 Operating pressure	Pressione di esercizio
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
@@ -521,6 +552,7 @@ Orientation	Orientamento
 Other	Altro
 Other aspect	Altro aspetto
 Outer diameter	Diametro esterno
+Outline	Contorno
 Output	Uscita
 Output file; without it the content is returned	File di output; se omesso, viene restituito il contenuto
 Output voltage (V)	Tensione di uscita (V)
@@ -609,6 +641,7 @@ Press	Pressa
 Previous page	Pagina precedente
 Price	Prezzo
 Price unit	Unità di prezzo
+Printing failed: {}	Stampa non riuscita: {}
 Privacy	Privacy
 Problem	Problema
 Problems	Problemi
@@ -666,6 +699,7 @@ Reject	Rifiuta
 Relative humidity	Umidità relativa
 Relay	Relè
 Relay, time relay, counter	Relè, relè temporizzato, contatore
+Release	Rilascia
 Released	Rilasciato
 Released pages cannot be moved	Le pagine rilasciate non possono essere spostate
 Remark	Osservazione
@@ -688,6 +722,7 @@ Required	Richiesto
 Required illuminance	Illuminamento richiesto
 Required uniformity	Uniformità richiesta
 Reserve	Riserva
+Reset filter	Reimposta filtro
 Resistor	Resistore
 Resolution	Risoluzione
 Responsible for the content	Responsabile dei contenuti
@@ -707,6 +742,7 @@ Rotation	Rotazione
 Round	Rotondo
 Route	Instrada
 Routing	Instradamento
+Routing rules	Regole di instradamento
 Rows of modules (east-west: rows of pairs)	File di moduli (est-ovest: file di coppie)
 Rule	Regola
 Rule set	Set di regole
@@ -727,6 +763,7 @@ Search parts	Cerca articoli
 Searching…	Ricerca in corso…
 Section	Sezione
 Segment	Tratto
+Segment {} already exists	Il segmento {} esiste già
 Select	Seleziona
 Select a part in the tree or create a new one.	Seleziona un articolo nell'albero o creane uno nuovo.
 Selection list	Elenco di selezione
@@ -779,6 +816,7 @@ State	Stato
 Status	Stato
 Step {} of the batch ({}) failed, the batch was taken back: {}	Il passo {} del lotto ({}) non è riuscito, il lotto è stato annullato: {}
 Stop	Arresto
+Stored scripts	Script memorizzati
 String	Stringa
 Strip	Morsettiera
 Structure	Struttura
@@ -792,6 +830,7 @@ Supply system	Sistema di alimentazione
 Swing frame	Telaio girevole
 Symbol	Simbolo
 Symbol key	Chiave del simbolo
+Symbol: {}	Simbolo: {}
 Symbolic address	Indirizzo simbolico
 Symbols	Simboli
 System	Sistema
@@ -815,6 +854,7 @@ Test instrument	Strumento di misura
 Test instruments (IEC 61557)	Strumenti di misura (IEC 61557)
 Tested by	Verificato da
 Text	Testo
+Text height in mm	Altezza del testo in mm
 Text to find	Testo da trovare
 Texts	Testi
 The PLC plugin is switched off	Il plugin PLC è disattivato
@@ -839,7 +879,6 @@ The reference drawing {} has no linked file	Il disegno di riferimento {} non ha 
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Il punto di riferimento del lotto non ha latitudine e longitudine: il sole non può essere collocato
 The required values are not reached	I valori richiesti non sono raggiunti
 The required values are reached	I valori richiesti sono raggiunti
-The scheme names columns the report does not have: {}	Lo schema indica colonne che il report non ha: {}
 The scheme needs a name	Lo schema richiede un nome
 The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
@@ -875,15 +914,16 @@ Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
+Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
 Unknown macro box	Riquadro macro sconosciuto
+Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown node: {}	Nodo sconosciuto: {}
 Unknown option {}	Opzione sconosciuta {}
 Unknown parameter: {}	Parametro sconosciuto: {}
 Unknown part: {}	Articolo sconosciuto: {}
 Unknown property: {}	Proprietà sconosciuta: {}
-Unknown report scheme: {}	Schema di report sconosciuto: {}
 Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
 Unknown scheme: {}	Schema sconosciuto: {}
@@ -892,7 +932,10 @@ Unknown segment: {}	Tratto sconosciuto: {}
 Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
+Unknown view: {}	Vista sconosciuta: {}
+Unplaced	Non posizionati
 Update	Aggiorna
+Upload	Carica
 Uploading {}…	Caricamento di {}…
 Use	Uso
 User	Utente
@@ -915,6 +958,7 @@ Warning	Avviso
 Warnings	Avvisi
 Weather file (EPW)	File meteo (EPW)
 Weight	Peso
+Why the message is accepted	Perché il messaggio viene accettato
 Width	Larghezza
 Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0
 Window	Finestra
@@ -931,11 +975,13 @@ Working plane	Piano di lavoro
 X position in mm (window macros)	Posizione X in mm (macro finestra)
 Y position in mm, downwards (window macros)	Posizione Y in mm, verso il basso (macro finestra)
 Yes	Sì
+Yes / no	Sì / no
 Zs max (Ω)	Zs max (Ω)
 access denied	accesso negato
 approved	approvato
 bonded	collegato
 file or folder not found	file o cartella non trovati
+git {} failed: {}	git {} non riuscito: {}
 landscape	orizzontale
 left	verso sinistra
 missing	mancante
@@ -958,6 +1004,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} %	{} %
+{} (spare)	{} (riserva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano
@@ -968,13 +1015,16 @@ yes	sì
 {} exists already: pass overwrite to replace it	{} esiste già: passare overwrite per sostituirlo
 {} is missing at this revision	{} manca in questa revisione
 {} is not a PNG or JPEG image	{} non è un'immagine PNG o JPEG
+{} is not a number	{} non è un numero
 {} is not defined	{} non è definito
 {} is used by: {}	{} è usato da: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, uniformità {}
 {} mm	{} mm
 {} must not be negative	{} non deve essere negativo
+{} on page {}	{} nella pagina {}
 {} parts	{} articoli
+{} projects	{} progetti
 {} symbols	{} simboli
 {} users	{} utenti
 {} wires	{} conduttori

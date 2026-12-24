@@ -606,6 +606,9 @@ impl FileSystem for PagesFail {
         self.inner.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        if self.at_once && self.refuses(path) {
+            return Err(ErrorKind::PermissionDenied.into());
+        }
         self.inner.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
@@ -745,7 +748,7 @@ fn lines_pending_from_a_held_lock_are_tried_without_waiting_at_the_next_saves() 
     for entries in [entry(2), Vec::new()] {
         let started = std::time::Instant::now();
         w.record(&fs, &dir, "p", entries);
-        assert!(started.elapsed() < Duration::from_millis(300), "{:?}", started.elapsed());
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_millis(300)), "{:?}", started.elapsed());
     }
     assert_eq!(w.pending(), 2);
     drop(held);
@@ -1111,5 +1114,5 @@ fn a_long_history_of_one_item_is_ordered_in_no_time() {
     mixed.reverse();
     let start = std::time::Instant::now();
     assert!(order(mixed) == revisions);
-    assert!(start.elapsed().as_secs() < 10, "{:?}", start.elapsed());
+    assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(10)), "{:?}", start.elapsed());
 }

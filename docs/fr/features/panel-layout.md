@@ -117,7 +117,13 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   celui de 2,5 mm², 18 AWG celui de 0,75 mm². Le contrôle *Tailles d'embouts* nomme
   les extrémités de fil auxquelles aucun embout ne convient (au-delà de 50 mm², des
   embouts doubles au-delà de 16 mm²) ; terminée volontairement nue (*Conducteur dénudé*),
-  une telle extrémité n'est plus signalée ; elles manquent dans la nomenclature. Un embout
+  une telle extrémité n'est plus signalée ; elles manquent dans la nomenclature.
+  Sa longueur est la plus grande longueur normalisée qui entre dans le logement du point
+  de connexion, aussi profond que l'article l'indique (8 mm s'il ne l'indique pas) ; un
+  embout plus long en dépasse dans la vue 3D. *Longueur de l'embout*, dans le menu
+  contextuel d'un embout de la vue 3D et aux extrémités de fil des propriétés, choisit une
+  autre longueur, *Raccourcir l'embout* le coupe à la profondeur du logement
+  (`set_ferrule_length`). Un embout
   ou une cosse sertie ne se courbe pas : le fil ou le conducteur
   sort tout droit de son point de connexion sur toute sa longueur (avec sa collerette
   ou son manchon isolé) et ne se courbe que derrière. Le routage 3D prévoit cette
@@ -374,7 +380,9 @@ précédents remplissent déjà ; l'appareil sélectionné montre ses points de 
 ## Climatisation
 
 IEC/TR 60890, dans les propriétés de l'armoire : puissance dissipée des appareils
-placés d'après les données techniques de leurs articles (`Power loss: 7.5 W`) plus une
+placés d'après les données de montage ou techniques de leurs articles (`Power loss: 7.5 W`), ou la
+*Puissance dissipée* saisie dans les propriétés de l'appareil (p. ex. une alimentation à
+mi-charge), chaque borne d'un bornier une fois, dans l'armoire où elle est placée, plus une
 dissipation supplémentaire, surface effective selon le type d'installation (seule,
 dans une rangée, isolée, murale, toit couvert), matériau (coefficient de transmission
 thermique), températures ambiante et intérieure admissible
@@ -1283,7 +1291,10 @@ du gestionnaire de réseau et des fabricants.
 Une entreprise ajoute ses propres profils sous forme de fichiers JSON
 (`import_grid_profiles` ; un profil ou une liste, à la place d'un profil fourni de même
 identifiant) et les partage sur le serveur d'articles comme bibliothèque
-`grid_operators`. Commandes : `grid_settings` (avec `operator_name` pour un gestionnaire
+`grid_operators`. Un profil porte aussi des règles au-delà de ses champs fixes sous
+forme de contrôles de jeu de règles (`checks`, écrits comme dans un jeu de règles client,
+par exemple de portée `Enclosure`) ; le contrôle *Règles du gestionnaire de réseau*
+exécute ceux du profil national, puis ceux du gestionnaire. Commandes : `grid_settings` (avec `operator_name` pour un gestionnaire
 sans profil), `grid_operators` (aussi par code postal ou ville), `grid_requirements`,
 `import_grid_profiles`, `export_grid_profiles`, `module_fill`, `parts_company_forms
 --library grid_operators`, `plan_meter_cabinet`, `generate_meter_cabinet` ; la ligne de
@@ -1446,6 +1457,60 @@ la production et restent tels quels jusqu'à ce qu'ils deviennent invalides.
 Un chemin de routage ou une réservation sélectionné dans sa liste montre des poignées dans la
 vue de face de la plaque de montage : les coins d'un chemin, les coins et milieux des bords
 d'une réservation.
+
+Un chemin de routage relie les goulottes de la plaque de montage dans lesquelles il se
+trouve ou dont il s'approche à moins de 5 mm (en hauteur aussi), et les autres chemins qu'il
+rencontre. Goulottes et chemins forment alors un seul réseau : les fils et les tuyaux qui
+passent dans les goulottes empruntent un chemin d'une goulotte à l'autre, là où son type et
+ses classes les admettent, et les longueurs de fils et le remplissage des goulottes suivent
+chaque modification. Ils quittent toujours leurs appareils vers une goulotte, pas vers un
+chemin. Un chemin peut être *bloqué* : rien n'y est routé, pas même les câbles en 3D. Une
+*longueur imposée* compte pour les fils et les tuyaux au lieu de la longueur dessinée ; les
+câbles routés en 3D gardent la longueur dessinée. La commande `edit_routing_path` modifie un
+chemin.
+
+**Règles de routage pour un fil.** Une règle guide un fil par des goulottes et chemins de
+routage choisis de la plaque de montage, ou les lui fait éviter. Les règles forment une
+liste ordonnée dans le projet (feuille de route 2.27) :
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  wire -K1:4 -> -X1:2    avoid duct A, through path "P1"
+```
+
+Le fil emprunte les goulottes et chemins de sa règle dans leur ordre, et le routage pose ce
+qui est entre eux ; il y compte dans le remplissage des goulottes. L'ordre de la liste est la
+priorité : les règles qui ne se contredisent pas s'appliquent toutes, et là où deux se
+contredisent, la plus haute l'emporte. Les chemins bloqués et les classes qu'un chemin refuse
+valent pour tout fil, quoi que dise une règle. Une règle nomme les goulottes et chemins par
+leur ID et suit un appareil renommé. Une étape dont la goulotte est supprimée, ou par
+laquelle ne passe aucun trajet du fil, est ignorée : les autres étapes restent valables et le
+contrôle *Règles de routage* nomme l'étape et la raison. Un fil guidé par une règle reste dans
+les goulottes quand les fils sont routés en 3D, et ses points de passage ne sont pas
+utilisés. Les conducteurs d'un câble, les fils sur la porte seule et les fils d'une armoire
+sans goulottes ne sont pas guidés. Les commandes `add_route_rule`, `edit_route_rule`,
+`move_route_rule`, `remove_route_rule` et `list_route_rules` écrivent et listent les règles.
+
+**Règles de routage générales.** Une règle peut aussi s'appliquer à un potentiel, à une classe
+(puissance, commande ou signal), à tous les câbles ou à tous les fils, et vaut alors aussi
+pour ce qui est ajouté plus tard :
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+Elles sont dans la même liste, et son ordre décide ici aussi : le fil de la règle 1 prendrait
+la goulotte A si la règle 1 le disait, bien qu'il porte le 24 V. Une règle concerne ce qui
+passe par la rangée d'armoires (ou la salle) où est sa goulotte ou son chemin, et rien
+ailleurs. Un potentiel est celui que montre le câblage, et un câble en fait partie quand tous
+ses conducteurs le portent. Les câbles suivent ces règles dans le routage 3D. Les fils et
+câbles qui ont des points de passage, ou qui suivent un autre tracé, ne sont pas guidés par
+les règles générales, et une route figée reste telle quelle jusqu'à ce qu'elle soit libérée ;
+les tuyaux ne sont pas guidés du tout. Le contrôle nomme chaque étape ignorée une fois par
+raison, avec les premiers fils et câbles pour lesquels elle l'est.
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme
@@ -1613,41 +1678,151 @@ presse-étoupe dans son fond : sous chacun de ces presse-étoupes, un puits desc
 jusqu'au sol et ressortant vers l'avant de l'armoire reste libre pour les parcours.
 Figé, un tel parcours conserve ses tronçons.
 
-**Points de passage.** Un fil, un câble ou un tube est mené par un autre chemin par
-des points de passage : clic droit sur son parcours au-dessus de la plaque de montage,
-sur un mur d'une salle (la vue de face d'une salle montre les parcours vus depuis la
-face, ses fils aussi) ou dans la vue 3D, puis *Ajouter un point de passage* ; le point
-se place sur le parcours là où l'on a cliqué, numéroté le long de celui-ci. Un
-clic droit garde le fil, le câble ou le tube sélectionné là où il passe : dans une
-goulotte, où les fils se superposent, cliquez d'abord sur le fil (encore pour le
-suivant), puis faites un clic droit. Un fil avec
-des points de passage est routé en 3D d'un point de connexion à l'autre comme un câble
-(un fil dans les goulottes les quitte), sans eux il revient dans les goulottes ; un fil
-vers la porte n'en prend aucun (le routage signale une erreur pour lui). Faites glisser
-un point de passage pour le déplacer : dans la vue de face sur la face affichée (il
-garde sa distance à la face), dans la vue 3D parallèlement à l'écran. Là où il est
-lâché, le parcours est recherché à nouveau depuis son début à travers chaque point de
-passage dans l'ordre jusqu'à sa fin : chaque point est passé au milieu de sa cellule de
-routage, le parcours en ressort comme il y est entré, garde la moitié de son épaisseur
-libre de tout et à l'écart des autres parcours, ne se courbe qu'avec son rayon et ne
-revient pas sur lui-même. Là où ce n'est pas possible (le point est dans un appareil ou
-hors de l'enveloppe, aucun chemin jusqu'à lui ne reste libre en se courbant avec le
-rayon, les points ne laissent pas la place des arcs des courbures entre eux, le chemin
-revient sur lui-même, ou le point n'est dans aucune armoire ni salle que le parcours
-traverse), le routage signale une erreur qui nomme le point de passage, le dessine en
-rouge et pose le parcours sans ses points de passage jusqu'à ce qu'il soit déplacé ; la ligne d'état
-indique si le parcours passe par ses points de passage ou pourquoi pas. Seul le
-parcours dont les points de passage ont changé est recherché tout de suite, parmi les
-autres parcours là où ils sont (un arc tourne autour de son point de passage pendant
-ce temps) ; tout le routage suit en arrière-plan. Un point donné sur un angle du
-parcours recule le long de celui-ci du rayon de courbure, et le chemin de retour
-depuis un point reste à l'écart du chemin aller (dans une goulotte il peut le croiser).
-Un
-clic droit sur un point de passage le supprime, ou tous (aussi dans les propriétés du
-parcours ou du fil). Un parcours avec des points de passage n'est pas figé. Commandes
-`add_control_point`, `move_control_point` et `remove_control_point` (points dans les
-coordonnées d'une enveloppe ; un fil par `from|to`, ses points de connexion) ;
-`list_routing` les liste.
+**Points de passage.** Un fil, un câble ou un tube est mené par un autre chemin par des
+points de passage : clic droit sur son parcours au-dessus de la plaque de montage, sur un
+mur d'une salle (la vue de face d'une salle montre les parcours vus depuis la face, ses
+fils aussi) ou dans la vue 3D, puis *Ajouter un point de passage* ; le point se place sur
+la surface au-dessus de laquelle passe le parcours à cet endroit (une face de
+l'enveloppe, un plan de montage, une fente de la paroi d'une goulotte), numéroté le long
+de celui-ci. Un clic droit garde le fil, le câble ou le tube sélectionné là où il passe :
+dans une goulotte, où les fils se superposent, cliquez d'abord sur le fil (encore pour
+le suivant), puis faites un clic droit. Un fil avec des points de passage est routé en
+3D d'un point de connexion à l'autre comme un câble (un fil dans les goulottes les
+quitte), sans eux il revient dans les goulottes. Le fil d'un appareil
+de la porte est conduit sur la porte par les points de passage qui y sont, et dans
+l'armoire par ceux de l'armoire : entre eux, il fait une boucle autour de la charnière, à la
+hauteur du dernier point de la porte, assez longue pour la porte entièrement retournée.
+Avec *Calculer la boucle à la charnière de la porte* dans les règles de routage
+(`hinge_loop` de `routing_rules`, désactivé dans un nouveau projet), chaque fil vers la
+porte y sort droit de sa borne et fait une telle boucle ; sans cela, la boucle d'un fil non
+posé à la main compte pour 150 mm. Les
+points dans l'armoire ne sont pas possibles s'il continue dans une autre enveloppe (le
+routage signale une erreur pour lui). Faites glisser un point de passage pour le
+déplacer : dans la vue de face sur la face affichée (il garde sa distance à la face),
+dans la vue 3D sur les surfaces sous le pointeur. Un point de passage libre dans
+l'espace (donné par une commande sans face, ou d'un projet antérieur) se déplace
+parallèlement à l'écran, et un parcours qui n'a que de tels points est recherché depuis
+son début à travers chaque point de passage dans l'ordre jusqu'à sa fin : chaque point
+est passé au milieu de sa cellule de routage, le parcours en ressort comme il y est
+entré, garde la moitié de son épaisseur libre de tout et à l'écart des autres parcours,
+ne se courbe qu'avec son rayon et ne revient pas sur lui-même. Là où ce n'est pas
+possible (le point est dans un appareil ou hors de l'enveloppe, aucun chemin jusqu'à lui
+ne reste libre en se courbant avec le rayon, les points ne laissent pas la place des
+arcs des courbures entre eux, le chemin revient sur lui-même, ou le point n'est dans
+aucune armoire ni salle que le parcours traverse), le routage signale une erreur qui
+nomme le point de passage, le dessine en rouge et pose le parcours sans ses points de
+passage jusqu'à ce qu'il soit déplacé ; la ligne d'état indique si le parcours passe par
+ses points de passage ou pourquoi pas. Seul le parcours dont les points de passage ont
+changé est recherché tout de suite, parmi les autres parcours là où ils sont (un arc
+tourne autour de son point de passage pendant ce temps) ; tout le routage suit en
+arrière-plan. Un point donné sur un angle du parcours recule le long de celui-ci du
+rayon de courbure, et le chemin de retour depuis un point reste à l'écart du chemin
+aller (dans une goulotte il peut le croiser). Un clic droit sur un point de passage le
+supprime, ou tous (aussi dans les propriétés du parcours ou du fil). Un parcours avec
+des points de passage n'est pas figé. Commandes `add_control_point`,
+`move_control_point` et `remove_control_point` (points dans les coordonnées d'une
+enveloppe ; un fil par `from|to`, ses points de connexion) ; `list_routing` les liste.
+
+**Parcours posés à la main.** Ce qui n'a aucun point de passage et ne suit rien est posé
+par le routage automatique ; ce qui est posé à la main passe avant, et les autres
+parcours font de la place. Cela vaut pour les fils, les câbles, les flexibles
+pneumatiques et les tuyaux hydrauliques, dans les armoires et dans les salles. *Espace de
+montage › Cheminement › Router à la main* pose les points de passage l'un après l'autre,
+dans la vue de face et dans la vue 3D : sélectionnez le fil, câble ou tube (ou cliquez
+d'abord dessus), puis cliquez sur les surfaces où il passe.
+
+- **Sur une surface :** un point de passage est sur une face de l'enveloppe, sur un plan
+  de montage, sur le fond d'une goulotte ou dans une fente de sa paroi, et suit quand le
+  plan ou la goulotte est déplacé. La fente par laquelle un parcours entre dans une goulotte
+  près de son appareil suit quand l'appareil est déplacé le long de la goulotte. Au-dessus de
+  la paroi d'une goulotte, il s'accroche à la
+  fente la plus proche. La vue 3D dessine le parcours là où sont ses points de passage ; les
+  parcours posés par le programme lui font place. En sortant par le côté d'une goulotte, il
+  passe au-dessus du bord fermé de la paroi.
+- **Entre deux points de passage**, le parcours va à angle droit avec deux courbures au
+  plus, garde son rayon de courbure et reste à l'écart des appareils. Avec *Espace de
+  montage › Cheminement › En biais* (ou *Tronçon en biais* dans le menu contextuel), un
+  tronçon va droit sous un angle quelconque. Si un tronçon ne trouve pas un tel chemin,
+  le routage automatique pose ce seul tronçon, il est dessiné en orange et signalé ; un
+  point de passage qui est dans quelque chose ou trop près d'une extrémité du parcours
+  est omis et signalé.
+- **Rayons :** du point de passage sélectionné partent des rayons le long des axes de
+  l'enveloppe. Près de l'un d'eux, le pointeur est capté et le point se déplace
+  exactement le long de cet axe, dans la vue 3D aussi en s'éloignant de la surface.
+- **Grille :** les points de passage s'accrochent à une grille commune à toutes les
+  faces d'une enveloppe et aux deux vues ; on pose ainsi des parcours parallèles. Son pas
+  vaut pour tous les parcours du projet : 2 mm, ou celui de *Règles de routage › Grille des
+  points de passage* (0 : aucune). Dans
+  la paroi d'une goulotte, ce sont les fentes qui comptent ; sur un rayon, le point reste
+  aligné sur celui dont le rayon part.
+- **Touches :** les flèches déplacent le point de passage sélectionné d'un pas de la grille
+  dans le plan de sa face, avec Maj de cinq, dans la paroi d'une goulotte de fente en fente.
+  Suppr le supprime. Pendant la pose, Retour arrière annule le dernier, Entrée ou Échap
+  termine l'outil.
+- **Retour au routage automatique :** *Espace de montage › Cheminement › Router
+  automatiquement* supprime les points de passage et ce que suit le parcours.
+
+**Suivre un autre parcours.** *Espace de montage › Cheminement › Suivre un parcours*
+(aussi dans le menu contextuel) pose le fil, câble ou tube sélectionné à côté de celui
+sur lequel on clique : il le rejoint, passe à côté de lui sur la voie libre la plus
+proche et le quitte près de sa propre fin. Quand l'autre est posé autrement, il
+l'accompagne. Un parcours peut en suivre un qui en suit lui-même un autre, mais pas en
+cercle. Quand le parcours suivi est supprimé,
+le premier de ceux qui le suivaient reprend ses points de passage et les autres suivent
+celui-ci ; annuler rétablit tout. Un fil qui en suit un dans les goulottes prend les
+mêmes goulottes. *Suivre à partir d'ici* et *Suivre jusqu'ici* dans le menu contextuel ne
+font passer un parcours à côté de l'autre que sur une partie de son chemin. Ces deux
+endroits sont des points de passage que l'on déplace comme les autres ; ils se trouvent là
+où l'autre parcours en passe le plus près, même quand il est posé autrement. Les points de
+passage placés avant et après sont les siens. Un point placé sur le tronçon à côté de
+l'autre parcours met fin au suivi : il garde son chemin sous forme de points de passage. Un
+fil vers la porte peut en suivre un autre sur la porte, dans l'armoire ou les deux ; à
+partir d'où et jusqu'où se règle par commande.
+
+Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
+combien le point en est écarté) ou `duct` et `side`, `add_control_point` aussi `before` et `slant` ;
+`set_route_slant` change un tronçon, `follow_route` pose un parcours à côté de son
+`leader`, sur tout son chemin ou de `from` à `to` (ses propres points de passage avant et après restent), et, sans ces indications, l'en détache. `show_route` montre coin par coin comment passe un
+parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`
+le pose en une étape par une liste de `points`, avec des `followers` à côté, sur la grille
+des points de passage sauf avec `exact`. Chacune de ces commandes répond avec la `route`
+obtenue : longueur et chemin, `missed_points`, `automatic_stretches`, `in_front` (points sur
+une face où se trouve un appareil : le parcours passe devant) et `problem`.
+`list_routing` avec `by_hand` ne liste que les parcours posés à la main et ceux qui en
+suivent un autre ; `ways` y ajoute le chemin de chacun. Un fil est désigné par ses
+extrémités dans un ordre quelconque ou par son numéro.
+
+Un fil ou un câble pour lequel le routage automatique ne trouve aucun chemin peut aussi
+être posé à la main. Là où la place manque pour son rayon de courbure, ou s'il ne reste qu'un long détour, il est posé avec un
+rayon plus petit, qu'un message indique (`laid_radius_mm` dans les réponses des commandes).
+
+**Dégainer un câble.** Un câble trop épais pour les fentes d'une goulotte peut finir avant
+l'appareil : *Dégainer à partir d'ici* dans le menu contextuel d'un câble arrête sa gaine là où
+l'on a fait le clic droit, à l'extrémité du câble la plus proche de cet endroit. À partir de
+là, ses conducteurs vont un par un à leurs bornes, dans leurs couleurs, aussi par les fentes.
+Ils quittent la gaine dans le sens où arrive le câble et ne se courbent qu'après. Chacun peut être posé à la main et suivre un autre parcours comme un fil. La même entrée à un
+autre endroit déplace la fin de la gaine, *Gaine jusqu'à l'appareil* l'annule. La longueur
+dégainée est celle du plus long conducteur avec la réserve d'un fil, arrondie au pas de coupe
+des fils supérieur (1 cm sauf autre réglage) ; elle fait partie de la longueur de coupe du
+câble. Un message nomme les câbles plus épais qu'une fente qu'ils traversent, et les câbles
+blindés sans rail de blindage près de la fin de leur gaine. Quand les conducteurs d'un câble
+vont à plusieurs appareils à une extrémité, chacun va au sien dès que le câble y est dégainé ;
+sinon le câble finit à l'appareil où vont la plupart de ses conducteurs, et un message nomme les
+bornes des autres. Commande : `strip_cable` avec
+`key`, `end` (1 ou 2) et `point` ; sans point, elle annule le dégainage.
+
+**Couches dans les goulottes.** Les fils sont dans une goulotte à la hauteur où ils
+traversent ses parois. Avec *Remplir les goulottes depuis le fond* dans les règles de
+routage (`fill_from_floor` de `routing_rules`, désactivé dans un nouveau projet), ils
+reposent sur son fond, rangée sur rangée ; là où un parcours traverse une paroi de la goulotte, il monte au-dessus du bord
+fermé. *Couche dans la goulotte* dans le menu contextuel d'un fil, câble ou tube le met
+*Tout en bas*, *Tout en haut* ou, avec *Sous un autre…*, sous celui sur lequel on clique
+ensuite ; *Automatique* l'annule. Une goulotte où passe un tel parcours est toujours
+remplie depuis son fond. Chaque couche commence une rangée à elle tant que la
+goulotte est assez profonde pour toutes ; dans une goulotte plus remplie, seul l'ordre reste. La couche
+vaut dans toutes les goulottes que prend le parcours et reste quand il est posé autrement.
+Les parcours avec des points de passage se trouvent là où sont ceux-ci et n'ont pas de couche.
+Commande : `stack_route` avec `place` (`bottom`, `top`, `under` ou `over` avec `other`, `automatic`).
 
 **Encastré dans les salles.** Chaque câble, fil et tube est posé dans les salles *en
 saillie* (comme ci-dessus), *encastré dans le mur* ou *encastré dans le sol* : comme

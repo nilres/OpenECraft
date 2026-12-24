@@ -151,6 +151,59 @@ Each PR moves its reports, proves them equal by decision 5, deletes their old fu
 `reads_everything.txt`, and adds no new text unless a definition's title changes. A report that turns out not to fit
 the formats moves to PR 8, and the PR says why.
 
+PR 6 moved the terminal strip overview and the terminal line-up (roots `terminal_strip` and `strip_element`). Eight
+of its reports move to PR 8 and keep their functions:
+
+- Slower than twice their functions as definitions (debug build, `bench_project(400)` and the examples), and the
+  more so the more rows they have: panel legend (3.6× at 1,250 rows), hose configuration (about 5× also at 43 rows),
+  copper bars (2.1× at 600 rows, at the limit). The two moved reports are 2× to 4× on the small examples, where the
+  run of a definition costs more than its rows, but 1.1× to 1.25× at 96 to 384 rows. To measure again in a release
+  build before PR 8.
+- Not expressible by the evaluator: the table of contents (its level columns follow the structure settings, also when
+  they are empty), the cable totals and the installation circuits (a total row that says `Total` in a column without an
+  aggregate; lengths with `+ ?` or `~` for those without a known one), the harness data (a summary row per harness) and
+  the fluid device groups (a heading row per group before its members).
+
+All but the harness data and the installation circuits (they read the whole analysis: harness ends, 3D routing) now
+declare their reads.
+
+PR 7 comes in parts. Part 1 moved the safety functions and the verification (roots `safety` and `rule_check`); the
+rows of the safety functions include a closing row per function (`kind` `function`), which the root gives, so no
+summary row is needed in the evaluator. Part 2 moved the inspection, its summary and its sources, the load calculation,
+the power supply budget and the assembly ratings (roots `inspection_circuit`, `inspection_item`, `inspection_source`,
+`load`, `power_supply_load` and `assembly`); the sums of the loads and of a power supply are rows of the root too, told
+apart by `kind`. Three reports of PR 7 move to PR 8 and keep their functions:
+
+- The board overview is a tree (`Table::tree_column` with a depth per row), which the evaluator does not have.
+- The PV strings and the rack elevation read the layout and the parts alone and are kept by every edit of a page
+  (`report_queries.rs`). A definition always reads the pages, the rest of the project and its information, so they
+  would be computed again with each of these edits until a definition reads only what its root and formats name.
+
+PR 8 gives every built-in report a definition. A definition with a code step and nothing else (`ReportDef::is_step`:
+no columns, formats or total row) lists no objects; the step makes the whole table and only its areas are read. The
+reports whose table formats do not give, or not as fast, are such definitions, and their functions are the code steps
+of `project_reports`, by the names of the reports (`reports::steps`). So the reports that were over twice as slow as
+formats take the time of their functions, and the PV strings, the rack elevation and the others that read no pages are
+still kept by an edit of a page. The definitions of a project can name these steps.
+
+These reports have a definition that is only a step, and why:
+
+| Reason | Reports |
+| --- | --- |
+| A calculation or a drawing (decision 4) | structure overview, terminal diagram, plug diagram, cable diagram, cable sizing, duct fill, ducts and rails totals, drilling pattern, climate, temperature rise, short circuit, selectivity, lighting, fluid netlist, electro-fluid |
+| A diff, or a sum over several sources | revision overview, bill of materials |
+| Formats over twice as slow | connection list, panel legend, hose configuration, copper bars, field routing, bonding, marking (2.1 times on 2,000 pages) |
+| A value over the size limit of a format | potential list |
+| A heading, summary or worded total row, or columns that settings choose | table of contents, device list (a column per property defined for devices), cable totals, harness data, installation circuits, fluid device groups, hose list, panel wiring, KNX devices |
+| A tree | board overview |
+| Reads no pages, which every definition by formats does | PV strings, rack elevation |
+| Not tried as formats yet; its ends and used cores come from the connections and the bus links | cable overview |
+
+Left after PR 8: a filter, sorts and columns on top of the table of a step (decision 4 allows them; formats have no
+names for the columns of a table yet, so a definition that names such a step can only show it whole), and the reports
+of the table above that a faster or richer evaluator could take. The lines of `reads_everything.txt` stay: the steps
+declare what their functions declared.
+
 ## Order and parallelism
 
 - PR 1a first, then PR 1b. PR 2 and PR 3 can run in parallel after PR 1b.
@@ -164,7 +217,9 @@ the formats moves to PR 8, and the PR says why.
 
 - **Formats too slow for large reports.** The bill of materials evaluates formats for every part of 2,000 pages.
   The compiled formats of 2.7 PR 3 and the benchmark `cargo bench -p openecraft-analysis --bench reads` decide
-  this. A definition slower than twice its function stays a code step until the evaluator is fast enough.
+  this. A definition slower than twice its function stays a code step until the evaluator is fast enough. The
+  ratio counts on a large project (PR 4: marking on 2,000 pages); on the small examples the fixed cost of a run
+  outweighs the rows and does not decide.
 - **Cell differences hidden in today's code:** rounding, unit display, sort order of equal keys. The equality test
   shows them. The fix goes into the evaluator only when it is a general rule; otherwise into the definition.
 - **Root kinds without an `Object`:** terminals, PLC points, connections, wires and hoses. Terminals and PLC points

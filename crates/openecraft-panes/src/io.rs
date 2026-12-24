@@ -141,9 +141,9 @@ impl FileKind for Purpose {
             Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
             Purpose::Model(kind) => kind.filter(),
-            Purpose::Macros => (tr("Window macros (JSON, EMA, EDZ)"), &["json", "ema", "edz"]),
+            Purpose::Macros => (tr("Window macros (JSON, EMA, EDZ)"), &["json", "ema", "ems", "edz"]),
             Purpose::PlcTable => ("PLC symbol table (CSV)", &["csv", "txt"]),
-            Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad)"), &["json", "ema", "edz", "kicad_sym"]),
+            Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf"]),
             Purpose::Forms => (tr("OpenECraft title blocks and report schemes (JSON)"), &["json"]),
             Purpose::StructureTemplate => (tr("OpenECraft structure template (JSON)"), &["json"]),
             Purpose::PageTemplates => (tr("OpenECraft page templates (JSON)"), &["json"]),
@@ -156,7 +156,7 @@ impl FileKind for Purpose {
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "epj", "*"]),
-            Purpose::ImportInto => (tr("File of another system (device list)"), &["csv", "*"]),
+            Purpose::ImportInto => (tr("File of another system (device list)"), &["csv", "json", "net", "FCStd", "fcstd", "*"]),
             Purpose::Drawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),
@@ -223,6 +223,10 @@ pub fn install_computer() {
     use openecraft_core::working_copy::{self, Computer, Store, FILE};
     use openecraft_ui::io::{read_setting, write_setting};
     if openecraft_ui::io::has_file_system() {
+        // The key of this user on this computer for the connections of shares, beside the record.
+        if let Some(dir) = openecraft_client::places::machine_data_dir("OpenECraft") {
+            openecraft_core::store::share::peer::set_device_dir(dir);
+        }
         if let Err(e) = working_copy::install_file(openecraft_client::places::machine_data_dir("OpenECraft").map(|d| d.join(FILE))) {
             log::error!("{e}");
         }
@@ -357,7 +361,7 @@ pub fn open_folder_target(index: &str, files: Vec<(String, Vec<u8>)>, handle: Ha
 /// Where Save writes a project the browser opened with a [`Handle`].
 pub enum WebTarget {
     /// A project file or (`archive`) an archive, of the file format `format` as it was read.
-    File { handle: Handle, archive: bool, format: u32 },
+    File { handle: Handle, archive: bool, format: openecraft_core::model::FileFormat },
     /// The folder of a split project: the folder of the index below the picked one
     /// (`dir`: empty or ending in `/`), the name of the index and the files of the
     /// project as they were read or last saved.
@@ -372,7 +376,7 @@ impl WebTarget {
     }
 
     /// The file format of the file or folder as it was read or last saved (a file: as it was read).
-    pub fn format(&self) -> Option<u32> {
+    pub fn format(&self) -> Option<openecraft_core::model::FileFormat> {
         match self {
             WebTarget::File { format, .. } => Some(*format),
             WebTarget::Folder { index, files, .. } => files.get(index).and_then(|f| openecraft_core::storage::index_format(f)),

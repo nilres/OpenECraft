@@ -56,8 +56,8 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
     let mut pick = LayoutPick::default();
     let Some(page) = prj.pages.get(page_i) else { return pick };
     for s in page.symbols.iter().filter(|s| sel.contains(&s.id)) {
-        if let Some(tag) = s.values.get("function.cable").filter(|t| !t.is_empty()) {
-            push(&mut pick.cables, tag.clone());
+        if let Some(tag) = Some(s.values.cable()).filter(|t| !t.is_empty()) {
+            push(&mut pick.cables, tag.to_string());
         }
         if s.tag.is_empty() {
             continue;
@@ -72,6 +72,7 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
     for cd in page.cable_defs.iter().filter(|c| sel.contains(&c.id) && !c.cable.is_empty()) {
         push(&mut pick.cables, cd.cable.clone());
     }
+    let cores = crate::netlist::wire_cores(&an.connections);
     for w in page.wires.iter().filter(|w| sel.contains(&w.id)) {
         let mut wired = false;
         for c in an.connections.iter().filter(|c| c.wires.contains(&(page_i, w.id))) {
@@ -80,8 +81,9 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
                 wired = true;
             }
         }
-        if !wired && !w.cable.is_empty() && prj.cable(&w.cable).is_some() {
-            push(&mut pick.cables, w.cable.clone());
+        let (cable, _) = crate::netlist::wire_core(&cores, page_i, w);
+        if !wired && !cable.is_empty() && prj.cable(cable).is_some() {
+            push(&mut pick.cables, cable.to_string());
         }
     }
     pick
@@ -153,11 +155,12 @@ pub fn in_schematic(prj: &Project, an: &Analysis, pick: &LayoutPick, current: us
                     }
                 }
             }
-            for &w in &c.wires {
+            for &w in c.wires.iter() {
                 push(&mut found, w);
             }
         }
     }
+    let cores = crate::netlist::wire_cores(&an.connections);
     for tag in &pick.cables {
         for (pi, page) in prj.pages.iter().enumerate() {
             for cd in page.cable_defs.iter().filter(|c| &c.cable == tag) {
@@ -165,7 +168,7 @@ pub fn in_schematic(prj: &Project, an: &Analysis, pick: &LayoutPick, current: us
             }
         }
         for (pi, page) in prj.pages.iter().enumerate() {
-            for w in page.wires.iter().filter(|w| &w.cable == tag) {
+            for w in page.wires.iter().filter(|w| crate::netlist::wire_core(&cores, pi, w).0 == tag) {
                 push(&mut found, (pi, w.id));
             }
         }
@@ -275,7 +278,9 @@ fn delete(prj: &mut Project, tags: &BTreeSet<String>, mut items: BTreeSet<(usize
         }
     }
     for tag in tags {
-        let used = prj.pages.iter().flat_map(|p| &p.symbols).any(|s| &s.tag == tag) || prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|it| &it.tag == tag);
+        // A function an inactive option holds needs the data when the option is active again.
+        let switched_off = prj.switched_off().flat_map(|item| item.symbols()).any(|s| &s.tag == tag);
+        let used = switched_off || prj.pages.iter().flat_map(|p| &p.symbols).any(|s| &s.tag == tag) || prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|it| &it.tag == tag);
         if !used {
             prj.devices.remove(tag);
         }

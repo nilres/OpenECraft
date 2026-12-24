@@ -139,7 +139,11 @@ impl Reply {
                 tr_fmt!("Connected: {} {} – {} parts, revision {}, {}", info.name, info.version, info.parts, info.revision, access)
             }
             Reply::Parts(Ok(list)) => tr_fmt!("Loaded {} parts (revision {})", list.parts.len(), list.revision),
-            Reply::Imported(Ok(r)) => tr_fmt!("Uploaded {} parts, server revision {}", r.imported, r.revision),
+            Reply::Imported(Ok(r)) if r.failed.is_empty() => tr_fmt!("Uploaded {} parts, server revision {}", r.imported, r.revision),
+            Reply::Imported(Ok(r)) => {
+                let failed: Vec<String> = r.failed.iter().map(|f| format!("{}: {}", if f.number.is_empty() { &f.file } else { &f.number }, f.message)).collect();
+                tr_fmt!("Uploaded {} parts, server revision {}; not uploaded: {}", r.imported, r.revision, failed.join("; "))
+            }
             Reply::Saved(Ok(p)) => tr_fmt!("Saved part {}", p.number),
             Reply::Deleted(number, Ok(())) => tr_fmt!("Deleted part {}", number),
             Reply::Search(Ok(r)) => tr_fmt!("{} parts found", r.total),
@@ -460,6 +464,7 @@ impl ServerClient {
 
     /// Checks the connection (server info).
     pub fn check(&mut self, ctx: &egui::Context) {
+        openecraft_client::pins::connect_again(&self.url);
         let selection = self.connection();
         let kind = self.kind;
         let url = self.url.clone();
@@ -529,6 +534,7 @@ impl ServerClient {
     /// Signs in to the parts server behind Cloudflare Access in the web browser; the
     /// sign-in is saved for this Windows user. Answered with [`Reply::AccessSignedIn`].
     pub fn sign_in_access(&mut self, ctx: &egui::Context) {
+        openecraft_client::pins::connect_again(&self.url);
         let url = self.url.clone();
         let browser = ctx.clone();
         if self.access_sign_in.is_some() {
@@ -590,6 +596,21 @@ impl ServerClient {
     /// Uploads the content of a CSV or JSON parts file.
     pub fn upload_file(&mut self, ctx: &egui::Context, content: Vec<u8>) {
         let call = self.server(|e| e.import(content, "text/plain; charset=utf-8"), decode);
+        self.send(ctx, call, tr("Uploading parts file…").into(), Reply::Imported);
+    }
+
+    /// Downloads the catalog `id` as a ZIP archive of its parts folder; answered with
+    /// [`Reply::File`] named `<id>.zip`.
+    pub fn export_catalog(&mut self, ctx: &egui::Context, id: &str, purpose: FileUse) {
+        let call = self.server(|e| e.export_catalog(id), |r| check(r).map(|r| r.bytes));
+        let name = format!("{id}.zip");
+        self.send(ctx, call, tr_fmt!("Downloading {}…", name), move |r| Reply::File(name, purpose, r));
+    }
+
+    /// Imports a ZIP archive of a parts folder into the catalog `id`; answered with
+    /// [`Reply::Imported`], the parts that failed in it.
+    pub fn import_catalog(&mut self, ctx: &egui::Context, id: &str, zip: Vec<u8>) {
+        let call = self.server(|e| e.import_catalog(id, zip), decode);
         self.send(ctx, call, tr("Uploading parts file…").into(), Reply::Imported);
     }
 
@@ -684,6 +705,7 @@ impl ServerClient {
 
     /// Signs in; the session's token replaces [`ServerClient::token`].
     pub fn sign_in(&mut self, ctx: &egui::Context, name: &str, password: &str) {
+        openecraft_client::pins::connect_again(&self.url);
         let call = self.server(|e| e.login(name, password), decode);
         self.send(ctx, call, tr("Signing in…").into(), Reply::SignedIn);
     }

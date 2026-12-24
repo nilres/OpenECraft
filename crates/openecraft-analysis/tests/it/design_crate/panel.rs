@@ -2,33 +2,57 @@
 use openecraft_core::panel::*;
 // uses of the module
 use openecraft_core::panel::fastening::FasteningExt;
+
 use openecraft_i18n::{tr, tr_fmt};
+
 use openecraft_core::geom::{p, P, R};
+
 use openecraft_core::model::Project;
+
 use openecraft_core::netlist::Connection;
+
 use openecraft_core::parts::vec3::{box_triangles, surfaces_intersect, Tri, V3};
+
 use openecraft_core::parts::{Exit, FnKind};
+
 use std::collections::{BTreeSet, HashMap, HashSet};
+
 use openecraft_core::panel::assembly::{assembly, mounted, Assembly, Piece};
+
 use openecraft_core::panel::clipboard::{copy_items, paste_items, PanelClip};
+
 use openecraft_core::panel::mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items};
+
 use openecraft_core::panel::checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
+
 use openecraft_core::panel::drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
+
 use openecraft_core::panel::fastening::{fastening_material, Fastening};
+
 use openecraft_core::panel::fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
+
 use openecraft_core::panel::lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
+
 use openecraft_core::panel::macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
+
 use openecraft_core::panel::placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
+
 use openecraft_core::panel::planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-use openecraft_core::panel::points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
+
+use openecraft_core::panel::points::{device_points, nozzles, point_of, PlacedPoint};
+
 use openecraft_core::panel::rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
+
 use openecraft_core::panel::rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
     room_of, room_place, rooms, set_outline, turned_place, set_room, stand_on_floor, at_mounting_height, stands_inside, wall_length_set, walls, Wall, MIN_WALL, ROOM_WALL,
     penetration_link, wall_links, WallLink, Via, MAX_WALL_THICKNESS, PENETRATION_SIZE, PENETRATION_TOP, is_outside, outside_building, through_wall,
 };
+
 use openecraft_core::panel::rooms::inner_footprint;
+
 use openecraft_core::panel::system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
+
 use openecraft_core::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -119,7 +143,7 @@ fn rail_datum_controls_preview_snap_and_old_project_recovery() {
         ],
         ..Default::default()
     };
-    let db = openecraft_core::parts::PartsDb { parts: vec![card] };
+    let db = openecraft_core::parts::PartsDb::new(vec![card]);
     for tag in ["-A1", "-A2"] {
         openecraft_core::parts::add_to_device(&mut prj, &db, tag, "BEC.EL3174", 1);
     }
@@ -514,6 +538,17 @@ fn collisions_use_the_3d_models() {
 }
 
 #[test]
+fn collisions_use_the_3d_model_of_the_base_of_a_variant() {
+    let ct = openecraft_core::parts::catalog().iter().find(|p| p.number == "GEN.MPS-4-6.3A").unwrap().clone();
+    let var = openecraft_core::parts::Part { number: "X.VAR".into(), variant_of: ct.number.clone(), ..Default::default() };
+    let parts = vec![ct.clone(), var];
+    let (w, h, d) = (ct.width, ct.height, ct.depth);
+    let dev = |id, x: f32, y: f32, z: f32| PanelItem { id, kind: ItemKind::Device, part: "X.VAR".into(), x, y, w, h, d, z, ..Default::default() };
+    let e = Enclosure { items: vec![dev(1, 100.0, 100.0, 0.0), dev(2, 100.0, 100.0 + h * 0.75, d * 0.6 + 2.0)], ..Default::default() };
+    assert!(collisions(&e, &parts).is_empty());
+}
+
+#[test]
 fn door_devices() {
     let prj = demo_project();
     let e = &prj.layout.enclosures[0];
@@ -543,21 +578,50 @@ fn door_devices() {
 }
 
 #[test]
-fn door_wires_run_over_the_hinge() {
+fn door_wires_are_as_long_as_ever_without_the_loop_worked_out() {
     let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let e = &prj.layout.enclosures[0];
+    let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap();
+    let w = an.wiring.iter().find(|w| (w.items.0 == s3.id) != (w.items.1 == s3.id) && !w.on_door()).unwrap();
+    let (start, extra, route) = wiring_end(e, s3, None, false);
+    let route = route.unwrap();
+    assert_eq!(start.pos.x, 0.0);
+    assert_eq!(route.points.last().unwrap().x, DOOR_FRAME / 2.0);
+    let behind = s3.d.max(0.0);
+    assert!((extra - route.plate_length - DOOR_LOOP - (e.depth - PLATE_Z)).abs() <= behind, "{extra}");
+    assert!(w.length > extra);
+    // In 3D from the hinge straight behind the door to the plate.
+    let (at, route) = if w.items.0 == s3.id { (w.door.0, &w.door_routes.0) } else { (w.door.1, &w.door_routes.1) };
+    let (at, route) = (at.unwrap(), route.as_ref().unwrap());
+    let plate = [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z + 30.0];
+    let path = door_path(e, at, None, route, plate);
+    let on_door = path.iter().filter(|q| q.1 == 1.0).count();
+    assert_eq!((path[0].0, path.last().unwrap().0, on_door, path.len()), (at, plate, route.points.len() + 1, on_door + 3));
+    let hinge = route.points.last().unwrap().x;
+    assert!(path[on_door].0[..2] == [hinge, plate[1]] && path[on_door + 1].0 == [hinge, plate[1], plate[2]], "{path:?}");
+}
+
+#[test]
+fn door_wires_run_over_the_hinge() {
+    let mut prj = demo_project();
+    prj.layout.routing.hinge_loop = true;
     let an = Analysis::build(&prj);
     let e = &prj.layout.enclosures[0];
     let s2 = e.items.iter().find(|i| i.tag == "-S2").unwrap();
     let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap();
     let w = an.wiring.iter().find(|w| (w.items.0 == s3.id) != (w.items.1 == s3.id) && !w.on_door()).expect("door device is wired into the cabinet");
-    let (start, extra, door_route) = wiring_end(e, s3, None);
+    let (start, extra, door_route) = wiring_end(e, s3, None, true);
     assert_eq!(start.pos.x, 0.0);
-    assert!(extra > DOOR_LOOP + e.depth - PLATE_Z);
+    let leaf = doors::leaf_at(e, s3.center().x);
+    let hinge = *door_route.as_ref().unwrap().points.last().unwrap();
+    let from = [hinge.x, hinge.y, door_bundle(e, true)];
+    assert!(extra > hinge_loop_length(e, &leaf, from));
     assert!(w.length > extra);
     // On the door the wire runs through the door ducts to the hinge side.
     let door_route = door_route.expect("route on the door");
     assert!(door_route.via_ducts);
-    assert!(door_route.points.last().unwrap().x < DOOR_FRAME);
+    assert_eq!(door_route.points.last().unwrap().x, HINGE_RADIUS);
     let at = if w.items.0 == s3.id { w.door.0 } else { w.door.1 }.expect("door end");
     assert!(at[2] < e.depth && at[2] > e.depth - s3.d - 1.0);
     let route = if w.items.0 == s3.id { &w.door_routes.0 } else { &w.door_routes.1 }.clone().expect("door route");
@@ -565,10 +629,16 @@ fn door_wires_run_over_the_hinge() {
     assert!(route.runs.iter().all(|r| door_ducts.contains(&r.duct)) && !route.runs.is_empty());
     // The 3D path: back into the door duct, along the door, over the hinge to the plate.
     let plate = [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z + 30.0];
-    let (path, on_door) = door_path(e, at, &route, plate);
-    assert_eq!((path[0], *path.last().unwrap(), on_door), (at, plate, route.points.len() + 1));
+    let path = door_path(e, at, None, &route, plate);
+    let on_door = path.iter().filter(|q| q.1 == 1.0).count();
+    assert_eq!((path[0].0, path.last().unwrap().0, on_door), (at, plate, route.points.len() + 1));
     let duct_z = e.depth - 15.0;
-    assert!(path[1..on_door].iter().all(|q| (q[2] - duct_z).abs() < 0.01), "{path:?}");
+    assert!(path[1..on_door].iter().all(|(q, _)| (q[2] - duct_z).abs() < 0.01), "{path:?}");
+    // Round the hinge to as far from its axis in the cabinet.
+    let (from, to) = (path[on_door - 1].0, hinge_loop(e, &leaf, path[on_door - 1].0));
+    let r = |q: [f32; 3]| (q[0] - leaf.hinge_x()).hypot(e.depth - q[2]);
+    assert!((r(from) - r(to)).abs() < 0.01 && to[2] < from[2] && to[1] == from[1], "{from:?} {to:?}");
+    assert_eq!(path[on_door], (to, 0.0));
     // The door ducts get fill levels; the 2D door view finds the wire on the door.
     assert!(an.duct_fill.iter().any(|f| door_ducts.contains(&f.duct) && f.total_wires > 0));
     let mid = route.points[route.points.len() / 2];
@@ -1101,14 +1171,16 @@ fn restricted_areas_lie_on_their_faces_in_3d() {
 fn door_wires_run_over_the_hinge_side() {
     let mut e = Enclosure { width: 600.0, height: 800.0, depth: 250.0, ..Default::default() };
     let lamp = PanelItem { id: 1, face: Face::Door, x: 290.0, y: 100.0, w: 22.0, h: 22.0, d: 40.0, ..Default::default() };
-    let (end, _, route) = wiring_end(&e, &lamp, None);
+    let (end, _, route) = wiring_end(&e, &lamp, None, true);
     assert_eq!(end.pos.x, 0.0, "the plate's left edge");
-    assert!((route.unwrap().points.last().unwrap().x - DOOR_FRAME / 2.0).abs() < 1e-3);
+    assert!((route.unwrap().points.last().unwrap().x - HINGE_RADIUS).abs() < 1e-3);
     // Hinged on the right: over the right frame to the plate's right edge.
     e.door_hinge = DoorHinge::Right;
-    let (end, _, route) = wiring_end(&e, &lamp, None);
+    let (end, _, route) = wiring_end(&e, &lamp, None, true);
     assert_eq!(end.pos.x, e.plate_size().0);
-    assert!((route.unwrap().points.last().unwrap().x - (600.0 - DOOR_FRAME / 2.0)).abs() < 1e-3);
+    assert!((route.unwrap().points.last().unwrap().x - (600.0 - HINGE_RADIUS)).abs() < 1e-3);
+    let before = wiring_end(&e, &lamp, None, false).2.unwrap();
+    assert!((before.points.last().unwrap().x - (600.0 - DOOR_FRAME / 2.0)).abs() < 1e-3);
     // From the part data of a maker's enclosure, and as a key.
     let mut prj = Project::default();
     prj.parts.push(openecraft_core::parts::Part { number: "RIT.1".into(), width: 600.0, height: 600.0, depth: 350.0, tech_data: "Door hinge: right".into(), ..Default::default() });
@@ -1128,7 +1200,7 @@ fn door_devices_stand_out_of_the_door_by_their_front() {
     let e = &prj.layout.enclosures[0];
     let mut checked = 0;
     for it in e.items.iter().filter(|i| i.face == Face::Door && i.kind == ItemKind::Device) {
-        let Some(out) = part_by_number(&prj, &it.part).and_then(|p| tech_number(p, "Outside")) else { continue };
+        let Some(out) = part_by_number(&prj, &it.part).and_then(|p| tech_number(&p, "Outside")) else { continue };
         let tris = place_triangles(e, it, device_mesh(&prj, it).unwrap());
         let zs: Vec<f32> = tris.iter().flatten().map(|v| v[2]).collect();
         let (lo, hi) = (zs.iter().copied().fold(f32::MAX, f32::min), zs.iter().copied().fold(f32::MIN, f32::max));
@@ -1176,14 +1248,15 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     let pin = |sym, pin| openecraft_core::netlist::PinRef { page: first.page, sym, pin };
     let wire = |b| Connection {
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
-        net: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
-        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), wires: Vec::new(), route_traced: false,
+        net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", wires: Default::default(), route_traced: false,
     };
     let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
     // Placed whole, both ends are on the strip: like any wire between two of its
-    // terminals, it is not routed through the ducts, and not open either.
+    // terminals, it is a link of one device (in the wiring, not laid through the ducts),
+    // and not open.
     let (routed, open) = virtual_wiring(&prj, &wires);
-    assert!(!routed.iter().any(|w| w.to == "-X1:1@2") && !open.iter().any(|w| w.to == "-X1:1@2"));
+    assert!(routed.iter().filter(|w| w.to == "-X1:1@2").all(|w| w.links_one_device()) && !open.iter().any(|w| w.to == "-X1:1@2"));
     for e in &mut prj.layout.enclosures {
         e.items.retain(|it| it.tag != "-X1");
     }
@@ -1236,7 +1309,7 @@ fn wiring_and_heights_follow_a_mounting_plate_that_is_not_at_the_usual_place() {
     // A device on the left wall, its front at 32 / 320 / 120 of the enclosure: 85 mm in
     // front of that plate and 28 mm left of its edge.
     let on_wall = PanelItem { face: Face::Left, x: 100.0, y: 300.0, w: 40.0, h: 40.0, d: 30.0, ..Default::default() };
-    let (end, length, _) = wiring_end(&e, &on_wall, None);
+    let (end, length, _) = wiring_end(&e, &on_wall, None, false);
     assert_eq!(end.pos, p(0.0, 280.0));
     assert!((length - 113.0).abs() < 0.01, "{length}");
     // A device on the plate 100 mm below its top edge, which is 40 mm below the roof.
@@ -1245,4 +1318,76 @@ fn wiring_and_heights_follow_a_mounting_plate_that_is_not_at_the_usual_place() {
     // The usual place: 25 mm inside the enclosure, 20 mm in front of the rear wall.
     let usual = Enclosure::default();
     assert_eq!(usual.plate_point(p(0.0, 0.0), 0.0), [PLATE_MARGIN, PLATE_MARGIN, PLATE_Z]);
+}
+
+#[test]
+fn a_variant_inheriting_its_dimensions_gets_the_size_of_its_base() {
+    use openecraft_core::parts::Part;
+    let mut prj = Project::new_default();
+    let base = Part { number: "VAR.BASE".into(), width: 45., height: 90., depth: 70., ..Default::default() };
+    let variant = Part { number: "VAR.24V".into(), variant_of: "VAR.BASE".into(), voltage: "24 V".into(), ..Default::default() };
+    let db = openecraft_core::parts::PartsDb::new(vec![base, variant]);
+    openecraft_core::parts::add_to_device(&mut prj, &db, "-K1", "VAR.24V", 1);
+    assert_eq!(part_by_number(&prj, "VAR.24V").and_then(|p| p.size()), Some([45., 90., 70.]));
+    assert_eq!(profile(&prj, ItemKind::Rail, "VAR.24V"), (90., 70.));
+    prj.layout.enclosures.push(Enclosure::default());
+    let id = place_device(&mut prj, 0, "-K1", p(100., 100.)).unwrap();
+    let placed = prj.layout.enclosures[0].item(id).unwrap();
+    assert_eq!((placed.part.as_str(), placed.w, placed.h, placed.d), ("VAR.24V", 45., 90., 70.));
+}
+
+/// The demo project with the part of the device `tag` entered at `exit`, turned by `turn`, in
+/// openings `depth` mm deep.
+fn with_slanted_terminals(tag: &str, exit: openecraft_core::parts::Exit, turn: f32, depth: f32) -> openecraft_core::model::Project {
+    let mut prj = demo_project();
+    let number = prj.layout.enclosures[0].items.iter().find(|i| i.tag == tag).unwrap().part.clone();
+    let mut part = openecraft_core::panel::part_by_number(&prj, &number).unwrap().into_owned();
+    part.connection_points = openecraft_core::parts::default_connection_points(&part);
+    for c in &mut part.connection_points {
+        (c.exit, c.turn, c.depth) = (exit, turn, depth);
+    }
+    prj.parts.retain(|p| p.number != number);
+    prj.parts.push(part);
+    prj
+}
+
+#[test]
+fn a_door_wire_leaves_a_slanted_terminal_along_it() {
+    use openecraft_core::parts::vec3::{dist, norm, sub};
+    let mut prj = with_slanted_terminals("-S3", openecraft_core::parts::Exit::Up, -30.0, 0.0);
+    prj.layout.routing.hinge_loop = true;
+    let an = Analysis::build(&prj);
+    let e = &prj.layout.enclosures[0];
+    let s3 = e.items.iter().find(|i| i.tag == "-S3").unwrap().id;
+    let w = an.wiring.iter().find(|w| (w.items.0 == s3) != (w.items.1 == s3) && !w.on_door()).unwrap();
+    let (at, axis, route) = if w.items.0 == s3 { (w.door.0, w.axes.0, &w.door_routes.0) } else { (w.door.1, w.axes.1, &w.door_routes.1) };
+    let (at, axis, route) = (at.unwrap(), axis.unwrap(), route.as_ref().unwrap());
+    let near = |a: [f32; 3], b: [f32; 3]| dist(a, b) < 0.01;
+    assert!(near(axis, [-0.5, -0.866, 0.0]), "{axis:?}");
+    let path: Vec<[f32; 3]> = door_path(e, at, Some(axis), route, [PLATE_MARGIN, PLATE_MARGIN + 100.0, PLATE_Z]).into_iter().map(|q| q.0).collect();
+    assert!(near(norm(sub(path[1], path[0])), axis), "{path:?}");
+    // On along the door from there, not back past the terminal.
+    assert!((path[2][0] - path[1][0]).abs() < 0.01 && (path[2][1] - path[1][1]).abs() < 0.01, "{path:?}");
+}
+
+#[test]
+fn a_wire_in_space_leaves_a_slanted_terminal_along_it() {
+    use openecraft_core::parts::vec3::{dist, norm, sub};
+    let mut prj = with_slanted_terminals("-K1", openecraft_core::parts::Exit::Down, 30.0, 0.0);
+    let key = "-K1:2|-X1:1";
+    let an = Analysis::build(&prj);
+    let points = [[140.0, 460.0], [300.0, 460.0], [300.0, 560.0]].iter().map(|at| openecraft_core::routing3d::manual::face_marker(&prj, 0, Face::Plate, *at, 0.0)).collect();
+    openecraft_core::routing3d::manual::lay(&mut prj, &an.routing, key, points, false).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.routed() && it.missed.is_empty(), "{it:?}");
+    let w = &an.wiring[it.wire.unwrap()];
+    let (axis, k) = if w.from.starts_with("-K1") { (w.axes.0, 0) } else { (w.axes.1, 1) };
+    let axis = axis.unwrap();
+    assert!(dist(axis, [-0.5, 0.866, 0.0]) < 0.01, "{axis:?}");
+    let end = it.ends.iter().find(|e| e.tag == "-K1").unwrap();
+    let tip = end.nozzle.expect("straight out of the terminal");
+    let points = &it.points;
+    let (a, b) = if dist(points[0], tip) < 0.01 { (points[0], points[1]) } else { (points[points.len() - 1], points[points.len() - 2]) };
+    assert!(dist(a, tip) < 0.01 && dist(norm(sub(b, a)), axis) < 0.05, "end {k}: {points:?}");
 }

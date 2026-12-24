@@ -44,7 +44,7 @@ fn assign(prj: &mut Project, tag: &str, number: &str, kind: FnKind, pins: &str, 
         functions: vec![FunctionTemplate::new(kind, pins)],
         ..Default::default()
     };
-    prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: number.into(), count: 1, total:false });
+    prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: number.into(), count: 1, total:false, ..Default::default() });
     prj.parts.push(part);
 }
 
@@ -119,7 +119,7 @@ fn fuse_switches_protect_with_their_fuse_links() {
     let (mut prj, _, _) = circuit("16 mm²", "16 mm²", "160 A");
     assert_eq!(protective_current(&prj, "-F1"), Some(160.0));
     prj.parts.push(Part { number: "ACME.NH00-63".into(), subgroup: FUSE_LINK.into(), current: "63 A".into(), ..Default::default() });
-    prj.devices.get_mut("-F1").unwrap().parts.push(PartRef { number: "ACME.NH00-63".into(), count: 3, total:false });
+    prj.devices.get_mut("-F1").unwrap().parts.push(PartRef { number: "ACME.NH00-63".into(), count: 3, total:false, ..Default::default() });
     assert_eq!(protective_current(&prj, "-F1"), Some(63.0));
     assert_eq!(openecraft_core::protection::of_device(&prj, "-F1").map(|p| p.rated), Some(63.0));
     let o = overloads(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
@@ -229,12 +229,25 @@ fn the_primary_of_a_current_transformer_passes_the_current() {
     assert_eq!(o.iter().map(|o| (o.device.as_str(), o.target.1)).collect::<Vec<_>>(), [("-F1", behind)]);
 }
 
+/// Plan 2.29, PR 3b-2: a wire whose connection a core row carries keeps the cross-section of its
+/// cable, also where it names none.
+#[test]
+fn wires_of_a_core_row_keep_their_cross_section() {
+    let (mut prj, _, load) = circuit("1.5 mm²", "0.75 mm²", "16 A");
+    prj.cables.push(Cable { id: 900, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let key = openecraft_core::netlist::connections(&prj, &nl, &open).into_iter().find(|c| c.wires.iter().any(|w| w.1 == load)).unwrap().key;
+    prj.cables[0].core_row_mut("1", || 901).unwrap().connection = Some(key);
+    assert_eq!(size_wires(&mut prj), 1);
+    assert_eq!(prj.pages[0].wires.iter().find(|w| w.id == load).unwrap().cross_section, "0.75 mm²");
+}
+
 #[test]
 fn a_fuse_switch_with_solid_links_only_isolates() {
     // The isolation before the transformers of a metering: solid links, no fuses.
     let (mut prj, _, _) = circuit("16 mm²", "16 mm²", "160 A");
     prj.parts.push(Part { number: "ACME.NH-LINK".into(), subgroup: SOLID_LINK.into(), ..Default::default() });
-    prj.devices.get_mut("-F1").unwrap().parts.push(PartRef { number: "ACME.NH-LINK".into(), count: 3, total:false });
+    prj.devices.get_mut("-F1").unwrap().parts.push(PartRef { number: "ACME.NH-LINK".into(), count: 3, total:false, ..Default::default() });
     assert!(isolates_only(&prj, "-F1"));
     assert_eq!(protective_current(&prj, "-F1"), None);
     assert!(openecraft_core::protection::of_device(&prj, "-F1").is_none());
@@ -265,7 +278,7 @@ fn device(symbol: &str, tag: &str, parts: &[(&str, &str, Option<FnKind>, bool)])
     for (number, current, kind, accessory) in parts {
         let functions = kind.map(|k| vec![FunctionTemplate::new(k, "1 2")]).unwrap_or_default();
         prj.parts.push(Part { number: (*number).into(), current: (*current).into(), functions, accessory: *accessory, ..Default::default() });
-        prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: (*number).into(), count: 1, total: false });
+        prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: (*number).into(), count: 1, total: false, ..Default::default() });
     }
     prj
 }

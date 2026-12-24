@@ -3,6 +3,12 @@
 //! holds the built-in registries ([`checks::builtin`], [`reports::builtin`]) and puts
 //! the analysis together with them.
 
+// The tests run on many threads at once, which the allocator of Windows serialises:
+// with mimalloc they run side by side.
+#[cfg(test)]
+#[global_allocator]
+static TEST_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 pub mod checks;
 pub mod incoming;
 pub mod report_def;
@@ -21,11 +27,11 @@ pub fn builtin_analysis(prj: &Project) -> Analysis {
 }
 
 /// The built-in reports and, after them, the report definitions of the project, but one
-/// that has the name of a built-in report. Without plugins there are no code steps: the
-/// table of a definition that names one says so.
+/// that has the name of a built-in report. Without plugins there are only the code steps of
+/// the built-in reports ([`reports::steps`]): the table of a definition that names another says so.
 pub fn builtin_reports(prj: &Project) -> Vec<openecraft_core::ext::Report> {
     let mut out = reports::builtin();
-    for r in report_def::reports(prj, &Default::default()) {
+    for r in report_def::reports(prj, reports::steps()) {
         if !out.iter().any(|o| o.name == r.name) {
             out.push(r);
         }

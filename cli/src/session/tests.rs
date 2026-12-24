@@ -147,6 +147,22 @@ fn project_folders_open_and_save_through_their_manifest() {
     assert!(ProjectFolder::open(&file).is_ok(), "the manifest is still a manifest");
 }
 
+/// Plan 2.29, PR 2: a project folder written before the core rows gets them from its wires when the command line opens it.
+#[test]
+fn a_project_folder_without_core_rows_gets_them_when_it_is_opened() {
+    let dir = temp_dir("session-core-rows");
+    let carried = |p: &Project| -> std::collections::BTreeSet<(String, String)> { p.cables.iter().flat_map(|c| c.core_rows.iter().filter(|r| r.connection.is_some()).map(move |r| (c.tag.clone(), r.name.clone()))).collect() };
+    let mut prj = openecraft_core::sample::demo_project();
+    let synced = carried(&prj);
+    assert!(!synced.is_empty());
+    prj.cables.iter_mut().for_each(|c| c.core_rows.clear());
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(carried(s.project().unwrap()), synced);
+}
+
 #[test]
 fn saving_to_a_new_manifest_makes_a_project_folder() {
     let dir = temp_dir("session-new-oecproj");
@@ -563,6 +579,7 @@ fn a_run_on_a_folder_the_editor_has_open_joins_it_and_its_steps_appear_in_the_ed
     let manifest = file.clone();
     let run = std::thread::spawn(move || {
         let mut s = session();
+        s.set_author(Some("Ann".into()));
         s.open(manifest.to_str().unwrap()).unwrap();
         said.send(s.project().unwrap().pages[0].name.clone()).unwrap();
         rename_in_run(&mut s, "From the run").unwrap();
@@ -601,8 +618,70 @@ fn a_run_on_a_folder_the_editor_has_open_joins_it_and_its_steps_appear_in_the_ed
     assert_eq!(sessions.len(), 1, "{sessions:?}");
     let from_run: Vec<String> = lines.iter().filter(|l| l.front_end == Origin::Cli).map(|l| l.command.clone()).collect();
     assert_eq!(from_run, ["rename"], "the refused step is no line");
+    assert!(lines.iter().all(|l| (l.author == "Ann") == (l.front_end == Origin::Cli)), "the run's line alone names its author: {lines:?}");
     drop(editor);
     assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.info.name, "Editor again", "folded by the editor on close");
+}
+
+#[test]
+fn a_run_that_joined_an_editor_keeps_its_steps_on_a_branch_from_it() {
+    let dir = temp_dir("session-join-branch");
+    let file = demo_folder(&dir);
+    let mut editor = openecraft_session::session::Session::new(Project::default(), None);
+    editor.replace(ProjectFolder::open(&file).unwrap().load().unwrap().project, Some(file.display().to_string()), None);
+    assert!(editor.is_host());
+    let before = editor.history.log().entries().len();
+    let manifest = file.clone();
+    let run = std::thread::spawn(move || {
+        let mut s = session();
+        s.open(manifest.to_str().unwrap()).unwrap();
+        let name = s.project().unwrap().info.name.clone();
+        crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+        rename_in_run(&mut s, "On the branch").unwrap();
+        assert!(!s.unsaved(), "the branch has the step");
+        s.leave_branch().unwrap();
+        assert_eq!(s.project().unwrap().info.name, name);
+        rename_in_run(&mut s, "On the project").unwrap();
+        assert!(!s.unsaved(), "the editor has the step");
+    });
+    while !run.is_finished() {
+        editor.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    run.join().unwrap();
+    assert_eq!(editor.prj.info.name, "On the project");
+    assert_eq!(editor.history.log().entries().len(), before + 1, "no step of the branch came to the editor");
+    let branches = openecraft_core::branch::Branches::new(openecraft_core::fsys::native(), &dir.join("plant"));
+    assert_eq!(branches.open("agent").unwrap().branch.project().unwrap().info.name, "On the branch");
+}
+
+#[test]
+fn a_script_longer_than_the_log_of_its_steps_reaches_the_editor_whole() {
+    let dir = temp_dir("session-long-script");
+    let file = demo_folder(&dir);
+    let mut editor = openecraft_session::session::Session::new(Project::default(), None);
+    editor.replace(ProjectFolder::open(&file).unwrap().load().unwrap().project, Some(file.display().to_string()), None);
+    assert!(editor.is_host());
+    let manifest = file.clone();
+    let run = std::thread::spawn(move || {
+        let mut s = session();
+        s.open(manifest.to_str().unwrap()).unwrap();
+        s.hold_writes = true;
+        s.history.as_mut().unwrap().set_limit(1);
+        s.edit("rename_page", |p| p.pages[0].name = "First step".into()).unwrap();
+        for i in 1..=8 {
+            s.edit("rename", |p| p.info.name = format!("Step {i}")).unwrap();
+        }
+        assert!(s.history.as_ref().unwrap().log().entries()[0].txn.command == "rename", "the log lost the first step");
+        s.write_back().unwrap();
+        assert!(!s.unsaved());
+    });
+    while !run.is_finished() {
+        editor.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    run.join().unwrap();
+    assert_eq!((editor.prj.pages[0].name.as_str(), editor.prj.info.name.as_str()), ("First step", "Step 8"));
 }
 
 #[test]
@@ -840,38 +919,40 @@ fn further_placements_follow_the_edits_of_the_tools() {
     assert_eq!(s.project().unwrap().pages[1].symbols[0].function, 100);
 }
 
+/// Every project is written in [`openecraft_core::model::FORMAT`] (roadmap 2.2b PR 5c): a file of
+/// the format before it (2026.12.21, devices by tag) is written only with upgrade, which keeps the
+/// original; a file of the format is written without asking.
 #[test]
-fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+fn a_file_of_the_format_before_ids_is_written_only_with_upgrade() {
+    use openecraft_core::model::{SymbolInst, FORMAT, PROP_IDS_FORMAT};
     let dir = temp_dir("session-raise");
     let file = dir.join("plant.oec");
     let path = file.to_str().unwrap();
     let on_disk = || archive::file_format(&std::fs::read(&file).unwrap());
-    // A main function keeps the other one auxiliary.
-    let raise = |s: &mut Session| s.edit("", |p| p.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }))).unwrap();
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let mut v = serde_json::to_value(&prj).unwrap();
+    v["format"] = PROP_IDS_FORMAT.number().into();
+    let original = serde_json::to_string_pretty(&v).unwrap();
+    std::fs::write(&file, &original).unwrap();
+    assert_eq!(on_disk(), PROP_IDS_FORMAT);
     let mut s = session();
-    s.replace(Project::default(), None);
-    s.save(Some(path)).unwrap();
-    let original = std::fs::read(&file).unwrap();
+    s.open_as(path, Upgrade::Ask).unwrap();
+    s.edit("", |p| p.info.name = "Plant".into()).unwrap();
+    let err = s.save(None).unwrap_err();
+    assert!(err.contains("older file format") && err.contains("upgrade"), "{err}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), original);
+    s.agree_upgrade();
+    s.save(None).unwrap();
+    let backup = dir.join(format!("plant.oec.format{PROP_IDS_FORMAT}.bak"));
+    assert_eq!(std::fs::read_to_string(&backup).unwrap(), original);
     assert_eq!(on_disk(), FORMAT);
-    let backup = dir.join(format!("plant.oec.format{FORMAT}.bak"));
-    // Another session opens it: refused without consent, the changes stay.
+    // Written in the format, the symbol names its device by id; the next save asks nothing.
+    assert!(std::fs::read_to_string(&file).unwrap().contains("\"tag\": {\n"));
     let mut other = session();
     other.open(path).unwrap();
-    assert!(other.not_written().is_none());
-    raise(&mut other);
-    let e = other.save(None).unwrap_err();
-    assert!(e.contains("pass upgrade") && other.not_written().as_deref() == Some(e.as_str()), "{e}");
-    assert!(other.unsaved() && !backup.exists());
-    assert_eq!(std::fs::read(&file).unwrap(), original);
-    other.agree_upgrade();
+    other.edit("", |p| p.info.name = "Plant 2".into()).unwrap();
     other.save(None).unwrap();
-    assert_eq!(std::fs::read(&backup).unwrap(), original);
-    assert_eq!(on_disk(), NEWEST_FORMAT);
-    // The session that wrote the file first is asked nothing.
-    std::fs::write(&file, &original).unwrap();
-    std::fs::remove_file(&backup).unwrap();
-    raise(&mut s);
-    s.save(None).unwrap();
-    assert!(on_disk() == NEWEST_FORMAT && !backup.exists());
+    assert!(on_disk() == FORMAT && !dir.join(format!("plant.oec.format{FORMAT}.bak")).exists());
 }

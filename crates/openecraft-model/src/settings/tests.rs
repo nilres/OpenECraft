@@ -248,6 +248,26 @@ fn one_undo_step_keeps_an_amended_change_together() {
 }
 
 #[test]
+fn the_limits_of_the_readability_check_take_numbers_in_their_range() {
+    let mut prj = Project::default();
+    assert_eq!((min_text_height(&prj), text_clearance(&prj)), (MIN_TEXT_HEIGHT_DEFAULT, 0.0));
+    set(&mut prj, "min_text_height", "2").unwrap();
+    set(&mut prj, "text_clearance", "0,5").unwrap();
+    assert_eq!((min_text_height(&prj), text_clearance(&prj)), (2.0, 0.5));
+    for value in ["-1", "20.5", "wide"] {
+        assert!(set(&mut prj, MIN_TEXT_HEIGHT, value).is_err(), "{value}");
+    }
+    reset(&mut prj, MIN_TEXT_HEIGHT).unwrap();
+    with_levels(user(&[(MIN_TEXT_HEIGHT, "2.5"), (TEXT_CLEARANCE, "3")]), || {
+        assert_eq!(min_text_height(&prj), 2.5, "the level of the user");
+        assert_eq!(text_clearance(&prj), 0.5, "the project wins");
+    });
+    // A value written by hand is kept within the range.
+    prj.info.properties.insert(MIN_TEXT_HEIGHT.into(), "900".into());
+    assert_eq!(min_text_height(&prj), 20.0);
+}
+
+#[test]
 fn counts_of_settings_stay_in_their_range() {
     let mut prj = Project::default();
     for bad in ["0", "10001", "-3"] {
@@ -488,9 +508,9 @@ fn the_paths_the_category_tree_and_the_backup_resolve_from_the_levels_of_this_co
 fn the_import_of_3d_data_resolves_from_the_levels_of_this_computer_and_takes_its_choices() {
     use openecraft_parts::import3d::{Bodies, ImportOptions, ModelUnit, Tessellation, UpAxis};
     assert_eq!(import_options(), ImportOptions::default());
-    let levels = Levels { company: values(&[(IMPORT_UNIT, "in")]), ..user(&[(IMPORT_TESSELLATION, "fine"), (IMPORT_BODIES, "largest"), (IMPORT_UP_AXIS, "y")]) };
+    let levels = Levels { company: values(&[(IMPORT_UNIT, "in")]), ..user(&[(IMPORT_TESSELLATION, "fine"), (IMPORT_BODIES, "largest"), (IMPORT_UP_AXIS, "z")]) };
     let options = with_levels(levels, import_options);
-    assert_eq!(options, ImportOptions { tessellation: Tessellation::Fine, unit: ModelUnit::Inch, bodies: Bodies::Largest, up: UpAxis::Y });
+    assert_eq!(options, ImportOptions { tessellation: Tessellation::Fine, unit: ModelUnit::Inch, bodies: Bodies::Largest, up: UpAxis::Z });
     let mut prj = Project::default();
     for key in IMPORT {
         assert!(machine_only(key), "{key}");
@@ -498,4 +518,32 @@ fn the_import_of_3d_data_resolves_from_the_levels_of_this_computer_and_takes_its
     }
     assert_eq!(set_in(&mut Values::new(), "import_tessellation", "FINE"), Ok(IMPORT_TESSELLATION));
     assert!(set_in(&mut Values::new(), IMPORT_UNIT, "ft").is_err(), "a unit that is no choice");
+}
+
+#[test]
+fn the_highest_planning_level_takes_a_whole_number_in_its_range() {
+    let mut prj = Project::default();
+    assert_eq!(max_planning_level(&prj), MAX_PLANNING_LEVEL_DEFAULT);
+    set(&mut prj, "max_planning_level", "1").unwrap();
+    assert_eq!(max_planning_level(&prj), 1);
+    assert!(set(&mut prj, MAX_PLANNING_LEVEL, "100").is_err());
+}
+
+#[test]
+fn the_placing_of_the_designations_is_the_pages_else_the_projects() {
+    let mut prj = Project::default();
+    assert_eq!(pin_label_placing(&prj, 0), PinLabelPlacing::default());
+    set(&mut prj, PIN_LABEL_SIDE, "Right").unwrap();
+    set(&mut prj, "pin_label_offset_x", "1,5").unwrap();
+    set(&mut prj, "pin_label_offset_y", "-2").unwrap();
+    assert_eq!(pin_label_placing(&prj, 0), PinLabelPlacing { right: Some(true), offset: [1.5, -2.0] });
+    for (key, value) in [(PIN_LABEL_OFFSET_X, "51"), (PIN_LABEL_OFFSET_Y, "far"), (PIN_LABEL_SIDE, "Middle")] {
+        assert!(set(&mut prj, key, value).is_err(), "{key} {value}");
+    }
+    // Each value of the page wins alone, a zero too.
+    let page = Object::Page(prj.pages[0].id);
+    properties::set(&mut prj, &page, "page.pin_label_offset_x", "0").unwrap();
+    assert_eq!(pin_label_placing(&prj, 0), PinLabelPlacing { right: Some(true), offset: [0.0, -2.0] });
+    properties::set(&mut prj, &page, "page.pin_label_side", "Left").unwrap();
+    assert_eq!(pin_label_placing(&prj, 0).right, Some(false));
 }

@@ -83,6 +83,9 @@ macro_rules! project_fields {
         }
 
         impl FieldValue {
+            /// The names of all fields.
+            pub const NAMES: &[&str] = &[$(stringify!($f)),*];
+
             pub fn name(&self) -> &'static str {
                 match self { $(FieldValue::$f(_) => stringify!($f)),* }
             }
@@ -185,7 +188,7 @@ fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
 }
 
 project_fields!(
-    format: u32,
+    format: crate::model::FileFormat,
     info: ProjectInfo,
     pages: Vec<Page>,
     sections: Vec<Section>,
@@ -224,6 +227,9 @@ project_fields!(
     structures: structure::Structures,
     page_templates: Vec<page_templates::PageTemplate>,
     page_types: Vec<crate::model::page_types::PageType>,
+    scripts: Vec<crate::model::scripts::Script>,
+    record_kinds: BTreeMap<String, crate::model::records::RecordKind>,
+    records: BTreeMap<u64, crate::model::records::Record>,
     layers: Vec<graphics::Layer>,
     line_types: Vec<graphics::LineTypeDef>,
     plot_table: Option<graphics::PlotTable>,
@@ -241,6 +247,7 @@ project_fields!(
     model_options: options::ModelOptions,
     xref: CrossRefs,
     check_settings: checks::CheckSettings,
+    revision_marking: revision_style::RevisionMarking,
     protection: crate::model::protection::Protections,
     integration: integration::Integration,
     clients: crate::objectid::Clients,
@@ -255,10 +262,11 @@ project_fields!(
 );
 
 /// The typed ops of the changed fields beside the objects: the foreign keys key by key
-/// ([`TypedOp::ForeignKey`]), the counters by value given ([`TypedOp::Allocate`]), every other field whole ([`TypedOp::SetField`]).
+/// ([`TypedOp::ForeignKey`]), the counters by value given ([`TypedOp::Allocate`]), the records of plugins one by one ([`TypedOp::Record`]), every other field whole ([`TypedOp::SetField`]).
 pub(super) fn beside_ops(changes: Vec<Change>) -> impl Iterator<Item = TypedOp> {
     changes.into_iter().flat_map(|c| match (&*c.before, &*c.after) {
         (FieldValue::foreign_keys(a), FieldValue::foreign_keys(b)) => super::tables::foreign_key_ops(a, b),
+        (FieldValue::records(a), FieldValue::records(b)) => super::tables::record_ops(a, b),
         (FieldValue::numbering(a), FieldValue::numbering(b)) => super::tables::numbering_ops(a, b),
         _ => vec![TypedOp::SetField { before: c.before, after: c.after }],
     })
@@ -281,7 +289,7 @@ impl Patch {
             return Err(EngineError::Stale(c.field().into()));
         }
         self.changes.iter().for_each(|c| c.after.put(p));
-        if self.changes.iter().any(|c| matches!(c.field(), "pages" | "layout" | "harnesses" | "field" | "names" | "cables")) {
+        if self.changes.iter().any(|c| matches!(c.field(), "pages" | "layout" | "harnesses" | "field" | "names" | "cables" | "pct_loops" | "electrical" | "review" | "inspection" | "fluid" | "plc" | "simulation" | "wiring_marks")) {
             p.settle_device_refs();
         }
         Ok(())

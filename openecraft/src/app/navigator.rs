@@ -10,6 +10,27 @@ pub(super) fn page_icon(kind: PageKind) -> egui::Atom<'static> {
     }
 }
 
+/// The view of the pages as the pane draws it.
+pub(super) struct PageView {
+    /// What each level of the view groups by.
+    levels: Vec<openecraft_core::forms::LevelKey>,
+    tree: openecraft_view::TreeNode,
+    /// The index of the page of each row.
+    pages: Vec<usize>,
+}
+
+impl PageView {
+    /// The first page of a group, here or below.
+    fn first(&self, g: &openecraft_view::TreeNode) -> Option<usize> {
+        g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().filter_map(|c| self.first(c))).min()
+    }
+
+    /// Whether the page `page` is in a group, here or below.
+    fn holds(&self, g: &openecraft_view::TreeNode, page: usize) -> bool {
+        g.rows.iter().any(|&r| self.pages[r] == page) || g.children.iter().any(|c| self.holds(c, page))
+    }
+}
+
 impl App {
     #[allow(clippy::too_many_lines)]
     /// One navigator tab (a docked pane), with the work area chooser above it.
@@ -34,22 +55,23 @@ impl App {
                         self.icon_cmd(ui, Cmd::RenumberPages);
                     });
                 });
+                let view = self.page_view(area.as_ref());
+                let prj = &self.session.prj;
+                self.switched_off_ui.rows.follow(prj, prj.generation(), self.page_tree);
                 egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                     let mut action = PageAction::None;
                     // Rows are dragged to move pages and sections, not in the list by structure.
                     let mut probe = if self.page_tree { page_dnd::Probe::off() } else { page_dnd::Probe::new(ui, &self.session.prj) };
                     page_dnd::Probe::scroll_at_edges(ui);
-                    let shown: Vec<usize> = (0..self.session.prj.pages.len())
-                        .filter(|&i| i == self.session.page || area.as_ref().is_none_or(|w| w.shows_page(&self.session.prj.pages[i])))
-                        .collect();
-                    if self.page_tree {
-                        // The page tree of the structure management, groups in the order
-                        // their first page occurs.
-                        for g in openecraft_view::page_tree(&self.session.prj, &shown) {
-                            action = action.or(self.page_group(ui, &g, &mut probe));
+                    match &view {
+                        Ok(view) => action = self.page_node(ui, view, &view.tree, &mut probe),
+                        Err(e) => {
+                            ui.weak(e.as_str());
                         }
+                    }
+                    if self.page_tree {
+                        // Pages are not dragged in the list by structure.
                     } else if !self.session.prj.sections.is_empty() {
-                        action = self.section_tree(ui, &shown, &mut probe);
                         // While dragging: the row for the top level, after the sections.
                         let strip = probe.dragged.is_some().then(|| {
                             ui.add_space(4.0);
@@ -58,7 +80,6 @@ impl App {
                         });
                         probe.below(strip);
                     } else {
-                        action = self.page_rows(ui, &shown, &mut probe);
                         probe.below(None);
                     }
                     if let Some(a) = self.page_drop(ui, &probe) {
@@ -68,6 +89,10 @@ impl App {
                         PageAction::Goto(i) => {
                             self.page_marks = Default::default();
                             (Some(i), None)
+                        }
+                        PageAction::SwitchedOff(id) => {
+                            self.open_switched_off_page(id);
+                            (None, None)
                         }
                         PageAction::Mark(i, shift) => {
                             let rows = self.page_rows_shown.borrow().clone();
@@ -117,90 +142,14 @@ impl App {
                 });
             }
             LeftTab::Devices => {
-                openecraft_ui::ui_kit::toolbar(ui, |ui| {
-                    openecraft_ui::ui_kit::row_from_right(ui, |ui| {
-                        let by_type = self.devices_by_type;
-                        if icons::toggle_button(ui, Icon::Parts, tr("Group the devices by their type (%, the type number of their part)"), by_type).clicked() {
-                            self.devices_by_type = !by_type;
-                        }
-                        let w = ui.available_width().max(80.0);
-                        ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter devices…")).desired_width(w));
-                    });
-                });
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                    let mut jump = None;
-                    let f = self.device_filter.to_lowercase();
-                    // Devices as a tree of their structure (=function+location and its levels), or by type.
-                    let matches = |t: &String| t.to_lowercase().contains(&f) || structure::further_designations(&self.session.prj, t).iter().any(|d| d.to_lowercase().contains(&f));
-                    let tags: Vec<&String> = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t))).filter(|t| f.is_empty() || matches(t)).collect();
-                    let by_type = self.devices_by_type;
-                    let groups = if by_type { structure::type_groups(&self.session.prj, tags.iter().copied()) } else { openecraft_view::device_groups_in(&self.session.prj, tags.iter().copied()) };
-                    let structured = !by_type && groups.iter().any(|g| !g.0.is_empty());
-                    let prj = &self.session.prj;
-                    let placing = self.editor.place_tag.clone();
-                    let selected = self.tree_tag();
-                    let scroll = self.scroll_nav;
-                    let mut menu: Option<(String, drawing_ui::DeviceAction)> = None;
-                    let mut device = |ui: &mut egui::Ui, tag: &String| {
-                        let dev = &idx.devices[tag];
-                        let title = openecraft_view::device_title(tag, structured);
-                        let is_placing = placing.as_deref() == Some(tag.as_str());
-                        let title = if is_placing { format!("{title}  ✏") } else { title };
-                        let is_sel = selected.as_deref() == Some(tag.as_str());
-                        let mut text = RichText::new(title).monospace().strong();
-                        if is_placing {
-                            text = text.color(openecraft_shell::style::tones(ui.visuals()).accent_fg);
-                        }
-                        if is_sel {
-                            text = text.background_color(ui.visuals().selection.bg_fill);
-                        }
-                        // A device with further designations is shown in several groups.
-                        let salt = (tag, ui.scope_id());
-                        let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(text), salt, |ui| {
-                            for place in openecraft_view::places(prj, dev) {
-                                if ui.link(place.text(tr)).clicked() {
-                                    jump = Some((place.loc.page, place.loc.sym_id));
-                                }
-                            }
-                        });
-                        let further = structure::further_designations(prj, tag);
-                        let response = if further.is_empty() { header.header_response } else { header.header_response.on_hover_text(format!("{tag}\n{}", further.join("\n"))) };
-                        if is_sel && scroll {
-                            response.scroll_to_me(None);
-                        }
-                        response.context_menu(|ui| {
-                            if let Some(a) = drawing_ui::device_menu(ui, placing.as_deref() == Some(tag.as_str())) {
-                                menu = Some((tag.clone(), a));
-                            }
-                        });
-                    };
-                    if by_type {
-                        for (ty, tags) in &groups {
-                            let title = if ty.is_empty() { tr("(no part)") } else { ty.as_str() };
-                            openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(title).strong()).default_open(true), ("type", ty), |ui| {
-                                for tag in tags {
-                                    device(ui, tag);
-                                }
-                            });
-                        }
-                    } else if structured {
-                        let tree = openecraft_view::structure_tree(prj, groups);
-                        device_nodes(ui, &tree, &mut device);
-                    } else {
-                        for tag in groups.iter().flat_map(|g| &g.1) {
-                            device(ui, tag);
-                        }
-                    }
-                    if idx.devices.is_empty() {
-                        ui.weak(tr("No devices yet. Pick a symbol in the Insert center and click into the page."));
-                    }
-                    if let Some((tag, a)) = menu {
-                        self.device_action(&tag, a);
-                    }
-                    if let Some((pg, id)) = jump {
-                        self.goto(pg, id);
-                    }
-                });
+                let (placing, selected) = (self.editor.place_tag.clone(), self.tree_tag());
+                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav);
+                if let Some((tag, a)) = out.menu {
+                    self.device_action(&tag, a);
+                }
+                if let Some((pg, id)) = out.jump {
+                    self.goto(pg, id);
+                }
             }
             LeftTab::Review => {
                 egui::ScrollArea::vertical().id_salt("review_tab").auto_shrink([false, false]).show(ui, |ui| self.review_tab(ui));
@@ -239,55 +188,71 @@ impl App {
 }
 
 impl App {
-    /// A group of the page tree with its pages and subgroups.
-    fn page_group(&self, ui: &mut egui::Ui, g: &openecraft_view::Group, probe: &mut page_dnd::Probe) -> PageAction {
-        let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::group_title(&self.session.prj, g) };
+    /// The view of the pages the pane shows: by the page tree or by section ([`App::page_tree`]),
+    /// the page open shown whatever the work area.
+    fn page_view(&mut self, area: Option<&structure::WorkArea>) -> Result<PageView, String> {
+        let prj = &self.session.prj;
+        let name = if self.page_tree { "pages_by_structure" } else { "pages" };
+        let def = self.plugins.view_of(prj, name).ok_or_else(|| tr_fmt!("Unknown view: {}", name).to_string())?;
+        let at: std::collections::HashMap<u64, usize> = prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
+        let current = prj.pages.get(self.session.page).map(|p| openecraft_core::properties::Object::Page(p.id));
+        let params = openecraft_view::ViewParams { area, current, ..Default::default() };
+        let (tree, rows) = self.session.view(&self.plugins, name, &params)?;
+        let pages = rows.rows.iter().map(|r| if let openecraft_core::properties::Object::Page(id) = r.object { at[&id] } else { usize::MAX }).collect();
+        Ok(PageView { levels: def.levels.into_iter().map(|l| l.by).collect(), tree, pages })
+    }
+
+    /// The pages and groups of a node of the view of the pages, the groups that stand among the
+    /// pages (the panel layout) at their place.
+    pub(super) fn page_node(&self, ui: &mut egui::Ui, view: &PageView, node: &openecraft_view::TreeNode, probe: &mut page_dnd::Probe) -> PageAction {
         let mut action = PageAction::None;
-        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(title).default_open(true), ("ptree", g.designation.as_str()), |ui| {
-            action = std::mem::replace(&mut action, PageAction::None).or(self.page_rows(ui, &g.pages, probe));
-            for child in &g.children {
-                action = std::mem::replace(&mut action, PageAction::None).or(self.page_group(ui, child, probe));
+        let mut children = node.children.iter().peekable();
+        for (n, &row) in node.rows.iter().enumerate() {
+            while let Some(c) = children.next_if(|c| c.among == Some(n)) {
+                action = action.or(self.page_group(ui, view, c, probe));
             }
-        });
+            let page = view.pages[row];
+            action = action.or(self.switched_off_rows(ui, self.switched_off_ui.rows.before(page)));
+            action = action.or(self.page_row(ui, page, probe));
+            action = action.or(self.switched_off_rows(ui, self.switched_off_ui.rows.after(page)));
+        }
+        for c in children {
+            action = action.or(self.page_group(ui, view, c, probe));
+        }
         action
     }
 
-    /// The rows of the pages `shown`; those of the panel layout under Panel layout, by
-    /// panel.
-    pub(super) fn page_rows(&self, ui: &mut egui::Ui, shown: &[usize], probe: &mut page_dnd::Probe) -> PageAction {
+    /// A group of the view of the pages: a group of the page tree, a section, the panel layout or
+    /// the pages of an enclosure.
+    fn page_group(&self, ui: &mut egui::Ui, view: &PageView, g: &openecraft_view::TreeNode, probe: &mut page_dnd::Probe) -> PageAction {
+        use openecraft_core::forms::LevelKey;
         let prj = &self.session.prj;
-        let here = |pages: &[usize]| self.scroll_nav && pages.contains(&self.session.page);
-        let mut action = PageAction::None;
-        for row in openecraft_view::page_rows(prj, shown) {
-            let panels = match row {
-                openecraft_view::PageRow::Page(i) => {
-                    action = action.or(self.page_row(ui, i, probe));
-                    continue;
-                }
-                openecraft_view::PageRow::Panels(panels) => panels,
-            };
-            let first = prj.pages[panels[0].pages[0]].id;
-            let open = panels.iter().any(|p| here(&p.pages)).then_some(true);
-            let group = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(tr("Panel layout")).default_open(true).open(open), ("panel_pages", first), |ui| {
+        match g.level().and_then(|l| view.levels.get(l)) {
+            Some(LevelKey::Section) => self.section_node(ui, view, g, probe),
+            Some(LevelKey::PanelLayout) => {
+                let here = |g: &openecraft_view::TreeNode| self.scroll_nav && view.holds(g, self.session.page);
+                let first = view.first(g).and_then(|i| prj.pages.get(i)).map_or(0, |p| p.id);
+                let group = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true).open(here(g).then_some(true)), ("panel_pages", first), |ui| {
+                    let mut action = PageAction::None;
+                    for panel in &g.children {
+                        let enclosure: u64 = panel.id().parse().unwrap_or_default();
+                        let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&panel.title).default_open(true).open(here(panel).then_some(true)), ("panel_pages", first, enclosure), |ui| self.page_node(ui, view, panel, probe));
+                        probe.over(header.header_response.rect);
+                        action = action.or(header.body_returned.unwrap_or(PageAction::None));
+                    }
+                    action
+                });
+                probe.over(group.header_response.rect);
+                group.body_returned.unwrap_or(PageAction::None)
+            }
+            _ => {
                 let mut action = PageAction::None;
-                for panel in &panels {
-                    let title = openecraft_view::panel_title(prj, panel.enclosure);
-                    let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(title).default_open(true).open(here(&panel.pages).then_some(true)), ("panel_pages", first, panel.enclosure), |ui| {
-                        let mut action = PageAction::None;
-                        for &i in &panel.pages {
-                            action = action.or(self.page_row(ui, i, probe));
-                        }
-                        action
-                    });
-                    probe.over(header.header_response.rect);
-                    action = action.or(header.body_returned.unwrap_or(PageAction::None));
-                }
+                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
+                    action = self.page_node(ui, view, g, probe);
+                });
                 action
-            });
-            probe.over(group.header_response.rect);
-            action = action.or(group.body_returned.unwrap_or(PageAction::None));
+            }
         }
-        action
     }
 
     /// One page of the page list; it is dragged to move it between pages or onto a
@@ -388,222 +353,39 @@ impl App {
 }
 
 impl App {
-    /// Unplaced PLC channels and part functions, grouped by device; a click places one.
+    /// The Unplaced pane: a click starts placing an entry.
     fn unplaced_tab(&mut self, ui: &mut egui::Ui) {
-        let prj = &self.session.prj;
-        let channels = openecraft_core::unplaced::plc_channels(prj);
-        let functions = openecraft_core::unplaced::device_functions(prj, Some(&self.parts_db));
-        let potentials = openecraft_core::unplaced::potentials(prj);
-        let mut start = None;
-        ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
-        egui::ScrollArea::vertical().id_salt("unplaced").auto_shrink([false, false]).show(ui, |ui| {
-            for (title, list) in [(tr("PLC channels"), &channels), (tr("Functions of the parts"), &functions), (tr("Defined potentials"), &potentials)] {
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, list.len())).strong()).default_open(true), title, |ui| {
-                    let mut tags: Vec<&String> = list.iter().map(|u| &u.tag).collect();
-                    tags.dedup();
-                    for tag in tags {
-                        let items: Vec<&openecraft_core::unplaced::Unplaced> = list.iter().filter(|u| &u.tag == tag).collect();
-                        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", items.len())).monospace()), (title, tag), |ui| {
-                            for u in items {
-                                let payload = crate::editor::PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                                let r = super::drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload, |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
-                                if r.clicked() {
-                                    start = Some(u.clone());
-                                }
-                            }
-                        });
-                    }
-                    if list.is_empty() {
-                        ui.weak(tr("(no entries)"));
-                    }
-                });
-            }
-        });
-        if let Some(u) = start {
-            self.editor.set_tool(Tool::Place(u.symbol));
-            self.editor.place_tag = Some(u.tag.clone());
-            self.editor.place_once = Some((u.label, u.pins));
-        }
+        let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db);
+        self.places_action(out);
     }
 
-    /// PLC cards with their channels in address order: placed ones with function text
-    /// and connected devices (a click shows the symbol), unplaced ones of cards with a
-    /// device description to drag into the page.
+    /// The PLC pane: a click shows a placed channel or starts placing a free one.
     fn plc_tab(&mut self, ui: &mut egui::Ui) {
-        let prj = &self.session.prj;
-        let points = openecraft_core::plc::points(prj, &self.session.analysis.netlist);
-        let unplaced = openecraft_core::unplaced::plc_channels(prj);
-        let mut cards: Vec<String> = points.iter().map(|p| p.card.clone()).chain(unplaced.iter().map(|u| u.tag.clone())).collect();
-        cards.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b));
-        cards.dedup();
-        let mut jump = None;
-        let mut start = None;
-        egui::ScrollArea::vertical().id_salt("plc_nav").auto_shrink([false, false]).show(ui, |ui| {
-            if cards.is_empty() {
-                ui.weak(tr("No PLC cards in the project."));
-            }
-            for card in &cards {
-                let placed: Vec<&openecraft_core::plc::Point> = points.iter().filter(|p| &p.card == card).collect();
-                let open: Vec<&openecraft_core::unplaced::Unplaced> = unplaced.iter().filter(|u| &u.tag == card).collect();
-                let mut rows: Vec<(openecraft_core::plc::AddressKey, Option<&openecraft_core::plc::Point>, Option<&openecraft_core::unplaced::Unplaced>)> = placed
-                    .iter()
-                    .map(|p| (openecraft_core::plc::address_key(&p.address), Some(*p), None))
-                    .chain(open.iter().map(|u| (openecraft_core::plc::address_key(&u.label), None, Some(*u))))
-                    .collect();
-                rows.sort_by(|a, b| a.0.cmp(&b.0));
-                let title = if open.is_empty() { format!("{card}  ({})", placed.len()) } else { tr_fmt!("{}  ({} placed, {} free)", card, placed.len(), open.len()) };
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(title).monospace()), ("plc_card", card), |ui| {
-                    for (_, p, u) in rows {
-                        if let Some(p) = p {
-                            let kind = p.io_kind();
-                            let mut text = format!("{}  {kind}  {}", p.address, p.function_text);
-                            if p.channel == p.address && !p.channel.is_empty() {
-                                text = format!("{} ({})  {kind}  {}", p.channel, p.terminal, p.function_text);
-                            } else if !p.channel.is_empty() {
-                                text = format!("{} ({})  {text}", p.channel, p.terminal);
-                            }
-                            if !p.connected.is_empty() {
-                                text = format!("{text}  › {}", p.connected);
-                            }
-                            if ui.selectable_label(false, text).on_hover_text(&p.location).clicked() {
-                                jump = Some((p.page, p.id));
-                            }
-                        } else if let Some(u) = u {
-                            let payload = crate::editor::PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                            let r = super::drag_source(ui, ui.make_persistent_id(("plc_free", &u.tag, &u.label)), payload, |ui| {
-                                ui.selectable_label(false, RichText::new(format!("{}  –", u.label)).weak()).on_hover_text(tr("Click, or drag it into the page"))
-                            });
-                            if r.clicked() {
-                                start = Some(u.clone());
-                            }
-                        }
-                    }
-                });
-            }
-        });
-        if let Some((page, id)) = jump {
-            self.goto(page, id);
-        }
-        if let Some(u) = start {
-            self.editor.set_tool(Tool::Place(u.symbol));
-            self.editor.place_tag = Some(u.tag.clone());
-            self.editor.place_once = Some((u.label, u.pins));
-        }
+        let out = self.plc_pane.ui(ui, &self.session);
+        self.places_action(out);
     }
 
-    /// Terminal strips (terminals in rail order, spares) and plugs (pins, unused pins of
-    /// the plug parts): a click shows a placed one, spare ones are dragged into the page.
+    /// The Strips / plugs pane: a click shows a placed terminal or pin or starts placing another one.
     fn strips_tab(&mut self, ui: &mut egui::Ui) {
-        use openecraft_core::strips::{self, ElementKind};
         let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
-        let (mut new_strip, mut spare) = (false, None);
-        let prj = &self.session.prj;
-        let mut jump = None;
-        let mut start: Option<crate::editor::PlacePayload> = None;
-        // Placed terminal symbols by strip and designation.
-        let placed = |tag: &str, label: &str| {
-            prj.pages.iter().enumerate().find_map(|(pi, pg)| {
-                pg.symbols.iter().find(|s| s.tag == tag && s.label == label && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == openecraft_core::symbols::Func::Terminal)).map(|s| (pi, s.id))
-            })
-        };
-        let free = |ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String| -> bool {
-            super::drag_source(ui, ui.make_persistent_id(id), payload, |ui| {
-                ui.selectable_label(false, RichText::new(text).weak()).on_hover_text(tr("Click, or drag it into the page"))
-            })
-            .clicked()
-        };
-        openecraft_ui::ui_kit::toolbar(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.label(RichText::new(tr("Terminal strips")).strong());
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    new_strip = ui.add_enabled_ui(can_add, |ui| icons::button(ui, Icon::Plus, tr("New terminal strip…"))).inner.clicked();
-                });
-            });
-        });
-        egui::ScrollArea::vertical().id_salt("strips_nav").auto_shrink([false, false]).show(ui, |ui| {
-            let tags = strips::strip_tags(prj);
-            if tags.is_empty() {
-                ui.weak(tr("(no entries)"));
-            }
-            for tag in &tags {
-                let layout = strips::strip_layout(prj, tag);
-                let n = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).count();
-                let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({n})")).monospace()), ("strip_nav", tag), |ui| {
-                    for e in &layout {
-                        match &e.kind {
-                            ElementKind::Terminal(label) => {
-                                let levels = e.designations().join(" / ");
-                                let text = if e.levels.is_empty() { label.clone() } else { levels };
-                                match placed(tag, label) {
-                                    Some(at) => {
-                                        if ui.selectable_label(false, text).clicked() {
-                                            jump = Some(at);
-                                        }
-                                    }
-                                    None => {
-                                        ui.weak(text);
-                                    }
-                                }
-                            }
-                            ElementKind::Spare(label) => {
-                                let payload = crate::editor::PlacePayload { symbol: "term", tag: tag.clone(), label: label.clone(), pins: Vec::new() };
-                                if free(ui, ("strip_free", tag, label), payload.clone(), tr_fmt!("{} (spare)", label)) {
-                                    start = Some(payload);
-                                }
-                            }
-                            _ => {}
-                        }
-                    }
-                });
-                header.header_response.context_menu(|ui| {
-                    if ui.add_enabled(can_add, egui::Button::new(tr("Add a spare terminal"))).clicked() {
-                        spare = Some(tag.clone());
-                        ui.close();
-                    }
-                });
-            }
-            ui.add_space(6.0);
-            ui.label(RichText::new(tr("Plugs")).strong());
-            let plugs = openecraft_core::plugs::plug_tags(prj);
-            if plugs.is_empty() {
-                ui.weak(tr("(no entries)"));
-            }
-            for plug in &plugs {
-                let rows = openecraft_core::plugs::rows(prj, plug, &self.session.analysis.netlist, &self.session.analysis.open);
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{plug}  ({})", rows.len())).monospace()), ("plug_nav", plug), |ui| {
-                    for r in &rows {
-                        match r.pins.first() {
-                            Some(p) => {
-                                let targets = [r.socket.as_str(), r.pin.as_str()].iter().filter(|s| !s.is_empty()).copied().collect::<Vec<_>>().join(" | ");
-                                let text = if targets.is_empty() { r.label.clone() } else { format!("{}  › {targets}", r.label) };
-                                if ui.selectable_label(false, text).clicked() {
-                                    jump = Some((p.page, p.id));
-                                }
-                            }
-                            None => {
-                                let payload = crate::editor::PlacePayload { symbol: "plug_pair", tag: plug.clone(), label: r.label.clone(), pins: Vec::new() };
-                                if free(ui, ("plug_free", plug, &r.label), payload.clone(), tr_fmt!("{} (unused)", r.label)) {
-                                    start = Some(payload);
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-        });
-        if let Some((page, id)) = jump {
-            self.goto(page, id);
-        }
-        if new_strip {
+        let out = self.strips_pane.ui(ui, &self.session, can_add);
+        self.places_action(out.places);
+        if out.new_strip {
             self.run(&ui.ctx().clone(), Cmd::NewTerminalStrip);
         }
-        if let Some(tag) = spare {
+        if let Some(tag) = out.spare {
             self.add_spare_terminal(&ui.ctx().clone(), &tag);
         }
-        if let Some(pl) = start {
-            self.editor.set_tool(Tool::Place(pl.symbol));
-            self.editor.place_tag = Some(pl.tag);
-            self.editor.place_once = Some((pl.label, pl.pins));
+    }
+
+    fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
+        if let Some((page, id)) = out.jump {
+            self.goto(page, id);
+        }
+        if let Some(p) = out.place {
+            self.editor.set_tool(Tool::Place(p.symbol));
+            self.editor.place_tag = Some(p.tag);
+            self.editor.place_once = Some((p.label, p.pins));
         }
     }
 }

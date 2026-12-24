@@ -81,14 +81,21 @@ pub struct ImportScheme {
     pub missing: Missing,
 }
 
-/// A column of the file and the conversion of its values (steps separated by `|`, see
-/// `openecraft_design::interchange::convert`).
+/// A column of the file and the conversion of its values: an expression of the format language
+/// over `value` (`openecraft_base::import_conversion`). The steps of older versions
+/// (`trim|prefix:-`) are read as the expression that gives the same values.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ColumnMap {
     pub column: String,
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", deserialize_with = "conversion")]
     pub convert: String,
+}
+
+/// A conversion as it is read: steps of older versions become the expression.
+fn conversion<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    let s = String::deserialize(d)?;
+    Ok(openecraft_base::import_conversion::upgrade(&s).unwrap_or(s))
 }
 
 impl ColumnMap {
@@ -320,6 +327,9 @@ pub enum Field {
     Document,
     DocumentNumber,
     State,
+    /// The GUID of the object in exchange files (`Project::guid`), by which an import
+    /// finds it again after a rename.
+    Guid,
 }
 
 /// Number, revision and state of a document (the project or a page) in the PDM system.
@@ -335,7 +345,7 @@ pub struct DocLink {
 }
 
 impl Field {
-    pub const ALL: [Field; 52] = [
+    pub const ALL: [Field; 53] = [
         Field::PartNumber,
         Field::ErpNumber,
         Field::ItemId,
@@ -388,6 +398,7 @@ impl Field {
         Field::Document,
         Field::DocumentNumber,
         Field::State,
+        Field::Guid,
     ];
 
     pub fn code(self) -> &'static str {
@@ -444,6 +455,7 @@ impl Field {
             Field::Document => "document",
             Field::DocumentNumber => "document_number",
             Field::State => "state",
+            Field::Guid => "guid",
         }
     }
 
@@ -505,6 +517,7 @@ impl Field {
             Field::Document => tr("Document"),
             Field::DocumentNumber => tr("Document number"),
             Field::State => tr("State"),
+            Field::Guid => "GUID",
         }
     }
 
@@ -564,6 +577,7 @@ impl Field {
             Field::Document => &["page", "sheet", "blatt", "documentname"],
             Field::DocumentNumber => &["docno", "documentno", "dokumentnummer", "drawingnumber", "zeichnungsnummer"],
             Field::State => &["documentstate", "status", "dokumentstatus", "workflowstate"],
+            Field::Guid => &["uuid", "globalid", "objectguid"],
         }
     }
 }
@@ -583,3 +597,6 @@ impl Integration {
         self.profiles.iter().find(|p| p.name == name)
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -55,7 +55,7 @@ fn translations_skips_the_source_language_and_follows_the_dictionary() {
 #[test]
 fn integration_reports_a_blocked_part_until_it_is_released() {
     let (check, mut q, mut prj) = (declared("integration"), CheckQueries::default(), Project::default());
-    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     let first = q.recomputed();
     prj.integration.items.entry("P1".into()).or_default().lifecycle = "obsolete".into();
@@ -104,9 +104,9 @@ fn a_changed_language_recomputes_the_texts() {
 
 #[test]
 fn a_check_of_a_plain_function_is_not_asked_and_is_global_unless_said() {
-    let mut q = CheckQueries::default();
-    let all = openecraft_analysis::checks::builtin();
-    let wrapped = all.iter().find(|c| c.name == "clamp_wires").unwrap();
+    let (mut q, mut reg) = (CheckQueries::default(), openecraft_core::ext::Registry::default());
+    reg.check("plain", "Plain", |_, _| Ok(Vec::new()));
+    let wrapped = &reg.checks[0];
     assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default(), &Analysis::default()).is_none());
     assert_eq!(wrapped.scope, Scope::Global);
     assert_eq!(declared("climate").scope, Scope::Local);
@@ -133,6 +133,8 @@ fn the_standards_check_gives_its_issues_declared_and_follows_the_list_and_the_pa
     prj.standards.libraries.insert("nfpa".into(), frame("NFPA sheet"));
     prj.standards.libraries.insert("iec".into(), frame(&used));
     prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    // The symbols keep General alone, so that only the frames are named.
+    prj.standards.kinds.insert("symbol".into(), Vec::new());
     let (check, mut q) = (declared("standards"), CheckQueries::default());
     let direct = (check.run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(direct.len(), 1, "{direct:?}");
@@ -203,9 +205,10 @@ fn the_cache_of_the_analysis_keeps_the_declared_checks_through_the_host() {
     let ran = cache.checks_mut().recomputed();
     prj.info.name.push('x');
     assert_eq!(run(&mut cache, &prj), first);
-    // Only the readability reads the project information: texts print it through their
-    // placeholders, so a new name can move a text onto another.
-    assert_eq!(cache.checks_mut().recomputed(), ran + 1, "only the readability ran again");
+    // Only four read the project information: texts print it through their placeholders, so a
+    // new name can move a text onto another (readability), rules of the scope Project check it
+    // (rule sets, grid operator), and it holds the settings of the project (pre-planning).
+    assert_eq!(cache.checks_mut().recomputed(), ran + 4, "only the checks that read the information ran again");
     prj.pages[0].description.push('x');
     run(&mut cache, &prj);
     assert!(cache.checks_mut().recomputed() > ran, "the checks that read the pages ran again");
@@ -373,4 +376,27 @@ fn readability_reads_the_layers_the_pages_are_printed_with() {
     assert_eq!(ask(&mut cache, &check, &prj), Vec::new());
     prj.layers[0].print = true;
     assert_eq!(ask(&mut cache, &check, &prj).len(), 1);
+}
+
+#[test]
+fn readability_runs_again_when_a_limit_changes_at_any_level() {
+    use openecraft_core::geom::P;
+    use openecraft_core::model::TextItem;
+    use openecraft_core::settings::{self, Levels, MIN_TEXT_HEIGHT};
+    let check = declared("readability");
+    let mut prj = Project::default();
+    prj.pages[0].texts.push(TextItem { id: 2, pos: P { x: 150.0, y: 200.0 }, text: "Note".into(), size: 2.0, ..Default::default() });
+    let mut cache = QueryDb::default();
+    let mut found = |prj: &Project, user: &str| {
+        let user = if user.is_empty() { Default::default() } else { [(MIN_TEXT_HEIGHT.to_string(), user.to_string())].into() };
+        settings::with_levels(Levels { user, ..Default::default() }, || ask(&mut cache, &check, prj).len())
+    };
+    assert_eq!(found(&prj, ""), 0);
+    // The settings of this computer are no part of the project.
+    assert_eq!(found(&prj, "2.5"), 1);
+    assert_eq!(found(&prj, ""), 0);
+    settings::set(&mut prj, MIN_TEXT_HEIGHT, "3").unwrap();
+    assert_eq!(found(&prj, ""), 1);
+    settings::reset(&mut prj, MIN_TEXT_HEIGHT).unwrap();
+    assert_eq!(found(&prj, ""), 0);
 }

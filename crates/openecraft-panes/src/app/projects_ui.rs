@@ -70,6 +70,7 @@ pub struct ProjectsUi {
     pub comment: String,
     pub pdf: bool,
     pub compact: bool,
+    pub no_history: bool,
     pub result: Option<verify::Verification>,
     pub repaired: Vec<String>,
     /// What the copies of the selected projects hold.
@@ -89,6 +90,13 @@ pub enum Action {
     Copy(Vec<String>),
     /// A click that changes the project, run after drawing ([`projects_step`]).
     Step(Step),
+}
+
+/// The value a batch sets, read as the editor's other value fields read it: a quantity typed as a
+/// bare number is in the unit of its property, not SI (#1211). `Batch` itself takes SI, as the
+/// command line does.
+pub fn batch_value(prj: &Project, key: &str, value: &str) -> String {
+    openecraft_core::properties::valid_key(prj, key.trim()).map_or_else(|| value.to_string(), |d| d.entry_text(value, &d.unit))
 }
 
 pub fn scan(folder: &str, verify: bool) -> Vec<Entry> {
@@ -229,3 +237,6 @@ pub fn open_model_options(session: &mut Session, typed: &[OptionFields]) -> Resu
     let op = TypedOp::set_field(FieldValue::model_options(now.clone()), FieldValue::model_options(after));
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
+
+#[cfg(test)]
+mod tests;

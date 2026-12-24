@@ -20,6 +20,7 @@ openecraft-cli -p pump.oec place_part --page 1 --part GEN.LMP-GN-24 --x 240 --y 
 openecraft-cli -p pump.oec connect --page 1 --from -S1:14 --to -K1:A1
 openecraft-cli -p pump.oec check
 openecraft-cli -p pump.oec check --pages 1 --scheme strict.json   # one page, another check scheme
+openecraft-cli -p pump.oec check --scheme Commissioning   # a check scheme of the project by its name or ID
 openecraft-cli -p pump.oec export --format pdf --path pump.pdf
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path parts.csv
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
@@ -42,7 +43,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   und was einer Änderung folgt (Auswertungsseiten, die dem Projekt folgen, die Dateien eines
   Projektordners, im Editor die Auswertung und die Zeichnung), folgt einmal, nach dem letzten
   Befehl. Schlägt ein Befehl fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt den
-  Schritt, ab 0 gezählt.
+  Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
+  Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
+  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert),
+  und `ops`, die typisierten Operationen des Rückgängig-Schritts, den der Stapel aufzeichnen würde,
+  wie das Operationsjournal sie schreibt (`op_count` zählt sie). Über 1.000 Änderungen oder
+  Operationen entfällt eine Liste und nur die Anzahlen bleiben (`changes_limited`, `ops_limited`).
+- **Programme:** `run_code` führt ein kurzes JavaScript-Programm aus, angegeben als `--code`, das
+  die Befehle als `oec.<command>(args)` aufruft und ihre Antworten liest, für Schleifen und
+  Entscheidungen über viele Objekte: Alle seine Änderungen sind ein Rückgängig-Schritt, und schlägt
+  ein Befehl fehl oder wird er abgelehnt, wird das ganze Programm zurückgenommen. Das Programm hat
+  keinen Zugriff auf Dateien, das Netzwerk oder die Uhr; jeder Aufruf wird wie ein eigener Aufruf
+  geprüft (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). Der Wert seines letzten Ausdrucks ist die
+  Antwort, mit dem, was es mit `console.log` geschrieben hat. `--dry_run` nimmt die Änderungen zurück
+  und antwortet mit ihnen, wie bei `batch`. `describe_tool` zeigt die TypeScript-Signatur jedes
+  Befehls (`tsSignature`).
 - **Unbeaufsichtigte Läufe:** `run_script` führt dieselben Schritte nacheinander auf mehreren
   Projekten aus: `--files "a.oec;b.oecproj"` oder `--folder <Ordner>` (mit seinen Unterordnern)
   wählt sie, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -51,7 +66,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `save_project` und `export`; `{project}` in einem Wert ist der Dateiname des Projekts ohne
   Endung (`"path": "out/{project}.pdf"`). Jedes Projekt wird in einer eigenen Sitzung geöffnet,
   die Schritte laufen darauf und es wird zurückgeschrieben; `--dry_run` schreibt kein Projekt
-  (auch keinen Projektordner) und lehnt `save_project` ab. Die Antwort hat ein Ergebnis je
+  (auch keinen Projektordner), lehnt `save_project` ab und führt im Ergebnis jedes Projekts auf,
+  was die Schritte ändern würden (`changes`, wie bei `batch`). Die Antwort hat ein Ergebnis je
   Projekt (`ok`, die Antworten der Schritte und bei einem Fehler den Fehler, seinen `code` und
   den `step`, ab 0 gezählt, `write` für das Zurückschreiben, oder keinen, wenn sich das Projekt
   nicht öffnete) und sein Protokoll, das `--output <Ordner>` auch als `<Projektdatei>.log`
@@ -69,7 +85,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`not_written`), und eine nicht geschriebene Änderung eines Projektordners sagt es auch
   (`warning`). Das erste Schreiben bewahrt das Original als `<file>.format<N>.bak` auf
   (`<folder>.format<N>.bak`, eine Kopie des ganzen Ordners ohne `.git`, bei einem
-  Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format.
+  Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format; ältere
+  Versionen von OpenECraft, auch die von Kollegen, können das konvertierte Projekt nicht
+  öffnen.
   `--project` liest es, schreibt es aber ohne `--upgrade` nicht (`run_script` ebenso):
   Geben Sie das an oder konvertieren Sie es mit `convert_project`, das das Original
   ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
@@ -77,10 +95,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
-  Dieselbe Zustimmung ist nötig, wenn ein Projekt der Dateiformate 8 bis 10 das Format 11
+  Dieselbe Zustimmung ist nötig, wenn ein Projekt der Dateiformate 8 bis 10 das Format 2026.12.20
   braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
-  Hilfsfunktionen eines Betriebsmittels), das OpenECraft 0.1.6 und älter nicht öffnen
+  Hilfsfunktionen eines Betriebsmittels, nach den Objekten ihres Befunds akzeptierte Meldungen), das OpenECraft 0.1.6 und älter nicht öffnen
   kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
+  Die Formate nach 11 tragen das Datum ihrer Version: Antworten geben ein gezähltes Format
+  als Zahl und ein datiertes als sein Datum an (`"from": "2026.12.18"`), und sein Original
+  wird als `<file>.format2026.12.18.bak` aufbewahrt.
 - **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
   kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
   Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
@@ -115,6 +136,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Entwurfsspezifikation**: `generate_from_specification --specification '{"name":
+  "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` ersetzt das offene Projekt durch das Projekt,
+  das die Spezifikation ergibt: ein Deckblatt, eine Einspeiseseite mit dem Netz und den
+  24 V DC, die Leistungs- und Steuerseiten jedes Motors unter seiner eigenen Funktion
+  (`=M1`), gezeichnet von den Motorstarter-Vorlagen und aus seiner Leistung bemessen
+  (`direct_on_line`, `star_delta`, `reversing`, bis 15 kW), und die Auswertungsseiten;
+  ein Schritt zum Rückgängigmachen. Die Art `kind` eines Verbrauchers ist `motor` (die
+  Vorgabe), `outlet` oder `lighting` (ein 230-V-Stromkreis mit seinem
+  Leitungsschutzschalter, die Phasen der Reihe nach) oder `valve` (24 V DC, geschaltet
+  von einem Ausgang einer SPS-Karte `=PLC-A2`); der Motorschutzschalter jedes Motors
+  meldet an einen Eingang von `=PLC-A1`. `--sheet` nimmt die Spezifikation stattdessen
+  als CSV: Zeilen `name`, `description`, `company`, `date`, dann die Kopfzeile
+  `tag;description;kind;starter;power_kw` und ein Verbraucher je Zeile;
+  `generate_from_specification_file --path line3.xlsx` liest sie aus einer JSON-, CSV-
+  oder Excel-Datei.
 - **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
   eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
   und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name
@@ -171,10 +208,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`mm`, `cm`, `m`, `in`) ist die Einheit von STEP-Dateien ohne Längeneinheit und von
   STL- und OBJ-Dateien; `project.import_bodies` (`all`, `largest`) behält alle Körper
   eines Modells oder nur den größten (die Teile, die ihn nicht berühren, entfallen);
-  `project.import_up_axis` (`z`, `y`, `x`) nennt die Achse, die in der Datei nach oben
-  zeigt, und dreht das Modell so, dass es auf Z steht. Sie gelten für die 3D-Modelle von
-  Artikeln und EDZ-Archiven, die danach gelesen werden. Es sind Einstellungen dieses
-  Computers: `set_setting_level --level user --key import_up_axis --value y` hält einen
+  `project.import_up_axis` (`y`, `z`, `x`) nennt die Achse, die in der Datei nach oben
+  zeigt, und dreht das Modell so, dass seine Höhe entlang Y liegt, wie in den
+  3D-Ansichten; `y`, die Vorgabe, lässt es, wie es ist. Sie gelten für die 3D-Modelle von
+  Artikeln und die STEP-Modelle von Gehäusepaketen (ZIP), die danach gelesen werden; die
+  3D-Makros von EDZ-Archiven behalten ihre eigene Geometrie. Es sind Einstellungen dieses
+  Computers: `set_setting_level --level user --key import_up_axis --value z` hält einen
   Wert, und *Einstellungen › Import von 3D-Daten* des Editors schreibt dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
@@ -192,7 +231,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   wieder öffnen lassen, auf der zuletzt gezeigten Seite mit den damals offenen Dialogen
   (für sie zählen nur die Ebenen dieses Computers: noch ist kein
   Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
-  oben; weitere des Einstellungsdialogs folgen. `project.active_representation_types` nennt die Darstellungsarten, die das
+  oben; weitere des Einstellungsdialogs folgen. `project.min_text_height_floor`,
+  `project.min_text_height` und `project.text_clearance` sind die Grenzen der Prüfung
+  `readability` in mm (0 bis 20): die kleinste Höhe der Großbuchstaben (1 ohne Wert, darunter
+  ein Fehler), die Mindesthöhe (1,8 ohne Wert, darunter eine Warnung) und der Abstand zwischen
+  den Texten zweier Elemente (0); `check_settings` zeigt sie. `project.pin_label_side` (`Left` oder
+  `Right`), `project.pin_label_offset_x` und `project.pin_label_offset_y` (mm, -50 bis 50) verschieben die
+  automatisch platzierten Anschlussbezeichnungen; die Seiteneigenschaften gleichen Namens gewinnen. `upgrade_text_heights` übernimmt die Textgrößen eines Projekts,
+  das angelegt wurde, bevor sie Höhen der Großbuchstaben waren (`open_project` sagt es). `project.active_representation_types` nennt die Darstellungsarten, die das
   Projekt verwendet, ihre Schlüssel durch Kommas getrennt (`multi_line,single_line`; leer:
   alle): Ein Symbol einer anderen Art lässt sich nicht mit `place_function` oder
   `move_placement` platzieren, und eine Prüfung meldet die schon gezeichneten. Im Browser zählen nur
@@ -219,7 +265,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Nummer geordnet; ein Symbol nennt auch seinen Symbolsatz (`set`), da seine Kopien in den
   anderen Sätzen seine Nummer teilen. Beide laufen ohne Projekt. `list_macros` gibt die
   Nummer jedes Makros einer Makrobibliotheksdatei an (die Ebenen seiner Kategorie, dann
-  sein Name). Die Nummern werden abgeleitet, die Projektdateien ändern sich nicht.
+  sein Name). Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
+  eine Funktionsdefinition des Projekts hat eine eigene Nummer:
+  `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` vergibt sie
+  (eine leere `--number` nimmt sie zurück), `list_item_numbers` listet sie auf. Eine
+  Nummer, die nicht zum Schema ihrer Art passt, die ein anderes Element der Art (bei einer
+  Funktionsdefinition auch ein mitgeliefertes) hat oder deren Segment der Anschlusspunkte
+  von den Anschlusspunkten des Elements abweicht, wird abgelehnt, und die Prüfung
+  `item_numbers` meldet eine solche Nummer, die von Hand in die Dateien geschrieben wurde.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   3D-Makros, Seitenvorlagen und die Plotstiltabelle werden über ihren Schlüssel in der
   ersten Norm gesucht, die sie hat, bis hinunter zu General (die übrigen
@@ -245,7 +298,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
   `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
   `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
-  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien, das Wörterbuch und die Reihenfolgedateien der Arten in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien, des Wörterbuchs und der Reihenfolgedateien (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) und behält seine übrigen Zeilen. Eine schon vorhandene `.gitignore` erhält die ihr fehlenden Zeilen von `/journal/` und `/backup.oecz` und behält ihre übrigen Zeilen; `.cache/` enthält eine eigene `.gitignore`, die alles darin auslässt. Eine Änderung, die ein Bibliothekselement hinzufügt, ändert, umbenennt oder entfernt, hängt eine Revisionszeile an `history/<client>/<date>-<copy>-<session>.jsonl` an (in git): ID, Schlüssel und neuer Hash des Elements, der ersetzte Hash (`prev`; beim Entfernen ist der neue Hash `null`), die Zeit (UTC), der Autor (die Einstellung `project.identity`, sonst der Anmeldename; `--author` für einen Aufruf), die Oberfläche und der Befehl. `<copy>` ist ein zufälliger Name der Arbeitskopie, den der Datensatz dieses Computers je Projekt und Ordner mit der Nummer ihrer letzten Zeile führt; der Editor schreibt ein Segment je Sitzung, die Kommandozeile und MCP eines je Arbeitskopie, Tag und git-Branch (`cli-<branch>`, bei jedem Schreiben gelesen, sodass ein offen gelassener Server einem `git switch` folgt), sodass Merges von `history/` nie Konflikte haben. Die Dateien der Elemente bleiben, wie sie sind. Ein neuer Ordner von `save_project --path` und von `convert_project` beginnt ohne Verlauf. `library_history` zeigt jedes Bibliothekselement mit Hash, Änderungsdatum (der Zeit seiner letzten Revision mit seinem jetzigen Hash) und Anzahl der Revisionen, oder mit `--kind` und `--key` die Revisionen eines Elements, in der Reihenfolge ihrer Kette (die vorherigen Hashes, dann die Nummer innerhalb einer Arbeitskopie, die Zeit nur zwischen unverknüpften Revisionen zweier Arbeitskopien); ein Element, dessen Hash der keiner seiner Revisionen ist, wird als außerhalb des Verlaufs geändert genannt (von einer älteren Version, dem Merge-Treiber oder von Hand), bis seine nächste Änderung es wieder verknüpft, und `check` eines Projektordners warnt vor solchen Elementen und vor Zeilen von `history/`, die nicht gelesen werden konnten oder von einer neueren Version stammen und übersprungen werden. `sync_library --source <Ordner>` gleicht die Bibliothekselemente mit einem anderen Projektordner oder einem Ordner mit `library/` ab: ein nach ID, sonst nach Art und Schlüssel zugeordnetes Element wird übernommen, wenn es in der Quelle neuer ist (der Hash des Projekts liegt in der Kette der Revisionen der Quelle) oder neu; eines, das das Projekt später geändert (`older_in_source`), entfernt (`removed_in_project`) hat oder das auf beiden Seiten geändert wurde (`both_changed`, `no_history` ohne Revisionen: die Daten der Dateien), bleibt und wird mit beiden Daten aufgeführt, und eines, das die Quelle entfernt hat (`removed_in_source`), bleibt. `--take <kind>:<key>,…` übernimmt (oder entfernt) diese trotz ihres Falls, `--dry_run` ändert nichts. Das Speichern einer Übernahme schreibt die Revisionen des Elements aus der Quelle, die dem Verlauf des Projekts fehlen, dann eine Revision des Befehls `sync_library`; ein nach Schlüssel zugeordnetes Element behält die ID des Projekts. Der MCP-Endpunkt des Editors bietet `library_history` und `sync_library` für einen Projektordner ebenfalls an. Grenzen: Die Dateien einer Änderung werden nacheinander
+  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/branches/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien, das Wörterbuch und die Reihenfolgedateien der Arten in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien, des Wörterbuchs und der Reihenfolgedateien (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) und behält seine übrigen Zeilen. Eine schon vorhandene `.gitignore` erhält die ihr fehlenden Zeilen von `/journal/`, `/branches/` und `/backup.oecz` und behält ihre übrigen Zeilen; `.cache/` enthält eine eigene `.gitignore`, die alles darin auslässt. Eine Änderung, die ein Bibliothekselement hinzufügt, ändert, umbenennt oder entfernt, hängt eine Revisionszeile an `history/<client>/<date>-<copy>-<session>.jsonl` an (in git): ID, Schlüssel und neuer Hash des Elements, der ersetzte Hash (`prev`; beim Entfernen ist der neue Hash `null`), die Zeit (UTC), der Autor (die Einstellung `project.identity`, sonst der Anmeldename; `--author` für einen Aufruf), die Oberfläche und der Befehl. `<copy>` ist ein zufälliger Name der Arbeitskopie, den der Datensatz dieses Computers je Projekt und Ordner mit der Nummer ihrer letzten Zeile führt; der Editor schreibt ein Segment je Sitzung, die Kommandozeile und MCP eines je Arbeitskopie, Tag und git-Branch (`cli-<branch>`, bei jedem Schreiben gelesen, sodass ein offen gelassener Server einem `git switch` folgt), sodass Merges von `history/` nie Konflikte haben. Die Dateien der Elemente bleiben, wie sie sind. Ein neuer Ordner von `save_project --path` und von `convert_project` beginnt ohne Verlauf. `library_history` zeigt jedes Bibliothekselement mit Hash, Änderungsdatum (der Zeit seiner letzten Revision mit seinem jetzigen Hash) und Anzahl der Revisionen, oder mit `--kind` und `--key` die Revisionen eines Elements, in der Reihenfolge ihrer Kette (die vorherigen Hashes, dann die Nummer innerhalb einer Arbeitskopie, die Zeit nur zwischen unverknüpften Revisionen zweier Arbeitskopien); ein Element, dessen Hash der keiner seiner Revisionen ist, wird als außerhalb des Verlaufs geändert genannt (von einer älteren Version, dem Merge-Treiber oder von Hand), bis seine nächste Änderung es wieder verknüpft, und `check` eines Projektordners warnt vor solchen Elementen und vor Zeilen von `history/`, die nicht gelesen werden konnten oder von einer neueren Version stammen und übersprungen werden. `sync_library --source <Ordner>` gleicht die Bibliothekselemente mit einem anderen Projektordner oder einem Ordner mit `library/` ab: ein nach ID, sonst nach Art und Schlüssel zugeordnetes Element wird übernommen, wenn es in der Quelle neuer ist (der Hash des Projekts liegt in der Kette der Revisionen der Quelle) oder neu; eines, das das Projekt später geändert (`older_in_source`), entfernt (`removed_in_project`) hat oder das auf beiden Seiten geändert wurde (`both_changed`, `no_history` ohne Revisionen: die Daten der Dateien), bleibt und wird mit beiden Daten aufgeführt, und eines, das die Quelle entfernt hat (`removed_in_source`), bleibt. `--take <kind>:<key>,…` übernimmt (oder entfernt) diese trotz ihres Falls, `--dry_run` ändert nichts. Ein mit `pin_library_revision` angeheftetes Element wird als `pinned` aufgeführt und nie ersetzt oder entfernt, und ein `--take` davon wird abgelehnt. Das Speichern einer Übernahme schreibt die Revisionen des Elements aus der Quelle, die dem Verlauf des Projekts fehlen, dann eine Revision des Befehls `sync_library`; ein nach Schlüssel zugeordnetes Element behält die ID des Projekts. Der MCP-Endpunkt des Editors bietet `library_history` und `sync_library` für einen Projektordner ebenfalls an. Die Importe nach Namen folgen in einem Projektordner derselben Regel: `parts_company_forms` und `import_property_library` lassen ein Schriftfeld, ein Auswertungsschema, eine Auswertungsdefinition, einen Plotrahmen, eine Eigenschafts- oder Funktionsdefinition, ein Eigenschaftsschema oder eine Ersetzungstabelle aus, deren Inhalt eine frühere Revision des Elements des Projekts ist, und nennen sie in `older`; die Importe von Formular- und Eigenschaftsbibliotheken im Editor tun dasselbe. `apply_library_files` liest jede Bibliotheksdatei des Projektordners und übernimmt die, die ein anderes Programm geändert, hinzugefügt oder entfernt hat, seit das Projekt sie gelesen hat (ein Texteditor, eine Kopie, ein `git checkout`), als einen Rückgängig-Schritt `library_files`: Die Antwort listet die Elemente in `applied` (`<kind>:<key>`) und in `invalid` eine Meldung für jede Datei, die kein Bibliothekselement ihres Ordners ist oder die das Projekt nicht lesen kann; sie bleibt unverändert im Ordner. Der Editor schaut alle 2 Sekunden nach und hat den Befehl *Bibliotheksdateien prüfen*; der MCP-Endpunkt des Editors bietet `apply_library_files` ebenfalls an. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
   eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
 - **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
@@ -268,6 +321,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Der Editor legt es neben seinem Fenster ab, sodass weder das Öffnen noch eine Änderung darauf wartet: nach den in den Ordner geschriebenen Änderungen höchstens einmal pro Minute und beim Schließen, immer das Projekt, wie die Dateien es enthalten, nie eine noch nicht geschriebene Änderung; auch einen Ordner liest er neben seinem Fenster. Das erste Öffnen nach einem git checkout oder pull oder nach Änderungen, die der Editor nicht abgelegt hat, liest nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+- **Verlauf eines Projektordners:** `project_history` listet die in `history/`
+  gespeicherten Operationen in der Reihenfolge, in der sie entstanden, jede Änderung mit
+  Zeit (UTC), Client, Sitzung, Oberfläche, Autor, Befehl und Operationen (eine kleine
+  Operation ganz, ein erstelltes, gelöschtes oder ersetztes Objekt mit seiner Art und den
+  IDs, die sie betrifft). Der Autor ist die Einstellung `project.identity` des Editors,
+  sonst der Anmeldename, oder `--author` eines Aufrufs; Änderungen vor der Version, die
+  ihn festhält, haben keinen. `--object <id>`, `--client`, `--session`, `--author`,
+  `--front_end`, `--command`,
+  `--since` und `--until` (UTC, `2026-12-03` oder `2026-12-03T14:05`, das Ende
+  eingeschlossen) filtern ihn; `--limit` gibt die neuesten passenden Änderungen (200, `0`
+  für alle), `matched` wie viele passten. `broken` nennt die Segmente, die fehlen, nach
+  dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
+  `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
+  Ein Archiv (`archive_project`) enthält `history/`; `--no_history` lässt es weg, zum
+  Beispiel für einen Kunden. `clean_history --before 2026-12-03` listet die Operationen
+  der Tage vor diesem, und `--dry_run false` entfernt sie: Sie können nicht mehr abgefragt
+  oder rückgängig gemacht werden, `check` akzeptiert den Verlauf weiterhin, und
+  `project_history` nennt den Tag in `cleaned_before`. Die Revisionen der Bibliothekselemente
+  bleiben. Ein Verlauf, vor dem `check` warnt, wird nicht bereinigt.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
@@ -284,7 +356,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
-  Bilder und das Dokument einer Dokumentseite, sobald die Seite solche hat), `data` (eine Datei je Betriebsmittel, Artikel … und je Bereich der
+  Bilder und das Dokument einer Dokumentseite, sobald die Seite solche hat), `data` (eine Datei für bis zu 16 Betriebsmittel, eine je Artikel … und je Bereich der
   projektweiten Daten; die Dateien einer Art außer den Artikeln sind auf 16 Ordner verteilt, damit keiner
   zu groß wird; Kabel und Kabelbäume in Dateien nach Bereichen von 16 IDs,
   `data/cables/0.16-31.json`, die wenige Kabel enthalten, solange jede Art ihre IDs aus einem Zähler nimmt, und eines über 64 KB in einer eigenen Datei; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `data/parts/SIE/3RT2015-1BB41.json`: Die Datei enthält die genaue Nummer, der Name ist ASCII: Jedes Zeichen außer Buchstaben, Ziffern und einigen Zeichen wird je Byte als `%` und zwei Hexziffern geschrieben, und eine Nummer mit Kleinbuchstaben erhält einen kurzen Hash im Namen, sodass zwei Nummern, die sich nur in der Groß- und Kleinschreibung unterscheiden, zwei Dateien erhalten) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
@@ -325,6 +397,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git config merge.openecraft.name "OpenECraft split project"
   git config merge.openecraft.driver "openecraft-cli merge_project_file --base %O --ours %A --theirs %B --name %P"
   ```
+
+  `openecraft-cli setup_git` (im Projektordner oder `--path <folder>`) setzt beides und `core.longpaths` für Sie.
 
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
@@ -399,8 +473,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   geschriebener Datensatzschlüssel (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
   Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
   (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
-  (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
-  Schlüssel oder ihre ID nennt (`wrong_file`). Es schlägt fehl, wenn es welche gibt,
+  (`client_without_file`), Datensätze in einer anderen Datei als der, die ihr
+  Schlüssel oder ihre ID nennt (`wrong_file`), und Werte, die das Schema ihrer Dateiart
+  nicht erlaubt, mit ihrer Stelle in der Datei als JSON Pointer (`schema`, die Schemas von
+  `file_schemas` mit den eigenen Eigenschaftsdefinitionen des Projekts; was sie aus den Beispielprojekten
+  gelernt haben, zählt nur bei einem Projekt, das sich nicht öffnen lässt, denn der Leser
+  nimmt mehr Formen an). Es schlägt fehl, wenn es welche gibt,
   mit den Befunden als JSON in der letzten Zeile (`file`, `line`, `problem`,
   `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
   Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
@@ -414,15 +492,26 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   den Datensätzen, die Importe in der Form ihrer Quelle behalten (`data/import_sources/`,
   `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
   Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
-  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
-  Dateien gegen ihre Schemas folgt später; der Pre-commit-Hook von git ruft `fold_journal`
-  auf (unten).
+  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Der Pre-commit-Hook von git ruft
+  `fold_journal` auf (unten). `file_schemas` schreibt
+  ein JSON Schema (Entwurf 2020-12) für jede Art von Datei in einen Ordner (`--path`),
+  `<kind>.schema.json`: den Rahmen der Datei (der eine Schlüssel einer Map-Datei, die
+  ID-Schlüssel einer Gruppendatei, die Hülle eines Bibliothekselements) um den Datensatz,
+  gelernt aus dem Demo- und jedem Beispielprojekt; ein Editor prüft und ergänzt eine Datei
+  damit. Die Skill-Sammlung für Agenten enthält sie in `skill/schemas/`. Die Werte der
+  Eigenschaftszeilen beschreiben die eingebauten Eigenschaftsdefinitionen: jede unter ihrer
+  ID mit Schlüssel, Typ, Auswahlwerten und Einheit. `--project` statt `--path` schreibt die
+  Schemas eines Projekts, auch mit seinen eigenen Eigenschaftsdefinitionen, in sein
+  `.cache/schemas/` und eine `.vscode/settings.json`, die jeder Datei ihr Schema zuordnet,
+  wenn der Ordner keine hat.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  openecraft-cli file_schemas --path schemas
+  openecraft-cli file_schemas --project plant
   ```
 
 - **Ein Lauf neben dem Editor.** Hat der Editor einen Projektordner geöffnet, ist er der
@@ -436,7 +525,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
   öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. Wurde der Editor beendet,
   bevor er sein Journal in die Dateien schrieb (ein Absturz, ein Stromausfall), spielt der
-  Lauf zuerst ab, was das Journal enthält. Ein zweiter Editor, der den Ordner öffnet,
+  Lauf zuerst ab, was das Journal enthält. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
+  einen anderen Wert einer Eigenschaft, die auch das Journal geändert hat, behält das Projekt
+  den Wert der Dateien: `open_project` zählt diese Konflikte in `replay_conflicts`, das
+  Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und
+  `take_replayed --take 0,2` übernimmt die Werte des Journals der genannten als einen Schritt
+  (ohne `--take` behalten alle den Wert der Dateien); der Editor fragt dasselbe in
+  *Datei › Projektinformationen › Konflikte des Operationsjournals*. Die Konflikte warten nur,
+  solange das Projekt geöffnet ist: sind die Dateien geschrieben (der Editor schreibt sie bald nach
+  dem Öffnen), bleiben die Werte der Dateien. Ein zweiter Editor, der den Ordner öffnet,
   tritt dem ersten auf dieselbe Weise bei und zeigt dessen Änderungen; schließt der erste,
   übernimmt der zweite den Ordner und sein Journal. `fold_journal` ist für den
   Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,
@@ -462,15 +559,37 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   schreibt er die Dateien, und ein Editor, der ihm folgt, übernimmt den Ordner; wird er
   abgebrochen, spielt der Editor oder das nächste Programm sein Journal ab, sodass nichts
   verloren geht. Ein einmaliger Lauf der Kommandozeile ist nie Host: Er schreibt die
-  Dateien, bevor er endet. Ein `open_project` oder ein `save_project` an einen anderen Ort, das fehlschlägt, lässt ihn Host des Ordners bleiben. Die Werkzeuge, die die Dateien des Ordners lesen oder
+  Dateien, bevor er endet. Ein `open_project` oder ein `save_project` an einen anderen Ort, das fehlschlägt, lässt ihn Host des Ordners bleiben. Ein `save_project` auf einen Projektordner, den ein anderes Programm geöffnet hat, wird abgelehnt. Die Werkzeuge, die die Dateien des Ordners lesen oder
   schreiben, dessen Host er ist (`show_file`, `check_files`, `find_device`, `fmt`,
-  `copy_project`, `convert_project`, `reorganize_project`), schreiben sie zuerst. Dateien,
+  `copy_project`, `convert_project`, `reorganize_project`, `file_schemas`, `project_history`,
+  `library_history`), schreiben sie zuerst. Dateien,
   die ein anderes Programm inzwischen geändert hat (eine Bearbeitung von Hand, ein Checkout
-  von git), bleiben erhalten: Der Server liest das Projekt mit ihnen neu und meldet es in
+  von git), bleiben erhalten: Der Server liest das Projekt mit ihnen neu, führt seine
+  eigenen Änderungen darauf erneut aus (haben beide einen Wert geändert, behält die Datei
+  ihren) und meldet es in
   der Antwort des Werkzeugs oder auf stderr. Eine Anfrage, die länger als 60 s auf das Ende
   eines Werkzeugaufrufs wartet, wird zurückgezogen: Der Lauf der Kommandozeile, der sie
   gesendet hat, schreibt seine Änderungen nicht, und der Pre-commit-Hook lehnt den Commit
   ab; führen Sie sie nach dem Aufruf erneut aus.
+  Solange seine Werkzeuge auf einem Zweig des Projekts arbeiten (`branch_switch`), ist der Server nicht Host: Er
+  schreibt die Dateien vorher und ist wieder Host des Ordners oder tritt ihm bei, wenn er zum Projekt zurückkehrt.
+  Programme desselben Benutzers auf diesem Computer treten ohne Rückfrage bei; ein Programm
+  eines anderen Benutzers (ein Terminalserver) wartet, bis der Benutzer des Agenten es
+  zulässt: Der Server nennt dem Agenten jede Anfrage mit ihrem Code, `share_requests` listet
+  sie auf und `share_deny` weist eine ab. `share_approve` lässt eine zu: Ein Agent darf das nur,
+  wenn die Einstellung `OPENECRAFT_AGENTS_APPROVE_JOINS=true` gesetzt ist (standardmäßig aus);
+  sonst tut es der Benutzer in einem Terminal, mit `share_requests --project <folder>` und dann
+  `share_approve --project <folder> --code "123 456"`. Ein Bearbeiter wird jedes
+  Mal erfragt, wenn ein Programm zum Bearbeiten beitritt, ein Leser einmal je Projekt; ein Lauf, der
+  zugelassen werden muss, wartet bis zu zwei Minuten und nennt den Code auf stderr. Der Code ist für jede Anfrage neu. Ein Lauf, der einem Host beitritt, der
+  nicht der zuvor bekannte ist (ein anderer Schlüssel, ein ähnlich
+  aussehender Name, ein bekannter Schlüssel unter anderem Namen), oder der die Liste der bekannten Computer nicht lesen kann, sendet ihm nichts und scheitert mit dem zu vergleichenden Schlüssel des Hosts; nachdem
+  der Benutzer ihn mit dem Schlüssel verglichen hat, den der Host zeigt (`host_key` von
+  `share_requests`, das Fenster Bekannte Computer des Editors), lässt ihn
+  `--confirm-host <key>` (oder die Variable `OPENECRAFT_CONFIRM_HOST`) in der
+  Befehlszeile durch. Das Werkzeug `share_confirm_host` tut dasselbe für einen Agenten nur,
+  wenn die Einstellung `OPENECRAFT_AGENTS_CONFIRM_HOST=true` gesetzt ist (standardmäßig
+  aus); sonst lehnt es ab und fordert den Agenten auf, seinen Benutzer zu fragen.
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
   Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Clientnummer,
@@ -526,6 +645,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   angenommen: `rename_device` `old` / `new` (jetzt `tag` / `new_tag`), `rename` von
   `set_potential`, `set_fluid_group` und `set_pct_loop` (jetzt `new_name`),
   `replace_text` `text` / `with` (jetzt `find` / `replace`).
+- Verschlüsselung erzwingen: Anfragen über einfaches `http://` gehen nur an diesen
+  Computer (`localhost`, `127.0.0.1`, `::1`); jeder andere Server wird über `https://`
+  erreicht. `OPENECRAFT_REQUIRE_ENCRYPTION=false` erlaubt `http://` für Tests und
+  geschlossene Labornetze ([Projektserver](project-server.md)).
+- Zertifikate: Ein Server, dessen Zertifikat keine öffentliche Zertifizierungsstelle
+  signiert hat (selbstsigniert oder von der eigenen eines Unternehmens), wird bei der
+  ersten Verbindung mit dem Code seines Zertifikats abgelehnt; vergleichen Sie ihn mit dem
+  Code im Protokoll des Servers und rufen Sie erneut mit `--trust <code>` auf (oder
+  `OPENECRAFT_TRUST=<code>`). Danach gilt das Zertifikat für diese Adresse (gepinnt, in
+  `trusted-certificates.json` des Datenordners); ein geändertes Zertifikat wird mit altem
+  und neuem Code abgelehnt. Der Code gilt nur für die dabei genannten Server: `--server`,
+  `--project-server` oder deren Umgebungsvariablen sowie `OPENECRAFT_VAULT_URL`.
 - Artikelserver: `--server` / `--token`, die Umgebungsvariablen `OPENECRAFT_SERVER` /
   `OPENECRAFT_TOKEN` oder das Werkzeug `parts_connect` (auch mit `user` / `password`);
   Standard ist der öffentliche Artikelserver `https://parts-server.openecraft.org`
@@ -555,6 +686,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Plugin-Ordner. Relative Pfade liegen in `OPENECRAFT_MCP_ROOT`, auch wenn der Client
   den Server in einem eigenen Ordner startet (Claude Desktop); die Anweisungen des
   Servers nennen dem Agenten den Ordner.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nennt die gespeicherten Skripte eines Projekts, die nach den
+  Änderungen in ihrem `on` von selbst laufen dürfen, durch Kommas getrennt, `*` für alle; ohne
+  sie läuft keines von selbst ([Gespeicherte Skripte](plugins.md#gespeicherte-skripte)).
 - `OPENECRAFT_MCP_TOOLS` wählt die Werkzeuge, die der MCP-Server anbietet. Standardmäßig
   bietet er die Kernwerkzeuge für Schaltpläne (`core`, etwa 50: Projekte, Seiten,
   Symbole, Leiter, Kabel, Artikel, Prüfung, Berichte, Exporte; etwa 30 kB) und erreicht
@@ -581,6 +715,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Projektordner geht über den Suchcache `.cache/parts-index.json`, den sie anlegt oder
   aktualisiert (mit einer `.cache/.gitignore`): die einzigen Dateien, die sie schreibt,
   kein Teil des Projekts und aus den Artikeldateien neu aufgebaut, wenn sie fehlen.
+- `check_parts --path` prüft Artikel mit der Qualitätsprüfung des Artikelservers: einen
+  Artikelordner (eine Datei je Artikel unter `parts/`, wie ein Projektordner seine Artikel
+  schreibt) oder eine Katalogdatei in der Form der mitgelieferten Kataloge. Fehler sind
+  Dateien, die keinen Artikel enthalten (`read`), anders benannt oder geschrieben sind,
+  als ein Projekt sie schreibt (`file_name`, `canonical`), ein Bild oder 3D-Modell in der
+  Artikeldatei statt daneben (`beside`), eine Artikeldatei an der Stelle eines 3D-Modells
+  (`clash`), ein Varianteneintrag, der nicht lesbar ist, oder eine doppelte ID (`variant`), Dateien, die zu keinem Artikel gehören (`stray`), Artikel, die der
+  Artikelserver ablehnen würde (`part`), Artikelnummern, die doppelt oder in anderer
+  Schreibweise vorkommen (`duplicate`, `number_case`), und zwei Nummern, die dieselbe
+  Datei hätten (`file_clash`); dann schlägt es fehl, mit den
+  Befunden als JSON in der letzten Zeile. Warnungen sind Werte, die nicht zusammenpassen,
+  ein Strom weit über Leistung durch Spannung (`current_power`). `--check` zeigt die
+  Befunde einer Prüfung allein. Eine fehlende Lizenz ist nur mit `--shared true` ein
+  Fehler, für Artikel, die für die gemeinsamen Artikel von OpenECraft bestimmt sind.
 - `new_project --path` ersetzt keine vorhandene Datei, sofern nicht `overwrite`
   angegeben ist. `search_projects` durchsucht den aktuellen Ordner, sofern keine
   Datenbank und kein Ordner angegeben ist.
@@ -607,6 +755,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte;
   `export --format lighting_stf` und `--format lighting_ifc` schreiben die Räume und
   ihre Leuchten für DIALux und Relux ([Beleuchtungsberechnung](features/lighting.md)).
+- **Zeichnungen als Seiten**: `import_dxf --path plant.dxf --symbols true` (`import_dwg` für
+  eine DWG) legt eine Zeichnung auf eine neue Seite, ihre Blöcke als Symbole und deren
+  Attribute als Betriebsmittelkennzeichen und Eigenschaften;
+  `--attributes "BMK=tag,PN=part"` ordnet die Attribute zu. Mit `--dry_run true` ändert es
+  nichts und antwortet mit der Seite, den Symbolen und den Betriebsmitteln, die der Import
+  hinzufügen oder ändern würde
+  ([Datenaustausch](features/data-exchange.md#ausgabe--datenaustausch)).
 - **Referenzzeichnungen**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
   legt eine DXF oder DWG eines anderen Gewerks unter eine Seite (`--building`, `--level`:
   unter eine Etage), mit der Datei verknüpft und als eingebettete Kopie gespeichert;
@@ -615,6 +770,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   eine und schaltet ihre Layer. `export --format dxf --options "reference=ground"`
   schreibt die Seite in den Koordinaten dieser Zeichnung
   ([Referenzzeichnungen](features/data-exchange.md#ausgabe--datenaustausch)).
+- **Revisionsmarkierungen je Export**: `export --format pdf --options "since=A"`
+  markiert die Änderungen seit Revision A nur in dieser Datei, `style=Red` zeichnet sie
+  in diesem Revisionsstil des Projekts; ein leerer Wert (`since=`, `style=`) nimmt die
+  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, PNG, JPG, BMP,
+  GIF, TIFF, HTML, DXF
+  und DWG nehmen beide; ohne sie folgt ein Export der Wahl des Projekts
+  (`set_revision_marking`), die bleibt, wie sie ist
+  ([Revisionen](features/revisions-and-review.md)).
 - **Auswertungsblöcke nach Strukturebene**: `list_report_tree` zeigt die
   Auswertungsblöcke als Baum nach Funktion und Ort mit ihren Seiten, feste Seiten aus
   einem anderen Projekt als `frozen` markiert; `update_report_level --function A1`
@@ -670,16 +833,19 @@ Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` d
 des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
 Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
-`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
+`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das jedes Mal auf den Benutzer wartet, auch mit `dry_run`, und seine Befehle dann ohne weitere Nachfrage ausführt: Die Statusleiste des Desktop-Editors zeigt es mit *Programm pausieren* und *Programm stoppen*, und *Rückgängig* nimmt es zurück; es ruft keinen ändernden Befehl eines externen Plugins auf, der nicht immer erlaubt ist; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
-nach Position, `set_selection` wählt Elemente oder die Funktionen eines Geräts darauf statt der Auswahl aus (nichts: keine),
+nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
+schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das
+Projekt in seine eigene Datei wie *Datei › Speichern*, sobald Sie es erlauben (ein Projekt ohne Datei
+speichern Sie zuerst mit *Speichern unter*), `set_selection` wählt Elemente oder die Funktionen eines Geräts darauf statt der Auswahl aus (nichts: keine),
 `get_selection` und `show_items` sagen und zeigen, was der Benutzer ansieht, und `preview` zeichnet
 die Seite als SVG mit den Optionen `black_white`, `centre_view` (um die Auswahl),
 `invisible_objects` (Ebenen, die nicht gedruckt werden) und `cross_references` (`false` lässt sie
 weg); der Server an einer Projektdatei bietet `preview` auch, mit `page`. Die Werkzeuge, die
-er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, `save_project`, die
+er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, die
 Werkzeuge `parts_…` und `vault_…` und die, die Dateien lesen), nennen `find_tools` und
-`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet und gespeichert. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
+`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
 Programm startet (Claude Desktop), an den Editor weiter; `OPENECRAFT_EDITOR_URL` und
 `OPENECRAFT_EDITOR_TOKEN` können seine Optionen ersetzen.
 
@@ -694,6 +860,23 @@ Nutzung durch den Agenten für Sie in Ordnung ist.
 [Lassen Sie einen KI-Agenten Ihren Schaltplan zeichnen](../launch/ai/README.md) enthält
 ein ausgearbeitetes Beispiel mit seinem Protokoll, Beispiel-Prompts und der Einrichtung
 weiterer Clients.
+
+Zweige eines Projektordners halten Änderungen getrennt, bis sie geprüft und zusammengeführt werden.
+`branch_create --name <name>` erzeugt einen in `branches/<name>/` (das Projekt bei seinem Beginn und die Operationen
+des Zweigs; lokal, nicht in git), `branch_switch --name <name>` arbeitet darauf (ein Speichern wird dort abgelehnt),
+`branch_switch` allein kehrt zum Projekt zurück, `branch_changes` listet, was der Zweig geändert hat, Objekt für
+Objekt, `branch_merge --name <name>` führt ihn als ein Rückgängig-Schritt nach den Regeln des Merge-Treibers zusammen
+(`--dry_run` listet die Konflikte, `--take <file>=ours|theirs,…` wählt je Datei mit Konflikten eine Seite) und
+`branch_discard` entfernt ihn. Ein Zweig behält nach dem Zusammenführen seinen Beginn; ein zweites Zusammenführen würde
+daher zurückbringen, was das Projekt seitdem geändert oder entfernt hat: Es wird abgelehnt, auch nach dem Rückgängigmachen
+des Zusammenführens, außer `--again` verlangt es (`--dry_run` meldet es in `merged_before`). Für weitere Arbeit nach dem
+Zusammenführen einen neuen Zweig erzeugen. Ein mit `OPENECRAFT_MCP_BRANCH=<name>` gestarteter MCP-Server hält den Agenten auf diesem
+Zweig, der bei Bedarf erzeugt wird: Er kann nicht wechseln, zusammenführen oder verwerfen, sodass der Benutzer prüft
+und zusammenführt. Werkzeuge, die Projektdateien auf der Festplatte schreiben oder git einrichten (`run_script`, `convert_project`, `setup_git`
+und andere), werden ihm verweigert, und `save_project`, `extract_subproject` und
+`archive_project` ersetzen keine vorhandene Datei. Die Dateien von Exporten und Berichten begrenzen nur
+`OPENECRAFT_MCP_ROOT` und `OPENECRAFT_MCP_TOOLS`, nicht der Zweig. Einen Zweig zu erzeugen oder zu verwerfen braucht das Recht, das Projekt zu
+bearbeiten, und ein Zweig, den ein anderes Programm geändert hat, wird nicht überschrieben.
 
 ## Fehlercodes und die Protokolldatei
 
@@ -715,6 +898,7 @@ Text), und ein Plugin nennt ihn in seiner Antwort (`"code"`, siehe
 | `out_of_range` | 14 | ein Wert außerhalb seines Bereichs |
 | `needs_upgrade` | 15 | die Datei oder das Plugin wurde für eine neuere Version geschrieben |
 | `cancelled` | 16 | angehalten, bevor es fertig war: ein Plugin, das nicht rechtzeitig antwortete, eine Anfrage, die der Benutzer des Editors anhielt |
+| `conflict` | 17 | die Änderung erzeugt eine Meldung einer Art, die das Prüfschema auf Fehler verhindern setzt (`set_message_type`) |
 
 `OPENECRAFT_LOG` nennt eine Protokolldatei der Kommandozeile und des MCP-Servers: Sie erhält
 Namen und Code jedes fehlgeschlagenen Befehls und die Panics (auch fehlgeschlagene

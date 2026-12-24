@@ -25,6 +25,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
 /// [`run`]; `name` is the command, once it is known.
 fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, String> {
     let mut inv = args::parse(argv)?;
+    plugin_words(&mut inv);
     let lang = inv.options.lang.clone();
     let lang = lang.as_deref();
     if let Some(code) = lang {
@@ -40,11 +41,20 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if lang.is_none() && command != "mcp" {
         openecraft_i18n::init(None);
     }
+    trust(&inv.options, |k| std::env::var(k).ok())?;
     let mut session = Session::new(parts_server::Server::from_options(&inv.options));
     session.vault = vault::Vault::from_env();
-    session.plugins.load_env();
+    session.plugins_dir = openecraft_client::places::plugins_dir();
+    // The tools that install and remove plugins start none, so that a broken one can be updated or removed.
+    let external = !tools::plugins::MANAGE.contains(&command);
+    if external {
+        session.plugins.load_env();
+        if let Some(dir) = session.plugins_dir.clone().filter(|d| d.is_dir()) {
+            session.plugins.load_dir(&dir);
+        }
+    }
     session.templates = inv.options.templates.as_ref().map(std::path::PathBuf::from).or_else(openecraft_client::places::templates_dir);
-    if let Some(dir) = &inv.options.plugins {
+    if let Some(dir) = inv.options.plugins.as_ref().filter(|_| external) {
         session.plugins.load_dir(std::path::Path::new(dir));
     }
     for e in &session.plugins.errors {
@@ -54,6 +64,12 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     // after the name of a command that has a parameter of that name belongs to the
     // command (`parts_connect --token`, `vault_download --version 7`), so this comes
     // before `--version` is answered.
+    // A stored script is a command of the project: that is opened first, to know the script and its parameters.
+    let asked = if command == "help" { inv.words.first().map_or("", String::as_str) } else { command };
+    if asked.starts_with(openecraft_core::model::scripts::COMMAND_PREFIX) && inv.options.project.is_some() && tools::lookup(&session, asked).is_none() {
+        settle(&mut session, &inv.options)?;
+        open(&mut session, &inv.options)?;
+    }
     let tool = match command {
         "help" | "mcp" | "version" => None,
         name => tools::lookup(&session, name),
@@ -61,24 +77,38 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     if let Some(tool) = &tool {
         let names: Vec<String> = tool.params().iter().map(|p| p.name.to_string()).collect();
         inv = args::parse_for(argv, &names.iter().map(String::as_str).collect::<Vec<_>>())?;
+        plugin_words(&mut inv);
         session.server = parts_server::Server::from_options(&inv.options);
     }
     if inv.options.version {
         return Ok(version());
     }
-    session.set_author(inv.options.author.clone());
+    // A project opened above keeps its server; the author may have been a parameter of the script.
+    if session.project().is_ok() {
+        session.set_author(inv.options.author.clone());
+    } else {
+        settle(&mut session, &inv.options)?;
+    }
+    // A stored script comes with the project: only the ones named here run by themselves after a change.
+    if let Ok(names) = std::env::var("OPENECRAFT_SCRIPT_TRIGGERS") {
+        session.plugins.allow_triggers(&names.split(',').map(str::trim).filter(|n| !n.is_empty()).collect::<Vec<_>>());
+    }
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),
-            Some("mcp") => Ok(tr("openecraft-cli mcp\n\nRuns a Model Context Protocol server on stdin / stdout: the tools of this list for AI agents, with the project kept in memory (save_project writes it, undo / redo revert single tool calls). It offers the tools for schematics and reaches the others through find_tools, describe_tool and call_tool; OPENECRAFT_MCP_TOOLS chooses the tools offered (* for all), OPENECRAFT_MCP_ROOT the folder of the files.\n").to_string() + "\n" + tr("openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n")),
+            Some("mcp") => Ok(tr("openecraft-cli mcp\n\nRuns a Model Context Protocol server on stdin / stdout: the tools of this list for AI agents, with the project kept in memory (save_project writes it, undo / redo revert single tool calls). It offers the tools for schematics and reaches the others through find_tools, describe_tool and call_tool; OPENECRAFT_MCP_TOOLS chooses the tools offered (* for all), OPENECRAFT_MCP_ROOT the folder of the files.\n").to_string() + "\n" + tr("openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n") + "\n" + tr("openecraft-cli mcp --allow-plc <names>\n\nLets the agent simulate with these PLCs outside the simulation (comma separated names of list_plc_backends, * for all): they reach machines on the network.\n")),
             Some("version") => Ok(tr("openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n").to_string()),
             Some(name) => Ok(tools::help(tools::lookup(&session, name).ok_or_else(|| unknown(name))?)),
         },
         "mcp" => {
             if let Some((_, url)) = inv.params.iter().find(|(k, _)| k == "attach") {
                 let (url, token) = mcp::editor_from(url.as_deref(), inv.options.token.as_deref())?;
-                mcp::attach(&url, &token, std::io::stdin().lock(), std::io::stdout().lock(), |r| openecraft_client::ehttp::fetch_blocking(&r))?;
+                mcp::attach(&url, &token, std::io::stdin().lock(), std::io::stdout().lock(), |r| parts_server::Transport::fetch(&parts_server::Http, &r))?;
                 return Ok(String::new());
+            }
+            // A PLC outside the simulation reaches machines on the network: only the ones named.
+            if let Some((_, Some(names))) = inv.params.iter().find(|(k, _)| k == "allow_plc") {
+                session.plugins.allow_plc_links(&names.split(',').map(str::trim).collect::<Vec<_>>());
             }
             (session.mcp_tools, session.mcp_tools_restricted) = mcp::tools_from_env();
             session.mcp_root = mcp::root_from_env();
@@ -97,11 +127,12 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
             if SESSION_ONLY.contains(&name) {
                 return Err(tr("undo and redo work in an MCP session only: the command line opens the project anew for every command").to_string());
             }
+            // One command waits for a PLC outside the simulation without holding up anything else.
+            session.plugins.allow_plc_links(&["*"]);
             let json = read_json_argument(inv.options.json.as_deref())?;
             let params = tools::from_cli(tool.clone(), json.as_deref(), &inv.params)?;
-            if tool.needs_project() {
-                let path = inv.options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
-                session.open_as(path, if inv.options.upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+            if tool.needs_project() && session.project().is_err() {
+                open(&mut session, &inv.options)?;
             }
             // A folder changed since this app wrote it (a merge, a pull): the files and
             // the data check as read, before the command writes the folder.
@@ -131,6 +162,57 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     }
 }
 
+/// `plugin install <source>` and the like: the words after `plugin` as the tool `plugin_install` and its first parameter.
+fn plugin_words(inv: &mut args::Invocation) {
+    if inv.command.as_deref() != Some("plugin") {
+        return;
+    }
+    let action = inv.words.first().map(|w| format!("plugin_{w}"));
+    let Some(tool) = action.as_deref().and_then(|a| tools::plugins::MANAGE.iter().find(|t| **t == a)) else { return };
+    inv.words.remove(0);
+    inv.command = Some(tool.to_string());
+    if !inv.words.is_empty() {
+        let name = if *tool == "plugin_install" { "source" } else { "id" };
+        inv.params.insert(0, (name.to_string(), Some(inv.words.remove(0))));
+    }
+}
+
+/// `--trust` / `OPENECRAFT_TRUST`: the code counts for the servers the user named and for no
+/// other one a command reaches.
+fn trust(options: &args::Options, env: impl Fn(&str) -> Option<String>) -> Result<(), String> {
+    let given = |option: &Option<String>, name: &str| option.clone().or_else(|| env(name)).filter(|v| !v.trim().is_empty());
+    let Some(code) = given(&options.trust, "OPENECRAFT_TRUST") else { return Ok(()) };
+    let vault = given(&None, "OPENECRAFT_VAULT_URL");
+    let servers: Vec<String> = [given(&options.server, "OPENECRAFT_SERVER"), given(&options.project_server, "OPENECRAFT_PROJECT_SERVER"), vault].into_iter().flatten().collect();
+    if servers.is_empty() && options.trust.is_some() {
+        return Err(tr("--trust needs the server it is for: --server, --project-server or OPENECRAFT_VAULT_URL").to_string());
+    }
+    openecraft_client::pins::accept(&code, &servers);
+    Ok(())
+}
+
+/// Who works on the project, and the server a shared one is on.
+fn settle(session: &mut Session, options: &args::Options) -> Result<(), String> {
+    session.set_author(options.author.clone());
+    if let Some(role) = &options.role {
+        let role = openecraft_core::collab::ProjectRole::ALL.into_iter().find(|r| r.name().eq_ignore_ascii_case(role.trim())).ok_or_else(|| tr_fmt!("Unknown role: {}", role))?;
+        session.set_role(role);
+    }
+    session.project_server = crate::project_server::ProjectServer::from_settings(options, |k| std::env::var(k).ok());
+    Ok(())
+}
+
+/// Opens the project `--project` names.
+fn open(session: &mut Session, options: &args::Options) -> Result<(), String> {
+    let path = options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
+    if options.project_server.is_some() {
+        session.open_shared(path)?;
+    } else {
+        session.open_as(path, if options.upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+    }
+    Ok(())
+}
+
 fn version() -> String {
     format!("openecraft-cli {}\n", env!("CARGO_PKG_VERSION"))
 }
@@ -148,7 +230,7 @@ fn unknown(name: &str) -> String {
 
 fn usage(session: &Session) -> String {
     let mut out = tr(
-        "Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n",
+        "Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n",
     )
     .to_string();
     let entries = tools::entries(session);
@@ -158,7 +240,7 @@ fn usage(session: &Session) -> String {
         let mark = if SESSION_ONLY.contains(&tool.name()) { format!(" {}", tr("(MCP server only)")) } else { String::new() };
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
     }
-    out.push_str(&format!("\n{}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it")));
+    out.push_str(&format!("\n{}. {}\n", tr("With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it"), crate::session::older_versions()));
     out
 }
 

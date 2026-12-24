@@ -163,7 +163,9 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
                 Shape { angle: m.y.atan2(m.x).to_degrees().rem_euclid(360.0), ..shape(ShapeKind::Ellipse, centre - half, centre + half, dashed) }
             }
             Geo::Text { pos, text, height, angle, align } => {
-                prj.pages[at].texts.push(TextItem { id, pos: to_page(pos), text, size: (height * scale).max(1.0), angle: angle.rem_euclid(360.0), align, layer, ..Default::default() });
+                // The height of a CAD text is that of its capitals, as a size of ISO 3098.
+                let size = (height * scale).max(1.0);
+                prj.pages[at].texts.push(TextItem { id, pos: to_page(pos), text, size, angle: angle.rem_euclid(360.0), align, layer, ..Default::default() });
                 texts += 1;
                 continue;
             }
@@ -176,7 +178,9 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
         page_origin: p(area.0, area.1), skipped: skipped.into_iter().collect() })
 }
 
+mod propose;
 mod symbols;
+pub use propose::{propose, tagged_blocks};
 pub use symbols::{AttMap, AttTarget};
 
 #[cfg(test)]

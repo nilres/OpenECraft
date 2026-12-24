@@ -12,9 +12,16 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
+use openecraft_core::routing3d::manual;
 use openecraft_core::panel::{self, Align, AlignTo, Anchor, Enclosure, Face, Fastening, ItemGroup, PanelItem};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+
+mod constraints;
+
+const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), or start, center or end of a device's rail clip or of a rail");
+const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
+const CONSTRAINT: &str = tr_const!("Constraint id (list_constraints)");
 
 pub struct Panel;
 
@@ -328,6 +335,65 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_panel_item,
     },
     CtxSpec {
+        name: "list_mounting_points",
+        help: tr_const!("Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), optional("id", Kind::Int, tr_const!("Item id"))],
+        run: |c, a| list_mounting_points(c.project(), a),
+    },
+    CtxSpec {
+        name: "mount_panel_item",
+        help: tr_const!("Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("id", Kind::Int, tr_const!("Item id")),
+            optional("rail", Kind::Int, tr_const!("Rail id; the nearest rail on the face of the device by default")),
+            optional("handle", Kind::Str, tr_const!("Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)")),
+            optional("receiver", Kind::Str, tr_const!("Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)")),
+            optional("offset", Kind::Num, tr_const!("Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default")),
+        ],
+        run: mount_panel_item,
+    },
+    CtxSpec {
+        name: "list_constraints",
+        help: tr_const!("Lists the constraints between the items of an enclosure with what is measured now and whether they hold"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE)],
+        run: |c, a| constraints::list(c.project(), a),
+    },
+    CtxSpec {
+        name: "add_constraint",
+        help: tr_const!("Adds a constraint between points of two items of an enclosure; it is checked, no item moves"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("kind", Kind::Str, tr_const!("coincide, align (same place on the axis), distance, offset (along the axis), angle or fix (stays where it is; one item)")),
+            param("item", Kind::Int, tr_const!("Item id")),
+            optional("point", Kind::Str, POINT),
+            optional("other", Kind::Int, tr_const!("Id of the second item")),
+            optional("other_point", Kind::Str, POINT),
+            optional("value", Kind::Num, tr_const!("mm, or degrees of an angle; what is measured now by default")),
+            optional("axis", Kind::Str, AXIS),
+            optional("driving", Kind::Bool, tr_const!("It is to hold (default); otherwise it only measures")),
+        ],
+        run: constraints::add,
+    },
+    CtxSpec {
+        name: "edit_constraint",
+        help: tr_const!("Changes the value, the axis or the use of a constraint"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("id", Kind::Int, CONSTRAINT),
+            optional("value", Kind::Num, tr_const!("mm, or degrees of an angle")),
+            optional("axis", Kind::Str, AXIS),
+            optional("driving", Kind::Bool, tr_const!("It is to hold; otherwise it only measures")),
+        ],
+        run: constraints::edit,
+    },
+    CtxSpec {
+        name: "delete_constraint",
+        help: tr_const!("Deletes a constraint; the items stay as they are"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, CONSTRAINT)],
+        run: constraints::delete,
+    },
+    CtxSpec {
         name: "arrange_panel_items",
         help: tr_const!("Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern"),
         params: &[
@@ -365,8 +431,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "save_panel_macro",
         help: tr_const!("Saves items of an enclosure as a 3D macro of the project"),
-        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("ids", Kind::Ids, IDS), param("name", Kind::Str, tr_const!("Macro name"))],
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("ids", Kind::Ids, IDS),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("update", Kind::Bool, tr_const!("Also update the placements of the macro of this name (the answer gives their number as placements)")),
+        ],
         run: save_panel_macro,
+    },
+    CtxSpec {
+        name: "update_panel_macro",
+        help: tr_const!("Updates every placement of a 3D macro (the assemblies inserted from it) to its current items: each keeps its place and the devices placed in it; lists the enclosures"),
+        params: &[param("macro", Kind::Str, tr_const!("Macro name"))],
+        run: update_panel_macro,
     },
     CtxSpec {
         name: "insert_panel_macro",
@@ -553,7 +630,8 @@ fn bool_arg(a: &Args, name: &str) -> Option<bool> {
 }
 
 pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
-    let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
+    let part = openecraft_core::parts::find_part(prj, None, &it.part);
+    let part = part.as_deref();
     json!({
         "id": it.id,
         "kind": if it.kind==panel::ItemKind::MountingPlate {"mounting_plate".into()} else {format!("{:?}", it.kind).to_lowercase()},
@@ -572,6 +650,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "anchor": [it.anchor.x.text(), it.anchor.y.text()],
         "group": it.group,
         "mounted_on":it.mounted_on,"mounting_explicit":it.mounting_explicit,"rail_mount_override":it.rail_mount_override,"rail_mount":it.rail_mount,"rail_vertical":it.rail_vertical,
+        "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
     })
 }
@@ -913,11 +992,16 @@ fn add_cable_passage(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 /// An accessory part of the project, the example catalog or a shipped catalog.
 fn accessory_part(prj: &Project, number: &str) -> Result<openecraft_core::parts::Part, String> {
-    if let Some(p) = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == number) {
-        return Ok(p.clone());
-    }
-    let shipped = openecraft_core::parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).find(|p| p.number == number);
-    shipped.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))
+    // A variant resolved along its bases (roadmap 2.22).
+    let find = |n: &str| prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == n).or_else(|| shipped_part(n));
+    let part = find(number).map(|p| openecraft_core::parts::variant::resolve(p, &find).into_owned());
+    part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))
+}
+
+/// Part `number` of a catalog shipped with OpenECraft.
+fn shipped_part(number: &str) -> Option<&'static openecraft_core::parts::Part> {
+    static PARTS: std::sync::OnceLock<Vec<openecraft_core::parts::Part>> = std::sync::OnceLock::new();
+    PARTS.get_or_init(|| openecraft_core::parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect()).iter().find(|p| p.number == number)
 }
 
 fn fitting_places(prj: &Project, a: &Args) -> Result<Value, String> {
@@ -944,9 +1028,9 @@ fn place_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
         let part = a.req("part").to_string();
         let pd = accessory_part(prj, &part)?;
-        // One of a shipped catalog comes into the project.
-        if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| p.number == part) {
-            prj.parts.push(pd.clone());
+        // One of a shipped catalog comes into the project, a variant as it is stored with its bases.
+        if !openecraft_core::parts::catalog().iter().any(|p| p.number == part) {
+            openecraft_core::parts::copy_with_bases(prj, &part, &|n| shipped_part(n).cloned());
         }
         if !panel::allowed_faces(&pd).contains(&face) {
             return Err(tr_fmt!("{} cannot be mounted on the {}", part, face.title()));
@@ -980,6 +1064,11 @@ fn place_panel_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let ei=enclosure_index(prj,a.req("enclosure"))?;
         let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
         if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
+        let (tag,terminal)=(a.req("tag"),a.str("terminal").unwrap_or(""));
+        if let Some(e)=openecraft_core::strips::placed_in(prj,tag,terminal).filter(|_|!terminal.is_empty()||!a.flag("single_part")) {
+            let what=if terminal.is_empty() {tag.to_string()} else {format!("{tag}:{terminal}")};
+            return Err(tr_fmt!("{} is already placed in enclosure {}: change its position with set_panel_item",what,e));
+        }
         let item=PanelItem {id:prj.new_id(),tag:a.req("tag").into(),terminal:a.str("terminal").unwrap_or("").into(),part:a.str("part").unwrap_or("").into(),
             kind:panel::ItemKind::Device,face,x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),
             w:num_in(a,"width",1e-3,NO_MAX)?.unwrap_or(1.),h:num_in(a,"height",1e-3,NO_MAX)?.unwrap_or(1.),d:num_in(a,"depth",0.,NO_MAX)?.unwrap_or(0.),
@@ -1055,7 +1144,10 @@ fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.id));
         let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
         let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
-        if let Some((oe,oid))=old {prj.layout.enclosures[oe].items.retain(|i|i.id!=oid);}
+        if let Some((oe,oid))=old {
+            prj.layout.enclosures[oe].items.retain(|i|i.id!=oid);
+            if oe==ei {panel::constraints::replace_item(&mut prj.layout.enclosures[ei],oid,id);}
+        }
         let it=prj.layout.enclosures[ei].item(id).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
         Ok(item_json(prj,it))
     })
@@ -1068,119 +1160,198 @@ fn get_panel_points(prj:&Project,a:&Args)->Result<Value,String> {
     for (_,e) in prj.layout.enclosures.iter().enumerate().filter(|(ei,_)|selected.is_none_or(|i|i==*ei)) {
         for it in e.items.iter().filter(|it|id.is_none_or(|id|it.id==id)) {
             out.push(json!({"enclosure":e.name,"id":it.id,"tag":it.tag,"terminal":it.terminal,"single_part":it.single_part,
-                "points":panel::device_points(prj,it).into_iter().map(|p|json!({"pin":p.pin,"terminal":p.terminal,"pos":p.pos,"exit":p.exit,"exact":p.exact})).collect::<Vec<_>>()}));
+                "points":panel::device_points(prj,it).into_iter().map(|p|json!({"pin":p.pin,"terminal":p.terminal,"pos":p.pos,"exit":p.exit,"direction":p.dir,"depth":(p.depth>0.0).then_some(p.depth),"exact":p.exact})).collect::<Vec<_>>()}));
         }
     }
     Ok(json!(out))
 }
 
+/// Changes the items of the enclosure `ei` with `f`: the routes laid by hand go along with the
+/// devices ([`manual::go_along`]).
+fn moving<T>(prj: &mut Project, ei: usize, f: impl FnOnce(&mut Project) -> Result<T, String>) -> Result<T, String> {
+    let before = manual::Before::of(prj, ei);
+    let out = f(prj)?;
+    if let Some(before) = before.filter(|b| b.moved(prj)) {
+        let an = openecraft_core::analysis::Analysis::build(prj);
+        manual::go_along(prj, &an.routing, &before);
+    }
+    Ok(out)
+}
+
 fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
+        moving(prj, ei, |prj| changed_item(prj, a, ei))
+    })
+}
+
+/// [`set_panel_item`] in the enclosure `ei`.
+fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or(0) as u64;
+    let (face, fastening, ax, ay) = (face_arg(&prj.layout.enclosures[ei], a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
+    let e = &mut prj.layout.enclosures[ei];
+    let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)))?;
+    let mut it = e.items[idx].clone();
+    if a.flag("infer_rotation") && a.int("rotation").is_some() {
+        return Err(tr("Choose explicit rotation or dimension inference").into());
+    }
+    if let Some(degrees)=a.int("rotation") {
+        it.rotation=Some(i32::try_from(degrees).ok().and_then(panel::PanelRotation::from_degrees)
+            .ok_or_else(||tr("Panel rotation must be a multiple of 90 degrees").to_string())?);
+    } else if a.flag("infer_rotation") {it.rotation=None;}
+    let old_part=it.part.clone();let tag=it.tag.clone();
+    if let Some(part)=a.str("part") {it.part=part.into();}
+    let before=e.items.clone();
+    if let Some(terminal)=a.str("terminal") {it.terminal=terminal.into();}
+    if let Some(single)=bool_arg(a,"single_part") {it.single_part=single;}
+    if let Some(tag)=a.str("owner_device") {it.set_owner_device(tag);}
+    if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
+    if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
+    if let Some(parent)=a.int("mounted_on") {
+        if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
+        it.mounted_on=parent as u64;
+        it.mounting_explicit=true;
+        panel::pairs::drop_broken(e,&mut it);
+    }
+    if let Some(value)=bool_arg(a,"rail_mount_override") {it.rail_mount_override=value;}
+    if let Some(value)=bool_arg(a,"rail_vertical") {it.rail_vertical=value;}
+    if let Some(value)=a.num("rail_offset") {it.rail_mount.center_offset=value;it.rail_mount_override=true;}
+    if let Some(value)=a.num("clip_on") {it.rail_mount.clip_on=value;it.rail_mount_override=true;}
+    let moved = a.num("x").is_some() || a.num("y").is_some();
+    for (name, field) in [("x", &mut it.x), ("y", &mut it.y), ("z", &mut it.z)] {
+        if let Some(v) = a.num(name) {
+            *field = v;
+        }
+    }
+    for (name,field) in [("width",&mut it.w),("height",&mut it.h),("depth",&mut it.d)] {
+        if let Some(value)=num_in(a,name,0.,NO_MAX)? {*field=value;}
+    }
+    if let Some(f) = face {
+        it.face = f;
+    }
+    if let Some(f) = fastening {
+        if !panel::Fastening::choices(it.kind).contains(&f) {
+            return Err(tr("A mounting rail is screwed or riveted: auto, tapped, through, rivet_nut, rivet or stud").into());
+        }
+        it.fastening = f;
+    }
+    // The drilling pattern: one of the item's part; a new part without it drops it.
+    // A variant has the patterns of its base too (roadmap 2.22).
+    let find = |n: &str| prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == n);
+    let part = find(&it.part).map(|p| openecraft_core::parts::variant::resolve(p, &find));
+    let part = part.as_deref();
+    if let Some(name) = a.str("pattern").map(str::trim) {
+        if !name.is_empty() && part.and_then(|p| p.drilling_pattern(name)).is_none() {
+            return Err(tr_fmt!("Part {} has no drilling pattern {}", it.part, name));
+        }
+        it.pattern = name.into();
+    } else if part.and_then(|p| p.drilling_pattern(&it.pattern)).is_none() && it.part != old_part {
+        it.pattern.clear();
+    }
+    if moved && ax.is_none() && ay.is_none() {
+        it.anchor = it.anchor.capture(&it, e.face_size(it.face));
+    }
+    it.anchor = Anchor { x: ax.unwrap_or(it.anchor.x), y: ay.unwrap_or(it.anchor.y) };
+    panel::apply_one_anchor(e, &mut it);
+    if a.int("mounted_on").is_none() && (moved || a.num("z").is_some() || face.is_some() || ax.is_some() || ay.is_some()) {panel::snap_to_rail(e, &mut it);}
+    e.items[idx] = it;
+    panel::carry_mounts(e,&before,&[id]);
+    let part=e.items[idx].part.clone();
+    openecraft_core::parts::replace_device_part(prj,&tag,&old_part,&part);
+    Ok(item_json(prj, &prj.layout.enclosures[ei].items[idx]))
+}
+
+fn list_mounting_points(prj: &Project, a: &Args) -> Result<Value, String> {
+    use panel::pairs::{self, MountPoint};
+    let e = &prj.layout.enclosures[enclosure_index(prj, a.req("enclosure"))?];
+    let id = a.int("id").map(|id| id as u64);
+    if let Some(id) = id.filter(|id| e.item(*id).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)));
+    }
+    let points = |list: Vec<MountPoint>| -> Vec<Value> {
+        list.into_iter()
+            .map(|m| match m.to {
+                Some(to) => json!({ "key": m.key, "kind": "line", "at": m.at, "to": to }),
+                None => json!({ "key": m.key, "kind": "point", "at": m.at }),
+            })
+            .collect()
+    };
+    let items: Vec<Value> = e
+        .items
+        .iter()
+        .filter(|i| id.is_none_or(|id| i.id == id))
+        .filter_map(|i| {
+            // A loose device is held as on a horizontal rail or on the rail nearest to it.
+            let rail = e.item(i.mounted_on).filter(|r| r.kind == panel::ItemKind::Rail).or_else(|| e.item(pairs::nearest_rail(e, i)?));
+            let (handles, receivers) = (pairs::handles(i, rail.is_some_and(|r| !r.horizontal())), pairs::receivers(i));
+            if handles.is_empty() && receivers.is_empty() {
+                return None;
+            }
+            let mut item = json!({ "id": i.id, "tag": i.tag, "part": i.part, "face": item_face_key(prj, i), "handles": points(handles), "receivers": points(receivers) });
+            if let Some(holds) = pairs::holds(e, i) {
+                item["pair"] = json!({ "rail": i.mounted_on, "handle": i.pair.handle, "receiver": i.pair.receiver, "holds": holds });
+            }
+            Some(item)
+        })
+        .collect();
+    Ok(json!(items))
+}
+
+fn mount_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
         let id = a.int("id").unwrap_or(0) as u64;
-        let (face, fastening, ax, ay) = (face_arg(&prj.layout.enclosures[ei], a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
-        let e = &mut prj.layout.enclosures[ei];
-        let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)))?;
-        let mut it = e.items[idx].clone();
-        if a.flag("infer_rotation") && a.int("rotation").is_some() {
-            return Err(tr("Choose explicit rotation or dimension inference").into());
+        let e = &prj.layout.enclosures[ei];
+        let rail = a.int("rail").map(|r| r as u64);
+        if let Some(missing) = std::iter::once(id).chain(rail).find(|id| e.item(*id).is_none()) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", missing)));
         }
-        if let Some(degrees)=a.int("rotation") {
-            it.rotation=Some(i32::try_from(degrees).ok().and_then(panel::PanelRotation::from_degrees)
-                .ok_or_else(||tr("Panel rotation must be a multiple of 90 degrees").to_string())?);
-        } else if a.flag("infer_rotation") {it.rotation=None;}
-        let old_part=it.part.clone();let tag=it.tag.clone();
-        if let Some(part)=a.str("part") {it.part=part.into();}
-        let before=e.items.clone();
-        if let Some(terminal)=a.str("terminal") {it.terminal=terminal.into();}
-        if let Some(single)=bool_arg(a,"single_part") {it.single_part=single;}
-        if let Some(tag)=a.str("owner_device") {it.set_owner_device(tag);}
-        if let Some(excluded)=bool_arg(a,"bom_excluded") {it.bom_excluded=excluded;}
-        if let Some(cover)=bool_arg(a,"cover") {it.uncovered = !cover;}
-        if let Some(parent)=a.int("mounted_on") {
-            if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
-            it.mounted_on=parent as u64;
-            it.mounting_explicit=true;
-        }
-        if let Some(value)=bool_arg(a,"rail_mount_override") {it.rail_mount_override=value;}
-        if let Some(value)=bool_arg(a,"rail_vertical") {it.rail_vertical=value;}
-        if let Some(value)=a.num("rail_offset") {it.rail_mount.center_offset=value;it.rail_mount_override=true;}
-        if let Some(value)=a.num("clip_on") {it.rail_mount.clip_on=value;it.rail_mount_override=true;}
-        let moved = a.num("x").is_some() || a.num("y").is_some();
-        for (name, field) in [("x", &mut it.x), ("y", &mut it.y), ("z", &mut it.z)] {
-            if let Some(v) = a.num(name) {
-                *field = v;
-            }
-        }
-        for (name,field) in [("width",&mut it.w),("height",&mut it.h),("depth",&mut it.d)] {
-            if let Some(value)=num_in(a,name,0.,NO_MAX)? {*field=value;}
-        }
-        if let Some(f) = face {
-            it.face = f;
-        }
-        if let Some(f) = fastening {
-            if !panel::Fastening::choices(it.kind).contains(&f) {
-                return Err(tr("A mounting rail is screwed or riveted: auto, tapped, through, rivet_nut, rivet or stud").into());
-            }
-            it.fastening = f;
-        }
-        // The drilling pattern: one of the item's part; a new part without it drops it.
-        let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
-        if let Some(name) = a.str("pattern").map(str::trim) {
-            if !name.is_empty() && part.and_then(|p| p.drilling_pattern(name)).is_none() {
-                return Err(tr_fmt!("Part {} has no drilling pattern {}", it.part, name));
-            }
-            it.pattern = name.into();
-        } else if part.and_then(|p| p.drilling_pattern(&it.pattern)).is_none() && it.part != old_part {
-            it.pattern.clear();
-        }
-        if moved && ax.is_none() && ay.is_none() {
-            it.anchor = it.anchor.capture(&it, e.face_size(it.face));
-        }
-        it.anchor = Anchor { x: ax.unwrap_or(it.anchor.x), y: ay.unwrap_or(it.anchor.y) };
-        panel::apply_one_anchor(e, &mut it);
-        if a.int("mounted_on").is_none() && (moved || a.num("z").is_some() || face.is_some() || ax.is_some() || ay.is_some()) {panel::snap_to_rail(e, &mut it);}
-        e.items[idx] = it;
-        panel::carry_mounts(e,&before,&[id]);
-        let part=e.items[idx].part.clone();
-        openecraft_core::parts::replace_device_part(prj,&tag,&old_part,&part);
-        Ok(item_json(prj, &prj.layout.enclosures[ei].items[idx]))
+        let offset = num_in(a, "offset", 0.0, NO_MAX)?;
+        let (handle, receiver) = (a.str("handle").unwrap_or(panel::pairs::CENTER), a.str("receiver").unwrap_or(panel::pairs::LINE));
+        moving(prj, ei, |prj| panel::pairs::mount(&mut prj.layout.enclosures[ei], id, rail, handle, receiver, offset))?;
+        let e = &prj.layout.enclosures[ei];
+        e.item(id).map(|it| item_json(prj, it)).ok_or_else(|| tr_fmt!("No item {}", id))
     })
 }
 
 fn arrange_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
-        let ids = a.ids("ids");
-        let action = a.req("action").to_string();
-        let mut created = Vec::new();
-        let e = &mut prj.layout.enclosures[ei];
-        match action.as_str() {
-            "rotate" => panel::rotate_items(e,&ids),
-            "distribute_x" => panel::distribute(e, &ids, true),
-            "distribute_y" => panel::distribute(e, &ids, false),
-            "rail" => {
-                let rail = a.int("rail").unwrap_or(0) as u64;
-                if e.item(rail).is_none() {
-                    return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", rail)));
-                }
-                if !panel::arrange_on_rail(e, rail, &ids, a.num("gap").unwrap_or(0.0)) {
-                    return Err(tr_fmt!("The devices do not fit onto rail {}", rail));
-                }
+        moving(prj, ei, |prj| arranged(prj, a, ei))
+    })
+}
+
+/// [`arrange_panel_items`] in the enclosure `ei`.
+fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
+    let ids = a.ids("ids");
+    let action = a.req("action").to_string();
+    let mut created = Vec::new();
+    let e = &mut prj.layout.enclosures[ei];
+    match action.as_str() {
+        "rotate" => panel::rotate_items(e,&ids),
+        "distribute_x" => panel::distribute(e, &ids, true),
+        "distribute_y" => panel::distribute(e, &ids, false),
+        "rail" => {
+            let rail = a.int("rail").unwrap_or(0) as u64;
+            if e.item(rail).is_none() {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", rail)));
             }
-            "pattern" => {
-                let (nx, ny) = (int_in(a, "columns", 1, 100)?.unwrap_or(1) as usize, int_in(a, "rows", 1, 100)?.unwrap_or(1) as usize);
-                created = panel::pattern_copy(prj, ei, &ids, nx, ny, a.num("pitch_x").unwrap_or(0.0), a.num("pitch_y").unwrap_or(0.0));
-            }
-            other => {
-                let to = AlignTo::ALL.into_iter().find(|t| t.key() == other).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown action: {}", other)))?;
-                panel::align(e, &ids, to);
+            if !panel::arrange_on_rail(e, rail, &ids, a.num("gap").unwrap_or(0.0)) {
+                return Err(tr_fmt!("The devices do not fit onto rail {}", rail));
             }
         }
-        let e = &prj.layout.enclosures[ei];
-        let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
-        Ok(json!({ "items": items, "created": created }))
-    })
+        "pattern" => {
+            let (nx, ny) = (int_in(a, "columns", 1, 100)?.unwrap_or(1) as usize, int_in(a, "rows", 1, 100)?.unwrap_or(1) as usize);
+            created = panel::pattern_copy(prj, ei, &ids, nx, ny, a.num("pitch_x").unwrap_or(0.0), a.num("pitch_y").unwrap_or(0.0));
+        }
+        other => {
+            let to = AlignTo::ALL.into_iter().find(|t| t.key() == other).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown action: {}", other)))?;
+            panel::align(e, &ids, to);
+        }
+    }
+    let e = &prj.layout.enclosures[ei];
+    let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
+    Ok(json!({ "items": items, "created": created }))
 }
 
 fn copy_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1238,8 +1409,19 @@ fn save_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let name = a.req("name").trim().to_string();
         let m = panel::macro_from_items(&prj.layout.enclosures[ei], &a.ids("ids"), &name).ok_or_else(|| tr_fmt!("No items to save in {}", name))?;
         let n = m.items.len();
-        panel::save_macro(prj, m)?;
-        Ok(json!({ "name": name, "items": n }))
+        panel::save_macro(prj, m.clone())?;
+        let placements = panel::placements(prj, &name);
+        let updated = if a.flag("update") { panel::update_placements(prj, &m) } else { Default::default() };
+        Ok(json!({ "name": name, "items": n, "placements": placements, "updated": updated.groups, "enclosures": updated.enclosures }))
+    })
+}
+
+fn update_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("macro");
+        let m = panel::all_macros(prj).into_iter().find(|m| m.name == name || m.title() == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No macro named {}", name)))?;
+        let done = panel::update_placements(prj, &m);
+        Ok(json!({ "macro": m.name, "updated": done.groups, "enclosures": done.enclosures }))
     })
 }
 

@@ -87,19 +87,36 @@ const LINK_KINDS = ["ProductPage", "Datasheet", "Manual", "Certificate", "Drawin
 function site(url) { return String(url ?? "").trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split(/[/?#]/)[0]; }
 /// The links of a part or a catalog as rows: kind, then the name or the site, opened in a new tab.
 function linkRows(links) {
-  return (links || []).filter(l => webLink(l.url)).map(l => [key("link", l.kind || "Other"),
-    '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.url.trim()) + '">' + esc((l.title || "").trim() || site(l.url)) + "</a>"]);
+  return (links || []).filter(l => webLink(l.url)).map(l => {
+    let html = '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.url.trim()) + '">' + esc((l.title || "").trim() || site(l.url)) + "</a>";
+    const archive = String(l.archive_url || "").trim();
+    if (webLink(archive)) html += ' · <a href="' + esc(archive) + '" target="_blank" rel="noopener noreferrer" title="' + esc(archive) + '">' + esc(t("Archived copy")) + "</a>";
+    return [key("link", l.kind || "Other"), html];
+  });
 }
-/// The datasheet field as the first datasheet link, then the links, each address once.
+/// A function of a part: its kind and connection points. A main switch of eight points, none of
+/// them an auxiliary contact (13, 14), is a 4-pole one, stored under the 3-pole name
+/// (`openecraft_parts::FnKind::for_points`).
+function functionText(f) {
+  const pins = String(f.pins || "").split(/\s+/).filter(Boolean);
+  const four = f.kind === "Disconnector3" && pins.length === 8 && !pins.some(p => /^\d+$/.test(p) && Number(p) > 9);
+  return key("fn", four ? "Disconnector4" : f.kind) + (f.pins ? " " + f.pins : "");
+}
+/// The datasheet field as the first datasheet link, then the links, each address once, with its archived copy where one of them has it.
 function allLinks(p) {
   const out = webLink(p.datasheet) ? [{ kind: "Datasheet", url: p.datasheet.trim() }] : [];
-  for (const l of p.links || []) if (!out.some(o => o.url.trim() === (l.url || "").trim())) out.push(l);
+  for (const l of p.links || []) {
+    const at = out.findIndex(o => o.url.trim() === (l.url || "").trim());
+    if (at < 0) out.push(l);
+    else if (!out[at].archive_url && l.archive_url) out[at] = { ...out[at], archive_url: l.archive_url };
+  }
   return out;
 }
 /// One row of the link editor: kind, address, name.
 function linkRow(l) {
   return '<div class="link-row"><select aria-label="' + esc(t("Kind")) + '">' + LINK_KINDS.map(k => '<option value="' + k + '"' + (k === (l.kind || "Other") ? " selected" : "") + ">" + esc(key("link", k)) + "</option>").join("") +
-    '</select><input class="link-url" inputmode="url" placeholder="https://…" aria-label="' + esc(t("Address")) + '" value="' + esc(l.url || "") + '"><input class="link-title" placeholder="' + esc(t("Name")) +
+    '</select><input class="link-url" inputmode="url" placeholder="https://…" aria-label="' + esc(t("Address")) + '" value="' + esc(l.url || "") + '"><input class="link-archive" inputmode="url" placeholder="' + esc(t("Archived copy")) +
+    '" aria-label="' + esc(t("Archived copy")) + '" value="' + esc(l.archive_url || "") + '"><input class="link-title" placeholder="' + esc(t("Name")) +
     '" aria-label="' + esc(t("Name")) + '" value="' + esc(l.title || "") + '"><button type="button" class="link-remove" title="' + esc(t("Remove")) + '">✕</button></div>';
 }
 /// The editor of the links of a part or a catalog (`id`: its element); `bindLinks` makes it work.
@@ -113,8 +130,13 @@ function bindLinks(id) {
 }
 /// The links of the editor; null if one is no web address.
 function readLinks(id) {
-  const links = Array.from(document.querySelectorAll("#" + id + " .link-row")).map(r => ({ kind: r.querySelector("select").value, url: r.querySelector(".link-url").value.trim(), title: r.querySelector(".link-title").value.trim() })).filter(l => l.url);
-  return links.every(l => webLink(l.url)) ? links : null;
+  const links = Array.from(document.querySelectorAll("#" + id + " .link-row")).map(r => {
+    const archive = r.querySelector(".link-archive").value.trim();
+    const link = { kind: r.querySelector("select").value, url: r.querySelector(".link-url").value.trim(), title: r.querySelector(".link-title").value.trim() };
+    if (archive) link.archive_url = archive;
+    return link;
+  }).filter(l => l.url);
+  return links.every(l => webLink(l.url) && (!l.archive_url || webLink(l.archive_url))) ? links : null;
 }
 function partLink(n) { return '<a href="#part=' + encodeURIComponent(n) + '">' + esc(n) + "</a>"; }
 /// Image files a catalog logo may be.
@@ -319,7 +341,7 @@ async function showPart(number) {
   html += box(t("Technical data"), rows([
     ["Voltage", esc(p.voltage)], ["Current", esc(p.current)], ["Power", esc(p.power)], ["Technical data", esc(p.tech_data)], ["Certificates", esc(p.certificates)],
     ["Datasheet", webLink(p.datasheet) ? "" : esc(p.datasheet)],
-    ["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]]));
+    ["Functions", esc((p.functions || []).map(functionText).join("\n"))]]));
   html += box(t("Commercial data") + " / " + t("Mounting data"), rows([
     ["Price", money(p) + (p.price_unit > 1 ? " / " + p.price_unit + " " + esc(p.quantity_unit) : "")], ["Width", mm(p.width)], ["Height", mm(p.height)], ["Depth", mm(p.depth)],
     ["Weight", p.weight ? p.weight + " kg" : ""], ["Mounting", esc(p.mounting)],

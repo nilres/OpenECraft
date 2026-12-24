@@ -488,12 +488,19 @@ pub struct ReportDef {
     /// below no rows.
     pub total: bool,
     /// The name of a code step of a plugin that turns the table of the definition into the
-    /// table shown; empty: none.
+    /// table shown; empty: none. The step makes the whole table of a definition that has nothing
+    /// else ([`ReportDef::is_step`]).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub code: String,
 }
 
 impl ReportDef {
+    /// Whether its code step makes the whole table: it has a step and no columns, formats or total row. Such a
+    /// definition lists no objects and reads only what its step does.
+    pub fn is_step(&self) -> bool {
+        !self.code.is_empty() && !self.total && self.columns.is_empty() && self.formats().all(|f| f.trim().is_empty())
+    }
+
     /// Its formats: the filter, the set of `each`, the sorts, the groups, the columns.
     pub fn formats(&self) -> impl Iterator<Item = &String> {
         [&self.filter, &self.each].into_iter().chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
@@ -566,6 +573,58 @@ pub enum ReportRoot {
     ConnectionPoint,
     /// The cores of the cables with both ends, as the cable connections list them.
     CableCore,
+    /// The terminal strips with their terminals, spares, jumpers and parts, as the terminal strip overview lists them.
+    TerminalStrip,
+    /// The elements of the terminal strips on the rail, as the terminal line-up lists them.
+    StripElement,
+    /// The subsystems of the safety functions, each function closing with a row of its own, as the safety functions list them.
+    Safety,
+    /// The rules of the active rule sets with what they checked and what violates them, as the verification lists them.
+    RuleCheck,
+    /// The circuits of the inspection and test report, as it lists them.
+    InspectionCircuit,
+    /// The sources of SELV, PELV and separated circuits, as the inspection and test report lists them.
+    InspectionSource,
+    /// The data, the visual inspection and the verdict of the inspection and test report, as its summary lists them.
+    InspectionItem,
+    /// The loads of the mains, the load of each protective device, then the sums, as the load calculation lists them.
+    Load,
+    /// The devices each power supply feeds, each supply closing with its sum, as the load budget lists them.
+    PowerSupplyLoad,
+    /// The switchgear assemblies of the layout, as the assembly ratings list them.
+    Assembly,
+    /// The wires, cables and tubes routed in 3D, as the routing list lists them.
+    Route,
+    /// The bundles of the 3D routing, as the bundle list lists them.
+    Bundle,
+    /// The field cables planned through the route network, as the field cable routing lists them.
+    FieldCable,
+    /// The bonding conductors, then the bonding points, as the equipotential bonding lists them.
+    Bonding,
+    /// The numbering units of the connections (`wirenum::units`), each by its first wire
+    /// ([`crate::properties::Object::Wire`]): what the Connections pane lists. Views only, so not in
+    /// [`ReportRoot::ALL`].
+    WireUnit,
+    /// The messages of the project check, each by the key of its finding
+    /// ([`crate::properties::Object::Issue`]): what the Messages pane lists. Views only.
+    Issue,
+    /// The comments of the review that are not deleted, each by its id
+    /// ([`crate::properties::Object::Comment`]): what the Review pane lists. Views only.
+    Comment,
+    /// The places of the PLC cards: the channels placed and those no symbol stands for
+    /// ([`crate::properties::Object::Place`], as the rows of the next two), what the PLC pane
+    /// lists. Views only.
+    PlcPoint,
+    /// The terminals and the spare terminals of the terminal strips, what the Strips / plugs pane
+    /// lists. Views only.
+    StripTerminal,
+    /// The pins of the plugs and the unused pins of their parts, what the Strips / plugs pane
+    /// lists. Views only.
+    PlugContact,
+    /// What the project defines and no symbol stands for yet: free PLC channels, functions of the
+    /// parts, potentials (keyed by [`crate::properties::Object::Place`]), what the Unplaced pane
+    /// lists. Views only.
+    Unplaced,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -575,7 +634,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding, ReportRoot::TerminalStrip, ReportRoot::StripElement, ReportRoot::Safety, ReportRoot::RuleCheck, ReportRoot::InspectionCircuit, ReportRoot::InspectionSource, ReportRoot::InspectionItem, ReportRoot::Load, ReportRoot::PowerSupplyLoad, ReportRoot::Assembly];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -596,6 +655,27 @@ impl ReportRoot {
             ReportRoot::PlugPin => tr("Plug pins"),
             ReportRoot::ConnectionPoint => tr("Connection points"),
             ReportRoot::CableCore => tr("Cores"),
+            ReportRoot::TerminalStrip => tr("Terminal strips"),
+            ReportRoot::StripElement => tr("Strip elements"),
+            ReportRoot::Safety => tr("Safety functions"),
+            ReportRoot::RuleCheck => tr("Rule checks"),
+            ReportRoot::InspectionCircuit => tr("Inspection and test report"),
+            ReportRoot::InspectionSource => tr("SELV, PELV and separation"),
+            ReportRoot::InspectionItem => tr("Inspection and test report: summary"),
+            ReportRoot::Load => tr("Loads"),
+            ReportRoot::PowerSupplyLoad => tr("Power supply load budget"),
+            ReportRoot::Assembly => tr("Assembly ratings (IEC 61439)"),
+            ReportRoot::Route => tr("Wires, cables and tubes"),
+            ReportRoot::Bundle => tr("Bundles"),
+            ReportRoot::FieldCable => tr("Field cables"),
+            ReportRoot::Bonding => tr("Equipotential bonding"),
+            ReportRoot::WireUnit => tr("Numbering units"),
+            ReportRoot::Issue => tr("Messages"),
+            ReportRoot::Comment => tr("Comments"),
+            ReportRoot::PlcPoint => tr("PLC channels"),
+            ReportRoot::StripTerminal => tr("Terminals"),
+            ReportRoot::PlugContact => tr("Plug pins"),
+            ReportRoot::Unplaced => tr("Unplaced"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -609,7 +689,30 @@ impl ReportRoot {
             ReportRoot::Function => ObjectClass::Function,
             ReportRoot::Cable => ObjectClass::Cable,
             ReportRoot::Part => ObjectClass::Part,
-            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::ConnectionPoint | ReportRoot::CableCore | ReportRoot::Unknown(_) => return None,
+            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::ConnectionPoint
+            | ReportRoot::CableCore
+            | ReportRoot::Route
+            | ReportRoot::Bundle
+            | ReportRoot::FieldCable
+            | ReportRoot::Bonding
+            | ReportRoot::TerminalStrip
+            | ReportRoot::StripElement
+            | ReportRoot::Safety
+            | ReportRoot::RuleCheck
+            | ReportRoot::InspectionCircuit
+            | ReportRoot::InspectionSource
+            | ReportRoot::InspectionItem
+            | ReportRoot::Load
+            | ReportRoot::PowerSupplyLoad
+            | ReportRoot::Assembly
+            | ReportRoot::WireUnit
+            | ReportRoot::Issue
+            | ReportRoot::Comment
+            | ReportRoot::PlcPoint
+            | ReportRoot::StripTerminal
+            | ReportRoot::PlugContact
+            | ReportRoot::Unplaced
+            | ReportRoot::Unknown(_) => return None,
         })
     }
 
@@ -632,6 +735,20 @@ impl ReportRoot {
             ReportRoot::PlugPin => Some(DerivedKind::PlugPin),
             ReportRoot::ConnectionPoint => Some(DerivedKind::ConnectionPoint),
             ReportRoot::CableCore => Some(DerivedKind::CableCore),
+            ReportRoot::TerminalStrip => Some(DerivedKind::TerminalStrip),
+            ReportRoot::StripElement => Some(DerivedKind::StripElement),
+            ReportRoot::Safety => Some(DerivedKind::Safety),
+            ReportRoot::RuleCheck => Some(DerivedKind::RuleCheck),
+            ReportRoot::InspectionCircuit => Some(DerivedKind::InspectionCircuit),
+            ReportRoot::InspectionSource => Some(DerivedKind::InspectionSource),
+            ReportRoot::InspectionItem => Some(DerivedKind::InspectionItem),
+            ReportRoot::Load => Some(DerivedKind::Load),
+            ReportRoot::PowerSupplyLoad => Some(DerivedKind::PowerSupplyLoad),
+            ReportRoot::Assembly => Some(DerivedKind::Assembly),
+            ReportRoot::Route => Some(DerivedKind::Route),
+            ReportRoot::Bundle => Some(DerivedKind::Bundle),
+            ReportRoot::FieldCable => Some(DerivedKind::FieldCable),
+            ReportRoot::Bonding => Some(DerivedKind::Bonding),
             _ => None,
         }
     }
@@ -723,6 +840,27 @@ pub struct ViewDef {
     pub inputs: Vec<ViewInput>,
 }
 
+impl ViewDef {
+    /// Its formats: the filter, the levels by a format, the title of a row, the sorts, the
+    /// columns, the formats of the inputs.
+    pub fn formats(&self) -> impl Iterator<Item = &String> {
+        let levels = self.levels.iter().filter_map(|l| match &l.by {
+            LevelKey::Format(f) => Some(f),
+            _ => None,
+        });
+        std::iter::once(&self.filter).chain(levels).chain([&self.leaf]).chain(self.sorts.iter().map(|s| &s.format)).chain(self.columns.iter().map(|c| &c.format)).chain(self.inputs.iter().flat_map(|i| &i.of))
+    }
+
+    /// [`ViewDef::formats`] to change, in the same order.
+    pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
+        let levels = self.levels.iter_mut().filter_map(|l| match &mut l.by {
+            LevelKey::Format(f) => Some(f),
+            _ => None,
+        });
+        std::iter::once(&mut self.filter).chain(levels).chain([&mut self.leaf]).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(self.columns.iter_mut().map(|c| &mut c.format)).chain(self.inputs.iter_mut().flat_map(|i| &mut i.of))
+    }
+}
+
 /// A level of the tree of a [`ViewDef`].
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -739,6 +877,13 @@ pub enum LevelKey {
     Structure,
     /// The type designation of a device.
     Type,
+    /// The page tree of the structure management (`Structures::page_tree`), the groups in the
+    /// order their first page occurs.
+    PageTree,
+    /// The sections of the pages, nested; the pages outside any first.
+    Section,
+    /// The pages of the panel layout gathered by enclosure, at the place of the first one.
+    PanelLayout,
     /// The text of a format.
     Format(String),
 }

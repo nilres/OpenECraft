@@ -28,7 +28,7 @@ const MACRO: &str = r#"<EplanPxfRoot Name="Feeder" Type="WindowMacro">
 fn definition(key: &str, pins: &[(P, u8)]) -> UserSymbol {
     UserSymbol {
         key: key.into(),
-        pins: pins.iter().enumerate().map(|(i, (q, _))| UserPin { pos: *q, label: (i + 1).to_string(), internal: false }).collect(),
+        pins: pins.iter().enumerate().map(|(i, (q, _))| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         pin_directions: pins.iter().enumerate().map(|(i, (_, d))| (i, *d)).collect(),
         ..Default::default()
     }
@@ -41,7 +41,7 @@ fn definitions() -> Vec<UserSymbol> {
     vec![
         UserSymbol {
             key: "user:eplan-lib:LIB:5:0".into(),
-            pins: vec![UserPin { pos: p(0., -4.), label: "1".into(), internal: false }, UserPin { pos: p(0., 4.), label: "2".into(), internal: false }],
+            pins: vec![UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }, UserPin { pos: p(0., 4.), label: "2".into(), internal: false, ..Default::default() }],
             ..Default::default()
         },
         definition("user:eplan-lib:SPECIAL:64:0", &[(P::default(), 8), (P::default(), 2), (p(0., 2.), 4)]),
@@ -78,15 +78,32 @@ fn connection_records_become_native_objects() {
 }
 
 #[test]
+fn the_t_node_up_down_right_is_a_connection_symbol_too() {
+    // SPECIAL 66 (TOUR) of the SITOP and Festo macros, as EPLAN's SPECIAL library defines it.
+    let tour = MACRO.replacen(r#"A1262="64" A1263="0"><S40x1201 A762="20/90"/>"#, r#"A1262="66" A1263="0"><S40x1201 A762="20/90"/>"#, 1);
+    let mut defs = definitions();
+    defs.push(definition("user:eplan-lib:SPECIAL:66:0", &[(P::default(), 1), (P::default(), 4), (P::default(), 2)]));
+    let v = &openecraft_core::symlib::ema::decode_with_library(&tour, &defs).unwrap()[0];
+    assert!(v.unresolved.is_empty(), "{:?}", v.unresolved);
+    let j = &v.connections.junctions[0];
+    assert_eq!((j.pos, j.kind), (p(20., 10.), JunctionKind::Tee));
+    assert_eq!(j.links()[0], (TeeDir::Up, TeeDir::Down));
+    // Without its definition it waits for one, like the other T-nodes.
+    let v = &openecraft_core::symlib::ema::decode_with_library(&tour, &definitions()).unwrap()[0];
+    assert_eq!(v.unresolved.iter().map(|u| u.reason.as_str()).collect::<Vec<_>>(), ["connection symbol; its directions need the SPECIAL definition"]);
+}
+
+#[test]
 fn connection_symbols_without_their_definition_stay_unresolved() {
     let v = &openecraft_core::symlib::ema::decode_with_library(MACRO, &definitions()[..1]).unwrap()[0];
     let unresolved: Vec<_> = v.unresolved.iter().map(|u| (u.master.as_str(), u.reason.as_str())).collect();
     let reason = "connection symbol; its directions need the SPECIAL definition";
-    assert_eq!(unresolved, [("SPECIAL/64/0", reason), ("SPECIAL/70/0", reason), ("SPECIAL/64/0", reason)]);
-    assert!(v.connections.junctions.is_empty());
-    // The other records need no definition; nothing lies in line with the interruption point.
+    assert_eq!(unresolved, [("SPECIAL/64/0", reason), ("SPECIAL/64/0", reason)]);
+    // The angle has a built-in definition.
+    assert_eq!(v.connections.junctions, [Junction::corner(p(40., 10.), TeeDir::Down, TeeDir::Right)]);
+    // The other records need no definition; the interruption point turns to the angle.
     assert_eq!((v.connections.interruptions.len(), v.connections.conn_defs.len(), v.connections.structure_boxes.len()), (1, 1, 1));
-    assert!(v.warnings.contains("interruption point L1: no connection point in line"));
+    assert_eq!(v.connections.interruptions[0].rot, 1);
 }
 
 #[test]
@@ -121,4 +138,19 @@ fn junction_kinds_follow_the_number_of_arms() {
     assert!(junction(&definition("l", &[(o, 2), (o, 8)]), at).is_none());
     assert!(junction(&definition("r", &[(o, 2), (o, 2), (o, 4)]), at).is_none());
     assert!(junction(&UserSymbol { pins: vec![UserPin::default(); 2], ..Default::default() }, at).is_none());
+}
+
+#[test]
+fn angles_without_their_definition_connect_as_festo_draws_them() {
+    // Variants A to D: right and down, right and up, up and left, left and down; the
+    // mirrored ones stay unresolved.
+    let angles: String = (0..5).map(|v| format!(r#"<O42 A1="42/{v}" A1261="0" A1262="70" A1263="{v}"><S40x1201 A762="{}/90"/></O42>"#, 20 + 10 * v)).collect();
+    let text = MACRO.lines().filter(|l| !l.starts_with("<O42") && !l.starts_with("<O70") && !l.starts_with("<O59") && !l.starts_with("<O88")).collect::<Vec<_>>().join("\n").replace("</O17>", &format!("</O17>{angles}"));
+    let v = &openecraft_core::symlib::ema::decode_with_library(&text, &definitions()[..1]).unwrap()[0];
+    let corner = |x: f32, v, h| Junction::corner(p(x, 10.), v, h);
+    assert_eq!(
+        v.connections.junctions,
+        [corner(20., TeeDir::Down, TeeDir::Right), corner(30., TeeDir::Up, TeeDir::Right), corner(40., TeeDir::Up, TeeDir::Left), corner(50., TeeDir::Down, TeeDir::Left)]
+    );
+    assert_eq!(v.unresolved.iter().map(|u| u.master.as_str()).collect::<Vec<_>>(), ["SPECIAL/70/4"]);
 }

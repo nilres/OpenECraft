@@ -182,8 +182,12 @@ fn a_save_keeps_what_another_program_changed() {
         change(&dir.join(&name), &files[&name]);
     }
     change(&index, &files[INDEX]);
-    let device = list(&fsys::Native, &index).unwrap().0.into_iter().find(|file| file.name.starts_with("data/devices/") && !files.contains_key(&file.name)).unwrap();
-    std::fs::remove_file(&device.path).unwrap();
+    // The group file of the device: without its row, or gone with its last one.
+    let device = list(&fsys::Native, &index).unwrap().0.into_iter().find(|file| file.name.starts_with("data/devices/") && files.get(&file.name) != Some(&std::fs::read(&file.path).unwrap())).unwrap();
+    match files.get(&device.name) {
+        Some(content) => change(&device.path, content),
+        None => std::fs::remove_file(&device.path).unwrap(),
+    }
 
     // We changed another page and removed the document page with its file.
     let mut ours = base.clone();
@@ -650,14 +654,14 @@ fn the_first_save_of_files_of_an_older_layout_keeps_what_another_program_changed
     let (opened, _, tracked) = open_tracked(&index).unwrap();
     let mut tracked = Some(tracked);
     // Another program changes a record we do not touch (a git pull).
-    let (theirs, other) = their_device(&opened);
+    let (theirs, other) = their_record(&opened);
     change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
     let mut ours = opened.clone();
     ours.pages[1].description = "Ours".into();
     assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
     let (now, _) = open(&index).unwrap();
     assert_eq!(now.pages[1].description, "Ours");
-    assert!(now.devices == theirs.devices);
+    assert_eq!(now.revisions.last().map(|r| r.name.as_str()), Some("Theirs"));
     // Their file stays as they wrote it, every other file is written in the form of this layout.
     let files = read(&index).unwrap();
     for (name, content) in split(&ours).unwrap() {
@@ -667,10 +671,12 @@ fn the_first_save_of_files_of_an_older_layout_keeps_what_another_program_changed
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// `prj` with the description of a device changed, and the file of the device.
-fn their_device(prj: &Project) -> (Project, String) {
+/// `prj` with a revision more, and the file that holds the revisions: one this layout
+/// names as the older layouts did (the rows by device and the grouped records have other names now,
+/// so the first save removes their files).
+fn their_record(prj: &Project) -> (Project, String) {
     let mut theirs = prj.clone();
-    theirs.devices.values_mut().next().unwrap().description = "Theirs".into();
+    theirs.revisions.push(crate::model::revision::Revision { name: "Theirs".into(), ..Default::default() });
     let (before, after) = (crate::storage::layout_2_files(prj), crate::storage::layout_2_files(&theirs));
     let other = after.keys().find(|name| before.get(*name) != after.get(*name)).unwrap().clone();
     assert!(other.starts_with("data/"), "{other}");
@@ -739,7 +745,7 @@ fn the_form_of_the_files_as_they_were_read_is_stored_with_a_session() {
     let (opened, _, read) = open_tracked(&index).unwrap();
     let stored = serde_json::to_string(&read).unwrap();
     // ... a pull changes a record meanwhile ...
-    let (theirs, other) = their_device(&opened);
+    let (theirs, other) = their_record(&opened);
     change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
     // ... and the next run saves: the file we only wrote in another form is theirs.
     let mut tracked: Option<Tracked> = Some(serde_json::from_str(&stored).unwrap());
@@ -748,7 +754,7 @@ fn the_form_of_the_files_as_they_were_read_is_stored_with_a_session() {
     assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
     let (now, _) = open(&index).unwrap();
     assert_eq!(now.pages[1].description, "Ours");
-    assert!(now.devices == theirs.devices);
+    assert_eq!(now.revisions.last().map(|r| r.name.as_str()), Some("Theirs"));
     // Files of this layout have no other form to store.
     let (_, _, read) = open_tracked(&index).unwrap();
     assert!(!serde_json::to_string(&read).unwrap().contains("\"reformed\""));
@@ -1218,4 +1224,126 @@ fn track_on_a_memory_file_system_takes_the_stamps_of_the_files() {
     let read = track_in(&memory, &index).unwrap();
     assert!(read.files.keys().eq(tracked.files.keys()));
     assert!(read.files.iter().all(|(name, stamp)| stamp.hash == tracked.files[name].hash));
+}
+
+#[test]
+fn folders_of_every_layout_before_9_are_saved_with_the_maps_by_id() {
+    let prj = crate::storage::with_keyed_maps(demo_project());
+    let names = prj.complete().names.clone();
+    let tag_named = |files: &Files| -> Vec<String> {
+        let stems: Vec<String> = names.iter().map(|(tag, _)| format!("/{}.json", crate::storage::file_stem(tag))).collect();
+        files.keys().filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.starts_with(&format!("data/{f}/"))) && stems.iter().any(|s| p.ends_with(s.as_str()))).cloned().collect()
+    };
+    type Generator = fn(&Project) -> Files;
+    let layouts: [(&str, Generator); 9] = [
+        ("2", crate::storage::layout_2_files),
+        ("3", crate::storage::layout_3_files),
+        ("4", crate::storage::layout_4_files),
+        ("5", crate::storage::layout_5_files),
+        ("folder 8", crate::storage::library::layout_8_files),
+        ("folder 9", crate::storage::library::layout_9_files),
+        ("folder 10", crate::storage::library::layout_10_files),
+        ("folder 12", crate::storage::library::layout_12_files),
+        ("folder 19", crate::storage::library::layout_19_files),
+    ];
+    for (layout, files) in layouts {
+        let dir = temp_dir(&format!("folder-keys-{}", layout.replace(' ', "-")));
+        let index = dir.join("p.oecp");
+        let old = files(&prj);
+        assert!(!tag_named(&old).is_empty(), "{layout}");
+        write(&index, &old).unwrap();
+        let (opened, _, tracked) = open_tracked(&index).unwrap();
+        let keyed = |p: &Project| serde_json::json!([p.devices, p.strips, p.plugs, p.plc_cards, p.layout.laying, p.fluid.links]);
+        assert_eq!(keyed(&opened), keyed(&prj), "{layout}");
+        let mut ours = opened.clone();
+        ours.pages[0].description = "Saved".into();
+        save_tracked(&index, &ours, &mut Some(tracked)).unwrap();
+        assert_eq!(tag_named(&read(&index).unwrap()), Vec::<String>::new(), "{layout}");
+        let (again, _) = open(&index).unwrap();
+        assert_eq!(keyed(&again), keyed(&prj), "{layout}");
+        assert_eq!(again.pages[0].description, "Saved", "{layout}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn folders_of_every_layout_before_10_are_saved_with_the_rows_in_group_files() {
+    let prj = crate::storage::with_keyed_maps(demo_project());
+    // The files of a row each of the tables by device (layouts before 10).
+    let row_files = |files: &Files| -> Vec<String> { files.keys().filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.starts_with(&format!("data/{f}/"))) && p.matches('/').count() == 3).cloned().collect() };
+    type Generator = fn(&Project) -> Files;
+    let layouts: [(&str, Generator); 7] = [
+        ("2", crate::storage::layout_2_files),
+        ("4", crate::storage::layout_4_files),
+        ("5", crate::storage::layout_5_files),
+        ("8", crate::storage::layout_8_files),
+        ("9", crate::storage::layout_9_files),
+        ("folder 8", crate::storage::library::layout_8_files),
+        ("folder 19", crate::storage::library::layout_19_files),
+    ];
+    for (layout, files) in layouts {
+        let dir = temp_dir(&format!("folder-rows-{}", layout.replace(' ', "-")));
+        let index = dir.join("p.oecp");
+        let old = files(&prj);
+        assert!(!row_files(&old).is_empty(), "{layout}");
+        write(&index, &old).unwrap();
+        let (opened, _, tracked) = open_tracked(&index).unwrap();
+        let keyed = |p: &Project| serde_json::json!([p.devices, p.strips, p.plugs, p.plc_cards]);
+        assert_eq!(keyed(&opened), keyed(&prj), "{layout}");
+        let mut ours = opened.clone();
+        ours.pages[0].description = "Saved".into();
+        save_tracked(&index, &ours, &mut Some(tracked)).unwrap();
+        let saved = read(&index).unwrap();
+        assert_eq!(row_files(&saved), Vec::<String>::new(), "{layout}");
+        assert!(saved.keys().any(|p| p.starts_with("data/devices/") && p.matches('/').count() == 2), "{layout}");
+        let (again, _) = open(&index).unwrap();
+        assert_eq!(keyed(&again), keyed(&prj), "{layout}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn a_device_row_another_program_changed_in_a_file_of_layout_9_is_not_lost_at_the_first_save() {
+    let dir = temp_dir("folder-layout-9-device");
+    let index = dir.join("p.oecp");
+    let prj = crate::storage::with_keyed_maps(demo_project());
+    write(&index, &crate::storage::layout_9_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    // A pull changes the row of a device in its file of layout 9; the first save would write it
+    // into its group file and remove that file.
+    let mut theirs = opened.clone();
+    theirs.devices.values_mut().next().unwrap().description = "Theirs".into();
+    let (before, after) = (crate::storage::layout_9_files(&opened), crate::storage::layout_9_files(&theirs));
+    let other = after.keys().find(|name| before.get(*name) != after.get(*name)).unwrap().clone();
+    assert!(other.starts_with("data/devices/") && other.matches('/').count() == 3, "{other}");
+    change(&dir.join(&other), &after[&other]);
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    let err = save_tracked(&index, &ours, &mut Some(tracked)).unwrap_err();
+    assert!(err.contains(&other), "{err}");
+    assert_eq!(read(&index).unwrap()[&other], after[&other], "their file stays");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_device_row_another_program_changed_in_a_file_of_an_older_layout_is_not_lost_at_the_first_save() {
+    let dir = temp_dir("folder-layout-2-device");
+    let index = dir.join("p.oecp");
+    let prj = with_document();
+    write(&index, &crate::storage::layout_2_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    // A pull changes the row of a device in its file named by the tag; the first save would write
+    // the row by the id of the device and remove that file.
+    let mut theirs = opened.clone();
+    theirs.devices.values_mut().next().unwrap().description = "Theirs".into();
+    let (before, after) = (crate::storage::layout_2_files(&opened), crate::storage::layout_2_files(&theirs));
+    let other = after.keys().find(|name| before.get(*name) != after.get(*name)).unwrap().clone();
+    assert!(other.starts_with("data/devices/"), "{other}");
+    change(&dir.join(&other), &after[&other]);
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    let err = save_tracked(&index, &ours, &mut Some(tracked)).unwrap_err();
+    assert!(err.contains(&other), "{err}");
+    assert_eq!(read(&index).unwrap()[&other], after[&other], "their file stays");
+    let _ = std::fs::remove_dir_all(&dir);
 }

@@ -118,8 +118,6 @@ impl PartialEq for LandingCache {
 pub struct Index {
     pub devices: BTreeMap<String, DeviceEntry>,
     pub interruptions: BTreeMap<String, Vec<Loc>>,
-    /// Cable assignments across all pages: page, wire id, core designation.
-    pub cable_cores: BTreeMap<String, Vec<(usize, u64, String)>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
@@ -132,11 +130,6 @@ impl Index {
         crate::properties::set_cross_reference_text(crate::references::property);
         let mut idx = Index::default();
         for (pi, page) in prj.pages.iter().enumerate() {
-            for w in &page.wires {
-                if !w.cable.is_empty() {
-                    idx.cable_cores.entry(w.cable.clone()).or_default().push((pi, w.id, w.core.clone()));
-                }
-            }
             // Of a schematic or overview page that is not analysed only the single-line
             // representations belong to the devices.
             let scope = prj.device_scope(page);
@@ -214,7 +207,7 @@ pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) 
 /// or down.
 pub fn outgoing(prj: &Project, l: &Loc) -> bool {
     let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { return true };
-    if let Some(out) = crate::references::chain_direction(s) {
+    if let Some(out) = crate::references::chain_direction(prj, s) {
         return out;
     }
     let Some(def) = prj.symbol(&s.sym) else { return true };

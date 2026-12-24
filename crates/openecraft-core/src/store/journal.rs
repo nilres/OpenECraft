@@ -37,7 +37,7 @@
 //! files ([`crate::store::fold`]): the fold writes the last folded number into [`SEQ_FILE`]
 //! with the files and then drops the folded segments of its session ([`drop_folded`]).
 //! Opening the folder replays the lines after the folded number ([`crate::store::replay`]).
-//! The lines of a segment that goes are kept in the history first ([`crate::store::history`]).
+//! The lines of a segment that goes are kept in the history first ([`crate::store::journal_history`]).
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
@@ -45,7 +45,7 @@ use crate::fsys::{self, FileSystem, Fs};
 use crate::uuid;
 use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
@@ -298,6 +298,13 @@ pub fn segments(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Segments>
     Ok(out)
 }
 
+/// Whether `entry` of the folder of the journal is a segment. No named pipe or device, nor a link to
+/// one: a user of the share may have put it there, and reading it would not end.
+fn is_segment(fs: &dyn FileSystem, entry: &fsys::Entry) -> bool {
+    let special = entry.stat.is_special || (entry.stat.is_link && fs.stat(&entry.path).is_ok_and(|s| s.is_special));
+    !entry.stat.is_dir && !special && Path::new(&entry.name).extension().is_some_and(|x| x == SEGMENT_EXT)
+}
+
 /// The segment files of the journal by name, each with its bytes or the error of reading it.
 fn segment_files(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Vec<(String, io::Result<Vec<u8>>)>> {
     let entries = match fs.list(&project_dir.join(DIR)) {
@@ -305,7 +312,7 @@ fn segment_files(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Vec<(Str
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
         Err(e) => return Err(e),
     };
-    let segments = entries.into_iter().filter(|e| !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == SEGMENT_EXT));
+    let segments = entries.into_iter().filter(|e| is_segment(fs, e));
     Ok(segments.map(|e| (e.name, fs.read(&e.path))).collect())
 }
 
@@ -324,6 +331,9 @@ pub fn segment_key(name: &str) -> (bool, u16, String, String, u32, String) {
     };
     parsed().unwrap_or_else(|| (true, 0, String::new(), String::new(), 0, name.to_string()))
 }
+
+/// The longest file with a number ([`SEQ_FILE`], a cut) that is read.
+const SEQ_MAX: u64 = 4096;
 
 /// The content of [`SEQ_FILE`].
 #[derive(Serialize, Deserialize)]
@@ -359,10 +369,15 @@ pub fn drop_folded(fs: &dyn FileSystem, project_dir: &Path, client: u16, session
     remove_kept(fs, project_dir, &folded)
 }
 
-/// Keeps the lines of the folded segments `folded` (name and bytes) in the history, then
-/// removes them; none goes when the history cannot be written. Returns how many went.
+/// Keeps the lines of the folded segments `folded` (name and bytes) in the history, but those
+/// after the cut of their session, which no host read ([`write_cut`]), then removes the segments;
+/// none goes when the history cannot be written. Returns how many went.
 pub(crate) fn remove_kept(fs: &dyn FileSystem, project_dir: &Path, folded: &[(String, Vec<u8>)]) -> usize {
-    let kept: Vec<Line> = folded.iter().flat_map(|(_, bytes)| lines::lines(bytes).lines).collect();
+    let counted = |(name, bytes): &(String, Vec<u8>)| {
+        let cut = cut_of(fs, project_dir, name).unwrap_or(u64::MAX);
+        lines::lines(bytes).lines.into_iter().filter(move |l| l.seq <= cut)
+    };
+    let kept: Vec<Line> = folded.iter().flat_map(counted).collect();
     if super::journal_history::keep(fs, project_dir, &kept).is_err() {
         return 0;
     }
@@ -403,7 +418,7 @@ pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl F
 pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
     let mut max = folded_seq(fs, project_dir)?;
     for (name, bytes) in segment_files(fs, project_dir)? {
-        let bytes = bytes.map_err(|e| io::Error::new(e.kind(), format!("{name}: {e}")))?;
+        let bytes = bytes.map_err(|e| unread(&name, &e))?;
         max = max.max(lines::max_seq(&bytes));
     }
     if max == u64::MAX {
@@ -413,11 +428,16 @@ pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
     Ok(max)
 }
 
+/// The error of the segment `name` that cannot be read, in words for the user.
+pub(crate) fn unread(name: &str, e: &io::Error) -> io::Error {
+    io::Error::other(tr_fmt!("the file {} of the operation journal cannot be read: {}", name, io_error(e)))
+}
+
 /// The last folded sequence number of the journal of `project_dir` ([`SEQ_FILE`]); 0 without
 /// one. An error when the file cannot be read or does not parse.
 pub fn folded_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
     let path = project_dir.join(DIR).join(SEQ_FILE);
-    Ok(match fs.read(&path) {
+    Ok(match fsys::read_short(fs, &path, SEQ_MAX) {
         Ok(bytes) => serde_json::from_slice::<FoldedSeq>(&bytes).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{SEQ_FILE}: {e}")))?.seq,
         Err(e) if e.kind() == io::ErrorKind::NotFound => 0,
         Err(e) => return Err(io::Error::new(e.kind(), format!("{SEQ_FILE}: {e}"))),
@@ -635,6 +655,8 @@ enum Mode {
 pub struct Journal {
     client: u16,
     session: String,
+    /// Who the next lines name as their author ([`Journal::set_author`]); none when empty.
+    author: String,
     /// The sequence number of the last line handed to the writer.
     seq: u64,
     /// The time of a transaction that carries none, in milliseconds since 1970.
@@ -645,6 +667,9 @@ pub struct Journal {
     mode: Mode,
     /// The lock that tells other programs the session runs ([`is_live`]); none for a journal not of a folder.
     live: Option<Live>,
+    /// The numbers of the transactions with a name ([`Txn::sent`]) the project holds: those recorded
+    /// and those of the lines replayed ([`Journal::number_of`]).
+    sent: HashMap<String, u64>,
 }
 
 /// The lock of the operating system on the file [`live_name`] of a running session, held
@@ -690,6 +715,12 @@ pub fn is_live(fs: &dyn FileSystem, project_dir: &Path, name: &str) -> bool {
     !other && fs.is_held(&project_dir.join(DIR).join(live_name(client, &session)))
 }
 
+/// Whether the lines of the segment `name` are left to the program that wrote it: it runs now
+/// ([`is_live`]) and no new host of a share read its lines ([`write_cut`]).
+pub(crate) fn is_left(fs: &dyn FileSystem, project_dir: &Path, name: &str) -> bool {
+    is_live(fs, project_dir, name) && cut_of(fs, project_dir, name).is_none()
+}
+
 /// The lowest number above the folded one of the lines of the sessions that run now
 /// ([`is_live`]) but `own` (client and session): a fold records no number at or above it,
 /// or that line would count as folded before its program folded it. None without one.
@@ -701,7 +732,7 @@ pub fn live_floor(fs: &dyn FileSystem, project_dir: &Path, own: Option<(u16, &st
     };
     // Only the segments of others are read: a fold asks this every time.
     let entries = fs.list(&project_dir.join(DIR)).ok()?;
-    let segments = entries.into_iter().filter(|e| !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == SEGMENT_EXT) && other_live(&e.name));
+    let segments = entries.into_iter().filter(|e| is_segment(fs, e) && other_live(&e.name));
     let first = |bytes: Vec<u8>| lines::lines(&bytes).lines.into_iter().map(|l| l.seq).filter(|&seq| seq > folded).min();
     // A session of a host that lost the folder of a share (its cut): the new host folds its lines
     // up to the cut, and those after it are nobody's.
@@ -709,9 +740,17 @@ pub fn live_floor(fs: &dyn FileSystem, project_dir: &Path, own: Option<(u16, &st
 }
 
 /// The file that says how far the new host of a share read the lines of `session` of `client`
-/// when it took the folder over from it ([`write_cut`]).
-pub fn cut_name(client: u16, session: &str) -> String {
-    format!("{client}-{session}.{CUT_EXT}")
+/// when it took the folder over from it ([`write_cut`]); none for a name of a session that is
+/// not one ([`is_session_name`]): it comes from a file of the share, which any writer of the share
+/// may have written.
+pub fn cut_name(client: u16, session: &str) -> Option<String> {
+    is_session_name(session).then(|| format!("{client}-{session}.{CUT_EXT}"))
+}
+
+/// Whether `session` may name an editing session in a name of a file: at most 64 letters, digits,
+/// `_` and `-` ([`new_session`] makes 8 hexadecimal digits); nothing that leaves the folder.
+pub fn is_session_name(session: &str) -> bool {
+    session.len() <= 64 && session.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
 /// Records that the new host of a share read the lines of `session` of `client` up to the
@@ -719,14 +758,15 @@ pub fn cut_name(client: u16, session: &str) -> String {
 /// writes later, before it notices that it lost the folder, are never read ([`segments`],
 /// [`live_floor`], [`crate::store::replay::drop_replayed`]); it sends them to the new host instead.
 pub fn write_cut(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, seq: u64) -> io::Result<()> {
+    let name = cut_name(client, session).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, format!("not the name of a session: {session:?}")))?;
     let dir = project_dir.join(DIR);
     fs.create_dir_all(&dir)?;
-    fs.write_atomic(&dir.join(cut_name(client, session)), &seq_json(seq))
+    fs.write_atomic(&dir.join(name), &seq_json(seq))
 }
 
 /// How far the new host of a share read the lines of `session` of `client` ([`write_cut`]); none without a cut.
 pub fn cut(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str) -> Option<u64> {
-    let bytes = fs.read(&project_dir.join(DIR).join(cut_name(client, session))).ok()?;
+    let bytes = fsys::read_short(fs, &project_dir.join(DIR).join(cut_name(client, session)?), SEQ_MAX).ok()?;
     serde_json::from_slice::<FoldedSeq>(&bytes).ok().map(|f| f.seq)
 }
 
@@ -756,8 +796,12 @@ impl Journal {
         let session = new_session(uuid::random());
         // Held before the first line: a segment of the session is never seen without it.
         let live = Live::take(&fs, project_dir, client, &session);
-        let mut journal = Journal::start(FolderSink::new(fs, project_dir), client, &session, after, Timing::default());
+        let mut journal = Journal::start(FolderSink::new(fs.clone(), project_dir), client, &session, after, Timing::default());
         journal.live = live;
+        // Those of the lines the program that opens the folder replays ([`super::replay::pending`]).
+        for segment in segments(&*fs, project_dir)?.segments.iter().filter(|s| !is_left(&*fs, project_dir, &s.name)) {
+            journal.know(&segment.lines);
+        }
         Ok(journal)
     }
 
@@ -784,14 +828,14 @@ impl Journal {
         let (tx, rx) = mpsc::channel();
         let timing = timing.bounded();
         let handle = std::thread::Builder::new().name("journal".into()).spawn(move || run(writer, &rx, timing)).expect("the journal thread starts");
-        Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Thread { tx, handle: Some(handle) }, live: None }
+        Journal { client, session: session.to_string(), author: String::new(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Thread { tx, handle: Some(handle) }, live: None, sent: HashMap::new() }
     }
 
     /// A journal written on the caller's thread, each line at once and flushed (no threads, as in the browser).
     pub fn inline(sink: impl Sink, client: u16, session: &str, after: u64) -> Journal {
         let durability = sink.durability();
         let (writer, status) = Journal::writer(Box::new(sink), client, session, after);
-        Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Inline(Box::new(writer)), live: None }
+        Journal { client, session: session.to_string(), author: String::new(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Inline(Box::new(writer)), live: None, sent: HashMap::new() }
     }
 
     /// Takes the time of a transaction that carries none (`Txn::time_ms` 0) from `clock`
@@ -821,6 +865,11 @@ impl Journal {
         (writer, status)
     }
 
+    /// The lines recorded from now on name `author` as who made them (roadmap 3.15).
+    pub fn set_author(&mut self, author: &str) {
+        self.author = author.to_string();
+    }
+
     /// Hands `txn` to the writer as the next line and returns its sequence number. With a
     /// thread ([`Journal::open`], [`Journal::start`]) it never waits for the disk; an inline
     /// journal writes and flushes the line before it returns. A transaction without a time
@@ -833,9 +882,12 @@ impl Journal {
         let refused = |why: String| WriteError { segment: DIR.into(), error: Some(Arc::new(io::Error::new(io::ErrorKind::InvalidData, why))) };
         let seq = self.seq.checked_add(1).ok_or_else(|| refused(format!("no sequence number after {}", self.seq)))?;
         let time = if txn.time_ms == 0 { (self.clock)() } else { txn.time_ms };
-        let line = Line::at(seq, self.client, &self.session, txn, time);
+        let line = Line::at(seq, self.client, &self.session, txn, time).by(&self.author);
         let json = line.encode().map_err(refused)?;
         self.seq = seq;
+        if !txn.sent.is_empty() {
+            self.sent.insert(txn.sent.clone(), seq);
+        }
         if let Ok(mut s) = self.status.lock() {
             s.unwritten += 1;
         }
@@ -852,6 +904,18 @@ impl Journal {
             }
         }
         Ok(seq)
+    }
+
+    /// The project holds the transactions of `lines` (replayed, or heard from the host before), but
+    /// those of lines without their values, which no replay puts into it ([`Line::lacks_values`]).
+    pub fn know<'a>(&mut self, lines: impl IntoIterator<Item = &'a Line>) {
+        self.sent.extend(lines.into_iter().filter(|l| !l.sent.is_empty() && !l.lacks_values()).map(|l| (l.sent.clone(), l.seq)));
+    }
+
+    /// The number of the transaction named `sent` ([`Txn::sent`]) when the project holds it: a guest
+    /// sent it again, since it heard no answer. None for no name.
+    pub fn number_of(&self, sent: &str) -> Option<u64> {
+        self.sent.get(sent).copied()
     }
 
     /// Starts a new segment for the lines that follow (a replacement of the project); the numbers go on.

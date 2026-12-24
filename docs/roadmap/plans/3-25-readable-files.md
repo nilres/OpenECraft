@@ -30,11 +30,12 @@ stays fast at any project size.
   folders, `data/<field>/order.json`, `data/<field>.json`. Every file is written by `storage::canonical` (PR 1); layouts 1
   and 2 wrote one line (`line`).
 - **Rules:** `devices`, `strips`, `plugs`, `plc_cards`, `import_sources` are `Rule::Map` (one file per entry, named by
-  tag plus 8 hex digits of its hash); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
+  tag plus 8 hex digits of its hash; the four device maps by `~<id>` since plan 2.2 PR 5); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
   `symbols` `Rule::List("key")`; the rest `Rule::Whole`.
-- **Keys:** the four device maps are keyed by tag (`Project::devices: BTreeMap<String, DeviceData>`), with ObjectIds in
-  `device_ids`. Plan [2.2](2-2-structure-identifiers.md) PR 5 switches the store form to IDs (the "store form" of its
-  point 7); the readable layout of devices builds on it.
+- **Keys:** the four device maps were keyed by tag (`Project::devices: BTreeMap<String, DeviceData>`), with ObjectIds in
+  `device_ids`. Plan [2.2](2-2-structure-identifiers.md) PR 5 switched the store form to IDs (the "store form" of its
+  point 7): since split layout 9 and folder layout 26 the rows of the four maps are keyed `~17`, their files named by
+  that key ([storage](../../architecture/storage.md)); the readable layout of devices builds on it.
 - **Pages:** `Page` (`model.rs`) holds the engineering content (`symbols`, `wires`, `conn_defs`, `cable_defs`,
   `junctions`, `structure_boxes`, `macro_boxes`, `values`, `report`) and drawn content (`texts`, `shapes`,
   `dimensions`, `images`, `document`) in one struct and one file.
@@ -280,6 +281,18 @@ equals the library's file of the same part, merges of two branches that change d
 
 **PR 5 (M). Device maps grouped** (after plan 2.2 PR 5, which keys them by ID). `devices`, `strips`, `plugs`,
 `plc_cards` as `Rule::Group`. Done-when 1 and 3 are met here.
+- **Result (PR 5):** the four tables are `Rule::Group` (split layout 10, folder layout 27): group files of 16 rows
+  keyed `"client.counter"` by the ID of the device (`storage::split_by_device`, `join_by_device`), without an order
+  file (a map sorted by key); the large-record rule as for the cables; a group file whose last row went stays `{}`
+  while the table writes any file (`storage::kind_written`). **Keys without an ID** (a text another program wrote; the
+  store form writes a device without an ID by its tag) keep a file of their own named by the key, as `Rule::Map`
+  wrote them, beside the group files; only the exact key `~<id>` of an ID is grouped (`~017` stays text). Layout 9 and
+  before are read, the first save or commit writes the groups and removes the old files (a killed upgrade finishes
+  or leaves the older folder, as 2.2 PR 5d). Done-when 1: a rename changes one line of the index (tested).
+  Done-when 3: met where device IDs are contiguous (the benchmark: 2,535 devices of 200 pages in 159 = ceil(2,535 / 16)
+  group files); **kind blocks are not built** (`Project::new_id` still takes every kind from one counter), so devices
+  made one by one between other objects share groups with fewer rows. Kind blocks and the group size setting stay open
+  with the relayout command.
 
 **PR 6 (S). Benchmarks and baseline.** The test of `storage/folder/tests.rs` takes its size from the environment
 (`OEC_PAGES`, `OEC_DEVICES`) and runs at 500, 2,000 and 5,000 pages with group sizes 1, 16, 64 and 256 and records filled with properties, on Linux and

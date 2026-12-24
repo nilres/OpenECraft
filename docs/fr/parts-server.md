@@ -27,7 +27,8 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
 - Fichier de configuration (`--config <file>` ou `OPENECRAFT_PARTS_SERVER_CONFIG`) : un
   fichier TOML avec les réglages des options de la ligne de commande sous leurs noms
   (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
-  `registration`, `dashboard`, `history_keep`, `history_max_age_days` ; voir
+  `parts`, `parts_check_interval`, `shared_parts`, `registration`, `dashboard`,
+  `history_keep`, `history_max_age_days` ; voir
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Les options de la ligne de commande ou de l'environnement l'emportent ; les chemins
   relatifs sont relatifs au fichier ; des clés inconnues arrêtent le serveur avec une
@@ -39,8 +40,49 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   JSON. Les nouvelles bases de données sont remplies avec le catalogue d'exemple et les
   catalogues de fabricants fournis ; `--migrate-from` copie une base de données existante
   dans une nouvelle.
-- Catalogues fournis : `crates/openecraft-parts/catalogs/<id>.json` (un `catalog` et ses
-  `parts`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
+- Dossiers d'articles (`--parts <dossier>`, par défaut `<data>.parts` à côté de la base) :
+  les articles et les catalogues sont gardés comme partout ailleurs, un dossier d'articles
+  par catalogue (`<dossier>/abb/`, `<dossier>/_/` pour les articles sans catalogue) avec
+  son `catalog.json` et un fichier JSON par article sous `parts/`, son image et son modèle
+  3D à côté, ses fichiers joints dans `files/<préfixe>/<reste>/` (la base les garde aussi
+  et les sert par leur identifiant). Le serveur ne fait que les indexer : la recherche,
+  les listes et le tableau de bord répondent depuis un index dans
+  `.cache/parts-server-index.json` de chaque dossier, reconstruit à partir des fichiers
+  d'articles s'il est supprimé. La base garde les utilisateurs, l'historique, les fichiers
+  joints, les favoris, les bibliothèques et les propositions. Un fichier d'article
+  modifié, ajouté ou supprimé pendant l'arrêt du serveur est remarqué au démarrage suivant
+  (un fichier supprimé tant que l'index de son dossier est conservé), et un modèle 3D posé
+  à côté d'un fichier d'article inchangé est compté dans le tableau de bord. Au premier
+  démarrage de cette version, les articles d'une base existante sont copiés dans les
+  dossiers, chaque article relu et comparé ; la base garde ses articles, et une copie qui
+  échoue laisse le serveur sur la base (le journal en donne la raison).
+- Modifications hors du serveur (une édition, un `git pull`, un fichier déposé dans le
+  dossier) : le serveur les cherche à chaque démarrage et, pendant qu'il tourne, toutes
+  les 60 secondes (`--parts-check-interval <secondes>`, `OPENECRAFT_PARTS_CHECK_INTERVAL`,
+  `parts_check_interval` ; `0` ne cherche qu'au démarrage). Il liste les dates et les
+  tailles des fichiers et ne lit que ceux qui ont changé, une fois restés identiques
+  pendant deux secondes et demie ; les requêtes continuent pendant ce temps. Un article
+  modifié, ajouté ou supprimé reçoit une entrée d'historique (*Modifié*, *Créé*,
+  *Supprimé*) sans utilisateur. Une image, un modèle 3D ou un autre fichier déposé à côté
+  d'un article ou remplacé à cet endroit est désormais l'actuel, le fichier remplacé reste
+  dans l'historique ; un fichier supprimé à côté de son article reste joint, puisque la
+  base le garde. Un fichier d'article qui ne contient pas d'article (tronqué, un conflit
+  de fusion) ne change rien jusqu'à ce qu'il soit réécrit, et de deux fichiers du même
+  article le premier est servi ; le journal nomme les deux. Quand un article est
+  enregistré sur le serveur avant que l'édition de son fichier soit trouvée, l'article
+  enregistré reste.
+- Catalogues en archives ZIP : `GET /catalogs/{id}/parts.zip` donne un catalogue sous
+  forme d'archive ZIP de son dossier d'articles (`catalog.json`, les fichiers d'articles,
+  leurs images et modèles 3D, les fichiers joints sous `files/`),
+  `POST /catalogs/{id}/parts.zip` importe une telle archive (aussi une dont le dossier est
+  un niveau plus bas, comme un gestionnaire de fichiers la crée) dans le catalogue, créé à
+  partir de son `catalog.json` s'il manque. Le contrôle qualité (les contrôles de
+  `check_parts`, un article sans licence prenant celle de `catalog.json`) s'applique à
+  l'archive : un article en erreur et un fichier qui n'appartient à aucun article sont
+  listés dans la réponse (`failed`) et les autres articles sont importés. Un nom qui sort
+  du dossier est refusé.
+- Catalogues fournis : `crates/openecraft-parts/catalogs/<id>/` (un dossier d'articles : `catalog.json`
+  et un fichier par article sous `parts/`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
   sont des jeux de départ choisis avec soin d'articles réels de
   fabricants : `abb` (disjoncteurs, interrupteurs différentiels, contacteurs, disjoncteurs
   moteurs manuels), `beckhoff` (coupleur et bornes EtherCAT), `cosmo` (collecteurs de
@@ -67,7 +109,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   DN140B, dalle RC132V, réglette étanche WT120C, applique WL120V), `spelsberg` (boîtes de
   dérivation Abox 025-L à 350-L, placées comme enveloppes de la salle), `striebel_john` (armoires murales ComfortLine A de 5 à 9 rangées
   et de 1 à 5 largeurs de champ avec les panneaux de comptage, de distribution et multimédia de leur hauteur,
-  portes, serrures, brides et autres accessoires), `victron` (onduleur /
+  portes, serrures, brides et autres accessoires), `jung` et `theben` (alimentations KNX, routeurs IP, actionneurs de commutation, de variation, de stores et de chauffage et entrées binaires pour rail DIN ; `abb`, `gira`, `hager`, `schneider_electric` et `siemens` contiennent aussi de tels appareils KNX), `victron` (onduleur /
   chargeur MultiPlus-II, Inverter RS Smart Solar, SmartSolar MPPT, Orion-Tr, Cerbo GX, SmartShunt, BMV-712, Lynx
   Distributor ; surtout des articles pour le montage mural direct), `wago` (bornes de
   raccordement 221 et 2273 pour boîtes de dérivation) et `weidmueller` (bornes,
@@ -97,6 +139,18 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   la ligne de commande publient et chargent. Quiconque peut lire les articles les lit ; les
   modifier demande le droit de modifier les catalogues pour tout le serveur (éditeurs,
   administrateurs).
+- Téléversements EDZ : quiconque peut modifier les articles téléverse des archives de
+  l'EPLAN Data Portal de 10 Go au plus chacune dans *Administration › Importer des articles ›
+  Téléverser des fichiers EDZ* (`POST /api/v1/uploads?name=`, `GET` liste les
+  téléversements avec leur état). Le serveur écrit chaque fichier dans le dossier
+  `<data>.uploads` pendant qu'il arrive et les importe l'un après l'autre en arrière-plan
+  avec le programme en ligne de commande (`--importer`, par défaut `openecraft-cli` à côté
+  du serveur ; sans lui rien ne peut être téléversé) et les droits de l'utilisateur qui l'a
+  téléversé. `--master-data <dossier>` donne à l'import un dossier d'exports de
+  bibliothèques de symboles EPLAN (.esl) pour les symboles que les macros ne font que
+  nommer ; le serveur ne fournit pas de telles données. `--max-upload-gb` change la
+  limite ; un proxy inverse devant le serveur doit laisser passer des requêtes de cette
+  taille.
 - Utilisateurs : les lecteurs gardent des favoris, les fabricants modifient les articles et
   les catalogues de leur propre fabricant, les éditeurs tous les articles, les
   administrateurs gèrent aussi les utilisateurs. Le `--token` (ou `OPENECRAFT_TOKEN`) est le
@@ -172,6 +226,13 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   caractères, les autres champs au plus 256 (description, note, caractéristiques
   techniques, homologations et fiche technique 20000), le catalogue qu'un article nomme
   doit exister, et un import refuse un fichier qui contient deux fois un numéro d'article.
+  Un `/` dans le numéro est conservé (`TB.LNPG/M63`) ; un `\`, un `/` au début ou à la
+  fin, `//` et un segment de chemin `.` ou `..` sont refusés.
+  Les contrôles de fichiers du contrôle qualité s'appliquent à chaque import : un article
+  dont l'image n'est pas en base64 ou dont le fichier porterait le nom d'un modèle 3D est
+  laissé de côté et listé dans la réponse (`failed`), les autres sont importés. Un article
+  proposé est contrôlé de nouveau à son approbation, avec la licence de son catalogue s'il
+  n'en nomme pas, et avec les contrôles de fichiers.
 - Chaque modification est une nouvelle révision ; chaque article garde sa révision, l'heure
   de la modification et les 20 dernières versions (historique ; `--history-keep <n>` ou
   `OPENECRAFT_HISTORY_KEEP`, et `--history-max-age-days <jours>` ou
@@ -203,7 +264,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   courant, puissance et les lignes `Name: value` des caractéristiques techniques), triée et
   paginée, avec des facettes qui comptent les articles correspondants par valeur (au plus
   150 valeurs par facette, les plus fréquentes). Les caractéristiques techniques proposent aussi *Series* (la
-  série du produit d'après le numéro de type, `3RT2015-1BB41` → `3RT20`, si l'article n'a pas sa propre ligne *Series*) ainsi que
+  série du produit d'après le numéro de type, `CL09D400MWJ` → `CL09`, si l'article n'a pas sa propre ligne *Series*) ainsi que
   *3D model*, *2D view*, *Datasheet* et *EPLAN macro* (`yes` pour les articles qui en
   ont un) ; les valeurs sans contenu (`-`, `?`, chemins de fichiers) sont omises.
 - Page web : `http://<server>:8090/` – tableau de bord, recherche avec facettes, détails
@@ -224,22 +285,26 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
 - Propositions sur la page web : chaque utilisateur connecté propose de nouveaux articles
   avec *Proposer un nouvel article* au-dessus de la liste et demande le retrait d'un
   article avec *Demander le retrait* sur l'article ou dans le formulaire de proposition
-  (`#submit`, `#remove=<numéro>`). Un nouvel article indique la licence ou la source de ses
-  données, conservée avec l'article et affichée sur sa page, avec la confirmation que les données
-  peuvent être transmises sous cette licence. Le serveur fait ses contrôles à l'envoi et de
-  nouveau avant l'approbation : la description, le fabricant et la licence sont remplis, les
+  (`#submit`, `#remove=<numéro>`). Un nouvel article peut indiquer la licence ou la source
+  de ses données, conservée avec l'article et affichée sur sa page. Seul un serveur des
+  articles partagés d'OpenECraft (`--shared-parts true`, `OPENECRAFT_SHARED_PARTS`,
+  `shared_parts` ; désactivé par défaut) l'exige, avec la confirmation que les données
+  peuvent être transmises sous cette licence, pour les propositions et pour les articles
+  d'une archive ZIP ; un article qui n'en indique pas a la licence de son catalogue. Un
+  serveur à vous n'a pas besoin de licences. Le serveur fait ses contrôles à l'envoi et de
+  nouveau avant l'approbation : la description et le fabricant sont remplis, les
   dimensions, le poids et le prix sont plausibles, la tension, le courant et la puissance
-  nomment leur unité, le fabricant s'écrit comme dans les autres articles, la fiche technique
-  est une adresse web. Un retrait
-  exige l'article et un motif. Un administrateur approuve ou refuse les propositions dans
-  *Administration › Propositions*, qui montre toutes les données d'un article proposé : approuver ajoute l'article comme l'utilisateur qui
-  l'a proposé (son historique nomme cet utilisateur), approuver une demande de retrait
-  supprime l'article avec ses versions antérieures et ses fichiers : le serveur garde qui l'a
-  retiré, quand et pourquoi, et répond `410` pour son historique. La gouvernance des
+  nomment leur unité, le fabricant s'écrit comme dans les autres articles, la fiche
+  technique est une adresse web. Un retrait exige l'article et un motif. Un administrateur
+  approuve ou refuse les propositions dans *Administration › Propositions*, qui montre
+  toutes les données d'un article proposé : approuver ajoute l'article comme l'utilisateur
+  qui l'a proposé (son historique nomme cet utilisateur), approuver une demande de retrait
+  supprime l'article avec ses versions antérieures et ses fichiers : le serveur garde qui
+  l'a retiré, quand et pourquoi, et répond `410` pour son historique. La gouvernance des
   contributions de contenu est la décision
-  [0.10 de la feuille de route](../roadmap/decisions.md#d-0-10). Le serveur enregistre qui a proposé un article ou demandé son
-  retrait. (`POST /submissions`, `GET /submissions`, `POST /submissions/{id}/approval`,
-  `DELETE /submissions/{id}`.)
+  [0.10 de la feuille de route](../roadmap/decisions.md#d-0-10). Le serveur enregistre qui
+  a proposé un article ou demandé son retrait. (`POST /submissions`, `GET /submissions`,
+  `POST /submissions/{id}/approval`, `DELETE /submissions/{id}`.)
 - Administration sur la page web (*Administration*, montrée aux administrateurs et aux
   utilisateurs qui peuvent modifier des catalogues ou des articles ; connectez-vous avec un
   utilisateur ou, sur un nouveau serveur, avec le jeton d'administrateur) : une vue
@@ -277,6 +342,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   l'adresse : `q`, groupes, fabricant, catalogue, cycle de vie, tri), `GET /export.json` (la
   même chose comme liste d'articles JSON que `/import` lit), `GET /backup`, `POST /compact`,
   `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (un catalogue en archive ZIP de son dossier d'articles),
   `GET /bundled`, `POST /bundled/{id}` (installer un catalogue fourni), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (avec leurs sessions ouvertes et leur
@@ -296,17 +362,61 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   articles › 🌐 Serveur d'articles* télécharge tous les articles ou téléverse des articles.
   Le contrôle du projet avertit des appareils dont les articles sont arrêtés ;
   `use_successor_parts` les fait passer au successeur.
-- Le serveur parle en HTTP simple, les jetons et les mots de passe traversent donc le réseau
-  sans chiffrement. Gardez-le sur `127.0.0.1` derrière un proxy inverse TLS lorsqu'il est
-  accessible depuis d'autres machines, p. ex. avec [Caddy](https://caddyserver.com/), qui
-  obtient le certificat :
+- **HTTPS** : `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_TLS_CERT`,
+  `OPENECRAFT_TLS_KEY`, `tls_cert` / `tls_key` dans le fichier de configuration) sert HTTPS
+  avec un certificat et sa clé privée (PEM, p. ex. de Let's Encrypt) ; il les lit au
+  démarrage, redémarrez-le donc après leur renouvellement. `--tls-self-signed` (`tls_self_signed = true`) crée au premier
+  démarrage un certificat auto-signé et le garde dans le dossier `<data>.tls` à côté de la base de données ; le serveur
+  écrit son empreinte dans le journal à chaque démarrage
+  (`certificate AB12-CD34-EF56-7890-1122-3344 (SHA-256 …)`) pour que les utilisateurs la comparent.
+  Sans option TLS, le serveur parle en HTTP simple, les jetons et les mots de passe
+  traversent donc le réseau sans chiffrement : gardez-le alors sur `127.0.0.1` derrière un
+  proxy inverse TLS lorsqu'il est accessible depuis d'autres machines, p. ex. avec
+  [Caddy](https://caddyserver.com/), qui obtient le certificat :
   `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- **Exiger le chiffrement** : l'éditeur, le gestionnaire d'articles et la ligne de
+  commande n'envoient du `http://` simple qu'à cet ordinateur (`localhost`, `127.0.0.1`,
+  `::1`) et le refusent vers les autres serveurs avec un message. Il se désactive pour
+  les tests et les réseaux de laboratoire fermés dans *Paramètres › Serveurs › Avancé*
+  (gestionnaire d'articles : *Avancé* à côté de *Connecter* ; ligne de commande :
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). L'éditeur web suit aussi le réglage, même s'il est
+  lui-même ouvert en `http://`.
+- **Certificats** : les programmes de bureau et la ligne de commande acceptent les
+  certificats des autorités de certification publiques. À la première connexion à un
+  serveur qui en a un autre, auto-signé ou de l'autorité propre d'une entreprise,
+  l'éditeur et le gestionnaire d'articles affichent son code (*Première connexion à … Code
+  du certificat AB12-CD34-EF56-7890-1122-3344*) : comparez-le avec le code du journal du
+  serveur et choisissez *Faire confiance*. La ligne de commande refuse en indiquant le
+  code et accepte `--trust <code>` (ou `OPENECRAFT_TRUST`). Ce certificat, et non
+  l'autorité qui l'a émis, est ensuite approuvé pour cette adresse (épinglé), quel que
+  soit le nom pour lequel il est établi, jusqu'à son expiration. Un certificat modifié
+  dont aucune autorité publique ne se porte garante, y compris un certificat renouvelé de
+  l'autorité d'une entreprise, est refusé avec l'ancien et le nouveau code : retirez
+  l'épinglage sous *Paramètres › Serveurs › Avancé › Certificats approuvés* (gestionnaire
+  d'articles : *Avancé*) et reconnectez-vous, ou donnez le nouveau code à la ligne de
+  commande. Un navigateur, et l'éditeur web qu'il affiche, fait confiance à ce que son
+  ordinateur accepte, et à un certificat auto-signé après son avertissement. Seuls les
+  serveurs que vous saisissez posent la question (serveur d'articles et de projets, Vault,
+  votre propre service d'IA) ; les services publics intégrés aux programmes et les mises à
+  jour exigent un certificat d'une autorité publique. La question indique aussi si le
+  certificat a été émis pour un autre nom ou par une autorité inconnue. *Annuler* vaut
+  jusqu'à la fermeture du programme ou jusqu'à ce que vous vous connectiez vous-même à
+  nouveau (*Se connecter*, *Lister les projets*). Les programmes d'un utilisateur
+  partagent les certificats épinglés (`trusted-certificates.json` dans le dossier de
+  données).
 - Derrière un proxy inverse qui transmet l'adresse entière, comme un Cloudflare Tunnel
   avec `https://example.com/parts`, démarrez le serveur avec `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` dans le fichier de configuration) : il répond
   sous ce chemin et toujours à la racine, pour les clients du réseau ; les clients
   utilisent `https://example.com/parts`. Un même nom d'hôte peut ainsi porter le serveur
   d'articles, le serveur de projets (`/projects`) et l'éditeur web (`/editor/`).
+- Derrière un proxy inverse, chaque requête vient de l'adresse du proxy : nommez-la avec
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` dans le fichier de configuration), pour
+  que les connexions échouées soient comptées par client. Le client est la dernière adresse
+  de `X-Forwarded-For`, qu'ajoutent nginx (avec
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy et un Cloudflare
+  Tunnel ; `--client-ip-header` (`client_ip_header`) nomme un autre en-tête, que le proxy
+  doit définir lui-même ([Cloudflare](access-control.md#cloudflare-access-serveur-darticles)).
 
 ## Serveur d'articles public
 
@@ -489,6 +599,8 @@ demande avant d'abandonner des modifications non enregistrées et avant de suppr
 article. *Fichiers et historique* au-dessus de l'éditeur d'articles téléverse et retire les
 fichiers d'un article et montre ses modifications ; *Catalogues* gère les catalogues de
 fabricants (avec leurs logos : *Choisir un logo…*, *Supprimer le logo*, pour un catalogue
-sans modifications non enregistrées) et *Utilisateurs* (administrateurs) les comptes et les
+sans modifications non enregistrées ; *Exporter en ZIP…* enregistre un catalogue en archive
+ZIP de son dossier d'articles, *Importer un ZIP…* en importe une et liste les articles qui
+ont échoué) et *Utilisateurs* (administrateurs) les comptes et les
 rôles. *Logos* à côté du menu des langues affiche ou masque les logos dans la liste des
 catalogues (mémorisé).

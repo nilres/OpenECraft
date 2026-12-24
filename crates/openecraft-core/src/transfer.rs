@@ -14,7 +14,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::P;
 use crate::model::*;
-use crate::model::plc_hw::Station;
+use crate::model::plc_hw::{BusSystem, Station};
 use crate::ops::{self, Clip};
 use crate::subproject::tags_of;
 use std::collections::{BTreeMap, BTreeSet};
@@ -129,23 +129,25 @@ fn copy_classes<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item =
     }
 }
 
-/// The layers the items of a clip are on, placed property texts too.
+/// The layers the items of a clip are on, texts of symbols and wires too.
 fn clip_layers(clip: &Clip) -> impl Iterator<Item = &String> {
     clip.texts.iter().map(|t| &t.layer)
         .chain(clip.shapes.iter().map(|s| &s.layer))
         .chain(clip.dimensions.iter().map(|d| &d.layer))
         .chain(clip.images.iter().map(|i| &i.layer))
-        .chain(clip.symbols.iter().flat_map(|s| s.props.iter().map(|p| &p.text.layer)))
+        .chain(clip.symbols.iter().flat_map(crate::graphics::symbol_text_layers))
+        .chain(clip.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
-/// The layers the items of a page are on, placed property texts too.
+/// The layers the items of a page are on, texts of symbols and wires too.
 fn page_layers(pg: &Page) -> impl Iterator<Item = &String> {
     let g = pg.graphics();
     pg.texts.iter().map(|t| &t.layer)
         .chain(g.shapes().iter().map(|s| &s.layer))
         .chain(g.dimensions().iter().map(|d| &d.layer))
         .chain(g.images().iter().map(|i| &i.layer))
-        .chain(pg.symbols.iter().flat_map(|s| s.props.iter().map(|p| &p.text.layer)))
+        .chain(pg.symbols.iter().flat_map(crate::graphics::symbol_text_layers))
+        .chain(pg.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
 /// Copies the title block `name` of `from` when `to` has none of that name.
@@ -205,7 +207,7 @@ fn copy_page_type(from: &Project, to: &mut Project, page: &Page, copied: &mut Co
 
 /// Copies the symbols the pages use and the parts `parts` that `to` lacks from `from`.
 fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeSet<String>, copied: &mut Copied) {
-    let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::scale_of(&s.sym).0).collect();
+    let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::library_key(&s.sym)).collect();
     for key in keys {
         if to.symbol(key).is_some() {
             continue;
@@ -216,14 +218,10 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
             copied.symbols.push(key.to_string());
         }
     }
+    // A variant comes with the bases `to` lacks, also one `to` has already (roadmap 2.22).
     for number in parts {
-        if to.parts.iter().any(|p| &p.number == number) {
-            continue;
-        }
-        if let Some(part) = from.parts.iter().find(|p| &p.number == number) {
-            to.parts.push(part.clone());
-            copied.parts.push(number.clone());
-        }
+        let added = openecraft_parts::variant::push_with_bases(&mut to.parts, number, &|n| from.parts.iter().find(|p| p.number == n).cloned());
+        copied.parts.extend(added);
     }
 }
 
@@ -274,11 +272,13 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
 }
 
 /// The source with the chosen pages only, the device and cable tags `to` uses renamed
-/// on all of them at once (one rename against the target's tags of before the copy), and
-/// the property rows of the pages and their objects as text values.
-fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) -> Project {
+/// on all of them at once (one rename against the target's tags of before the copy, marked
+/// there as given automatically), and the property rows of the pages and their objects as text values.
+fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied) -> Project {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
+    // Copied whole: what an option switches off is in effect until the target has its options.
+    stage.pages.iter_mut().for_each(Page::switch_all_on);
     crate::placements::detach_lone(&mut stage.pages.iter_mut().flat_map(|p| &mut p.symbols).collect::<Vec<_>>(), from, crate::properties::row_texts);
     let tags = tags_of(&stage.pages);
     // A device with nothing but rows has no entry of its own.
@@ -298,7 +298,7 @@ fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) ->
     for tag in tags.iter().filter(|t| taken.contains(*t)) {
         let dt = crate::structure::Dt::parse(tag);
         let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| "X".into());
-        let new = to.next_tag_reserved(&dt.structure(), &letter, &reserved);
+        let new = to.allocate_tag_reserved(&dt.structure(), &letter, &reserved);
         reserved.insert(new.clone());
         ops::rename_device(&mut stage, tag, &new);
         copied.renamed.push((tag.clone(), new));
@@ -335,56 +335,62 @@ struct Heads {
     renamed: BTreeMap<String, String>,
 }
 
-/// The PLC stations of the source taken into the target, by their names in the source.
+/// The PLC stations of the source taken into the target: their IDs there by their IDs in the source.
 #[derive(Default)]
-struct Stations(BTreeMap<String, String>);
+struct Stations(BTreeMap<u64, u64>);
 
 impl Stations {
-    /// The name in `to` of the station `name` of `from` that a copied PLC card is on.
+    /// The ID in `to` of the station `id` of `from` that a copied PLC card is on.
     /// The station comes along when `to` has none like it: under its name, or under a
     /// free one where `to`'s station of that name is another (so that the card joins no
     /// station of the target). A station like it that an earlier copy brought along is
     /// taken again. Its bus system comes along when `to` lacks it, its controller like
     /// the card's station, and its head device is kept when it came along or `to` has no
-    /// other device of that tag. `None`: no station of that name in `from`.
-    fn take(&mut self, from: &Project, to: &mut Project, name: &str, heads: &Heads, copied: &mut Copied) -> Option<String> {
-        if name.is_empty() {
-            return None;
+    /// other device of that tag. `None`: no station of that ID in `from`.
+    fn take(&mut self, from: &Project, to: &mut Project, id: u64, heads: &Heads, copied: &mut Copied) -> Option<u64> {
+        if let Some(n) = self.0.get(&id) {
+            return Some(*n);
         }
-        if let Some(n) = self.0.get(name) {
-            return Some(n.clone());
-        }
-        let source = from.plc.stations.iter().find(|s| s.name == name)?;
-        // A controller of its own controller keeps its name.
-        self.0.insert(name.to_string(), name.to_string());
-        if !source.network.is_empty() && to.plc.network(&source.network).is_none() {
-            if let Some(net) = from.plc.network(&source.network) {
-                to.plc.networks.push(net.clone());
+        let source = from.plc.station_by_id(id)?;
+        let name = source.name.as_str();
+        // A station that is its own controller's controller loses that controller.
+        self.0.insert(id, 0);
+        // The bus system of that name in `to`, or the source's under a new ID.
+        let bus = match from.plc.bus(source.bus) {
+            Some(net) if to.plc.network(&net.name).is_none() => {
+                let id = to.new_id();
+                to.plc.networks.push(BusSystem { id, ..net.clone() });
                 copied.networks.push(net.name.clone());
+                id
             }
-        }
-        let controller = self.take(from, to, &source.controller, heads, copied).unwrap_or_else(|| source.controller.clone());
-        let tag = heads.renamed.get(&source.tag).cloned().unwrap_or_else(|| source.tag.clone());
-        let station = Station { controller, tag, ..source.clone() };
-        let alike = |x: &&Station| Station { name: x.name.clone(), tag: x.tag.clone(), ..station.clone() } == **x;
+            Some(net) => to.plc.bus_id(&net.name),
+            None => 0,
+        };
+        let controller = self.take(from, to, source.controller, heads, copied).unwrap_or(0);
+        let tag = heads.renamed.get(source.tag.as_str()).map_or(source.tag.as_str(), |t| t.as_str()).into();
+        let station = Station { controller, tag, bus, racks: from.plc.named(source).racks, ..source.clone() };
+        // Alike apart from the ID, which is each project's own, and the racks, which the cards make by number.
+        let alike = |x: &&Station| Station { id: x.id, name: x.name.clone(), tag: x.tag.clone(), racks: x.racks.clone(), ..station.clone() } == **x;
         let same = to.plc.stations.iter().find(|x| x.name == name);
         let taken = match same {
-            Some(same) if *same == station => name.to_string(),
+            Some(same) if Station { id: same.id, racks: same.racks.clone(), ..station.clone() } == *same => same.id,
             _ => match to.plc.stations.iter().filter(alike).min_by_key(|x| x.name != name) {
-                Some(x) => x.name.clone(),
+                Some(x) => x.id,
                 None => {
                     let new = if same.is_some() { free_station_name(to, name) } else { name.to_string() };
-                    let other_head = !heads.copied.contains(&station.tag) && (to.devices.contains_key(&station.tag) || to.device_id(&station.tag).is_some());
-                    let tag = if other_head { String::new() } else { station.tag.clone() };
-                    to.plc.stations.push(Station { name: new.clone(), tag, ..station });
-                    new
+                    let other_head = !heads.copied.contains(station.tag.as_str()) && (to.devices.contains_key(station.tag.as_str()) || to.device_id(&station.tag).is_some());
+                    let tag = if other_head { Default::default() } else { station.tag.clone() };
+                    let id = to.new_id();
+                    to.plc.stations.push(Station { id, name: new, tag, ..station });
+                    id
                 }
             },
         };
-        if taken != name {
-            copied.renamed.push((name.to_string(), taken.clone()));
+        let taken_name = to.plc.station_name(taken).to_string();
+        if taken_name != name {
+            copied.renamed.push((name.to_string(), taken_name));
         }
-        self.0.insert(name.to_string(), taken.clone());
+        self.0.insert(id, taken);
         Some(taken)
     }
 }
@@ -400,28 +406,34 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
     for t in &tags {
         if let Some(d) = stage.devices.get(t) {
             parts.extend(d.parts.iter().map(|p| p.number.clone()));
-            to.devices.insert(t.clone(), d.clone());
+            let mut d = d.clone();
+            crate::model::part_refs::renew(&mut d.parts, &mut || to.new_id());
+            to.devices.insert(t.clone(), d);
         }
         if let Some(s) = stage.strips.get(t) {
             to.strips.insert(t.clone(), s.clone());
         }
         if let Some(p) = stage.plugs.get(t) {
-            to.plugs.insert(t.clone(), p.clone());
+            // The counterpart is a device of the other project.
+            to.plugs.insert(t.clone(), crate::model::plugs::PlugData { mate: None, ..p.clone() });
         }
         if let Some(card) = stage.plc_cards.get(t) {
-            let mut card = card.clone();
-            if let Some(name) = stations.take(stage, to, &card.station, &heads, copied) {
-                card.station = name;
-            }
+            // An ID of `stage` means nothing in `to`: the rack goes by its number.
+            let mut card = PlcCard { rack: 0, rack_number: stage.plc.card_rack(card).to_string(), ..card.clone() };
+            card.station = stations.take(stage, to, card.station, &heads, copied).unwrap_or(0);
             to.plc_cards.insert(t.clone(), card);
         }
     }
+    to.settle_racks();
     for c in stage.cables.iter().filter(|c| tags.contains(&c.tag)) {
         if !c.part.is_empty() {
             parts.insert(c.part.clone());
         }
         let id = to.new_id();
-        to.cables.push(Cable { id, ..c.clone() });
+        let mut cable = Cable { id, ..c.clone() };
+        // Its cores keep their connections until the symbols they name have their new ids.
+        cable.renew_ids(|_| true, || to.new_id());
+        to.cables.push(cable);
     }
     parts
 }
@@ -439,16 +451,12 @@ fn copy_properties<'a>(from: &Project, to: &mut Project, keys: impl Iterator<Ite
     crate::properties::merge_library(to, crate::properties::Library { properties, ..Default::default() });
 }
 
-/// Content of project options on the pages and items `ids`: refused while an option of
-/// the source hides some of it, or when the target has the option of that name switched
-/// off (the copies would be shown while the option's other content is not).
+/// Content of project options on the pages and items `ids`: refused when the target has the option
+/// of that name switched the other way (what is shown would be hidden there, what is hidden shown).
 fn check_options(from: &Project, ids: &BTreeSet<u64>, to: &Project) -> Result<(), String> {
-    if let Some(o) = from.model_options.parked_on(ids).first() {
-        return Err(tr_fmt!("Activate option {} first: it hides content of these pages", o));
-    }
     for o in from.model_options.options.iter().filter(|o| o.members.iter().any(|id| ids.contains(id))) {
-        if to.model_options.get(&o.name).is_some_and(|t| !t.active) {
-            return Err(tr_fmt!("Activate option {} in the target project first", o.name));
+        if to.model_options.get(&o.name).is_some_and(|t| t.active != o.active) {
+            return Err(if o.active { tr_fmt!("Activate option {} in the target project first", o.name) } else { tr_fmt!("Activate option {} first: it hides content of these pages", o.name) });
         }
     }
     Ok(())
@@ -466,13 +474,13 @@ fn copy_options(from: &Project, to: &mut Project, new: &BTreeMap<u64, u64>, copi
             Some(t) => t.members.extend(members),
             None => {
                 // A condition on configurator options the target lacks would fail there
-                // (every clause is looked at), one that does not hold would hide the copies.
+                // (every clause is looked at), one that says otherwise would switch the copies.
                 let names_known = o.condition.split('&').all(|c| c.trim().is_empty() || to.configuration.holds(c).is_ok());
-                let condition = if names_known && to.configuration.holds(&o.condition) == Ok(true) { o.condition.clone() } else { String::new() };
+                let condition = if names_known && to.configuration.holds(&o.condition) == Ok(o.active) { o.condition.clone() } else { String::new() };
                 if condition.is_empty() && !o.condition.trim().is_empty() {
                     copied.unconditioned.push(o.name.clone());
                 }
-                to.model_options.options.push(crate::options::ModelOption { members, parked: Vec::new(), condition, ..o.clone() });
+                to.model_options.options.push(crate::options::ModelOption { members, condition, ..o.clone() });
                 copied.options.push(o.name.clone());
             }
         }
@@ -513,19 +521,27 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             return Err(tr_fmt!("Page {}: pages of the panel layout and of buildings stay in their project", pg.name));
         }
     }
-    let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| std::iter::once(from.pages[i].id).chain(crate::options::item_ids(&from.pages[i]))).collect();
+    let whole = |pg: &Page| std::iter::once(pg.id).chain(crate::options::item_ids(pg)).chain(pg.switched_off_items().iter().map(|s| s.item.id())).collect::<Vec<_>>();
+    let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| whole(&from.pages[i])).collect();
     check_options(from, &ids, to)?;
     let mut copied = Copied::default();
     let stage = staged(from, chosen, to, &mut copied);
+    let first_cable = to.cables.len();
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
-    let values = stage.pages.iter().flat_map(|p| p.values.keys().chain(p.symbols.iter().flat_map(|s| s.values.keys())))
+    // The keys of the fields of a page or a symbol are built in: no definition to copy.
+    let values = stage.pages.iter().flat_map(|p| p.values.rest().keys().chain(p.symbols.iter().flat_map(|s| s.values.rest().keys())))
         .chain(tags.iter().filter_map(|t| stage.devices.get(t)).flat_map(|d| d.values.keys()))
         .chain(stage.cables.iter().filter(|c| tags.contains(&c.tag)).flat_map(|c| c.values.keys()));
     copy_properties(&stage, to, values, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
     let mut at = at.min(to.pages.len());
-    let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).filter(|n| !n.is_empty()).cloned().collect();
+    // Those of switched-off wires too: they come back with their option.
+    let held = to.switched_off().filter_map(|item| match item {
+        crate::options::Item::ConnDef(c) => Some(&c.number),
+        _ => None,
+    });
+    let numbers: BTreeSet<String> = to.whole_pages().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).chain(held).filter(|n| !n.is_empty()).cloned().collect();
     // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
     let mut new = BTreeMap::new();
     // Those of all copied pages, for the placements of a function on another one.
@@ -586,9 +602,28 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
             page.conn_defs.retain(|c| !lone.contains(&c.id));
             copied.objects.retain(|id| !lone.contains(id));
+            // A terminal on the block of one that was not copied stands on none: its old ID names
+            // the original (or, in another project, any symbol).
+            for s in page.symbols.iter_mut().filter(|s| s.block != 0 && new(s.block).is_none()) {
+                s.block = 0;
+            }
             crate::placements::remap(page, new);
         }
     }
+    // The jumpers of the copied strips join the copies of their terminals; a terminal not copied is left out of its chain.
+    let old: BTreeSet<u64> = pages_new.iter().flat_map(|(_, m)| m.keys().copied()).collect();
+    for t in &tags {
+        if let (Some(data), Some(strip)) = (stage.strips.get(t).filter(|d| !d.links.is_empty()), to.strips.get_mut(t)) {
+            let symbols: Vec<&crate::model::SymbolInst> = stage.pages.iter().flat_map(|p| &p.symbols).filter(|s| &s.tag == t).collect();
+            let kept = crate::model::jumper_links::copied(&data.links, &old, &symbols, t);
+            strip.links = crate::model::jumper_links::remapped(&kept, |id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
+        }
+    }
+    // The cores of the copied cables carry the connections between the copies; one to a symbol not copied is freed.
+    for c in &mut to.cables[first_cable..] {
+        c.remap_connections(|id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
+    }
+    crate::options::settle(to);
     to.move_values_to_rows();
     to.sync_device_ids();
     Ok(copied)
@@ -617,7 +652,7 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
     copy_layers(from, to, clip_layers(&clip), &mut copied);
     copy_line_types(from, to, clip.shapes.iter().map(|s| &s.line_type), &mut copied);
     copy_classes(from, to, clip.wires.iter().map(|w| &w.class).chain(clip.conn_defs.iter().map(|c| &c.class)), &mut copied);
-    let values = clip.symbols.iter().flat_map(|s| s.values.keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
+    let values = clip.symbols.iter().flat_map(|s| s.values.rest().keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
     copy_properties(from, to, values, &mut copied);
     let parts: BTreeSet<String> = to.parts.iter().map(|p| p.number.clone()).collect();
     let cards: BTreeSet<String> = to.plc_cards.keys().cloned().collect();
@@ -635,13 +670,17 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
     let mut stations = Stations::default();
     let new_cards: Vec<String> = to.plc_cards.keys().filter(|t| !cards.contains(*t)).cloned().collect();
     for t in new_cards {
-        let name = to.plc_cards[&t].station.clone();
-        if let Some(n) = stations.take(from, to, &name, &heads, &mut copied) {
+        // The paste names the station of the card (the clip's are left out above): that of `from`.
+        let name = to.plc_cards[&t].station_name.clone();
+        if let Some(n) = stations.take(from, to, from.plc.station_id(&name), &heads, &mut copied) {
             if let Some(card) = to.plc_cards.get_mut(&t) {
                 card.station = n;
+                card.station_name.clear();
             }
         }
     }
+    // The cards name their racks by number, the copied stations bring theirs without IDs.
+    to.settle_racks();
     copy_options(from, to, &pasted.ids, &mut copied);
     copied.parts.extend(to.parts.iter().filter(|p| !parts.contains(&p.number)).map(|p| p.number.clone()));
     to.move_values_to_rows();

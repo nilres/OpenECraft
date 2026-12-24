@@ -7,3 +7,4 @@
   files replays what the journal holds before it writes the files alone.
 - A project folder still being read for one window is not opened in a second window
   either, and Save as refuses it, as for a folder that is open.
+  A second editor closed after the first ended hands its last changes on or writes them itself.

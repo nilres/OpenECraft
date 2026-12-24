@@ -107,3 +107,23 @@ fn compress_keeps_the_levels_above_a_used_identifier_and_those_of_page_templates
     prj.page_templates[0].structure.location = "T1".into();
     assert_eq!(plan(&prj, &Opts::default()).remove.structure, ["+SPARE"]);
 }
+
+#[test]
+fn compress_keeps_the_entries_with_placeholders_that_fit_a_text() {
+    let mut prj = Project::default();
+    let mut page = Page::default();
+    page.texts.push(TextItem { text: "Motor 12".into(), ..Default::default() });
+    prj.pages.push(page);
+    for line in ["Motor %0", "Pump %0"] {
+        prj.languages.dictionary.insert(line.into(), Default::default());
+    }
+    assert_eq!(plan(&prj, &Opts::default()).remove.translations, ["Pump %0"]);
+}
+
+#[test]
+fn compress_leaves_the_texts_that_are_not_translated() {
+    let mut prj = Project::default();
+    prj.languages.add_keep("Siemens");
+    compress(&mut prj, &Opts::default());
+    assert!(prj.languages.keeps("Siemens"));
+}

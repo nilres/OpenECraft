@@ -18,7 +18,7 @@ fn module()->Project {
     let channels=(0..8).map(|i|PlcChannelDef {key:format!("ch{i}"),index:i as u16,input:Some(true),
         data_type:"Bool".into(),designation:i.to_string(),pins:vec![i],signal_pin:Some(i),..Default::default()}).collect();
     prj.symbols.push(UserSymbol {key:"user:module8".into(),func:Func::Plc,plc_channels:channels,
-        pins:(0..8).map(|i|UserPin {pos:p(0.,i as f32*4.),label:(i+1).to_string(),internal:false}).collect(),..Default::default()});
+        pins:(0..8).map(|i|UserPin {pos:p(0.,i as f32*4.),label:(i+1).to_string(),internal:false, ..Default::default() }).collect(),..Default::default()});
     prj.pages[0].symbols.push(SymbolInst {id:100,sym:"user:module8".into(),tag:"-A1".into(),pos:p(40.,40.),
         pins:(1..=8).map(|i|i.to_string()).collect(),..Default::default()});
     prj
@@ -144,8 +144,8 @@ fn linked_module()->Project {
 fn address_scheme_changes_convert_all_linked_channels_and_preserve_custom_names() {
     use openecraft_core::model::plc_hw::{Scheme,Station};
     let mut prj=linked_module();
-    prj.plc_cards.insert("-A1".into(),PlcCard {station:"CPU".into(),start_byte:12,..Default::default()});
-    prj.plc.stations.push(Station {name:"CPU".into(),..Default::default()});
+    prj.plc_cards.insert("-A1".into(),PlcCard {station:7,start_byte:12,..Default::default()});
+    prj.plc.stations.push(Station {id:7,name:"CPU".into(),..Default::default()});
     assert_eq!(openecraft_core::plc::readdress(&mut prj,"-A1"),8);
     set(&mut prj,100,3,"symbol","Ready").unwrap();
     prj.plc.stations[0].scheme=Scheme::Iec;
@@ -194,7 +194,7 @@ fn split_electrical_views_keep_card_channel_numbers_when_sheets_are_reordered() 
         let mut prj=module();
         let point=UserSymbol {key:"user:point".into(),func:Func::Plc,
             plc_channels:vec![PlcChannelDef {key:"point".into(),input:Some(true),data_type:"Bool".into(),designation:"0".into(),pins:vec![0],signal_pin:Some(0),..Default::default()}],
-            pins:vec![UserPin {pos:p(0.,0.),label:"1".into(),internal:false}],..Default::default()};
+            pins:vec![UserPin {pos:p(0.,0.),label:"1".into(),internal:false, ..Default::default() }],..Default::default()};
         prj.symbols.push(point);
         let mut physical=Page::default();
         (physical.id,physical.name)=(200,"2".into());
@@ -225,7 +225,7 @@ fn an_unstored_channel_number_comes_from_the_primary_view_of_equal_modules() {
     for (key,index) in [("user:a",3),("user:b",5)] {
         let channel=PlcChannelDef {key:"point".into(),index,input:Some(true),data_type:"Bool".into(),designation:"0".into(),pins:vec![0],signal_pin:Some(0),..Default::default()};
         prj.symbols.push(UserSymbol {key:key.into(),func:Func::Plc,plc_channels:vec![channel],
-            pins:vec![UserPin {pos:p(0.,0.),label:"1".into(),internal:false}],..Default::default()});
+            pins:vec![UserPin {pos:p(0.,0.),label:"1".into(),internal:false, ..Default::default() }],..Default::default()});
     }
     for (id,key,primary) in [(1,"user:a",false),(2,"user:b",true)] {
         let binding=openecraft_core::model::plc_hw::ChannelBinding {group:"ch".into(),primary,index:None};

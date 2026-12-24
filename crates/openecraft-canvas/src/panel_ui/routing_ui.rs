@@ -2,6 +2,7 @@
 //! mounting plate, the routed cables and tubes, the routing rules and the freezing of
 //! routes for production.
 
+use openecraft_core::model::routing3d::Joint;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::routing3d::RoutingPathExt;
 use openecraft_core::panel::EnclosureExt;
@@ -50,29 +51,88 @@ pub(super) struct RouteLine {
     /// may come nearer to it (when it is laid beside others); none in a room.
     pub rest: [f32; 3],
     pub below: f32,
+    /// Drawn on top of everything (a routing path selected).
     pub on_top: bool,
     pub target: RouteRef,
+    /// How it looks highlighted ([`super::scene3d::Highlight`]).
+    pub looks: super::scene3d::Looks,
     /// Drawn as it is, not laid beside the others (the cores where a cable parts).
     pub as_is: bool,
     /// Tied into bundles with the lines it runs together with: a wire or cable where
     /// there is no cable duct to lay it in ([`routing3d::ties_in`]).
     pub tied: bool,
+    /// Its layer in the cable ducts ([`routing3d::manual::layer`]).
+    pub layer: i32,
     /// The direction the route leaves the first and the last point in, where they are
     /// its ends and it is known (view coordinates, as long as the cells of the routing
     /// there are wide; none: zero).
     pub leave: [[f32; 3]; 2],
+    /// How far it goes on past its first and last point into the openings of the connection
+    /// points there, once it is laid beside the others, mm.
+    pub into: [f32; 2],
     /// How a wire or core looks at its first and last point where it is connected there.
     pub ends: [super::scene3d::EndLook; 2],
 }
 
-/// How the end `k` of a routed wire looks at its connection point; dimmed like the wire.
-fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, k: usize, dim: bool) -> super::scene3d::EndLook {
+/// How the end `k` of a routed wire looks at its connection point.
+fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, k: usize) -> super::scene3d::EndLook {
     let Some(w) = it.wire.and_then(|wi| an.wiring.get(wi)).filter(|_| it.kind == RouteKind::Wire) else { return Default::default() };
     // The route may run from the wire's `to` end.
     let device = |at: &str| openecraft_core::model::device_ref::point_tag(at).to_string();
     let swapped = it.ends[0].tag != device(&w.from) && it.ends[0].tag == device(&w.to);
     let (at, other) = if (k == 0) != swapped { (&w.from, &w.to) } else { (&w.to, &w.from) };
-    super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section, dim)
+    super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section)
+}
+
+/// The colour of the core `core` of a cable whose connection is set to `color`.
+fn core_color<'a>(prj: &Project, core: &'a str, color: &'a str) -> &'a str {
+    if super::WireColors::of(prj).parts(core).is_empty() { color } else { core }
+}
+
+/// How the core of the cable `cable` at the connection point `pin` is drawn where the cores fan
+/// out: in its own colour where it has one, else as the cable (`of_cable`); half as thick as that.
+fn fan_look(prj: &Project, an: &Analysis, cable: &str, pin: &str, of_cable: (Color32, super::scene3d::Looks)) -> (Color32, Option<Color32>, super::scene3d::Looks) {
+    let palette = super::WireColors::of(prj);
+    let at = |p| openecraft_core::netlist::pin_designation(prj, p) == pin;
+    let own = an.connections.iter().find(|x| x.cable == cable && (at(x.a) || at(x.b))).map_or("", |x| core_color(prj, &x.core, &x.color));
+    let looks = super::scene3d::Looks { least: of_cable.1.least.map(|w| w * 0.5), ..of_cable.1 };
+    if own.is_empty() {
+        return (of_cable.0, None, looks);
+    }
+    let (color, stripe, _) = super::wire_look(palette, own, false, false, false);
+    (color, stripe, super::scene3d::Looks { dimmed: super::scene3d::wire_looks(palette, own, false).dimmed, ..looks })
+}
+
+/// How a core of a stripped cable is drawn: its colours, width, diameter and what it is.
+fn core_look(prj: &Project, it: &openecraft_core::routing3d::RoutedItem) -> (Color32, Option<Color32>, f32, f32, super::scene3d::Looks, RouteRef) {
+    // As it is called in the cable (BN), or where that is a number as the connection is set.
+    let name = it.core.as_ref().map_or("", |c| core_color(prj, &c.core, &c.color));
+    let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), name, false, false, false);
+    (color, stripe, width, it.diameter, super::scene3d::wire_looks(super::WireColors::of(prj), name, false), RouteRef::Item(it.key.clone()))
+}
+
+/// Where a core of a stripped cable comes out of the end of its sheath, and the direction it
+/// leaves it in, `cell` long, seen through `view`: the cores beside each other within the
+/// sheath, on in its direction where the core does not turn back.
+fn out_of_sheath(an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, cell: f32, view: &dyn Fn([f32; 3]) -> [f32; 3]) -> Option<([f32; 3], [f32; 3])> {
+    use openecraft_core::parts::vec3::{cross, dot, scale};
+    let core = it.core.as_ref()?;
+    let cable = an.routing.item(&core.cable)?;
+    let mut sheath: Vec<[f32; 3]> = cable.stretches().into_iter().flat_map(|s| s.1.iter().copied()).collect();
+    if core.end == 1 {
+        sheath.reverse();
+    }
+    let own = it.stretches();
+    let [at, next, ..] = *own.first()?.1 else { return None };
+    let inside = *sheath.iter().find(|q| dist(**q, at) > 1.0)?;
+    let out = cable.ends[core.end].leave.map_or_else(|| norm(sub(at, inside)), |d| scale(d, -1.0));
+    let beside: Vec<&str> = an.routing.items.iter().filter(|i| i.core.as_ref().is_some_and(|c| c.cable == core.cable && c.end == core.end)).map(|i| i.key.as_str()).collect();
+    let n = beside.iter().position(|k| *k == it.key)?;
+    let ring = if beside.len() > 1 { (cable.diameter - it.diameter).max(0.0) / 2.0 } else { 0.0 };
+    let (e1, turn) = (any_across(out), n as f32 / beside.len() as f32 * std::f32::consts::TAU);
+    let from = add(at, add(scale(e1, ring * turn.cos()), scale(cross(out, e1), ring * turn.sin())));
+    let on = if dot(sub(next, at), out) >= 0.0 { out } else { norm(sub(next, at)) };
+    Some((view(from), sub(view(add(from, scale(on, cell))), view(from))))
 }
 
 /// How the core of the cable `cable` looks at the connection point `at`.
@@ -80,7 +140,7 @@ pub(super) fn core_end(prj: &Project, an: &Analysis, cable: &str, at: &str) -> s
     super::terminations::core_ends(prj, an, cable)
         .into_iter()
         .find(|(end, _, _)| end == at)
-        .map(|(_, other, cs)| super::scene3d::wire_end(prj, &an.ends, at, &other, &cs, false))
+        .map(|(_, other, cs)| super::scene3d::wire_end(prj, &an.ends, at, &other, &cs))
         .unwrap_or_default()
 }
 
@@ -97,6 +157,21 @@ fn tied_on(prj: &Project, it: &openecraft_core::routing3d::RoutedItem, leg: Opti
 fn core_diameter(it: &openecraft_core::routing3d::RoutedItem, diameter: f32) -> f32 {
     let cores_at = it.ends.iter().map(|e| e.cores.len()).max().unwrap_or(0).max(2) as f32;
     ((diameter - 2.0) / (1.2 * (1.0 + 0.5 * cores_at).sqrt())).clamp(0.2 * diameter, 0.5 * diameter)
+}
+
+/// The directions a route leaves its ends `at` in, `cell` long, seen through `view`; zero
+/// where it has no end, or its cores part there.
+fn ways_out(it: &openecraft_core::routing3d::RoutedItem, at: [Option<&[f32; 3]>; 2], cell: f32, view: &dyn Fn([f32; 3]) -> [f32; 3]) -> [[f32; 3]; 2] {
+    [0, 1].map(|end| match (at[end], it.ends[end].leave.filter(|_| it.ends[end].cores.is_empty())) {
+        (Some(q), Some(d)) => sub(view(add(*q, openecraft_core::parts::vec3::scale(d, cell))), view(*q)),
+        _ => [0.0; 3],
+    })
+}
+
+/// The keys of the routes laid by hand, drawn where their control points lie.
+fn laid_by_hand(prj: &Project, an: &Analysis) -> std::collections::HashSet<String> {
+    let hands = routing3d::manual::hands(&prj.layout, &|k| an.routing.item(k).is_some());
+    routing3d::manual::by_hand(&hands).map(|(k, _)| k.clone()).collect()
 }
 
 /// What [`fan_out`] tells: the points of the cable's way it keeps, those it goes on with
@@ -357,6 +432,10 @@ pub(super) struct Handle {
     pub moving: bool,
     /// The route is being searched again through it.
     pub pending: bool,
+    /// The arrow keys move it.
+    pub selected: bool,
+    /// The route goes over to the one it follows there, or leaves it.
+    pub joint: Option<Joint>,
 }
 
 /// A control point being moved: the route, its number, where it is moved to (layout
@@ -369,6 +448,8 @@ pub(super) struct ControlDrag {
     pub at: [f32; 3],
     pub from: [f32; 3],
     pub view: Option<([f32; 3], f32)>,
+    /// One on a surface: the control point it becomes.
+    pub point: Option<openecraft_core::model::routing3d::ControlPoint>,
 }
 
 /// A cable or tube right-clicked: its key, the point of it clicked (layout coordinates)
@@ -421,7 +502,18 @@ pub(super) fn handle_near(handles: &[(Pos2, Handle)], s: Pos2) -> Option<Handle>
 /// The control points a wire, cable or tube is led through (added and moved in the
 /// views) in its properties: how many, a button to remove them, whether it passes them.
 pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, it: &routing3d::RoutedItem) {
-    let controls = routing3d::control_points(prj, &it.key).len();
+    super::hand_ui::hand_summary(ui, prj, an, it);
+    let set = routing3d::manual::control(&prj.layout, &it.key).filter(|c| c.follow.is_none() || c.joined()).map_or(0, |c| c.points.len());
+    let controls = set;
+    if controls == 0 && it.follows.is_some() {
+        if ui.small_button(tr("Route automatically")).clicked() {
+            let _ = routing3d::remove_control(prj, &it.key, None);
+        }
+        if let Some(e) = it.control_error.as_ref().filter(|_| !an.routes_pending) {
+            ui.colored_label(crate::style::warning(), e);
+        }
+        return;
+    }
     if controls == 0 {
         ui.label(RichText::new(tr("Right-click the route to add a control point, then drag it")).weak());
         return;
@@ -437,6 +529,8 @@ pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysi
             Some(e) => ui.colored_label(crate::style::error(), e),
             None => ui.colored_label(crate::style::error(), tr("Not led through its control points: see the messages")),
         };
+    } else if let Some(e) = it.control_error.as_ref().filter(|_| !an.routes_pending) {
+        ui.colored_label(crate::style::warning(), e);
     }
 }
 
@@ -445,9 +539,14 @@ pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysi
 /// through it an arc runs round it.
 pub(super) fn draw_handle(painter: &egui::Painter, s: Pos2, h: &Handle) {
     let color = if h.ok { wire_highlight() } else { crate::style::error() };
-    let fill = if h.moving { color } else { Color32::WHITE };
+    let fill = if h.moving || h.selected { color } else { Color32::WHITE };
     painter.circle(s, crate::env::grip_size() * 0.8, fill, Stroke::new(2.0, color));
-    painter.text(s + egui::vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, (h.index + 1).to_string(), egui::FontId::proportional(11.0), color);
+    let number = match h.joint {
+        None => (h.index + 1).to_string(),
+        Some(Joint::From) => tr_fmt!("{} · follows from here", h.index + 1),
+        Some(Joint::To) => tr_fmt!("{} · follows up to here", h.index + 1),
+    };
+    painter.text(s + egui::vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, number, egui::FontId::proportional(11.0), color);
     if h.pending {
         let start = painter.ctx().input(|i| i.time) as f32 * 6.0;
         let arc: Vec<Pos2> = (0..=16).map(|k| start + k as f32 * 0.25).map(|a| s + 10.0 * egui::vec2(a.cos(), a.sin())).collect();
@@ -507,7 +606,7 @@ impl PanelUi {
         let height = self.path_height;
         let points = self.path_points.drain(..).map(|q| e.plate_point(q, height)).collect();
         let name = format!("P{}", e.paths.len() + 1);
-        e.paths.push(RoutingPath { id, name, kind: self.path_kind, points, width: self.path_width, classes: Vec::new(), reserve: 0.0, face: None });
+        e.paths.push(RoutingPath { id, name, kind: self.path_kind, points, width: self.path_width, ..Default::default() });
         id
     }
 
@@ -611,7 +710,7 @@ impl PanelUi {
     /// The routes drawn by [`Self::draw_routes_2d`] on the face shown: cables and tubes,
     /// wires on the faces of a room (on the plate they are drawn with the wiring).
     pub(super) fn drawn_2d(&self, it: &routing3d::RoutedItem) -> bool {
-        it.kind != RouteKind::Wire || (self.face != Face::Plate && it.wire.is_some() && it.routed())
+        it.kind != RouteKind::Wire || it.core.is_some() || (self.face != Face::Plate && it.wire.is_some() && it.routed())
     }
 
     /// The key of the route whose control points are edited: the selected cable or tube,
@@ -665,9 +764,15 @@ impl PanelUi {
         let Some(key) = self.control_key(an) else { return Vec::new() };
         let key = key.as_str();
         let Some(c) = prj.layout.controls.iter().find(|c| c.key == key) else { return Vec::new() };
-        let put = routing3d::control_points(prj, key);
-        let passed = an.routing.item(key).map(|i| i.controls.clone()).unwrap_or_default();
-        let shown = passed.len() == put.len();
+        let item = an.routing.item(key);
+        // One that follows another route all its way is not led by its own.
+        if c.follow.is_some() && !c.joined() && item.is_none_or(|i| i.follows.is_some() || i.controls.is_empty()) {
+            return Vec::new();
+        }
+        let half = item.map_or(0.0, |i| i.diameter / 2.0);
+        let passed = item.map(|i| i.controls.clone()).unwrap_or_default();
+        let missed = item.map(|i| i.missed.clone()).unwrap_or_default();
+        let shown = passed.len() == c.points.len();
         let pending = self.control_pending(an, key);
         c.points
             .iter()
@@ -675,8 +780,9 @@ impl PanelUi {
             .filter_map(|(index, p)| {
                 let enclosure = prj.layout.enclosures.iter().position(|e| e.id == p.enclosure)?;
                 let moved = self.control_drag.as_ref().filter(|d| d.key == key && d.index == index).map(|d| d.at);
-                let at = moved.or_else(|| shown.then(|| passed[index])).or_else(|| put.get(index).copied())?;
-                Some(Handle { index, at, enclosure, ok: shown || pending, moving: moved.is_some(), pending })
+                let at = moved.or_else(|| (shown && !pending).then(|| passed[index])).or_else(|| routing3d::manual::shown_at(prj, p, half))?;
+                let selected = self.hand.marker == Some(index);
+                Some(Handle { index, at, enclosure, ok: pending || (shown && !missed.contains(&index)), moving: moved.is_some(), pending, selected, joint: p.joint })
             })
             .collect()
     }
@@ -686,13 +792,20 @@ impl PanelUi {
     pub(super) fn control_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
         let Some(menu) = self.route_menu.clone() else { return };
         if self.control_key(an).as_ref() != Some(&menu.key) {
+            // A wire to the door: led by commands, but it can follow another one.
+            if self.follow_key(an).as_ref() == Some(&menu.key) {
+                let follows = routing3d::manual::control(&prj.layout, &menu.key).and_then(|c| c.follow.as_ref()).map(|f| f.to_string());
+                self.follow_menu(ui, prj, an, &menu, follows.as_deref());
+                ui.separator();
+            }
             return;
         }
         let add = ui.button(tr("Add control point")).on_hover_text(tr("Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything"));
         if add.clicked() {
-            self.status = match routing3d::add_control(prj.write(), &an.routing, &menu.key, menu.at) {
+            self.status = match routing3d::manual::insert_near(prj.write(), &an.routing, &menu.key, menu.at) {
                 Ok(n) => {
                     self.control_watch = Some((menu.key.clone(), an.id));
+                    self.hand.marker = Some(n);
                     tr_fmt!("Control point {} added to {}: routing again…", n + 1, menu.key)
                 }
                 Err(e) => e,
@@ -707,11 +820,7 @@ impl PanelUi {
                 ui.close();
             }
         }
-        let any = prj.layout.controls.iter().any(|c| c.key == menu.key);
-        if ui.add_enabled(any, egui::Button::new(tr("Remove all control points"))).clicked() {
-            let _ = routing3d::remove_control(prj.write(), &menu.key, None);
-            ui.close();
-        }
+        self.hand_menu(ui, prj, an, &menu);
         ui.separator();
     }
 
@@ -719,6 +828,11 @@ impl PanelUi {
     /// through it again.
     pub(super) fn drop_control(&mut self, prj: &mut Project, an: &Analysis) {
         let Some(d) = self.control_drag.take() else { return };
+        if let Some(point) = d.point {
+            self.drop_marker(prj, an, &d, point);
+            return;
+        }
+        self.hand.marker = Some(d.index);
         self.status = match routing3d::move_control(prj, &d.key, d.index, d.at) {
             Ok(()) => {
                 self.control_watch = Some((d.key.clone(), an.id));
@@ -748,6 +862,10 @@ impl PanelUi {
         let Some(it) = an.routing.item(&key) else { return };
         self.status = match &it.control_error {
             Some(e) => e.clone(),
+            None if it.follows.is_some() => {
+                let leader = it.follows.as_ref().and_then(|l| an.routing.item(l)).map(|l| l.label.clone()).unwrap_or_default();
+                tr_fmt!("{} {} runs beside {}: {} mm", it.kind.title(), it.label, leader, format!("{:.0}", it.length))
+            }
             None if !it.controls.is_empty() => tr_fmt!("{} {} is led through its control points: {} mm", it.kind.title(), it.label, format!("{:.0}", it.length)),
             None => return,
         };
@@ -755,6 +873,9 @@ impl PanelUi {
 
     /// Selects a cable or tube: the properties show it, the status its length.
     pub(super) fn select_route(&mut self, an: &Analysis, key: &str) {
+        if self.selected_route.as_deref() != Some(key) {
+            self.hand.marker = None;
+        }
         self.status = an.routing.item(key).map(|i| format!("{} {}  {:.0} mm", i.kind.title(), i.label, i.length)).unwrap_or_default();
         self.selected_route = Some(key.to_string());
         self.selected_wire = None;
@@ -845,8 +966,10 @@ impl PanelUi {
 
     /// Lines of the 3D routing in view coordinates (`to_view`: layout to view
     /// coordinates, through a room for points of the room): routing paths and reservations of the enclosures shown, the routed
-    /// cables and tubes, and the wires when they are routed in 3D.
-    pub(super) fn routing_lines_3d(&self, prj: &Project, an: &Analysis, shown: &[usize], to_view: &dyn Fn(Option<usize>, [f32; 3]) -> [f32; 3], selected_wire: Option<usize>) -> Vec<RouteLine> {
+    /// cables and tubes, and the wires when they are routed in 3D. They are drawn as they
+    /// are when nothing is selected; the wire and the cable or tube that are drawn only while
+    /// they are selected are `selected_wire` and `selected_route`.
+    pub(super) fn routing_lines_3d(&self, prj: &Project, an: &Analysis, shown: &[usize], to_view: &dyn Fn(Option<usize>, [f32; 3]) -> [f32; 3], selected_wire: Option<usize>, selected_route: Option<&str>) -> Vec<RouteLine> {
         let pos = openecraft_core::panel::positions(&prj.layout);
         let mut out = Vec::new();
         for &k in shown {
@@ -855,7 +978,7 @@ impl PanelUi {
             for path in &e.paths {
                 let selected = self.selected_object == Some(path.id);
                 let color = if path.face.is_some() { PIPE_COLOR } else { PATH_COLOR };
-                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, as_is: false, tied: false, leave: [[0.0; 3]; 2], ends: Default::default() });
+                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
             }
             for r in &e.reservations {
                 let color = match r.mode {
@@ -879,35 +1002,38 @@ impl PanelUi {
                     ((0, 1, 0), (0, 1, 1)),
                     ((1, 1, 0), (1, 1, 1)),
                 ] {
-                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, as_is: false, tied: false, leave: [[0.0; 3]; 2], ends: Default::default() });
+                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default() });
                 }
             }
         }
         // Where lines pass a cable gland or wall penetration: line and point (the one
         // before it, the next one behind it).
         let mut through: Vec<(usize, usize)> = Vec::new();
+        let by_hand = laid_by_hand(prj, an);
         for it in an.routing.items.iter().filter(|i| i.routed() && i.enclosures.iter().any(|k| shown.contains(k))) {
             // Wires routed in 3D as wires; cables and tubes in the colour of their class,
             // as thick as they are.
-            let (color, stripe, width, diameter, selected, target) = match (it.kind, it.wire) {
+            // Selected, a cable or tube is twice as wide, its cores too.
+            let (color, stripe, width, diameter, looks, target) = match (it.kind, it.wire) {
                 (RouteKind::Wire, Some(wi)) if openecraft_core::routing3d::wire_in_3d(&prj.layout, &an.wiring[wi]) => {
-                    let selected = selected_wire == Some(wi);
                     let done = self.done_wires.contains(&an.wiring[wi].key());
-                    if !self.show_wires && !selected && !done {
+                    if !self.show_wires && selected_wire != Some(wi) && !done {
                         continue;
                     }
                     let wire = &an.wiring[wi];
-                    let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, selected, done, selected_wire.is_some());
-                    (color, stripe, width, openecraft_core::harness::outer_diameter(&wire.cross_section), selected, RouteRef::Wire(wi))
+                    let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, false, done, false);
+                    let looks = super::scene3d::wire_looks(super::WireColors::of(prj), &wire.color, done);
+                    (color, stripe, width, openecraft_core::harness::outer_diameter(&wire.cross_section), looks, RouteRef::Wire(wi))
                 }
+                // A core of a stripped cable: in its colour, as thick as it is.
+                (RouteKind::Wire, _) if it.core.is_some() && (self.show_wires || selected_route == Some(it.key.as_str())) => core_look(prj, it),
                 (RouteKind::Wire, _) => continue,
                 _ => {
-                    let selected = self.selected_route.as_deref() == Some(it.key.as_str());
-                    if !self.show_wires && !selected {
+                    if !self.show_wires && selected_route != Some(it.key.as_str()) {
                         continue;
                     }
-                    let (color, width) = if selected { (wire_highlight(), 4.0) } else { (class_color(it.class), 2.0) };
-                    (color, None, width, it.diameter, selected, RouteRef::Item(it.key.clone()))
+                    let (color, width) = (class_color(it.class), 2.0);
+                    (color, None, width, it.diameter, super::scene3d::Looks { least: [2.0 * width, width], dimmed: (color, None) }, RouteRef::Item(it.key.clone()))
                 }
             };
             // Leg by leg; legs through an enclosure not shown are left out, legs shown one
@@ -934,18 +1060,17 @@ impl PanelUi {
                 };
                 let tied = tied_on(prj, it, leg, diameter);
                 // The way out of the ends of the route (not where the cores part there).
-                let mut leave = [[0.0; 3]; 2];
-                for (end, q) in [(0, points.first().filter(|_| s == 0)), (1, points.last().filter(|_| s == last))] {
-                    if let (Some(q), Some(d)) = (q, it.ends[end].leave.filter(|_| it.ends[end].cores.is_empty())) {
-                        let cell = prj.layout.routing.grid.max(if in_room { openecraft_core::routing3d::room::ROOM_GRID } else { 5.0 });
-                        leave[end] = sub(to_view(leg, add(*q, openecraft_core::parts::vec3::scale(d, cell))), to_view(leg, *q));
-                    }
-                }
+                let cell = prj.layout.routing.grid.max(if in_room { openecraft_core::routing3d::room::ROOM_GRID } else { 5.0 });
+                let mut leave = ways_out(it, [points.first().filter(|_| s == 0), points.last().filter(|_| s == last)], cell, &|q| to_view(leg, q));
                 // A wire's ends at the ends of the route (not into an enclosure not shown).
-                let ends = [(0, s == 0), (1, s == last)].map(|(k, at_end)| if at_end && it.wire.is_some() && it.ends[k].item.is_some() && it.ends[k].cores.is_empty() { route_end(prj, an, it, k, selected_wire.is_some() && !selected) } else { Default::default() });
+                let core = it.core.as_ref().filter(|_| s == last).map(|c| core_end(prj, an, &c.cable, it.key.split_once('|').map_or("", |k| k.1)));
+                let ends = [(0, s == 0), (1, s == last)].map(|(k, at_end)| if let Some(look) = core.clone().filter(|_| k == 1) { look } else if at_end && it.wire.is_some() && it.ends[k].item.is_some() && it.ends[k].cores.is_empty() { route_end(prj, an, it, k) } else { Default::default() });
                 let mut points: Vec<[f32; 3]> = points.iter().map(|q| to_view(leg, *q)).collect();
                 let mut bends = bends.to_vec();
                 bends.resize(points.len(), 0.0);
+                // (A core begins in the sheath of its cable, not in a connection point.)
+                let into = [0, 1].map(|k| if (it.wire.is_some() || (it.core.is_some() && k == 1)) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
+                out_of_sheath(an, it, cell, &|q| to_view(leg, q)).filter(|_| s == 0).into_iter().for_each(|out| (points[0], leave[0]) = out);
                 // The cores part a little before the devices at the ends of the first and the
                 // last stretch, each into its connection point.
                 let (mut cores, mut core_pins): (Vec<Vec<[f32; 3]>>, Vec<String>) = Default::default();
@@ -976,7 +1101,8 @@ impl PanelUi {
                     }
                 }
                 for (c, pin) in cores.into_iter().zip(core_pins) {
-                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe: None, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: target.clone(), as_is: true, tied: false, leave: [[0.0; 3]; 2], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
+                    let (color, stripe, looks) = fan_look(prj, an, &it.key, &pin, (color, looks));
+                    out.push(RouteLine { bends: vec![0.0; c.len()], points: c, color, stripe, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
                 }
                 let index = match joined {
                     Some((prev, index)) if prev + 1 == s => {
@@ -1004,11 +1130,11 @@ impl PanelUi {
                             line.rest = rest;
                         }
                         (line.tied, line.below) = (line.tied || tied, line.below.min(below));
-                        (line.leave[1], line.ends[1]) = (leave[1], ends[1].clone());
+                        (line.leave[1], line.into[1], line.ends[1]) = (leave[1], into[1], ends[1].clone());
                         index
                     }
                     _ => {
-                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: selected, target: target.clone(), as_is: false, tied, leave, ends: ends.clone() });
+                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand.contains(&it.key), tied, layer: routing3d::manual::layer(&prj.layout, &it.key), leave, into, ends: ends.clone() });
                         out.len() - 1
                     }
                 };
@@ -1026,12 +1152,12 @@ impl PanelUi {
         let here: Vec<usize> = (0..r.items.len()).filter(|&i| r.items[i].enclosures.contains(&ei) || r.items[i].ends.iter().any(|e| e.enclosure == Some(ei))).collect();
         let open = self.selected_route.is_some() || self.selected_object.is_some();
         egui::CollapsingHeader::new(tr("3D routing")).id_salt("routing3d").default_open(open).show(ui, |ui| {
-            let count = |k: RouteKind| here.iter().filter(|&&i| r.items[i].kind == k && r.items[i].routed()).count();
+            let count = |k: RouteKind| here.iter().filter(|&&i| r.items[i].kind == k && r.items[i].core.is_none() && r.items[i].routed()).count();
             ui.label(tr_fmt!("{} wires, {} cables and {} tubes routed", count(RouteKind::Wire), count(RouteKind::Cable), count(RouteKind::Tube)));
             let bundles = r.bundles.iter().filter(|b| b.items.iter().any(|i| here.contains(i))).count();
             let ties: usize = r.bundles.iter().filter(|b| b.items.iter().any(|i| here.contains(i))).map(|b| b.ties.len()).sum();
             ui.label(tr_fmt!("{} bundles, {} branch points, {} cable ties", bundles, r.branches.len(), ties));
-            for &i in here.iter().filter(|&&i| !r.items[i].routed() && r.items[i].kind != RouteKind::Wire) {
+            for &i in here.iter().filter(|&&i| !r.items[i].routed() && (r.items[i].kind != RouteKind::Wire || r.items[i].core.is_some())) {
                 ui.colored_label(Color32::from_rgb(220, 120, 0), format!("{} {}: {}", r.items[i].kind.title(), r.items[i].label, r.items[i].status_text()));
             }
             ui.separator();
@@ -1052,6 +1178,7 @@ impl PanelUi {
                 }
             });
             if let Some(key) = pick {
+                self.hand.marker = None;
                 self.selected_route = key;
                 self.selected_wire = None;
             }
@@ -1100,7 +1227,7 @@ impl PanelUi {
         ui.horizontal(|ui| {
             ui.label(tr("Laying in rooms"));
             let default = prj.layout.routing.laying;
-            let own = prj.layout.laying.get(&it.key).copied();
+            let own = prj.layout.laying.get(it.key.as_str()).copied();
             let shown = own.map_or_else(|| tr_fmt!("As the rules say ({})", tr(default.title())), |l| tr(l.title()).to_string());
             let mut choice = own;
             egui::ComboBox::from_id_salt("rlaying").selected_text(shown).show_ui(ui, |ui| {
@@ -1111,8 +1238,8 @@ impl PanelUi {
             });
             if choice != own {
                 match choice {
-                    Some(l) => prj.layout.laying.insert(it.key.clone(), l),
-                    None => prj.layout.laying.remove(&it.key),
+                    Some(l) => prj.layout.laying.insert(it.key.as_str().into(), l),
+                    None => prj.layout.laying.remove(it.key.as_str()),
                 };
             }
         })
@@ -1313,6 +1440,14 @@ impl PanelUi {
                     ui.label(tr("Length"));
                     ui.label(format!("{:.0} mm", path.length()));
                     ui.end_row();
+                    if path.face.is_none() {
+                        ui.label(tr("Set length"));
+                        ui.add(egui::DragValue::new(&mut path.length).speed(1.0).range(0.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Length counted for wires and hoses between cable ducts, in mm (0: as drawn)"));
+                        ui.end_row();
+                    }
+                    ui.label("");
+                    ui.checkbox(&mut path.closed, tr("Closed: nothing is routed along it"));
+                    ui.end_row();
                 });
             }
         }
@@ -1431,6 +1566,8 @@ fn rules(ui: &mut egui::Ui, prj: &mut Project) {
     let r = &mut prj.layout.routing;
     egui::CollapsingHeader::new(tr("Routing rules")).id_salt("rrules").show(ui, |ui| {
         ui.checkbox(&mut r.wires_3d, tr("Route wires in 3D")).on_hover_text(tr("Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate"));
+        ui.checkbox(&mut r.fill_from_floor, tr("Fill cable ducts from the floor up")).on_hover_text(tr("The wires lie on the floor of the cable ducts, row on row; otherwise as high as they come through the walls"));
+        ui.checkbox(&mut r.hinge_loop, tr("Work out the loop at the door hinge")).on_hover_text(tr("Wires to the door run straight out of their connection points and in a loop round the hinge, with its real length; otherwise the loop counts as 150 mm. Wires led by hand always do"));
         egui::Grid::new("rrulesgrid").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             let row = |ui: &mut egui::Ui, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, suffix: &str, tip: &str| {
                 ui.label(label);
@@ -1441,6 +1578,7 @@ fn rules(ui: &mut egui::Ui, prj: &mut Project) {
                 ui.end_row();
             };
             row(ui, tr("Grid"), &mut r.grid, 5.0..=200.0, " mm", tr("Edge length of the routing grid: smaller is finer and slower"));
+            row(ui, tr("Control point grid"), &mut r.point_grid, 0.0..=100.0, " mm", tr("The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none"));
             row(ui, tr("Clearance"), &mut r.clearance, 0.0..=100.0, " mm", tr("Distance from devices, rails and busbars"));
             row(ui, tr("Free air factor"), &mut r.free_factor, 1.0..=20.0, "", tr("A way through free air costs this many times the way in a duct or routing path"));
             row(ui, tr("Segregation"), &mut r.segregation, 0.0..=1000.0, " mm", tr("Distance of signals and fluids from power"));

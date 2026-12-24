@@ -14,7 +14,7 @@ mod glyphs;
 
 use openecraft_canvas::{editor, handles, jobs, panel_ui};
 use openecraft_session::session;
-use openecraft_panes::{io, mounting_ui, wiring_ui, parts_ui, insert_center, plugin_commands, frame_stats, recent, stored, vault, assistant, updater, autosave, browser_projects, shutdown};
+use openecraft_panes::{io, mounting_ui, wiring_ui, parts_ui, insert_center, plugin_commands, frame_stats, recent, stored, vault, assistant, updater, autosave, parts_folders, browser_projects, shutdown};
 use openecraft_remote::{remote, startup, server_save};
 use openecraft_shell::{commands, dock, gestures, monitors, page_views, pane_windows, projects, ribbon, shortcuts, style, workspaces};
 
@@ -23,6 +23,7 @@ fn main() -> eframe::Result {
     env_logger::init();
     io::install_computer();
     io::install_ids();
+    openecraft_client::pins::install();
     io::install_settings();
     // `--system-title-bar` keeps the title bar of the system from the start and turns its
     // setting on: for graphics drivers that draw the window shifted without it (#339).

@@ -109,14 +109,37 @@ pub struct Updated {
     pub updated: usize,
     /// Boxes on released pages (not changed).
     pub locked: usize,
+    /// Boxes on pages another user of a shared project has locked (not changed).
+    pub held: usize,
     pub missing: Vec<String>,
+    /// Names of the pages whose boxes were updated, in page order.
+    pub pages: Vec<String>,
+}
+
+/// Files the row of the tag `from` under `to`, unless `to` has one.
+fn give_back<T>(rows: &mut crate::model::by_device::ByDevice<T>, from: &str, to: &str) {
+    if let Some(row) = rows.remove(from) {
+        rows.entry(to.to_string()).or_insert(row);
+    }
 }
 
 /// Replaces the items of every outdated box by the macro's new content (placeholders
 /// filled with the box's values) at the top left corner of its old area.
 pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
+    update_macro(prj, lib, None)
+}
+
+/// [`update`] for the boxes of the macro `name` only (`None`: of every macro).
+pub fn update_macro(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>) -> Updated {
+    update_except(prj, lib, name, &BTreeSet::new())
+}
+
+/// [`update_macro`] leaving the boxes on the pages `held` (ids: locked by another user of a
+/// shared project) as they are, counted in [`Updated::held`].
+pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, held: &BTreeSet<u64>) -> Updated {
     let mut res = Updated::default();
-    let todo: Vec<(usize, u64)> = all(prj).into_iter().filter(|(_, b)| state(lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
+    let todo: Vec<(usize, u64)> =
+        all(prj).into_iter().filter(|(_, b)| name.is_none_or(|n| b.name == n) && state(lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
     for (pi, id) in todo {
         let Some(b) = prj.pages[pi].macro_boxes.iter().find(|b| b.id == id).cloned() else { continue };
         let Some(m) = library_macro(lib, &b) else {
@@ -127,6 +150,10 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
         };
         if !prj.pages[pi].is_editable() {
             res.locked += 1;
+            continue;
+        }
+        if held.contains(&prj.pages[pi].id) {
+            res.held += 1;
             continue;
         }
         let clip = m.resolve(&b.values);
@@ -140,15 +167,43 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
             prj.pages[pi].symbols.iter().filter(|s| old.contains(&s.id) && !s.tag.is_empty()).map(|s| (s.sym.clone(), s.pos - at, s.tag.clone(), s.id)).collect();
         let auxiliary: std::collections::BTreeSet<u64> = prj.pages[pi].symbols.iter().filter(|s| old.contains(&s.id) && s.auxiliary).map(|s| s.id).collect();
         ops::delete(&mut prj.pages[pi], &old);
+        let numbering = prj.numbering.clone();
+        let known: BTreeSet<String> = prj.unplaced_tags().map(String::from).collect();
         let ids = ops::paste(prj, pi, &clip, at);
         let mut new = std::collections::BTreeMap::new();
+        let mut back = BTreeMap::new();
         for s in prj.pages[pi].symbols.iter_mut().filter(|s| ids.contains(&s.id) && !s.tag.is_empty()) {
             let rel = s.pos - at;
             if let Some((_, _, tag, old)) = old_tags.iter().find(|(sym, q, ..)| *sym == s.sym && (q.x - rel.x).abs() < 1.0 && (q.y - rel.y).abs() < 1.0) {
+                back.entry(s.tag.clone()).or_insert_with(|| tag.clone());
                 s.set_tag(tag.clone());
                 new.insert(*old, s.id);
             }
         }
+        // A symbol the library added or moved belongs to the device it was pasted with.
+        for s in prj.pages[pi].symbols.iter_mut().filter(|s| ids.contains(&s.id) && !new.values().any(|id| *id == s.id)) {
+            if let Some(tag) = back.get(&s.tag) {
+                s.set_tag(tag.clone());
+            }
+        }
+        // The data of the macro the paste filed under the new tag goes with it: a device that has its own keeps that.
+        let placed = prj.all_tags();
+        back.retain(|from, to| from != to && !known.contains(from) && !placed.contains(from));
+        if !back.is_empty() {
+            for (from, to) in &back {
+                give_back(&mut prj.devices, from, to);
+                give_back(&mut prj.strips, from, to);
+                give_back(&mut prj.plugs, from, to);
+                give_back(&mut prj.plc_cards, from, to);
+            }
+            for owner in prj.devices.values_mut().filter_map(|d| d.values.get_mut("device.material_owner")) {
+                if let Some(to) = back.get(owner.as_str()) {
+                    *owner = to.clone();
+                }
+            }
+            prj.sync_device_ids();
+        }
+        prj.drop_unused_tags(numbering);
         // An auxiliary function stays one beside the main function of its device outside the box.
         let mains: std::collections::BTreeSet<String> = if auxiliary.is_empty() {
             Default::default()
@@ -159,12 +214,19 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
         prj.pages[pi].symbols.iter_mut().filter(|s| again.contains(&s.id) && mains.contains(&s.tag)).for_each(|s| s.auxiliary = true);
         // Further placements of the replaced functions, in the box and elsewhere, stay theirs.
         crate::placements::renumbered(prj, &new);
+        // So do the cores that carry their connections.
+        for c in &mut prj.cables {
+            c.remap_connections(|id| Some(new.get(&id).copied().unwrap_or(id)));
+        }
         let wires = if m.autoconnect { routing::apply_autoconnect_to(prj, pi, &ids, Some(&ids)) } else { Vec::new() };
         if let Some(x) = prj.pages[pi].macro_boxes.iter_mut().find(|x| x.id == id) {
             x.items = ids.into_iter().chain(wires).collect();
             x.source = fingerprint(&m.clip);
         }
         res.updated += 1;
+        if !res.pages.contains(&prj.pages[pi].name) {
+            res.pages.push(prj.pages[pi].name.clone());
+        }
     }
     res
 }

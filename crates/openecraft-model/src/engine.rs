@@ -11,6 +11,7 @@ pub mod log;
 pub mod object;
 pub mod op;
 pub mod replay;
+pub mod resume;
 pub mod stats;
 pub mod tables;
 pub mod txn;
@@ -23,11 +24,15 @@ use crate::model::Project;
 pub use cow::CopyOnWrite;
 pub use ctx::{diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
-pub use object::{copy_objects, find, id_count, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
+pub use object::{copy_objects, find, id_count, kind_on, objects_on, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
 pub use log::{Entry, Kind, Log};
 pub use op::{Change, EngineError, FieldValue, Op, Patch};
-pub use txn::{ClientId, Origin, Txn};
+pub use txn::{Cause, ClientId, Operation, Origin, Txn};
+pub use resume::{Past, Who};
 pub use writes::{Conflict, Writers};
+
+/// The undo steps kept when the settings name no number.
+pub const MAX_STEPS: usize = 200;
 
 pub struct Engine {
     prj: Project,
@@ -190,6 +195,7 @@ impl Engine {
     pub fn name_last(&mut self, client: ClientId, command: &str) {
         if let Some(t) = self.undo.get_mut(&client).and_then(|s| s.last_mut()) {
             t.command = command.into();
+            t.operation = None;
         }
     }
 
@@ -248,6 +254,14 @@ impl Engine {
             return Err(stale(&conflicts));
         }
         self.take_back(txn.clone(), txn, time_ms)
+    }
+
+    /// Whether other clients changed a part of the last step of `client` and left another, which
+    /// [`Engine::undo_rest`] takes back.
+    pub fn can_undo_rest(&self, client: ClientId) -> bool {
+        let Some(txn) = self.next_undo(client).filter(|_| self.writers.shared()) else { return false };
+        let free = |op: &Op| self.writers.op_conflicts(client, op).is_empty();
+        txn.ops.iter().any(free) && !txn.ops.iter().all(free)
     }
 
     /// Undo the rest (AG-23 step 4): takes back the ops of the last step of `client` that no

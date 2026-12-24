@@ -55,12 +55,15 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
     let mut out = CablesOut::default();
     let mut steps = Vec::new();
     let mut used: std::collections::HashMap<String, std::collections::BTreeSet<String>> = Default::default();
-    for w in session.prj.pages.iter().flat_map(|pg| pg.wires.iter()).filter(|w| !w.cable.is_empty()) {
-        used.entry(w.cable.clone()).or_default().insert(w.core.clone());
+    // The cable and core of a wire as its connection reads them from the core rows.
+    let cores = openecraft_core::netlist::wire_cores(&session.analysis.connections);
+    let wires = session.prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.wires.iter().map(move |w| ((pi, w.id), w)));
+    for (cable, core) in wires.map(|(at, w)| cores.get(&at).copied().unwrap_or((&w.cable, &w.core))).filter(|(cable, _)| !cable.is_empty()) {
+        used.entry(cable.to_string()).or_default().insert(core.to_string());
     }
     let mut bus_links: std::collections::HashMap<String, usize> = Default::default();
     for l in session.prj.plc.connections.iter().filter(|l| !l.cable.is_empty()) {
-        *bus_links.entry(l.cable.clone()).or_default() += 1;
+        *bus_links.entry(l.cable.to_string()).or_default() += 1;
     }
     let structure = structure::page_structure(&session.prj.pages[session.page]);
     let mut cables = session.prj.cables.clone();
@@ -96,7 +99,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
                     ui.add_sized([70.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cross_section));
                     ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" m"));
                     ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut c.part).desired_width(120.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.part, 120.0));
                         ui.menu_button("…", |ui| {
                             for p in &cable_parts {
                                 if ui.button(format!("{}  {}", p.number, p.description)).clicked() {

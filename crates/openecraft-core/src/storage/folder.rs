@@ -418,7 +418,7 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
         // Written again in the form of this version only: another program's change is kept.
         let reformed_before = || content.is_some_and(|content| base.reformed_sha256.get(name) == Some(&super::sha256(content)));
         let reformed = base.last.is_none() && wanted.is_some() && (base.reformed.get(name) == wanted.as_ref() || reformed_before());
-        let kind_written = super::older_kind(name).is_some_and(|kind| new.contains_key(&format!("data/{kind}/order.json")));
+        let kind_written = super::older_kind(name).is_some_and(|kind| super::kind_written(kind, &new));
         let old_record = if content.is_none() && is.is_some() && is != was && kind_written { ungrouped(name) } else { None };
         match (wanted.as_ref() != was, is != was) {
             // Another program's record file of an older layout: it goes if its group file holds

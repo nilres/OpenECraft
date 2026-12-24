@@ -20,7 +20,7 @@ fn the_scene_has_walls_door_plate_and_items() {
     assert!(standing > 20.0, "{standing}");
     // The fronts of the door devices stand out of the door as far as their parts say.
     let front = |name: &str| {
-        e.items.iter().filter(|i| i.face == crate::panel::Face::Door && i.tag == name).filter_map(|i| crate::panel::part_by_number(&prj, &i.part)).filter_map(|p| crate::panel::tech_number(p, "Outside")).fold(0.0, f32::max)
+        e.items.iter().filter(|i| i.face == crate::panel::Face::Door && i.tag == name).filter_map(|i| crate::panel::part_by_number(&prj, &i.part)).filter_map(|p| crate::panel::tech_number(&p, "Outside")).fold(0.0, f32::max)
     };
     for x in solids {
         let m = if x.name == "Accessory" { standing } else { 0.0 } + 0.01;
@@ -110,4 +110,75 @@ fn a_line_up_brings_the_enclosures_bayed_beside_it() {
     single.layout.enclosures.truncate(1);
     let e = single.layout.enclosures[0].clone();
     assert_eq!(lineup_solids(&single, &e, true), lineup_solids(&single, &e, false));
+}
+
+#[test]
+fn an_items_pose_has_the_box_of_the_3d_view_on_every_face() {
+    use crate::panel::{poses::pose, Enclosure, Face, MountingPlane, PanelItem};
+    let mut prj = crate::model::Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, ..Default::default() });
+    let plane = |base| MountingPlane { base, x: 20.0, y: 100.0, w: 150.0, h: 400.0, distance: 50.0, thickness: 3.0, ..Default::default() };
+    let sides: Vec<Face> = [Face::Plate, Face::Left, Face::Rear].into_iter().flat_map(|base| panel::add_plane(&mut prj, 0, plane(base)).map(|id| [Face::Plane(id, 0), Face::Plane(id, 1)]).unwrap()).collect();
+    let room = panel::new_room(&mut prj, "+R1", 5000.0, 4000.0, 2500.0);
+    prj.layout.enclosures.push(room);
+    let cabinet = Face::ALL.into_iter().chain([Face::RoofTop]).chain(sides);
+    let room = (0..4).flat_map(|n| [Face::Wall(n), Face::Outside(n)]).chain([Face::Bottom, Face::Roof, Face::RoofTop]);
+    for (ei, face) in cabinet.map(|f| (0, f)).chain(room.map(|f| (1, f))) {
+        for (kind, rotation) in [ItemKind::Device, ItemKind::Accessory, ItemKind::Duct].into_iter().flat_map(|k| [None, Some(panel::PanelRotation::Deg90), Some(panel::PanelRotation::Deg180)].map(|r| (k, r))) {
+            let it = PanelItem { id: 9, kind, face, rotation, x: 30.0, y: 70.0, z: 5.0, w: 40.0, h: 90.0, d: 60.0, ..Default::default() };
+            prj.layout.enclosures[ei].items = vec![it.clone()];
+            let e = &prj.layout.enclosures[ei];
+            let drawn: Vec<_> = enclosure_item_solids(&prj, e).into_iter().filter(|(id, _)| *id == Some(9)).flat_map(|(_, s)| s.triangles).collect();
+            let (p, size) = pose(&prj, e, &it);
+            let posed = box_triangles([0.0; 3], size).into_iter().map(|t| t.map(|v| p.apply(v))).collect::<Vec<_>>();
+            let (a, b) = (crate::parts::vec3::tri_bounds(&drawn), crate::parts::vec3::tri_bounds(&posed));
+            assert!(a.0.iter().chain(&a.1).zip(b.0.iter().chain(&b.1)).all(|(x, y)| (x - y).abs() < 0.01), "{face:?} {kind:?} {rotation:?}: {a:?} {b:?}");
+        }
+    }
+}
+
+/// What the solids of the first enclosure show.
+fn sources(prj: &Project) -> Vec<Source> {
+    scene_sources(prj).swap_remove(0).1
+}
+
+#[test]
+fn a_solid_is_named_by_ids_and_not_by_names_or_places() {
+    use crate::panel::{MountingPlane, PanelItem};
+    let mut prj = demo_project();
+    let bar = |id| crate::manufacturing::CopperBar { id, enclosure: prj.layout.enclosures[0].name.clone(), name: format!("L{id}"), width: 30.0, thickness: 10.0, count: 1, segments: vec![200.0], place: Some(Default::default()), ..Default::default() };
+    let bars = vec![bar(1), bar(2)];
+    prj.layout.manufacturing.bars = bars;
+    let plane = panel::add_plane(&mut prj, 0, MountingPlane { x: 20.0, y: 100.0, w: 150.0, h: 400.0, distance: 50.0, thickness: 3.0, ..Default::default() }).unwrap();
+    let before = sources(&prj);
+    for (i, s) in before.iter().enumerate() {
+        assert!(!before[..i].iter().any(|b| (b.object, &b.role) == (s.object, &s.role)), "two solids are {s:?}");
+        assert_eq!(s.item.is_some(), prj.layout.enclosures[0].items.iter().any(|it| it.id == s.object && s.role.is_empty()), "{s:?}");
+    }
+    assert!(before.contains(&Source::of(plane, "")) && before.contains(&Source::of(1, "copper bar")));
+    // The enclosure renamed and enlarged, its items moved, a new one in front of them.
+    let id = prj.new_id();
+    let e = &mut prj.layout.enclosures[0];
+    (e.name, e.width) = ("+OTHER".into(), e.width + 200.0);
+    for it in &mut e.items {
+        (it.x, it.tag) = (it.x + 10.0, format!("{}X", it.tag));
+    }
+    e.items.insert(0, PanelItem { id, kind: ItemKind::Device, tag: "-K99".into(), w: 20.0, h: 20.0, d: 20.0, ..Default::default() });
+    for b in &mut prj.layout.manufacturing.bars {
+        b.enclosure = "+OTHER".into();
+    }
+    let mut after = sources(&prj);
+    after.retain(|s| *s != Source::item(id, ""));
+    assert_eq!(after, before);
+}
+
+#[test]
+fn the_walls_of_a_room_are_told_apart() {
+    let mut prj = Project::default();
+    let room = panel::new_room(&mut prj, "+R1", 5000.0, 4000.0, 2500.0);
+    prj.layout.enclosures.push(room);
+    let of = sources(&prj);
+    let mut roles: Vec<&str> = of.iter().map(|s| s.role.as_str()).collect();
+    roles.sort_unstable();
+    assert_eq!(roles, ["ceiling", "wall 0", "wall 1", "wall 2", "wall 3"]);
 }

@@ -11,15 +11,15 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Адреса сервера Vault, напр. https://vault.example.com
 Adds the definitions and schemes of a property library file to the project	Додає до проєкту визначення та схеми з файлу бібліотеки властивостей
 Adds the workspaces of another workspace file to a workspace file (created if missing)	Додає робочі простори з іншого файлу робочих просторів до файлу робочих просторів (створюється, якщо його немає)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в поточному форматі; оригінал зберігається поруч
-Agree to write over a project of an older file format at path; the original is kept beside it	Погодитися на перезапис проєкту застарілого формату файлу в path; оригінал зберігається поруч
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Погодитися на перезапис проєкту застарілого формату файлу в поточному форматі; оригінал зберігається поруч; старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Погодитися на перезапис проєкту застарілого формату файлу в path; оригінал зберігається поруч; старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт
 All project files of a folder	Усі файли проєктів із папки
 Also list the code of every object class	Також показати код кожного класу об’єктів
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Також повертати фасети: значення груп, виробників, каталогів, життєвого циклу й технічних даних з їхньою кількістю
 Also save the project in this local file	Також зберегти проєкт у цьому локальному файлі
 Also take over values changed on both sides since the last export	Також переносити значення, змінені з обох сторін після останнього експорту
 Also verify each project (slower)	Також перевіряти кожен проєкт (повільніше)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Застосовує CSV, експортований за допомогою table_get (і змінений в електронній таблиці): змінені клітинки встановлюються
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Застосовує файл CSV або Excel (.xlsx), експортований за допомогою table_get (і змінений в електронній таблиці): змінені клітинки встановлюються
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Застосовує шаблон структури: аспекти сторінок, його позначення та коди його аспектів сторінки (види документів)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Схвалює користувача, який зареєструвався на сервері виробів, щоб він міг увійти (лише адміністратори)
 Archive file (.oecz)	Файл архіву (.oecz)
@@ -33,13 +33,12 @@ CSV or Excel file	Файл CSV або Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Файл CSV або JSON, список з’єднань KiCad (.net) або документ FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Файл CSV, JSON, BMEcat, EPLAN XML або EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Файл CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP
-Cannot run git: {}	Не вдається запустити git: {}
 Catalog data; without id it is derived from the name	Дані каталогу; без ідентифікатора його буде утворено з назви
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Змінює властивості проєкту в багатьох файлах проєктів одночасно (поля name, description, company, creator, date, revision або властивості проєкту)
 Changes the number of a part on the parts server	Змінює номер виробу на сервері виробів
 Check scheme file (JSON)	Файл схеми перевірки (JSON)
 Check-in comment	Коментар до повернення
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Перевіряє файли папки проєкту або розділеного проєкту й називає кожну проблему з файлом і рядком: файли, що не є коректним JSON або містять обидві сторони конфлікту злиття git, хибні або двічі використані ID, ключі, записані більше одного разу, посилання на об'єкти, яких немає у файлах, ID номера клієнта без його файлу в data/clients/ і записи не в тому файлі, який задають їхній ключ або ID. Завершується з помилкою, якщо вони є, і виводить їх у вигляді JSON в останньому рядку
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	Перевіряє файли папки проєкту або розділеного проєкту й називає кожну проблему з файлом і рядком: файли, що не є коректним JSON або містять обидві сторони конфлікту злиття git, хибні або двічі використані ID, ключі, записані більше одного разу, посилання на об'єкти, яких немає у файлах, ID номера клієнта без його файлу в data/clients/ і записи не в тому файлі, який задають їхній ключ або ID. Завершується з помилкою, якщо вони є, і виводить їх у вигляді JSON в останньому рядку Також називає значення, які схема їхнього виду файлу не допускає (skill/schemas/).
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Номер клієнта {} узяли дві робочі копії, комп'ютерів {} і {}: перервіть злиття, виконайте resolve_client_clash у копії однієї з цих двох гілок і зробіть коміт, потім виконайте злиття знову (злиття, а не rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоїть лише перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Зіставлення стовпців {код поля: назва стовпця} (додається до зіставлення профілю)
@@ -48,16 +47,14 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Натомість експорт конектора: erp, pdm, plm, ecad, mcad, procurement, wiring_machine або exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Підключається до Autodesk Vault (Vault Data API, Vault Professional 2025.2 або новіший): входить з обліковим записом Vault або використовує маркер доступу й показує підключення
 Convert the archive with convert_project first	Спочатку перетворіть архів за допомогою convert_project
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Перетворює проєкт у поточний формат файлу або в іншу форму зберігання: файл проєкту, розділений проєкт (папка для системи керування версіями) або архів
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Перетворює проєкт у поточний формат файлу або в іншу форму зберігання: файл проєкту, розділений проєкт (папка для системи керування версіями) або архів; старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт
 Copies a workspace of a workspace file under a new name	Копіює робочий простір із файлу робочих просторів під новою назвою
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Копіює сторінки іншого файлу проєкту до цього проєкту з новими ідентифікаторами, відображаючи їх за стандартом цього проєкту: символи, вироби, рамки, основні написи, схеми звітів і шари з тією самою назвою залишаються цього проєкту; копіюються лише відсутні. Сторінки компонування шафи та будівель, вибрані за структурою, пропускаються
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Копіює проєкти до папки, увесь проєкт або його частину (scope); без files копіюється відкритий проєкт
 Creates a new project (optionally the demo project) and saves it if a path is given	Створює новий проєкт (за бажанням демонстраційний проєкт) і зберігає його, якщо вказано шлях
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Створює або змінює каталог на сервері виробів (ідентифікатор, назва, виробник, версія, опис)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Створює або змінює блок звітів (сторінки звітів, що генеруються разом, напр. одна схема клем на колодку)
 Creates or changes a user of the parts server (administrators only)	Створює або змінює користувача сервера виробів (лише адміністратори)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Створює або замінює виріб на сервері виробів (той самий JSON, що й parts_get; відсутні поля порожні)
-Creates or replaces a report scheme	Створює або замінює схему звіту
 DWG file	Файл DWG
 DXF file	Файл DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro або Other (за замовчуванням: за назвою файлу)
@@ -104,12 +101,9 @@ Folder id (default root)	Ідентифікатор папки (за замов�
 Folder the copies go into	Папка, до якої потрапляють копії
 Folder with project files	Папка з файлами проєктів
 Folder with project files (instead of a database; default: the current folder)	Папка з файлами проєктів (замість бази даних; типово: поточна папка)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Функція (=) згенерованих сторінок
 Further parameters of the export as name=value, separated by commas	Додаткові параметри експорту у вигляді назва=значення через кому
 GSDML or ESI file	Файл GSDML або ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Генерує сторінку схеми для кожного запланованого пристрою, що має макрос сторінки й ще не є на схемі
-Generates the pages of the report blocks again (replacing the pages they generated before)	Повторно генерує сторінки блоків звітів (замінюючи раніше згенеровані ними сторінки)
 Git revision of the other side (default: the upstream branch of the current one)	Ревізія git іншої сторони (типово: upstream-гілка поточної)
 Give a device tag	Вкажіть позначення пристрою
 Give either template or path	Вкажіть або template, або path
@@ -118,7 +112,6 @@ Give the project (path) or its files (files)	Вкажіть проєкт (path) 
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Задає виробу проєкту світлорозподіл його виробника з файлу EULUMDAT (.ldt) або IES (.ies); розрахунок освітлення використовує його для кожного світильника з цим виробом
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Надає користувачу або групі роль для виробника (області) сервера виробів, з deny позбавляє її прав, з revoke вилучає призначення (лише адміністратори)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Задає ділянці рік погоди з файлу погоди (EPW) для денного світла приміщень протягом року (calculate_daylight_year); виводить денне світло ділянки, як set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Групи для генерування, символи підстановки дозволено (-X*, -W1); порожньо: усі
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Передає робочий простір із файлу робочих просторів редактору цього комп'ютера, який відкриває його під час наступного запуску та зберігає як збережений робочий простір
 History entries kept per part (default: the setting of the server)	Кількість записів журналу, що зберігаються для виробу (типово: налаштування сервера)
 Id of a file (file_id of vault_browse) that gets a new version	Ідентифікатор файлу (file_id з vault_browse), що отримає нову версію
@@ -135,7 +128,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Імпортує коментарі, які рецензент зробив в експорті проєкту у PDF (нотатки, текстові поля, виділення, фігури, відповіді), у шар рецензування; раніше імпортовані коментарі пропускаються
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Вставляє макрос із файлу бібліотеки макросів: макрос вікна — на сторінку як рамку макросу, макрос сторінки — як нову сторінку після неї
 Inserts an edited subproject: its pages replace the pages taken out	Вставляє відредагований підпроєкт: його сторінки замінюють винесені сторінки
-Invalid form: {}	Недійсна форма: {}
 Keep the file checked out after the check-in	Залишити файл отриманим для редагування після повернення
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Тип сервера: OpenECraft (сервер виробів) або Eplan (EPLAN Data Portal: лише пошук і читання, маркер – персональний маркер доступу облікового запису EPLAN)
 LDT or IES file	Файл LDT або IES
@@ -156,7 +148,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Завантажені плагіни (вбудовані та з папок плагінів --plugins / OPENECRAFT_PLUGINS) з їхніми командами, перевірками, звітами та експортами; вмикає або вимикає один із них для цього сеансу
 Local file to put into the vault	Локальний файл для поміщення у сховище
 Local groups of the user, separated by commas	Локальні групи користувача через кому
-Location (+) of the generated pages	Розташування (+) згенерованих сторінок
 Macro library file (JSON, exported by the editor)	Файл бібліотеки макросів (JSON, експортований редактором)
 Macro library file (JSON; created if missing)	Файл бібліотеки макросів (JSON; створюється, якщо відсутній)
 Macro {} is a page macro	Макрос {} — макрос сторінки
@@ -171,19 +162,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Назва імпортера (типово: вибирається за розширенням)
 Name of the knowledge vault (default Vault)	Назва сховища (за замовчуванням Vault)
 Name of the pane	Назва панелі
+Name of the project on the project server	Назва проєкту на сервері проєктів
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Назва системи для вибору; none = літери символів, без перевірки
 Name of the template (default: its template name, otherwise the project name)	Назва шаблону (за замовчуванням: його назва шаблону, інакше назва проєкту)
 Name of the workspace	Назва робочого простору
 Names of the workspaces, separated by commas (default: all)	Назви робочих просторів через кому (типово: усі)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Нові облікові записи чекають схвалення адміністратора (true) або входять одразу (false)
 New file name (save as)	Нове ім’я файлу (зберегти як)
-New pages for every value of the group column (default true)	Нові сторінки для кожного значення стовпця групування (за замовчуванням true)
-New part number	Новий номер виробу
-New report block {} needs a kind	Новий блок звітів {} потребує звіту (kind)
 No grant of {} found	Не знайдено призначень для {}
 No importer named {} (importers: {})	Немає імпортера з назвою {} (імпортери: {})
 No importer reads {} (importers: {})	Жоден імпортер не читає {} (імпортери: {})
 No profile named {}	Немає профілю з назвою {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Сервер проєктів не вибрано: вкажіть його в --project-server або OPENECRAFT_PROJECT_SERVER
 No role {} defined	Роль {} не визначено
 No simulation is running: simulation_step starts one	Симуляцію не запущено: simulation_step запускає її
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Немає папки шаблонів: вкажіть --templates <папка> або задайте OPENECRAFT_TEMPLATES
@@ -197,7 +187,6 @@ Number of hits to skip	Кількість результатів, які слі�
 Only show the changes, write nothing	Лише показати зміни, нічого не записувати
 Only the pages of this report block; default all report pages	Лише сторінки цього блоку звітів; за замовчуванням всі сторінки звітів
 Only the projects that match these search terms	Лише проєкти, що відповідають цим умовам пошуку
-Only this block	Лише цей блок
 Only this device	Лише цей пристрій
 Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
 Only those whose file changed since it was read (default: false)	Лише ті, чий файл змінився від часу читання (типово: false)
@@ -206,6 +195,7 @@ Open it with upgrade and save it, or convert it with convert_project	Відкр�
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Відкриває файл або архів проєкту (файл застарілого формату зберігається лише з upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Відкриває файл або архів проєкту зі сховища; vault_upload без цілі повертає його нову версію
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Відкриває проєкт із сервера проєктів (--project-server, OPENECRAFT_PROJECT_SERVER) з правами, які дає на нього сервер; зміни не надсилаються назад, save_project зі шляхом записує копію
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт; він не має файла, доки save_project не отримає шлях
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price або Modified
 Output file	Вихідний файл
@@ -263,9 +253,6 @@ Replace the project parts by their newer server versions	Замінити вир
 Replacement text	Текст заміни
 Replaces the content of the macro boxes whose macro changed in a macro library file	Замінює вміст рамок макросів, макрос яких змінився у файлі бібліотеки макросів
 Replaces the pages generated before by the page macros of the rules whose condition holds	Замінює раніше згенеровані сторінки макросами сторінок тих правил, умова яких виконується
-Report scheme; empty: the form of the report	Схема звіту; порожньо: форма звіту
-Report the scheme belongs to	Звіт, до якого належить схема
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Звіт, напр. terminal_diagram, terminal_lineup, cable_connections (обов’язково для нового блоку)
 Return all part data instead of a summary	Повертати всі дані виробу замість зведення
 Revision of the change; returns the part as it was	Ревізія зміни; повертає виріб у тому стані
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Права через кому: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +304,19 @@ Text to search for	Текст для пошуку
 The catalog needs a name	Каталогу потрібна назва
 The open project has unsaved changes: save it first or pass discard	Відкритий проєкт має незбережені зміни: спочатку збережіть його або передайте discard
 The part number must not be empty	Номер виробу не може бути порожнім
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Вироби призначені для спільних виробів OpenECraft: кожному потрібна ліцензія
 The parts server has no form library yet	На сервері виробів ще немає бібліотеки форм
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях
 The project has no title blocks, report schemes or plot frames of its own	Проєкт не має власних основних написів, схем звітів чи рамок
 The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом
+The project server has no project {} for this user	На сервері проєктів немає проєкту {} для цього користувача
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторій неглибокий, тож надіслані об'єкти не розпізнати: спершу завантажте історію (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Стан запущеної симуляції: пристрої з напругою, струмом і потужністю, потенціали та зміни стану, що вже відбулися
 The table a pane of a plugin shows of the open project (the panes: plugins)	Таблиця, яку панель плагіна показує для відкритого проєкту (панелі: plugins)
 The value; empty removes the value of the level	Значення; порожнє видаляє значення рівня
 This command needs a project: --project <file>	Ця команда потребує проєкту: --project <файл>
 This computer keeps no record of its working copies	Цей комп'ютер не веде запису своїх робочих копій
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Цей проєкт створено до того, як розміри текстів стали висотами великих літер (ISO 3098): його тексти друкуються приблизно на 11 % більшими. upgrade_text_heights --mode scale зберігає їхню висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Скорочує журнал усіх виробів на сервері виробів, видаляє файли, які більше не використовуються, і стискає базу даних (лише адміністратори)
 Unknown command: {}. Run openecraft-cli help for a list.	Невідома команда: {}. Список показує openecraft-cli help.
 Unknown example {}: see list_examples	Невідомий приклад {}: див. list_examples
@@ -334,11 +324,12 @@ Unknown format {}: give oec, oecp or oecz	Невідомий формат {}: в
 Unknown letter code scheme: {}	Невідома система літерних кодів: {}
 Unknown pane: {}	Невідома панель: {}
 Unknown plugin: {}	Невідомий плагін: {}
+Unknown role: {}	Невідома роль: {}
 Unknown structure template: {}	Невідомий шаблон структури: {}
 Unknown template {}: give a built-in one ({}) or a project file	Невідомий шаблон {}: вкажіть вбудований ({}) або файл проєкту
 Unknown {}: {} (possible: {})	Невідоме значення {}: {} (можливі: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Перетворити проєкт застарілого формату файлу на поточний; оригінал зберігається як <file>.format<N>.bak
-Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Використання: openecraft-cli [--project <файл>] [--server <url>] [--token <токен>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значення>]…\n\nopenecraft-cli mcp        запускає сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показує параметри команди\n\nКоманди:\n
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Перетворити проєкт застарілого формату файлу на поточний; оригінал зберігається як <file>.format<N>.bak; старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт
+Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--trust <code>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Використання: openecraft-cli [--project <файл>] [--server <url>] [--token <токен>] [--trust <код>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значення>]…\n\nopenecraft-cli mcp        запускає сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показує параметри команди\n\nКоманди:\n
 User name to sign in with	Ім’я користувача для входу
 User or group name (wildcards; directory groups as directory:group)	Ім’я користувача або назва групи (символи узагальнення; групи служби каталогів у вигляді каталог:група)
 Values of the parameters (name: value); the others keep their default	Значення параметрів (назва: значення); решта зберігають значення за замовчуванням
@@ -365,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Записує �
 csv (default) or eplan_xml	csv (за замовчуванням) або eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad або freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad або exchange
-git {} failed: {}	git {} завершився з помилкою: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach потрібні адреса й токен редактора (параметри ШІ-помічника): --attach <url> --token <token> або OPENECRAFT_EDITOR_URL і OPENECRAFT_EDITOR_TOKEN
 on page {}	на сторінці {}
 on_error is stop or continue, not {}	on_error — це stop або continue, а не {}
@@ -376,6 +366,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user або group
 user, workstation or company	user, workstation або company
 wire {} on page {}	провід {} на сторінці {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} – спільний проєкт: командний рядок не надсилає зміни на сервер проєктів, нічого не змінено. Змініть його в редакторі
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — це архів, він не змінюється: збережіть проєкт як файл проєкту (save_project --path <file>.oec) або перетворіть архів (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — це архів: вкажіть шлях, щоб зберегти проєкт як файл проєкту
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} має застарілий формат файлу {} і не записується: спочатку перетворіть його на формат {} за допомогою convert_project (оригінал зберігається поруч)
@@ -385,7 +376,6 @@ wire {} on page {}	провід {} на сторінці {}
 {} is no project folder or split project	{} не є папкою проєкту або розділеним проєктом
 {} is not a device of the circuit	{} не є пристроєм схеми
 {} of {} projects failed	Не виконано проєктів: {} з {}
-{} on page {}	{} на сторінці {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} записано старішою версією: відкрийте його в редакторі або командному рядку, збережіть один раз, потім перевірте його файли
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записано старішою версією: відкрийте його в редакторі або в командному рядку й збережіть один раз, потім запустіть fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}

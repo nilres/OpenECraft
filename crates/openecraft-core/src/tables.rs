@@ -1,13 +1,16 @@
 //! Editing in tables: devices, connections, terminals, cables, plug pins, PLC points,
 //! pages, the project parts and the results of the inspection as rows with editable columns, for changing many at once (filter, fill, find and replace) and for the
-//! round trip through a spreadsheet (CSV with the row key in the first column).
+//! round trip through a spreadsheet (CSV or an Excel workbook with the row key in the first
+//! column).
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::index::Index;
 use crate::model::*;
-use crate::netlist::{pin_designation, Net, Netlist};
+use crate::netlist::{pin_designation, Connection, Net, Netlist};
 use crate::parts::PartRef;
 use crate::symbols::Func;
+use crate::xlsx::{self, Cell};
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum TableKind {
@@ -193,7 +196,7 @@ impl TableKind {
 }
 
 mod registry;
-pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_columns, rows_in, PropColumn, ViewUnits};
+pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
@@ -234,8 +237,20 @@ fn net_key(net: &Net) -> String {
 }
 
 /// The rows of a table. `nl`: potentials, `open`: connections (terminal sides apart).
-#[allow(clippy::too_many_lines)]
 pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Row> {
+    rows_of(prj, nl, open, &cored_for(prj, nl, open, kind), kind)
+}
+
+/// The connections [`rows_of`] needs for a table of `kind`: those of the cable cores for the
+/// connection table ([`crate::netlist::cored`]), none for the others.
+pub fn cored_for(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Connection> {
+    if kind == TableKind::Connections { crate::netlist::cored(prj, nl, open) } else { Vec::new() }
+}
+
+/// [`rows`] with the connections of the cable cores at least (an analysis' connections, or
+/// [`cored_for`]): the connection table reads the cable and core of a wire through them.
+#[allow(clippy::too_many_lines)]
+pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
     match kind {
         TableKind::Devices => {
@@ -261,8 +276,12 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
         }
         TableKind::Connections => {
             let points = crate::model::connection::Index::all(prj);
+            let cores = crate::netlist::wire_cores(connections);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
-                let wires = crate::wirenum::wires_of(prj, net);
+                // `wirenum::wires_of` with the page of each wire.
+                let mut on: Vec<(usize, &Wire)> = net.wires.iter().filter_map(|&(pi, id)| Some((pi, prj.pages[pi].wires.iter().find(|w| w.id == id)?))).collect();
+                on.sort_by_key(|(_, w)| w.id);
+                let wires: Vec<&Wire> = on.iter().map(|&(_, w)| w).collect();
                 let mut ends: Vec<String> = net
                     .pins
                     .iter()
@@ -272,7 +291,12 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                 ends.sort_by(|a, b| natural_cmp(a, b));
                 ends.dedup();
                 let first = |f: fn(&Wire) -> &String| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default();
-                let potential = net.wires.first().and_then(|w| nl.net_of_wire(w.1)).filter(|n| n.named).map(|n| n.name.clone()).unwrap_or_default();
+                // The cable and core as the connections read them from the core rows.
+                let cable_core = |i: usize| {
+                    let read = on.iter().map(|&(pi, w)| cores.get(&(pi, w.id)).copied().unwrap_or((&w.cable, &w.core)));
+                    read.map(|(cable, core)| [cable, core][i]).find(|v| !v.is_empty()).unwrap_or_default().to_string()
+                };
+                let potential = crate::potentials::potential_of(prj, nl, net);
                 let page = net.wires.iter().map(|w| w.0).min().unwrap_or(0);
                 out.push(Row {
                     key: net_key(net),
@@ -283,8 +307,8 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         crate::wirenum::number_in(prj, &points, net),
                         first(|w| &w.color),
                         first(|w| &w.cross_section),
-                        first(|w| &w.cable),
-                        first(|w| &w.core),
+                        cable_core(0),
+                        cable_core(1),
                         pages_text(prj, net.wires.iter().map(|w| w.0)),
                         first(|w| &w.wire_type),
                     ],
@@ -523,10 +547,14 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                         (Some(n), _) if n == value => return Ok(false),
                         (None, true) => return Ok(false),
                         (Some(_), true) => {
-                            d.parts.remove(0);
+                            // The row goes with its accessories (roadmap 2.22).
+                            match d.parts[0].id {
+                                0 => drop(d.parts.remove(0)),
+                                id => drop(crate::model::part_refs::remove(&mut d.parts, id)),
+                            }
                         }
                         (Some(_), false) => d.parts[0].number = value.to_string(),
-                        (None, false) => d.parts.push(PartRef { number: value.to_string(), count: 1, total:false }),
+                        (None, false) => d.parts.push(PartRef { number: value.to_string(), count: 1, total:false, ..Default::default() }),
                     }
                 }
             }
@@ -549,56 +577,89 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 return Err(tr_fmt!("Unknown cable {}", value));
             }
             let mut changed = false;
+            // The cable and core shown may be those of the core rows alone (plan 2.29, PR 3b): the rows
+            // that carry the connections of the net on another value are freed, and wires without a cable
+            // take what the rows showed (`taken`), so that the edit step syncs the rows from the wires
+            // (`line::follow`). A row that has the value stays: no wire changes then, and nothing would sync it.
+            let mut taken = (String::new(), String::new());
+            if matches!(column, 6 | 7) {
+                let pins: std::collections::HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                let mut shown: Vec<(String, String)> = Vec::new();
+                for c in &mut prj.cables {
+                    for r in c.core_rows.iter_mut().filter(|r| r.connection.is_some_and(|k| k.ends().iter().all(|e| pins.contains(e)))) {
+                        shown.push((c.tag.clone(), r.name.clone()));
+                        let held = if column == 6 { &c.tag } else { &r.name };
+                        if held != value {
+                            r.connection = None;
+                            changed = true;
+                        }
+                    }
+                }
+                if let Some((cable, core)) = shown.first() {
+                    // The core only where the net is the one connection of the row.
+                    taken = (cable.clone(), if shown.len() == 1 && net.pins.len() == 2 { core.clone() } else { String::new() });
+                }
+            }
+            // The cable and core after the edit of what has `cable` and `core`, on a wire without a cable (`bare`) or with one.
+            let given = |bare: bool, cable: &str, core: &str| -> (String, String) {
+                let (cable, core) = match bare && cable.is_empty() {
+                    true => (taken.0.as_str(), if core.is_empty() { taken.1.as_str() } else { core }),
+                    false => (cable, core),
+                };
+                let (cable, core) = match (column, value) {
+                    (6, "") => ("", ""),
+                    (6, _) => (value, core),
+                    _ => (cable, value),
+                };
+                (cable.to_string(), core.to_string())
+            };
             // The points placed by hand on the lines that give the value give the new one; the
             // cable and core go onto the wire under every point, so all of them take those.
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
                 let pg = &mut prj.pages[pi];
                 let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
                 for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.lies_on(w)) {
-                    let now = match column {
-                        4 => &c.color,
-                        5 => &c.cross_section,
-                        6 => &c.cable,
-                        _ => &c.core,
-                    };
-                    if (now.is_empty() && column < 6) || now == value {
+                    if matches!(column, 6 | 7) {
+                        let (cable, core) = given(w.cable.is_empty(), &c.cable, &c.core);
+                        if c.cable != cable {
+                            c.set_cable(cable);
+                            changed = true;
+                        }
+                        if c.core != core {
+                            c.core = core;
+                            changed = true;
+                        }
                         continue;
                     }
-                    match column {
-                        4 => c.color = value.to_string(),
-                        5 => c.cross_section = value.to_string(),
-                        6 => {
-                            c.set_cable(value);
-                            if value.is_empty() {
-                                c.core.clear();
-                            }
-                        }
-                        _ => c.core = value.to_string(),
+                    let now = if column == 4 { &mut c.color } else { &mut c.cross_section };
+                    if !now.is_empty() && now != value {
+                        *now = value.to_string();
+                        changed = true;
                     }
-                    changed = true;
                 }
             }
             for (pi, wid) in &net.wires {
                 let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
-                if column == 6 {
-                    if w.cable != value {
-                        w.set_cable(value);
+                if matches!(column, 6 | 7) {
+                    let (cable, core) = given(true, &w.cable, &w.core);
+                    if w.cable != cable {
+                        w.set_cable(cable);
                         changed = true;
                     }
-                } else {
-                    let field = match column {
-                        4 => &mut w.color,
-                        5 => &mut w.cross_section,
-                        9 => &mut w.wire_type,
-                        _ => &mut w.core,
-                    };
-                    if field != value {
-                        *field = value.to_string();
+                    if w.core != core {
+                        w.core = core;
                         changed = true;
                     }
+                    continue;
                 }
-                if column == 6 && value.is_empty() {
-                    w.core.clear();
+                let field = match column {
+                    4 => &mut w.color,
+                    5 => &mut w.cross_section,
+                    _ => &mut w.wire_type,
+                };
+                if field != value {
+                    *field = value.to_string();
+                    changed = true;
                 }
             }
             return Ok(changed);
@@ -666,8 +727,16 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             if prj.pages[pi].locked {
                 return Err(locked_error(prj, [prj.pages[pi].id]));
             }
+            if kind == TableKind::Plc && column == 8 {
+                let s = &prj.pages[pi].symbols[si];
+                if s.own(prj, "plc.symbolic").unwrap_or_default() == value {
+                    return Ok(false);
+                }
+                crate::properties::put(prj, &crate::properties::Object::Function(id), "plc.symbolic", value);
+                return Ok(true);
+            }
             let s = &mut prj.pages[pi].symbols[si];
-            return Ok(if kind==TableKind::Plc && column==8 {set_text(s.values.entry("plc.symbolic".into()).or_default(),value)} else if column == 1 { set_text(&mut s.label, value) } else { set_text(&mut s.function_text, &value.replace("\\n", "\n")) });
+            return Ok(if column == 1 { set_text(&mut s.label, value) } else { set_text(&mut s.function_text, &value.replace("\\n", "\n")) });
         }
         TableKind::Pages => {
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No page {}", key))?;
@@ -782,28 +851,61 @@ pub fn set_cell(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, c
     set(prj, open, kind, key, column, value)
 }
 
-/// The table as CSV: `Key` and the English column names, `;` separated; a property
-/// column is headed by its key (names are free and may repeat).
+/// A cell as a file has it: a line break as `\n`, without the characters a workbook cannot hold.
+fn exported(cell: &str) -> String {
+    cell.chars().filter(|c| matches!(c, '\n' | '\t') || *c >= ' ').collect::<String>().replace('\n', "\\n")
+}
+
+/// The table as a file has it: `Key` and the English column names, then the rows; a
+/// property column is headed by its key (names are free and may repeat).
+fn exported_rows(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<Vec<String>> {
+    let columns = kind.columns().iter().map(|c| c.name.to_string());
+    let header = std::iter::once("Key".to_string()).chain(columns).chain(property_columns(prj, kind, &ViewUnits::new()).into_iter().map(|c| c.key)).collect();
+    std::iter::once(header).chain(rows.iter().map(|r| std::iter::once(&r.key).chain(&r.cells).map(|c| exported(c)).collect())).collect()
+}
+
+/// The table as CSV, `;` separated.
 pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
-    let mut out = String::from("Key");
-    for c in kind.columns() {
-        out.push(';');
-        out.push_str(&crate::parts::csv_escape(c.name));
+    let line = |r: &Vec<String>| r.iter().map(|c| crate::parts::csv_escape(c)).collect::<Vec<_>>().join(";") + "\n";
+    exported_rows(prj, kind, rows).iter().map(line).collect()
+}
+
+/// The table as an Excel workbook of one sheet.
+pub fn to_xlsx(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<u8> {
+    xlsx::write_exact(&[(kind.title().to_string(), exported_rows(prj, kind, rows))])
+}
+
+/// Applies a file written by [`to_csv`] or [`to_xlsx`] (and changed in a spreadsheet), told
+/// apart by its content, as [`apply_csv`] does.
+pub fn apply_file(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, bytes: &[u8]) -> Result<(usize, Vec<String>), String> {
+    if bytes.starts_with(b"PK") {
+        let rows = table_sheet(prj, kind, xlsx::read_cells(bytes)?)?;
+        return apply_rows(prj, nl, open, kind, &rows, true);
     }
-    for c in property_columns(prj, kind, &ViewUnits::new()) {
-        out.push(';');
-        out.push_str(&crate::parts::csv_escape(&c.key));
+    let text = std::str::from_utf8(bytes).map_err(|_| tr("Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8").to_string())?;
+    apply_csv(prj, nl, open, kind, text)
+}
+
+fn is_key(cell: Option<&Cell>) -> bool {
+    matches!(cell, Some(Cell::Text(h)) if h.trim().eq_ignore_ascii_case("Key"))
+}
+
+/// The rows of the sheet that holds the table `kind`, whichever place it has in the workbook:
+/// it starts with the key column and has the most columns of the table.
+fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -> Result<Vec<Vec<Cell>>, String> {
+    if sheets.is_empty() {
+        return Err(tr("The workbook has no sheet").to_string());
     }
-    out.push('\n');
-    for r in rows {
-        out.push_str(&r.key);
-        for cell in &r.cells {
-            out.push(';');
-            out.push_str(&crate::parts::csv_escape(&cell.replace('\n', "\\n")));
+    let mut best: Option<(usize, Vec<Vec<Cell>>)> = None;
+    for (_, mut rows) in sheets {
+        rows.retain(|r| r.iter().any(|c| *c != Cell::Text(String::new())));
+        let Some(header) = rows.first().filter(|h| is_key(h.first())) else { continue };
+        let known = header.iter().filter(|c| matches!(c, Cell::Text(h) if column_index(prj, kind, h).is_some())).count();
+        if best.as_ref().is_none_or(|(most, _)| known > *most) {
+            best = Some((known, rows));
         }
-        out.push('\n');
     }
-    out
+    best.map(|(_, rows)| rows).ok_or_else(|| tr("The first column must be Key").to_string())
 }
 
 /// Applies a CSV written by [`to_csv`] (and changed in a spreadsheet): every editable
@@ -811,30 +913,51 @@ pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
 /// changed cells and the problems of single rows.
 pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, text: &str) -> Result<(usize, Vec<String>), String> {
     let records = crate::parts::parse_csv(text.trim_start_matches('\u{feff}'));
+    let records: Vec<Vec<Cell>> = records.into_iter().map(|r| r.into_iter().map(Cell::Text).collect()).collect();
+    apply_rows(prj, nl, open, kind, &records, false)
+}
+
+/// `cleared`: the cells a row ends before are empty (a workbook leaves them out), not missing.
+fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, records: &[Vec<Cell>], cleared: bool) -> Result<(usize, Vec<String>), String> {
     let Some((header, data)) = records.split_first() else { return Err(tr("The file is empty").to_string()) };
-    if !header.first().is_some_and(|h| h.trim().eq_ignore_ascii_case("Key")) {
+    if !is_key(header.first()) {
         return Err(tr("The first column must be Key").to_string());
     }
-    let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| column_index(prj, kind, h)).collect();
+    let shown = |c: &Cell| match c {
+        Cell::Text(v) | Cell::Error(v) | Cell::Formula(v) => v.trim().to_string(),
+    };
+    let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| column_index(prj, kind, &shown(h))).collect();
     let current = rows_in(prj, nl, open, kind, &ViewUnits::new());
+    // Of two rows with one key the first is the one found.
+    let by_key: HashMap<&str, &Row> = current.iter().rev().map(|x| (x.key.trim(), x)).collect();
+    let empty = Cell::Text(String::new());
     let built_in = kind.columns().len();
     let (mut changed, mut problems) = (0, Vec::new());
     // Device renames last, so that the other cells still find the device by its key.
     let mut renames = Vec::new();
-    for r in data.iter().filter(|r| r.first().is_some_and(|k| !k.trim().is_empty())) {
-        let key = r[0].trim();
-        let Some(row) = current.iter().find(|x| x.key == key) else {
+    for r in data {
+        let Some(key) = r.first().map(shown).filter(|k| !k.is_empty()) else { continue };
+        let Some(row) = by_key.get(key.as_str()).copied() else {
             problems.push(tr_fmt!("Row {} not found", key));
             continue;
         };
+        let key = &row.key;
         for (i, c) in columns.iter().enumerate() {
-            let (Some(c), Some(value)) = (c, r.get(i + 1)) else { continue };
-            let value = value.trim();
-            if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| *cell == value.replace("\\n", "\n")) {
+            let (Some(c), Some(entered)) = (c, r.get(i + 1).or(cleared.then_some(&empty))) else { continue };
+            let value = &shown(entered);
+            // As exported: a text with a space at its end or a `\n` of its own is no change.
+            if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| exported(cell).trim() == exported(value).trim()) {
+                continue;
+            }
+            if c.checked_sub(built_in).is_some_and(|c| registry::shows_property(prj, kind, key, c, value)) {
+                continue;
+            }
+            if !matches!(entered, Cell::Text(_)) {
+                problems.push(tr_fmt!("{}: column {} holds a formula without a value: {}", key, shown(&header[i + 1]), value));
                 continue;
             }
             if kind == TableKind::Devices && *c == 0 {
-                renames.push((key.to_string(), value.to_string()));
+                renames.push((key.clone(), value.clone()));
                 continue;
             }
             match set_cell(prj, open, kind, key, *c, value, &ViewUnits::new()) {

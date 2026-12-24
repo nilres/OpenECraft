@@ -2,6 +2,7 @@ use super::*;
 use crate::project::device_groups_in;
 use crate::shipped;
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportSort, ViewInput, ViewLevel};
+use openecraft_core::model::PageKind;
 use openecraft_core::sample;
 use openecraft_core::structure::{Aspect, FURTHER_DESIGNATIONS};
 
@@ -59,7 +60,7 @@ fn lines(prj: &Project, def: &ViewDef, rows: &ViewRows, node: &TreeNode) -> Vec<
 /// The lines of the tree with `text` typed into the input `text`.
 fn typed(prj: &Project, idx: &Index, def: &ViewDef, text: &str) -> Vec<String> {
     let rows = rows(prj, idx, def).unwrap();
-    let root = tree(prj, def, &rows, &ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: None }).unwrap();
+    let root = tree(prj, def, &rows, &ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), ..Default::default() }).unwrap();
     lines(prj, def, &rows, &root)
 }
 
@@ -81,7 +82,7 @@ fn navigator_lines(nodes: &[Node<&String>]) -> Vec<String> {
     let mut out = Vec::new();
     for n in nodes {
         out.push(format!("1:{}", n.structure));
-        out.extend(n.items.iter().map(|t| format!("  {}", device_title(t, true))));
+        out.extend(n.items.iter().map(|t| format!("  {}", device_title(&Project::default(), t, true))));
         out.extend(navigator_lines(&n.children).into_iter().map(|l| format!("  {l}")));
     }
     out
@@ -202,7 +203,7 @@ fn an_input_matches_tags_and_further_designations_without_case() {
     assert_eq!(typed(&prj, &idx, &def, "").len(), 4);
     assert!(typed(&prj, &idx, &def, "nothing").is_empty());
     let rows = rows(&prj, &idx, &def).unwrap();
-    let unknown = ViewParams { inputs: BTreeMap::from([("other".to_string(), String::new())]), area: None };
+    let unknown = ViewParams { inputs: BTreeMap::from([("other".to_string(), String::new())]), ..Default::default() };
     assert_eq!(tree(&prj, &def, &rows, &unknown).unwrap_err(), tr_fmt!("The view {} has no input named {}", "devices_by_type", "other"));
 }
 
@@ -233,7 +234,7 @@ fn inputs_and_work_area_run_no_format() {
     let before = evaluated();
     let area = WorkArea::default();
     for text in ["", "k", "K1"] {
-        let params = ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: Some(&area) };
+        let params = ViewParams { inputs: BTreeMap::from([("text".to_string(), text.to_string())]), area: Some(&area), ..Default::default() };
         assert!(tree(&prj, &def, &all, &params).unwrap().count > 0, "{text}");
     }
     assert_eq!(evaluated(), before);
@@ -278,12 +279,12 @@ fn the_target_of_a_row_is_the_first_place_of_its_device() {
     let (prj, mut idx) = project(&["-K1"]);
     let (rows, _) = whole(&prj, &idx, &view("devices_by_structure"));
     let row = &rows.rows[0];
-    assert_eq!(target(&idx, row), None);
+    assert_eq!(target(&idx, &CableWires::new(), row), None);
     let at = |page: usize, sym_id: u64| vec![Loc { page, sym_id, pos: openecraft_core::geom::p(0.0, 0.0) }];
     let mut entry = DeviceEntry { boxes: at(5, 50), ..Default::default() };
     let mut check = |entry: &DeviceEntry, place: (usize, u64)| {
         idx.devices.insert("-K1".into(), entry.clone());
-        assert_eq!(target(&idx, row), Some(place));
+        assert_eq!(target(&idx, &CableWires::new(), row), Some(place));
     };
     check(&entry, (5, 50));
     entry.overviews = at(4, 40);
@@ -307,7 +308,10 @@ fn check_refuses_what_a_view_cannot_hold() {
     let names = tr("The inputs of a view need names of their own");
     let columns = tr("A column of a view has only a header, a format and a width");
     for (def, message) in [
-        (ViewDef { root: ReportRoot::Page, ..by(&[]) }, tr("A view cannot list this kind of object yet")),
+        (ViewDef { root: ReportRoot::Function, ..by(&[]) }, tr("A view cannot list this kind of object yet")),
+        (by(&[LevelKey::Section]), tr("A level of the view does not group this kind of object")),
+        (ViewDef { root: ReportRoot::Page, ..by(&[LevelKey::Type]) }, tr("A level of the view does not group this kind of object")),
+        (ViewDef { root: ReportRoot::Cable, ..by(&[LevelKey::Section]) }, tr("A level of the view does not group this kind of object")),
         (by(&[format(" ")]), needed),
         (ViewDef { sorts: vec![ReportSort::default()], ..by(&[]) }, needed),
         (ViewDef { inputs: vec![input("a", &[""])], ..by(&[]) }, needed),
@@ -336,4 +340,230 @@ fn check_refuses_what_a_view_cannot_hold() {
         assert_eq!(check(&def).unwrap_err(), message);
         assert_eq!(rows(&prj, &idx, &def).unwrap_err(), message);
     }
+}
+
+#[test]
+fn the_shipped_views_are_local_and_formats_beyond_the_device_are_not() {
+    // Those of the devices: the pages, the numbering units and the cables are evaluated whole.
+    assert!(shipped().iter().all(|v| is_local(v) == (v.root == ReportRoot::Device)));
+    assert!(is_local(&by(&[format("device.tag"), format(FURTHER_DESIGNATIONS)])));
+    assert!(!is_local(&by(&[format("device.function_text")])));
+    let mut sorted = by(&[LevelKey::Structure]);
+    sorted.sorts = vec![ReportSort { format: "device.tag".into(), descending: true }];
+    assert!(!is_local(&sorted), "a sort of its own: rows move on any change");
+    let mut filtered = by(&[LevelKey::Type]);
+    filtered.filter = "device.part_number".into();
+    assert!(!is_local(&filtered));
+}
+
+#[test]
+fn updated_rows_equal_fresh_ones_and_only_the_named_tags_are_evaluated() {
+    let (mut prj, mut idx) = project(&["-K10", "-K2", "=A1-K1", "-F1", "+C1-X3"]);
+    for def in shipped().into_iter().filter(is_local) {
+        let mut rows = rows(&prj, &idx, &def).unwrap();
+        let names = |t: &[&str]| t.iter().map(|t| t.to_string()).collect::<BTreeSet<String>>();
+        // Added, removed, changed and a tag that is in neither.
+        idx.devices.insert("-K3".into(), Default::default());
+        idx.devices.remove("-F1");
+        designate(&mut prj, "-K2", "=B7-K2");
+        let before = EVALUATED.with(|n| n.get());
+        let evaluated = update_rows(&prj, &idx, &def, &mut rows, &names(&["-K3", "-F1", "-K2", "-Q9"]));
+        assert_eq!(evaluated, 2, "{}: -K3 and -K2", def.name);
+        assert!(EVALUATED.with(|n| n.get()) - before <= 2 * 2, "{}: the inputs of two rows", def.name);
+        assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{}", def.name);
+        idx.devices.insert("-F1".into(), Default::default());
+        idx.devices.remove("-K3");
+        update_rows(&prj, &idx, &def, &mut rows, &names(&["-K3", "-F1"]));
+        assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{} back", def.name);
+    }
+}
+
+/// The page list the pane drew before the views, as [`page_lines`]: the pages shown by
+/// [`crate::project::page_rows`] and within the sections or the groups of the page tree.
+fn pane_lines(prj: &Project, shown: &[usize], by_structure: bool) -> Vec<String> {
+    fn rows(prj: &Project, shown: &[usize]) -> Vec<String> {
+        let mut out = Vec::new();
+        for row in crate::project::page_rows(prj, shown) {
+            match row {
+                crate::project::PageRow::Page(i) => out.push(format!("p{i}")),
+                crate::project::PageRow::Panels(panels) => {
+                    out.push(format!("panels {}", tr("Panel layout")));
+                    for p in panels {
+                        out.push(format!("  enclosure {}", crate::project::panel_title(prj, p.enclosure)));
+                        out.extend(p.pages.iter().map(|i| format!("    p{i}")));
+                    }
+                }
+            }
+        }
+        out
+    }
+    fn section(prj: &Project, shown: &[usize], id: u64) -> Vec<String> {
+        let mut out = rows(prj, &shown.iter().copied().filter(|&i| sections::of_page(prj, i) == id).collect::<Vec<_>>());
+        for c in sections::children(prj, id) {
+            out.push(format!("section {}", sections::title(prj, c)));
+            out.extend(section(prj, shown, c).into_iter().map(|l| format!("  {l}")));
+        }
+        out
+    }
+    fn group(prj: &Project, g: &crate::project::Group) -> Vec<String> {
+        let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { crate::project::group_title(prj, g) };
+        let mut out = vec![format!("group {title}")];
+        let inner = rows(prj, &g.pages).into_iter().chain(g.children.iter().flat_map(|c| group(prj, c)));
+        out.extend(inner.map(|l| format!("  {l}")));
+        out
+    }
+    if by_structure {
+        crate::project::page_tree(prj, shown).iter().flat_map(|g| group(prj, g)).collect()
+    } else if prj.sections.is_empty() {
+        rows(prj, shown)
+    } else {
+        section(prj, shown, 0)
+    }
+}
+
+/// The tree of a view of the pages as [`pane_lines`], the groups among the pages at their place.
+fn page_lines(prj: &Project, def: &ViewDef, rows: &ViewRows, node: &TreeNode) -> Vec<String> {
+    let page = |r: usize| match rows.rows[r].object {
+        Object::Page(id) => format!("p{}", prj.pages.iter().position(|p| p.id == id).unwrap()),
+        ref other => panic!("{other:?}"),
+    };
+    let child = |c: &TreeNode| {
+        let kind = match &def.levels[c.level().unwrap()].by {
+            LevelKey::PanelLayout if c.id().is_empty() => "panels",
+            LevelKey::PanelLayout => "enclosure",
+            LevelKey::Section => "section",
+            _ => "group",
+        };
+        let mut out = vec![format!("{kind} {}", c.title)];
+        out.extend(page_lines(prj, def, rows, c).into_iter().map(|l| format!("  {l}")));
+        out
+    };
+    let mut out = Vec::new();
+    let mut children = node.children.iter().peekable();
+    for (n, &r) in node.rows.iter().enumerate() {
+        while let Some(c) = children.next_if(|c| c.among == Some(n)) {
+            out.extend(child(c));
+        }
+        out.push(page(r));
+    }
+    out.extend(children.flat_map(child));
+    out
+}
+
+/// The samples with sections (one nested, one empty) and with pages of the panel layout.
+fn page_samples() -> Vec<(String, Project)> {
+    let mut out = samples();
+    let mut sectioned = sample::demo_project();
+    let section = |id, parent, number: &str| openecraft_core::model::Section { id, parent, number: number.into(), description: format!("Part {number}") };
+    sectioned.sections = vec![section(1, 0, "1"), section(2, 1, "2"), section(3, 0, "3")];
+    for (i, p) in sectioned.pages.iter_mut().enumerate() {
+        p.section = [0, 1, 2, 1][i % 4];
+    }
+    let n = sectioned.pages.len();
+    sectioned.pages.push(openecraft_core::model::Page::new(9001, "M1", "", PageKind::Mounting(77)));
+    sectioned.pages.insert(n / 2, openecraft_core::model::Page::new(9002, "M2", "", PageKind::Drilling(78)));
+    out.push(("sectioned".into(), sectioned));
+    out
+}
+
+#[test]
+fn the_page_views_equal_the_page_list_of_the_pane_on_every_sample() {
+    for (name, prj) in page_samples() {
+        let idx = Index::build(&prj);
+        for (view_name, by_structure) in [("pages", false), ("pages_by_structure", true)] {
+            let def = view(view_name);
+            let all = rows(&prj, &idx, &def).unwrap();
+            let root = tree(&prj, &def, &all, &ViewParams::default()).unwrap();
+            let shown: Vec<usize> = (0..prj.pages.len()).collect();
+            assert_eq!(page_lines(&prj, &def, &all, &root), pane_lines(&prj, &shown, by_structure), "{name} {view_name}");
+            assert_eq!(root.count, prj.pages.len(), "{name} {view_name}");
+            // A work area hides the schematic pages but the one open.
+            let area = WorkArea { name: "none".into(), filter: Dt::parse_structure("=NOWHERE") };
+            let Some(open) = prj.pages.iter().rposition(|p| p.kind == PageKind::Schematic) else { continue };
+            let params = ViewParams { area: Some(&area), current: Some(Object::Page(prj.pages[open].id)), ..Default::default() };
+            let root = tree(&prj, &def, &all, &params).unwrap();
+            let shown: Vec<usize> = (0..prj.pages.len()).filter(|&i| i == open || area.shows_page(&prj.pages[i])).collect();
+            assert_eq!(page_lines(&prj, &def, &all, &root), pane_lines(&prj, &shown, by_structure), "{name} {view_name} in a work area");
+        }
+    }
+}
+
+#[test]
+fn the_panel_layout_stands_among_the_pages_where_its_first_page_is() {
+    use openecraft_core::model::Page;
+    let prj = Project {
+        pages: vec![Page::new(1, "1", "", PageKind::Cover), Page::new(2, "8", "", PageKind::Mounting(10)), Page::new(3, "2", "", PageKind::Schematic), Page::new(4, "9", "", PageKind::Drilling(20))],
+        ..Default::default()
+    };
+    let def = view("pages");
+    let (all, root) = whole(&prj, &Index::default(), &def);
+    assert_eq!(root.rows.len(), 2);
+    let panels = &root.children[0];
+    assert_eq!((panels.among, panels.level(), panels.id()), (Some(1), Some(1), ""));
+    assert_eq!(panels.children.iter().map(TreeNode::id).collect::<Vec<_>>(), ["10", "20"]);
+    assert_eq!(page_lines(&prj, &def, &all, &root)[1], format!("panels {}", tr("Panel layout")));
+}
+
+#[test]
+fn a_view_of_cables_or_numbering_units_has_no_level_of_devices_and_the_units_need_the_analysis() {
+    let (prj, idx) = project(&[]);
+    assert_eq!(rows(&prj, &idx, &view("connections")).unwrap_err(), tr("A view of numbering units needs the analysis of the project"));
+    let mut cables = view("cables");
+    cables.levels = vec![ViewLevel { by: LevelKey::Type }];
+    assert_eq!(check(&cables).unwrap_err(), tr("A level of the view does not group this kind of object"));
+    cables.levels = vec![ViewLevel { by: format("cable.type") }];
+    assert!(check(&cables).is_ok());
+}
+
+#[test]
+fn the_rows_of_numbering_units_read_their_names_and_lead_to_their_first_wire() {
+    let prj = sample::demo_project();
+    let (an, idx) = (Analysis::build(&prj), Index::build(&prj));
+    let def = ViewDef {
+        name: "test".into(),
+        root: ReportRoot::WireUnit,
+        levels: vec![ViewLevel { by: format("wire.name") }],
+        leaf: "wire.number".into(),
+        columns: vec![ReportColumn { format: "wire.points".into(), ..Default::default() }],
+        ..Default::default()
+    };
+    let found = rows_in(&prj, &idx, Some(&an), &def).unwrap();
+    let units = wire_units(&prj, &an);
+    assert!(units.len() > 10 && found.error.is_none(), "{} units, {:?}", units.len(), found.error);
+    assert_eq!(found.rows.len(), units.len());
+    for (row, unit) in found.rows.iter().zip(&units) {
+        assert_eq!(row.object, Object::Wire(unit.wires[0].1));
+        assert_eq!(row_title(&prj, &def, row, false), unit.number);
+        assert_eq!(cells(&prj, &def, row), std::slice::from_ref(&unit.points));
+        assert_eq!(target(&idx, &CableWires::new(), row), Some(unit.wires[0]));
+    }
+    let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();
+    assert_eq!(root.count, units.len());
+    assert!(root.children.iter().all(|c| c.rows.iter().all(|&i| units[i].name == c.title || (units[i].name.is_empty() && c.title == tr("(none)")))));
+}
+
+#[test]
+fn a_cable_leads_to_its_first_core() {
+    let mut prj = sample::demo_project();
+    let idx = Index::build(&prj);
+    let found = rows(&prj, &idx, &view("cables")).unwrap();
+    assert_eq!(found.rows.iter().map(|r| r.object.clone()).collect::<Vec<_>>(), prj.cables.iter().map(|c| Object::Cable(c.tag.clone())).collect::<Vec<_>>());
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let cables = openecraft_core::render::cable_wires(&prj, &an.connections);
+    let cored = found.rows.iter().find(|r| matches!(&r.object, Object::Cable(t) if cables.contains_key(t))).expect("a cable with cores");
+    let Object::Cable(tag) = &cored.object else { unreachable!() };
+    let first = cables[tag][0].clone();
+    assert_eq!(target(&idx, &cables, cored), Some((first.0, first.1)));
+    let tag = tag.clone();
+    // The core row leads there without the wire fields, the wire crossed by a definition line
+    // of its cable.
+    openecraft_core::line::sync(&mut prj);
+    let pg = &mut prj.pages[first.0];
+    let w = pg.wires.iter_mut().find(|w| w.id == first.1).unwrap();
+    let (mid, d) = (w.point_at(0.5), w.b - w.a);
+    let n = openecraft_core::geom::p(-d.y, d.x) * (2. / d.x.hypot(d.y));
+    (w.cable, w.core) = (String::new(), String::new());
+    pg.cable_defs.push(openecraft_core::model::CableDef { id: 999_999, a: mid - n, b: mid + n, cable: tag.clone(), ..Default::default() });
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    assert_eq!(openecraft_core::render::cable_wires(&prj, &an.connections)[&tag][0], first);
 }

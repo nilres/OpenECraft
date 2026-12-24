@@ -132,7 +132,7 @@ rule of the final values, applied one by one, and a stale op is merged where it 
 setting whole (a three-way merge of the values as JSON, by key at any depth); the hash check
 (`ProjectFolder::changed_since_fold`) only tells whether the files changed since the last fold, for the note shown.
 A conflict keeps the files' value and the op that takes the journal's (`Session::replay_conflicts`,
-`Session::take_replayed`); the dialog per property is not built yet. The replay is no undo step: the session's
+`Session::take_replayed`); the dialog per property is built after PR 5c (below). The replay is no undo step: the session's
 history starts with the replayed project, the first fold writes it at once and then drops the replayed segments. A
 run of the command line replays in memory too and, having no journal, writes the folded number and drops the
 segments after its next write. A project restored with unsaved changes (`attach_store_to`) does not replay.
@@ -161,13 +161,13 @@ The header (the first line) names each followed segment with the length of its w
 hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
 segment of the day, a session's segment that a second program's segment followed), and its later lines count as
 concurrent with the follower. A new segment follows the segments of its client with lines no other segment
-follows. The order is rebuilt from that graph and the numbers (`history::ordered`): one writer numbers all
+follows. The order is rebuilt from that graph and the numbers (`journal_history::ordered`): one writer numbers all
 clients of a session, and the numbers of two computers are not comparable, so a segment comes after the lines
 it saw of the segments it follows and concurrent segments go by their numbers. A run of the command line, which
 has no journal, numbers its steps after the journal and its segment of the day (`cli-<branch>`, the branch read
 from `.git/HEAD`) and records the number as folded only when no journal line waits; until PR 5 an editor that has
 the folder open counts on its own. Library revisions as entries and what shows or checks the history for the user
-are left to 3.15 (`history::check` and `history::read` are there for it).
+are left to 3.15 (`journal_history::check` and `journal_history::read` are there for it).
 
 ### Other front ends
 
@@ -307,8 +307,14 @@ Amended with PR 5c after a second review: the server lets go of the folder it ho
 that folder is opened again (another project is read first) and hosts it again, or joins the program that took it,
 when an open or a save elsewhere fails, so that it never writes the files beside a host; every step is flushed to
 the journal before the tool answers, also without a guest (once per tool call; the editor still does not wait per
-edit). Kept as decided: a fold that keeps foreign files drops the run's changes to them, guests' steps included
-(their lines go to the history), as the editor host does; tools name a project folder, not a folder above it.
+edit). Amended with PR 5c after the merge with master: a fold that keeps foreign files makes the run's changes
+since the fold before, guests' steps included, again on the project it reads (`Session::read_foreign`); where both
+changed one value the files keep theirs and the answer counts it. Amended after the replay dialog: the editor host
+does the same with the same code (`store::replay::redo`; `Session::settle_foreign`, between two frames and never while
+an edit is open), its steps stay undoable, and where both changed one value the replay dialog asks. A conflict not
+decided when the project closes goes into the journal as a line of its own (`undecided_conflicts`), so the next open
+asks again. Conflicts that wait are settled over the project read (`conflicts::join`, the MCP host too), so a value the
+files change once more can still be taken. Files that cannot be read leave the lines in the journal; the read is tried again. Kept as decided: tools name a project folder, not a folder above it.
 Amended with PR 5c, **staged saves** (left for later by PR 5b): a fold or commit of a folder written under the
 lease of a share (`ProjectFolderStore::stage_under`, `Session::host_under_lease`; `lease::Held` shares the lease
 between the saves and the heartbeat) is staged in the fence `.save/<n>/` of its session (`fold::apply_staged`):
@@ -355,6 +361,48 @@ step is `.save/staged.json`: a program before staged saves finishes `.save/fold.
 and would remove the files of a staged step and its journal. Tests: a host stalled in a repair removes nothing of
 the next host, a staged journal never at `.save/fold.json`, a takeover finishes the step before the open, a commit
 that finishes its own step records its files.
+Amended after the third review of PR 5c: the journal of a staged step names the hashes of the files in place before
+it too, as that of a step beside its places does, so that the repair keeps a file another program changed since the
+crash, and it leaves the folded number where it was when a file stays (`fold::left_to_do`, one rule for both). A
+whole save finishes a staged step of its own host first. The lease ends with its folder in a session.
+Amended with the dialog per property (after PR 5c, left for later by PR 3, 5b and 5c): a conflict keeps the op of the
+line beside the op that takes its value (`Conflict::line`), so `Conflict::values` gives the files' value and the
+journal's of the property (the values at the JSON paths that differ), also where no op can take it; the rows
+(`openecraft_session::conflicts`: object or device with its page, property, both values, whether it can be taken)
+are shown by the editor in a pane after an opening that replayed with conflicts (`replay_ui`, command
+`replay_conflicts` under File › Project information while they wait): per row the files' value or the journal's,
+all or none, Apply as one step (`Session::take_replayed`, which now keeps the list when an op no longer fits) and
+Later. The command line and the MCP server keep the conflicts of their replay too: the tools `replay_conflicts`
+and `take_replayed` (indices), `open_project` counts them. Still left for later: a refused transaction of a guest
+(PR 5b) reads the files again with only the reason of the host; the host does not send the conflicting values, so
+the dialog does not show it; and conflicts of a guest that takes over and replays the old host's journal are not
+kept for the dialog yet.
+Amended after the review of the dialog: the conflicts of a replay are settled over the project after the whole
+replay (`Report::settle`): each op that takes the journal's value is built over that project, a conflict whose value
+it holds goes, and of the conflicts of one target and property only the last line's stays. Taking several builds
+each op over what the earlier ones put (`Conflict::take`, `conflicts::take_ops`, shared by the editor and the command
+line; an index given twice is taken once), and a row can be taken only while its op fits the project as it is now
+(an edit since says why). The dialog builds its rows once per list and change of the project and caps the whole value
+on hover; it names places, device rows and whole objects in words and a place by its page and position. A command
+line run that keeps the files' values with nothing left to write drops the replayed segments at once, so the next
+opening does not bring the conflicts back.
+Amended after the second review of the dialog: the rows are built again after undo, redo and changes of others too
+(keyed by the history's revision beside the writes of the project) and when the language changes; the journal's
+value of a row that cannot be taken shows the reason and the whole value on hover; `take_ops` checks each picked
+conflict over the project with the ones before it taken, so a move onto a page another row re-creates can be taken
+with it. Left for later: the undecided conflicts are not kept on disk. The first fold of the editor writes the
+replayed project and drops the segments, so they wait only while the project stays open (Later says so), and undo
+of Apply does not offer them again.
+Amended after the third review: where a line and the files changed one property of an object to different values and
+the line changed others too, those others are put and only the one is asked for (before, keeping the files' value lost
+them unsaid). A conflict goes when a later line sets the value the files hold, or when the lines take their change
+back; the counter of the ids never goes back. The lists of conflicts are numbered across the sessions of the program,
+since one dialog serves the projects of all windows.
+Amended with the branches of a project (roadmap 3.12): the conflicts are the project's and wait with it while a branch
+is worked on. There the list is empty and `take_replayed` is refused; back on the project they are asked for again, over
+the files as they are then (`conflicts::join`), under the same number when nothing changed.
+Those that go into the journal as the session ends go there with the switch too, so that a program that ends on the
+branch leaves them to the next open.
 Amended with PR 5d: **the guests on a network share** (left for later by PR 5b, 5c and the staged saves). A program
 that opens a folder on a share claims the lease instead of `.lock` (`store::share::open`); a share is told by its
 path (`\\server\share`, which the canonical path of a mapped drive is too, a network mount of `/proc/self/mounts`;
@@ -526,8 +574,91 @@ holds at most 4 places, the bounds of one address and of all with the grace and 
 not cut off by nine reconnecting addresses, an admission the share cannot read for a moment still admits, a guest
 whose host's address answers with another key hears Gone and keeps its transaction, a commit leaves no admission.
 
+**Security review of PR 5d (2026-12-22).** The names of the session files are checked before they name a cut file
+(no path); a request is a head and a body, and before its admission holds the host reads no more than 64 KiB, each
+message under one deadline; an address holds at most 4 proved connections; the host confirms no guest's transaction
+while its clock and the share's differ by more than a quarter of the lease; every listener bounds its handshakes; the
+keys of a connection are overwritten when they go. **Decided: the host's user approves each computer** (trust model:
+share access lets a computer ask to join; the host approves every join to edit and each new reader; comparing the
+code is optional).
+`OECSHARE/4` adds an X25519 exchange per connection to the keys (forward secrecy) and an Ed25519 device key of each
+user on each computer, proved by both sides over the transcript (`store::share::peer`); an admission names that key
+instead of holding the hash of a secret, so nothing secret crosses the network. A request of a computer not let in
+waits (`Answer::Waiting` with a code of six digits both screens show; `Answer::Denied` for a minute after a denial):
+an editor each time it joins, a reader once per project (remembered, removable), at most 4 shown; the same user on the
+host's computer is never asked. Both sides keep the keys they met by user (several per user) and warn of another key
+under a name met or one that looks like it. The editor shows an Approve / Deny dialog and Collaboration > Known
+computers; an MCP server that hosts tells the agent and takes `share_approve` / `share_deny`. Tested: the
+recognition of a known key, a new computer, a changed key and a lookalike name, an unknown peer; approvals (the same
+user, an editor each time, a reader remembered per project, a denial, at most 4); a proof of a device made for
+another connection refused; another user of the computer waiting, approved, asked again to edit, an admission shown
+over another key's connection refused, a denied one kept out.
+
+**Second security review of PR 5d (2026-12-23).** The session file names the device key of its host, compared on every
+connection (`Failed::OtherKey`). The code of a request is made by commitment and reveal of a random number of each side
+(`share::peer::join_code`), computed by both and never sent, new for each request and the same while it waits; the host
+gives at most 6 numbers in a minute. Approving, denying and ending act on the exact request. The host answers the head of
+a request before the rest is sent (`local::Word`). `share_approve` is off for agents (`OPENECRAFT_AGENTS_APPROVE_JOINS`);
+the user of a host without a window approves on the command line, which the host knows by its own device key. A host is
+confirmed by its whole key, no longer by a code. An editor's approval ends after 5 minutes of silence or by the host's
+user. Links planted under `.session` and `.save` are removed, never followed. The journal names the proved device beside
+the author. The sentences above on `Answer::Waiting` with a code and on the code of a warned host are replaced by this.
+
+**Review of these fixes (2026-12-23).** The host deletes only files of the names it makes and never goes into a folder
+(`lease::remove_known`), and every file it writes beside its place or in a fence is made anew (`fsys::write_new`); a file
+in the place of a folder it needs is moved aside (`fsys::move_aside`). Before
+`Word::Go` a guest takes no answer but waiting, denied, not admitted or refused, and meets no host. Its 6 numbers a minute
+count for the whole program (`local::BEGUN`). A denied address answers `Later` to the other keys there, so their guests
+keep their changes. An address may hold 32 proved connections, and one closed before the first word is tried again
+(`local::Busy`). Requests begun and not finished count among the 4.
+
+**PR 5d on master (2026-12-23).** The lease keeps the time of the share since it was reworked on master, so the host of
+a share takes its heartbeat from there (`share::Options::share_time`) and looks every 5 seconds whether a renewal is due;
+the check of the clock above stays as a second line. The author of a step crosses the connection in the head of its
+request. The approval of an editor is for its device key and admission together: a guest that closes the project or
+starts again is asked for again, one that only connects again is not (`share::Stay`).
+
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.
+
+Amended with PR 6: `cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000` saves a project folder
+one edit at a time, before (the whole project compared, `ProjectStore::changes` and `commit_counted`) and after (the
+journal line, the flush of one transaction and the fold in its parts: segment, `touched`, `commit_folded`,
+`drop_folded`), for nothing changed (before only), one symbol, a macro and ten macros folded at once. Results in
+[storage.md](../../architecture/storage.md#the-operation-journal-plan-326-pr-6): a fold writes only the touched
+files (1 for a symbol, 23 for a macro, 212 for ten), a line costs 0.1 to 0.3 ms and the flush of one transaction 3 to
+7 ms. Run on master at 500 pages on 2026-12-23 (loaded machine): a macro still names 6,414 files to the write. On the
+branch of 2026-12-15 (commit 872bc35c7, all three sizes) the fold of a macro grew with the project: 4.2 s at 500 pages, 15.5 s at
+2,000, 106 s at 5,000. An operation on a device hands every device file to the write, which compares each with the
+disk, and the changeset compares every field beside the pages. Done-when 3 is not met by this pull request.
+
+Follow-up of PR 6: a fold splits and names only the device rows its operations changed, known by the ID of the device
+(`ChangeSet::records`), and the table whole where the rows are not certain. After operations on
+what pages hold alone it compares only their pages; after any other step every page, field and device row is still
+compared in memory, since the end of a step settles texts no operation names. Tests compare a folded folder with one
+saved whole, byte for byte, for every operation on a device, its undo and its redo. At 500 pages on 2026-12-23 (loaded
+machine) the fold of a macro took 0.25 s and named the 23 files it wrote, against 7.3 s for the whole save in the same run
+([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-follow-up-of-pr-6)). Done-when 3 stays open:
+the costs per fold that follow the size of the project are listed there.
+
+PR 7: the fixed cost of a fold made smaller without a change of what it writes. A commit keeps its changes of the stamps
+beside those held instead of copying them all, and a step that fails drops them; the write looks up only the library files
+of the kinds written, parses the index of the changeset once and reads `project.json` once for its checks; the store's
+side of the changeset is split without the index. At 500 pages on 2026-12-23 (loaded machine, before and after run in
+turn) the write of one symbol went from about 86 to about 52 ms; the changeset shows no difference
+([storage.md](../../architecture/storage.md#the-fixed-cost-of-a-fold-made-smaller-plan-326-pr-7)). On Linux the
+fold of a macro takes 79, 253 and 648 ms at 500, 2,000 and 5,000 pages, against 201, 740 and 1,880 ms before both changes
+([storage.md](../../architecture/storage.md#all-three-sizes-before-and-after-2026-12-23)). Done-when 3 stays open: the changeset, the
+parses of the index and the record of the hashes still follow the size of the project.
+
+Amended before the release of PR 5d: **no edit lost or doubled at a takeover.** The point a new host records is at least
+the folded number (a cut of 0 for a host whose lines were all folded made it send them again over newer values), is
+recorded for every host before whose session file is still there, and is never moved. The lines of a session with
+a cut are replayed though its program still runs, so those a host took over and did not fold reach the next one.
+Lines after the cut no longer reach the history. A program that took the number of a session and cannot host hands
+it back. A transaction sent to a host has a name (`sent`, an optional key of the line, left out when empty), by which a
+host knows one sent again (`Answer::AppliedBefore`): the transactions behind it go on, where before the refusal as
+stale dropped them. A host that journals steps it kept while the share failed keeps them to send to the next host.
 
 ## Order and parallelism
 

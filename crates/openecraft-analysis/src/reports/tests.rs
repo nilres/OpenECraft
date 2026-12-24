@@ -46,7 +46,7 @@ fn the_device_list_shows_the_order_data_of_every_part_of_a_device() {
     prj.parts.push(Part { number: "ACME.2".into(), manufacturer: "ACME".into(), order_number: "100-2".into(), description: "Auxiliary block".into(), ..Default::default() });
     let data = prj.devices.entry(tag.clone()).or_default();
     data.description.clear();
-    data.parts = vec![PartRef { number: "ACME.1".into(), count: 1, total: false }, PartRef { number: "ACME.2".into(), count: 2, total: false }];
+    data.parts = vec![PartRef { number: "ACME.1".into(), count: 1, total: false, ..Default::default() }, PartRef { number: "ACME.2".into(), count: 2, total: false, ..Default::default() }];
     let t = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
     let col = |h: &str| t.column(h).unwrap();
     assert_eq!(t.header_texts()[5..9], ["Part number", "Manufacturer", "Type number", "Order number"]);
@@ -143,11 +143,11 @@ fn cabinet_only_device_material_is_independent_of_additional_articles() {
     use openecraft_core::parts::{Part,PartRef};use openecraft_core::panel::{Enclosure,PanelItem,ItemKind};
     let mut prj=Project::default();prj.layout.hardware=false;
     prj.parts.push(Part {number:"GLAND".into(),..Default::default()});
-    prj.devices.entry("-S1".into()).or_default().parts.push(PartRef {number:"GLAND".into(),count:1,total:false});
+    prj.devices.entry("-S1".into()).or_default().parts.push(PartRef {number:"GLAND".into(),count:1,total:false, ..Default::default()});
     prj.layout.enclosures.push(Enclosure {no_implicit_plate:true,items:vec![PanelItem {id:1,kind:ItemKind::Device,
         tag:"-S1".into(),part:"GLAND".into(),single_part:true,w:20.,h:30.,..Default::default()}],..Default::default()});
     assert_eq!(material_quantity(&prj,"GLAND"),1.);
-    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef {number:"GLAND".into(),count:0,total:true});
+    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef {number:"GLAND".into(),count:0,total:true, ..Default::default()});
     assert_eq!(material_quantity(&prj,"GLAND"),1.);
     prj.devices.get_mut("-S1").unwrap().parts.pop();assert_eq!(material_quantity(&prj,"GLAND"),1.);
     let mut duplicate=prj.layout.enclosures[0].items[0].clone();duplicate.id=2;
@@ -176,9 +176,9 @@ fn excluded_physical_duplicates_keep_geometry_and_material_owner_counts() {
     use openecraft_core::parts::{Part,PartRef};use openecraft_core::panel::{Enclosure,PanelItem,ItemKind};
     let mut prj=Project::default();prj.layout.hardware=false;
     prj.parts.push(Part {number:"END".into(),..Default::default()});
-    prj.devices.entry("-X1".into()).or_default().parts.push(PartRef {number:"END".into(),count:2,total:true});
+    prj.devices.entry("-X1".into()).or_default().parts.push(PartRef {number:"END".into(),count:2,total:true, ..Default::default()});
     let child=prj.devices.entry("-X1_1".into()).or_default();
-    child.parts.push(PartRef {number:"END".into(),count:1,total:false});
+    child.parts.push(PartRef {number:"END".into(),count:1,total:false, ..Default::default()});
     child.values.insert("device.material_owner".into(),"-X1".into());
     child.values.insert("device.exclude_from_bom".into(),"true".into());
     prj.layout.enclosures.push(Enclosure {no_implicit_plate:true,items:vec![PanelItem {id:1,kind:ItemKind::Accessory,
@@ -201,7 +201,7 @@ fn literal_terminal_extras_do_not_multiply_with_the_strip_and_new_terminals_stil
     let mut prj=demo_project();prj.layout.hardware=false;
     let number=openecraft_core::strips::terminal_part(&prj,"-X1",false).unwrap().number.clone();
     let before=material_quantity(&prj,&number);
-    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:number.clone(),count:2,total:true});
+    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:number.clone(),count:2,total:true, ..Default::default()});
     assert_eq!(material_quantity(&prj,&number),before+2.);
     let terminal=openecraft_core::strips::terminals(&prj,"-X1").into_iter().find(|t|t.label=="1").unwrap();
     let mut symbol=prj.pages[terminal.page].symbols[terminal.sym].clone();symbol.id=prj.new_id();symbol.label="99".into();
@@ -218,10 +218,10 @@ fn physical_primary_articles_count_once_and_literal_only_devices_and_zero_quanti
     let mut prj=Project::default();prj.layout.hardware=false;
     prj.parts.extend([Part {number:"BODY".into(),..Default::default()},Part {number:"PLATE".into(),..Default::default()},Part {number:"EXTRA".into(),..Default::default()},Part {number:"ZERO".into(),..Default::default()}]);
     for (tag,part) in [("-U1","BODY"),("-U2","PLATE")] {
-        prj.devices.entry(tag.into()).or_default().parts.extend([PartRef {number:part.into(),count:1,total:false},PartRef {number:part.into(),count:3,total:true}]);
+        prj.devices.entry(tag.into()).or_default().parts.extend([PartRef {number:part.into(),count:1,total:false, ..Default::default()},PartRef {number:part.into(),count:3,total:true, ..Default::default()}]);
     }
-    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"EXTRA".into(),count:4,total:true});
-    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"ZERO".into(),count:0,total:true});
+    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"EXTRA".into(),count:4,total:true, ..Default::default()});
+    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"ZERO".into(),count:0,total:true, ..Default::default()});
     prj.layout.enclosures.push(Enclosure {device_tag:"-U1".into(),part:"BODY".into(),no_implicit_plate:true,
         items:vec![PanelItem {id:1,kind:ItemKind::MountingPlate,tag:"-U2".into(),part:"PLATE".into(),w:300.,h:400.,d:2.,..Default::default()}],..Default::default()});
     assert_eq!(material_quantity(&prj,"BODY"),4.);assert_eq!(material_quantity(&prj,"PLATE"),4.);
@@ -275,10 +275,13 @@ fn cable_assignments_are_checked() {
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|p| p.name == "2").unwrap();
     let cabled: Vec<usize> = prj.pages[page].wires.iter().enumerate().filter(|(_, w)| w.cable == "-W1").map(|(i, _)| i).collect();
-    // Same core on two connections, a core the cable does not have, an unknown cable.
+    // Same core on two connections, a core the cable does not have, an unknown cable; the core
+    // rows follow as after an edit step (the check reads the cores through them).
+    let before = prj.clone();
     prj.pages[page].wires[cabled[1]].core = "BN".into();
     prj.pages[page].wires[cabled[2]].core = "RD".into();
     prj.pages[page].wires[cabled[3]].cable = "-W7".into();
+    openecraft_core::line::follow(&mut prj, &before, None);
     let msgs = messages(&prj);
     assert!(find(&msgs, "-W1: core BN used for 2 connections").is_some(), "{msgs:#?}");
     assert!(find(&msgs, "core RD is not a core of the cable").is_some(), "{msgs:#?}");
@@ -515,6 +518,25 @@ fn board_overview_names_an_rcbo_by_its_symbol() {
     assert_eq!((row[2].as_str(), row[5].as_str()), ("RCBO", ""));
 }
 
+/// So is a symbol of the user with the function definition of an RCBO.
+#[test]
+fn board_overview_names_an_rcbo_by_the_definition_of_a_user_symbol() {
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let own = openecraft_core::symlib::from_def(&k.prj.symbol("rcbo2").unwrap(), &k.prj.symbols);
+    let key = own.key.clone();
+    k.prj.symbols.extend([own]);
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let f1 = k.sym(&key, 100.0, 40.0, "+UV1-F1", "");
+    k.wire((l1, ""), (f1, "1"));
+    k.part("+UV1-F1", FnKind::Breaker2, "1 3 2 4", |p| p.current = "16 A".into());
+    for (def, kind) in [("fn.cb2", "Circuit breaker"), ("fn.rcbo2", "RCBO")] {
+        openecraft_core::functions::assign(&mut k.prj, f1, def).unwrap();
+        let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+        assert_eq!(t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap()[2], kind, "{def}");
+    }
+}
+
 /// The part says what the board overview shows: its tech data `Arc fault detection: yes`
 /// (or its description for parts without it) and `Distribution board overview: Show |
 /// Hide`, which the device property overrides.
@@ -693,4 +715,134 @@ fn a_number_of_a_point_is_checked_against_the_other_potentials() {
     cd.bind(&prj.pages[pi].wires);
     prj.pages[pi].conn_defs.push(cd);
     assert!(find(&messages(&prj), "Wire number Q77 is used for 2 different potentials").is_some());
+}
+
+
+/// The lines of the bill of materials as they were gathered before the bill of parts (roadmap 2.22
+/// PR 4): the device material per tag with `strips::device_parts`, the other material, and the
+/// components of each line with `assembly_components` of its whole quantity.
+fn bom_groups_before_the_bill_of_parts(prj: &Project, an: &Analysis) -> BTreeMap<String, BomGroup> {
+    let (idx, conns) = (&an.index, &an.connections);
+    let mut groups: BTreeMap<String, BomGroup> = BTreeMap::new();
+    let physical: BTreeSet<(&str, &str)> = prj.layout.enclosures.iter().flat_map(|e| {
+        std::iter::once((e.device_tag.as_str(), e.part.as_str())).filter(|_| !e.is_assembly() && !e.is_room() && !e.bom_excluded && !openecraft_core::parts::excluded_from_bom(prj, &e.device_tag))
+            .chain(e.items.iter().filter(|i| i.kind != panel::ItemKind::Device && !i.bom_excluded && !openecraft_core::parts::excluded_from_bom(prj, &i.tag)).map(|i| (i.tag.as_str(), i.part.as_str())))
+    }).filter(|(tag, part)| !tag.is_empty() && !part.is_empty()).collect();
+    let mut tags = idx.sorted_tags();
+    tags.extend(prj.devices.iter().filter(|(tag, d)| !idx.devices.contains_key(*tag) && openecraft_core::parts::is_material_device(prj, tag, d)).map(|(tag, _)| tag));
+    tags.extend(panel::material_tags(prj));
+    tags.sort();
+    tags.dedup();
+    tags.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b));
+    let empty = openecraft_core::index::DeviceEntry::default();
+    let mut add = |part: String, qty: f32, used: &mut dyn Iterator<Item = String>, once: bool| {
+        let g = groups.entry(part).or_default();
+        g.qty += qty;
+        for u in used {
+            if !once || !g.used.contains(&u) {
+                g.used.push(u);
+            }
+        }
+    };
+    for tag in tags {
+        let Some(data) = prj.devices.get(tag) else { continue };
+        if openecraft_core::parts::excluded_from_bom(prj, tag) || data.parts.is_empty() {
+            continue;
+        }
+        let dev = idx.devices.get(tag).unwrap_or(&empty);
+        let terminals = dev.others.iter().filter(|l| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| prj.symbol(&s.sym)).map(|d| d.func == Func::Terminal).unwrap_or(false)).count();
+        for (part, qty) in openecraft_core::strips::device_parts(prj, tag, dev.mains.is_empty() && terminals > 0, &|n| physical.contains(&(tag.as_str(), n))) {
+            add(part, qty, &mut std::iter::once(tag.clone()), true);
+        }
+    }
+    let catalog = openecraft_core::parts::catalog();
+    for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
+        add(h.part.clone(), 1.0, &mut std::iter::once(h.tag.clone()), false);
+    }
+    for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
+        let metered = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m");
+        let qty = if c.length.is_finite() && c.length > 0.0 { c.length } else if metered { 0.0 } else { 1.0 };
+        add(c.part.clone(), qty, &mut std::iter::once(c.tag.clone()), false);
+    }
+    for (part, qty, used) in openecraft_core::field::material(prj).into_iter().chain(panel::layout_material(prj)) {
+        add(part, qty, &mut used.into_iter(), false);
+    }
+    for (part, n) in openecraft_core::production::terminal_material(prj, &openecraft_core::production::Ends::new(prj, conns), &an.wiring) {
+        add(part, n as f32, &mut std::iter::once("wiring".to_string()), false);
+    }
+    for (part, n) in openecraft_core::marking::material(&openecraft_core::marking::markers(prj, idx, conns)) {
+        add(part, n as f32, &mut std::iter::once("marking".to_string()), false);
+    }
+    for (part, g) in groups.iter_mut() {
+        g.components = openecraft_core::parts::assembly_components(prj, part, g.qty);
+    }
+    groups
+}
+
+/// Roadmap 2.22 PR 4: the bill of materials takes its device material and the components of its
+/// assemblies from the bill of parts, and gives the demo and every example the lines it gave.
+#[test]
+fn the_bill_of_parts_keeps_the_bom_of_the_demo_and_every_example() {
+    let mut projects = vec![("demo".to_string(), demo_project())];
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    std::thread::scope(|s| {
+        let runs: Vec<_> = projects.iter().map(|(key, prj)| s.spawn(move || {
+            let an = Analysis::build(prj);
+            let close = |a: f32, b: f32| (a - b).abs() <= 1e-3 * a.abs().max(1.0);
+            let (now, before) = (bom_groups(prj, &an.index, &an.wiring, &an.connections), bom_groups_before_the_bill_of_parts(prj, &an));
+            assert_eq!(now.keys().collect::<Vec<_>>(), before.keys().collect::<Vec<_>>(), "{key}: lines");
+            for (part, (n, b)) in now.iter().map(|(p, n)| (p, (n, &before[p]))) {
+                assert!(close(n.qty, b.qty) && n.used == b.used, "{key}: {part} {n:?} != {b:?}");
+                let names = |g: &BomGroup| g.components.iter().map(|c| c.0.clone()).collect::<Vec<_>>();
+                assert_eq!(names(n), names(b), "{key}: components of {part}");
+                assert!(n.components.iter().zip(&b.components).all(|(x, y)| close(x.1, y.1)), "{key}: {part} {n:?} != {b:?}");
+            }
+        })).collect();
+        for r in runs {
+            r.join().unwrap();
+        }
+    });
+}
+
+/// Roadmap 2.22 PR 4: an assembly of a device lists its components below its line, at any depth,
+/// with the quantities of all the devices that use it.
+#[test]
+fn the_components_of_an_assembly_come_from_the_bill_of_parts() {
+    use openecraft_core::bill::{bill_of_parts, Scope};
+    use openecraft_core::parts::{Component, Part, PartRef};
+    let mut prj = Project::default();
+    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q }).collect(), ..Default::default() };
+    prj.parts.extend([part("T.ASM", &[("T.SUB", 2.0)]), part("T.SUB", &[("T.SCREW", 4.0)]), part("T.SCREW", &[])]);
+    for (tag, count) in [("-K1", 1), ("-K2", 2)] {
+        let id = prj.new_id();
+        prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: "T.ASM".into(), count, total: true, id, ..Default::default() });
+    }
+    prj.sync_device_ids();
+    let idx = Index::build(&prj);
+    let rows = bill_of_parts(&prj, &idx, Scope::Project);
+    let k2: Vec<(&str, &str, f32, usize)> = rows.iter().filter(|r| r.tag == "-K2").map(|r| (r.tag.as_str(), r.part.as_str(), r.quantity, r.within.len())).collect();
+    assert_eq!(k2, [("-K2", "T.ASM", 2.0, 0), ("-K2", "T.SUB", 4.0, 1), ("-K2", "T.SCREW", 16.0, 2)]);
+    assert!(rows.iter().all(|r| r.device == prj.devices.id_of(&r.tag).unwrap() && r.device != 0 && r.row == prj.devices[&r.tag].parts[0].id));
+    assert_eq!(bill_of_parts(&prj, &idx, Scope::Devices(&["-K1".to_string()])).len(), 3);
+    assert_eq!(openecraft_core::bill::totals(&rows), [("T.ASM".to_string(), 3.0), ("T.SUB".into(), 6.0), ("T.SCREW".into(), 24.0)]);
+    let t = bom(&prj, &idx, &[], &[]);
+    let lines: Vec<[&str; 3]> = t.rows.iter().take(3).map(|r| [r[0].as_str(), r[1].as_str(), r[3].as_str()]).collect();
+    assert_eq!(lines, [["1", "3", "T.ASM"], ["1.1", "6", "T.SUB"], ["1.2", "24", "T.SCREW"]]);
+    assert_eq!(t.rows[0][7], "-K1, -K2");
+}
+
+/// Roadmap 2.22 PR 5: a variant that stores only what differs shows its base's data in the bill of
+/// materials and the device list, and its own where it sets a field.
+#[test]
+fn a_variant_shows_the_data_of_its_base_in_the_reports() {
+    use openecraft_core::parts::{Part, PartRef};
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.BASE".into(), manufacturer: "Maker".into(), type_number: "C-9".into(), description: "Contactor".into(), price: 12.5, ..Default::default() });
+    prj.parts.push(Part { number: "T.24V".into(), variant_of: "T.BASE".into(), description: "Contactor 24 V".into(), ..Default::default() });
+    let id = prj.new_id();
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.24V".into(), count: 1, total: true, id, ..Default::default() });
+    prj.sync_device_ids();
+    let t = bom(&prj, &Index::build(&prj), &[], &[]);
+    let line = t.rows.iter().find(|r| r[3] == "T.24V").unwrap();
+    assert_eq!([line[4].as_str(), line[5].as_str(), line[6].as_str(), line[9].as_str()], ["C-9", "Maker", "Contactor 24 V", "12.50"]);
 }

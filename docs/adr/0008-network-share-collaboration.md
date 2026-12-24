@@ -31,11 +31,12 @@ On a shared folder, **the app of one user hosts the session and the others join 
   higher one stops writing and rejoins as a guest.
 - A project can name a permanent owner machine that hosts whenever it runs.
 - The connection is encrypted and guests check the host's certificate against the session file. Only people who can read
-  the share can read the key. *(Built so far with the key alone, which host and guest prove to each other before the
-  connection is sealed, taken from the random numbers of the operating system; a guest that changes the project also
-  proves that it can write to the folder. Without a certificate the key gives no forward secrecy, and a share whose
-  traffic is not encrypted shows it to the network: [the limits](../architecture/collaboration.md#security-of-the-connections).
-  The certificate waits for a crate that makes one: [plan 3.26 PR 5d](../roadmap/plans/3-26-operation-journal.md).)*
+  the share can read the key. *(Built instead with the key, which host and guest prove to each other, an X25519
+  exchange per connection mixed into its keys (forward secrecy) and an Ed25519 key of each user on each computer that
+  both sides prove, like the host keys of SSH. Trust model: share access lets a computer ask to join; the host
+  approves every join to edit and each new reader; comparing the code is optional. Both sides keep the keys they met and warn of a changed
+  one; a guest that changes the project also proves that it can write to the folder:
+  [the security of the connections](../architecture/collaboration.md#security-of-the-connections).)*
 - Guests that cannot reach the host open read-only; a lone user can check the project out and edit a local copy.
 
 ## Consequences

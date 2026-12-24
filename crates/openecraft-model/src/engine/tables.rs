@@ -2,11 +2,12 @@
 //! device table (`Project::devices`, by tag) and the project's parts (`Project::parts`,
 //! by index). A row carries what it replaces, so the inverse is the same op swapped.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use crate::model::allocation::Numbering;
 use crate::model::foreign_keys::ForeignKeys;
 use crate::model::name_table::NameTable;
+use crate::model::records::Record;
 use crate::model::{ByDevice, DeviceData, Project};
 use openecraft_parts::Part;
 
@@ -93,6 +94,36 @@ pub(super) fn numbering_ops(before: &Numbering, after: &Numbering) -> Vec<TypedO
         set(&mut now, &g, &s, "", after.counter(&g, &s));
     }
     ops
+}
+
+/// Sets the record `id` (see [`TypedOp::Record`]).
+pub(super) fn set_record(records: &mut BTreeMap<u64, Record>, id: u64, before: Option<&Record>, after: Option<&Record>) -> Result<(), EngineError> {
+    let stale = || EngineError::Stale(format!("record {id}"));
+    match (before, after) {
+        (Some(b), Some(a)) => {
+            let now = records.get_mut(&id).ok_or(EngineError::Missing(id))?;
+            let fields = b.changed(a);
+            if fields.iter().any(|f| now.fields.get(*f) != b.fields.get(*f)) || (b.kind != a.kind && now.kind != b.kind) {
+                return Err(stale());
+            }
+            fields.into_iter().for_each(|f| now.put(f, a.fields.get(f)));
+            now.kind.clone_from(&a.kind);
+            if b.merge != a.merge {
+                now.merge.clone_from(&a.merge);
+            }
+        }
+        _ if records.get(&id) != before => return Err(stale()),
+        (_, Some(a)) => _ = records.insert(id, a.clone()),
+        (_, None) => _ = records.remove(&id),
+    }
+    Ok(())
+}
+
+/// The ops that turn the records `before` into `after`.
+pub(super) fn record_ops(before: &BTreeMap<u64, Record>, after: &BTreeMap<u64, Record>) -> Vec<TypedOp> {
+    let ids: BTreeSet<u64> = before.keys().chain(after.keys()).copied().collect();
+    let of = |records: &BTreeMap<u64, Record>, id: u64| records.get(&id).cloned().map(Box::new);
+    ids.into_iter().filter(|id| before.get(id) != after.get(id)).map(|id| TypedOp::Record { id, before: of(before, id), after: of(after, id) }).collect()
 }
 
 /// The ops that turn the foreign keys `before` into `after`: first every key taken away
@@ -204,7 +235,7 @@ fn device_ops(devices: &ByDevice<DeviceData>, ids: &NameTable, to_devices: &ByDe
         }
     }
     let (devices, ids) = work.as_ref().map_or((devices, ids), |(d, i)| (d, i));
-    changed_rows(devices.iter(), to_devices.iter(), |tag, a, b| ops.push(TypedOp::Device { tag: tag.clone(), before: a.cloned().map(Box::new), after: b.cloned().map(Box::new) }));
+    changed_rows(devices.iter(), to_devices.iter(), |tag, a, b| ops.push(TypedOp::Device { tag: tag.clone(), id: ids.get(tag).or_else(|| to_ids.get(tag)).copied(), before: a.cloned().map(Box::new), after: b.cloned().map(Box::new) }));
     changed_rows(ids.iter(), to_ids.iter(), |tag, a, b| ops.push(TypedOp::DeviceId { tag: tag.clone(), before: a.copied(), after: b.copied() }));
     ops
 }

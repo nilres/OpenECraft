@@ -23,9 +23,11 @@ fn demo_into(dir: PathBuf, file: &str) -> PathBuf {
     dir
 }
 
+/// The group file of the row of the device `tag`, keyed by its id (layout 10).
 fn device_file(dir: &Path, tag: &str) -> PathBuf {
     let on = OnDisk::named(dir).unwrap();
-    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"{tag}\""))).unwrap()
+    let id = on.open().unwrap().names.get(tag).copied().unwrap();
+    on.files().into_iter().find(|f| on.name_of(f).starts_with("data/devices/") && std::fs::read_to_string(f).unwrap().contains(&format!("\"{}\"", openecraft_core::storage::id_key(id)))).unwrap()
 }
 
 fn text(v: Value) -> String {
@@ -548,4 +550,128 @@ fn fold_journal_refuses_a_commit_while_changes_of_the_journal_wait() {
     s.commit();
     s.host_refused().unwrap();
     assert!(run(&mut s, "fold_journal", json!({ "path": path })).is_ok());
+}
+
+#[test]
+fn file_schemas_of_a_project_has_its_own_properties_and_editor_settings() {
+    let dir = temp_dir("files-schemas");
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.max_load", "name": "Max load", "class": "device", "type": "quantity", "unit_group": "power", "unit": "kW" })).unwrap();
+    run(&mut s, "save_project", json!({ "path": dir.join("p.oecproj").to_str().unwrap() })).unwrap();
+    let id = openecraft_core::schema::Schema::of(&OnDisk::named(&dir).unwrap().open().unwrap()).by_name("user.max_load").unwrap().id.to_string();
+
+    let out = run(&mut s, "file_schemas", json!({ "project": dir.to_str().unwrap() })).unwrap();
+    assert_eq!(out["settings"]["written"], true, "{out}");
+    let rows: Value = serde_json::from_slice(&std::fs::read(dir.join(".cache/schemas/data.property_rows.schema.json")).unwrap()).unwrap();
+    let load = &rows["$defs"]["values"]["properties"][&id];
+    assert_eq!(load["title"], "user.max_load");
+    assert_eq!(load["anyOf"][0]["properties"]["group"], json!({ "const": "power" }));
+    assert!(load["description"].as_str().unwrap().contains("kW"), "{load}");
+    let settings: Value = serde_json::from_slice(&std::fs::read(dir.join(".vscode/settings.json")).unwrap()).unwrap();
+    assert!(settings["json.schemas"].as_array().unwrap().iter().any(|s| s["url"] == "./.cache/schemas/page.schema.json"));
+    assert_eq!(std::fs::read(dir.join(".cache/.gitignore")).unwrap(), b"*\n");
+
+    // Settings of the folder's own stay; the project's files still check.
+    std::fs::write(dir.join(".vscode/settings.json"), "{}").unwrap();
+    let out = run(&mut s, "file_schemas", json!({ "project": dir.to_str().unwrap() })).unwrap();
+    assert_eq!(out["settings"]["written"], false);
+    assert_eq!(std::fs::read_to_string(dir.join(".vscode/settings.json")).unwrap(), "{}");
+    run(&mut s, "check_files", json!({ "path": dir.to_str().unwrap() })).unwrap();
+
+    // The schemas of the skill: built-in definitions only.
+    let plain = temp_dir("files-schemas-plain");
+    run(&mut s, "file_schemas", json!({ "path": plain.to_str().unwrap() })).unwrap();
+    let rows: Value = serde_json::from_slice(&std::fs::read(plain.join("data.property_rows.schema.json")).unwrap()).unwrap();
+    assert!(rows["$defs"]["values"]["properties"].get(&id).is_none());
+    assert!(run(&mut s, "file_schemas", json!({})).is_err());
+}
+
+#[test]
+fn every_file_of_the_demo_and_the_examples_matches_the_schema_of_its_kind() {
+    let kinds = schema::values(sample_files().unwrap().iter().map(|(name, content)| (name.as_str(), content.as_slice())), &Project::default()).unwrap();
+    let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        // The schemas without samples, as a project that opens is matched.
+        let frames = schema::values([], &prj).unwrap();
+        // As a split project and as a project folder, whose library items are files of their own.
+        let split = storage::split(&prj).unwrap();
+        let mut folder = split.clone();
+        library::extract(&mut folder).unwrap();
+        for files in [split, folder] {
+            assert_eq!(file_check::schema_findings(&files, &kinds), vec![], "{}", prj.info.name);
+            assert_eq!(file_check::schema_findings(&files, &frames), vec![], "{}", prj.info.name);
+        }
+    }
+}
+
+#[test]
+fn check_files_names_a_value_the_schema_of_its_kind_does_not_allow() {
+    let dir = demo_folder("files-check-schema");
+    let path = dir.to_str().unwrap();
+    let mut s = session();
+    let page = dir.join("pages").join("3.json");
+    let original = std::fs::read(&page).unwrap();
+    let mut v: Value = serde_json::from_slice(&original).unwrap();
+    v["name"] = json!(["not", "a", "name"]);
+    std::fs::write(&page, storage::canonical(&v).unwrap()).unwrap();
+    let line = String::from_utf8(std::fs::read(&page).unwrap()).unwrap().lines().position(|l| l.contains("\"name\"")).unwrap() + 1;
+    let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+    assert!(findings(&err).iter().any(|f| f["file"] == "pages/3.json" && f["line"] == json!(line) && f["problem"] == "schema" && f["message"].as_str().unwrap().contains("\"/name\"")), "{err}");
+    std::fs::write(&page, original).unwrap();
+    run(&mut s, "check_files", json!({ "path": path })).unwrap();
+}
+
+#[test]
+fn check_files_takes_every_form_the_reader_takes() {
+    let dir = demo_folder("files-check-forms");
+    let path = dir.to_str().unwrap();
+    let mut s = session();
+    let pages: Vec<PathBuf> = std::fs::read_dir(dir.join("pages")).unwrap().map(|e| e.unwrap().path()).filter(|p| !p.to_string_lossy().ends_with(".graphics.json")).collect();
+    let parsed = |page: &PathBuf| serde_json::from_slice::<Value>(&std::fs::read(page).unwrap()).unwrap();
+    let page = pages.iter().find(|page| parsed(page)["symbols"].as_array().is_some_and(|list| !list.is_empty())).unwrap();
+    let mut v = parsed(page);
+    // No sample holds `null` or a text there; the reader takes both.
+    v["symbols"][0]["xref_place"] = Value::Null;
+    v["symbols"][0]["level"] = json!("2");
+    std::fs::write(page, storage::canonical(&v).unwrap()).unwrap();
+    let out = run(&mut s, "check_files", json!({ "path": path })).unwrap();
+    assert_eq!(out["findings"], json!([]), "{out}");
+    // Nor is it named when another file keeps the project from opening.
+    let other = pages.iter().find(|other| *other != page).unwrap();
+    let mut broken = parsed(other);
+    broken["name"] = json!(["not", "a", "name"]);
+    std::fs::write(other, storage::canonical(&broken).unwrap()).unwrap();
+    let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+    let named: BTreeSet<String> = findings(&err).iter().filter(|f| f["problem"] == "schema").map(|f| f["file"].as_str().unwrap().to_string()).collect();
+    assert_eq!(named, BTreeSet::from([format!("pages/{}", other.file_name().unwrap().to_str().unwrap())]), "{err}");
+}
+
+#[test]
+fn an_agent_confirms_a_warned_host_only_when_the_setting_lets_it() {
+    use openecraft_core::store::share::peer::{host_key_confirmed, Device};
+    assert!(!is_on(None) && !is_on(Some("")) && !is_on(Some("false")));
+    assert!(is_on(Some("true")) && is_on(Some(" TRUE ")) && is_on(Some("1")));
+    let key = Device::generate("ann", "PC-1").unwrap().public();
+    let refused = confirm_host_by_agent(&key, false).unwrap_err();
+    assert!(refused.contains("--confirm-host") && refused.contains("OPENECRAFT_AGENTS_CONFIRM_HOST"), "{refused}");
+    assert!(!host_key_confirmed(&key), "a refusal confirms nothing");
+    assert!(confirm_host_by_agent("123 456", true).is_err(), "a code confirms nobody");
+    assert_eq!(confirm_host_by_agent(&key, true).unwrap()["confirmed"], true);
+    assert!(host_key_confirmed(&key));
+}
+
+#[test]
+fn an_agent_lets_a_computer_in_only_when_the_setting_lets_it() {
+    let mut s = session();
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    // The setting is off unless the user turned it on, as in the tests.
+    let refused = run(&mut s, "share_approve", json!({ "code": "123 456" })).unwrap_err();
+    assert!(refused.contains("OPENECRAFT_AGENTS_APPROVE_JOINS") && refused.contains("terminal"), "{refused}");
+    // Keeping one out and reading the requests are free, and so is the user at a terminal: no such request here.
+    assert_eq!(run(&mut s, "share_requests", json!({})).unwrap()["requests"], json!([]));
+    let denied = run(&mut s, "share_deny", json!({ "code": "123 456" })).unwrap_err();
+    s.origin = openecraft_core::engine::Origin::Cli;
+    assert_eq!(run(&mut s, "share_approve", json!({ "code": "123 456" })).unwrap_err(), denied);
+    assert!(!denied.contains("OPENECRAFT"), "{denied}");
 }

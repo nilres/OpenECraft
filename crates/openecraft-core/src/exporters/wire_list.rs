@@ -32,7 +32,8 @@ pub fn production_wire_list(prj: &Project, an: &Analysis) -> Table {
     type Row = (Option<f32>, Vec<String>, Option<(usize, u64)>);
     let mut rows: Vec<Row> = Vec::new();
     let wire_ends = &an.ends;
-    for c in an.connections.iter() {
+    // A jumper between terminals is no wire to cut.
+    for c in an.connections.iter().filter(|c| c.joint.is_empty()) {
         let (from, to) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
         let length = an.wiring.iter().find(|w| (w.from == from && w.to == to) || (w.from == to && w.to == from)).map(|w| w.length);
         // Cable cores are processed with their cable, not as single wires.
@@ -64,7 +65,7 @@ pub fn production_wire_list(prj: &Project, an: &Analysis) -> Table {
                 both(&|e| if e.shared { "–".into() } else { e.part() }),
                 c.cable.clone(),
                 c.core.clone(),
-                c.net.clone(),
+                c.potential.clone(),
             ],
             target,
         ));

@@ -24,17 +24,6 @@ fn a_rename_and_a_move_or_delete_in_one_frame_both_happen() {
     assert_eq!(after_frame(None, None, Some((0, false))), ["A", "B"]);
 }
 
-/// #577 review: the cable navigator listed the wires of a designation the cable has twice
-/// at both of its cores.
-#[test]
-fn the_wires_of_a_repeated_core_designation_are_listed_once() {
-    let list: Vec<String> = ["BK", "BK", "GY", "BN"].map(String::from).to_vec();
-    let used: Vec<(String, usize, u64)> = vec![("BK".to_string(), 0, 7), ("GY".to_string(), 1, 8), ("GY".to_string(), 1, 9)];
-    let rows = core_wires(&list, &used);
-    assert_eq!(rows.iter().map(Vec::len).collect::<Vec<_>>(), [1, 0, 2, 0]);
-    assert_eq!(rows[0][0].2, 7);
-}
-
 // App level: what drawing the panes does to the project.
 
 fn app() -> (egui::Context, App) {
@@ -96,12 +85,11 @@ fn drawing_the_properties_twice_writes_nothing() {
         frame(&ctx, &mut app, |app, ui| app.cables_tab(ui));
         frame(&ctx, &mut app, |app, ui| app.placement_properties(ui, pi, si));
         frame(&ctx, &mut app, |app, ui| app.interruption_texts(ui, pi, &[0]));
-        let idx = openecraft_core::index::Index::build(&app.session.prj);
         for id in [text, point, line] {
             let page = app.session.prj.pages.iter().position(|pg| pg.texts.iter().any(|t| t.id == id) || pg.conn_defs.iter().any(|c| c.id == id) || pg.cable_defs.iter().any(|c| c.id == id)).unwrap();
             app.session.page = page;
             frame(&ctx, &mut app, |app, ui| {
-                assert!(app.graphic_properties(ui, &idx, id));
+                assert!(app.graphic_properties(ui, id));
             });
             unchanged(&app, &before, rev, writes);
         }
@@ -196,13 +184,12 @@ fn drawing_every_kind_of_graphic_and_every_placement_writes_nothing() {
     }
     let before = Project::clone(&app.session.prj);
     let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
-    let idx = openecraft_core::index::Index::build(&app.session.prj);
     for _ in 0..2 {
         for &id in &ids {
             let page = page_of(&app, id);
             app.session.page = page;
             frame(&ctx, &mut app, |app, ui| {
-                assert!(app.graphic_properties(ui, &idx, id), "{id}");
+                assert!(app.graphic_properties(ui, id), "{id}");
             });
             unchanged(&app, &before, rev, writes);
         }
@@ -286,9 +273,8 @@ fn a_typed_region_value_left_without_the_panel_is_dropped_not_stored_later() {
     ctx.data_mut(|m| m.insert_temp(typed, "Z9".to_string()));
     let before = Project::clone(&app.session.prj);
     let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
-    let idx = openecraft_core::index::Index::build(&app.session.prj);
     for _ in 0..2 {
-        frame(&ctx, &mut app, |app, ui| assert!(app.graphic_properties(ui, &idx, id)));
+        frame(&ctx, &mut app, |app, ui| assert!(app.graphic_properties(ui, id)));
         assert_eq!(ctx.data(|m| m.get_temp::<String>(typed)), None);
         unchanged(&app, &before, rev, writes);
     }

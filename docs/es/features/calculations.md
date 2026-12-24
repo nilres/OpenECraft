@@ -94,7 +94,8 @@ alimente también un contacto o un interruptor.
   diseño y aparte de su estimación de la refrigeración: cada circuito se carga al 80 %
   de la intensidad asignada de sus dispositivos, de modo que un dispositivo cuyo
   artículo tiene una `Rated current` cuenta con 0,8² = 64 % de su `Power loss` (las
-  pérdidas crecen con I²), los demás dispositivos con toda su potencia disipada, la
+  pérdidas crecen con I²), los demás dispositivos y una *Potencia disipada*
+  indicada para un dispositivo cuentan enteros, la
   pérdida adicional de la envolvente entera. Un único compartimento hasta 630 A cuyo
   artículo de envolvente indica su potencia disipada admisible
   (`Permissible power loss: 250 W` o `Power loss at 20 K: 87.2 W`) queda verificado
@@ -150,9 +151,15 @@ alimente también un contacto o un interruptor.
   JSON) que endurecen los límites (caída de tensión, tiempos de desconexión, secciones
   mínimas, reserva de carga, desequilibrio de fases, selectividad total, apantallamiento,
   protección contra sobretensiones) y añaden comprobaciones "todo elemento de un ámbito
-  (proyecto, páginas, dispositivos, artículos, cables, conexiones, potenciales) que
-  cumpla estas condiciones debe cumplir esta otra"; informe *Verificación de reglas*;
-  todos los resultados forman parte de la comprobación del proyecto.
+  (proyecto, páginas, dispositivos, artículos, cables, conexiones, potenciales,
+  envolventes) que cumpla estas condiciones debe cumplir esta otra"; informe
+  *Verificación de reglas*; todos los resultados forman parte de la comprobación del
+  proyecto. Una envolvente ofrece sus medidas, su artículo con los datos técnicos, la
+  retícula de sus campos (puestos de contador, fijaciones de contador, puestos de
+  reserva y de control, módulos, zona del punto de conexión, espacio para equipos
+  adicionales, sistemas de red) y la distribuidora del proyecto, de modo que las reglas
+  que una distribuidora añade para los armarios de contadores también son un archivo de
+  conjunto de reglas (ejemplo: `examples/rule-sets/grid-operator-meter-cabinets.json`).
 
 ## Informe de inspección y ensayo
 

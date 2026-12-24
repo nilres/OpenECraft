@@ -80,8 +80,16 @@ pub fn is_interactive(kind: PageKind) -> bool {
 
 /// A copy of `prj` holding what `scope` takes. Every project has a page: a copy of the
 /// header data has one empty page. A copy that leaves pages out is no subproject any
-/// more: inserting it would remove the pages it left out from the main project.
+/// more: inserting it would remove the pages it left out from the main project. A copy is
+/// a project of its own: it gets a new project ID, so its exchange GUIDs are not those of
+/// `prj`.
 pub fn copy(prj: &Project, scope: Scope) -> Project {
+    let mut out = copied(prj, scope);
+    out.renew_id();
+    out
+}
+
+fn copied(prj: &Project, scope: Scope) -> Project {
     if scope == Scope::HeaderOnly {
         return header(prj);
     }
@@ -103,8 +111,8 @@ fn header(prj: &Project) -> Project {
     let Project {
         format, info, pages: _, sections: _, parts, import_sources: _, foreign_keys: _, devices: _, layout: _, cables: _, wire_numbering, device_tags, numbering: _, potentials, wire_defaults, connection_classes, wire_colors, wire_settings,
         strips: _, plugs: _, plc_cards: _, plc: _, revisions: _, harnesses: _, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops: _, languages,
-        wiring_marks: _, mounting_marks: _, preplanning: _, structures, page_templates, page_types, layers, line_types, default_layers, plot_table, workflow, baselines: _, review: _, inspection: _,
-        electrical, grid, property_db, accept_properties_from_macros, field: _, subprojects: _, model_options, xref, check_settings, protection: _, integration, clients, names: _,
+        wiring_marks: _, mounting_marks: _, preplanning: _, structures, page_templates, page_types, scripts, record_kinds, records: _, layers, line_types, default_layers, plot_table, workflow, baselines: _, review: _, inspection: _,
+        electrical, grid, property_db, accept_properties_from_macros, field: _, subprojects: _, model_options, xref, check_settings, revision_marking, protection: _, integration, clients, names: _,
         stored_names: _, library_ids, standards, property_rows, simulation: _, next_id, client, id_floor, symbol_cache: _, function_places: _, extra,
     } = prj;
     let mut out = Project {
@@ -130,6 +138,8 @@ fn header(prj: &Project) -> Project {
         structures: structures.clone(),
         page_templates: page_templates.clone(),
         page_types: page_types.clone(),
+        scripts: scripts.clone(),
+        record_kinds: record_kinds.clone(),
         layers: layers.clone(),
         line_types: line_types.clone(),
         default_layers: default_layers.clone(),
@@ -142,6 +152,7 @@ fn header(prj: &Project) -> Project {
         model_options: model_options.clone(),
         xref: xref.clone(),
         check_settings: check_settings.clone(),
+        revision_marking: revision_marking.clone(),
         integration: integration.clone(),
         clients: clients.clone(),
         library_ids: library_ids.clone(),
@@ -154,6 +165,8 @@ fn header(prj: &Project) -> Project {
         extra: extra.clone(),
         ..Project::default()
     };
+    // The options stay, their content is on pages that do not come along.
+    out.drop_switched_off_pages();
     // Messages accepted for objects that are not copied, and the safety functions over
     // devices that are not copied (the coordination of protective devices is by part
     // number: master data, kept).

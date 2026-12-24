@@ -339,6 +339,28 @@ fn the_potential_continues_through_several_poles_and_main_contacts() {
 }
 
 #[test]
+fn the_potential_continues_through_poles_with_other_designations() {
+    // Issue #1058: L1 / T1 and 1/L1 / 2/T1, given to the placed breaker or drawn on a symbol of
+    // the project.
+    for (a, b) in [("L1", "T1"), ("1/L1", "2/T1")] {
+        let mut prj = Project::new_default();
+        let (_, w2) = branch(&mut prj, "cb1");
+        prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F3").unwrap().pins = vec![a.into(), b.into()];
+        let p = props(&prj, w2);
+        assert_eq!((p.potential.as_str(), p.passed, p.color.as_str(), p.cross_section.as_str()), ("L1", true, "BK", "2.5 mm²"), "{a} {b}");
+        let mut prj = Project::new_default();
+        let mut own = openecraft_core::symlib::from_def(&prj.symbol("cb1").unwrap(), &prj.symbols);
+        (own.pins[0].label, own.pins[1].label) = (a.into(), b.into());
+        let key = own.key.clone();
+        prj.symbols.push(own);
+        let (_, w2) = branch(&mut prj, &key);
+        assert!(!props(&prj, w2).passed, "a generic function");
+        prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F3").unwrap().function_def = "fn.cb1".into();
+        assert_eq!(props(&prj, w2).potential, "L1", "{a} {b}");
+    }
+}
+
+#[test]
 fn auxiliary_contacts_and_definitions_that_say_so_do_not_pass_the_potential() {
     let mut prj = Project::new_default();
     let (_, w2) = branch(&mut prj, "no");
@@ -592,4 +614,72 @@ fn wire_colours_skip_pins_of_symbols_removed_since_the_netlist_was_built() {
     assert_eq!(colour_after_a_deletion(true).as_deref(), Some("RD"));
     // … or no symbol at all.
     assert_eq!(colour_after_a_deletion(false).as_deref(), Some("RD"));
+}
+
+/// Where the page (`wire_colors`), the properties and `get_page` (`props_of_wire`) and the
+/// connection list (`connections`: wire list, connection list, reports) give a wire another
+/// colour or cross-section (#1059). A connection takes the colour of the wire at its first end
+/// and the cross-section of a wire at one of its ends (the thinner one set on them).
+fn disagreements(prj: &Project) -> Vec<String> {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let canvas = wire_colors(prj, &nl, &open);
+    let mut out = Vec::new();
+    for w in prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| open.net_of_wire(w.id).is_some_and(|n| !n.fluid)) {
+        let own = props_of_wire(prj, &nl, &open, w.id).color;
+        if own != canvas.get(&w.id).cloned().unwrap_or_default() {
+            out.push(format!("wire {}: page {:?}, properties {own:?}", w.id, canvas.get(&w.id)));
+        }
+    }
+    for c in openecraft_core::netlist::connections(prj, &nl, &open) {
+        let at = |p: openecraft_core::netlist::PinRef| {
+            let q = p.world(prj)?;
+            c.wires.iter().find_map(|&(pi, id)| prj.pages[pi].wires.iter().find(|w| pi == p.page && w.id == id && (w.a.same(q) || w.b.same(q))))
+        };
+        let ends: Vec<WireProps> = [c.a, c.b].into_iter().filter_map(at).map(|w| props_of_wire(prj, &nl, &open, w.id)).collect();
+        let Some(first) = ends.first() else { continue };
+        if first.color != c.color || !ends.iter().any(|e| e.cross_section == c.cross_section) {
+            out.push(format!("connection {:?}: list ({:?}, {:?}), properties ({:?}, {:?})", c.key, c.color, c.cross_section, first.color, first.cross_section));
+        }
+    }
+    out
+}
+
+#[test]
+fn the_page_the_properties_and_the_connection_list_agree_in_every_example() {
+    let mut projects: Vec<(&str, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key, (e.build)())).collect();
+    projects.push(("demo", openecraft_core::sample::demo_project()));
+    for (key, prj) in &projects {
+        let found = disagreements(prj);
+        assert!(found.is_empty(), "{key}: {found:#?}");
+    }
+}
+
+#[test]
+fn a_cable_core_shows_its_colour_and_cross_section_in_the_connection_list_too() {
+    // Before #1059 the list showed nothing for a core: its net took only what was set on a wire.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "coil", 100.0, 100.0, "-K1", "");
+    sym(&mut prj, "coil", 100.0, 160.0, "-K2", "");
+    let w = wire(&mut prj, 100.0, 104.0, 100.0, 156.0);
+    core(&mut prj, w, "-W1", "BN BU GNYE", "BN");
+    prj.cables[0].cross_section = "1.5 mm²".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let list = openecraft_core::netlist::connections(&prj, &nl, &open);
+    assert_eq!(list.len(), 1);
+    assert_eq!((list[0].color.as_str(), list[0].cross_section.as_str(), list[0].core.as_str()), ("BN", "1.5 mm²", "BN"));
+    assert!(disagreements(&prj).is_empty(), "{:?}", disagreements(&prj));
+    // A colour set on the core wins everywhere.
+    wire_mut(&mut prj, w).color = "BK".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert_eq!(openecraft_core::netlist::connections(&prj, &nl, &open)[0].color, "BK");
+    assert!(disagreements(&prj).is_empty(), "{:?}", disagreements(&prj));
+}
+
+#[test]
+fn a_core_named_with_a_colour_code_of_the_project_takes_it() {
+    let mut prj = Project::new_default();
+    prj.wire_defaults.colors.push(ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 170, 230] });
+    let (w1, _) = feed(&mut prj, "pot_l1", "L1");
+    core(&mut prj, w1, "-W1", "LBU BN", "LBU");
+    assert_eq!((props(&prj, w1).color.as_str(), props(&prj, w1).color_source), ("LBU", Source::Cable("-W1".into())));
 }

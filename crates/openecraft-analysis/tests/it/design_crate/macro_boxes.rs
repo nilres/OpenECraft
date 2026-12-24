@@ -86,6 +86,26 @@ fn missing_macros_locked_pages_and_empty_boxes() {
     assert!(prj.pages[pi].macro_boxes.is_empty());
 }
 
+/// Boxes on pages another user of a shared project has locked are left as they are and counted.
+#[test]
+fn boxes_on_pages_held_by_another_user_are_left_and_counted() {
+    let (mut prj, lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 50.0));
+    let mut other = lib.clone();
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, text: "X".into(), size: 3.0, ..Default::default() });
+    other.upsert(changed);
+    let boxes = prj.pages[pi].macro_boxes.clone();
+    let held = BTreeSet::from([prj.pages[pi].id]);
+    let res = update_except(&mut prj, &other, Some("Unit"), &held);
+    assert_eq!((res.updated, res.held, res.locked, res.pages.len()), (0, 1, 0, 0));
+    assert_eq!(prj.pages[pi].macro_boxes, boxes);
+    let res = update_except(&mut prj, &other, Some("Unit"), &BTreeSet::new());
+    assert_eq!((res.updated, res.held, res.pages.clone()), (1, 0, vec![prj.pages[pi].name.clone()]));
+}
+
 #[test]
 fn renamed_devices_keep_their_tags_when_updated() {
     let (mut prj, mut lib) = setup();
@@ -191,4 +211,71 @@ fn boxes_with_automatic_connections_are_updated_and_saved_with_their_wires() {
     prj.pages.push(openecraft_core::model::Page::new(id, "2", "Copy", openecraft_core::model::PageKind::Schematic));
     place(&mut prj, 1, &saved, &BTreeMap::new(), p(100.0, 100.0));
     assert_eq!(prj.pages[1].wires.len(), 1, "no second wire beside the saved one");
+}
+
+/// Regression: a cable core that carries a connection of a symbol of the box follows the symbol's new id.
+#[test]
+fn a_cable_core_follows_the_symbols_of_an_updated_box() {
+    use openecraft_core::model::connection::ConnectionKey;
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 50.0));
+    let sym = prj.pages[pi].symbols.iter().find(|s| ids.contains(&s.id) && !s.tag.is_empty()).unwrap().id;
+    let other = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| !ids.contains(&s.id)).unwrap().id;
+    let row = prj.new_id();
+    let w = prj.cables.iter_mut().find(|c| !c.core_list().is_empty()).unwrap();
+    let core = w.core_list()[0].clone();
+    w.core_row_mut(&core, || row).unwrap().connection = Some(ConnectionKey::new((sym, 0), (other, 1)));
+    let tag = w.tag.clone();
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(changed);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    let items = prj.pages[pi].macro_boxes[0].items.clone();
+    let new = prj.pages[pi].symbols.iter().find(|s| items.contains(&s.id) && !s.tag.is_empty()).unwrap().id;
+    assert_ne!(new, sym);
+    assert_eq!(prj.cable(&tag).unwrap().core_row(&core).unwrap().connection, Some(ConnectionKey::new((new, 0), (other, 1))));
+}
+
+/// Regression: an update keeps the device of a box together and uses up no number (roadmap 2.31).
+#[test]
+fn an_updated_box_keeps_its_device_and_the_numbers() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    let coil = |id: u64, at| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: at, ..Default::default() };
+    prj.pages[0].symbols.push(coil(900, p(20.0, 20.0)));
+    let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900]), "Relay");
+    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0));
+    assert_eq!(prj.next_tag("", "K"), "-K3");
+    let origin = m.clip.symbols[0].pos;
+    m.clip.symbols.push(SymbolInst { id: 901, sym: "no".into(), pos: origin + p(40.0, 0.0), ..coil(901, origin) });
+    lib.upsert(m);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    let mut tags: Vec<&str> = prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect();
+    tags.sort_unstable();
+    assert_eq!(tags, ["-K1", "-K2", "-K2"]);
+    assert_eq!(prj.next_tag("", "K"), "-K3");
+    assert!(prj.numbering.given.iter().all(|g| g.value != "-K3"), "{:?}", prj.numbering.given);
+}
+
+/// Regression: the data a macro brings leaves no device under the tag the paste of an update gives up (#1476).
+#[test]
+fn an_updated_box_with_device_data_leaves_no_device_behind() {
+    use openecraft_core::model::{DeviceData, SymbolInst};
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "coil".into(), tag: "-K1".into(), pos: p(20.0, 20.0), ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { description: "Relay".into(), ..Default::default() });
+    let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900]), "Relay");
+    m.clip.include_project_data(&prj);
+    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0));
+    prj.devices.get_mut("-K2").unwrap().description = "Mine".into();
+    m.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(m);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1", "-K2"]);
+    assert_eq!(prj.devices.get("-K2").unwrap().description, "Mine");
+    assert_eq!(prj.next_tag("", "K"), "-K3");
 }

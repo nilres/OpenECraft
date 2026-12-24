@@ -3,11 +3,14 @@
 //! its own, so that its window never waits for the host. The sender hands the
 //! transactions over in order ([`Guest::send`]): one the host refuses (it changed the value
 //! meanwhile) or does not take (the program could not write to the folder, [`Event::NotAdmitted`])
-//! drops those sent after it, and the guest reads the files again after a fold of the host
+//! drops those sent after it (never one it applied before, sent again because no answer came:
+//! [`Answer::AppliedBefore`]), and the guest reads the files again after a fold of the host
 //! ([`Event::Reload`]), which needs no admission. The follower asks the host for the
 //! transactions it journaled ([`Request::Since`]), its own and those of the other programs;
 //! when the host cannot give them it reads the files the same way. A host that is gone ends
 //! both ([`Event::Gone`]): the program then takes over the folder or joins the program that did.
+//! A host whose user has not let this computer in yet ([`Failed::Waiting`]) is asked again until
+//! it does ([`Event::Waiting`]): nothing is dropped meanwhile.
 //!
 //! [`Request::Since`]: super::Request::Since
 
@@ -18,7 +21,7 @@ use crate::store::ProjectFolder;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
 /// How long a guest waits before it asks again after a fold of the host that failed.
@@ -50,6 +53,14 @@ pub enum Event {
     NotAdmitted { ids: Vec<u64>, why: String },
     /// The host does not answer (it closed or was killed): why.
     Gone(String),
+    /// The host's user has not let this computer in yet: the code both screens show (empty while the host does not show the request), who
+    /// answered as the host and what the keys met say of it, and the text to show. Told once
+    /// per code; asked again meanwhile.
+    Waiting { code: String, host: Option<super::Seen>, why: String },
+    /// The host let this computer in with a key the keys met before warn of ([`Client::take_host_warning`]).
+    HostKey(super::Seen),
+    /// The host's user did not let this computer in to follow the project: why. Asked again later.
+    Denied(String),
 }
 
 /// The guest of the host of a project folder: see the module.
@@ -63,6 +74,8 @@ pub struct Guest {
     /// its windows): it answers on the thread that drops the guest, which must not wait for
     /// it then; the host answers what the guest sent before it closes ([`Awaited`]).
     in_process: Option<String>,
+    /// The client the guest's threads ask through ([`Client::host_to_confirm`]).
+    client: Client,
 }
 
 /// A transaction to send, by id, and while the host is of this program what keeps it awaited.
@@ -75,12 +88,35 @@ struct Link {
     manifest: PathBuf,
     tell: Sender<Event>,
     wake: Wake,
+    /// What was told last of the host's user not having let this computer in: the code, or
+    /// [`DENIED`]. The sender and the follower ask on connections of their own; it is told once.
+    told: Arc<Mutex<Option<String>>>,
 }
+
+/// What [`Link::told`] holds after a denial: no code.
+const DENIED: &str = "denied";
 
 impl Link {
     fn tell(&self, event: Event) {
+        let state = match &event {
+            Event::Waiting { code, .. } => Some(code.as_str()),
+            Event::Denied(_) => Some(DENIED),
+            _ => None,
+        };
+        if let Some(state) = state {
+            let mut told = self.told.lock().unwrap_or_else(PoisonError::into_inner);
+            if told.as_deref() == Some(state) {
+                return;
+            }
+            *told = Some(state.to_string());
+        }
         _ = self.tell.send(event);
         (self.wake)();
+    }
+
+    /// The host answered: when it lets this computer in no more, that is told again.
+    fn let_in(&self) {
+        *self.told.lock().unwrap_or_else(PoisonError::into_inner) = None;
     }
 
     /// Asks the host to fold and reads the files: the number they hold and the project. The
@@ -88,9 +124,25 @@ impl Link {
     /// host that is not at its address ([`Failed::OtherKey`], a few times in a row) is gone.
     fn reload(&self, stop: &AtomicBool) -> Result<(u64, Box<Project>), String> {
         let mut other_key = 0;
+        let mut told = None;
         loop {
             match self.client.fold() {
+                Err(Failed::Waiting(code, why)) if !stop.load(Ordering::SeqCst) => {
+                    if told.replace(code.clone()).as_ref() != Some(&code) {
+                        self.tell(Event::Waiting { code, host: self.client.host_seen(), why });
+                    }
+                    std::thread::sleep(RETRY);
+                }
+                Err(Failed::Denied(why)) if !stop.load(Ordering::SeqCst) => {
+                    if told.replace("denied".into()).as_deref() != Some("denied") {
+                        self.tell(Event::Denied(why));
+                    }
+                    std::thread::sleep(FOLLOW_BACKOFF);
+                }
                 Ok(seq) => {
+                    if let Some(seen) = self.client.take_host_warning() {
+                        self.tell(Event::HostKey(seen));
+                    }
                     let loaded = ProjectFolder::open(&self.manifest).and_then(|f| f.load())?;
                     return Ok((seq, Box::new(loaded.project)));
                 }
@@ -136,7 +188,7 @@ impl Guest {
         for (id, txn) in resend {
             _ = jobs.send((id, txn, in_process.as_deref().map(Awaited::new)));
         }
-        let link = Link { client, manifest: manifest.to_path_buf(), tell, wake };
+        let link = Link { client: client.clone(), manifest: manifest.to_path_buf(), tell, wake, told: Arc::default() };
         let (sending, stopped) = (link.clone(), Arc::clone(&stop));
         let (done, sent) = mpsc::channel::<()>();
         std::thread::Builder::new().name("local-guest-send".into()).spawn(move || {
@@ -145,7 +197,18 @@ impl Guest {
         })?;
         let stopped = Arc::clone(&stop);
         std::thread::Builder::new().name("local-guest-follow".into()).spawn(move || follow(&link, &stopped))?;
-        Ok(Guest { jobs: Some(jobs), events, stop, sent: Some(sent), in_process })
+        Ok(Guest { jobs: Some(jobs), events, stop, sent: Some(sent), in_process, client })
+    }
+
+    /// The client the guest asks the host through.
+    pub fn client(&self) -> &Client {
+        &self.client
+    }
+
+    /// Counts the host as one of another program (tests, which run both in one).
+    #[doc(hidden)]
+    pub fn set_other_program(&mut self) {
+        self.in_process = None;
     }
 
     /// Sends the transaction `id` to the host after those sent before.
@@ -155,6 +218,11 @@ impl Guest {
         }
     }
 
+    /// Whether the host is a session of this program: it answers what was sent before it closes.
+    pub fn is_in_process(&self) -> bool {
+        self.in_process.is_some()
+    }
+
     /// What the host answered and published since the last call, in order.
     pub fn events(&self) -> Vec<Event> {
         self.events.try_iter().collect()
@@ -162,13 +230,19 @@ impl Guest {
 }
 
 impl Drop for Guest {
+    fn drop(&mut self) {
+        self.end();
+    }
+}
+
+impl Guest {
     /// Sends what waits, then ends; the follower ends after its wait for the host. It waits
-    /// for the sender up to [`CLOSE_WAIT`] (the thread that drops it is a window's): a host
+    /// for the sender up to [`CLOSE_WAIT`] (the thread that ends it is a window's): a host
     /// that answers does in a moment, one whose computer went over a network not for minutes;
     /// the sender then goes on alone while the program runs. A host of this program may answer
     /// on this very thread: the sender then goes on alone at once, and the host takes what
     /// waits when it answers next, at the latest before it closes.
-    fn drop(&mut self) {
+    pub fn end(&mut self) {
         self.stop.store(true, Ordering::SeqCst);
         drop(self.jobs.take());
         if let Some(sent) = self.sent.take().filter(|_| self.in_process.is_none()) {
@@ -179,9 +253,33 @@ impl Drop for Guest {
 
 /// The sender: the transactions in order, until the guest goes or the host does.
 fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
-    while let Ok((id, txn, _awaited)) = todo.recv() {
-        let failed = match link.client.apply(&txn) {
-            Ok(seq) => {
+    // The host applied one before: its values may have changed since, and this program shows it over them.
+    let mut before = false;
+    loop {
+        let job = if before { todo.try_recv().ok() } else { None };
+        if before && job.is_none() {
+            before = false;
+            if !stop.load(Ordering::SeqCst) && link.tell_reload(stop).is_none() {
+                return;
+            }
+        }
+        let Some((id, txn, _awaited)) = job.or_else(|| todo.recv().ok()) else { return };
+        let mut told = None;
+        let mut asked = link.client.hand_over(&txn);
+        // Kept until the host's user lets this computer change the project, or does not.
+        while let Err(Failed::Waiting(code, why)) = &asked {
+            if stop.load(Ordering::SeqCst) {
+                break;
+            }
+            if told.replace(code.clone()).as_ref() != Some(code) {
+                link.tell(Event::Waiting { code: code.clone(), host: link.client.host_seen(), why: why.clone() });
+            }
+            std::thread::sleep(RETRY);
+            asked = link.client.hand_over(&txn);
+        }
+        let failed = match asked {
+            Ok((seq, known)) => {
+                before |= known;
                 link.tell(Event::Applied { id, seq });
                 continue;
             }
@@ -192,9 +290,10 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
         // Those sent after it were made on what the host did not take.
         let ids = std::iter::once(id).chain(todo.try_iter().map(|(id, ..)| id)).collect();
         link.tell(match failed {
-            Failed::NotAdmitted(why) => Event::NotAdmitted { ids, why },
-            Failed::Refused(why) | Failed::Unanswered(why) | Failed::OtherKey(why) => Event::Refused { ids, why },
+            Failed::NotAdmitted(why) | Failed::Denied(why) => Event::NotAdmitted { ids, why },
+            Failed::Refused(why) | Failed::Unanswered(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) => Event::Refused { ids, why },
         });
+        before = false;
         if link.tell_reload(stop).is_none() {
             return;
         }
@@ -202,6 +301,8 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
 }
 
 /// The follower: asks the host for what it journaled, until the guest goes or the host does.
+/// It is the first to ask when the program sends nothing yet, so it tells that the host's user
+/// has not let this computer in, or did not.
 /// A host that refuses for a while is asked again, waiting longer each time up to
 /// [`FOLLOW_BACKOFF`]: the guest follows again when it answers. A program at the host's address
 /// that does not hold its key ([`Failed::OtherKey`], [`OTHER_KEY_TRIES`] times in a row) is no
@@ -213,6 +314,9 @@ fn follow(link: &Link, stop: &AtomicBool) {
     while !stop.load(Ordering::SeqCst) {
         let asked = link.client.since(after, epoch);
         other_key = if matches!(asked, Err(Failed::OtherKey(_))) { other_key + 1 } else { 0 };
+        if asked.is_ok() {
+            link.let_in();
+        }
         match asked {
             Ok(Answer::Since { txns, .. }) => {
                 backoff = Duration::ZERO;
@@ -238,6 +342,18 @@ fn follow(link: &Link, stop: &AtomicBool) {
                     link.tell(Event::Gone(why));
                 }
                 return;
+            }
+            Err(Failed::Waiting(code, why)) => {
+                if !stop.load(Ordering::SeqCst) {
+                    link.tell(Event::Waiting { code, host: link.client.host_seen(), why });
+                }
+                std::thread::sleep(RETRY);
+            }
+            Err(Failed::Denied(why)) => {
+                if !stop.load(Ordering::SeqCst) {
+                    link.tell(Event::Denied(why));
+                }
+                std::thread::sleep(FOLLOW_BACKOFF);
             }
             Err(Failed::Refused(_) | Failed::NotAdmitted(_) | Failed::OtherKey(_)) => {
                 backoff = (backoff * 2).clamp(RETRY / 10, FOLLOW_BACKOFF);

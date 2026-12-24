@@ -16,6 +16,7 @@ use openecraft_core::model::Project;
 use openecraft_core::production;
 use openecraft_core::panel::{self, Face};
 use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::report_queries::Area;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -26,6 +27,9 @@ const MACHINE: &str = tr_const!("Machine id (default: the machine of the face)")
 const DATE: &str = tr_const!("Date (YYYY-MM-DD)");
 
 pub struct PanelManufacturing;
+
+/// What the CNC programs are made from: the enclosures, machines, copper bars and jobs, and the parts with their holes.
+const PROGRAM_READS: &[Area] = &[Area::Layout, Area::Parts];
 
 impl Plugin for PanelManufacturing {
     fn info(&self) -> Info {
@@ -40,9 +44,13 @@ impl Plugin for PanelManufacturing {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         add_ctx_commands(reg, CTX_COMMANDS)?;
         reg.check("panel_manufacturing", tr_const!("Panel manufacturing"), |prj, _| Ok(issues(prj)))
+            .check_reads(PROGRAM_READS, |rd| Ok(issues(&rd.view(PROGRAM_READS))))
+            .check_trade("mechanical")
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
+            .reads(PROGRAM_READS, None, |rd| operations_report(&rd.view(PROGRAM_READS)))
             .report("copper_bar_cutting", tr_const!("Copper bar cutting list"), |prj, _| Ok(cutting_report(prj)))
             .report("production_status", tr_const!("Production status"), |prj, _| Ok(status_report(prj)))
+            .reads(&[Area::Layout], None, |rd| Ok(status_report(&rd.view(&[Area::Layout]))))
             .exporter("manufacturing_package", tr_const!("Manufacturing package (CNC programs, JSON)"), "json", |prj| {
                 serde_json::to_string_pretty(&handoff::package_all(prj)?).map_err(|e| e.to_string())
             })
@@ -582,7 +590,7 @@ fn place_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let joint = |k: &str, or: String| a.str(k).map_or(or, |s| s.trim().to_string());
     let (start_joint, end_joint) = (joint("start_joint", start_joint), joint("end_joint", String::new()));
     let bar = &mut prj.layout.manufacturing.bars[bi];
-    bar.place = Some(BarPlace { face, at, along, across, pitch, start_joint, end_joint });
+    bar.place = Some(BarPlace { face, at, along, across, pitch, start_joint: start_joint.into(), end_joint: end_joint.into() });
     Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]))
 }
 

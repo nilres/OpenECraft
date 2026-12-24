@@ -6,6 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::geom::P;
+use crate::model::records::Record;
 use crate::model::structure_levels::RenameError;
 use crate::model::*;
 
@@ -63,6 +64,24 @@ macro_rules! page_objects {
                 }})*
             }
             None
+        }
+
+        /// The kind of the object `id` on the page `pg`, which does not load a drawing that does not hold it.
+        pub fn kind_on(pg: &Page, id: u64) -> Option<ObjectKind> {
+            $(if (!drawn(ObjectKind::$V) || pg.may_hold_drawn(id)) && pg.$($get)+.iter().any(|x| x.id == id) {
+                return Some(ObjectKind::$V);
+            })*
+            None
+        }
+
+        /// Calls `f` with the kind and id of every object on the page `pg`; false, the drawn ones left out, when its
+        /// drawing is on disk and not loaded (it is not loaded for this).
+        pub fn objects_on(pg: &Page, mut f: impl FnMut(ObjectKind, u64)) -> bool {
+            let loaded = pg.unloaded().is_none();
+            $(if loaded || !drawn(ObjectKind::$V) {
+                pg.$($get)+.iter().for_each(|x| f(ObjectKind::$V, x.id));
+            })*
+            loaded
         }
 
         /// How many objects (pages included) hold the id.
@@ -180,6 +199,28 @@ macro_rules! page_objects {
             Some(out)
         }
     };
+}
+
+/// Reads the device key of an op (roadmap 2.2b PR 5): a tag, or the id of the device, which a
+/// journal line of version 2 may give (`journal::READ_VERSION`). An id is kept as
+/// [`PENDING_MARK`](crate::model::structure_refs::PENDING_MARK) and its digits until the replay
+/// names it by the tag the project has for it ([`key_id`]). Written as the tag.
+fn device_key<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum DeviceKey {
+        Id(u64),
+        Tag(String),
+    }
+    Ok(match DeviceKey::deserialize(d)? {
+        DeviceKey::Id(id) => format!("{}{id}", crate::model::structure_refs::PENDING_MARK),
+        DeviceKey::Tag(tag) => tag,
+    })
+}
+
+/// The id of a device key read as an id ([`device_key`]); none for a tag.
+pub(crate) fn key_id(key: &str) -> Option<u64> {
+    key.strip_prefix(crate::model::structure_refs::PENDING_MARK)?.parse().ok()
 }
 
 /// Deletes (last first), reorders, then creates (first first) for one list of a page; the
@@ -300,7 +341,8 @@ pub enum PropRef {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Value {
-    Text(String),
+    /// A text; for [`PropRef::SymbolTag`] a journal line of version 2 may give the id of the device ([`device_key`]).
+    Text(#[serde(deserialize_with = "device_key")] String),
     Pos(P),
     /// Quarter turns.
     Quarters(u8),
@@ -336,7 +378,7 @@ impl PropRef {
         PropRef::PageMountingFace,
     ];
 
-    fn kind(self) -> ObjectKind {
+    pub(crate) fn kind(self) -> ObjectKind {
         if Self::PAGE.contains(&self) { ObjectKind::Page } else { ObjectKind::Symbol }
     }
 
@@ -464,12 +506,26 @@ pub enum TypedOp {
     Reorder { object: u64, parent: u64, from: usize, to: usize },
     /// Sets the row of a device in the device table of the project (keyed by tag): created
     /// (`before` is `None`), deleted (`after` is `None`) or changed. Ids of devices live in
-    /// `Project::names` and are set by [`TypedOp::DeviceId`] and [`TypedOp::RenameDevice`].
-    Device { tag: String, before: Option<Box<DeviceData>>, after: Option<Box<DeviceData>> },
+    /// `Project::names` and are set by [`TypedOp::DeviceId`] and [`TypedOp::RenameDevice`]; `id` is the id
+    /// the tag has when the op applies, or the step gives it for a row it creates (none for a device without
+    /// one, as in a line of version 1), which a replay follows to the device's tag then (roadmap 2.2b PR 5).
+    Device {
+        #[serde(deserialize_with = "device_key")]
+        tag: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        id: Option<u64>,
+        before: Option<Box<DeviceData>>,
+        after: Option<Box<DeviceData>>,
+    },
     /// Gives the device `tag` its hidden id (`before` is `None`), takes it away (`after` is `None`)
     /// or sets another one: the entry of `Project::names`. A created or deleted device carries its
     /// id this way, so that undo and redo restore the same one.
-    DeviceId { tag: String, before: Option<u64>, after: Option<u64> },
+    DeviceId {
+        #[serde(deserialize_with = "device_key")]
+        tag: String,
+        before: Option<u64>,
+        after: Option<u64>,
+    },
     /// Renames the device `id` from the tag `before` to `after`: the entry of `Project::names` and
     /// the device row of the tag (if there is one) move, the id stays. Stale when the id is not at `before`,
     /// Invalid when `after` is in use (a join is not this op). The inverse has `before` and `after`
@@ -499,9 +555,27 @@ pub enum TypedOp {
     ///
     /// [D-R1]: https://github.com/nilres/OpenECraft/blob/master/docs/roadmap/decisions.md#d-r1
     Allocate { group: String, scope: String, value: String, before: Option<u64>, after: Option<u64> },
+    /// Switches the model option `option` on or off with all that belongs to it (`options::set_active`): the op names
+    /// the option and holds none of its content. Stale when the option is not `before`, Invalid when there is none or
+    /// no page would stay. The inverse restores the project exactly where the switched-off objects have the places a
+    /// switch gives them; the command that makes the op sees to that first.
+    SwitchOption { option: String, before: bool, after: bool },
+    /// Creates (`before` is `None`), deletes (`after` is `None`) or changes the record `id` of a plugin (roadmap 2.47).
+    /// A change sets the fields that differ and is stale only when one of those is not at `before`.
+    Record { id: u64, before: Option<Box<Record>>, after: Option<Box<Record>> },
 }
 
 impl TypedOp {
+    /// Whether the op names a device by its id where it applies by tag (a journal line of version 2,
+    /// [`device_key`]): only the replay names it by the tag the project has for it.
+    pub fn names_device_by_id(&self) -> bool {
+        match self {
+            TypedOp::Device { tag, .. } | TypedOp::DeviceId { tag, .. } => key_id(tag).is_some(),
+            TypedOp::SetProp { before, after, .. } => [before, after].into_iter().any(|v| matches!(v, Value::Text(key) if key_id(key).is_some())),
+            _ => false,
+        }
+    }
+
     /// Whether the op sets the pages, the device rows or the parts whole (what [`super::diff`]
     /// falls back to where ids repeat): a typed command never needs it.
     pub fn is_whole_objects(&self) -> bool {
@@ -542,7 +616,7 @@ impl TypedOp {
             TypedOp::Update { object, page, before, after } => TypedOp::Update { object: *object, page: *page, before: after.clone(), after: before.clone() },
             TypedOp::Move { object, from, to } => TypedOp::Move { object: *object, from: *to, to: *from },
             TypedOp::Reorder { object, parent, from, to } => TypedOp::Reorder { object: *object, parent: *parent, from: *to, to: *from },
-            TypedOp::Device { tag, before, after } => TypedOp::Device { tag: tag.clone(), before: after.clone(), after: before.clone() },
+            TypedOp::Device { tag, id, before, after } => TypedOp::Device { tag: tag.clone(), id: *id, before: after.clone(), after: before.clone() },
             TypedOp::DeviceId { tag, before, after } => TypedOp::DeviceId { tag: tag.clone(), before: *after, after: *before },
             TypedOp::RenameDevice { id, before, after } => TypedOp::RenameDevice { id: *id, before: after.clone(), after: before.clone() },
             TypedOp::PartRow { at, before, after } => TypedOp::PartRow { at: *at, before: after.clone(), after: before.clone() },
@@ -550,6 +624,8 @@ impl TypedOp {
             TypedOp::RenameSegment { id, before, after } => TypedOp::RenameSegment { id: *id, before: after.clone(), after: before.clone() },
             TypedOp::ForeignKey { system, foreign, before, after } => TypedOp::ForeignKey { system: system.clone(), foreign: foreign.clone(), before: *after, after: *before },
             TypedOp::Allocate { group, scope, value, before, after } => TypedOp::Allocate { group: group.clone(), scope: scope.clone(), value: value.clone(), before: *after, after: *before },
+            TypedOp::SwitchOption { option, before, after } => TypedOp::SwitchOption { option: option.clone(), before: *after, after: *before },
+            TypedOp::Record { id, before, after } => TypedOp::Record { id: *id, before: after.clone(), after: before.clone() },
         }
     }
 
@@ -601,7 +677,7 @@ impl TypedOp {
                 // The target index counts after the object left its place.
                 relocate(p, *object, at, Place { parent: *parent, index: *to })
             }
-            TypedOp::Device { tag, before, after } => super::tables::set_device(p, tag, before, after),
+            TypedOp::Device { tag, before, after, .. } => super::tables::set_device(p, tag, before, after),
             TypedOp::DeviceId { tag, before, after } => super::tables::set_device_id(&mut p.names, tag, *before, *after).map(|()| p.adopt_device_id(tag)),
             TypedOp::ForeignKey { system, foreign, before, after } => super::tables::set_foreign_key(&mut p.foreign_keys, system, foreign, *before, *after),
             TypedOp::Allocate { group, scope, before, after, .. } => {
@@ -617,6 +693,7 @@ impl TypedOp {
                 p.numbering.set_counter(group, scope, *after);
                 Ok(())
             }
+            TypedOp::Record { id, before, after } => super::tables::set_record(&mut p.records, *id, before.as_deref(), after.as_deref()),
             TypedOp::RenameDevice { id, before, after } => super::tables::rename_device(&mut p.devices, &mut p.names, *id, before, after).map(|()| p.adopt_device_id(after)),
             TypedOp::PartRow { at, before, after } => super::tables::set_part(p, *at, before, after),
             TypedOp::SetField { before, after } => {
@@ -639,7 +716,7 @@ impl TypedOp {
                 // names not yet restored.
                 match after.name() {
                     "pages" => p.bind_devices_of("pages"),
-                    "names" | "cables" | "layout" | "harnesses" | "field" => p.bind_unbound_devices(),
+                    "names" | "cables" | "layout" | "harnesses" | "field" | "pct_loops" | "electrical" | "review" | "inspection" | "fluid" | "plc" | "simulation" | "wiring_marks" => p.bind_unbound_devices(),
                     _ => {}
                 }
                 if matches!(after.name(), "devices" | "strips" | "plugs" | "plc_cards" | "names") {
@@ -652,6 +729,12 @@ impl TypedOp {
                 RenameError::Stale => EngineError::Stale(format!("segment {id}")),
                 RenameError::Invalid => EngineError::Invalid(format!("segment {id} cannot be renamed to {after}: the name is in use or the rows are not in order")),
             }),
+            TypedOp::SwitchOption { option, before, after } => {
+                if p.model_options.get(option).is_some_and(|o| o.active != *before) {
+                    return Err(EngineError::Stale(format!("option {option}")));
+                }
+                crate::options::set_active(p, option, *after).map(|_| ()).map_err(EngineError::Invalid)
+            }
         }
     }
 
@@ -663,7 +746,7 @@ impl TypedOp {
             TypedOp::Update { object, page, .. } => vec![*object, *page],
             TypedOp::Move { object, from, to } => vec![*object, from.parent, to.parent],
             TypedOp::Reorder { object, parent, .. } => vec![*object, *parent],
-            TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => Vec::new(),
+            TypedOp::Record { .. } | TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } | TypedOp::SwitchOption { .. } => Vec::new(),
         }
     }
 }

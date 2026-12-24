@@ -195,7 +195,7 @@ impl Edit {
 fn preview(prj: &Project, def: &ReportDef, steps: &ReportSteps, known: Option<Arc<DerivedRows>>, keep: &dyn Fn(Arc<DerivedRows>), cancelled: &dyn Fn() -> bool) -> Result<Preview, String> {
     report_def::check(prj, def)?;
     openecraft_core::frame::with_column_offsets(prj, || {
-        let needed = known.is_none() && def.root.analysed();
+        let needed = known.is_none() && def.root.analysed() && !def.is_step();
         let an = needed.then(|| openecraft_analysis::builtin_analysis(prj));
         let made = an.as_ref().and_then(|an| DerivedRows::of(prj, an, &def.root)).map(Arc::new);
         if let Some(rows) = &made {
@@ -396,7 +396,7 @@ fn definition_ui(ui: &mut egui::Ui, d: &mut ReportDef, plugins: &Plugins) {
     egui::ScrollArea::horizontal().id_salt("report_designer_sorts_scroll").show(ui, |ui| {
         egui::Grid::new("report_designer_sorts").num_columns(3).show(ui, |ui| {
             for (i, s) in d.sorts.iter_mut().enumerate() {
-                ui.add(egui::TextEdit::singleline(&mut s.format).desired_width(220.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut s.format, 220.0));
                 ui.checkbox(&mut s.descending, tr("Descending"));
                 if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                     remove = Some(i);
@@ -432,7 +432,7 @@ fn columns_ui(ui: &mut egui::Ui, columns: &mut Vec<ReportColumn>) {
         ui.end_row();
         for (i, c) in columns.iter_mut().enumerate() {
             let mut header = c.header.to_string();
-            if ui.add(egui::TextEdit::singleline(&mut header).desired_width(140.0)).changed() {
+            if ui.add(openecraft_ui::ui_kit::text_field(ui, &mut header, 140.0)).changed() {
                 c.header = Cow::Owned(header);
             }
             ui.add(egui::TextEdit::singleline(&mut c.format).code_editor().desired_width(220.0));

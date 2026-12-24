@@ -1,5 +1,6 @@
 use super::*;
 use crate::{Args, Origin, Plugins};
+use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::sample::demo_project;
 use serde_json::Map;
 
@@ -203,6 +204,112 @@ fn statistics_counts_the_demo_project() {
 }
 
 #[test]
+fn the_statistics_are_kept_by_an_unrelated_edit_and_follow_the_project_and_the_checks() {
+    let p = Plugins::new(Vec::<String>::new());
+    let id = openecraft_core::model::ReportId::new("project_statistics");
+    let mut cache = QueryDb::default();
+    let mut analysed = |prj: &Project, issues: &[Issue]| {
+        let mut an = cache.analyse(prj);
+        an.set_reports(p.reports().cloned());
+        an.issues = issues.to_vec();
+        an
+    };
+    let mut prj = demo_project();
+    let mut an = analysed(&prj, &[]);
+    let first = an.report(&prj, id).unwrap();
+    assert_eq!(first.rows[6][1], "0");
+    // The checks end after the analysis was built.
+    let found = [Issue::plain(Severity::Error, "Found".to_string(), None)];
+    an.issues = found.to_vec();
+    let checked = an.report(&prj, id).unwrap();
+    assert_eq!((checked.rows[6][1].as_str(), an.reports_computed()), ("1", 2));
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    let an = analysed(&prj, &found);
+    assert!(std::sync::Arc::ptr_eq(&checked, &an.report(&prj, id).unwrap()));
+    assert_eq!(an.reports_computed(), 2);
+    prj.pages.pop();
+    let an = analysed(&prj, &found);
+    assert_eq!(an.report(&prj, id).unwrap().rows[0][1], prj.pages.len().to_string());
+    assert_eq!(an.reports_computed(), 3);
+    assert!(an.reports_undeclared().is_empty());
+}
+
+/// Projects in which each check of the plugins beside `project_checks` that declares its areas finds something.
+fn with_findings(p: &Plugins) -> Vec<(String, Project)> {
+    let run = |prj: &mut Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap()).unwrap();
+    // A title block higher than its frame keeps, a door changed after the hand-off, two devices on each other.
+    let mut panel = demo_project();
+    run(&mut panel, "set_frame", serde_json::json!({ "name": "Low", "title_height": 16.0 }));
+    run(&mut panel, "set_default_frame", serde_json::json!({ "name": "Low" }));
+    run(&mut panel, "manufacturing_handoff", serde_json::json!({ "enclosure": "+CAB1", "date": "2026-12-23" }));
+    panel.layout.enclosures[0].items.retain(|i| i.face != openecraft_core::panel::Face::Door);
+    let mut twice = panel.layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Device).expect("a device").clone();
+    (twice.id, twice.tag) = (panel.new_id(), "-ZZ1".into());
+    panel.layout.enclosures[0].items.push(twice);
+    // An expectation that fails, a program that cannot be read, a motion of a device that is not there.
+    let mut relay = openecraft_core::sample::example("self_holding_relay").unwrap();
+    run(&mut relay, "set_simulation_scenario", serde_json::json!({ "name": "Start", "steps": "expect -K1 on" }));
+    run(&mut relay, "set_simulation_motion", serde_json::json!({ "name": "Slide", "forward": "-MB9" }));
+    relay.simulation.program = "this is no program".into();
+    vec![("panel".into(), panel), ("relay".into(), relay)]
+}
+
+const AREA_CHECKS: [&str; 6] = ["title_blocks", "panel_layout", "panel_manufacturing", "simulation_scenarios", "simulation_program", "simulation_motions"];
+
+#[test]
+fn the_checks_of_the_plugins_find_through_their_areas_what_they_find_on_the_whole_project() {
+    let p = Plugins::new(Vec::<String>::new());
+    let checks: Vec<_> = AREA_CHECKS.iter().map(|n| p.checks().find(|c| c.name == *n).unwrap()).collect();
+    let mut projects = with_findings(&p);
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    let mut found = std::collections::BTreeMap::new();
+    for (key, prj) in &projects {
+        let an = Analysis::build(prj);
+        let mut queries = openecraft_core::ext::CheckQueries::default();
+        for c in &checks {
+            let whole = (c.run)(prj, &an).unwrap();
+            assert_eq!(queries.issues(c, prj, &an).unwrap(), whole, "{} on {key}", c.name);
+            *found.entry(c.name.as_str()).or_insert(0) += whole.len();
+        }
+        assert!(queries.undeclared().is_empty(), "{key}: {:?}", queries.undeclared());
+    }
+    assert!(found.len() == checks.len() && found.values().all(|n| *n > 0), "each finds something: {found:?}");
+}
+
+#[test]
+fn the_checks_of_the_plugins_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_of_what_they_read() {
+    let p = Plugins::new(Vec::<String>::new());
+    let projects = with_findings(&p);
+    for name in AREA_CHECKS {
+        let check = p.checks().find(|c| c.name == name).unwrap();
+        let mut prj = projects[usize::from(name.starts_with("simulation"))].1.clone();
+        let mut cache = QueryDb::default();
+        let mut ask = |prj: &Project| {
+            let an = cache.analyse(prj);
+            let found = cache.checks_mut().issues(check, prj, &an).unwrap();
+            assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
+            (found, cache.checks_mut().recomputed())
+        };
+        let first = ask(&prj);
+        prj.info.name.push('x');
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        assert_eq!(ask(&prj), first, "{name}: nothing it reads changed");
+        match name {
+            "title_blocks" => prj.forms.default_frame.clear(),
+            "panel_layout" => prj.layout.enclosures.clear(),
+            "panel_manufacturing" => prj.layout.manufacturing.jobs.clear(),
+            _ => prj.simulation = Default::default(),
+        }
+        let (found, ran) = ask(&prj);
+        assert_ne!(found, first.0, "{name}: the edit changes its issues");
+        assert_eq!(ran, first.1 + 1, "{name}");
+    }
+}
+
+#[test]
 fn project_checks_are_a_built_in_plugin() {
     let p = Plugins::new(Vec::<String>::new());
     let prj = demo_project();
@@ -305,8 +412,9 @@ fn values_out_of_range_are_refused_not_corrected() {
     let mut prj = demo_project();
     let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
     assert_eq!(run("set_frame", serde_json::json!({ "name": "Tiny", "columns": 0 })).unwrap_err(), "columns must be between 1 and 60");
-    assert_eq!(run("set_wire_numbering", serde_json::json!({ "start": -5 })).unwrap_err(), "start must not be negative");
-    assert_eq!(run("set_wire_numbering", serde_json::json!({ "step": 0 })).unwrap_err(), "step must be at least 1");
+    // The ranges of the parameters refuse before the command runs (#1260).
+    assert_eq!(run("set_wire_numbering", serde_json::json!({ "start": -5 })).unwrap_err(), "Parameter start must be between 0 and 4294967295 (got -5)");
+    assert_eq!(run("set_wire_numbering", serde_json::json!({ "step": 0 })).unwrap_err(), "Parameter step must be between 1 and 4294967295 (got 0)");
     assert!(run("set_wire_numbering", serde_json::json!({ "format": "{bogus}" })).unwrap_err().starts_with("Unknown placeholder {bogus}"));
     assert!(run("set_wire_numbering", serde_json::json!({ "format": "{page}.{n}" })).is_ok());
     assert!(run("renumber_devices", serde_json::json!({ "format": "{letter}{x}" })).is_err());
@@ -697,6 +805,23 @@ fn frames_take_strips_on_all_sides_and_margins_of_their_own() {
 }
 
 #[test]
+fn frames_take_path_areas_of_their_own() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    let f = run("set_frame", serde_json::json!({ "name": "Free", "column_areas": "20:200, 220:40,260:140", "row_areas": "20:30,50:200" })).unwrap();
+    assert_eq!(f["column_areas"], serde_json::json!([[20.0, 200.0], [220.0, 40.0], [260.0, 140.0]]));
+    assert_eq!(f["row_areas"].as_array().map(Vec::len), Some(2));
+    for bad in ["20", "20:0", "x:5", "-1:5"] {
+        assert!(run("set_frame", serde_json::json!({ "name": "Free", "column_areas": bad })).is_err(), "{bad}");
+    }
+    let f = run("set_frame", serde_json::json!({ "name": "Free", "column_areas": "" })).unwrap();
+    assert_eq!(f["column_areas"], serde_json::json!([]));
+    let frame = prj.forms.frames.iter().find(|f| f.name == "Free").unwrap();
+    assert_eq!((frame.column_count(), frame.row_count()), (10, 2));
+}
+
+#[test]
 fn the_statistics_run_through_a_context_and_change_nothing() {
     use crate::builtin::step_testing::attempt;
     let p = Plugins::new(Vec::<String>::new());
@@ -741,4 +866,31 @@ fn bring_to_front_and_send_to_back_order_the_placements_and_keep_their_order() {
     let saved = openecraft_core::model::Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(ids(&saved), ids(&prj), "the order is saved");
     assert_eq!((report(&mut prj), messages(&prj)), (devices, issues), "the order of drawing changes no report and no check");
+}
+
+/// The built-in checks without an explanation of their messages yet (roadmap 6.10, plan
+/// `docs/roadmap/plans/6-10-check-fixes.md`): the list only shrinks, PR 2 empties it.
+const UNEXPLAINED: &[&str] = &[
+    "accessories", "assembly_cycle", "assembly_ratings", "buildings", "busbar_ratings", "busbars", "cable_cores", "cable_definitions", "cable_sizing", "clamp_wires", "climate",
+    "conflicting_definition_points", "connection_symbols", "connectors", "daylight", "devices", "duct_fill", "emc", "emergency_lighting", "enclosure_models", "expensive_formats",
+    "ferrule_sizes", "field_wiring", "fluid_and_process", "foreign_keys", "grid_operator", "harnesses", "installation", "integration", "irregular_tags", "jumpered_open_points",
+    "letter_codes", "lighting", "loads", "mounting_marks", "mounting_pages", "moved_lines", "panel_layout", "panel_manufacturing", "part_lifecycle", "plc_hardware", "plugs",
+    "potentials", "preplanning", "readability", "required_accessories", "routing_3d", "rule_sets", "safety", "separation", "short_circuit", "simulation_motions",
+    "simulation_program", "simulation_scenarios", "single_line", "standards", "structure", "temperature_rise", "terminal_clamps", "terminal_strips_and_plc", "title_blocks",
+    "translations", "twin_ferrules", "variant_cycle", "wires", "wiring_marks",
+];
+
+#[test]
+fn every_built_in_check_explains_its_messages() {
+    let p = Plugins::new(Vec::<String>::new());
+    let missing: Vec<&str> = p.checks().filter(|c| c.explanation.is_none()).map(|c| c.name.as_str()).filter(|n| !UNEXPLAINED.contains(n)).collect();
+    assert!(missing.is_empty(), "built-in checks without an explanation: {missing:?}");
+    let explained: Vec<&str> = UNEXPLAINED.iter().copied().filter(|n| p.checks().any(|c| c.name == *n && c.explanation.is_some())).collect();
+    assert!(explained.is_empty(), "explained now, take them off UNEXPLAINED: {explained:?}");
+    let gone: Vec<&str> = UNEXPLAINED.iter().copied().filter(|n| !p.checks().any(|c| c.name == *n)).collect();
+    assert!(gone.is_empty(), "no such built-in checks: {gone:?}");
+    // An explanation says how to fix the messages, in the catalog like every text.
+    for c in p.checks().filter_map(|c| c.explanation.as_ref().map(|e| (c.name.as_str(), e))) {
+        assert!(c.1.contains("Fix: "), "{}: {}", c.0, c.1);
+    }
 }

@@ -135,7 +135,7 @@ impl App {
         let has_user = self.remote.named();
         ui.horizontal(|ui| {
             if ui.add_enabled_ui(!self.remote.busy(), |ui| icons::text_button(ui, Icon::Rotate, tr("List projects"))).inner.clicked() {
-                self.remote.list();
+                self.remote.list_again();
             }
             let d = commands::def(Cmd::ProjectServer);
             if icons::text_button(ui, d.icon, tr(d.title)).on_hover_text(tr("Server address and sign-in")).clicked() {
@@ -150,15 +150,39 @@ impl App {
             ui.colored_label(crate::style::lock(), tr("Enter a user name: other users see it on your locks."));
         }
         let mut open = None;
-        for p in &self.remote.projects {
-            ui.horizontal(|ui| {
-                icons::show(ui, Icon::Server, 16.0);
-                let r = ui.add_enabled(has_user, egui::Link::new(&p.name));
-                if r.on_hover_text(tr_fmt!("{} pages, users: {}", p.pages, p.users.join(", "))).clicked() {
-                    open = Some(p.name.clone());
+        let view = &mut self.remote.folder_view;
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut view.filter, 200.0).hint_text(tr("Search all folders…")));
+        let folders = self.remote.folders.clone().unwrap_or_default();
+        let searching = !view.filter.trim().is_empty();
+        for row in crate::remote::folders::rows(&folders, &self.remote.projects, &view.open, &view.filter) {
+            match row {
+                crate::remote::folders::Row::Folder { path, depth, open: shown, projects } => {
+                    ui.horizontal(|ui| {
+                        ui.add_space(depth as f32 * 16.0);
+                        let icon = if shown { Icon::ChevronDown } else { Icon::ChevronRight };
+                        let name = openecraft_core::collab::folders::folder_name(&path);
+                        if icons::text_button(ui, icon, name).on_hover_text(tr_fmt!("{} projects", projects)).clicked() && !searching {
+                            if shown {
+                                view.open.remove(&path);
+                            } else {
+                                view.open.insert(path.clone());
+                            }
+                        }
+                    });
                 }
-                ui.weak(&p.title);
-            });
+                crate::remote::folders::Row::Project { index, depth } => {
+                    let p = &self.remote.projects[index];
+                    ui.horizontal(|ui| {
+                        ui.add_space(depth as f32 * 16.0);
+                        icons::show(ui, Icon::Server, 16.0);
+                        let r = ui.add_enabled(has_user, egui::Link::new(&p.name));
+                        if r.on_hover_text(tr_fmt!("{} pages, users: {}", p.pages, p.users.join(", "))).clicked() {
+                            open = Some(p.name.clone());
+                        }
+                        ui.weak(&p.title);
+                    });
+                }
+            }
         }
         if let Some(name) = open {
             self.request_replace(&ui.ctx().clone(), Replace::Shared(name));

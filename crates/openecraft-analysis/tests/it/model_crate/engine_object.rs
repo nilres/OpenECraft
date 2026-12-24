@@ -108,7 +108,7 @@ fn random_op(prj: &mut Project, rng: &mut Rng) -> TypedOp {
                 let (tag, row) = if tags.is_empty() || rng.below(3) == 0 { (format!("-D{}", rng.below(99)), None) } else { let t = tags[rng.below(tags.len())].clone(); let r = prj.devices.get(&t).cloned(); (t, r) };
                 let changed = DeviceData { description: format!("d{}", rng.below(5)), ..Default::default() };
                 let after = if row.is_some() && rng.below(3) == 0 { None } else { Some(Box::new(changed)) };
-                (row.as_ref() != after.as_deref()).then(|| TypedOp::Device { tag, before: row.map(Box::new), after })
+                (row.as_ref() != after.as_deref()).then(|| TypedOp::Device { tag, id: None, before: row.map(Box::new), after })
             }
             10 => {
                 let n = prj.parts.len();
@@ -252,15 +252,16 @@ fn ops_serialise_by_name_and_read_back() {
         TypedOp::Move { object: 3, from: Place { parent: 1, index: 0 }, to: Place { parent: 2, index: 0 } },
         TypedOp::Reorder { object: 3, parent: 1, from: 0, to: 2 },
         TypedOp::Update { object: 5, page: 1, before: Object::Text(Box::default()), after: Object::Text(Box::default()) },
-        TypedOp::Device { tag: "-K1".into(), before: None, after: Some(Box::default()) },
+        TypedOp::Device { tag: "-K1".into(), id: None, before: None, after: Some(Box::default()) },
         TypedOp::DeviceId { tag: "-K1".into(), before: None, after: Some(4) },
         TypedOp::RenameDevice { id: 4, before: "-K1".into(), after: "-K2".into() },
         TypedOp::PartRow { at: 0, before: None, after: Some(Box::default()) },
         TypedOp::SetField { before: std::sync::Arc::new(FieldValue::wire_colors(false)), after: std::sync::Arc::new(FieldValue::wire_colors(true)) },
         TypedOp::RenameSegment { id: 17, before: "A1".into(), after: "B1".into() },
+        TypedOp::SwitchOption { option: "Heating".into(), before: true, after: false },
     ];
     let names: Vec<String> = ops.iter().map(|o| serde_json::to_value(o).unwrap().as_object().unwrap().keys().next().unwrap().clone()).collect();
-    assert_eq!(names, ["create", "delete", "set_prop", "move", "reorder", "update", "device", "device_id", "rename_device", "part_row", "set_field", "rename_segment"]);
+    assert_eq!(names, ["create", "delete", "set_prop", "move", "reorder", "update", "device", "device_id", "rename_device", "part_row", "set_field", "rename_segment", "switch_option"]);
     let json = serde_json::to_value(&ops[2]).unwrap();
     assert_eq!(json["set_prop"]["prop"], "symbol_pos");
     assert!(json["set_prop"]["before"].get("pos").is_some());

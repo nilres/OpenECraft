@@ -11,13 +11,13 @@ use std::sync::OnceLock;
 fn group_choices_include_project_parts_and_respect_local_overrides() {
     let local=vec![Part {number:"LOCAL".into(),group:"Cables".into(),description:"Project cable".into(),..Default::default()},
         Part {number:"HIDDEN".into(),group:"Other".into(),..Default::default()}];
-    let mut db=PartsDb {parts:vec![Part {number:"LOCAL".into(),group:"Cables".into(),description:"Stale catalog".into(),..Default::default()},
+    let mut db=PartsDb::new(vec![Part {number:"LOCAL".into(),group:"Cables".into(),description:"Stale catalog".into(),..Default::default()},
         Part {number:"HIDDEN".into(),group:"Cables".into(),..Default::default()},
-        Part {number:"CATALOG".into(),group:"Cables".into(),..Default::default()}]};
+        Part {number:"CATALOG".into(),group:"Cables".into(),..Default::default()}]);
     let choices=group_choices(&local,Some(&db),"Cables");
     assert_eq!(choices.iter().map(|p|p.number.as_str()).collect::<Vec<_>>(),vec!["CATALOG","LOCAL"]);
     assert_eq!(choices[1].description,"Project cable");
-    db.parts.clear();
+    db.retain(|_| false);
     assert_eq!(group_choices(&local,Some(&db),"Cables").len(),1,"an explicit empty catalog stays empty");
     let builtin=catalog().iter().find(|p|p.group=="Cables").unwrap();
     let override_part=vec![Part {number:builtin.number.clone(),group:"Other".into(),..Default::default()}];
@@ -48,19 +48,19 @@ fn bare_ema_channels_recover_one_physical_card_for_the_panel() {
         card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
         prj.pages[0].symbols.push(SymbolInst { id: u64::from(i) + 2, sym: key, tag: "-A3".into(), ..Default::default() });
     }
-    let mut db = PartsDb { parts: vec![card.clone()] };
+    let mut db = PartsDb::new(vec![card.clone()]);
     let mut other = card.clone();
     other.number = "BEC.Other".into();
-    db.parts.push(other);
+    db.push(other);
     link_unassigned_plc_parts(&mut prj, &db, None);
     assert!(openecraft_core::panel::devices_to_place(&prj).is_empty());
-    db.parts.pop();
+    db.retain(|p| p.number != "BEC.Other");
     link_unassigned_plc_parts(&mut prj, &db, None);
     link_unassigned_plc_parts(&mut prj, &db, Some("-A3"));
     let devices = openecraft_core::panel::devices_to_place(&prj);
     assert_eq!(devices.len(), 1);
     assert_eq!((&*devices[0].tag, &*devices[0].part, devices[0].w, devices[0].h), ("-A3", "BEC.EL3174", 12., 100.));
-    assert_eq!(prj.devices["-A3"].parts, [PartRef { number: "BEC.EL3174".into(), count: 1, total:false }]);
+    assert_eq!(PartRef::materials(&prj.devices["-A3"].parts), [("BEC.EL3174", 1, false)]);
 }
 
 #[test]
@@ -69,7 +69,10 @@ fn legacy_single_part_is_migrated() {
                   "parts": [{"number": "CT-9A-24DC", "manufacturer": "Generic", "description": "old", "price": 1.0}]}"#;
     let mut prj: Project = serde_json::from_str(json).unwrap();
     prj.normalize();
-    assert_eq!(prj.devices["-K1"].parts, vec![PartRef { number: "GEN.CT-9A-24DC".into(), count: 1, total:false }]);
+    let rows = &prj.devices["-K1"].parts;
+    assert_eq!(PartRef::materials(rows), [("GEN.CT-9A-24DC", 1, false)]);
+    // The migrated row has its id and is the main part (roadmap 2.22).
+    assert!(rows[0].id != 0 && rows[0].role.is_main());
     assert!(prj.parts.iter().any(|p| p.number == "GEN.CT-9A-24DC" && !p.functions.is_empty()));
     assert!(!prj.parts.iter().any(|p| p.number == "CT-9A-24DC"));
 }
@@ -136,10 +139,10 @@ fn designations_from_template_and_device_selection() {
 fn parts_are_added_to_devices() {
     let mut prj = Project::default();
     let db = PartsDb::default();
-    let number = db.parts[0].number.clone();
+    let number = db.summaries()[0].number.clone();
     add_to_device(&mut prj, &db, "-K1", &number, 1);
     add_to_device(&mut prj, &db, "-K1", &number, 2);
-    assert_eq!(prj.devices["-K1"].parts, vec![PartRef { number: number.clone(), count: 3, total:false }]);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), [(number.as_str(), 3, false)]);
     assert!(prj.parts.iter().any(|p| p.number == number), "copied into the project");
     // Unknown numbers are referenced all the same (typed by hand).
     add_to_device(&mut prj, &db, "-K1", "OWN.1", 1);
@@ -149,7 +152,7 @@ fn parts_are_added_to_devices() {
 #[test]
 fn accessories_are_added_to_the_devices_they_fit() {
     let mut prj = Project::default();
-    let db = PartsDb { parts: bundled::default_parts() };
+    let db = PartsDb::new(bundled::default_parts());
     assign(&mut prj, &db, "-F1", "HAG.CCA216D");
     assign(&mut prj, &db, "-F2", "HAG.MBN106");
     // The signal contact names the RCCB it fits; the breaker has no accessories.
@@ -177,9 +180,9 @@ fn assign(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) {
 #[test]
 fn generic_parts_come_from_the_catalog_when_missing_in_the_database() {
     let mut prj = Project::default();
-    ensure_in_project(&mut prj, &PartsDb { parts: Vec::new() }, "GEN.DUCT-60X80");
+    ensure_in_project(&mut prj, &PartsDb::new(Vec::new()), "GEN.DUCT-60X80");
     assert!(prj.parts.iter().any(|p| p.number == "GEN.DUCT-60X80" && p.height == 60.0 && p.depth == 80.0));
-    ensure_in_project(&mut prj, &PartsDb { parts: Vec::new() }, "UNKNOWN");
+    ensure_in_project(&mut prj, &PartsDb::new(Vec::new()), "UNKNOWN");
     assert_eq!(prj.parts.len(), 1);
 }
 
@@ -216,12 +219,42 @@ fn scaled_ema_channels_still_find_their_card() {
     prj.pages[0].symbols.push(SymbolInst { id: 2, sym: openecraft_core::symlib::scaled_key(&key, 0.5), tag: "-A3".into(), ..Default::default() });
     let mut card = Part { number: "BEC.EL3174".into(), width: 12., height: 100., depth: 68., ..Default::default() };
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
-    let db = PartsDb { parts: vec![card] };
+    let db = PartsDb::new(vec![card]);
     assert_eq!(unassigned_plc_links(&prj, &db, None), [("-A3".to_string(), "BEC.EL3174".to_string())]);
     assert!(unassigned_plc_links(&prj, &db, Some("-A4")).is_empty());
     link_unassigned_plc_parts(&mut prj, &db, None);
     assert_eq!(prj.devices["-A3"].parts[0].number, "BEC.EL3174");
     assert!(unassigned_plc_links(&prj, &db, None).is_empty(), "nothing left to link");
+}
+
+#[test]
+fn finding_the_cards_of_plc_channels_reads_no_part_of_the_database() {
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symbols::{Func, PlcChannel};
+    use openecraft_core::symlib::UserSymbol;
+    use std::sync::{Arc, Mutex};
+    let mut prj = Project::new_default();
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    prj.symbols.push(UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
+    let mut card = Part { number: "BEC.EL3174".into(), width: 12., height: 100., depth: 68., ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    let other = Part { number: "BEC.Other".into(), ..Default::default() };
+    // The summaries hold the symbol keys, not the sizes; the loader gives the whole part.
+    let summaries = vec![Part { width: 0., height: 0., depth: 0., ..card.clone() }, other.clone()];
+    let (whole, reads) = (vec![card, other], Arc::new(Mutex::new(Vec::new())));
+    let read = reads.clone();
+    let loader: Loader = Arc::new(move |number: &str| {
+        read.lock().unwrap().push(number.to_string());
+        whole.iter().find(|p| p.number == number).cloned()
+    });
+    let db = PartsDb::on_demand(summaries, loader);
+    assert_eq!(unassigned_plc_links(&prj, &db, None), [("-A3".to_string(), "BEC.EL3174".to_string())]);
+    assert!(reads.lock().unwrap().is_empty(), "no part file is read to find the links");
+    link_unassigned_plc_parts(&mut prj, &db, None);
+    assert_eq!(*reads.lock().unwrap(), ["BEC.EL3174"], "only the linked card is read");
+    assert_eq!(prj.parts.iter().find(|p| p.number == "BEC.EL3174").map(|p| p.width), Some(12.), "the project gets the whole card");
 }
 
 #[test]

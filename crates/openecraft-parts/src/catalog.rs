@@ -821,6 +821,9 @@ Breaking capacity: 100 kA".into();
     let p = c.add("GEN.TB-INST-3L-2.5", "Installation terminal 2.5 mm², three levels L / N / PE (one designation, PE contacting the rail)", "Terminals", "Installation terminal", "X", 4.6, (5.2, 75.0, 52.0, 0.02), &[(Terminal, "")]);
     p.tech_data = "Levels: 3\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nJumper: GEN.JMP-2.5-2, GEN.JMP-2.5-3, GEN.JMP-2.5-10".into();
     p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.JMP-2.5-2".into(), "GEN.JMP-2.5-3".into(), "GEN.JMP-2.5-10".into()];
+    let p = c.add("GEN.TB-3L-1.5", "Three-level sensor terminal 1.5 mm², grey: +24 V, signal and 0 V of a sensor or actuator", "Terminals", "Multi-level terminal", "X", 3.9, (5.2, 69.0, 48.0, 0.015), &[(Terminal, "")]);
+    p.tech_data = "Levels: 3\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nJumper: GEN.JMP-2.5-2, GEN.JMP-2.5-3, GEN.JMP-2.5-10".into();
+    p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.JMP-2.5-2".into(), "GEN.JMP-2.5-3".into(), "GEN.JMP-2.5-10".into()];
     let p = c.add("GEN.TB-N-2.5", "Neutral terminal 2.5 mm², blue", "Terminals", "N terminal", "X", 1.0, (5.2, 48.6, 29.3, 0.006), &[(Terminal, "")]);
     p.tech_data = "Terminal type: N\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nBusbar: GEN.TB-BUSBAR-10X3".into();
     p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.TB-BUSBAR-10X3".into()];
@@ -1049,6 +1052,13 @@ Breaking capacity: 100 kA".into();
             let p = c.add(&format!("GEN.{single}-{cs}"), &desc, "Wiring material", "Ferrule", "", 0.03, (0.0, 0.0, 0.0, 0.0), &[]);
             p.mounting.clear();
             p.tech_data = format!("Cross-section: {shown} mm²{awg_note}\nColour: {color}\nColour code: {code}\nLength: {len} mm");
+            // The other lengths of its metal sleeve, for deeper and shallower openings.
+            for other in crate::ferrule_lengths(cs.parse().unwrap_or_default()).iter().filter(|l| **l != len) {
+                let desc = format!("Ferrule {shown} mm², insulated, {color}, {other} mm ({code})");
+                let p = c.add(&format!("GEN.{single}-{cs}-{other}"), &desc, "Wiring material", "Ferrule", "", 0.03, (0.0, 0.0, 0.0, 0.0), &[]);
+                p.mounting.clear();
+                p.tech_data = format!("Cross-section: {shown} mm²{awg_note}\nColour: {color}\nColour code: {code}\nLength: {other} mm");
+            }
             // Twin ferrules: two wires of the cross-section in one; from 0.5 mm² (DIN from 0.34 mm²).
             if has_twin && (colors.is_none() || i > 2) {
                 let p = c.add(&format!("GEN.{twin}-{cs}"), &format!("Twin ferrule 2 x {shown} mm², insulated, {color} ({code})"), "Wiring material", "Ferrule", "", 0.06, (0.0, 0.0, 0.0, 0.0), &[]);
@@ -1130,6 +1140,7 @@ Breaking capacity: 100 kA".into();
     }
 
     meter::parts(&mut c);
+    knx::parts(&mut c);
     door_fronts(&mut c);
     let mut parts = c.parts;
     parts.iter_mut().for_each(add_generated_models);
@@ -1638,6 +1649,7 @@ const DARK_INSIDE: [u8; 3] = [46, 48, 52];
 /// The pushers of push-in terminals.
 const PUSHER: [u8; 3] = [236, 116, 34];
 
+mod knx;
 pub(crate) mod meter;
 mod models;
 mod mounting;

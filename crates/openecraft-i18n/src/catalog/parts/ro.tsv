@@ -96,7 +96,6 @@ Compressed air filters	Filtre de aer comprimat
 Compressors	Compresoare
 Condensate drain	Separator de condens
 Connect to a parts server	Conectare la un server de articole
-Connection points: {}	Puncte de conexiune: {}
 Connection splicer / line connector	Distribuitor / conector de linie
 Contact block	Bloc de contacte
 Contact insert	Inserție de contacte
@@ -114,7 +113,6 @@ Couplings	Cuplaje
 Cover plates	Plăci de acoperire
 Create / update the part on the server (Ctrl+S)	Creare / actualizare articol pe server (Ctrl+S)
 Create an account on this server	Creați un cont pe acest server
-Created	Creat
 Crimp contact	Contact de sertizare
 Cross-connector	Conector transversal
 Crusher	Concasor
@@ -134,7 +132,6 @@ Delete part {}?	Ștergeți articolul {}?
 Delete parts	Ștergere articole
 Delete user {}? Their open projects are closed.	Ștergeți utilizatorul {}? Proiectele sale deschise sunt închise.
 Delete user {}? Their sessions and favorites are removed.	Ștergeți utilizatorul {}? Sesiunile și favoritele sale sunt eliminate.
-Deleted	Șters
 Device description (GSD, ESI)	Descrierea dispozitivului (GSD, ESI)
 Digital sensor, general	Senzor digital, general
 Directional control valves	Distribuitoare
@@ -167,7 +164,6 @@ Edit catalogs	Editare cataloage
 Edit directory {}	Editare serviciu de director {}
 Edit group {}	Editare grupă {}
 Edit part {}	Editare articol {}
-Edit parts	Editare articole
 Edit user {}	Editare utilizator {}
 Electrical engineering - special items	Electrotehnică - componente speciale
 Electrically-operated mechanical devices	Dispozitive mecanice acționate electric
@@ -202,7 +198,6 @@ Field distribution device	Distribuitor de câmp
 Files and history ({} files)	Fișiere și istoric ({} fișiere)
 Files larger than {} MB are not stored: {}	Fișierele mai mari de {} MB nu sunt stocate: {}
 Filter fan	Ventilator cu filtru
-Filter projects…	Filtrare proiecte…
 Filter sessions…	Filtrare sesiuni…
 Filters	Filtre
 Fixed displacement pumps	Pompe cu debit constant
@@ -249,7 +244,6 @@ Imported {} parts (revision {})	{} articole importate (revizia {})
 In use by	În uz de către
 In use by {}	În uz de către {}
 Inductors	Inductoare
-Install	Instalare
 Install again	Reinstalare
 Intermediate plates	Plăci intermediare
 Isolating valves	Supape de izolare
@@ -315,7 +309,6 @@ No grants: the roles of the users apply	Nicio atribuire: se aplică rolurile uti
 No grants: users have the rights of their role	Nicio atribuire: utilizatorii au drepturile rolului lor
 No groups	Nicio grupă
 No open sessions	Nicio sesiune deschisă
-No projects found	Nu s-au găsit proiecte
 No settings file for the level {}	Niciun fișier de setări pentru nivelul {}
 No users	Niciun utilizator
 Nobody works on a project	Nimeni nu lucrează la un proiect
@@ -435,6 +428,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Repetați parola
 Replace the roles and grants with those of the file?	Înlocuiți rolurile și atribuirile cu cele din fișier?
 Replaced by {}	Înlocuit de {}
+Required accessories: {}	Accesorii obligatorii: {}
 Resistors	Rezistoare
 Restore from a file	Restaurare dintr-un fișier
 Return flushing filters, all-autom.	Filtre cu spălare inversă, complet automate
@@ -535,6 +529,7 @@ Terminators, filters	Terminatoare, filtre
 Test	Testare
 Test accessories	Accesorii de testare
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal oferă numai căutarea și citirea articolelor
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Macroul EPLAN {} al articolului este în fișier, dar nu este un macro de fereastră pe care această versiune îl poate citi
 The EPLAN macro {} of the part is not in the file	Macroul EPLAN {} al articolului nu este în fișier
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Arhiva ZIP nu este un pachet de carcasă: nu conține o listă de materiale (bill-of-material.csv)
 The access settings would leave nobody who manages users	Cu aceste setări de acces nimeni nu ar mai putea gestiona utilizatorii
@@ -672,7 +667,6 @@ you	tu
 {} has no checksum in SHA256SUMS	{} nu are sumă de control în SHA256SUMS
 {} parts in {} catalogs, revision {}	{} articole în {} cataloage, revizia {}
 {} parts, {} catalogs, {}	{} articole, {} cataloage, {}
-{} projects	{} proiecte
 {} – save to upload it	{} – salvați pentru a-l încărca
 {}: a logo has at most 512 kB	{}: un logo are cel mult 512 kB
 {}: the catalog is no longer open	{}: catalogul nu mai este deschis

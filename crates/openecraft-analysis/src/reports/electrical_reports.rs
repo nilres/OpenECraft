@@ -1,12 +1,11 @@
-//! Reports of the electrical calculations: short circuit, selectivity, loads, power
-//! supply budgets, safety functions and the rule set verification.
+//! Reports of the electrical calculations: short circuit, selectivity and the distribution boards.
 
 use super::Table;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 
-fn num(v: f32, digits: usize) -> String {
+pub(crate) fn num(v: f32, digits: usize) -> String {
     if v.is_finite() {
         let s = format!("{v:.digits$}");
         // No "-0.00" for a value that rounds to zero.
@@ -19,7 +18,7 @@ fn num(v: f32, digits: usize) -> String {
     }
 }
 
-fn ok(good: bool) -> String {
+pub(crate) fn ok(good: bool) -> String {
     if good { tr("OK") } else { tr("Not OK") }.to_string()
 }
 
@@ -85,102 +84,6 @@ pub(super) fn selectivity(prj: &Project, nl: &Netlist, conns: &[Connection]) -> 
     for s in openecraft_core::shortcircuit::selectivity(prj, nl, conns) {
         let grade = if s.is_total() { tr("Total") } else { tr("Partial") };
         t.push(vec![s.upstream.clone(), s.downstream.clone(), num(s.limit, 0), num(s.ik, 0), grade.into(), s.basis.title().into()], Some(s.target));
-    }
-    t
-}
-
-pub(super) fn load_calculation(prj: &Project, nl: &Netlist) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Device"), 0.8),
-        (tr_const!("Kind"), 1.0),
-        (tr_const!("Protective device"), 0.8),
-        (tr_const!("Phases"), 0.7),
-        (tr_const!("Power (kW)"), 0.6),
-        (tr_const!("Apparent power (kVA)"), 0.8),
-        (tr_const!("Current (A)"), 0.6),
-    ]);
-    let c = openecraft_core::loads::calculate(prj, nl);
-    for l in &c.loads {
-        let phases = l.phases.iter().cloned().collect::<Vec<_>>().join(" ");
-        t.push(vec![l.device.clone(), l.kind.title().into(), l.feeder.clone(), phases, num(l.power, 2), num(l.apparent, 2), num(l.current, 2)], Some(l.target));
-    }
-    for f in &c.feeders {
-        t.push(vec![f.device.clone(), tr_fmt!("Loads behind it: {}", f.loads), String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
-    }
-    let mut row = |label: String, kw: String, kva: String, a: String| t.push(vec![label, String::new(), String::new(), String::new(), kw, kva, a], None);
-    row(tr("Installed").into(), num(c.installed.0, 2), num(c.installed.1, 2), String::new());
-    row(tr_fmt!("Demand (diversity factor {})", num(c.diversity, 2)), String::new(), num(c.demand, 2), num(c.demand_current, 1));
-    for (p, i) in &c.phases {
-        row(tr_fmt!("Phase {}", p), String::new(), String::new(), num(*i, 2));
-    }
-    if c.phases.len() >= 3 {
-        row(tr_fmt!("Unbalance {} %", num(c.unbalance, 0)), String::new(), String::new(), String::new());
-    }
-    t
-}
-
-pub(super) fn power_supply_budget(prj: &Project, nl: &Netlist) -> Table {
-    let mut t = Table::with_widths(&[(tr_const!("Power supply"), 0.8), (tr_const!("Device"), 0.8), (tr_const!("Current (A)"), 0.6), (tr_const!("Rated current (A)"), 0.7), (tr_const!("Utilisation (%)"), 0.7)]);
-    for b in openecraft_core::loads::calculate(prj, nl).budgets {
-        for (tag, i) in &b.loads {
-            t.push(vec![b.device.clone(), tag.clone(), num(*i, 3), String::new(), String::new()], Some(b.target));
-        }
-        for tag in &b.without_data {
-            t.push(vec![b.device.clone(), tag.clone(), "?".into(), String::new(), String::new()], Some(b.target));
-        }
-        t.push(vec![b.device.clone(), tr("Total").into(), num(b.current, 2), num(b.rated, 1), num(b.current / b.rated.max(0.01) * 100.0, 0)], Some(b.target));
-    }
-    t
-}
-
-pub(super) fn safety_functions(prj: &Project) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Safety function"), 1.0),
-        (tr_const!("Subsystem"), 0.9),
-        (tr_const!("Category"), 0.5),
-        (tr_const!("DCavg (%)"), 0.5),
-        (tr_const!("MTTFd (years)"), 0.6),
-        (tr_const!("PFHd (1/h)"), 0.6),
-        (tr_const!("PL"), 0.6),
-        (tr_const!("Required"), 0.6),
-        (tr_const!("Result"), 0.5),
-    ]);
-    let pfh = |p: Option<f32>| p.map(|p| format!("{p:.2e}")).unwrap_or_else(|| "–".into());
-    for f in &prj.electrical.safety {
-        let e = openecraft_core::safety::evaluate(prj, f);
-        for (s, r) in f.subsystems.iter().zip(&e.subsystems) {
-            t.push(
-                vec![
-                    f.name.clone(),
-                    s.name.clone(),
-                    s.category.title().into(),
-                    num(r.dc, 0),
-                    r.mttfd.map(|m| num(m, 1)).unwrap_or_else(|| "–".into()),
-                    pfh(r.pfh),
-                    openecraft_core::safety::pl_text(r.pl),
-                    String::new(),
-                    String::new(),
-                ],
-                None,
-            );
-        }
-        t.push(
-            vec![f.name.clone(), tr("Safety function").into(), String::new(), String::new(), String::new(), pfh(e.pfh), openecraft_core::safety::pl_text(e.achieved), openecraft_core::safety::pl_text(Some(f.required)), ok(e.is_met())],
-            None,
-        );
-    }
-    t
-}
-
-pub(super) fn verification(prj: &Project, conns: &[Connection]) -> Table {
-    let mut t = Table::with_widths(&[(tr_const!("Rule set"), 0.8), (tr_const!("Rule"), 2.0), (tr_const!("Checked"), 0.5), (tr_const!("Violations"), 0.5), (tr_const!("Items"), 1.6)]);
-    for r in openecraft_core::rules::verify(prj, conns) {
-        let mut items: Vec<String> = r.failed.iter().take(8).map(|i| i.label.clone()).collect();
-        if r.failed.len() > 8 {
-            items.push("…".into());
-        }
-        let target = r.failed.iter().find_map(|i| i.target.filter(|t| t.1 != 0));
-        t.push(vec![r.set.clone(), r.check.message.clone(), r.checked.to_string(), r.failed.len().to_string(), items.join(", ")], target);
     }
     t
 }
@@ -314,14 +217,15 @@ enum Role {
 }
 
 /// The kind of a device for the board overview: circuit breaker, fuse, RCBO, AFDD …
-fn kind_text(prj: &Project, tag: &str, role: Role, sym: &str) -> String {
+fn kind_text(prj: &Project, role: Role, s: &SymbolInst) -> String {
     use openecraft_core::parts::FnKind as F;
+    let tag = s.tag.as_str();
     let kinds: Vec<F> = openecraft_core::sizing::device_parts(prj, tag).iter().flat_map(|p| p.functions.iter().map(|f| f.kind)).collect();
     let afdd = is_afdd(prj, tag);
     let text = match role {
         Role::Protective if afdd => tr("Arc fault detection device"),
-        Role::Protective if kinds.contains(&F::ResidualCurrent) || openecraft_core::parts::residual_release(sym) => tr("RCBO"),
-        Role::Protective => match openecraft_core::parts::kind_of_symbol(sym) {
+        Role::Protective if kinds.contains(&F::ResidualCurrent) || openecraft_core::functions::residual_release(prj, s) => tr("RCBO"),
+        Role::Protective => match openecraft_core::functions::kind_of(prj, s) {
             Some(F::Fuse | F::Fuse3) => tr("Fuse"),
             Some(F::MotorProtection) => tr("Motor protection switch"),
             _ => tr("Circuit breaker"),
@@ -330,23 +234,22 @@ fn kind_text(prj: &Project, tag: &str, role: Role, sym: &str) -> String {
         Role::Rcd if kinds.iter().any(|k| matches!(k, F::Breaker1 | F::Breaker2 | F::Breaker3 | F::Breaker4)) => tr("RCBO"),
         Role::Rcd => tr("Residual current device"),
         Role::Spd => tr("Surge protective device"),
-        Role::Switch if openecraft_core::parts::kind_of_symbol(sym) == Some(F::Disconnector3) => tr("Main switch"),
+        Role::Switch if matches!(openecraft_core::functions::kind_of(prj, s), Some(F::Disconnector3 | F::Disconnector4)) => tr("Main switch"),
         Role::Switch => tr("Switch"),
         Role::Other => match kinds.first() {
             Some(k) => tr(k.title()),
-            None => prj.symbol(sym).map(|d| tr(d.name)).unwrap_or(""),
+            None => prj.symbol(&s.sym).map(|d| tr(d.name)).unwrap_or(""),
         },
     };
     text.to_string()
 }
 
 /// A device of the board overview.
-struct Item {
+struct Item<'a> {
     page: usize,
     pos: openecraft_core::geom::P,
     tag: String,
-    sym: String,
-    id: u64,
+    symbol: &'a SymbolInst,
     role: Role,
     board: String,
     /// Nets it is fed from and nets it feeds (protected nets of a protective device).
@@ -499,7 +402,7 @@ fn tree_order(items: &[Item]) -> Vec<(usize, u8)> {
 /// below its residual current device), in the order of the schematic. Kind, type,
 /// phases, the residual current device protecting it, function text (else what it
 /// feeds), the rooms of its circuit, the cables leaving the board and where it is drawn.
-pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Analysis) -> Table {
+pub(super) fn board_overview(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
     use openecraft_core::parts::FnKind as F;
     let mut t = Table::with_widths(&[
         (tr_const!("Distribution board"), 0.7),
@@ -515,7 +418,6 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
     ]);
     t.tag_columns = vec![1, 5];
     t.tree_column = Some(1);
-    let (nl, conns) = (&an.netlist, &an.connections);
     let feeds = openecraft_core::electrical::feeds(prj, nl);
     let turned = openecraft_core::sizing::fed_at_even(prj, nl);
     let spare: Vec<String> = openecraft_core::installation::breakers(prj, nl).into_iter().filter(|b| b.spare).map(|b| b.tag).collect();
@@ -530,7 +432,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             if s.tag.is_empty() || items.iter().chain(&switches).any(|i| i.tag == s.tag) || listed(prj, &s.tag) == Some(false) {
                 continue;
             }
-            let kind = openecraft_core::parts::kind_of_symbol(&s.sym);
+            let kind = openecraft_core::functions::kind_of(prj, s);
             let feed = feeds.iter().find(|f| f.device == s.tag && f.symbol == s.id);
             let role = if feed.is_some() {
                 Role::Protective
@@ -538,7 +440,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
                 Role::Rcd
             } else if kind == Some(F::SurgeProtection) {
                 Role::Spd
-            } else if matches!(kind, Some(F::Disconnector3 | F::SwitchNo | F::SwitchNc)) && on_mains(s) {
+            } else if matches!(kind, Some(F::Disconnector3 | F::Disconnector4 | F::SwitchNo | F::SwitchNc)) && on_mains(s) {
                 Role::Switch
             } else if listed(prj, &s.tag) == Some(true) || (kind.is_some() && is_afdd(prj, &s.tag)) {
                 Role::Other
@@ -553,7 +455,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             if role == Role::Spd {
                 line.append(&mut load);
             }
-            let item = Item { page: pi, pos: s.pos, tag: s.tag.clone(), sym: s.sym.clone(), id: s.id, role, board: board_name(prj, &s.tag), line, load };
+            let item = Item { page: pi, pos: s.pos, tag: s.tag.clone(), symbol: s, role, board: board_name(prj, &s.tag), line, load };
             if role == Role::Switch && listed(prj, &s.tag) != Some(true) { switches.push(item) } else { items.push(item) }
         }
     }
@@ -609,7 +511,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             vec![
                 item.board.clone(),
                 tag.clone(),
-                kind_text(prj, tag, item.role, &item.sym),
+                kind_text(prj, item.role, item.symbol),
                 kind,
                 phases_of(tag),
                 protecting,
@@ -618,7 +520,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
                 cables.join(", "),
                 super::loc_str(prj, item.page, item.pos),
             ],
-            Some((item.page, item.id)),
+            Some((item.page, item.symbol.id)),
             depth,
         );
     }

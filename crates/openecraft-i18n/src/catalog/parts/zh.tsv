@@ -95,7 +95,6 @@ Compressed air filters	压缩空气过滤器
 Compressors	压缩机
 Condensate drain	疏水阀
 Connect to a parts server	连接到部件服务器
-Connection points: {}	连接点：{}
 Connection splicer / line connector	线路分接器 / 线路连接器
 Contact block	触点元件
 Contact insert	触点插芯
@@ -113,7 +112,6 @@ Couplings	接头
 Cover plates	盖板
 Create / update the part on the server (Ctrl+S)	在服务器上创建 / 更新部件 (Ctrl+S)
 Create an account on this server	在此服务器上创建帐户
-Created	已创建
 Crimp contact	压接触点
 Cross-connector	桥接件
 Crusher	破碎机
@@ -133,7 +131,6 @@ Delete part {}?	删除部件 {}？
 Delete parts	删除部件
 Delete user {}? Their open projects are closed.	是否删除用户 {}？其打开的项目将被关闭。
 Delete user {}? Their sessions and favorites are removed.	是否删除用户 {}？其会话和收藏夹将被删除。
-Deleted	已删除
 Device description (GSD, ESI)	设备描述 (GSD, ESI)
 Digital sensor, general	数字量传感器，通用
 Directional control valves	换向阀
@@ -166,7 +163,6 @@ Edit catalogs	编辑目录
 Edit directory {}	编辑目录服务 {}
 Edit group {}	编辑组 {}
 Edit part {}	编辑部件 {}
-Edit parts	编辑部件
 Edit user {}	编辑用户 {}
 Electrical engineering - special items	电气工程 - 特殊元件
 Electrically-operated mechanical devices	电动机械装置
@@ -201,7 +197,6 @@ Field distribution device	现场分配器
 Files and history ({} files)	文件和历史记录（{} 个文件）
 Files larger than {} MB are not stored: {}	大于 {} MB 的文件不会保存：{}
 Filter fan	过滤风扇
-Filter projects…	筛选项目…
 Filter sessions…	筛选会话…
 Filters	过滤器
 Fixed displacement pumps	定量泵
@@ -248,7 +243,6 @@ Imported {} parts (revision {})	已导入 {} 个部件（修订 {}）
 In use by	使用者
 In use by {}	正由 {} 使用
 Inductors	电感器
-Install	安装
 Install again	重新安装
 Intermediate plates	中间板
 Isolating valves	隔离阀
@@ -314,7 +308,6 @@ No grants: the roles of the users apply	没有授权：适用用户的角色
 No grants: users have the rights of their role	没有授权：用户具有其角色的权限
 No groups	没有组
 No open sessions	没有打开的会话
-No projects found	未找到项目
 No settings file for the level {}	级别 {} 没有设置文件
 No users	没有用户
 Nobody works on a project	没有人在处理项目
@@ -434,6 +427,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	重复密码
 Replace the roles and grants with those of the file?	是否用文件中的角色和授权替换现有的？
 Replaced by {}	已由 {} 替代
+Required accessories: {}	必需附件：{}
 Resistors	电阻器
 Restore from a file	从文件恢复
 Return flushing filters, all-autom.	全自动反冲洗过滤器
@@ -534,6 +528,7 @@ Terminators, filters	终端器、滤波器
 Test	测试
 Test accessories	测试附件
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal 仅支持搜索和读取部件
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	部件的 EPLAN 宏 {} 在文件中，但不是此版本能读取的窗口宏
 The EPLAN macro {} of the part is not in the file	部件的 EPLAN 宏 {} 不在文件中
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP 压缩包不是机柜包：其中没有物料清单（bill-of-material.csv）
 The access settings would leave nobody who manages users	这些访问设置将导致没有人可以管理用户
@@ -669,7 +664,6 @@ you	您
 {} has no checksum in SHA256SUMS	SHA256SUMS 中没有 {} 的校验和
 {} parts in {} catalogs, revision {}	{1} 个目录中共 {0} 个部件，修订 {2}
 {} parts, {} catalogs, {}	{} 个部件，{} 个目录，{}
-{} projects	{} 个项目
 {} – save to upload it	{} – 保存后上传
 {}: a logo has at most 512 kB	{}：标志最大 512 kB
 {}: the catalog is no longer open	{}：目录已不再打开

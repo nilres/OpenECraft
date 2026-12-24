@@ -107,3 +107,95 @@ fn move_marking_column_runs_as_a_step_in_the_session() {
     assert!(s.history.rev > rev);
     assert_eq!(s.prj.marking.schemes[0].columns, vec![Column::Text, Column::Material]);
 }
+
+#[test]
+fn a_command_started_from_the_plugin_commands_pane_takes_the_page_and_the_selection() {
+    use crate::dock::{Pane, ToolPane};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.closed = false;
+    app.session.page = app.session.prj.pages.iter().position(|p| !p.symbols.is_empty()).expect("a page with symbols");
+    let s = app.session.prj.pages[app.session.page].symbols[0].id;
+    app.editor.selection = [s].into_iter().collect();
+    let page = openecraft_core::structure::page_full_name(&app.session.prj.pages[app.session.page]);
+    let command = app.plugins.command("update_symbol").cloned().expect("update_symbol");
+    let filled = |app: &App| app.plugins_ui.command.as_ref().map(|(_, t)| (t[0].clone(), t[1].clone()));
+    // A click in the pane makes it the document in use (it sits in the centre beside the page).
+    app.active_doc = Pane::Tool(ToolPane::PluginCommands);
+    app.start_plugin_command(command.clone());
+    assert_eq!(filled(&app), Some((page, s.to_string())));
+    // Beside another view the page's selection is not the one worked in.
+    app.active_doc = Pane::LayoutView;
+    app.start_plugin_command(command);
+    assert_eq!(filled(&app), Some((String::new(), String::new())));
+}
+
+/// The scripts of the open project are found where the commands of the plugins are, and run as one undo step.
+#[test]
+fn the_stored_scripts_of_the_project_are_commands_of_the_editor() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages[0].name.clone();
+    let step = json!({ "command": "set_page", "args": { "page": page, "description": { "=": "text" } } });
+    let def = json!({ "name": "tidy", "help": "Tidies up", "params": [{ "name": "text", "kind": "str", "help": "" }], "steps": [step] });
+    prj.scripts.push(serde_json::from_value(def).unwrap());
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    let find = |app: &App| app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.name == "script_tidy");
+    let command = find(&app).expect("listed with the commands of the plugins");
+    assert!(app.plugin_command_enabled(&command));
+    app.start_plugin_command(command.clone());
+    assert!(app.plugins_ui.command.is_some() && app.plugins_ui.result.is_none(), "its parameters are asked for");
+    app.run_plugin_command(&command, &["Power".into()]);
+    assert!(matches!(app.plugins_ui.result, Some(Ok(_))), "{:?}", app.plugins_ui.result);
+    assert_eq!(app.session.prj.pages[0].description, "Power");
+    app.session.undo();
+    assert_ne!(app.session.prj.pages[0].description, "Power");
+    // Without the plugin of the scripts there are none.
+    app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, false);
+    assert!(find(&app).is_none());
+}
+
+/// A script that comes with a project runs by itself only after the user let it, and as it was then.
+#[test]
+fn the_editor_asks_before_a_script_runs_by_itself() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let step = json!({ "command": "set_page", "args": { "page": prj.pages[0].name, "description": "By itself" } });
+    prj.scripts.push(serde_json::from_value(json!({ "name": "tidy", "on": {}, "steps": [step] })).unwrap());
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    let change = |app: &mut App, name: &str| {
+        app.session.edit(openecraft_core::engine::Origin::Editor, "rename_project", |p| p.info.name = name.into());
+        app.session.refresh(&app.plugins, false);
+    };
+    let ran = |app: &App| app.session.prj.pages[0].description == "By itself";
+    let asked = |app: &App| trigger_to_allow(&app.plugins, &app.plugins_ui, &app.session.prj);
+    app.session.refresh(&app.plugins, false);
+    assert!(asked(&app).is_none(), "opening the project asks nothing");
+    change(&mut app, "First");
+    let script = asked(&app).expect("the user is asked");
+    assert!(!ran(&app) && app.session.take_notes().is_empty());
+    app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, false);
+    assert!(asked(&app).is_none(), "not for a script that nothing runs");
+    app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, true);
+    assert!(asked(&app).is_some());
+    app.answer_script_trigger(&script, false);
+    change(&mut app, "Second");
+    assert!(asked(&app).is_none() && !ran(&app), "not asked again in this session");
+    app.plugins_ui.declined.clear();
+    app.answer_script_trigger(&script, true);
+    change(&mut app, "Third");
+    assert!(asked(&app).is_none() && ran(&app));
+    assert_eq!(app.plugins_ui.trusted, [openecraft_api::trigger_key(&script)]);
+    // Defined anew under its name it is another script.
+    app.session.edit(openecraft_core::engine::Origin::Editor, "define_script", |p| {
+        p.scripts[0].help = "Another".into();
+        p.pages[0].description.clear();
+    });
+    app.session.refresh(&app.plugins, false);
+    assert!(!ran(&app) && asked(&app).is_some_and(|s| s.help == "Another"));
+}

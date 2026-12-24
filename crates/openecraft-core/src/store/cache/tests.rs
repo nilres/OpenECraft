@@ -173,6 +173,8 @@ fn with_document() -> Project {
 fn with_standards() -> Project {
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
     prj.standards.order = vec!["iec".into()];
@@ -313,6 +315,7 @@ fn a_cache_of_another_version_build_layout_or_folder_is_written_anew() {
 }
 
 #[test]
+#[cfg(feature = "msgpack")]
 fn the_codec_is_read_from_the_header() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &with_document());
@@ -428,13 +431,14 @@ fn an_open_changes_no_file_git_tracks_and_the_cache_ignores_itself() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     let ignore = dir().join(".gitignore");
-    fs.write(&ignore, b"/journal/\n/backup.oecz\n").unwrap();
+    fs.write(&ignore, b"/journal/\n/branches/\n/backup.oecz\n").unwrap();
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
-    assert_eq!(fs.read(&ignore).unwrap(), b"/journal/\n/backup.oecz\n");
+    assert_eq!(fs.read(&ignore).unwrap(), b"/journal/\n/branches/\n/backup.oecz\n");
     assert_eq!(fs.read(&dir().join(DIR).join(".gitignore")).unwrap(), b"*\n");
     // A save adds no line for it either: `.cache/` ignores itself.
     folder.save(&demo_project()).unwrap();
     assert_eq!(fs.read(&ignore).unwrap(), b"/journal/
+/branches/
 /backup.oecz
 ");
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
@@ -563,7 +567,7 @@ fn a_folder_on_the_mirror_of_the_browser_opens_from_the_cache() {
     assert_eq!(opened, Opened::Cache);
     assert!(fs.read(&cache_path()).unwrap() == restamped, "the files are clean");
     assert!(cached.project == from_files(&folder));
-    // A page changed on the mirror is read again, by its new time.
+    // A page changed on the mirror is read again alone (the cache patched), by its new time.
     let page_file = dir().join(sections::page_section(with_document().pages[0].id));
     let text = String::from_utf8(fs.read(&page_file).unwrap()).unwrap().replacen("\"name\": \"", "\"name\": \"Renamed ", 1);
     fs.write(&page_file, text.as_bytes()).unwrap();
@@ -2118,4 +2122,76 @@ fn a_saved_working_copy_opens_with_the_index_as_from_its_files() {
     assert!(loaded.project == files);
     assert_eq!(loaded.project.next_id, files.next_id);
     bound_alike(&loaded.project, &files, "working copy");
+}
+
+/// Plan 3.27 PR 5 with PR 11: the cache of a project whose drawings stay on disk holds the
+/// normalised index, written by a save of the project with its drawings on disk (an open from
+/// the files writes none), and an open from it takes the index and gives the project of the
+/// files, its counter past every drawn ID, the drawings left on disk.
+#[test]
+fn a_project_with_drawings_on_disk_opens_with_the_index_as_from_its_files() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &drawn());
+    let files = from_files(&folder);
+    let (read, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Written);
+    assert!(cached_indexes(&fs).is_empty(), "the sections of the files as they stand: no index");
+    folder.save(&read.project).unwrap();
+    let built = indexes::build(&files);
+    assert_eq!(built.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(), [indexes::NORMALISED.part()]);
+    assert_eq!(cached_indexes(&fs), built, "written by the save");
+    for what in ["open", "save"] {
+        let (loaded, opened, phases) = open_measured(&folder);
+        assert_eq!(opened, Opened::Cache, "{what}");
+        assert!(phases.get("normalise").is_none(), "{what}: {phases}");
+        assert!(loaded.project.pages.iter().all(|pg| pg.graphics_on_disk().is_some() && pg.graphics_if_loaded().is_none()), "{what}: every drawing stays on disk");
+        assert_eq!(loaded.project.next_id, files.next_id, "{what}");
+        bound_alike(&loaded.project, &files, what);
+        assert!(loaded.project == files, "{what}");
+        folder.save(&loaded.project).unwrap();
+        assert_eq!(cached_indexes(&fs), built, "written by the save after the {what}");
+    }
+    // Peeked: the drawings joined, the same index taken.
+    let (peeked, opened) = folder.open_project(false).unwrap();
+    assert_eq!(opened, Opened::Cache);
+    assert_eq!(peeked.project.next_id, files.next_id);
+    assert!(peeked.project == files);
+}
+
+/// The foreign keys of each system are files of their own (split layout 8): commits that change the keys of one
+/// system, take away all keys of another and then every key open with the keys they left, from the files as from the
+/// cache, and leave no file of a system without keys.
+#[test]
+fn commits_of_foreign_keys_open_from_the_files_and_the_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let mut prj = demo_project();
+    let (a, b) = (prj.pages[0].id, prj.pages[1].id);
+    prj.foreign_keys.put("eplan", "P1", Some(a));
+    prj.foreign_keys.put("erp", "4711", Some(b));
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    folder.open_project(true).unwrap();
+    let key_files = || crate::store::layout::walk_listed(&*fs, &dir().join("data").join("foreign_keys")).len();
+    assert_eq!(key_files(), 2);
+    let mut edits = Vec::new();
+    let mut next = prj.clone();
+    next.foreign_keys.put("eplan", "P2", Some(b));
+    edits.push((next.clone(), 2));
+    next.foreign_keys.put("erp", "4711", None);
+    edits.push((next.clone(), 1));
+    next.foreign_keys.put("eplan", "P1", None);
+    next.foreign_keys.put("eplan", "P2", None);
+    assert!(next.foreign_keys.is_empty());
+    edits.push((next, 0));
+    let mut last = prj;
+    for (edited, files) in edits {
+        folder.commit(&crate::store::Changeset::between(Some(&last), &edited).unwrap()).unwrap();
+        assert_eq!(key_files(), files, "{:?}", edited.foreign_keys);
+        assert_eq!(from_files(&folder).foreign_keys, edited.foreign_keys);
+        let (opened, how) = folder.open_project(true).unwrap();
+        assert_eq!(opened.project.foreign_keys, edited.foreign_keys, "{how:?}");
+        let (cached, how) = folder.open_project(true).unwrap();
+        assert_eq!(how, Opened::Cache);
+        assert_eq!(cached.project.foreign_keys, edited.foreign_keys);
+        last = edited;
+    }
 }
