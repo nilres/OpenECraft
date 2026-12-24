@@ -60,8 +60,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 147: `replay_conflicts` reads the conflicts of the replay that opening the project folder kept in the session;
     // 148: `take_replayed` takes the journal's values of those conflicts;
     // 149: `clean_history` drops old segments of the history of a project folder on disk (roadmap 3.15);
-    // 150: `merge_check` reads both sides of a merge from git and the project folder on disk (roadmap 3.31).
-    assert!(all().count() <= 150, "the project commands are plugin commands: {}", all().count());
+    // 150 to 153: the tools that install, list, update and remove external plugins in a folder of this computer (roadmap 2.51);
+    // 154: `merge_check` reads both sides of a merge from git and the project folder on disk (roadmap 3.31).
+    assert!(all().count() <= 154, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

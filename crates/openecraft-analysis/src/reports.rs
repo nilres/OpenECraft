@@ -160,7 +160,7 @@ pub fn builtin() -> Vec<Report> {
 /// `openecraft/src/conventions/reads_everything.txt`). A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, Forms, Index, Info, Layout, Netlist, Open, OpenWires, Pages, Parts, Rest, Routing, Wiring};
+    use Area::{Connections, DuctFill, Field, Forms, Index, Info, Layout, Netlist, Open, OpenWires, Pages, Parts, Printing, Rest, Routing, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -226,6 +226,16 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             vec![Pages, Rest, Layout, Index, Connections],
             Arc::new(move |rd: &Reader| Ok(marking_report(&openecraft_core::marking::markers(&rd.view(&[Pages, Rest, Layout]), rd.index(), rd.connections())))),
         )),
+        ReportKind::FluidNetlist => Some((vec![Pages, Rest, Open], Arc::new(move |rd: &Reader| Ok(fluid_reports::netlist(&rd.view(&project), rd.open()))))),
+        ReportKind::Bonding => Some((vec![Rest], Arc::new(|rd: &Reader| Ok(bonding_list(&rd.view(&[Rest])))))),
+        ReportKind::FieldRouting => Some((vec![Rest, Field], Arc::new(|rd: &Reader| Ok(field_routing(&rd.view(&[Rest]), rd.field()))))),
+        ReportKind::DuctsRailsTotals => Some((vec![Rest], Arc::new(|rd: &Reader| Ok(totals::ducts_rails_totals(&rd.view(&[Rest])))))),
+        ReportKind::DuctFill => Some((vec![Layout, DuctFill], Arc::new(|rd: &Reader| Ok(duct_fill_report(&rd.view(&[Layout]), rd.duct_fill()))))),
+        ReportKind::Climate => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(climate_report(&rd.view(&project)))))),
+        // The pages are where its rows lead to.
+        ReportKind::DrillingPattern => Some((vec![Pages, Layout, Parts], Arc::new(|rd: &Reader| Ok(drilling_pattern(&rd.view(&[Pages, Layout, Parts])))))),
+        // The pages as they are and as the marked revision holds them.
+        ReportKind::RevisionOverview => Some((vec![Pages, Rest, Printing], Arc::new(|rd: &Reader| Ok(revision_overview(&rd.view(&[Pages, Rest, Printing])))))),
         _ => None,
     }
 }

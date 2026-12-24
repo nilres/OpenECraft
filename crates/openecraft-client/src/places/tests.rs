@@ -13,6 +13,7 @@ fn templates_are_in_the_data_folder_unless_the_variable_names_one() {
 fn what_belongs_to_the_computer_is_kept_out_of_the_roaming_profile() {
     let dir = machine_data_dir("OpenECraft");
     assert!(dir.as_ref().is_none_or(|d| d.ends_with("OpenECraft/data")));
+    assert!(env(INSTALLED_PLUGINS_VAR).is_some() || plugins_dir() == dir.as_ref().map(|d| d.join("plugins")));
     match env("LOCALAPPDATA") {
         Some(local) if cfg!(target_os = "windows") => assert!(dir.is_some_and(|d| d.starts_with(local))),
         _ if !cfg!(target_os = "windows") => assert_eq!(dir, data_dir("OpenECraft")),

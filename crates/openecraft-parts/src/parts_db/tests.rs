@@ -83,6 +83,14 @@ fn merge_replaces_an_unread_part_only_when_it_differs() {
 }
 
 #[test]
+fn a_part_is_found_by_its_number_with_a_slash() {
+    let db = PartsDb::new(vec![part("TB.LNPG/M63", "Cable gland"), part("WAGO.750-306/000-005", "End module")]);
+    assert_eq!(db.get("TB.LNPG/M63").unwrap().description, "Cable gland");
+    assert_eq!(db.get("WAGO.750-306/000-005").unwrap().description, "End module");
+    assert!(db.get("TB.LNPG").is_none());
+}
+
+#[test]
 fn the_variants_of_a_replaced_part_follow_it_unless_they_came_with_it() {
     let variant = |n: &str| Part { variant_of: "A".into(), variant: n.into(), voltage: "24 V".into(), ..part(n, "old") };
     let mut db = PartsDb::new(vec![part("A", "old"), variant("V1"), variant("V2")]);
