@@ -10,12 +10,17 @@ use openecraft_core::compare::changes::{changes, unlisted, Kind, ObjectChange};
 use openecraft_core::compare::page_name;
 use openecraft_core::model::Project;
 use openecraft_core::properties::device_place;
+use openecraft_core::fsys::Native;
+use openecraft_core::store::local::{Client, Join};
 use openecraft_core::store::{is_split_index, layout};
 use openecraft_git::status::{committed, of_project, programs, states, status, unnamed, FileChange, Status, UnderWay};
 use openecraft_i18n::{tr, tr_fmt, Lang};
 use openecraft_jobs::{Handle, Outcome, Runner};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+
+/// How often the files are looked at for a fold of the program that hosts the folder, in seconds.
+const HOST_ASKED: f64 = 1.0;
 
 /// Kind, id and name of an object, as the Compare pane looks it up.
 type Object = (&'static str, Option<u64>, String);
@@ -28,8 +33,11 @@ pub struct GitUi {
     of: Option<PathBuf>,
     state: Option<State>,
     job: Option<Handle<State>>,
-    /// The state of the folder (`Session::in_folder`) and the language the last reading was started for; none: read again.
+    /// The state of the files (`Session::written`) and the language the last reading was started for; none: read again.
     at: Option<(Option<u64>, Lang)>,
+    /// `Session::written`, and when it was asked for.
+    written: (Option<u64>, bool),
+    asked: f64,
     /// The committed project being read for the Compare pane.
     comparing: Option<Handle<Result<Comparison, String>>>,
     /// Whether a window of the editor had the focus, and the pass the pane was last drawn in.
@@ -208,11 +216,20 @@ impl GitUi {
             self.at = None;
         }
         (self.pass, self.focused) = (pass, focused);
+        // The edits of the last seconds are in the files too. Another program that hosts the folder is asked in the job.
+        let ask_host = self.at.is_none() && session.follows_host();
         if self.at.is_none() {
-            // The edits of the last seconds are in the files too.
             session.fold_committed();
         }
-        let now = (session.in_folder(), openecraft_i18n::lang());
+        let time = ui.input(|i| i.time);
+        // The host tells no fold: what it wrote is looked up on the disk.
+        if !session.follows_host() || self.at.is_none() || time - self.asked >= HOST_ASKED {
+            (self.written, self.asked) = (session.written(), time);
+        }
+        if session.follows_host() {
+            ui.ctx().request_repaint_after(std::time::Duration::from_secs_f64(HOST_ASKED));
+        }
+        let now = (self.written.0, openecraft_i18n::lang());
         if let Some(outcome) = self.job.as_ref().and_then(Handle::take) {
             self.job = None;
             let state = match outcome {
@@ -229,7 +246,15 @@ impl GitUi {
         if self.job.is_none() && self.at != Some(now) {
             self.at = Some(now);
             let file = file.to_path_buf();
-            self.job = Some(self.runner().start(tr("Reading the git repository"), move |_: &openecraft_jobs::Ctx| read(&file)));
+            self.job = Some(self.runner().start(tr("Reading the git repository"), move |_: &openecraft_jobs::Ctx| {
+                if ask_host {
+                    // One that does not fold leaves the note of the changes the files lack.
+                    if let Ok(Join::Joined(host)) = Client::join(&Native, &place(&file).0) {
+                        _ = host.fold();
+                    }
+                }
+                read(&file)
+            }));
         }
     }
 
@@ -294,8 +319,8 @@ pub fn git_pane(session: &mut Session, st: &mut GitUi, ui: &mut egui::Ui) -> Git
             ui.spinner();
         }
     });
-    if !session.saves_per_operation() && session.dirty() {
-        ui.weak(tr("Changes since the last Save are not listed"));
+    if st.written.1 {
+        ui.weak(if session.saves_per_operation() { tr("Changes that are not written to the project folder yet are not listed") } else { tr("Changes since the last Save are not listed") });
     }
     ui.separator();
     match &st.state {

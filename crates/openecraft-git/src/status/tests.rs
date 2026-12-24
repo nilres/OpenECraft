@@ -368,3 +368,37 @@ fn the_files_of_a_project_are_told_from_others() {
         assert!(!of_project("P.oecproj", path), "{path}");
     }
 }
+
+/// git LFS commits a pointer in place of the file: what is taken over from the commit must be the file.
+#[test]
+fn a_document_the_commit_has_as_a_pointer_is_read_with_its_content() {
+    let Some(repo) = Repo::new("pointer") else { return };
+    let mut demo = demo_project();
+    demo.pages[0].kind = PageKind::Document;
+    *demo.pages[0].graphics_mut().document_mut() = Some(Document::new("datasheet.pdf", b"one"));
+    ProjectFolder::create(&repo.folder(), &demo).unwrap();
+    let manifest = std::fs::read_dir(repo.folder()).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let entry = manifest.file_name().unwrap().to_str().unwrap();
+    let file = std::fs::read_dir(repo.folder().join("documents")).unwrap().next().unwrap().unwrap().path();
+    let hash = file.file_stem().unwrap().to_str().unwrap().to_string();
+    std::fs::write(&file, format!("version https://git-lfs.github.com/spec/v1\noid sha256:{hash}\nsize 3\n")).unwrap();
+    repo.commit("first");
+    let read = || committed(&repo.folder(), entry, &repo.status()).map(|p| p.unwrap().pages[0].graphics().document().cloned());
+
+    std::fs::write(&file, b"one").unwrap();
+    assert_eq!(read(), Ok(Some(Document::new("datasheet.pdf", b"one"))), "from the work tree");
+    let store = repo.0.join(".git/lfs/objects").join(&hash[..2]).join(&hash[2..4]);
+    std::fs::create_dir_all(&store).unwrap();
+    std::fs::rename(&file, store.join(&hash)).unwrap();
+    assert_eq!(read(), Ok(Some(Document::new("datasheet.pdf", b"one"))), "from the store of git LFS");
+    std::fs::write(store.join(&hash), b"two").unwrap();
+    assert!(read().unwrap_err().contains(&hash), "never the pointer, and nothing with another hash");
+}
+
+/// "No repository" would send the user to make a new one in a folder that has one.
+#[test]
+fn a_repository_git_cannot_read_is_an_error() {
+    let Some(repo) = Repo::new("damaged") else { return };
+    std::fs::write(repo.0.join(".git/config"), "[core\n").unwrap();
+    assert!(has_work_tree(&repo.folder()).unwrap_err().contains("config"));
+}

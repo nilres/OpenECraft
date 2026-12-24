@@ -1508,7 +1508,8 @@ impl Session {
             return false;
         }
         self.feed_journal();
-        if self.unfolded_since.is_none() || self.discarded {
+        // A host folds, not the session that follows it.
+        if self.unfolded_since.is_none() || self.discarded || self.guest.is_some() {
             return false;
         }
         self.fold();

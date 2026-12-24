@@ -104,6 +104,11 @@ As built:
   *Refresh*. It reads nothing while it is hidden, and opening a project reads nothing.
 - The Compare pane gets the project of the commit read again with all its documents (`status::committed`): the two
   projects behind the list have none of the content that did not change, and differences are taken over from there.
+  A file the commit has only in the form of a filter (a pointer of git LFS) is read from the work tree or the store of
+  git LFS, checked by its hash; no filter is run for it. Where neither has it, nothing is compared.
+- A window that follows another program that hosts the folder asks that program to fold, in the job, and looks at the
+  number of the last fold once a second. Changes the files lack are named by a note, also when a fold waits or failed.
+- On macOS without the developer tools git is not started: Apple's stand-in for it opens a dialog.
 - The set-up is named as two commands (`git init`, `setup_git`) until PR 3.
 - A project in no commit yet is named as such, without a list of all its objects.
 - A repository that names filters of its own shows no state until PR 3 brings the question.
@@ -144,6 +149,8 @@ that brought them. Last, the test of the done-when: the whole way against a repo
 - git runs the filters its settings name (`filter.*.clean`, for example of large file storage) when it compares a
   changed file, also for `git_status`. They cannot be switched off without wrong results; the Git pane does not read such
   a repository, and PR 3 asks about foreign ones.
+- Files in the store of git LFS are found in the git folder only, not at a place `lfs.storage` names, and not when an
+  extension of git LFS changed them.
 - In a partial clone where an object of HEAD was never fetched, the changes are listed as files only.
 - The Git pane needs git 2.26 or newer, which tells whose a setting is; `git_status` needs 2.15.
 - Data that has no change record is named in the pane by its name in the files, in English.

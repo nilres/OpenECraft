@@ -3,7 +3,7 @@
 //! the index nor the network is touched, so ahead and behind count against the last fetch. The one kind of program the
 //! settings of a repository can have run here is a filter; [`programs`] names them first.
 
-use crate::repo::{files_at, folder_files, git, git_path, git_status, in_work_tree, offline, project_paths};
+use crate::repo::{files_at, filtered, folder_files, git, git_path, git_status, in_work_tree, offline, project_paths};
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::Project;
 use openecraft_core::storage::{snapshots, Files, EMBEDDED};
@@ -193,9 +193,14 @@ pub struct States {
 }
 
 /// The project of the manifest or index `entry` in `dir` as the commit of `status` has it, with all its content; none
-/// when it is in no commit yet.
+/// when it is in no commit yet. An error where some of the content is not on this computer (git LFS): differences are
+/// taken over from this project.
 pub fn committed(dir: &Path, entry: &str, status: &Status) -> Result<Option<Project>, String> {
-    offline(|| at_head(dir, entry, status, &[snapshots::DIR], &|_| true)?.map(|found| layout::read_files(&found.name, &found.files)).transpose())
+    let Some(found) = offline(|| at_head(dir, entry, status, &[snapshots::DIR], &|_| true))? else { return Ok(None) };
+    if let Some((path, _)) = found.files.iter().find(|(path, content)| filtered(path, content).is_some()) {
+        return Err(tr_fmt!("The last commit has {} only in the form of a git filter (such as large file storage), and its content is not on this computer", path));
+    }
+    layout::read_files(&found.name, &found.files).map(Some)
 }
 
 /// The files of a project as the commit of HEAD has them.

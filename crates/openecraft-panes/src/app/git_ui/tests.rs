@@ -254,3 +254,48 @@ fn an_error_of_a_folder_written_meanwhile_is_read_again() {
     assert!(p.st.state.is_none() && p.st.job.is_some());
     assert_eq!(queue.lock().unwrap().len(), 1);
 }
+
+/// The folder is hosted by another window: its fold is asked for, and one of its own is noticed.
+#[test]
+fn a_session_that_follows_a_host_lists_what_the_host_wrote() {
+    let mut p = Pane::new("guest");
+    if !p.commit() {
+        return;
+    }
+    let manifest = p.s.file_name.clone().unwrap();
+    let hour = std::time::Duration::from_secs(3600);
+    p.s.set_fold_times(crate::session::FoldTimes { idle: hour, longest: hour });
+    let mut guest = Session::new(Project::default(), None);
+    guest.replace(ProjectFolder::open(Path::new(&manifest)).unwrap().load().unwrap().project, Some(manifest), None);
+    let mut host = std::mem::replace(&mut p.s, guest);
+    assert!(p.s.follows_host());
+    p.st.runner = Some(Runner::new(|work| _ = std::thread::spawn(work), || {}));
+    let until = |p: &mut Pane, host: &mut Session, what: &str, done: &dyn Fn(&Pane) -> bool| {
+        let start = std::time::Instant::now();
+        while p.st.job.is_some() || p.st.state.is_none() || p.s.dirty() || !done(p) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(60), "waited in vain: {what}");
+            host.serve_clients(true);
+            p.s.serve_clients(true);
+            p.frame(Vec::new(), true, "");
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    };
+    let listed = |p: &Pane, id: u64| p.lines().iter().any(|l| matches!(l, Line::Object(c) if c[0].id == Some(id)));
+    let note = "Changes that are not written to the project folder yet are not listed";
+    until(&mut p, &mut host, "nothing changed", &|p| p.lines().is_empty() && !p.st.written.1);
+    assert!(!p.shows(note));
+
+    // Confirmed by the host, which has not folded it.
+    let (first, second) = (p.s.prj.pages[1].id, p.s.prj.pages[2].id);
+    p.edit(|prj| prj.pages[1].description = "Edited".into());
+    until(&mut p, &mut host, "the note", &|p| p.st.written.1);
+    assert!(p.shows(note) && !listed(&p, first));
+    // As the click on Refresh.
+    p.st.at = None;
+    until(&mut p, &mut host, "the edit", &|p| listed(p, first) && !p.st.written.1);
+
+    p.edit(|prj| prj.pages[2].description = "Edited".into());
+    until(&mut p, &mut host, "the note again", &|p| p.st.written.1);
+    host.fold_now();
+    until(&mut p, &mut host, "the fold of the host", &|p| listed(p, second));
+}
