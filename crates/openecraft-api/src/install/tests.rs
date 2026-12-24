@@ -326,7 +326,9 @@ fn a_plugin_is_taken_as_it_is_committed() {
     assert!(committed(&dir, "sig").err().unwrap().contains("not committed"));
     commit(&repo, None);
     // What Git makes of it on Windows, and a file it ignores.
-    std::fs::write(dir.join("main.txt"), "a\r\nb\r\n").unwrap();
+    std::fs::remove_file(dir.join("main.txt")).unwrap();
+    in_repo(&dir, &["-c", "core.autocrlf=true", "checkout", "--", "main.txt"]);
+    assert_eq!(std::fs::read_to_string(dir.join("main.txt")).unwrap(), "a\r\nb\r\n");
     std::fs::write(dir.join("x.cache"), "").unwrap();
     std::fs::write(dir.join("sig"), "").unwrap();
     std::fs::write(repo.join("elsewhere.txt"), "").unwrap();
