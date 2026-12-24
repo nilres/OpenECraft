@@ -456,7 +456,7 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     p.add(&Stepper, crate::Origin::BuiltIn).unwrap();
     let tool = crate::output::find("list_report_steps").unwrap();
     let listed = (tool.run)(&p, None, &crate::Args(&serde_json::Map::new()), &mut crate::output::NoFiles).unwrap();
-    assert_eq!(listed, json!([{ "name": "count_rows", "title": "Count rows" }]));
+    assert_eq!(steps_of_plugins(listed), json!([{ "name": "count_rows", "title": "Count rows" }]));
     let mut def = parts_by_number();
     def["code"] = json!("count_rows");
     let stored = step(&p, &prj, "define_report", json!({ "definition": def.to_string() }), true, &[]);
@@ -491,6 +491,23 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     assert_eq!(done["skipped"], json!(["Parts"]), "{done}");
 }
 
+/// The listed steps without those of the built-in reports.
+fn steps_of_plugins(listed: Value) -> Value {
+    let own = openecraft_analysis::reports::steps();
+    listed.as_array().unwrap().iter().filter(|s| !own.contains_key(s["name"].as_str().unwrap())).cloned().collect()
+}
+
+#[test]
+fn a_definition_of_the_project_can_be_the_step_of_a_built_in_report() {
+    let (p, prj) = setup();
+    let def = json!({ "name": "our_climate", "title": "Our climate", "code": "climate" });
+    let stored = step(&p, &prj, "define_report", json!({ "definition": def.to_string() }), true, &[]);
+    let an = openecraft_core::analysis::Analysis::build(&stored);
+    let table = |name: &str| (p.report_of(&stored, name).unwrap().run)(&stored, &an).unwrap();
+    assert!(!table("climate").headers.is_empty());
+    assert_eq!(table("our_climate"), table("climate"));
+}
+
 /// A plugin with a code step that declares it reads the printing area: it adds a row with the number of revisions.
 struct Revisions;
 
@@ -519,7 +536,7 @@ fn a_definition_with_a_declared_step_is_kept_by_an_unrelated_edit_and_computed_a
     p.add(&Stepper, crate::Origin::BuiltIn).unwrap();
     let tool = crate::output::find("list_report_steps").unwrap();
     let listed = (tool.run)(&p, None, &crate::Args(&serde_json::Map::new()), &mut crate::output::NoFiles).unwrap();
-    assert_eq!(listed, json!([{ "name": "count_revisions", "title": "Count revisions", "reads": ["printing"] }, { "name": "count_rows", "title": "Count rows" }]));
+    assert_eq!(steps_of_plugins(listed), json!([{ "name": "count_revisions", "title": "Count revisions", "reads": ["printing"] }, { "name": "count_rows", "title": "Count rows" }]));
 
     let mut declared = parts_by_number();
     declared["code"] = json!("count_revisions");

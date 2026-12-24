@@ -325,7 +325,7 @@ fn page_picture(s: &Shown, page: usize, view: View, scene: bool) -> Picture {
     let opts = Opts { screen: true, ..Default::default() };
     let recorded = scene.then(|| {
         let mut b = SceneBuilder::default();
-        draw_page_with_core_labels(&mut b, prj, idx, an, page, &opts, &[]);
+        draw_page_with_core_labels(&mut b, prj, idx, an, page, &opts, (&[], &Default::default()));
         b.finish(None)
     });
     let ctx = egui::Context::default();
@@ -345,7 +345,7 @@ fn page_picture(s: &Shown, page: usize, view: View, scene: bool) -> Picture {
                 Some(scene) => scene.paint(painter, &SceneView { origin, zoom: view.zoom, ppp: view.ppp, pal: &pal }, None),
                 None => {
                     let mut d = EguiDraw { painter, origin, zoom: view.zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
-                    draw_page_with_core_labels(&mut d, prj, idx, an, page, &opts, &[]);
+                    draw_page_with_core_labels(&mut d, prj, idx, an, page, &opts, (&[], &Default::default()));
                 }
             }
         });
