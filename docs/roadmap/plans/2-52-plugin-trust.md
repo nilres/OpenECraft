@@ -58,7 +58,7 @@ what it may do; a signature that does not match is refused; covered by tests.
   in a plugin developed in its repository it changes with every fetch. A symbolic link, a file that cannot be read and two
   paths that differ only in case are errors, never skipped. `plugin.json` is a file like the others, so id, version and
   author are covered.
-- **Signature:** Ed25519 with `ed25519-dalek` 3 (pure Rust, BSD-3-Clause, maintained by dalek-cryptography; its only
+- **Signature:** Ed25519 with `ed25519-dalek` 2, the version `openecraft-core` uses too (pure Rust, BSD-3-Clause, maintained by dalek-cryptography; its only
   RustSec advisory, RUSTSEC-2022-0093, is fixed since 2.0), checked with `verify_strict`. `plugin.sig.json` holds the public
   key and the signature of a fixed prefix naming the format, followed by the digest. There is no choice of algorithm
   in the file.
