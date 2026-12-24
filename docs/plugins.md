@@ -1327,6 +1327,8 @@ The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and option
 
 The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`, `b`, `kind`, `width`, `height`, `classes`, `divider`, `reserve`, `part`, `length`, `bend_radius`, `closed`, `name`) changes a segment of the route network of the plant in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. No cable is laid in a segment that is `closed`; `field_add_segment` takes `closed` too, and `field_plan` shows it. `closed` is a new field of a segment in the project file, left out when it is not set (it needs format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
+
 ### Library item hashes
 
 `list_library_items` (plugin `library`, read only) lists the library items of the project

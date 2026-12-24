@@ -778,6 +778,7 @@ Close shared project	Gemeinsames Projekt schließen	Fermer le projet partagé	Ce
 Closed / filled	Geschlossen / gefüllt	Fermé / rempli	Cerrado / relleno
 Closed arrow	Geschlossener Pfeil	Flèche fermée	Flecha cerrada
 Closed curve	Geschlossene Kurve	Courbe fermée	Curva cerrada
+Closed segment	Gesperrter Abschnitt	Tronçon bloqué	Tramo bloqueado
 Closed {} on the project server	{} auf dem Projektserver geschlossen	{} fermé sur le serveur de projets	{} cerrado en el servidor de proyectos
 Closes OpenECraft, installs the downloaded update and starts it again	Schließt OpenECraft, installiert das heruntergeladene Update und startet es neu	Ferme OpenECraft, installe la mise à jour téléchargée et le redémarre	Cierra OpenECraft, instala la actualización descargada y lo vuelve a iniciar
 Closes the dialog; the command Conflicts of the operation journal opens it again while the project stays open. Once it is closed, the files' values stay	Schließt den Dialog; der Befehl Konflikte des Operationsjournals öffnet ihn wieder, solange das Projekt geöffnet bleibt. Danach bleiben die Werte der Dateien	Ferme la boîte de dialogue ; la commande Conflits du journal des transactions la rouvre tant que le projet reste ouvert. Ensuite, les valeurs des fichiers restent	Cierra el diálogo; el comando Conflictos del diario de operaciones lo vuelve a abrir mientras el proyecto siga abierto. Después se mantienen los valores de los archivos
@@ -2074,7 +2075,6 @@ Load template…	Vorlage laden…	Charger un modèle…	Cargar plantilla…
 Loading changes…	Änderungen werden geladen…	Chargement des modifications…	Cargando cambios…
 Loading the project access…	Projektzugriff wird geladen…	Chargement de l'accès au projet…	Cargando el acceso al proyecto…
 Loading the properties of {}…	Eigenschaften von {} werden geladen…	Chargement des propriétés de {}…	Cargando las propiedades de {}…
-Loads	Verbraucher	Charges	Cargas
 Local file	Lokale Datei	Fichier local	Archivo local
 Local file: {}	Lokale Datei: {}	Fichier local : {}	Archivo local: {}
 Local recovery copy of server project: {}	Lokale Wiederherstellungskopie des Serverprojekts: {}	Copie de récupération locale du projet du serveur : {}	Copia de recuperación local del proyecto del servidor: {}

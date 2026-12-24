@@ -532,6 +532,7 @@ Close project	关闭项目
 Close shared project	关闭共享项目
 Closed / filled	闭合 / 填充
 Closed curve	闭合曲线
+Closed segment	已关闭的布线段
 Closed {} on the project server	已在项目服务器上关闭 {}
 Closes OpenECraft, installs the downloaded update and starts it again	关闭 OpenECraft，安装已下载的更新并重新启动
 Closes the project, asking to save unsaved changes, and shows the welcome page	关闭项目，询问是否保存未保存的更改，并显示起始页
@@ -1477,7 +1478,6 @@ Load template…	加载模板…
 Loading changes…	正在加载更改…
 Loading the project access…	正在加载项目访问权限…
 Loading the properties of {}…	正在加载 {} 的属性…
-Loads	负载
 Local file	本地文件
 Local file: {}	本地文件：{}
 Local recovery copy of server project: {}	服务器项目的本地恢复副本：{}
