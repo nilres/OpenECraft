@@ -1188,3 +1188,117 @@ fn a_drawing_with_device_tags_is_previewed_and_its_page_shown_when_applied() {
     app.session.undo();
     assert_eq!(snapshot(&app), before);
 }
+
+/// Jobs on threads that start late.
+fn late() -> openecraft_jobs::Runner {
+    let start = |work: Box<dyn FnOnce() + Send>| {
+        drop(std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            work();
+        }));
+    };
+    openecraft_jobs::Runner::new(start, || {})
+}
+
+/// The app with a project folder on the disk, saved beside the window.
+fn app_with_folder(name: &str) -> (App, egui::Context, std::path::PathBuf, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("openecraft-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let file = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&file, &openecraft_core::sample::demo_project()).unwrap();
+    let (mut app, ctx) = app();
+    app.replace_project(openecraft_core::projects::read_path(&file).unwrap().0, Some(file.display().to_string()));
+    app.session.set_runner(Some(late()));
+    app.session.set_clock(|| 1);
+    app.recent.clear();
+    (app, ctx, dir, file)
+}
+
+fn rename_page(app: &mut App, name: &str) {
+    app.session.prj.test_edit().pages[0].name = name.into();
+    app.session.commit(true);
+}
+
+fn page_on_disk(file: &std::path::Path) -> String {
+    openecraft_core::projects::read_path(file).unwrap().0.pages[0].name.clone()
+}
+
+/// The question about unsaved changes waits for a Save beside the window, which is told once it is over.
+#[test]
+fn save_of_a_project_folder_runs_beside_the_window_and_the_question_waits_for_it() {
+    let (mut app, ctx, dir, file) = app_with_folder("save-beside");
+    rename_page(&mut app, "Beside");
+    let told = app.messages.len();
+    app.discard.request(true, crate::app::Replace::Project(Box::new(openecraft_core::model::Project::new_default()), None));
+    app.discard.save();
+    app.save(&ctx, false);
+    app.tell_saves(&ctx);
+    assert!(app.session.is_saving() && app.session.dirty() && app.messages.len() == told, "not told as saved yet");
+    assert!(app.discard.after_save(!app.unsaved_projects(false).is_empty(), app.saves_under_way()).is_none());
+    assert!(app.discard.saving() && !app.discard.not_saved);
+    app.session.wait_folded();
+    app.commit_frame(&ctx);
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Ok && m.text.contains("plant.oecproj")), "{:?}", app.messages.last().map(|m| &m.text));
+    assert_eq!((page_on_disk(&file).as_str(), app.recent.len()), ("Beside", 1));
+    assert!(app.discard.after_save(!app.unsaved_projects(false).is_empty(), app.saves_under_way()).is_some());
+    // Another project opened at once waits for the save and tells it.
+    rename_page(&mut app, "Switched");
+    app.save(&ctx, false);
+    let told = app.messages.len();
+    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(openecraft_core::model::Project::new_default()), None));
+    assert!(app.discard.pending().is_none() && app.messages.len() > told);
+    assert_eq!(page_on_disk(&file), "Switched");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Files another program changed: the Save beside the window keeps them, and the one after it on the
+/// window's thread takes them in and tells the result.
+#[test]
+fn a_save_beside_the_window_that_finds_changed_files_is_finished_by_the_window() {
+    let (mut app, ctx, dir, file) = app_with_folder("save-beside-foreign");
+    let page = file.with_file_name("pages").join(format!("{}.json", app.session.prj.pages[0].id));
+    let old = std::fs::read_to_string(&page).unwrap();
+    std::fs::write(&page, old.replace(&format!("\"{}\"", app.session.prj.pages[0].name), "\"Theirs\"")).unwrap();
+    app.session.prj.test_edit().pages[0].description = "Ours".into();
+    app.session.commit(true);
+    app.save(&ctx, false);
+    assert!(app.session.is_saving());
+    app.session.finish_fold();
+    app.tell_saves(&ctx);
+    assert_eq!((app.session.prj.pages[0].name.as_str(), page_on_disk(&file).as_str()), ("Theirs", "Theirs"));
+    assert!(!app.session.dirty() && app.messages.last().is_some_and(|m| m.text.contains("plant.oecproj")));
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The state of the app stored while a fold is written waits for nothing and keeps no unsaved copy.
+#[test]
+fn storing_the_state_of_the_app_waits_for_no_fold() {
+    struct Kept(std::collections::HashMap<String, String>);
+    impl eframe::Storage for Kept {
+        fn get_string(&self, key: &str) -> Option<String> {
+            self.0.get(key).cloned()
+        }
+        fn set_string(&mut self, key: &str, value: String) {
+            self.0.insert(key.into(), value);
+        }
+        fn remove_string(&mut self, key: &str) {
+            self.0.remove(key);
+        }
+        fn flush(&mut self) {}
+    }
+    let (mut app, _ctx, dir, file) = app_with_folder("store-beside-fold");
+    rename_page(&mut app, "Beside");
+    app.session.suspend();
+    assert!(app.session.is_folding());
+    let mut kept = Kept(Default::default());
+    eframe::App::save(&mut app, &mut kept);
+    assert!(app.session.is_folding() && app.session.dirty(), "the fold goes on");
+    let shell: ShellState = stored::get(&kept, UI_KEY).unwrap();
+    assert!(!shell.dirty, "the journal has the edit");
+    app.session.finish_fold();
+    assert_eq!(page_on_disk(&file), "Beside");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}

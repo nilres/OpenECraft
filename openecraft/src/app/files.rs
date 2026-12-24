@@ -70,6 +70,33 @@ impl App {
         if let Some(name) = self.session.branch_name().filter(|_| !save_as) {
             return self.notify_warning(ctx, tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
         }
+        let shared = self.current == crate::projects::MAIN && self.remote.shared.is_some();
+        // A project folder is written beside the window where that can be ([`App::tell_saves`]).
+        if save_as || shared || self.web_target.is_some() || !self.session.save_beside() {
+            self.save_here(ctx, save_as);
+        }
+    }
+
+    /// Tells what came of the saves beside the window ([`App::save`]) of all open projects. One that
+    /// failed or kept files another program changed is made again here, which tells why.
+    pub(super) fn tell_saves(&mut self, ctx: &egui::Context) {
+        let mut done: Vec<(u32, bool)> = self.session.take_saved().map(|saved| (self.current, saved)).into_iter().collect();
+        done.extend(self.parked.iter_mut().filter_map(|p| p.session.take_saved().map(|saved| (p.project, saved))));
+        for (project, saved) in done {
+            self.with_project(project, |app| {
+                let path = app.session.file_name.clone().filter(|_| saved);
+                let Some(path) = path else { return app.save_here(ctx, false) };
+                app.remember_recent(&path);
+                if project == crate::projects::MAIN {
+                    app.recovery = None;
+                }
+                app.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&path)));
+            });
+        }
+    }
+
+    /// [`App::save`] on the window's thread: done when it returns, but for a server and the browser.
+    fn save_here(&mut self, ctx: &egui::Context, save_as: bool) {
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();
         // The record of the counter before the files that hold the new ids: without it
