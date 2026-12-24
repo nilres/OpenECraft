@@ -79,6 +79,7 @@ Calculate	Számítás
 Calculating …	Számítás …
 Cancel	Mégse
 Cannot read {}: {}	{} nem olvasható: {}
+Cannot run git: {}	A git nem futtatható: {}
 Cannot start {}: {}	{} nem indítható: {}
 Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
@@ -317,6 +318,7 @@ Input	Bemenet
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
 Inspection and test report	Ellenőrzési és vizsgálati jegyzőkönyv
 Inspector	Ellenőr
+Install	Telepítés
 Installation	Felállítás
 Installation site	Telepítési hely
 Installer	Kivitelező
@@ -937,6 +939,7 @@ Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
 Unknown view: {}	Ismeretlen nézet: {}
+Unplaced	Nincs elhelyezve
 Update	Frissítés
 Upload	Feltöltés
 Uploading {}…	{} feltöltése…
@@ -1007,6 +1010,7 @@ the file exists already	a fájl már létezik
 this is a folder	ez egy mappa
 yes	igen
 {} %	{} %
+{} (spare)	{} (tartalék)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel

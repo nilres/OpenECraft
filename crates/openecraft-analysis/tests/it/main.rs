@@ -1,10 +1,7 @@
 //! Tests of core that need the built-in checks and reports.
 
-// The tests run on many threads at once, which the allocator of Windows serialises:
-// with mimalloc they run side by side.
-#[cfg(test)]
-#[global_allocator]
-static TEST_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+// No mimalloc here, which the unit tests use: each of these 2000 tests runs on a thread of its own, and mimalloc keeps
+// the memory of the ended ones committed, 35 GB for tests that hold 4 GB at once.
 
 mod archive;
 mod assembly;

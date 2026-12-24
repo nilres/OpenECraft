@@ -6,6 +6,7 @@
 //! opens beside it when there is none. No UI code.
 
 use crate::dock::Pane;
+use crate::pane_windows::Geometry;
 
 /// The page pane of a number: 0 is the page, the others are second pages.
 pub fn pane(view: u32) -> Pane {
@@ -27,7 +28,7 @@ pub fn next(taken: &[u32]) -> u32 {
 }
 
 /// Where a second page opens.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Place {
     /// On the right of the page pane worked in.
     Right,
@@ -35,6 +36,10 @@ pub enum Place {
     Below,
     /// In a window of its own (not in the browser).
     Window,
+    /// In a window of its own where its page tab was let go.
+    WindowAt(Geometry),
+    /// Into the window with this number, where its page tab was let go (`PaneWindows::add_page`).
+    Into(u32),
 }
 
 /// Where a reference jump (cross reference, Go to) leads.

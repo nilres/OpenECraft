@@ -2722,6 +2722,7 @@ yellow	gul
 {} (rear)	{} (bak)
 {} (routed)	{} (dragen)
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
+{} (unused)	{} (oanvänd)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva

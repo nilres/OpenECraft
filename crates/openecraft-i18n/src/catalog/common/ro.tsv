@@ -78,6 +78,7 @@ Calculate	Calculați
 Calculating …	Se calculează …
 Cancel	Anulare
 Cannot read {}: {}	{} nu poate fi citit: {}
+Cannot run git: {}	Nu se poate rula git: {}
 Cannot start {}: {}	{} nu poate fi pornit: {}
 Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
@@ -315,6 +316,7 @@ Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
 Inspection and test report	Raport de verificare
 Inspector	Verificator
+Install	Instalare
 Installation	Instalare
 Installation site	Amplasament
 Installer	Instalator
@@ -934,6 +936,7 @@ Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
 Unknown view: {}	Vizualizare necunoscută: {}
+Unplaced	Neplasate
 Update	Actualizare
 Upload	Încărcare
 Uploading {}…	Se încarcă {}…
@@ -1004,6 +1007,7 @@ the file exists already	fișierul există deja
 this is a folder	acesta este un folder
 yes	da
 {} %	{} %
+{} (spare)	{} (rezervă)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} are deja un plan de montaj {}
 {} cannot be operated by hand	{} nu poate fi acționat manual

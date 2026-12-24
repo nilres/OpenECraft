@@ -1225,7 +1225,7 @@ fn wires_are_laid_out_on_another_thread_with_their_progress_shown() {
     let mut moved = prj.clone();
     let device = moved.layout.enclosures[0].items.iter().position(|i| i.kind == ItemKind::Device).unwrap();
     moved.layout.enclosures[0].items[device].x += 30.0;
-    ui.drag = Some(MoveDrag { start: openecraft_core::geom::p(0.0, 0.0), originals: Vec::new(), resize: None });
+    ui.drag = Some(MoveDrag { start: openecraft_core::geom::p(0.0, 0.0), originals: Vec::new(), resize: None, before: None });
     let dragged = ui.scene_3d(&ctx, &moved, &an, 0, &shown);
     assert!(dragged.waiting.is_some() && ui.layouts.progress().is_none());
 }
@@ -3902,6 +3902,20 @@ fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
         let line = lines.iter().find(|l| matches!(&l.target, routing_ui::RouteRef::Item(k) if *k == i.key)).unwrap();
         assert_eq!((line.color, line.stripe), (color(core).0, color(core).1), "{core}");
         assert!(line.color != color("").0, "{core}");
+    }
+}
+
+/// The cores that part at the device of a cable that is not stripped.
+#[test]
+fn the_cores_of_a_cable_that_fan_out_are_drawn_in_their_colours() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let ui = PanelUi { show_wires: true, ..Default::default() };
+    let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, None);
+    let fan: Vec<_> = lines.iter().filter(|l| l.as_is && matches!(&l.target, routing_ui::RouteRef::Item(k) if k == "-W1")).collect();
+    let color = |name: &str| super::wire_look(super::WireColors::of(&prj), name, false, false, false);
+    for core in ["BN", "BK", "GY", "GNYE"] {
+        assert_eq!(fan.iter().filter(|l| (l.color, l.stripe) == (color(core).0, color(core).1)).count(), 1, "{core}");
     }
 }
 

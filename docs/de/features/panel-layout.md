@@ -1690,7 +1690,9 @@ Weg geht.
 
 - **Auf einer Fläche:** Ein Stützpunkt liegt auf einer Fläche des Gehäuses, auf einer
   Montageebene, auf dem Boden eines Kabelkanals oder in einem Schlitz seiner Wand und geht
-  mit, wenn die Ebene oder der Kanal verschoben wird. Über der Wand eines Kanals rastet er
+  mit, wenn die Ebene oder der Kanal verschoben wird. Der Schlitz, durch den ein Weg neben
+  seinem Gerät in den Kanal läuft, geht mit, wenn das Gerät am Kanal entlang verschoben wird.
+  Über der Wand eines Kanals rastet er
   im nächsten Schlitz ein. Die 3D-Ansicht zeichnet den Weg dort, wo seine Stützpunkte
   liegen; die vom Programm verlegten Wege weichen ihm aus. Seitlich aus einem Kanal heraus
   steigt er über den geschlossenen Rand der Wand.
@@ -1754,13 +1756,16 @@ Befehle).
 **Ein Kabel abmanteln.** Ein Kabel, das für die Schlitze eines Kabelkanals zu dick ist, kann
 vor dem Gerät enden: *Ab hier abmanteln* im Kontextmenü eines Kabels lässt seinen Mantel dort
 enden, wo mit rechts geklickt wurde, an dem Ende des Kabels, das dieser Stelle näher ist. Ab
-dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze;
-jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
+dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze.
+Sie verlassen den Mantel in der Richtung, in der das Kabel ankommt, und biegen erst dahinter ab. Jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
 Eintrag an einer anderen Stelle versetzt das Mantelende, *Mantel bis zum Gerät* nimmt es
 zurück. Die Abmantellänge ist die der längsten Ader mit der Reserve eines Drahts, aufgerundet
 auf den Ablängschritt der Drähte (1 cm, wenn nichts anderes eingestellt ist); sie gehört zur
 Ablänglänge des Kabels. Eine Meldung nennt die Kabel, die dicker sind als ein Schlitz, durch
-den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Befehl:
+den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Gehen die Adern
+eines Kabels an einem Ende zu mehreren Geräten, läuft jede zu ihrem eigenen, sobald das Kabel
+dort abgemantelt ist; ohne Abmanteln endet das Kabel an dem Gerät, zu dem die meisten Adern
+gehen, und eine Meldung nennt die Anschlüsse der übrigen. Befehl:
 `strip_cable` mit `key`, `end` (1 oder 2) und `point`; ohne Punkt nimmt er das Abmanteln zurück.
 
 **Lagen in den Kabelkanälen.** Die Leitungen liegen in einem Kabelkanal so hoch, wie

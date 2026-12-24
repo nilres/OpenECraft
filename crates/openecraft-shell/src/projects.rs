@@ -117,37 +117,37 @@ impl Projects {
         w.project().or_else(|| w.panes().iter().any(|p| matches!(p, Pane::Page | Pane::PageView(_))).then_some(MAIN))
     }
 
-    /// Where a page dragged from the window `from` (`None`: the main window) and released
-    /// at `at` is dropped: into the project of the top window under it, by the order the
-    /// windows last had the focus. A window that never had the focus counts as below the
-    /// window the drag comes from (which has the focus); without that window under the
-    /// pointer, which is on top is not known where windows that would take the page
-    /// differently lie under it with one that never had the focus. `rects` are the
-    /// windows' content rectangles on the screen; `at` and `rects` in the space the
-    /// screens share ([`Projects::on_screen`]).
-    pub fn drop_target(&self, windows: &PaneWindows, rects: &[(Option<u32>, egui::Rect)], from: Option<u32>, at: egui::Pos2) -> PageDrop {
+    /// The window on top at `at`, by the order the windows last had the focus, for a drag
+    /// from the window `from` (`None`: the main window). A window that never had the focus
+    /// counts as below the window the drag comes from (which has the focus); without that
+    /// window under the pointer, which is on top is not known where one that never had the
+    /// focus lies under it with others: all that may be on top. `rects` are the windows'
+    /// content rectangles on the screen; `at` and `rects` in the space the screens share
+    /// ([`Projects::on_screen`]).
+    pub fn on_top(&self, rects: &[(Option<u32>, egui::Rect)], from: Option<u32>, at: egui::Pos2) -> Vec<Option<u32>> {
         let under: Vec<Option<u32>> = rects.iter().filter(|(_, r)| r.contains(at)).map(|(w, _)| *w).collect();
         let rank = |w: &Option<u32>| self.raised.iter().position(|r| r == w);
+        // Each window is once in the order: the highest rank is on top.
+        let top = under.iter().filter_map(|w| rank(w).map(|r| (r, *w))).max_by_key(|(r, _)| *r).map(|(_, w)| w);
+        if top.is_some() && under.contains(&from) && rank(&from).is_some() {
+            return top.into_iter().collect();
+        }
+        under.iter().copied().filter(|w| rank(w).is_none()).chain(top).collect()
+    }
+
+    /// Where a page dragged from the window `from` and released at `at` is dropped: into
+    /// the project of the window on top there ([`Projects::on_top`]); not known where
+    /// windows that may be on top would take the page differently.
+    pub fn drop_target(&self, windows: &PaneWindows, rects: &[(Option<u32>, egui::Rect)], from: Option<u32>, at: egui::Pos2) -> PageDrop {
         let outcome = |w: Option<u32>| {
             if w == from {
                 return PageDrop::Here;
             }
             Self::project_of_window(windows, w).filter(|p| self.open.contains(p)).map_or(PageDrop::Here, PageDrop::Into)
         };
-        // Each window is once in the order: the highest rank is on top.
-        let top = under.iter().filter_map(|w| rank(w).map(|r| (r, *w))).max_by_key(|(r, _)| *r).map(|(_, w)| w);
-        let unranked: Vec<Option<u32>> = under.iter().copied().filter(|w| rank(w).is_none()).collect();
-        match (top, unranked.as_slice()) {
-            (None, []) => PageDrop::Here,
-            (Some(w), []) => outcome(w),
-            (None, [w]) => outcome(*w),
-            (Some(w), _) if under.contains(&from) && rank(&from).is_some() => outcome(w),
-            (top, _) => {
-                let mut outcomes = unranked.iter().copied().chain(top).map(outcome);
-                let first = outcomes.next().unwrap_or(PageDrop::Here);
-                if outcomes.all(|o| o == first) { first } else { PageDrop::Unclear }
-            }
-        }
+        let mut outcomes = self.on_top(rects, from, at).into_iter().map(outcome);
+        let first = outcomes.next().unwrap_or(PageDrop::Here);
+        if outcomes.all(|o| o == first) { first } else { PageDrop::Unclear }
     }
 
     /// What a point of a window on a screen of `native_pixels_per_point` covers in the
