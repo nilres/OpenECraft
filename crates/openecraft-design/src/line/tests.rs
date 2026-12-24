@@ -261,9 +261,11 @@ fn a_pair_a_row_carries_takes_the_colour_its_core_names_without_wire_fields() {
     assert_eq!(read(&prj), [("-W1".to_string(), "BN".to_string(), "OG".to_string())]);
 }
 
-/// What a project shows of its cores: the connections, the cable and core each wire shows and
-/// the colour each wire is drawn in.
-fn shown(prj: &Project) -> (Vec<crate::netlist::Connection>, Vec<(u64, String, String)>, Vec<(u64, String)>) {
+/// The connections, the cable and core each wire shows and the colour each wire is drawn in.
+type Shown = (Vec<crate::netlist::Connection>, Vec<(u64, String, String)>, Vec<(u64, String)>);
+
+/// What a project shows of its cores ([`Shown`]).
+fn shown(prj: &Project) -> Shown {
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let connections = crate::netlist::connections(prj, &nl, &open);
     let cores = crate::netlist::wire_cores(&connections);
