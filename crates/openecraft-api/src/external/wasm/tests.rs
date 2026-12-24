@@ -174,6 +174,22 @@ fn the_manifest_names_one_file_of_the_folder_and_known_capabilities() {
 }
 
 #[test]
+fn the_api_range_holds_for_a_wasm_plugin_too() {
+    let dir = std::env::temp_dir().join(format!("openecraft-api-wasm-range-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::copy(sample().join("wasm_sample.wasm"), dir.join("wasm_sample.wasm")).unwrap();
+    let open = |range: &str| {
+        std::fs::write(dir.join(MANIFEST), format!(r#"{{ "id": "x", "name": "X", {range} "wasm": "wasm_sample.wasm", "capabilities": ["read_project", "edit_project"] }}"#)).unwrap();
+        with_lang(Lang::En, || External::open(&dir).err())
+    };
+    assert_eq!(open(""), None);
+    let e = open(r#""api": 1, "api_max": 1,"#).unwrap();
+    assert!(e.contains("API 1 to 1") && crate::kind_of(&e) == ErrorKind::Refused, "{e}");
+    assert_eq!(crate::kind_of(&open(r#""api": 99,"#).unwrap()), ErrorKind::NeedsUpgrade);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
 fn a_plugin_without_a_capability_offers_nothing_that_needs_it() {
     let read = &[Capability::ReadProject];
     assert!(refused(json!({ "checks": [{ "name": "c", "reads": ["parts"] }] }), &[]).contains("read_project"));

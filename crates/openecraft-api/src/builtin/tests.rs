@@ -1,5 +1,6 @@
 use super::*;
 use crate::{Args, Origin, Plugins};
+use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::sample::demo_project;
 use serde_json::Map;
 
@@ -200,6 +201,112 @@ fn statistics_counts_the_demo_project() {
     assert_eq!(tags.lines().count(), openecraft_core::structure::device_tags(&prj).len());
     assert!(p.exporter("pdf").is_some() && p.exporter("dwg").is_some_and(|e| e.binary), "built-in exports are offered");
     assert!(p.list().iter().any(|l| l.info.id == "statistics" && l.origin == Origin::BuiltIn));
+}
+
+#[test]
+fn the_statistics_are_kept_by_an_unrelated_edit_and_follow_the_project_and_the_checks() {
+    let p = Plugins::new(Vec::<String>::new());
+    let id = openecraft_core::model::ReportId::new("project_statistics");
+    let mut cache = QueryDb::default();
+    let mut analysed = |prj: &Project, issues: &[Issue]| {
+        let mut an = cache.analyse(prj);
+        an.set_reports(p.reports().cloned());
+        an.issues = issues.to_vec();
+        an
+    };
+    let mut prj = demo_project();
+    let mut an = analysed(&prj, &[]);
+    let first = an.report(&prj, id).unwrap();
+    assert_eq!(first.rows[6][1], "0");
+    // The checks end after the analysis was built.
+    let found = [Issue::plain(Severity::Error, "Found".to_string(), None)];
+    an.issues = found.to_vec();
+    let checked = an.report(&prj, id).unwrap();
+    assert_eq!((checked.rows[6][1].as_str(), an.reports_computed()), ("1", 2));
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    let an = analysed(&prj, &found);
+    assert!(std::sync::Arc::ptr_eq(&checked, &an.report(&prj, id).unwrap()));
+    assert_eq!(an.reports_computed(), 2);
+    prj.pages.pop();
+    let an = analysed(&prj, &found);
+    assert_eq!(an.report(&prj, id).unwrap().rows[0][1], prj.pages.len().to_string());
+    assert_eq!(an.reports_computed(), 3);
+    assert!(an.reports_undeclared().is_empty());
+}
+
+/// Projects in which each check of the plugins beside `project_checks` that declares its areas finds something.
+fn with_findings(p: &Plugins) -> Vec<(String, Project)> {
+    let run = |prj: &mut Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap()).unwrap();
+    // A title block higher than its frame keeps, a door changed after the hand-off, two devices on each other.
+    let mut panel = demo_project();
+    run(&mut panel, "set_frame", serde_json::json!({ "name": "Low", "title_height": 16.0 }));
+    run(&mut panel, "set_default_frame", serde_json::json!({ "name": "Low" }));
+    run(&mut panel, "manufacturing_handoff", serde_json::json!({ "enclosure": "+CAB1", "date": "2026-12-23" }));
+    panel.layout.enclosures[0].items.retain(|i| i.face != openecraft_core::panel::Face::Door);
+    let mut twice = panel.layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Device).expect("a device").clone();
+    (twice.id, twice.tag) = (panel.new_id(), "-ZZ1".into());
+    panel.layout.enclosures[0].items.push(twice);
+    // An expectation that fails, a program that cannot be read, a motion of a device that is not there.
+    let mut relay = openecraft_core::sample::example("self_holding_relay").unwrap();
+    run(&mut relay, "set_simulation_scenario", serde_json::json!({ "name": "Start", "steps": "expect -K1 on" }));
+    run(&mut relay, "set_simulation_motion", serde_json::json!({ "name": "Slide", "forward": "-MB9" }));
+    relay.simulation.program = "this is no program".into();
+    vec![("panel".into(), panel), ("relay".into(), relay)]
+}
+
+const AREA_CHECKS: [&str; 6] = ["title_blocks", "panel_layout", "panel_manufacturing", "simulation_scenarios", "simulation_program", "simulation_motions"];
+
+#[test]
+fn the_checks_of_the_plugins_find_through_their_areas_what_they_find_on_the_whole_project() {
+    let p = Plugins::new(Vec::<String>::new());
+    let checks: Vec<_> = AREA_CHECKS.iter().map(|n| p.checks().find(|c| c.name == *n).unwrap()).collect();
+    let mut projects = with_findings(&p);
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    let mut found = std::collections::BTreeMap::new();
+    for (key, prj) in &projects {
+        let an = Analysis::build(prj);
+        let mut queries = openecraft_core::ext::CheckQueries::default();
+        for c in &checks {
+            let whole = (c.run)(prj, &an).unwrap();
+            assert_eq!(queries.issues(c, prj, &an).unwrap(), whole, "{} on {key}", c.name);
+            *found.entry(c.name.as_str()).or_insert(0) += whole.len();
+        }
+        assert!(queries.undeclared().is_empty(), "{key}: {:?}", queries.undeclared());
+    }
+    assert!(found.len() == checks.len() && found.values().all(|n| *n > 0), "each finds something: {found:?}");
+}
+
+#[test]
+fn the_checks_of_the_plugins_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_of_what_they_read() {
+    let p = Plugins::new(Vec::<String>::new());
+    let projects = with_findings(&p);
+    for name in AREA_CHECKS {
+        let check = p.checks().find(|c| c.name == name).unwrap();
+        let mut prj = projects[usize::from(name.starts_with("simulation"))].1.clone();
+        let mut cache = QueryDb::default();
+        let mut ask = |prj: &Project| {
+            let an = cache.analyse(prj);
+            let found = cache.checks_mut().issues(check, prj, &an).unwrap();
+            assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
+            (found, cache.checks_mut().recomputed())
+        };
+        let first = ask(&prj);
+        prj.info.name.push('x');
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        assert_eq!(ask(&prj), first, "{name}: nothing it reads changed");
+        match name {
+            "title_blocks" => prj.forms.default_frame.clear(),
+            "panel_layout" => prj.layout.enclosures.clear(),
+            "panel_manufacturing" => prj.layout.manufacturing.jobs.clear(),
+            _ => prj.simulation = Default::default(),
+        }
+        let (found, ran) = ask(&prj);
+        assert_ne!(found, first.0, "{name}: the edit changes its issues");
+        assert_eq!(ran, first.1 + 1, "{name}");
+    }
 }
 
 #[test]

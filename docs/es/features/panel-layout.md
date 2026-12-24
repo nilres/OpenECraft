@@ -1461,6 +1461,27 @@ solo en la puerta y los hilos de un armario sin canaletas no se guían. Los coma
 `add_route_rule`, `edit_route_rule`, `move_route_rule`, `remove_route_rule` y
 `list_route_rules` escriben y listan las reglas.
 
+**Reglas de tendido generales.** Una regla también puede aplicarse a un potencial, a una clase
+(potencia, control o señal), a todos los cables o a todos los hilos, y entonces vale también
+para lo que se añada después:
+
+```
+1  wire -K1:2 -> -X1:1    through duct B
+2  potential 24V          avoid duct A
+3  class signal           avoid duct C
+4  all cables             through path "cable entry"
+```
+
+Están en la misma lista, y su orden decide también aquí: el hilo de la regla 1 tomaría la
+canaleta A si la regla 1 lo dijera, aunque lleve 24 V. Una regla afecta a lo que pasa por la
+fila de armarios (o la sala) donde está su canaleta o ruta, y a nada en otra parte. Un
+potencial es el que muestra el cableado, y un cable pertenece a él cuando todos sus
+conductores lo llevan. Los cables siguen estas reglas en el tendido 3D. Los hilos y cables con
+puntos de paso, o que siguen otro recorrido, no los guían las reglas generales, y una ruta
+congelada se queda como está hasta que se libera; las mangueras no se guían. La comprobación
+nombra cada paso omitido una vez por motivo, con los primeros hilos y cables para los que se
+omite.
+
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un
 armario sin canaletas, y en una sala, no hay nada donde alojarlos: cada hilo se tiende en

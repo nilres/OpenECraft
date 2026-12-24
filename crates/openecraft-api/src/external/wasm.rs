@@ -48,8 +48,8 @@ struct Guest {
     failed: Mutex<HashMap<u64, Error>>,
 }
 
-/// The transport to the module `file` in the plugin folder `dir`.
-pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
+/// The capabilities named in a manifest with the module `file`, refused when it breaks a rule of WASM plugins.
+pub(super) fn rules(file: &str, run: &[String], capabilities: &[String]) -> Result<Vec<Capability>, String> {
     if !run.is_empty() {
         return Err(tr_fmt!("Name either '{}' or '{}', not both", "run", "wasm"));
     }
@@ -61,7 +61,12 @@ pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[
         let found = Capability::ALL.into_iter().find(|c| c.name() == name);
         found.ok_or_else(|| coded(ErrorKind::NeedsUpgrade, tr_fmt!("Unknown capability {}: the plugin needs a newer OpenECraft", name)))
     };
-    let capabilities = capabilities.iter().map(known).collect::<Result<_, _>>()?;
+    capabilities.iter().map(known).collect()
+}
+
+/// The transport to the module `file` in the plugin folder `dir`.
+pub(super) fn transport(dir: &Path, file: &str, run: &[String], capabilities: &[String]) -> Result<Transport, String> {
+    let capabilities = rules(file, run, capabilities)?;
     let wasm = std::fs::read(dir.join(file)).map_err(|e| tr_fmt!("Cannot read {}: {}", file, openecraft_i18n::io_error(&e)))?;
     guest(&wasm, Limits::default(), capabilities)
 }

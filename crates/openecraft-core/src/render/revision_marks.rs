@@ -199,9 +199,9 @@ fn plain(opts: &Opts) -> Opts {
 fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&crate::netlist::Netlist, &crate::netlist::Netlist), page_i: usize, opts: &Opts) {
     if opts.drawing_ready {
         let g = super::drawing_of(&prj.pages[page_i], opts).filter(|_| !opts.hide_drawing);
-        return super::draw_sheet_drawn(d, prj, idx, nets, page_i, opts, &[], g);
+        return super::draw_sheet_drawn(d, prj, idx, nets, page_i, opts, (&[], &Default::default()), g);
     }
-    prj.pages[page_i].with_graphics(|g| super::draw_sheet_drawn(d, prj, idx, nets, page_i, opts, &[], (!opts.hide_drawing).then_some(g)));
+    prj.pages[page_i].with_graphics(|g| super::draw_sheet_drawn(d, prj, idx, nets, page_i, opts, (&[], &Default::default()), (!opts.hide_drawing).then_some(g)));
 }
 
 fn draw_clouds(d: &mut dyn Draw, marks: &HashMap<u64, Mark>, bounds: &HashMap<u64, R>) {

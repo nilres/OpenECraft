@@ -706,7 +706,7 @@ fn a_rule_leads_a_wire_and_a_deleted_duct_is_reported() {
             Analysis::build(&led).wiring.iter().any(|x| routing3d::wire_key(x) == key && x.ruled.led).then_some((key, d))
         })
         .expect("a wire that can be led through another duct");
-    let problems = |prj: &Project| openecraft_core::routing3d::manual::rule_problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect::<Vec<_>>();
+    let problems = |prj: &Project| { let an = Analysis::build(prj); routing3d::manual::rule_problems(prj, &an.wiring, &an.routing).iter().map(|i| i.message()).collect::<Vec<_>>() };
     let wires_in = |an: &Analysis, duct: u64| an.duct_fill.iter().find(|f| f.duct == duct).map_or(0, |f| f.total_wires);
     let (short, length) = runs(&start, &key);
     let mut c = Chain::new(prj);
@@ -805,4 +805,112 @@ fn a_routing_rule_comes_before_what_is_set_by_hand() {
     assert!(through(&s), "not through its control point");
     let listed = run(&mut s, "list_route_rules", json!({})).unwrap();
     assert!(listed["problems"][0].as_str().unwrap().contains("control points are not used"), "{listed}");
+}
+
+/// Roadmap 2.27, general rules: a rule for a potential, a class or all wires leads the wires it names, and the
+/// fill follows; the check reports it once.
+#[test]
+fn a_general_rule_leads_the_wires_it_names() {
+    use crate::builtin::step_testing::Chain;
+    let mut prj = demo().project().unwrap().clone();
+    prj.layout.duct_fill_limit = 1000.0;
+    let start = Analysis::build(&prj);
+    let through = |an: &Analysis, duct: u64| an.wiring.iter().filter(|w| w.cable.is_empty() && w.stretches().any(|(_, r)| r.runs.iter().any(|x| x.duct == duct))).map(|w| (routing3d::wire_key(w), w.potential.clone())).collect::<Vec<_>>();
+    // A duct the wires of a potential can keep out of, while others run in it.
+    let ducts: Vec<u64> = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect();
+    let ruled = |applies_to: RuleTarget, take: Take, object: u64| {
+        let mut led = prj.clone();
+        led.layout.route_rules.push(RouteRule { id: 1, applies_to, steps: vec![RouteStep { take, object }] });
+        Analysis::build(&led)
+    };
+    let (duct, potential) = ducts
+        .iter()
+        .flat_map(|&d| through(&start, d).into_iter().map(move |(_, p)| (d, p)))
+        .find(|(d, p)| through(&start, *d).iter().any(|x| x.1 != *p) && !through(&ruled(RuleTarget::Potential(p.clone()), Take::Avoid, *d), *d).iter().any(|x| x.1 == *p))
+        .expect("a potential with a way round a duct");
+    let mut c = Chain::new(prj.clone());
+    c.step("add_route_rule", json!({ "potential": potential, "avoid": duct.to_string() }));
+    let an = Analysis::build(&c.prj);
+    let others = |an: &Analysis| through(an, duct).into_iter().filter(|x| x.1 != potential).collect::<Vec<_>>();
+    assert!(through(&an, duct).iter().all(|x| x.1 != potential));
+    assert_eq!(others(&an), others(&start), "the wires of other potentials stay");
+    let wires_in = |an: &Analysis| an.duct_fill.iter().find(|f| f.duct == duct).map_or(0, |f| f.total_wires);
+    assert!(wires_in(&an) < wires_in(&start), "the fill follows");
+    let listed = c.prepare("list_route_rules", json!({}));
+    assert_eq!((listed["rules"][0]["potential"].as_str(), listed["rules"][0].get("wire")), (Some(potential.as_str()), None));
+    assert_eq!(listed["problems"], json!([]));
+
+    // Stored: read again as a folder and as one file.
+    let id = listed["rules"][0]["id"].as_u64().unwrap();
+    for target in [json!({ "class": "control" }), json!({ "all": "cables" }), json!({ "all": "wires" }), json!({ "potential": potential })] {
+        let mut args = target.clone();
+        args["id"] = json!(id);
+        c.step("edit_route_rule", args);
+        let (folder, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&c.prj).unwrap()).unwrap();
+        let (file, _) = openecraft_core::archive::read_project(c.prj.to_json().as_bytes()).unwrap();
+        assert!(folder.layout == c.prj.layout && file.layout == c.prj.layout, "{target}");
+    }
+    c.step("remove_route_rule", json!({ "id": id }));
+    assert!(Analysis::build(&c.prj).wiring == start.wiring);
+}
+
+/// All cables are led through a duct and, when the rule says so, out of it; a frozen route is left as it is.
+#[test]
+fn a_general_rule_leads_the_cables() {
+    let mut s = demo();
+    let layout = |s: &Session| s.project().unwrap().layout.clone();
+    let start = Analysis::build(s.project().unwrap());
+    let cables = |an: &Analysis| an.routing.items.iter().filter(|i| i.kind == routing3d::RouteKind::Cable && i.routed() && i.enclosures.contains(&0)).cloned().collect::<Vec<_>>();
+    assert!(!cables(&start).is_empty());
+    let in_duct = |an: &Analysis, l: &openecraft_core::model::Layout, duct: u64| {
+        let pos = openecraft_core::panel::positions(l)[0];
+        let runs = |i: &routing3d::RoutedItem| i.stretches().iter().any(|(_, pts)| routing3d::duct_runs(&l.enclosures[0], &pts.iter().map(|q| openecraft_core::parts::vec3::sub(*q, pos)).collect::<Vec<_>>()).iter().any(|r| r.duct == duct && r.to - r.from > 60.0));
+        cables(an).iter().filter(|i| runs(i)).map(|i| i.key.clone()).collect::<Vec<_>>()
+    };
+    let led = |an: &Analysis| cables(an).iter().filter(|i| i.ruled.led).map(|i| i.key.clone()).collect::<Vec<_>>();
+    let skipped = |an: &Analysis| cables(an).iter().filter(|i| !i.ruled.skipped.is_empty()).map(|i| i.key.clone()).collect::<Vec<_>>();
+    let through = |duct: u64| {
+        let mut prj = s.project().unwrap().clone();
+        prj.layout.route_rules.push(RouteRule { id: 1, applies_to: RuleTarget::Cables, steps: vec![RouteStep { take: Take::Through, object: duct }] });
+        Analysis::build(&prj)
+    };
+    let plate = layout(&s).enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect::<Vec<_>>();
+    let duct = plate.into_iter().find(|&d| in_duct(&start, &layout(&s), d).is_empty() && !led(&through(d)).is_empty()).expect("a duct a cable can be led through");
+    let made = run(&mut s, "add_route_rule", json!({ "all": "cables", "through": duct.to_string() })).unwrap();
+    assert_eq!((made["all"].as_str(), made["steps"][0]["take"].as_str()), (Some("cables"), Some("through")));
+    let an = Analysis::build(s.project().unwrap());
+    assert_eq!(cables(&an).len(), cables(&start).len(), "every cable still has a way");
+    assert!(led(&an).iter().all(|k| in_duct(&an, &layout(&s), duct).contains(k)), "{:?} in the duct, {:?} led", in_duct(&an, &layout(&s), duct), led(&an));
+    let problems = run(&mut s, "list_route_rules", json!({})).unwrap()["problems"].as_array().unwrap().len();
+    assert_eq!(problems, usize::from(!skipped(&an).is_empty()), "one message, however many cables");
+    run(&mut s, "edit_route_rule", json!({ "id": made["id"], "through": "", "avoid": duct.to_string() })).unwrap();
+    let an = Analysis::build(s.project().unwrap());
+    assert!(in_duct(&an, &layout(&s), duct).is_empty() && !led(&an).is_empty());
+
+    // A frozen route stays as it is.
+    let key = led(&an)[0].clone();
+    let id = made["id"].as_u64().unwrap();
+    run(&mut s, "remove_route_rule", json!({ "id": id })).unwrap();
+    run(&mut s, "freeze_routes", json!({ "keys": key })).unwrap();
+    run(&mut s, "add_route_rule", json!({ "all": "cables", "through": duct.to_string() })).unwrap();
+    let an = Analysis::build(s.project().unwrap());
+    let kept = an.routing.item(&key).unwrap();
+    assert!(kept.status == routing3d::Status::Frozen && kept.ruled.is_empty(), "{:?}", kept.status);
+}
+
+#[test]
+fn a_general_rule_names_one_thing_that_exists() {
+    let mut s = demo();
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct).unwrap().id;
+    let mut refused = |mut args: Value, text: &str| {
+        args["avoid"] = json!(duct.to_string());
+        let e = run(&mut s, "add_route_rule", args).unwrap_err();
+        assert!(e.contains(text), "{e}");
+    };
+    refused(json!({}), "applies to one of these");
+    refused(json!({ "class": "power", "all": "wires" }), "applies to one of these");
+    refused(json!({ "potential": "NONE" }), "No potential NONE");
+    refused(json!({ "class": "mains" }), "Unknown class");
+    refused(json!({ "class": "fluid" }), "no hoses");
+    refused(json!({ "all": "hoses" }), "Not cables or wires");
 }

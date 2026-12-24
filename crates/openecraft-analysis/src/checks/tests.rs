@@ -555,8 +555,23 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "page_numbers" => check_page_numbers(prj),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
-        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring),
+        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring, &an.routing),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
+        "mounting_pages" => check_layout(prj),
+        "duct_fill" => check_duct_fill(prj, &an.duct_fill),
+        "climate" => check_climate(prj),
+        "connection_symbols" => openecraft_core::netlist::junctions::problems(prj, &an.open),
+        "cable_definitions" => openecraft_core::cabledef::problems(prj),
+        "safety" => openecraft_core::safety::problems(prj),
+        "wiring_marks" => check_wiring_marks(prj, &an.wiring),
+        "ferrule_sizes" => check_ferrule_sizes(prj, &an.ends, &an.wiring),
+        "preplanning" => openecraft_core::preplanning::issues(prj, &an.index, openecraft_core::settings::max_planning_level(prj)),
+        "field_wiring" => an.field.issues.clone(),
+        "buildings" => openecraft_core::panel::buildings::problems(prj),
+        "grid_operator" => openecraft_core::grid::problems(prj),
+        "routing_3d" => check_routing(&an.routing),
+        "harnesses" => check_harnesses(prj, an),
+        "moved_lines" => check_moved_lines(prj),
         _ => unreachable!("{name}"),
     }
 }
@@ -642,6 +657,9 @@ fn projects() -> Vec<(String, Project)> {
     all.push(("demo".into(), demo_project()));
     all.push(("benchmark".into(), openecraft_core::sample::bench_project(30, 1)));
     all.push(("demo with what no example has".into(), odd_demo()));
+    let mut last = demo_project();
+    LAST_CHECKS.iter().for_each(|(_, edit)| edit(&mut last));
+    all.push(("demo with what the last checks find".into(), last));
     all
 }
 
@@ -699,7 +717,7 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "symbol_inputs"] {
+    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -721,6 +739,101 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
 
 /// An edit of a project.
 type Edit = fn(&mut Project);
+
+/// The checks that were the last to read everything, each with an edit of what it reads that changes its issues.
+const LAST_CHECKS: [(&str, Edit); 15] = [
+    ("harnesses", |prj| {
+        let id = prj.new_id();
+        prj.harnesses.push(openecraft_core::model::harness::Harness { id, tag: "-WH99".into(), ..Default::default() });
+    }),
+    ("mounting_pages", |prj| {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, "M99", "", PageKind::Mounting(999_999)));
+    }),
+    ("duct_fill", |prj| prj.layout.duct_fill_limit = 0.5),
+    ("climate", |prj| prj.layout.enclosures.iter_mut().for_each(|e| e.climate.inside_max = e.climate.ambient_max)),
+    ("connection_symbols", |prj| {
+        let id = prj.new_id();
+        let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
+        prj.pages[page].junctions.push(openecraft_core::model::Junction { id, pos: openecraft_core::geom::p(4.0, 4.0), ..Default::default() });
+    }),
+    ("cable_definitions", |prj| {
+        let id = prj.new_id();
+        let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
+        prj.pages[page].cable_defs.push(openecraft_core::model::CableDef { id, cable: "-W999".into(), ..Default::default() });
+    }),
+    ("safety", |prj| prj.electrical.safety.push(openecraft_core::model::safety::SafetyFunction { name: "ZZ stop".into(), ..Default::default() })),
+    ("wiring_marks", |prj| prj.wiring_marks.push(openecraft_core::model::wiring::WiringMark { from: "-K99:1".into(), to: "-K99:2".into(), ..Default::default() })),
+    ("ferrule_sizes", |prj| {
+        prj.layout.ferrules = true;
+        prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "400 mm²".into());
+    }),
+    ("preplanning", |prj| {
+        let id = prj.new_id();
+        prj.preplanning.segments.push(openecraft_core::model::preplanning::Segment { id, name: "ZZ".into(), level: 99, ..Default::default() });
+    }),
+    ("field_wiring", |prj| prj.field.places.push(openecraft_core::model::field::Place { tag: "+ZZ".into(), node: 999_999, ..Default::default() })),
+    ("buildings", |prj| {
+        for _ in 0..2 {
+            let id = prj.new_id();
+            prj.layout.buildings.push(openecraft_core::panel::Building { id, name: "+ZZ".into(), ..Default::default() });
+        }
+    }),
+    ("grid_operator", |prj| (prj.grid.country, prj.grid.operator) = ("DE".into(), "zz_no_such_operator".into())),
+    ("routing_3d", |prj| prj.layout.frozen.push(openecraft_core::model::routing3d::FrozenRoute { key: "-W999".into(), length: 100.0, ..Default::default() })),
+    ("moved_lines", |prj| {
+        let id = prj.new_id();
+        let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
+        let (a, b) = (openecraft_core::geom::p(200.0, 271.0), openecraft_core::geom::p(208.0, 271.0));
+        prj.pages[page].wires.push(openecraft_core::model::Wire { id, a, b, ..Default::default() });
+        prj.pages[page].moved_lines.push(openecraft_core::model::MovedLine { wire: id, at: a });
+    }),
+];
+
+#[test]
+fn the_last_checks_that_read_everything_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_of_what_they_read() {
+    let all = builtin();
+    for (name, edit) in LAST_CHECKS {
+        let check = all.iter().find(|c| c.name == name).unwrap();
+        let mut prj = demo_project();
+        let mut cache = openecraft_core::analysis::QueryDb::default();
+        let first = ask(&mut cache, check, &prj);
+        let ran = cache.checks_mut().recomputed();
+        // The title, the revisions, the report blocks and the counter of ids are not read; only the information
+        // is, by the checks that take a setting or a rule of the project from it.
+        if !["preplanning", "grid_operator"].contains(&name) {
+            prj.info.name.push('x');
+        }
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        assert_eq!(ask(&mut cache, check, &prj), first, "{name}");
+        assert_eq!(cache.checks_mut().recomputed(), ran, "{name}: nothing it reads changed");
+        edit(&mut prj);
+        assert_ne!(ask(&mut cache, check, &prj), first, "{name}: the edit changes its issues");
+        assert_eq!(cache.checks_mut().recomputed(), ran + 1, "{name}");
+    }
+}
+
+/// The highest planning level is a setting: of the project, or of this computer, which no area holds.
+#[test]
+fn the_preplanning_check_follows_the_highest_level_of_the_project_and_of_this_computer() {
+    use openecraft_core::settings::{self, Levels, MAX_PLANNING_LEVEL};
+    let check = builtin().into_iter().find(|c| c.name == "preplanning").unwrap();
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.preplanning.segments.push(openecraft_core::model::preplanning::Segment { id, name: "ZZ".into(), level: 2, ..Default::default() });
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let mut found = |prj: &Project, user: &str| {
+        let user = if user.is_empty() { Default::default() } else { [(MAX_PLANNING_LEVEL.to_string(), user.to_string())].into() };
+        settings::with_levels(Levels { user, ..Default::default() }, || ask(&mut cache, &check, prj).len())
+    };
+    let plain = found(&prj, "");
+    assert_eq!(found(&prj, "1"), plain + 1);
+    assert_eq!(found(&prj, ""), plain);
+    settings::set(&mut prj, MAX_PLANNING_LEVEL, "1").unwrap();
+    assert_eq!(found(&prj, ""), plain + 1);
+}
 /// A check, the project it runs on and the edits of what it reads.
 type Case = (&'static str, fn() -> Project, Vec<Edit>);
 

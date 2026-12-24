@@ -4273,7 +4273,6 @@ Unknown connection	Tuntematon liitäntä
 Unknown harness	Tuntematon johtosarja
 Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
-Unplaced	Sijoittamattomat
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
 Unresolved placements ({})	Selvittämättömät sijoitukset ({})
@@ -4681,11 +4680,9 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} (project server, revision {})	{} (projektipalvelin, revisio {})
 {} (revision {})	{} (revisio {})
 {} (several pages)	{} (useita sivuja)
-{} (spare)	{} (vara)
 {} (standard {})	{} (standardi {})
 {} (subproject of {})	{} (projektin {} aliprojekti)
 {} (template of the user)	{} (käyttäjän malli)
-{} (unused)	{} (käyttämätön)
 {} ({} of {})	{} ({} / {})
 {} ({} open)	{} ({} avoinna)
 {} / {} mm  (column {})	{} / {} mm  (sarake {})
