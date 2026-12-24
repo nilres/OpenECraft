@@ -2,7 +2,7 @@
 //! folder from someone else can bring them with its `.git`, so the user is asked before git runs one (the plan of roadmap
 //! 3.29, "Security"). Finding them runs none of them.
 
-use crate::repo::{git, hooks_folder, rev_parse};
+use crate::repo::{git, git_path, repository_git, rev_parse};
 use crate::setup::Program;
 use openecraft_core::fsys::{display_path, resolved_path, FileSystem, Native};
 use openecraft_core::storage::sha256;
@@ -25,7 +25,7 @@ pub struct Question {
 pub struct Item {
     /// The setting with its value, or the file of a hook, on one line.
     pub text: String,
-    /// The hash of all of it, with the content of a hook.
+    /// The hash of all of it: a setting with its value, a hook by its name and content.
     id: String,
 }
 
@@ -36,9 +36,9 @@ impl Question {
         self.items.iter().all(|item| known.is_some_and(|known| known.contains(&item.id)))
     }
 
-    /// Notes a yes to what this question lists, in place of the one before.
+    /// Notes a yes to what this question lists, beside those before: the hooks of another branch or linked worktree can differ.
     pub fn allow(&self, answers: &mut Answers) {
-        answers.insert(self.repository.clone(), self.items.iter().map(|item| item.id.clone()).collect());
+        answers.entry(self.repository.clone()).or_default().extend(self.items.iter().map(|item| item.id.clone()));
     }
 }
 
@@ -52,16 +52,21 @@ pub fn foreign(dir: &Path, program: Option<&Program>) -> Result<Question, String
         .filter(|(key, value)| names_program(key, value) && !program.is_some_and(|p| p.settings().iter().any(|(own, set)| own == key && set == value)))
         .map(|(key, value)| Item { text: one_line(&format!("{key} = {value}")), id: sha256(format!("setting\0{key}\0{value}").as_bytes()) })
         .collect();
-    let (hooks, top) = (hooks_folder(dir)?, resolved_path(&PathBuf::from(rev_parse(dir, "--show-toplevel")?)));
+    let top = PathBuf::from(rev_parse(dir, "--show-toplevel")?);
+    // As git names the folder, which a link in the repository can lead out of it, and where it lies.
+    let named = git_path(&top, "hooks")?;
+    let hooks = resolved_path(&named);
+    let in_repository = named.starts_with(&top) || hooks.starts_with(&common) || hooks.starts_with(resolved_path(&top));
     // A folder the user's own settings name is the user's, unless it lies in the repository.
-    if settings.iter().any(|(key, _)| key == "core.hookspath") || hooks.starts_with(&common) || hooks.starts_with(&top) {
+    let by_user = !settings.iter().any(|(key, _)| key == "core.hookspath") && repository_git(dir, &["config", "--get", "core.hooksPath"])?.0;
+    if in_repository || !by_user {
         for (name, file) in hook_files(&hooks)? {
             let content = Native.read(&file).map_err(|e| cannot(&file, &e))?;
             if program.is_some_and(|p| p.hook(&name).is_some_and(|own| own.as_bytes() == content)) {
                 continue;
             }
-            let shown = display_path(&file);
-            items.push(Item { id: sha256(format!("hook\0{shown}\0{}", sha256(&content)).as_bytes()), text: one_line(&shown) });
+            // Not by its path, which linked worktrees do not share.
+            items.push(Item { id: sha256(format!("hook\0{name}\0{}", sha256(&content)).as_bytes()), text: one_line(&display_path(&file)) });
         }
     }
     items.sort_by(|a, b| a.text.cmp(&b.text));
@@ -75,7 +80,8 @@ fn cannot(path: &Path, e: &std::io::Error) -> String {
 
 /// The files of `folder` that can be hooks: git names them with letters and hyphens, whatever hooks a later version adds.
 fn hook_files(folder: &Path) -> Result<Vec<(String, PathBuf)>, String> {
-    if !Native.exists(folder) {
+    // Also no folder on purpose: `core.hooksPath=/dev/null` switches the hooks off.
+    if !folder.is_dir() {
         return Ok(Vec::new());
     }
     let listed = Native.list(folder).map_err(|e| cannot(folder, &e))?;

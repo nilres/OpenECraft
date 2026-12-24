@@ -80,6 +80,19 @@ fn an_existing_hook_is_kept_and_its_line_told() {
     assert_eq!(done(&repo, false, &yes(&repo)).hooks[1].state, HookState::Kept { calls: true });
 }
 
+/// `core.hooksPath=/dev/null` switches the hooks off.
+#[test]
+fn a_hooks_path_that_is_no_folder_is_set_up() {
+    let Some(repo) = Repo::new("no-folder") else { return };
+    let none = repo.0.join("none");
+    std::fs::write(&none, "").unwrap();
+    repo.git(&["config", "core.hooksPath", &none.display().to_string()]);
+    let done = done(&repo, false, &yes(&repo));
+    assert!(done.hooks.iter().all(|h| h.state == HookState::Outside));
+    let settings = own_settings(&repo.folder()).unwrap();
+    assert!(settings.iter().any(|(key, _)| key == "merge.openecraft.driver"));
+}
+
 #[test]
 fn nothing_is_changed_or_run_before_the_answer() {
     let Some(repo) = Repo::new("planted") else { return };

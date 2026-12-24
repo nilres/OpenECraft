@@ -132,6 +132,10 @@ As built:
   the name. After a move of the program the question can come once more.
 - Without `openecraft-cli` beside the editor there is no set-up: git would have nothing to run.
 - A no is not remembered. It changes nothing, and the offer stays.
+- A yes is kept beside those before, a hook by its name and content: linked work trees and branches can bring different
+  hooks, and changing between them asks nothing again.
+- Hooks are left out of the question only when the user's own `core.hooksPath` names a folder outside the repository. A
+  folder of hooks that a link leads out of the repository is asked about.
 
 **PR 4 (M). Commit.** The project's files, with a tick for each other file, and a message proposed from the changes. The
 files are checked first (`check_files`), and a broken one refuses the commit. Files the user staged elsewhere and did not

@@ -65,3 +65,71 @@ fn the_answer_holds_until_what_the_repository_names_changes() {
     let question = foreign(&other.folder(), None).unwrap();
     assert!(!question.items.is_empty() && !question.allowed(&answers));
 }
+
+/// Makes `link` lead to the folder `target`.
+fn link_folder(target: &Path, link: &Path) {
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+    // A junction needs no rights of an administrator.
+    #[cfg(windows)]
+    assert!(std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).args([link, target]).output().unwrap().status.success());
+}
+
+/// Hooks behind a link that leads out of the repository are asked about; those of the user's own settings are not. The
+/// test runs itself again with user settings of its own.
+#[test]
+fn hooks_behind_a_link_are_named() {
+    const USER: &str = "GIT_CONFIG_GLOBAL";
+    let Some(repo) = Repo::new(if std::env::var_os("OPENECRAFT_TEST_LINKED").is_some() { "linked-again" } else { "linked" }) else { return };
+    let outside = repo.0.join("outside");
+    if std::env::var_os("OPENECRAFT_TEST_LINKED").is_none() {
+        std::fs::write(&outside, "").unwrap();
+        let again = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "foreign::tests::hooks_behind_a_link_are_named"])
+            .envs([("OPENECRAFT_TEST_LINKED", "1"), ("GIT_CONFIG_NOSYSTEM", "1")])
+            .env(USER, &outside)
+            .output()
+            .unwrap();
+        assert!(again.status.success(), "{}", String::from_utf8_lossy(&again.stdout));
+        return;
+    }
+    // The repository lies one folder deeper, beside what its links lead to.
+    let inner = repo.0.join("inner");
+    std::fs::create_dir_all(&outside).unwrap();
+    std::fs::write(outside.join("pre-commit"), "echo").unwrap();
+    git(&repo.0, &["init", "-q", "inner"], None).unwrap();
+    let hooks = inner.join(".git").join("hooks");
+    let _ = std::fs::remove_dir_all(&hooks);
+    link_folder(&outside, &hooks);
+    let named = || foreign(&inner, None).unwrap().items.len();
+    assert_eq!(named(), 1);
+    let user = |path: &str| std::fs::write(std::env::var_os(USER).unwrap(), format!("[core]\n\thooksPath = \"{path}\"\n")).unwrap();
+    user(&outside.display().to_string().replace('\\', "/"));
+    assert_eq!(named(), 0);
+    // A relative path of the user leads through the repository.
+    user(".githooks");
+    assert_eq!(named(), 0);
+    link_folder(&outside, &inner.join(".githooks"));
+    assert_eq!(named(), 1);
+}
+
+#[test]
+fn linked_worktrees_and_branches_keep_their_answers() {
+    let Some(repo) = Repo::new("worktrees") else { return };
+    let (other, hook) = (repo.0.join("other"), ".githooks/pre-commit");
+    std::fs::create_dir_all(repo.0.join(".githooks")).unwrap();
+    std::fs::write(repo.0.join(hook), "echo 1").unwrap();
+    repo.git(&["add", hook]);
+    repo.git(&["commit", "-q", "-m", "hook"]);
+    repo.git(&["worktree", "add", "-q", "other"]);
+    repo.git(&["config", "core.hooksPath", ".githooks"]);
+    let ask = |dir: &Path| foreign(dir, None).unwrap();
+    let mut answers = Answers::new();
+    ask(&repo.0).allow(&mut answers);
+    assert_eq!(ask(&other).items.len(), 2);
+    assert!(ask(&other).allowed(&answers), "the same hook in a linked worktree");
+    std::fs::write(other.join(hook), "echo 2").unwrap();
+    assert!(!ask(&other).allowed(&answers));
+    ask(&other).allow(&mut answers);
+    assert!(ask(&other).allowed(&answers) && ask(&repo.0).allowed(&answers));
+}
