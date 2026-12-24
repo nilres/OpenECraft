@@ -988,6 +988,12 @@ impl PanelUi {
                 }
             }
         }
+        if self.show_network {
+            for &k in shown.iter().filter(|&&k| !prj.layout.enclosures[k].is_room()) {
+                let g = |q: [f32; 3]| to_view(Some(k), [q[0] + pos[k][0], q[1] + pos[k][1], q[2] + pos[k][2]]);
+                self.network_lines_3d(prj, an, k, &g, &mut out);
+            }
+        }
         // Where lines pass a cable gland or wall penetration: line and point (the one
         // before it, the next one behind it).
         let mut through: Vec<(usize, usize)> = Vec::new();
@@ -1255,6 +1261,9 @@ impl PanelUi {
                     ui.add(egui::DragValue::new(&mut c.diameter).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("0 = estimated from cores and cross-section"));
                 });
             }
+        }
+        if it.kind == RouteKind::Cable {
+            super::rules_ui::cable_rules(ui, prj, an, it);
         }
         let frozen = prj.layout.frozen.iter().any(|f| f.key == it.key);
         ui.horizontal(|ui| {

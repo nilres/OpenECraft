@@ -44,6 +44,7 @@ mod new_enclosure;
 mod plan;
 mod planes_ui;
 mod routing_ui;
+mod rules_ui;
 mod scene3d;
 pub mod site_plan;
 mod site_tools;
@@ -685,6 +686,11 @@ pub struct PanelUi {
     pub prefs_3d: Prefs3d,
     /// Cable ducts coloured by their fill level.
     pub show_fill: bool,
+    /// The routing network is drawn over the mounting plate and in the 3D view.
+    pub show_network: bool,
+    /// The next cable duct or routing path clicked becomes a step of a routing rule.
+    rule_pick: Option<rules_ui::RulePick>,
+    loads: rules_ui::Loads,
     /// Estimated air temperature over the mounting plate.
     pub show_heat: bool,
     /// The 3D view shows the enclosures bayed to the current one as well.
@@ -995,6 +1001,9 @@ impl Default for PanelUi {
             frame_angle: 0.0,
             prefs_3d: Prefs3d::default(),
             show_fill: true,
+            show_network: false,
+            rule_pick: None,
+            loads: Default::default(),
             show_heat: false,
             show_lineup: true,
             show_site: false,
@@ -1506,6 +1515,7 @@ impl PanelUi {
     fn select_wire(&mut self, key: (String, String)) {
         if self.selected_wire.as_ref() != Some(&key) {
             self.hand.marker = None;
+            self.rule_pick = None;
         }
         self.selected_wire = Some(key);
         self.selection.clear();
@@ -1514,6 +1524,7 @@ impl PanelUi {
 
     /// Clears the selection: items, the wire and the cable or tube.
     fn deselect(&mut self) {
+        self.rule_pick = None;
         self.selection.clear();
         self.selected_plane = None;
         self.plane_drag = None;
@@ -1605,6 +1616,7 @@ impl PanelUi {
     }
 
     fn set_tool(&mut self, tool: Tool) {
+        self.rule_pick = None;
         self.tool = tool;
         self.start = None;
         self.path_points.clear();
@@ -2569,6 +2581,7 @@ impl PanelUi {
         self.planes_section(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
+        self.rules_section(ui, prj, an, ei);
         ui.horizontal(|ui| {
             ui.label(tr("Wire reserve per connection"));
             ui.add(egui::DragValue::new(&mut prj.layout.wire_reserve).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
@@ -3196,6 +3209,7 @@ impl PanelUi {
         if let Some(it) = an.routing.items.iter().find(|i| i.wire == Some(wi) && i.routed()).filter(|_| w.door == (None, None)) {
             routing_ui::control_summary(ui, prj, an, it);
         }
+        self.wire_rules(ui, prj, an, wi);
         ui.separator();
         self.wire_ends(ui, prj, an, &w.from, &w.to, &w.cross_section);
         ui.separator();
@@ -3412,6 +3426,7 @@ impl PanelUi {
         Some(match cmd {
             Cmd::LayoutWires => self.show_wires,
             Cmd::LayoutDuctFill => self.show_fill,
+            Cmd::LayoutNetwork => self.show_network,
             Cmd::LayoutHeat => self.show_heat,
             Cmd::LayoutLineup => self.show_lineup,
             Cmd::LayoutDoorOpen => self.door_open,
@@ -3447,6 +3462,7 @@ impl PanelUi {
             }
             Cmd::LayoutWires => &mut self.show_wires,
             Cmd::LayoutDuctFill => &mut self.show_fill,
+            Cmd::LayoutNetwork => &mut self.show_network,
             Cmd::LayoutHeat => &mut self.show_heat,
             Cmd::LayoutDoorOpen => &mut self.door_open,
             Cmd::LayoutFramesOpen => &mut self.frames_open,
@@ -3471,7 +3487,7 @@ impl PanelUi {
         if self.in_room || self.site {
             &[C::LayoutWires, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutHideCeiling, C::LayoutOpenWalls, C::LayoutZones, C::LayoutHidePvModules, C::LayoutSeeThroughPv, C::LayoutBuilding, C::LayoutSite]
         } else {
-            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutLineup, C::LayoutSite]
+            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutNetwork, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutLineup, C::LayoutSite]
         }
     }
 
@@ -4590,7 +4606,9 @@ impl PanelUi {
             }
             // Esc closes an open context menu only.
             if esc && !egui::Popup::is_any_open(ui.ctx()) {
-                if self.start.is_some() || !self.path_points.is_empty() {
+                if self.rule_pick.take().is_some() {
+                    self.status.clear();
+                } else if self.start.is_some() || !self.path_points.is_empty() {
                     self.start = None;
                     self.path_points.clear();
                 } else if self.tool != Tool::Select {
@@ -4625,6 +4643,7 @@ impl PanelUi {
         }
         match self.tool.clone() {
             _ if navigating => {}
+            Tool::Select if self.rule_pick.is_some() && self.face == Face::Plate => self.pick_for_rule(&resp, &painter, prj, ei, rect),
             Tool::Select if text_on => {
                 let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
                 self.text_input(ui, &resp, prj, ei, rect, kb);
@@ -4858,6 +4877,9 @@ impl PanelUi {
         // pipe runs of a room's face.
         if self.face == Face::Plate {
             self.draw_routing_2d(&painter, prj, ei, &to_screen);
+            if self.show_network {
+                self.draw_network_2d(&painter, prj, an, ei, &to_screen);
+            }
         } else if self.in_room {
             self.draw_pipe_runs(&painter, prj, ei, &to_screen);
         }
