@@ -161,7 +161,7 @@ everything, so its table is computed again for every analysis, as before. A repo
 declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
 (or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
 `Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
-(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout) `open_wires()` (the connections it could not route), `duct_fill()` (the fill levels of the cable ducts) and `issues()` (what the checks found) are what the
+(the rest is empty), and `netlist()`, `open()`, `connections()`, `index()`, `ends()`, `routing()` (the 3D routing), `field()` (the field plan), `wiring()` (the virtual wiring of the panel layout), `open_wires()` (the connections it could not route), `duct_fill()` (the fill levels of the cable ducts) and `issues()` (what the checks found) are what the
 analysis derived; its table is then kept while those areas, the language and the optional
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
