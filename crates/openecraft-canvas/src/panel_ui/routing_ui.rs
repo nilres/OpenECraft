@@ -125,7 +125,7 @@ fn out_of_sheath(an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, cel
     let own = it.stretches();
     let [at, next, ..] = *own.first()?.1 else { return None };
     let inside = *sheath.iter().find(|q| dist(**q, at) > 1.0)?;
-    let out = norm(sub(at, inside));
+    let out = cable.ends[core.end].leave.map_or_else(|| norm(sub(at, inside)), |d| scale(d, -1.0));
     let beside: Vec<&str> = an.routing.items.iter().filter(|i| i.core.as_ref().is_some_and(|c| c.cable == core.cable && c.end == core.end)).map(|i| i.key.as_str()).collect();
     let n = beside.iter().position(|k| *k == it.key)?;
     let ring = if beside.len() > 1 { (cable.diameter - it.diameter).max(0.0) / 2.0 } else { 0.0 };
@@ -1068,7 +1068,8 @@ impl PanelUi {
                 let mut points: Vec<[f32; 3]> = points.iter().map(|q| to_view(leg, *q)).collect();
                 let mut bends = bends.to_vec();
                 bends.resize(points.len(), 0.0);
-                let into = [0, 1].map(|k| if (it.wire.is_some() || it.core.is_some()) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
+                // (A core begins in the sheath of its cable, not in a connection point.)
+                let into = [0, 1].map(|k| if (it.wire.is_some() || (it.core.is_some() && k == 1)) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
                 out_of_sheath(an, it, cell, &|q| to_view(leg, q)).filter(|_| s == 0).into_iter().for_each(|out| (points[0], leave[0]) = out);
                 // The cores part a little before the devices at the ends of the first and the
                 // last stretch, each into its connection point.

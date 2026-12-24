@@ -1752,7 +1752,7 @@ un mensaje lo indica (`laid_radius_mm` en las respuestas de los comandos).
 puede terminar antes del aparato: *Quitar la cubierta desde aquí* en el menú contextual de un
 cable termina su cubierta donde se hizo clic derecho, en el extremo del cable más cercano a ese
 lugar. Desde ahí sus conductores van uno a uno a sus conexiones, en sus colores, también por
-las ranuras; cada uno se puede tender a mano y seguir otro recorrido como un hilo. La misma
+las ranuras. Salen de la cubierta en la dirección en que llega el cable y se doblan después. Cada uno se puede tender a mano y seguir otro recorrido como un hilo. La misma
 entrada en otro lugar desplaza el final de la cubierta, *Cubierta hasta el aparato* lo deshace.
 La longitud pelada es la del conductor más largo con la reserva de un hilo, redondeada hacia
 arriba al paso de corte de los hilos (1 cm si no se ajusta otra cosa); forma parte de la

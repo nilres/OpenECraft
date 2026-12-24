@@ -926,6 +926,7 @@ Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
 Unknown view: {}	不明なビュー: {}
+Unplaced	未配置
 Update	更新
 Upload	アップロード
 Uploading {}…	{} をアップロードしています…
@@ -993,6 +994,7 @@ the file exists already	ファイルは既に存在します
 this is a folder	これはフォルダーです
 yes	はい
 {} %	{} %
+{} (spare)	{} (予備)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} にはすでに取付面 {} があります
 {} cannot be operated by hand	{} は手動で操作できません

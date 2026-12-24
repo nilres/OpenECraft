@@ -937,6 +937,7 @@ Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
 Unknown view: {}	Nieznany widok: {}
+Unplaced	Nieumieszczone
 Update	Aktualizuj
 Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
@@ -1007,6 +1008,7 @@ the file exists already	plik już istnieje
 this is a folder	to jest folder
 yes	tak
 {} %	{} %
+{} (spare)	{} (rezerwa)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
 {} cannot be operated by hand	{} nie można przełączyć ręcznie

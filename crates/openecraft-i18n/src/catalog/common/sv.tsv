@@ -933,6 +933,7 @@ Unknown setting: {}	Okänd inställning: {}
 Unknown symbol {}	Okänd symbol {}
 Unknown symbol: {}	Okänd symbol: {}
 Unknown view: {}	Okänd vy: {}
+Unplaced	Oplacerade
 Update	Uppdatera
 Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
@@ -1003,6 +1004,7 @@ the file exists already	filen finns redan
 this is a folder	detta är en mapp
 yes	ja
 {} %	{} %
+{} (spare)	{} (reserv)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} cannot be operated by hand	{} kan inte manövreras manuellt

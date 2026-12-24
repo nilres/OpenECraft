@@ -933,6 +933,7 @@ Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
 Unknown view: {}	Neznámý pohled: {}
+Unplaced	Neumístěné
 Update	Aktualizovat
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
@@ -1003,6 +1004,7 @@ the file exists already	soubor již existuje
 this is a folder	toto je složka
 yes	ano
 {} %	{} %
+{} (spare)	{} (rezerva)
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně
