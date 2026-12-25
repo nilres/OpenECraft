@@ -176,6 +176,10 @@ Alarm limit H	Alarmgrenze H	Seuil d'alarme H	Límite de alarma H
 Alarm limit HH	Alarmgrenze HH	Seuil d'alarme HH	Límite de alarma HH
 Alarm limit L	Alarmgrenze L	Seuil d'alarme L	Límite de alarma L
 Alarm limit LL	Alarmgrenze LL	Seuil d'alarme LL	Límite de alarma LL
+Align bottom	Unten ausrichten	Aligner en bas	Alinear abajo
+Align left	Links ausrichten	Aligner à gauche	Alinear a la izquierda
+Align right	Rechts ausrichten	Aligner à droite	Alinear a la derecha
+Align top	Oben ausrichten	Aligner en haut	Alinear arriba
 All aspects (with product)	Alle Aspekte (mit Produkt)	Tous les aspects (avec produit)	Todos los aspectos (con producto)
 All devices of page {} are in the schematic already	Alle Geräte der Seite {} sind bereits im Stromlaufplan	Tous les appareils de la page {} sont déjà dans le schéma développé	Todos los equipos de la página {} ya están en el esquema desarrollado
 All harnesses as KBL files (ZIP)	Alle Kabelbäume als KBL-Dateien (ZIP)	Tous les faisceaux en fichiers KBL (ZIP)	Todos los mazos como archivos KBL (ZIP)
@@ -356,6 +360,7 @@ B{}: {}° up, R {} mm, at {} mm	B{}: {}° nach oben, R {} mm, bei {} mm	B{} : {}
 CEE socket outlet, three-phase	CEE-Steckdose, Drehstrom	Prise CEE triphasée	Toma CEE trifásica
 CH (Switzerland)	CH (Schweiz)	CH (Suisse)	CH (Suiza)
 CPU	CPU	CPU	CPU
+CPU name {} is used by {} and {}	CPU-Name {} wird von {} und {} verwendet	Le nom de CPU {} est utilisé par {} et {}	El nombre de CPU {} lo usan {} y {}
 Cable bridge	Kabelbrücke	Passerelle de câbles	Puente de cables
 Cable connection diagram	Kabelanschlussplan	Plan de raccordement des câbles	Esquema de conexión de cables
 Cable cores and shields	Kabeladern und Schirme	Conducteurs et blindages des câbles	Conductores y pantallas de cables
@@ -417,6 +422,8 @@ Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence 
 Ceiling	Decke	Plafond	Techo
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Zelltemperaturen: {} °C (U max), {} °C (U mittel), {} °C (U min)	Températures de cellule : {} °C (U max), {} °C (U moy.), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U media), {} °C (U mín.)
 Cellar sockets	Steckdosen Keller	Prises de la cave	Enchufes del sótano
+Centre horizontally	Horizontal zentrieren	Centrer horizontalement	Centrar horizontalmente
+Centre vertically	Vertikal zentrieren	Centrer verticalement	Centrar verticalmente
 Centrifugal pump	Kreiselpumpe	Pompe centrifuge	Bomba centrífuga
 Change request {}: {}	Änderungsantrag {}: {}	Demande de modification {} : {}	Solicitud de cambio {}: {}
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Im Projektordner von einem anderen Programm und auch im geöffneten Projekt geändert: {}{}. Speichern Sie das Projekt unter einem anderen Namen, oder öffnen Sie es erneut und wiederholen Sie die Änderungen	Modifié dans le dossier du projet par un autre programme et aussi dans le projet ouvert : {}{}. Enregistrez le projet sous un autre nom, ou ouvrez-le à nouveau et répétez les modifications	Modificado en la carpeta del proyecto por otro programa y también en el proyecto abierto: {}{}. Guarde el proyecto con otro nombre, o ábralo de nuevo y repita los cambios
@@ -513,6 +520,8 @@ Conductor class	Leiterklasse	Classe d'âme	Clase de conductor
 Conductor kind	Leiterart	Type de conducteur	Tipo de conductor
 Conductors selected for current-carrying capacity and voltage drop	Leiter nach Strombelastbarkeit und Spannungsfall ausgewählt	Conducteurs choisis selon le courant admissible et la chute de tension	Conductores elegidos según la intensidad admisible y la caída de tensión
 Conduit	Installationsrohr	Conduit	Tubo protector
+Configuration project name {} is used {} times	Name des Konfigurationsprojekts {} wird {}-mal verwendet	Le nom de projet de configuration {} est utilisé {} fois	El nombre de proyecto de configuración {} se usa {} veces
+Configuration project {} has no CPU on a main rack	Konfigurationsprojekt {} hat keine CPU auf einem Hauptbaugruppenträger	Le projet de configuration {} n'a pas de CPU sur un châssis principal	El proyecto de configuración {} no tiene CPU en un bastidor principal
 Connected	Belegt	Raccordées	Conectadas
 Connection definition point on page {} is not on a wire	Verbindungsdefinitionspunkt auf Seite {} liegt nicht auf einer Verbindung	Le point de définition de liaison en page {} n'est pas sur un fil	El punto de definición de conexión en la página {} no está sobre un cable
 Connection list	Verbindungsliste	Liste des liaisons	Lista de conexiones
@@ -1077,7 +1086,6 @@ Generic digital output module 16 channels	Generische Digitalausgabebaugruppe 16 
 Generic digital output module 8 channels	Generische Digitalausgabebaugruppe 8 Kanäle	Module de sorties TOR générique 8 voies	Módulo de salidas digitales genérico 8 canales
 Generic function	Allgemeine Funktion	Fonction générique	Función genérica
 Generic parts where the chosen manufacturer has none: {}	Generische Artikel, wo der gewählte Hersteller keinen hat: {}	Articles génériques là où le fabricant choisi n'en a pas : {}	Artículos genéricos donde el fabricante elegido no tiene ninguno: {}
-Geometry	Geometrie	Géométrie	Geometría
 Give the property to compare	Die zu vergleichende Eigenschaft angeben	Indiquez la propriété à comparer	Indique la propiedad que se va a comparar
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Die Blendung wird nicht bewertet: Eine Leuchte hat eine leuchtende Fläche über 1,5 m², größer als die, für die die Bewertung gedacht ist	L'éblouissement n'est pas évalué : un luminaire a une surface lumineuse supérieure à 1,5 m², plus grande que celles pour lesquelles l'indice est prévu	El deslumbramiento no se evalúa: una luminaria tiene una superficie luminosa superior a 1,5 m², mayor que aquellas para las que está pensado el índice
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Die Blendung wird nicht bewertet: Eine Leuchte hat eine leuchtende Fläche unter 0,005 m², kleiner als die, für die die Bewertung gedacht ist	L'éblouissement n'est pas évalué : un luminaire a une surface lumineuse inférieure à 0,005 m², plus petite que celles pour lesquelles l'indice est prévu	El deslumbramiento no se evalúa: una luminaria tiene una superficie luminosa inferior a 0,005 m², menor que aquellas para las que está pensado el índice
@@ -1303,7 +1311,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Die Elementnummer {} des Symbols {} passt nicht zum Nummerierungsschema der Symbole	Le numéro d'élément {} du symbole {} ne correspond pas au schéma de numérotation des symboles	El número de elemento {} del símbolo {} no se ajusta al esquema de numeración de los símbolos
 Item number {} of symbol {} names {} connection points, the symbol has {}	Die Elementnummer {} des Symbols {} nennt {} Anschlusspunkte, das Symbol hat {}	Le numéro d'élément {} du symbole {} indique {} points de connexion, le symbole en a {}	El número de elemento {} del símbolo {} indica {} puntos de conexión, el símbolo tiene {}
 Item numbers of the project's symbols and function definitions	Elementnummern der Symbole und Funktionsdefinitionen des Projekts	Numéros d'élément des symboles et définitions de fonction du projet	Números de elemento de los símbolos y definiciones de función del proyecto
-Items	Elemente	Éléments	Elementos
 Items from standards further down the list	Elemente aus Normen weiter unten in der Liste	Éléments de normes plus bas dans la liste	Elementos de normas más abajo en la lista
 JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japan)	JIS C 0401 (Japon)	JIS C 0401 (Japón)
@@ -1437,7 +1444,6 @@ MTTFd	MTTFd	MTTFd	MTTFd
 Machine (example identifiers)	Maschine (Beispielkennzeichen)	Machine (identificateurs d'exemple)	Máquina (identificadores de ejemplo)
 Machine frame	Maschinengestell	Bâti de machine	Bastidor de máquina
 Machine number	Maschinennummer	Numéro de machine	Número de máquina
-Macro	Makro	Macro	Macro
 Macro {} has no variant {}	Makro {} hat keine Variante {}	La macro {} n'a pas de variante {}	La macro {} no tiene variante {}
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
@@ -1893,12 +1899,20 @@ PLC assignment list	SPS-Zuordnungsliste	Liste d'affectation API	Lista de asignac
 PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées numériques	Tarjeta PLC 8 entradas digitales
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
+PLC card {} is a CPU without a CPU name	SPS-Karte {} ist eine CPU ohne CPU-Namen	La carte API {} est une CPU sans nom de CPU	La tarjeta PLC {} es una CPU sin nombre de CPU
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
+PLC card {} is not on the rack of {}	SPS-Karte {} sitzt nicht auf dem Baugruppenträger von {}	La carte API {} n'est pas sur le châssis de {}	La tarjeta PLC {} no está en el bastidor de {}
+PLC card {} is on no rack	SPS-Karte {} sitzt auf keinem Baugruppenträger	La carte API {} n'est sur aucun châssis	La tarjeta PLC {} no está en ningún bastidor
+PLC card {} is placed on a head station its rack does not have	SPS-Karte {} sitzt auf einer Kopfstation, die ihr Baugruppenträger nicht hat	La carte API {} est placée sur une station de tête que son châssis n'a pas	La tarjeta PLC {} está colocada sobre una estación de cabecera que su bastidor no tiene
 PLC card {}: its rack was deleted	SPS-Karte {}: ihr Baugruppenträger wurde gelöscht	Carte API {} : son châssis a été supprimé	Tarjeta PLC {}: su bastidor se ha eliminado
 PLC card {}: its station was deleted	SPS-Karte {}: ihre Station wurde gelöscht	Carte automate {} : sa station a été supprimée	Tarjeta PLC {}: su estación se eliminó
 PLC card {}: rack {} of station {} does not exist	SPS-Karte {}: Baugruppenträger {} der Station {} existiert nicht	Carte API {} : le châssis {} de la station {} n'existe pas	Tarjeta PLC {}: el bastidor {} de la estación {} no existe
 PLC card {}: slot {} is beyond the {} slots of rack {} of {}	SPS-Karte {}: Steckplatz {} liegt über den {} Steckplätzen von Baugruppenträger {} von {}	Carte API {} : l'emplacement {} dépasse les {} emplacements du châssis {} de {}	Tarjeta PLC {}: la ranura {} supera las {} ranuras del bastidor {} de {}
 PLC card {}: station {} does not exist	SPS-Karte {}: Station {} existiert nicht	Carte automate {} : la station {} n'existe pas	Tarjeta PLC {}: la estación {} no existe
+PLC card {}: subdevice index {} is not between 1 and 12	SPS-Karte {}: Untergeräteindex {} liegt nicht zwischen 1 und 12	Carte API {} : l'index de sous-appareil {} n'est pas entre 1 et 12	Tarjeta PLC {}: el índice de subdispositivo {} no está entre 1 y 12
+PLC card {}: subdevice index {} is used twice	SPS-Karte {}: Untergeräteindex {} wird doppelt verwendet	Carte API {} : l'index de sous-appareil {} est utilisé deux fois	Tarjeta PLC {}: el índice de subdispositivo {} se usa dos veces
+PLC card {}: subdevice {} needs a name and a position	SPS-Karte {}: Untergerät {} braucht einen Namen und eine Position	Carte API {} : le sous-appareil {} nécessite un nom et une position	Tarjeta PLC {}: el subdispositivo {} necesita un nombre y una posición
+PLC card {}: subdevices {} and {} have the position {}	SPS-Karte {}: Untergeräte {} und {} haben die Position {}	Carte API {} : les sous-appareils {} et {} ont la position {}	Tarjeta PLC {}: los subdispositivos {} y {} tienen la posición {}
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC
 PLC channel data type	SPS-Kanaldatentyp	Type de données du canal API	Tipo de datos del canal PLC
@@ -2302,7 +2316,6 @@ Report kind	Berichtsart	Type de rapport	Tipo de informe
 Report pages	Auswertungsseiten	Pages de rapport	Páginas de informe
 Report scheme {} comes from standard {}, further down the list than {}	Auswertungsschema {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le schéma de rapport {} vient de la norme {}, plus bas dans la liste que {}	El esquema de informe {} viene de la norma {}, más abajo en la lista que {}
 Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado
-Representation types	Darstellungsarten	Types de représentation	Tipos de representación
 Require explicit wire junctions	Explizite Drahtverbindungen verlangen	Exiger des jonctions explicites	Exigir uniones explícitas
 Required accessories	Erforderliches Zubehör	Accessoires obligatoires	Accesorios obligatorios
 Residual current circuit breaker 1-pole + N (RCBO)	FI/LS-Schalter 1-polig + N (RCBO)	Disjoncteur différentiel 1 pôle + N (RCBO)	Interruptor diferencial combinado 1 polo + N (RCBO)
@@ -2628,7 +2641,9 @@ Station name (PROFINET)	Gerätename (PROFINET)	Nom de station (PROFINET)	Nombre 
 Station name {} is used {} times	Stationsname {} wird {}-mal verwendet	Le nom de station {} est utilisé {} fois	El nombre de estación {} se usa {} veces
 Station {} is not connected to bus {}	Station {} ist nicht mit Bus {} verbunden	La station {} n'est pas reliée au bus {}	La estación {} no está conectada al bus {}
 Station {}: bus system {} does not exist	Station {}: Bussystem {} existiert nicht	Station {} : le système de bus {} n'existe pas	Estación {}: el sistema de bus {} no existe
+Station {}: configuration project {} does not exist	Station {}: Konfigurationsprojekt {} existiert nicht	Station {} : le projet de configuration {} n'existe pas	Estación {}: el proyecto de configuración {} no existe
 Station {}: its bus system was deleted	Station {}: ihr Bussystem wurde gelöscht	Station {} : son système de bus a été supprimé	Estación {}: su sistema de bus se eliminó
+Station {}: its configuration project was deleted	Station {}: ihr Konfigurationsprojekt wurde gelöscht	Station {} : son projet de configuration a été supprimé	Estación {}: su proyecto de configuración se eliminó
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
 Stock	Bestand	Stock	Existencias
@@ -3042,6 +3057,7 @@ The report of page {} is frozen	Die Auswertung der Seite {} ist eingefroren	Le r
 The report scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Das Auswertungsschema {} kommt aus der Norm {}: Um das des Projekts zu ändern, entfernen Sie es aus der Norm oder nehmen Sie die Norm aus der Liste	Le schéma de rapport {} vient de la norme {} : pour modifier celui du projet, retirez-le de la norme ou retirez la norme de la liste	El esquema de informe {} viene de la norma {}: para cambiar el del proyecto, quítelo de la norma o quite la norma de la lista
 The report step {} gave a row with {} values for {} columns	Der Auswertungsschritt {} lieferte eine Zeile mit {} Werten für {} Spalten	L'étape de rapport {} a donné une ligne de {} valeurs pour {} colonnes	El paso de informe {} dio una fila con {} valores para {} columnas
 The representation type {} is not active in this project	Die Darstellungsart {} ist in diesem Projekt nicht aktiv	Le type de représentation {} n'est pas actif dans ce projet	El tipo de representación {} no está activo en este proyecto
+The representation {} holds nothing	Die Darstellungsart {} enthält nichts	La représentation {} ne contient rien	La representación {} no contiene nada
 The request does not carry the key of the session file	Die Anfrage trägt nicht den Schlüssel der Sitzungsdatei	La demande ne porte pas la clé du fichier de session	La petición no lleva la clave del archivo de sesión
 The request is of version {}, newer than this program reads ({})	Die Anfrage hat die Version {}, neuer als dieses Programm liest ({})	La demande est de la version {}, plus récente que ce que ce programme lit ({})	La petición es de la versión {}, más reciente de lo que este programa lee ({})
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Die geforderte Beleuchtungsstärke kann nicht negativ sein, die Gleichmäßigkeit liegt zwischen 0 und 1	L'éclairement requis ne peut pas être négatif, l'uniformité est comprise entre 0 et 1	La iluminancia requerida no puede ser negativa, la uniformidad está entre 0 y 1
@@ -3254,7 +3270,6 @@ Unknown handle: {}	Unbekannter Anfasspunkt: {}	Point d'accroche inconnu : {}	Pun
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
 Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble inconnu : {}	Tipo de mueble desconocido: {}
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
-Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
 Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu : {}	Punto de montaje desconocido: {}
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
@@ -3263,7 +3278,6 @@ Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	
 Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
-Unknown representation type: {}	Unbekannte Darstellungsart: {}	Type de représentation inconnu : {}	Tipo de representación desconocido: {}
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida
 Unknown settings level: {}	Unbekannte Einstellungsebene: {}	Niveau de réglages inconnu : {}	Nivel de ajustes desconocido: {}
 Unknown symbol	Unbekanntes Symbol	Symbole inconnu	Símbolo desconocido
@@ -3492,6 +3506,7 @@ no path through the route network	kein Weg durch das Trassennetz	aucun chemin da
 no wall penetration leads from room to room	kein Wanddurchbruch führt von Raum zu Raum	aucune traversée de mur ne mène d'une salle à l'autre	ningún pasamuros lleva de una sala a otra
 no way through the enclosure	kein Weg durch den Schrank	aucun chemin à travers l'armoire	ningún camino a través del armario
 no way through the installation zones	kein Weg durch die Installationszonen	aucun chemin par les zones d'installation	ningún camino por las zonas de instalación
+normal	normal	normale	normal
 not in the panel layout	nicht im Schaltschrankaufbau	pas dans l'implantation	no está en el montaje del armario
 not in the same line-up or room	nicht in derselben Anreihung oder demselben Raum	pas dans la même juxtaposition ni la même salle	no está en la misma alineación ni en la misma sala
 not reached	nicht erreicht	non atteint	no alcanzado
