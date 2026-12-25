@@ -262,6 +262,7 @@ Arrange	排列
 Array	阵列
 As a click on the page: a switch changes over, a push button is pressed for a moment	如同在页上单击：开关切换，按钮被短时按下
 As defined by the check	按检查的定义
+As files beside the drawing	作为图纸旁的文件
 As in the project	与项目相同
 As set all year	全年按设定
 As set for the device	按设备设置
@@ -351,6 +352,7 @@ Boundary	边界
 Boxes	接线盒
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	电网中每个保护设备的分断能力与短路电流的对比、其电路末端最小故障电流时的切断、电缆的短路耐受能力以及与上级设备的选择性。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	桥接：四条连接线；连接从一侧进入并通往另外三侧，先到对侧
+Bring forward	上移一层
 Bring to front	置于顶层
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	将窗格的窗口移到主窗口所在的显示器上（在断开某台显示器之后）
 Build {}	构建 {}
@@ -370,6 +372,8 @@ Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母�
 By placement: the end placed first	按放置：先放置的一端
 By tag order: the end whose device tag comes first	按标识顺序：设备标识在前的一端
 Byte order mark	字节顺序标记
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD 程序在图片位置显示方框，OpenECraft 可重新读取图片
+CAD programs show the pictures and can move them	CAD 程序显示图片并可移动图片
 CCF	CCF
 CSV or Excel	CSV 或 Excel
 CSV or JSON from another system; known numbers are updated	来自其他系统的 CSV 或 JSON；已知编号将被更新
@@ -397,6 +401,8 @@ Card	卡件
 Cards without station: {}	没有站的卡件：{}
 Cell temperatures of the strings	组串的电池温度
 Centre	中心
+Centre on horizontal axis	在水平轴上居中
+Centre on vertical axis	在垂直轴上居中
 Change project properties of the selected projects	更改所选项目的项目属性
 Change request	变更请求
 Change requests	变更请求
@@ -449,6 +455,7 @@ Choices	选项值
 Choices (separated by commas)	选项值（以逗号分隔）
 Choose	选择
 Choose a cabinet first: mounting planes divide its inside.	请先选择一个机柜：安装平面划分其内部。
+Choose a fill first: a shape without a fill needs its outline	请先选择填充：没有填充的形状需要描边
 Choose a model of the service	选择服务的模型
 Choose a revision, a checkpoint or a project file to compare the project with.	选择要与项目进行比较的修订、检查点或项目文件。
 Choose a room first: floor-standing parts go on its floor.	请先选择房间：落地式部件放在其地面上。
@@ -492,6 +499,7 @@ Click start and end point	单击起点和终点
 Click start and end point, then a point on the arc	点击起点和终点，然后点击圆弧上的一点
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	点击扇形的圆心、起点和终点（逆时针） · Esc 或右键结束
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	点击各顶点；双击、Enter 或右键点击结束线条，点击第一个点则闭合
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	点击各顶点；双击、回车、右键或点击第一个点可闭合多边形
 Click the corners of a machine or building, double-click to finish	单击机器或建筑物的各个角点，双击完成
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	单击场地边界的角点 · 单击第一个、双击或 Enter：闭合 · Backspace：后退 · Esc：停止
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
@@ -534,9 +542,9 @@ Close door	关闭柜门
 Close page tab	关闭页选项卡
 Close project	关闭项目
 Close shared project	关闭共享项目
-Closed / filled	闭合 / 填充
 Closed curve	闭合曲线
 Closed segment	已关闭的布线段
+Closed shape	闭合形状
 Closed {} on the project server	已在项目服务器上关闭 {}
 Closes OpenECraft, installs the downloaded update and starts it again	关闭 OpenECraft，安装已下载的更新并重新启动
 Closes the project, asking to save unsaved changes, and shows the welcome page	关闭项目，询问是否保存未保存的更改，并显示起始页
@@ -709,7 +717,6 @@ Daylight of the plot	场地的日光
 Daylight over the year	全年日光
 Dead	不带电
 Decimals	小数位数
-Default	默认
 Default ({})	默认（{}）
 Default label	默认标签
 Default medium	默认介质
@@ -725,9 +732,7 @@ Delete air-termination rod	删除接闪杆
 Delete cable (its wires are removed from it)	删除电缆（其导线将从中移除）
 Delete comment	删除批注
 Delete completely	完全删除
-Delete connection point	删除连接点
 Delete earth electrode	删除接地极
-Delete element	删除元素
 Delete enclosure	删除机柜
 Delete enclosure {} with everything placed in it?	删除机柜 {} 及其中放置的所有内容？
 Delete group	删除组
@@ -975,6 +980,10 @@ Enter a user name: other users see it on your locks.	输入用户名：其他用
 Enter coordinates	输入坐标
 Enter coordinates…	输入坐标…
 Entry	条目
+Equal centre distances horizontally	水平等中心距
+Equal centre distances vertically	垂直等中心距
+Equal gaps horizontally	水平等间隙
+Equal gaps vertically	垂直等间隙
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	安装板前方的估算空气温度（设备功率损耗、温控）
 Estimated from the luminous flux of its part	根据其部件的光通量估算
@@ -1047,6 +1056,8 @@ File of another system (connector)	其他系统的文件（接口）
 File {}	文件 {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	其他系统的文件 (CSV, JSON, KiCad, FreeCAD)
 Fill	填充
+Fill and stroke	填充与描边
+Fill:	填充:
 Filled	已填充
 Filter…	筛选…
 Find	查找
@@ -1307,6 +1318,7 @@ In development: not released yet	开发中：尚未发布
 In emergency operation	应急运行时
 In every section counting starts again after the section number (2.3.1).	在每个分节中，编号在分节号之后重新开始 (2.3.1)。
 In half of the hours	在一半的小时内
+In one file with placeholders	在一个带占位符的文件中
 In review	审阅中
 In strip order; PE and other non-numeric terminals keep their designation	按端子排顺序；PE 和其他非数字端子保留其标识
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	在浏览器中，只有允许网页请求的服务才可用（Anthropic 允许；Ollama 需设置 OLLAMA_ORIGINS）。
@@ -1932,6 +1944,7 @@ Optional	可选
 Options	选项
 Orbit direction	旋转方向
 Orbit the 3D view	旋转 3D 视图
+Order	顺序
 Ordinary cable	普通电缆
 Origin	来源
 Origin of the plant	设施原点
@@ -2055,6 +2068,7 @@ Pick a room in the lighting view first	请先在照明视图中选取房间
 Pick a room or a luminaire in the lighting view	请在照明视图中选取房间或灯具
 Picks it in the lighting view	在照明视图中选取它
 Picture of	图片来源
+Pictures of the symbol	符号的图片
 Pie of a circle: centre, start point and end point	扇形：圆心、起点和终点
 Pin to the top of the list	固定到列表顶部
 Pin-out	引脚分配
@@ -2120,7 +2134,6 @@ Points	点
 Points of the centre line	中心线的点
 Polygon	多边形
 Polyline	多段线
-Polyline / rectangle	多段线 / 矩形
 Port	端口
 Port A	端口 A
 Port B	端口 B
@@ -2563,6 +2576,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	半圆
 Semicolon	分号
 Send	发送
+Send backward	下移一层
 Send to back	置于底层
 Separator	分离器
 Separator text	分隔文本
@@ -2759,6 +2773,7 @@ Strip along the walls that is no part of the working plane	沿墙的、不属于
 Strip on the rail	安装导轨上的端子排
 Strip {} mm	剥线 {} mm
 Strips / plugs	端子排 / 插头
+Stroke:	描边:
 Structure (IEC 81346)	结构 (IEC 81346)
 Structure (function / location)…	结构（功能 / 位置）…
 Structure box	结构框
@@ -2812,7 +2827,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	同步
 Synchronize function texts	同步功能文本
 Synchronize project parts from database	从数据库同步项目部件
-T Text	T 文本
 T-connections	T 形连接
 Tab	制表符
 Table import failed: {}	表格导入失败：{}
@@ -3139,6 +3153,7 @@ Title blocks, plot frames and page templates	标题栏、图框和页模板
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	零件服务器上所有项目共享的标题栏、报表方案和图框（零件 › 零件服务器）
 Title or standard, e.g. VDE 0100-600	标题或标准，例如 VDE 0100-600
 To do	待完成
+To the element selected first	以最先选择的元素为准
 Toggle corner direction while drawing wires	绘制导线时切换拐角方向
 Toggle routing around symbols (wire tool)	切换绕开符号布线（导线工具）
 Too bright	过亮
@@ -3752,10 +3767,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}：{} 个插槽，端口 {}
 {}: {} terminals renumbered	{}：已为 {} 个端子重新编号
 {}: {} wires, {} m wire in total	{}：{} 条导线，导线总长 {} m
-— Line	— 线
-• Connection point	• 连接点
-○ Circle	○ 圆
-☐ Rect	☐ 矩形
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 冲突：自上次导出以来在项目和其他系统中均已更改；勾选的冲突将被覆盖
 ⚠ conflict	⚠ 冲突
 ✔ All items are mounted.	✔ 所有元件均已安装。
@@ -3773,7 +3784,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ 二维码
 ➕ Rectangle	➕ 矩形
 ➕ Text	➕ 文本
-⬉ Select	⬉ 选择
 🌐 Parts server	🌐 部件服务器
 📁 Project parts ({})	📁 项目部件（{}）
 📊 Fluid netlist	📊 流体网络表
