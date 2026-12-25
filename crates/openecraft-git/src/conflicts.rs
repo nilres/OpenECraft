@@ -11,7 +11,7 @@ use crate::status::{of_project, save_under_way, status, UnderWay};
 use crate::sync::{asks, differing, Asked, Order};
 use openecraft_core::fsys::{self, display_path, FileSystem};
 use openecraft_core::model::Project;
-use openecraft_core::storage::merge::{resolve, Change, Choices, Conflict, Resolved};
+use openecraft_core::storage::merge::{bring_back, resolve, Change, Choices, Conflict, Resolved};
 use openecraft_core::storage::{snapshots, Files};
 use openecraft_core::store::{journal_history, layout};
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -58,6 +58,14 @@ impl Conflicts {
     /// The conflicts without a side in `choices`.
     pub fn undecided(&self, choices: &Choices) -> usize {
         self.items.iter().filter(|item| !choices.contains_key(&item.key())).count()
+    }
+
+    /// The sides of `choices`, made for `before`, that are still of what is shown: the same conflict of the same two commits.
+    pub fn still_chosen(&self, before: &Conflicts, mut choices: Choices) -> Choices {
+        let commits = |of: &Conflicts| of.state.split(' ').take(2).map(str::to_string).collect::<Vec<_>>();
+        let same = commits(self) == commits(before);
+        choices.retain(|key, _| same && self.items.iter().any(|item| item.key() == *key && before.items.contains(item)));
+        choices
     }
 
     /// Whether something has to be resolved with git first.
@@ -194,13 +202,22 @@ pub fn finish(order: &Order, seen: &Conflicts, choices: &Choices, agreed: &[Numb
     if seen.undecided(choices) > 0 {
         return Err(tr("Not every conflict is decided").into());
     }
-    let mut files = resolved(&merge, choices).files;
+    let Resolved { mut files, conflicts } = resolved(&merge, choices);
 
     let top = PathBuf::from(rev_parse(dir, "--show-toplevel")?);
     let work = Work { dir, top: &top, scratch: Scratch::new(dir)?, cancelled };
     let own = work.scratch.file("");
     std::fs::copy(git_path(dir, "index")?, &own).map_err(|e| crate::run::cannot_write(&own, &e))?;
     let mut tree = staged(&work, &merge.prefix, &files)?;
+    if conflicts.iter().any(|c| matches!(c.change, Change::Deleted(_))) {
+        let merged = offline(|| files_at(dir, &tree, entry, &[], &|_| false))?.ok_or_else(|| tr_fmt!("{} is missing at this revision", entry))?;
+        let back = bring_back(&merged, [&merge.sides.base, &merge.sides.ours, &merge.sides.theirs], &conflicts, choices);
+        if !back.is_empty() {
+            let back: Changed = back.into_iter().map(|(name, content)| (name, Some(content))).collect();
+            tree = staged(&work, &merge.prefix, &back)?;
+            files.extend(back);
+        }
+    }
     let (given, again) = offline(|| numbers(dir, entry, &tree, &merge.sides))?;
     if given != agreed {
         return Ok(Asked::Done(Finished::Numbers(given)));
@@ -310,11 +327,9 @@ fn commit(work: &Work, prefix: &str, files: &Changed) -> Result<Done, String> {
     if let Err(e) = ran {
         // Also an error can come after the commit, as when a hook that runs after it is stopped.
         if commit_of(work.dir, "HEAD")? == head {
-            let put_back: Result<Vec<()>, String> = before.iter().map(|(path, was)| write(path, was.as_deref())).collect();
-            return Err(match put_back {
-                Ok(_) => e,
-                Err(left) => tr_fmt!("The merge was not finished, and not every file could be put back: {}", left),
-            });
+            // One that fails keeps no other from being put back.
+            let left: Vec<String> = before.iter().filter_map(|(path, was)| write(path, was.as_deref()).err()).collect();
+            return Err(if left.is_empty() { e } else { tr_fmt!("The merge was not finished, and not every file could be put back: {}", left.join("; ")) });
         }
         note = Some(e);
     }

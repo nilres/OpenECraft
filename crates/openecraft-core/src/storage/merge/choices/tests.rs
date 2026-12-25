@@ -26,7 +26,10 @@ fn merged(base: &Project, ours: &Project, theirs: &Project, side: Option<Side>) 
             None => _ = files.remove(&name),
         }
     }
-    let prj = join(&files).unwrap().0;
+    let back = bring_back(&files, [&base, &ours, &theirs], &found, &taken);
+    files.extend(back);
+    let mut prj = join(&files).unwrap().0;
+    prj.normalize();
     (found, prj, files)
 }
 
@@ -84,12 +87,62 @@ fn a_page_deleted_on_one_side_stays_or_goes_with_its_drawing() {
     for (ours, theirs, kept) in [(&changed, &deleted, Side::Ours), (&deleted, &changed, Side::Theirs)] {
         let (found, prj, files) = merged(&base, ours, theirs, Some(kept));
         assert!(found.len() == 1 && found[0].place == WHOLE_FILE && found[0].file == format!("pages/{id}.json"), "{found:?}");
+        // The drawing is all that changed: it is shown.
+        let shown = &found[0].values[if kept == Side::Ours { 1 } else { 2 }];
+        assert!(shown.as_ref().unwrap().contains(&second.to_string()) && !found[0].values[0].as_ref().unwrap().contains(&second.to_string()), "{found:?}");
+        assert_eq!(prj.pages[0].id, id, "at its place");
         let page = prj.pages.iter().find(|pg| pg.id == id).expect("kept");
         assert_eq!(page.graphics().shapes().len(), 2);
         assert!(!file_check::check(&files, || None).iter().any(|f| f.file.starts_with("pages/")));
         let other = if kept == Side::Ours { Side::Theirs } else { Side::Ours };
         let (_, prj, files) = merged(&base, ours, theirs, Some(other));
         assert!(prj.pages.iter().all(|pg| pg.id != id) && !files.keys().any(|name| name.starts_with(&format!("pages/{id}."))));
+    }
+}
+
+/// What the deletion took from other files comes back with an object that stays, and only that.
+#[test]
+fn a_kept_page_and_object_get_back_what_the_deletion_took_elsewhere() {
+    let mut base = demo_project();
+    let page = base.pages[1].id;
+    let (own, at) = (base.new_id(), base.pages[0].id);
+    let mut symbol = base.pages[1].symbols[0].clone();
+    (symbol.id, symbol.tag) = (own, "+NEW-K77".into());
+    base.pages.iter_mut().next().unwrap().symbols.push(symbol);
+    base.pages.iter_mut().nth(1).unwrap().location = "ONLY".into();
+    base.devices.entry("+NEW-K77".into()).or_default().description = "Pump".into();
+    base.normalize();
+    let device = base.device_id("+NEW-K77").unwrap();
+    let prop = crate::schema::builtin_by_name("device.note").map(|d| d.id).unwrap();
+    let value = |text: &str| Some(crate::model::prop_value::PropValue::Text(text.into()));
+    let kept_values = [page, own, device];
+    for id in kept_values {
+        base.property_rows.set(id, prop, 0, value("Mine"));
+    }
+    // A value of another object that the deleting side took away stays away.
+    let other = base.pages[2].id;
+    base.property_rows.set(other, prop, 0, value("Old"));
+    let mut deleted = base.clone();
+    deleted.pages.iter_mut().next().unwrap().symbols.retain(|s| s.id != own);
+    deleted.pages.remove(1);
+    deleted.devices.remove("+NEW-K77");
+    deleted.property_rows.remove_where(|id| id == other);
+    deleted.normalize();
+    assert!(kept_values.iter().all(|id| !deleted.property_rows.has_object(*id)) && !deleted.structures.segments.iter().any(|s| s.identifier == "ONLY"));
+    let mut changed = base.clone();
+    changed.pages.iter_mut().nth(1).unwrap().description = "Changed".into();
+    changed.pages.iter_mut().next().unwrap().symbols.iter_mut().filter(|s| s.id == own).for_each(|s| s.pos.x += 40.0);
+    for (ours, theirs, kept) in [(&changed, &deleted, Side::Ours), (&deleted, &changed, Side::Theirs)] {
+        let (found, prj, files) = merged(&base, ours, theirs, Some(kept));
+        assert_eq!(found.len(), 2, "{found:?}");
+        assert_eq!((prj.pages[0].id, prj.pages[1].id, prj.pages[1].location.as_str()), (at, page, "ONLY"));
+        assert_eq!((prj.device_id("+NEW-K77"), prj.devices.get("+NEW-K77").map(|d| d.description.as_str())), (Some(device), Some("Pump")));
+        assert!(kept_values.iter().all(|id| prj.property_rows.get(*id, prop, 0).is_some()), "{kept_values:?}");
+        assert!(!prj.property_rows.has_object(other));
+        assert!(file_check::check(&files, || None).is_empty(), "{:?}", file_check::check(&files, || None));
+        let gone = if kept == Side::Ours { Side::Theirs } else { Side::Ours };
+        let (_, prj, _) = merged(&base, ours, theirs, Some(gone));
+        assert!(prj.device_id("+NEW-K77").is_none() && kept_values.iter().all(|id| !prj.property_rows.has_object(*id)));
     }
 }
 

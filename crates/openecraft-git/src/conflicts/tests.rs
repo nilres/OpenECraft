@@ -130,6 +130,15 @@ fn a_deleted_page_and_a_deleted_object_stay_or_go() {
     let page = demo.pages[2].id;
     for side in [Side::Ours, Side::Theirs] {
         let Some((repo, entry)) = repo(&format!("deleted-{side:?}")) else { return };
+        // Values of the page and the symbol, which are in a file only the deleting side changes.
+        let prop = openecraft_core::schema::builtin_by_name("device.note").map(|d| d.id).unwrap();
+        let folder = ProjectFolder::open(&repo.folder().join(&entry)).unwrap();
+        let mut first = folder.load().unwrap().project;
+        for id in [page, symbol.id] {
+            first.property_rows.set(id, prop, 0, Some(openecraft_core::model::prop_value::PropValue::Text("Kept".into())));
+        }
+        folder.save(&first).unwrap();
+        repo.commit("values");
         // Ours deletes, theirs changes.
         merge(
             &repo,
@@ -137,6 +146,7 @@ fn a_deleted_page_and_a_deleted_object_stay_or_go() {
             |prj| {
                 prj.pages[at].symbols.remove(i);
                 prj.pages.remove(2);
+                prj.normalize();
             },
             |prj| {
                 prj.pages[at].symbols[i].pos.x += 40.0;
@@ -149,6 +159,8 @@ fn a_deleted_page_and_a_deleted_object_stay_or_go() {
         let prj = load(&repo, &entry);
         let there = (prj.pages.iter().any(|pg| pg.id == page && pg.description == "Theirs"), prj.pages.iter().flat_map(|pg| &pg.symbols).any(|s| s.id == symbol.id && s.tag == symbol.tag));
         assert_eq!(there, (side == Side::Theirs, side == Side::Theirs));
+        assert_eq!([page, symbol.id].map(|id| prj.property_rows.get(id, prop, 0).is_some()), [side == Side::Theirs; 2]);
+        assert_eq!(prj.pages.iter().position(|pg| pg.id == page), (side == Side::Theirs).then_some(2));
     }
 }
 
@@ -216,6 +228,25 @@ fn a_hook_is_asked_about_and_one_that_refuses_leaves_the_merge_as_it_was() {
     std::fs::remove_file(repo.own_hooks().join("pre-commit")).unwrap();
     taken_back(&repo, &entry);
     assert_eq!((repo.git(&["rev-parse", "HEAD"]), load(&repo, &entry).pages[0].description.as_str()), (ours, "Ours"));
+}
+
+/// A file that cannot be put back keeps no other from it.
+#[test]
+fn every_file_that_can_be_put_back_is() {
+    let Some((repo, entry)) = repo("put-back") else { return };
+    let both = |text: &'static str| move |prj: &mut Project| [0, 1, 2].into_iter().for_each(|page| describe(prj, page, text));
+    merge(&repo, &entry, both("Ours"), both("Theirs"));
+    let seen = found(&repo, &entry);
+    let mut pages: Vec<_> = seen.items.iter().map(|item| repo.folder().join(&item.conflict.file)).collect();
+    pages.sort();
+    assert_eq!(pages.len(), 3);
+    let before: Vec<_> = pages.iter().map(|page| std::fs::read(page).unwrap()).collect();
+    // The hook leaves a folder in the place of the first one.
+    let first = format!("a plant/{}", seen.items.iter().map(|item| item.conflict.file.clone()).min().unwrap());
+    hook(&repo, "pre-commit", &format!("rm '{first}'\nmkdir '{first}'\n: > '{first}/x'\nexit 1"));
+    let e = finished(&repo, &entry, &seen, &all(&seen, Side::Theirs), &|| false).unwrap_err();
+    assert!(e.contains("not every file could be put back") && pages[0].is_dir(), "{e}");
+    assert_eq!(pages[1..].iter().map(|page| std::fs::read(page).unwrap()).collect::<Vec<_>>(), before[1..]);
 }
 
 #[test]

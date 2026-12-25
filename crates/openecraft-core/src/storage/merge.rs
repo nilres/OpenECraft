@@ -24,7 +24,7 @@
 pub mod analysis;
 mod choices;
 
-pub use choices::{resolve, Choices, Conflict, Resolved, WHOLE_FILE};
+pub use choices::{bring_back, resolve, Choices, Conflict, Resolved, WHOLE_FILE};
 
 use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
