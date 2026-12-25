@@ -383,3 +383,18 @@ fn a_wire_runs_straight_out_of_the_end_of_a_duct() {
     let bend = l.way.points.iter().find(|q| q[0] < 70.0).unwrap();
     assert!((bend[0] - 4.0).abs() < 0.1 && (bend[1] - 592.0).abs() < 0.1, "{:?}", l.way.points);
 }
+
+/// A route that begins on the lane already, with no room to join it farther on, has no way to
+/// it that could bend.
+#[test]
+fn a_way_onto_a_lane_from_its_own_start_needs_no_bend() {
+    let prj = duct_frame();
+    let rules = RoutingRules::default();
+    let space = Space::build(&prj, &[0], &panel::positions(&prj.layout), &rules);
+    let (start, end) = ([1000.0, 300.0, 200.0], [1040.0, 300.0, 200.0]);
+    let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[], at: [start, end], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 9.6, turn: 11.8, half: 1.5, avoid: &[] };
+    let laying = Laying { space: &space, req: &req, radius: 11.8, rules: &rules, others: &[] };
+    for i in [0, 1] {
+        assert!(laying.join(i, start, false, &[start, end], 0.0).is_none_or(|w| w.2 == 0.0));
+    }
+}

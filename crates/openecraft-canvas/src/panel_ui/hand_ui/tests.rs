@@ -274,6 +274,12 @@ fn a_point_of_the_view_is_found_in_the_turned_enclosure_it_lies_in() {
     let (hit, q, door) = open.hit(&b.prj, it, pose.apply(super::super::door_swing(e, leaf, 1.8, on))).unwrap();
     assert!(hit == k && door);
     assert!(dist(q, [at[0] + on[0], at[1] + e.height - on[1], at[2] + on[2]]) < 0.1, "{q:?}");
+    // A route that stays on the door runs through no enclosure: the one of its ends counts.
+    let mut stays = it.clone();
+    stays.enclosures.clear();
+    stays.ends[0].enclosure = Some(k);
+    let (hit, _, door) = open.hit(&b.prj, &stays, pose.apply(super::super::door_swing(e, leaf, 1.8, on))).unwrap();
+    assert!(hit == k && door);
     // Nothing of the route is shown: no point.
     assert!(Space3d { shown: &[], ..space }.hit(&b.prj, it, [0.0; 3]).is_none());
 }

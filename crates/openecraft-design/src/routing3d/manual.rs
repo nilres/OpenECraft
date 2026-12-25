@@ -1448,7 +1448,8 @@ impl Laying<'_> {
                 way.points.reverse();
             }
             way.automatic = false;
-            let joint = self.joint(&way, &on, None).0;
+            // (No bend where it begins on the lane already.)
+            let joint = if way.points.len() < 2 { 0.0 } else { self.joint(&way, &on, None).0 };
             Some(((way.cost + joint, way.points, cut), joint < TIGHT_COST))
         };
         // Where the lane begins, or where it comes into the cable ducts; farther on where
