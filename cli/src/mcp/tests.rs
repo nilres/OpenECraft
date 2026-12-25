@@ -1046,9 +1046,11 @@ fn a_project_folder_with_pages_behind_a_link_is_not_opened() {
         for (tool, args) in [("open_project", json!({ "path": path })), ("convert_project", json!({ "path": path, "format": "oecz", "output": output })), ("copy_project", json!({ "folder": copies, "files": path }))] {
             let r = call_tool(&mut s, tool, args);
             assert!(r["content"][0]["text"].as_str().unwrap().contains("leads out of the project folder"), "{tool}: {r}");
-            assert_eq!(r["isError"], true, "{tool}: {r}");
+            // A copy of several projects names the error of each.
+            assert_eq!(r["isError"], tool != "copy_project", "{tool}: {r}");
         }
-        assert!(s.project().is_err() && !std::path::Path::new(&output).exists());
+        let copied = std::fs::read_dir(&copies).map_or(0, |entries| entries.count());
+        assert!(s.project().is_err() && !std::path::Path::new(&output).exists() && copied == 0);
     }
     let _ = std::fs::remove_dir_all(&root);
 }
