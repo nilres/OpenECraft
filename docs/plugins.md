@@ -128,8 +128,7 @@ as the parameter `charset` (the JSON of `accepts`; `interchange::charset_of`) an
 its names in them instead of its own. Import schemes and export
 profiles are library items (`import_scheme`, `export_profile`; `library/general/`): a library
 sync takes them from the company's master library (`set_library_master`, `sync_library`), and on
-the command line `import_into` and `export` also find one of the master library that the project lacks (the
-project's own of the same name wins). A folder of an older layout keeps them in its index until
+the command line `import_into` and `export` also find one of the master library that the project lacks (the project's of the same name, its own or one of its standards, wins). A standard of the project can hold them too. A folder of an older layout keeps them in its index until
 the next save.
 
 The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
@@ -337,16 +336,43 @@ openecraft-cli plugin uninstall my_plugin
   higher one, without an id for all plugins; `--check true` only asks. A folder or an archive counts as newer when the
   `version` in its `plugin.json` differs.
 - **Safety.** Installing starts nothing of the plugin: its files are copied, without hooks and submodules, and its
-  `plugin.json` is read. From the next start on it runs with the rights of the user: install only plugins you trust.
+  `plugin.json` is read. Once you trust it ([Trust](#trust)) it runs with the rights of the user.
   An id that is not snake_case, a path that leaves the source, a symbolic link and an address with a password are
   refused. An AI agent (MCP) can list the installed plugins, not change them.
 - **Files.** An update replaces the whole folder of the plugin: it must not keep data of its own there. The folder is
   `plugins` in the data folder of this computer (Windows: `%LOCALAPPDATA%\OpenECraft\data`), or the one in the
   environment variable `OPENECRAFT_INSTALLED_PLUGINS`.
 
-The tools are also called `plugin_install`, `plugin_list`, `plugin_update` and `plugin_uninstall`.
+The tools are also called `plugin_install`, `plugin_list`, `plugin_update`, `plugin_uninstall` and `plugin_trust`.
 
 The Plugins pane of the editor does the same: type the source and choose Install, Check for updates shows a button for each newer version, and Uninstall removes a plugin. A plugin just installed starts with Load plugin or at the next start; an update of a loaded plugin loads the new version at once.
+
+### Trust
+
+An external plugin is a program with all your rights: it can read, change and send all files you have access to. The command
+line therefore starts none before you said that you trust it. Until then a note names the plugin, and everything else works
+as usual:
+
+```bash
+openecraft-cli plugin trust my_plugin
+openecraft-cli plugin trust my_plugin --digest <digest>
+openecraft-cli plugin trust my_plugin --digest <digest> --decline
+```
+
+The first line shows the plugin without starting it: who it says its author is, where it came from, the command line it
+starts, what it may do, the key that signed it and its digest. The second trusts these files, the third declines them; a
+plugin declined is not asked about again. The answer can be changed the same way. A [WASM plugin](#wasm-plugins) needs an
+answer too, but it starts no program: it runs in a sandbox and may only do what is shown.
+
+- **The answer is for the digest**, that is for the names and contents of all files: after an update or any other change the
+  command line asks again.
+- **`--plugins <folder>`** counts as the answer for that one command, which suits a plugin you are developing. The folders of
+  `OPENECRAFT_PLUGINS` and the installed plugins need an answer.
+- **Where it is kept:** in `trusted-plugins.json` in the data folder of this computer, never in a project.
+- **An AI agent (MCP)** can neither answer nor name a file in the folders of the plugins or the file of the answers,
+  whatever `OPENECRAFT_MCP_ROOT` says. An agent that runs commands on this computer by itself is not held back by this.
+
+The Plugins pane of the editor does not ask yet.
 
 ### API versions
 
@@ -379,8 +405,8 @@ commit `plugin.sig.json` and set the version tag. A working copy with other line
 that signature itself.
 
 A plugin whose files do not match its signature is not loaded, and a signed plugin whose files change while it is loaded
-stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. An unsigned
-plugin is loaded as before. An AI agent (MCP) can neither make keys nor sign.
+stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. A signature
+alone does not make a plugin trusted. An AI agent (MCP) can neither make keys nor sign.
 
 The first entry of `run`, also of a PLC gateway, is the program. Given by a relative path (`bin/tool`) it must be a file in
 the folder of the plugin, or the plugin is not loaded; `..` does not lead out of it. A bare name (`python3`) is searched in
@@ -773,6 +799,39 @@ automatic labels; new wires show labels by default.
 
 A complete example is in [`examples/plugins/page_notes`](../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../examples/plugins/measuring_points) keeps records of its own, adds an operation and refuses a deletion.
 
+### WASM plugins
+
+A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches no files, no network, no clock and no random numbers, only the requests it gets. It is one file for every operating system. Its `plugin.json` has `wasm` instead of `run`:
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` is the name of a file in the plugin folder that ends in `.wasm`; a signature of the plugin covers it. The requests and answers are those of the protocol above. The module exports its `memory` and two functions: `oec_alloc(len: i32) -> i32` gives the address the host writes a request of `len` bytes to, `oec_request(address: i32, len: i32) -> i64` answers it with the address of the answer in the upper 32 bits and its length in the lower 32 bits. A module that imports anything, WASI included, is refused with the names it asks for. Every request gets a new instance, so nothing stays in memory from one to the next.
+
+`capabilities` names what the plugin may do:
+
+| Capability | Needed for |
+| --- | --- |
+| `read_project` | every entry whose request carries the project: checks, reports, report steps, exporters, panes, prompts, operations, `before_removal`, `report_source` and commands without `"needs_project": false` |
+| `edit_project` | commands with another `effect` than `read`, operations, `mergers` and events with `edits` |
+
+A plugin that describes an entry without the capability it needs is not loaded, nor is one with a capability the host does not know. A file to import is the one the user chose and needs no capability.
+
+- **`reads` is required** of every check, report and report step (`layout`, `parts`, `pages`, `rest`): the plugin gets only those parts of the project, and its result is kept until one of them, the language or the plugin changes.
+- **Limits:** a module of 16 MB, 3 GB of memory and 250 billion steps per request (counted, not timed: the result is the same on every computer), 30 billion for an event and 20 billion for `before_removal`. The sample reads a project of 5,000 pages with all drawings in 110 billion steps and 2 GB, without them in 24 billion and 0.4 GB. A request that reaches a limit fails with a message that names it and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
+- **Not available:** `plc_gateways` and the `interval` of events.
+- The web editor does not load WASM plugins yet.
+
+A complete example with its source in Rust is in [`examples/plugins/wasm_sample`](../examples/plugins/wasm_sample).
+
 ### CAD drawing coordinates
 
 The CLI/MCP `import_dxf` and `import_dwg` tools return `source_bounds` (`min` and
@@ -869,6 +928,10 @@ next free tag and one core per connection for each pair of devices whose connect
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
+A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
+`busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
+connection, as a cable refuses a hose; a hose carried by a core takes the line's tag as its number (`-H1`, with
+the core, `-H1:2`, where the line has several). `cable_cores` reports a core on a connection of the other medium.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
@@ -1379,11 +1442,11 @@ Plug counterparts (roadmap 2.21): a row of `project.plugs` may have `mate`, the 
 
 ### Ordered standards
 
-Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme` and `report_definition`). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.22 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
+Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme` and `export_profile`). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition, global replacement table (`table`), labeling scheme, import scheme, export profile or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.22 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
 `adopt_us_conventions` (plugin `standards`) takes up the US conventions in one step: the project property `project.units` becomes `in` (lengths, coordinates and new dimensions in inches), `nfpa` goes in front of the standards and `Tabloid ladder (NFPA)` becomes the default frame of the pages that choose none; it answers with `units`, `default_frame` and `standards`.
 
-The built-in plugin `standards` has the commands `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (an empty `standard` takes the pin back; refused when there is none) and `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; empty takes it back) sets the master library of General, a folder of the company that `sync_library` takes as its `source` when none is named and the editor compares with when the project is opened (`masters` of `list_standards`). `set_library_follow` (`mode`: `offer` or `apply`; `followed` of `list_standards`) sets how the project follows that master: with `apply` the editor takes the items newer in the master without asking, as one undo step, when the project is opened and on *Synchronize library…*, and offers only the rest (never a new item, one changed on both sides, a newer project copy or a pinned item); refused without a master library, and taking the master back takes the mode with it. `list_standards` names the kinds a standard can hold in `can_hold` and those that stay General's in `general_only` (`kinds` and `reason`). `set_standards`, `pin_library_item`, `copy_library_item` and `remove_library_item` answer with `changed`: the plot frames, title blocks, report forms, report schemes and report definitions that differ after the change (`kind`, `key`, `from` and `to`: the standards, null for a built-in item), their `pages`, which of these are `released` and their `report_blocks`; released pages change too. `set_standards` and `remove_library_item` are refused, naming the pages, when a plot frame, a title block, a report scheme or a report definition the pages (or report blocks) use would no longer be found (a title block with the name of a built-in one falls back to that; a report without a form of its own shows all its columns). Editing or deleting an item a standard shadows is refused by `set_frame`, `delete_frame`, `set_title_block`, `title_block_from_dxf`, `add_title_block_image`, `rename_title_block`, `delete_title_block`, `set_report_scheme`, `move_report_column`, `define_report`, `delete_report`, `save_page_template`, `delete_page_template`, `save_panel_macro` and `import_plot_styles`; `list_page_templates` and `list_title_blocks` give `standard` (the standard an item comes from, null for a built-in one) and count an item as `builtin` only while no standard has it; `list_report_schemes` and `list_report_definitions` give `standard` too; `parts_company_forms` leaves out the plot frames, title blocks, report schemes and report definitions a standard shadows and lists them in `shadowed`. The check `standards` lists the plot frames, title blocks, report forms, report schemes and report definitions of the pages taken from a standard further down the list than the first that has their kind. Names of standards are lower-cased and hold letters, digits, `_`, `-` and `.` only; names in a project file are normalised the same way when it is read (`general` is General: its items in `libraries` are left out). `copy_library_item` copies only into a standard of the kind's list. A shared project goes to format 9 on the project server only while no other session has it open (the save is refused until they close), since sessions of older builds would not notice the change. The additions are backwards compatible; `API_VERSION` is unchanged.
+The built-in plugin `standards` has the commands `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (an empty `standard` takes the pin back; refused when there is none) and `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; empty takes it back) sets the master library of General, a folder of the company that `sync_library` takes as its `source` when none is named and the editor compares with when the project is opened (`masters` of `list_standards`). `set_library_follow` (`mode`: `offer` or `apply`; `followed` of `list_standards`) sets how the project follows that master: with `apply` the editor takes the items newer in the master without asking, as one undo step, when the project is opened and on *Synchronize library…*, and offers only the rest (never a new item, one changed on both sides, a newer project copy or a pinned item); refused without a master library, and taking the master back takes the mode with it. `list_standards` names the kinds a standard can hold in `can_hold` and those that stay General's in `general_only` (`kinds` and `reason`). `set_standards`, `pin_library_item`, `copy_library_item` and `remove_library_item` answer with `changed`: the plot frames, title blocks, report forms, report schemes and report definitions, the global replacement tables the formats name and the labeling scheme chosen that differ after the change (`kind`, `key`, `from` and `to`: the standards, null for a built-in item), their `pages`, which of these are `released` and their `report_blocks`; released pages change too. `set_standards` and `remove_library_item` are refused, naming the pages, when a plot frame, a title block, a report scheme or a report definition the pages (or report blocks) use would no longer be found (a title block with the name of a built-in one falls back to that; a report without a form of its own shows all its columns), and when a format would lose its replacement table or the marking the labeling scheme chosen. Editing or deleting an item a standard shadows is refused by `set_frame`, `delete_frame`, `set_title_block`, `title_block_from_dxf`, `add_title_block_image`, `rename_title_block`, `delete_title_block`, `set_report_scheme`, `move_report_column`, `define_report`, `delete_report`, `save_page_template`, `delete_page_template`, `save_panel_macro`, `import_plot_styles`, `define_replacement_table` and `remove_replacement_table` (level `global`), `set_marking_scheme` (choosing it is not refused), `move_marking_column`, `set_import_scheme`, `remove_import_scheme`, `set_export_profile` and `remove_export_profile`; `list_page_templates` and `list_title_blocks` give `standard` (the standard an item comes from, null for a built-in one) and count an item as `builtin` only while no standard has it; `list_report_schemes`, `list_report_definitions`, `marking_schemes`, `list_import_schemes` and `list_export_profiles` give `standard` too; a property library that is loaded leaves out the replacement tables a standard shadows; `parts_company_forms` leaves out the plot frames, title blocks, report schemes and report definitions a standard shadows and lists them in `shadowed`. The check `standards` lists the plot frames, title blocks, report forms, report schemes and report definitions of the pages, the replacement tables of the formats and the labeling scheme chosen taken from a standard further down the list than the first that has their kind. Names of standards are lower-cased and hold letters, digits, `_`, `-` and `.` only; names in a project file are normalised the same way when it is read (`general` is General: its items in `libraries` are left out). `copy_library_item` copies only into a standard of the kind's list. A shared project goes to format 9 on the project server only while no other session has it open (the save is refused until they close), since sessions of older builds would not notice the change. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Item numbers of the project
 
