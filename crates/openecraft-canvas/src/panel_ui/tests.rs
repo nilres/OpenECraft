@@ -3976,6 +3976,7 @@ fn the_panel_layout_of_a_native_macro_is_placed_once_where_it_is_clicked() {
         ctx.run_ui(input, |ui_| ui.front_view(ui_, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &an, &PartsDb::default())).textures_delta.clear();
     }
     let e = &prj.layout.enclosures[0];
-    assert_eq!(e.items.iter().map(|i| i.tag.as_str()).collect::<Vec<_>>(), ["-K7"]);
+    // No device -K7 waits in the schematic: the item is placed as an accessory of the macro's group.
+    assert_eq!((e.items.len(), e.groups.iter().map(|g| g.source.as_str()).collect::<Vec<_>>()), (1, vec!["Motor"]));
     assert_eq!(ui.tool, Tool::Select, "placed once");
 }

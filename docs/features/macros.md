@@ -61,6 +61,8 @@ segment selected in the **Pre-planning** pane. Inserted while a mounting layout 
 the macro opens the **Layout space** of its enclosure and a click places its panel items. In
 the **Pre-planning** pane **Insert macro** adds the planned devices of a macro to the
 selected segment.
+On the command line `insert_library_macro` takes a `segment` instead of a `page`, and
+`list_macros` names the representation types of every macro (`representations`).
 
 ## Configurator
 

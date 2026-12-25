@@ -72,6 +72,8 @@ panel **Preplanificación**. Insertada con una distribución de montaje abierta,
 abre el **Espacio de montaje** de su armario y un clic coloca sus elementos. En el panel
 **Preplanificación**, **Insertar macro** añade los equipos planificados de una macro al
 segmento seleccionado.
+En la línea de comandos `insert_library_macro` toma un `segment` en lugar de una `page`, y
+`list_macros` indica los tipos de representación de cada macro (`representations`).
 
 ## Configurador
 

@@ -70,6 +70,8 @@ sélectionné dans le volet **Préplanification**. Insérée alors qu'une implan
 ouverte, la macro ouvre l'**Espace de montage** de son armoire et un clic place ses
 éléments. Dans le volet **Préplanification**, **Insérer la macro** ajoute les appareils
 planifiés d'une macro au segment sélectionné.
+En ligne de commande, `insert_library_macro` prend un `segment` au lieu d'une `page`, et
+`list_macros` indique les types de représentation de chaque macro (`representations`).
 
 ## Configurateur
 
