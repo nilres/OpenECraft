@@ -35,10 +35,6 @@ Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favorito
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
 Advanced	Erweitert	Avancé	Avanzado
-Align bottom	Unten ausrichten	Aligner en bas	Alinear abajo
-Align left	Links ausrichten	Aligner à gauche	Alinear a la izquierda
-Align right	Rechts ausrichten	Aligner à droite	Alinear a la derecha
-Align top	Oben ausrichten	Aligner en haut	Alinear arriba
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
 Angle	Winkel	Angle	Ángulo
@@ -103,9 +99,7 @@ Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
 Centimetre	Zentimeter	Centimètre	Centímetro
-Centre horizontally	Horizontal zentrieren	Centrer horizontalement	Centrar horizontalmente
 Centre point	Zentrum	Centre	Centro
-Centre vertically	Vertikal zentrieren	Centrer verticalement	Centrar verticalmente
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
 Change	Änderung	Modification	Cambio
@@ -195,6 +189,7 @@ Data type	Datentyp	Type de données	Tipo de datos
 Datasheet	Datenblatt	Fiche technique	Hoja de datos
 Date	Datum	Date	Fecha
 Daylight factor	Tageslichtquotient	Facteur de lumière du jour	Factor de luz diurna
+Default	Vorgabe	Par défaut	Predeterminado
 Default value	Vorgabewert	Valeur par défaut	Valor por defecto
 Degree of protection	Schutzart	Indice de protection	Grado de protección
 Delete	Löschen	Supprimer	Eliminar
@@ -315,6 +310,7 @@ Fuse	Sicherung	Fusible	Fusible
 General	Allgemein	Général	General
 Generate	Erzeugen	Générer	Generar
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranschlusskasten (Gerät), zu dem die Strings führen, von dort eine DC-Hauptleitung zu jedem Wechselrichter; leer: keiner	Boîte de jonction générateur (appareil) vers laquelle vont les chaînes, de là un câble principal DC vers chaque onduleur ; vide : aucune	Caja de conexión del generador (equipo) a la que van los strings, desde allí un cable principal de CC a cada inversor; vacío: ninguna
+Geometry	Geometrie	Géométrie	Geometría
 Gives up a subproject: its pages are unlocked again	Verwirft ein Teilprojekt: Seine Seiten werden wieder entsperrt	Abandonne un sous-projet : ses pages sont à nouveau déverrouillées	Descarta un subproyecto: sus páginas se desbloquean de nuevo
 Gland plate	Flanschplatte	Plaque passe-câbles	Placa pasacables
 Glare rating	Blendungsbewertung	Indice d'éblouissement	Índice de deslumbramiento
@@ -379,6 +375,7 @@ Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
 Italic	Kursiv	Italique	Cursiva
 Item ids (default: the whole page as a page macro)	Element-IDs (Standard: die ganze Seite als Seitenmakro)	ID des éléments (par défaut : la page entière comme macro de page)	ID de los elementos (por defecto: la página entera como macro de página)
+Items	Elemente	Éléments	Elementos
 Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP (entrée), à partir de 1	Su seguidor MPP (entrada), desde 1
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
@@ -449,9 +446,11 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Lichtstrom	Flux lumineux	Flujo luminoso
 MTTFd (years)	MTTFd (Jahre)	MTTFd (ans)	MTTFd (años)
 Machine	Maschine	Machine	Máquina
+Macro	Makro	Macro	Macro
 Macro name	Makroname	Nom de la macro	Nombre de la macro
 Macro of the library (default: its only macro)	Makro der Bibliothek (Standard: ihr einziges Makro)	Macro de la bibliothèque (par défaut : sa seule macro)	Macro de la biblioteca (por defecto: su única macro)
 Macro placeholder values by name	Makro-Platzhalterwerte nach Name	Valeurs des variables de macro par nom	Valores de marcadores de macro por nombre
+Macro {} has no panel layout representation	Makro {} hat keine Darstellungsart Montageplan	La macro {} n'a pas de représentation d'implantation	La macro {} no tiene representación de distribución de montaje
 Main	Haupt	Principal	Principal
 Main earthing busbar (device) it is connected to; empty: none	Haupterdungsschiene (Gerät), an die er angeschlossen ist; leer: keine	Borne principale de terre (appareil) à laquelle elle est raccordée ; vide : aucune	Barra principal de tierra (equipo) a la que está conectado; vacío: ninguna
 Main earthing terminal	Haupterdungsschiene	Borne principale de terre	Borne principal de tierra
@@ -524,6 +523,7 @@ No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontr
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
+No data folder on this computer to keep the answer in	Kein Datenordner auf diesem Rechner, um die Antwort zu speichern	Aucun dossier de données sur cet ordinateur pour garder la réponse	No hay carpeta de datos en este equipo para guardar la respuesta
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No editable symbol of this type was found	Kein bearbeitbares Symbol dieses Typs gefunden	Aucun symbole modifiable de ce type n'a été trouvé	No se encontró ningún símbolo editable de este tipo
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
@@ -651,6 +651,7 @@ Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por
 Page	Seite	Page	Página
 Page description	Seitenbeschreibung	Description de la page	Descripción de la página
 Page name as shown by list_pages	Seitenname wie von list_pages angezeigt	Nom de page tel qu'affiché par list_pages	Nombre de página como lo muestra list_pages
+Page name as shown by list_pages (a mounting layout takes the panel layout of the macro)	Seitenname wie von list_pages angezeigt (ein Montageplan nimmt den Montageplan des Makros)	Nom de page tel qu'affiché par list_pages (une implantation reçoit l'implantation de la macro)	Nombre de página como lo muestra list_pages (una distribución de montaje recibe la distribución de montaje de la macro)
 Page name as shown by list_pages (default: all pages)	Seitenname wie von list_pages angezeigt (Standard: alle Seiten)	Nom de la page tel qu'affiché par list_pages (par défaut : toutes les pages)	Nombre de la página como lo muestra list_pages (por defecto: todas las páginas)
 Page name {} is used more than once: cross references are ambiguous	Der Seitenname {} wird mehrfach verwendet: Querverweise sind nicht eindeutig	Le nom de page {} est utilisé plusieurs fois : les renvois sont ambigus	El nombre de página {} se usa más de una vez: las referencias cruzadas son ambiguas
 Page names, separated by ','	Seitennamen, durch ',' getrennt	Noms de page, séparés par ','	Nombres de página, separados por ','
@@ -719,6 +720,7 @@ Power (kW)	Leistung (kW)	Puissance (kW)	Potencia (kW)
 Power loss	Verlustleistung	Puissance dissipée	Potencia disipada
 Power supply unit	Netzteil	Bloc d'alimentation	Fuente de alimentación
 Pre-planning	Vorplanung	Préplanification	Preplanificación
+Pre-planning segment path that takes the planned devices of the macro instead of a page, e.g. Plant/Area 1	Pfad des Vorplanungssegments, das statt einer Seite die geplanten Betriebsmittel des Makros erhält, z. B. Anlage/Bereich 1	Chemin du segment de préplanification qui reçoit les appareils planifiés de la macro au lieu d'une page, p. ex. Usine/Zone 1	Ruta del segmento de preplanificación que recibe los equipos planificados de la macro en lugar de una página, p. ej. Planta/Área 1
 Press	Presse	Presse	Prensa
 Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
@@ -804,6 +806,7 @@ Report blocks	Auswertungsblöcke	Blocs de rapports	Bloques de informes
 Report data and visual inspection	Protokolldaten und Besichtigung	Données du rapport et examen visuel	Datos del informe e inspección visual
 Report: {}	Bericht: {}	Rapport : {}	Informe: {}
 Reports	Berichte	Rapports	Informes
+Representation types	Darstellungsarten	Types de représentation	Tipos de representación
 Represented by	Vertreten durch	Représenté par	Representado por
 Required	Gefordert	Requis	Requerido
 Required illuminance	Geforderte Beleuchtungsstärke	Éclairement requis	Iluminancia requerida
@@ -883,6 +886,7 @@ Sign out	Abmelden	Se déconnecter	Cerrar sesión
 Sign the report	Protokoll unterschreiben	Signer le rapport	Firmar el informe
 Signal lamp	Meldeleuchte	Témoin d'avertissement	Luz de aviso
 Signal type	Signalart	Type de signal	Tipo de señal
+Signature	Unterschrift	Signature	Firma
 Signed	Unterschrieben	Signé	Firmado
 Signed by {} on {}	Unterschrieben von {} am {}	Signé par {} le {}	Firmado por {} el {}
 Signed in as {}	Angemeldet als {}	Connecté en tant que {}	Sesión iniciada como {}
@@ -975,6 +979,7 @@ The long side of the modules along the rows	Die lange Seite der Module entlang d
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre
 The month is 1 to 12 and the day one of that month	Der Monat ist 1 bis 12 und der Tag einer dieses Monats	Le mois va de 1 à 12 et le jour est un jour de ce mois	El mes va de 1 a 12 y el día es uno de ese mes
 The operation journal cannot be read: {}	Das Operationsjournal kann nicht gelesen werden: {}	Le journal des transactions ne peut pas être lu : {}	No se puede leer el diario de operaciones: {}
+The mounting layout shows no enclosure	Der Montageplan zeigt keinen Schaltschrank	L'implantation ne montre aucune armoire	La distribución de montaje no muestra ningún armario
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Gesamtbreite und -höhe bemaßt (die Tiefe in einer Draufsicht; nicht in einer isometrischen Ansicht)	La largeur et la hauteur hors tout cotées (la profondeur dans une vue de dessus ; pas dans une vue isométrique)	El ancho y el alto totales acotados (la profundidad en una vista superior; no en una vista isométrica)
 The plugin Project management is switched off	Das Plugin Projektverwaltung ist ausgeschaltet	Le plugin Gestion de projets est désactivé	El plugin Gestión de proyectos está desactivado
 The plugin Sheets is switched off	Das Plugin Blätter ist ausgeschaltet	Le plugin Feuilles est désactivé	El plugin Hojas está desactivado
@@ -1032,6 +1037,7 @@ Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition d
 Unknown kind of library item: {}	Unbekannte Art von Bibliothekselement: {}	Type d'élément de bibliothèque inconnu : {}	Tipo de elemento de biblioteca desconocido: {}
 Unknown kind of library item: {} (kinds: {})	Unbekannte Art von Bibliothekselement: {} (Arten: {})	Type d’élément de bibliothèque inconnu : {} (types : {})	Tipo de elemento de biblioteca desconocido: {} (tipos: {})
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
+Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
 Unknown macro box	Unbekannter Makrokasten	Boîte de macro inconnue	Caja de macro desconocida
 Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} dans la formule	Nombre desconocido {} en la fórmula
 Unknown node: {}	Unbekannter Knoten: {}	Nœud inconnu : {}	Nodo desconocido: {}
@@ -1043,6 +1049,7 @@ Unknown part: {}	Unbekannter Artikel: {}	Article inconnu : {}	Artículo desconoc
 Unknown property: {}	Unbekannte Eigenschaft: {}	Propriété inconnue : {}	Propiedad desconocida: {}
 Unknown report step: {}	Unbekannter Auswertungsschritt: {}	Étape de rapport inconnue : {}	Paso de informe desconocido: {}
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
+Unknown representation type: {}	Unbekannte Darstellungsart: {}	Type de représentation inconnu : {}	Tipo de representación desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
 Unknown segment	Unbekanntes Segment	Segment inconnu	Segmento desconocido
 Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo desconocido: {}
@@ -1113,7 +1120,6 @@ left	nach links	vers la gauche	hacia la izquierda
 missing	fehlt	manquant	falta
 mm	mm	mm	mm
 none	keins	aucun	ninguno
-normal	normal	normale	normal
 not bonded	nicht angeschlossen	non relié	no conectado
 not connected	nicht angeschlossen	non raccordé	no conectado
 open	offen	ouvert	abierto
