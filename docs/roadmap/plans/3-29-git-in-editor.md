@@ -194,6 +194,13 @@ As built:
 - While git merges, the session writes nothing (`Session::hold_for_merge`); edits go to the journal. Afterwards it reads the
   files again and makes the edits since on them (`replay::redo`), before anything is folded. A split project does the same
   and keeps the edits for the next Save. A window that follows another program does not pull; it fetches and pushes.
+- **A pull runs no hook it brings before the user allowed it.** Where the hooks lie in the work tree, the pull is made once without
+  hooks and without a commit, the hooks of the merged files are compared with the answers, and it is taken back. Allowed as they
+  are then, the pull is made again as always, and git runs all of its hooks; else the question comes, with the commit to read them
+  in, and nothing was pulled. Taking a merge back runs no hook of the work tree.
+- A pull or switch that would change a file the settings of the repository include (`include.path`) is refused: new settings
+  would hold for the next git command, before any question.
+- A file of the user that git ignores is kept: the pull is refused where the remote has a file of that name.
 - A merge with conflicts, or one whose commit a hook refuses, stays under way. The session holds its writes until
   `MERGE_HEAD` is gone, also when git is used in a terminal. *Take the merge back* is `git merge --abort`, offered only while
   every file it would put back is as git left it (compared with `AUTO_MERGE`); a file the user had changed before stays. It has no *Cancel*
@@ -296,9 +303,9 @@ Left of PR 9:
   reads a repository that names some itself.
 - The question covers what git starts. A script of the work tree that an allowed setting or hook calls can change with a
   pull and is not asked about again. The hooks of a remote in a folder can change too: its address is what was allowed.
-- **A pull still runs hooks it brings** when `core.hooksPath` names a folder of the work tree: git starts `post-merge`, and for a
-  merge the hooks of its commit, from the files just merged, before the user is asked about them. A switch does not (PR 6). A
-  merge needs an answer of its own, as leaving out `pre-merge-commit` or `commit-msg` would skip a check.
+- With hooks in the work tree a pull changes the files, puts them back and changes them again, and one that only moves the branch
+  on is refused, too, while other files are staged.
+- A merge started with git in a terminal runs its hooks as git does.
 - With hooks in the work tree a switch runs `post-checkout` only, not `post-index-change` or `reference-transaction`, and needs
   git 2.36 for it; an older one says so in a note.
 - The hook `pre-commit` writes waiting changes into the files but not into the commit under way: a commit from a terminal
@@ -311,8 +318,6 @@ Left of PR 9:
 - The check before a pull covers the project of the pane. Other projects in the same repository are merged without one, and an
   open one takes their files as changed by another program.
 - git before 2.33 does not note what a merge left (`AUTO_MERGE`): *Take the merge back* is not offered there.
-- A file git ignores is kept from a pull that only moves the branch on. A pull that merges writes over it when the remote has a
-  file of that name, as git does.
 - Branches without a common commit are not merged: git's message is shown.
 - A switch looks after the project of the pane. Other open projects of the same repository take their files as changed by another
   program, and a switch made in a terminal is taken that way too.

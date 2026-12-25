@@ -2,7 +2,7 @@
 //! it needs the project committed, looks first whether the other branch has the project where it is and can be read there,
 //! and puts the files back when git stops halfway. Nothing is forced, and no name is read as an option.
 
-use crate::foreign::{foreign, has_hook, hooks_can_change};
+use crate::foreign::{foreign, has_hook, hooks_can_change, keeps_settings};
 use crate::repo::{commit_of, git, git_path, git_status, no_hooks, offline, repository_git, rev_parse};
 use crate::status::{at_head, of_project, read, save_under_way, status, FileChange, Status};
 use crate::sync::{asks, cancelled_text, restore, run, succeed, Asked, Order};
@@ -149,6 +149,7 @@ pub fn switch(order: &Order, branch: &Branch, cancelled: &dyn Fn() -> bool) -> R
     let top = PathBuf::from(rev_parse(dir, "--show-toplevel")?);
     let listed = git(&top, &["diff-tree", "-r", "-z", "--name-only", "--no-renames", head, &target], None)?;
     let names: BTreeSet<String> = String::from_utf8_lossy(&listed).split('\0').filter(|name| !name.is_empty()).map(str::to_string).collect();
+    keeps_settings(&top, &names)?;
     let others = status(&top)?.files;
     if cancelled() {
         return Err(cancelled_text());

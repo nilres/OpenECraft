@@ -199,5 +199,6 @@ eines Repositorys können Programme nennen, und ein Ordner von jemand anderem ka
 keines davon, bevor Sie es erlauben: Es listet sie vor der Einrichtung und vor einem Commit auf, und statt des Zustands dort, wo git eines
 bräuchte, um die Änderungen zu lesen (einen Filter). Auch ein Remote in einem Ordner, etwa einem freigegebenen, wird
 aufgelistet: git führt dessen Hooks auf Ihrem Computer aus. *Diese Programme erlauben* wird auf diesem Computer für dieses
-Repository gespeichert, und Sie werden erneut gefragt, wenn sie sich ändern. Derselbe Zustand für
+Repository gespeichert, und Sie werden erneut gefragt, wenn sie sich ändern. Liegen die Hooks unter den Dateien des
+Repositorys und bringt ein Pull andere, fragt das Fenster, bevor einer davon läuft, und übernimmt nichts, bis Sie sie erlauben. Derselbe Zustand für
 Skripte und KI-Agenten: `git_status` ([Kommandozeile](../command-line.md)).

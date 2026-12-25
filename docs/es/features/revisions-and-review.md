@@ -188,5 +188,7 @@ nombrar programas, y una carpeta de otra persona puede traerlos. El panel no eje
 los lista antes de la configuración y de un commit, y en lugar del estado donde git necesitaría uno para leer los cambios (un filtro).
 También se lista un remoto en una carpeta, aunque sea compartida: git ejecuta sus hooks en su equipo.
 *Permitir estos programas* se recuerda en este equipo para este repositorio, y se le pregunta de nuevo cuando cambian.
+Cuando los hooks están entre los archivos del repositorio y un pull trae otros, el panel pregunta antes de que se ejecute
+alguno, y no trae nada hasta que usted los permita.
 El mismo estado para scripts y agentes de IA: `git_status`
 ([línea de comandos](../command-line.md)).

@@ -176,5 +176,7 @@ name programs, and a folder from someone else can bring them along. The pane run
 lists them before the set-up and a commit, and instead of the state where git would need one to read the changes (a filter).
 A remote in a folder, also a shared one, is listed too: git runs its hooks on your computer.
 *Allow these programs* is remembered on this computer for this repository, and you are asked again when they change.
+When the hooks lie among the files of the repository and a pull brings others, the pane asks before one of them runs, and pulls
+nothing until you allow them.
 The same state for scripts and AI agents: `git_status`
 ([command line](../command-line.md)).

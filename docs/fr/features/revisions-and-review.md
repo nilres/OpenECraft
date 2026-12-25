@@ -200,5 +200,6 @@ peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les 
 que vous ne l'autorisiez : il les liste avant la configuration et avant un commit, et au lieu de l'état là où git en aurait besoin pour lire
 les modifications (un filtre). Un dépôt distant dans un dossier, même partagé, est listé aussi : git exécute ses hooks sur
 votre ordinateur. *Autoriser ces programmes* est retenu sur cet ordinateur pour ce dépôt, et la question est
-posée de nouveau quand ils changent. Le même état pour les scripts et les agents
+posée de nouveau quand ils changent. Quand les hooks sont parmi les fichiers du dépôt et qu'un pull en apporte d'autres, le
+volet demande avant que l'un d'eux ne s'exécute, et ne récupère rien tant que vous ne les autorisez pas. Le même état pour les scripts et les agents
 IA : `git_status` ([ligne de commande](../command-line.md)).
