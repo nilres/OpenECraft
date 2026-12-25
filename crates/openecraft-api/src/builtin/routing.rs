@@ -10,14 +10,16 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::connection::ConnectionKey;
-use openecraft_core::model::line::{Shield, ShieldExtent};
+use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
+use openecraft_core::production::cross_section_mm2;
 use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Routing;
 
@@ -380,13 +382,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             CROSS_SECTION,
             LENGTH,
             DESCRIPTION,
+            MEDIA,
         ],
         run: add_cable,
     },
     CtxSpec {
         name: "set_cable",
-        help: tr_const!("Changes type, cores, cross-section, length or description of a cable; wires keep their place when the cores are renamed"),
-        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION],
+        help: tr_const!("Changes type, cores, cross-section, length, description or medium of a cable; wires keep their place when the cores are renamed"),
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION, MEDIA],
         run: set_cable,
     },
     CtxSpec {
@@ -433,6 +436,43 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: remove_shield,
     },
     CtxSpec {
+        name: "set_core_values",
+        help: tr_const!("Sets the colour and cross-section of a core of a cable; empty takes the colour its designation names and the cross-section of the cable again"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            param("core", Kind::Str, tr_const!("Core designation")),
+            optional("color", Kind::Str, tr_const!("Colour of the core, e.g. BU")),
+            CROSS_SECTION,
+        ],
+        run: set_core_values,
+    },
+    CtxSpec {
+        name: "unused_cores",
+        help: tr_const!("Lists the cores of a cable that carry no connection, with their spare marks"),
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag"))],
+        run: |c, a| unused_cores(c.project(), a),
+    },
+    CtxSpec {
+        name: "select_line",
+        help: tr_const!("Picks the part of a cable from a preselection list: the first with enough cores for its connections and spares; the cores keep their connections"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("parts", Kind::Str, tr_const!("Part numbers of the preselection list in order, separated by blanks; without it the cable parts of the project and the built-in catalog with at least the cross-section of the cable, the nearest cross-section and then the fewest cores first")),
+            optional("spares", Kind::Int, tr_const!("Number of cores to leave free")),
+            optional("dry_run", Kind::Bool, tr_const!("Only name the part, change nothing")),
+        ],
+        run: select_line,
+    },
+    CtxSpec {
+        name: "generate_lines",
+        help: tr_const!("Makes cables for the connections that have none: one per pair of devices, the next free tag, one core per connection"),
+        params: &[
+            optional("connections", Kind::Str, tr_const!("Keys of the connections as list_connections gives them, separated by blanks; without them every connection between devices of different locations")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the cables it would make, change nothing")),
+        ],
+        run: generate_lines,
+    },
+    CtxSpec {
         name: "move_cable_core",
         help: tr_const!("Moves a core of a cable before another core; wires keep their cores"),
         params: &[
@@ -450,6 +490,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
+const MEDIA: Param = optional("media", Kind::Str, tr_const!("What the line bundles: cable, conduit, pipe, hose or busbar; the cores of a pipe or hose line carry hoses"));
 const CABLE_TYPE: Param = optional("cable_type", Kind::Str, tr_const!("Cable type, e.g. H07RN-F"));
 const CORES: Param = optional("cores", Kind::Str, tr_const!("Core designations separated by blanks, e.g. BN BK GY GNYE"));
 const CROSS_SECTION: Param = optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²"));
@@ -1521,7 +1562,7 @@ fn cable_part(prj: &mut Project, number: &str) -> Result<Part, String> {
 fn cable_json(prj: &Project, c: &Cable) -> Value {
     let wires = prj.pages.iter().flat_map(|page| &page.wires).filter(|w| w.cable == c.tag).count();
     json!({ "cable": c.tag, "cable_type": c.cable_type, "cores": c.cores, "cross_section": c.cross_section, "length_m": c.length,
-            "part": c.part, "description": c.description, "wires": wires })
+            "part": c.part, "description": c.description, "media": c.media.key(), "wires": wires })
 }
 
 fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
@@ -1531,8 +1572,12 @@ fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
 /// Takes the cable data of `a` into cable `index`; renamed cores keep their wires.
 fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
     let length = num_in(a, "length", 0.0, NO_MAX)?;
+    let media = a.str("media").map(|m| LineMedia::from_key(m).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown line medium: {}", m)))).transpose()?;
     let old = prj.cables[index].core_list();
     let c = &mut prj.cables[index];
+    if let Some(m) = media {
+        c.media = m;
+    }
     if let Some(v) = a.str("cable_type") {
         c.cable_type = v.trim().into();
     }
@@ -1615,27 +1660,24 @@ fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
     let c = &prj.cables[cable_index(prj, a.req("cable"))?];
     let cores: Vec<Value> = c.core_list().iter().map(|name| {
         let row = c.core_row(name);
-        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare) })
+        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare),
+                "color": row.map_or("", |r| r.color.as_str()), "cross_section": row.map_or("", |r| r.cross_section.as_str()) })
     }).collect();
     let shields: Vec<Value> = c.shields.iter().map(|s| {
         let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
         json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores, "ends": s.ends.key() })
     }).collect();
-    Ok(json!({ "cable": c.tag, "cores": cores, "shields": shields }))
+    Ok(json!({ "cable": c.tag, "media": c.media.key(), "cores": cores, "shields": shields }))
 }
 
 fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let fluid = prj.cables[cable_index(prj, a.req("cable"))?].media.is_fluid();
     let key = match a.str("connection").map(str::trim).filter(|k| !k.is_empty()) {
         None => None,
-        Some(text) => {
-            let key: ConnectionKey = text.parse().map_err(|()| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection {}", text)))?;
-            let prj = ctx.project();
-            let (potentials, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-            if !openecraft_core::netlist::connections(prj, &potentials, &open).iter().any(|c| c.key == key) {
-                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection {}", text)));
-            }
-            Some(key)
-        }
+        // The cores of a hose or pipe line carry hoses, those of the other lines electrical connections.
+        Some(text) if fluid => Some(text.parse().ok().filter(|key| openecraft_core::fluid::hose_keys(prj, &Netlist::build(prj, false)).contains(key)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No hose {}", text)))?),
+        Some(text) => Some(drawn_key(&drawn(prj), text)?),
     };
     ctx.edit(|prj| {
         let (tag, core) = (a.req("cable"), a.req("core"));
@@ -1712,5 +1754,143 @@ fn remove_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The drawn connections of the project, cable and core read from the core rows.
+fn drawn(prj: &Project) -> Vec<openecraft_core::netlist::Connection> {
+    let (potentials, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    openecraft_core::netlist::connections(prj, &potentials, &open)
+}
+
+/// A connection key of `text`, refused where none is drawn.
+fn drawn_key(conns: &[openecraft_core::netlist::Connection], text: &str) -> Result<ConnectionKey, String> {
+    text.parse().ok().filter(|key| conns.iter().any(|c| c.key == *key)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection {}", text)))
+}
+
+/// The cores of cable `c` that carry a connection: drawn on one, or named by a row.
+fn used_cores(c: &Cable, conns: &[openecraft_core::netlist::Connection]) -> BTreeSet<String> {
+    let rows = c.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.clone());
+    conns.iter().filter(|k| k.cable == c.tag && !k.core.is_empty()).map(|k| k.core.clone()).chain(rows).collect()
+}
+
+fn set_core_values(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (tag, core) = (a.req("cable"), a.req("core"));
+        let index = cable_index(prj, tag)?;
+        let id = prj.new_id();
+        let row = prj.cables[index].core_row_mut(core, || id).ok_or_else(|| no_core(core, tag))?;
+        if let Some(v) = a.str("color") {
+            row.color = v.trim().into();
+        }
+        if let Some(v) = a.str("cross_section") {
+            row.cross_section = v.trim().into();
+        }
+        Ok(json!({ "cable": tag, "core": core.trim(), "id": row.id, "color": row.color, "cross_section": row.cross_section }))
+    })
+}
+
+fn unused_cores(prj: &Project, a: &Args) -> Result<Value, String> {
+    let c = &prj.cables[cable_index(prj, a.req("cable"))?];
+    let used = used_cores(c, &drawn(prj));
+    let unused: Vec<Value> = c.core_list().into_iter().filter(|n| !used.contains(n)).map(|n| json!({ "core": n, "spare": c.core_row(&n).is_some_and(|r| r.spare) })).collect();
+    Ok(json!({ "cable": c.tag, "cores": c.core_list().len(), "unused": unused }))
+}
+
+/// The number of cores part `p` names.
+fn part_cores(p: &Part) -> usize {
+    p.tech_value("Cores").map_or(0, |t| t.split_whitespace().count())
+}
+
+fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let c = &prj.cables[cable_index(prj, &tag)?];
+    let spares = a.value("spares").and_then(Value::as_u64).unwrap_or_default() as usize;
+    let conns = drawn(prj);
+    // A connection on the cable without a core still needs one.
+    let without: BTreeSet<ConnectionKey> = conns.iter().filter(|k| k.cable == c.tag && k.core.is_empty()).map(|k| k.key).collect();
+    let need = used_cores(c, &conns).len() + without.len() + spares;
+    let list: Vec<Part> = match a.str("parts").filter(|t| !t.trim().is_empty()).map(str::split_whitespace) {
+        Some(numbers) => {
+            let catalog = openecraft_core::parts::catalog();
+            numbers.map(|n| prj.parts.iter().chain(catalog.iter()).find(|p| p.number == n).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", n)))).collect::<Result<_, _>>()?
+        }
+        None => {
+            let mut all: Vec<Part> = openecraft_core::parts::group_choices(&prj.parts, None, "Cables").into_iter().cloned().collect();
+            all.sort_by_key(part_cores);
+            // Never a thinner cable than the one planned: the nearest cross-section first.
+            if let Some(planned) = cross_section_mm2(&c.cross_section) {
+                let section = |p: &Part| p.tech_value("Cross-section").and_then(cross_section_mm2).unwrap_or(0.0);
+                all.retain(|p| section(p) >= planned);
+                all.sort_by(|p, q| section(p).total_cmp(&section(q)));
+            }
+            all
+        }
+    };
+    let part = list.into_iter().find(|p| p.group == "Cables" && part_cores(p) >= need.max(1)).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need))?;
+    let out = json!({ "cable": tag, "part": part.number, "cores_needed": need, "cores": part_cores(&part) });
+    if a.flag("dry_run") {
+        return Ok(out);
+    }
+    ctx.edit(|prj| {
+        let index = cable_index(prj, &tag)?;
+        let part = cable_part(prj, &part.number)?;
+        openecraft_core::ops::apply_project_cable_part(prj, index, &part);
+        prj.cables[index].fit_core_rows();
+        Ok(out)
+    })
+}
+
+/// The connections of `groups` (the two devices, the connections with the cross-section of each)
+/// on new cables with the next free tags, one core per connection.
+fn make_lines(prj: &mut Project, groups: &BTreeMap<(String, String), Vec<(ConnectionKey, String)>>) -> Vec<Value> {
+    let mut made = Vec::new();
+    for ((from, to), conns) in groups {
+        let tag = openecraft_core::ops::add_cable(prj, "");
+        let index = prj.cables.iter().position(|c| c.tag == tag).expect("the cable just added");
+        prj.cables[index].cores = (1..=conns.len()).map(|i| i.to_string()).collect::<Vec<_>>().join(" ");
+        if let Some((_, cs)) = conns.iter().find(|(_, cs)| !cs.is_empty()) {
+            prj.cables[index].cross_section = cs.clone();
+        }
+        for (i, (key, _)) in conns.iter().enumerate() {
+            let id = prj.new_id();
+            if let Some(row) = prj.cables[index].core_row_mut(&(i + 1).to_string(), || id) {
+                row.connection = Some(*key);
+            }
+        }
+        made.push(json!({ "cable": tag, "from": from, "to": to, "connections": conns.iter().map(|(k, _)| k.to_string()).collect::<Vec<_>>() }));
+    }
+    made
+}
+
+fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let conns = drawn(prj);
+    let only: Option<Vec<ConnectionKey>> = a.str("connections").filter(|t| !t.trim().is_empty()).map(|t| t.split_whitespace().map(|k| drawn_key(&conns, k)).collect::<Result<_, _>>()).transpose()?;
+    let device = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
+    let location = |tag: &str| openecraft_core::model::structure::Dt::parse(tag).location;
+    let mut groups: BTreeMap<(String, String), Vec<(ConnectionKey, String)>> = BTreeMap::new();
+    for c in conns.iter().filter(|c| c.cable.is_empty() && c.joint.is_empty()) {
+        let (from, to) = (device(c.a), device(c.b));
+        let take = match &only {
+            Some(keys) => keys.contains(&c.key),
+            // One of a harness has its line already.
+            None => c.harness.is_empty() && !location(&from).is_empty() && !location(&to).is_empty() && location(&from) != location(&to),
+        };
+        if !take || from.is_empty() || to.is_empty() || from == to {
+            continue;
+        }
+        let group = groups.entry(if from < to { (from, to) } else { (to, from) }).or_default();
+        // shortcut: parallel connections share a key (plan 2.20, question 9), so they get one core; give each its own once the key has an occurrence.
+        if !group.iter().any(|(k, _)| *k == c.key) {
+            group.push((c.key, c.cross_section.clone()));
+        }
+    }
+    if a.flag("dry_run") {
+        return Ok(json!({ "cables": make_lines(&mut prj.clone(), &groups) }));
+    }
+    ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
+}
+
+#[cfg(test)]
+mod hand_laid;
 #[cfg(test)]
 mod tests;

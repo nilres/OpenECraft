@@ -190,10 +190,33 @@ Split by reader area (claimed on #1187):
   from elsewhere (a clip or macro, a subproject, another project) have their fields moved too (`Project::migrate_shields`),
   and `add_shield` turns a deciding row of the opposite extent instead of adding one that decides nothing.
 
-### PR 4 to 6
+### PR 4 and 6
 
-As in the table. PR 4 asks the maintainer whether harness units are lines of their harness or stay `Harness` rows
-(AG-26).
+As in the table. Harness units own their lines ([harness.md](../../architecture/harness.md#units), D-AG26: membership
+`harness_member(harness, line)`), which answers open question 1.
+
+**PR 4, part 1** (branch `feat/lines-4`, Computer C): media lines and hose numbers.
+
+- `model::line::LineMedia` (`cable`, `conduit`, `pipe`, `hose`, `busbar`) as `Cable::media`, left out for a cable, so
+  a project of cables writes nothing new (format 2026.12.22 is unreleased, no raise). `add_cable` and `set_cable` take
+  `media`; `list_cables` and `list_cable_cores` show it.
+- The cores of a pipe or hose line carry hoses: `assign_core` on such a line takes the key of a hose
+  (`fluid::hose_keys`, one per pair of ports `fluid::hoses` gives, `key` in `list_hoses`) and refuses an electrical
+  connection; another line refuses a hose (fluid nets have no `netlist::connections`).
+- Hose numbers move with the lines (decision 5): `fluid::hoses` takes the number of a hose a core carries from the line
+  (`fluid::line_numbers`: its tag, `-H1:2` where it has several cores), so the hose list, the fluid reports, tubing and
+  3D routing show it; a hose on no line keeps the number of its net.
+- Check `cable_cores` also reads `Open` and `Pages`: a core of a pipe or hose line on an electrical connection, or of
+  another line on a hose, is reported as of another medium, not as not drawn.
+- Test: `routing/tests.rs` (`a_hose_line_carries_hoses_and_numbers_them`), `checks/tests.rs`
+  (`cable_cores_report_a_core_on_a_connection_of_another_medium`), `model/line/tests.rs` (round trip).
+
+**PR 4, part 2** (open): harness units own lines. `Harness::connections` (pairs of pin designations) become members by
+line id, an older file's pairs moved onto the lines that carry them (or a line made per pair) in `line::migrate`;
+`harness::of`, KBL, the harness export and the `harnesses` plugin read the members; `generate_lines` leaves a
+harness's connections alone by membership. Also left for part 2 or F17.x: hose numbers in the labels on the pages
+(`wirenum` still numbers the fluid net), a medium picker in the cable dialog and the cables pane, conduits that carry
+cables (their cores are channels without a connection today) and busbar systems read from busbar lines.
 
 **PR 6** (branch `feat/lines-6`, #1689): the Cables pane of the navigator
 (`crates/openecraft-panes/src/app/cables_pane.rs`) shows at each core its spare mark and the connection its row
@@ -205,6 +228,32 @@ controls are off while that plugin is. Left: a group shield is added by the comm
 picker), and `shielded` / `shield_ends` stay in the cable dialog until PR 3c; core colour and cross-section
 follow with the core values of PR 5.
 
+### PR 5: Generating and selecting lines, core values (M)
+
+Branch `feat/lines-5`, stacked on 3c (Computer C).
+
+- Commands of the plugin `routing` (`TYPED`): `generate_lines` (`connections`, `dry_run`) gives the connections
+  without a cable new cables, one per pair of devices (sorted tags), the next free tag (`ops::add_cable`), cores
+  `1 2 …` and one core row per connection carrying its key, the cross-section of the first connection that has one.
+  Without `connections` it takes those between devices of different locations (`Dt::location` of both tags set and
+  different). It writes rows only, like `assign_core`: the wires keep no cable, so core labels do not show them yet.
+  `select_line` (`parts`, `spares`, `dry_run`) takes the first cable part of the list whose `Cores` count covers
+  the cores in use (drawn on a connection or named by a row) plus `spares`; without a list the cable parts of the
+  project and catalog with at least the cross-section of the cable, the nearest one and then the fewest cores first. It applies the part (`apply_project_cable_part`), and a row whose
+  designation the part lacks takes a free one (`Cable::fit_core_rows`). `unused_cores` (read) lists the cores in use
+  by neither, with spare marks. `set_core_values` writes the row's `color` and `cross_section`.
+- Core values: `Core::color`, `Core::cross_section` (left out when empty). `potentials::core_props` reads them
+  before the designation's colour and the cable's cross-section, so connections, reports and exports take them
+  where the wires set none.
+- Check `core_count_mismatch` (reads `Rest`): a cable whose number of cores differs from the `Cores` of its part
+  in the project.
+- The cable reports were already off `reads_everything.txt` (2.4 E3, #1647: `cable_overview` and `cable_diagram`
+  read `Pages`, `Rest` and `Connections`); nothing left to take off here.
+- No ribbon places: like `assign_core` and `add_shield`, the commands are in the editor's Plugins tab; the
+  cables pane gets buttons with F09.7 / F09.9.
+- Left for F09.7 / F09.9: generation schemes and numbering rules, PE counting and voltage in the selection,
+  parallel connections of one key (one core until the key has an occurrence).
+
 ## Risks
 
 - **Stale keys.** `ConnectionKey` is `(symbol id, pin index)` until 2.43: deleting and placing a symbol again makes
@@ -215,6 +264,6 @@ follow with the core values of PR 5.
 
 ## Open questions for the maintainer
 
-1. Are harness units lines of their harness (one record) or stay `Harness` rows that reference lines?
+1. Are harness units lines of their harness (one record) or stay `Harness` rows that reference lines? Answered by D-AG26: a harness unit owns a set of lines ([harness.md](../../architecture/harness.md#units)).
 2. Does a spare core refuse an assignment, or is the mark only reported when it carries a connection?
 3. Parallel cores with the same key: does the key get an occurrence number (2.20 question 9) before PR 2?

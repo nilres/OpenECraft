@@ -21,6 +21,12 @@ pub struct Core {
     /// Reserved, not used.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub spare: bool,
+    /// The colour of the core; empty: the one its designation names.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub color: String,
+    /// The cross-section of the core; empty: the cable's.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub cross_section: String,
 }
 
 /// What a shield covers.
@@ -52,6 +58,46 @@ impl ShieldExtent {
 
     pub fn from_key(key: &str) -> Option<ShieldExtent> {
         ShieldExtent::ALL.into_iter().find(|e| e.key() == key.trim())
+    }
+}
+
+/// The medium a line bundles (domain model `lines.media`): its cores are cores of a cable or a
+/// busbar, the channels of a conduit or the hoses of a pipe or hose line.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LineMedia {
+    #[default]
+    Cable,
+    Conduit,
+    Pipe,
+    Hose,
+    Busbar,
+}
+
+impl LineMedia {
+    pub const ALL: [LineMedia; 5] = [LineMedia::Cable, LineMedia::Conduit, LineMedia::Pipe, LineMedia::Hose, LineMedia::Busbar];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            LineMedia::Cable => "cable",
+            LineMedia::Conduit => "conduit",
+            LineMedia::Pipe => "pipe",
+            LineMedia::Hose => "hose",
+            LineMedia::Busbar => "busbar",
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<LineMedia> {
+        LineMedia::ALL.into_iter().find(|m| m.key() == key.trim())
+    }
+
+    pub fn is_cable(&self) -> bool {
+        *self == LineMedia::Cable
+    }
+
+    /// Its cores carry the hoses of fluid nets, not electrical connections.
+    pub fn is_fluid(self) -> bool {
+        matches!(self, LineMedia::Pipe | LineMedia::Hose)
     }
 }
 
@@ -92,6 +138,20 @@ impl Cable {
             }
         };
         Some(&mut self.core_rows[at])
+    }
+
+    /// After the designations changed: a row whose designation is gone takes the first
+    /// designation without a row, so that its connection and values stay on the cable
+    /// (a part with fewer cores). Rows left over stay, reported by `cable_cores`.
+    pub fn fit_core_rows(&mut self) {
+        let names = self.core_list();
+        for i in 0..self.core_rows.len() {
+            if names.contains(&self.core_rows[i].name) {
+                continue;
+            }
+            let Some(free) = names.iter().find(|n| !self.core_rows.iter().any(|r| &r.name == *n)) else { break };
+            self.core_rows[i].name = free.clone();
+        }
     }
 
     /// The core that carries `key`.

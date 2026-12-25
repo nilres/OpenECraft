@@ -381,3 +381,25 @@ fn a_cancelled_run_ends_a_check_that_does_not_and_keeps_nothing() {
     assert!(crate::run_checks_until(&mut queries, &checks, &prj, &an, &cancelled).is_none(), "no failure was kept");
     assert_eq!(queries.recomputed(), ran + 1);
 }
+
+#[test]
+fn a_command_without_a_project_runs_in_a_plugin_that_may_not_read_it() {
+    let answer = json!({ "commands": [{ "name": "c", "effect": "read", "needs_project": false }], "result": 7 });
+    let external = External { abilities: Abilities::Sandbox { read: false, edit: false }, ..plugin("fixed", guest(&fixed("", "", &answer), Budget::default(), Vec::new()).unwrap()) };
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&external, Origin::External("fixed".into())).unwrap();
+    let c = p.command("c").unwrap().clone();
+    assert_eq!(p.run(&c, &mut demo_project(), &Default::default()).unwrap(), 7);
+}
+
+#[test]
+fn a_deletion_does_not_wait_for_a_check_that_runs() {
+    let budget = Budget::default();
+    let guest = Guest { sandbox: Sandbox::open(&fixed("", "", &json!({})), budget.limits).unwrap(), budget, capabilities: Vec::new(), failed: Default::default() };
+    // Held as by a request that runs.
+    let running = guest.failed.lock().unwrap();
+    let e = with_lang(Lang::En, || guest.ask(&json!({ "method": "before_removal" })).unwrap_err());
+    assert!(e.contains("within 2 s") && crate::kind_of(&e) == ErrorKind::Cancelled, "{e}");
+    drop(running);
+    assert!(guest.ask(&json!({ "method": "before_removal" })).is_ok());
+}
