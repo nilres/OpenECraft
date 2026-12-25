@@ -1772,6 +1772,9 @@ fn main_corners(line: &[V3], off: f32) -> Vec<V3> {
     }
 }
 
+/// How far (mm) the cells of the grid put a run beside the end it comes to, at most.
+const IN_LINE: f32 = 4.0;
+
 /// The control points that lead a route the way `it` runs: at its corners, but those of the
 /// ways out of its ends and those it bends round at anyway (over the wall of a cable duct).
 fn points_along(prj: &Project, it: &RoutedItem) -> (Vec<ControlPoint>, bool) {
@@ -1780,11 +1783,17 @@ fn points_along(prj: &Project, it: &RoutedItem) -> (Vec<ControlPoint>, bool) {
     let mut slant = false;
     let ends = it.whole_ends(&prj.layout, &pos);
     let near = (1.5 * it.bend_radius + 10.0).max(2.5 * it.bend_radius);
+    // (Nor those beside the wall where it goes through a passage into the next enclosure: the one in it leads it there.)
+    let passages: Vec<panel::Passage> = it.enclosures.iter().flat_map(|k| panel::passages(&prj.layout, &pos, *k)).collect();
+    let wide = 2.0 * it.bend_radius + 10.0;
+    let passes = |q: V3| passages.iter().any(|x| (1.0..wide).contains(&(q[0] - x.at[0]).abs()) && (q[1] - x.at[1]).abs() < x.half[0] + wide);
+    // In line with the ends: there is no room for the bends of a small step to them.
+    let in_line = |v: f32, k: usize| ends.iter().flatten().map(|e| e[k]).find(|e| (e - v).abs() < IN_LINE).unwrap_or(v);
     for way in it.ways(&prj.layout, &pos) {
         let Some(first) = way.leg.or(it.enclosures.first().copied()).or(way.door.map(|d| d.0)) else { continue };
         let points = main_corners(&way.points, 1.25 * it.bend_radius + 2.0);
         for (i, q) in points.iter().enumerate() {
-            if i > 0 {
+            if i > 0 && !passes(*q) && !passes(points[i - 1]) {
                 let d = sub(*q, points[i - 1]);
                 slant |= (0..3).filter(|&k| d[k].abs() > 0.5).count() > 1;
             }
@@ -1794,12 +1803,12 @@ fn points_along(prj: &Project, it: &RoutedItem) -> (Vec<ControlPoint>, bool) {
             let crosses = way.door.is_some() && beside.is_some_and(|b| (b[1] - q[1]).abs() > 2.0 * near);
             // (Nor on a door straight in front of an end, where it comes out of that.)
             let before = |e: V3| way.door.is_some() && (e[0] - q[0]).hypot(e[1] - q[1]) < 1.0;
-            if tip && !crosses || ends.iter().flatten().any(|e| dist(*e, *q) < near || before(*e)) {
+            if tip && !crosses || passes(*q) || ends.iter().flatten().any(|e| dist(*e, *q) < near || before(*e)) {
                 continue;
             }
             let point = match way.door {
                 Some((k, _)) => on_door(&prj.layout.enclosures[k], sub(*q, pos[k])),
-                None => on_way(prj, super::controls::enclosure_at(prj, &pos, first, *q), *q, it.diameter / 2.0),
+                None => on_way(prj, super::controls::enclosure_at(prj, &pos, first, *q), std::array::from_fn(|k| in_line(q[k], k)), it.diameter / 2.0),
             };
             out.push(ControlPoint { slant, ..point });
             slant = false;

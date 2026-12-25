@@ -690,6 +690,28 @@ fn the_first_control_point_leaves_the_rest_of_the_way_as_it_was() {
     }
 }
 
+/// So does one through the passage between two cabinets, and a thick cable that ends a little
+/// beside its run: they have room for their bends.
+#[test]
+fn the_first_control_point_leaves_the_way_through_a_passage_and_to_a_gland() {
+    let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "cabinet_lineup").unwrap().build)();
+    let an = Analysis::build(&prj);
+    let pos = panel::positions(&prj.layout);
+    for key in ["=P1+CAB1-Q2:13|=P2+CAB2-T1:11", "=PLC+CAB1-A1:I0.3|=P2+CAB2-T1:14", "=P2-W1"] {
+        let it = an.routing.item(key).unwrap();
+        let way = |it: &RoutedItem| it.ways(&prj.layout, &pos).into_iter().flat_map(|w| w.points).collect::<Vec<V3>>();
+        let was = way(it);
+        let longest = was.windows(2).max_by(|a, b| dist(a[0], a[1]).total_cmp(&dist(b[0], b[1]))).unwrap();
+        let mut prj = prj.clone();
+        manual::insert_near(&mut prj, &an.routing, key, add(longest[0], scale(sub(longest[1], longest[0]), 0.45))).unwrap();
+        let after = Analysis::build(&prj);
+        let now = after.routing.item(key).unwrap();
+        assert!(now.routed() && now.control_error.is_none(), "{key}: {:?}", now.control_error);
+        let (now, off) = (way(now), 3.5 * it.bend_radius);
+        assert!(strays(&now, &was, 2) < off && strays(&was, &now, 2) < off, "{key}: {} {} {was:?} {now:?}", strays(&now, &was, 2), strays(&was, &now, 2));
+    }
+}
+
 /// Laid click by click the new points take the place of what they lead the route past.
 #[test]
 fn the_points_of_the_way_a_route_is_led_past_go() {
