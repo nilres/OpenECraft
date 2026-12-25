@@ -492,3 +492,32 @@ fn the_point_and_drive_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_plc_point", json!({ "symbol": 22, "group": "card_supply", "subdevice": 1 }), true, &[]);
     step(&p, &prj, "set_drive", json!({ "symbol": 10, "drive": "Axis 1", "device_type": "Converter" }), true, &[]);
 }
+
+#[test]
+fn a_card_put_on_another_rack_leaves_its_place_and_only_cards_of_the_rack_are_numbered() {
+    let mut s = with_boxes();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    for (card, rack, slot) in [("-A1", 0, 1), ("-A2", 0, 2), ("-A3", 1, 1), ("-A4", 1, 2)] {
+        run(&mut s, "set_plc_card", json!({ "card": card, "station": "PLC1", "rack": rack, "slot": slot })).unwrap();
+    }
+    run(&mut s, "move_plc_card", json!({ "card": "-A2", "before": "-A1" })).unwrap();
+    run(&mut s, "move_plc_card", json!({ "card": "-A4", "before": "-A3" })).unwrap();
+    // The same rack again keeps the place, another one does not.
+    run(&mut s, "set_plc_card", json!({ "card": "-A2", "rack": 0 })).unwrap();
+    assert!(!s.project().unwrap().plc_cards["-A2"].sort_key.is_empty());
+    let hw = run(&mut s, "set_plc_card", json!({ "card": "-A2", "rack": 1 })).unwrap();
+    assert!(s.project().unwrap().plc_cards["-A2"].sort_key.is_empty());
+    assert_eq!(hw["stations"][0]["racks"][1]["cards"], json!(["-A4", "-A3", "-A2"]));
+    assert!(run(&mut s, "number_rack", json!({ "station": "PLC1", "number": "1", "cards": "-A3, -A1" })).unwrap_err().contains("-A1 is not on rack 1"));
+}
+
+#[test]
+fn a_device_with_a_plc_part_is_a_card_before_it_is_drawn() {
+    use openecraft_core::model::{DeviceData, PartRef};
+    let mut prj = Project::default();
+    prj.parts.push(openecraft_core::parts::Part { number: "CPU-1".into(), group: "PLC".into(), ..Default::default() });
+    prj.devices.insert("-A9".into(), DeviceData { parts: vec![PartRef { number: "CPU-1".into(), count: 1, ..Default::default() }], ..Default::default() });
+    let mut s = with_project(prj);
+    run(&mut s, "set_plc_card", json!({ "card": "-A9", "cpu": true, "cpu_name": "CPU1" })).unwrap();
+    assert!(s.project().unwrap().plc_cards["-A9"].cpu);
+}

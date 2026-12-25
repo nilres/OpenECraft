@@ -543,11 +543,13 @@ impl Hardware {
         if card.rack_number.is_empty() { self.rack(card.rack).map_or("", |r| r.number.as_str()) } else { &card.rack_number }
     }
 
-    /// Takes `card` off its station: it keeps the number of its rack, which stays with the station.
+    /// Takes `card` off its station: it keeps the number of its rack, which stays with the station,
+    /// as does its place in the table of that rack.
     pub fn leave_station(&self, card: &mut super::PlcCard) {
         card.rack_number = self.card_rack(card).to_string();
         (card.rack, card.station) = (0, 0);
         card.station_name.clear();
+        card.sort_key.clear();
     }
 
     /// Gives racks without ID one and puts every card on the rack of its station that has the

@@ -1776,6 +1776,7 @@ Overhang over the walls in mm (default 400)	Dachüberstand über die Wände in m
 Overlap of nibbling hits (0 … 0.9)	Überlappung der Nibbelhübe (0 … 0.9)	Recouvrement des coups de grignotage (0 … 0.9)	Solape de los golpes de roedura (0 … 0.9)
 PCT loop {} already exists	PLT-Stelle {} existiert bereits	La boucle CCP {} existe déjà	El lazo PCT {} ya existe
 PLC card {} has no subdevice {}	SPS-Karte {} hat kein Untergerät {}	La carte API {} n'a pas de sous-appareil {}	La tarjeta PLC {} no tiene el subdispositivo {}
+PLC card {} is not on rack {}	SPS-Karte {} sitzt nicht auf Baugruppenträger {}	La carte API {} n'est pas sur le châssis {}	La tarjeta PLC {} no está en el bastidor {}
 PLC hardware: stations, cards, bus systems and port connections	SPS-Hardware: Stationen, Karten, Bussysteme und Portverbindungen	Matériel API : stations, cartes, systèmes de bus et connexions de ports	Hardware PLC: estaciones, tarjetas, sistemas de bus y conexiones de puertos
 PLC program of the simulation	SPS-Programm der Simulation	Programme d'automate de la simulation	Programa de PLC de la simulación
 PLC type designation of an independent subdevice	SPS-Typbezeichnung eines eigenständigen Untergeräts	Désignation de type API d'un sous-appareil indépendant	Designación de tipo PLC de un subdispositivo independiente
