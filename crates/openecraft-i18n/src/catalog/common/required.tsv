@@ -375,6 +375,7 @@ Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
 Italic	Kursiv	Italique	Cursiva
 Item ids (default: the whole page as a page macro)	Element-IDs (Standard: die ganze Seite als Seitenmakro)	ID des éléments (par défaut : la page entière comme macro de page)	ID de los elementos (por defecto: la página entera como macro de página)
+Items	Elemente	Éléments	Elementos
 Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP (entrée), à partir de 1	Su seguidor MPP (entrada), desde 1
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
@@ -522,6 +523,7 @@ No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontr
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
+No data folder on this computer to keep the answer in	Kein Datenordner auf diesem Rechner, um die Antwort zu speichern	Aucun dossier de données sur cet ordinateur pour garder la réponse	No hay carpeta de datos en este equipo para guardar la respuesta
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No editable symbol of this type was found	Kein bearbeitbares Symbol dieses Typs gefunden	Aucun symbole modifiable de ce type n'a été trouvé	No se encontró ningún símbolo editable de este tipo
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
@@ -882,6 +884,7 @@ Sign out	Abmelden	Se déconnecter	Cerrar sesión
 Sign the report	Protokoll unterschreiben	Signer le rapport	Firmar el informe
 Signal lamp	Meldeleuchte	Témoin d'avertissement	Luz de aviso
 Signal type	Signalart	Type de signal	Tipo de señal
+Signature	Unterschrift	Signature	Firma
 Signed	Unterschrieben	Signé	Firmado
 Signed by {} on {}	Unterschrieben von {} am {}	Signé par {} le {}	Firmado por {} el {}
 Signed in as {}	Angemeldet als {}	Connecté en tant que {}	Sesión iniciada como {}
