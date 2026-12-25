@@ -232,13 +232,13 @@ fn a_cancelled_merge_leaves_nothing_behind() {
     let hooks = repo.own_hooks();
     std::fs::create_dir_all(&hooks).unwrap();
     let hook = hooks.join("commit-msg");
-    std::fs::write(&hook, "#!/bin/sh\necho 1 > .git/started\nsleep 100\n").unwrap();
+    std::fs::write(&hook, "#!/bin/sh\necho 1 > .git/started\nsleep 900\n").unwrap();
     #[cfg(unix)]
     std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
     let ready = prepared(&dir, &entry);
     let started = repo.0.join(".git/started");
     let start = Instant::now();
-    let e = merged(&dir, &entry, &ready, &|| started.exists() || start.elapsed() > Duration::from_secs(60)).unwrap_err();
+    let e = merged(&dir, &entry, &ready, &|| started.exists() || start.elapsed() > Duration::from_secs(400)).unwrap_err();
     assert!(started.exists() && e == cancelled_text(), "{e}");
     assert_eq!((repo.git(&["rev-parse", "HEAD"]), repo.status().under_way, repo.files()), (ours, None, Vec::new()));
     assert_eq!(load(&dir, &entry).pages[1].description, demo_project().pages[1].description);

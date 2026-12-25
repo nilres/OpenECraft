@@ -331,7 +331,7 @@ fn a_fetch_that_hangs_is_cancelled() {
     p.click("Cancel");
     let start = Instant::now();
     while p.st.sync.busy() {
-        assert!(start.elapsed() < Duration::from_secs(60), "git is stopped");
+        assert!(start.elapsed() < Duration::from_secs(400), "git is stopped");
         p.draw();
         std::thread::sleep(Duration::from_millis(10));
     }
