@@ -4482,3 +4482,10 @@ fn digits_stay_with_the_page_where_nothing_waits_for_a_point() {
     ed.dynamic.on = false;
     assert!(!ed.for_second_page().dynamic.on);
 }
+
+#[test]
+fn a_minus_typed_over_the_page_opens_the_field() {
+    let (ctx, mut ed, mut prj) = drawing(Tool::Line);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![text("-")]);
+    assert_eq!(ed.dynamic.typing.as_deref(), Some("-"));
+}

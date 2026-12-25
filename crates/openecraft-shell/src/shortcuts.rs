@@ -358,9 +358,9 @@ impl Shortcuts {
         self.text(commands::def(cmd).id)
     }
 
-    /// A command or a key of the page editor has `key` without modifier keys.
+    /// A command or a key of the page editor has `key` without modifier keys; those of the 3D view do not count.
     pub fn uses_key(&self, key: Key) -> bool {
-        binding_ids().into_iter().flat_map(|id| self.keys(id)).any(|s| s.key == key && s.modifiers().is_none())
+        binding_ids().into_iter().any(|id| self.keys(id).iter().any(|s| s.key == key && s.modifiers().is_none() && scopes(id, s).contains(&Scope::Page)))
     }
 
     pub fn pressed(&self, i: &InputState, id: &str) -> bool {
