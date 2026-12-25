@@ -198,7 +198,7 @@ pub fn limited_report(prj: &Project, an: &Analysis, reports: &[Report], id: Repo
 /// Whether the rows of a report each stand for several objects, though they lead to one of them: a net, a hose
 /// or a circuit is more than the place it is shown at.
 fn gathers(prj: &Project, id: ReportId) -> bool {
-    if let Some(d) = prj.forms.report_defs.iter().find(|d| d.name == id.as_str()) {
+    if let Some(d) = prj.library_report_definition(id.as_str()) {
         use ReportRoot as R;
         let one = matches!(d.root, R::Page | R::Device | R::Function | R::Cable | R::PlcChannel | R::Terminal | R::PlugPin | R::ConnectionPoint | R::TerminalStrip | R::StripElement);
         return !one || d.groups.iter().any(|g| !g.trim().is_empty());

@@ -47,3 +47,14 @@ fn sections_of_one_and_of_two_kinds_overlap_in_the_objects_both_hold() {
     assert_eq!((cables.overlap(&prj, &k1), k1.overlap(&prj, &cables)), (0, 0));
     assert_eq!(pages.overlap(&prj, &pages), prj.pages.len());
 }
+
+#[test]
+fn a_grouped_report_definition_of_a_standard_gathers_objects_too() {
+    let mut prj = demo_project();
+    let grouped = crate::forms::ReportDef { name: "by_type".into(), root: ReportRoot::Device, groups: vec!["device.type".into()], ..Default::default() };
+    let id = ReportId::new("by_type");
+    prj.standards.libraries.entry("acme".into()).or_default().report_definition.push(grouped);
+    assert!(!gathers(&prj, id), "a standard the project does not use");
+    prj.standards.order = vec!["acme".into()];
+    assert!(gathers(&prj, id));
+}
