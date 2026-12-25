@@ -361,7 +361,11 @@ y solo puede hacer lo que se muestra.
 - **Un agente de IA (MCP)** no puede responder ni nombrar un archivo de las carpetas de los plugins o el archivo de las
   respuestas, diga lo que diga `OPENECRAFT_MCP_ROOT`. A un agente que ejecuta comandos por sí mismo en este equipo no lo detiene.
 
-El panel Plugins del editor todavía no pregunta.
+El editor pregunta en una ventana al iniciarse o cuando usted carga un plugin, con los mismos datos; sus botones aceptan un
+clic solo después de un segundo. Las respuestas están en el mismo archivo: un plugin en el que confía en el editor funciona
+también en la línea de comandos. El panel Plugins muestra los plugins no iniciados: **Responder…** abre la pregunta de nuevo,
+también después de un no, y **Dejar de confiar** retira un plugin cargado. El asistente de IA y otros agentes conectados al
+editor no pueden responder a la pregunta ni abrirla.
 
 ### Versiones de la API
 
@@ -1020,6 +1024,8 @@ Los artículos que representan módulos de PLC completos usan una `FunctionTempl
 
 Los bastidores son filas de su estación (`racks` de una estación en `get_plc_hardware`: número, ranuras, artículo). `set_rack` crea o modifica uno, `remove_rack` lo elimina y deja sus tarjetas en la estación sin bastidor. Una tarjeta se refiere a su bastidor por un ID oculto; `set_plc_card` toma el número de bastidor de la estación de la tarjeta y crea el bastidor cuando la estación no tiene ninguno con ese número. `plc_hardware` informa de una tarjeta en un bastidor que su estación no tiene y de una ranura más allá de las ranuras de su bastidor.
 
+La estructura PLC (F10.1): `set_configuration_project` crea, renombra o elimina un proyecto de configuración, que agrupa estaciones para un intercambio (`configurations` en `get_plc_hardware`); `set_station` lo toma como `configuration`, por su nombre, y una estación se refiere a él por un ID oculto. `set_plc_card` fija los datos de estructura de una tarjeta: `cpu` con su `cpu_name`, `bus_coupler`, `power_supply`, `bus_distributor` y `on_head` (colocada sobre la estación de cabecera de su bastidor; una estación de cabecera es una tarjeta con la CPU o el acoplador de bus), y rechaza una identificación que no es un dispositivo PLC (una caja PLC del esquema, una tarjeta ya configurada o un dispositivo con un artículo PLC). `set_plc_subdevice` edita hasta 12 subdispositivos de una tarjeta por su índice (nombre, posición, bytes de inicio, longitudes de datos, direcciones de seguridad, designación de tipo, índice en el archivo con su prefijo `D/`, `R/`, `DAP/` o `M/`). Las tarjetas de un bastidor se listan en el orden de su tabla (`cards` de un bastidor): `move_plc_card` pone una delante de otra, `number_rack` numera sus ranuras en ese orden desde `start` con `step`. Los nombres de proyectos de configuración y de CPU no contienen punto. `plc_hardware` informa de un proyecto de configuración sin CPU en un bastidor principal, una CPU sin nombre, un nombre de CPU usado dos veces, una tarjeta sobre una estación de cabecera que su bastidor no tiene y subdispositivos sin nombre o posición o con un índice o una posición usados dos veces.
+
 Las áreas de direcciones (`areas` de un módulo en `get_plc_hardware`, como `I0:16`: entradas o salidas, byte inicial, tamaño en bits) se derivan de los bytes iniciales y de la descripción de una tarjeta. `set_plc_card` toma `areas` para guardarlas, lo que también fija los bytes iniciales; un nuevo byte inicial desplaza consigo las áreas guardadas, y un texto vacío vuelve a las derivadas. `plc_hardware` informa de dos tarjetas de un mismo espacio de direcciones cuyas áreas comparten un bit. `terminal_strips_and_plc` informa de una dirección simbólica usada por más de un punto de un espacio de direcciones, sin distinguir mayúsculas y minúsculas.
 
 Un accionamiento, una isla de válvulas o un convertidor en un bus que no es una estación tiene puertos de bus propios (`bus_ports` en `get_plc_hardware`: dispositivo, puerto, tipo, sistema de bus, dirección). `set_bus_port` crea o modifica uno, `remove_bus_port` lo elimina con sus conexiones. `connect_ports` y `disconnect_port` toman un puerto como `station:port` o `device:port`; un puerto sin sistema de bus se une al de su conexión. `plc_hardware` comprueba estos dispositivos como estaciones: una dirección usada dos veces, un dispositivo sin conectar, un puerto de otro tipo de bus. Los archivos AutomationML solo contienen estaciones.
@@ -1221,6 +1227,19 @@ colocarla en el editor; una macro de página se inserta como página nueva tras 
 (`page` de la respuesta). `make_macro` devuelve la macro de elementos de una página
 (`ids`) o de la página entera con las definiciones de símbolos, dispositivos, cables y
 artículos que usa, sin cambiar el proyecto.
+
+Una macro puede contener varios tipos de representación (`representations`):
+multifilar (sus propios elementos si `representation` no nombra otro tipo), unifilar,
+distribución de montaje (`panel_2d`) y preplanificación. `insert_macro` coloca el de la
+página: los elementos unifilares en una página de vista general, los elementos de la
+distribución en una distribución de montaje (en el armario que muestra, `items` de la
+respuesta), los elementos multifilares en cualquier otra página; con `segment` en lugar
+de `page` añade los equipos planificados a ese segmento de preplanificación (`planned`
+de la respuesta). Una página cuyo tipo no tiene la macro recibe los elementos propios de
+la macro; una distribución de montaje o un segmento la rechaza. `representation` de la
+respuesta nombra el tipo colocado. `set_macro_representation` devuelve la macro con un
+tipo añadido a partir de elementos de una página (`ids`), elementos de una distribución
+de montaje o los equipos planificados de un `segment`, sin cambiar el proyecto.
 
 La característica de anfitrión `parallel_cable_cores` confirma que los consumidores de
 conexiones físicas conservan los caminos distintos de núcleos paralelos dibujados. Los
