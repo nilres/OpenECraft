@@ -29,10 +29,6 @@ Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
-Align bottom	Aliniere jos
-Align left	Aliniere la stânga
-Align right	Aliniere la dreapta
-Align top	Aliniere sus
 Aluminium	Aluminiu
 Ambient temperature	Temperatură ambiantă
 Angle	Unghi
@@ -86,9 +82,7 @@ Catalog id	ID catalog
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
 Centimetre	Centimetru
-Centre horizontally	Centrare pe orizontală
 Centre point	Centru
-Centre vertically	Centrare pe verticală
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
@@ -175,6 +169,7 @@ Data type	Tip de date
 Datasheet	Fișă tehnică
 Date	Dată
 Daylight factor	Factor de lumină naturală
+Default	Implicit
 Default value	Valoare implicită
 Degree of protection	Grad de protecție
 Delete	Ștergere
@@ -285,6 +280,7 @@ Fuse	Siguranță fuzibilă
 General	General
 Generate	Generare
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Cutie de joncțiune a generatorului (aparat) la care merg șirurile, de acolo un cablu principal CC la fiecare invertor; gol: niciuna
+Geometry	Geometrie
 Gives up a subproject: its pages are unlocked again	Renunță la un subproiect: paginile sale sunt deblocate din nou
 Gland plate	Placă pentru presetupe
 Glare rating	Indice de orbire
@@ -340,6 +336,7 @@ Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
 Item ids (default: the whole page as a page macro)	ID-uri elemente (implicit: întreaga pagină ca macro de pagină)
+Items	Elemente
 Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
 Join the Discord server	Alătură-te serverului Discord
@@ -791,6 +788,7 @@ Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
 Signal type	Tip de semnal
+Signature	Semnătură
 Signed	Semnat
 Signed by {} on {}	Semnat de {} la {}
 Signed in as {}	Conectat ca {}
@@ -929,6 +927,7 @@ Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
 Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
+Unknown representation type: {}	Tip de reprezentare necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
 Unknown segment	Segment necunoscut
 Unknown segment: {}	Segment necunoscut: {}
@@ -990,7 +989,6 @@ left	spre stânga
 missing	lipsește
 mm	mm
 none	niciuna
-normal	normală
 not bonded	nelegat
 not connected	neconectat
 open	deschis

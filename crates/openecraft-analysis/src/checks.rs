@@ -135,7 +135,8 @@ pub fn builtin() -> Vec<Check> {
         })
         .on_pages(|prj, an, pages| {
             let limits = readability_limits(prj);
-            Ok(pages.iter().flat_map(|p| readability_on(prj, &an.index, &an.netlist, &an.open, *p, limits)).collect())
+            let cored = openecraft_core::netlist::CoredPages::new(prj, &an.netlist, &an.open);
+            Ok(pages.iter().flat_map(|p| readability_on(prj, &an.index, &an.netlist, &an.open, &cored, *p, limits, None)).collect())
         })
         .comparing(readability_limits),
         reading("moved_lines", tr_const!("Lines left by a move"), &[Area::Pages, Area::Rest], |prj, _| check_moved_lines(prj)),
@@ -312,7 +313,10 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
 /// the item it runs into; an error for a text below the least height.
 fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
     let limits = readability_limits(prj);
-    (0..prj.pages.len()).flat_map(|page_i| readability_on(prj, idx, nets, open, page_i, limits)).collect()
+    // A potential runs over every page: its number is found once, not on each of them.
+    let numbers = openecraft_core::wirenum::wire_numbers_by_page(prj, open);
+    let cored = openecraft_core::netlist::CoredPages::new(prj, nets, open);
+    (0..prj.pages.len()).flat_map(|page_i| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some(&numbers[page_i]))).collect()
 }
 
 /// The height of the capitals below which a text is warned of and the least one, and the
@@ -323,13 +327,16 @@ fn readability_limits(prj: &Project) -> (f32, f32, f32) {
 }
 
 /// The readability warnings of one page ([`check_readability`]): the entry of a run on some pages.
-fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, page_i: usize, (min_height, floor, clearance): (f32, f32, f32)) -> Vec<Issue> {
+/// `numbers`: the wire numbers of the page, when known; `cored`: the connections of the cable cores
+/// of each page, read with what they need of the project found once for all pages.
+#[allow(clippy::too_many_arguments)]
+fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, cored: &openecraft_core::netlist::CoredPages, page_i: usize, (min_height, floor, clearance): (f32, f32, f32), numbers: Option<&HashMap<u64, String>>) -> Vec<Issue> {
     use openecraft_core::issue;
     use openecraft_core::geom::P;
-    use openecraft_core::render::readability::{drawn, faults, findings, sheet, Clash, FaultKind};
+    use openecraft_core::render::readability::{drawn_with, faults, findings, sheet, Clash, FaultKind};
     let mut v: Vec<Issue> = Vec::new();
     if let Some(page) = prj.pages.get(page_i).filter(|pg| matches!(pg.kind, PageKind::Schematic | PageKind::Overview | PageKind::Graphic)) {
-        let d = drawn(prj, idx, nets, open, page_i);
+        let d = drawn_with(prj, idx, nets, open, page_i, &cored.on_page(page_i));
         let found = findings(&d, clearance);
         let faults = faults(&d, &sheet(prj, page_i), min_height, floor);
         if found.is_empty() && faults.is_empty() {
@@ -339,7 +346,14 @@ fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, pa
         // first of items sharing an id is the one named (collected backwards, it is kept).
         let symbols: HashMap<u64, &SymbolInst> = page.symbols.iter().rev().map(|s| (s.id, s)).collect();
         let wires: HashMap<u64, &Wire> = page.wires.iter().rev().map(|w| (w.id, w)).collect();
-        let numbers = openecraft_core::wirenum::wire_numbers(prj, open, Some(page_i));
+        let own;
+        let numbers = match numbers {
+            Some(n) => n,
+            None => {
+                own = openecraft_core::wirenum::wire_numbers(prj, open, Some(page_i));
+                &own
+            }
+        };
         let number_of = |w: &Wire| numbers.get(&w.id).cloned().unwrap_or_default();
         let first_text: HashMap<(u64, bool), usize> = d.texts.iter().enumerate().rev().map(|(i, t)| ((t.owner, t.symbol), i)).collect();
         let wire = |(owner, symbol): (u64, bool)| if symbol { None } else { wires.get(&owner).copied() };

@@ -29,10 +29,6 @@ Add link	Adicionar link
 Add to favorites	Adicionar aos favoritos
 Address	Endereço
 Administrator	Administrador
-Align bottom	Alinhar abaixo
-Align left	Alinhar à esquerda
-Align right	Alinhar à direita
-Align top	Alinhar acima
 Aluminium	Alumínio
 Ambient temperature	Temperatura ambiente
 Angle	Ângulo
@@ -86,9 +82,7 @@ Catalog id	ID do catálogo
 Category	Categoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa seus níveis, ex.: Motores / Estrela-triângulo
 Centimetre	Centímetro
-Centre horizontally	Centralizar horizontalmente
 Centre point	Centro
-Centre vertically	Centralizar verticalmente
 Centred	Centralizado
 Certificates	Certificados
 Change	Alteração
@@ -175,6 +169,7 @@ Data type	Tipo de dados
 Datasheet	Folha de dados
 Date	Data
 Daylight factor	Fator de luz do dia
+Default	Padrão
 Default value	Valor padrão
 Degree of protection	Grau de proteção
 Delete	Excluir
@@ -285,6 +280,7 @@ Fuse	Fusível
 General	Geral
 Generate	Gerar
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Caixa de junção do gerador (dispositivo) para onde vão as strings, daí um cabo principal CC para cada inversor; vazio: nenhuma
+Geometry	Geometria
 Gives up a subproject: its pages are unlocked again	Descarta um subprojeto: suas páginas são desbloqueadas novamente
 Gland plate	Placa de entrada de cabos
 Glare rating	Índice de ofuscamento
@@ -340,6 +336,7 @@ Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
 Item ids (default: the whole page as a page macro)	IDs dos itens (padrão: a página inteira como macro de página)
+Items	Itens
 Its MPP tracker (input), from 1	O seu rastreador MPP (entrada), a partir de 1
 Job	Ordem de serviço
 Join the Discord server	Entrar no servidor Discord
@@ -791,6 +788,7 @@ Sign out	Sair
 Sign the report	Assinar o relatório
 Signal lamp	Sinaleiro
 Signal type	Tipo de sinal
+Signature	Assinatura
 Signed	Assinado
 Signed by {} on {}	Assinado por {} em {}
 Signed in as {}	Conectado como {}
@@ -929,6 +927,7 @@ Unknown part: {}	Peça desconhecida: {}
 Unknown property: {}	Propriedade desconhecida: {}
 Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown report: {}	Relatório desconhecido: {}
+Unknown representation type: {}	Tipo de representação desconhecido: {}
 Unknown scheme: {}	Esquema desconhecido: {}
 Unknown segment	Segmento desconhecido
 Unknown segment: {}	Trecho desconhecido: {}
@@ -990,7 +989,6 @@ left	para a esquerda
 missing	ausente
 mm	mm
 none	nenhum
-normal	normal
 not bonded	não equipotencializado
 not connected	não conectado
 open	aberto

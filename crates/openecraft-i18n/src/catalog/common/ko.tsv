@@ -29,10 +29,6 @@ Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
-Align bottom	아래쪽 맞춤
-Align left	왼쪽 맞춤
-Align right	오른쪽 맞춤
-Align top	위쪽 맞춤
 Aluminium	알루미늄
 Ambient temperature	주위 온도
 Angle	각도
@@ -82,9 +78,7 @@ Catalog	카탈로그
 Catalog id	카탈로그 ID
 Category	범주
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	범주. \" / \"로 수준을 구분합니다. 예: 모터 / 스타-델타
-Centre horizontally	가로 가운데 맞춤
 Centre point	중심
-Centre vertically	세로 가운데 맞춤
 Centred	가운데
 Certificates	인증서
 Change	변경
@@ -170,6 +164,7 @@ Data type	데이터 유형
 Datasheet	데이터시트
 Date	날짜
 Daylight factor	주광률
+Default	기본
 Default value	기본값
 Degree of protection	보호 등급
 Delete	삭제
@@ -279,6 +274,7 @@ Fuse	퓨즈
 General	일반
 Generate	생성
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	스트링이 연결되는 접속함 (장치), 거기서 각 인버터로 직류 간선이 갑니다; 비어 있음: 없음
+Geometry	형상
 Gives up a subproject: its pages are unlocked again	하위 프로젝트를 포기합니다. 해당 페이지의 잠금이 다시 해제됩니다
 Gland plate	글랜드 플레이트
 Glare rating	눈부심 등급
@@ -333,6 +329,7 @@ Invalid segment name: {}	잘못된 세그먼트 이름: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	이 이름들의 소유자와 제휴하지 않았으며 그들의 승인이나 후원을 받지 않았습니다.
 Italic	기울임꼴
 Item ids (default: the whole page as a page macro)	항목 ID(기본값: 페이지 전체를 페이지 매크로로)
+Items	항목
 Its MPP tracker (input), from 1	해당 MPP 트래커 (입력), 1부터
 Job	작업
 Join the Discord server	Discord 서버 참여
@@ -783,6 +780,7 @@ Sign out	로그아웃
 Sign the report	보고서 서명
 Signal lamp	표시등
 Signal type	신호 유형
+Signature	서명
 Signed	서명됨
 Signed by {} on {}	{}이(가) {}에 서명
 Signed in as {}	{}(으)로 로그인됨
@@ -921,6 +919,7 @@ Unknown part: {}	알 수 없는 부품: {}
 Unknown property: {}	알 수 없는 속성: {}
 Unknown report step: {}	알 수 없는 보고서 단계: {}
 Unknown report: {}	알 수 없는 보고서: {}
+Unknown representation type: {}	알 수 없는 표현 유형: {}
 Unknown scheme: {}	알 수 없는 스키마: {}
 Unknown segment	알 수 없는 세그먼트
 Unknown segment: {}	알 수 없는 구간: {}
@@ -980,7 +979,6 @@ landscape	가로
 left	왼쪽
 missing	누락됨
 mm	mm
-normal	보통
 not bonded	본딩 안 됨
 not connected	연결되지 않음
 open	열림

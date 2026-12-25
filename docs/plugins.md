@@ -369,7 +369,10 @@ answer too, but it starts no program: it runs in a sandbox and may only do what 
 - **An AI agent (MCP)** can neither answer nor name a file in the folders of the plugins or the file of the answers,
   whatever `OPENECRAFT_MCP_ROOT` says. An agent that runs commands on this computer by itself is not held back by this.
 
-The Plugins pane of the editor does not ask yet.
+The editor asks in a window when it starts or when you load a plugin, with the same facts; its buttons take a click only after
+a second. The answers are the same file, so a plugin trusted in the editor also runs on the command line. The Plugins pane
+lists the plugins not started: **Answer…** opens the question again, also after a no, and **Do not trust any more** takes a
+loaded plugin out. The AI assistant and other agents connected to the editor can neither answer nor open the question.
 
 ### API versions
 
@@ -1155,6 +1158,18 @@ macro box (the answer's `macro_box`), as when placing it in the editor; a page m
 inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
 macro of items of a page (`ids`) or of the whole page with the symbol definitions,
 devices, cables and parts it uses, without changing the project.
+
+A macro may hold several representation types (`representations`): multi-line (its own
+items unless `representation` names another type), single-line, panel layout
+(`panel_2d`) and pre-planning. `insert_macro` places the one of the page: the
+single-line items on an overview page, the panel items on a mounting layout (into the
+enclosure it shows, the answer's `items`), the multi-line items on every other page;
+with `segment` instead of `page` it adds the planned devices to that pre-planning
+segment (the answer's `planned`). A page without its type in the macro takes the
+macro's own items; a mounting layout or a segment refuses it. The answer's
+`representation` names the type placed. `set_macro_representation` returns the macro
+with a type added from items of a page (`ids`), panel items of a mounting layout or the
+planned devices of a `segment`, without changing the project.
 
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running

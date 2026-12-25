@@ -29,10 +29,6 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
-Align bottom	下揃え
-Align left	左揃え
-Align right	右揃え
-Align top	上揃え
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
 Angle	角度
@@ -83,9 +79,7 @@ Catalog id	カタログ ID
 Category	カテゴリ
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centimetre	センチメートル
-Centre horizontally	左右中央揃え
 Centre point	中心
-Centre vertically	上下中央揃え
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -171,6 +165,7 @@ Data type	データ型
 Datasheet	データシート
 Date	日付
 Daylight factor	昼光率
+Default	既定
 Default value	既定値
 Degree of protection	保護等級
 Delete	削除
@@ -280,6 +275,7 @@ Fuse	ヒューズ
 General	全般
 Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	ストリングの接続先の接続箱 (デバイス)。そこから各インバーターへ直流幹線が通ります。空欄: なし
+Geometry	ジオメトリ
 Gives up a subproject: its pages are unlocked again	サブプロジェクトを破棄します。そのページのロックが再び解除されます
 Gland plate	グランドプレート
 Glare rating	グレア評価
@@ -334,6 +330,7 @@ Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
+Items	アイテム
 Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
@@ -784,6 +781,7 @@ Sign out	サインアウト
 Sign the report	報告書にサイン
 Signal lamp	表示灯
 Signal type	信号の種類
+Signature	サイン
 Signed	サイン済み
 Signed by {} on {}	{} が {} にサイン
 Signed in as {}	{} としてサインイン中
@@ -922,6 +920,7 @@ Unknown part: {}	不明な部品: {}
 Unknown property: {}	不明なプロパティ: {}
 Unknown report step: {}	不明なレポートステップ: {}
 Unknown report: {}	不明なレポート: {}
+Unknown representation type: {}	不明な表現タイプ: {}
 Unknown scheme: {}	不明なスキーム: {}
 Unknown segment	不明なセグメント
 Unknown segment: {}	不明な区間: {}
@@ -980,7 +979,6 @@ landscape	横
 left	左
 missing	なし
 mm	mm
-normal	標準
 not bonded	未ボンディング
 not connected	未接続
 open	開
