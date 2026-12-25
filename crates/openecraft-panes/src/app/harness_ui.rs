@@ -38,11 +38,13 @@ pub struct HarnessOut {
     pub errors: Vec<String>,
 }
 
-/// A member of a harness (D-AG26): a single wire by the key of its connection, or a line by its id.
-#[derive(Clone, Copy, Debug, PartialEq)]
+/// A member of a harness (D-AG26): a single wire by the key of its connection, a line by its id, or a connection of
+/// an older file that names no connection point, by its texts.
+#[derive(Clone, Debug, PartialEq)]
 pub enum Member {
     Wire(openecraft_core::netlist::ConnectionKey),
     Line(u64),
+    Older([String; 2]),
 }
 
 /// A click of the pane: one undo step each. A harness is addressed by its row and id: a step refuses a row that
@@ -194,14 +196,21 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                     let at = At { row: hi, id: session.prj.harnesses[hi].id, commands };
                     let stale = harness::stale(&session.prj, an);
                     let h = &session.prj.harnesses[hi];
-                    ui.collapsing(tr_fmt!("Connections ({})", h.wires.len() + h.lines.len()), |ui| {
+                    ui.collapsing(tr_fmt!("Connections ({})", h.wires.len() + h.lines.len() + h.connections.len()), |ui| {
                         egui::ScrollArea::vertical().id_salt("hlist").max_height(180.0).show(ui, |ui| {
                             let wires = h.wires.iter().map(|&k| {
                                 let [a, b] = harness::ends_of(&session.prj, k);
                                 (format!("{a} – {b}"), stale.iter().any(|(t, c)| *t == tag && *c == harness::key(&a, &b)), Member::Wire(k))
                             });
-                            let lines = h.lines.iter().map(|&id| (session.prj.cables.iter().find(|c| c.id == id).map_or_else(|| id.to_string(), |c| c.tag.clone()), false, Member::Line(id)));
-                            for (text, gone, member) in wires.chain(lines) {
+                            let lines = h.lines.iter().map(|&id| {
+                                let cable = session.prj.cables.iter().find(|c| c.id == id);
+                                (cable.map_or_else(|| id.to_string(), |c| c.tag.clone()), cable.is_none(), Member::Line(id))
+                            });
+                            let older = h.connections.iter().map(|c| {
+                                let ends = harness::texts(c);
+                                (format!("{} – {}", ends[0], ends[1]), stale.iter().any(|(t, c)| *t == tag && *c == ends), Member::Older(ends))
+                            });
+                            for (text, gone, member) in wires.chain(lines).chain(older) {
                                 ui.horizontal(|ui| {
                                     ui.monospace(text);
                                     if gone {
@@ -365,12 +374,13 @@ pub fn harness_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         .map(|()| None),
         Step::Unassign(row, id, member) => edit_copy(session, "unassign_harness_connection", |prj| {
             let h = at_mut(prj, row, id)?;
-            let before = h.wires.len() + h.lines.len();
+            let before = h.wires.len() + h.lines.len() + h.connections.len();
             match member {
                 Member::Wire(key) => h.wires.retain(|k| *k != key),
                 Member::Line(line) => h.lines.retain(|l| *l != line),
+                Member::Older(ends) => h.connections.retain(|c| harness::texts(c) != ends),
             }
-            if h.wires.len() + h.lines.len() == before {
+            if h.wires.len() + h.lines.len() + h.connections.len() == before {
                 return Err(tr("Unknown connection").to_string());
             }
             Ok(())

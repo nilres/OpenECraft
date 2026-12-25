@@ -161,10 +161,10 @@ fn taking_a_connection_out_is_one_named_step_and_a_connection_that_is_gone_is_re
     let (i, id) = row(&session, "-WH1");
     let n = session.prj.harnesses[i].wires.len();
     let k = Member::Wire(session.prj.harnesses[i].wires[0]);
-    refused(&mut session, Step::Unassign(i, id + 1, k));
+    refused(&mut session, Step::Unassign(i, id + 1, k.clone()));
     refused(&mut session, Step::Unassign(i, id, Member::Wire("999001:0-999002:1".parse().unwrap())));
     refused(&mut session, Step::Unassign(i, id, Member::Line(999_001)));
-    one_step(&mut session, "unassign_harness_connection", |s| step(s, Step::Unassign(i, id, k))).unwrap();
+    one_step(&mut session, "unassign_harness_connection", |s| step(s, Step::Unassign(i, id, k.clone()))).unwrap();
     assert_eq!(session.prj.harnesses[i].wires.len(), n - 1);
     refused(&mut session, Step::Unassign(i, id, k));
 }
@@ -385,4 +385,16 @@ fn a_tag_with_blanks_around_it_of_a_file_gets_its_own_message() {
     let (i, id) = row(&session, "-WH2 ");
     let err = step(&mut session, Step::Store(i, id)).unwrap_err();
     assert!(err.contains("blanks"), "{err}");
+}
+
+#[test]
+fn a_connection_of_an_older_file_that_names_nothing_is_taken_out() {
+    let mut session = session();
+    let (i, id) = row(&session, "-WH1");
+    let ends = ["-K99:1".to_string(), "-X99:2".to_string()];
+    session.prj.test_edit().harnesses[i].connections.push(ends.clone().map(Into::into));
+    session.commit(true);
+    one_step(&mut session, "unassign_harness_connection", |s| step(s, Step::Unassign(i, id, Member::Older(ends.clone())))).unwrap();
+    assert!(session.prj.harnesses[i].connections.is_empty());
+    refused(&mut session, Step::Unassign(i, id, Member::Older(ends)));
 }

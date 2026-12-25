@@ -126,3 +126,16 @@ fn harness_wires_follow_symbols_given_new_ids() {
     h.remap_wires(|id| [(5, 50), (6, 60)].into_iter().find(|(old, _)| *old == id).map(|(_, new)| new));
     assert_eq!(h.wires, vec!["50:0-60:1".parse::<ConnectionKey>().unwrap()], "a wire to a symbol without a new id leaves");
 }
+
+#[test]
+fn the_connections_of_a_deleted_cable_stay_in_its_harness() {
+    let mut prj = demo_project();
+    let index = prj.cables.iter().position(|c| c.tag == "-W1").unwrap();
+    let id = prj.cables[index].id;
+    let keys: Vec<ConnectionKey> = prj.cables[index].core_rows.iter().filter_map(|r| r.connection).collect();
+    openecraft_core::harness::assign_line(&mut prj, id, "-WH1");
+    openecraft_core::ops::remove_cable(&mut prj, index);
+    let h = prj.harnesses.iter().find(|h| h.tag == "-WH1").unwrap();
+    assert!(h.lines.is_empty());
+    assert!(!keys.is_empty() && keys.iter().all(|k| h.wires.contains(k)));
+}
