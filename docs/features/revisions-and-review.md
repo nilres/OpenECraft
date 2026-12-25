@@ -163,8 +163,8 @@ A merge with conflicts stays under way: the pane lists the files, which keep the
 are kept but not written to the files. For each value both sides changed it shows the object, the property, the value before
 and those of both branches: take a side for each, then *Finish the merge* writes the files, checks the project and commits. What
 only one side changed is merged without a question. For a page or an object that one side deleted and the other changed you
-choose whether it stays. When both sides gave one tag or number to different objects, the pane shows first what each becomes
-or why it stays. A file that is not of the project is left to git (`git add`) and has to be resolved first. A hook that refuses
+choose whether it stays: its property values, the data of its device and its structure come back with it. When both sides gave one tag or number to different objects, the pane shows first what each becomes
+or why it stays. A file that is not of the project is left to git (`git add`) and has to be resolved first; the sides you took stay. A hook that refuses
 the commit changes nothing, and your choices stay. *Take the merge back* puts the files and the branch back as they were, also
 after choices; or finish the merge with git, and your edits go with the next commit. A project you open during a merge keeps your
 edits back too, but one with git's conflict marks in its files does not open: take that merge back with `git merge --abort`. A merge

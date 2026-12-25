@@ -175,9 +175,9 @@ Una fusión con conflictos sigue en curso: el panel lista los archivos, que cons
 se conservan sin escribirse en los archivos. Para cada valor que cambiaron los dos lados muestra el objeto, la propiedad, el
 valor anterior y los de las dos ramas: elija un lado para cada uno y *Terminar la fusión* escribe los archivos, comprueba el proyecto
 y hace el commit. Lo que cambió un solo lado se fusiona sin preguntar. Con una página o un objeto que un lado eliminó y el otro cambió,
-usted elige si se queda. Cuando los dos lados dieron una designación o un número a objetos distintos, el panel muestra primero en qué
+usted elige si se queda: sus valores de propiedades, los datos de su dispositivo y su estructura vuelven con él. Cuando los dos lados dieron una designación o un número a objetos distintos, el panel muestra primero en qué
 se convierte cada uno o por qué se queda. Un archivo que no es del proyecto se deja a git (`git add`) y hay que resolverlo
-primero. Un hook que rechaza el commit no cambia nada, y su elección se conserva. *Deshacer la fusión* deja los archivos y la rama
+primero; los lados elegidos se conservan. Un hook que rechaza el commit no cambia nada, y su elección se conserva. *Deshacer la fusión* deja los archivos y la rama
 como antes, también después de elegir; o termine la fusión con git, y sus cambios van en el siguiente commit. Un proyecto que abra
 durante una fusión también retiene sus cambios, pero uno con marcas de conflicto de git en sus archivos no se abre: deshaga esa fusión
 con `git merge --abort`. Una fusión iniciada fuera del panel con el proyecto abierto no retiene nada. Un rebase o un cherry-pick se deja

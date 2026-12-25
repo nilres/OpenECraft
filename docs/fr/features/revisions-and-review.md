@@ -184,9 +184,10 @@ Une fusion avec des conflits reste en cours : le volet liste les fichiers, qui g
 et vos modifications sont gardées sans être écrites dans les fichiers. Pour chaque valeur que les deux
 côtés ont modifiée, il montre l'objet, la propriété, la valeur d'avant et celles des deux branches : choisissez un côté pour chacune,
 puis *Terminer la fusion* écrit les fichiers, vérifie le projet et fait le commit. Ce qu'un seul côté a modifié est fusionné sans
-question. Pour une page ou un objet qu'un côté a supprimé et que l'autre a modifié, vous choisissez s'il reste. Quand les deux côtés
+question. Pour une page ou un objet qu'un côté a supprimé et que l'autre a modifié, vous choisissez s'il reste : ses valeurs de propriétés, les données
+de son appareil et sa structure reviennent avec lui. Quand les deux côtés
 ont donné un repère ou un numéro à des objets différents, le volet montre d'abord ce que chacun devient ou pourquoi il reste. Un
-fichier qui n'est pas du projet est laissé à git (`git add`) et doit être résolu d'abord. Un hook qui refuse le commit ne change rien,
+fichier qui n'est pas du projet est laissé à git (`git add`) et doit être résolu d'abord ; les côtés choisis restent. Un hook qui refuse le commit ne change rien,
 et vos choix restent. *Annuler la fusion* remet les fichiers et la branche comme avant, même après des choix ; ou terminez la
 fusion avec git, et vos modifications vont dans le prochain commit. Un projet que vous ouvrez pendant une fusion retient aussi vos
 modifications, mais celui dont les fichiers portent les marques de conflit de git ne s'ouvre pas : annulez cette fusion avec

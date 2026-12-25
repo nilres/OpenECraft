@@ -185,9 +185,9 @@ Ein Merge mit Konflikten bleibt im Gang: Das Fenster listet die Dateien, die vor
 Seiten geändert haben, zeigt es das Objekt, die Eigenschaft, den Wert davor und die beider Zweige: Wählen Sie jeweils eine Seite,
 dann schreibt *Merge abschließen* die Dateien, prüft das Projekt und macht den Commit. Was nur eine Seite geändert hat, wird ohne
 Frage zusammengeführt. Bei einer Seite oder einem Objekt, das der eine Zweig gelöscht und der andere geändert hat, wählen Sie, ob es
-bleibt. Haben beide Seiten ein Kennzeichen oder eine Nummer verschiedenen Objekten gegeben, zeigt das Fenster zuerst, was
+bleibt: Seine Eigenschaftswerte, die Daten seines Betriebsmittels und seine Struktur kommen mit ihm zurück. Haben beide Seiten ein Kennzeichen oder eine Nummer verschiedenen Objekten gegeben, zeigt das Fenster zuerst, was
 daraus wird oder warum es bleibt. Eine Datei, die nicht zum Projekt gehört, bleibt git überlassen (`git add`) und muss zuerst gelöst
-werden. Ein Hook, der den Commit ablehnt, ändert nichts, und Ihre Wahl bleibt. *Merge zurücknehmen* setzt die Dateien und den Zweig
+werden; die gewählten Seiten bleiben. Ein Hook, der den Commit ablehnt, ändert nichts, und Ihre Wahl bleibt. *Merge zurücknehmen* setzt die Dateien und den Zweig
 auf den Stand davor zurück, auch nach einer Wahl; oder schließen Sie den Merge mit git ab, und Ihre Änderungen kommen in den nächsten
 Commit. Auch ein Projekt, das Sie während eines Merge öffnen, hält Ihre Änderungen zurück; eines mit Konfliktmarken von git in den Dateien
 lässt sich aber nicht öffnen: Nehmen Sie diesen Merge mit `git merge --abort` zurück. Ein Merge, der außerhalb des Fensters gestartet

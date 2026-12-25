@@ -261,18 +261,24 @@ As built:
   (`merge/choices.rs`); without choices it does what the merge driver does. So the marks git wrote into a file and a missing
   driver do not matter. A page and its drawing are one conflict when one side deleted the page. A file of records that one side
   emptied, and git so deleted, is merged record by record.
+- An object or page that stays although one side deleted it gets back what that deletion took from files git merges without a
+  conflict (`merge::bring_back`): its property values, the data and the name of its device, its rows of the structure and its
+  place among the pages. What the deleting side still has and changed on purpose stays as that side has it.
 - `openecraft_git::conflicts` reads the sides from the index and the two commits. Every conflict needs a choice of the user:
-  nothing has a side beforehand, and nothing is offered for all at once.
+  nothing has a side beforehand, and nothing is offered for all at once. The choices stay for the conflicts of the same merge
+  that did not change, as after a `git add` of another file. The values of a deleted page include its drawing, and values that
+  begin alike are shown from the first line that differs.
 - `finish` builds the merge in an index of its own, checks that tree as a commit of the pane is checked (PR 4), writes the
   files last and commits with `git commit`. After an error, a hook that refuses or *Cancel* the files are put back, so the choices
-  stay and the merge can still be taken back. A file that is not as git left it is never written over.
+  stay and the merge can still be taken back; one file that cannot be put back keeps no other from it. A file that is not as git left it is never written over.
 - The question of `foreign` comes first, as elsewhere. The commit runs the hooks the user allowed.
 - Tags and wire numbers both sides gave to different objects are given again on the incoming side as `merge_renumber` does
   it (`merge_check::give_again`, now shared). The pane shows the new values and those that stay, with the reason, before anything
   is written. The history has no line for them: a later merge takes them for typed.
 - A file that is not of the project, its history, its snapshots and embedded files are left to git and block finishing, as does
   a file the driver refuses (a newer format, a client number taken twice, JSON that does not parse on a side).
-- A project opened during a merge holds its writes until `MERGE_HEAD` is gone, and says so. `MERGE_HEAD` is looked up without
+- A project folder or split project opened during a merge holds its writes until `MERGE_HEAD` is gone, and says so; a single
+  project file is saved as ever. `MERGE_HEAD` is looked up without
   running git (`store::merge_under_way`).
 - The merge is no undo step: the session reads it as changes of another program. Edits made while it waited are made again on it
   and can be undone. The commit itself is undone with git.
@@ -333,6 +339,8 @@ Left of PR 9:
   extension of git LFS changed them.
 - The check before a pull covers the project of the pane. Other projects in the same repository are merged without one, and an
   open one takes their files as changed by another program.
+- What a deletion took from other files comes back only for sides of today's file layout; an older one holds the property values
+  in its index. A cable or an item of a layout space deleted by itself is an object of its own and stays deleted.
 - git before 2.33 does not note what a merge left (`AUTO_MERGE`): *Take the merge back* is not offered there.
 - A file git ignores is kept from a pull that only moves the branch on. A pull that merges writes over it when the remote has a
   file of that name, as git does.
