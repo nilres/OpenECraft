@@ -846,7 +846,7 @@ struct Reader<'a> {
     tees: junctions::Tees<'a>,
     paths: paths::Paths,
     unread: Rows,
-    pos: Vec<crate::parts::vec3::V3>,
+    pos: Vec<[f32; 3]>,
     points: crate::model::connection::Index<'a>,
     joints: crate::strips::Joints,
 }
