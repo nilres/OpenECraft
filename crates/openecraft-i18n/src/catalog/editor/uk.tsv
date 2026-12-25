@@ -273,6 +273,7 @@ Arrow at the end	Стрілка в кінці
 Arrow at the start	Стрілка на початку
 As a click on the page: a switch changes over, a push button is pressed for a moment	Як клацання на сторінці: вимикач перемикається, кнопка натискається на мить
 As defined by the check	Як визначено перевіркою
+As files beside the drawing	Файлами поруч із кресленням
 As in the project	Як у проєкті
 As set all year	Як задано протягом усього року
 As set for the device	Як задано для пристрою
@@ -363,6 +364,7 @@ Boundary	Межа
 Boxes	Коробки
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Відключна здатність щодо струму короткого замикання на кожному захисному пристрої мережі, вимкнення за найменшого струму замикання в кінці його кола, стійкість кабелів до короткого замикання та селективність із пристроєм, розташованим вище за схемою.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Міст: чотири проводи; з'єднання надходить з одного боку і йде до трьох інших, спочатку до протилежного
+Bring forward	Перемістити вперед
 Bring to front	На передній план
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Переносить вікна панелей на монітор головного вікна (після від'єднання монітора)
 Build {}	Збірка {}
@@ -383,6 +385,8 @@ Busbar systems in the duct and rail totals	Системи збірних шин 
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
 By tag order: the end whose device tag comes first	За порядком позначень: кінець, позначення пристрою якого йде першим
 Byte order mark	Мітка порядку байтів (BOM)
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	Програми САПР показують рамку замість зображення, OpenECraft знову зчитує зображення
+CAD programs show the pictures and can move them	Програми САПР показують зображення і можуть їх переміщувати
 CCF	CCF
 CSV or Excel	CSV або Excel
 CSV or JSON from another system; known numbers are updated	CSV або JSON з іншої системи; відомі номери оновлюються
@@ -411,6 +415,8 @@ Card	Плата
 Cards without station: {}	Плати без станції: {}
 Cell temperatures of the strings	Температури елементів ланцюжків
 Centre	Центр
+Centre on horizontal axis	Центрувати на горизонтальній осі
+Centre on vertical axis	Центрувати на вертикальній осі
 Chain: outgoing points to the next page, incoming points to the previous one	Ланцюжок: вихідні точки на наступну сторінку, вхідні на попередню
 Change project properties of the selected projects	Змінити властивості вибраних проєктів
 Change request	Запит на зміну
@@ -464,6 +470,7 @@ Choices	Варіанти вибору
 Choices (separated by commas)	Варіанти вибору (через кому)
 Choose	Вибрати
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
+Choose a fill first: a shape without a fill needs its outline	Спочатку виберіть заповнення: фігурі без заповнення потрібен контур
 Choose a model of the service	Виберіть модель служби
 Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
 Choose a room first: floor-standing parts go on its floor.	Спочатку виберіть приміщення: вироби, що стоять на підлозі, ставляться на його підлогу.
@@ -508,6 +515,7 @@ Click start and end point	Клацніть початкову й кінцеву 
 Click start and end point, then a point on the arc	Клацніть початкову й кінцеву точки, потім точку на дузі
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Клацніть центр, початкову точку і кінцеву точку сектора (проти годинникової стрілки) · Esc або правий клік для завершення
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Клацніть вершини; подвійне клацання, Enter або клацання правою кнопкою завершує лінію, клацання по першій точці замикає її
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Клацніть вершини; подвійне клацання, Enter, клацання правою кнопкою або клацання по першій точці замикає багатокутник
 Click the corners of a machine or building, double-click to finish	Клацайте кути машини або будівлі, двічі клацніть для завершення
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Клацайте по кутах межі ділянки · по першому, подвійне клацання або Enter: замкнути · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Клацайте кінці внутрішніх стін; кожне клацання починає наступну, кінці біля стіни прилипають до неї. Esc, Enter або подвійне клацання завершують ланцюжок, повторний Esc — інструмент.
@@ -550,10 +558,10 @@ Close door	Закрити двері
 Close page tab	Закрити вкладку сторінки
 Close project	Закрити проєкт
 Close shared project	Закрити спільний проєкт
-Closed / filled	Замкнений / заповнений
 Closed arrow	Закрита стрілка
 Closed curve	Замкнена крива
 Closed segment	Закрита ділянка
+Closed shape	Замкнена фігура
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
 Closes the project, asking to save unsaved changes, and shows the welcome page	Закриває проєкт, пропонуючи зберегти незбережені зміни, і показує початкову сторінку
@@ -731,7 +739,6 @@ Daylight of the plot	Денне світло ділянки
 Daylight over the year	Денне світло протягом року
 Dead	Без напруги
 Decimals	Десяткові знаки
-Default	За замовчуванням
 Default ({})	За замовчуванням ({})
 Default for new projects	Типово для нових проєктів
 Default label	Стандартна мітка
@@ -748,9 +755,7 @@ Delete air-termination rod	Видалити блискавкоприймальн
 Delete cable (its wires are removed from it)	Видалити кабель (його проводи буде вилучено з нього)
 Delete comment	Видалити коментар
 Delete completely	Видалити повністю
-Delete connection point	Видалити точку підключення
 Delete earth electrode	Видалити заземлювач
-Delete element	Видалити елемент
 Delete enclosure	Видалити корпус
 Delete enclosure {} with everything placed in it?	Видалити корпус {} з усім, що в ньому розміщено?
 Delete group	Видалити групу
@@ -1005,6 +1010,10 @@ Enter a user name: other users see it on your locks.	Введіть ім’я к
 Enter coordinates	Ввести координати
 Enter coordinates…	Ввести координати…
 Entry	Запис
+Equal centre distances horizontally	Рівні відстані між центрами по горизонталі
+Equal centre distances vertically	Рівні відстані між центрами по вертикалі
+Equal gaps horizontally	Рівні проміжки по горизонталі
+Equal gaps vertically	Рівні проміжки по вертикалі
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Розрахункова температура повітря перед монтажною панеллю (втрати потужності пристроїв, клімат)
 Estimated from the luminous flux of its part	Оцінено за світловим потоком його виробу
@@ -1078,6 +1087,8 @@ File of another system (connector)	Файл іншої системи (коне�
 File {}	Файл {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файли інших систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заповнити
+Fill and stroke	Заповнення та штрих
+Fill:	Заповнення:
 Filled	Заповнений
 Filled arrow	Залита стрілка
 Filter by kind, key or standard	Фільтр за видом, ключем або стандартом
@@ -1348,6 +1359,7 @@ In development: not released yet	У розробці: ще не випущено
 In emergency operation	В аварійному режимі
 In every section counting starts again after the section number (2.3.1).	У кожному розділі лічба починається знову після номера розділу (2.3.1).
 In half of the hours	У половині годин
+In one file with placeholders	В одному файлі із заповнювачами
 In review	На перевірці
 In strip order; PE and other non-numeric terminals keep their designation	У порядку колодки; PE та інші нечислові клеми зберігають своє позначення
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	У браузері працюють лише служби, які дозволяють запити з вебсторінок (Anthropic дозволяє; для Ollama задайте OLLAMA_ORIGINS).
@@ -2002,6 +2014,7 @@ Optional	Необов'язковий
 Options	Параметри
 Orbit direction	Напрямок обертання
 Orbit the 3D view	Обертати 3D-вигляд
+Order	Порядок
 Ordinary cable	Звичайний кабель
 Origin	Походження
 Origin of the plant	Початок координат установки
@@ -2127,6 +2140,7 @@ Pick a room in the lighting view first	Спершу виберіть примі�
 Pick a room or a luminaire in the lighting view	Виберіть приміщення або світильник у вигляді освітлення
 Picks it in the lighting view	Вибирає його у вигляді освітлення
 Picture of	Зображення з
+Pictures of the symbol	Зображення символу
 Pie of a circle: centre, start point and end point	Сектор кола: центр, початкова точка і кінцева точка
 Pin to the top of the list	Закріпити вгорі списку
 Pin to {}	Закріпити за {}
@@ -2197,7 +2211,6 @@ Points	Точки
 Points of the centre line	Точки осьової лінії
 Polygon	Багатокутник
 Polyline	Ламана
-Polyline / rectangle	Ламана / прямокутник
 Port	Порт
 Port A	Порт A
 Port B	Порт B
@@ -2660,6 +2673,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Півколо
 Semicolon	Крапка з комою
 Send	Надіслати
+Send backward	Перемістити назад
 Send to back	На задній план
 Separator	Сепаратор
 Separator text	Текст-роздільник
@@ -2864,6 +2878,7 @@ Strip along the walls that is no part of the working plane	Смуга вздов
 Strip on the rail	Колодка на рейці
 Strip {} mm	Зачистити {} мм
 Strips / plugs	Колодки / штекери
+Stroke:	Штрих:
 Structure (IEC 81346)	Структура (IEC 81346)
 Structure (function / location)…	Структура (функція / розташування)…
 Structure box	Рамка структури
@@ -2919,7 +2934,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Синхронізувати
 Synchronize function texts	Синхронізувати тексти функцій
 Synchronize project parts from database	Синхронізувати вироби проєкту з бази даних
-T Text	T Текст
 T-connections	T-з'єднання
 Tab	Табуляція
 Table import failed: {}	Помилка імпорту таблиці: {}
@@ -3261,6 +3275,7 @@ Title blocks, plot frames and page templates	Основні написи, рам
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основні написи, схеми звітів і рамки, спільні для всіх проєктів на сервері виробів (Вироби › Сервер виробів)
 Title or standard, e.g. VDE 0100-600	Назва або стандарт, наприклад VDE 0100-600
 To do	До виконання
+To the element selected first	За елементом, вибраним першим
 Toggle corner direction while drawing wires	Перемикати напрямок кута під час малювання проводів
 Toggle routing around symbols (wire tool)	Увімкнути / вимкнути обхід символів (інструмент «Провід»)
 Too bright	Занадто яскраво
@@ -3906,10 +3921,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: слотів – {}, порти {}
 {}: {} terminals renumbered	{}: перенумеровано клем: {}
 {}: {} wires, {} m wire in total	{}: проводів – {}, усього {} м проводу
-— Line	— Лінія
-• Connection point	• Точка підключення
-○ Circle	○ Коло
-☐ Rect	☐ Прямокутник
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Конфлікти: змінено в проєкті та в іншій системі після останнього експорту; позначені конфлікти буде перезаписано
 ⚠ conflict	⚠ конфлікт
 ✔ All items are mounted.	✔ Усі елементи встановлено.
@@ -3927,7 +3938,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR-код
 ➕ Rectangle	➕ Прямокутник
 ➕ Text	➕ Текст
-⬉ Select	⬉ Вибрати
 🌐 Parts server	🌐 Сервер виробів
 📁 Project parts ({})	📁 Вироби проєкту ({})
 📊 Fluid netlist	📊 Список гідропневматичних мереж

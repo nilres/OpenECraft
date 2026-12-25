@@ -273,6 +273,7 @@ Arrow at the end	Freccia alla fine
 Arrow at the start	Freccia all'inizio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Come un clic sulla pagina: un interruttore commuta, un pulsante viene premuto per un istante
 As defined by the check	Come definito dalla verifica
+As files beside the drawing	Come file accanto al disegno
 As in the project	Come nel progetto
 As set all year	Come impostate tutto l'anno
 As set for the device	Come impostato per il dispositivo
@@ -363,6 +364,7 @@ Boundary	Confine
 Boxes	Scatole
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Potere di interruzione rispetto alla corrente di cortocircuito di ogni dispositivo di protezione della rete, interruzione alla corrente di guasto minima alla fine del suo circuito, tenuta al cortocircuito dei cavi e selettività con il dispositivo a monte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quattro conduttori; il collegamento entra da un lato e va agli altri tre, prima al lato opposto
+Bring forward	Porta avanti
 Bring to front	Porta in primo piano
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Porta le finestre dei riquadri sul monitor della finestra principale (dopo che un monitor è stato scollegato)
 Build {}	Build {}
@@ -383,6 +385,8 @@ Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canal
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
 By tag order: the end whose device tag comes first	Per ordine delle sigle: l'estremità la cui sigla viene prima
 Byte order mark	Byte order mark
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	I programmi CAD mostrano un riquadro al posto di un'immagine, OpenECraft rilegge l'immagine
+CAD programs show the pictures and can move them	I programmi CAD mostrano le immagini e possono spostarle
 CCF	CCF
 CSV or Excel	CSV o Excel
 CSV or JSON from another system; known numbers are updated	CSV o JSON da un altro sistema; i numeri noti vengono aggiornati
@@ -411,6 +415,8 @@ Card	Scheda
 Cards without station: {}	Schede senza stazione: {}
 Cell temperatures of the strings	Temperature di cella delle stringhe
 Centre	Centro
+Centre on horizontal axis	Centra sull'asse orizzontale
+Centre on vertical axis	Centra sull'asse verticale
 Chain: outgoing points to the next page, incoming points to the previous one	Catena: punti uscenti alla pagina successiva, punti entranti alla precedente
 Change project properties of the selected projects	Modifica le proprietà di progetto dei progetti selezionati
 Change request	Richiesta di modifica
@@ -464,6 +470,7 @@ Choices	Scelte
 Choices (separated by commas)	Scelte (separate da virgole)
 Choose	Scegli
 Choose a cabinet first: mounting planes divide its inside.	Scegliere prima un armadio: i piani di montaggio ne dividono l'interno.
+Choose a fill first: a shape without a fill needs its outline	Scegliere prima un riempimento: una forma senza riempimento ha bisogno del suo contorno
 Choose a model of the service	Scegli un modello del servizio
 Choose a revision, a checkpoint or a project file to compare the project with.	Scegli una revisione, un punto di controllo o un file di progetto con cui confrontare il progetto.
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
@@ -508,6 +515,7 @@ Click start and end point	Fai clic sul punto iniziale e finale
 Click start and end point, then a point on the arc	Fare clic sul punto iniziale e su quello finale, poi su un punto dell'arco
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Fai clic sul centro, sul punto iniziale e sul punto finale del settore (senso antiorario) · Esc o clic destro per terminare
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Fare clic sui vertici; doppio clic, Invio o clic destro termina la linea, un clic sul primo punto la chiude
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Fai clic sui vertici; doppio clic, Invio, clic destro o un clic sul primo punto chiude il poligono
 Click the corners of a machine or building, double-click to finish	Fai clic sugli angoli di una macchina o di un edificio, doppio clic per terminare
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clicca sui vertici del confine del lotto · clicca sul primo, doppio clic o Invio: chiudi · Backspace: indietro · Esc: termina
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Fai clic sulle estremità delle pareti interne; ogni clic inizia la successiva, le estremità vicine a una parete vi si agganciano. Esc, Invio o un doppio clic terminano la catena, di nuovo Esc lo strumento.
@@ -550,10 +558,10 @@ Close door	Chiudi porta
 Close page tab	Chiudi scheda pagina
 Close project	Chiudi progetto
 Close shared project	Chiudi progetto condiviso
-Closed / filled	Chiuso / pieno
 Closed arrow	Freccia chiusa
 Closed curve	Curva chiusa
 Closed segment	Tratto bloccato
+Closed shape	Forma chiusa
 Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
 Closes the project, asking to save unsaved changes, and shows the welcome page	Chiude il progetto, chiedendo di salvare le modifiche non salvate, e mostra la pagina iniziale
@@ -732,7 +740,6 @@ Daylight of the plot	Luce diurna del lotto
 Daylight over the year	Luce diurna nell'arco dell'anno
 Dead	Fuori tensione
 Decimals	Decimali
-Default	Predefinito
 Default ({})	Predefinito ({})
 Default for new projects	Predefinito per i nuovi progetti
 Default label	Etichetta predefinita
@@ -749,9 +756,7 @@ Delete air-termination rod	Elimina asta di captazione
 Delete cable (its wires are removed from it)	Elimina cavo (i suoi conduttori vengono rimossi)
 Delete comment	Elimina commento
 Delete completely	Elimina completamente
-Delete connection point	Elimina punto di connessione
 Delete earth electrode	Elimina dispersore
-Delete element	Elimina elemento
 Delete enclosure	Elimina armadio
 Delete enclosure {} with everything placed in it?	Eliminare l'armadio {} con tutto ciò che vi è posizionato?
 Delete group	Elimina gruppo
@@ -1006,6 +1011,10 @@ Enter a user name: other users see it on your locks.	Immetti un nome utente: gli
 Enter coordinates	Inserisci coordinate
 Enter coordinates…	Inserisci coordinate…
 Entry	Voce
+Equal centre distances horizontally	Interassi uguali in orizzontale
+Equal centre distances vertically	Interassi uguali in verticale
+Equal gaps horizontally	Spazi uguali in orizzontale
+Equal gaps vertically	Spazi uguali in verticale
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura dell'aria stimata davanti alla piastra di montaggio (potenza dissipata dei dispositivi, clima)
 Estimated from the luminous flux of its part	Stimata in base al flusso luminoso del suo articolo
@@ -1079,6 +1088,8 @@ File of another system (connector)	File di un altro sistema (connettore)
 File {}	File {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
+Fill and stroke	Riempimento e contorno
+Fill:	Riempimento:
 Filled	Pieno
 Filled arrow	Freccia piena
 Filter by kind, key or standard	Filtra per tipo, chiave o norma
@@ -1349,6 +1360,7 @@ In development: not released yet	In sviluppo: non ancora rilasciata
 In emergency operation	In funzionamento di emergenza
 In every section counting starts again after the section number (2.3.1).	In ogni sezione il conteggio ricomincia dopo il numero della sezione (2.3.1).
 In half of the hours	Nella metà delle ore
+In one file with placeholders	In un unico file con segnaposto
 In review	In revisione
 In strip order; PE and other non-numeric terminals keep their designation	Nell'ordine della morsettiera; PE e gli altri morsetti non numerici mantengono la loro designazione
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Nel browser funzionano solo i servizi che accettano richieste da pagine web (Anthropic sì; per Ollama imposta OLLAMA_ORIGINS).
@@ -2003,6 +2015,7 @@ Optional	Facoltativa
 Options	Opzioni
 Orbit direction	Direzione di rotazione
 Orbit the 3D view	Ruotare la vista 3D
+Order	Ordine
 Ordinary cable	Cavo normale
 Origin	Origine
 Origin of the plant	Origine dell'impianto
@@ -2128,6 +2141,7 @@ Pick a room in the lighting view first	Scegliere prima un locale nella vista ill
 Pick a room or a luminaire in the lighting view	Scegliere un locale o un apparecchio di illuminazione nella vista illuminazione
 Picks it in the lighting view	Lo sceglie nella vista illuminazione
 Picture of	Immagine di
+Pictures of the symbol	Immagini del simbolo
 Pie of a circle: centre, start point and end point	Settore circolare: centro, punto iniziale e punto finale
 Pin to the top of the list	Fissa in cima all'elenco
 Pin to {}	Fissa a {}
@@ -2198,7 +2212,6 @@ Points	Punti
 Points of the centre line	Punti dell'asse
 Polygon	Poligono
 Polyline	Polilinea
-Polyline / rectangle	Polilinea / rettangolo
 Port	Porta
 Port A	Porta A
 Port B	Porta B
@@ -2661,6 +2674,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Semicerchio
 Semicolon	Punto e virgola
 Send	Invia
+Send backward	Porta indietro
 Send to back	Porta in secondo piano
 Separator	Separatore
 Separator text	Testo separatore
@@ -2865,6 +2879,7 @@ Strip along the walls that is no part of the working plane	Fascia lungo le paret
 Strip on the rail	Morsettiera sulla guida
 Strip {} mm	Spelatura {} mm
 Strips / plugs	Morsettiere / connettori
+Stroke:	Contorno:
 Structure (IEC 81346)	Struttura (IEC 81346)
 Structure (function / location)…	Struttura (funzione / luogo)…
 Structure box	Riquadro di struttura
@@ -2920,7 +2935,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Sincronizza
 Synchronize function texts	Sincronizza testi di funzione
 Synchronize project parts from database	Sincronizza articoli del progetto dal database
-T Text	T Testo
 T-connections	Giunzioni a T
 Tab	Tabulazione
 Table import failed: {}	Importazione della tabella non riuscita: {}
@@ -3262,6 +3276,7 @@ Title blocks, plot frames and page templates	Cartigli, cornici di stampa e model
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Cartigli, schemi di report e cornici condivisi da tutti i progetti sul server articoli (Articoli › Server articoli)
 Title or standard, e.g. VDE 0100-600	Titolo o norma, ad es. VDE 0100-600
 To do	Da fare
+To the element selected first	Rispetto al primo elemento selezionato
 Toggle corner direction while drawing wires	Cambia la direzione dell'angolo durante il disegno dei conduttori
 Toggle routing around symbols (wire tool)	Attiva/disattiva instradamento attorno ai simboli (strumento conduttore)
 Too bright	Troppo luminoso
@@ -3907,10 +3922,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} slot, porte {}
 {}: {} terminals renumbered	{}: {} morsetti rinumerati
 {}: {} wires, {} m wire in total	{}: {} conduttori, {} m di conduttore in totale
-— Line	— Linea
-• Connection point	• Punto di connessione
-○ Circle	○ Cerchio
-☐ Rect	☐ Rett.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflitti: modificati nel progetto e nell'altro sistema dall'ultima esportazione; i conflitti selezionati vengono sovrascritti
 ⚠ conflict	⚠ conflitto
 ✔ All items are mounted.	✔ Tutti gli elementi sono montati.
@@ -3928,7 +3939,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ Codice QR
 ➕ Rectangle	➕ Rettangolo
 ➕ Text	➕ Testo
-⬉ Select	⬉ Seleziona
 🌐 Parts server	🌐 Server articoli
 📁 Project parts ({})	📁 Articoli del progetto ({})
 📊 Fluid netlist	📊 Netlist fluidica

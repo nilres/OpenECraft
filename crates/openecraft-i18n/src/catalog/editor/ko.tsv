@@ -266,6 +266,7 @@ Arrow at the end	끝 화살표
 Arrow at the start	시작 화살표
 As a click on the page: a switch changes over, a push button is pressed for a moment	페이지에서 클릭한 것과 같음: 스위치는 전환되고 푸시 버튼은 잠시 누른 상태가 됩니다
 As defined by the check	검사에서 정의한 대로
+As files beside the drawing	도면 옆의 파일로
 As in the project	프로젝트와 동일
 As set all year	연중 설정대로
 As set for the device	장치 설정대로
@@ -355,6 +356,7 @@ Boundary	경계
 Boxes	박스
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	전원의 각 보호 장치에서 단락 전류 대비 차단 용량, 회로 끝의 최소 고장 전류에서의 차단, 케이블의 단락 내량 및 상위 장치와의 선택 차단.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	브리지: 네 연결선. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽으로 갑니다
+Bring forward	앞으로 가져오기
 Bring to front	앞으로 가져오기
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	창의 별도 창을 기본 창이 있는 모니터로 가져옵니다(모니터를 분리한 후)
 Build {}	컴파일 {}
@@ -374,6 +376,8 @@ Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바
 By placement: the end placed first	배치 기준: 먼저 배치된 끝
 By tag order: the end whose device tag comes first	태그 순서 기준: 장치 태그가 먼저 오는 끝
 Byte order mark	바이트 순서 표시
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD 프로그램은 이미지 대신 상자를 표시하고 OpenECraft는 이미지를 다시 읽습니다
+CAD programs show the pictures and can move them	CAD 프로그램이 이미지를 표시하고 이동할 수 있습니다
 CCF	CCF
 CSV or Excel	CSV 또는 Excel
 CSV or JSON from another system; known numbers are updated	다른 시스템의 CSV 또는 JSON. 알려진 번호는 업데이트됩니다
@@ -400,6 +404,8 @@ Card	카드
 Cards without station: {}	스테이션 없는 카드: {}
 Cell temperatures of the strings	스트링의 셀 온도
 Centre	중앙
+Centre on horizontal axis	수평축 중심 맞추기
+Centre on vertical axis	수직축 중심 맞추기
 Change project properties of the selected projects	선택한 프로젝트의 프로젝트 속성 변경
 Change request	변경 요청
 Change requests	변경 요청
@@ -452,6 +458,7 @@ Choices	선택 항목
 Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
 Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
+Choose a fill first: a shape without a fill needs its outline	먼저 채움을 선택하세요: 채움이 없는 도형에는 자획이 필요합니다
 Choose a model of the service	서비스의 모델 선택
 Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
@@ -494,6 +501,7 @@ Click start and end point	시작점과 끝점을 클릭하세요
 Click start and end point, then a point on the arc	시작점과 끝점을 클릭한 다음 호 위의 점을 클릭하세요
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	부채꼴의 중심, 시작점, 끝점을 클릭(반시계 방향) · Esc 또는 오른쪽 클릭으로 종료
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	꼭짓점을 클릭하세요. 두 번 클릭, Enter 또는 오른쪽 클릭으로 선을 끝내고, 첫 점을 클릭하면 닫힙니다
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	꼭짓점을 클릭하세요. 두 번 클릭, Enter, 오른쪽 클릭 또는 첫 번째 점 클릭으로 다각형을 닫습니다
 Click the corners of a machine or building, double-click to finish	기계 또는 건물의 모서리를 클릭하고 두 번 클릭하여 완료
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	부지 경계의 꼭짓점 클릭 · 첫 번째 클릭, 더블클릭 또는 Enter: 닫기 · Backspace: 뒤로 · Esc: 중지
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	내벽의 끝점을 클릭하십시오. 클릭할 때마다 다음 내벽이 시작되며, 벽 근처의 끝점은 벽에 맞춰집니다. Esc, Enter 또는 두 번 클릭으로 연속 그리기를 끝내고, Esc를 한 번 더 누르면 도구가 끝납니다.
@@ -536,10 +544,10 @@ Close door	도어 닫기
 Close page tab	페이지 탭 닫기
 Close project	프로젝트 닫기
 Close shared project	공유 프로젝트 닫기
-Closed / filled	닫힘 / 채움
 Closed arrow	닫힌 화살표
 Closed curve	닫힌 곡선
 Closed segment	닫힌 구간
+Closed shape	닫힌 도형
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
 Closes the project, asking to save unsaved changes, and shows the welcome page	프로젝트를 닫고, 저장하지 않은 변경 사항을 저장할지 묻고, 시작 페이지를 표시합니다
@@ -712,7 +720,6 @@ Daylight of the plot	부지의 주광
 Daylight over the year	연간 주광
 Dead	무전압
 Decimals	소수 자릿수
-Default	기본
 Default ({})	기본값({})
 Default label	기본 레이블
 Default medium	기본 매체
@@ -728,9 +735,7 @@ Delete air-termination rod	피뢰침 삭제
 Delete cable (its wires are removed from it)	케이블 삭제(케이블의 전선은 케이블에서 제거됨)
 Delete comment	주석 삭제
 Delete completely	완전히 삭제
-Delete connection point	연결 지점 삭제
 Delete earth electrode	접지극 삭제
-Delete element	요소 삭제
 Delete enclosure	외함 삭제
 Delete enclosure {} with everything placed in it?	외함 {}을(를) 그 안에 배치된 모든 것과 함께 삭제하시겠습니까?
 Delete group	그룹 삭제
@@ -977,6 +982,10 @@ Enter a user name: other users see it on your locks.	사용자 이름을 입력�
 Enter coordinates	좌표 입력
 Enter coordinates…	좌표 입력…
 Entry	항목
+Equal centre distances horizontally	가로 중심 거리 같게
+Equal centre distances vertically	세로 중심 거리 같게
+Equal gaps horizontally	가로 간격 같게
+Equal gaps vertically	세로 간격 같게
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	장착 플레이트 앞의 추정 공기 온도(장치의 전력 손실, 기후)
 Estimated from the luminous flux of its part	부품의 광속으로 추정
@@ -1049,6 +1058,8 @@ File of another system (connector)	다른 시스템의 파일(커넥터)
 File {}	파일 {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	다른 시스템의 파일(CSV, JSON, KiCad, FreeCAD)
 Fill	채우기
+Fill and stroke	채움 및 자획
+Fill:	채움:
 Filled	채움
 Filled arrow	채운 화살표
 Filter by kind, key or standard	종류, 키 또는 표준으로 필터
@@ -1313,6 +1324,7 @@ In development: not released yet	개발 중: 아직 출시되지 않음
 In emergency operation	비상 운전 시
 In every section counting starts again after the section number (2.3.1).	각 구역에서는 구역 번호 뒤에서 번호가 다시 시작됩니다 (2.3.1).
 In half of the hours	시간의 절반에서
+In one file with placeholders	자리 표시자가 있는 하나의 파일로
 In review	검토 중
 In strip order; PE and other non-numeric terminals keep their designation	단자대 순서대로. PE 및 기타 숫자가 아닌 단자는 명칭을 유지합니다
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	브라우저에서는 웹 페이지의 요청을 허용하는 서비스만 작동합니다(Anthropic은 허용, Ollama는 OLLAMA_ORIGINS 설정 필요).
@@ -1944,6 +1956,7 @@ Optional	선택 사항
 Options	옵션
 Orbit direction	회전 방향
 Orbit the 3D view	3D 보기 회전
+Order	순서
 Ordinary cable	일반 케이블
 Origin	출처
 Origin of the plant	설비 원점
@@ -2067,6 +2080,7 @@ Pick a room in the lighting view first	먼저 조명 보기에서 방을 선택�
 Pick a room or a luminaire in the lighting view	조명 보기에서 방 또는 조명기구를 선택하세요
 Picks it in the lighting view	조명 보기에서 선택합니다
 Picture of	이미지 출처
+Pictures of the symbol	심볼의 이미지
 Pie of a circle: centre, start point and end point	부채꼴: 중심, 시작점, 끝점
 Pin to the top of the list	목록 위쪽에 고정
 Pin to {}	{}에 고정
@@ -2132,7 +2146,6 @@ Points	점
 Points of the centre line	중심선의 점
 Polygon	다각형
 Polyline	폴리라인
-Polyline / rectangle	폴리라인 / 사각형
 Port	포트
 Port A	포트 A
 Port B	포트 B
@@ -2578,6 +2591,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	반원
 Semicolon	세미콜론
 Send	보내기
+Send backward	뒤로 보내기
 Send to back	뒤로 보내기
 Separator	분리기
 Separator text	구분 텍스트
@@ -2775,6 +2789,7 @@ Strip along the walls that is no part of the working plane	작업면에 속하�
 Strip on the rail	레일 위 단자대
 Strip {} mm	피복 제거 {} mm
 Strips / plugs	단자대 / 플러그
+Stroke:	자획:
 Structure (IEC 81346)	구조(IEC 81346)
 Structure (function / location)…	구조(기능 / 위치)…
 Structure box	구조 박스
@@ -2828,7 +2843,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	동기화
 Synchronize function texts	기능 텍스트 동기화
 Synchronize project parts from database	데이터베이스에서 프로젝트 부품 동기화
-T Text	T 텍스트
 T-connections	T 연결
 Tab	탭
 Table import failed: {}	표 가져오기 실패: {}
@@ -3157,6 +3171,7 @@ Title blocks, plot frames and page templates	표제란, 플롯 프레임 및 페
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	부품 서버에서 모든 프로젝트가 공유하는 표제란, 보고서 체계, 플롯 프레임(부품 › 부품 서버)
 Title or standard, e.g. VDE 0100-600	제목 또는 표준 (예: VDE 0100-600)
 To do	할 일
+To the element selected first	먼저 선택한 요소 기준
 Toggle corner direction while drawing wires	전선을 그리는 동안 꺾임 방향 전환
 Toggle routing around symbols (wire tool)	심볼 우회 경로 설정 켜기/끄기(전선 도구)
 Too bright	너무 밝음
@@ -3781,10 +3796,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: 슬롯 {}개, 포트 {}
 {}: {} terminals renumbered	{}: 단자 {}개 번호 다시 지정됨
 {}: {} wires, {} m wire in total	{}: 전선 {}개, 전선 총 {} m
-— Line	— 선
-• Connection point	• 연결 지점
-○ Circle	○ 원
-☐ Rect	☐ 사각형
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 충돌: 마지막 내보내기 이후 프로젝트와 다른 시스템 양쪽에서 변경되었습니다. 선택한 충돌은 덮어씁니다
 ⚠ conflict	⚠ 충돌
 ✔ All items are mounted.	✔ 모든 항목이 장착되었습니다.
@@ -3802,7 +3813,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR 코드
 ➕ Rectangle	➕ 사각형
 ➕ Text	➕ 텍스트
-⬉ Select	⬉ 선택
 🌐 Parts server	🌐 부품 서버
 📁 Project parts ({})	📁 프로젝트 부품({})
 📊 Fluid netlist	📊 유체 네트 목록

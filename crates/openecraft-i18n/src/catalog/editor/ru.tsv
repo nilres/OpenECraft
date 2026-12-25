@@ -273,6 +273,7 @@ Arrow at the end	Стрелка в конце
 Arrow at the start	Стрелка в начале
 As a click on the page: a switch changes over, a push button is pressed for a moment	Как щелчок на листе: выключатель переключается, кнопка нажимается на мгновение
 As defined by the check	Как задано проверкой
+As files beside the drawing	Файлами рядом с чертежом
 As in the project	Как в проекте
 As set all year	Как задано, весь год
 As set for the device	Как задано для устройства
@@ -363,6 +364,7 @@ Boundary	Граница
 Boxes	Коробки
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Отключающая способность по отношению к току короткого замыкания на каждом защитном устройстве сети, отключение при наименьшем токе замыкания в конце его цепи, стойкость кабелей к короткому замыканию и селективность с вышестоящим устройством.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Мост: четыре провода; соединение приходит с одной стороны и идёт к трём другим, сначала к противоположной
+Bring forward	Переместить вперёд
 Bring to front	На передний план
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Переносит окна панелей на монитор главного окна (после отключения монитора)
 Build {}	Сборка {}
@@ -383,6 +385,8 @@ Busbar systems in the duct and rail totals	Системы сборных шин 
 By placement: the end placed first	По размещению: конец, размещённый первым
 By tag order: the end whose device tag comes first	По порядку обозначений: конец, обозначение устройства которого идёт первым
 Byte order mark	Метка порядка байтов (BOM)
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	Программы САПР показывают рамку вместо изображения, OpenECraft снова считывает изображение
+CAD programs show the pictures and can move them	Программы САПР показывают изображения и могут их перемещать
 CCF	CCF
 CSV or Excel	CSV или Excel
 CSV or JSON from another system; known numbers are updated	CSV или JSON из другой системы; известные номера обновляются
@@ -411,6 +415,8 @@ Card	Плата
 Cards without station: {}	Платы без станции: {}
 Cell temperatures of the strings	Температуры элементов цепочек
 Centre	По центру
+Centre on horizontal axis	Центрировать на горизонтальной оси
+Centre on vertical axis	Центрировать на вертикальной оси
 Chain: outgoing points to the next page, incoming points to the previous one	Цепочка: исходящие точки на следующую страницу, входящие на предыдущую
 Change project properties of the selected projects	Изменить свойства выбранных проектов
 Change request	Запрос на изменение
@@ -464,6 +470,7 @@ Choices	Варианты выбора
 Choices (separated by commas)	Варианты выбора (через запятую)
 Choose	Выбрать
 Choose a cabinet first: mounting planes divide its inside.	Сначала выберите шкаф: монтажные плоскости делят его внутреннее пространство.
+Choose a fill first: a shape without a fill needs its outline	Сначала выберите заливку: фигуре без заливки нужен контур
 Choose a model of the service	Выберите модель службы
 Choose a revision, a checkpoint or a project file to compare the project with.	Выберите ревизию, контрольную точку или файл проекта для сравнения с проектом.
 Choose a room first: floor-standing parts go on its floor.	Сначала выберите помещение: напольные изделия ставятся на его пол.
@@ -508,6 +515,7 @@ Click start and end point	Щёлкните начальную и конечну�
 Click start and end point, then a point on the arc	Щёлкните начальную и конечную точки, затем точку на дуге
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Щёлкните центр, начальную точку и конечную точку сектора (против часовой стрелки) · Esc или правый щелчок для завершения
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Щёлкните по вершинам; двойной щелчок, Enter или щелчок правой кнопкой завершает линию, щелчок по первой точке замыкает её
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Щёлкните вершины; двойной щелчок, Enter, щелчок правой кнопкой или щелчок по первой точке замыкает многоугольник
 Click the corners of a machine or building, double-click to finish	Щёлкните углы машины или здания, дважды щёлкните для завершения
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Щёлкайте по углам границы участка · по первому, двойной щелчок или Enter: замкнуть · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Щёлкайте по концам внутренних стен; каждый щелчок начинает следующую, концы у стены притягиваются к ней. Esc, Enter или двойной щелчок завершают цепочку, повторный Esc — инструмент.
@@ -550,10 +558,10 @@ Close door	Закрыть дверь
 Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
-Closed / filled	Замкнутый / с заливкой
 Closed arrow	Закрытая стрелка
 Closed curve	Замкнутая кривая
 Closed segment	Закрытый участок
+Closed shape	Замкнутая фигура
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
 Closes the project, asking to save unsaved changes, and shows the welcome page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
@@ -731,7 +739,6 @@ Daylight of the plot	Дневной свет участка
 Daylight over the year	Дневной свет за год
 Dead	Без напряжения
 Decimals	Знаков после запятой
-Default	По умолчанию
 Default ({})	По умолчанию ({})
 Default for new projects	По умолчанию для новых проектов
 Default label	Подпись по умолчанию
@@ -748,9 +755,7 @@ Delete air-termination rod	Удалить молниеприёмный стер�
 Delete cable (its wires are removed from it)	Удалить кабель (его провода отвязываются от него)
 Delete comment	Удалить комментарий
 Delete completely	Удалить полностью
-Delete connection point	Удалить точку подключения
 Delete earth electrode	Удалить заземлитель
-Delete element	Удалить элемент
 Delete enclosure	Удалить корпус
 Delete enclosure {} with everything placed in it?	Удалить корпус {} со всем, что в нём размещено?
 Delete group	Удалить группу
@@ -1005,6 +1010,10 @@ Enter a user name: other users see it on your locks.	Введите имя по�
 Enter coordinates	Ввести координаты
 Enter coordinates…	Ввести координаты…
 Entry	Запись
+Equal centre distances horizontally	Равные расстояния между центрами по горизонтали
+Equal centre distances vertically	Равные расстояния между центрами по вертикали
+Equal gaps horizontally	Равные промежутки по горизонтали
+Equal gaps vertically	Равные промежутки по вертикали
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Расчётная температура воздуха перед монтажной панелью (потери мощности устройств, климат)
 Estimated from the luminous flux of its part	Оценено по световому потоку его изделия
@@ -1078,6 +1087,8 @@ File of another system (connector)	Файл другой системы (кон�
 File {}	Файл {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заполнить
+Fill and stroke	Заливка и обводка
+Fill:	Заливка:
 Filled	С заливкой
 Filled arrow	Залитая стрелка
 Filter by kind, key or standard	Фильтр по виду, ключу или стандарту
@@ -1348,6 +1359,7 @@ In development: not released yet	В разработке: ещё не выпущ
 In emergency operation	В аварийном режиме
 In every section counting starts again after the section number (2.3.1).	В каждом разделе счёт начинается заново после номера раздела (2.3.1).
 In half of the hours	В половине часов
+In one file with placeholders	В одном файле с заполнителями
 In review	На проверке
 In strip order; PE and other non-numeric terminals keep their designation	В порядке колодки; PE и другие нечисловые клеммы сохраняют своё обозначение
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	В браузере работают только службы, которые разрешают запросы с веб-страниц (Anthropic разрешает; для Ollama задайте OLLAMA_ORIGINS).
@@ -2002,6 +2014,7 @@ Optional	Необязательный
 Options	Параметры
 Orbit direction	Направление вращения
 Orbit the 3D view	Вращать 3D-вид
+Order	Порядок
 Ordinary cable	Обычный кабель
 Origin	Источник
 Origin of the plant	Начало координат установки
@@ -2127,6 +2140,7 @@ Pick a room in the lighting view first	Сначала выберите поме�
 Pick a room or a luminaire in the lighting view	Выберите помещение или светильник на виде освещения
 Picks it in the lighting view	Выбирает его на виде освещения
 Picture of	Изображение из
+Pictures of the symbol	Изображения символа
 Pie of a circle: centre, start point and end point	Сектор круга: центр, начальная точка и конечная точка
 Pin to the top of the list	Закрепить вверху списка
 Pin to {}	Закрепить за {}
@@ -2197,7 +2211,6 @@ Points	Точки
 Points of the centre line	Точки осевой линии
 Polygon	Многоугольник
 Polyline	Полилиния
-Polyline / rectangle	Полилиния / прямоугольник
 Port	Порт
 Port A	Порт A
 Port B	Порт B
@@ -2660,6 +2673,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Полуокружность
 Semicolon	Точка с запятой
 Send	Отправить
+Send backward	Переместить назад
 Send to back	На задний план
 Separator	Сепаратор
 Separator text	Текст-разделитель
@@ -2864,6 +2878,7 @@ Strip along the walls that is no part of the working plane	Полоса вдол
 Strip on the rail	Колодка на монтажной рейке
 Strip {} mm	Зачистка {} мм
 Strips / plugs	Колодки / штекеры
+Stroke:	Обводка:
 Structure (IEC 81346)	Структура (IEC 81346)
 Structure (function / location)…	Структура (функц. назначение / место установки)…
 Structure box	Рамка структуры
@@ -2919,7 +2934,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Синхронизировать
 Synchronize function texts	Синхронизировать тексты функций
 Synchronize project parts from database	Синхронизировать изделия проекта из базы данных
-T Text	T Текст
 T-connections	T-соединения
 Tab	Табуляция
 Table import failed: {}	Ошибка импорта таблицы: {}
@@ -3261,6 +3275,7 @@ Title blocks, plot frames and page templates	Основные надписи, р
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основные надписи, схемы отчётов и рамки, общие для всех проектов на сервере изделий (Изделия › Сервер изделий)
 Title or standard, e.g. VDE 0100-600	Название или стандарт, например VDE 0100-600
 To do	Осталось
+To the element selected first	По элементу, выбранному первым
 Toggle corner direction while drawing wires	Переключать направление угла при рисовании проводов
 Toggle routing around symbols (wire tool)	Обход символов вкл. / выкл. (инструмент «Соединение»)
 Too bright	Слишком ярко
@@ -3906,10 +3921,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: слотов – {}, порты {}
 {}: {} terminals renumbered	{}: перенумеровано клемм: {}
 {}: {} wires, {} m wire in total	{}: проводов – {}, всего {} м провода
-— Line	— Линия
-• Connection point	• Точка подключения
-○ Circle	○ Окружность
-☐ Rect	☐ Прямоуг.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Конфликты: изменено в проекте и в другой системе после последнего экспорта; отмеченные конфликты будут перезаписаны
 ⚠ conflict	⚠ конфликт
 ✔ All items are mounted.	✔ Все элементы смонтированы.
@@ -3927,7 +3938,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR-код
 ➕ Rectangle	➕ Прямоугольник
 ➕ Text	➕ Текст
-⬉ Select	⬉ Выбрать
 🌐 Parts server	🌐 Сервер изделий
 📁 Project parts ({})	📁 Изделия проекта ({})
 📊 Fluid netlist	📊 Список цепей гидропневматики

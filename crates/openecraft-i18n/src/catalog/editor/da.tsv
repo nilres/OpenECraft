@@ -273,6 +273,7 @@ Arrow at the end	Pil i slutningen
 Arrow at the start	Pil i starten
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som et klik på siden: en afbryder skifter, en trykknap trykkes kortvarigt
 As defined by the check	Som defineret af kontrollen
+As files beside the drawing	Som filer ved siden af tegningen
 As in the project	Som i projektet
 As set all year	Som indstillet hele året
 As set for the device	Som indstillet for enheden
@@ -363,6 +364,7 @@ Boundary	Grænse
 Boxes	Dåser
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brydeevne mod kortslutningsstrømmen ved hver beskyttelsesenhed i forsyningsnettet, udkobling ved den laveste fejlstrøm i slutningen af dens kreds, kablernes kortslutningsstyrke og selektivitet med den foranliggende enhed.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Bro: fire ledere; forbindelsen kommer ind på én side og går til de tre andre, den modsatte side først
+Bring forward	Flyt fremad
 Bring to front	Placer forrest
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Henter panelernes vinduer til hovedvinduets skærm (efter at en skærm er koblet fra)
 Build {}	Build {}
@@ -383,6 +385,8 @@ Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for ka
 By placement: the end placed first	Efter placering: den ende, der blev placeret først
 By tag order: the end whose device tag comes first	Efter betegnelsesrækkefølge: den ende, hvis apparatbetegnelse kommer først
 Byte order mark	Byte order mark
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD-programmer viser en ramme i stedet for et billede, OpenECraft læser billedet tilbage
+CAD programs show the pictures and can move them	CAD-programmer viser billederne og kan flytte dem
 CCF	CCF
 CSV or Excel	CSV eller Excel
 CSV or JSON from another system; known numbers are updated	CSV eller JSON fra et andet system; kendte numre opdateres
@@ -411,6 +415,8 @@ Card	Kort
 Cards without station: {}	Kort uden station: {}
 Cell temperatures of the strings	Celletemperaturer for strengene
 Centre	Midte
+Centre on horizontal axis	Centrér på vandret akse
+Centre on vertical axis	Centrér på lodret akse
 Chain: outgoing points to the next page, incoming points to the previous one	Kæde: udgående punkter til næste side, indgående til forrige
 Change project properties of the selected projects	Ændr projektegenskaber for de valgte projekter
 Change request	Ændringsanmodning
@@ -464,6 +470,7 @@ Choices	Valgmuligheder
 Choices (separated by commas)	Valgmuligheder (adskilt af kommaer)
 Choose	Vælg
 Choose a cabinet first: mounting planes divide its inside.	Vælg først et skab: monteringsplaner opdeler dets indre.
+Choose a fill first: a shape without a fill needs its outline	Vælg først en udfyldning: en form uden udfyldning skal have sin kontur
 Choose a model of the service	Vælg en model fra tjenesten
 Choose a revision, a checkpoint or a project file to compare the project with.	Vælg en revision, et kontrolpunkt eller en projektfil, som projektet skal sammenlignes med.
 Choose a room first: floor-standing parts go on its floor.	Vælg først et rum: gulvstående artikler står på dets gulv.
@@ -508,6 +515,7 @@ Click start and end point	Klik på start- og slutpunkt
 Click start and end point, then a point on the arc	Klik på start- og slutpunkt og derefter på et punkt på buen
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Klik på centrum, startpunktet og slutpunktet for cirkeludsnittet (mod uret) · Esc eller højreklik afslutter
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Klik på hjørnepunkterne; dobbeltklik, Enter eller højreklik afslutter linjen, et klik på det første punkt lukker den
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Klik på hjørnepunkterne; dobbeltklik, Enter, højreklik eller et klik på det første punkt lukker polygonen
 Click the corners of a machine or building, double-click to finish	Klik på hjørnerne af en maskine eller bygning, dobbeltklik for at afslutte
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik på grundgrænsens hjørner · klik på det første, dobbeltklik eller Enter: luk · Tilbage: fortryd · Esc: stop
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik på indervæggenes ender; hvert klik starter den næste, ender nær en væg fastgøres til den. Esc, Enter eller dobbeltklik afslutter kæden, Esc igen værktøjet.
@@ -550,10 +558,10 @@ Close door	Luk dør
 Close page tab	Luk sidefane
 Close project	Luk projekt
 Close shared project	Luk delt projekt
-Closed / filled	Lukket / udfyldt
 Closed arrow	Lukket pil
 Closed curve	Lukket kurve
 Closed segment	Spærret afsnit
+Closed shape	Lukket form
 Closed {} on the project server	{} er lukket på projektserveren
 Closes OpenECraft, installs the downloaded update and starts it again	Lukker OpenECraft, installerer den hentede opdatering og starter det igen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Lukker projektet, spørger om ikke-gemte ændringer skal gemmes, og viser startsiden
@@ -732,7 +740,6 @@ Daylight of the plot	Grundens dagslys
 Daylight over the year	Dagslys over året
 Dead	Spændingsløs
 Decimals	Decimaler
-Default	Standard
 Default ({})	Standard ({})
 Default for new projects	Standard for nye projekter
 Default label	Standardetiket
@@ -749,9 +756,7 @@ Delete air-termination rod	Slet fangstang
 Delete cable (its wires are removed from it)	Slet kabel (dets ledninger fjernes fra det)
 Delete comment	Slet kommentar
 Delete completely	Slet helt
-Delete connection point	Slet tilslutningspunkt
 Delete earth electrode	Slet jordelektrode
-Delete element	Slet element
 Delete enclosure	Slet kapsling
 Delete enclosure {} with everything placed in it?	Slet kapslingen {} med alt, der er placeret i den?
 Delete group	Slet gruppe
@@ -1006,6 +1011,10 @@ Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre 
 Enter coordinates	Indtast koordinater
 Enter coordinates…	Indtast koordinater…
 Entry	Post
+Equal centre distances horizontally	Ens centerafstand vandret
+Equal centre distances vertically	Ens centerafstand lodret
+Equal gaps horizontally	Ens mellemrum vandret
+Equal gaps vertically	Ens mellemrum lodret
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Anslået lufttemperatur foran monteringspladen (enhedernes effekttab, klima)
 Estimated from the luminous flux of its part	Estimeret ud fra lysstrømmen for dens artikel
@@ -1079,6 +1088,8 @@ File of another system (connector)	Fil fra et andet system (connector)
 File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV, JSON, KiCad, FreeCAD)
 Fill	Udfyld
+Fill and stroke	Udfyldning og streg
+Fill:	Udfyldning:
 Filled	Udfyldt
 Filled arrow	Udfyldt pil
 Filter by kind, key or standard	Filtrer efter type, nøgle eller standard
@@ -1349,6 +1360,7 @@ In development: not released yet	Under udvikling: endnu ikke udgivet
 In emergency operation	I nøddrift
 In every section counting starts again after the section number (2.3.1).	I hvert afsnit starter tællingen forfra efter afsnitsnummeret (2.3.1).
 In half of the hours	I halvdelen af timerne
+In one file with placeholders	I én fil med pladsholdere
 In review	Til gennemgang
 In strip order; PE and other non-numeric terminals keep their designation	I klemrækkefølge; PE og andre ikke-numeriske klemmer bevarer deres betegnelse
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I browseren virker kun tjenester, der tillader anmodninger fra websider (Anthropic gør; for Ollama skal OLLAMA_ORIGINS sættes).
@@ -2003,6 +2015,7 @@ Optional	Valgfri
 Options	Indstillinger
 Orbit direction	Rotationsretning
 Orbit the 3D view	Rotér 3D-visningen
+Order	Rækkefølge
 Ordinary cable	Almindeligt kabel
 Origin	Oprindelse
 Origin of the plant	Anlæggets origo
@@ -2128,6 +2141,7 @@ Pick a room in the lighting view first	Vælg først et rum i belysningsvisningen
 Pick a room or a luminaire in the lighting view	Vælg et rum eller en armatur i belysningsvisningen
 Picks it in the lighting view	Vælger det i belysningsvisningen
 Picture of	Billede af
+Pictures of the symbol	Symbolets billeder
 Pie of a circle: centre, start point and end point	Cirkeludsnit: centrum, startpunkt og slutpunkt
 Pin to the top of the list	Fastgør øverst på listen
 Pin to {}	Fastgør til {}
@@ -2198,7 +2212,6 @@ Points	Punkter
 Points of the centre line	Punkter på midterlinjen
 Polygon	Polygon
 Polyline	Polylinje
-Polyline / rectangle	Polylinje / rektangel
 Port	Port
 Port A	Port A
 Port B	Port B
@@ -2661,6 +2674,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Send
+Send backward	Flyt bagud
 Send to back	Placer bagerst
 Separator	Separator
 Separator text	Skilletekst
@@ -2865,6 +2879,7 @@ Strip along the walls that is no part of the working plane	Strimmel langs vægge
 Strip on the rail	Række på skinnen
 Strip {} mm	Afisoler {} mm
 Strips / plugs	Klemrækker / stik
+Stroke:	Streg:
 Structure (IEC 81346)	Struktur (IEC 81346)
 Structure (function / location)…	Struktur (funktion / placering)…
 Structure box	Strukturboks
@@ -2920,7 +2935,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Synkroniser
 Synchronize function texts	Synkronisér funktionstekster
 Synchronize project parts from database	Synkroniser projektartikler fra databasen
-T Text	T Tekst
 T-connections	T-forbindelser
 Tab	Tabulator
 Table import failed: {}	Tabelimporten mislykkedes: {}
@@ -3262,6 +3276,7 @@ Title blocks, plot frames and page templates	Tegningshoveder, plotrammer og side
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tegningshoveder, rapportskemaer og tegningsrammer, som alle projekter deler på komponentserveren (Komponenter › Komponentserver)
 Title or standard, e.g. VDE 0100-600	Titel eller standard, f.eks. VDE 0100-600
 To do	Mangler
+To the element selected first	Efter det først valgte element
 Toggle corner direction while drawing wires	Skift hjørneretning, mens der tegnes ledninger
 Toggle routing around symbols (wire tool)	Slå føring uden om symboler til/fra (ledningsværktøj)
 Too bright	For lyst
@@ -3907,10 +3922,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} slots, porte {}
 {}: {} terminals renumbered	{}: {} klemmer omnummereret
 {}: {} wires, {} m wire in total	{}: {} ledninger, i alt {} m ledning
-— Line	— Linje
-• Connection point	• Tilslutningspunkt
-○ Circle	○ Cirkel
-☐ Rect	☐ Rekt.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikter: ændret i projektet og i det andet system siden den seneste eksport; markerede konflikter overskrives
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Alle elementer er monteret.
@@ -3928,7 +3939,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR-kode
 ➕ Rectangle	➕ Rektangel
 ➕ Text	➕ Tekst
-⬉ Select	⬉ Markér
 🌐 Parts server	🌐 Artikelserver
 📁 Project parts ({})	📁 Projektartikler ({})
 📊 Fluid netlist	📊 Fluidnetliste
