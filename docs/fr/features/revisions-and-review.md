@@ -143,8 +143,7 @@ un projet divisé : sa branche, de combien de commits elle est en avance et en r
 fetch), une fusion ou un rebase en cours, et les modifications depuis le dernier commit par page et par objet au lieu de
 fichiers. Un clic sur un objet y mène, un clic sur ses propriétés modifiées montre les anciennes et les nouvelles valeurs
 dans la comparaison, et *Comparer avec le dernier commit* les y montre toutes. Le volet relit l'état après chaque
-écriture du dossier, quand l'éditeur reçoit le focus et avec *Actualiser*. La lecture ne modifie rien. Faites
-pull et push avec git lui-même.
+écriture du dossier, quand l'éditeur reçoit le focus et avec *Actualiser*. La lecture ne modifie rien.
 
 *Images des pages* dans le volet compare deux commits ou branches : choisissez ou saisissez les deux révisions sous *Avant*
 et *Après* et cliquez sur *Comparer*. La liste nomme les pages dont l'aspect diffère, aussi par la modification d'un
@@ -168,6 +167,23 @@ le refuse, son message est affiché et rien n'est perdu. Vous pouvez continuer �
 modifiez alors reste pour le commit suivant. *Annuler* arrête un hook qui ne finit pas. Quand git ne connaît encore ni nom ni
 adresse e-mail, le volet les demande et les conserve dans les réglages de ce dépôt. Pendant une fusion ou un rebase, et sans
 branche, le volet ne fait aucun commit et dit pourquoi. Rien n'est envoyé.
+
+*Fetch*, *Pull* et *Push* dans le volet (ou *Pull et push* à côté de *Git*) échangent les commits de la branche avec son dépôt
+distant. *Fetch* ne modifie aucun fichier : le volet indique ensuite le retard de la branche. *Pull* fusionne les commits de la
+branche amont et ne fait jamais de rebase ; faites d'abord le commit de vos modifications, car un pull avec des modifications
+sans commit est refusé. Quand les deux côtés ont des commits, le volet les vérifie d'abord comme `merge_check` et montre ce que
+les deux ont modifié : continuez avec *Fusionner quand même* ou laissez tout en l'état avec *Annuler*. Quand deux copies de
+travail utilisent un même numéro de client, *Donner un nouveau numéro à cette copie de travail* y remédie ; faites-en le commit,
+puis refaites le pull. Continuez à travailler pendant un pull : vos modifications sont refaites sur les fichiers reçus. *Push*
+ne remplace jamais les commits des autres : quand le dépôt distant en a qui vous manquent, le volet propose le pull. Le premier
+push d'une branche définit sa branche amont, et avec plusieurs dépôts distants vous en choisissez un. git se connecte comme
+ailleurs sur cet ordinateur (assistant d'identification, agent SSH) ; rien ne demande dans un terminal, et *Annuler* arrête un
+serveur qui ne répond pas.
+
+Une fusion avec des conflits reste en cours : le volet liste les fichiers, qui gardent pour l'instant le côté de votre branche,
+et vos modifications sont gardées sans être écrites dans les fichiers. *Annuler la fusion* remet les fichiers et la branche
+comme avant ; ou terminez la fusion avec git. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
+le dossier de projet, faites le pull là-bas.
 
 Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
 peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant

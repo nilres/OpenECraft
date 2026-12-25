@@ -5,7 +5,7 @@ Roadmap item [3.29](../phase-3-project-file.md#3-29) (desktop only). Needs 3.12 
 [plan 3.12](3-12-branches.md) (`setup_git`, the merge driver) and [plan 3.31](3-31-merge-analysis.md) (`merge_check`).
 Issue #1590.
 
-**State:** PR 1 to PR 4 and the pictures of PR 9 are built. PR 5 to PR 8 and the rest of PR 9 are open.
+**State:** PR 1 to PR 5 and the pictures of PR 9 are built. PR 6 to PR 8 and the rest of PR 9 are open.
 
 ## Goal and done-when
 
@@ -20,6 +20,7 @@ property and sent as a pull request from the editor against a test repository, i
 - **`changed_pages`** (`cli/src/tools/pull_request.rs`) draws the pages that look different since a revision. Its comparison
   is in `openecraft_git::pages` since PR 9.
 - **`merge_check`** (`cli/src/tools/management/merge_check.rs`) lists what both sides of a merge touched, before it.
+  Its analysis is in `openecraft_git::merge_check` since PR 5.
 - **`resolve_client_clash`** gives this copy a new client number before a merge when two copies took the same one.
 - **`fold_journal`** writes waiting changes into the files, for the pre-commit hook the Git pane installs (PR 3).
 - **`.gitattributes` and `.gitignore`** are written by every save of a project folder (`store/layout.rs`).
@@ -70,7 +71,7 @@ property and sent as a pull request from the editor against a test repository, i
 - **No shell, and no text read as an option.** git is started with a list of arguments. A revision that starts with `-`
   is refused (`commit_of`), names of branches are checked with `git check-ref-format --branch`, paths come after `--`, and
   messages go through standard input (`commit -F -`).
-- **Addresses.** Clone and remotes take `https://`, `ssh://` and `user@host:path` only. A clone does not fetch
+- **Addresses.** A clone takes `https://`, `ssh://` and `user@host:path` only. For the remotes a repository has, see PR 5. A clone does not fetch
   submodules by itself.
 - **Settings and hooks of a repository someone else made.** A clone brings neither: `.gitattributes` can name a merge
   driver or filter, but not the program behind it. A folder unpacked from an archive with its `.git` brings both. So:
@@ -166,9 +167,37 @@ As built:
   sends its edits first, then has that program fold, and commits nothing when it does not.
 - The command *Commit to git* shows the pane with the message in focus; only the button there commits.
 
-**PR 5 (M). Fetch, pull and push.** `merge_check` moves its analysis into the crate and runs before a pull that merges;
+**PR 5 (M). Fetch, pull and push (built).** `merge_check` moves its analysis into the crate and runs before a pull that merges;
 its findings are shown and a clash of client numbers offers `resolve_client_clash`. A push that is refused offers the pull.
 Tests with a bare repository on disk as the remote: ahead, behind, both, no network.
+As built:
+
+- `sync` does the steps, `run` starts git so that it can be stopped (shared with the commit). A pull has two: `prepare`
+  fetches and checks the two commits, `merge` merges exactly the commit that was checked. When nothing was found the
+  second follows by itself; findings, or a check that failed, wait for *Merge all the same*.
+- The check compares what is committed on both sides, as a pull needs the project committed. Files of the user that are not
+  of the project may be changed: git keeps them, and refuses a merge that would write over one. `merge.autoStash` is off.
+- A pull that merges needs the merge driver, as git would merge line by line without it. One that only moves the branch on
+  does not.
+- The fetch goes to the remote of the upstream branch, else to the only one, else to the one chosen. The push sends the
+  branch under its own name to the upstream remote (or `pushRemote` / `remote.pushDefault`), and sets the upstream branch
+  the first time. An upstream branch with another name is refused, as git does by default. A detached HEAD can fetch only.
+- Nothing is forced: the refspec has no `+`, and there is no option for it. Only `[rejected]` offers the pull; what a server
+  refuses itself (a hook, a protected branch) is shown with its message.
+- git may use the transports `file`, `git`, `http`, `https` and `ssh`, whatever its settings allow. `GIT_TERMINAL_PROMPT=0`
+  and `SSH_ASKPASS_REQUIRE=force` leave credential helpers and dialogs of the user and ask in no terminal. There is no
+  time limit but *Cancel*. The sign-in in an address is cut out of every message.
+- While git merges, the session writes nothing (`Session::hold_for_merge`); edits go to the journal. Afterwards it reads the
+  files again and makes the edits since on them (`replay::redo`), before anything is folded. A split project does the same
+  and keeps the edits for the next Save. A window that follows another program does not pull; it fetches and pushes.
+- A merge with conflicts, or one whose commit a hook refuses, stays under way. The session holds its writes until
+  `MERGE_HEAD` is gone, also when git is used in a terminal. *Take the merge back* is `git merge --abort`, offered only while
+  every file is as git left it (compared with `AUTO_MERGE`).
+- A merge that is cancelled is taken back at once, also halfway through its files. A window that closes waits ten seconds for
+  a merge, then cancels it.
+- *Give this working copy a new number* runs `renumber_working_copy` as one step that can be undone, with the arguments
+  `resolve_client_clash` gives it. The user commits it and pulls again.
+- The command *Pull and push* shows the pane; only its buttons run git. The code is in `app/git_ui/sync.rs`.
 
 **PR 6 (M). Branches.** Create, switch and delete merged ones; a switch with changes not committed is refused with the
 choice to commit first. A task of an agent gets a branch in a linked work tree of its own, so that the open project stays.
@@ -226,6 +255,12 @@ Left of PR 9:
 - A file a hook adds to the commit by itself is staged with its old content afterwards, as after `git commit --only`.
 - Files in the store of git LFS are found in the git folder only, not at a place `lfs.storage` names, and not when an
   extension of git LFS changed them.
+- The check before a pull covers the project of the pane. Other projects in the same repository are merged without one, and an
+  open one takes their files as changed by another program.
+- git before 2.33 does not note what a merge left (`AUTO_MERGE`): *Take the merge back* is not offered there.
+- Branches without a common commit are not merged: git's message is shown.
+- Until PR 7 a conflict is resolved with git or the merge is taken back. A project closed and opened again during such a merge is
+  written as usual.
 - The page pictures compare committed states only, not the changes in the folder: `changed_pages` does that.
 - A picture on a page that a commit has only as a pointer of git LFS, and whose content is not on this computer, is missing
   in its page picture.
