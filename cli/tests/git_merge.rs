@@ -4,6 +4,7 @@
 use openecraft_core::model::Project;
 use openecraft_core::sample::demo_project;
 use openecraft_core::store::{layout, ProjectFolder};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -109,10 +110,22 @@ fn git_branches_merge_through_the_driver_that_setup_git_registers() {
     done(&dir, &["merge", "--abort"]);
 
     // A contactor placed on two branches with the same automatic tag: the merge is clean, the fix makes them two.
+    let clients = || std::fs::read_dir(dir.join("data/clients")).into_iter().flatten().flatten().map(|e| e.file_name()).collect::<BTreeSet<_>>();
+    let (before, mut taken) = (clients(), BTreeSet::new());
     for (branch, page, x) in [("e", 1, "300"), ("f", 2, "300")] {
-        done(&dir, &["checkout", "-q", "-b", branch, "start"]);
-        cli(&dir, &root.join(branch), &["place_symbol", "--page", &start.pages[page].name, "--symbol", "coil", "--x", x, "--y", "20"]);
-        done(&dir, &["add", "-A"]);
+        // Two computers can draw the same client number, which is a conflict of its own: the second draws again.
+        for draw in 0.. {
+            done(&dir, &["checkout", "-q", "-f", "-B", branch, "start"]);
+            let _ = std::fs::remove_dir_all(root.join(branch));
+            cli(&dir, &root.join(branch), &["place_symbol", "--page", &start.pages[page].name, "--symbol", "coil", "--x", x, "--y", "20"]);
+            done(&dir, &["add", "-A"]);
+            let own: BTreeSet<_> = clients().difference(&before).cloned().collect();
+            if own.is_disjoint(&taken) {
+                taken = own;
+                break;
+            }
+            assert!(draw < 20, "always the client number {own:?}");
+        }
         done(&dir, &["commit", "-q", "-m", branch]);
     }
     done(&dir, &["merge", "-q", "--no-edit", "e"]);
