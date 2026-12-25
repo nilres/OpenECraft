@@ -104,6 +104,10 @@ Alarm limit H	Limite di allarme H
 Alarm limit HH	Limite di allarme HH
 Alarm limit L	Limite di allarme L
 Alarm limit LL	Limite di allarme LL
+Align bottom	Allinea in basso
+Align left	Allinea a sinistra
+Align right	Allinea a destra
+Align top	Allinea in alto
 All aspects (with product)	Tutti gli aspetti (con prodotto)
 All devices of page {} are in the schematic already	Tutti i dispositivi della pagina {} sono già nello schema
 All symbols of the library instead of those the project uses	Tutti i simboli della libreria invece di quelli usati dal progetto
@@ -273,6 +277,8 @@ Capacitor, polarized	Condensatore, polarizzato
 Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
+Centre horizontally	Centra orizzontalmente
+Centre vertically	Centra verticalmente
 Centrifugal pump	Pompa centrifuga
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Modificato nella cartella del progetto da un altro programma e anche nel progetto aperto: {}{}. Salvare il progetto con un altro nome, oppure riaprirlo e ripetere le modifiche
 Changed since mounted	Modificato dopo il montaggio
@@ -841,7 +847,6 @@ Generic digital module 8 inputs / 8 outputs	Modulo digitale generico 8 ingressi 
 Generic digital output module 16 channels	Modulo di uscite digitali generico 16 canali
 Generic digital output module 8 channels	Modulo di uscite digitali generico 8 canali
 Generic function	Funzione generica
-Geometry	Geometria
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	L'abbagliamento non viene valutato: un apparecchio di illuminazione ha una superficie luminosa superiore a 1,5 m², più grande di quelle per cui è previsto l'indice
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	L'abbagliamento non viene valutato: un apparecchio di illuminazione ha una superficie luminosa inferiore a 0,005 m², più piccola di quelle per cui è previsto l'indice
 Glare is not rated: a luminaire lights the room by way of the ceiling	L'abbagliamento non viene valutato: un apparecchio di illuminazione illumina il locale tramite il soffitto
@@ -1017,7 +1022,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Il numero di elemento {} del simbolo {} non corrisponde allo schema di numerazione dei simboli
 Item number {} of symbol {} names {} connection points, the symbol has {}	Il numero di elemento {} del simbolo {} indica {} punti di connessione, il simbolo ne ha {}
 Item numbers of the project's symbols and function definitions	Numeri di elemento dei simboli e delle definizioni di funzione del progetto
-Items	Elementi
 Items from standards further down the list	Elementi di norme più in basso nell'elenco
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
@@ -1120,7 +1124,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Macchina (identificatori di esempio)
 Machine frame	Telaio della macchina
 Machine number	Numero macchina
-Macro	Macro
 Macro {} has no variant {}	La macro {} non ha la variante {}
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
@@ -1827,7 +1830,6 @@ Report kind	Tipo di report
 Report pages	Pagine di report
 Report scheme {} comes from standard {}, further down the list than {}	Lo schema di report {} viene dalla norma {}, più in basso nell'elenco di {}
 Report {} is not available: the plugin that provides it is not loaded	Il report {} non è disponibile: il plugin che lo fornisce non è caricato
-Representation types	Tipi di rappresentazione
 Residual current circuit breaker 1-pole + N (RCBO)	Interruttore magnetotermico differenziale unipolare + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Interruttore magnetotermico differenziale bipolare (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Interruttore magnetotermico differenziale tripolare + N (RCBO)
@@ -2505,10 +2507,8 @@ Unknown handle: {}	Punto di presa sconosciuto: {}
 Unknown job {}	Commessa sconosciuta {}
 Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
-Unknown macro	Macro sconosciuta
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
-Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
@@ -2691,6 +2691,7 @@ no list	nessun elenco
 no path through the route network	nessun percorso attraverso la rete dei percorsi cavi
 no way through the enclosure	nessun percorso attraverso l'armadio
 no way through the installation zones	nessun percorso attraverso le zone di installazione
+normal	normale
 not in the panel layout	non nel layout quadro
 not in the same line-up or room	non nello stesso affiancamento né nello stesso locale
 not reached	non raggiunto
