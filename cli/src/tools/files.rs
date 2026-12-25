@@ -15,6 +15,7 @@ use openecraft_core::storage::{self, file_check, library, merge, schema};
 use openecraft_core::store::cache::DIR as CACHE;
 use openecraft_core::store::{is_split_index, layout, repair, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
+use openecraft_git::merge_check::names;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::{BTreeSet, HashMap};
@@ -438,37 +439,6 @@ fn repair_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         s.open(&path.display().to_string())?;
     }
     Ok(out)
-}
-
-/// The name of every object of the project by its id.
-pub(super) fn names(prj: &Project) -> HashMap<u64, String> {
-    let mut names = HashMap::new();
-    let numbers = openecraft_core::wirenum::wire_numbers(prj, &openecraft_core::netlist::Netlist::build(prj, false), None);
-    for pg in &prj.pages {
-        let page = tr_fmt!("page {}", pg.name);
-        for id in openecraft_core::options::item_ids(pg) {
-            names.insert(id, tr_fmt!("on page {}", pg.name));
-        }
-        for s in &pg.symbols {
-            let name = if s.tag.is_empty() { &s.sym } else { &s.tag };
-            names.insert(s.id, tr_fmt!("{} on page {}", name, pg.name));
-        }
-        for (w, number) in pg.wires.iter().filter_map(|w| Some((w, numbers.get(&w.id)?))) {
-            names.insert(w.id, tr_fmt!("wire {} on page {}", number, pg.name));
-        }
-        names.insert(pg.id, page);
-    }
-    for s in &prj.sections {
-        names.insert(s.id, tr_fmt!("section {}", s.number));
-    }
-    for s in prj.structures.segments.iter().filter(|s| s.id != 0) {
-        names.insert(s.id, s.aspect.format(&s.identifier));
-    }
-    let texts = Texts::of(&prj.structures);
-    for row in prj.names() {
-        names.insert(row.id, row.tag(&texts));
-    }
-    names
 }
 
 /// The keys of a line, each with the text after its colon.
