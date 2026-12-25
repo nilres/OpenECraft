@@ -53,6 +53,28 @@ fenêtre est placée en `x` / `y` comme boîte de macro, une macro de page devie
 nouvelle page après `page`. Sans fichier, `make_macro` renvoie une macro en JSON et
 `insert_macro` la prend, ou une bibliothèque, sous forme de texte.
 
+**Types de représentation :** une macro peut contenir des éléments multifilaires,
+unifilaires, d'implantation et de préplanification. Placée sur une page de vue
+d'ensemble, elle dessine ses éléments unifilaires, sur une implantation ses éléments
+d'implantation, dans un segment de préplanification elle ajoute ses appareils planifiés
+(`insert_macro --segment`), sur toute autre page ses éléments multifilaires.
+`set_macro_representation` ajoute un type à partir d'éléments d'une page, d'éléments
+d'une implantation ou des appareils planifiés d'un segment.
+
+Dans le volet **Macros**, la carte d'une macro indique ses **Types de représentation**.
+**Reprendre le multifilaire de la page ouverte** (sur une page de vue d'ensemble
+l'unifilaire, sur une implantation l'implantation d'armoire) ajoute le type à partir de
+la sélection, ou de toute la page si rien n'est sélectionné ; **Reprendre la
+préplanification du segment sélectionné** reprend les appareils planifiés du segment
+sélectionné dans le volet **Préplanification**. Insérée alors qu'une implantation est
+ouverte, la macro ouvre l'**Espace de montage** de son armoire et un clic place ses
+éléments. Dans le volet **Préplanification**, **Insérer la macro** ajoute les appareils
+planifiés d'une macro au segment sélectionné. Le dessin propre à la macro n'est pas repris ainsi :
+enregistrez la sélection ou la page comme macro du même nom pour le remplacer dans la
+variante indiquée.
+En ligne de commande, `insert_library_macro` prend un `segment` au lieu d'une `page`, et
+`list_macros` indique les types de représentation de chaque macro (`representations`).
+
 ## Configurateur
 
 **Configurateur** (*Données de projet › Configurateur…*) : des options avec leurs choix
