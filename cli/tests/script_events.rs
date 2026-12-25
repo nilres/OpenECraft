@@ -1,8 +1,7 @@
 //! A script stored in the project starts by itself after the change it names, the same on the command line and over MCP
 //! (roadmap 2.44): the built program, with the variable that allows it.
 
-use openecraft_core::model::Project;
-use openecraft_core::sample::demo_project;
+use openecraft_core::model::{Page, Project};
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
@@ -10,7 +9,7 @@ use std::process::{Command, Stdio};
 
 const TRIGGERS: &str = "OPENECRAFT_SCRIPT_TRIGGERS";
 
-/// The demo project as a file in a folder of its own, removed at the end.
+/// A new project as a file in a folder of its own, removed at the end.
 struct Plant(PathBuf);
 
 impl Plant {
@@ -18,7 +17,7 @@ impl Plant {
         let dir = std::env::temp_dir().join(format!("openecraft-script-events-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("plant.oec"), demo_project().to_json()).unwrap();
+        std::fs::write(dir.join("plant.oec"), Project::new_default().to_json()).unwrap();
         Plant(dir)
     }
 
@@ -68,10 +67,14 @@ impl Plant {
         texts
     }
 
-    /// The description of page 11 in the file.
-    fn description(&self, file: &str) -> String {
+    /// Page 1 in the file.
+    fn page(&self, file: &str) -> Page {
         let project = Project::from_json(&std::fs::read_to_string(self.0.join(file)).unwrap()).unwrap();
-        project.pages.iter().find(|p| p.name == "11").unwrap().description.clone()
+        project.pages.iter().find(|p| p.name == "1").unwrap().clone()
+    }
+
+    fn description(&self, file: &str) -> String {
+        self.page(file).description.clone()
     }
 }
 
@@ -81,12 +84,12 @@ impl Drop for Plant {
     }
 }
 
-/// Writes the id of every symbol placed into the description of page 11.
+/// Writes the id of every symbol placed into the description of page 1.
 fn marking() -> Value {
     json!({
         "name": "mark", "on": { "kinds": ["created"], "objects": ["symbol"] },
         "params": [{ "name": "created", "kind": "ids", "required": true, "help": "" }],
-        "steps": [{ "command": "set_page", "for_each": "created", "args": { "page": "11", "description": { "=": "\"Symbol \" & item" } } }]
+        "steps": [{ "command": "set_page", "for_each": "created", "args": { "page": "1", "description": { "=": "\"Symbol \" & item" } } }]
     })
 }
 
@@ -98,7 +101,7 @@ fn held_back(answer: &str) -> bool {
 #[test]
 fn an_event_starts_a_stored_script_on_the_command_line() {
     let plant = Plant::new("cli");
-    let place = ["place_symbol", "--page", "11", "--symbol", "coil", "--x", "40", "--y", "40"];
+    let place = ["place_symbol", "--page", "1", "--symbol", "coil", "--x", "40", "--y", "40"];
     let before = plant.description("plant.oec");
     plant.run(None, &["define_script", "--definition", &marking().to_string()]);
 
@@ -109,7 +112,7 @@ fn an_event_starts_a_stored_script_on_the_command_line() {
     let placed = plant.run(Some("mark"), &place);
     assert_eq!(plant.description("plant.oec"), format!("Symbol {}", placed["id"]), "{placed}");
     // Another change does not start it.
-    plant.run(Some("mark"), &["set_page", "--page", "11", "--description", "By hand"]);
+    plant.run(Some("mark"), &["set_page", "--page", "1", "--description", "By hand"]);
     assert_eq!(plant.description("plant.oec"), "By hand");
 }
 
@@ -117,16 +120,17 @@ fn an_event_starts_a_stored_script_on_the_command_line() {
 fn an_event_starts_a_stored_script_over_mcp() {
     let plant = Plant::new("mcp");
     let before = plant.description("plant.oec");
-    let start = [("open_project", json!({ "path": "plant.oec" })), ("define_script", json!({ "definition": marking() })), ("place_symbol", json!({ "page": "11", "symbol": "coil", "x": 40, "y": 40 }))];
+    let start = [("open_project", json!({ "path": "plant.oec" })), ("define_script", json!({ "definition": marking() })), ("place_symbol", json!({ "page": "1", "symbol": "coil", "x": 40, "y": 40 }))];
     let save = |path: &str| ("save_project", json!({ "path": path }));
 
     let texts = plant.over_mcp(None, &[&start[..], &[save("held.oec")]].concat());
     assert!(held_back(&texts[2]), "{}", texts[2]);
     assert_eq!(plant.description("held.oec"), before);
 
-    let texts = plant.over_mcp(Some("mark"), &[&start[..], &[save("ran.oec"), ("undo", json!({})), save("undone.oec")]].concat());
+    let texts = plant.over_mcp(Some("mark"), &[&start[..], &[save("ran.oec")]].concat());
     let placed: Value = serde_json::from_str(&texts[2]).unwrap();
     assert_eq!(plant.description("ran.oec"), format!("Symbol {}", placed["id"]), "{placed}");
-    // The step of the script undoes alone.
-    assert_eq!(plant.description("undone.oec"), before);
+    // The step of the script undoes alone (without a save between, which adds a step when it gives devices their ids).
+    plant.over_mcp(Some("mark"), &[&start[..], &[("undo", json!({})), save("undone.oec")]].concat());
+    assert_eq!((plant.description("undone.oec"), plant.page("undone.oec").symbols.len()), (before, 1));
 }
