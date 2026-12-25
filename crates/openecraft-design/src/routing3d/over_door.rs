@@ -2,7 +2,7 @@
 //! run there ([`panel::wire_connections`]). What is routed through the space is their way from
 //! behind the hinge on; between two places on one leaf they stay on the door.
 
-use super::{add, grid, manual, sub, End, Job, RouteKind, RoutedWire, V3};
+use super::{add, grid, manual, sub, End, Job, RouteKind, RoutedItem, RoutedWire, V3};
 use crate::model::routing3d::RouteControl;
 use crate::model::Project;
 use crate::netlist::{Connection, Netlist};
@@ -155,14 +155,31 @@ impl<'a> DoorLine<'a> {
     }
 
     fn of_job(j: &'a Job) -> Self {
-        let ends = j.ends.each_ref().map(|e| (e.enclosure.unwrap_or_default(), e.door.as_ref().map(|d| d.at), e.door.as_ref().map(|d| &d.route).filter(|r| !r.points.is_empty())));
-        DoorLine { ends, whole: stays(j), half: j.diameter / 2.0 }
+        Self::of_ends(&j.ends, j.diameter)
+    }
+
+    fn of_ends(ends: &'a [End; 2], diameter: f32) -> Self {
+        let whole = stay(ends);
+        let ends = ends.each_ref().map(|e| (e.enclosure.unwrap_or_default(), e.door.as_ref().map(|d| d.at), e.door.as_ref().map(|d| &d.route).filter(|r| !r.points.is_empty())));
+        DoorLine { ends, whole, half: diameter / 2.0 }
     }
 }
 
+/// The job runs beside the route `lead`, one of `jobs` or `around` them, that stays on a leaf of the
+/// door, as `hand` says: there is nothing of that one in the cabinet it could follow.
+pub(super) fn beside_there(prj: &Project, wiring: &[RoutedWire], jobs: &[Job], around: &[RoutedItem], job: &Job, lead: &str, hand: &manual::Hand) -> bool {
+    let line = |wire: Option<usize>, ends, diameter| wire.and_then(|w| wiring.get(w)).map_or_else(|| DoorLine::of_ends(ends, diameter), DoorLine::of_wire);
+    let in_jobs = jobs.iter().find(|j| j.key == lead).map(|j| line(j.wire, &j.ends, j.diameter));
+    let leader = in_jobs.or_else(|| around.iter().find(|i| i.key == lead).map(|i| line(i.wire, &i.ends, i.diameter)));
+    let mine = line(job.wire, &job.ends, job.diameter);
+    let led = leader.filter(|l| l.whole).and_then(|l| manual::beside_on_door(&prj.layout, &mine, &l, hand, &mut manual::Lanes::default()));
+    // (Its own points: both of its ends come to the other one at the same place.)
+    led.is_some_and(|c| c.points != hand.points)
+}
+
 /// The route stays on a leaf of the door.
-pub(super) fn stays(j: &Job) -> bool {
-    j.ends.iter().any(|e| e.door.as_ref().is_some_and(|d| d.stays))
+fn stay(ends: &[End; 2]) -> bool {
+    ends.iter().any(|e| e.door.as_ref().is_some_and(|d| d.stays))
 }
 
 /// The end of the job runs over the hinge of a door.
@@ -195,6 +212,7 @@ fn places(prj: &Project, pos: &[V3], j: &Job, stripped: [bool; 2]) -> OnDoor {
 /// Leads the ends of the job on the door along it.
 fn lead(prj: &Project, pos: &[V3], j: &mut Job, on: OnDoor, control: Option<&RouteControl>) {
     let looped = prj.layout.routing.hinge_loop || control.is_some_and(|c| !c.points.is_empty() || c.follow.is_some());
+    let (_, radius) = j.area_radius(&prj.layout.routing);
     // Out of the connection points; from the end of a sheath the way its cores need not go.
     let axis = |j: &Job, i: usize| j.ends[i].leave;
     if let [Some((k, a)), Some((l, b))] = on {
@@ -202,8 +220,9 @@ fn lead(prj: &Project, pos: &[V3], j: &mut Job, on: OnDoor, control: Option<&Rou
         if k == l && doors::leaf_index(e, a[0]) == doors::leaf_index(e, b[0]) {
             let axes = [axis(j, 0), axis(j, 1)];
             let mut route = Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped };
-            if j.core.is_none() {
-                route = panel::route_along_door(e, [(a, axes[0]), (b, axes[1])], control, looped);
+            // (From the end of a sheath in no duct a core finds its way through the space.)
+            if j.core.is_none() || control.is_some_and(|c| c.points.iter().any(|q| q.on_door())) {
+                route = panel::route_along_door(e, [(a, axes[0]), (b, axes[1])], control, looped, radius);
                 let way = panel::door_jumper_path(e, a, b, (axes[0], axes[1]), &route);
                 j.fixed = Some(grid::simplify(way.into_iter().map(|q| add(q, pos[k])).collect()));
             }
@@ -216,7 +235,7 @@ fn lead(prj: &Project, pos: &[V3], j: &mut Job, on: OnDoor, control: Option<&Rou
     for (i, place) in on.into_iter().enumerate() {
         let Some((k, at)) = place else { continue };
         let axis = axis(j, i);
-        let (route, inside, length) = panel::cable_over_door(&prj.layout.enclosures[k], at, axis, control, i == 1, looped);
+        let (route, inside, length) = panel::cable_over_door(&prj.layout.enclosures[k], at, axis, control, i == 1, looped, radius);
         j.extra += length;
         let end = &mut j.ends[i];
         (end.point, end.leave) = (Some(add(inside, pos[k])), None);
@@ -224,16 +243,52 @@ fn lead(prj: &Project, pos: &[V3], j: &mut Job, on: OnDoor, control: Option<&Rou
     }
 }
 
+/// The points the cores of a cable run through whose sheath ends at `from` in a cable duct on the
+/// door of `e`: along the ducts the way to the middle `to` of their connection points, so that
+/// they leave them through the slots beside their device and not through the cover. `at`: the
+/// connection point of the core. `None`: the sheath ends in no duct, or its wall.
+fn through_ducts(e: &Enclosure, from: V3, to: V3, at: V3) -> Option<Vec<crate::model::routing3d::ControlPoint>> {
+    use crate::model::routing3d::{ControlPoint, Surface};
+    const WALL: f32 = 4.0;
+    let inside = |d: &panel::PanelItem| (d.x + WALL..=d.x + d.w - WALL).contains(&from[0]) && (d.y + WALL..=d.y + d.h - WALL).contains(&from[1]);
+    e.items.iter().find(|d| d.kind == panel::ItemKind::Duct && d.face == Face::Door && inside(d))?;
+    let way = panel::route_along_door(e, [(from, None), (to, None)], None, false, 0.0).points;
+    let mut corners: Vec<[f32; 2]> = way.get(1..way.len().checked_sub(1)?)?.iter().map(|q| [q.x, q.y]).collect();
+    // The last one beside the own connection point of the core.
+    if let Some((last, end)) = corners.last_mut().zip(way.last()) {
+        let across = usize::from((end.y - last[1]).abs() < (end.x - last[0]).abs());
+        last[across] = at[across];
+    }
+    // (The first ones lead from the place in the duct to its middle.)
+    let corners = corners.into_iter().skip_while(|q| (q[0] - from[0]).hypot(q[1] - from[1]) < 2.0 * WALL);
+    Some(corners.map(|q| ControlPoint { enclosure: e.id, at: [q[0], q[1], 0.0], on: Some(Surface::Face(Face::Door)), ..Default::default() }).collect())
+}
+
 /// Leads the cables and their cores that end on a door along it and over its hinge, those that
 /// follow another route there beside it.
 pub(super) fn lead_jobs(prj: &Project, pos: &[V3], wiring: &[RoutedWire], jobs: &mut [Job]) {
     let stripped: Vec<(String, usize)> = jobs.iter().filter_map(|j| j.core.as_ref().map(|c| (c.cable.clone(), c.end))).collect();
+    // Where the connection points of the cores that part at an end lie on average.
+    let mut middles: BTreeMap<(String, usize), V3> = BTreeMap::new();
+    for key in &stripped {
+        let at: Vec<V3> = jobs.iter().filter(|j| j.core.as_ref().is_some_and(|c| (&c.cable, c.end) == (&key.0, key.1))).filter_map(|j| j.ends[1].point).collect();
+        if let Some(sum) = at.iter().copied().reduce(add) {
+            middles.insert(key.clone(), sum.map(|v| v / at.len() as f32));
+        }
+    }
     let mut plain: BTreeMap<usize, (Job, OnDoor)> = BTreeMap::new();
     for (n, j) in jobs.iter_mut().enumerate().filter(|(_, j)| j.kind == RouteKind::Cable || j.core.is_some()) {
         let on = places(prj, pos, j, [0, 1].map(|i| j.core.is_none() && stripped.contains(&(j.key.clone(), i))));
         if on != [None; 2] {
             plain.insert(n, (j.clone(), on));
-            lead(prj, pos, j, on, manual::control(&prj.layout, &j.key).as_ref());
+            let mut control = manual::control(&prj.layout, &j.key);
+            if let (Some(c), [Some((k, a)), Some((l, b))], false) = (&j.core, on, control.as_ref().is_some_and(|c| c.points.iter().any(|q| q.on_door()))) {
+                let middle = middles.get(&(c.cable.clone(), c.end)).map_or(b, |m| sub(*m, pos[k]));
+                if let Some(points) = through_ducts(&prj.layout.enclosures[k], a, middle, b).filter(|_| k == l) {
+                    control = Some(RouteControl { points, ..control.unwrap_or_default() });
+                }
+            }
+            lead(prj, pos, j, on, control.as_ref());
         }
     }
     if plain.is_empty() || !prj.layout.follows() {
@@ -241,21 +296,25 @@ pub(super) fn lead_jobs(prj: &Project, pos: &[V3], wiring: &[RoutedWire], jobs: 
     }
     let hands = manual::hands(&prj.layout, &|k| jobs.iter().any(|j| j.key == k));
     let order = manual::order(&jobs.iter().map(|j| j.key.as_str()).collect::<Vec<_>>(), &hands);
-    let mut lanes: BTreeMap<(usize, bool), usize> = BTreeMap::new();
+    let mut lanes: BTreeMap<usize, manual::Lanes> = BTreeMap::new();
     for n in order {
         let (Some((job, on)), Some(h)) = (plain.get(&n), hands.get(&jobs[n].key)) else { continue };
         let Some(l) = h.leader.as_ref().and_then(|l| jobs.iter().position(|j| j.key == *l)) else { continue };
-        // The wires that follow it have their lanes already.
-        let wires = hands.iter().filter(|(k, x)| x.leader == h.leader && jobs.iter().any(|j| j.key == **k && j.wire.is_some())).count();
         let leader = match jobs[l].wire.and_then(|w| wiring.get(w)) {
             Some(w) => DoorLine::of_wire(w),
             None => DoorLine::of_job(&jobs[l]),
         };
-        let beside = manual::beside_on_door(&prj.layout, &DoorLine::of_job(&jobs[n]), &leader, h, &mut |other| {
-            let lane = lanes.entry((l, other)).or_insert(wires);
-            *lane += 1;
-            *lane
+        let taken = lanes.entry(l).or_insert_with(|| {
+            // The wires that follow it have their lanes already.
+            let mut taken = manual::Lanes::default();
+            for (k, x) in hands.iter().filter(|(_, x)| x.leader == h.leader) {
+                if let Some(w) = jobs.iter().find(|j| j.key == *k).and_then(|j| wiring.get(j.wire?)) {
+                    manual::beside_on_door(&prj.layout, &DoorLine::of_wire(w), &leader, x, &mut taken);
+                }
+            }
+            taken
         });
+        let beside = manual::beside_on_door(&prj.layout, &DoorLine::of_job(&jobs[n]), &leader, h, taken);
         if let Some(control) = beside {
             let mut again = job.clone();
             lead(prj, pos, &mut again, *on, Some(&control));
@@ -276,7 +335,7 @@ pub fn wires_beside_cables(prj: &Project, wiring: &mut [RoutedWire], conns: &[Co
     let hands = manual::hands(&prj.layout, &|k| jobs.iter().any(|j| j.key == k));
     let at = |key: &str| jobs.iter().position(|j| j.key == key);
     let mut moved: Vec<usize> = Vec::new();
-    let mut lanes: BTreeMap<(usize, bool), usize> = BTreeMap::new();
+    let mut lanes: BTreeMap<usize, manual::Lanes> = BTreeMap::new();
     for n in manual::order(&jobs.iter().map(|j| j.key.as_str()).collect::<Vec<_>>(), &hands) {
         let Some((i, h)) = jobs[n].wire.zip(hands.get(&jobs[n].key)) else { continue };
         let Some(l) = h.leader.as_deref().and_then(at) else { continue };
@@ -285,13 +344,7 @@ pub fn wires_beside_cables(prj: &Project, wiring: &mut [RoutedWire], conns: &[Co
             None if jobs[l].kind == RouteKind::Cable => DoorLine::of_job(&jobs[l]),
             _ => continue,
         };
-        let Some(control) = manual::beside_on_door(&prj.layout, &DoorLine::of_wire(&wiring[i]), &leader, h, &mut |other| {
-            let lane = lanes.entry((l, other)).or_default();
-            *lane += 1;
-            *lane
-        }) else {
-            continue;
-        };
+        let Some(control) = manual::beside_on_door(&prj.layout, &DoorLine::of_wire(&wiring[i]), &leader, h, lanes.entry(l).or_default()) else { continue };
         let ends = (&wiring[i].from, &wiring[i].to);
         let name = |p| crate::netlist::pin_designation(prj, p);
         let Some(conn) = conns.iter().find(|c| name(c.a) == *ends.0 && name(c.b) == *ends.1) else { continue };
