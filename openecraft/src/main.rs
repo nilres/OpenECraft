@@ -194,9 +194,11 @@ impl JobProbe {
         self.worker.run(self.job, openecraft_session::worker::CHECK, "en", &self.input, false);
     }
 
-    /// The number of issues the job found once it answered, none before.
+    /// The number of issues the job found once it answered, none before; an error if the
+    /// worker could not start or stopped.
     pub fn answer(&mut self) -> Result<Option<usize>, wasm_bindgen::JsValue> {
         match self.worker.take(self.job) {
+            None if self.worker.failed() => Err("the worker stopped".into()),
             None => Ok(None),
             Some(answer) => Ok(Some(openecraft_session::worker::read_issues(&answer?)?.len())),
         }

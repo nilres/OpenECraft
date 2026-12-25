@@ -56,8 +56,15 @@ function devtools(chrome) {
     const [, , , input, output] = chrome.stdio;
     let next = 0, buffer = "";
     const waiting = new Map();
+    // A browser that ends early answers nothing more.
+    chrome.on("exit", code => {
+        for (const call of waiting.values()) call.fail(new Error(`the browser ended (${code})`));
+        waiting.clear();
+    });
+    // Decodes a character split over two chunks.
+    output.setEncoding("utf8");
     output.on("data", chunk => {
-        buffer += chunk.toString("utf8");
+        buffer += chunk;
         let end;
         while ((end = buffer.indexOf("\0")) >= 0) {
             const message = JSON.parse(buffer.slice(0, end));
@@ -88,9 +95,9 @@ async function measure(pages) {
     let t = performance.now();
     const inputBytes = probe.write_input();
     const inputMs = performance.now() - t;
-    // The longest wait between two frames while `until` is not done.
-    async function frames(until) {
-        let last = await frame(), longest = 0, count = 0, done = false;
+    // The longest wait between two frames from `start` on while `until` is not done.
+    async function frames(until, start) {
+        let last = start, longest = 0, count = 0, done = false;
         until.then(() => done = true, () => done = true);
         while (!done) {
             const now = await frame();
@@ -109,14 +116,16 @@ async function measure(pages) {
         const start = performance.now();
         probe.start();
         const job = answered();
-        const timed = await frames(job);
+        // From before the job was sent: sending it is work of the page too.
+        const timed = await frames(job, start);
         return { ms: performance.now() - start, issues: await job, frames: timed };
     }
     const cold = await run();
     const warm = await run();
     probe.start();
     await sleep(warm.ms / 2);
-    const checkingBefore = probe.checking();
+    // An answer that is already there leaves nothing to cancel (`checking` counts it too).
+    const checkingBefore = probe.answer() === undefined && probe.checking();
     t = performance.now();
     probe.cancel();
     const cancelCallMs = performance.now() - t;
@@ -155,8 +164,12 @@ async function main() {
         throw error;
     } finally {
         clearTimeout(timeout);
+        const ended = new Promise(done => chrome.exitCode === null && chrome.signalCode === null ? chrome.once("exit", done) : done());
         chrome.kill();
         server.close();
+        await ended;
+        // Processes of the browser may still hold files of the profile for a moment.
+        try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch { /* left in the temporary folder */ }
     }
     const r = result, f = x => x.toFixed(1);
     console.log(`project: ${r.pages} pages, check input ${(r.inputBytes / 1e6).toFixed(1)} MB written in ${f(r.inputMs)} ms on the page's thread`);
