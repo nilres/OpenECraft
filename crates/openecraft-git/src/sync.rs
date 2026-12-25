@@ -139,16 +139,16 @@ pub enum Pushed {
     Refused(String),
 }
 
-fn asks(order: &Order) -> Result<Option<Question>, String> {
+pub(crate) fn asks(order: &Order) -> Result<Option<Question>, String> {
     Ok(Some(foreign(order.dir, order.program)?).filter(|question| !question.allowed(order.answers)))
 }
 
-fn cancelled_text() -> String {
+pub(crate) fn cancelled_text() -> String {
     tr("Cancelled").to_string()
 }
 
 /// Runs git in `dir` with nothing that asks in a terminal: a password is for the credential helper or a dialog of the user.
-fn run(dir: &Path, args: &[&str], cancelled: &dyn Fn() -> bool) -> Result<Option<Ended>, String> {
+pub(crate) fn run(dir: &Path, args: &[&str], cancelled: &dyn Fn() -> bool) -> Result<Option<Ended>, String> {
     let mut git = git_command(dir, args);
     // ssh asks for a passphrase or a new host in a dialog the user set up, or fails.
     git.env("GIT_ALLOW_PROTOCOL", TRANSPORTS).env("SSH_ASKPASS_REQUIRE", "force");
@@ -156,7 +156,7 @@ fn run(dir: &Path, args: &[&str], cancelled: &dyn Fn() -> bool) -> Result<Option
 }
 
 /// [`run`], an error unless it succeeded.
-fn succeed(dir: &Path, args: &[&str], cancelled: &dyn Fn() -> bool) -> Result<(), String> {
+pub(crate) fn succeed(dir: &Path, args: &[&str], cancelled: &dyn Fn() -> bool) -> Result<(), String> {
     match run(dir, args, cancelled)? {
         None => Err(cancelled_text()),
         Some(ended) if ended.ok => Ok(()),
@@ -319,9 +319,9 @@ pub fn merge(order: &Order, ready: &Ready, cancelled: &dyn Fn() -> bool) -> Resu
     Ok(Asked::Done(Merged::Stopped { files, said, until }))
 }
 
-/// Takes back what a merge that was stopped left in the work tree `top`: `names` are the files it changes, `before` those
+/// Takes back what a merge or switch that was stopped left in the work tree `top`: `names` are the files it changes, `before` those
 /// that were not as committed before it, which git leaves alone.
-fn restore(top: &Path, names: &BTreeSet<String>, before: &BTreeMap<String, FileChange>) -> Result<(), String> {
+pub(crate) fn restore(top: &Path, names: &BTreeSet<String>, before: &BTreeMap<String, FileChange>) -> Result<(), String> {
     if git_status(top, &["rev-parse", "-q", "--verify", "MERGE_HEAD"])?.0 == 0 {
         return abort(top);
     }
