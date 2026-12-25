@@ -196,12 +196,6 @@ impl RoutedItem {
         !matches!(self.status, Status::Unrouted(_))
     }
 
-    /// The enclosures the route runs through and those of its ends: one that stays on a door
-    /// runs through none.
-    pub fn all_enclosures(&self) -> impl Iterator<Item = usize> + '_ {
-        self.enclosures.iter().copied().chain(self.ends.iter().filter_map(|e| e.enclosure))
-    }
-
     /// The stretches of the route with the enclosure each starts in: its legs, or all
     /// of its points (`None`). No segment joins two legs: their points are relative to
     /// different places of the layout.
