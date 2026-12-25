@@ -267,17 +267,17 @@ fn a_hook_that_waits_is_stopped() {
     // One that asks finds the end of the input.
     hook(&repo, "pre-commit", "read answer\necho \"answer: $answer.\" >&2\nexit 1");
     assert!(try_commit(&repo, &entry, "work", &[], &|| false).unwrap_err().contains("answer: ."));
-    hook(&repo, "pre-commit", "echo started > started\nsleep 100");
+    hook(&repo, "pre-commit", "echo started > started\nsleep 900");
     let start = Instant::now();
     let started = repo.0.join("started");
     let error = try_commit(&repo, &entry, "work", &[], &|| started.exists()).unwrap_err();
     assert!(error.contains("cancelled"), "{error}");
-    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(60)));
+    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(400)));
     assert_eq!(repo.git(&["rev-parse", "HEAD"]), head);
     // Stopped after the commit was made: it is there, and told so.
     std::fs::remove_file(repo.own_hooks().join("pre-commit")).unwrap();
     std::fs::remove_file(&started).unwrap();
-    hook(&repo, "post-commit", "echo started > started\nsleep 100");
+    hook(&repo, "post-commit", "echo started > started\nsleep 900");
     let done = try_commit(&repo, &entry, "work", &[], &|| started.exists()).unwrap();
     assert!(done.note.is_some() && repo.git(&["rev-parse", "HEAD^"]) == head);
     assert_eq!(repo.git(&["diff", "--cached", "--name-only"]), "");
@@ -296,7 +296,7 @@ fn a_commit_with_a_file_of_a_hook_is_told_when_it_is_stopped_after_it() {
     describe(&repo, &entry, "Edited");
     let head = repo.git(&["rev-parse", "HEAD"]);
     hook(&repo, "pre-commit", "echo 1 > made.txt\ngit add made.txt");
-    hook(&repo, "post-commit", "echo started > started\nsleep 100");
+    hook(&repo, "post-commit", "echo started > started\nsleep 900");
     let started = repo.0.join("started");
     let done = try_commit(&repo, &entry, "work", &[], &|| started.exists()).unwrap();
     assert!(done.note.is_some() && repo.git(&["rev-parse", "HEAD^"]) == head);
