@@ -34,12 +34,8 @@ fn merged(base: &Project, ours: &Project, theirs: &Project, side: Option<Side>) 
 fn a_side_is_taken_for_one_property_and_both_edits_stay() {
     let base = demo_project();
     let (mut ours, mut theirs) = (base.clone(), base.clone());
-    let page = |prj: &mut Project, name: &str| {
-        let pg = prj.pages.iter_mut().nth(1).unwrap();
-        pg.name = name.into();
-        name.to_string()
-    };
-    (page(&mut ours, "Ours"), page(&mut theirs, "Theirs"));
+    ours.pages.iter_mut().nth(1).unwrap().name = "Ours".into();
+    theirs.pages.iter_mut().nth(1).unwrap().name = "Theirs".into();
     ours.pages.iter_mut().nth(1).unwrap().description = "Edited here".into();
     theirs.pages.iter_mut().nth(1).unwrap().symbols[0].pos.x += 40.0;
     let x = theirs.pages[1].symbols[0].pos.x;
