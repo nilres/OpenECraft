@@ -2,7 +2,7 @@
 //! run there ([`panel::wire_connections`]). What is routed through the space is their way from
 //! behind the hinge on; between two places on one leaf they stay on the door.
 
-use super::{add, grid, manual, sub, End, Job, RouteKind, RoutedWire, V3};
+use super::{add, grid, manual, sub, End, Job, RouteKind, RoutedItem, RoutedWire, V3};
 use crate::model::routing3d::RouteControl;
 use crate::model::Project;
 use crate::netlist::{Connection, Netlist};
@@ -155,27 +155,31 @@ impl<'a> DoorLine<'a> {
     }
 
     fn of_job(j: &'a Job) -> Self {
-        let ends = j.ends.each_ref().map(|e| (e.enclosure.unwrap_or_default(), e.door.as_ref().map(|d| d.at), e.door.as_ref().map(|d| &d.route).filter(|r| !r.points.is_empty())));
-        DoorLine { ends, whole: stays(j), half: j.diameter / 2.0 }
+        Self::of_ends(&j.ends, j.diameter)
+    }
+
+    fn of_ends(ends: &'a [End; 2], diameter: f32) -> Self {
+        let whole = stay(ends);
+        let ends = ends.each_ref().map(|e| (e.enclosure.unwrap_or_default(), e.door.as_ref().map(|d| d.at), e.door.as_ref().map(|d| &d.route).filter(|r| !r.points.is_empty())));
+        DoorLine { ends, whole, half: diameter / 2.0 }
     }
 }
 
-/// The job `n` runs beside the job `lead` that stays on a leaf of the door, as `hand` says: there is
-/// nothing of that one in the cabinet it could follow.
-pub(super) fn beside_there(prj: &Project, wiring: &[RoutedWire], jobs: &[Job], n: usize, lead: &str, hand: &manual::Hand) -> bool {
-    let line = |j: usize| match jobs[j].wire.and_then(|w| wiring.get(w)) {
-        Some(w) => DoorLine::of_wire(w),
-        None => DoorLine::of_job(&jobs[j]),
-    };
-    let leader = jobs.iter().position(|j| j.key == lead).map(line).filter(|l| l.whole);
-    let led = leader.and_then(|l| manual::beside_on_door(&prj.layout, &line(n), &l, hand, &mut manual::Lanes::default()));
+/// The job runs beside the route `lead`, one of `jobs` or `around` them, that stays on a leaf of the
+/// door, as `hand` says: there is nothing of that one in the cabinet it could follow.
+pub(super) fn beside_there(prj: &Project, wiring: &[RoutedWire], jobs: &[Job], around: &[RoutedItem], job: &Job, lead: &str, hand: &manual::Hand) -> bool {
+    let line = |wire: Option<usize>, ends, diameter| wire.and_then(|w| wiring.get(w)).map_or_else(|| DoorLine::of_ends(ends, diameter), DoorLine::of_wire);
+    let in_jobs = jobs.iter().find(|j| j.key == lead).map(|j| line(j.wire, &j.ends, j.diameter));
+    let leader = in_jobs.or_else(|| around.iter().find(|i| i.key == lead).map(|i| line(i.wire, &i.ends, i.diameter)));
+    let mine = line(job.wire, &job.ends, job.diameter);
+    let led = leader.filter(|l| l.whole).and_then(|l| manual::beside_on_door(&prj.layout, &mine, &l, hand, &mut manual::Lanes::default()));
     // (Its own points: both of its ends come to the other one at the same place.)
     led.is_some_and(|c| c.points != hand.points)
 }
 
 /// The route stays on a leaf of the door.
-pub(super) fn stays(j: &Job) -> bool {
-    j.ends.iter().any(|e| e.door.as_ref().is_some_and(|d| d.stays))
+fn stay(ends: &[End; 2]) -> bool {
+    ends.iter().any(|e| e.door.as_ref().is_some_and(|d| d.stays))
 }
 
 /// The end of the job runs over the hinge of a door.
