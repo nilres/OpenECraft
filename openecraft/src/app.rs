@@ -69,6 +69,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod standards_ui;
 mod replay_ui;
 mod library_sync_ui;
 mod engineering;
@@ -373,6 +374,7 @@ pub struct App {
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
+    standards_ui: standards_ui::StandardsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
@@ -655,7 +657,8 @@ impl App {
             shell.docks.iter().filter_map(|(k, json)| Some((Workspace::from_key(k)?, crate::dock::from_json(json)?))).filter(|(w, _)| *w != workspace).collect();
         // The tools of the AI assistant beside the commands keep their names.
         let mut plugins = openecraft_session::worker::plugins(Some(openecraft_ui::io::today));
-        let gate = openecraft_plugin_trust::Trust::signatures_only();
+        let mut asks = plugins_ui::trust::Asks::default();
+        let gate = asks.gate();
         plugins.load_env(&gate);
         if let Some(dir) = openecraft_client::places::plugins_dir().filter(|d| d.is_dir()) {
             plugins.load_dir(&dir, &gate);
@@ -663,9 +666,7 @@ impl App {
         for folder in &plugin_folders {
             plugins.load_dir(std::path::Path::new(folder), &gate);
         }
-        for id in &disabled_plugins {
-            plugins.set_enabled(id, false);
-        }
+        asks.switch_off(&disabled_plugins, &mut plugins);
         plugins.asks_for_triggers = true;
         for key in &script_triggers {
             plugins.trust_trigger(key.clone());
@@ -828,6 +829,7 @@ impl App {
             import_preview: Default::default(),
             replay_ui: Default::default(),
             library_items: Default::default(),
+            standards_ui: Default::default(),
             library_sync: Default::default(),
             library_polled: 0.0,
             library_master_due: false,
@@ -837,7 +839,7 @@ impl App {
             git_ui: git_ui::GitUi::with_answers(git_answers),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
-            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers),
+            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_asks(asks),
             autosave,
             browser,
             browser_read_only: false,
@@ -2123,6 +2125,7 @@ impl App {
             (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
             (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
+            (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
@@ -2438,7 +2441,7 @@ impl eframe::App for App {
         stored::set(storage, parts_import_ui::MASTER_DATA_KEY, &self.master_data_dir().map(|d| d.display().to_string()).unwrap_or_default());
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
-        stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins.disabled());
+        stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins_ui.trust.disabled(&self.plugins));
         stored::set(storage, library_sync_ui::TRUSTED_KEY, &self.library_masters.trusted);
         stored::set(storage, plugins_ui::FOLDERS_KEY, &self.plugins_ui.folders());
         stored::set(storage, plugins_ui::TRIGGERS_KEY, &self.plugins_ui.trusted);

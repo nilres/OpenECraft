@@ -29,10 +29,6 @@ Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
-Align bottom	底端对齐
-Align left	左对齐
-Align right	右对齐
-Align top	顶端对齐
 Aluminium	铝
 Ambient temperature	环境温度
 Angle	角度
@@ -82,9 +78,7 @@ Catalog	目录
 Catalog id	目录 ID
 Category	类别
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	类别；\" / \" 分隔其层级，例如 电机 / 星三角
-Centre horizontally	水平居中
 Centre point	圆心
-Centre vertically	垂直居中
 Centred	居中
 Certificates	证书
 Change	更改
@@ -170,6 +164,7 @@ Data type	数据类型
 Datasheet	数据手册
 Date	日期
 Daylight factor	采光系数
+Default	默认
 Default value	默认值
 Degree of protection	防护等级
 Delete	删除
@@ -277,6 +272,7 @@ Fuse	熔断器
 General	常规
 Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
+Geometry	几何
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
 Gland plate	法兰板
 Glare rating	眩光评级
@@ -331,6 +327,7 @@ Invalid segment name: {}	无效的规划段名称：{}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	元素 ID（默认：整页作为页宏）
+Items	元素
 Its MPP tracker (input), from 1	其 MPP 跟踪器（输入），从 1 开始
 Job	作业
 Join the Discord server	加入 Discord 服务器
@@ -390,6 +387,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	光通量
 MTTFd (years)	MTTFd（年）
 Machine	机器
+Macro	宏
 Macro name	宏名称
 Macro of the library (default: its only macro)	库中的宏（默认：库中仅有的宏）
 Main	主
@@ -711,6 +709,7 @@ Report blocks	报表块
 Report data and visual inspection	报告数据和目视检查
 Report: {}	报表：{}
 Reports	报表
+Representation types	表示类型
 Represented by	代表人
 Required	要求
 Required illuminance	要求照度
@@ -782,6 +781,7 @@ Sign out	注销
 Sign the report	在报告上签名
 Signal lamp	信号灯
 Signal type	信号类型
+Signature	签名
 Signed	已签名
 Signed by {} on {}	由 {} 于 {} 签名
 Signed in as {}	已作为 {} 登录
@@ -911,6 +911,7 @@ Unknown function definition: {}	未知功能定义：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
+Unknown macro	未知宏
 Unknown macro box	未知宏边框
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown node: {}	未知节点：{}
@@ -920,6 +921,7 @@ Unknown part: {}	未知部件：{}
 Unknown property: {}	未知属性：{}
 Unknown report step: {}	未知报表步骤：{}
 Unknown report: {}	未知报表：{}
+Unknown representation type: {}	未知表示类型：{}
 Unknown scheme: {}	未知方案：{}
 Unknown segment	未知规划段
 Unknown segment: {}	未知布线段：{}
@@ -979,7 +981,6 @@ landscape	横向
 left	向左
 missing	缺失
 mm	mm
-normal	普通
 not bonded	未联结
 not connected	未连接
 open	开放

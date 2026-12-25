@@ -1,14 +1,22 @@
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::ui_kit;
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::Tool;
 use openecraft_core::geom::p;
 use openecraft_core::letter_codes;
-use crate::io::Purpose;
+use crate::io::{self, Purpose};
 use openecraft_core::symbols::Prim;
 use openecraft_core::symlib::{self, SymbolLibrary, UserPin, UserSymbol};
 use egui::RichText;
 pub(crate) use openecraft_panes::app::symbol_editor::*;
+
+/// The DXF drawing of a symbol with the files of its pictures, none when the drawing holds them `inside`.
+fn symbol_dxf_files(u: &UserSymbol, inside: bool, stem: &str, taken: &dyn Fn(&str, &[u8]) -> bool) -> Result<io::FileSet, String> {
+    let pictures = if inside { Vec::new() } else { openecraft_core::dxf::symbol_pictures(u, stem, taken) };
+    let content = openecraft_dwg::dwg::symbol_dxf_2004(u, &pictures)?.into_bytes();
+    Ok(io::FileSet { content, beside: pictures.into_iter().map(|f| (f.name, f.bytes)).collect() })
+}
 
 impl App {
     #[allow(clippy::too_many_lines)]
@@ -16,6 +24,9 @@ impl App {
         let ctx = &ui.ctx().clone();
         if self.symed.drawing_ask.is_some() {
             self.drawing_import_ask(ctx);
+        }
+        if self.symed.export_ask.is_some() {
+            self.symbol_export_ask(ctx);
         }
         let mut action = None;
         let (prj, se): (&openecraft_core::model::Project, _) = (&self.session.prj, &mut self.symed);
@@ -43,19 +54,22 @@ impl App {
                 let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
                     let usage = counts.get(&prj.symbols[si].key).copied().unwrap_or(0);
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
-                        symbol_properties(ui, prj, u);
-                        if let Some(a) = input_properties(ui, se, u) {
-                            action = Some(a);
-                        }
-                        ui.separator();
-                        if let Some(a) = element_properties(ui, prj, se, u) {
-                            action = Some(a);
-                        }
-                        ui.separator();
+                        ui.spacing_mut().item_spacing.y = 8.0;
                         for msg in symlib::problems(u) {
                             ui.colored_label(crate::style::lock(), format!("⚠ {msg}"));
                         }
-                        ui.label(tr_fmt!("Placed {}× in the project", usage));
+                        if se.shows_elements() {
+                            if let Some(a) = element_properties(ui, prj, se, u) {
+                                action = Some(a);
+                            }
+                            return;
+                        }
+                        ui_kit::identity_header(ui, Icon::Symbol, &u.name, &tr_fmt!("Placed {}× in the project", usage), None, |_| ());
+                        ui.weak(tr("Click an element in the drawing to edit it."));
+                        ui_kit::card(ui, |ui| symbol_properties(ui, prj, u));
+                        if let Some(a) = ui_kit::card(ui, |ui| input_properties(ui, se, u)) {
+                            action = Some(a);
+                        }
                         ui.horizontal_wrapped(|ui| {
                             if ui.add_enabled_ui(symlib::problems(u).is_empty(), |ui| icons::text_button(ui, Icon::Markup, tr("Place in schematic"))).inner.clicked() {
                                 action = Some(Action::Place(u.key.clone()));
@@ -92,7 +106,7 @@ impl App {
                         if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
                             let mut u = UserSymbol::default();
                             u.key = symlib::new_key(&prj.symbols, &u.name);
-                            u.prims.push(Prim::Poly { pts: vec![p(-4.0, -4.0), p(4.0, -4.0), p(4.0, 4.0), p(-4.0, 4.0)], closed: true, fill: false, color: None, width: 0.0 });
+                            u.prims.push(Prim::Poly { pts: vec![p(-4.0, -4.0), p(4.0, -4.0), p(4.0, 4.0), p(-4.0, 4.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() });
                             u.pins = vec![UserPin { pos: p(0.0, -8.0), label: "1".into(), internal: false, ..Default::default() }, UserPin { pos: p(0.0, 8.0), label: "2".into(), internal: false, ..Default::default() }];
                             u.prims.push(Prim::Line { a: p(0.0, -8.0), b: p(0.0, -4.0), dashed: false, color: None, width: 0.0 });
                             u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: false, color: None, width: 0.0 });
@@ -197,12 +211,18 @@ impl App {
                 if let Some(u) = edited.as_mut() {
                     ui.vertical(|ui| {
                         ui.horizontal_wrapped(|ui| {
-                            for (t, label, tip) in SymTool::ALL {
-                                if ui.selectable_label(se.tool == t, tr(label)).on_hover_text(tr(tip)).clicked() {
-                                    se.set_tool(t);
+                            for group in SymTool::GROUPS {
+                                for &(t, icon, label, tip) in group {
+                                    if icons::toggle_button(ui, icon, tr(label), se.tool == t).on_hover_text(tr(tip)).clicked() {
+                                        se.set_tool(t);
+                                    }
                                 }
+                                ui.separator();
                             }
-                            ui.checkbox(&mut se.snap, tr("Snap to grid")).on_hover_text(tr("Graphics snap to 0.5 mm, connection points to the 4 mm grid; off: free placement"));
+                            let snap = icons::toggle_button(ui, Icon::Grid, tr("Snap to grid"), se.snap).on_hover_text(tr("Graphics snap to 0.5 mm, connection points to the 4 mm grid; off: free placement"));
+                            if snap.clicked() {
+                                se.snap = !se.snap;
+                            }
                         });
                         if se.tool == SymTool::Text {
                             ui.horizontal(|ui| {
@@ -238,12 +258,11 @@ impl App {
                 self.export(ctx, "symbols.json".into(), (tr("OpenECraft symbol library"), "json"), json);
             }
             Some(Action::ExportDxf(key)) => {
-                if let Some(u) = self.session.prj.symbols.iter().find(|u| u.key == key) {
-                    // A name such as "Motor 3/4" is no file name.
-                    let stem: String = u.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
-                    let name = format!("{}.dxf", if stem.is_empty() { "symbol" } else { stem.as_str() });
-                    let dxf = openecraft_core::dxf::symbol_dxf(u);
-                    self.export(ctx, name, (tr("DXF drawing"), "dxf"), dxf);
+                let has_pictures = |u: &UserSymbol| !openecraft_core::dxf::symbol_pictures(u, "symbol", |_, _| false).is_empty();
+                if self.session.prj.symbols.iter().any(|u| u.key == key && has_pictures(u)) {
+                    self.symed.export_ask = Some(key);
+                } else {
+                    self.export_symbol_dxf(ctx, &key);
                 }
             }
             Some(Action::Place(key)) => {
@@ -306,10 +325,47 @@ impl App {
         }
     }
 
-    /// Imports the DXF or DWG drawing `file`, told apart by its content ([`Self::import_dxf_symbol`]).
+    /// Asks how the DXF drawing of a symbol holds its pictures; the choice is kept for the next export.
+    fn symbol_export_ask(&mut self, ctx: &egui::Context) {
+        let (mut export, mut cancel) = (false, false);
+        egui::Modal::new(egui::Id::unique("symbol_dxf_export")).show(ctx, |ui| {
+            ui.set_width(380.0);
+            ui.label(RichText::new(tr("Pictures of the symbol")).strong());
+            let inside = &mut self.shell.symbol_pictures_inside;
+            ui.radio_value(inside, false, tr("As files beside the drawing")).on_hover_text(tr("CAD programs show the pictures and can move them"));
+            ui.radio_value(inside, true, tr("In one file with placeholders")).on_hover_text(tr("CAD programs show a box in place of a picture, OpenECraft reads the picture back"));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                export = ui.button(tr("Export…")).clicked();
+                cancel = ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape));
+            });
+        });
+        if export || cancel {
+            let key = self.symed.export_ask.take();
+            if let Some(key) = key.filter(|_| export) {
+                self.export_symbol_dxf(ctx, &key);
+            }
+        }
+    }
+
+    /// Exports the symbol `key` as a DXF drawing, its pictures as chosen in [`Self::symbol_export_ask`].
+    fn export_symbol_dxf(&mut self, ctx: &egui::Context, key: &str) {
+        let Some(u) = self.session.prj.symbols.iter().find(|u| u.key == key).cloned() else { return };
+        // A name such as "Motor 3/4" is no file name.
+        let stem: String = u.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
+        let name = format!("{}.dxf", if stem.is_empty() { "symbol" } else { stem.as_str() });
+        let inside = self.shell.symbol_pictures_inside;
+        self.export_with_files(ctx, name, (tr("DXF drawing"), "dxf"), |stem, taken| symbol_dxf_files(&u, inside, stem, taken));
+    }
+
+    /// Imports the DXF or DWG drawing of the path `file`, told apart by its content, with the pictures beside it ([`Self::import_dxf_symbol`]).
     pub(super) fn import_drawing_symbol(&mut self, ctx: &egui::Context, file: &str, bytes: &[u8]) {
         match openecraft_dwg::dwg::drawing_dxf(bytes) {
-            Ok(dxf) => self.import_dxf_symbol(ctx, file.rsplit_once('.').map_or(file, |(stem, _)| stem), &dxf),
+            Ok(dxf) => {
+                let name = io::short_name(file);
+                let beside = |picture: &str| openecraft_ui::io::read_beside(file, picture, openecraft_core::symbol_image::MAX_BYTES);
+                self.import_dxf_symbol(ctx, name.rsplit_once('.').map_or(name, |(stem, _)| stem), &dxf, beside);
+            }
             Err(e) => self.notify_error(ctx, tr_fmt!("DWG import failed: {}", e)),
         }
     }
@@ -321,8 +377,8 @@ impl App {
 
     /// Imports a DXF drawing as a user symbol of the project: asks for its size, unless it has connection points, and
     /// whether to append it when the open symbol has objects. A drawing that cannot be read changes nothing and says why.
-    pub(super) fn import_dxf_symbol(&mut self, ctx: &egui::Context, name: &str, text: &str) {
-        match openecraft_core::dxf_geometry::symbol_parts(text) {
+    pub(super) fn import_dxf_symbol(&mut self, ctx: &egui::Context, name: &str, text: &str, beside: impl Fn(&str) -> Option<Vec<u8>>) {
+        match openecraft_core::dxf_geometry::symbol_parts_beside(text, beside) {
             Ok(parts) => {
                 if parts.skipped > 0 {
                     self.notify(ctx, tr_fmt!("Not imported: {} objects", parts.skipped));
