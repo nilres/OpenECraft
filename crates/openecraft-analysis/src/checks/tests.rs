@@ -593,8 +593,8 @@ fn odd_demo() -> Project {
     let an = Analysis::build(&odd);
     let at = an.ends.points().find(|p| an.ends.wires_at(p).len() == 2).expect("a point with two wires").to_string();
     odd.layout.ferrules = true;
-    let applies_to = openecraft_core::routing3d::RuleTarget::Wire("-K99:1|-K99:2".into());
-    odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, steps: Vec::new() });
+    let applies_to = openecraft_core::routing3d::RuleTarget::Route("-K99:1|-K99:2".into());
+    odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, ..Default::default() });
     odd.layout.enclosures[0].door_crossings.push(openecraft_core::routing3d::DoorCrossing { id: 999_002, name: "C1".into(), leaf: 9, ..Default::default() });
     let to = an.ends.wires_at(&at)[0].0.clone();
     openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
@@ -737,6 +737,29 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
         }
     }
     assert!(carried > 0);
+}
+
+/// Speed 1.1: what reads the cables or the wires of one page at a time takes the connections of
+/// fewer nets and the same values as the connections of the whole project gives them.
+#[test]
+fn the_connections_of_some_nets_are_those_of_the_whole_project() {
+    for (key, mut prj) in projects() {
+        openecraft_core::line::sync(&mut prj);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let all = openecraft_core::netlist::connections(&prj, &nl, &open);
+        let cabled = |c: &[openecraft_core::netlist::Connection]| c.iter().filter(|c| !c.cable.is_empty()).cloned().collect::<Vec<_>>();
+        assert_eq!(cabled(&openecraft_core::netlist::cored(&prj, &nl, &open)), cabled(&all), "{key}");
+        let some = openecraft_core::netlist::cored_and(&prj, &nl, &open, |i| i % 3 == 0);
+        let mut rest = all.iter();
+        assert!(some.iter().all(|c| rest.any(|a| a == c)), "{key}: a connection of the nets taken differs or is out of order");
+        let numbers = openecraft_core::wirenum::wire_numbers_by_page(&prj, &open);
+        for (pi, numbers) in numbers.iter().enumerate() {
+            assert_eq!(*numbers, openecraft_core::wirenum::wire_numbers(&prj, &open, Some(pi)), "{key} page {pi}");
+            let before = all.iter().filter(|c| c.wires.iter().any(|w| w.0 == pi)).cloned().collect::<Vec<_>>();
+            let page = openecraft_core::netlist::cored_on_page(&prj, &nl, &open, pi);
+            assert_eq!(openecraft_core::netlist::wire_cores_on_page(&page, pi), openecraft_core::netlist::wire_cores_on_page(&before, pi), "{key} page {pi}");
+        }
+    }
 }
 
 /// Plan 2.29, PR 3b-2: every sample read as a file with the cores on its wires (as written before)
