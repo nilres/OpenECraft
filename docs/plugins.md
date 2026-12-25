@@ -333,16 +333,43 @@ openecraft-cli plugin uninstall my_plugin
   higher one, without an id for all plugins; `--check true` only asks. A folder or an archive counts as newer when the
   `version` in its `plugin.json` differs.
 - **Safety.** Installing starts nothing of the plugin: its files are copied, without hooks and submodules, and its
-  `plugin.json` is read. From the next start on it runs with the rights of the user: install only plugins you trust.
+  `plugin.json` is read. Once you trust it ([Trust](#trust)) it runs with the rights of the user.
   An id that is not snake_case, a path that leaves the source, a symbolic link and an address with a password are
   refused. An AI agent (MCP) can list the installed plugins, not change them.
 - **Files.** An update replaces the whole folder of the plugin: it must not keep data of its own there. The folder is
   `plugins` in the data folder of this computer (Windows: `%LOCALAPPDATA%\OpenECraft\data`), or the one in the
   environment variable `OPENECRAFT_INSTALLED_PLUGINS`.
 
-The tools are also called `plugin_install`, `plugin_list`, `plugin_update` and `plugin_uninstall`.
+The tools are also called `plugin_install`, `plugin_list`, `plugin_update`, `plugin_uninstall` and `plugin_trust`.
 
 The Plugins pane of the editor does the same: type the source and choose Install, Check for updates shows a button for each newer version, and Uninstall removes a plugin. A plugin just installed starts with Load plugin or at the next start; an update of a loaded plugin loads the new version at once.
+
+### Trust
+
+An external plugin is a program with all your rights: it can read, change and send all files you have access to. The command
+line therefore starts none before you said that you trust it. Until then a note names the plugin, and everything else works
+as usual:
+
+```bash
+openecraft-cli plugin trust my_plugin
+openecraft-cli plugin trust my_plugin --digest <digest>
+openecraft-cli plugin trust my_plugin --digest <digest> --decline
+```
+
+The first line shows the plugin without starting it: who it says its author is, where it came from, the command line it
+starts, what it may do, the key that signed it and its digest. The second trusts these files, the third declines them; a
+plugin declined is not asked about again. The answer can be changed the same way. A [WASM plugin](#wasm-plugins) needs an
+answer too, but it starts no program: it runs in a sandbox and may only do what is shown.
+
+- **The answer is for the digest**, that is for the names and contents of all files: after an update or any other change the
+  command line asks again.
+- **`--plugins <folder>`** counts as the answer for that one command, which suits a plugin you are developing. The folders of
+  `OPENECRAFT_PLUGINS` and the installed plugins need an answer.
+- **Where it is kept:** in `trusted-plugins.json` in the data folder of this computer, never in a project.
+- **An AI agent (MCP)** can neither answer nor name a file in the folders of the plugins or the file of the answers,
+  whatever `OPENECRAFT_MCP_ROOT` says. An agent that runs commands on this computer by itself is not held back by this.
+
+The Plugins pane of the editor does not ask yet.
 
 ### API versions
 
@@ -375,8 +402,8 @@ commit `plugin.sig.json` and set the version tag. A working copy with other line
 that signature itself.
 
 A plugin whose files do not match its signature is not loaded, and a signed plugin whose files change while it is loaded
-stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. An unsigned
-plugin is loaded as before. An AI agent (MCP) can neither make keys nor sign.
+stops until it is loaded again; so it must not write into its own folder. Symbolic links cannot be signed. A signature
+alone does not make a plugin trusted. An AI agent (MCP) can neither make keys nor sign.
 
 The first entry of `run`, also of a PLC gateway, is the program. Given by a relative path (`bin/tool`) it must be a file in
 the folder of the plugin, or the plugin is not loaded; `..` does not lead out of it. A bare name (`python3`) is searched in
@@ -769,6 +796,39 @@ automatic labels; new wires show labels by default.
 
 A complete example is in [`examples/plugins/page_notes`](../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../examples/plugins/measuring_points) keeps records of its own, adds an operation and refuses a deletion.
 
+### WASM plugins
+
+A plugin can also be a WebAssembly module, which runs in a sandbox: it reaches no files, no network, no clock and no random numbers, only the requests it gets. It is one file for every operating system. Its `plugin.json` has `wasm` instead of `run`:
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` is the name of a file in the plugin folder that ends in `.wasm`; a signature of the plugin covers it. The requests and answers are those of the protocol above. The module exports its `memory` and two functions: `oec_alloc(len: i32) -> i32` gives the address the host writes a request of `len` bytes to, `oec_request(address: i32, len: i32) -> i64` answers it with the address of the answer in the upper 32 bits and its length in the lower 32 bits. A module that imports anything, WASI included, is refused with the names it asks for. Every request gets a new instance, so nothing stays in memory from one to the next.
+
+`capabilities` names what the plugin may do:
+
+| Capability | Needed for |
+| --- | --- |
+| `read_project` | every entry whose request carries the project: checks, reports, report steps, exporters, panes, prompts, operations, `before_removal`, `report_source` and commands without `"needs_project": false` |
+| `edit_project` | commands with another `effect` than `read`, operations, `mergers` and events with `edits` |
+
+A plugin that describes an entry without the capability it needs is not loaded, nor is one with a capability the host does not know. A file to import is the one the user chose and needs no capability.
+
+- **`reads` is required** of every check, report and report step (`layout`, `parts`, `pages`, `rest`): the plugin gets only those parts of the project, and its result is kept until one of them, the language or the plugin changes.
+- **Limits:** a module of 16 MB, 3 GB of memory and 250 billion steps per request (counted, not timed: the result is the same on every computer), 30 billion for an event and 20 billion for `before_removal`. The sample reads a project of 5,000 pages with all drawings in 110 billion steps and 2 GB, without them in 24 billion and 0.4 GB. A request that reaches a limit fails with a message that names it and is not run again while it stays the same. Checks end when their run is cancelled, `before_removal` after 2 seconds.
+- **Not available:** `plc_gateways` and the `interval` of events.
+- The web editor does not load WASM plugins yet.
+
+A complete example with its source in Rust is in [`examples/plugins/wasm_sample`](../examples/plugins/wasm_sample).
+
 ### CAD drawing coordinates
 
 The CLI/MCP `import_dxf` and `import_dwg` tools return `source_bounds` (`min` and
@@ -865,6 +925,14 @@ next free tag and one core per connection for each pair of devices whose connect
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
+A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
+`busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
+connection, as a cable refuses a hose; a hose carried by a core takes the line's tag as its number (`-H1`, with
+the core, `-H1:2`, where the line has several). `cable_cores` reports a core on a connection of the other medium.
+A harness owns lines (D-AG26): its `lines` (IDs of lines) and its single `wires` (keys of connections no line carries)
+replace the `connections` of an older file, which are moved onto them when it is opened. `set_harness_line`
+(`harness`, `line`, `remove`) makes a line a member, so that the connections its cores carry are wires of the harness;
+`list_harnesses` lists its `lines`. A connection a core carries goes to a harness with its whole line.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
@@ -907,6 +975,8 @@ Parts representing complete PLC modules use one `FunctionTemplate` per channel, 
 `set_plc_card` preserves authored channel addresses for metadata-only changes. Supplying `start_byte`, `output_byte`, `readdress:true`, or a Rockwell `slot` rebuilds addresses from configuration. An imported head description with empty ports and no configured bus keeps an empty port list; it does not acquire an inferred PROFINET interface.
 
 Racks are rows of their station (`racks` of a station in `get_plc_hardware`: number, slots, part). `set_rack` creates or changes one, `remove_rack` removes it and leaves its cards on the station without rack. A card refers to its rack by a hidden ID; `set_plc_card` takes the rack number of the card's station and creates the rack when the station has none of that number. `plc_hardware` reports a card on a rack its station lacks and a slot beyond the slots of its rack.
+
+The PLC structure (F10.1): `set_configuration_project` creates, renames or removes a configuration project, which groups stations for an exchange (`configurations` in `get_plc_hardware`); `set_station` takes it as `configuration`, by name, and a station refers to it by a hidden ID. `set_plc_card` sets the structure data of a card: `cpu` with its `cpu_name`, `bus_coupler`, `power_supply`, `bus_distributor` and `on_head` (placed on the head station of its rack; a head station is a card with the CPU or the bus coupler), and refuses a tag that is no PLC device (a PLC box of the schematic, a configured card or a device with a PLC part). `set_plc_subdevice` edits up to 12 subdevices of a card by index (name, position, start bytes, data lengths, safety addresses, type designation, index in file with its prefix `D/`, `R/`, `DAP/` or `M/`). The cards of a rack are listed in the order of its table (`cards` of a rack): `move_plc_card` puts one before another, `number_rack` numbers their slots in that order from `start` by `step`. Names of configuration projects and CPUs contain no period. `plc_hardware` reports a configuration project without a CPU on a main rack, a CPU without a name, a CPU name used twice, a card on a head station its rack lacks and subdevices without name or position or with an index or position used twice.
 
 Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
@@ -1083,6 +1153,18 @@ macro box (the answer's `macro_box`), as when placing it in the editor; a page m
 inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
 macro of items of a page (`ids`) or of the whole page with the symbol definitions,
 devices, cables and parts it uses, without changing the project.
+
+A macro may hold several representation types (`representations`): multi-line (its own
+items unless `representation` names another type), single-line, panel layout
+(`panel_2d`) and pre-planning. `insert_macro` places the one of the page: the
+single-line items on an overview page, the panel items on a mounting layout (into the
+enclosure it shows, the answer's `items`), the multi-line items on every other page;
+with `segment` instead of `page` it adds the planned devices to that pre-planning
+segment (the answer's `planned`). A page without its type in the macro takes the
+macro's own items; a mounting layout or a segment refuses it. The answer's
+`representation` names the type placed. `set_macro_representation` returns the macro
+with a type added from items of a page (`ids`), panel items of a mounting layout or the
+planned devices of a `segment`, without changing the project.
 
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running
@@ -1387,7 +1469,7 @@ The symbols and function definitions of the project keep an item number of their
 
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
-The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. The additions are backwards compatible; `API_VERSION` is unchanged.
+The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts and routing paths, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.22, in which every project is written): `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. Since format 2026.12.24 the list also holds how a route is laid by hand: a rule with the target `{"Route": "<route>"}` (which `{"Wire": …}` is still read as) whose steps are `{"point": {…}}` and `{"beside": {"route": …, "from": {…}, "to": {…}}}`. The layout field `controls` keeps only the layer and the stripped ends of a route; its older `points`, `slant_end` and `follow` are read and become such rules. The commands for routes keep their names, parameters and answers; `list_route_rules` gives these rules under the key `route`, and `edit_route_rule` refuses them. Such a rule may hold several `beside` steps, in order: the route runs beside each between its `from` and `to`, and the automatic routing lays the way between two of them; `follow_route` takes `stretch` (from 1) for a further one and answers the routes it follows further on under `further`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The commands `add_door_crossing` (plugin `routing`; `enclosure`, `y`, and optionally `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` and what changes) and `remove_door_crossing` (`enclosure`, `id`) change the crossings of the door leaves, one undo step each; `list_door_crossings` gives them with their problems, which the check `door_crossings` reports too (roadmap 2.27). They are stored only: nothing is routed through them yet. `leaf` counts from 1 in the commands. `door_crossings` is a new field of an enclosure in the project file, left out when empty (it needs format 2026.12.22, in which every project is written), where `leaf` counts from 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. The additions are backwards compatible; `API_VERSION` is unchanged.
 

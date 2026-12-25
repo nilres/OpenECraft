@@ -328,17 +328,45 @@ openecraft-cli plugin uninstall my_plugin
   prend le suivant plus élevé, sans identifiant pour tous les plugins ; `--check true` demande seulement. Un dossier ou
   une archive est plus récent quand la `version` de son `plugin.json` diffère.
 - **Sécurité.** L'installation ne lance rien du plugin : ses fichiers sont copiés, sans hooks ni sous-modules, et son
-  `plugin.json` est lu. À partir du prochain démarrage, il s'exécute avec les droits de l'utilisateur : n'installez que
-  des plugins de confiance. Un identifiant qui n'est pas en snake_case, un chemin qui sort de la source, un lien
+  `plugin.json` est lu. Dès que vous lui faites confiance ([Confiance](#confiance)), il s'exécute avec les droits
+  de l'utilisateur. Un identifiant qui n'est pas en snake_case, un chemin qui sort de la source, un lien
   symbolique et une adresse avec mot de passe sont refusés. Un agent IA (MCP) peut lister les plugins installés, pas les
   modifier.
 - **Fichiers.** Une mise à jour remplace tout le dossier du plugin : il ne doit pas y garder ses propres données. Le
   dossier est `plugins` dans le dossier de données de cet ordinateur (Windows : `%LOCALAPPDATA%\OpenECraft\data`), ou
   celui de la variable d'environnement `OPENECRAFT_INSTALLED_PLUGINS`.
 
-Les outils s'appellent aussi `plugin_install`, `plugin_list`, `plugin_update` et `plugin_uninstall`.
+Les outils s'appellent aussi `plugin_install`, `plugin_list`, `plugin_update`, `plugin_uninstall` et `plugin_trust`.
 
 Le volet Plugins de l'éditeur fait de même : saisissez la source et choisissez Installer, Rechercher des mises à jour affiche un bouton pour chaque version plus récente, et Désinstaller retire un plugin. Un plugin qui vient d'être installé démarre avec Charger le plugin ou au prochain démarrage ; la mise à jour d'un plugin chargé charge aussitôt la nouvelle version.
+
+### Confiance
+
+Un plugin externe est un programme avec tous vos droits : il peut lire, modifier et envoyer tous les fichiers auxquels vous
+avez accès. La ligne de commande n'en lance donc aucun avant que vous ayez dit que vous lui faites confiance. D'ici là, un
+message nomme le plugin, et tout le reste fonctionne comme d'habitude :
+
+```bash
+openecraft-cli plugin trust my_plugin
+openecraft-cli plugin trust my_plugin --digest <digest>
+openecraft-cli plugin trust my_plugin --digest <digest> --decline
+```
+
+La première ligne montre le plugin sans le lancer : qui il nomme comme auteur, d'où il vient, la ligne de commande qu'il
+lance, ce qu'il peut faire, la clé qui l'a signé et son condensat. La deuxième fait confiance à ces fichiers, la troisième les
+refuse ; un plugin refusé n'est plus demandé. La réponse se change de la même façon. Un
+[plugin WASM](#plugins-wasm) a aussi besoin d'une réponse, mais il ne lance aucun programme : il s'exécute dans un bac à sable
+et ne peut faire que ce qui est affiché.
+
+- **La réponse vaut pour le condensat**, donc pour les noms et les contenus de tous les fichiers : après une mise à jour ou
+  toute autre modification, la ligne de commande demande de nouveau.
+- **`--plugins <folder>`** compte comme la réponse pour cette seule commande, ce qui convient à un plugin que vous développez.
+  Les dossiers de `OPENECRAFT_PLUGINS` et les plugins installés ont besoin d'une réponse.
+- **Où elle est gardée :** dans `trusted-plugins.json` du dossier de données de cet ordinateur, jamais dans un projet.
+- **Un agent IA (MCP)** ne peut ni répondre ni nommer un fichier des dossiers des plugins ou le fichier des réponses, quoi que
+  dise `OPENECRAFT_MCP_ROOT`. Un agent qui exécute lui-même des commandes sur cet ordinateur n'est pas retenu par cela.
+
+Le volet Plugins de l'éditeur ne demande pas encore.
 
 ### Versions de l'API
 
@@ -373,7 +401,7 @@ des fichiers ignorés ne correspond pas elle-même à cette signature.
 
 Un plugin dont les fichiers ne correspondent pas à sa signature n'est pas chargé, et un plugin signé dont les fichiers
 changent pendant qu'il est chargé s'arrête jusqu'à son prochain chargement ; il ne doit donc pas écrire dans son propre
-dossier. Les liens symboliques ne peuvent pas être signés. Un plugin sans signature est chargé comme avant. Un agent IA
+dossier. Les liens symboliques ne peuvent pas être signés. Une signature seule ne rend pas un plugin digne de confiance. Un agent IA
 (MCP) ne peut ni créer de clés ni signer.
 
 La première entrée de `run`, aussi pour une passerelle d'automate, est le programme. Donné par un chemin relatif
@@ -805,6 +833,39 @@ les étiquettes par défaut.
 
 Un exemple complet se trouve dans [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) garde ses propres enregistrements, ajoute une opération et refuse une suppression.
 
+### Plugins WASM
+
+Un plugin peut aussi être un module WebAssembly, exécuté dans un bac à sable : il n'atteint ni fichiers, ni réseau, ni horloge, ni nombres aléatoires, seulement les requêtes qu'il reçoit. C'est un seul fichier pour tous les systèmes d'exploitation. Son `plugin.json` contient `wasm` au lieu de `run` :
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` est le nom d'un fichier du dossier du plugin qui se termine par `.wasm` ; une signature du plugin le couvre. Les requêtes et les réponses sont celles du protocole ci-dessus. Le module exporte sa mémoire `memory` et deux fonctions : `oec_alloc(len: i32) -> i32` donne l'adresse où l'hôte écrit une requête de `len` octets, `oec_request(address: i32, len: i32) -> i64` y répond avec l'adresse de la réponse dans les 32 bits supérieurs et sa longueur dans les 32 bits inférieurs. Un module qui importe quoi que ce soit, WASI compris, est refusé avec les noms qu'il demande. Chaque requête reçoit une nouvelle instance : rien ne reste en mémoire de l'une à l'autre.
+
+`capabilities` nomme ce que le plugin peut faire :
+
+| Capacité | Nécessaire pour |
+| --- | --- |
+| `read_project` | chaque entrée dont la requête contient le projet : contrôles, rapports, étapes de rapport, exportateurs, volets, prompts, opérations, `before_removal`, `report_source` et commandes sans `"needs_project": false` |
+| `edit_project` | les commandes dont l'`effect` n'est pas `read`, les opérations, les `mergers` et les événements avec `edits` |
+
+Un plugin qui décrit une entrée sans la capacité nécessaire n'est pas chargé, pas plus qu'un plugin avec une capacité que l'hôte ne connaît pas. Un fichier à importer est choisi par l'utilisateur et ne demande aucune capacité.
+
+- **`reads` est obligatoire** pour chaque contrôle, rapport et étape de rapport (`layout`, `parts`, `pages`, `rest`) : le plugin ne reçoit que ces parties du projet, et son résultat est conservé jusqu'à ce que l'une d'elles, la langue ou le plugin change.
+- **Limites :** un module de 16 Mo, 3 Go de mémoire et 250 milliards de pas par requête (comptés, non chronométrés : le résultat est le même sur chaque ordinateur), 30 milliards pour un événement et 20 milliards pour `before_removal`. L'exemple lit un projet de 5 000 pages avec tous les dessins en 110 milliards de pas et 2 Go, sans eux en 24 milliards et 0,4 Go. Une requête qui atteint une limite échoue avec un message qui la nomme et n'est pas relancée tant qu'elle reste la même. Les contrôles s'arrêtent quand leur exécution est annulée, `before_removal` après 2 secondes.
+- **Non disponibles :** `plc_gateways` et l'`interval` des événements.
+- L'éditeur web ne charge pas encore les plugins WASM.
+
+Un exemple complet avec son code source en Rust se trouve dans [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
+
 ### Coordonnées des dessins CAO
 
 Les outils CLI/MCP `import_dxf` et `import_dwg` renvoient `source_bounds` (points `min` et
@@ -909,6 +970,16 @@ liaisons n'ont pas de câble, un câble avec le prochain repère libre et un con
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
 `dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
+Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
+`busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de
+`list_hoses`, et refusent une liaison électrique, comme un câble refuse un flexible ; un flexible porté par un
+conducteur prend le repère de la ligne comme numéro (`-H1`, avec le conducteur, `-H1:2`, quand la ligne en a
+plusieurs). `cable_cores` signale un conducteur sur une liaison de l'autre milieu.
+Un faisceau possède des lignes (D-AG26) : ses `lines` (ID de lignes) et ses `wires` isolés (clés de liaisons qu'aucune
+ligne ne porte) remplacent les `connections` d'un fichier plus ancien, qui y sont déplacées à l'ouverture.
+`set_harness_line` (`harness`, `line`, `remove`) fait d'une ligne un membre, de sorte que les liaisons que portent ses
+conducteurs sont des fils du faisceau ; `list_harnesses` liste ses `lines`. Une liaison portée par un conducteur entre
+dans un faisceau avec toute sa ligne.
 Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
 une liaison entre deux points de raccordement celui qui est le plus près de sa source le
 long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
@@ -955,6 +1026,8 @@ Les articles représentant des modules d'automate complets utilisent un `Functio
 `set_plc_card` préserve les adresses de voie saisies pour les modifications qui ne touchent que les métadonnées. Fournir `start_byte`, `output_byte`, `readdress:true` ou un `slot` Rockwell reconstruit les adresses à partir de la configuration. Une description de tête importée avec des ports vides et sans bus configuré garde une liste de ports vide ; elle n'acquiert pas d'interface PROFINET déduite.
 
 Les châssis sont des lignes de leur station (`racks` d'une station dans `get_plc_hardware` : numéro, emplacements, article). `set_rack` en crée ou en modifie un, `remove_rack` le supprime et laisse ses cartes sur la station sans châssis. Une carte désigne son châssis par un ID caché ; `set_plc_card` prend le numéro de châssis de la station de la carte et crée le châssis lorsque la station n'en a aucun de ce numéro. `plc_hardware` signale une carte sur un châssis que sa station n'a pas et un emplacement au-delà des emplacements de son châssis.
+
+La structure API (F10.1) : `set_configuration_project` crée, renomme ou supprime un projet de configuration, qui regroupe des stations pour un échange (`configurations` dans `get_plc_hardware`) ; `set_station` le prend comme `configuration`, par son nom, et une station y renvoie par un identifiant caché. `set_plc_card` définit les données de structure d'une carte : `cpu` avec son `cpu_name`, `bus_coupler`, `power_supply`, `bus_distributor` et `on_head` (placée sur la station de tête de son châssis ; une station de tête est une carte avec la CPU ou le coupleur de bus), et refuse un repère qui n'est pas un appareil API (une boîte API du schéma, une carte déjà configurée ou un appareil avec un article API). `set_plc_subdevice` modifie jusqu'à 12 sous-appareils d'une carte par leur index (nom, position, octets de début, longueurs de données, adresses de sécurité, désignation de type, index dans le fichier avec son préfixe `D/`, `R/`, `DAP/` ou `M/`). Les cartes d'un châssis sont listées dans l'ordre de son tableau (`cards` d'un châssis) : `move_plc_card` en place une devant une autre, `number_rack` numérote leurs emplacements dans cet ordre à partir de `start` par `step`. Les noms des projets de configuration et des CPU ne contiennent pas de point. `plc_hardware` signale un projet de configuration sans CPU sur un châssis principal, une CPU sans nom, un nom de CPU utilisé deux fois, une carte sur une station de tête que son châssis n'a pas et des sous-appareils sans nom ni position ou avec un index ou une position utilisés deux fois.
 
 Les plages d'adresses (`areas` d'un module dans `get_plc_hardware`, sous la forme `I0:16` : entrées ou sorties, octet de début, taille en bits) sont dérivées des octets de début et de la description d'une carte. `set_plc_card` prend `areas` pour les enregistrer, ce qui fixe aussi les octets de début ; un nouvel octet de début déplace avec lui les plages enregistrées, et un texte vide revient aux plages dérivées. `plc_hardware` signale deux cartes d'un même espace d'adressage dont les plages partagent un bit. `terminal_strips_and_plc` signale une adresse symbolique utilisée par plus d'un point d'un espace d'adressage, sans tenir compte de la casse.
 
@@ -1152,6 +1225,19 @@ comme lors de son placement dans l'éditeur ; une macro de page est insérée co
 page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
 page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
 articles qu'elle utilise, sans modifier le projet.
+
+Une macro peut contenir plusieurs types de représentation (`representations`) :
+multifilaire (ses propres éléments si `representation` ne nomme pas un autre type),
+unifilaire, implantation (`panel_2d`) et préplanification. `insert_macro` place celui
+de la page : les éléments unifilaires sur une page de vue d'ensemble, les éléments
+d'implantation sur une implantation (dans l'armoire qu'elle montre, `items` de la
+réponse), les éléments multifilaires sur toute autre page ; avec `segment` au lieu de
+`page`, il ajoute les appareils planifiés à ce segment de préplanification (`planned`
+de la réponse). Une page dont la macro n'a pas le type reçoit les propres éléments de la
+macro ; une implantation ou un segment la refuse. `representation` de la réponse nomme
+le type placé. `set_macro_representation` renvoie la macro avec un type ajouté à partir
+d'éléments d'une page (`ids`), d'éléments d'une implantation ou des appareils planifiés
+d'un `segment`, sans modifier le projet.
 
 La fonctionnalité d'hôte `parallel_cable_cores` confirme que les consommateurs de
 connexions physiques conservent des chemins d'âmes parallèles distincts tels qu'ils ont été
@@ -1487,7 +1573,7 @@ Les symboles et définitions de fonction du projet gardent un numéro d'élémen
 
 La commande `edit_routing_path` (plugin `routing` ; `enclosure`, `id` et, en option, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) modifie un chemin de routage en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, des `classes` vides les autorisent toutes. `closed` et `length` sont de nouveaux champs d'un chemin dans le fichier de projet, omis quand ils ne disent rien (ils demandent le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
-Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Au lieu de `wire`, une règle générale a `potential` (un nom), `class` (`power`, `control` ou `signal`) ou `all` (`cables` ou `wires`), exactement un d'entre eux ; `list_route_rules` rend la même clé, et le fichier de projet a `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` ou `"Wires"` dans `applies_to`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Au lieu de `wire`, une règle générale a `potential` (un nom), `class` (`power`, `control` ou `signal`) ou `all` (`cables` ou `wires`), exactement un d'entre eux ; `list_route_rules` rend la même clé, et le fichier de projet a `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` ou `"Wires"` dans `applies_to`. Depuis le format 2026.12.24, la liste contient aussi la façon dont un tracé est posé à la main : une règle avec la cible `{"Route": "<route>"}` (`{"Wire": …}` est toujours lu comme telle), dont les étapes sont `{"point": {…}}` et `{"beside": {"route": …, "from": {…}, "to": {…}}}`. Le champ `controls` de l'implantation ne garde que la couche et les extrémités dénudées d'un tracé ; ses anciens `points`, `slant_end` et `follow` sont lus et deviennent de telles règles. Les commandes des tracés gardent leurs noms, paramètres et réponses ; `list_route_rules` donne ces règles sous la clé `route`, et `edit_route_rule` les refuse. Une telle règle peut avoir plusieurs étapes `beside`, dans leur ordre : le parcours longe chacune entre son `from` et son `to`, et le routage automatique pose le chemin entre deux d'entre elles ; `follow_route` prend `stretch` (à partir de 1) pour une étape supplémentaire et renvoie sous `further` les parcours qu'il suit plus loin. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 Les commandes `add_door_crossing` (plugin `routing` ; `enclosure`, `y` et, en option, `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` et ce qui change) et `remove_door_crossing` (`enclosure`, `id`) modifient les passages des vantaux, une étape d'annulation chacune ; `list_door_crossings` les donne avec leurs problèmes, que le contrôle `door_crossings` signale aussi (feuille de route 2.27). Ils sont seulement enregistrés : rien n'y est encore routé. `leaf` compte à partir de 1 dans les commandes. `door_crossings` est un nouveau champ d'une armoire dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit), où `leaf` compte à partir de 0 : `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
