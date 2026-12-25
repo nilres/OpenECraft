@@ -25,10 +25,13 @@ ordering code, so the part number is always that prefix, a dot and the order num
 Some manufacturers, such as Phoenix Contact, WAGO and Balluff, also provide a separate
 type number, the descriptive product designation, which often encodes product
 characteristics and can become very long, though not always. When a manufacturer has
-only one identifier, the type number duplicates the order number, because labels,
-bill-of-materials totals, series and trip-curve parsing, and IFC and EPLAN exports read
-the type number and do not fall back to the order number. The quality gate of the shared
-catalogs refuses a part that does not follow this.
+only one identifier, the type number duplicates the order number. Labels,
+bill-of-materials totals, series and trip-curve parsing, and IFC and EPLAN exports may
+use the order number, the type number, or both, so it is safer to duplicate the value
+into both fields rather than leave `type_number` empty. Leaving `type_number` empty
+can also look like missing or unknown data, whereas duplicating `order_number` makes
+it clear that the manufacturer has no separate type number. The quality gate of the
+shared catalogs refuses a part that does not follow this.
 Parts of one's own may stay incomplete; the gate then warns and the part can still be
 entered and saved. The parts manager shows those warnings while the part is edited. *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts

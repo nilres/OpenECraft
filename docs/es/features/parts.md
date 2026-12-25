@@ -28,10 +28,13 @@ número de pedido. Algunos fabricantes, como Phoenix Contact, WAGO y Balluff, ta
 proporcionan un número de tipo aparte, la designación descriptiva del producto, que suele
 codificar características del producto y puede llegar a ser muy largo, aunque no siempre.
 Cuando un fabricante solo tiene un identificador, el número de tipo duplica el número de
-pedido, porque las etiquetas, los totales de la lista de materiales, el análisis de serie y
-curva de disparo, y las exportaciones IFC y EPLAN leen el número de tipo y no recurren al
-número de pedido. El control de calidad de los catálogos compartidos rechaza un artículo
-que no sigue esto. Los
+pedido. Las etiquetas, los totales de la lista de materiales, el análisis de serie y
+curva de disparo, y las exportaciones IFC y EPLAN pueden usar el número de pedido, el
+número de tipo o ambos, así que es más seguro duplicar el valor en ambos campos en
+lugar de dejar `type_number` vacío. Dejar `type_number` vacío también puede parecer un
+dato faltante o desconocido, mientras que duplicar `order_number` deja claro que el
+fabricante no tiene un número de tipo aparte. El control de calidad de los catálogos
+compartidos rechaza un artículo que no sigue esto. Los
 artículos propios pueden quedar incompletos; el control avisa entonces y el artículo aún
 puede introducirse y guardarse. El gestor de artículos de OpenECraft muestra esos avisos
 mientras se edita el artículo. *Ajustes › Base de datos de artículos*

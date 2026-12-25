@@ -27,10 +27,14 @@ den Bestellcode, daher ist die Artikelnummer immer dieses Präfix, ein Punkt und
 Bestellnummer. Manche Hersteller, etwa Phoenix Contact, WAGO und Balluff, geben zusätzlich
 eine eigene Typnummer an, die beschreibende Produktbezeichnung, die oft Produkteigenschaften
 kodiert und sehr lang werden kann, allerdings nicht immer. Hat ein Hersteller nur eine
-Kennung, wiederholt die Typnummer die Bestellnummer, weil Beschriftungen, Stücklistensummen,
-die Auswertung von Baureihe und Auslösekurve sowie IFC- und EPLAN-Exporte die Typnummer
-lesen und nicht auf die Bestellnummer zurückfallen. Die Qualitätsprüfung der gemeinsamen
-Kataloge lehnt einen Artikel ab, der dem nicht folgt. Eigene Artikel dürfen unvollständig bleiben;
+Kennung, wiederholt die Typnummer die Bestellnummer. Beschriftungen, Stücklistensummen,
+die Auswertung von Baureihe und Auslösekurve sowie IFC- und EPLAN-Exporte können die
+Bestellnummer, die Typnummer oder beide verwenden, daher ist es sicherer, den Wert in
+beide Felder zu kopieren, statt `type_number` leer zu lassen. Eine leere `type_number`
+kann außerdem wie fehlende oder unbekannte Daten wirken, während das Kopieren von
+`order_number` klar macht, dass der Hersteller keine eigene Typnummer hat. Die
+Qualitätsprüfung der gemeinsamen Kataloge lehnt einen Artikel ab, der dem nicht folgt.
+Eigene Artikel dürfen unvollständig bleiben;
 die Prüfung warnt dann, und der Artikel lässt sich weiter eingeben und speichern. Die
 OpenECraft-Artikelverwaltung zeigt diese Warnungen, während der Artikel bearbeitet wird. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und

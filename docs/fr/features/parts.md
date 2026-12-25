@@ -29,10 +29,14 @@ le numéro de commande. Certains fabricants, tels que Phoenix Contact, WAGO et B
 fournissent aussi un numéro de type distinct, la désignation descriptive du produit, qui
 encode souvent des caractéristiques du produit et peut devenir très long, mais pas toujours.
 Lorsqu'un fabricant n'a qu'un seul identifiant, le numéro de type reprend le numéro de
-commande, car les libellés, les totaux de nomenclature, l'analyse de série et de courbe de
-déclenchement, et les exports IFC et EPLAN lisent le numéro de type et ne se rabattent pas
-sur le numéro de commande. Le contrôle qualité des catalogues partagés refuse un article
-qui ne suit pas cela. Les articles personnels peuvent rester incomplets ; le contrôle avertit alors et
+commande. Les libellés, les totaux de nomenclature, l'analyse de série et de courbe de
+déclenchement, et les exports IFC et EPLAN peuvent utiliser le numéro de commande, le
+numéro de type ou les deux, il est donc plus sûr de copier la valeur dans les deux
+champs plutôt que de laisser `type_number` vide. Un `type_number` vide peut aussi
+ressembler à des données manquantes ou inconnues, tandis que copier `order_number`
+montre clairement que le fabricant n'a pas de numéro de type distinct. Le contrôle
+qualité des catalogues partagés refuse un article qui ne suit pas cela. Les articles
+personnels peuvent rester incomplets ; le contrôle avertit alors et
 l'article peut encore être saisi et enregistré. Le gestionnaire d'articles OpenECraft montre
 ces avertissements pendant que l'article est modifié. *Paramètres › Base
 d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un

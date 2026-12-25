@@ -266,7 +266,7 @@ fn a_blank_type_number_is_an_error_for_shared_parts() {
     let found = problems(&part, &[], true);
     assert_eq!(found.len(), 1, "{found:?}");
     assert!(found[0].contains("type number is missing") && found[0].contains("2904600") && found[0].contains("copy the order number"), "{}", found[0]);
-    assert!(found[0].contains("do not use the order number instead") && found[0].contains("Every manufacturer has a unique order number") && found[0].contains("descriptive product designation") && !found[0].contains("common for Phoenix Contact") && !found[0].contains("shorter"), "{}", found[0]);
+    assert!(found[0].contains("may use the order number, the type number, or both") && found[0].contains("safer to duplicate the value into both fields") && found[0].contains("Leaving `type_number` empty") && found[0].contains("Every manufacturer has a unique order number") && found[0].contains("descriptive product designation") && !found[0].contains("common for Phoenix Contact") && !found[0].contains("shorter") && !found[0].contains("do not use the order number instead"), "{}", found[0]);
     let found = check_parts(&[part], true);
     assert_eq!((found[0].1.check, found[0].1.severity, found[0].1.template), ("part", Severity::Error, MISSING_TYPE));
     let part = Part { type_number: " ".into(), order_number: String::new(), ..phoenix() };
