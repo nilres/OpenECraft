@@ -12,6 +12,7 @@ use openecraft_api::params::Param;
 use openecraft_api::Effect;
 use openecraft_assistant::host::{Host, Offer, ToolInfo, INSTRUCTIONS};
 use openecraft_assistant::mcp;
+use same_file::Handle;
 use serde_json::{Map, Value};
 use std::io::{BufRead, Write};
 use std::path::{Component, Path, PathBuf};
@@ -87,6 +88,66 @@ pub fn root_from_env() -> Option<PathBuf> {
         "" => std::env::current_dir().ok(),
         dir => Some(PathBuf::from(dir)),
     }
+}
+
+/// Which files the calls of an agent may name.
+#[derive(Clone, Debug, Default)]
+pub struct Limits {
+    /// The folder they lie in ([`root_from_env`]).
+    pub root: Option<PathBuf>,
+    /// The folders of external plugins: what is written there may start with the rights of the user.
+    pub plugins: Vec<PathBuf>,
+    /// The file of the plugins the user trusts: an agent gives no answer.
+    pub answers: Option<PathBuf>,
+}
+
+impl Limits {
+    pub fn none(&self) -> bool {
+        self.root.is_none() && self.plugins.is_empty() && self.answers.is_none()
+    }
+
+    /// Refuses a file or folder no agent may use: one outside the root ([`in_root`]) or one kept from agents. For the
+    /// parameters of a call ([`confine_call`]) and for every path a tool takes from the project ([`Session::may_use`]).
+    pub(crate) fn allows(&self, path: &Path) -> Result<(), String> {
+        in_root(self.root.as_deref(), path)?;
+        if self.keeps(path) {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{} is not open to AI agents: which plugins start on this computer is decided there", shown(path))));
+        }
+        Ok(())
+    }
+
+    /// Whether `path` is one of the files no agent touches, whatever its root is.
+    pub(crate) fn keeps(&self, path: &Path) -> bool {
+        // A tool that writes files into a folder could write this one.
+        let beside = |answers: &Path| answers.parent().is_some_and(|folder| within(path, folder) && within(folder, path));
+        self.answers.as_deref().is_some_and(|answers| within(path, answers) || beside(answers)) || self.plugins.iter().any(|dir| within(path, dir))
+    }
+}
+
+/// Whether `path` is `kept` or lies in it, also when it is named another way (`\\localhost\C$`, a network drive of this
+/// computer, a hard link): the folders are compared, not only their names.
+fn within(path: &Path, kept: &Path) -> bool {
+    let (path, kept) = (resolve(path), resolve(kept));
+    if plain(&path).starts_with(&plain(&kept)) {
+        return true;
+    }
+    // What does not exist yet lies in a folder that does.
+    let existing = kept.ancestors().find_map(|a| Some((Handle::from_path(a).ok()?, plain(kept.strip_prefix(a).ok()?))));
+    let Some((folder, rest)) = existing else { return false };
+    path.ancestors().any(|a| Handle::from_path(a).is_ok_and(|h| h == folder) && path.strip_prefix(a).is_ok_and(|p| plain(p).starts_with(&rest)))
+}
+
+/// The names of a path as every file system compares them: without case, and on Windows without the endings it
+/// ignores (`file.`, `file::$DATA`).
+fn plain(path: &Path) -> Vec<String> {
+    let name = |c: Component| {
+        let text = c.as_os_str().to_string_lossy().to_lowercase();
+        match c {
+            Component::Normal(_) if cfg!(windows) => text.split(':').next().unwrap_or_default().trim_end_matches(['.', ' ']).to_string(),
+            _ => text,
+        }
+    };
+    path.components().map(name).collect()
 }
 
 /// Names of parameters that are files or folders in every tool, unless the tool declares otherwise (`Param::no_file`). A
@@ -209,10 +270,9 @@ fn on_known_volume(root: &Path, path: &Path) -> bool {
     }
 }
 
-/// Refuses a file or folder outside `root`, the folder this MCP server may use; without one every path is allowed. For
-/// the parameters of a call ([`confine_call`]) and for every path a tool takes from the project
-/// ([`Session::may_use`]), before anything looks at the file: the answer does not tell whether it exists.
-pub(crate) fn within(root: Option<&Path>, path: &Path) -> Result<(), String> {
+/// Refuses a file or folder outside `root`, the folder this MCP server may use; without one every path is allowed.
+/// Asked before anything looks at the file: the answer does not tell whether it exists.
+fn in_root(root: Option<&Path>, path: &Path) -> Result<(), String> {
     let Some(root) = root.map(resolve) else { return Ok(()) };
     if on_known_volume(&root, path) && resolve(path).starts_with(&root) {
         return Ok(());
@@ -220,22 +280,22 @@ pub(crate) fn within(root: Option<&Path>, path: &Path) -> Result<(), String> {
     Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", shown(path), shown(&root))))
 }
 
-/// [`within`] for a library folder or a file in it (`library_sync::folder_of`), with the links in what a sync or the
+/// [`Limits::allows`] for a library folder or a file in it (`library_sync::folder_of`), with the links in what a sync or the
 /// company library reads there: `library/<standard>/<kind>/<folder>/<file>` and `history/<client>/<segment>`.
-pub(crate) fn library_within(root: Option<&Path>, path: &Path) -> Result<(), String> {
-    within(root, path)?;
-    if root.is_none() {
+pub(crate) fn library_within(limits: &Limits, path: &Path) -> Result<(), String> {
+    limits.allows(path)?;
+    if limits.none() {
         return Ok(());
     }
     let dir = if path.is_file() { path.parent().unwrap_or(path) } else { path };
     let mut folders = vec![dir.join(openecraft_core::storage::library::DIR), dir.join(openecraft_core::store::history::DIR)];
-    folders.iter().try_for_each(|f| within(root, f))?;
+    folders.iter().try_for_each(|f| limits.allows(f))?;
     // Not deeper than what is read: a link can lead to a folder around it.
     for _ in 0..4 {
         let mut below = Vec::new();
         for entry in folders.iter().filter_map(|f| std::fs::read_dir(f).ok()).flatten().flatten() {
             if !entry.file_type().is_ok_and(|t| t.is_file()) {
-                within(root, &entry.path())?;
+                limits.allows(&entry.path())?;
                 below.push(entry.path());
             }
         }
@@ -244,34 +304,31 @@ pub(crate) fn library_within(root: Option<&Path>, path: &Path) -> Result<(), Str
     Ok(())
 }
 
-/// The file and folder parameters of a call of the tool `tool` lie in `root`.
-fn confine(root: &Path, tool: &str, params: &[Param], args: &Map<String, Value>) -> Result<(), String> {
-    path_values(tool, params, args).into_iter().try_for_each(|(_, path)| within(Some(root), Path::new(path)))
-}
-
 /// Relative file and folder parameters of a call of `tool` in `root` ([`anchor`]), files outside it refused
-/// ([`confine`]): for a call and the steps of `batch` and `run_script`, which name their files as they would alone. The
-/// scheme of `check` that names a check scheme of the open project `prj` is a name, not a file, and stays as it is.
-pub(crate) fn confine_call(root: &Path, prj: Option<&openecraft_core::model::Project>, tool: &str, params: &[Param], args: &mut Map<String, Value>) -> Result<(), String> {
+/// ([`Limits::allows`]), those of the plugins and their trust everywhere: for a call and the steps of `batch` and `run_script`, which name
+/// their files as they would alone. The scheme of `check` that names a check scheme of the open project `prj` is a name, not a file, and stays as it is.
+pub(crate) fn confine_call(limits: &Limits, prj: Option<&openecraft_core::model::Project>, tool: &str, params: &[Param], args: &mut Map<String, Value>) -> Result<(), String> {
     let named = project_scheme(prj, tool, args);
-    anchor(root, tool, params, args);
-    let confined = confine(root, tool, params, args);
+    if let Some(root) = &limits.root {
+        anchor(root, tool, params, args);
+    }
+    let confined = path_values(tool, params, args).into_iter().try_for_each(|(_, path)| limits.allows(Path::new(path)));
     args.extend(named);
     confined
 }
 
 /// [`confine_call`] for a call of `name` and, for `batch`, for its steps, which name their files as they would alone. The
 /// parameters of a stored script name none: the commands it calls are looked at while it runs ([`step_guard`]).
-pub(crate) fn confine_files(session: &Session, root: &Path, name: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+pub(crate) fn confine_files(session: &Session, limits: &Limits, name: &str, args: &mut Map<String, Value>) -> Result<(), String> {
     if tools::is_script(session, name) {
         return Ok(());
     }
-    confine_call(root, session.project().ok(), name, &tools::params_of(&session.plugins, name), args)?;
+    confine_call(limits, session.project().ok(), name, &tools::params_of(&session.plugins, name), args)?;
     if name == openecraft_api::output::BATCH.name {
         for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
             let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
             if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
-                confine_files(session, root, &command, step_args)?;
+                confine_files(session, limits, &command, step_args)?;
             }
         }
     }
@@ -321,13 +378,13 @@ pub(crate) fn check_step(session: &Session, name: &str, args: &Map<String, Value
 /// restricted offer and the folder of the files hold for each as for a call of its own.
 fn step_guard(session: &Session) -> Option<openecraft_api::StepGuard> {
     let offer = session.mcp_tools_restricted.then(|| offer_of(session));
-    let root = session.mcp_root.clone();
+    let limits = session.mcp_limits();
     Some(std::sync::Arc::new(move |prj, command, args| {
         let name = command.name.as_ref() as &str;
         if offer.as_ref().is_some_and(|o| !o.offers(name)) {
             return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{name} is not among the tools this MCP server offers (OPENECRAFT_MCP_TOOLS)")));
         }
-        root.as_ref().map_or(Ok(()), |root| confine_call(root, Some(prj), name, &command.params, args))
+        limits.as_ref().map_or(Ok(()), |limits| confine_call(limits, Some(prj), name, &command.params, args))
     }))
 }
 
@@ -348,8 +405,8 @@ impl Cli<'_> {
         self.0.plugins.step_guard = step_guard(self.0);
         let tool = tools::lookup(self.0, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {name}")))?;
         let mut args = args.clone();
-        if let Some(root) = self.0.mcp_root.clone() {
-            confine_files(self.0, &root, name, &mut args)?;
+        if let Some(limits) = self.0.mcp_limits() {
+            confine_files(self.0, &limits, name, &mut args)?;
         }
         // The steps of the composite tools stay inside a restricted offer.
         if matches!(name, "batch" | "run_script") {

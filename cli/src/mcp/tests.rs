@@ -822,15 +822,15 @@ fn a_link_whose_target_is_missing_leads_out_of_the_root_folder_too() {
     std::fs::create_dir_all(&root).unwrap();
     std::fs::create_dir_all(&elsewhere).unwrap();
     link_folder(&elsewhere, &root.join("linked"));
-    let refused = || within(Some(&root), &root.join("linked/new/x.oec")).unwrap_err();
+    let refused = || in_root(Some(&root), &root.join("linked/new/x.oec")).unwrap_err();
     let there = refused();
     std::fs::remove_dir(&elsewhere).unwrap();
     assert_eq!(refused(), there);
     assert_eq!(openecraft_api::kind_of(&there).code(), "refused");
-    assert!(within(Some(&root), &root.join("new/x.oec")).is_ok());
-    assert!(within(None, &elsewhere).is_ok());
+    assert!(in_root(Some(&root), &root.join("new/x.oec")).is_ok());
+    assert!(in_root(None, &elsewhere).is_ok());
     // `..` goes up from where a link leads, but on Windows, which takes it out of the text first.
-    assert_eq!(within(Some(&root), &root.join("linked/../x.oec")).is_ok(), cfg!(windows));
+    assert_eq!(in_root(Some(&root), &root.join("linked/../x.oec")).is_ok(), cfg!(windows));
     let _ = std::fs::remove_dir_all(&base);
 }
 
@@ -841,7 +841,7 @@ fn a_network_share_or_device_is_refused_without_a_look() {
     let root = Path::new(r"C:\projects");
     for path in [r"\\host\share\x.dxf", "//host/share/x.dxf", r"\\?\UNC\host\share\x.dxf", r"\\.\pipe\x"] {
         assert!(!on_known_volume(root, Path::new(path)), "{path}");
-        assert!(within(Some(root), Path::new(path)).is_err(), "{path}");
+        assert!(in_root(Some(root), Path::new(path)).is_err(), "{path}");
     }
     assert!(on_known_volume(Path::new(r"\\?\UNC\Host\share\plant"), Path::new(r"\\host\Share\x.dxf")));
     assert!(on_known_volume(root, Path::new(r"\\?\C:\projects\x.dxf")));
@@ -861,6 +861,11 @@ fn the_check_tool_runs_on_a_scope_with_a_scheme() {
     assert_eq!(r["isError"], false, "{r}");
     let r = call_tool(&mut s, "check", json!({ "pages": "no such page" }));
     assert_eq!(r["isError"], true);
+}
+
+/// Whether the files a call names lie in `root`.
+fn confine(root: &Path, tool: &str, params: &[Param], args: &Map<String, Value>) -> Result<(), String> {
+    path_values(tool, params, args).into_iter().try_for_each(|(_, path)| in_root(Some(root), Path::new(path)))
 }
 
 /// The check scheme of `check` is a file confined to the root folder unless it is the scheme's JSON.
@@ -886,7 +891,7 @@ fn a_check_scheme_of_the_project_is_no_file() {
     assert_eq!(call_tool(&mut s, "new_project", json!({ "demo": true }))["isError"], false);
     assert_eq!(call_tool(&mut s, "define_check_scheme", json!({ "name": "strict" }))["isError"], false);
     let mut named = json!({ "scheme": "strict" }).as_object().unwrap().clone();
-    confine_call(&root, s.project().ok(), "check", &params_of("check"), &mut named).unwrap();
+    confine_call(&Limits { root: Some(root.clone()), ..Default::default() }, s.project().ok(), "check", &params_of("check"), &mut named).unwrap();
     assert_eq!(named["scheme"], "strict", "not anchored in the root folder");
     let r = call_tool(&mut s, "check", json!({ "scheme": "strict" }));
     assert_eq!(r["isError"], false, "{r}");
@@ -1091,6 +1096,85 @@ fn a_parameter_of_a_stored_script_is_no_file_by_its_name() {
     std::fs::remove_dir_all(&root).ok();
 }
 
+#[test]
+fn the_files_kept_from_agents_are_found_by_another_name_of_their_folder() {
+    let dir = std::env::temp_dir().join(format!("oec-mcp-names-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let data = dir.join("data");
+    std::fs::create_dir_all(data.join("plugins")).unwrap();
+    // The second plugin folder and the answers do not exist yet.
+    let limits = Limits { root: None, plugins: vec![data.join("plugins"), dir.join("more").join("plugins")], answers: Some(data.join("trusted-plugins.json")) };
+    let kept = [data.join("plugins").join("new").join("plugin.json"), dir.join("more").join("plugins").join("a.oec"), data.join("trusted-plugins.json"), data.clone()];
+    let free = [dir.join("plan.oec"), dir.join("more").join("plan.oec"), data.join("plan.oec"), dir.clone()];
+    let mut names: Vec<fn(&Path) -> PathBuf> = vec![Path::to_path_buf];
+    let network: fn(&Path) -> PathBuf = |p| PathBuf::from(format!(r"\\localhost\{}", p.display().to_string().replacen(':', "$", 1)));
+    // The share of the drive is open to administrators only.
+    if cfg!(windows) && network(&dir).exists() {
+        names.push(network);
+    }
+    for name in names {
+        for p in &kept {
+            assert!(limits.keeps(&name(p)), "{}", name(p).display());
+        }
+        for p in &free {
+            assert!(!limits.keeps(&name(p)), "{}", name(p).display());
+        }
+    }
+    std::fs::write(data.join("trusted-plugins.json"), "{}").unwrap();
+    std::fs::hard_link(data.join("trusted-plugins.json"), dir.join("linked.json")).unwrap();
+    assert!(limits.keeps(&dir.join("linked.json")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_agent_writes_no_plugin_and_no_answer_for_one_whatever_its_root_is() {
+    let dir = std::env::temp_dir().join(format!("oec-mcp-kept-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let data = dir.join("data");
+    let (plugin, linked) = (data.join("plugins").join("notes"), dir.join("work").join("linked"));
+    for d in [&plugin, &linked] {
+        std::fs::create_dir_all(d).unwrap();
+        std::fs::write(d.join("plugin.json"), "{}").unwrap();
+    }
+    for root in [None, Some(dir.clone())] {
+        let mut s = session();
+        s.origin = openecraft_core::engine::Origin::Mcp;
+        s.plugins_dir = Some(data.join("plugins"));
+        s.trusted_plugins = Some(data.join("trusted-plugins.json"));
+        s.mcp_kept = crate::tools::plugins::kept_from_agents(&s, Some(&linked));
+        s.mcp_root = root;
+        call_tool(&mut s, "new_project", json!({ "template": "Machine" }));
+        let mut kept = vec![data.join("trusted-plugins.json"), data.join("x").join("..").join("Trusted-Plugins.JSON"), plugin.join("main.oec"), data.join("plugins").join("new").join("plugin.json"), linked.join("a.oec"), data.clone()];
+        if cfg!(windows) {
+            kept.extend([data.join("trusted-plugins.json."), data.join("trusted-plugins.json::$DATA")]);
+        }
+        for path in kept {
+            let path = path.display().to_string();
+            let r = call_tool(&mut s, "save_project", json!({ "path": path }));
+            assert!(r["content"][0]["text"].as_str().unwrap().contains("not open to AI agents"), "{path}: {r}");
+            // A file by the declaration of the tool, not by the name of the parameter.
+            let r = call_tool(&mut s, "import_system_dictionary", json!({ "csv": "en;de\nMotor;Motor\n", "file": path }));
+            assert!(r["content"][0]["text"].as_str().unwrap().contains("not open to AI agents"), "{path}: {r}");
+            let step = json!({ "command": "set_reference_drawing", "args": { "reference": "R1", "path": path } });
+            let r = call_tool(&mut s, "batch", json!({ "steps": [step] }));
+            assert!(r["content"][0]["text"].as_str().unwrap().contains("not open to AI agents"), "{path}: {r}");
+        }
+        for free in [dir.join("plan.oec"), data.join("trusted-plugins.json.oec"), dir.join("work").join("plan.oec")] {
+            let r = call_tool(&mut s, "save_project", json!({ "path": free.display().to_string() }));
+            assert_eq!(r["isError"], false, "{}: {r}", free.display());
+        }
+        // The same for a path a tool takes from the project.
+        for refused in [s.may_use(&plugin.join("plugin.json")), s.may_use_library(&linked)] {
+            assert!(refused.unwrap_err().contains("not open to AI agents"));
+        }
+        assert_eq!(s.may_use(&dir.join("work").join("a.png")), Ok(()));
+        // What `run_script` lends to a project of its own keeps the limits.
+        assert!(s.lend().mcp_limits().is_some_and(|l| l.answers.is_some() && !l.plugins.is_empty()));
+    }
+    assert!(!data.join("trusted-plugins.json").exists() && std::fs::read_dir(&plugin).unwrap().count() == 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Parameters of plugin commands that are called like a file of other tools arrive as the agent sent them (#1659).
 #[test]
 fn texts_named_like_files_arrive_as_sent() {
@@ -1143,4 +1227,31 @@ fn the_dictionary_and_the_links_of_reference_drawings_stay_in_the_root_folder() 
     assert!(!outside.exists());
     let _ = std::fs::remove_dir_all(&root);
     let _ = std::fs::remove_dir_all(&elsewhere);
+}
+
+#[test]
+fn a_folder_around_the_plugins_does_not_open_them_to_an_agent() {
+    let dir = std::env::temp_dir().join(format!("oec-mcp-around-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let plugin = dir.join("plugins").join("notes");
+    std::fs::create_dir_all(&plugin).unwrap();
+    let mut s = session();
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    call_tool(&mut s, "new_project", json!({ "template": "Machine" }));
+    let r = call_tool(&mut s, "save_project", json!({ "path": dir.join("plan.oec").display().to_string() }));
+    assert_eq!(r["isError"], false, "{r}");
+    let kept = plugin.join("kept.oec");
+    std::fs::copy(dir.join("plan.oec"), &kept).unwrap();
+    let before = std::fs::read(&kept).unwrap();
+    s.plugins_dir = Some(dir.join("plugins"));
+    s.mcp_kept = crate::tools::plugins::kept_from_agents(&s, None);
+    let folder = dir.display().to_string();
+    let step = json!({ "command": "set_project_info", "args": { "company": "Run" } });
+    for (tool, args) in [("run_script", json!({ "folder": folder, "steps": [step] })), ("batch_project_properties", json!({ "folder": folder, "set": { "company": "Set" } }))] {
+        let r = call_tool(&mut s, tool, args);
+        let text = r["content"][0]["text"].as_str().unwrap();
+        assert!(text.contains("plan.oec") && !text.contains("kept.oec"), "{tool}: {r}");
+    }
+    assert_eq!(std::fs::read(&kept).unwrap(), before);
+    let _ = std::fs::remove_dir_all(&dir);
 }

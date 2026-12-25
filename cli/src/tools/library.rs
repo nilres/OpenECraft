@@ -137,7 +137,7 @@ fn library_history(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn sync_library(s: &mut Session, a: &Args) -> Result<Value, String> {
     let folder = s.folder();
     match a.str("source").map(str::trim).filter(|f| !f.is_empty()) {
-        Some(source) => crate::mcp::library_within(s.mcp_root.as_deref(), std::path::Path::new(source))?,
+        Some(source) => s.may_use_library(std::path::Path::new(source))?,
         None => s.may_use_master()?,
     }
     let outcome = openecraft_api::builtin::library::sync(&openecraft_core::fsys::Native, s.project()?, folder.as_deref(), a)?;
