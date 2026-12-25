@@ -29,10 +29,6 @@ Add link	Dodaj link
 Add to favorites	Dodaj do ulubionych
 Address	Adres
 Administrator	Administrator
-Align bottom	Wyrównaj do dołu
-Align left	Wyrównaj do lewej
-Align right	Wyrównaj do prawej
-Align top	Wyrównaj do góry
 Aluminium	Aluminium
 Ambient temperature	Temperatura otoczenia
 Angle	Kąt
@@ -86,9 +82,7 @@ Catalog id	Identyfikator katalogu
 Category	Kategoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
 Centimetre	Centymetr
-Centre horizontally	Wyśrodkuj w poziomie
 Centre point	Środek
-Centre vertically	Wyśrodkuj w pionie
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
 Change	Zmiana
@@ -176,6 +170,7 @@ Data type	Typ danych
 Datasheet	Karta katalogowa
 Date	Data
 Daylight factor	Współczynnik światła dziennego
+Default	Domyślne
 Default value	Wartość domyślna
 Degree of protection	Stopień ochrony
 Delete	Usuń
@@ -287,6 +282,7 @@ Fuse	Bezpiecznik
 General	Ogólne
 Generate	Generuj
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Skrzynka przyłączeniowa generatora (urządzenie), do której biegną stringi, stamtąd główny kabel DC do każdego falownika; puste: brak
+Geometry	Geometria
 Gives up a subproject: its pages are unlocked again	Porzuca podprojekt: jego strony zostają ponownie odblokowane
 Gland plate	Płyta dławicowa
 Glare rating	Wskaźnik olśnienia
@@ -342,6 +338,7 @@ Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
 Item ids (default: the whole page as a page macro)	Identyfikatory elementów (domyślnie: cała strona jako makro strony)
+Items	Elementy
 Its MPP tracker (input), from 1	Jego tracker MPP (wejście), od 1
 Job	Zlecenie
 Join the Discord server	Dołącz do serwera Discord
@@ -401,6 +398,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Strumień świetlny
 MTTFd (years)	MTTFd (lata)
 Machine	Maszyna
+Macro	Makro
 Macro name	Nazwa makra
 Macro of the library (default: its only macro)	Makro z biblioteki (domyślnie: jej jedyne makro)
 Main	Główny
@@ -722,6 +720,7 @@ Report blocks	Bloki raportów
 Report data and visual inspection	Dane protokołu i oględziny
 Report: {}	Raport: {}
 Reports	Raporty
+Representation types	Typy reprezentacji
 Represented by	Reprezentowany przez
 Required	Wymagany
 Required illuminance	Wymagane natężenie oświetlenia
@@ -793,6 +792,7 @@ Sign out	Wyloguj się
 Sign the report	Podpisz protokół
 Signal lamp	Lampka sygnalizacyjna
 Signal type	Rodzaj sygnału
+Signature	Podpis
 Signed	Podpisany
 Signed by {} on {}	Podpisał {} dnia {}
 Signed in as {}	Zalogowano jako {}
@@ -925,6 +925,7 @@ Unknown function definition: {}	Nieznana definicja funkcji: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
+Unknown macro	Nieznane makro
 Unknown macro box	Nieznana ramka makra
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown node: {}	Nieznany węzeł: {}
@@ -934,6 +935,7 @@ Unknown part: {}	Nieznany artykuł: {}
 Unknown property: {}	Nieznana właściwość: {}
 Unknown report step: {}	Nieznany krok raportu: {}
 Unknown report: {}	Nieznany raport: {}
+Unknown representation type: {}	Nieznany typ reprezentacji: {}
 Unknown scheme: {}	Nieznany schemat: {}
 Unknown segment	Nieznany segment
 Unknown segment: {}	Nieznany odcinek: {}
@@ -995,7 +997,6 @@ left	w lewo
 missing	brak
 mm	mm
 none	brak
-normal	normalny
 not bonded	nieprzyłączone
 not connected	niepodłączony
 open	otwarty
