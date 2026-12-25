@@ -213,7 +213,10 @@ Tests: a switch shows the other project; two work trees take different client nu
 As built, without the work tree of an agent:
 
 - `branches` lists, creates, switches and deletes, each after the question of `foreign`, which covers the hook
-  `post-checkout`. The part of the pane is in `app/git_ui/branches.rs`, the command is *Git branches*.
+  `post-checkout`. Where the files of the hooks lie in the work tree (`core.hooksPath=.githooks`), the other branch can bring
+  another one: git switches without them, and `post-checkout` runs afterwards, only when the user allowed the hooks as they are
+  then. Else a note says so, and the next step asks. Files are put back without hooks. The part of the pane is in
+  `app/git_ui/branches.rs`, the command is *Git branches*.
 - **A switch is no merge.** It holds the writes of the session as a pull does (`Session::hold_for_switch`), but afterwards the
   folder is opened again (`take_switched`, `session/switching.rs`) and not merged into what is shown: undo steps, analysis
   and caches are of another state of the project. Undo starts with the history the new branch has in `history/`.
@@ -228,7 +231,7 @@ As built, without the work tree of an agent:
   that does not have the project, has it at another place or in a form that cannot be opened, and a commit on no branch,
   which would get lost. A detached HEAD whose commit a branch or tag has can be left.
 - Creating takes changes not committed along, also from a detached HEAD, as no file changes. A name that differs from another
-  only in case is refused.
+  only in case is refused, also for a branch that only a remote has.
 - A branch only a remote has is made here with it as the upstream branch. One checked out in another work tree is shown with its
   place and can be neither switched to nor deleted.
 - Deleting never forces: the commits have to be in the upstream branch, else in the branch checked out. The pane names the last
@@ -293,6 +296,11 @@ Left of PR 9:
   reads a repository that names some itself.
 - The question covers what git starts. A script of the work tree that an allowed setting or hook calls can change with a
   pull and is not asked about again. The hooks of a remote in a folder can change too: its address is what was allowed.
+- **A pull still runs hooks it brings** when `core.hooksPath` names a folder of the work tree: git starts `post-merge`, and for a
+  merge the hooks of its commit, from the files just merged, before the user is asked about them. A switch does not (PR 6). A
+  merge needs an answer of its own, as leaving out `pre-merge-commit` or `commit-msg` would skip a check.
+- With hooks in the work tree a switch runs `post-checkout` only, not `post-index-change` or `reference-transaction`, and needs
+  git 2.36 for it; an older one says so in a note.
 - The hook `pre-commit` writes waiting changes into the files but not into the commit under way: a commit from a terminal
   has what was staged before, and the rest shows as not committed. The editor writes them before it stages (PR 4).
 - When the editor ends in the moment between a commit and the update of the index, git lists the files of that commit as

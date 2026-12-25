@@ -132,6 +132,11 @@ fn a_branch_of_the_remote_is_made_here_and_follows_it() {
     repo.git(&["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/start"]);
     let found = branches(&repo.folder(), &["origin".into()]).unwrap();
     assert_eq!(found.iter().map(|b| (b.name.as_str(), b.remote.as_deref())).collect::<Vec<_>>(), [("start", None), ("team/theirs", Some("origin"))]);
+    // One of this computer in another case would be taken for it.
+    repo.git(&["branch", "-q", "Team/Theirs"]);
+    assert!(switched(&repo, &entry, &found[1]).unwrap_err().contains("Team/Theirs already"));
+    assert_eq!(head(&repo), "start");
+    repo.git(&["branch", "-q", "-D", "Team/Theirs"]);
     // The name of a remote can hold a slash.
     let both = branches(&repo.folder(), &["origin".into(), "origin/team".into()]).unwrap();
     assert_eq!((both[1].name.as_str(), both[1].remote.as_deref()), ("theirs", Some("origin/team")), "the longest remote");
@@ -266,6 +271,71 @@ fn a_hook_is_asked_about_and_does_not_undo_the_switch() {
     let started = repo.0.join("started");
     let done = with(&repo, &entry, |order| switch(order, &local("start"), &|| started.exists())).unwrap();
     assert!(matches!(done, Switched::Done { note: Some(_) }) && head(&repo) == "start" && description(&repo, &entry) != "Other");
+}
+
+/// Commits an executable hook in the folder `.githooks` of the work tree.
+fn commit_hook(repo: &Repo, name: &str, text: &str) {
+    std::fs::create_dir_all(repo.0.join(".githooks")).unwrap();
+    std::fs::write(repo.0.join(".githooks").join(name), text).unwrap();
+    repo.git(&["add", "-A"]);
+    repo.git(&["add", "--chmod=+x", ".githooks"]);
+    repo.commit(name);
+}
+
+/// Hooks among the files of the branches: one that comes with the other branch does not run before it was asked about.
+#[test]
+fn a_hook_of_the_other_branch_is_asked_about_before_it_runs() {
+    let Some((repo, entry)) = repo("branch-tree-hook") else { return };
+    std::fs::write(repo.0.join(".git/info/exclude"), "ran*").unwrap();
+    repo.git(&["config", "core.hooksPath", ".githooks"]);
+    commit_hook(&repo, "pre-push", "#!/bin/sh\n");
+    repo.git(&["switch", "-q", "-c", "other"]);
+    commit_hook(&repo, "post-checkout", "#!/bin/sh\necho \"$@\" >> ran\n");
+    repo.git(&["switch", "-q", "start"]);
+    // One the settings name is asked about with them, and runs once.
+    repo.git(&["config", "hook.named.command", "echo 1 >> ran-named; :"]);
+    repo.git(&["config", "hook.named.event", "post-checkout"]);
+    let read = |name: &str| std::fs::read_to_string(repo.0.join(name)).unwrap_or_default();
+    let clear = || ["ran", "ran-named"].map(|name| std::fs::remove_file(repo.0.join(name)));
+    let _ = clear();
+    let Switched::Done { note: Some(note) } = switched(&repo, &entry, &local("other")).unwrap() else { panic!("a note") };
+    assert!(note.contains("post-checkout was not run"), "{note}");
+    assert_eq!((head(&repo).as_str(), read("ran").as_str()), ("other", ""));
+    let mut answers = Answers::new();
+    foreign(&repo.folder(), None).unwrap().allow(&mut answers);
+    // There the hook is gone, and back it is known.
+    assert_eq!(switched(&repo, &entry, &local("start")), DONE);
+    assert_eq!(read("ran"), "");
+    let _ = clear();
+    let dir = repo.folder();
+    let order = Order { dir: &dir, entry: &entry, program: None, answers: &answers };
+    let Asked::Done(done) = switch(&order, &local("other"), &|| false).unwrap() else { panic!("asks") };
+    assert_eq!(done, Switched::Done { note: None });
+    assert_eq!(read("ran").trim(), format!("{} {} 1", repo.git(&["rev-parse", "start"]), repo.git(&["rev-parse", "other"])));
+    assert!(read("ran-named").lines().count() <= 1, "git before 2.54 knows none");
+}
+
+/// A hook that a stopped switch brought does not run while the files are put back.
+#[test]
+fn putting_the_files_back_runs_no_hook() {
+    let Some((repo, entry)) = repo("branch-back-hook") else { return };
+    std::fs::write(repo.0.join(".git/info/exclude"), "ran").unwrap();
+    repo.git(&["config", "core.hooksPath", ".githooks"]);
+    // git writes in the order of the names: this file is changed before it is stopped, so it is checked out again.
+    std::fs::write(repo.0.join(".early"), "1").unwrap();
+    repo.commit("early");
+    repo.git(&["switch", "-q", "-c", "other"]);
+    std::fs::write(repo.0.join(".early"), "2").unwrap();
+    repo.write("late.txt", "slow");
+    std::fs::write(repo.0.join(".gitattributes"), "late.txt filter=slow\n").unwrap();
+    commit_hook(&repo, "post-checkout", "#!/bin/sh\ntouch ran\n");
+    repo.git(&["switch", "-q", "start"]);
+    let _ = std::fs::remove_file(repo.0.join("ran"));
+    let started = repo.0.join(".git/started");
+    repo.git(&["config", "filter.slow.smudge", "touch .git/started; sleep 60"]);
+    let e = with(&repo, &entry, |order| switch(order, &local("other"), &|| started.exists())).unwrap_err();
+    assert_eq!(e, "Cancelled");
+    assert!(repo.files().is_empty() && !repo.0.join("ran").exists(), "{:?}", repo.files());
 }
 
 /// Stopped halfway through its files, a switch is taken back.

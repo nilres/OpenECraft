@@ -5,7 +5,7 @@
 use crate::commit::has_author;
 use crate::foreign::{foreign, Answers, Question};
 use crate::merge_check;
-use crate::repo::{commit_of, git, git_command, git_path, git_status, offline, repository_git, rev_parse};
+use crate::repo::{commit_of, git, git_command, git_path, git_status, no_hooks, offline, repository_git, rev_parse};
 use crate::run::{Ended, Scratch};
 use crate::setup::{has_driver, Program};
 use crate::status::{of_project, save_under_way, status, FileChange, Status, UnderWay};
@@ -330,10 +330,12 @@ pub(crate) fn restore(top: &Path, names: &BTreeSet<String>, before: &BTreeMap<St
         return Ok(());
     }
     let listed = |all: bool| left.iter().filter(|(_, change)| all || *change != FileChange::Added).flat_map(|(path, _)| path.bytes().chain([0])).collect::<Vec<u8>>();
-    git(top, &["--literal-pathspecs", "reset", "-q", "--pathspec-from-file=-", "--pathspec-file-nul"], Some(listed(true)))?;
+    // The hooks can be among the files that are not back yet.
+    let off = no_hooks(top)?;
+    git(top, &["-c", &off, "--literal-pathspecs", "reset", "-q", "--pathspec-from-file=-", "--pathspec-file-nul"], Some(listed(true)))?;
     let there = listed(false);
     if !there.is_empty() {
-        git(top, &["--literal-pathspecs", "checkout", "-q", "--pathspec-from-file=-", "--pathspec-file-nul"], Some(there))?;
+        git(top, &["-c", &off, "--literal-pathspecs", "checkout", "-q", "--pathspec-from-file=-", "--pathspec-file-nul"], Some(there))?;
     }
     for (path, _) in left.iter().filter(|(_, change)| *change == FileChange::Added) {
         let _ = std::fs::remove_file(top.join(path));

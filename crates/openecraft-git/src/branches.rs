@@ -2,7 +2,8 @@
 //! it needs the project committed, looks first whether the other branch has the project where it is and can be read there,
 //! and puts the files back when git stops halfway. Nothing is forced, and no name is read as an option.
 
-use crate::repo::{commit_of, git, git_path, git_status, offline, repository_git, rev_parse};
+use crate::foreign::{foreign, has_hook, hooks_can_change};
+use crate::repo::{commit_of, git, git_path, git_status, no_hooks, offline, repository_git, rev_parse};
 use crate::status::{at_head, of_project, read, save_under_way, status, FileChange, Status};
 use crate::sync::{asks, cancelled_text, restore, run, succeed, Asked, Order};
 use openecraft_core::fsys::display_path;
@@ -85,6 +86,15 @@ fn under_way(status: &Status) -> Result<(), String> {
     }
 }
 
+/// Refuses the name of a new branch that another one of this computer has, also in another case: where the case of file
+/// names does not count, git would mix both up.
+fn check_free(dir: &Path, name: &str) -> Result<(), String> {
+    match branches(dir, &[])?.into_iter().find(|branch| branch.name.to_lowercase() == name.to_lowercase()) {
+        Some(there) => Err(tr_fmt!("There is a branch {} already", there.name)),
+        None => Ok(()),
+    }
+}
+
 fn is_checked_out(dir: &Path, name: &str) -> Result<bool, String> {
     Ok(repository_git(dir, &["symbolic-ref", "-q", "HEAD"])? == (true, format!("refs/heads/{name}")))
 }
@@ -98,10 +108,7 @@ pub fn create(order: &Order, name: &str, cancelled: &dyn Fn() -> bool) -> Result
     }
     check_name(dir, name)?;
     under_way(&status(dir)?)?;
-    // Where the case of file names does not count, git would mix both up.
-    if let Some(there) = branches(dir, &[])?.into_iter().find(|branch| branch.name.to_lowercase() == name.to_lowercase()) {
-        return Err(tr_fmt!("There is a branch {} already", there.name));
-    }
+    check_free(dir, name)?;
     let done = succeed(dir, &["switch", "-q", "--no-track", "-c", name], cancelled);
     match done {
         Err(e) if !is_checked_out(dir, name)? => Err(e),
@@ -117,6 +124,9 @@ pub fn switch(order: &Order, branch: &Branch, cancelled: &dyn Fn() -> bool) -> R
         return Ok(Asked::Asks(question));
     }
     check_name(dir, name)?;
+    if branch.remote.is_some() {
+        check_free(dir, name)?;
+    }
     if save_under_way(dir, order.entry) {
         return Err(tr("A save of the project was stopped: open the project once, which finishes it").into());
     }
@@ -143,8 +153,11 @@ pub fn switch(order: &Order, branch: &Branch, cancelled: &dyn Fn() -> bool) -> R
     if cancelled() {
         return Err(cancelled_text());
     }
+    let late = hooks_can_change(&top)?;
+    let off = no_hooks(&top)?;
+    let mut args = if late { vec!["-c", &off] } else { Vec::new() };
     // An ignored file is one of the user too.
-    let mut args = vec!["switch", "-q", "--no-guess", "--no-overwrite-ignore", "--no-recurse-submodules"];
+    args.extend(["switch", "-q", "--no-guess", "--no-overwrite-ignore", "--no-recurse-submodules"]);
     match branch.remote {
         Some(_) => args.extend(["--track", "-c", name, &full]),
         None => args.push(name),
@@ -154,7 +167,10 @@ pub fn switch(order: &Order, branch: &Branch, cancelled: &dyn Fn() -> bool) -> R
         let _ = std::fs::remove_file(&lock);
     }
     let said = match ended {
-        Some(ended) if ended.ok => return Ok(Asked::Done(Switched::Done { note: None })),
+        Some(ended) if ended.ok => {
+            let note = if late { late_hook(order, &top, head, &target, cancelled).err() } else { None };
+            return Ok(Asked::Done(Switched::Done { note }));
+        }
         Some(ended) => ended.failed(&args),
         None => cancelled_text(),
     };
@@ -164,6 +180,24 @@ pub fn switch(order: &Order, branch: &Branch, cancelled: &dyn Fn() -> bool) -> R
     }
     restore(&top, &names, &others).map_err(|e| tr_fmt!("The branch was not switched, and not every file could be put back: {}", [e, said.clone()].join("\n")))?;
     Err(said)
+}
+
+/// Runs the hook `post-checkout` that a switch from `head` to `target` left out, as its file can be one of the other branch:
+/// only when the user allowed the hooks as they are now.
+fn late_hook(order: &Order, top: &Path, head: &str, target: &str, cancelled: &dyn Fn() -> bool) -> Result<(), String> {
+    const HOOK: &str = "post-checkout";
+    if !has_hook(top, HOOK)? {
+        return Ok(());
+    }
+    if !foreign(order.dir, order.program)?.allowed(order.answers) {
+        return Err(tr("The hooks of this branch are not those you allowed, so post-checkout was not run. The next step here asks about them").into());
+    }
+    // Those the settings name ran with the switch.
+    let (_, named) = repository_git(top, &["config", "--name-only", "--get-regexp", "^hook\\..*\\.command$"])?;
+    let ran: Vec<String> = named.lines().filter_map(|key| Some(format!("{}enabled=false", key.strip_suffix("command")?))).collect();
+    let mut args: Vec<&str> = ran.iter().flat_map(|setting| ["-c", setting]).collect();
+    args.extend(["hook", "run", "--ignore-missing", HOOK, "--", head, target, "1"]);
+    succeed(top, &args, cancelled)
 }
 
 /// An error unless the commit `target` of the branch `name` has the project where it is now, in a form that can be opened.
