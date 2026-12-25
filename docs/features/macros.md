@@ -60,7 +60,8 @@ selected; **Take pre-planning from the selected segment** takes the planned devi
 segment selected in the **Pre-planning** pane. Inserted while a mounting layout is open,
 the macro opens the **Layout space** of its enclosure and a click places its panel items. In
 the **Pre-planning** pane **Insert macro** adds the planned devices of a macro to the
-selected segment.
+selected segment. The macro's own drawing is not taken this way: save the selection or the
+page as a macro of the same name to replace it in the variant you name.
 On the command line `insert_library_macro` takes a `segment` instead of a `page`, and
 `list_macros` names the representation types of every macro (`representations`).
 

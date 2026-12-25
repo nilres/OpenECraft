@@ -71,7 +71,8 @@ del segmento seleccionado** toma los equipos planificados del segmento seleccion
 panel **Preplanificación**. Insertada con una distribución de montaje abierta, la macro
 abre el **Espacio de montaje** de su armario y un clic coloca sus elementos. En el panel
 **Preplanificación**, **Insertar macro** añade los equipos planificados de una macro al
-segmento seleccionado.
+segmento seleccionado. El dibujo propio de la macro no se toma así: guarde la selección o
+la página como macro con el mismo nombre para reemplazarlo en la variante que indique.
 En la línea de comandos `insert_library_macro` toma un `segment` en lugar de una `page`, y
 `list_macros` indica los tipos de representación de cada macro (`representations`).
 

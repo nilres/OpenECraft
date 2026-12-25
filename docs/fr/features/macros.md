@@ -69,7 +69,9 @@ préplanification du segment sélectionné** reprend les appareils planifiés du
 sélectionné dans le volet **Préplanification**. Insérée alors qu'une implantation est
 ouverte, la macro ouvre l'**Espace de montage** de son armoire et un clic place ses
 éléments. Dans le volet **Préplanification**, **Insérer la macro** ajoute les appareils
-planifiés d'une macro au segment sélectionné.
+planifiés d'une macro au segment sélectionné. Le dessin propre à la macro n'est pas repris ainsi :
+enregistrez la sélection ou la page comme macro du même nom pour le remplacer dans la
+variante indiquée.
 En ligne de commande, `insert_library_macro` prend un `segment` au lieu d'une `page`, et
 `list_macros` indique les types de représentation de chaque macro (`representations`).
 

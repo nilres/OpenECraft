@@ -73,6 +73,8 @@ der ganzen Seite, wenn nichts gewählt ist; **Vorplanung aus dem gewählten Segm
 gewählten Segments. Bei offenem Montageplan eingefügt öffnet das Makro den **Layoutbereich**
 seines Gehäuses, und ein Klick platziert seine Elemente. Im Fenster **Vorplanung** fügt
 **Makro einfügen** die geplanten Betriebsmittel eines Makros zum gewählten Segment hinzu.
+Die eigene Zeichnung des Makros wird so nicht übernommen: Speichern Sie die Auswahl oder
+die Seite als Makro mit demselben Namen, um sie in der genannten Variante zu ersetzen.
 Auf der Kommandozeile nimmt `insert_library_macro` ein `segment` statt einer `page`, und
 `list_macros` nennt die Darstellungsarten jedes Makros (`representations`).
 
