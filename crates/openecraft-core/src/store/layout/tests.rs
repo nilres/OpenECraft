@@ -3870,6 +3870,9 @@ fn a_link_to_a_file_outside_the_folder_is_refused_on_open() {
     folder.cache = CacheFor::Given(Context::new(b"secret", "build"));
     let manifest = folder.manifest_path.clone();
     let outside = Path::new("/mem/json-links/outside.json");
+    let mut edited = project.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    let edit = Changeset::between(Some(&project), &edited).unwrap();
     for rel in &sorts {
         let path = dir.join(rel);
         assert!(folder.load().unwrap().project == project);
@@ -3882,10 +3885,13 @@ fn a_link_to_a_file_outside_the_folder_is_refused_on_open() {
         };
         refused("open", ProjectFolder::open_in(&fs, &manifest).and_then(|f| f.load()).map(drop));
         refused("peek", ProjectFolder::open_in(&fs, &manifest).and_then(|f| f.peek()).map(drop));
-        if *rel != sorts[5] {
+        refused("backup", folder.backup_archive("2026-12-24", String::new(), zip::MAX_UNPACKED).map(drop));
+        refused("save", folder.save(&project).map(drop));
+        if *rel == sorts[5] {
+            // The manifest is read when the folder is opened, not with the project; a commit does not name it.
+            refused("commit", folder.commit(&edit).map(drop));
+        } else {
             refused("cache", folder.open_project(true).map(drop));
-            refused("backup", folder.backup_archive("2026-12-24", String::new(), zip::MAX_UNPACKED).map(drop));
-            refused("save", folder.save(&project).map(drop));
         }
         fs.remove_file(&path).unwrap();
         // In the folder it is read as before.
@@ -3975,5 +3981,36 @@ fn linked_folders_of_the_project_are_refused_and_a_linked_project_folder_opens()
         opens();
     }
     let _ = std::fs::remove_dir(base.join("linked")).or_else(|_| std::fs::remove_file(base.join("linked")));
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// #1736, with a link on the disk: a folder of library items linked away while the project is open. The
+/// watch takes none of them for removed, and a commit that removes one does not remove it behind the link.
+#[test]
+fn a_library_folder_linked_away_after_the_open_loses_no_items() {
+    let base = temp_dir("late-library-link");
+    let fs = fsys::native();
+    let mut prj = demo_project();
+    prj.symbols.push(crate::model::symlib::UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    let folder = ProjectFolder::create_in(&fs, &base.join("plant"), &prj).unwrap();
+    let mut store = ProjectFolderStore::open_in(&fs, &folder.manifest_path).unwrap();
+    let loaded = store.load().unwrap().project;
+    let mut watch = crate::store::library_watch::Watch::default();
+    assert!(watch.scan(&fs, &folder.manifest_path).is_empty());
+
+    let (path, moved) = (base.join("plant/library/general/symbol").components().collect::<PathBuf>(), base.join("moved"));
+    std::fs::rename(&path, &moved).unwrap();
+    link_folder(&moved, &path);
+    let before = disk(&moved);
+    let changes = watch.scan(&fs, &folder.manifest_path);
+    assert!(changes.changed.is_empty() && changes.removed.is_empty(), "{:?}", changes.removed);
+    assert!(changes.refused.len() == 1 && changes.refused[0].contains("leads out"), "{:?}", changes.refused);
+
+    let mut without = loaded.clone();
+    without.symbols.retain(|symbol| symbol.key != "user:x");
+    let error = store.commit(&Changeset::between(Some(&loaded), &without).unwrap()).unwrap_err();
+    assert!(error.contains("leads out"), "{error}");
+    assert!(disk(&moved) == before, "nothing is removed behind the link");
+    std::fs::remove_dir(&path).or_else(|_| std::fs::remove_file(&path)).unwrap();
     let _ = std::fs::remove_dir_all(&base);
 }

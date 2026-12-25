@@ -906,9 +906,10 @@ done before it is, a bad text merge, or a project copied while it is open. Again
 - **Links:** a file or folder an open reads as the project (the manifest, `project.json`, `pages/`, `data/`, the
   library files, the segments of the journal) that is a link out of the project folder is refused, not read with a
   notice: what lies there would get into every archive, copy and export (#1736). The listing of the open tells the
-  links, so a file that is none costs no call. A save looks at its listing, a commit at the files it writes or
-  removes, a page loaded later at its graphics file when that is not the one the open read. A link to a file in the
-  folder is followed, and the folder itself may lie behind one.
+  links, so a file that is none costs no call. A save and the daily backup look at the manifest and their
+  listing, a commit at the manifest and the files it writes or removes, a page loaded later at its graphics file when
+  that is not the one the open read. The library watch names such a link once and takes no item behind it for removed.
+  A link to a file in the folder is followed, and the folder itself may lie behind one.
 - **One daily backup:** once a day while the project is edited, `backup.oecz` is replaced by a fresh archive of the
   project, written from memory while people keep working. Only this one backup is kept in the project folder;
   keeping older copies is left to git or to the storage the project sits on. Built (3.17a): taken before the first

@@ -561,6 +561,8 @@ fn a_link_leads_out_only_to_something_there_outside_the_folder() {
     for file in [plant.join("a.json"), base.join("b.json")] {
         Native.write(&file, b"{}").unwrap();
     }
+    // The current folder (of the crate) as the parent of a relative name.
+    assert!(!leads_out(&Native, Path::new(""), Path::new("Cargo.toml")) && leads_out(&Native, Path::new(""), Path::new("../../Cargo.toml")));
     if disk_link(Path::new("a.json"), &plant.join("in.json")) && disk_link(Path::new("../b.json"), &plant.join("out.json")) {
         assert!(!leads_out(&Native, &plant, &plant.join("in.json")) && leads_out(&Native, &plant, &plant.join("out.json")));
     } else {

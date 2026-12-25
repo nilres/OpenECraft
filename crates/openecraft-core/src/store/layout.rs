@@ -673,9 +673,7 @@ impl ProjectFolder {
 
     /// [`ProjectFolder::open`] on the file system `fs`.
     pub(crate) fn open_in(fs: &Fs, manifest: &Path) -> Result<ProjectFolder, String> {
-        if fs.link_target(manifest).is_some() {
-            storage::refuse_link(&**fs, folder_of(manifest), manifest)?;
-        }
+        refuse_linked_manifest(&**fs, manifest)?;
         let bytes = fs.read(manifest).map_err(|e| cannot_read(manifest, &e))?;
         integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes).map_err(|e| integrity::with_backup(&**fs, folder_of(manifest), e))?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
@@ -1272,6 +1270,7 @@ impl ProjectFolder {
     fn backup_archive(&self, today: &str, keep_until: String, limit: usize) -> Result<Vec<u8>, String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         // Not without the files a link made since the open leads elsewhere: that would be no whole project.
+        refuse_linked_manifest(fs, &self.manifest_path)?;
         project_files(fs, dir)?;
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let project = |rel: &str| {
@@ -1432,6 +1431,7 @@ impl ProjectFolder {
         // The revisions name their snapshots (`storage::snapshots`).
         let snapshots = snapshots::fold(&prj, &mut files, &|| models_of(fs, dir), &|name| fs.is_file(&dir.join(name)))?;
         // The files of the project there now; a link that leads out of the folder is refused before anything is written.
+        refuse_linked_manifest(fs, &self.manifest_path)?;
         let there = project_files(fs, dir)?;
         let below = |top: &str| -> Vec<String> { there.iter().filter(|file| file.name.starts_with(top)).map(|file| file.name.clone()).collect() };
         // A backup that fails (a damaged file, a full disk) does not stop the save.
@@ -1630,6 +1630,7 @@ impl ProjectFolder {
         self.step_finished();
         let theirs = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
         // A link made since the open that leads out of the folder: neither written through nor its file removed.
+        refuse_linked_manifest(fs, &self.manifest_path)?;
         let (written, removed) = (changes.pages.keys().chain(changes.records.keys()), &changes.removed);
         refuse_links(fs, dir, written.chain(removed))?;
         let marked = self.index_marked()?;
@@ -1661,7 +1662,6 @@ impl ProjectFolder {
         let mut removed = changes.removed.clone();
         let on_disk = |dir: &str| seen.below(dir).next().is_some();
         removed.extend(library::extract_with(&mut records, on_disk)?);
-        refuse_links(fs, dir, records.keys().filter(|name| library::is_file(name)))?;
         removed.extend(library::removals(&changes.removed));
         // The baselines of an older layout went into the revisions (#1178): they go with the revisions written.
         if records.contains_key("data/revisions.json") {
@@ -1670,6 +1670,8 @@ impl ProjectFolder {
         removed.extend(library::stale(&records, &changes.records, &changes.removed, |start| seen.below(start).cloned().collect()));
         // The empty group files of a kind that has no records left go with its order.
         removed.extend(storage::groups_of_emptied_kinds(seen.below("data/"), &changes.removed, &records));
+        // The files these names stand for on the disk, as above.
+        refuse_links(fs, dir, records.keys().filter(|name| library::is_file(name)).chain(&removed))?;
         // Record files of an older layout another program changed (`ungrouped_foreign`).
         let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
         let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
@@ -2190,6 +2192,14 @@ fn project_files(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<stamps::Listed>,
         }
     }
     Ok(files)
+}
+
+/// [`storage::refuse_link`] for the manifest, which no listing of the project files holds.
+fn refuse_linked_manifest(fs: &dyn FileSystem, manifest: &Path) -> Result<(), String> {
+    if fs.link_target(manifest).is_some() {
+        storage::refuse_link(fs, folder_of(manifest), manifest)?;
+    }
+    Ok(())
 }
 
 /// [`storage::refuse_link`] for the link `rel` below `library/` in the project folder `dir` when it
