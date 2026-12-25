@@ -164,10 +164,19 @@ fn succeed(dir: &Path, args: &[&str], cancelled: &dyn Fn() -> bool) -> Result<()
     }
 }
 
-/// Ends a git command that has nothing to wait for.
-fn within_a_minute() -> impl Fn() -> bool {
+/// Has git take the merge under way back. No Cancel reaches it: stopped halfway it leaves files of both states. The limit
+/// is for a program that never ends.
+fn abort(dir: &Path) -> Result<(), String> {
     let start = Instant::now();
-    move || start.elapsed() > Duration::from_secs(60)
+    let args = ["merge", "--abort"];
+    match run(dir, &args, &|| start.elapsed() > Duration::from_secs(600))? {
+        Some(ended) if ended.ok => Ok(()),
+        Some(ended) => Err(ended.failed(&args)),
+        None => {
+            let _ = std::fs::remove_file(git_path(dir, "index.lock")?);
+            Err(tr("Git did not end within ten minutes and was stopped while it took the merge back: some files can still be as merged").into())
+        }
+    }
 }
 
 fn fetch_from(dir: &Path, remote: &str, cancelled: &dyn Fn() -> bool) -> Result<(), String> {
@@ -314,7 +323,7 @@ pub fn merge(order: &Order, ready: &Ready, cancelled: &dyn Fn() -> bool) -> Resu
 /// that were not as committed before it, which git leaves alone.
 fn restore(top: &Path, names: &BTreeSet<String>, before: &BTreeMap<String, FileChange>) -> Result<(), String> {
     if git_status(top, &["rev-parse", "-q", "--verify", "MERGE_HEAD"])?.0 == 0 {
-        return succeed(top, &["merge", "--abort"], &within_a_minute());
+        return abort(top);
     }
     let left: Vec<(String, FileChange)> = status(top)?.files.into_iter().filter(|(path, _)| names.contains(path) && !before.contains_key(path)).collect();
     if left.is_empty() {
@@ -332,17 +341,24 @@ fn restore(top: &Path, names: &BTreeSet<String>, before: &BTreeMap<String, FileC
     Ok(())
 }
 
-/// Whether the merge under way in the work tree of `dir` can be taken back without losing work: every file is as git left
-/// it. git before 2.33 does not note that: no.
+/// Whether the merge under way in the work tree of `dir` can be taken back without losing work: every file git would put
+/// back is as git left it. One that was changed before the merge and is not of it stays. git before 2.33 does not note
+/// what it left: no.
 pub fn can_take_back(dir: &Path) -> Result<bool, String> {
     offline(|| {
-        let known = git_status(dir, &["rev-parse", "-q", "--verify", "AUTO_MERGE^{tree}"])?.0 == 0;
-        Ok(known && git_status(dir, &["--no-optional-locks", "diff", "--quiet", "--no-ext-diff", "--no-textconv", "AUTO_MERGE", "--"])?.0 == 0)
+        if git_status(dir, &["rev-parse", "-q", "--verify", "AUTO_MERGE^{tree}"])?.0 != 0 {
+            return Ok(false);
+        }
+        let names = |of: &[&str]| -> Result<BTreeSet<Vec<u8>>, String> {
+            let args = [&["--no-optional-locks", "diff", "--name-only", "-z", "--no-renames", "--no-relative", "--no-ext-diff", "--no-textconv"][..], of, &["--"]].concat();
+            Ok(git(dir, &args, None)?.split(|b| *b == 0).filter(|name| !name.is_empty()).map(<[u8]>::to_vec).collect())
+        };
+        Ok(names(&["AUTO_MERGE"])?.is_disjoint(&names(&["--cached", "HEAD"])?))
     })
 }
 
 /// Takes the merge under way back: the files and the branch are as before it.
-pub fn take_back(order: &Order, cancelled: &dyn Fn() -> bool) -> Result<Asked<()>, String> {
+pub fn take_back(order: &Order) -> Result<Asked<()>, String> {
     if let Some(question) = asks(order)? {
         return Ok(Asked::Asks(question));
     }
@@ -352,7 +368,7 @@ pub fn take_back(order: &Order, cancelled: &dyn Fn() -> bool) -> Result<Asked<()
     if !can_take_back(order.dir)? {
         return Err(changed_since().into());
     }
-    succeed(order.dir, &["merge", "--abort"], cancelled).map(Asked::Done)
+    abort(order.dir).map(Asked::Done)
 }
 
 /// Why a merge under way is not taken back.

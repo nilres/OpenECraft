@@ -462,7 +462,7 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
         Some(State::Found(found)) if st.pictures.open && found.status.commit.is_some() => st.pictures.show(&file, &found.status, &runner, || plugins.report_list(), ui),
         Some(State::Found(found)) => {
             head(found, ui);
-            sync_act = sync::part(found, &mut st.sync, idle, ui);
+            sync_act = sync::part(found, &mut st.sync, session.files_held(), idle, ui);
             ui.separator();
             act = commit::part(found, &mut st.commit, ui);
             ui.separator();

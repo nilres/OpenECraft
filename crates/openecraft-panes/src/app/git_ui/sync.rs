@@ -147,7 +147,7 @@ impl GitUi {
                     Ok(step(merged, Step::Merged))
                 }
                 (Act::Push, _) => push(&order, remote, &cancelled).map(|asked| step(asked, Step::Pushed)),
-                (Act::TakeBack, _) => take_back(&order, &cancelled).map(|asked| step(asked, |()| Step::TakenBack)),
+                (Act::TakeBack, _) => take_back(&order).map(|asked| step(asked, |()| Step::TakenBack)),
                 (Act::Renumber, Some(ready)) => renumber_args(&file, &ready.theirs, &this_computer()?).map(Step::Renumber),
                 (Act::Merge | Act::Renumber | Act::Allow | Act::Cancel, _) => Err(tr("Cancelled").into()),
             }
@@ -215,15 +215,16 @@ fn label(act: Act) -> &'static str {
     }
 }
 
-/// The part of the pane: what became of the last step, what waits for the user, and the buttons; `idle`: nothing else of
-/// the pane runs git.
-pub(super) fn part(found: &Found, st: &mut SyncUi, idle: bool, ui: &mut egui::Ui) -> Option<Act> {
+/// The part of the pane: what became of the last step, what waits for the user, and the buttons; `held`: the
+/// session writes nothing into the files (`Session::files_held`); `idle`: nothing else of the pane runs git.
+pub(super) fn part(found: &Found, st: &mut SyncUi, held: bool, idle: bool, ui: &mut egui::Ui) -> Option<Act> {
     if let Some(running) = &st.running {
         ui.label(label(running.act));
         if matches!(running.act, Act::Fetch | Act::Pull | Act::Push) {
             ui.weak(tr("A server can take its time, and the sign-in of git can wait for you in a window of its own"));
         }
-        return ui.button(tr("Cancel")).clicked().then_some(Act::Cancel);
+        // Taking a merge back halfway would leave files of both states.
+        return (running.act != Act::TakeBack && ui.button(tr("Cancel")).clicked()).then_some(Act::Cancel);
     }
     match &st.result {
         Some(Ok((text, note))) => {
@@ -240,7 +241,7 @@ pub(super) fn part(found: &Found, st: &mut SyncUi, idle: bool, ui: &mut egui::Ui
         return ask(question, true, ui).map(|yes| if yes { Act::Allow } else { Act::Cancel });
     }
     if found.status.under_way == Some(UnderWay::Merge) {
-        return stopped(found, idle, ui);
+        return stopped(found, held, idle, ui);
     }
     if let Some(ready) = &st.ready {
         return findings(ready, idle, ui);
@@ -264,13 +265,18 @@ fn two(text: &str, act: Act, idle: bool, ui: &mut egui::Ui) -> Option<Act> {
 }
 
 /// The merge that waits in the files.
-fn stopped(found: &Found, idle: bool, ui: &mut egui::Ui) -> Option<Act> {
+fn stopped(found: &Found, held: bool, idle: bool, ui: &mut egui::Ui) -> Option<Act> {
     let conflicts: Vec<&str> = found.status.files.iter().filter(|(_, change)| **change == FileChange::Conflict).map(|(path, _)| path.as_str()).collect();
     if !conflicts.is_empty() {
         ui.label(tr_fmt!("{} files have conflicts and keep the side of this branch for now:", conflicts.len()));
         egui::ScrollArea::vertical().id_salt("git_conflicts").max_height(120.0).show(ui, |ui| conflicts.iter().for_each(|path| _ = ui.label(*path)));
     }
-    ui.label(tr("Take the merge back, or finish it with git. Until then your edits are kept and not written to the files"));
+    // Not held: started outside this window, or before the project was opened.
+    ui.label(if held {
+        tr("Take the merge back, or finish it with git. Until then your edits are kept and not written to the files")
+    } else {
+        tr("Take the merge back, or finish it with git. Your edits are written to the files as always: after an edit of a file of the merge it cannot be taken back here")
+    });
     if !found.take_back {
         ui.colored_label(crate::style::warning(), changed_since());
         return None;

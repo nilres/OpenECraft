@@ -173,11 +173,12 @@ servidor que no responde.
 
 Una fusión con conflictos sigue en curso: el panel lista los archivos, que conservan por ahora el lado de su rama, y sus cambios
 se conservan sin escribirse en los archivos. *Deshacer la fusión* deja los archivos y la rama como antes; o termine la fusión con
-git. El pull de un proyecto dividido se hace igual; cuando otro programa tiene abierta la carpeta del proyecto, haga el pull allí.
+git, y sus cambios van en el siguiente commit. Una fusión iniciada fuera del panel no retiene nada. El pull de un proyecto dividido se hace igual; cuando otro programa tiene abierta la carpeta del proyecto, haga el pull allí.
 
 El panel usa el git instalado en el equipo y lo dice cuando no hay ninguno. Los ajustes y hooks de un repositorio pueden
 nombrar programas, y una carpeta de otra persona puede traerlos. El panel no ejecuta ninguno antes de que usted lo permita:
 los lista antes de la configuración y de un commit, y en lugar del estado donde git necesitaría uno para leer los cambios (un filtro).
+También se lista un remoto en una carpeta, aunque sea compartida: git ejecuta sus hooks en su equipo.
 *Permitir estos programas* se recuerda en este equipo para este repositorio, y se le pregunta de nuevo cuando cambian.
 El mismo estado para scripts y agentes de IA: `git_status`
 ([línea de comandos](../command-line.md)).

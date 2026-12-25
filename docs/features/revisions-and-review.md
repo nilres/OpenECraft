@@ -161,11 +161,12 @@ this computer (a credential helper, an SSH agent); nothing asks in a terminal, a
 
 A merge with conflicts stays under way: the pane lists the files, which keep the side of your branch for now, and your edits
 are kept but not written to the files. *Take the merge back* puts the files and the branch back as they were; or finish the
-merge with git. A split project is pulled the same way; when another program has the project folder open, pull there.
+merge with git, and your edits go with the next commit. A merge started outside the window holds nothing back. A split project is pulled the same way; when another program has the project folder open, pull there.
 
 The pane uses the git installed on the computer and says so when there is none. The settings and hooks of a repository can
 name programs, and a folder from someone else can bring them along. The pane runs none of them before you allow it: it
 lists them before the set-up and a commit, and instead of the state where git would need one to read the changes (a filter).
+A remote in a folder, also a shared one, is listed too: git runs its hooks on your computer.
 *Allow these programs* is remembered on this computer for this repository, and you are asked again when they change.
 The same state for scripts and AI agents: `git_status`
 ([command line](../command-line.md)).

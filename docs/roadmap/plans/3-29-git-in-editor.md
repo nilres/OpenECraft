@@ -85,7 +85,10 @@ property and sent as a pull request from the editor against a test repository, i
     programs (`foreign`: `core.hooksPath`, `core.sshCommand`, `credential.helper`, `filter.*`, `merge.*.driver`,
     `gpg.program`, included files and more) that it did not write itself, and asks once per repository. The answer is in
     the settings of the editor on this computer, as hashes of each setting with its value and of each hook with its
-    content: one that is new or changed is asked about again, one that is gone is not.
+    content: one that is new or changed is asked about again, one that is gone is not;
+  - the same question names a remote of the repository's own settings that is a folder, on this computer or shared: git
+    runs the hooks of the repository there on this computer. An address that is rewritten (`url.*.insteadOf`) and the name
+    of a remote without an address, which git takes for a folder, count too.
 - **Our own hook and driver name this program by its full path**, never one of the repository.
 - **git's check of the owner stays:** the message about `safe.directory` is shown, and the editor never sets it.
 - **Text of a repository** (messages, names of branches, comments of a pull request) is shown as plain text.
@@ -192,7 +195,11 @@ As built:
   and keeps the edits for the next Save. A window that follows another program does not pull; it fetches and pushes.
 - A merge with conflicts, or one whose commit a hook refuses, stays under way. The session holds its writes until
   `MERGE_HEAD` is gone, also when git is used in a terminal. *Take the merge back* is `git merge --abort`, offered only while
-  every file is as git left it (compared with `AUTO_MERGE`).
+  every file it would put back is as git left it (compared with `AUTO_MERGE`); a file the user had changed before stays. It has no *Cancel*
+  and is stopped after ten minutes only: halfway it would leave files of both states.
+- `fold_journal`, which the hook `pre-commit` calls, does not refuse the commit of a merge for changes that wait in the
+  journal: the session writes them only after that commit. It names them, and they go with the next commit.
+- For a merge started in a terminal, or before the project was opened, the session holds nothing, and the pane says so.
 - A merge that is cancelled is taken back at once, also halfway through its files. A window that closes waits ten seconds for
   a merge, then cancels it.
 - *Give this working copy a new number* runs `renumber_working_copy` as one step that can be undone, with the arguments
@@ -247,7 +254,7 @@ Left of PR 9:
   changed file, also for `git_status`. They cannot be switched off without wrong results; the Git pane asks before it
   reads a repository that names some itself.
 - The question covers what git starts. A script of the work tree that an allowed setting or hook calls can change with a
-  pull and is not asked about again.
+  pull and is not asked about again. The hooks of a remote in a folder can change too: its address is what was allowed.
 - The hook `pre-commit` writes waiting changes into the files but not into the commit under way: a commit from a terminal
   has what was staged before, and the rest shows as not committed. The editor writes them before it stages (PR 4).
 - When the editor ends in the moment between a commit and the update of the index, git lists the files of that commit as

@@ -182,12 +182,14 @@ serveur qui ne répond pas.
 
 Une fusion avec des conflits reste en cours : le volet liste les fichiers, qui gardent pour l'instant le côté de votre branche,
 et vos modifications sont gardées sans être écrites dans les fichiers. *Annuler la fusion* remet les fichiers et la branche
-comme avant ; ou terminez la fusion avec git. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
+comme avant ; ou terminez la fusion avec git, et vos modifications vont dans le prochain commit. Une fusion lancée hors
+du volet ne retient rien. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
 le dossier de projet, faites le pull là-bas.
 
 Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
 peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant
 que vous ne l'autorisiez : il les liste avant la configuration et avant un commit, et au lieu de l'état là où git en aurait besoin pour lire
-les modifications (un filtre). *Autoriser ces programmes* est retenu sur cet ordinateur pour ce dépôt, et la question est
+les modifications (un filtre). Un dépôt distant dans un dossier, même partagé, est listé aussi : git exécute ses hooks sur
+votre ordinateur. *Autoriser ces programmes* est retenu sur cet ordinateur pour ce dépôt, et la question est
 posée de nouveau quand ils changent. Le même état pour les scripts et les agents
 IA : `git_status` ([ligne de commande](../command-line.md)).

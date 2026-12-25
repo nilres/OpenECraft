@@ -125,14 +125,14 @@ fn a_conflict_leaves_the_merge_under_way_and_it_can_be_taken_back() {
     let text = std::fs::read(&page).unwrap();
     std::fs::write(&page, "{}").unwrap();
     assert!(!can_take_back(&dir).unwrap());
-    let e = with(&dir, &entry, |order| take_back(order, &|| false)).unwrap_err();
+    let e = with(&dir, &entry, take_back).unwrap_err();
     assert_eq!(e, changed_since());
     std::fs::write(&page, text).unwrap();
     assert!(can_take_back(&dir).unwrap());
-    with(&dir, &entry, |order| take_back(order, &|| false)).unwrap();
+    with(&dir, &entry, take_back).unwrap();
     assert_eq!((repo.git(&["rev-parse", "HEAD"]), repo.status().under_way, repo.files(), until.exists()), (ours, None, Vec::new(), false));
     assert_eq!(load(&dir, &entry).pages[1].description, "Ours");
-    assert!(with(&dir, &entry, |order| take_back(order, &|| false)).is_err());
+    assert!(with(&dir, &entry, take_back).is_err());
 }
 
 #[test]
@@ -197,7 +197,29 @@ fn a_hook_of_the_repository_is_asked_about_first() {
     assert!(matches!(merge(&order, &ready, &|| false), Ok(Asked::Asks(_))));
     assert!(matches!(fetch(&order, None, &|| false), Ok(Asked::Asks(_))));
     assert!(matches!(push(&order, None, &|| false), Ok(Asked::Asks(_))));
-    assert!(matches!(take_back(&order, &|| false), Ok(Asked::Asks(_))));
+    assert!(matches!(take_back(&order), Ok(Asked::Asks(_))));
+}
+
+/// A file the user had changed before the merge is not of it: it is no reason to keep the merge, and it stays.
+#[test]
+fn a_merge_is_taken_back_beside_a_file_of_the_user() {
+    let Some((repo, entry)) = repo("sync-beside") else { return };
+    let dir = repo.folder();
+    repo.write("notes.txt", "1");
+    repo.commit("notes");
+    commit_on(&repo, &entry, "other", 1, "Theirs");
+    commit_on(&repo, &entry, "start", 1, "Ours");
+    repo.write("notes.txt", "mine");
+    let ready = prepared(&dir, &entry);
+    assert!(matches!(merged(&dir, &entry, &ready, &|| false).unwrap(), Merged::Stopped { .. }));
+    assert!(can_take_back(&dir).unwrap());
+    // Staged, git would put it back.
+    repo.git(&["add", "a plant/notes.txt"]);
+    assert!(!can_take_back(&dir).unwrap());
+    repo.git(&["reset", "-q", "--", "a plant/notes.txt"]);
+    with(&dir, &entry, take_back).unwrap();
+    assert_eq!(repo.files(), [("notes.txt".to_string(), FileChange::Changed)]);
+    assert_eq!((repo.status().under_way, std::fs::read_to_string(dir.join("notes.txt")).unwrap().as_str()), (None, "mine"));
 }
 
 /// A hook that does not end is stopped, and the folder is as before the pull.
@@ -339,6 +361,24 @@ fn a_push_sends_what_is_ahead() {
     assert_eq!(shared.state(), Some((1, 0)));
     assert_eq!(shared.push("mine"), Pushed::Done("origin".into()));
     assert_eq!((shared.state(), shared.git("shared.git", &["rev-parse", "start"])), (Some((0, 0)), ours));
+}
+
+/// The hooks of a remote in a folder run on this computer: nothing is sent before the user said yes.
+#[test]
+fn a_push_into_a_folder_is_asked_about() {
+    let Some(shared) = Shared::new("sync-folder") else { return };
+    let dir = shared.dir("mine");
+    // All it names but the remote is allowed.
+    let address = shared.git("mine", &["config", "remote.origin.url"]);
+    shared.git("mine", &["config", "remote.origin.url", "https://example.com/x.git"]);
+    let answers = yes(&dir);
+    shared.git("mine", &["config", "remote.origin.url", &address]);
+    shared.commit("mine", 1, "Ours");
+    let program = driver();
+    let order = Order { dir: &dir, entry: &shared.entry, program: Some(&program), answers: &answers };
+    let Ok(Asked::Asks(question)) = push(&order, None, &|| false) else { panic!("asks") };
+    assert!(question.items.iter().any(|item| item.text.starts_with("remote.origin.url = ")), "{:?}", question.items);
+    assert_eq!(shared.state(), Some((1, 0)));
 }
 
 #[test]

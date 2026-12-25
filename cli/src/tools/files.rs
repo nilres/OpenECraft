@@ -13,7 +13,7 @@ use openecraft_core::model::Project;
 use openecraft_core::sample;
 use openecraft_core::storage::{self, file_check, library, merge, schema};
 use openecraft_core::store::cache::DIR as CACHE;
-use openecraft_core::store::{is_split_index, layout, repair, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{is_split_index, journal, layout, repair, replay, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_git::merge_check::names;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -68,7 +68,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "fold_journal",
-        help: tr_const!("For the pre-commit hook of git: asks the program that has the project folder open (the editor or an MCP server) to write the changes of its operation journal into the files now, and fails while changes of the journal are not in the files (no program answered, or one that ended left them), so that the commit is refused"),
+        help: tr_const!("For the pre-commit hook of git: asks the program that has the project folder open (the editor or an MCP server) to write the changes of its operation journal into the files now, and fails while changes of the journal are not in the files (no program answered, or one that ended left them), so that the commit is refused. The commit of a merge is not refused: the changes stay in the journal for the next commit"),
         params: &[optional("path", Kind::Str, tr_const!("Project folder or its .oecproj file; the current folder when left out"))],
         needs_project: false,
         run: fold_journal,
@@ -196,8 +196,16 @@ fn fold_journal(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(folded) = s.fold_hosted(&on.dir) {
         return Ok(json!({ "folded": folded? }));
     }
-    let seq = openecraft_core::store::local::fold_before_commit(&fsys::Native, &on.dir)?;
-    Ok(json!({ "folded": seq }))
+    let folded = openecraft_core::store::local::fold_before_commit(&fsys::Native, &on.dir);
+    // The editor writes nothing into the files of a merge that waits for its commit: were that refused, neither would ever
+    // go on. The changes stay in the journal and go with the next commit.
+    if folded.is_err() && openecraft_git::commit_of(&on.dir, "MERGE_HEAD").is_ok() {
+        if let Some(waiting) = replay::pending(&fsys::Native, &on.dir).ok().and_then(|pending| pending.waiting()) {
+            let seq = journal::folded_seq(&fsys::Native, &on.dir).map_err(|e| openecraft_i18n::io_error(&e))?;
+            return Ok(json!({ "folded": seq, "waiting": waiting }));
+        }
+    }
+    Ok(json!({ "folded": folded? }))
 }
 
 /// Keys whose numbers are object ids.

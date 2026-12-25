@@ -182,12 +182,14 @@ Server, der nicht antwortet.
 
 Ein Merge mit Konflikten bleibt im Gang: Das Fenster listet die Dateien, die vorerst die Seite Ihres Zweigs behalten, und Ihre
 Änderungen werden aufbewahrt, aber nicht in die Dateien geschrieben. *Merge zurücknehmen* setzt die Dateien und den Zweig auf
-den Stand davor zurück; oder schließen Sie den Merge mit git ab. Bei einem geteilten Projekt geht der Pull genauso; hat ein
+den Stand davor zurück; oder schließen Sie den Merge mit git ab, und Ihre Änderungen kommen in den nächsten Commit. Ein Merge, der
+außerhalb des Fensters gestartet wurde, hält nichts zurück. Bei einem geteilten Projekt geht der Pull genauso; hat ein
 anderes Programm den Projektordner geöffnet, machen Sie den Pull dort.
 
 Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
 eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet
 keines davon, bevor Sie es erlauben: Es listet sie vor der Einrichtung und vor einem Commit auf, und statt des Zustands dort, wo git eines
-bräuchte, um die Änderungen zu lesen (einen Filter). *Diese Programme erlauben* wird auf diesem Computer für dieses
+bräuchte, um die Änderungen zu lesen (einen Filter). Auch ein Remote in einem Ordner, etwa einem freigegebenen, wird
+aufgelistet: git führt dessen Hooks auf Ihrem Computer aus. *Diese Programme erlauben* wird auf diesem Computer für dieses
 Repository gespeichert, und Sie werden erneut gefragt, wenn sie sich ändern. Derselbe Zustand für
 Skripte und KI-Agenten: `git_status` ([Kommandozeile](../command-line.md)).

@@ -158,6 +158,47 @@ fn a_conflict_is_shown_and_can_be_taken_back() {
     }
 }
 
+/// Stopped halfway, taking a merge back would leave files of both states: there is no Cancel while it runs.
+#[test]
+fn taking_a_merge_back_has_no_cancel() {
+    let Some(mut p) = pane("sync-back") else { return };
+    p.click("Push");
+    colleague(&p, |prj| prj.pages[1].description = "Theirs".into());
+    describe(&mut p, 1, "Mine");
+    commit(&mut p, "mine");
+    p.click("Refresh");
+    p.click("Pull");
+    p.click("Merge all the same");
+    assert!(p.shows("Take the merge back"));
+    // Jobs that run when the test says so.
+    let waiting = Arc::new(std::sync::Mutex::new(Vec::<openecraft_jobs::Work>::new()));
+    let jobs = waiting.clone();
+    p.st.runner = Some(Runner::new(move |work| jobs.lock().unwrap().push(work), || {}));
+    p.click("Take the merge back");
+    assert!(p.shows("Taking the merge back") && !p.shows("Cancel"));
+    p.st.runner = None;
+    let work = std::mem::take(&mut *waiting.lock().unwrap());
+    work.into_iter().for_each(|work| work());
+    assert!(p.shows("The merge was taken back: the files are as before the pull"), "{:?}", p.st.sync.result);
+}
+
+/// The session holds nothing for a merge that was started in a terminal, and the pane does not say it does.
+#[test]
+fn a_merge_started_elsewhere_does_not_promise_to_hold_the_edits_back() {
+    let Some(mut p) = pane("sync-terminal") else { return };
+    p.click("Push");
+    colleague(&p, |prj| prj.pages[1].description = "Theirs".into());
+    describe(&mut p, 1, "Mine");
+    commit(&mut p, "mine");
+    p.git(&["fetch", "-q", "origin"]);
+    assert!(openecraft_git::git(&p.folder(), &["merge", "-q", "origin/start"], None).is_err());
+    p.click("Refresh");
+    assert!(p.shows("Take the merge back, or finish it with git. Your edits are written to the files as always: after an edit of a file of the merge it cannot be taken back here"));
+    describe(&mut p, 2, "Meanwhile");
+    p.s.fold_now();
+    assert_eq!(files(&p).pages[2].description, "Meanwhile");
+}
+
 /// The user finishes the merge with git: the session goes on by itself, with its edits on what came in.
 #[test]
 fn a_merge_finished_with_git_lets_the_session_write_again() {
