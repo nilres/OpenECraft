@@ -749,12 +749,18 @@ pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name
 }
 
 /// Inserts a page macro as a new schematic page after page `after`, in the structure
-/// of the macro's page. Returns the index of the new page.
+/// of the macro's page. Its single-line drawing, inserted after an overview page or
+/// as the macro's own type, becomes an overview page (roadmap 4.2). Returns the index
+/// of the new page.
 pub fn insert_page(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>) -> usize {
+    let after_overview = prj.pages.get(after).is_some_and(|p| p.kind == PageKind::Overview);
+    let single = (after_overview || m.representation_key() == SINGLE_LINE).then(|| m.as_representation(SINGLE_LINE)).flatten();
+    let kind = if single.is_some() { PageKind::Overview } else { PageKind::Schematic };
+    let m = single.as_ref().unwrap_or(m);
     let clip = m.resolve(values);
     let at = (after + 1).min(prj.pages.len());
     let id = prj.new_id();
-    let mut page = Page::new(id, &ops::next_page_name(prj, at), &fill(&m.page_description, values), PageKind::Schematic);
+    let mut page = Page::new(id, &ops::next_page_name(prj, at), &fill(&m.page_description, values), kind);
     clip.structure().apply_to(&mut page);
     ops::insert_page(prj, at, page);
     // Items keep their position on the page.
