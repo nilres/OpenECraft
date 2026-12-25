@@ -53,6 +53,15 @@ devices (`insert_macro --segment`), on every other page its multi-line items.
 `set_macro_representation` adds a type from items of a page, panel items of a mounting
 layout or the planned devices of a segment.
 
+In the **Macros** pane the card of a macro lists its **Representation types**. **Take
+multi-line from the open page** (on an overview page single-line, on a mounting layout
+the panel layout) adds the type from the selection, or the whole page when nothing is
+selected; **Take pre-planning from the selected segment** takes the planned devices of the
+segment selected in the **Pre-planning** pane. Inserted while a mounting layout is open,
+the macro opens the **Layout space** of its enclosure and a click places its panel items. In
+the **Pre-planning** pane **Insert macro** adds the planned devices of a macro to the
+selected segment.
+
 ## Configurator
 
 **Configurator** (*Project data › Configurator…*): options with their choices (e.g.
