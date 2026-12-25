@@ -69,7 +69,8 @@ fn needed(prj: &Project) -> BTreeMap<usize, Vec<Need>> {
         return need;
     }
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-    let conns = netlist::connections(prj, &nl, &open);
+    // Only connections of a cable are read: those of the nets a cable core can be on.
+    let conns = netlist::cored(prj, &nl, &open);
     let layout = &prj.layout;
     let (poses, links) = (panel::site_poses(prj), panel::wall_links(prj));
     for c in &prj.cables {

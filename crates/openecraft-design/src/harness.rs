@@ -7,7 +7,7 @@
 
 use crate::model::{natural_cmp, Project};
 use crate::netlist::{pin_designation, PinRef};
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
 
 pub mod topology;
@@ -90,16 +90,26 @@ pub fn keep_assigned(prj: &Project, assigned: &HashSet<[String; 2]>, pins: Vec<P
     // at most two and they form no ring, so the links make paths.
     let mut links: Vec<Vec<usize>> = vec![Vec::new(); n];
     let mut group: Vec<usize> = (0..n).collect();
-    for d in 1..n {
-        for i in 0..n - d {
-            let j = i + d;
-            if links[i].len() < 2 && links[j].len() < 2 && assigned.contains(&key(&names[i], &names[j])) {
-                let (ri, rj) = (root(&mut group, i), root(&mut group, j));
-                if ri != rj {
-                    group[ri] = rj;
-                    links[i].push(j);
-                    links[j].push(i);
-                }
+    // The assigned pairs among the points, found by name and not by trying every pair: a
+    // potential over every page has thousands of points.
+    let mut at: HashMap<&str, Vec<usize>> = HashMap::new();
+    for (i, name) in names.iter().enumerate() {
+        at.entry(name.as_str()).or_default().push(i);
+    }
+    let mut pairs: Vec<(usize, usize)> = Vec::new();
+    for [a, b] in assigned {
+        let (Some(xs), Some(ys)) = (at.get(a.as_str()), at.get(b.as_str())) else { continue };
+        pairs.extend(xs.iter().flat_map(|&x| ys.iter().map(move |&y| (x.min(y), x.max(y)))).filter(|(i, j)| i != j));
+    }
+    pairs.sort_unstable_by_key(|&(i, j)| (j - i, i));
+    pairs.dedup();
+    for (i, j) in pairs {
+        if links[i].len() < 2 && links[j].len() < 2 && assigned.contains(&key(&names[i], &names[j])) {
+            let (ri, rj) = (root(&mut group, i), root(&mut group, j));
+            if ri != rj {
+                group[ri] = rj;
+                links[i].push(j);
+                links[j].push(i);
             }
         }
     }
@@ -288,3 +298,6 @@ pub fn bundle_diameter(wires: &[HarnessWire]) -> f32 {
     let sum: f32 = wires.iter().map(|w| outer_diameter(&w.cross_section).powi(2)).sum();
     sum.sqrt() * 1.15
 }
+
+#[cfg(test)]
+mod tests;

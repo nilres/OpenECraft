@@ -27,11 +27,18 @@ pages on demand (3.3, 3.27) keep only the engineering content and the shown page
 
 The benchmark projects are those of the upstream `scale` example (`sample::scale_project`: the demo's
 schematic pages copied, device tags of their own). Potentials and interruption points keep their names in every
-copy, so a few connections run through all pages (1,485 wires on 495 pages at 500 pages). On them, measured on
-2026-12-25 at 500 pages (Windows, i7-12700, release), these are over their limits: the full checks (554 s; the
-`readability` check alone 444 s), the own edit (1.2 s, 1.7 s on a page with a cable), the edit frame with the
-analysis on the worker (1.6 s) and inline (717 s, it runs the checks), and the open and save of the project folder
-(2.2 to 2.7 s, 1.2 s). Their limits stay; these are the next speed work of 1.1.
+copy, so a few connections run through all pages (1,485 wires on 495 pages at 500 pages). On them, first measured on
+2026-12-25 at 500 pages (Windows, i7-12700, release), the full checks took 554 s (the `readability` check
+alone 444 s), the own edit 1.2 s, the edit frame 1.6 s with the analysis on the worker and 717 s inline. What
+made them slow read the connections of every net where only a few are needed: the readability check read
+those of every net for each page (now only the nets of a cable core with a wire on the page,
+`netlist::cored_on_page`), the cable glands of the own edit and the simulation's circuit all connections
+(now `netlist::cored`, `cored_and`); a page's interruption points placed every reference for links
+nobody records (`Draw::links`); harness order and chained order tried every pair of points of a
+net. Measured again the same day: full checks 2.1 s, edit frame 56 ms on the worker and 1.9 s inline, open
+245 ms. Still over its limit: the own edit (53 to 57 ms; it builds the netlist twice for the cable glands, and
+3 ms needs a netlist kept up to date by the commit). The save of the project folder is near its limit
+(577 to 638 ms against 600, writing the files).
 
 How the canvas meets them, as in a CAD program:
 
