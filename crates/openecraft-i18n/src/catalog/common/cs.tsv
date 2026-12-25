@@ -29,10 +29,6 @@ Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
-Align bottom	Zarovnat dolů
-Align left	Zarovnat doleva
-Align right	Zarovnat doprava
-Align top	Zarovnat nahoru
 Aluminium	Hliník
 Ambient temperature	Okolní teplota
 Angle	Úhel
@@ -86,9 +82,7 @@ Catalog id	ID katalogu
 Category	Kategorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
 Centimetre	Centimetr
-Centre horizontally	Zarovnat vodorovně na střed
 Centre point	Střed
-Centre vertically	Zarovnat svisle na střed
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
@@ -175,6 +169,7 @@ Data type	Datový typ
 Datasheet	Katalogový list
 Date	Datum
 Daylight factor	Činitel denní osvětlenosti
+Default	Výchozí
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
 Delete	Odstranit
@@ -283,6 +278,7 @@ Fuse	Pojistka
 General	Obecné
 Generate	Vytvořit
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
+Geometry	Geometrie
 Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
 Gland plate	Přírubová deska
 Glare rating	Hodnocení oslnění
@@ -338,6 +334,7 @@ Invalid segment name: {}	Neplatný název segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
 Item ids (default: the whole page as a page macro)	ID prvků (výchozí: celá stránka jako makro stránky)
+Items	Prvky
 Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
@@ -397,6 +394,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Světelný tok
 MTTFd (years)	MTTFd (roky)
 Machine	Stroj
+Macro	Makro
 Macro name	Název makra
 Macro of the library (default: its only macro)	Makro knihovny (výchozí: její jediné makro)
 Main	Hlavní
@@ -718,6 +716,7 @@ Report blocks	Bloky výkazů
 Report data and visual inspection	Údaje zprávy a prohlídka
 Report: {}	Výkaz: {}
 Reports	Výkazy
+Representation types	Typy zobrazení
 Represented by	Zastoupen
 Required	Požadováno
 Required illuminance	Požadovaná osvětlenost
@@ -789,6 +788,7 @@ Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
 Signal lamp	Signálka
 Signal type	Druh signálu
+Signature	Podpis
 Signed	Podepsáno
 Signed by {} on {}	Podepsal {} dne {}
 Signed in as {}	Přihlášen jako {}
@@ -918,6 +918,7 @@ Unknown function definition: {}	Neznámá definice funkce: {}
 Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
+Unknown macro	Neznámé makro
 Unknown macro box	Neznámý rámeček makra
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown node: {}	Neznámý uzel: {}
@@ -927,6 +928,7 @@ Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
 Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
+Unknown representation type: {}	Neznámý typ zobrazení: {}
 Unknown scheme: {}	Neznámé schéma: {}
 Unknown segment	Neznámý segment
 Unknown segment: {}	Neznámý úsek: {}
@@ -988,7 +990,6 @@ left	doleva
 missing	chybí
 mm	mm
 none	žádná
-normal	normální
 not bonded	nepospojeno
 not connected	nepřipojeno
 open	otevřený
