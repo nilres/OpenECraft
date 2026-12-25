@@ -39,7 +39,7 @@ pub struct Loaded {
     pub enabled: bool,
     pub registry: Registry,
     /// The archive the plugin was loaded from ([`Plugins::load_archive`]), to keep it and to hand it to a worker.
-    pub archive: Option<std::sync::Arc<Vec<u8>>>,
+    pub archive: Option<std::sync::Arc<trust::Archive>>,
 }
 
 /// Looks at a command of a stored script and its arguments before it runs ([`Plugins::step_guard`]).
@@ -465,9 +465,9 @@ impl Plugins {
     }
 
     /// Loads the WASM plugin of a ZIP archive named `name`, in place of one of the same id loaded from an archive
-    /// before, which stays when the new one is refused. Answers its id.
-    pub fn load_archive(&mut self, name: &str, bytes: Vec<u8>) -> Result<String, String> {
-        let plugin = external::External::from_archive(&bytes)?;
+    /// before, which stays when the new one is refused. `judge` checks its signature. Answers its id.
+    pub fn load_archive(&mut self, name: &str, bytes: Vec<u8>, judge: trust::Judge) -> Result<String, String> {
+        let (plugin, archive) = external::External::from_archive(name, bytes, judge)?;
         let id = plugin.id().to_string();
         let at = self.loaded.iter().position(|l| l.info.id == id && l.archive.is_some());
         let before = at.map(|at| self.loaded.remove(at));
@@ -475,7 +475,7 @@ impl Plugins {
         match (&added, before) {
             (Ok(()), before) => {
                 let mut new = self.loaded.pop().expect("the plugin just added");
-                new.archive = Some(std::sync::Arc::new(bytes));
+                new.archive = Some(std::sync::Arc::new(archive));
                 new.enabled = before.is_none_or(|b| b.enabled);
                 let at = at.unwrap_or(self.loaded.len());
                 self.loaded.insert(at, new);

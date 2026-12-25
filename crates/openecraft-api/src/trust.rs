@@ -75,6 +75,35 @@ impl<F: Fn(&Candidate) -> Verdict> Gate for F {
     }
 }
 
+/// What the signature of a plugin says. One that does not match the files is no state of its own: the plugin is refused.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Signature {
+    None,
+    /// It fits, but nobody here trusts its key.
+    Unknown(String),
+    Trusted(String),
+}
+
+/// The files of the plugin in a ZIP archive, by their paths below its folder there.
+pub struct ArchiveFiles {
+    /// The name of the archive, for messages.
+    pub name: String,
+    pub files: Vec<(String, Vec<u8>)>,
+}
+
+/// Looks at the files of an archive before its module is read; an error refuses it.
+pub type Judge<'a> = &'a dyn Fn(&ArchiveFiles) -> Result<Signature, String>;
+
+/// The archive a plugin was loaded from, and what the user has to know of it.
+#[derive(Clone, Debug)]
+pub struct Archive {
+    pub bytes: Vec<u8>,
+    /// As the plugin says itself.
+    pub author: String,
+    pub signature: Signature,
+    pub abilities: Abilities,
+}
+
 /// A plugin the gate held back; none of its programs was started.
 #[derive(Clone, Debug)]
 pub struct HeldBack {

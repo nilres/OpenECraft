@@ -74,12 +74,12 @@ fn with_sample() -> Plugins {
         zip.add(name, &std::fs::read(dir.join(name)).unwrap());
     }
     let mut plugins = plugins(None);
-    plugins.load_archive("wasm_sample.zip", zip.finish()).unwrap();
+    plugins.load_archive("wasm_sample.zip", zip.finish(), &|_| Ok(openecraft_api::trust::Signature::None)).unwrap();
     plugins
 }
 
 #[test]
-fn a_wasm_plugin_gives_the_same_issues_and_tables_in_the_worker() {
+fn a_wasm_plugin_gives_the_same_issues_in_the_worker() {
     let mut plugins = with_sample();
     let mut prj = demo_project();
     prj.parts[0].manufacturer.clear();
@@ -91,18 +91,10 @@ fn a_wasm_plugin_gives_the_same_issues_and_tables_in_the_worker() {
         assert_eq!(in_worker(&prj, &plugins, &queries, Lang::En), expected);
         prj.pages.pop();
     }
-    let input = report_input(&prj, &plugins, "symbols_per_page", Lang::En).unwrap();
-    let direct = (plugins.report("symbols_per_page").unwrap().run)(&prj, &Default::default()).unwrap();
-    assert_eq!(direct.rows.len(), prj.pages.len());
-    assert_eq!(read_table(&run(REPORT, &input).unwrap()).unwrap(), direct);
-
     plugins.set_enabled("wasm_sample", false);
     let (expected, queries) = here(&prj, &plugins, Lang::En);
     assert_eq!(found(&expected), 0);
     assert_eq!(in_worker(&prj, &plugins, &queries, Lang::En), expected, "switched off, the worker has none of it");
-    assert!(report_input(&prj, &plugins, "symbols_per_page", Lang::En).is_none());
-    let builtin = plugins.reports().next().unwrap().name.clone();
-    assert!(report_input(&prj, &plugins, &builtin, Lang::En).is_none(), "a built-in report is made by the editor");
 }
 
 #[test]

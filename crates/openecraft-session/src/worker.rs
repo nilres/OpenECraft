@@ -9,7 +9,8 @@
 //! No platform code: the tests run the worker's side here.
 
 use crate::session::analyse;
-use openecraft_api::{Plugins, Table};
+use openecraft_api::trust::Signature;
+use openecraft_api::Plugins;
 use openecraft_core::analysis::QueryDb;
 use openecraft_core::document::{base64_decode, base64_encode};
 use openecraft_core::issue::{Fix, Issue, IssueText, Severity};
@@ -22,10 +23,7 @@ use std::cell::RefCell;
 pub const CHECK: &str = "check";
 
 /// The kinds of job the worker runs.
-pub const KINDS: &[Kind] = &[Kind { name: CHECK, run: check }, Kind { name: REPORT, run: report }];
-
-/// The kind of job that makes the table of a report of a plugin loaded from an archive.
-pub const REPORT: &str = "report";
+pub const KINDS: &[Kind] = &[Kind { name: CHECK, run: check }];
 
 /// Runs the job of kind `kind` on `input` (in the worker).
 pub fn run(kind: &str, input: &str) -> Result<String, String> {
@@ -64,7 +62,7 @@ type Archives = Vec<(String, String)>;
 
 fn archives(plugins: &Plugins) -> Archives {
     let on = plugins.list().iter().filter(|l| l.enabled);
-    on.filter_map(|l| Some((l.info.id.clone(), base64_encode(l.archive.as_ref()?)))).collect()
+    on.filter_map(|l| Some((l.info.id.clone(), base64_encode(&l.archive.as_ref()?.bytes)))).collect()
 }
 
 /// Runs `f` with the plugins of the editor. Those of the last job are kept as long as the archives stay the same: their
@@ -75,8 +73,8 @@ fn with_plugins<R>(archives: Archives, disabled: &[String], f: impl FnOnce(&Plug
     let (archives, mut plugins) = kept.unwrap_or_else(|| {
         let mut plugins = plugins(None);
         for (name, archive) in &archives {
-            // One that is refused here is missed by the job.
-            let _ = base64_decode(archive).map(|bytes| plugins.load_archive(name, bytes));
+            // One that is refused here is missed by the job. The editor checked the signatures and shows them.
+            let _ = base64_decode(archive).map(|bytes| plugins.load_archive(name, bytes, &|_| Ok(Signature::None)));
         }
         (archives, plugins)
     });
@@ -152,53 +150,6 @@ fn check_with(input: &CheckInput, lang: openecraft_i18n::Lang, plugins: &Plugins
     }
     let an = openecraft_i18n::with_lang(lang, || analyse(&prj, &mut cache, None, plugins.reports_of(&prj), |p, a, q| plugins.check_in(q, p, a), &|_| {}));
     write_issues(&an.issues)
-}
-
-#[derive(Serialize, Deserialize)]
-struct ReportInput<'a> {
-    lang: &'a str,
-    name: String,
-    archives: Archives,
-    #[serde(borrow)]
-    project: &'a serde_json::value::RawValue,
-}
-
-/// The input of a [`REPORT`] job for the report `name`; none when it is of no plugin loaded from an archive: a built-in
-/// one is made by the editor.
-pub fn report_input(prj: &Project, plugins: &Plugins, name: &str, lang: openecraft_i18n::Lang) -> Option<String> {
-    plugins.list().iter().find(|l| l.enabled && l.archive.is_some() && l.registry.reports.iter().any(|r| r.name == name))?;
-    let project = serde_json::value::to_raw_value(prj).ok()?;
-    serde_json::to_string(&ReportInput { lang: lang.code(), name: name.into(), archives: archives(plugins), project: &project }).ok()
-}
-
-/// A table of a plugin as the worker sends it: its headers are finished texts.
-#[derive(Serialize, Deserialize)]
-struct SentTable {
-    headers: Vec<String>,
-    rows: Vec<Vec<String>>,
-    targets: Vec<Option<(usize, u64)>>,
-}
-
-/// The [`REPORT`] job: the table of the report of [`report_input`], as [`read_table`] reads it.
-pub fn report(input: &str) -> Result<String, String> {
-    let input: ReportInput = serde_json::from_str(input).map_err(|e| e.to_string())?;
-    let lang = language(input.lang)?;
-    let prj = Project::read_json(input.project.get()).map_err(|e| format!("{UNREADABLE}{e}"))?;
-    with_plugins(input.archives, &[], |plugins| {
-        let report = plugins.report(&input.name).ok_or_else(|| format!("unknown report: {}", input.name))?;
-        // A plugin gets the project alone, not its analysis.
-        let table = openecraft_i18n::with_lang(lang, || (report.run)(&prj, &Default::default()))?;
-        let headers = table.header_texts().into_iter().map(String::from).collect();
-        serde_json::to_string(&SentTable { headers, rows: table.rows, targets: table.targets }).map_err(|e| e.to_string())
-    })
-}
-
-/// The table of a [`REPORT`] job.
-pub fn read_table(text: &str) -> Result<Table, String> {
-    let sent: SentTable = serde_json::from_str(text).map_err(|e| e.to_string())?;
-    let mut table = Table::new(sent.headers);
-    (table.rows, table.targets) = (sent.rows, sent.targets);
-    Ok(table)
 }
 
 /// An issue as the worker sends it.

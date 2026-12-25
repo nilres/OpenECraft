@@ -5363,3 +5363,9 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Signed with a trusted key: {}	Mit einem vertrauenswürdigen Schlüssel signiert: {}	Signé avec une clé de confiance : {}	Firmado con una clave de confianza: {}
+What it may do	Was es darf	Ce qu'il peut faire	Lo que puede hacer
+Kept plugins that do not load	Behaltene Plugins, die sich nicht laden lassen	Plugins conservés qui ne se chargent pas	Plugins conservados que no se cargan
+They stay kept and are tried again at the next start.	Sie bleiben erhalten und werden beim nächsten Start noch einmal versucht.	Ils restent conservés et sont réessayés au prochain démarrage.	Siguen conservados y se vuelven a intentar en el próximo inicio.
+Plugins of an earlier session	Plugins einer früheren Sitzung	Plugins d'une session précédente	Plugins de una sesión anterior
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Die aus früheren Sitzungen behaltenen Plugins konnten nicht gelesen werden. Sie bleiben, wie sie sind; jetzt aus einer Datei geladene Plugins gelten nur für diese Sitzung.	Les plugins conservés des sessions précédentes n'ont pas pu être lus. Ils restent tels quels ; les plugins chargés maintenant depuis un fichier ne valent que pour cette session.	No se pudieron leer los plugins conservados de sesiones anteriores. Se quedan como están; los plugins cargados ahora desde un archivo solo valen para esta sesión.

@@ -1,5 +1,5 @@
 use super::super::{External, MANIFEST};
-use crate::trust::{candidate, may_change, Abilities, Candidate, Verdict};
+use crate::trust::{candidate, may_change, Abilities, ArchiveFiles, Candidate, Signature, Verdict};
 use super::*;
 use crate::{Info, Origin, Plugins};
 use openecraft_core::analysis::{Analysis, QueryDb};
@@ -327,18 +327,38 @@ fn archive(folder: &str, change: impl Fn(&mut Value)) -> Vec<u8> {
     zip.finish()
 }
 
+fn unsigned(_: &ArchiveFiles) -> Result<Signature, String> {
+    Ok(Signature::None)
+}
+
+#[test]
+fn an_archive_its_judge_refuses_is_not_loaded_and_leaves_the_one_before() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.load_archive("sample.zip", archive("", |_| {}), &unsigned).unwrap();
+    // It sees the files of the folder of the plugin by their names there.
+    let judge = |a: &ArchiveFiles| {
+        assert_eq!((a.name.as_str(), a.files.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>()), ("new.zip", vec![MANIFEST, "wasm_sample.wasm"]));
+        Err("refused".to_string())
+    };
+    assert_eq!(p.load_archive("new.zip", archive("sample/", |m| m["version"] = "2.0".into()), &judge), Err("refused".to_string()));
+    let kept = p.list().iter().find(|l| l.info.id == "wasm_sample").unwrap();
+    let from = kept.archive.as_ref().unwrap();
+    assert_ne!(kept.info.version, "2.0");
+    assert_eq!((from.signature.clone(), from.abilities), (Signature::None, Abilities::Sandbox { read: true, edit: false }));
+}
+
 #[test]
 fn a_plugin_is_loaded_from_an_archive_replaced_and_taken_out() {
     let mut p = Plugins::new(Vec::<String>::new());
     let builtin = p.list().len();
-    assert_eq!(p.load_archive("sample.zip", archive("", |_| {})).unwrap(), "wasm_sample");
+    assert_eq!(p.load_archive("sample.zip", archive("", |_| {}), &unsigned).unwrap(), "wasm_sample");
     assert!(p.checks().any(|c| c.name == "parts_without_manufacturer") && p.list()[builtin].archive.is_some());
     // A newer version in a folder of its archive takes its place and stays switched off.
     p.set_enabled("wasm_sample", false);
-    p.load_archive("sample-2.zip", archive("sample/", |m| m["version"] = "2.0".into())).unwrap();
+    p.load_archive("sample-2.zip", archive("sample/", |m| m["version"] = "2.0".into()), &unsigned).unwrap();
     assert_eq!((p.list().len(), p.list()[builtin].info.version.as_str(), p.list()[builtin].enabled), (builtin + 1, "2.0", false));
     // One that is refused leaves it as it was.
-    let e = with_lang(Lang::En, || p.load_archive("sample-3.zip", archive("", |m| m["capabilities"] = json!([]))).unwrap_err());
+    let e = with_lang(Lang::En, || p.load_archive("sample-3.zip", archive("", |m| m["capabilities"] = json!([])), &unsigned).unwrap_err());
     assert!(e.contains("read_project"), "{e}");
     assert_eq!(p.list()[builtin].info.version.as_str(), "2.0");
     assert!(p.remove_archive("wasm_sample") && !p.remove_archive("wasm_sample") && p.list().len() == builtin);
@@ -346,7 +366,7 @@ fn a_plugin_is_loaded_from_an_archive_replaced_and_taken_out() {
 
 #[test]
 fn an_archive_without_a_wasm_plugin_is_refused() {
-    let load = |bytes: Vec<u8>| with_lang(Lang::En, || Plugins::default().load_archive("x.zip", bytes).unwrap_err());
+    let load = |bytes: Vec<u8>| with_lang(Lang::En, || Plugins::default().load_archive("x.zip", bytes, &unsigned).unwrap_err());
     assert!(load(b"no archive at all, only some text".to_vec()).contains("damaged"));
     let mut empty = openecraft_core::zip::ZipWriter::new("2026-01-01");
     empty.add("readme.txt", b"");

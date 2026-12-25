@@ -3,9 +3,11 @@
 
 use crate::jobs::Job;
 use openecraft_api::params::Param;
+use openecraft_api::trust::{brief, Archive, Signature};
 use openecraft_api::{Command, PluginPane, Table};
 use openecraft_core::model::scripts::Script;
 use openecraft_core::model::Project;
+use openecraft_ui::ui_kit::{card, card_header};
 use openecraft_i18n::{tr, tr_fmt, Lang};
 use serde_json::{Map, Value};
 use std::collections::HashMap;
@@ -21,6 +23,56 @@ pub const TRIGGERS_KEY: &str = "script_triggers";
 
 /// Key of the plugins loaded from files in the app's store: a ZIP of their archives, too large for the settings.
 const ARCHIVES_KEY: &str = "wasm_plugins";
+
+/// The name, no id of a plugin, under which a stored ZIP that cannot be read is kept in the next one.
+const UNREADABLE: &str = "unreadable store";
+
+/// An archive kept in the store that does not load now: it stays there until the user removes it.
+pub struct NotLoaded {
+    /// The id of the plugin, or [`UNREADABLE`].
+    name: String,
+    bytes: Vec<u8>,
+    error: String,
+    /// It was switched off.
+    off: bool,
+}
+
+/// The archives of the stored ZIP `kept`, also those of one that could not be read before.
+fn kept_archives(kept: Vec<u8>) -> Vec<(String, Vec<u8>)> {
+    let (mut archives, unread): (Vec<_>, Vec<_>) = match openecraft_core::zip::read_zip(&kept) {
+        Ok(files) => files.into_iter().partition(|(name, _)| name != UNREADABLE),
+        Err(_) => (Vec::new(), vec![(UNREADABLE.into(), kept)]),
+    };
+    for (name, bytes) in unread {
+        match openecraft_core::zip::read_zip(&bytes) {
+            // A plugin loaded since then is newer.
+            Ok(files) => files.into_iter().for_each(|f| if !archives.iter().any(|(id, _)| *id == f.0) { archives.push(f) }),
+            Err(_) => archives.push((name, bytes)),
+        }
+    }
+    archives
+}
+
+/// What the user has to know of a plugin loaded from an archive: who made it, its signature and what it may do.
+pub fn archive_facts(a: &Archive) -> [(&'static str, String); 3] {
+    let signature = match &a.signature {
+        Signature::None => tr("No signature").to_string(),
+        Signature::Unknown(key) => tr_fmt!("Signed with a key that nobody here confirmed: {}", key),
+        Signature::Trusted(key) => tr_fmt!("Signed with a trusted key: {}", key),
+    };
+    let author = if a.author.trim().is_empty() { "-".into() } else { brief(&a.author) };
+    [(tr("Names as its author"), author), (tr("Signature"), signature), (tr("What it may do"), a.abilities.text().into())]
+}
+
+/// The message after the plugin `id` was loaded from an archive.
+pub fn loaded_text(plugins: &openecraft_api::Plugins, id: &str) -> String {
+    let Some(l) = plugins.list().iter().find(|l| l.info.id == id) else { return String::new() };
+    let mut text = tr_fmt!("Plugin {} loaded", brief(openecraft_api::params::text(&l.info.name)));
+    for (name, value) in l.archive.iter().flat_map(|a| archive_facts(a)) {
+        text += &format!("\n{name}: {value}");
+    }
+    text
+}
 
 #[derive(Default)]
 pub struct PluginsUi {
@@ -52,6 +104,10 @@ pub struct PluginsUi {
     store: Option<openecraft_ui::io::Store>,
     /// The plugins switched off, until the store has given those kept there.
     waiting: Option<Vec<String>>,
+    /// The store could not be read: nothing is written over what it may hold.
+    unread: bool,
+    /// The archives of the store that do not load now.
+    not_loaded: Vec<NotLoaded>,
 }
 
 impl PluginsUi {
@@ -80,45 +136,83 @@ impl PluginsUi {
         if self.waiting.is_none() {
             return false;
         }
-        let Some((_, kept)) = self.store.as_ref().and_then(|s| s.poll()) else { return false };
+        let Some((store, (_, kept))) = self.store.as_ref().and_then(|s| Some((s, s.poll()?))) else { return false };
+        if store.unread(ARCHIVES_KEY) {
+            self.unread = true;
+            plugins.errors.push(tr("The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.").to_string());
+            return false;
+        }
         let disabled = self.waiting.take().unwrap_or_default();
         let Some(kept) = kept else { return false };
-        let archives = openecraft_core::zip::read_zip(&kept).unwrap_or_else(|e| {
-            plugins.errors.push(e);
-            Vec::new()
-        });
+        let archives = kept_archives(kept);
         let any = !archives.is_empty();
+        let trust = self.trust.gate();
         for (name, bytes) in archives {
             // One loaded meanwhile is newer.
             if plugins.list().iter().any(|l| l.archive.is_some() && l.info.id == name) {
                 continue;
             }
-            match plugins.load_archive(&name, bytes) {
-                Ok(id) => plugins.set_enabled(&id, !disabled.contains(&id)),
-                Err(e) => plugins.errors.push(format!("{name}: {e}")),
+            let off = disabled.contains(&name);
+            match plugins.load_archive(&name, bytes.clone(), &|a| trust.archive(a)) {
+                Ok(id) => plugins.set_enabled(&id, !off),
+                Err(error) => self.not_loaded.push(NotLoaded { name, bytes, error, off }),
             }
         }
         any
     }
 
-    /// The ids of the plugins switched off, those held back and those not read from the store yet among them.
+    /// The ids of the plugins switched off, those held back and those of the store that are not loaded among them.
     pub fn disabled(&self, plugins: &openecraft_api::Plugins) -> Vec<String> {
         let mut ids = self.trust.disabled(plugins);
         let waiting = self.waiting.iter().flatten().filter(|id| !ids.contains(id) && !plugins.list().iter().any(|l| l.info.id == **id));
         ids.extend(waiting.cloned().collect::<Vec<_>>());
+        ids.extend(self.not_loaded.iter().filter(|n| n.off && !ids.contains(&n.name)).map(|n| n.name.clone()).collect::<Vec<_>>());
         ids
     }
 
-    /// Loads the WASM plugin of a file (a ZIP archive) and keeps it for the next sessions; its name.
+    /// Loads the WASM plugin of a file (a ZIP archive) and keeps it for the next sessions; its id. Choosing the file is
+    /// the user's answer for it, but a signature that does not match its files is refused.
     pub fn load_file(&mut self, plugins: &mut openecraft_api::Plugins, file: &str, bytes: Vec<u8>) -> Result<String, String> {
         // Those kept are read first: writing now would lose them.
         self.load_kept(plugins);
-        if self.waiting.is_some() {
+        if self.waiting.is_some() && !self.unread {
             return Err(tr("The plugins of the last session are still being read. Try again in a moment.").to_string());
         }
-        let id = plugins.load_archive(file, bytes)?;
+        let trust = self.trust.gate();
+        let id = plugins.load_archive(file, bytes, &|a| trust.archive(a))?;
+        // It takes the place of the one kept under its id.
+        self.not_loaded.retain(|n| n.name != id);
         self.keep(plugins);
-        Ok(plugins.list().iter().find(|l| l.info.id == id).map(|l| openecraft_api::params::text(&l.info.name).to_string()).unwrap_or(id))
+        Ok(id)
+    }
+
+    /// Takes out an archive of the store that does not load, by its name there.
+    pub fn remove_not_loaded(&mut self, plugins: &openecraft_api::Plugins, name: &str) {
+        self.not_loaded.retain(|n| n.name != name);
+        self.keep(plugins);
+    }
+
+    /// The kept plugins that do not load, in the Plugins pane; the name of the one the user removes.
+    pub fn not_loaded_card(&self, ui: &mut egui::Ui) -> Option<String> {
+        if self.not_loaded.is_empty() {
+            return None;
+        }
+        let mut removed = None;
+        card(ui, |ui| {
+            card_header(ui, tr("Kept plugins that do not load"));
+            ui.weak(tr("They stay kept and are tried again at the next start."));
+            for n in &self.not_loaded {
+                ui.horizontal_wrapped(|ui| {
+                    ui.strong(if n.name == UNREADABLE { tr("Plugins of an earlier session").to_string() } else { brief(&n.name) });
+                    if ui.button(tr("Remove")).clicked() {
+                        removed = Some(n.name.clone());
+                    }
+                    ui.label(&n.error);
+                });
+            }
+        });
+        ui.add_space(6.0);
+        removed
     }
 
     /// Takes out the plugin `id` loaded from a file, for the next sessions too.
@@ -129,12 +223,15 @@ impl PluginsUi {
     }
 
     fn keep(&self, plugins: &openecraft_api::Plugins) {
-        let Some(store) = &self.store else { return };
+        let Some(store) = self.store.as_ref().filter(|_| !self.unread) else { return };
         let mut zip = openecraft_core::zip::ZipWriter::new("2026-01-01");
         for l in plugins.list() {
             if let Some(archive) = &l.archive {
-                zip.add(&l.info.id, archive);
+                zip.add(&l.info.id, &archive.bytes);
             }
+        }
+        for n in &self.not_loaded {
+            zip.add(&n.name, &n.bytes);
         }
         store.store(ARCHIVES_KEY, zip.finish());
     }

@@ -187,6 +187,132 @@ fn sample_archive() -> Vec<u8> {
     zip.finish()
 }
 
+/// A folder of a store of its own, removed at the end.
+struct Place(std::path::PathBuf);
+
+impl Place {
+    fn new(name: &str) -> Place {
+        let dir = std::env::temp_dir().join(format!("openecraft-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        Place(dir)
+    }
+
+    fn store(&self) -> openecraft_ui::io::Store {
+        openecraft_ui::io::Store::at(self.0.display().to_string())
+    }
+
+    /// The next session: what the editor loads from the store.
+    fn session(&self, disabled: &[&str]) -> (PluginsUi, Plugins) {
+        let mut st = PluginsUi::default().with_asks(trust::Asks::in_file(None)).with_store(self.store(), &egui::Context::default(), disabled.iter().map(|d| d.to_string()).collect());
+        let mut plugins = Plugins::new(Vec::<String>::new());
+        st.load_kept(&mut plugins);
+        (st, plugins)
+    }
+
+    /// Writes `value` as the stored plugins.
+    fn write(&self, value: Vec<u8>) {
+        self.store().store(ARCHIVES_KEY, value);
+    }
+
+    /// The names of the archives stored.
+    fn names(&self) -> Vec<String> {
+        let store = self.store();
+        store.load(&egui::Context::default(), ARCHIVES_KEY);
+        let kept = store.poll().and_then(|(_, kept)| kept).unwrap();
+        openecraft_core::zip::read_zip(&kept).unwrap().into_iter().map(|(name, _)| name).collect()
+    }
+}
+
+impl Drop for Place {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn zip_of(files: &[(&str, &[u8])]) -> Vec<u8> {
+    let mut zip = openecraft_core::zip::ZipWriter::new("2026-01-01");
+    files.iter().for_each(|(name, data)| zip.add(name, data));
+    zip.finish()
+}
+
+fn is_loaded(plugins: &Plugins) -> bool {
+    plugins.list().iter().any(|l| l.info.id == "wasm_sample")
+}
+
+#[test]
+fn a_kept_archive_that_does_not_load_is_kept_and_written_again_until_it_is_removed() {
+    let place = Place::new("wasm-not-loaded");
+    place.write(zip_of(&[("newer_api", b"no archive this version reads")]));
+    let (mut st, mut plugins) = place.session(&["newer_api"]);
+    assert_eq!((st.not_loaded.len(), st.disabled(&plugins)), (1, vec!["newer_api".to_string()]), "it stays switched off too");
+    // Loading and removing another one writes the store: it is still there.
+    st.load_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
+    assert_eq!(place.names(), ["wasm_sample", "newer_api"]);
+    st.remove_file(&mut plugins, "wasm_sample");
+    assert_eq!(place.names(), ["newer_api"]);
+    let (mut st, plugins) = place.session(&[]);
+    assert_eq!(st.not_loaded.len(), 1);
+    st.remove_not_loaded(&plugins, "newer_api");
+    assert!(place.names().is_empty() && place.session(&[]).0.not_loaded.is_empty());
+}
+
+#[test]
+fn a_stored_zip_that_cannot_be_read_is_kept_beside_what_is_loaded_later() {
+    let place = Place::new("wasm-unreadable");
+    let whole = zip_of(&[("wasm_sample", &sample_archive())]);
+    let mut damaged = whole.clone();
+    let at = damaged.len() / 2;
+    damaged[at] ^= 0xff;
+    place.write(damaged.clone());
+    let (mut st, mut plugins) = place.session(&[]);
+    assert_eq!((st.not_loaded.len(), is_loaded(&plugins)), (1, false));
+    st.load_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
+    assert_eq!(place.names(), ["wasm_sample", UNREADABLE]);
+    let (mut st, plugins) = place.session(&[]);
+    assert!(is_loaded(&plugins) && st.not_loaded[0].bytes == damaged, "byte for byte");
+    st.remove_not_loaded(&plugins, UNREADABLE);
+    assert_eq!(place.names(), ["wasm_sample"]);
+    // A version that can read it finds the plugins in it.
+    place.write(zip_of(&[(UNREADABLE, &whole)]));
+    let (st, plugins) = place.session(&[]);
+    assert!(is_loaded(&plugins) && st.not_loaded.is_empty());
+}
+
+#[test]
+fn a_store_that_fails_to_read_is_not_written_over() {
+    let place = Place::new("wasm-unread");
+    // A folder in the place of the file: reading fails, and it is not missing.
+    place.write(Vec::new());
+    let file = std::fs::read_dir(&place.0).unwrap().next().unwrap().unwrap().path();
+    std::fs::remove_file(&file).unwrap();
+    std::fs::create_dir(&file).unwrap();
+    let (mut st, mut plugins) = place.session(&["other"]);
+    assert!(st.unread && plugins.errors.len() == 1 && st.disabled(&plugins) == ["other"]);
+    st.load_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
+    assert!(is_loaded(&plugins) && file.is_dir(), "for this session only");
+}
+
+#[test]
+fn an_archive_whose_signature_does_not_match_is_refused_and_the_message_names_what_was_loaded() {
+    let place = Place::new("wasm-signed");
+    let (mut st, mut plugins) = place.session(&[]);
+    let mut files = openecraft_core::zip::read_zip(&sample_archive()).unwrap();
+    files.push(("plugin.sig.json".into(), br#"{ "key": "AAAA", "signature": "AAAA" }"#.to_vec()));
+    let signed: Vec<(&str, &[u8])> = files.iter().map(|(n, d)| (n.as_str(), d.as_slice())).collect();
+    let e = openecraft_i18n::with_lang(Lang::En, || st.load_file(&mut plugins, "signed.zip", zip_of(&signed)).unwrap_err());
+    assert!(e.contains("signed.zip") && e.contains("does not match its files") && !is_loaded(&plugins), "{e}");
+    // The same from the store: kept, not loaded.
+    place.write(zip_of(&[("wasm_sample", &zip_of(&signed))]));
+    let (st, plugins) = place.session(&[]);
+    assert!(st.not_loaded.len() == 1 && !is_loaded(&plugins));
+
+    let place = Place::new("wasm-unsigned");
+    let (mut st, mut plugins) = place.session(&[]);
+    let id = st.load_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
+    let text = openecraft_i18n::with_lang(Lang::En, || loaded_text(&plugins, &id));
+    assert!(text.contains("Signature: No signature") && text.contains("it can read the open project") && text.contains("author"), "{text}");
+}
+
 #[test]
 fn a_plugin_loaded_from_a_file_is_there_in_the_next_session_until_it_is_removed() {
     let ctx = egui::Context::default();

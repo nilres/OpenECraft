@@ -91,9 +91,9 @@ impl App {
     /// Loads the WASM plugin of a file the user chose.
     pub(super) fn load_plugin_file(&mut self, ctx: &egui::Context, file: &str, bytes: Vec<u8>) {
         match self.plugins_ui.load_file(&mut self.plugins, file, bytes) {
-            Ok(name) => {
+            Ok(id) => {
                 self.plugins_changed();
-                self.notify(ctx, tr_fmt!("Plugin {} loaded", name));
+                self.notify(ctx, loaded_text(&self.plugins, &id));
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} is no plugin that can be loaded.", crate::io::short_name(file)), e),
         }
@@ -157,7 +157,7 @@ impl App {
         let mut toggled = Vec::new();
         let mut loaded = false;
         let (mut step, mut ask, mut withdraw) = (None, None, None);
-        let (mut open_file, mut removed) = (false, None);
+        let (mut open_file, mut removed, mut dropped) = (false, None, None);
         ui.scope(|ui| {
             card(ui, |ui| {
                 ui.weak(tr_fmt!("Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).", PLUGIN_PATH_VAR));
@@ -184,6 +184,7 @@ impl App {
                 step = installs::installed_plugins(ui, &mut self.plugins_ui.installs, &self.plugins);
                 ui.add_space(6.0);
                 ask = trust::held_plugins(ui, &self.plugins);
+                dropped = self.plugins_ui.not_loaded_card(ui);
                 for l in self.plugins.list() {
                     card(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
@@ -215,6 +216,12 @@ impl App {
                         if !l.info.description.is_empty() {
                             ui.label(text(&l.info.description));
                         }
+                        for (name, value) in l.archive.iter().flat_map(|a| archive_facts(a)) {
+                            ui.horizontal_wrapped(|ui| {
+                                ui.weak(name);
+                                ui.label(value);
+                            });
+                        }
                         let r = &l.registry;
                         ui.weak(tr_fmt!("{} commands, {} checks, {} reports, {} exports", r.commands.len(), r.checks.len(), r.reports.len(), r.exporters.len()));
                     });
@@ -230,6 +237,9 @@ impl App {
         }
         if let Some(id) = &removed {
             self.plugins_ui.remove_file(&mut self.plugins, id);
+        }
+        if let Some(name) = &dropped {
+            self.plugins_ui.remove_not_loaded(&self.plugins, name);
         }
         if let Some(step) = step {
             loaded |= self.plugins_ui.installs.start(step, &mut self.plugins, &mut self.plugins_ui.trust, ui.ctx());

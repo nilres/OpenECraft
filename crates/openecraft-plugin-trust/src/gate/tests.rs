@@ -141,3 +141,33 @@ fn a_signed_wasm_plugin_loads_and_a_changed_module_does_not() {
         assert!(plugins.list().is_empty() && plugins.errors.len() == 1, "{:?}", plugins.errors);
     }
 }
+
+/// The files of the plugin in the folder `dir` as an archive holds them, in no order.
+fn zipped(dir: &std::path::Path) -> ArchiveFiles {
+    let names = ["plugin.sig.json", "plugin.json", "lib/main.txt"];
+    let files = names.iter().filter_map(|n| Some((n.to_string(), std::fs::read(dir.join(n)).ok()?))).collect();
+    ArchiveFiles { name: "notes.zip".into(), files }
+}
+
+#[test]
+fn an_archive_is_refused_only_when_its_signature_does_not_match_its_files() {
+    let tmp = Temp::new("archive");
+    let trust = Trust { keys: vec![test_key(1).public()], ..Default::default() };
+    assert_eq!(trust.archive(&zipped(&tmp.0)), Ok(Signature::None));
+    // Signed in the folder, it fits in the archive: one digest for both.
+    crate::signature::sign(&tmp.0, &test_key(1)).unwrap();
+    assert_eq!(trust.archive(&zipped(&tmp.0)), Ok(Signature::Trusted(test_key(1).public().text())));
+    assert_eq!(Trust::default().archive(&zipped(&tmp.0)), Ok(Signature::Unknown(test_key(1).public().text())));
+
+    let refused = |change: &dyn Fn(&mut Vec<(String, Vec<u8>)>)| {
+        let mut archive = zipped(&tmp.0);
+        change(&mut archive.files);
+        trust.archive(&archive).is_err()
+    };
+    assert!(!refused(&|_| {}));
+    assert!(refused(&|f| f[2].1 = b"two".to_vec()), "changed");
+    assert!(refused(&|f| f.push(("new.txt".into(), Vec::new()))), "added");
+    assert!(refused(&|f| drop(f.pop())), "removed");
+    assert!(refused(&|f| f.push(f[2].clone())), "a name twice: another reader may take the other file");
+    assert!(refused(&|f| f[0].1 = b"{}".to_vec()), "a broken signature is no missing one");
+}
