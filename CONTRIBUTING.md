@@ -130,8 +130,9 @@ standard, never trace a vendor's library. Details:
 A bundled catalog is a folder under `crates/openecraft-parts/catalogs/` with
 `catalog.json` and one file per part. Part numbers are `<prefix>.<rest>`, with the
 manufacturer prefix claimed as [Manufacturer prefixes](docs/features/parts.md#manufacturer-prefixes)
-describes: the EPLAN Data Portal code when one exists, or a free uppercase ASCII
-code registered in `crates/openecraft-parts/src/tidy.rs` in the same pull request. The
+describes: a short, unambiguous uppercase ASCII code registered in
+`crates/openecraft-parts/src/tidy.rs` in the same pull request. An EPLAN Data Portal
+code can be a useful reference for interoperability. The
 clean room pledge holds: compile the catalog from public data sheets, never from an
 export of a commercial parts database.
 

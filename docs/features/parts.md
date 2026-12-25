@@ -415,16 +415,20 @@ numbers stay as they are.
 A manufacturer that is not yet listed gets a prefix in the same pull request that adds its
 first parts:
 
-1. Use the established EPLAN Data Portal manufacturer code if one exists (`SIE`, `PXC`,
-   `WAGO`).
-2. Otherwise choose a short, unambiguous, uppercase ASCII code that `tidy.rs`, the
-   bundled catalogs, `GEN` and `_` leave free.
-3. Add the code and the manufacturer name to `MANUFACTURERS`. Add other spellings of the
-   same manufacturer to `ALIASES` when imported parts carry them.
+1. Choose a short, unambiguous, uppercase ASCII code that `tidy.rs`, the bundled catalogs,
+   `GEN` and `_` leave free. A code should identify one brand.
+2. An established EPLAN Data Portal manufacturer code, when one exists (`SIE`, `PXC`,
+   `WAGO`), can be a useful reference for interoperability. In principle OpenECraft can
+   translate between EPLAN `.edz` manufacturer codes and its own codes. Leave EPLAN
+   workarounds such as `A-B_N` unused.
+3. Add the code and the manufacturer name to `MANUFACTURERS`. Name an acquired brand or a
+   sub-brand as `<Brand> by <Parent>`, including a multi-level chain
+   (`Allen-Bradley by Rockwell Automation`, `SolaHD by Appleton by Emerson`). Add other
+   spellings of the same manufacturer to `ALIASES` when imported parts carry them.
 4. Use that prefix in every new part number of the manufacturer (`HAG.HTG911H`).
 
 The prefix folder holds at most 16 ASCII characters. Prefer letters and digits. Keep a
-hyphen or a plus when the established code has one (`A-B`, `P+F`).
+hyphen or a plus when the chosen code has one (`A-B`, `P+F`).
 
 ### Acquisitions, mergers and sub-brands
 
@@ -432,14 +436,24 @@ When one manufacturer acquires another, keep the prefixes of part numbers that a
 published. Renaming `MOE.…` to a new Eaton prefix would leave every project, EDZ, CSV and
 JSON file that already names the old number behind.
 
-- Other spellings of the same manufacturer go in `ALIASES`. Moeller and Eaton both map to
-  `MOE`, the code the Moeller parts already carry.
-- A sub-brand that is still sold under its own name, with its own published numbers, keeps
-  a distinct prefix. Merten parts of the bundled catalog are `MER.…`; Schneider Electric
-  parts of that catalog are `SCH.…`.
-- New parts of an acquired brand that the parent now publishes under the parent name use
-  the parent prefix. Red Dot and Thomas & Betts parts published as ABB use `ABB`. Pass &
-  Seymour parts published as Legrand use the Legrand prefix once that prefix is claimed.
+Name an acquired brand or a sub-brand as `<Brand> by <Parent>`, including a multi-level
+chain: `Allen-Bradley by Rockwell Automation`, `Moeller by Eaton`, `Tripp-Lite by Eaton`,
+`SolaHD by Appleton by Emerson`, `Red Dot by ABB`, `Thomas & Betts by ABB`,
+`Pass & Seymour by Legrand`.
+
+A manufacturer code should identify one brand, so that a sub-brand stays distinct from
+its parent conglomerate. Eaton also sells parts under its own name (for example
+`ETN.2050A11G25`). The existing `tidy.rs` entries (`Allen-Bradley`, `Eaton (Moeller)`,
+and both `Moeller` and `Eaton` mapping to `MOE`) are the current legacy entries; new
+codes follow the convention above.
+
+- Other spellings of the same manufacturer go in `ALIASES`. The published Moeller parts
+  already carry `MOE`, so the legacy aliases `Moeller` and `Eaton` still map to `MOE`.
+- A brand that is still actively sold under its own name gets its own distinct prefix.
+  Merten parts of the bundled catalog are `MER.…`; Schneider Electric parts of that
+  catalog are `SCH.…`. The same holds for Red Dot by ABB, Thomas & Betts by ABB,
+  Pass & Seymour by Legrand, Tripp-Lite by Eaton, and SolaHD by Appleton by Emerson.
+- Only parts genuinely published solely under the parent name use the parent prefix.
 - Historical spellings of the acquired name still map through `ALIASES` to the code the
   parts use.
 

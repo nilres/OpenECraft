@@ -464,16 +464,22 @@ Sigmatek. Esos números publicados se quedan como están.
 Un fabricante que aún no está listado recibe un prefijo en la misma pull request que
 añade sus primeros artículos:
 
-1. Usar el código de fabricante establecido del portal de datos de EPLAN si existe uno
-   (`SIE`, `PXC`, `WAGO`).
-2. Si no, elegir un código ASCII corto, inequívoco y en mayúsculas que `tidy.rs`, los
-   catálogos incluidos, `GEN` y `_` dejen libre.
-3. Añadir el código y el nombre del fabricante a `MANUFACTURERS`. Añadir otras grafías
-   del mismo fabricante a `ALIASES` cuando los artículos importados las lleven.
+1. Elegir un código ASCII corto, inequívoco y en mayúsculas que `tidy.rs`, los
+   catálogos incluidos, `GEN` y `_` dejen libre. Un código debe identificar una marca.
+2. Un código de fabricante establecido del portal de datos de EPLAN, si existe uno
+   (`SIE`, `PXC`, `WAGO`), puede ser una referencia útil para la interoperabilidad. En
+   principio, OpenECraft puede traducir entre los códigos de fabricante de los archivos
+   `.edz` de EPLAN y sus propios códigos. Los apaños de EPLAN como `A-B_N` quedan sin
+   usar.
+3. Añadir el código y el nombre del fabricante a `MANUFACTURERS`. Nombrar una marca
+   adquirida o una submarca como `<Brand> by <Parent>`, también en una cadena de varios
+   niveles (`Allen-Bradley by Rockwell Automation`, `SolaHD by Appleton by Emerson`).
+   Añadir otras grafías del mismo fabricante a `ALIASES` cuando los artículos importados
+   las lleven.
 4. Usar ese prefijo en cada número de artículo nuevo del fabricante (`HAG.HTG911H`).
 
 La carpeta del prefijo admite como máximo 16 caracteres ASCII. Preferir letras y dígitos.
-Conservar un guion o un más cuando el código establecido lo tenga (`A-B`, `P+F`).
+Conservar un guion o un más cuando el código elegido lo tenga (`A-B`, `P+F`).
 
 ### Adquisiciones, fusiones y submarcas
 
@@ -481,15 +487,27 @@ Cuando un fabricante adquiere a otro, se conservan los prefijos de los números 
 artículo ya publicados. Cambiar `MOE.…` a un prefijo nuevo de Eaton dejaría atrás cada
 proyecto y cada archivo EDZ, CSV y JSON que ya nombra el número antiguo.
 
-- Las otras grafías del mismo fabricante van en `ALIASES`. Moeller y Eaton se asignan
-  ambos a `MOE`, el código que ya llevan los artículos Moeller.
-- Una submarca que se sigue vendiendo con su propio nombre, con sus propios números
-  publicados, conserva un prefijo distinto. Los artículos Merten del catálogo incluido
-  son `MER.…`; los artículos Schneider Electric de ese catálogo son `SCH.…`.
-- Los artículos nuevos de una marca adquirida que la matriz publica ya con el nombre de
-  la matriz usan el prefijo de la matriz. Los artículos Red Dot y Thomas & Betts
-  publicados como ABB usan `ABB`. Los artículos Pass & Seymour publicados como Legrand
-  usan el prefijo de Legrand una vez reclamado ese prefijo.
+Nombrar una marca adquirida o una submarca como `<Brand> by <Parent>`, también en una
+cadena de varios niveles: `Allen-Bradley by Rockwell Automation`, `Moeller by Eaton`,
+`Tripp-Lite by Eaton`, `SolaHD by Appleton by Emerson`, `Red Dot by ABB`,
+`Thomas & Betts by ABB`, `Pass & Seymour by Legrand`.
+
+Un código de fabricante debe identificar una marca, de modo que una submarca siga
+siendo distinta de su conglomerado matriz. Eaton también vende artículos con su propio
+nombre (por ejemplo `ETN.2050A11G25`). Las entradas actuales de `tidy.rs`
+(`Allen-Bradley`, `Eaton (Moeller)` y la asignación de `Moeller` y `Eaton` a `MOE`)
+son las entradas heredadas de hoy; los códigos nuevos siguen la convención de arriba.
+
+- Las otras grafías del mismo fabricante van en `ALIASES`. Los artículos Moeller ya
+  publicados llevan `MOE`, de modo que las grafías heredadas `Moeller` y `Eaton` siguen
+  asignándose a `MOE`.
+- Una marca que se sigue vendiendo de forma activa con su propio nombre recibe un
+  prefijo distinto. Los artículos Merten del catálogo incluido son `MER.…`; los
+  artículos Schneider Electric de ese catálogo son `SCH.…`. Lo mismo vale para Red Dot
+  by ABB, Thomas & Betts by ABB, Pass & Seymour by Legrand, Tripp-Lite by Eaton y
+  SolaHD by Appleton by Emerson.
+- Solo los artículos publicados de verdad únicamente con el nombre de la matriz usan el
+  prefijo de la matriz.
 - Las grafías históricas del nombre adquirido siguen asignándose mediante `ALIASES` al
   código que usan los artículos.
 

@@ -462,16 +462,22 @@ wie sie sind.
 Ein Hersteller, der noch nicht aufgeführt ist, erhält ein Präfix im selben Pull Request,
 der seine ersten Artikel hinzufügt:
 
-1. Den etablierten Herstellercode des EPLAN Data Portal verwenden, wenn es einen gibt
-   (`SIE`, `PXC`, `WAGO`).
-2. Sonst einen kurzen, eindeutigen ASCII-Code in Großbuchstaben wählen, den `tidy.rs`,
-   die mitgelieferten Kataloge, `GEN` und `_` frei lassen.
-3. Den Code und den Herstellernamen zu `MANUFACTURERS` hinzufügen. Andere Schreibweisen
-   desselben Herstellers zu `ALIASES` hinzufügen, wenn importierte Artikel sie tragen.
+1. Einen kurzen, eindeutigen ASCII-Code in Großbuchstaben wählen, den `tidy.rs`, die
+   mitgelieferten Kataloge, `GEN` und `_` frei lassen. Ein Code soll eine Marke
+   bezeichnen.
+2. Ein etablierter Herstellercode des EPLAN Data Portal, wenn es einen gibt (`SIE`,
+   `PXC`, `WAGO`), kann eine nützliche Referenz für die Interoperabilität sein. Im
+   Prinzip kann OpenECraft zwischen den Herstellercodes von EPLAN-`.edz`-Dateien und
+   den eigenen Codes übersetzen. EPLAN-Behelfslösungen wie `A-B_N` bleiben ungenutzt.
+3. Den Code und den Herstellernamen zu `MANUFACTURERS` hinzufügen. Eine übernommene
+   Marke oder eine Untermarke als `<Brand> by <Parent>` benennen, auch bei einer
+   mehrstufigen Kette (`Allen-Bradley by Rockwell Automation`,
+   `SolaHD by Appleton by Emerson`). Andere Schreibweisen desselben Herstellers zu
+   `ALIASES` hinzufügen, wenn importierte Artikel sie tragen.
 4. Dieses Präfix in jeder neuen Artikelnummer des Herstellers verwenden (`HAG.HTG911H`).
 
 Der Präfixordner fasst höchstens 16 ASCII-Zeichen. Buchstaben und Ziffern bevorzugen.
-Einen Bindestrich oder ein Plus behalten, wenn der etablierte Code eines hat (`A-B`,
+Einen Bindestrich oder ein Plus behalten, wenn der gewählte Code eines hat (`A-B`,
 `P+F`).
 
 ### Übernahmen, Fusionen und Untermarken
@@ -480,15 +486,27 @@ Wenn ein Hersteller einen anderen übernimmt, bleiben die Präfixe bereits verö
 Artikelnummern. `MOE.…` in ein neues Eaton-Präfix umzubenennen würde jedes Projekt und
 jede EDZ-, CSV- und JSON-Datei zurücklassen, die schon die alte Nummer nennt.
 
-- Andere Schreibweisen desselben Herstellers gehören in `ALIASES`. Moeller und Eaton
-  werden beide auf `MOE` abgebildet, den Code, den die Moeller-Artikel schon tragen.
-- Eine Untermarke, die weiter unter eigenem Namen mit eigenen veröffentlichten Nummern
-  verkauft wird, behält ein eigenes Präfix. Merten-Artikel des mitgelieferten Katalogs
-  sind `MER.…`; Schneider-Electric-Artikel dieses Katalogs sind `SCH.…`.
-- Neue Artikel einer übernommenen Marke, die der Mutterkonzern nun unter dem eigenen Namen
-  veröffentlicht, verwenden das Präfix des Mutterkonzerns. Als ABB veröffentlichte Artikel
-  von Red Dot und Thomas & Betts verwenden `ABB`. Als Legrand veröffentlichte Artikel von
-  Pass & Seymour verwenden das Legrand-Präfix, sobald dieses Präfix beansprucht ist.
+Eine übernommene Marke oder eine Untermarke als `<Brand> by <Parent>` benennen, auch bei
+einer mehrstufigen Kette: `Allen-Bradley by Rockwell Automation`, `Moeller by Eaton`,
+`Tripp-Lite by Eaton`, `SolaHD by Appleton by Emerson`, `Red Dot by ABB`,
+`Thomas & Betts by ABB`, `Pass & Seymour by Legrand`.
+
+Ein Herstellercode soll eine Marke bezeichnen, sodass eine Untermarke von ihrem
+Mutterkonzern unterscheidbar bleibt. Eaton verkauft auch Artikel unter eigenem Namen
+(zum Beispiel `ETN.2050A11G25`). Die bestehenden Einträge in `tidy.rs` (`Allen-Bradley`,
+`Eaton (Moeller)` und die Abbildung von `Moeller` und `Eaton` auf `MOE`) sind die
+heutigen Legacy-Einträge; neue Codes folgen der Konvention oben.
+
+- Andere Schreibweisen desselben Herstellers gehören in `ALIASES`. Die veröffentlichten
+  Moeller-Artikel tragen schon `MOE`, deshalb werden die Legacy-Schreibweisen `Moeller`
+  und `Eaton` weiter auf `MOE` abgebildet.
+- Eine Marke, die weiter aktiv unter eigenem Namen verkauft wird, erhält ein eigenes
+  Präfix. Merten-Artikel des mitgelieferten Katalogs sind `MER.…`;
+  Schneider-Electric-Artikel dieses Katalogs sind `SCH.…`. Dasselbe gilt für Red Dot by
+  ABB, Thomas & Betts by ABB, Pass & Seymour by Legrand, Tripp-Lite by Eaton und
+  SolaHD by Appleton by Emerson.
+- Nur Artikel, die wirklich allein unter dem Namen des Mutterkonzerns veröffentlicht
+  werden, verwenden das Präfix des Mutterkonzerns.
 - Historische Schreibweisen des übernommenen Namens werden weiter über `ALIASES` auf den
   Code abgebildet, den die Artikel verwenden.
 

@@ -465,16 +465,21 @@ comme Sigmatek. Ces numéros publiés restent tels quels.
 Un fabricant qui n'est pas encore listé reçoit un préfixe dans la même pull request qui
 ajoute ses premiers articles :
 
-1. Utiliser le code fabricant établi du portail de données EPLAN s'il en existe un
-   (`SIE`, `PXC`, `WAGO`).
-2. Sinon choisir un code ASCII court, sans ambiguïté, en majuscules, que `tidy.rs`, les
-   catalogues fournis, `GEN` et `_` laissent libre.
-3. Ajouter le code et le nom du fabricant à `MANUFACTURERS`. Ajouter les autres graphies
-   du même fabricant à `ALIASES` lorsque les articles importés les portent.
+1. Choisir un code ASCII court, sans ambiguïté, en majuscules, que `tidy.rs`, les
+   catalogues fournis, `GEN` et `_` laissent libre. Un code doit identifier une marque.
+2. Un code fabricant établi du portail de données EPLAN, s'il en existe un (`SIE`,
+   `PXC`, `WAGO`), peut servir de référence utile pour l'interopérabilité. En principe,
+   OpenECraft peut traduire entre les codes fabricant des fichiers `.edz` EPLAN et ses
+   propres codes. Les contournements EPLAN tels que `A-B_N` restent inutilisés.
+3. Ajouter le code et le nom du fabricant à `MANUFACTURERS`. Nommer une marque acquise
+   ou une sous-marque `<Brand> by <Parent>`, y compris une chaîne à plusieurs niveaux
+   (`Allen-Bradley by Rockwell Automation`, `SolaHD by Appleton by Emerson`). Ajouter
+   les autres graphies du même fabricant à `ALIASES` lorsque les articles importés les
+   portent.
 4. Utiliser ce préfixe dans chaque nouveau numéro d'article du fabricant (`HAG.HTG911H`).
 
 Le dossier du préfixe contient au plus 16 caractères ASCII. Préférer les lettres et les
-chiffres. Garder un trait d'union ou un plus lorsque le code établi en a un (`A-B`,
+chiffres. Garder un trait d'union ou un plus lorsque le code choisi en a un (`A-B`,
 `P+F`).
 
 ### Acquisitions, fusions et sous-marques
@@ -483,15 +488,26 @@ Lorsqu'un fabricant en acquiert un autre, les préfixes des numéros d'article d
 restent. Renommer `MOE.…` en un nouveau préfixe Eaton laisserait derrière chaque projet
 et chaque fichier EDZ, CSV et JSON qui nomme déjà l'ancien numéro.
 
-- Les autres graphies du même fabricant vont dans `ALIASES`. Moeller et Eaton
-  correspondent tous deux à `MOE`, le code que portent déjà les articles Moeller.
-- Une sous-marque encore vendue sous son propre nom, avec ses propres numéros publiés,
-  garde un préfixe distinct. Les articles Merten du catalogue fourni sont `MER.…` ; les
-  articles Schneider Electric de ce catalogue sont `SCH.…`.
-- Les nouveaux articles d'une marque acquise que la maison mère publie désormais sous le
-  nom de la maison mère utilisent le préfixe de la maison mère. Les articles Red Dot et
-  Thomas & Betts publiés comme ABB utilisent `ABB`. Les articles Pass & Seymour publiés
-  comme Legrand utilisent le préfixe Legrand une fois ce préfixe revendiqué.
+Nommer une marque acquise ou une sous-marque `<Brand> by <Parent>`, y compris une chaîne
+à plusieurs niveaux : `Allen-Bradley by Rockwell Automation`, `Moeller by Eaton`,
+`Tripp-Lite by Eaton`, `SolaHD by Appleton by Emerson`, `Red Dot by ABB`,
+`Thomas & Betts by ABB`, `Pass & Seymour by Legrand`.
+
+Un code fabricant doit identifier une marque, de sorte qu'une sous-marque reste distincte
+de son groupe parent. Eaton vend aussi des articles sous son propre nom (par exemple
+`ETN.2050A11G25`). Les entrées actuelles de `tidy.rs` (`Allen-Bradley`,
+`Eaton (Moeller)`, et la correspondance de `Moeller` et d'`Eaton` vers `MOE`) sont les
+entrées héritées d'aujourd'hui ; les nouveaux codes suivent la convention ci-dessus.
+
+- Les autres graphies du même fabricant vont dans `ALIASES`. Les articles Moeller déjà
+  publiés portent `MOE`, de sorte que les graphies héritées `Moeller` et `Eaton`
+  correspondent encore à `MOE`.
+- Une marque encore vendue activement sous son propre nom reçoit un préfixe distinct.
+  Les articles Merten du catalogue fourni sont `MER.…` ; les articles Schneider Electric
+  de ce catalogue sont `SCH.…`. Il en va de même pour Red Dot by ABB, Thomas & Betts by
+  ABB, Pass & Seymour by Legrand, Tripp-Lite by Eaton et SolaHD by Appleton by Emerson.
+- Seuls les articles vraiment publiés uniquement sous le nom de la maison mère utilisent
+  le préfixe de la maison mère.
 - Les graphies historiques du nom acquis correspondent encore, par `ALIASES`, au code
   que les articles utilisent.
 
