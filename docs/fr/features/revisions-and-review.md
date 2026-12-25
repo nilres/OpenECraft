@@ -195,6 +195,14 @@ nouvelle branche. Le changement est aussi refusé quand l'autre branche n'a pas 
 programme travaille sur le projet. *Supprimer* n'enlève qu'une branche dont les commits sont fusionnés et laisse celle du dépôt
 distant.
 
+*Répertoires de travail pour les agents* dans le volet donne à un agent IA une branche dans un dossier à lui, pendant que votre
+projet reste ouvert tel quel. *Créer un répertoire de travail* crée la branche à partir du commit extrait dans un nouveau dossier à
+côté du dépôt ; les modifications sans commit restent chez vous. *Copier le dossier* copie le dossier du projet qui s'y trouve :
+donnez-le au serveur MCP de l'agent comme `OPENECRAFT_MCP_ROOT` ([ligne de commande](../command-line.md)). Chaque répertoire de
+travail crée ses objets sous un numéro de client à lui, si bien que rien n'est numéroté deux fois quand la branche est fusionnée.
+*Retirer* efface le dossier et garde la branche, et est refusé tant que le dossier a des modifications sans commit, des
+modifications non écrites dans ses fichiers, des fichiers que git ignore, ou un programme qui a ouvert le projet.
+
 Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
 peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant
 que vous ne l'autorisiez : il les liste avant la configuration et avant un commit, et au lieu de l'état là où git en aurait besoin pour lire

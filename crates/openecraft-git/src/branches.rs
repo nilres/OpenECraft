@@ -68,7 +68,7 @@ pub fn branches(dir: &Path, remotes: &[String]) -> Result<Vec<Branch>, String> {
 }
 
 /// Refuses a name git does not take for a branch, and one it reads as something else (`-f`, `@`, `@{-1}`).
-fn check_name(dir: &Path, name: &str) -> Result<(), String> {
+pub(crate) fn check_name(dir: &Path, name: &str) -> Result<(), String> {
     let refused = || tr_fmt!("{} cannot be the name of a branch: no spaces, no ~ ^ : ? * [ \\, no .. and no - at the start", name);
     if name.is_empty() || name.starts_with('-') || ["HEAD", "@"].contains(&name) {
         return Err(refused());
@@ -88,7 +88,7 @@ fn under_way(status: &Status) -> Result<(), String> {
 
 /// Refuses the name of a new branch that another one of this computer has, also in another case: where the case of file
 /// names does not count, git would mix both up.
-fn check_free(dir: &Path, name: &str) -> Result<(), String> {
+pub(crate) fn check_free(dir: &Path, name: &str) -> Result<(), String> {
     match branches(dir, &[])?.into_iter().find(|branch| branch.name.to_lowercase() == name.to_lowercase()) {
         Some(there) => Err(tr_fmt!("There is a branch {} already", there.name)),
         None => Ok(()),
@@ -183,9 +183,9 @@ pub fn switch(order: &Order, branch: &Branch, cancelled: &dyn Fn() -> bool) -> R
     Err(said)
 }
 
-/// Runs the hook `post-checkout` that a switch from `head` to `target` left out, as its file can be one of the other branch:
+/// Runs the hook `post-checkout` that a switch or a new work tree from `head` to `target` left out, as its file can be one of the other branch:
 /// only when the user allowed the hooks as they are now.
-fn late_hook(order: &Order, top: &Path, head: &str, target: &str, cancelled: &dyn Fn() -> bool) -> Result<(), String> {
+pub(crate) fn late_hook(order: &Order, top: &Path, head: &str, target: &str, cancelled: &dyn Fn() -> bool) -> Result<(), String> {
     const HOOK: &str = "post-checkout";
     if !has_hook(top, HOOK)? {
         return Ok(());

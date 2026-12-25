@@ -171,6 +171,13 @@ edit while git works is made again on the new branch. The switch is refused, too
 at the same place, or while another program works on the project. *Delete* removes only a branch whose commits are merged, and
 leaves the one at the remote.
 
+*Work trees for agents* in the pane gives an AI agent a branch in a folder of its own, while your project stays open as it is.
+*Create work tree* makes the branch from the commit checked out in a new folder beside the repository; changes not committed stay
+with you. *Copy folder* copies the folder of the project there: give it to the agent's MCP server as `OPENECRAFT_MCP_ROOT`
+([command line](../command-line.md)). Each work tree creates its objects under a client number of its own, so nothing is
+numbered twice when the branch is merged. *Remove* deletes the folder and keeps the branch, and is refused while the folder has
+changes not committed, edits not written to its files, files git ignores, or a program that has the project open.
+
 The pane uses the git installed on the computer and says so when there is none. The settings and hooks of a repository can
 name programs, and a folder from someone else can bring them along. The pane runs none of them before you allow it: it
 lists them before the set-up and a commit, and instead of the state where git would need one to read the changes (a filter).

@@ -194,6 +194,14 @@ einem anderen Arbeitsverzeichnis ausgecheckt ist, bleibt dort. Was Sie bearbeite
 wiederholt. Der Wechsel wird auch abgelehnt, wenn der andere Zweig das Projekt nicht am selben Ort hat oder solange ein anderes
 Programm am Projekt arbeitet. *Löschen* entfernt nur einen Zweig, dessen Commits zusammengeführt sind, und lässt den beim Remote.
 
+*Arbeitsverzeichnisse für Agenten* im Fenster gibt einem KI-Agenten einen Zweig in einem eigenen Ordner, während Ihr Projekt
+geöffnet bleibt, wie es ist. *Arbeitsverzeichnis erstellen* legt den Zweig vom ausgecheckten Commit in einem neuen Ordner neben dem
+Repository an; nicht committete Änderungen bleiben bei Ihnen. *Ordner kopieren* kopiert den Ordner des Projekts dort: Geben Sie ihn
+dem MCP-Server des Agenten als `OPENECRAFT_MCP_ROOT` ([Kommandozeile](../command-line.md)). Jedes Arbeitsverzeichnis legt seine
+Objekte unter einer eigenen Client-Nummer an, sodass beim Zusammenführen des Zweigs nichts doppelt nummeriert ist. *Entfernen*
+löscht den Ordner und behält den Zweig und wird abgelehnt, solange der Ordner nicht committete Änderungen, nicht in die Dateien
+geschriebene Bearbeitungen oder von git ignorierte Dateien hat oder ein Programm das Projekt dort geöffnet hat.
+
 Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
 eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet
 keines davon, bevor Sie es erlauben: Es listet sie vor der Einrichtung und vor einem Commit auf, und statt des Zustands dort, wo git eines
