@@ -1,6 +1,6 @@
 //! Cables and wires on the door: they are led there as in the cabinet.
 
-use openecraft_core::analysis::Analysis;
+use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::Core;
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
@@ -216,14 +216,19 @@ fn what_follows_on_the_door_goes_round_a_device_in_its_row() {
 fn what_follows_a_wire_that_stays_on_the_door_has_room_beside_it() {
     let base = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "mounting_planes").unwrap().build)();
     let leader = "-S1:12|-S2:13";
-    let an = Analysis::build(&base);
+    let mut cache = QueryDb::default();
+    let an = cache.analyse(&base);
     let length_alone = |key: &str| an.routing.item(key).unwrap().length;
     let told = |key: &str| {
         let mut prj = base.clone();
         manual::follow(&mut prj, &an.routing, &an.wiring, key, leader).unwrap();
+        // Until the whole routing is done: with the other route where it lies.
+        let interim = cache.clone().analyse_kept(&prj, &an.routing);
+        assert!(interim.routes_pending && interim.routing.rerouted == [key]);
         let an = Analysis::build(&prj);
         let it = an.routing.item(key).unwrap();
         assert_eq!(it.follows.as_deref(), Some(leader));
+        assert_eq!(interim.routing.item(key).unwrap().control_error, it.control_error);
         (it.length - length_alone(key), it.control_error.clone().unwrap_or_default())
     };
     let (longer, message) = told("-S2:13|-K1:13");
