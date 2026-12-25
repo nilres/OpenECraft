@@ -788,8 +788,8 @@ fn a_link_in_a_library_folder_does_not_lead_out_of_the_root_folder() {
     let answers = |s: &mut Session| calls.clone().map(|(name, args)| call_tool(s, name, args));
     let read = answers(&mut s);
     assert!(read.iter().all(|r| r["isError"] == false), "{read:?}");
-    // A link that stays in the root folder is followed.
-    let (library, shared) = (company.join("library"), root.join("shared"));
+    // A link that stays in the project folder is followed.
+    let (library, shared) = (company.join("library"), company.join("shared"));
     std::fs::rename(&library, &shared).unwrap();
     link_folder(&shared, &library);
     assert!(answers(&mut s).iter().all(|r| r["isError"] == false));
