@@ -232,7 +232,8 @@ fn a_present_order_number_is_the_suffix_of_the_part_number() {
     let found = problems(&Part { number: "PXC.QUINT4-PS/1AC/24DC/5".into(), ..phoenix() }, &[], true);
     assert_eq!(found.len(), 1, "{found:?}");
     assert!(found[0].contains("PXC.2904600") && found[0].contains("type number") && found[0].contains("QUINT4-PS/1AC/24DC/5") && found[0].contains("order number"), "{}", found[0]);
-    assert!(found[0].contains("Phoenix Contact, WAGO and Balluff"), "{}", found[0]);
+    assert!(found[0].contains("descriptive product designation") && found[0].contains("unique ordering code") && found[0].contains("Phoenix Contact, WAGO and Balluff"), "{}", found[0]);
+    assert!(!found[0].contains("shorter"), "{}", found[0]);
     let found = problems(&Part { number: "PXC.OTHER".into(), ..phoenix() }, &[], true);
     assert_eq!(found.len(), 1, "{found:?}");
     assert!(found[0].contains("PXC.2904600") && found[0].contains("OTHER") && found[0].contains("2904600"), "{}", found[0]);

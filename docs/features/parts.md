@@ -20,9 +20,10 @@ from the file, never from its name. A number must not hold a `\`, start or end w
 `/`, hold `//` or a path segment `.` or `..`. When the manufacturer has a known code
 (`PXC` for Phoenix Contact, `WAGO`, `SE` for Schneider Electric), the number starts with
 that code. When the order number is present, the number is that prefix, a dot and the
-order number: the type number often encodes product characteristics and can be very long,
-while the order number is the shorter ordering code (common for Phoenix Contact, WAGO and
-Balluff). The type number is used after the prefix only when the order number is empty.
+order number: the type number is the descriptive product designation, which often encodes
+product characteristics and can become very long, though not always, while the order number
+is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff).
+The type number is used after the prefix only when the order number is empty.
 The quality gate of parts reports a number that does not follow this. *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts
 database…* starts a new empty folder and keeps the one before. The first start of a

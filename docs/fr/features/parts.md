@@ -23,9 +23,10 @@ dans son nom. Un numéro ne doit pas contenir de `\`, ni commencer ou finir par 
 ni contenir `//` ou un segment de chemin `.` ou `..`. Lorsque le fabricant a un code connu
 (`PXC` pour Phoenix Contact, `WAGO`, `SE` pour Schneider Electric), le numéro commence par
 ce code. Lorsque le numéro de commande est présent, le numéro est ce préfixe, un point et le
-numéro de commande : le numéro de type encode souvent des caractéristiques du produit et peut
-être très long, tandis que le numéro de commande est le code de commande plus court (courant
-pour Phoenix Contact, WAGO et Balluff). Le numéro de type n'est utilisé après le préfixe que
+numéro de commande : le numéro de type est la désignation descriptive du produit, qui encode
+souvent des caractéristiques du produit et peut devenir très long, mais pas toujours, tandis
+que le numéro de commande est le code de commande unique du fabricant (courant pour Phoenix
+Contact, WAGO et Balluff). Le numéro de type n'est utilisé après le préfixe que
 lorsque le numéro de commande est vide. Le contrôle qualité des articles signale un numéro
 qui ne suit pas cela. *Paramètres › Base
 d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un

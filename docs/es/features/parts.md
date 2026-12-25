@@ -22,8 +22,9 @@ Un número no debe contener `\`, ni empezar o terminar con `/`, ni contener `//`
 segmento de ruta `.` o `..`. Cuando el fabricante tiene un código conocido
 (`PXC` para Phoenix Contact, `WAGO`, `SE` para Schneider Electric), el número empieza por
 ese código. Cuando el número de pedido está presente, el número es ese prefijo, un punto y el
-número de pedido: el número de tipo suele codificar características del producto y puede ser
-muy largo, mientras que el número de pedido es el código de pedido más corto (habitual en
+número de pedido: el número de tipo es la designación descriptiva del producto, que suele
+codificar características del producto y puede llegar a ser muy largo, aunque no siempre,
+mientras que el número de pedido es el código de pedido único del fabricante (habitual en
 Phoenix Contact, WAGO y Balluff). El número de tipo se usa después del prefijo solo cuando
 el número de pedido está vacío. El control de calidad de los artículos informa de un número
 que no sigue esto. *Ajustes › Base de datos de artículos*
