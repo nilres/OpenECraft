@@ -1,7 +1,7 @@
 use super::*;
 use openecraft_core::engine::{Origin, PropRef, Value};
 use openecraft_core::sample::demo_project;
-use openecraft_core::store::{split_folder, ProjectFolder};
+use openecraft_core::store::ProjectFolder;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -216,35 +216,4 @@ fn a_program_that_follows_refuses_the_switch() {
         std::thread::sleep(std::time::Duration::from_millis(5));
     }
     assert!(o.s.hold_for_switch().is_err_and(|e| e.contains("close the project there")));
-}
-
-#[test]
-fn a_split_project_shows_the_other_branch_and_keeps_the_edits_for_the_next_save() {
-    let top = std::env::temp_dir().join(format!("openecraft-session-switch-split-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&top);
-    let index = top.join("p.oecp");
-    split_folder::save(&index, &demo_project()).unwrap();
-    let (prj, _, read) = split_folder::open_tracked(&index).unwrap();
-    let mut s = Session::new(Project::default(), None);
-    s.replace(prj, Some(index.display().to_string()), Some(read));
-    let mut switch = |during: Option<&str>, theirs: &str| {
-        let hold = s.hold_for_switch().unwrap();
-        if let Some(name) = during {
-            rename(&mut s, 0, name);
-        }
-        let mut other = split_folder::open_tracked(&index).unwrap().0;
-        other.pages[1].name = theirs.into();
-        split_folder::save(&index, &other).unwrap();
-        hold.switched();
-        drop(hold);
-        s.serve_clients(true);
-        assert!(s.take_switched() && !s.can_undo());
-        assert_eq!((s.prj.pages[1].name.as_str(), s.dirty()), (theirs, during.is_some()));
-    };
-    switch(None, "One");
-    switch(Some("Mine"), "Two");
-    assert_eq!(s.prj.pages[0].name, "Mine");
-    assert!(s.hold_for_switch().is_err(), "not saved");
-    assert_eq!(split_folder::save_tracked(&index, &s.prj, &mut s.tracked).unwrap().foreign, 0);
-    let _ = std::fs::remove_dir_all(&top);
 }

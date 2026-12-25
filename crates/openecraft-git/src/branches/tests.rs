@@ -3,7 +3,7 @@ use crate::foreign::{foreign, Answers};
 use crate::testing::Repo;
 use openecraft_core::model::Project;
 use openecraft_core::sample::demo_project;
-use openecraft_core::store::{layout, split_folder, ProjectFolder};
+use openecraft_core::store::{layout, FolderStore, ProjectFolder, ProjectStore};
 
 /// A repository with the project in its first commit on `start`.
 fn repo(name: &str) -> Option<(Repo, String)> {
@@ -290,13 +290,13 @@ fn a_switch_stopped_in_the_files_puts_them_back() {
 fn a_split_project_is_switched_too() {
     let Some(repo) = Repo::new("branch-split") else { return };
     let index = repo.folder().join("p.oecp");
-    split_folder::save(&index, &demo_project()).unwrap();
+    let mut prj = demo_project();
+    FolderStore::create(&index, &prj).unwrap();
     repo.commit("first");
     repo.git(&["switch", "-q", "-c", "other"]);
-    let mut prj = demo_project();
     prj.pages[1].description = "Other".into();
-    split_folder::save(&index, &prj).unwrap();
+    FolderStore::open(&index).unwrap().save(&prj).unwrap();
     repo.commit("other");
     assert_eq!(switched(&repo, "p.oecp", &local("start")), DONE);
-    assert_ne!(split_folder::open_tracked(&index).unwrap().0.pages[1].description, "Other");
+    assert_ne!(FolderStore::open(&index).unwrap().load().unwrap().project.pages[1].description, "Other");
 }
