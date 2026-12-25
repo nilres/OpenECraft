@@ -1689,14 +1689,15 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     }
     openecraft_core::macros::import_properties(prj, &m, false);
-    let definitions = m.clip.symbol_defs.len();
     if m.kind == MacroKind::Page {
+        let definitions = m.clip.symbol_defs.len();
         let after = page_index(prj, page)?;
         let at = macros::insert_page(prj, after, &m, &values);
         return Ok(json!({ "page": prj.pages[at].name, "variant": m.main_variant(), "symbol_definitions": definitions }));
     }
     let page = editable(prj, page)?;
     let m = m.for_page(&prj.pages[page]);
+    let definitions = m.clip.symbol_defs.len();
     let ids = ops::paste(prj, page, &m.resolve(&values), at);
     let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
     let wires = macro_boxes::connect(prj, page, macro_box, &m, &ids, false);
@@ -1721,7 +1722,7 @@ fn plan_macro(prj: &mut Project, m: &macros::Macro, values: &std::collections::B
     for d in planned {
         if !s.devices.iter().any(|x| x.tag == d.tag) {
             added.push(d.tag.clone());
-            s.devices.push(d);
+            s.devices.push(openecraft_core::preplanning::unlinked(d));
         }
     }
     Ok(json!({ "segment": segment, "planned": added, "representation": macros::PREPLANNING }))
