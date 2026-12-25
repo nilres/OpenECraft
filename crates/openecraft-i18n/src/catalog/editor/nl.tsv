@@ -271,6 +271,7 @@ Arrow at the end	Pijl aan het eind
 Arrow at the start	Pijl aan het begin
 As a click on the page: a switch changes over, a push button is pressed for a moment	Zoals een klik op de pagina: een schakelaar schakelt om, een drukknop wordt kort ingedrukt
 As defined by the check	Zoals gedefinieerd door de controle
+As files beside the drawing	Als bestanden naast de tekening
 As in the project	Zoals in het project
 As set all year	Zoals het hele jaar ingesteld
 As set for the device	Zoals ingesteld voor het apparaat
@@ -361,6 +362,7 @@ Boundary	Grens
 Boxes	Dozen
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Uitschakelvermogen ten opzichte van de kortsluitstroom bij elk beveiligingsapparaat van het net, uitschakeling bij de laagste foutstroom aan het einde van de stroomkring, kortsluitvastheid van de kabels en selectiviteit met het voorgeschakelde apparaat.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brug: vier draden; de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende
+Bring forward	Naar voren
 Bring to front	Naar voorgrond
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Haalt de vensters van de deelvensters naar de monitor van het hoofdvenster (nadat een monitor is losgekoppeld)
 Build {}	Build {}
@@ -381,6 +383,8 @@ Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van 
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
 By tag order: the end whose device tag comes first	Op volgorde van codes: het uiteinde waarvan de apparaatcode eerst komt
 Byte order mark	Bytevolgordemarkering (BOM)
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD-programma's tonen een kader in plaats van een afbeelding, OpenECraft leest de afbeelding weer in
+CAD programs show the pictures and can move them	CAD-programma's tonen de afbeeldingen en kunnen ze verplaatsen
 CCF	CCF
 CSV or Excel	CSV of Excel
 CSV or JSON from another system; known numbers are updated	CSV of JSON uit een ander systeem; bekende nummers worden bijgewerkt
@@ -409,6 +413,8 @@ Card	Kaart
 Cards without station: {}	Kaarten zonder station: {}
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
+Centre on horizontal axis	Centreren op horizontale as
+Centre on vertical axis	Centreren op verticale as
 Chain: outgoing points to the next page, incoming points to the previous one	Keten: uitgaande punten naar de volgende pagina, inkomende naar de vorige
 Change project properties of the selected projects	Projecteigenschappen van de geselecteerde projecten wijzigen
 Change request	Wijzigingsverzoek
@@ -462,6 +468,7 @@ Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
+Choose a fill first: a shape without a fill needs its outline	Kies eerst een vulling: een vorm zonder vulling heeft zijn omtrek nodig
 Choose a model of the service	Kies een model van de dienst
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
@@ -506,6 +513,7 @@ Click start and end point	Klik op begin- en eindpunt
 Click start and end point, then a point on the arc	Klik op begin- en eindpunt en daarna op een punt op de boog
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Klik op het middelpunt, het beginpunt en het eindpunt van de sector (tegen de klok in) · Esc of rechtsklik om te beëindigen
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Klik op de hoekpunten; dubbelklik, Enter of rechtermuisklik beëindigt de lijn, een klik op het eerste punt sluit haar
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Klik op de hoekpunten; dubbelklik, Enter, rechtsklik of een klik op het eerste punt sluit de veelhoek
 Click the corners of a machine or building, double-click to finish	Klik op de hoeken van een machine of gebouw, dubbelklik om te voltooien
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik op de hoeken van de perceelgrens · klik op de eerste, dubbelklik of Enter: sluiten · Backspace: terug · Esc: stoppen
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik op de uiteinden van de binnenwanden; elke klik begint de volgende, uiteinden bij een wand klikken daarop vast. Esc, Enter of een dubbelklik beëindigt de reeks, nogmaals Esc het gereedschap.
@@ -548,10 +556,10 @@ Close door	Deur sluiten
 Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
-Closed / filled	Gesloten / gevuld
 Closed arrow	Gesloten pijl
 Closed curve	Gesloten kromme
 Closed segment	Afgesloten segment
+Closed shape	Gesloten vorm
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
@@ -730,7 +738,6 @@ Daylight of the plot	Daglicht van het perceel
 Daylight over the year	Daglicht over het jaar
 Dead	Spanningsloos
 Decimals	Decimalen
-Default	Standaard
 Default ({})	Standaard ({})
 Default for new projects	Standaard voor nieuwe projecten
 Default label	Standaardlabel
@@ -747,9 +754,7 @@ Delete air-termination rod	Opvangstaaf verwijderen
 Delete cable (its wires are removed from it)	Kabel verwijderen (de draden worden eruit verwijderd)
 Delete comment	Opmerking verwijderen
 Delete completely	Volledig verwijderen
-Delete connection point	Aansluitpunt verwijderen
 Delete earth electrode	Aardelektrode verwijderen
-Delete element	Element verwijderen
 Delete enclosure	Behuizing verwijderen
 Delete enclosure {} with everything placed in it?	Behuizing {} verwijderen met alles wat erin geplaatst is?
 Delete group	Groep verwijderen
@@ -1004,6 +1009,10 @@ Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in:
 Enter coordinates	Coördinaten invoeren
 Enter coordinates…	Coördinaten invoeren…
 Entry	Item
+Equal centre distances horizontally	Gelijke hartafstand horizontaal
+Equal centre distances vertically	Gelijke hartafstand verticaal
+Equal gaps horizontally	Gelijke tussenruimte horizontaal
+Equal gaps vertically	Gelijke tussenruimte verticaal
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Geschatte luchttemperatuur voor de montageplaat (verliesvermogen van de apparaten, klimaat)
 Estimated from the luminous flux of its part	Geschat uit de lichtstroom van zijn artikel
@@ -1077,6 +1086,8 @@ File of another system (connector)	Bestand van een ander systeem (connector)
 File {}	Bestand {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
+Fill and stroke	Vulling en streek
+Fill:	Vulling:
 Filled	Gevuld
 Filled arrow	Gevulde pijl
 Filter…	Filter…
@@ -1344,6 +1355,7 @@ In development: not released yet	In ontwikkeling: nog niet uitgebracht
 In emergency operation	In noodbedrijf
 In every section counting starts again after the section number (2.3.1).	In elke sectie begint de telling opnieuw na het sectienummer (2.3.1).
 In half of the hours	In de helft van de uren
+In one file with placeholders	In één bestand met plaatshouders
 In review	In beoordeling
 In strip order; PE and other non-numeric terminals keep their designation	In volgorde van de klemmenstrook; PE en andere niet-numerieke klemmen behouden hun benaming
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	In de browser werken alleen diensten die aanvragen van webpagina's toestaan (Anthropic doet dat; stel voor Ollama OLLAMA_ORIGINS in).
@@ -1994,6 +2006,7 @@ Optional	Optioneel
 Options	Opties
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
+Order	Volgorde
 Ordinary cable	Gewone kabel
 Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
@@ -2119,6 +2132,7 @@ Pick a room in the lighting view first	Kies eerst een ruimte in de verlichtingsw
 Pick a room or a luminaire in the lighting view	Kies een ruimte of een armatuur in de verlichtingsweergave
 Picks it in the lighting view	Kiest het in de verlichtingsweergave
 Picture of	Afbeelding van
+Pictures of the symbol	Afbeeldingen van het symbool
 Pie of a circle: centre, start point and end point	Cirkelsector: middelpunt, beginpunt en eindpunt
 Pin to the top of the list	Bovenaan de lijst vastmaken
 Pin-out	Pinbezetting
@@ -2188,7 +2202,6 @@ Points	Punten
 Points of the centre line	Punten van de hartlijn
 Polygon	Veelhoek
 Polyline	Polylijn
-Polyline / rectangle	Polylijn / rechthoek
 Port	Poort
 Port A	Poort A
 Port B	Poort B
@@ -2649,6 +2662,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
+Send backward	Naar achteren
 Send to back	Naar achtergrond
 Separator	Afscheider
 Separator text	Scheidingstekst
@@ -2852,6 +2866,7 @@ Strip along the walls that is no part of the working plane	Strook langs de wande
 Strip on the rail	Strook op de rail
 Strip {} mm	Strippen {} mm
 Strips / plugs	Stroken / stekkers
+Stroke:	Streek:
 Structure (IEC 81346)	Structuur (IEC 81346)
 Structure (function / location)…	Structuur (functie / locatie)…
 Structure box	Structuurkader
@@ -2907,7 +2922,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Synchroniseren
 Synchronize function texts	Functieteksten synchroniseren
 Synchronize project parts from database	Projectartikelen synchroniseren vanuit de database
-T Text	T Tekst
 T-connections	T-verbindingen
 Tab	Tab
 Table import failed: {}	Tabel importeren mislukt: {}
@@ -3246,6 +3260,7 @@ Title blocks, plot frames and page templates	Titelblokken, plotkaders en paginas
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Titelblokken, rapportschema's en plotkaders die alle projecten op de onderdelenserver delen (Onderdelen › Onderdelenserver)
 Title or standard, e.g. VDE 0100-600	Titel of norm, bijv. VDE 0100-600
 To do	Te doen
+To the element selected first	Ten opzichte van het eerst gekozen element
 Toggle corner direction while drawing wires	Hoekrichting wisselen bij het tekenen van draden
 Toggle routing around symbols (wire tool)	Routering om symbolen aan / uit (draadgereedschap)
 Too bright	Te helder
@@ -3880,10 +3895,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} slots, poorten {}
 {}: {} terminals renumbered	{}: {} klemmen opnieuw genummerd
 {}: {} wires, {} m wire in total	{}: {} draden, in totaal {} m draad
-— Line	— Lijn
-• Connection point	• Aansluitpunt
-○ Circle	○ Cirkel
-☐ Rect	☐ Rechthoek
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicten: sinds de laatste export gewijzigd in het project en in het andere systeem; aangevinkte conflicten worden overschreven
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Alle elementen zijn gemonteerd.
@@ -3901,7 +3912,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR-code
 ➕ Rectangle	➕ Rechthoek
 ➕ Text	➕ Tekst
-⬉ Select	⬉ Selecteren
 🌐 Parts server	🌐 Artikelserver
 📁 Project parts ({})	📁 Projectartikelen ({})
 📊 Fluid netlist	📊 Fluïdumnetlijst

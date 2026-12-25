@@ -1265,10 +1265,12 @@ fn wires_to_the_door_keep_their_layout_while_it_turns() {
             continue;
         }
         turned += 1;
-        // Its end on the door moves, the end on the plate does not; inside the enclosure
-        // the wire keeps its distance to the hinge.
+        // Its end on the door moves, the end on the plate does not; it keeps its distance to
+        // the hinge but where it bends over it, and does not come out through the side of the
+        // enclosure (the piece over the hinge did, turned about it part of the way).
         for (p, q) in a.iter().zip(b) {
-            assert!((off_hinge(*p) - off_hinge(*q)).abs() < 0.01 && (p[1] - q[1]).abs() < 0.01, "way {n} turns about the hinge: {p:?} {q:?}");
+            assert!((off_hinge(*p) - off_hinge(*q)).abs() < 0.01 || off_hinge(*p) < 70.0, "way {n} turns about the hinge: {p:?} {q:?}");
+            assert!((p[1] - q[1]).abs() < 0.01 && (q[2] > hinge[2] || q[0] > hinge[0]), "way {n}: {p:?} {q:?}");
         }
         assert!(a.iter().zip(b).any(|(p, q)| vec3::dist(*p, *q) > 10.0), "way {n} turns with the door");
         let jumper = matches!(t, routing_ui::RouteRef::Wire(wi) if an.wiring[*wi].on_door());
@@ -2831,7 +2833,9 @@ fn a_control_point_goes_on_the_wire_chosen_in_a_duct_and_its_error_is_told() {
     an = Analysis::build(&prj);
     frame(&mut ui, &mut prj, &an, vec![egui::Event::PointerMoved(egui::pos2(880.0, 990.0))]);
     assert_eq!(ui.wire_index(&an).map(|wi| an.wiring[wi].key()), Some(an.wiring[chosen].key()));
-    assert_eq!(ui.control_handles(&prj, &an).len(), 1);
+    // (Among those that keep the rest of its way.)
+    let points = prj.layout.control(&key).unwrap().points;
+    assert!(points.len() > 1 && ui.control_handles(&prj, &an).len() == points.len(), "{points:?}");
     // Moved into a device: once routed again the status tells why it is not passed.
     let t1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
     let (lo, hi) = panel::item_box(&prj.layout.enclosures[0], &t1);
@@ -3905,6 +3909,27 @@ fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
     }
 }
 
+/// At the screws on the rear of a push button on the door the sheath ends at its edge and the
+/// cores go on behind it, the one to the farther screw behind the other.
+#[test]
+fn the_cores_of_a_cable_come_to_the_rear_of_a_door_device_from_behind() {
+    // Up along the door (z: out of the device to its rear) to a housing from y 40 on, 50 deep.
+    let way = [[0.0, 0.0, 20.0], [0.0, 40.0, 20.0], [0.0, 40.0, 75.0], [0.0, 60.0, 75.0], [0.0, 60.0, 50.0]];
+    let out = [0.0, 0.0, 1.0];
+    let at = [([0.0, 67.0, 50.0], out), ([0.0, 53.0, 50.0], out)];
+    let (keep, tail, cores) = routing_ui::fan_behind(&way, &at, 2.0).unwrap();
+    assert!(keep == 1 && tail.len() == 1 && tail[0][1] < 40.0 && tail[0][1] > 30.0, "{keep} {tail:?}");
+    for (core, (tip, _)) in cores.iter().zip(&at) {
+        assert_eq!(core.last(), Some(tip));
+        let housed = |q: &[f32; 3]| q[1] > 40.0 && q[2] < 50.0;
+        assert!(core.windows(2).all(|s| (0..=20).all(|t| !housed(&std::array::from_fn(|k| s[0][k] + (s[1][k] - s[0][k]) * t as f32 / 20.0)))), "{core:?}");
+    }
+    let deepest = |c: &[[f32; 3]]| c.iter().map(|q| q[2]).fold(0.0, f32::max);
+    assert!(deepest(&cores[0]) > deepest(&cores[1]) + 2.0);
+    // Not where the connection points open along the door.
+    assert!(routing_ui::fan_behind(&way, &[(at[0].0, [0.0, -1.0, 0.0])], 2.0).is_none());
+}
+
 /// The cores that part at the device of a cable that is not stripped.
 #[test]
 fn the_cores_of_a_cable_that_fan_out_are_drawn_in_their_colours() {
@@ -3950,4 +3975,54 @@ fn the_views_of_the_layout_draw_nothing_dark_on_the_canvas_of_the_dark_theme() {
     let mut plan = PanelUi { view: View::Plan, ..Default::default() };
     draw("floor plan", &mut |ui, prj| plan.plan_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), room));
     draw("installation in the site plan", &mut |ui, prj| site_plan::paint_installation(ui, ui.max_rect(), prj, &site_plan::SitePlan::default(), &[], None));
+}
+
+#[test]
+fn the_context_menu_of_a_cable_duct_hides_the_covers_of_all_ducts() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    let ctx = egui::Context::default();
+    let mut time = 0.0;
+    let mut frame = |ui: &mut PanelUi, prj: &mut Project, events: Vec<egui::Event>| {
+        time += 0.5;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 1000.0))), time: Some(time), events, ..Default::default() };
+        ctx.run_ui(input, |ui_| ui.view_3d(ui_, &mut openecraft_core::engine::CopyOnWrite::direct(prj), 0, &an)).textures_delta.clear();
+    };
+    let click = |at, button| {
+        let press = move |pressed| vec![egui::Event::PointerButton { pos: at, button, pressed, modifiers: Default::default() }];
+        [vec![egui::Event::PointerMoved(at)], press(true), press(false), Vec::new()]
+    };
+    let menu = || ctx.memory(|m| m.areas().visible_layer_ids().into_iter().filter(|l| l.order == egui::Order::Foreground).find_map(|l| m.area_rect(l.id)));
+    frame(&mut ui, &mut prj, Vec::new());
+    // Right-clicked across the cabinet: on some places a duct, on others not.
+    let (mut on, mut off) = (None, None);
+    for n in 0..24 {
+        let at = egui::pos2(450.0, 150.0 + 30.0 * n as f32);
+        for events in click(at, egui::PointerButton::Secondary) {
+            frame(&mut ui, &mut prj, events);
+        }
+        // (Where a wire in the duct is picked, its entries come first.)
+        let seen = if ui.menu_on_duct && ui.route_menu.is_none() { &mut on } else if !ui.menu_on_duct { &mut off } else { &mut None };
+        seen.get_or_insert(at);
+        frame(&mut ui, &mut prj, vec![egui::Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() }]);
+        frame(&mut ui, &mut prj, Vec::new());
+    }
+    let (on, _) = (on.expect("a duct"), off.expect("no duct"));
+    // Its entry hides the covers of all ducts, and shows them again.
+    for open in [true, false] {
+        ui.menu_on_duct = false;
+        for events in click(on, egui::PointerButton::Secondary) {
+            frame(&mut ui, &mut prj, events);
+        }
+        assert!(ui.menu_on_duct);
+        let area = menu().expect("the menu");
+        for events in click(egui::pos2(area.min.x + 30.0, area.min.y + 14.0), egui::PointerButton::Primary) {
+            frame(&mut ui, &mut prj, events);
+        }
+        assert_eq!(ui.open_ducts, open);
+    }
+    // A device and a rail are no ducts.
+    let items = &prj.layout.enclosures[0].items;
+    assert!(items.iter().all(|i| PanelUi::covered_duct(&prj, (0, i.id)) == (i.kind == openecraft_core::panel::ItemKind::Duct)));
 }
