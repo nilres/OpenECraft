@@ -169,7 +169,10 @@ pub fn plugin_ask_window(held: &HeldBack, source: Option<&str>, ctx: &egui::Cont
             }
             fact(tr("Plugin folder"), one_line(&p.dir.display().to_string()));
             fact(tr("Signature"), q.unknown_key.as_ref().map_or_else(|| tr("No signature").to_string(), |k| tr_fmt!("Signed with a key that nobody here confirmed: {}", k)));
-            fact(tr("Command line"), command_line(&p.run));
+            // A WASM module starts no program.
+            if !p.run.is_empty() {
+                fact(tr("Command line"), command_line(&p.run));
+            }
             fact(tr("Digest"), q.digest.clone());
         });
         ui.add_space(4.0);

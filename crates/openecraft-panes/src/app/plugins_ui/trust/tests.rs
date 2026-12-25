@@ -193,3 +193,34 @@ fn the_pane_lists_the_plugins_not_started() {
     asks.answer(&held(&asks, &plugins), true, &mut plugins);
     assert!(drawn(&plugins).is_empty());
 }
+
+#[test]
+fn the_window_says_what_each_kind_of_plugin_may_do() {
+    use openecraft_api::trust::Abilities;
+    let tmp = Temp::new("abilities");
+    let (asks, plugins) = tmp.start();
+    let program = held(&asks, &plugins);
+    let shown = |held: &HeldBack| {
+        let screen_rect = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0)));
+        let ctx = egui::Context::default();
+        let mut all = Vec::new();
+        // The first frame of a window only measures it.
+        for time in [1.0, 1.1] {
+            let mut out = ctx.run_ui(egui::RawInput { screen_rect, time: Some(time), ..Default::default() }, |ui| _ = plugin_ask_window(held, None, ui.ctx()));
+            out.textures_delta.clear();
+            all = texts(&out.shapes).into_iter().map(|(t, _)| t).collect::<Vec<_>>();
+        }
+        all
+    };
+    let has = |all: &[String], text: &str| all.iter().any(|t| t == text);
+    let all = shown(&program);
+    assert!(has(&all, Abilities::Everything.text()) && has(&all, tr("Command line")), "{all:?}");
+    for (read, edit) in [(false, false), (true, false), (true, true)] {
+        let mut module = program.clone();
+        module.plugin.abilities = Abilities::Sandbox { read, edit };
+        module.plugin.run.clear();
+        let all = shown(&module);
+        assert!(has(&all, module.plugin.abilities.text()), "{all:?}");
+        assert!(!has(&all, Abilities::Everything.text()) && !has(&all, tr("Command line")), "{all:?}");
+    }
+}
