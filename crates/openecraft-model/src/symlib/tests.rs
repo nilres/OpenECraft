@@ -92,7 +92,7 @@ fn a_window_takes_what_it_encloses_and_a_crossing_one_what_it_touches() {
 
 #[test]
 fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
-    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0 };
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
     let at = |u: &UserSymbol, i: usize| hit_bounds(u, Hit::Prim(i)).expect("square");
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
 
@@ -110,7 +110,7 @@ fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
 
 #[test]
 fn centre_puts_the_others_on_the_middle_of_the_first_element_which_stays() {
-    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0 };
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
     let mut u = UserSymbol { prims: vec![square(0.0, 0.0), square(5.0, 9.0), square(20.0, 3.0)], ..Default::default() };
     align(&mut u, &group, Align::HCentre);
@@ -162,7 +162,7 @@ fn a_colour_and_width_change_the_hash_only_where_they_are_set() {
         h.finish()
     };
     let line = |color, width| Prim::Line { a: p(1.0, 2.0), b: p(3.0, 4.0), dashed: true, color, width };
-    let poly = |color, width| Prim::Poly { pts: vec![p(1.0, 2.0), p(3.0, 4.0)], closed: true, fill: false, color, width };
+    let poly = |color, width| Prim::Poly { pts: vec![p(1.0, 2.0), p(3.0, 4.0)], closed: true, fill: false, color, width, dashed: false, paint: Default::default() };
     let mut before = DefaultHasher::new();
     std::mem::discriminant(&line(None, 0.0)).hash(&mut before);
     for v in [1.0f32, 2.0, 3.0, 4.0] {
@@ -180,5 +180,70 @@ fn a_colour_and_width_change_the_hash_only_where_they_are_set() {
     let red = Some([255, 0, 0]);
     for (plain, coloured, wide) in [(line(None, 0.0), line(red, 0.0), line(None, 0.5)), (poly(None, 0.0), poly(red, 0.0), poly(None, 0.5))] {
         assert!(hash(&plain) != hash(&coloured) && hash(&plain) != hash(&wide) && hash(&coloured) != hash(&wide));
+    }
+}
+
+/// Projects and libraries keep their files and revisions: a shape without the new properties is written as before.
+#[test]
+fn a_shape_names_its_paint_only_where_it_is_set() {
+    use crate::symbols::Paint;
+    use std::hash::{DefaultHasher, Hasher};
+    let old = r#"{"Circle":{"c":{"x":1.0,"y":2.0},"r":3.0,"fill":true}}"#;
+    let plain: Prim = serde_json::from_str(old).expect("a circle of an older file");
+    assert_eq!(serde_json::to_string(&plain).expect("JSON"), old);
+    let hash = |prim: &Prim| {
+        let mut h = DefaultHasher::new();
+        hash_prim(prim, &mut h);
+        h.finish()
+    };
+    let circle = |width, dashed, paint| Prim::Circle { c: p(1.0, 2.0), r: 3.0, fill: true, color: None, width, dashed, paint };
+    let all = [
+        plain,
+        circle(0.5, false, Paint::default()),
+        circle(0.0, true, Paint::default()),
+        circle(0.0, false, Paint { fill_color: Some([1, 2, 3]), no_stroke: false }),
+        circle(0.0, false, Paint { fill_color: None, no_stroke: true }),
+    ];
+    let hashes: std::collections::BTreeSet<u64> = all.iter().map(hash).collect();
+    assert_eq!(hashes.len(), all.len());
+    for prim in &all {
+        let json = serde_json::to_string(prim).expect("JSON");
+        assert_eq!(&serde_json::from_str::<Prim>(&json).expect("a circle"), prim);
+    }
+    let parts = all[3].one_coloured();
+    assert!(matches!(parts.as_slice(), [Prim::Circle { fill: true, color: Some([1, 2, 3]), .. }, Prim::Circle { fill: false, color: None, .. }]), "{parts:?}");
+}
+
+#[test]
+fn distributed_centres_have_the_same_distance() {
+    let circle = |x: f32, r: f32| Prim::Circle { c: p(x, 1.0), r, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let mut u = UserSymbol { prims: vec![circle(20.0, 1.0), circle(0.0, 5.0), circle(3.0, 2.0)], ..Default::default() };
+    distribute_centres(&mut u, &[Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)], false);
+    assert_eq!(u.prims, [circle(20.0, 1.0), circle(0.0, 5.0), circle(10.0, 2.0)]);
+}
+
+#[test]
+fn graphics_move_in_the_drawing_order_and_keep_theirs() {
+    // Four circles over each other and, third, one far away.
+    let circle = |i: usize| Prim::Circle { c: p(if i == 2 { 90.0 } else { 0.0 }, 0.0), r: 1.0 + i as f32, fill: true, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let moved = |group: &[usize], to: Order| {
+        let mut u = UserSymbol { prims: (0..5).map(circle).collect(), ..Default::default() };
+        let hits: Vec<Hit> = group.iter().map(|&i| Hit::Prim(i)).chain([Hit::Pin(0)]).collect();
+        let new = reorder(&mut u, &hits, to);
+        for (old, &at) in new.iter().enumerate() {
+            assert_eq!(u.prims[at], circle(old), "the new index of graphic {old}");
+        }
+        let mut order = vec![0; 5];
+        new.iter().enumerate().for_each(|(old, &at)| order[at] = old);
+        order
+    };
+    assert_eq!(moved(&[2, 0], Order::Front), [1, 3, 4, 0, 2]);
+    assert_eq!(moved(&[4, 1], Order::Back), [1, 4, 0, 2, 3]);
+    assert_eq!(moved(&[0], Order::Forward), [1, 0, 2, 3, 4]);
+    assert_eq!(moved(&[1], Order::Forward), [0, 2, 3, 1, 4], "past the graphic it does not overlap");
+    assert_eq!(moved(&[3], Order::Backward), [0, 3, 1, 2, 4]);
+    assert_eq!(moved(&[0, 1], Order::Forward), [2, 3, 0, 1, 4]);
+    for (group, to) in [(&[4][..], Order::Forward), (&[0], Order::Backward), (&[2], Order::Forward), (&[], Order::Front), (&[0, 1, 2, 3, 4], Order::Back)] {
+        assert_eq!(moved(group, to), [0, 1, 2, 3, 4], "{group:?} {to:?}");
     }
 }
