@@ -475,7 +475,8 @@ ajoute ses premiers articles :
    ou une sous-marque `<Brand> by <Parent>`, y compris une chaîne à plusieurs niveaux
    (`Allen-Bradley by Rockwell Automation`, `SolaHD by Appleton by Emerson`). Ajouter
    les autres graphies du même fabricant à `ALIASES` lorsque les articles importés les
-   portent.
+   portent, le nom de la marque seul aussi (`SolaHD`) : de `MANUFACTURERS`, seul le nom
+   entier est reconnu.
 4. Utiliser ce préfixe dans chaque nouveau numéro d'article du fabricant (`HAG.HTG911H`).
 
 Le dossier du préfixe contient au plus 16 caractères ASCII. Préférer les lettres et les

@@ -475,7 +475,8 @@ añade sus primeros artículos:
    adquirida o una submarca como `<Brand> by <Parent>`, también en una cadena de varios
    niveles (`Allen-Bradley by Rockwell Automation`, `SolaHD by Appleton by Emerson`).
    Añadir otras grafías del mismo fabricante a `ALIASES` cuando los artículos importados
-   las lleven.
+   las lleven, también el nombre de la marca solo (`SolaHD`): de `MANUFACTURERS` solo se
+   reconoce el nombre completo.
 4. Usar ese prefijo en cada número de artículo nuevo del fabricante (`HAG.HTG911H`).
 
 La carpeta del prefijo admite como máximo 16 caracteres ASCII. Preferir letras y dígitos.

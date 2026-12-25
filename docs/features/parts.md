@@ -424,7 +424,8 @@ first parts:
 3. Add the code and the manufacturer name to `MANUFACTURERS`. Name an acquired brand or a
    sub-brand as `<Brand> by <Parent>`, including a multi-level chain
    (`Allen-Bradley by Rockwell Automation`, `SolaHD by Appleton by Emerson`). Add other
-   spellings of the same manufacturer to `ALIASES` when imported parts carry them.
+   spellings of the same manufacturer to `ALIASES` when imported parts carry them, the name
+   of the brand alone too (`SolaHD`): only the whole name in `MANUFACTURERS` is recognized.
 4. Use that prefix in every new part number of the manufacturer (`HAG.HTG911H`).
 
 The prefix folder holds at most 16 ASCII characters. Prefer letters and digits. Keep a

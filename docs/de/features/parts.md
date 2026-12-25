@@ -473,7 +473,8 @@ der seine ersten Artikel hinzufügt:
    Marke oder eine Untermarke als `<Brand> by <Parent>` benennen, auch bei einer
    mehrstufigen Kette (`Allen-Bradley by Rockwell Automation`,
    `SolaHD by Appleton by Emerson`). Andere Schreibweisen desselben Herstellers zu
-   `ALIASES` hinzufügen, wenn importierte Artikel sie tragen.
+   `ALIASES` hinzufügen, wenn importierte Artikel sie tragen, auch den Namen der Marke
+   allein (`SolaHD`): Aus `MANUFACTURERS` wird nur der ganze Name erkannt.
 4. Dieses Präfix in jeder neuen Artikelnummer des Herstellers verwenden (`HAG.HTG911H`).
 
 Der Präfixordner fasst höchstens 16 ASCII-Zeichen. Buchstaben und Ziffern bevorzugen.
