@@ -142,6 +142,7 @@ Actuators on the door	Manöverdon i dörren
 Add a command	Lägg till ett kommando
 Add a level	Lägg till nivå
 Add a spare terminal	Lägg till en reservplint
+Add a standard	Lägg till en standard
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
 Add an AI service	Lägg till en AI-tjänst
 Add control point	Lägg till stödpunkt
@@ -238,6 +239,7 @@ An archive (.oecz) is a ZIP file with the project, a manifest and the embedded d
 An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	En uppskattning för att dimensionera fläktar och kylaggregat (linjär värmebalans), inte verifieringen av temperaturstegringen enligt IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	En ingång eller utgång förblir som den är satt tills den frigörs, även med ett klick på dess symbol på sidan; en variabel i programmet skrivs en gång.
 An interruption point can have its own in its property Cross reference text	En avbrottspunkt kan ha en egen i egenskapen Korsreferenstext
+An item is taken from the first standard that has it, down to General. Drag a standard to reorder the list.	Ett objekt tas från den första standard som har det, ner till General. Dra en standard för att ordna om listan.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammal ritning som grafik på en ny schemasida (linjer, bågar, texter, block)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En öppen el-CAE-redigerare i EPLAN Electric P8:s anda.
 Another gesture for the same function	En till gest för samma funktion
@@ -271,6 +273,7 @@ Arrow at the end	Pil i slutet
 Arrow at the start	Pil i början
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som ett klick på sidan: en brytare slår om, en tryckknapp trycks in ett ögonblick
 As defined by the check	Som kontrollen definierar
+As files beside the drawing	Som filer bredvid ritningen
 As in the project	Som i projektet
 As set all year	Som inställt hela året
 As set for the device	Som inställt för enheten
@@ -361,6 +364,7 @@ Boundary	Gräns
 Boxes	Dosor
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brytförmåga mot kortslutningsströmmen vid varje skyddsdon i nätet, frånkoppling vid den lägsta felströmmen i slutet av dess krets, kablarnas kortslutningshållfasthet och selektivitet mot skyddsdonet före.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brygga: fyra ledare; förbindelsen kommer in på en sida och går till de tre andra, den motsatta sidan först
+Bring forward	Flytta framåt
 Bring to front	Flytta längst fram
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Hämtar panelernas fönster till huvudfönstrets skärm (efter att en skärm kopplats bort)
 Build {}	Bygge {}
@@ -381,6 +385,8 @@ Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för k
 By placement: the end placed first	Efter placering: änden som placerades först
 By tag order: the end whose device tag comes first	Efter beteckningsordning: änden vars apparatbeteckning kommer först
 Byte order mark	Byteordningsmarkering (BOM)
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD-program visar en ruta i stället för en bild, OpenECraft läser tillbaka bilden
+CAD programs show the pictures and can move them	CAD-program visar bilderna och kan flytta dem
 CCF	CCF
 CSV or Excel	CSV eller Excel
 CSV or JSON from another system; known numbers are updated	CSV eller JSON från ett annat system; kända nummer uppdateras
@@ -409,6 +415,8 @@ Card	Kort
 Cards without station: {}	Kort utan station: {}
 Cell temperatures of the strings	Celltemperaturer för strängarna
 Centre	Mitten
+Centre on horizontal axis	Centrera på den horisontella axeln
+Centre on vertical axis	Centrera på den vertikala axeln
 Chain: outgoing points to the next page, incoming points to the previous one	Kedja: utgående punkter till nästa sida, inkommande till föregående
 Change project properties of the selected projects	Ändra projektegenskaper för de markerade projekten
 Change request	Ändringsbegäran
@@ -462,6 +470,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
+Choose a fill first: a shape without a fill needs its outline	Välj först en fyllning: en form utan fyllning behöver sin kontur
 Choose a model of the service	Välj en modell från tjänsten
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
@@ -506,6 +515,7 @@ Click start and end point	Klicka på start- och slutpunkt
 Click start and end point, then a point on the arc	Klicka på start- och slutpunkt och sedan på en punkt på bågen
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Klicka på mittpunkten, startpunkten och slutpunkten för cirkelsektorn (moturs) · Esc eller högerklick avslutar
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Klicka på hörnpunkterna; dubbelklick, Enter eller högerklick avslutar linjen, ett klick på första punkten sluter den
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Klicka på hörnpunkterna; dubbelklick, Enter, högerklick eller ett klick på den första punkten sluter polygonen
 Click the corners of a machine or building, double-click to finish	Klicka på hörnen av en maskin eller byggnad, dubbelklicka för att avsluta
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klicka på tomtgränsens hörn · klicka på det första, dubbelklicka eller Enter: stäng · Backsteg: tillbaka · Esc: sluta
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klicka på innerväggarnas ändar; varje klick börjar nästa, ändar nära en vägg fäster mot den. Esc, Enter eller dubbelklick avslutar kedjan, Esc igen verktyget.
@@ -548,10 +558,10 @@ Close door	Stäng dörren
 Close page tab	Stäng sidflik
 Close project	Stäng projekt
 Close shared project	Stäng delat projekt
-Closed / filled	Sluten / fylld
 Closed arrow	Sluten pil
 Closed curve	Sluten kurva
 Closed segment	Spärrat avsnitt
+Closed shape	Sluten form
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
@@ -730,7 +740,6 @@ Daylight of the plot	Tomtens dagsljus
 Daylight over the year	Dagsljus över året
 Dead	Spänningslös
 Decimals	Decimaler
-Default	Standard
 Default ({})	Standard ({})
 Default for new projects	Standard för nya projekt
 Default label	Standardetikett
@@ -747,9 +756,7 @@ Delete air-termination rod	Ta bort spetsledare
 Delete cable (its wires are removed from it)	Ta bort kabel (dess ledningar tas bort från den)
 Delete comment	Ta bort kommentar
 Delete completely	Ta bort helt
-Delete connection point	Ta bort anslutningspunkt
 Delete earth electrode	Ta bort jordtag
-Delete element	Ta bort element
 Delete enclosure	Ta bort kapsling
 Delete enclosure {} with everything placed in it?	Ta bort kapslingen {} med allt som är placerat i den?
 Delete group	Ta bort grupp
@@ -1004,6 +1011,10 @@ Enter a user name: other users see it on your locks.	Ange ett användarnamn: and
 Enter coordinates	Ange koordinater
 Enter coordinates…	Ange koordinater…
 Entry	Post
+Equal centre distances horizontally	Lika centrumavstånd vågrätt
+Equal centre distances vertically	Lika centrumavstånd lodrätt
+Equal gaps horizontally	Lika mellanrum vågrätt
+Equal gaps vertically	Lika mellanrum lodrätt
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Uppskattad lufttemperatur framför monteringsplåten (apparaternas effektförlust, klimat)
 Estimated from the luminous flux of its part	Uppskattad utifrån ljusflödet för dess artikel
@@ -1077,8 +1088,11 @@ File of another system (connector)	Fil från ett annat system (anslutning)
 File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer från andra system (CSV, JSON, KiCad, FreeCAD)
 Fill	Fyll
+Fill and stroke	Fyllning och linje
+Fill:	Fyllning:
 Filled	Fylld
 Filled arrow	Fylld pil
+Filter by kind, key or standard	Filtrera på slag, nyckel eller standard
 Filter…	Filtrera…
 Find	Sök
 Find a command	Sök ett kommando
@@ -1092,6 +1106,7 @@ Fine	Fin
 Finish a wire, polyline, polygon or wall	Avsluta en ledning, polylinje, polygon eller vägg
 Finish or cancel the drawing, then back to selecting	Avsluta eller avbryt ritandet, sedan tillbaka till markering
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Avslutade ändringar i ett projekt som öppnats från projektservern sparas dit av sig själva; pågående inmatning sparas när den är avslutad. Lås behålls. Spara (Ctrl+S) sparar fortfarande direkt.
+First of the list	Första i listan
 First row	Första raden
 First value	Första värde
 Fit all plastic covers	Montera alla plastkåpor
@@ -1127,6 +1142,7 @@ Formula	Formel
 Formulas	Formler
 Form…	Formulär…
 Forward	Framåt
+Found in	Finns i
 Frame of all pages that do not choose one	Ram för alla sidor som inte väljer någon
 Free air	Fri förläggning
 Free air factor	Faktor för fri förläggning
@@ -1344,6 +1360,7 @@ In development: not released yet	Under utveckling: inte släppt ännu
 In emergency operation	Vid nöddrift
 In every section counting starts again after the section number (2.3.1).	I varje avsnitt börjar räkningen om efter avsnittsnumret (2.3.1).
 In half of the hours	Under hälften av timmarna
+In one file with placeholders	I en fil med platshållare
 In review	Under granskning
 In strip order; PE and other non-numeric terminals keep their designation	I plintradsordning; PE och andra icke-numeriska plintar behåller sin beteckning
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I webbläsaren fungerar bara tjänster som tillåter förfrågningar från webbsidor (Anthropic gör det; för Ollama ange OLLAMA_ORIGINS).
@@ -1409,6 +1426,8 @@ Items, devices, placements, connections, wires and documents in one JSON file fo
 Its label, function text and properties are those of the function; editing them here changes the function.	Etikett, funktionstext och egenskaper är funktionens; en ändring här ändrar funktionen.
 Its middle band is half as wide; a wider route is an open area or several routes	Dess mittband är hälften så brett; en bredare väg är en öppen yta eller flera vägar
 Its middle in the floor plan of the room	Dess mitt i rummets planritning
+Its newer items are offered	Dess nyare objekt erbjuds
+Its newer items are taken without asking	Dess nyare objekt tas utan att fråga
 Its pages and subsections go to the section above	Dess sidor och underavsnitt flyttas till avsnittet ovanför
 Its pages replace the pages taken out	Dess sidor ersätter de utlyfta sidorna
 Its wires take their values from the potential or the project default again	Dess ledningar får åter sina värden från potentialen eller projektets standard
@@ -1521,6 +1540,7 @@ Linked file	Länkad fil
 Linked to this request	Länkad till den här begäran
 Links between buildings	Förbindelser mellan byggnader
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter
+List for	Lista för
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
 Live	Spänningsförande
@@ -1750,6 +1770,7 @@ New scheme	Nytt schema
 New section	Nytt avsnitt
 New shaft	Nytt schakt
 New stair	Ny trappa
+New standard, e.g. acme	Ny standard, t.ex. acme
 New sub-page	Ny undersida
 New subsection	Nytt underavsnitt
 New swing frame	Ny svängram
@@ -1994,6 +2015,7 @@ Optional	Valfri
 Options	Alternativ
 Orbit direction	Rotationsriktning
 Orbit the 3D view	Rotera 3D-vyn
+Order	Ordning
 Ordinary cable	Vanlig kabel
 Origin	Ursprung
 Origin of the plant	Anläggningens origo
@@ -2119,8 +2141,10 @@ Pick a room in the lighting view first	Välj först ett rum i belysningsvyn
 Pick a room or a luminaire in the lighting view	Välj ett rum eller en armatur i belysningsvyn
 Picks it in the lighting view	Väljer den i belysningsvyn
 Picture of	Bild av
+Pictures of the symbol	Symbolens bilder
 Pie of a circle: centre, start point and end point	Cirkelsektor: mittpunkt, startpunkt och slutpunkt
 Pin to the top of the list	Fäst högst upp i listan
+Pin to {}	Fäst vid {}
 Pin-out	Stiftbeläggning
 Pinned at the project's revision	Fäst vid projektets revision
 Pipe run	Rörgata
@@ -2188,7 +2212,6 @@ Points	Punkter
 Points of the centre line	Mittlinjens punkter
 Polygon	Polygon
 Polyline	Polylinje
-Polyline / rectangle	Polylinje / rektangel
 Port	Port
 Port A	Port A
 Port B	Port B
@@ -2334,6 +2357,7 @@ Release without saving	Lås upp utan att spara
 Release: lock all pages	Frisläpp: lås alla sidor
 Released on {}	Släppt {}
 Released page – read only	Frisläppt sida – skrivskyddad
+Released pages drawn otherwise now: {}	Frisläppta sidor som nu ritas annorlunda: {}
 Released pages in it keep their names	Frisläppta sidor i det behåller sina namn
 Released pages keep their name.	Frisläppta sidor behåller sitt namn.
 Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Originalets frisläppta revisioner, kontrollpunkter, kommentarer, markeringar, godkännanden och ändringsbegäranden. Utan dem börjar kopian som ett nytt projekt.
@@ -2370,6 +2394,7 @@ Remove {}	Ta bort {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Ta bort {} från webbläsaren? Kopian där raderas med de ändringar som gjorts i den; det kan inte ångras.
 Remove {} old marks	Ta bort {} gamla markeringar
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
+Removes the list of this kind: its items are looked up in the project's list again	Tar bort listan för detta slag: dess objekt söks i projektets lista igen
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Removes the point	Tar bort punkten
@@ -2649,6 +2674,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Skicka
+Send backward	Flytta bakåt
 Send to back	Flytta längst bak
 Separator	Avskiljare
 Separator text	Avgränsartext
@@ -2818,6 +2844,7 @@ Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
 Standard symbols	Standardsymboler
 Standard workspaces	Standardarbetsytor
+Standards of the project, first match first: {}	Projektets standarder, första träffen först: {}
 Standing	Stående
 Standoff height	Distanshöjd
 Star a command in Plugin commands to pin it here	Markera ett kommando med stjärnan i Plugin-kommandon för att fästa det här
@@ -2852,6 +2879,7 @@ Strip along the walls that is no part of the working plane	Remsa längs väggarn
 Strip on the rail	Plintrad på skenan
 Strip {} mm	Skala av {} mm
 Strips / plugs	Plintrader / kontaktdon
+Stroke:	Linje:
 Structure (IEC 81346)	Struktur (IEC 81346)
 Structure (function / location)…	Struktur (funktion / placering)…
 Structure box	Strukturruta
@@ -2907,7 +2935,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Synkronisera
 Synchronize function texts	Synkronisera funktionstexter
 Synchronize project parts from database	Synkronisera projektartiklar från databasen
-T Text	T Text
 T-connections	T-förbindelser
 Tab	Tabb
 Table import failed: {}	Tabellimporten misslyckades: {}
@@ -2918,6 +2945,7 @@ Take off all plastic covers	Ta av alla plastkåpor
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Ta av plastkåporna på alla fält i fältrastren i varje kapsling: ramarna, skenorna och ledningsdragningen bakom dem syns; igen för att sätta på alla
 Take out a subproject	Lyft ut ett delprojekt
 Take out of the building	Ta ut ur byggnaden
+Take out of the list (its items stay)	Ta ur listan (dess objekt finns kvar)
 Take out {} pages…	Lyft ut {} sidor…
 Take over again	Ta över igen
 Take over cut lengths	Överför kaplängder
@@ -3078,6 +3106,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det öppna projektet är en lokal återställningskopia. Dess ändringar är inte sparade på projektservern; innan det delade projektet öppnas bestämmer du om de ska sparas lokalt eller förkastas.
 The open project keeps its own number of undo steps: {}	Det öppna projektet har ett eget antal ångra-steg: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Den öppna symbolen innehåller objekt: importera ritningen som en ny symbol eller lägg till den i den öppna symbolen?
+The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De ordnade standarder som projektets biblioteksobjekt söks i, listorna för enskilda slag och varje objekt med sin standard och fästning
 The page belongs to a switched-off option – read only	Sidan hör till ett avstängt alternativ – skrivskyddad
 The page has changed	Sidan har ändrats
 The page keeps this grid size; the other pages use yours	Sidan behåller den här rutnätsstorleken; de andra sidorna använder din
@@ -3134,6 +3163,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
+The project's list; a change here gives the kind a list of its own.	Projektets lista; en ändring här ger slaget en egen lista.
 The project's own page templates as a file	Projektets egna sidmallar som en fil
 The project's own title blocks	Projektets egna namnrutor
 The project's own title blocks and report schemes	Projektets egna namnrutor och rapportscheman
@@ -3246,6 +3276,7 @@ Title blocks, plot frames and page templates	Namnrutor, ritningsramar och sidmal
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Namnrutor, rapportscheman och ritningsramar som alla projekt delar på artikelservern (Artiklar › Artikelserver)
 Title or standard, e.g. VDE 0100-600	Titel eller standard, t.ex. VDE 0100-600
 To do	Att göra
+To the element selected first	Efter det först valda elementet
 Toggle corner direction while drawing wires	Växla hörnriktning när ledningar ritas
 Toggle routing around symbols (wire tool)	Växla dragning runt symboler (ledningsverktyg)
 Too bright	För ljust
@@ -3314,6 +3345,7 @@ Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
+Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
 Used	Används
 Used by {} pages	Används av {} sidor
@@ -3493,11 +3525,13 @@ Zoom in in the 3D view (held)	Zooma in i 3D-vyn (håll ned)
 Zoom out in the 3D view (held)	Zooma ut i 3D-vyn (håll ned)
 all	alla
 all cards	alla kort
+all kinds without a list of their own	alla slag utan egen lista
 all lines	alla rader
 all, or e.g. -X*, -W1	alla, eller t.ex. -X*, -W1
 all, or e.g. K, Q	alla, eller t.ex. K, Q
 along z	längs z
 always	alltid
+always last	alltid sist
 any	valfritt
 both ends	båda ändarna
 built-in	inbyggd
@@ -3564,6 +3598,7 @@ no electrical data of the module	inga elektriska data för modulen
 no rooms	inga rum
 no valid levels	inga giltiga våningar
 no wires	inga ledningar
+none (pinned to {})	ingen (fäst vid {})
 not defined	inte definierad
 not in the P&ID	inte i P&ID
 not in the library	inte i biblioteket
@@ -3624,6 +3659,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (locked by {})	{} (låst av {})
 {} (no such device)	{} (ingen sådan apparat)
 {} (not placed in the layout)	{} (inte placerad i layouten)
+{} (own list)	{} (egen lista)
+{} (pinned to {}, which does not have it)	{} (fäst vid {}, som inte har det)
+{} (pinned)	{} (fäst)
 {} (profile of the standard {})	{} (profil i standarden {})
 {} (project server, revision {})	{} (projektserver, revision {})
 {} (revision {})	{} (revision {})
@@ -3642,6 +3680,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} addresses changed	{} adresser ändrade
 {} air-termination rods	{} spetsledare
 {} already exists on the project server.	{} finns redan på projektservern.
+{} and the shipped symbols	{} och de medföljande symbolerna
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} är inte projektfiler: släpp en projektfil (.oec, .oecz) för att öppna den; en mapp öppnas med Arkiv › Öppna
 {} are not projects: drop a project file or folder to open one	{} är inte projekt: släpp en projektfil eller projektmapp för att öppna den
 {} at {}, {}	{} kl. {}, {}
@@ -3849,6 +3888,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	{} ledningar, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} dras genom sina stödpunkter: {} mm
 {} {} of building {}	{} {} i byggnad {}
+{} {}: {} instead of {}	{} {}: {} i stället för {}
+{} {}: {} instead of {}, in the report blocks {}	{} {}: {} i stället för {}, i rapportblocken {}
+{} {}: {} instead of {}, on the pages {}	{} {}: {} i stället för {}, på sidorna {}
 {} °C (max. {} °C)	{} °C (max. {} °C)
 {} °C (max.)	{} °C (max.)
 {} × {} = {}, {}	{} × {} = {}, {}
@@ -3880,10 +3922,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} kortplatser, portar {}
 {}: {} terminals renumbered	{}: {} plintar omnumrerade
 {}: {} wires, {} m wire in total	{}: {} ledningar, totalt {} m ledning
-— Line	— Linje
-• Connection point	• Anslutningspunkt
-○ Circle	○ Cirkel
-☐ Rect	☐ Rektangel
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikter: ändrade i projektet och i det andra systemet sedan den senaste exporten; markerade konflikter skrivs över
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Alla objekt är monterade.
@@ -3901,7 +3939,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR-kod
 ➕ Rectangle	➕ Rektangel
 ➕ Text	➕ Text
-⬉ Select	⬉ Markera
 🌐 Parts server	🌐 Artikelserver
 📁 Project parts ({})	📁 Projektartiklar ({})
 📊 Fluid netlist	📊 Fluidnätlista
