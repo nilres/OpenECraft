@@ -1,8 +1,9 @@
 //! Who wrote what (roadmap 2.40, AG-23 in `docs/architecture/operations.md`): the writes of every
 //! client not undone since the last rebase or replace, per target in their order. A step of a client
 //! cannot be undone when another client wrote a property it wrote later: undo would take back the
-//! other's change too. Kept in memory; a reopened folder seeds it from its history (roadmap 3.15,
-//! [`super::resume`]), whose writes name their author and time ([`Who`]).
+//! other's change too. Only a cache of the session: a reopened folder seeds it from its history
+//! (roadmap 3.15, [`super::resume`]), whose writes name their author and time ([`Who`]), and a rebase
+//! moves what it knows into the steps ([`Txn::overwritten`]).
 
 use std::collections::HashMap;
 use std::fmt;
@@ -13,7 +14,7 @@ use crate::model::Project;
 
 use super::object::{PropRef, TypedOp};
 use super::op::Op;
-use super::resume::{Who, ELSEWHERE};
+use super::resume::{Who, ELSEWHERE, UNKNOWN};
 use super::txn::{ClientId, Txn};
 
 /// What an operation writes, as far as undo goes.
@@ -114,8 +115,16 @@ fn txn_writes(txn: &Txn) -> impl Iterator<Item = Write> + '_ {
 }
 
 /// Whether two writes of one target meet: one of them writes it whole, or both the same property.
-fn meets(a: Option<PropRef>, b: Option<PropRef>) -> bool {
+pub(super) fn meets(a: Option<PropRef>, b: Option<PropRef>) -> bool {
     a.is_none() || b.is_none() || a == b
+}
+
+/// Adds `c` to `out`, once per client and property: the latest write of a client names it.
+pub(super) fn note(out: &mut Vec<Conflict>, c: Conflict) {
+    match out.iter_mut().find(|o| (&o.target, o.prop, o.by) == (&c.target, c.prop, c.by)) {
+        Some(o) => o.who = c.who,
+        None => out.push(c),
+    }
 }
 
 /// A write noted: its client, property, number and where in `Writers::whos` its author is.
@@ -197,6 +206,11 @@ impl Writers {
         self.find(txn.client, txn_writes(txn), Some(since))
     }
 
+    /// [`Writers::redo_conflicts`] of one op of a step of `client`.
+    pub fn op_redo_conflicts(&self, client: ClientId, op: &Op, since: u64) -> Vec<Conflict> {
+        self.find(client, writes(op).into_iter(), Some(since))
+    }
+
     /// The number of the last write noted: what came after it is newer.
     pub fn mark(&self) -> u64 {
         self.n
@@ -215,12 +229,7 @@ impl Writers {
                     continue;
                 }
                 let who = at.and_then(|i| self.whos.get(i as usize)).cloned();
-                let c = Conflict { target: w.target.clone(), prop: prop.or(w.prop), by, who };
-                match out.iter_mut().find(|o| (&o.target, o.prop, o.by) == (&c.target, c.prop, c.by)) {
-                    // The latest write of a client names it.
-                    Some(o) => o.who = c.who,
-                    None => out.push(c),
-                }
+                note(&mut out, Conflict { target: w.target.clone(), prop: prop.or(w.prop), by, who });
             }
         }
         out
@@ -250,6 +259,7 @@ fn names(conflicts: &[Conflict], prj: &Project) -> (String, String) {
         let client = || u16::try_from(number).ok().and_then(|n| prj.clients.get(n)).map(|cl| cl.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| number.to_string());
         let name = match &c.who {
             Some(w) if !w.author.is_empty() => w.author.clone(),
+            _ if c.by == UNKNOWN => openecraft_i18n::tr("another program or user").to_string(),
             _ => client(),
         };
         let time = c.who.as_ref().and_then(|w| Some((w.time.get(..10)?, w.time.get(11..16)?)));

@@ -120,6 +120,37 @@ fn sides(p: &Project, op: &TypedOp) -> (Option<Json>, Option<Json>) {
     }
 }
 
+/// Whether the target of `op` differs between `a` and `b`.
+pub fn differs(op: &TypedOp, a: &Project, b: &Project) -> bool {
+    sides(a, op).0 != sides(b, op).0
+}
+
+/// Whether what a step changed of the target of `op`, from its state `was[0]` to `was[1]`, is still all changed from
+/// `is[0]` to `is[1]`, the states with the changes of others in them; an object made or deleted must be the same.
+pub(super) fn still_changes(op: &TypedOp, was: [&Project; 2], is: [&Project; 2]) -> bool {
+    let [from, to] = was.map(|p| sides(p, op).0);
+    let now = is.map(|p| sides(p, op).0);
+    if from.is_none() || to.is_none() {
+        return [from, to] == now;
+    }
+    let (mut before, mut after) = (Vec::new(), Vec::new());
+    changed_paths(from.as_ref(), to.as_ref(), "", &mut before);
+    changed_paths(now[0].as_ref(), now[1].as_ref(), "", &mut after);
+    before.iter().all(|p| after.contains(p))
+}
+
+/// The paths of the values that differ between `a` and `b`, as [`merge_json`] parts them.
+fn changed_paths(a: Option<&Json>, b: Option<&Json>, path: &str, out: &mut Vec<String>) {
+    match (a, b) {
+        _ if a == b => {}
+        (Some(Json::Object(x)), Some(Json::Object(y))) => {
+            let keys: std::collections::BTreeSet<&String> = x.keys().chain(y.keys()).collect();
+            keys.into_iter().for_each(|key| changed_paths(x.get(key), y.get(key), &format!("{path}/{}", path_key(key)), out));
+        }
+        _ => out.push(path.to_string()),
+    }
+}
+
 /// A value of a property as JSON without the name of its kind (`{"text": "A"}` is `"A"`).
 fn value(v: &Value) -> Option<Json> {
     match json(v)? {
