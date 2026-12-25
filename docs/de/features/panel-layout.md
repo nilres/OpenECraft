@@ -1673,7 +1673,10 @@ Höhe des letzten Punkts auf der Tür und lang genug für die ganz herumgedrehte
 *Schleife am Türscharnier berechnen* in den Verlegeregeln (`hinge_loop` von
 `routing_rules`, in einem neuen Projekt aus) läuft jede Leitung zur Tür dort gerade aus
 ihrem Anschluss und in einer solchen Schleife; ohne sie zählt die Schleife einer nicht von
-Hand verlegten Leitung 150 mm. Punkte
+Hand verlegten Leitung 150 mm. Ein Kabel zu einem Betriebsmittel auf der Tür läuft ebenso
+über die Tür und um das Scharnier, durch die Kabelkanäle dort, und sein Mantel lässt sich auf
+der Tür absetzen. In der 3D-Ansicht werden die Punkte auf der Tür bei geöffneter Tür auf ihr
+gesetzt, hinzugefügt und gezogen. Punkte
 im Schrank sind nicht möglich, wo sie in ein weiteres Gehäuse läuft (die Verlegung meldet
 dafür einen Fehler). Einen Stützpunkt ziehen, um
 ihn zu verschieben: in der Vorderansicht auf der gezeigten Fläche (er behält seinen
@@ -1751,9 +1754,8 @@ eine Verlegung nur auf einem Teil ihres Wegs neben der anderen laufen. Die beide
 sind Stützpunkte, die sich verschieben lassen wie die übrigen; sie liegen dort, wo ihnen
 die andere Verlegung am nächsten kommt, auch wenn diese anders verlegt wird. Stützpunkte
 davor und danach sind ihre eigenen. Einer auf dem Stück neben der anderen Verlegung
-beendet das Folgen: Sie behält ihren Weg als Stützpunkte. Eine Leitung zur Tür kann einer
-anderen auf der Tür folgen, im Schrank oder beides; ab und bis wo, wird per Befehl
-festgelegt.
+beendet das Folgen: Sie behält ihren Weg als Stützpunkte. Eine Leitung oder ein Kabel
+zur Tür kann einer anderen Verlegung auf der Tür folgen, im Schrank oder beides.
 
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
 der Punkt von ihr abgehoben ist) oder `duct` und `side`, `add_control_point` auch `before` und `slant`;
@@ -1771,7 +1773,8 @@ Eine Leitung wird mit ihren Enden in beliebiger Reihenfolge oder mit ihrer Numme
 Auch eine Leitung oder ein Kabel, für das die automatische Verlegung keinen Weg findet,
 lässt sich von Hand verlegen. Wo der Platz für den Biegeradius fehlt oder nur ein langer Umweg bliebe, wird mit einem
 kleineren verlegt, und eine Meldung nennt ihn (`laid_radius_mm` in den Antworten der
-Befehle).
+Befehle). Macht ein Teilstück trotzdem einen Umweg, weil die Bögen an seinen Stützpunkten auf dem
+kurzen Weg keinen Platz haben, nennt eine Meldung dieses Teilstück.
 
 **Ein Kabel abmanteln.** Ein Kabel, das für die Schlitze eines Kabelkanals zu dick ist, kann
 vor dem Gerät enden: *Ab hier abmanteln* im Kontextmenü eines Kabels lässt seinen Mantel dort

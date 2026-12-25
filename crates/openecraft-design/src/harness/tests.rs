@@ -2,9 +2,8 @@ use super::*;
 use crate::model::{Page, PageKind, SymbolInst};
 
 /// [`keep_assigned`] trying every pair of points, nearest first, as before the pairs were found by name.
-fn every_pair(prj: &Project, assigned: &HashSet<[String; 2]>, pins: Vec<PinRef>) -> Vec<PinRef> {
+fn every_pair(prj: &Project, assigned: &HashMap<ConnectionKey, String>, pins: Vec<PinRef>) -> Vec<PinRef> {
     let n = pins.len();
-    let names: Vec<String> = pins.iter().map(|&p| pin_designation(prj, p)).collect();
     fn root(group: &mut [usize], mut i: usize) -> usize {
         while group[i] != i {
             i = group[i];
@@ -16,7 +15,7 @@ fn every_pair(prj: &Project, assigned: &HashSet<[String; 2]>, pins: Vec<PinRef>)
     for d in 1..n {
         for i in 0..n - d {
             let j = i + d;
-            if links[i].len() < 2 && links[j].len() < 2 && assigned.contains(&key(&names[i], &names[j])) {
+            if links[i].len() < 2 && links[j].len() < 2 && assigned.contains_key(&crate::netlist::connection_key(prj, pins[i], pins[j])) {
                 let (ri, rj) = (root(&mut group, i), root(&mut group, j));
                 if ri != rj {
                     group[ri] = rj;
@@ -64,13 +63,12 @@ fn the_points_assigned_to_a_harness_keep_together_as_when_every_pair_was_tried()
         prj.pages[0].symbols.push(SymbolInst { id: 10 + i as u64, sym: "coil".into(), tag: tag.to_string(), ..Default::default() });
     }
     let pins: Vec<PinRef> = (0..12).map(|sym| PinRef { page: 0, sym, pin: 0 }).collect();
-    let names: Vec<String> = pins.iter().map(|&p| pin_designation(&prj, p)).collect();
-    let pair = |a: usize, b: usize| key(&names[a], &names[b]);
+    let pair = |a: usize, b: usize| (crate::netlist::connection_key(&prj, pins[a], pins[b]), "W1".to_string());
     for assigned in [
-        HashSet::from([pair(0, 3), pair(3, 7), pair(1, 2)]),
-        HashSet::from([pair(1, 4), pair(4, 9), pair(9, 10), pair(0, 11), pair(2, 6)]),
-        HashSet::from([pair(5, 6), pair(6, 7), pair(7, 5), pair(1, 8)]),
-        HashSet::from([pair(0, 1)]),
+        HashMap::from([pair(0, 3), pair(3, 7), pair(1, 2)]),
+        HashMap::from([pair(1, 4), pair(4, 9), pair(9, 10), pair(0, 11), pair(2, 6)]),
+        HashMap::from([pair(5, 6), pair(6, 7), pair(7, 5), pair(1, 8)]),
+        HashMap::from([pair(0, 1)]),
     ] {
         let kept = keep_assigned(&prj, &assigned, pins.clone());
         assert_eq!(kept, every_pair(&prj, &assigned, pins.clone()), "{assigned:?}");
