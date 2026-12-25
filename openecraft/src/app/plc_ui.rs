@@ -317,7 +317,7 @@ impl App {
                             self.session.prj.plc.leave_station(&mut data);
                         }
                         if data != before {
-                            actions.push(Action::Card(m.card.clone(), data));
+                            actions.push(Action::Card(m.card.clone(), Box::new(data)));
                         }
                         ui.end_row();
                     }
@@ -667,7 +667,7 @@ impl App {
                 _ = self.plc_run(ctx, "remove_rack", json!({ "station": station, "number": number }));
             }
             Action::Card(card, data) => {
-                if let Err(e) = open_card(&mut self.session, &card, data) {
+                if let Err(e) = open_card(&mut self.session, &card, *data) {
                     self.notify_error(ctx, e);
                 }
             }
