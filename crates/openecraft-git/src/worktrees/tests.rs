@@ -83,6 +83,36 @@ fn a_branch_gets_a_folder_beside_the_repository() {
     assert_eq!(b.trees().len(), 1);
 }
 
+/// git names the git folder of a submodule as its main work tree, which lies within the one of the repository around it.
+#[test]
+fn a_submodule_gets_the_folder_beside_its_own() {
+    let Some(mut b) = Beside::new("tree-submodule") else { return };
+    let outer = b.around.join("outer");
+    git(&b.around, &["init", "-q", "outer"], None).unwrap();
+    git(&outer, &["-c", "protocol.file.allow=always", "submodule", "--quiet", "add", "../repo", "sub"], None).unwrap();
+    b.repo = outer.join("sub");
+    b.git(&["config", "core.hooksPath", "no-hooks"]);
+    assert!(b.repo.join(".git").is_file() && b.trees().is_empty());
+    let made = b.create("agent").unwrap();
+    assert_eq!(resolved_path(&made.folder), resolved_path(&outer.join("sub-agent").join("a plant")));
+    let there = trees(&made.folder).unwrap();
+    assert!(there.len() == 1 && there[0].main && resolved_path(&there[0].folder) == resolved_path(&b.dir()), "{there:?}");
+    b.remove(&b.trees()[0].top).unwrap();
+    assert!(b.trees().is_empty() && b.dir().join(&b.entry).exists());
+}
+
+/// With a git folder elsewhere nothing leads from another work tree to the main one.
+#[test]
+fn a_main_work_tree_nobody_knows_is_not_listed() {
+    let Some(b) = Beside::new("tree-separate") else { return };
+    b.git(&["init", "-q", "--separate-git-dir=../apart.git"]);
+    assert!(b.trees().is_empty());
+    let made = b.create("agent").unwrap();
+    assert_eq!(resolved_path(&made.folder), resolved_path(&b.around.join("repo-agent").join("a plant")));
+    assert!(trees(&made.folder).unwrap().is_empty());
+    assert_eq!(beside(&made.folder, "more").unwrap().file_name().unwrap(), "repo-agent-more");
+}
+
 #[test]
 fn only_a_work_tree_with_nothing_to_lose_is_removed() {
     let Some(b) = Beside::new("tree-remove") else { return };

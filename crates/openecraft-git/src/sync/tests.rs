@@ -492,6 +492,25 @@ fn a_hook_a_pull_brings_is_asked_about_before_it_runs() {
     assert_eq!((ran(&repo), repo.git(&["rev-parse", "HEAD"])), (vec!["post-merge".to_string()], theirs));
 }
 
+/// The hook is a link in the folder of git to a file only the other side has.
+#[test]
+fn a_hook_that_links_to_a_file_a_pull_brings_is_asked_about() {
+    let hooks = ["post-merge"];
+    let Some((repo, entry)) = repo_with_hooks("sync-link-hook", &hooks) else { return };
+    let own = repo.own_hooks();
+    std::fs::create_dir_all(&own).unwrap();
+    let (target, link) = (Path::new("../../.githooks/post-merge"), own.join("post-merge"));
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+    #[cfg(windows)]
+    if std::os::windows::fs::symlink_file(target, link).is_err() {
+        eprintln!("skipped: no right to make links on this computer");
+        return;
+    }
+    assert!(matches!(asked_then_merged(&repo, &entry, &hooks), Merged::Done { note: None, .. }));
+    assert_eq!(ran(&repo), hooks);
+}
+
 /// A merge with a commit: all of its hooks run, once, after the yes.
 #[test]
 fn the_hooks_of_a_merge_are_asked_about_and_none_is_left_out() {

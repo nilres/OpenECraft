@@ -90,16 +90,21 @@ pub fn foreign(dir: &Path, program: Option<&Program>) -> Result<Question, String
     Ok(Question { repository: display_path(&common), items })
 }
 
-/// Whether git can bring other hooks when it changes the files of the work tree `top`: the folder of the hooks, or a file
-/// a hook links to, is one of them. A folder that is not there yet counts, as git can make it.
+/// Whether git can bring other hooks when it changes the files of the work tree `top`: the folder of the hooks is one of
+/// them, or it or one in it is a link, which can lead through the work tree also where it leads to nothing yet or out of
+/// it again. A folder that is not there yet counts, as git can make it.
 pub(crate) fn hooks_can_change(top: &Path) -> Result<bool, String> {
-    let named = git_path(top, "hooks")?;
+    // Without a slash at the end, which would follow a link.
+    let named: PathBuf = git_path(top, "hooks")?.components().collect();
     let common = resolved_path(&top.join(rev_parse(top, "--git-common-dir")?));
     let (hooks, tree) = (resolved_path(&named), resolved_path(top));
-    let stays = |path: &Path| path.exists() && (path.starts_with(&common) || !path.starts_with(&tree));
+    let stays = hooks.exists() && (hooks.starts_with(&common) || !hooks.starts_with(&tree));
     // A link in the work tree that leads out of it can become a folder.
     let in_tree = named.strip_prefix(top).is_ok_and(|rest| !rest.starts_with(".git"));
-    Ok(in_tree || !stays(&hooks) || !hook_files(&hooks)?.iter().all(|(_, file)| stays(&resolved_path(file))))
+    if in_tree || !stays || named.is_symlink() {
+        return Ok(true);
+    }
+    Ok(hooks.is_dir() && Native.list(&hooks).map_err(|e| cannot(&hooks, &e))?.iter().any(|entry| entry.stat.is_link))
 }
 
 /// Refuses to bring the files `names` into the work tree `top` where the settings of the repository include one of them:

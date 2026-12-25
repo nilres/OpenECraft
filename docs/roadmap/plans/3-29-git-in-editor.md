@@ -193,7 +193,8 @@ As built:
 - While git merges, the session writes nothing (`Session::hold_for_merge`); edits go to the journal. Afterwards it reads the
   files again and makes the edits since on them (`replay::redo`), before anything is folded. A split project does the same
   and keeps the edits for the next Save. A window that follows another program does not pull; it fetches and pushes.
-- **A pull runs no hook it brings before the user allowed it.** Where the hooks lie in the work tree, the pull is made once without
+- **A pull runs no hook it brings before the user allowed it.** Where the hooks lie in the work tree, or one of them or their
+  folder is a link (it can lead to a file that only the pull brings), the pull is made once without
   hooks and without a commit, the hooks of the merged files are compared with the answers, and it is taken back. Allowed as they
   are then, the pull is made again as always, and git runs all of its hooks; else the question comes, with the commit to read them
   in, and nothing was pulled. Taking a merge back runs no hook of the work tree.
@@ -308,10 +309,10 @@ Left of PR 9:
   reads a repository that names some itself.
 - The question covers what git starts. A script of the work tree that an allowed setting or hook calls can change with a
   pull and is not asked about again. The hooks of a remote in a folder can change too: its address is what was allowed.
-- With hooks in the work tree a pull changes the files, puts them back and changes them again, and one that only moves the branch
+- With hooks in the work tree, or a link among the hooks, a pull changes the files, puts them back and changes them again, and one that only moves the branch
   on is refused, too, while other files are staged.
 - A merge started with git in a terminal runs its hooks as git does.
-- With hooks in the work tree a switch runs `post-checkout` only, not `post-index-change` or `reference-transaction`, and needs
+- With hooks in the work tree, or a link among the hooks, a switch runs `post-checkout` only, not `post-index-change` or `reference-transaction`, and needs
   git 2.36 for it; an older one says so in a note.
 - The hook `pre-commit` writes waiting changes into the files but not into the commit under way: a commit from a terminal
   has what was staged before, and the rest shows as not committed. The editor writes them before it stages (PR 4).
@@ -329,6 +330,9 @@ Left of PR 9:
 - The project branches of 3.12 (`branches/`) are not in git and stay beside the files on every git branch.
 - In a partial clone a branch whose files were never fetched is not switched to: nothing is fetched to look at it first.
 - The pane starts no agent: the folder is given to its MCP server by hand. An agent has no command for work trees.
+- The new work tree of a submodule lies beside the submodule, so the repository around it shows it as a file not committed.
+- Where the git folder was put elsewhere (`git init --separate-git-dir`), git does not tell a linked work tree where the main one
+  is: it is not listed there, and a new one lies beside the linked one.
 - A work tree whose folder was deleted by hand keeps its number until `git worktree prune`.
 - Two clones on one computer still share a client number.
 - Until PR 7 a conflict is resolved with git or the merge is taken back. A project closed and opened again during such a merge is

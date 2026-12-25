@@ -33,7 +33,7 @@ struct Listed {
     branch: Option<String>,
     bare: bool,
     locked: bool,
-    /// Its folder is gone.
+    /// Its folder is gone, or git does not tell where it is.
     gone: bool,
 }
 
@@ -66,6 +66,15 @@ fn listed(dir: &Path) -> Result<Vec<Listed>, String> {
             _ => {}
         }
     }
+    let common = dir.join(rev_parse(dir, "--git-common-dir")?);
+    if let Some(main) = found.first_mut().filter(|main| !main.bare && resolved_path(&main.top) == resolved_path(&common)) {
+        // The git folder lies elsewhere, as that of a submodule, and git names it in place of the work tree.
+        let here = resolved_path(&dir.join(rev_parse(dir, "--git-dir")?)) == resolved_path(&common);
+        match rev_parse(if here { dir } else { &common }, "--show-toplevel") {
+            Ok(top) => main.top = PathBuf::from(top),
+            Err(_) => main.gone = true,
+        }
+    }
     Ok(found)
 }
 
@@ -76,9 +85,11 @@ pub fn trees(dir: &Path) -> Result<Vec<Tree>, String> {
     Ok(all.map(|(at, tree)| Tree { folder: tree.top.join(prefix.trim_end_matches('/')), top: tree.top, branch: tree.branch, main: at == 0 }).collect())
 }
 
-/// The folder of the work tree for the branch `name`: beside the repository, by the names of both.
+/// The folder of the work tree for the branch `name`: beside the repository, by the names of both. Where nobody knows the
+/// main work tree, beside that of `dir`.
 fn beside(dir: &Path, name: &str) -> Result<PathBuf, String> {
-    let main = listed(dir)?.into_iter().next().ok_or_else(|| tr("The repository has no folder of its own").to_string())?.top;
+    let main = listed(dir)?.into_iter().next().ok_or_else(|| tr("The repository has no folder of its own").to_string())?;
+    let main = if main.gone { PathBuf::from(rev_parse(dir, "--show-toplevel")?) } else { main.top };
     let (Some(parent), Some(repository)) = (main.parent(), main.file_name()) else {
         return Err(tr_fmt!("There is no folder beside {}", display_path(&main)));
     };
