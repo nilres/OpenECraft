@@ -6,7 +6,7 @@
 
 use super::grid::{self, Request, Space, Way, PASSED};
 use super::{Routing, RouteKind, RoutingRules};
-use crate::model::routing3d::ControlPoint;
+use crate::model::routing3d::{joint_stretches, ControlPoint, Joint};
 use crate::model::Project;
 use crate::panel;
 use crate::parts::vec3::{add, dist, scale, sub, V3};
@@ -313,7 +313,8 @@ pub fn move_control(prj: &mut Project, key: &str, index: usize, at: V3) -> Resul
 }
 
 /// Removes control point `index` of route `key`; all of them for `None`: it is laid by the
-/// automatic routing again and follows no other route. Returns how many were removed.
+/// automatic routing again and follows no other route. Of a route that runs beside several others
+/// the stretch goes that cannot be told from the next one without the point. Returns how many were removed.
 pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Result<usize, String> {
     let Some(mut c) = prj.layout.control(key) else {
         return match index {
@@ -330,13 +331,27 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
                 Some(next) => next.slant &= slant,
                 None => c.slant_end &= slant,
             }
-            c.points.remove(i);
+            let mut stretches = joint_stretches(&c.points);
+            let (stretch, joint) = (stretches.remove(i), c.points.remove(i).joint);
+            let before = c.points.len();
+            if let (Some(k), false) = (stretch, c.then.is_empty()) {
+                let needed = if joint == Some(Joint::From) { k > 0 } else { k < c.then.len() };
+                if needed {
+                    c.points = c.points.iter().zip(&stretches).filter(|(_, s)| **s != Some(k)).map(|(p, _)| *p).collect();
+                    if k == 0 {
+                        c.follow = Some(c.then.remove(0));
+                    } else {
+                        c.then.remove(k - 1);
+                    }
+                }
+            }
+            let gone = 1 + before - c.points.len();
             // Beside the other route all its way again: no points of its own.
             if joined && !c.joined() {
                 c.points.clear();
                 c.slant_end = false;
             }
-            1
+            gone
         }
         Some(i) => return Err(tr_fmt!("Route {} has no control point {}", key, i + 1)),
         None => {

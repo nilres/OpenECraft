@@ -1489,10 +1489,13 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let joints = [(Joint::From, "from"), (Joint::To, "to")].map(|(j, name)| (j, name, a.value(name).filter(|v| !v.is_null())));
         let some = joints.iter().any(|j| j.2.is_some());
         let leader = a.str("leader").map(|l| key_of(an, l)).transpose()?;
+        // One that runs beside further routes keeps those stretches.
+        let further = (some || a.int("stretch").is_some()) && routing3d::manual::control(&prj.layout, key).is_some_and(|c| !c.then.is_empty());
         // Its own points stay before and after the stretch beside the other route.
-        let own = routing3d::manual::control(&prj.layout, key).filter(|c| some && leader.is_some() && leader != now && (now.is_none() || c.joined()));
+        let own = routing3d::manual::control(&prj.layout, key).filter(|c| some && !further && leader.is_some() && leader != now && (now.is_none() || c.joined()));
         match leader.as_deref() {
             Some(leader) if some && now.as_deref() == Some(leader) => {}
+            Some(leader) if further => routing3d::manual::lead_stretch(prj, &an.routing, &an.wiring, key, 0, Some(leader))?,
             Some(leader) => routing3d::manual::follow(prj, &an.routing, &an.wiring, key, leader)?,
             None if some => {}
             None => {

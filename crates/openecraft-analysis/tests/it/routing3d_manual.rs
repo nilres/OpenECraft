@@ -682,14 +682,30 @@ fn a_wire_follows_one_route_and_further_on_another_one() {
     // The second one goes along when it is laid another way.
     let right = |an: &Analysis| an.routing.item(FIRST).unwrap().points.iter().map(|q| q[0]).fold(0.0, f32::max);
     let before = right(&an);
+    let mut db = QueryDb::default();
+    let earlier = db.analyse(&prj);
     for (n, y) in [(0, 460.0), (1, 560.0)] {
         let p = plate(&prj, 460.0, y);
         manual::put(&mut prj, &an.routing, SECOND, n, p).unwrap();
     }
+    // Also where only what changed is routed again.
+    let quick = db.analyse_kept(&prj, &earlier.routing);
+    assert!(quick.routing.rerouted.iter().any(|k| k == FIRST), "{:?}", quick.routing.rerouted);
     let an = Analysis::build(&prj);
     assert!((right(&an) - before - 40.0).abs() < 10.0, "{before} {}", right(&an));
     // They cannot follow each other; the further stretch can go again.
     assert!(manual::follow(&mut prj, &an.routing, &an.wiring, SECOND, FIRST).unwrap_err().contains("cannot follow each other"));
+    // Without the place where it leaves the first one only the second one is left, with its own places.
+    let mut left = prj.clone();
+    assert!(manual::join(&mut left, &an.routing, FIRST, Joint::To, None, 0).unwrap_err().contains("up to its end"));
+    assert_eq!(controls::remove_control(&mut left, FIRST, Some(1)), Ok(2));
+    let c = manual::control(&left.layout, FIRST).unwrap();
+    assert!(c.then.is_empty() && c.points.len() == 2 && c.follow.as_deref() == Some(SECOND), "{c:?}");
+    // Another route for the first stretch leaves the further one.
+    let mut other = prj.clone();
+    manual::lead_stretch(&mut other, &an.routing, &an.wiring, FIRST, 0, Some(SECOND)).unwrap();
+    let c = manual::control(&other.layout, FIRST).unwrap();
+    assert!(c.then.len() == 1 && c.points.len() == 4 && c.follow.as_deref() == Some(SECOND), "{c:?}");
     manual::lead_stretch(&mut prj, &an.routing, &an.wiring, FIRST, 1, None).unwrap();
     let c = manual::control(&prj.layout, FIRST).unwrap();
     assert!(c.then.is_empty() && c.points.len() == 2 && c.follow.as_deref() == Some(LEAD), "{c:?}");

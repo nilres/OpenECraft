@@ -1485,7 +1485,7 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
     let hands = manual::hands(&prj.layout, &|k| keys.contains(k));
     let mut n = 0;
     while n < changed.len() {
-        let after = hands.iter().filter(|(_, h)| h.leader.as_deref() == Some(changed[n].as_str())).map(|(k, _)| k);
+        let after = hands.iter().filter(|(_, h)| h.leaders().any(|l| *l == changed[n])).map(|(k, _)| k);
         let cores = all.iter().filter(|j| j.core.as_ref().is_some_and(|c| c.cable == changed[n])).map(|j| &j.key);
         let more: Vec<String> = after.chain(cores).filter(|k| !changed.contains(k)).cloned().collect();
         changed.extend(more);

@@ -1872,6 +1872,11 @@ pub fn join(prj: &mut Project, routing: &Routing, key: &str, joint: Joint, point
     if stretch > 0 && joint == Joint::From && point.is_none() {
         return Err(tr("A further stretch beside another route needs the place where it goes over to it (from)").to_string());
     }
+    // (And where it leaves it, what tells it from the stretch after.)
+    if stretch < c.then.len() && joint == Joint::To && point.is_none() {
+        let beside = c.leaders().nth(stretch).map(|l| l.to_string()).unwrap_or_default();
+        return Err(tr_fmt!("{} runs beside {} up to its end: set where it leaves it first", key, beside));
+    }
     if !c.joined() {
         // What led it where the other route is gone.
         c.points.clear();
@@ -2327,14 +2332,18 @@ pub fn follow_further(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire
     Ok(k)
 }
 
-/// The route `key` runs beside `leader` on its stretch `stretch` beside another one (from 1, [`follow_further`]) from
-/// now on; `None`: no longer, the stretch is gone.
+/// The route `key` runs beside `leader` on its stretch `stretch` beside another one (0: the first one, from 1:
+/// [`follow_further`]) from now on; `None`: no longer, the stretch (a further one) is gone.
 pub fn lead_stretch(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire], key: &str, stretch: usize, leader: Option<&str>) -> Result<(), String> {
-    let mut c = control(&prj.layout, key).filter(|c| stretch > 0 && stretch <= c.then.len()).ok_or_else(|| tr_fmt!("Route {} has no stretch {} beside another route", key, stretch + 1))?;
+    let mut c = control(&prj.layout, key).filter(|c| stretch <= c.then.len() && c.follow.is_some() && (stretch > 0 || leader.is_some())).ok_or_else(|| tr_fmt!("Route {} has no stretch {} beside another route", key, stretch + 1))?;
     match leader {
         Some(leader) => {
             may_follow(prj, routing, wiring, key, leader)?;
-            c.then[stretch - 1] = leader.into();
+            if stretch == 0 {
+                c.follow = Some(leader.into());
+            } else {
+                c.then[stretch - 1] = leader.into();
+            }
         }
         None => {
             let joints = joint_stretches(&c.points);

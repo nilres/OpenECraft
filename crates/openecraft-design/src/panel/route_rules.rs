@@ -578,7 +578,7 @@ fn general_problems(prj: &Project, (n, r): (usize, &RouteRule), number: &HashMap
         .filter(|l| !l.3.skipped.is_empty())
         .collect();
     for s in steps_of(r) {
-            let index = s.index;
+        let index = s.index;
         let step = index + 1;
         let Some((ei, name)) = object_name(layout, s.object) else {
             say(crate::issue!(Severity::Warning, None, "Routing rule {}: the cable duct or routing path of step {} is gone, the step is skipped", n, step), format!("step {step}"));
