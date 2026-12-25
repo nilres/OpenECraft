@@ -174,7 +174,9 @@ fn a_scheme_that_can_number_nothing_is_refused() {
 fn a_scheme_of_a_standard_decides_and_is_not_edited_in_general() {
     let mut s = session_with_items();
     run(&mut s, "set_numbering_scheme", json!({ "kind": "symbol", "segments": [{ "key": "plant" }, { "key": "count" }] })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "numbering_scheme", "key": "symbol", "standard": "acme" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
     run(&mut s, "set_numbering_scheme", json!({ "kind": "symbol", "segments": [{ "key": "count" }] })).unwrap();
     run(&mut s, "set_item_number", json!({ "kind": "symbol", "key": "user:relay", "number": "7" })).unwrap();
     // The change of the list names the scheme, as a number of the project is read by it.

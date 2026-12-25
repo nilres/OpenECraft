@@ -1397,6 +1397,7 @@ Number of sheets	Numero di fogli
 Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
 Number of undo steps	Numero di passi di annullamento
+Numbering schemes of the library items	Schemi di numerazione degli elementi di libreria
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
@@ -2304,6 +2305,8 @@ The middle of the task area has to lie in the floor plan of {}	Il centro dell'ar
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di numerazione del tipo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The operation journal cannot be written ({}): {}	Impossibile scrivere il giornale delle operazioni ({}): {}
 The operation journal stopped: its lines are not written	Il giornale delle operazioni si è fermato: le sue righe non vengono scritte
 The option needs a name	L'opzione richiede un nome
@@ -3098,13 +3101,3 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
-Numbering schemes of the library items	Schemi di numerazione degli elementi di libreria
-The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di numerazione del tipo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
-The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
-Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Elenca gli schemi di numerazione degli elementi di libreria: tipo, segmenti, livelli dell'albero e la norma del progetto aperto da cui viene lo schema (general: quello del progetto, null: fornito)
-Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Dà ai numeri di elemento dei simboli o delle definizioni di funzione del progetto uno schema di numerazione del progetto, un elemento di libreria, al posto di quello fornito; con remove vale di nuovo quello fornito. Non cambia alcun numero: la risposta riporta gli elementi il cui numero non rispetta lo schema
-The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	I segmenti nel loro ordine: oggetti con una chiave key (un segmento points è confrontato con i punti di connessione dell'elemento), un nome mostrato name (predefinito: quello del segmento fornito con la chiave) e il passo step dei nuovi numeri (predefinito 1)
-Segments of the scheme: {}	Segmenti dello schema: {}
-A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Uno schema di numerazione ha bisogno di segmenti, ciascuno con una chiave propria e un passo di 1 o più
-The project has no numbering scheme of the kind {}	Il progetto non ha uno schema di numerazione del tipo {}
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme, the kind it numbers for a numbering scheme	Chiave dell'elemento: il suo nome; project per la tabella degli stili di stampa; la chiave di un simbolo; il nome del report per il suo modulo, <report>/<scheme> per uno schema di report, il tipo numerato per uno schema di numerazione

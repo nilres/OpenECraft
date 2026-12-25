@@ -1396,6 +1396,7 @@ Number of sheets	Počet listů
 Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
 Number of undo steps	Počet kroků zpět
+Numbering schemes of the library items	Schémata číslování položek knihovny
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
@@ -2303,6 +2304,8 @@ The middle of the task area has to lie in the floor plan of {}	Střed oblasti zr
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
 The next free id is already in use	Další volné ID je již použito
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování druhu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
@@ -3097,13 +3100,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
-Numbering schemes of the library items	Schémata číslování položek knihovny
-The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování druhu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
-The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
-Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Vypíše schémata číslování položek knihovny: druh, segmenty, úrovně stromu a normu otevřeného projektu, ze které schéma pochází (general: vlastní projektu, null: dodané)
-Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Dá číslům položek symbolů nebo definic funkcí projektu schéma číslování projektu, položku knihovny, místo dodaného; s remove platí opět dodané. Nemění žádné číslo: odpověď uvádí položky, jejichž číslo schématu neodpovídá
-The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenty v pořadí: objekty s klíčem key (segment points se porovnává s přípojnými body položky), zobrazovaným názvem name (výchozí: název dodaného segmentu s tímto klíčem) a krokem step nových čísel (výchozí 1)
-Segments of the scheme: {}	Segmenty schématu: {}
-A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Schéma číslování potřebuje segmenty, každý s vlastním klíčem a krokem 1 nebo více
-The project has no numbering scheme of the kind {}	Projekt nemá schéma číslování druhu {}
-Key of the item: its name; project for the plot style table; the key of a symbol; the name of the report for its form, <report>/<scheme> for a report scheme, the kind it numbers for a numbering scheme	Klíč položky: její název; project pro tabulku stylů tisku; klíč symbolu; název výkazu pro jeho formulář, <report>/<scheme> pro schéma výkazu, číslovaný druh pro schéma číslování

@@ -296,6 +296,7 @@ struct Head {
     name: Option<Value>,
     number: Option<Value>,
     key: Option<Value>,
+    kind: Option<Value>,
 }
 
 impl Head {
@@ -309,6 +310,7 @@ impl Head {
             "id" => &self.id,
             "name" => &self.name,
             "number" => &self.number,
+            "kind" => &self.kind,
             _ => &self.key,
         };
         value.as_ref()?.as_str().map(String::from)
