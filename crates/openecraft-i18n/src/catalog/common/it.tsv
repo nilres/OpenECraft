@@ -29,10 +29,6 @@ Add link	Aggiungi link
 Add to favorites	Aggiungi ai preferiti
 Address	Indirizzo
 Administrator	Amministratore
-Align bottom	Allinea in basso
-Align left	Allinea a sinistra
-Align right	Allinea a destra
-Align top	Allinea in alto
 Aluminium	Alluminio
 Ambient temperature	Temperatura ambiente
 Angle	Angolo
@@ -86,9 +82,7 @@ Catalog id	ID catalogo
 Category	Categoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa i suoi livelli, ad es. Motori / Stella-triangolo
 Centimetre	Centimetro
-Centre horizontally	Centra orizzontalmente
 Centre point	Centro
-Centre vertically	Centra verticalmente
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
@@ -175,6 +169,7 @@ Data type	Tipo di dati
 Datasheet	Scheda tecnica
 Date	Data
 Daylight factor	Fattore di luce diurna
+Default	Predefinito
 Default value	Valore predefinito
 Degree of protection	Grado di protezione
 Delete	Elimina
@@ -283,6 +278,7 @@ Fuse	Fusibile
 General	Generale
 Generate	Genera
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Quadro di campo (apparecchio) a cui vanno le stringhe, da lì un cavo principale DC verso ogni inverter; vuoto: nessuno
+Geometry	Geometria
 Gives up a subproject: its pages are unlocked again	Abbandona un sottoprogetto: le sue pagine vengono sbloccate di nuovo
 Gland plate	Piastra passacavi
 Glare rating	Indice di abbagliamento
@@ -338,6 +334,7 @@ Invalid segment name: {}	Nome del segmento non valido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
 Item ids (default: the whole page as a page macro)	ID elementi (predefinito: l'intera pagina come macro di pagina)
+Items	Elementi
 Its MPP tracker (input), from 1	Il suo inseguitore MPP (ingresso), da 1
 Job	Commessa
 Join the Discord server	Entra nel server Discord
@@ -397,6 +394,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Flusso luminoso
 MTTFd (years)	MTTFd (anni)
 Machine	Macchina
+Macro	Macro
 Macro name	Nome macro
 Macro of the library (default: its only macro)	Macro della libreria (predefinito: la sua unica macro)
 Main	Princ.
@@ -719,6 +717,7 @@ Report blocks	Blocchi di report
 Report data and visual inspection	Dati del rapporto ed esame a vista
 Report: {}	Report: {}
 Reports	Report
+Representation types	Tipi di rappresentazione
 Represented by	Rappresentato da
 Required	Richiesto
 Required illuminance	Illuminamento richiesto
@@ -790,6 +789,7 @@ Sign out	Esci
 Sign the report	Firma il rapporto
 Signal lamp	Lampada di segnalazione
 Signal type	Tipo di segnale
+Signature	Firma
 Signed	Firmato
 Signed by {} on {}	Firmato da {} il {}
 Signed in as {}	Accesso eseguito come {}
@@ -923,6 +923,7 @@ Unknown function definition: {}	Definizione di funzione sconosciuta: {}
 Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
+Unknown macro	Macro sconosciuta
 Unknown macro box	Riquadro macro sconosciuto
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown node: {}	Nodo sconosciuto: {}
@@ -932,6 +933,7 @@ Unknown part: {}	Articolo sconosciuto: {}
 Unknown property: {}	Proprietà sconosciuta: {}
 Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
+Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
 Unknown scheme: {}	Schema sconosciuto: {}
 Unknown segment	Segmento sconosciuto
 Unknown segment: {}	Tratto sconosciuto: {}
@@ -993,7 +995,6 @@ left	verso sinistra
 missing	mancante
 mm	mm
 none	nessuno
-normal	normale
 not bonded	non collegato
 not connected	non collegato
 open	aperto
