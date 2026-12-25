@@ -19,7 +19,13 @@ auch mit einem `/`, das Herstellerartikelnummern oft haben (`TB.LNPG/M63`,
 `WAGO.750-306/000-005`). Die Datei des Artikels schreibt dieses `/` als `%2F`
 (`parts/TB/LNPG%2FM63.json`); gelesen wird die Nummer aus der Datei, nie aus ihrem
 Namen. Eine Nummer darf keinen `\` enthalten, nicht mit `/` beginnen oder enden, kein
-`//` und kein Pfadsegment `.` oder `..` haben. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
+`//` und kein Pfadsegment `.` oder `..` haben. Hat der Hersteller einen bekannten Code
+(`PXC` für Phoenix Contact, `WAGO`, `SE` für Schneider Electric), beginnt die Nummer mit
+diesem Code. Ist die Bestellnummer vorhanden, ist die Nummer dieses Präfix, ein Punkt und
+die Bestellnummer: die Typnummer kodiert oft Produkteigenschaften und kann sehr lang sein,
+während die Bestellnummer der kürzere Bestellcode ist (üblich bei Phoenix Contact, WAGO und
+Balluff). Die Typnummer steht nach dem Präfix nur, wenn die Bestellnummer leer ist.
+Die Qualitätsprüfung der Artikel meldet eine Nummer, die dem nicht folgt. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,

@@ -221,7 +221,10 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss existieren,
   und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Ein `/` in
   der Nummer bleibt (`TB.LNPG/M63`); ein `\`, ein `/` am Anfang oder Ende, `//` und ein
-  Pfadsegment `.` oder `..` werden abgelehnt. Die
+  Pfadsegment `.` oder `..` werden abgelehnt. Hat der Hersteller einen bekannten Code,
+  beginnt die Nummer mit diesem Code; ist die Bestellnummer vorhanden, ist die Nummer
+  dieses Präfix, ein Punkt und die Bestellnummer, und die Typnummer ist nur ein Ersatz,
+  wenn die Bestellnummer leer ist. Die
   Dateiprüfungen der Qualitätsprüfung laufen bei jedem Import: ein Artikel, dessen Bild
   kein Base64 ist oder dessen Datei den Namen eines 3D-Modells hätte, wird ausgelassen und
   in der Antwort aufgelistet (`failed`), die anderen werden importiert. Ein

@@ -731,7 +731,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   als ein Projekt sie schreibt (`file_name`, `canonical`), ein Bild oder 3D-Modell in der
   Artikeldatei statt daneben (`beside`), eine Artikeldatei an der Stelle eines 3D-Modells
   (`clash`), ein Varianteneintrag, der nicht lesbar ist, oder eine doppelte ID (`variant`), Dateien, die zu keinem Artikel gehören (`stray`), Artikel, die der
-  Artikelserver ablehnen würde (`part`), Artikelnummern, die doppelt oder in anderer
+  Artikelserver ablehnen würde (`part`, darunter ein Herstellerpräfix, das nicht der
+  bekannte Code ist, und ein Suffix, das nicht die Bestellnummer ist, wenn eine vorhanden
+  ist), Artikelnummern, die doppelt oder in anderer
   Schreibweise vorkommen (`duplicate`, `number_case`), und zwei Nummern, die dieselbe
   Datei hätten (`file_clash`); dann schlägt es fehl, mit den
   Befunden als JSON in der letzten Zeile. Warnungen sind Werte, die nicht zusammenpassen,

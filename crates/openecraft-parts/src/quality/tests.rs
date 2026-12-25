@@ -167,7 +167,7 @@ fn two_numbers_that_would_share_a_file_are_an_error() {
 #[test]
 fn a_manufacturer_is_spelled_as_its_code_or_as_most_parts_of_the_set() {
     // #1071: the bundled Schneider catalog wrote `Schneider electric`.
-    let schneider = Part { number: "SCH.1".into(), manufacturer: "Schneider electric".into(), ..good() };
+    let schneider = Part { number: "SE.1".into(), manufacturer: "Schneider electric".into(), ..good() };
     let found = check_parts(&[schneider], true);
     assert!(found.len() == 1 && found[0].1.message.contains("'Schneider Electric'"), "{found:?}");
     // A name no code has: the spelling of most parts.
@@ -204,4 +204,68 @@ fn a_current_far_above_power_over_voltage_is_a_warning() {
         assert!(warnings(&Part { voltage: voltage.into(), current: current.into(), power: power.into(), ..good() }).is_empty(), "{current}");
     }
     assert_eq!(warnings(&Part { voltage: "24 V".into(), current: "5 kA".into(), power: "10 W".into(), ..good() }).len(), 1);
+}
+
+fn phoenix() -> Part {
+    Part {
+        number: "PXC.2904600".into(),
+        manufacturer: "Phoenix Contact".into(),
+        order_number: "2904600".into(),
+        type_number: "QUINT4-PS/1AC/24DC/5".into(),
+        ..good()
+    }
+}
+
+#[test]
+fn a_known_manufacturer_asks_for_its_code_in_the_part_number() {
+    assert_eq!(problems(&phoenix(), &[], true), Vec::<String>::new());
+    assert_eq!(problems(&Part { number: "pxc.2904600".into(), ..phoenix() }, &[], true), Vec::<String>::new());
+    let found = problems(&Part { number: "SIE.2904600".into(), ..phoenix() }, &[], true);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("PXC") && found[0].contains("Phoenix Contact") && found[0].contains("PXC.2904600") && found[0].contains("SIE"), "{}", found[0]);
+    let found = check_parts(&[Part { number: "SIE.2904600".into(), ..phoenix() }], true);
+    assert_eq!((found[0].1.check, found[0].1.severity, found[0].1.template), ("part", Severity::Error, PREFIX_MISMATCH));
+}
+
+#[test]
+fn a_present_order_number_is_the_suffix_of_the_part_number() {
+    let found = problems(&Part { number: "PXC.QUINT4-PS/1AC/24DC/5".into(), ..phoenix() }, &[], true);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("PXC.2904600") && found[0].contains("type number") && found[0].contains("QUINT4-PS/1AC/24DC/5") && found[0].contains("order number"), "{}", found[0]);
+    assert!(found[0].contains("Phoenix Contact, WAGO and Balluff"), "{}", found[0]);
+    let found = problems(&Part { number: "PXC.OTHER".into(), ..phoenix() }, &[], true);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("PXC.2904600") && found[0].contains("OTHER") && found[0].contains("2904600"), "{}", found[0]);
+    assert!(!found[0].contains("uses the type number"), "{}", found[0]);
+}
+
+#[test]
+fn a_blank_order_number_may_use_the_type_number() {
+    let part = Part { number: "PXC.QUINT4-PS/1AC/24DC/5".into(), order_number: String::new(), ..phoenix() };
+    assert_eq!(problems(&part, &[], true), Vec::<String>::new());
+    let part = Part { number: "PXC.QUINT4-PS/1AC/24DC/5".into(), order_number: " ".into(), ..phoenix() };
+    assert_eq!(problems(&part, &[], true), Vec::<String>::new());
+}
+
+#[test]
+fn an_unknown_manufacturer_keeps_its_own_prefix() {
+    assert_eq!(problems(&good(), &[], true), Vec::<String>::new());
+    let part = Part { number: "ACME.OTHER".into(), order_number: "1".into(), type_number: "OTHER".into(), ..good() };
+    let found = problems(&part, &[], true);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("ACME.1") && found[0].contains("type number"), "{}", found[0]);
+    let part = Part { manufacturer: "Beckhoff".into(), number: "BECK.CX5130".into(), order_number: "CX5130".into(), ..good() };
+    assert_eq!(problems(&part, &[], true), Vec::<String>::new());
+}
+
+#[test]
+fn a_part_number_without_a_dot_needs_the_prefix_and_the_order_number() {
+    let found = problems(&Part { number: "2904600".into(), ..phoenix() }, &[], true);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("PXC.2904600") && found[0].contains("2904600"), "{}", found[0]);
+    let found = problems(&Part { number: "QUINT4-PS/1AC/24DC/5".into(), ..phoenix() }, &[], true);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("PXC.2904600") && found[0].contains("type number"), "{}", found[0]);
+    let part = Part { number: "2904600".into(), order_number: String::new(), ..phoenix() };
+    assert_eq!(problems(&part, &[], true), Vec::<String>::new());
 }

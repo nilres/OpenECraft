@@ -220,7 +220,10 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   técnicos, certificados y hoja de datos 20000), el catálogo que nombra un artículo debe
   existir, y una importación rechaza un archivo que contiene dos veces un número de
   artículo. Un `/` en el número se conserva (`TB.LNPG/M63`); un `\`, un `/` al principio
-  o al final, `//` y un segmento de ruta `.` o `..` se rechazan. Las comprobaciones de archivos del control de calidad se aplican en cada
+  o al final, `//` y un segmento de ruta `.` o `..` se rechazan. Cuando el fabricante
+  tiene un código conocido, el número empieza por ese código; cuando el número de pedido
+  está presente, el número es ese prefijo, un punto y el número de pedido, y el número de
+  tipo solo es un respaldo cuando el número de pedido está vacío. Las comprobaciones de archivos del control de calidad se aplican en cada
   importación: un artículo cuya imagen no está en base64 o cuyo archivo tendría el nombre
   de un modelo 3D se omite y se lista en la respuesta (`failed`), los demás se importan.
   Un artículo propuesto se comprueba de nuevo al aprobarlo, con las comprobaciones de

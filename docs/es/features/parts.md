@@ -19,7 +19,14 @@ exactamente como se indica, incluido un `/` que los números de fabricante suele
 (`TB.LNPG/M63`, `WAGO.750-306/000-005`). El archivo del artículo escribe ese `/` como
 `%2F` (`parts/TB/LNPG%2FM63.json`); el número se lee del archivo, nunca de su nombre.
 Un número no debe contener `\`, ni empezar o terminar con `/`, ni contener `//` o un
-segmento de ruta `.` o `..`. *Ajustes › Base de datos de artículos*
+segmento de ruta `.` o `..`. Cuando el fabricante tiene un código conocido
+(`PXC` para Phoenix Contact, `WAGO`, `SE` para Schneider Electric), el número empieza por
+ese código. Cuando el número de pedido está presente, el número es ese prefijo, un punto y el
+número de pedido: el número de tipo suele codificar características del producto y puede ser
+muy largo, mientras que el número de pedido es el código de pedido más corto (habitual en
+Phoenix Contact, WAGO y Balluff). El número de tipo se usa después del prefijo solo cuando
+el número de pedido está vacío. El control de calidad de los artículos informa de un número
+que no sigue esto. *Ajustes › Base de datos de artículos*
 lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
 compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
 empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
