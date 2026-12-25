@@ -278,7 +278,7 @@ Changes the quantity and counting mode of an assigned part	Muuttaa määritetyn 
 Changes the shape, the rectangle, the eaves, the pitch, the overhang or the thickness of a roof, renames or removes it	Muuttaa katon muotoa, suorakulmiota, räystästä, kaltevuutta, räystäsnokkaa tai paksuutta, nimeää sen uudelleen tai poistaa sen
 Changes the size or the place of a room; the cabinets in it move with it. Width or depth make it rectangular again	Muuttaa huoneen kokoa tai sijaintia; siinä olevat keskuskaapit siirtyvät mukana. Leveys tai syvyys tekee siitä jälleen suorakulmaisen
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Muuttaa kotelon järjestelmää, kokoa ja komponentteja (sokkeli, rivitetyt sivut, läpivientilevy); ankkuroidut kohteet seuraavat
-Changes type, cores, cross-section, length or description of a cable; wires keep their place when the cores are renamed	Muuttaa kaapelin tyyppiä, johtimia, poikkipinta-alaa, pituutta tai kuvausta; johtimet säilyttävät paikkansa, kun johtimia nimetään uudelleen
+Changes type, cores, cross-section, length, description or medium of a cable; wires keep their place when the cores are renamed	Muuttaa kaapelin tyyppiä, johtimia, poikkipinta-alaa, pituutta, kuvausta tai väliainetta; johtimet säilyttävät paikkansa, kun johtimia nimetään uudelleen
 Changes, adds or removes a view of a model view page: direction, doors, overall dimensions and place on the page (all views at the scale of the page, set_page --scale)	Muuttaa, lisää tai poistaa mallinäkymäsivun näkymän: suunta, ovet, päämitat ja sijainti sivulla (kaikki näkymät sivun mittakaavassa, set_page --scale)
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Tarkista vain tarkistetuiksi hyväksytyt ilmoitukset: yhä löytyvät jäävät, muut luetellaan ratkaistuina
 Check scheme a new one copies	Tarkistuskaavio, jonka uusi kopioi
@@ -2364,6 +2364,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektin avain tämän tietokoneen tietueessa, jonka alle luovutetut numerot kirjataan (oletus: projekti, johon tietokoneen tunnus kuuluu)
 The kind of the item, e.g. part, symbol or title_block	Kohteen laji, esim. part, symbol tai title_block
 The kinds must include the class {}	Lajien on sisällettävä luokka {}
+The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Merkintäskeema {} on valittu merkintöjen vientiin: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The latest changes that match, at most this many (200 when left out, 0 for all)	Viimeisimmät täsmäävät muutokset, enintään näin monta (200 ilman arvoa, 0 kaikki)
 The length must not be negative	Pituus ei saa olla negatiivinen
 The library items of the project with their IDs and content hashes	Projektin kirjaston kohteet tunnisteineen ja sisällön tiivisteineen
@@ -2413,6 +2414,7 @@ The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}
 The reference point of the plot has no latitude and longitude: give both	Tontin vertailupisteellä ei ole leveys- ja pituusastetta: anna molemmat
 The reference project, as the JSON of a project file	Vertailuprojekti projektitiedoston JSON-muodossa
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Alueet, jotka sisältävät pisteen tai symbolin, sisin ensin, ja siellä voimassa oleva rakenne
+The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Kohteen {1} muotoilu käyttää korvaustaulukkoa {0}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The report definition {} is used by {}: after this change no standard of the project would have it	Raporttimääritystä {} käyttävät {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The report has no column {}	Raportissa ei ole saraketta {}
 The report scheme {} is used by {}: after this change no standard of the project would have it	Raporttimallia {} käyttävät {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
