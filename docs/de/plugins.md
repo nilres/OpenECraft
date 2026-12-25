@@ -327,17 +327,45 @@ openecraft-cli plugin uninstall my_plugin
   `plugin update` nimmt das nächsthöhere, ohne Id für alle Plugins; `--check true` fragt nur nach. Ein Ordner oder
   Archiv gilt als neuer, wenn die `version` in seiner `plugin.json` abweicht.
 - **Sicherheit.** Das Installieren startet nichts vom Plugin: Seine Dateien werden ohne Hooks und Submodule kopiert,
-  und seine `plugin.json` wird gelesen. Ab dem nächsten Start läuft es mit den Rechten des Benutzers: Installieren Sie
-  nur Plugins, denen Sie vertrauen. Eine Id, die nicht snake_case ist, ein Pfad, der die Quelle verlässt, ein
+  und seine `plugin.json` wird gelesen. Sobald Sie ihm vertrauen ([Vertrauen](#vertrauen)), läuft es mit den
+  Rechten des Benutzers. Eine Id, die nicht snake_case ist, ein Pfad, der die Quelle verlässt, ein
   symbolischer Link und eine Adresse mit Passwort werden abgelehnt. Ein KI-Agent (MCP) kann die installierten Plugins
   auflisten, aber nicht ändern.
 - **Dateien.** Eine Aktualisierung ersetzt den ganzen Ordner des Plugins: Es darf dort keine eigenen Daten ablegen. Der
   Ordner ist `plugins` im Datenordner dieses Rechners (Windows: `%LOCALAPPDATA%\OpenECraft\data`) oder der in der
   Umgebungsvariable `OPENECRAFT_INSTALLED_PLUGINS`.
 
-Die Werkzeuge heißen auch `plugin_install`, `plugin_list`, `plugin_update` und `plugin_uninstall`.
+Die Werkzeuge heißen auch `plugin_install`, `plugin_list`, `plugin_update`, `plugin_uninstall` und `plugin_trust`.
 
 Der Bereich Plugins des Editors tut dasselbe: Quelle eingeben und Installieren wählen, Nach Updates suchen zeigt für jede neuere Version eine Schaltfläche, und Deinstallieren entfernt ein Plugin. Ein eben installiertes Plugin startet mit Plugin laden oder beim nächsten Start; die Aktualisierung eines geladenen Plugins lädt die neue Version sofort.
+
+### Vertrauen
+
+Ein externes Plugin ist ein Programm mit allen Ihren Rechten: Es kann alle Dateien lesen, ändern und versenden, auf die Sie
+Zugriff haben. Die Befehlszeile startet deshalb keines, bevor Sie gesagt haben, dass Sie ihm vertrauen. Bis dahin nennt ein
+Hinweis das Plugin, und alles andere funktioniert wie gewohnt:
+
+```bash
+openecraft-cli plugin trust my_plugin
+openecraft-cli plugin trust my_plugin --digest <digest>
+openecraft-cli plugin trust my_plugin --digest <digest> --decline
+```
+
+Die erste Zeile zeigt das Plugin, ohne es zu starten: wen es als Autor nennt, woher es kam, die Befehlszeile, die es startet,
+was es darf, den Schlüssel, der es signiert hat, und seinen Digest. Die zweite vertraut diesen Dateien, die dritte lehnt sie
+ab; nach einem abgelehnten Plugin wird nicht erneut gefragt. Die Antwort lässt sich auf demselben Weg ändern.
+Auch ein [WASM-Plugin](#wasm-plugins) braucht eine Antwort, startet aber kein Programm: Es läuft in einer Sandbox und darf nur,
+was angezeigt wird.
+
+- **Die Antwort gilt für den Digest**, also für die Namen und Inhalte aller Dateien: Nach einer Aktualisierung oder jeder
+  anderen Änderung fragt die Befehlszeile erneut.
+- **`--plugins <folder>`** gilt als Antwort für diesen einen Befehl, passend für ein Plugin, das Sie entwickeln. Die Ordner von
+  `OPENECRAFT_PLUGINS` und die installierten Plugins brauchen eine Antwort.
+- **Wo sie steht:** in `trusted-plugins.json` im Datenordner dieses Rechners, nie in einem Projekt.
+- **Ein KI-Agent (MCP)** kann weder antworten noch eine Datei in den Ordnern der Plugins oder die Datei der Antworten nennen,
+  was immer `OPENECRAFT_MCP_ROOT` sagt. Einen Agenten, der auf diesem Rechner selbst Befehle ausführt, hält das nicht auf.
+
+Der Bereich Plugins des Editors fragt noch nicht.
 
 ### API-Versionen
 
@@ -372,7 +400,7 @@ Zeilenenden oder ignorierten Dateien passt selbst nicht zu dieser Signatur.
 
 Ein Plugin, dessen Dateien nicht zu seiner Signatur passen, wird nicht geladen, und ein signiertes Plugin, dessen Dateien
 sich ändern, während es geladen ist, hält an, bis es erneut geladen wird; es darf also nicht in seinen eigenen Ordner
-schreiben. Symbolische Links können nicht signiert werden. Ein Plugin ohne Signatur wird wie bisher geladen. Ein KI-Agent
+schreiben. Symbolische Links können nicht signiert werden. Eine Signatur allein macht ein Plugin nicht vertrauenswürdig. Ein KI-Agent
 (MCP) kann weder Schlüssel erzeugen noch signieren.
 
 Der erste Eintrag von `run`, auch bei einem SPS-Gateway, ist das Programm. Als relativer Pfad (`bin/tool`) muss es eine
@@ -799,6 +827,39 @@ Befehl `update_wire` können die automatischen Beschriftungen wiederherstellen; 
 Leiter zeigen standardmäßig Beschriftungen.
 
 Ein vollständiges Beispiel liegt in [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) führt eigene Datensätze, fügt eine Operation hinzu und lehnt eine Löschung ab.
+
+### WASM-Plugins
+
+Ein Plugin kann auch ein WebAssembly-Modul sein, das in einer Sandbox läuft: Es erreicht keine Dateien, kein Netzwerk, keine Uhr und keine Zufallszahlen, nur die Anfragen, die es bekommt. Es ist eine Datei für alle Betriebssysteme. Seine `plugin.json` hat `wasm` statt `run`:
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` ist der Name einer Datei im Plugin-Ordner, der auf `.wasm` endet; eine Signatur des Plugins umfasst sie. Die Anfragen und Antworten sind die des Protokolls oben. Das Modul exportiert seinen Speicher `memory` und zwei Funktionen: `oec_alloc(len: i32) -> i32` gibt die Adresse, an die der Host eine Anfrage von `len` Bytes schreibt, `oec_request(address: i32, len: i32) -> i64` beantwortet sie mit der Adresse der Antwort in den oberen 32 Bits und ihrer Länge in den unteren 32 Bits. Ein Modul, das irgendetwas importiert, auch WASI, wird mit den verlangten Namen abgelehnt. Jede Anfrage bekommt eine neue Instanz, es bleibt also nichts von einer zur nächsten im Speicher.
+
+`capabilities` nennt, was das Plugin darf:
+
+| Fähigkeit | Nötig für |
+| --- | --- |
+| `read_project` | jeden Eintrag, dessen Anfrage das Projekt enthält: Prüfungen, Auswertungen, Auswertungsschritte, Exporter, Fenster, Prompts, Operationen, `before_removal`, `report_source` und Befehle ohne `"needs_project": false` |
+| `edit_project` | Befehle mit einem anderen `effect` als `read`, Operationen, `mergers` und Ereignisse mit `edits` |
+
+Ein Plugin, das einen Eintrag ohne die nötige Fähigkeit beschreibt, wird nicht geladen, ebenso eines mit einer Fähigkeit, die der Host nicht kennt. Eine zu importierende Datei hat der Benutzer gewählt, sie braucht keine Fähigkeit.
+
+- **`reads` ist Pflicht** für jede Prüfung, jede Auswertung und jeden Auswertungsschritt (`layout`, `parts`, `pages`, `rest`): Das Plugin bekommt nur diese Teile des Projekts, und sein Ergebnis bleibt erhalten, bis sich einer davon, die Sprache oder das Plugin ändert.
+- **Grenzen:** ein Modul von 16 MB, 3 GB Speicher und 250 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich), 30 Milliarden für ein Ereignis und 20 Milliarden für `before_removal`. Das Beispiel liest ein Projekt mit 5.000 Seiten und allen Zeichnungen in 110 Milliarden Schritten und 2 GB, ohne sie in 24 Milliarden und 0,4 GB. Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl, die sie nennt, und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Sekunden.
+- **Nicht verfügbar:** `plc_gateways` und das `interval` von Ereignissen.
+- Der Web-Editor lädt WASM-Plugins noch nicht.
+
+Ein vollständiges Beispiel mit seinem Quelltext in Rust liegt in [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
 
 ### CAD-Zeichnungskoordinaten
 
