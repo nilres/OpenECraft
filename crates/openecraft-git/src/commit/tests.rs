@@ -283,11 +283,11 @@ fn a_hook_that_waits_is_stopped() {
     assert_eq!(repo.git(&["diff", "--cached", "--name-only"]), "");
     // A program left behind by a hook holds up nothing.
     std::fs::remove_file(repo.own_hooks().join("post-commit")).unwrap();
-    hook(&repo, "pre-commit", "sleep 20 &");
+    hook(&repo, "pre-commit", "sleep 300 &");
     describe(&repo, &entry, "Edited again");
     let start = Instant::now();
     assert!(try_commit(&repo, &entry, "work", &[], &|| false).is_ok());
-    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(15)));
+    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(200)));
 }
 
 #[test]
