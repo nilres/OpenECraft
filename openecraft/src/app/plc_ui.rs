@@ -284,6 +284,8 @@ impl App {
                         rack_combo(ui, ("plcrack", &m.card), &mut data.rack, &st);
                         if data.rack != before.rack {
                             data.rack_number.clear();
+                            // Its place in the table of the rack it left.
+                            data.sort_key.clear();
                         }
                         ui.add(egui::DragValue::new(&mut slot).range(0..=999).clamp_existing_to_range(false));
                         data.slot = slot.to_string();

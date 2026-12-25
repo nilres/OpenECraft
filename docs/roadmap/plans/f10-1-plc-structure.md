@@ -57,7 +57,7 @@ is edited in one table, reordered by manual order, and a card that is not a PLC 
    the others by slot (`plc_hw::rack_cards`). `move_plc_card` changes one key (`sort_key::place`); `number_rack`
    numbers the slots in that order from a start by a step, for all or chosen cards (E-10-095).
 5. **A card must be a PLC device**: `set_plc_card` refuses a tag that is neither a PLC box of the schematic nor a card
-   configured already (E-10-004).
+   configured already nor a device with a PLC part, placed or not (E-10-004).
 6. **Card supply points and drives live on the function** (PR 2): a supply point of the card is a point with the
    group "card supply" (E-10-006, E-10-175: function definition groups), and a function holds up to 64 drive names
    with a device type (E-10-008, E-10-154), on the connection points of 2.43.

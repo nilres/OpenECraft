@@ -477,10 +477,7 @@ fn remove_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let card = a.req("card").to_string();
-        // A PLC box of the schematic or a card already configured (F10.1).
-        if !openecraft_core::plc::cards(prj).contains(&card) {
-            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card)));
-        }
+        plc_device(prj, &card)?;
         let cpu_name = a.str("cpu_name").map(str::trim);
         if let Some(n) = cpu_name.filter(|n| n.contains('.')) {
             return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The name {} must not contain a period", n)));
@@ -533,6 +530,10 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         // The rack of that number of the card's station, made where it has none.
         prj.settle_racks();
+        // Its place in the table of the rack it left says nothing about another one.
+        if let Some(c) = prj.plc_cards.get_mut(&card).filter(|c| c.rack != old.rack) {
+            c.sort_key.clear();
+        }
         let readdress=a.flag("readdress") || a.int("start_byte").is_some() || a.int("output_byte").is_some() || a.str("areas").is_some_and(|t| !t.trim().is_empty())
             || a.int("slot").is_some() && plc_hw::scheme_of(prj,&card)==Scheme::Rockwell;
         let n = if readdress {openecraft_core::plc::readdress(prj, &card)} else {0};
@@ -542,14 +543,18 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-/// The card `card` of `a`, which has to be configured already.
+/// `card` is a PLC device (E-10-004): a PLC box of the schematic, a card already configured or a
+/// device with a PLC part, placed or not.
+fn plc_device(prj: &Project, card: &str) -> Result<(), String> {
+    let known = prj.plc_cards.get(card).is_some() || openecraft_core::plc::cards(prj).iter().any(|c| c == card) || plc_hw::description_of(prj, card).is_some();
+    if known { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card))) }
+}
+
+/// The card `card` of `a`, which has to be a PLC device.
 fn card_of<'a>(prj: &Project, a: &'a Args) -> Result<&'a str, String> {
     let card = a.req("card");
-    match prj.plc_cards.get(card) {
-        Some(_) => Ok(card),
-        None if openecraft_core::plc::cards(prj).iter().any(|c| c == card) => Ok(card),
-        None => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card))),
-    }
+    plc_device(prj, card)?;
+    Ok(card)
 }
 
 fn set_plc_subdevice(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -611,6 +616,10 @@ fn number_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let start = int_in(a, "start", 0, u32::MAX.into())?.unwrap_or(0) as u32;
         let step = int_in(a, "step", 1, u32::MAX.into())?.unwrap_or(1) as u32;
         let only: Vec<String> = a.str("cards").unwrap_or("").split(',').map(str::trim).filter(|t| !t.is_empty()).map(String::from).collect();
+        let on_rack = plc_hw::rack_cards(prj, rack);
+        if let Some(card) = only.iter().find(|c| !on_rack.contains(*c)) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("PLC card {} is not on rack {}", card, number)));
+        }
         let n = plc_hw::number_rack(prj, rack, start, step, &only);
         // Rockwell addresses count from the slot.
         let mut changed = 0;
