@@ -71,8 +71,8 @@ Both still grow faster than the project, for one cause of the benchmark projects
 point of its name, and the copies keep the names, so each one's cross reference has an entry for every copy
 (`interruption_xref`); the readability check draws every page with them (31 s of the checks at 2,000 pages). The
 terminal diagram and terminal strip overview reports and the inspection reports grow about with the square of the
-pages too (12 s, 9 s and 4 s at 2,000 pages). The nightly run needs no case skipped: both sizes fit a runner of
-CI (4 cores, 16 GB) well within its time.
+pages too (12 s, 9 s and 4 s at 2,000 pages). The nightly run skips no case: by these times both sizes should fit
+a runner of CI (4 cores, 16 GB), which no run has confirmed yet.
 
 How the canvas meets them, as in a CAD program:
 
