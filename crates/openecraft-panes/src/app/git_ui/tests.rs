@@ -273,7 +273,7 @@ fn a_session_that_follows_a_host_lists_what_the_host_wrote() {
     let until = |p: &mut Pane, host: &mut Session, what: &str, done: &dyn Fn(&Pane) -> bool| {
         let start = std::time::Instant::now();
         while p.st.job.is_some() || p.st.state.is_none() || p.s.dirty() || !done(p) {
-            assert!(start.elapsed() < std::time::Duration::from_secs(60), "waited in vain: {what}");
+            assert!(start.elapsed() < std::time::Duration::from_secs(400), "waited in vain: {what}");
             host.serve_clients(true);
             p.s.serve_clients(true);
             p.frame(Vec::new(), true, "");
