@@ -59,3 +59,22 @@ fn a_sync_changes_in_the_states_of_the_steps_only_what_it_changes_in_the_project
     let state = over_steps(&now, theirs)(&before);
     assert_eq!((state.pages[0].name.as_str(), state.pages[0].description.as_str()), ("1", "theirs"));
 }
+
+#[test]
+fn a_field_of_the_project_was_changed_by_those_who_saved_the_project_data() {
+    let shared = shared();
+    let mut project = shared.base.clone();
+    project.info.name = "x".into();
+    let ops = diff(&shared.base, &project);
+    let saves = vec![saved(2, "anna", vec![Target::Project]), Saved { at: 1_796_299_999, ..saved(3, "tom", vec![Target::Page(2)]) }];
+    let (_, who) = OthersSaves::of(&shared, &Snapshot { revision: 3, project, saves, ..Snapshot::default() }, false).who(&ops[0]).unwrap();
+    assert_eq!((who.author.as_str(), who.time), ("anna", utc_time(1_796_256_000_000)));
+}
+
+#[test]
+fn an_own_save_whose_answer_was_lost_is_no_change_of_others() {
+    let page = || vec![Target::Page(1)];
+    assert_eq!(author(vec![saved(2, "ben", page()), saved(3, "anna", page())], false).as_deref(), Some("anna"));
+    // Another session of the same user.
+    assert_eq!(author(vec![saved(2, "tom", vec![Target::Page(2)]), saved(3, "ben", page())], false).as_deref(), Some("ben"));
+}

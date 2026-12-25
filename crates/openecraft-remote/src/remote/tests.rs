@@ -1496,3 +1496,71 @@ fn an_older_server_that_tells_no_saves_leaves_the_other_user_unnamed() {
     let refused = std::mem::take(&mut b.refused).join("\n");
     assert!(refused.contains("another program or user"), "{refused}");
 }
+
+/// Ben's session with a custom property set on the symbol of page 1, his lock held, after Anna set it on the symbol
+/// `theirs` and saved.
+fn property_of_others(theirs: u64, delete: bool) -> (Remote, crate::session::Session) {
+    use openecraft_core::properties::{self, DataType, Object, ObjectClass, PropDef};
+    let mut server = Server::new();
+    let prj = &mut server.stored[0];
+    for (i, page) in prj.pages.iter_mut().enumerate() {
+        page.symbols.push(openecraft_core::model::SymbolInst { id: 5 + i as u64, sym: "coil".into(), tag: format!("-K{i}"), ..Default::default() });
+    }
+    prj.normalize();
+    properties::define(prj, PropDef { key: "user.note".into(), name: "Note".into(), class: ObjectClass::Function, ty: DataType::Text, ..Default::default() }).unwrap();
+    if delete {
+        properties::set(prj, &Object::Function(5), "user.note", "old").unwrap();
+    }
+    let (mut ben, mut b) = server.open("ben");
+    let status = server.lock(&ben, &[Target::Page(1)]).unwrap();
+    ben.take_status(status, &[Target::Page(1)]);
+    if delete {
+        let mut prj = b.prj.test_edit();
+        prj.pages[0].symbols.clear();
+        prj.property_rows.remove_where(|o| o == 5);
+    } else {
+        properties::set(&mut b.prj.test_edit(), &Object::Function(5), "user.note", "Ben").unwrap();
+    }
+    assert!(b.commit(true));
+    if theirs == 5 {
+        save(&mut server, &mut ben, &mut b, &[Target::Page(1)]);
+    }
+    let (mut anna, mut a) = server.open("anna");
+    properties::set(&mut a.prj.test_edit(), &Object::Function(theirs), "user.note", "Anna").unwrap();
+    assert!(a.commit(true));
+    save(&mut server, &mut anna, &mut a, &[Target::Page(1), Target::Page(2)]);
+    // Another page saved since by somebody else.
+    let (mut tom, mut t) = server.open("tom");
+    edit(&mut t, 1, "Tom");
+    save(&mut server, &mut tom, &mut t, &[Target::Page(2)]);
+    ben.take_snapshot(&mut b, server.snapshot(), None, "now".into());
+    (ben, b)
+}
+
+/// The value of the custom property of a symbol.
+fn note_of(s: &crate::session::Session, symbol: u64) -> Option<String> {
+    s.prj.property_rows.of_object(symbol).next().map(|(_, _, v)| v.to_text())
+}
+
+#[test]
+fn a_property_another_user_set_on_an_object_of_another_page_refuses_no_undo() {
+    let (_ben, mut b) = property_of_others(6, false);
+    assert_eq!((note_of(&b, 5).as_deref(), note_of(&b, 6).as_deref()), (Some("Ben"), Some("Anna")));
+    b.undo();
+    assert!(b.refused.is_empty(), "{:?}", b.refused);
+    assert_eq!((note_of(&b, 5), note_of(&b, 6).as_deref()), (None, Some("Anna")));
+    // The undo of a deleted symbol brings its values back.
+    let (_ben, mut b) = property_of_others(6, true);
+    b.undo();
+    assert!(b.refused.is_empty(), "{:?}", b.refused);
+    assert_eq!((b.prj.pages[0].symbols.len(), note_of(&b, 5).as_deref(), note_of(&b, 6).as_deref()), (1, Some("old"), Some("Anna")));
+}
+
+#[test]
+fn a_property_another_user_set_on_the_same_object_refuses_the_undo_and_names_only_them() {
+    let (_ben, mut b) = property_of_others(5, false);
+    b.undo();
+    let refused = std::mem::take(&mut b.refused).join("\n");
+    assert!(refused.contains("anna") && !refused.contains("tom"), "{refused}");
+    assert_eq!(note_of(&b, 5).as_deref(), Some("Anna"));
+}

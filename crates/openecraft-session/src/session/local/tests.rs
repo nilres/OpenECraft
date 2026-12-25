@@ -1619,3 +1619,30 @@ fn an_undo_over_the_step_of_another_computer_is_refused_after_a_restart_and_a_sy
     assert_eq!(s.prj.pages[0].name, "Theirs");
     assert_ne!(s.prj.pages[1].name, "Mine 2");
 }
+
+#[test]
+fn the_undo_of_a_guests_page_in_a_new_location_goes_on_after_the_host_added_another_location() {
+    let (_dir, manifest) = project_folder("undo-location");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    let add = |s: &mut Session, name: &str, location: &str| {
+        s.edit(Origin::Editor, "add_page", |p| {
+            let id = p.new_id();
+            let mut page = named_page(id, name);
+            page.location = location.into();
+            p.pages.push(page);
+            p.sync_structure_ids();
+        });
+    };
+    let has = |s: &Session, location: &str| s.prj.structures.segments.iter().any(|x| x.identifier == location);
+    add(&mut second, "Mine", "NEW1");
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages.iter().any(|p| p.name == "Mine") && !s[1].dirty());
+    assert!(has(&first, "NEW1"));
+    add(&mut first, "Theirs", "NEW2");
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages.iter().any(|p| p.name == "Theirs"));
+    second.undo();
+    assert!(second.refused.is_empty(), "{:?}", second.refused);
+    assert!(!second.prj.pages.iter().any(|p| p.name == "Mine") && second.prj.pages.iter().any(|p| p.name == "Theirs"));
+    assert!(!has(&second, "NEW1") && has(&second, "NEW2"));
+}

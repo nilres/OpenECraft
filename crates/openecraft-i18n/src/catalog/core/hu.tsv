@@ -1374,7 +1374,9 @@ Not connected	Nincs bekötve
 Not in the single-line diagram	Nincs az egyvonalas rajzon
 Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Not reached	Nincs elérve
+Not redone: another program or user changed {} since the undo	Nincs újra végrehajtva: egy másik program vagy felhasználó módosította ezt: {} a visszavonás óta
 Not redone: {} changed {} since the undo	Nincs újra végrehajtva: {} módosította ezt: {} a visszavonás óta
+Not undone: another program or user changed {} since this step	Nincs visszavonva: egy másik program vagy felhasználó módosította ezt: {} e lépés óta
 Not undone: {} changed {} since this step	Nincs visszavonva: {} módosította ezt: {} e lépés óta
 Nothing required	Semmi sincs előírva
 Number of NC contacts	Nyitóérintkezők száma
@@ -2621,7 +2623,6 @@ accepted	elfogadva
 added	hozzáadva
 and {} more parts	és még {} alkatrész
 and {} more task areas	és még {} látási feladat területe
-another program or user	egy másik program vagy felhasználó
 auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (connection class {})	auto: {} ({} összeköttetési osztály)
 auto: {} (potential {})	auto: {} ({} potenciál)

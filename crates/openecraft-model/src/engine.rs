@@ -29,7 +29,7 @@ pub use object::{copy_objects, find, id_count, kind_on, objects_on, page_ops, pa
 pub use log::{Entry, Kind, Log};
 pub use op::{Change, EngineError, FieldValue, Op, Patch};
 pub use txn::{Cause, ClientId, Operation, Origin, Txn};
-pub use overwrite::{meet, Others};
+pub use overwrite::{meet, property_rows, Others};
 pub use resume::{Past, Who, UNKNOWN};
 pub use writes::{Conflict, Writers};
 

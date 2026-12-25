@@ -2,14 +2,17 @@
 //! longer holds it, so that no undo takes the others' change back, and its undo is refused naming them
 //! ([`super::Engine::rebase_over`]).
 
+use std::borrow::Cow;
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use super::object::{Object, TypedOp, PROJECT};
-use super::op::Op;
+use super::op::{FieldValue, Op};
 use super::replay::still_changes;
 use super::resume::Who;
 use super::txn::{ClientId, Txn};
 use super::writes::{meets, note, writes, Conflict, Target, Write};
+use crate::model::prop_rows::PropRows;
 use crate::model::Project;
 
 /// Who made an op of a sync; none for one that is no change of another client.
@@ -72,7 +75,7 @@ impl<'a> Theirs<'a> {
         let counts = |w: &Write| matches!(w.target, Target::Counter(..) | Target::Field("next_id"));
         for mine in writes(op).into_iter().filter(|w| !counts(w)) {
             for (i, theirs) in self.of.get(&mine.target).into_iter().flatten().filter(|(_, w)| meets(mine.prop, w.prop)) {
-                if let Some((by, who)) = (self.who)(&self.ops[*i]) {
+                if let Some((by, who)) = of_same_objects(typed, &self.ops[*i]).and_then(|op| (self.who)(&op)) {
                     note(&mut out, Conflict { target: mine.target.clone(), prop: mine.prop.or(theirs.prop), by, who: Some(who) });
                 }
             }
@@ -94,8 +97,31 @@ impl<'a> Theirs<'a> {
 
 /// Whether `a` and `b` write the same.
 pub fn meet(a: &TypedOp, b: &TypedOp) -> bool {
-    let (a, b) = (writes(&Op::Typed(a.clone())), writes(&Op::Typed(b.clone())));
-    a.iter().any(|x| b.iter().any(|y| x.target == y.target && meets(x.prop, y.prop)))
+    let writes_of = |op: &TypedOp| writes(&Op::Typed(op.clone()));
+    let (x, y) = (writes_of(a), writes_of(b));
+    of_same_objects(a, b).is_some() && x.iter().any(|x| y.iter().any(|y| x.target == y.target && meets(x.prop, y.prop)))
+}
+
+/// The values of properties `op` sets, before and after: one field for the objects of all pages.
+pub fn property_rows(op: &TypedOp) -> Option<(&PropRows, &PropRows)> {
+    match op {
+        TypedOp::SetField { before, after } => match (&**before, &**after) {
+            (FieldValue::property_rows(before), FieldValue::property_rows(after)) => Some((before, after)),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// `theirs`, of the values of properties only those of the objects whose values `mine` changes; none when it changes
+/// none of them.
+fn of_same_objects<'a>(mine: &TypedOp, theirs: &'a TypedOp) -> Option<Cow<'a, TypedOp>> {
+    let (Some(m), Some(t)) = (property_rows(mine), property_rows(theirs)) else { return Some(Cow::Borrowed(theirs)) };
+    let objects = m.0.changed_objects(m.1);
+    let of = |rows: &PropRows| rows.extract(|o| objects.contains(&o));
+    let (before, after) = (of(t.0), of(t.1));
+    let set = |rows| Arc::new(FieldValue::property_rows(rows));
+    (before != after).then(|| Cow::Owned(TypedOp::SetField { before: set(before), after: set(after) }))
 }
 
 /// The pages whose content `op` changes.

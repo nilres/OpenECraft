@@ -110,3 +110,37 @@ fn ops_meet_on_one_property_or_a_whole_object() {
     assert!(meet(&named, &set(1, PropRef::PageName, "b")) && meet(&named, &page(1)));
     assert!(!meet(&named, &set(1, PropRef::PageDescription, "b")) && !meet(&named, &page(2)));
 }
+
+#[test]
+fn a_row_of_a_list_the_others_did_not_change_can_be_undone() {
+    let mut prj = project();
+    prj.cables = vec![Default::default()];
+    prj.cables[0].id = 10;
+    let mut h = History::new(&prj);
+    let cable = |id, tag: &str| crate::model::Cable { id, tag: tag.into(), ..Default::default() };
+    step(&mut h, &mut prj, |p| p.cables.push(cable(11, "-W1")));
+    // Another client's cable, as the replay of its line puts it over every state.
+    let mut theirs = prj.clone();
+    theirs.cables.push(cable(12, "-W2"));
+    let line = crate::engine::journal::Line::at(1, 7, "", &Txn::new(ClientId(7), Origin::Editor, "add", 0, diff(&prj, &theirs).into_iter().map(Op::Typed).collect()), 0);
+    let after = |p: &Project| {
+        let mut p = p.clone();
+        crate::engine::replay::replay_theirs(&mut p, &line, &mut Default::default());
+        p
+    };
+    h.rebase_over(&mut prj, &after, &after, Some(&|_| Some((ClientId(7), Who { author: "Bob".into(), time: String::new() }))));
+    assert_eq!(h.undo(&mut prj), None);
+    assert_eq!(prj.cables.iter().map(|c| c.id).collect::<Vec<_>>(), [10, 12]);
+}
+
+#[test]
+fn the_notice_of_a_change_without_a_name_is_a_sentence_of_its_own() {
+    use crate::engine::writes::{notice, redo_notice};
+    let by = |by, author: &str| Conflict { target: Target::Parts, prop: None, by, who: Some(Who { author: author.into(), time: String::new() }) };
+    let prj = Project::default();
+    let unnamed = [by(super::super::UNKNOWN, "")];
+    assert!(notice(&unnamed, &prj).ends_with("Not undone: another program or user changed parts since this step"));
+    assert!(redo_notice(&unnamed, &prj).ends_with("Not redone: another program or user changed parts since the undo"));
+    let both = notice(&[by(super::super::UNKNOWN, ""), by(ClientId(7), "Bob")], &prj);
+    assert!(both.contains("Not undone: Bob changed parts since this step\nNot undone: another program"), "{both}");
+}

@@ -247,19 +247,28 @@ impl Writers {
 /// of `prj` where it knows the client).
 pub fn notice(conflicts: &[Conflict], prj: &Project) -> String {
     use openecraft_base::error_kind::{coded, ErrorKind};
-    let (who, what) = names(conflicts, prj);
-    coded(ErrorKind::Locked, tr_fmt!("Not undone: {} changed {} since this step", who, what))
+    let unnamed = |what| tr_fmt!("Not undone: another program or user changed {} since this step", what);
+    coded(ErrorKind::Locked, sentences(conflicts, prj, |who, what| tr_fmt!("Not undone: {} changed {} since this step", who, what), unnamed))
 }
 
-/// Who wrote and what, each as a list.
-fn names(conflicts: &[Conflict], prj: &Project) -> (String, String) {
+/// The changes of those with a name or number told by `named`, the others by `unnamed`: a sentence each.
+fn sentences(conflicts: &[Conflict], prj: &Project, named: impl Fn(String, String) -> String, unnamed: impl Fn(String) -> String) -> String {
+    let has_name = |c: &&Conflict| c.by != UNKNOWN || c.who.as_ref().is_some_and(|w| !w.author.is_empty());
+    let (known, unknown): (Vec<&Conflict>, Vec<&Conflict>) = conflicts.iter().partition(has_name);
+    let what = |list: &[&Conflict]| list.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ");
+    let known = (!known.is_empty()).then(|| named(names(&known, prj), what(&known)));
+    let unknown = (!unknown.is_empty()).then(|| unnamed(what(&unknown)));
+    known.into_iter().chain(unknown).collect::<Vec<_>>().join("\n")
+}
+
+/// Who wrote, as a list.
+fn names(conflicts: &[&Conflict], prj: &Project) -> String {
     let mut who: Vec<String> = Vec::new();
     for c in conflicts {
         let number = c.by.0 % ELSEWHERE;
         let client = || u16::try_from(number).ok().and_then(|n| prj.clients.get(n)).map(|cl| cl.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| number.to_string());
         let name = match &c.who {
             Some(w) if !w.author.is_empty() => w.author.clone(),
-            _ if c.by == UNKNOWN => openecraft_i18n::tr("another program or user").to_string(),
             _ => client(),
         };
         let time = c.who.as_ref().and_then(|w| Some((w.time.get(..10)?, w.time.get(11..16)?)));
@@ -271,15 +280,14 @@ fn names(conflicts: &[Conflict], prj: &Project) -> (String, String) {
             who.push(name);
         }
     }
-    let what = conflicts.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ");
-    (who.join(", "), what)
+    who.join(", ")
 }
 
 /// The notice of a redo refused for `conflicts`: written by others since the undo.
 pub fn redo_notice(conflicts: &[Conflict], prj: &Project) -> String {
     use openecraft_base::error_kind::{coded, ErrorKind};
-    let (who, what) = names(conflicts, prj);
-    coded(ErrorKind::Locked, tr_fmt!("Not redone: {} changed {} since the undo", who, what))
+    let unnamed = |what| tr_fmt!("Not redone: another program or user changed {} since the undo", what);
+    coded(ErrorKind::Locked, sentences(conflicts, prj, |who, what| tr_fmt!("Not redone: {} changed {} since the undo", who, what), unnamed))
 }
 
 #[cfg(test)]
