@@ -1262,7 +1262,7 @@ impl ProjectFolder {
     /// `.gitignore` and the files below `pages/`, `data/`, `documents/`, `models/`,
     /// `library/` and `history/`, the files [`ProjectFolder::archive_with`] takes, and the
     /// snapshots below `revisions/` the records name. Links are left out ([`files_beside`]) and
-    /// named in the comment, except those an open reads as the project ([`project_files`]): a save
+    /// named in the comment, except those an open reads as the project ([`listed_project_files`]): a save
     /// writes through them, and without them the backup would restore no whole project. Of the files named by the
     /// hash of their content (`documents/`, `revisions/`) these are the links that hold it. A
     /// folder larger than an archive can be read back with (`limit` bytes,
@@ -1271,7 +1271,7 @@ impl ProjectFolder {
         let (dir, fs) = (self.dir(), &*self.fs);
         // Not without the files a link made since the open leads elsewhere: that would be no whole project.
         refuse_linked_manifest(fs, &self.manifest_path)?;
-        project_files(fs, dir)?;
+        listed_project_files(fs, dir)?;
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let project = |rel: &str| {
             let row = (rel.starts_with("pages/") || rel.starts_with("data/")) && rel.ends_with(".json");
@@ -1432,7 +1432,7 @@ impl ProjectFolder {
         let snapshots = snapshots::fold(&prj, &mut files, &|| models_of(fs, dir), &|name| fs.is_file(&dir.join(name)))?;
         // The files of the project there now; a link that leads out of the folder is refused before anything is written.
         refuse_linked_manifest(fs, &self.manifest_path)?;
-        let there = project_files(fs, dir)?;
+        let there = listed_project_files(fs, dir)?;
         let below = |top: &str| -> Vec<String> { there.iter().filter(|file| file.name.starts_with(top)).map(|file| file.name.clone()).collect() };
         // A backup that fails (a damaged file, a full disk) does not stop the save.
         let _ = self.backup_at(now(&*self.fs));
@@ -2168,14 +2168,14 @@ fn listed_files(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<stamps::Listed>, 
     let index = dir.join(INDEX_FILE);
     let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
     let mut files = vec![stamps::Listed { name: INDEX_FILE.into(), path: index, stat }];
-    files.extend(project_files(fs, dir)?);
+    files.extend(listed_project_files(fs, dir)?);
     Ok(files)
 }
 
 /// The files of [`listed_files`] but the index. A link among them, the index and their folders
 /// that leads out of the folder is refused ([`storage::refuse_link`]); one to a file in it is
 /// read, one to nothing left to who reads it. The listing tells the links: no call per file.
-fn project_files(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<stamps::Listed>, String> {
+fn listed_project_files(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<stamps::Listed>, String> {
     storage::refuse_links(fs, dir, [INDEX_FILE, "pages", "data", LIBRARY])?;
     let mut files = Vec::new();
     for top in ["pages", "data", LIBRARY] {

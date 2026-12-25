@@ -3851,7 +3851,7 @@ fn folders_of_files_named_by_their_hash_are_read_behind_a_link() {
 fn folder_to_link(fs: &Fs, dir: &Path) -> (ProjectFolder, Project, Vec<String>) {
     let folder = ProjectFolder::create_in(fs, dir, &with_document()).unwrap();
     let project = folder.load().unwrap().project;
-    let files: Vec<String> = project_files(&**fs, dir).unwrap().into_iter().map(|file| file.name).collect();
+    let files: Vec<String> = listed_project_files(&**fs, dir).unwrap().into_iter().map(|file| file.name).collect();
     let one = |wanted: &dyn Fn(&str) -> bool| files.iter().find(|name| wanted(name)).unwrap().clone();
     let page = format!("pages/{}.json", project.pages[0].id);
     let mut sorts = vec![INDEX_FILE.to_string(), page, one(&|n| n.ends_with(storage::graphics::EXT)), one(&|n| n.starts_with("data/")), one(&|n| n.starts_with("library/"))];
