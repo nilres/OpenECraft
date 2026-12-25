@@ -219,7 +219,7 @@ fn a_cable_between_two_devices_on_a_leaf_stays_on_it() {
     let q = line[line.len() / 2];
     manual::insert_near(&mut prj, &an.routing, &key, q).unwrap();
     let an = Analysis::build(&prj);
-    passes_its_points(&prj, an.routing.item(&key).unwrap(), 1);
+    passes_its_points(&prj, an.routing.item(&key).unwrap(), manual::control(&prj.layout, &key).unwrap().points.len());
 }
 
 /// Over a double door each leaf has its own hinge.
