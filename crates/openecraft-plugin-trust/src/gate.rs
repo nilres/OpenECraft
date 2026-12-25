@@ -42,6 +42,12 @@ impl Trust {
         Trust { unanswered: Unanswered::Load, ..Default::default() }
     }
 
+    /// Whether the company decides about the plugin `id` in the folder `dir`: an answer of the user changes nothing.
+    pub fn decided_by_company(&self, id: &str, dir: &std::path::Path) -> bool {
+        let signed = || is_signed(dir) && Files::read(dir).and_then(|f| signer(dir, &f)).is_ok_and(|k| k.is_some_and(|k| self.keys.contains(&k)));
+        self.set.iter().any(|e| e.id == id) || (!self.keys.is_empty() && signed())
+    }
+
     fn judge(&self, plugin: &Candidate) -> Result<Verdict, String> {
         let chosen: Vec<&Entry> = self.set.iter().filter(|e| e.id == plugin.info.id).collect();
         let loads = self.unanswered == Unanswered::Load;

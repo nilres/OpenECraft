@@ -97,20 +97,20 @@ pub struct Limits {
     pub root: Option<PathBuf>,
     /// The folders of external plugins: what is written there may start with the rights of the user.
     pub plugins: Vec<PathBuf>,
-    /// The file of the plugins the user trusts: an agent gives no answer.
-    pub answers: Option<PathBuf>,
+    /// The files that say which plugins start: the answers of the user and what the company chose.
+    pub answers: Vec<PathBuf>,
 }
 
 impl Limits {
     pub fn none(&self) -> bool {
-        self.root.is_none() && self.plugins.is_empty() && self.answers.is_none()
+        self.root.is_none() && self.plugins.is_empty() && self.answers.is_empty()
     }
 
     /// Whether `path` is one of the files no agent touches, whatever its root is.
     pub(crate) fn keeps(&self, path: &Path) -> bool {
         // A tool that writes files into a folder could write this one.
         let beside = |answers: &Path| answers.parent().is_some_and(|folder| within(path, folder) && within(folder, path));
-        self.answers.as_deref().is_some_and(|answers| within(path, answers) || beside(answers)) || self.plugins.iter().any(|dir| within(path, dir))
+        self.answers.iter().any(|answers| within(path, answers) || beside(answers)) || self.plugins.iter().any(|dir| within(path, dir))
     }
 }
 

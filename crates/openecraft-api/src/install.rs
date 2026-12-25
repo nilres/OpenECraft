@@ -173,6 +173,38 @@ impl<'a> Installer<'a> {
         Ok(record)
     }
 
+    /// Installs the plugin `id` of `source`, also in place of the one installed before, once `fits` took the folder it was
+    /// fetched to: nothing is replaced by a plugin that is not the one wanted. Of a repository the tag `version` or
+    /// `v<version>`, without one as [`Installer::install`]; other sources hold one version, which `fits` looks at.
+    pub fn put(&self, id: &str, source: &str, folder: &str, version: Option<&str>, fits: &dyn Fn(&Path) -> Result<(), String>) -> Result<Installed, String> {
+        if !is_folder_name(id) {
+            return Err(refused(tr_fmt!("Plugin id '{}' is not snake_case", id)));
+        }
+        let dir = self.plugin_dir(id);
+        if dir.symlink_metadata().is_ok() && !self.record_path(id).exists() {
+            return Err(coded(ErrorKind::NameConflict, tr_fmt!("The folder {} was not made by an installation and is not replaced", dir.display())));
+        }
+        let (source, folder) = source_of(source, folder)?;
+        let tag = match &source {
+            Source::Git(url) => {
+                let remote = Remote::ask(url)?;
+                match version {
+                    Some(name) => Some(remote.tag(url, name).or_else(|e| remote.tag(url, &format!("v{name}")).map_err(|_| e))?),
+                    None => remote.newest(),
+                }
+            }
+            _ => None,
+        };
+        let staging = self.staging()?;
+        let record = self.stage(&source, &folder, tag, &staging)?;
+        if record.id != id {
+            return Err(refused(tr_fmt!("The source holds another plugin: {}", record.id)));
+        }
+        fits(&staging.0.join("new"))?;
+        self.place(&staging, &record)?;
+        Ok(record)
+    }
+
     /// The newer version the source of the plugin `id` offers, if any.
     pub fn newer(&self, id: &str) -> Result<Option<String>, String> {
         Ok(self.look(&self.record(id)?)?.map(|n| n.name))

@@ -68,6 +68,17 @@ pub fn trusted_plugins_file() -> Option<PathBuf> {
     machine_data_dir("OpENECraft").map(|d| d.join("trusted-plugins.json"))
 }
 
+/// The file of the plugins the company chose (`openecraft_plugin_trust::company`), beside the company's settings file;
+/// `None` without one, and for a relative path, of which [`install_settings`] gives a note.
+pub fn company_plugins_file() -> Option<PathBuf> {
+    company_plugins_beside(&settings_file(SettingLevel::Company)?)
+}
+
+fn company_plugins_beside(settings: &Path) -> Option<PathBuf> {
+    usable(SettingLevel::Company, settings).ok()?;
+    Some(settings.parent()?.join("plugins.json"))
+}
+
 /// Environment variable naming the file of the system dictionary (a company's, shared).
 pub const DICTIONARY_VAR: &str = "OPENECRAFT_DICTIONARY";
 
