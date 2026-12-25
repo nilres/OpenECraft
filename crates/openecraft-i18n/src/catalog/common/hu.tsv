@@ -30,10 +30,6 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
-Align bottom	Igazítás alulra
-Align left	Igazítás balra
-Align right	Igazítás jobbra
-Align top	Igazítás felülre
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
 Angle	Szög
@@ -87,9 +83,7 @@ Catalog id	Katalógusazonosító
 Category	Kategória
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centimetre	Centiméter
-Centre horizontally	Vízszintes középre igazítás
 Centre point	Középpont
-Centre vertically	Függőleges középre igazítás
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
@@ -176,6 +170,7 @@ Data type	Adattípus
 Datasheet	Adatlap
 Date	Dátum
 Daylight factor	Nappali fénytényező
+Default	Alapértelmezett
 Default value	Alapértelmezett érték
 Degree of protection	Védettségi fokozat
 Delete	Törlés
@@ -285,6 +280,7 @@ Fuse	Biztosító
 General	Általános
 Generate	Generálás
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
+Geometry	Geometria
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
 Gland plate	Kábelbevezető lemez
 Glare rating	Káprázási érték
@@ -340,6 +336,7 @@ Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
 Item ids (default: the whole page as a page macro)	Elemazonosítók (alapértelmezés: a teljes oldal oldalmakróként)
+Items	Elemek
 Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
@@ -399,6 +396,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Fényáram
 MTTFd (years)	MTTFd (év)
 Machine	Gép
+Macro	Makró
 Macro name	Makrónév
 Macro of the library (default: its only macro)	A könyvtár makrója (alapértelmezés: egyetlen makrója)
 Main	Fő
@@ -720,6 +718,7 @@ Report blocks	Kimutatásblokkok
 Report data and visual inspection	Jegyzőkönyvadatok és szemrevételezés
 Report: {}	Kimutatás: {}
 Reports	Kimutatások
+Representation types	Ábrázolástípusok
 Represented by	Képviseli
 Required	Előírt
 Required illuminance	Előírt megvilágítás
@@ -792,6 +791,7 @@ Sign out	Kijelentkezés
 Sign the report	Jegyzőkönyv aláírása
 Signal lamp	Jelzőlámpa
 Signal type	Jeltípus
+Signature	Aláírás
 Signed	Aláírva
 Signed by {} on {}	Aláírta: {}, {}
 Signed in as {}	Bejelentkezve mint {}
@@ -924,6 +924,7 @@ Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
 Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
+Unknown macro	Ismeretlen makró
 Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown node: {}	Ismeretlen csomópont: {}
@@ -933,6 +934,7 @@ Unknown part: {}	Ismeretlen alkatrész: {}
 Unknown property: {}	Ismeretlen tulajdonság: {}
 Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
+Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens
 Unknown segment: {}	Ismeretlen szakasz: {}
@@ -994,7 +996,6 @@ left	balra
 missing	hiányzik
 mm	mm
 none	nincs
-normal	normál
 not bonded	nincs bekötve
 not connected	nincs csatlakoztatva
 open	nyitott
