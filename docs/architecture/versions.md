@@ -79,7 +79,7 @@ the dated form.
 **Unreleased work:** `NEWEST_FORMAT` in `crates/openecraft-model/src/model.rs` is the one place that names the
 format of the work since the last release. Until a change needs a new one it is the format of the last release
 (2026.12.20, written by 0.1.7, which named 11, the last counted format, after its date; [releasing](../releasing.md));
-it is 2026.12.22 now. A format raised after a
+it is 2026.12.24 now. A format raised after a
 release is named after the date of the change that raises it and renamed to its release's date at that release.
 A development build therefore writes a format that every later release reads, as an older format upgraded with
 a backup, and that no earlier release reads. The test `newest_format_is_named_where_the_release_names_it`
