@@ -133,8 +133,7 @@ recibe entonces esos caracteres como parámetro `charset` (el JSON de `accepts`;
 importación y los perfiles de exportación son elementos de biblioteca (`import_scheme`,
 `export_profile`; `library/general/`): una sincronización de biblioteca los toma de la biblioteca
 maestra de la empresa (`set_library_master`, `sync_library`), y en la línea de comandos `import_into` y
-`export` también encuentran uno de la biblioteca maestra que le falta al proyecto (el propio del proyecto con el
-mismo nombre tiene prioridad). Una carpeta de un diseño anterior los guarda en su índice hasta el
+`export` también encuentran uno de la biblioteca maestra que le falta al proyecto (el del proyecto con el mismo nombre, el propio o el de una de sus normas, tiene prioridad). Una norma del proyecto también puede contenerlos. Una carpeta de un diseño anterior los guarda en su índice hasta el
 siguiente guardado.
 
 Las exportaciones de dibujos PDF, SVG, HTML, DXF y DWG admiten un marcado de revisión propio:
@@ -350,7 +349,9 @@ openecraft-cli plugin trust my_plugin --digest <digest> --decline
 
 La primera línea muestra el plugin sin iniciarlo: a quién nombra como autor, de dónde vino, la línea de comandos que inicia,
 lo que puede hacer, la clave que lo firmó y su resumen. La segunda confía en estos archivos, la tercera los rechaza; por un
-plugin rechazado no se pregunta de nuevo. La respuesta se cambia de la misma manera.
+plugin rechazado no se pregunta de nuevo. La respuesta se cambia de la misma manera. Un
+[plugin WASM](#plugins-wasm) también necesita una respuesta, pero no inicia ningún programa: se ejecuta en un entorno aislado
+y solo puede hacer lo que se muestra.
 
 - **La respuesta vale para el resumen**, es decir, para los nombres y contenidos de todos los archivos: tras una actualización
   o cualquier otro cambio la línea de comandos pregunta de nuevo.
@@ -825,6 +826,39 @@ etiquetas por defecto.
 
 Hay un ejemplo completo en [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) guarda registros propios, añade una operación y rechaza una eliminación.
 
+### Plugins WASM
+
+Un plugin también puede ser un módulo WebAssembly, que se ejecuta en un entorno aislado: no alcanza archivos, red, reloj ni números aleatorios, solo las solicitudes que recibe. Es un único archivo para todos los sistemas operativos. Su `plugin.json` tiene `wasm` en lugar de `run`:
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` es el nombre de un archivo de la carpeta del plugin que termina en `.wasm`; una firma del plugin lo cubre. Las solicitudes y respuestas son las del protocolo anterior. El módulo exporta su memoria `memory` y dos funciones: `oec_alloc(len: i32) -> i32` da la dirección en la que el host escribe una solicitud de `len` bytes, `oec_request(address: i32, len: i32) -> i64` la responde con la dirección de la respuesta en los 32 bits superiores y su longitud en los 32 bits inferiores. Un módulo que importa algo, WASI incluido, se rechaza con los nombres que pide. Cada solicitud recibe una instancia nueva, así que nada queda en memoria de una a otra.
+
+`capabilities` nombra lo que puede hacer el plugin:
+
+| Capacidad | Necesaria para |
+| --- | --- |
+| `read_project` | cada entrada cuya solicitud lleva el proyecto: comprobaciones, informes, pasos de informe, exportadores, paneles, prompts, operaciones, `before_removal`, `report_source` y comandos sin `"needs_project": false` |
+| `edit_project` | comandos con un `effect` distinto de `read`, operaciones, `mergers` y eventos con `edits` |
+
+Un plugin que describe una entrada sin la capacidad necesaria no se carga, y tampoco uno con una capacidad que el host no conoce. Un archivo para importar lo ha elegido el usuario y no necesita ninguna capacidad.
+
+- **`reads` es obligatorio** para cada comprobación, informe y paso de informe (`layout`, `parts`, `pages`, `rest`): el plugin recibe solo esas partes del proyecto, y su resultado se conserva hasta que cambia una de ellas, el idioma o el plugin.
+- **Límites:** un módulo de 16 MB, 3 GB de memoria y 250 mil millones de pasos por solicitud (contados, no cronometrados: el resultado es el mismo en cada ordenador), 30 mil millones para un evento y 20 mil millones para `before_removal`. El ejemplo lee un proyecto de 5.000 páginas con todos los dibujos en 110 mil millones de pasos y 2 GB, sin ellos en 24 mil millones y 0,4 GB. Una solicitud que alcanza un límite falla con un mensaje que lo nombra y no se repite mientras siga siendo la misma. Las comprobaciones terminan cuando se cancela su ejecución, `before_removal` a los 2 segundos.
+- **No disponibles:** `plc_gateways` y el `interval` de los eventos.
+- El editor web todavía no carga plugins WASM.
+
+Hay un ejemplo completo con su código fuente en Rust en [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
+
 ### Coordenadas de los dibujos CAD
 
 Las herramientas `import_dxf` e `import_dwg` de CLI/MCP devuelven `source_bounds` (los
@@ -930,6 +964,11 @@ tienen cable, un cable con la siguiente identificación libre y un conductor por
 `connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
+Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o
+`busbar`). Los conductores de una tubería o línea de mangueras llevan mangueras, por la `key` de `list_hoses`,
+y rechazan una conexión eléctrica, como un cable rechaza una manguera; una manguera en un conductor toma la
+identificación de la línea como número (`-H1`, con el conductor, `-H1:2`, donde la línea tiene varios).
+`cable_cores` informa de un conductor en una conexión del otro medio.
 El número de una conexión está en sus puntos de definición (los puntos colocados primero:
 en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
 hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de
@@ -1505,9 +1544,9 @@ Conectores complementarios (hoja de ruta 2.21): una fila de `project.plugs` pued
 
 ### Normas ordenadas
 
-Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template` y `plot_style_table`). Un marco, una macro 3D, una plantilla de página o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contenían elementos se escribía en el formato de archivo 9, uno sin ellos en el formato 8; desde el formato 2026.12.22, cada proyecto se escribe en el formato más reciente. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
+Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objeto por nombre de informe), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme` y `export_profile`). Un marco, una macro 3D, una plantilla de página, un cajetín, un formulario de informe (clave: el nombre del informe), un esquema de informe (clave: `<report>/<name>`), una definición de informe, una tabla de sustitución global (`table`), un esquema de marcado, un esquema de importación, un perfil de exportación o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contenían elementos se escribía en el formato de archivo 9, uno sin ellos en el formato 8; desde el formato 2026.12.22, cada proyecto se escribe en el formato más reciente. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
 
-El plugin integrado `standards` tiene los comandos `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vacío retira la fijación; se rechaza si no hay ninguna) y `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; vacío la quita) establece la biblioteca maestra de General, una carpeta de la empresa que `sync_library` toma como `source` cuando no se nombra ninguna y con la que el editor compara al abrir el proyecto (`masters` de `list_standards`). `set_library_follow` (`mode`: `offer` o `apply`; `followed` de `list_standards`) define cómo sigue el proyecto esa biblioteca maestra: con `apply`, el editor toma sin preguntar los elementos más recientes en la biblioteca maestra, como un solo paso de deshacer, al abrir el proyecto y en *Sincronizar biblioteca…*, y solo ofrece el resto (nunca un elemento nuevo, uno cambiado en ambos lados, una copia más reciente del proyecto o un elemento fijado); se rechaza sin biblioteca maestra, y quitar la biblioteca maestra quita también el modo. `set_standards` y `remove_library_item` se rechazan, nombrando las páginas, cuando un marco que usan las páginas dejaría de encontrarse. Editar o borrar un elemento que oculta una norma lo rechazan `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` e `import_plot_styles`; `list_page_templates` da `standard` (la norma de la que viene una plantilla) y cuenta una plantilla como `builtin` solo mientras ninguna norma la tiene; `parts_company_forms` deja fuera los marcos que oculta una norma y los nombra en `shadowed`. La comprobación `standards` lista los marcos de las páginas tomados de una norma más abajo en la lista que la primera que tiene su tipo. Los nombres de normas se escriben en minúsculas y solo contienen letras, dígitos, `_`, `-` y `.`; los nombres de un archivo de proyecto se normalizan igual al leerlo (`general` es General: sus elementos en `libraries` se descartan). `copy_library_item` solo copia en una norma de la lista del tipo. Un proyecto compartido solo pasa al formato 9 en el servidor de proyectos mientras ninguna otra sesión lo tiene abierto (el guardado se rechaza hasta que cierren), porque las sesiones de versiones anteriores no notarían el cambio. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+El plugin integrado `standards` tiene los comandos `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vacío retira la fijación; se rechaza si no hay ninguna) y `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; vacío la quita) establece la biblioteca maestra de General, una carpeta de la empresa que `sync_library` toma como `source` cuando no se nombra ninguna y con la que el editor compara al abrir el proyecto (`masters` de `list_standards`). `set_library_follow` (`mode`: `offer` o `apply`; `followed` de `list_standards`) define cómo sigue el proyecto esa biblioteca maestra: con `apply`, el editor toma sin preguntar los elementos más recientes en la biblioteca maestra, como un solo paso de deshacer, al abrir el proyecto y en *Sincronizar biblioteca…*, y solo ofrece el resto (nunca un elemento nuevo, uno cambiado en ambos lados, una copia más reciente del proyecto o un elemento fijado); se rechaza sin biblioteca maestra, y quitar la biblioteca maestra quita también el modo. `list_standards` nombra los tipos que una norma puede contener en `can_hold` y los que siguen siendo de General en `general_only` (`kinds` y `reason`). `set_standards`, `pin_library_item`, `copy_library_item` y `remove_library_item` responden con `changed`: los marcos, cajetines, formularios, esquemas y definiciones de informe, las tablas de sustitución globales que nombran los formatos y el esquema de marcado elegido que difieren tras el cambio (`kind`, `key`, `from` y `to`: las normas, null para un elemento integrado), sus páginas (`pages`), cuáles de ellas están liberadas (`released`) y sus bloques de informe (`report_blocks`); las páginas liberadas también cambian. `set_standards` y `remove_library_item` se rechazan, nombrando las páginas, cuando un marco, un cajetín, un esquema o una definición de informe que usan las páginas (o los bloques de informe) dejaría de encontrarse (un cajetín con el nombre de uno integrado vuelve a este; un informe sin formulario propio muestra todas sus columnas), y cuando un formato perdería su tabla de sustitución o el marcado el esquema de marcado elegido. Editar o borrar un elemento que oculta una norma lo rechazan `set_frame`, `delete_frame`, `set_title_block`, `title_block_from_dxf`, `add_title_block_image`, `rename_title_block`, `delete_title_block`, `set_report_scheme`, `move_report_column`, `define_report`, `delete_report`, `save_page_template`, `delete_page_template`, `save_panel_macro`, `import_plot_styles`, `define_replacement_table` y `remove_replacement_table` (nivel `global`), `set_marking_scheme` (elegirlo no se rechaza), `move_marking_column`, `set_import_scheme`, `remove_import_scheme`, `set_export_profile` y `remove_export_profile`; `list_page_templates` y `list_title_blocks` dan `standard` (la norma de la que viene un elemento, null para uno integrado) y cuentan un elemento como `builtin` solo mientras ninguna norma lo tiene; `list_report_schemes`, `list_report_definitions`, `marking_schemes`, `list_import_schemes` y `list_export_profiles` también dan `standard`; una biblioteca de propiedades que se carga deja fuera las tablas de sustitución que oculta una norma; `parts_company_forms` deja fuera los marcos, cajetines, esquemas y definiciones de informe que oculta una norma y los nombra en `shadowed`. La comprobación `standards` lista los marcos, cajetines, formularios, esquemas y definiciones de informe de las páginas, las tablas de sustitución de los formatos y el esquema de marcado elegido tomados de una norma más abajo en la lista que la primera que tiene su tipo. Los nombres de normas se escriben en minúsculas y solo contienen letras, dígitos, `_`, `-` y `.`; los nombres de un archivo de proyecto se normalizan igual al leerlo (`general` es General: sus elementos en `libraries` se descartan). `copy_library_item` solo copia en una norma de la lista del tipo. Un proyecto compartido solo pasa al formato 9 en el servidor de proyectos mientras ninguna otra sesión lo tiene abierto (el guardado se rechaza hasta que cierren), porque las sesiones de versiones anteriores no notarían el cambio. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Números de elemento del proyecto
 

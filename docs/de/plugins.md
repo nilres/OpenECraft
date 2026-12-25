@@ -136,7 +136,7 @@ schreibt seine Namen in ihnen statt in seinen eigenen. Importschemata und
 Exportprofile sind Bibliothekselemente (`import_scheme`, `export_profile`; `library/general/`):
 ein Bibliotheksabgleich übernimmt sie aus der Stammbibliothek der Firma (`set_library_master`,
 `sync_library`), und auf der Kommandozeile finden `import_into` und `export` auch eines der Stammbibliothek, das dem
-Projekt fehlt (das eigene des Projekts mit demselben Namen hat Vorrang). Ein Ordner eines älteren
+Projekt fehlt (das des Projekts mit demselben Namen, sein eigenes oder das einer seiner Normen, hat Vorrang). Auch eine Norm des Projekts kann sie enthalten. Ein Ordner eines älteren
 Layouts hält sie bis zum nächsten Speichern in seinem Index.
 
 Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
@@ -354,6 +354,8 @@ openecraft-cli plugin trust my_plugin --digest <digest> --decline
 Die erste Zeile zeigt das Plugin, ohne es zu starten: wen es als Autor nennt, woher es kam, die Befehlszeile, die es startet,
 was es darf, den Schlüssel, der es signiert hat, und seinen Digest. Die zweite vertraut diesen Dateien, die dritte lehnt sie
 ab; nach einem abgelehnten Plugin wird nicht erneut gefragt. Die Antwort lässt sich auf demselben Weg ändern.
+Auch ein [WASM-Plugin](#wasm-plugins) braucht eine Antwort, startet aber kein Programm: Es läuft in einer Sandbox und darf nur,
+was angezeigt wird.
 
 - **Die Antwort gilt für den Digest**, also für die Namen und Inhalte aller Dateien: Nach einer Aktualisierung oder jeder
   anderen Änderung fragt die Befehlszeile erneut.
@@ -826,6 +828,39 @@ Leiter zeigen standardmäßig Beschriftungen.
 
 Ein vollständiges Beispiel liegt in [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) führt eigene Datensätze, fügt eine Operation hinzu und lehnt eine Löschung ab.
 
+### WASM-Plugins
+
+Ein Plugin kann auch ein WebAssembly-Modul sein, das in einer Sandbox läuft: Es erreicht keine Dateien, kein Netzwerk, keine Uhr und keine Zufallszahlen, nur die Anfragen, die es bekommt. Es ist eine Datei für alle Betriebssysteme. Seine `plugin.json` hat `wasm` statt `run`:
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "api": 2,
+  "wasm": "my_plugin.wasm",
+  "capabilities": ["read_project"]
+}
+```
+
+`wasm` ist der Name einer Datei im Plugin-Ordner, der auf `.wasm` endet; eine Signatur des Plugins umfasst sie. Die Anfragen und Antworten sind die des Protokolls oben. Das Modul exportiert seinen Speicher `memory` und zwei Funktionen: `oec_alloc(len: i32) -> i32` gibt die Adresse, an die der Host eine Anfrage von `len` Bytes schreibt, `oec_request(address: i32, len: i32) -> i64` beantwortet sie mit der Adresse der Antwort in den oberen 32 Bits und ihrer Länge in den unteren 32 Bits. Ein Modul, das irgendetwas importiert, auch WASI, wird mit den verlangten Namen abgelehnt. Jede Anfrage bekommt eine neue Instanz, es bleibt also nichts von einer zur nächsten im Speicher.
+
+`capabilities` nennt, was das Plugin darf:
+
+| Fähigkeit | Nötig für |
+| --- | --- |
+| `read_project` | jeden Eintrag, dessen Anfrage das Projekt enthält: Prüfungen, Auswertungen, Auswertungsschritte, Exporter, Fenster, Prompts, Operationen, `before_removal`, `report_source` und Befehle ohne `"needs_project": false` |
+| `edit_project` | Befehle mit einem anderen `effect` als `read`, Operationen, `mergers` und Ereignisse mit `edits` |
+
+Ein Plugin, das einen Eintrag ohne die nötige Fähigkeit beschreibt, wird nicht geladen, ebenso eines mit einer Fähigkeit, die der Host nicht kennt. Eine zu importierende Datei hat der Benutzer gewählt, sie braucht keine Fähigkeit.
+
+- **`reads` ist Pflicht** für jede Prüfung, jede Auswertung und jeden Auswertungsschritt (`layout`, `parts`, `pages`, `rest`): Das Plugin bekommt nur diese Teile des Projekts, und sein Ergebnis bleibt erhalten, bis sich einer davon, die Sprache oder das Plugin ändert.
+- **Grenzen:** ein Modul von 16 MB, 3 GB Speicher und 250 Milliarden Schritte je Anfrage (gezählt, nicht gestoppt: Das Ergebnis ist auf jedem Computer gleich), 30 Milliarden für ein Ereignis und 20 Milliarden für `before_removal`. Das Beispiel liest ein Projekt mit 5.000 Seiten und allen Zeichnungen in 110 Milliarden Schritten und 2 GB, ohne sie in 24 Milliarden und 0,4 GB. Eine Anfrage, die eine Grenze erreicht, schlägt mit einer Meldung fehl, die sie nennt, und läuft nicht noch einmal, solange sie gleich bleibt. Prüfungen enden, wenn ihr Lauf abgebrochen wird, `before_removal` nach 2 Sekunden.
+- **Nicht verfügbar:** `plc_gateways` und das `interval` von Ereignissen.
+- Der Web-Editor lädt WASM-Plugins noch nicht.
+
+Ein vollständiges Beispiel mit seinem Quelltext in Rust liegt in [`examples/plugins/wasm_sample`](../../examples/plugins/wasm_sample).
+
 ### CAD-Zeichnungskoordinaten
 
 Die CLI/MCP-Werkzeuge `import_dxf` und `import_dwg` liefern `source_bounds` (Punkte
@@ -933,6 +968,11 @@ eine freie. `generate_lines` erzeugt für jedes Gerätepaar, dessen Verbindungen
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
+Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
+oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,
+und lehnen eine elektrische Verbindung ab, wie ein Kabel einen Schlauch ablehnt; ein Schlauch auf einer Ader
+nimmt die Kennzeichnung der Leitung als Nummer (`-H1`, mit der Ader, `-H1:2`, wo die Leitung mehrere hat).
+`cable_cores` meldet eine Ader auf einer Verbindung des anderen Mediums.
 Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
 einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
 sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,
@@ -1500,9 +1540,9 @@ Gegenstecker (Roadmap 2.21): eine Zeile von `project.plugs` kann `mate` haben, d
 
 ### Geordnete Normen
 
-Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template` und `plot_style_table`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthielten, wurde im Dateiformat 9 geschrieben, eines ohne im Format 8; seit dem Format 2026.12.22 wird jedes Projekt im neuesten Format geschrieben. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
+Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (ein Objekt nach dem Namen der Auswertung), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme` und `export_profile`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage, ein Schriftfeld, ein Berichtsformular (Schlüssel: der Name der Auswertung), ein Auswertungsschema (Schlüssel: `<report>/<name>`), eine Auswertungsdefinition, eine globale Ersetzungstabelle (`table`), ein Beschriftungsschema, ein Importschema, ein Exportprofil oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthielten, wurde im Dateiformat 9 geschrieben, eines ohne im Format 8; seit dem Format 2026.12.22 wird jedes Projekt im neuesten Format geschrieben. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
 
-Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; leer nimmt sie zurück) legt die Stammbibliothek von General fest, einen Ordner des Unternehmens, den `sync_library` als `source` nimmt, wenn keine genannt ist, und mit dem der Editor beim Öffnen des Projekts vergleicht (`masters` von `list_standards`). `set_library_follow` (`mode`: `offer` oder `apply`; `followed` von `list_standards`) legt fest, wie das Projekt dieser Stammbibliothek folgt: Mit `apply` übernimmt der Editor die in der Stammbibliothek neueren Elemente ohne Rückfrage als ein Rückgängig-Schritt, wenn das Projekt geöffnet wird und bei *Bibliothek abgleichen…*, und bietet nur den Rest an (nie ein neues Element, ein auf beiden Seiten geändertes, eine neuere Kopie des Projekts oder ein angeheftetes Element); ohne Stammbibliothek abgelehnt, und das Zurücknehmen der Stammbibliothek nimmt den Modus mit. `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, den die Seiten verwenden, nicht mehr gefunden würde. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` und `import_plot_styles` ab; `list_page_templates` gibt `standard` an (die Norm, aus der eine Vorlage kommt) und zählt eine Vorlage nur als `builtin`, solange keine Norm sie hat; `parts_company_forms` lässt die Plotrahmen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen der Seiten, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; leer nimmt sie zurück) legt die Stammbibliothek von General fest, einen Ordner des Unternehmens, den `sync_library` als `source` nimmt, wenn keine genannt ist, und mit dem der Editor beim Öffnen des Projekts vergleicht (`masters` von `list_standards`). `set_library_follow` (`mode`: `offer` oder `apply`; `followed` von `list_standards`) legt fest, wie das Projekt dieser Stammbibliothek folgt: Mit `apply` übernimmt der Editor die in der Stammbibliothek neueren Elemente ohne Rückfrage als ein Rückgängig-Schritt, wenn das Projekt geöffnet wird und bei *Bibliothek abgleichen…*, und bietet nur den Rest an (nie ein neues Element, ein auf beiden Seiten geändertes, eine neuere Kopie des Projekts oder ein angeheftetes Element); ohne Stammbibliothek abgelehnt, und das Zurücknehmen der Stammbibliothek nimmt den Modus mit. `list_standards` nennt die Arten, die eine Norm enthalten kann, in `can_hold` und die, die bei General bleiben, in `general_only` (`kinds` und `reason`). `set_standards`, `pin_library_item`, `copy_library_item` und `remove_library_item` antworten mit `changed`: den Plotrahmen, Schriftfeldern, Berichtsformularen, Auswertungsschemata und Auswertungsdefinitionen, den globalen Ersetzungstabellen, die die Formate nennen, und dem gewählten Beschriftungsschema, die sich nach der Änderung unterscheiden (`kind`, `key`, `from` und `to`: die Normen, null für ein eingebautes Element), ihren Seiten (`pages`), welche davon freigegeben sind (`released`) und ihren Berichtsblöcken (`report_blocks`); auch freigegebene Seiten ändern sich. `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, ein Schriftfeld, ein Auswertungsschema oder eine Auswertungsdefinition, die die Seiten (oder Berichtsblöcke) verwenden, nicht mehr gefunden würde (ein Schriftfeld mit dem Namen eines eingebauten fällt auf dieses zurück; eine Auswertung ohne eigenes Formular zeigt alle ihre Spalten), und wenn ein Format seine Ersetzungstabelle oder die Beschriftung das gewählte Beschriftungsschema verlöre. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `set_title_block`, `title_block_from_dxf`, `add_title_block_image`, `rename_title_block`, `delete_title_block`, `set_report_scheme`, `move_report_column`, `define_report`, `delete_report`, `save_page_template`, `delete_page_template`, `save_panel_macro`, `import_plot_styles`, `define_replacement_table` und `remove_replacement_table` (Ebene `global`), `set_marking_scheme` (die Auswahl wird nicht abgelehnt), `move_marking_column`, `set_import_scheme`, `remove_import_scheme`, `set_export_profile` und `remove_export_profile` ab; `list_page_templates` und `list_title_blocks` geben `standard` an (die Norm, aus der ein Element kommt, null für ein eingebautes) und zählen ein Element nur als `builtin`, solange keine Norm es hat; auch `list_report_schemes`, `list_report_definitions`, `marking_schemes`, `list_import_schemes` und `list_export_profiles` geben `standard` an; eine geladene Eigenschaftsbibliothek lässt die Ersetzungstabellen aus, die eine Norm verdeckt; `parts_company_forms` lässt die Plotrahmen, Schriftfelder, Auswertungsschemata und Auswertungsdefinitionen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen, Schriftfelder, Berichtsformulare, Auswertungsschemata und Auswertungsdefinitionen der Seiten, die Ersetzungstabellen der Formate und das gewählte Beschriftungsschema, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Elementnummern des Projekts
 

@@ -995,3 +995,30 @@ fn the_dictionary_and_the_links_of_reference_drawings_stay_in_the_root_folder() 
     let _ = std::fs::remove_dir_all(&root);
     let _ = std::fs::remove_dir_all(&elsewhere);
 }
+
+#[test]
+fn a_folder_around_the_plugins_does_not_open_them_to_an_agent() {
+    let dir = std::env::temp_dir().join(format!("oec-mcp-around-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let plugin = dir.join("plugins").join("notes");
+    std::fs::create_dir_all(&plugin).unwrap();
+    let mut s = session();
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    call_tool(&mut s, "new_project", json!({ "template": "Machine" }));
+    let r = call_tool(&mut s, "save_project", json!({ "path": dir.join("plan.oec").display().to_string() }));
+    assert_eq!(r["isError"], false, "{r}");
+    let kept = plugin.join("kept.oec");
+    std::fs::copy(dir.join("plan.oec"), &kept).unwrap();
+    let before = std::fs::read(&kept).unwrap();
+    s.plugins_dir = Some(dir.join("plugins"));
+    s.mcp_kept = crate::tools::plugins::kept_from_agents(&s, None);
+    let folder = dir.display().to_string();
+    let step = json!({ "command": "set_project_info", "args": { "company": "Run" } });
+    for (tool, args) in [("run_script", json!({ "folder": folder, "steps": [step] })), ("batch_project_properties", json!({ "folder": folder, "set": { "company": "Set" } }))] {
+        let r = call_tool(&mut s, tool, args);
+        let text = r["content"][0]["text"].as_str().unwrap();
+        assert!(text.contains("plan.oec") && !text.contains("kept.oec"), "{tool}: {r}");
+    }
+    assert_eq!(std::fs::read(&kept).unwrap(), before);
+    let _ = std::fs::remove_dir_all(&dir);
+}
