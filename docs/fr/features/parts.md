@@ -23,15 +23,16 @@ dans son nom. Un numéro ne doit pas contenir de `\`, ni commencer ou finir par 
 ni contenir `//` ou un segment de chemin `.` ou `..`. Lorsque le fabricant a un code connu
 (`PXC` pour Phoenix Contact, `WAGO`, `SE` pour Schneider Electric), le numéro commence par
 ce code. Le numéro de commande et le numéro de type sont tous deux requis : le numéro est
-ce préfixe, un point et le numéro de commande. Le numéro de type est la désignation
-descriptive du produit, qui encode souvent des caractéristiques du produit et peut devenir
-très long, mais pas toujours, tandis que le numéro de commande est le code de commande
-unique du fabricant (courant pour Phoenix Contact, WAGO et Balluff). Lorsqu'un fabricant
-n'a qu'un seul identifiant, le numéro de type reprend le numéro de commande, car les
-libellés, les totaux de nomenclature, l'analyse de série et de courbe de déclenchement, et
-les exports IFC et EPLAN lisent le numéro de type et ne se rabattent pas sur le numéro de
-commande. Le contrôle qualité des catalogues partagés refuse un article qui ne suit pas
-cela. Les articles personnels peuvent rester incomplets ; le contrôle avertit alors et
+ce préfixe, un point et le numéro de commande. Chaque fabricant a un numéro de commande
+unique, le code de commande, donc le numéro d'article est toujours ce préfixe, un point et
+le numéro de commande. Certains fabricants, tels que Phoenix Contact, WAGO et Balluff,
+fournissent aussi un numéro de type distinct, la désignation descriptive du produit, qui
+encode souvent des caractéristiques du produit et peut devenir très long, mais pas toujours.
+Lorsqu'un fabricant n'a qu'un seul identifiant, le numéro de type reprend le numéro de
+commande, car les libellés, les totaux de nomenclature, l'analyse de série et de courbe de
+déclenchement, et les exports IFC et EPLAN lisent le numéro de type et ne se rabattent pas
+sur le numéro de commande. Le contrôle qualité des catalogues partagés refuse un article
+qui ne suit pas cela. Les articles personnels peuvent rester incomplets ; le contrôle avertit alors et
 l'article peut encore être saisi et enregistré. Le gestionnaire d'articles OpenECraft montre
 ces avertissements pendant que l'article est modifié. *Paramètres › Base
 d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un

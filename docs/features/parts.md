@@ -20,13 +20,15 @@ from the file, never from its name. A number must not hold a `\`, start or end w
 `/`, hold `//` or a path segment `.` or `..`. When the manufacturer has a known code
 (`PXC` for Phoenix Contact, `WAGO`, `SE` for Schneider Electric), the number starts with
 that code. The order number and the type number are both required: the number is that
-prefix, a dot and the order number. The type number is the descriptive product designation,
-which often encodes product characteristics and can become very long, though not always,
-while the order number is the manufacturer's unique ordering code (common for Phoenix
-Contact, WAGO and Balluff). When a manufacturer has only one identifier, the type number
-duplicates the order number, because labels, bill-of-materials totals, series and trip-curve
-parsing, and IFC and EPLAN exports read the type number and do not fall back to the order
-number. The quality gate of the shared catalogs refuses a part that does not follow this.
+prefix, a dot and the order number. Every manufacturer has a unique order number, the
+ordering code, so the part number is always that prefix, a dot and the order number.
+Some manufacturers, such as Phoenix Contact, WAGO and Balluff, also provide a separate
+type number, the descriptive product designation, which often encodes product
+characteristics and can become very long, though not always. When a manufacturer has
+only one identifier, the type number duplicates the order number, because labels,
+bill-of-materials totals, series and trip-curve parsing, and IFC and EPLAN exports read
+the type number and do not fall back to the order number. The quality gate of the shared
+catalogs refuses a part that does not follow this.
 Parts of one's own may stay incomplete; the gate then warns and the part can still be
 entered and saved. The parts manager shows those warnings while the part is edited. *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts

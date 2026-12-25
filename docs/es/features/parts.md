@@ -22,14 +22,16 @@ Un número no debe contener `\`, ni empezar o terminar con `/`, ni contener `//`
 segmento de ruta `.` o `..`. Cuando el fabricante tiene un código conocido
 (`PXC` para Phoenix Contact, `WAGO`, `SE` para Schneider Electric), el número empieza por
 ese código. El número de pedido y el número de tipo son ambos obligatorios: el número es ese
-prefijo, un punto y el número de pedido. El número de tipo es la designación descriptiva del
-producto, que suele codificar características del producto y puede llegar a ser muy largo,
-aunque no siempre, mientras que el número de pedido es el código de pedido único del
-fabricante (habitual en Phoenix Contact, WAGO y Balluff). Cuando un fabricante solo tiene un
-identificador, el número de tipo duplica el número de pedido, porque las etiquetas, los
-totales de la lista de materiales, el análisis de serie y curva de disparo, y las
-exportaciones IFC y EPLAN leen el número de tipo y no recurren al número de pedido. El
-control de calidad de los catálogos compartidos rechaza un artículo que no sigue esto. Los
+prefijo, un punto y el número de pedido. Cada fabricante tiene un número de pedido único,
+el código de pedido, así que el número de artículo es siempre ese prefijo, un punto y el
+número de pedido. Algunos fabricantes, como Phoenix Contact, WAGO y Balluff, también
+proporcionan un número de tipo aparte, la designación descriptiva del producto, que suele
+codificar características del producto y puede llegar a ser muy largo, aunque no siempre.
+Cuando un fabricante solo tiene un identificador, el número de tipo duplica el número de
+pedido, porque las etiquetas, los totales de la lista de materiales, el análisis de serie y
+curva de disparo, y las exportaciones IFC y EPLAN leen el número de tipo y no recurren al
+número de pedido. El control de calidad de los catálogos compartidos rechaza un artículo
+que no sigue esto. Los
 artículos propios pueden quedar incompletos; el control avisa entonces y el artículo aún
 puede introducirse y guardarse. El gestor de artículos de OpenECraft muestra esos avisos
 mientras se edita el artículo. *Ajustes › Base de datos de artículos*

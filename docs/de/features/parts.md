@@ -22,14 +22,15 @@ Namen. Eine Nummer darf keinen `\` enthalten, nicht mit `/` beginnen oder enden,
 `//` und kein Pfadsegment `.` oder `..` haben. Hat der Hersteller einen bekannten Code
 (`PXC` für Phoenix Contact, `WAGO`, `SE` für Schneider Electric), beginnt die Nummer mit
 diesem Code. Bestellnummer und Typnummer sind beide erforderlich: die Nummer ist dieses
-Präfix, ein Punkt und die Bestellnummer. Die Typnummer ist die beschreibende
-Produktbezeichnung, die oft Produkteigenschaften kodiert und sehr lang werden kann,
-allerdings nicht immer, während die Bestellnummer der eindeutige Bestellcode des Herstellers
-ist (üblich bei Phoenix Contact, WAGO und Balluff). Hat ein Hersteller nur eine Kennung,
-wiederholt die Typnummer die Bestellnummer, weil Beschriftungen, Stücklistensummen, die
-Auswertung von Baureihe und Auslösekurve sowie IFC- und EPLAN-Exporte die Typnummer lesen
-und nicht auf die Bestellnummer zurückfallen. Die Qualitätsprüfung der gemeinsamen Kataloge
-lehnt einen Artikel ab, der dem nicht folgt. Eigene Artikel dürfen unvollständig bleiben;
+Präfix, ein Punkt und die Bestellnummer. Jeder Hersteller hat eine eindeutige Bestellnummer,
+den Bestellcode, daher ist die Artikelnummer immer dieses Präfix, ein Punkt und die
+Bestellnummer. Manche Hersteller, etwa Phoenix Contact, WAGO und Balluff, geben zusätzlich
+eine eigene Typnummer an, die beschreibende Produktbezeichnung, die oft Produkteigenschaften
+kodiert und sehr lang werden kann, allerdings nicht immer. Hat ein Hersteller nur eine
+Kennung, wiederholt die Typnummer die Bestellnummer, weil Beschriftungen, Stücklistensummen,
+die Auswertung von Baureihe und Auslösekurve sowie IFC- und EPLAN-Exporte die Typnummer
+lesen und nicht auf die Bestellnummer zurückfallen. Die Qualitätsprüfung der gemeinsamen
+Kataloge lehnt einen Artikel ab, der dem nicht folgt. Eigene Artikel dürfen unvollständig bleiben;
 die Prüfung warnt dann, und der Artikel lässt sich weiter eingeben und speichern. Die
 OpenECraft-Artikelverwaltung zeigt diese Warnungen, während der Artikel bearbeitet wird. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und

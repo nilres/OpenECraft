@@ -239,7 +239,7 @@ fn a_present_order_number_is_the_suffix_of_the_part_number() {
     let found = problems(&Part { number: "PXC.QUINT4-PS/1AC/24DC/5".into(), ..phoenix() }, &[], true);
     assert_eq!(found.len(), 1, "{found:?}");
     assert!(found[0].contains("PXC.2904600") && found[0].contains("type number") && found[0].contains("QUINT4-PS/1AC/24DC/5") && found[0].contains("order number"), "{}", found[0]);
-    assert!(found[0].contains("descriptive product designation") && found[0].contains("unique ordering code") && found[0].contains("Phoenix Contact, WAGO and Balluff"), "{}", found[0]);
+    assert!(found[0].contains("Every manufacturer has a unique order number") && found[0].contains("descriptive product designation") && found[0].contains("Phoenix Contact, WAGO and Balluff") && !found[0].contains("common for Phoenix Contact"), "{}", found[0]);
     assert!(!found[0].contains("shorter"), "{}", found[0]);
     let found = problems(&Part { number: "PXC.OTHER".into(), ..phoenix() }, &[], true);
     assert_eq!(found.len(), 1, "{found:?}");
@@ -254,7 +254,7 @@ fn a_blank_order_number_is_an_error_for_shared_parts() {
         let found = problems(&part, &[], true);
         assert_eq!(found.len(), 1, "{order:?}: {found:?}");
         assert!(found[0].contains("order number is missing") && found[0].contains("PXC") && found[0].contains("do not leave the order number empty"), "{}", found[0]);
-        assert!(found[0].contains("descriptive product designation") && found[0].contains("unique ordering code") && !found[0].contains("shorter"), "{}", found[0]);
+        assert!(found[0].contains("Every manufacturer has a unique order number") && found[0].contains("descriptive product designation") && found[0].contains("Phoenix Contact, WAGO and Balluff") && !found[0].contains("common for Phoenix Contact") && !found[0].contains("shorter"), "{}", found[0]);
         let found = check_parts(std::slice::from_ref(&part), true);
         assert_eq!((found[0].1.check, found[0].1.severity, found[0].1.template), ("part", Severity::Error, MISSING_ORDER));
     }
@@ -266,7 +266,7 @@ fn a_blank_type_number_is_an_error_for_shared_parts() {
     let found = problems(&part, &[], true);
     assert_eq!(found.len(), 1, "{found:?}");
     assert!(found[0].contains("type number is missing") && found[0].contains("2904600") && found[0].contains("copy the order number"), "{}", found[0]);
-    assert!(found[0].contains("do not use the order number instead") && found[0].contains("descriptive product designation") && !found[0].contains("shorter"), "{}", found[0]);
+    assert!(found[0].contains("do not use the order number instead") && found[0].contains("Every manufacturer has a unique order number") && found[0].contains("descriptive product designation") && !found[0].contains("common for Phoenix Contact") && !found[0].contains("shorter"), "{}", found[0]);
     let found = check_parts(&[part], true);
     assert_eq!((found[0].1.check, found[0].1.severity, found[0].1.template), ("part", Severity::Error, MISSING_TYPE));
     let part = Part { type_number: " ".into(), order_number: String::new(), ..phoenix() };
