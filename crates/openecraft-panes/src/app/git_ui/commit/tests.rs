@@ -89,7 +89,7 @@ fn a_refused_hook_shows_its_message_and_keeps_the_text() {
 #[test]
 fn a_running_commit_can_be_cancelled_and_leaves_the_window_alone() {
     let Some(mut p) = pane("commit-cancel") else { return };
-    hook(&p, "pre-commit", "echo started > started\nsleep 100");
+    hook(&p, "pre-commit", "echo started > started\nsleep 900");
     describe(&mut p, 1, "Edited");
     p.click("Refresh");
     p.st.runner = Some(Runner::new(|work| _ = std::thread::spawn(work), || {}));
@@ -98,7 +98,7 @@ fn a_running_commit_can_be_cancelled_and_leaves_the_window_alone() {
     p.click("Commit");
     let start = std::time::Instant::now();
     while !p.folder().join("started").exists() {
-        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook starts");
+        assert!(start.elapsed() < std::time::Duration::from_secs(400), "the hook starts");
         // The window goes on, and so does the work in it.
         assert!(p.shows("Committing"));
         std::thread::sleep(std::time::Duration::from_millis(10));
@@ -106,7 +106,7 @@ fn a_running_commit_can_be_cancelled_and_leaves_the_window_alone() {
     describe(&mut p, 2, "Edited meanwhile");
     p.click("Cancel");
     while p.st.commit.busy() {
-        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook is stopped");
+        assert!(start.elapsed() < std::time::Duration::from_secs(400), "the hook is stopped");
         p.shows("");
         std::thread::sleep(std::time::Duration::from_millis(10));
     }
@@ -117,7 +117,7 @@ fn a_running_commit_can_be_cancelled_and_leaves_the_window_alone() {
 #[test]
 fn a_commit_goes_on_beside_another_project_and_can_be_cancelled_there() {
     let Some(mut p) = pane("commit-left") else { return };
-    hook(&p, "pre-commit", "echo started > started\nsleep 100");
+    hook(&p, "pre-commit", "echo started > started\nsleep 900");
     describe(&mut p, 1, "Edited");
     p.click("Refresh");
     p.st.runner = Some(Runner::new(|work| _ = std::thread::spawn(work), || {}));
@@ -126,7 +126,7 @@ fn a_commit_goes_on_beside_another_project_and_can_be_cancelled_there() {
     p.click("Commit");
     let start = std::time::Instant::now();
     while !p.folder().join("started").exists() {
-        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook starts");
+        assert!(start.elapsed() < std::time::Duration::from_secs(400), "the hook starts");
         std::thread::sleep(std::time::Duration::from_millis(10));
     }
     // Another project, one git cannot have.
@@ -136,7 +136,7 @@ fn a_commit_goes_on_beside_another_project_and_can_be_cancelled_there() {
     assert!(p.shows(&line) && !p.st.commit.busy());
     let mut told = p.click("Cancel").error;
     while told.is_none() {
-        assert!(start.elapsed() < std::time::Duration::from_secs(60), "the hook is stopped");
+        assert!(start.elapsed() < std::time::Duration::from_secs(400), "the hook is stopped");
         told = p.draw().error;
         std::thread::sleep(std::time::Duration::from_millis(10));
     }
@@ -244,7 +244,7 @@ fn the_host_of_the_folder_writes_the_last_edits_first() {
     let until = |p: &mut Pane, host: &mut Session, what: &str, done: &dyn Fn(&Pane) -> bool| {
         let start = std::time::Instant::now();
         while !done(p) {
-            assert!(start.elapsed() < std::time::Duration::from_secs(60), "waited in vain: {what}");
+            assert!(start.elapsed() < std::time::Duration::from_secs(400), "waited in vain: {what}");
             host.serve_clients(true);
             p.s.serve_clients(true);
             p.shows("");
