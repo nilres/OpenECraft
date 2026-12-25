@@ -258,6 +258,8 @@ Left of PR 9:
 - The check before a pull covers the project of the pane. Other projects in the same repository are merged without one, and an
   open one takes their files as changed by another program.
 - git before 2.33 does not note what a merge left (`AUTO_MERGE`): *Take the merge back* is not offered there.
+- A file git ignores is kept from a pull that only moves the branch on. A pull that merges writes over it when the remote has a
+  file of that name, as git does.
 - Branches without a common commit are not merged: git's message is shown.
 - Until PR 7 a conflict is resolved with git or the merge is taken back. A project closed and opened again during such a merge is
   written as usual.

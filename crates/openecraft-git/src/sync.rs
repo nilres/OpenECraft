@@ -273,8 +273,8 @@ pub fn merge(order: &Order, ready: &Ready, cancelled: &dyn Fn() -> bool) -> Resu
     let names: BTreeSet<String> = String::from_utf8_lossy(&listed).split('\0').filter(|name| !name.is_empty()).map(str::to_string).collect();
     let others = status(&top)?.files;
     let message = format!("Merge remote-tracking branch '{}'", ready.upstream);
-    // Whatever the settings say: no stash of files of the user, and a commit.
-    let mut args = vec!["-c", "merge.autoStash=false", "merge", "-q", "--no-edit", "--commit", "--no-squash"];
+    // Whatever the settings say: no stash of files of the user, and a commit. An ignored file is one of the user too.
+    let mut args = vec!["-c", "merge.autoStash=false", "merge", "-q", "--no-edit", "--commit", "--no-squash", "--no-overwrite-ignore"];
     if ready.check.is_some() {
         args.extend(["--ff", "-m", &message]);
     } else {

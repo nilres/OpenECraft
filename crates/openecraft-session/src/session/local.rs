@@ -1110,8 +1110,8 @@ impl Session {
     /// [`Session::read_foreign`] of a split project after a merge of git: a Save writes the changes made here.
     fn read_split(&mut self) -> bool {
         let (Some(foreign), Some(index)) = (&self.foreign, self.file_name.as_deref().map(Path::new)) else { return false };
-        let (mut files, tracked) = match openecraft_core::store::split_folder::open_tracked(index) {
-            Ok((files, _, tracked)) => (files, tracked),
+        let (mut files, tracked) = match super::open_split(index) {
+            Ok(read) => read,
             Err(e) => {
                 self.retry_fold(e);
                 return false;

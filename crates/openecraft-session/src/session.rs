@@ -568,7 +568,10 @@ struct Signals {
 }
 
 /// How long a session that leaves its folder waits for a merge before it asks it to stop.
-const MERGE_ENDS: std::time::Duration = std::time::Duration::from_secs(10);
+const MERGE_ENDS: std::time::Duration = std::time::Duration::from_millis(if cfg!(test) { 50 } else { 10_000 });
+
+/// The pause between two looks at whether the job has ended.
+const JOB_ASKED: std::time::Duration = std::time::Duration::from_millis(5);
 
 /// The files of a session's folder or split project while git merges into them ([`Session::hold_for_merge`]): the session
 /// reads them again once this is dropped, whatever became of the merge.
@@ -682,6 +685,11 @@ const CACHE_EVERY: u64 = 60_000;
 struct Built {
     progress: Progress,
     result: Option<Result<(Analysis, QueryDb), ()>>,
+}
+
+/// The split project of `index` as its files hold it now, with what they are.
+fn open_split(index: &std::path::Path) -> Result<(Project, Tracked), String> {
+    openecraft_core::store::split_folder::open_tracked(index).map(|(files, _, tracked)| (files, tracked))
 }
 
 /// For a split project: its files as they are now. (A project folder keeps what it
@@ -1759,7 +1767,7 @@ impl Session {
 
     /// Whether a job writes the files of the folder ([`Session::hold_files`]), or a merge of git waits in them.
     pub fn files_held(&self) -> bool {
-        self.held.strong_count() > 0 || self.merging.as_ref().is_some_and(|merging| merging.signals.until.lock().is_ok_and(|until| until.as_ref().is_some_and(|file| file.exists())))
+        self.held.strong_count() > 0 || self.merging.as_ref().is_some_and(|merging| merging.signals.until.lock().is_ok_and(|until| until.as_ref().is_some_and(|file| openecraft_core::fsys::native().exists(file))))
     }
 
     /// Why nothing is written while [`Session::files_held`].
@@ -1780,12 +1788,13 @@ impl Session {
     /// The session is about to give up its folder: the job that writes the files ends first. A merge that takes long is
     /// asked to stop; one that waits for the user stays as it is, and the journal keeps the changes for the next open.
     fn wait_for_files(&self) {
-        let start = std::time::Instant::now();
+        let mut waited = std::time::Duration::ZERO;
         while self.held.strong_count() > 0 {
-            if let Some(merging) = self.merging.as_ref().filter(|_| start.elapsed() > MERGE_ENDS) {
+            if let Some(merging) = self.merging.as_ref().filter(|_| waited > MERGE_ENDS) {
                 merging.signals.leaving.store(true, std::sync::atomic::Ordering::Release);
             }
-            std::thread::sleep(std::time::Duration::from_millis(5));
+            std::thread::sleep(JOB_ASKED);
+            waited += JOB_ASKED;
         }
     }
 

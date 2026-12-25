@@ -6071,3 +6071,20 @@ fn a_split_project_is_read_again_after_a_merge_and_keeps_its_edits() {
     assert_eq!(saved.foreign, 0);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A hook of the merge never ends: the window that closes asks the job to stop it.
+#[test]
+fn closing_ends_a_merge_that_takes_long() {
+    let (dir, manifest) = project_folder("merge-leave");
+    let mut s = open_folder(&manifest);
+    let hold = s.hold_for_merge().unwrap();
+    assert!(!hold.leaving());
+    let job = std::thread::spawn(move || {
+        while !hold.leaving() {
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+    });
+    drop(s);
+    job.join().unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+}
